@@ -1,0 +1,103 @@
+import { DatabaseSync } from 'node:sqlite';
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS cases (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  application_number TEXT NOT NULL UNIQUE,
+  household_name TEXT NOT NULL,
+  applied_on TEXT NOT NULL,
+  due_on TEXT NOT NULL,
+  household_size INTEGER NOT NULL CHECK (household_size BETWEEN 1 AND 17),
+  has_elderly_or_disabled INTEGER NOT NULL DEFAULT 0 CHECK (has_elderly_or_disabled IN (0, 1)),
+  categorically_eligible INTEGER NOT NULL DEFAULT 0 CHECK (categorically_eligible IN (0, 1)),
+  unearned_income INTEGER NOT NULL DEFAULT 0 CHECK (unearned_income >= 0),
+  shelter_costs INTEGER NOT NULL DEFAULT 0 CHECK (shelter_costs >= 0),
+  dependent_care INTEGER NOT NULL DEFAULT 0 CHECK (dependent_care >= 0),
+  medical_expenses INTEGER NOT NULL DEFAULT 0 CHECK (medical_expenses >= 0),
+  reported_monthly_income INTEGER NOT NULL CHECK (reported_monthly_income >= 0),
+  status TEXT NOT NULL CHECK (status IN ('awaiting_applicant', 'needs_confirmation', 'ready', 'decided', 'with_supervisor')),
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS income_records (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  case_id INTEGER NOT NULL UNIQUE REFERENCES cases (id),
+  source TEXT NOT NULL CHECK (source IN ('employer_record', 'pay_statement')),
+  employer_name TEXT,
+  found_monthly INTEGER CHECK (found_monthly IS NULL OR found_monthly >= 0),
+  submitted_at TEXT NOT NULL,
+  confirmed_by TEXT,
+  confirmed_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS documents (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  original_name TEXT NOT NULL,
+  content_type TEXT NOT NULL,
+  size_bytes INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  stored_name TEXT NOT NULL,
+  uploaded_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS decisions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  action TEXT NOT NULL CHECK (action IN ('approve', 'deny')),
+  amount INTEGER NOT NULL CHECK (amount >= 0),
+  rule_set_id TEXT NOT NULL,
+  outcome TEXT NOT NULL,
+  inputs_json TEXT NOT NULL,
+  steps_json TEXT NOT NULL,
+  decided_by TEXT NOT NULL,
+  decided_at TEXT NOT NULL,
+  idempotency_key TEXT NOT NULL UNIQUE,
+  reopened_at TEXT,
+  reopened_by TEXT,
+  reopen_reason TEXT
+);
+
+CREATE TABLE IF NOT EXISTS escalations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  previous_status TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  sent_by TEXT NOT NULL,
+  sent_at TEXT NOT NULL,
+  released_by TEXT,
+  released_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS audit_log (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT,
+  at TEXT NOT NULL,
+  actor TEXT NOT NULL,
+  event TEXT NOT NULL,
+  case_id INTEGER,
+  details_json TEXT NOT NULL,
+  previous_hash TEXT NOT NULL,
+  hash TEXT NOT NULL
+);
+`;
+
+export function openDatabase(path) {
+  const db = new DatabaseSync(path);
+  db.exec('PRAGMA foreign_keys = ON');
+  if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
+  db.exec(SCHEMA);
+  return db;
+}
+
+// Runs the work and saves every change together, or none of them if it throws.
+export function withTransaction(db, work) {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const result = work();
+    db.exec('COMMIT');
+    return result;
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}

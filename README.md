@@ -1,26 +1,67 @@
-# Income verification screens
+# Income verification tool
 
-Two working screens for checking a household's income and deciding a SNAP benefit.
+A local tool for checking a household's income and deciding a SNAP benefit. A caseworker page shows the income on file, the benefit calculation step by step with the regulation behind each step, and a decision bar that refuses any amount that does not match the calculation. An applicant page lets a household show its income by an instant check or by uploading pay stubs. Every action goes into a tamper-evident audit log.
 
-- `project/Main.dc.html` is the caseworker screen. It shows a queue of cases, the income on file, the benefit calculation step by step with the 7 CFR citation for each step, and a decision bar that refuses an amount that does not match the calculation.
-- `project/Applicant.dc.html` is the applicant screen. The applicant chooses to have income checked automatically or to upload pay stubs, confirms what was found, and sends it.
-- `project/canvas.json` places both screens on the Claude Design canvas.
+It runs on one computer with no installs beyond Node. All people, employers and cases in the sample data are made up.
 
-All names, employers and cases are made up. Bracketed text such as `[AGENCY NAME]` is a placeholder.
+## Run it
 
-## Where the figures come from
+You need Node 22.13 or newer. Check with `node --version` in a terminal.
 
-FY2026 limits, deductions and allotments for the 48 states and the District of Columbia come from the FNS fiscal year 2026 cost-of-living memo, effective October 1, 2025. The calculation follows 7 CFR 273.9 and 273.10, and the 30-day due date follows 7 CFR 273.2(g)(1).
+```
+npm start
+```
 
-## How to view
+Then open:
 
-Open the pages on the Claude Design canvas. The pages load the canvas runtime from a file named `support.js`, which this repository does not include.
+- Caseworker page: http://localhost:3000/caseworker.html
+- Applicant page: http://localhost:3000/apply.html (try application number 4826)
 
-## What is not built yet
+The first start creates a `data` folder with the database and uploaded files, and loads six sample cases. To start over, stop the tool and delete the `data` folder. To use another port, set `PORT` (for example `PORT=3100 npm start`).
 
-- A backend and database. State resets when the page reloads.
-- Server-side checks. The amount match runs in the browser.
-- Rules held as dated data. Figures and citations are written inside the page script.
-- Real income sources, sign-in, roles and a case system connection.
-- Household size, shelter costs, elderly and disabled rules, and first-month handling beyond the sample cases.
-- Translations, file upload handling, tests and a deployment pipeline.
+The tool only answers on this computer. It has no sign-in, so do not use real client information until sign-in and roles are added.
+
+## Try it
+
+1. On the applicant page, use application 4826, choose "Check my income for me", and send.
+2. On the caseworker page, open the Ford household. The calculation appears, and each step opens to show its rule and citation.
+3. Type a wrong amount and press "Approve and save". The server refuses it and says what the rules give.
+4. Approve the right amount. Check the case history, then use "Check audit log" at the top.
+5. Open the Brooks or Diaz household. These came with pay statements. Enter the amount on the statement to confirm the income.
+
+## How it works
+
+- `rules/` holds each fiscal year's SNAP limits, deductions and allotments as dated data, with sources and regulation citations. The tool picks the rule file whose dates contain the application date. To add a year, copy a file, change the numbers and dates, and run `npm test`.
+- `src/calculation/` holds the calculation. It takes household facts and a rule set and returns the benefit and every step. It has no database or web code, so it is tested alone.
+- `src/cases/` and `src/applications/` hold the actions a caseworker and an applicant can take. The server recomputes every calculation. It never trusts an amount from the browser.
+- `src/audit/` keeps an append-only log where each row includes the hash of the row before it. Changing or deleting a row in the middle breaks the chain, and "Check audit log" finds it.
+- `src/income/employerRecordSource.js` is where a real income data source plugs in. It reads `sample/employer-records.json` today.
+- `public/` holds the two pages. They are plain JavaScript with no outside files.
+- `agency-options.json` sets the agency name, the caseworker name and the help phone number shown on the pages.
+
+## What the calculation covers
+
+Earned and other income, the earned income and standard deductions, medical costs for elderly or disabled members, dependent care, excess shelter costs with the cap, the gross and net income tests, categorical eligibility, the 30 percent household share, the first-month rules, and the minimum benefit. Figures come from the FNS cost-of-living memos for fiscal years 2026 and 2027 (48 states and the District of Columbia). Citations are to 7 CFR 273.2, 273.9 and 273.10.
+
+It does not cover the homeless shelter deduction, child support payments, utility allowance rules, destitute households, households of 18 or more, Alaska, Hawaii, Guam or the Virgin Islands, expedited service, work rules, or other programs. Whole dollars only.
+
+## Test it
+
+```
+npm test
+```
+
+52 tests cover the calculation (each expected value was worked out by hand from the tables and regulations), rule file checks, every decision path, the audit chain, uploads, and request safety.
+
+## Not built yet
+
+- Sign-in, roles and a supervisor who can approve a different amount. Today "Send to supervisor" locks the case until someone returns it.
+- A real income data source and the connection to an agency's case system.
+- Notices, appeal rights and interviews.
+- Translations and phone-sized layouts. The pages are fluid but were checked on desktop only.
+- Antivirus scanning for uploaded files, encryption of the data folder and backups.
+- Checking that the audit log has not lost rows from its end. Write down the chain head that "Check audit log" shows and keep it elsewhere.
+
+## Earlier version
+
+`project/` holds the first version of the two screens, built for the Claude Design canvas with made-up data and no server.

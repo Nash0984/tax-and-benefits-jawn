@@ -1,0 +1,368 @@
+import { appendAudit } from '../audit/auditLog.js';
+import { calculateSnapBenefit } from '../calculation/calculateSnapBenefit.js';
+import { findRuleSet } from '../calculation/snapRules.js';
+import { withTransaction } from '../database/openDatabase.js';
+import { AppError } from '../errors.js';
+
+export function addDays(date, days) {
+  const result = new Date(`${date}T00:00:00Z`);
+  result.setUTCDate(result.getUTCDate() + days);
+  return result.toISOString().slice(0, 10);
+}
+
+function wholeNumber(value, name, low, high) {
+  if (!Number.isInteger(value) || value < low || value > high) {
+    throw new AppError(400, 'invalid_value', `${name} must be a whole number from ${low} to ${high}.`);
+  }
+  return value;
+}
+
+function yesOrNo(value, name) {
+  if (typeof value !== 'boolean') throw new AppError(400, 'invalid_value', `${name} must be true or false.`);
+  return value;
+}
+
+function reasonText(value, name) {
+  const text = typeof value === 'string' ? value.trim() : '';
+  if (text.length < 5 || text.length > 500) {
+    throw new AppError(400, 'invalid_value', `${name} must be 5 to 500 characters.`);
+  }
+  return text;
+}
+
+const dollars = (n) => `$${n.toLocaleString('en-US')}`;
+
+export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
+  const now = () => clock().toISOString();
+
+  function loadCase(id) {
+    const row = db.prepare('SELECT * FROM cases WHERE id = ?').get(id);
+    if (!row) throw new AppError(404, 'case_not_found', 'That case does not exist.');
+    return row;
+  }
+
+  function loadIncome(caseId) {
+    return db.prepare('SELECT * FROM income_records WHERE case_id = ?').get(caseId) ?? null;
+  }
+
+  function factsFor(caseRow, income) {
+    return {
+      householdSize: caseRow.household_size,
+      hasElderlyOrDisabledMember: caseRow.has_elderly_or_disabled === 1,
+      categoricallyEligible: caseRow.categorically_eligible === 1,
+      earnedIncome: income.found_monthly,
+      unearnedIncome: caseRow.unearned_income,
+      dependentCare: caseRow.dependent_care,
+      medicalExpenses: caseRow.medical_expenses,
+      shelterCosts: caseRow.shelter_costs,
+      initialMonth: true,
+    };
+  }
+
+  function calculationFor(caseRow, income) {
+    if (!income || income.found_monthly === null) return { calculation: null, problem: null };
+    const rules = findRuleSet(ruleSets, 'SNAP', caseRow.applied_on);
+    if (!rules) {
+      return {
+        calculation: null,
+        problem: `No SNAP rules are loaded for an application filed on ${caseRow.applied_on}. Add a rule file for that date.`,
+      };
+    }
+    return { calculation: calculateSnapBenefit(factsFor(caseRow, income), rules), problem: null };
+  }
+
+  function listCases() {
+    return db
+      .prepare('SELECT id, application_number, household_name, applied_on, due_on, status FROM cases ORDER BY due_on, id')
+      .all()
+      .map((row) => ({
+        id: row.id,
+        applicationNumber: row.application_number,
+        householdName: row.household_name,
+        appliedOn: row.applied_on,
+        dueOn: row.due_on,
+        status: row.status,
+      }));
+  }
+
+  function getCase(id) {
+    const caseRow = loadCase(id);
+    const income = loadIncome(id);
+    const { calculation, problem } = calculationFor(caseRow, income);
+    const documents = db
+      .prepare('SELECT id, original_name, content_type, size_bytes, uploaded_at FROM documents WHERE case_id = ? ORDER BY id')
+      .all(id)
+      .map((row) => ({
+        id: row.id,
+        name: row.original_name,
+        contentType: row.content_type,
+        sizeBytes: row.size_bytes,
+        uploadedAt: row.uploaded_at,
+      }));
+    const decisionRow = db
+      .prepare('SELECT * FROM decisions WHERE case_id = ? AND reopened_at IS NULL ORDER BY id DESC LIMIT 1')
+      .get(id);
+    const escalationRow = db
+      .prepare('SELECT * FROM escalations WHERE case_id = ? AND released_at IS NULL ORDER BY id DESC LIMIT 1')
+      .get(id);
+    const history = db
+      .prepare('SELECT seq, at, actor, event, details_json FROM audit_log WHERE case_id = ? ORDER BY seq')
+      .all(id)
+      .map((row) => ({
+        sequence: row.seq,
+        at: row.at,
+        actor: row.actor,
+        event: row.event,
+        summary: JSON.parse(row.details_json).summary ?? row.event,
+      }));
+    return {
+      id: caseRow.id,
+      applicationNumber: caseRow.application_number,
+      householdName: caseRow.household_name,
+      appliedOn: caseRow.applied_on,
+      dueOn: caseRow.due_on,
+      status: caseRow.status,
+      reportedMonthlyIncome: caseRow.reported_monthly_income,
+      household: {
+        size: caseRow.household_size,
+        hasElderlyOrDisabledMember: caseRow.has_elderly_or_disabled === 1,
+        categoricallyEligible: caseRow.categorically_eligible === 1,
+        unearnedIncome: caseRow.unearned_income,
+        shelterCosts: caseRow.shelter_costs,
+        dependentCare: caseRow.dependent_care,
+        medicalExpenses: caseRow.medical_expenses,
+      },
+      income: income ? {
+        source: income.source,
+        employerName: income.employer_name,
+        foundMonthly: income.found_monthly,
+        submittedAt: income.submitted_at,
+        confirmedBy: income.confirmed_by,
+        confirmedAt: income.confirmed_at,
+      } : null,
+      documents,
+      calculation,
+      calculationProblem: problem,
+      decision: decisionRow ? {
+        id: decisionRow.id,
+        action: decisionRow.action,
+        amount: decisionRow.amount,
+        decidedBy: decisionRow.decided_by,
+        decidedAt: decisionRow.decided_at,
+        ruleSetId: decisionRow.rule_set_id,
+      } : null,
+      escalation: escalationRow ? { reason: escalationRow.reason, sentBy: escalationRow.sent_by, sentAt: escalationRow.sent_at } : null,
+      history,
+    };
+  }
+
+  function updateHousehold(id, body, actor) {
+    return withTransaction(db, () => {
+      const caseRow = loadCase(id);
+      if (caseRow.status === 'decided') {
+        throw new AppError(409, 'reopen_first', 'Reopen the case before changing the household.');
+      }
+      const next = {
+        household_size: 'size' in body ? wholeNumber(body.size, 'Household size', 1, 17) : caseRow.household_size,
+        has_elderly_or_disabled:
+          'hasElderlyOrDisabledMember' in body ? (yesOrNo(body.hasElderlyOrDisabledMember, 'Elderly or disabled member') ? 1 : 0) : caseRow.has_elderly_or_disabled,
+        categorically_eligible:
+          'categoricallyEligible' in body ? (yesOrNo(body.categoricallyEligible, 'Categorically eligible') ? 1 : 0) : caseRow.categorically_eligible,
+        unearned_income: 'unearnedIncome' in body ? wholeNumber(body.unearnedIncome, 'Other monthly income', 0, 1000000) : caseRow.unearned_income,
+        shelter_costs: 'shelterCosts' in body ? wholeNumber(body.shelterCosts, 'Shelter costs', 0, 1000000) : caseRow.shelter_costs,
+        dependent_care: 'dependentCare' in body ? wholeNumber(body.dependentCare, 'Dependent care costs', 0, 1000000) : caseRow.dependent_care,
+        medical_expenses: 'medicalExpenses' in body ? wholeNumber(body.medicalExpenses, 'Medical costs', 0, 1000000) : caseRow.medical_expenses,
+      };
+      const changed = Object.keys(next).filter((key) => next[key] !== caseRow[key]);
+      if (changed.length === 0) return getCase(id);
+      db.prepare(
+        `UPDATE cases SET household_size = ?, has_elderly_or_disabled = ?, categorically_eligible = ?, unearned_income = ?,
+         shelter_costs = ?, dependent_care = ?, medical_expenses = ? WHERE id = ?`,
+      ).run(
+        next.household_size,
+        next.has_elderly_or_disabled,
+        next.categorically_eligible,
+        next.unearned_income,
+        next.shelter_costs,
+        next.dependent_care,
+        next.medical_expenses,
+        id,
+      );
+      appendAudit(db, {
+        actor,
+        event: 'household.updated',
+        caseId: id,
+        at: now(),
+        details: {
+          summary: `Household facts changed: ${changed.join(', ')}`,
+          before: Object.fromEntries(changed.map((key) => [key, caseRow[key]])),
+          after: Object.fromEntries(changed.map((key) => [key, next[key]])),
+        },
+      });
+      return getCase(id);
+    });
+  }
+
+  function confirmIncome(id, body, actor) {
+    return withTransaction(db, () => {
+      const caseRow = loadCase(id);
+      const income = loadIncome(id);
+      if (caseRow.status !== 'needs_confirmation' || !income) {
+        throw new AppError(409, 'nothing_to_confirm', 'This case has no income waiting for your confirmation.');
+      }
+      const amount = wholeNumber(body.amount, 'The amount on the pay statement', 0, 1000000);
+      const confirmedAt = now();
+      db.prepare('UPDATE income_records SET found_monthly = ?, confirmed_by = ?, confirmed_at = ? WHERE id = ?').run(
+        amount,
+        actor,
+        confirmedAt,
+        income.id,
+      );
+      db.prepare("UPDATE cases SET status = 'ready' WHERE id = ?").run(id);
+      appendAudit(db, {
+        actor,
+        event: 'income.confirmed',
+        caseId: id,
+        at: confirmedAt,
+        details: {
+          summary: `Confirmed ${dollars(amount)} per month from the pay statement. The applicant reported ${dollars(caseRow.reported_monthly_income)}.`,
+          source: income.source,
+          amount,
+          reported: caseRow.reported_monthly_income,
+        },
+      });
+      return getCase(id);
+    });
+  }
+
+  function decide(id, body, actor) {
+    const action = body.action;
+    if (action !== 'approve' && action !== 'deny') throw new AppError(400, 'invalid_value', 'The action must be approve or deny.');
+    const key = body.idempotencyKey;
+    if (typeof key !== 'string' || key.length < 8 || key.length > 100) {
+      throw new AppError(400, 'invalid_value', 'An idempotency key of 8 to 100 characters is required.');
+    }
+    return withTransaction(db, () => {
+      const replay = db.prepare('SELECT id, case_id FROM decisions WHERE idempotency_key = ?').get(key);
+      if (replay) {
+        if (replay.case_id !== id) throw new AppError(409, 'key_reused', 'That idempotency key belongs to a different case.');
+        return { replayed: true, case: getCase(id) };
+      }
+      const caseRow = loadCase(id);
+      const income = loadIncome(id);
+      if (caseRow.status !== 'ready' || !income || income.found_monthly === null) {
+        throw new AppError(409, 'case_not_ready', 'The case is not ready for a decision.');
+      }
+      const { calculation, problem } = calculationFor(caseRow, income);
+      if (!calculation) throw new AppError(409, 'no_rules', problem);
+
+      let amount = 0;
+      if (action === 'approve') {
+        if (!calculation.eligible) {
+          throw new AppError(409, 'cannot_approve', `The rules give no benefit for this household. ${calculation.reason}`.trim(), {
+            calculated: calculation.benefit,
+          });
+        }
+        amount = wholeNumber(body.amount, 'The amount to approve', 0, 1000000);
+        if (amount !== calculation.benefit) {
+          throw new AppError(
+            409,
+            'amount_mismatch',
+            `The amount does not match the calculation. The rules give ${dollars(calculation.benefit)}. To award a different amount, send the case to a supervisor with a reason.`,
+            { calculated: calculation.benefit },
+          );
+        }
+      } else if (calculation.eligible) {
+        throw new AppError(409, 'cannot_deny', `The rules give ${dollars(calculation.benefit)} for this household, so it cannot be denied.`, {
+          calculated: calculation.benefit,
+        });
+      }
+
+      const decidedAt = now();
+      db.prepare(
+        `INSERT INTO decisions (case_id, action, amount, rule_set_id, outcome, inputs_json, steps_json, decided_by, decided_at, idempotency_key)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).run(
+        id,
+        action,
+        amount,
+        calculation.ruleSetId,
+        calculation.outcome,
+        JSON.stringify(factsFor(caseRow, income)),
+        JSON.stringify(calculation.steps),
+        actor,
+        decidedAt,
+        key,
+      );
+      db.prepare("UPDATE cases SET status = 'decided' WHERE id = ?").run(id);
+      appendAudit(db, {
+        actor,
+        event: action === 'approve' ? 'decision.approved' : 'decision.denied',
+        caseId: id,
+        at: decidedAt,
+        details: {
+          summary: action === 'approve' ? `Approved ${dollars(amount)} per month.` : `Denied. ${calculation.reason}`,
+          ruleSetId: calculation.ruleSetId,
+          outcome: calculation.outcome,
+          amount,
+          inputs: factsFor(caseRow, income),
+          steps: calculation.steps,
+        },
+      });
+      return { replayed: false, case: getCase(id) };
+    });
+  }
+
+  function escalate(id, body, actor) {
+    return withTransaction(db, () => {
+      const caseRow = loadCase(id);
+      if (caseRow.status !== 'ready' && caseRow.status !== 'needs_confirmation') {
+        throw new AppError(409, 'cannot_escalate', 'Only a case that is waiting on you can go to a supervisor.');
+      }
+      const reason = reasonText(body.reason, 'The reason');
+      const sentAt = now();
+      db.prepare('INSERT INTO escalations (case_id, previous_status, reason, sent_by, sent_at) VALUES (?, ?, ?, ?, ?)').run(
+        id,
+        caseRow.status,
+        reason,
+        actor,
+        sentAt,
+      );
+      db.prepare("UPDATE cases SET status = 'with_supervisor' WHERE id = ?").run(id);
+      appendAudit(db, { actor, event: 'case.escalated', caseId: id, at: sentAt, details: { summary: `Sent to a supervisor: ${reason}`, reason } });
+      return getCase(id);
+    });
+  }
+
+  function releaseEscalation(id, actor) {
+    return withTransaction(db, () => {
+      const caseRow = loadCase(id);
+      const escalation = db.prepare('SELECT * FROM escalations WHERE case_id = ? AND released_at IS NULL ORDER BY id DESC LIMIT 1').get(id);
+      if (caseRow.status !== 'with_supervisor' || !escalation) {
+        throw new AppError(409, 'not_with_supervisor', 'This case is not with a supervisor.');
+      }
+      const releasedAt = now();
+      db.prepare('UPDATE escalations SET released_by = ?, released_at = ? WHERE id = ?').run(actor, releasedAt, escalation.id);
+      db.prepare('UPDATE cases SET status = ? WHERE id = ?').run(escalation.previous_status, id);
+      appendAudit(db, { actor, event: 'case.returned', caseId: id, at: releasedAt, details: { summary: 'Returned from the supervisor.' } });
+      return getCase(id);
+    });
+  }
+
+  function reopen(id, body, actor) {
+    return withTransaction(db, () => {
+      const caseRow = loadCase(id);
+      if (caseRow.status !== 'decided') throw new AppError(409, 'not_decided', 'Only a decided case can be reopened.');
+      const reason = reasonText(body.reason, 'The reason');
+      const reopenedAt = now();
+      db.prepare(
+        'UPDATE decisions SET reopened_at = ?, reopened_by = ?, reopen_reason = ? WHERE case_id = ? AND reopened_at IS NULL',
+      ).run(reopenedAt, actor, reason, id);
+      db.prepare("UPDATE cases SET status = 'ready' WHERE id = ?").run(id);
+      appendAudit(db, { actor, event: 'decision.reopened', caseId: id, at: reopenedAt, details: { summary: `Reopened: ${reason}`, reason } });
+      return getCase(id);
+    });
+  }
+
+  return { listCases, getCase, updateHousehold, confirmIncome, decide, escalate, releaseEscalation, reopen };
+}

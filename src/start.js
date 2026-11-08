@@ -1,0 +1,56 @@
+import { readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { verifyAuditLog } from './audit/auditLog.js';
+import { loadRuleSets } from './calculation/snapRules.js';
+import { openDatabase } from './database/openDatabase.js';
+import { createDocumentStore } from './documents/documentStore.js';
+import { createEmployerRecordSource } from './income/employerRecordSource.js';
+import { seedSampleCases } from './seed/seedSampleCases.js';
+import { createServer } from './server/createServer.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
+
+const port = Number(process.env.PORT ?? 3000);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  console.error('PORT must be a number from 1 to 65535.');
+  process.exit(1);
+}
+const dataDirectory = resolve(process.env.DATA_DIRECTORY ?? join(root, 'data'));
+mkdirSync(dataDirectory, { recursive: true });
+
+const options = { agencyName: '[AGENCY NAME]', caseworkerName: '[CASEWORKER NAME]', helpPhone: '[PHONE NUMBER]', ...readJsonFile('agency-options.json') };
+const ruleSets = loadRuleSets(join(root, 'rules'));
+const db = openDatabase(join(dataDirectory, 'app.db'));
+const added = seedSampleCases(db, readJsonFile('sample', 'cases.json'));
+
+const server = createServer({
+  db,
+  ruleSets,
+  options,
+  employerRecords: createEmployerRecordSource(readJsonFile('sample', 'employer-records.json')),
+  documentStore: createDocumentStore(join(dataDirectory, 'uploads')),
+  publicDirectory: join(root, 'public'),
+});
+
+server.listen(port, '127.0.0.1', () => {
+  const audit = verifyAuditLog(db);
+  console.log(`Income verification tool is running.`);
+  console.log(`  Caseworker page: http://localhost:${port}/caseworker.html`);
+  console.log(`  Applicant page:  http://localhost:${port}/apply.html`);
+  console.log(`  Data folder:     ${dataDirectory}`);
+  if (added > 0) console.log(`  Loaded ${added} sample cases.`);
+  console.log(`  Audit log:       ${audit.ok ? `${audit.checked} entries, chain intact` : `BROKEN at entry ${audit.firstBadSequence}`}`);
+  console.log('Press Ctrl+C to stop.');
+});
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    server.close(() => {
+      db.close();
+      process.exit(0);
+    });
+  });
+}
