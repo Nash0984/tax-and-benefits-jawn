@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Caseworker: income review and decision</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+body{margin:0;background:#f0f0f0}
+button{font-family:inherit}
+details > summary{list-style:none;cursor:pointer}
+details > summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;display:flex;flex-direction:column;background:#ffffff;overflow:hidden">
+
+<div aria-hidden="true" style="height:40px;background:#dee1e6;display:flex;justify-content:space-between;align-items:flex-end;flex:0 0 auto;font-family:'Segoe UI',system-ui,sans-serif">
+<div style="display:flex;align-items:flex-end;padding-left:8px;height:100%">
+<div style="margin-top:8px;height:32px;width:240px;box-sizing:border-box;background:#ffffff;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12px;color:#1b1b1b">
+<span style="width:14px;height:14px;border-radius:3px;background:#1a4480;flex:0 0 auto"></span>
+<span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Case Manager</span>
+<span style="font-size:14px;color:#565c65">&times;</span>
+</div>
+<div style="width:28px;height:28px;margin:0 0 4px 8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#3c4043">+</div>
+</div>
+<div style="display:flex;height:100%">
+<div style="width:46px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="#1b1b1b" stroke-width="1"/></svg></div>
+<div style="width:46px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="#1b1b1b" stroke-width="1"/></svg></div>
+<div style="width:46px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="#1b1b1b" stroke-width="1"/></svg></div>
+</div>
+</div>
+
+<div aria-hidden="true" style="height:44px;background:#ffffff;border-bottom:1px solid #dadce0;display:flex;align-items:center;gap:8px;padding:0 12px;flex:0 0 auto;font-family:'Segoe UI',system-ui,sans-serif">
+<svg width="20" height="20" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6" fill="none" stroke="#5f6368" stroke-width="2"/></svg>
+<svg width="20" height="20" viewBox="0 0 20 20"><path d="M8 4l6 6-6 6" fill="none" stroke="#bdc1c6" stroke-width="2"/></svg>
+<svg width="20" height="20" viewBox="0 0 20 20"><path d="M15 10a5 5 0 1 1-1.5-3.6M15 3v4h-4" fill="none" stroke="#5f6368" stroke-width="2"/></svg>
+<div style="flex:1;height:30px;border-radius:15px;background:#f1f3f4;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:14px;color:#202124">
+<svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="6" width="10" height="7" rx="1.5" fill="#5f6368"/><path d="M4 6V4.5a3 3 0 0 1 6 0V6" fill="none" stroke="#5f6368" stroke-width="1.5"/></svg>
+<span>casemanager.example.org/queue/income</span>
+</div>
+<div style="width:30px;height:30px;border-radius:15px;background:#1a4480;color:#ffffff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">CW</div>
+</div>
+
+<div style="flex:1;min-height:0;overflow-y:auto">
+<div style="font-family:'Public Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#1b1b1b;background:#f0f0f0;min-height:100%;line-height:1.5">
+
+<div style="background:#1b1b1b;color:#ffffff;padding:12px 24px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px">
+<div style="font-size:18px;font-weight:700">[AGENCY NAME] Case Manager</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:14px">
+<span style="font-weight:700;border-bottom:3px solid #ffffff;padding-bottom:2px">Work queue</span>
+<span style="color:#dfe1e2">[CASEWORKER NAME]</span>
+</div>
+</div>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+<nav aria-label="Work queue" style="flex:1 1 280px;max-width:360px;background:#ffffff;border:1px solid #dfe1e2;border-radius:4px">
+<div style="padding:16px;border-bottom:1px solid #dfe1e2">
+<h2 style="margin:0;font-size:20px;font-weight:700">Income to review</h2>
+<div style="font-size:14px;color:#565c65">{{ queueSummary }}</div>
+</div>
+<sc-for list="{{ queue }}" as="q" hint-placeholder-count="5">
+<button onClick="{{ q.select }}" aria-current="{{ q.current }}" style="{{ q.rowStyle }}">
+<span style="display:flex;flex-direction:column;gap:2px;text-align:left">
+<span style="font-weight:700;font-size:16px">{{ q.name }}</span>
+<span style="font-size:14px;color:#565c65">{{ q.meta }}</span>
+<span style="font-size:14px;color:#565c65">{{ q.due }}</span>
+</span>
+<span style="{{ q.chipStyle }}">{{ q.status }}</span>
+</button>
+</sc-for>
+</nav>
+
+<main style="flex:3 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 24px;padding-bottom:4px">
+<div>
+<h1 style="margin:0;font-size:28px;line-height:1.2">{{ title }}</h1>
+<div style="color:#565c65">{{ subtitle }}</div>
+</div>
+<span style="{{ caseChipStyle }}">{{ caseStatus }}</span>
+</div>
+
+<section style="display:flex;flex-direction:column;gap:12px;padding:8px 0 20px;border-bottom:1px solid #a9aeb1" aria-labelledby="income-h">
+<h2 id="income-h" style="margin:0;font-size:20px">1. Income on file</h2>
+<div style="display:flex;flex-direction:column;background:#ffffff;border:1px solid #dfe1e2;border-radius:4px">
+<div style="display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center;padding:12px 16px">
+<div style="flex:1 1 280px;min-width:0">
+<div style="font-weight:700">{{ sourceLabel }}</div>
+<div style="font-size:14px;color:#565c65">{{ sourceDetail }}</div>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:16px;padding:10px 16px;border-top:1px solid #dfe1e2">
+<span style="color:#565c65">Applicant reported</span>
+<span style="font-weight:700">{{ reportedText }} per month</span>
+</div>
+<div style="display:flex;justify-content:space-between;gap:16px;padding:10px 16px;border-top:1px solid #dfe1e2">
+<span style="color:#565c65">{{ sourceShort }} shows</span>
+<span style="font-weight:700">{{ incomeText }} per month</span>
+</div>
+</div>
+<sc-if value="{{ showDiff }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background:#faf3d1;border:1px solid #e5a000;border-radius:4px;padding:12px 16px"><b>The amounts differ by {{ diffText }}.</b> Confirm the amount on the pay statement, or ask the applicant about the difference.</div>
+</sc-if>
+
+<sc-if value="{{ needsConfirm }}" hint-placeholder-val="{{ false }}">
+<div style="background:#faf3d1;border:1px solid #e5a000;border-radius:4px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 300px">{{ confirmPrompt }}</div>
+<button onClick="{{ confirmIncome }}" style="background:#005ea2;color:#ffffff;border:0;border-radius:4px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Confirm {{ incomeText }} per month</button>
+</div>
+</sc-if>
+<sc-if value="{{ isConfirmed }}" hint-placeholder-val="{{ true }}">
+<div style="background:#ecf3ec;border:1px solid #4d8055;border-radius:4px;padding:12px 16px;color:#1b1b1b">{{ confirmedText }}</div>
+</sc-if>
+</section>
+
+<sc-if value="{{ isConfirmed }}" hint-placeholder-val="{{ true }}">
+<section style="display:flex;flex-direction:column;gap:12px;padding:8px 0 20px;border-bottom:1px solid #a9aeb1" aria-labelledby="calc-h">
+<h2 id="calc-h" style="margin:0;font-size:20px">2. How the benefit is calculated</h2>
+<div style="font-size:14px;color:#565c65">Rules: FY2026 federal SNAP tables for 48 states and the District of Columbia, in effect from Oct 1, 2025. Open a step to see its rule.</div>
+<div style="display:flex;flex-direction:column;background:#ffffff;border:1px solid #dfe1e2;border-radius:4px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+<details style="border-top:1px solid #dfe1e2">
+<summary style="display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:12px 16px;min-height:44px;box-sizing:border-box">
+<span style="width:28px;height:28px;border-radius:14px;background:#1a4480;color:#ffffff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto">{{ s.n }}</span>
+<span style="flex:1 1 200px;font-weight:700">{{ s.title }}</span>
+<span style="font-weight:700">{{ s.result }}</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="#565c65" stroke-width="2"/></svg>
+</summary>
+<div style="padding:0 16px 14px 56px;display:flex;flex-direction:column;gap:4px;font-size:14px">
+<div>{{ s.rule }}</div>
+<div style="color:#3d4551">{{ s.calc }}</div>
+<div style="color:#1a4480;font-weight:600">{{ s.cite }}</div>
+</div>
+</details>
+</sc-for>
+</div>
+</section>
+
+<form onSubmit="{{ decide }}" aria-labelledby="decide-h" style="position:sticky;bottom:0;z-index:2;background:#ffffff;border:2px solid #005ea2;border-radius:4px;padding:16px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -6px 16px rgba(27,27,27,0.14)">
+<h2 id="decide-h" style="margin:0;font-size:20px">3. Decision</h2>
+
+<sc-if value="{{ notEligible }}" hint-placeholder-val="{{ false }}">
+<div style="background:#f0f0f0;border-radius:4px;padding:12px 16px">
+<div style="font-weight:700">Not eligible: gross income is over the limit</div>
+<div style="font-size:14px">The notice will cite 7 CFR 273.9(a)(1) and show the figures from step 1.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ mismatch }}" hint-placeholder-val="{{ false }}">
+<div id="amount-help" role="alert" style="background:#f4e3db;border:1px solid #b50909;border-radius:4px;padding:12px 16px">
+<div style="font-weight:700">This amount does not match the calculation</div>
+<div style="font-size:14px">The rules give {{ benefitText }}. To award a different amount, send the case to a supervisor with a reason.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="background:#ecf3ec;border:1px solid #4d8055;border-radius:4px;padding:12px 16px">
+<div style="font-weight:700">{{ doneTitle }}</div>
+<div style="font-size:14px">The calculation, the rules used and the income source are saved in the case file.</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px">
+<sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ nextCase }}" style="background:#005ea2;color:#ffffff;border:0;border-radius:4px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Go to next case</button>
+</sc-if>
+<button type="button" onClick="{{ reopen }}" style="background:transparent;color:#005ea2;border:0;padding:10px 8px;font-size:16px;font-weight:600;cursor:pointer;min-height:44px;text-decoration:underline">Reopen case</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isEscalated }}" hint-placeholder-val="{{ false }}">
+<div style="background:#f0f0f0;border-radius:4px;padding:12px 16px">
+<div style="font-weight:700">Sent to a supervisor</div>
+<div style="font-size:14px">The case is locked until the supervisor responds.</div>
+</div>
+</sc-if>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end">
+<sc-if value="{{ showAmount }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-weight:700">Calculated benefit</div>
+<div style="font-size:28px;font-weight:700;line-height:44px">{{ benefitText }} <span style="font-size:16px;font-weight:400;color:#565c65">per month</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<label for="amount" style="font-weight:700">Amount to approve</label>
+<input id="amount" type="number" inputmode="numeric" min="0" value="{{ amountValue }}" onChange="{{ onAmount }}" disabled="{{ isDone }}" aria-invalid="{{ mismatch }}" aria-describedby="amount-help" style="font-size:18px;padding:8px 12px;border:2px solid #565c65;border-radius:0;width:140px;box-sizing:border-box;min-height:44px">
+</div>
+</sc-if>
+<sc-if value="{{ canAct }}" hint-placeholder-val="{{ true }}">
+<button type="submit" style="{{ decideStyle }}">{{ decideLabel }}</button>
+<button type="button" onClick="{{ escalate }}" style="background:#ffffff;color:#1a4480;border:2px solid #1a4480;border-radius:4px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Send to supervisor</button>
+<sc-if value="{{ mismatch }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ resetAmount }}" style="background:transparent;color:#005ea2;border:0;padding:10px 8px;font-size:16px;font-weight:600;cursor:pointer;min-height:44px;text-decoration:underline">Reset to {{ benefitText }}</button>
+</sc-if>
+</sc-if>
+</div>
+</form>
+</sc-if>
+
+<div style="font-size:14px;color:#565c65">Sample data. Figures are from the FNS FY2026 cost-of-living memo, effective Oct 1, 2025.</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      sel: 0,
+      confirmed: [true, false, true, false, true],
+      amount: ['', '', '', '', ''],
+      done: [false, false, false, false, false],
+      escalated: [false, false, false, false, false]
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const fm = (n) => (n < 0 ? '−$' + Math.abs(n).toLocaleString('en-US') : '$' + n.toLocaleString('en-US'));
+    const grossLimit = 1696;
+    const netLimit = 1305;
+    const standard = 209;
+    const maxAllotment = 298;
+    const minBenefit = 24;
+
+    const calc = (income) => {
+      const grossOk = income <= grossLimit;
+      const earned = Math.round(income * 20 / 100);
+      const net = Math.max(0, income - earned - standard);
+      const share = Math.ceil(net * 30 / 100);
+      const shareExact = (net * 30 / 100).toFixed(2);
+      const raw = maxAllotment - share;
+      const usesMin = grossOk && raw < minBenefit;
+      const benefit = grossOk ? Math.max(raw, minBenefit) : 0;
+      return { income, grossOk, earned, net, share, shareExact, raw, usesMin, benefit };
+    };
+
+    const cases = [
+      { name: 'Alvarez household', num: '4821', income: 1200, reported: 1200, source: 'instant', applied: 'Nov 3', due: 'Dec 3' },
+      { name: 'Brooks household', num: '4822', income: 1350, reported: 1350, source: 'docs', applied: 'Nov 3', due: 'Dec 3' },
+      { name: 'Chen household', num: '4823', income: 640, reported: 640, source: 'instant', applied: 'Nov 4', due: 'Dec 4' },
+      { name: 'Diaz household', num: '4824', income: 900, reported: 850, source: 'docs', applied: 'Nov 5', due: 'Dec 5' },
+      { name: 'Evans household', num: '4825', income: 1950, reported: 1950, source: 'instant', applied: 'Nov 5', due: 'Dec 5' }
+    ];
+
+    const statusOf = (i) => {
+      if (s.done[i]) return 'Decided';
+      if (s.escalated[i]) return 'With supervisor';
+      if (!s.confirmed[i]) return 'Needs your check';
+      return 'Ready to decide';
+    };
+    const chipBase = 'font-size:13px;font-weight:700;border-radius:2px;padding:2px 8px;white-space:nowrap;';
+    const chipFor = (st) => {
+      if (st === 'Decided') return chipBase + 'background:#ecf3ec;color:#216e1f;';
+      if (st === 'Needs your check') return chipBase + 'background:#faf3d1;color:#5c4809;';
+      if (st === 'With supervisor') return chipBase + 'background:#dfe1e2;color:#1b1b1b;';
+      return chipBase + 'background:#e7f6f8;color:#1a4480;';
+    };
+
+    const queue = cases.map((c, i) => {
+      const st = statusOf(i);
+      const current = i === s.sel;
+      return {
+        name: c.name,
+        meta: 'Application ' + c.num,
+        due: 'Due ' + c.due,
+        status: st,
+        current: current ? 'true' : 'false',
+        chipStyle: chipFor(st),
+        rowStyle: 'width:100%;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;border:0;border-top:1px solid #dfe1e2;cursor:pointer;min-height:64px;box-sizing:border-box;font-size:16px;color:#1b1b1b;background:' + (current ? '#e7f6f8' : '#ffffff') + ';',
+        select: () => this.setState({ sel: i })
+      };
+    });
+    const waiting = cases.filter((_, i) => statusOf(i) === 'Needs your check').length;
+    const ready = cases.filter((_, i) => statusOf(i) === 'Ready to decide').length;
+    const queueSummary = ready + ' ready to decide, ' + waiting + ' need your check';
+
+    const i = s.sel;
+    const c = cases[i];
+    const k = calc(c.income);
+    const confirmed = s.confirmed[i];
+
+    const sourceLabel = c.source === 'instant' ? 'Employer payroll record' : 'October pay statement';
+    const sourceDetail = c.source === 'instant'
+      ? 'Received through the applicant’s instant income check. Name and employer match the application.'
+      : 'Uploaded by the applicant. Needs your comparison with the application.';
+
+    const steps = [];
+    steps.push({ n: 1, title: 'Is gross income at or under the limit?', result: k.grossOk ? 'Yes' : 'No',
+      rule: 'A household with no elderly or disabled member must have gross income at or under the limit for 1 person.',
+      calc: fm(k.income) + ' compared with ' + fm(grossLimit), cite: '7 CFR 273.9(a)(1)' });
+    if (k.grossOk) {
+      steps.push({ n: 2, title: 'Earned income deduction', result: fm(k.earned),
+        rule: '20 percent of wages is deducted.', calc: '20% × ' + fm(k.income), cite: '7 CFR 273.9(d)(2)' });
+      steps.push({ n: 3, title: 'Standard deduction', result: fm(standard),
+        rule: 'Fixed amount for a household of 1 to 3.', calc: 'FY2026 table', cite: '7 CFR 273.9(d)(1)' });
+      steps.push({ n: 4, title: 'Is net income at or under the limit?', result: k.net <= netLimit ? 'Yes' : 'No',
+        rule: 'Net income must be at or under ' + fm(netLimit) + '.',
+        calc: fm(k.income) + ' − ' + fm(k.earned) + ' − ' + fm(standard) + ' = ' + fm(k.net), cite: '7 CFR 273.9(a)(2)' });
+      steps.push({ n: 5, title: 'Share the household pays', result: fm(k.share),
+        rule: 'The household pays 30 percent of net income. This agency rounds it up to the next dollar.',
+        calc: '30% × ' + fm(k.net) + ' = $' + k.shareExact, cite: '7 CFR 273.10(e)(2)(ii)(A)' });
+      steps.push({ n: 6, title: 'Monthly benefit', result: fm(k.benefit),
+        rule: k.usesMin ? 'Maximum benefit minus the household share. The $24 minimum for 1 and 2 person households applies.' : 'Maximum benefit for 1 person minus the household share.',
+        calc: fm(maxAllotment) + ' − ' + fm(k.share) + ' = ' + fm(k.raw) + (k.usesMin ? ', raised to the minimum' : ''), cite: k.usesMin ? '7 CFR 273.10(e)(2)(ii)(A) and (C)' : '7 CFR 273.10(e)(2)(ii)(A)' });
+    }
+
+    const typed = s.amount[i];
+    const amountValue = typed === '' ? String(k.benefit) : typed;
+    const mismatch = k.grossOk && Number(amountValue) !== k.benefit;
+    const isDone = s.done[i];
+    const isEscalated = s.escalated[i];
+    const canAct = !isDone && !isEscalated;
+    const decideDisabled = mismatch;
+    const decideStyle = 'border:0;border-radius:4px;padding:10px 20px;font-size:16px;font-weight:700;min-height:44px;background:#005ea2;color:#ffffff;cursor:pointer;';
+
+    const setIdx = (arr, idx, v) => { const n = arr.slice(); n[idx] = v; return n; };
+
+    const nextIdx = (() => {
+      for (let d = 1; d < cases.length; d++) {
+        const j = (i + d) % cases.length;
+        if (!s.done[j] && !s.escalated[j]) return j;
+      }
+      return -1;
+    })();
+
+    return {
+      queue, queueSummary,
+      confirmPrompt: c.reported !== c.income ? 'Confirm the amount before you decide.' : 'Compare the statement with the application. Confirm the amount before you decide.',
+      reportedText: fm(c.reported),
+      sourceShort: c.source === 'instant' ? 'Employer record' : 'Pay statement',
+      showDiff: !confirmed && c.reported !== c.income,
+      diffText: fm(Math.abs(c.income - c.reported)),
+      reopen: () => this.setState({ done: setIdx(this.state.done, i, false) }),
+      caseStatus: statusOf(i),
+      caseChipStyle: chipFor(statusOf(i)),
+      hasNext: nextIdx !== -1,
+      nextCase: () => { if (nextIdx !== -1) this.setState({ sel: nextIdx }); },
+      title: c.name,
+      subtitle: 'SNAP application ' + c.num + ', household of 1, applied ' + c.applied,
+      sourceLabel, sourceDetail,
+      incomeText: fm(c.income),
+      needsConfirm: !confirmed,
+      isConfirmed: confirmed,
+      confirmedText: c.source === 'instant' ? 'Income confirmed from the employer record.' : 'You confirmed this amount against the application.',
+      confirmIncome: () => this.setState({ confirmed: setIdx(this.state.confirmed, i, true) }),
+      steps,
+      eligible: k.grossOk,
+      showAmount: k.grossOk && !isDone,
+      notEligible: !k.grossOk,
+      benefitText: fm(k.benefit),
+      amountValue,
+      onAmount: (e) => this.setState({ amount: setIdx(this.state.amount, i, e.target.value) }),
+      resetAmount: () => this.setState({ amount: setIdx(this.state.amount, i, '') }),
+      mismatch,
+      isDone, isEscalated, canAct,
+      doneTitle: k.grossOk ? 'Approved: ' + fm(k.benefit) + ' per month' : 'Denial recorded',
+      decideDisabled, decideStyle,
+      decideLabel: k.grossOk ? 'Approve and save' : 'Deny and save',
+      decide: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (mismatch) { const el = document.getElementById('amount'); if (el) el.focus(); return; }
+        this.setState({ done: setIdx(this.state.done, i, true) });
+      },
+      escalate: () => this.setState({ escalated: setIdx(this.state.escalated, i, true) })
+    };
+  }
+}
+</script>
+</body>
+</html>

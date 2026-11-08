@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Applicant: share your income</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+body{margin:0;background:#ffffff}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;display:flex;flex-direction:column;background:#ffffff;overflow:hidden">
+
+<div aria-hidden="true" style="height:40px;background:#dee1e6;display:flex;justify-content:space-between;align-items:flex-end;flex:0 0 auto;font-family:'Segoe UI',system-ui,sans-serif">
+<div style="display:flex;align-items:flex-end;padding-left:8px;height:100%">
+<div style="margin-top:8px;height:32px;width:240px;box-sizing:border-box;background:#ffffff;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12px;color:#1b1b1b">
+<span style="width:14px;height:14px;border-radius:3px;background:#1a4480;flex:0 0 auto"></span>
+<span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Food Benefits: Apply</span>
+<span style="font-size:14px;color:#565c65">&times;</span>
+</div>
+<div style="width:28px;height:28px;margin:0 0 4px 8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#3c4043">+</div>
+</div>
+<div style="display:flex;height:100%">
+<div style="width:46px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="#1b1b1b" stroke-width="1"/></svg></div>
+<div style="width:46px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" fill="none" stroke="#1b1b1b" stroke-width="1"/></svg></div>
+<div style="width:46px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="#1b1b1b" stroke-width="1"/></svg></div>
+</div>
+</div>
+
+<div aria-hidden="true" style="height:44px;background:#ffffff;border-bottom:1px solid #dadce0;display:flex;align-items:center;gap:8px;padding:0 12px;flex:0 0 auto;font-family:'Segoe UI',system-ui,sans-serif">
+<svg width="20" height="20" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6" fill="none" stroke="#5f6368" stroke-width="2"/></svg>
+<svg width="20" height="20" viewBox="0 0 20 20"><path d="M8 4l6 6-6 6" fill="none" stroke="#bdc1c6" stroke-width="2"/></svg>
+<svg width="20" height="20" viewBox="0 0 20 20"><path d="M15 10a5 5 0 1 1-1.5-3.6M15 3v4h-4" fill="none" stroke="#5f6368" stroke-width="2"/></svg>
+<div style="flex:1;height:30px;border-radius:15px;background:#f1f3f4;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:14px;color:#202124">
+<svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="6" width="10" height="7" rx="1.5" fill="#5f6368"/><path d="M4 6V4.5a3 3 0 0 1 6 0V6" fill="none" stroke="#5f6368" stroke-width="1.5"/></svg>
+<span>foodbenefits.example.org/apply/income</span>
+</div>
+</div>
+
+<div style="flex:1;min-height:0;overflow-y:auto">
+<div style="min-height:100%;box-sizing:border-box;background:#ffffff;font-family:'Public Sans',system-ui,sans-serif;color:#1b1b1b;line-height:1.5;display:flex;flex-direction:column">
+
+<div style="background:#1b1b1b;color:#ffffff">
+<div style="max-width:1120px;margin:0 auto;padding:14px 24px;font-size:18px;font-weight:700">[AGENCY NAME] Food Benefits</div>
+</div>
+
+<main style="width:100%;max-width:600px;margin:0 auto;box-sizing:border-box;padding:32px 24px 48px;display:flex;flex-direction:column;gap:20px;flex:1">
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:4px" aria-hidden="true">
+<span style="{{ seg1 }}"></span><span style="{{ seg2 }}"></span><span style="{{ seg3 }}"></span>
+</div>
+<div style="font-size:14px;color:#565c65">Step {{ stepNumber }} of 3: {{ stepName }}</div>
+</div>
+
+<sc-if value="{{ isChoose }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ goReview }}" style="display:flex;flex-direction:column;gap:16px">
+<h1 style="margin:0;font-size:30px;line-height:1.2">How do you want to show your income?</h1>
+<p style="margin:0">We need to see what you earn from your job. Choose the way that is easier for you. You can change your mind before you send.</p>
+
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+<legend style="position:absolute;left:-9999px">Choose how to show your income</legend>
+
+<label style="{{ autoStyle }}">
+<input type="radio" name="how" checked="{{ isAuto }}" onChange="{{ pickAuto }}" style="width:24px;height:24px;margin:2px 0 0;accent-color:#005ea2;flex:0 0 auto">
+<span style="display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:700;font-size:18px">Check my income for me</span>
+<span style="font-size:14px;color:#3d4551">We look up your pay from your employer. It takes about 2 minutes. You see what we found before it goes anywhere.</span>
+</span>
+</label>
+
+<label style="{{ docsStyle }}">
+<input type="radio" name="how" checked="{{ isDocs }}" onChange="{{ pickDocs }}" style="width:24px;height:24px;margin:2px 0 0;accent-color:#005ea2;flex:0 0 auto">
+<span style="display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:700;font-size:18px">Upload my pay stubs</span>
+<span style="font-size:14px;color:#3d4551">Take photos of your recent pay stubs or choose files from your computer. A caseworker reads them. Have them ready.</span>
+</span>
+</label>
+</fieldset>
+
+<sc-if value="{{ choiceError }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="background:#f4e3db;border:1px solid #b50909;border-radius:4px;padding:12px 16px;font-weight:700">Choose one way to show your income.</div>
+</sc-if>
+
+<p style="margin:0;font-size:14px;color:#3d4551">Only your caseworker at [AGENCY NAME] sees this. We use it to work out your benefit. You can stop at any step.</p>
+
+<button type="submit" style="background:#005ea2;color:#ffffff;border:0;border-radius:4px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">{{ continueLabel }}</button>
+</form>
+</sc-if>
+
+<sc-if value="{{ isReviewAuto }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ goSend }}" style="display:flex;flex-direction:column;gap:16px">
+<h1 style="margin:0;font-size:30px;line-height:1.2">Is this your pay?</h1>
+<p style="margin:0">We found one job that matches your name.</p>
+<div style="border:1px solid #a9aeb1;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;color:#565c65">Employer</div>
+<div style="font-weight:700">[EMPLOYER NAME]</div>
+<div style="font-size:14px;color:#565c65;margin-top:8px">Pay before taxes</div>
+<div style="font-size:28px;font-weight:700">$1,200 <span style="font-size:16px;font-weight:400;color:#565c65">per month</span></div>
+</div>
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<legend style="font-weight:700;margin-bottom:8px">Is this right?</legend>
+<label style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="radio" name="right" checked="{{ isRight }}" onChange="{{ sayRight }}" style="width:24px;height:24px;accent-color:#005ea2">Yes, this is my pay</label>
+<label style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="radio" name="right" checked="{{ isWrong }}" onChange="{{ sayWrong }}" style="width:24px;height:24px;accent-color:#005ea2">No, this is not right</label>
+</fieldset>
+<sc-if value="{{ isWrong }}" hint-placeholder-val="{{ false }}">
+<div style="background:#faf3d1;border:1px solid #e5a000;border-radius:4px;padding:12px 16px">
+<div style="margin-bottom:8px">No problem. You can upload your pay stubs instead.</div>
+<button type="button" onClick="{{ switchToDocs }}" style="background:#005ea2;color:#ffffff;border:0;border-radius:4px;padding:10px 16px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Upload pay stubs</button>
+</div>
+</sc-if>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button type="button" onClick="{{ goBack }}" style="background:#ffffff;color:#1a4480;border:2px solid #1a4480;border-radius:4px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Back</button>
+<sc-if value="{{ isRight }}" hint-placeholder-val="{{ true }}">
+<button type="submit" style="background:#005ea2;color:#ffffff;border:0;border-radius:4px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Yes, review and send</button>
+</sc-if>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{ isReviewDocs }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ goSend }}" style="display:flex;flex-direction:column;gap:16px">
+<h1 style="margin:0;font-size:30px;line-height:1.2">Add your pay stubs</h1>
+<p style="margin:0">Add your most recent pay stubs. Make sure your name, the dates and the pay amount are easy to read.</p>
+<button type="button" onClick="{{ addFile }}" style="background:#ffffff;color:#1a4480;border:2px solid #1a4480;border-radius:4px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Add a pay stub</button>
+<sc-if value="{{ hasFiles }}" hint-placeholder-val="{{ false }}">
+<ul style="margin:0;padding:0;list-style:none;border:1px solid #dfe1e2;border-radius:4px">
+<sc-for list="{{ files }}" as="f" hint-placeholder-count="2">
+<li style="padding:10px 16px;border-top:1px solid #dfe1e2;display:flex;justify-content:space-between;gap:8px">
+<span>{{ f.name }}</span>
+<span style="color:#216e1f;font-weight:700">Added</span>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{ fileError }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="background:#f4e3db;border:1px solid #b50909;border-radius:4px;padding:12px 16px;font-weight:700">Add at least one pay stub to continue.</div>
+</sc-if>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button type="button" onClick="{{ goBack }}" style="background:#ffffff;color:#1a4480;border:2px solid #1a4480;border-radius:4px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Back</button>
+<button type="submit" style="background:#005ea2;color:#ffffff;border:0;border-radius:4px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Review my pay stubs</button>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{ isSend }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ doSend }}" style="display:flex;flex-direction:column;gap:16px">
+<h1 style="margin:0;font-size:30px;line-height:1.2">Review and send</h1>
+<div style="border:1px solid #a9aeb1;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;color:#565c65">Income you are sending</div>
+<div style="font-weight:700">{{ sendSummary }}</div>
+</div>
+<p style="margin:0;font-size:14px;color:#3d4551">By sending, you say the information is true. A caseworker will look at it.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button type="button" onClick="{{ goBackFromSend }}" style="background:#ffffff;color:#1a4480;border:2px solid #1a4480;border-radius:4px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Back</button>
+<button type="submit" style="background:#005ea2;color:#ffffff;border:0;border-radius:4px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px">Send to my caseworker</button>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="background:#ecf3ec;border:1px solid #4d8055;border-radius:4px;padding:16px">
+<h1 style="margin:0 0 4px;font-size:26px;line-height:1.2">Your income was sent</h1>
+<div>Application 4821</div>
+</div>
+<h2 style="margin:0;font-size:20px">What happens next</h2>
+<ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+<li>A caseworker checks your income.</li>
+<li>If we need something else, we text you.</li>
+<li>You get a letter with the decision. It explains how the amount was worked out.</li>
+</ol>
+<p style="margin:0">To change something, call [phone number] and give your application number.</p>
+<button type="button" onClick="{{ startOver }}" style="background:#ffffff;color:#1a4480;border:2px solid #1a4480;border-radius:4px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px;align-self:flex-start">Start the example again</button>
+</div>
+</sc-if>
+
+</main>
+<div style="border-top:1px solid #dfe1e2">
+<div style="max-width:1120px;margin:0 auto;padding:16px 24px;font-size:14px;color:#565c65">Need help? Call [phone number]. Sample screens with sample data.</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 'choose', method: '', right: 'yes', files: 0, choiceError: false, fileError: false };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const isAuto = s.method === 'auto';
+    const isDocs = s.method === 'docs';
+    const opt = (on) => 'display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:4px;cursor:pointer;border:' + (on ? '2px solid #005ea2;background:#e7f6f8;' : '2px solid #a9aeb1;background:#ffffff;');
+    const stop = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+
+    const isChoose = s.step === 'choose';
+    const isReviewAuto = s.step === 'review' && isAuto;
+    const isReviewDocs = s.step === 'review' && isDocs;
+    const isSend = s.step === 'send';
+    const isDone = s.step === 'done';
+
+    const stepNumber = isChoose ? 1 : (isDone || isSend ? 3 : 2);
+    const stepName = isChoose ? 'choose how' : (isDone || isSend ? 'send' : 'check');
+    const seg = (n) => 'flex:1;height:6px;border-radius:3px;background:' + (stepNumber >= n ? '#1a4480' : '#dfe1e2') + ';';
+
+    const files = [];
+    for (let n = 1; n <= s.files; n++) files.push({ name: 'Pay stub ' + n + '.jpg' });
+
+    return {
+      stepNumber, stepName,
+      seg1: seg(1), seg2: seg(2), seg3: seg(3),
+      isChoose, isReviewAuto, isReviewDocs, isSend, isDone,
+      isAuto, isDocs,
+      autoStyle: opt(isAuto), docsStyle: opt(isDocs),
+      pickAuto: () => this.setState({ method: 'auto', choiceError: false }),
+      pickDocs: () => this.setState({ method: 'docs', choiceError: false }),
+      choiceError: s.choiceError,
+      continueLabel: isAuto ? 'Check my income' : (isDocs ? 'Add my pay stubs' : 'Continue to the next step'),
+      goReview: (e) => {
+        stop(e);
+        if (this.state.method === '') this.setState({ choiceError: true });
+        else this.setState({ step: 'review', choiceError: false });
+      },
+      isRight: s.right === 'yes', isWrong: s.right === 'no',
+      sayRight: () => this.setState({ right: 'yes' }),
+      sayWrong: () => this.setState({ right: 'no' }),
+      switchToDocs: () => this.setState({ method: 'docs', right: 'yes' }),
+      files, hasFiles: s.files > 0,
+      fileError: s.fileError,
+      addFile: () => this.setState({ files: this.state.files + 1, fileError: false }),
+      goBack: () => this.setState({ step: 'choose', fileError: false }),
+      goSend: (e) => {
+        stop(e);
+        const st = this.state;
+        if (st.method === 'auto') { if (st.right === 'yes') this.setState({ step: 'send' }); }
+        else if (st.files > 0) this.setState({ step: 'send' });
+        else this.setState({ fileError: true });
+      },
+      goBackFromSend: () => this.setState({ step: 'review' }),
+      sendSummary: isAuto ? '[EMPLOYER NAME]: $1,200 per month, found by the instant check' : s.files + ' pay stub' + (s.files === 1 ? '' : 's') + ' to be read by a caseworker',
+      doSend: (e) => { stop(e); this.setState({ step: 'done' }); },
+      startOver: () => this.setState({ step: 'choose', method: '', right: 'yes', files: 0, choiceError: false, fileError: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
