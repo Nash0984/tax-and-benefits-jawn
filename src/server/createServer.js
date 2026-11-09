@@ -6,6 +6,7 @@ import { createApplicationService } from '../applications/applicationService.js'
 import { createCaseService } from '../cases/caseService.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { AppError } from '../errors.js';
+import { createPartnerService } from '../partners/partnerService.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -88,8 +89,9 @@ function safeFileName(name) {
   return name.replace(/[^A-Za-z0-9._ -]/g, '_').slice(0, 120);
 }
 
-export function createServer({ db, ruleSets, options, employerRecords, documentStore, publicDirectory, clock = () => new Date() }) {
+export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date() }) {
   const cases = createCaseService({ db, ruleSets, clock });
+  const partners = abawdRules ? createPartnerService({ db, rules: abawdRules, clock }) : null;
   const applications = createApplicationService({ db, employerRecords, documentStore, clock });
   const caseworker = options.caseworkerName;
 
@@ -141,6 +143,24 @@ export function createServer({ db, ruleSets, options, employerRecords, documentS
       },
     };
   });
+
+  if (partners) {
+    // Partner API for ABAWD hours and exemption records. Partners sign each record with their own key.
+    // The admin and consent routes stand in for state staff screens and a person's consent screen.
+    route('GET', '/api/partner/spec', async () => ({ status: 200, body: partnerApiSpec ?? {} }));
+    route('POST', '/api/partner/records', async (_match, request) => ({ status: 201, body: partners.submitRecord(await readJson(request)) }));
+    route('POST', '/api/admin/partners', async (_match, request) => ({ status: 201, body: partners.registerPartner(await readJson(request), caseworker) }));
+    route('POST', '/api/admin/partners/([A-Za-z0-9-]+)/status', async (match, request) => ({
+      status: 200,
+      body: partners.setPartnerStatus(match[1], (await readJson(request)).status, caseworker),
+    }));
+    route('POST', '/api/consents', async (_match, request) => ({ status: 201, body: partners.grantConsent(await readJson(request), 'person') }));
+    route('POST', '/api/consents/revoke', async (_match, request) => ({ status: 200, body: partners.revokeConsent(await readJson(request), 'person') }));
+    route('GET', '/api/abawd/people/([A-Za-z0-9-]+)/months', async (match, request) => {
+      const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+      return { status: 200, body: partners.monthlyStatus(match[1], query.get('from'), query.get('to')) };
+    });
+  }
 
   route('GET', '/api/applications/([0-9]+)', async (match) => ({ status: 200, body: applications.getApplication(match[1]) }));
   route('GET', '/api/applications/([0-9]+)/documents', async (match) => ({ status: 200, body: { documents: applications.listDocuments(match[1]) } }));

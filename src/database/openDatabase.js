@@ -69,6 +69,46 @@ CREATE TABLE IF NOT EXISTS escalations (
   released_at TEXT
 );
 
+CREATE TABLE IF NOT EXISTS partners (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  partner_type TEXT NOT NULL,
+  public_key_pem TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('approved', 'suspended')),
+  registered_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS partner_consents (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  person_id TEXT NOT NULL,
+  partner_id TEXT NOT NULL REFERENCES partners (id),
+  granted_at TEXT NOT NULL,
+  revoked_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS partner_records (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  partner_id TEXT NOT NULL REFERENCES partners (id),
+  record_id TEXT NOT NULL,
+  person_id TEXT NOT NULL,
+  record_type TEXT NOT NULL CHECK (record_type IN ('hours', 'exemption')),
+  month TEXT,
+  activity TEXT,
+  hours INTEGER CHECK (hours IS NULL OR hours >= 0),
+  exemption_code TEXT,
+  starts_on TEXT,
+  ends_on TEXT,
+  issued_at TEXT NOT NULL,
+  received_at TEXT NOT NULL,
+  record_json TEXT NOT NULL,
+  signature TEXT NOT NULL,
+  replaces_record_id TEXT,
+  superseded_by TEXT,
+  UNIQUE (partner_id, record_id)
+);
+
+CREATE INDEX IF NOT EXISTS partner_records_person ON partner_records (person_id);
+
 CREATE TABLE IF NOT EXISTS audit_log (
   seq INTEGER PRIMARY KEY AUTOINCREMENT,
   at TEXT NOT NULL,

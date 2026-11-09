@@ -1,0 +1,56 @@
+{
+  "id": "abawd-pl119-21",
+  "program": "SNAP ABAWD time limit",
+  "effective": { "from": "2025-11-01", "to": "2099-12-31" },
+  "note": "Effective date follows the Kansas memo, which applied the new age limit to benefits issued on or after 2025-11-01. Each state sets its own implementation date. Citations marked verified: false still need a check against the statute text.",
+  "sources": [
+    {
+      "title": "Public Law 119-21 (One Big Beautiful Bill Act), signed 2025-07-04",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+    },
+    {
+      "title": "Kansas DCF EES Policy Memo 25-10-08, ABAWD Changes (2025-10-22)",
+      "url": "https://content.dcf.ks.gov/ees/KEESM/Policy_Memo/25-10-08%20ABAWD%20Changes.pdf"
+    },
+    {
+      "title": "FNS OBBB ABAWD exceptions implementation memo (2025-10-03)",
+      "url": "https://www.fns.usda.gov/snap/obbb-abawd-exemptions-implementation"
+    },
+    { "title": "7 CFR 273.24 Time limit for able-bodied adults", "url": "https://www.ecfr.gov/current/title-7/section-273.24" },
+    { "title": "7 CFR 273.2(f) Verification", "url": "https://www.ecfr.gov/current/title-7/section-273.2" }
+  ],
+  "ageRange": { "min": 18, "max": 64 },
+  "dependentChildUnderAge": 14,
+  "monthlyHoursRequired": 80,
+  "countableMonthsAllowed": 3,
+  "periodMonths": 36,
+  "maximumHoursInOneRecord": 744,
+  "hourActivities": [
+    { "code": "work", "label": "Paid or in-kind work", "partnerTypes": ["employer"], "citation": "7 CFR 273.24(a)(1)", "verified": false },
+    { "code": "volunteer", "label": "Unpaid or volunteer work", "partnerTypes": ["volunteer_site"], "citation": "7 CFR 273.24(a)(1)", "verified": false },
+    { "code": "training", "label": "Work program or SNAP job training", "partnerTypes": ["training_provider"], "citation": "7 CFR 273.24(a)(2)-(3)", "verified": false }
+  ],
+  "exemptions": [
+    { "code": "medically_unfit", "label": "Medically certified as unfit for work", "partnerTypes": ["medical_provider"], "citation": "7 U.S.C. 2015(o)(3)", "verified": false },
+    { "code": "pregnant", "label": "Pregnant", "partnerTypes": ["medical_provider", "case_manager"], "citation": "7 U.S.C. 2015(o)(3)", "verified": false },
+    { "code": "child_under_14", "label": "Responsible for a dependent child under 14", "partnerTypes": ["case_manager"], "citation": "7 U.S.C. 2015(o)(3) as amended by Pub. L. 119-21", "verified": false },
+    { "code": "caring_for_incapacitated", "label": "Caring for an incapacitated person", "partnerTypes": ["case_manager", "medical_provider"], "citation": "7 U.S.C. 2015(d)(2)", "verified": false },
+    { "code": "treatment_program", "label": "Regular participant in a drug or alcohol treatment program", "partnerTypes": ["treatment_program"], "citation": "7 U.S.C. 2015(d)(2)", "verified": false },
+    { "code": "student_half_time", "label": "Enrolled at least half time in school or training", "partnerTypes": ["case_manager", "training_provider"], "citation": "7 U.S.C. 2015(d)(2)", "verified": false },
+    { "code": "indian", "label": "Indian, Urban Indian or California Indian under the Indian Health Care Improvement Act", "partnerTypes": ["tribal_office"], "citation": "7 U.S.C. 2015(o)(3) as amended by Pub. L. 119-21", "verified": false }
+  ],
+  "removedExemptions": [
+    { "code": "homeless", "label": "Experiencing homelessness", "removedBy": "Pub. L. 119-21" },
+    { "code": "veteran", "label": "Veteran", "removedBy": "Pub. L. 119-21" },
+    { "code": "former_foster_youth", "label": "Aged out of foster care, 24 or younger", "removedBy": "Pub. L. 119-21" }
+  ],
+  "partnerTypes": [
+    "employer",
+    "volunteer_site",
+    "training_provider",
+    "medical_provider",
+    "treatment_program",
+    "case_manager",
+    "tribal_office"
+  ]
+}
