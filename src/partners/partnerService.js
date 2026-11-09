@@ -2,6 +2,7 @@ import { createPublicKey, verify } from 'node:crypto';
 import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
+import { createRateLimiter } from '../server/rateLimiter.js';
 import { canonicalJson } from './canonicalJson.js';
 
 const ID_PATTERN = /^[A-Za-z0-9-]{3,64}$/; // accepts "food-bank-12", rejects "a b" and "../x"
@@ -10,6 +11,9 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const SCHEMA_VERSION = '1.0';
 const ALLOWED_CLOCK_SKEW_MS = 5 * 60 * 1000;
 const MAXIMUM_STATUS_MONTHS = 36;
+const CONSENT_MAXIMUM_DAYS = 365;
+const CONSENT_SOON_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 const reject = (status, code, message) => new AppError(status, code, message);
 
@@ -46,8 +50,16 @@ function isValidDate(text) {
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === text;
 }
 
-export function createPartnerService({ db, rules, clock = () => new Date() }) {
+export const DEFAULT_PARTNER_LIMITS = { attemptsPerMinute: 600, refusalsLoggedPerMinute: 20 };
+
+export function createPartnerService({ db, rules, clock = () => new Date(), limits = {} }) {
   const now = () => clock().toISOString();
+  const cap = { ...DEFAULT_PARTNER_LIMITS, ...limits };
+  // Every attempt counts, accepted or refused, by the partner ID the sender claims. A partner sending a whole sheet stays well under it.
+  const attempts = createRateLimiter({ limit: cap.attemptsPerMinute, windowMs: 60 * 1000, clock });
+  // A refusal is written to the audit log, so a flood of refusals could fill it. Past this many a minute the log gets one summary line instead.
+  const refusalLog = createRateLimiter({ limit: cap.refusalsLoggedPerMinute, windowMs: 60 * 1000, clock });
+  const claimedPartner = (record) => (typeof record?.partnerId === 'string' && ID_PATTERN.test(record.partnerId) ? record.partnerId : 'unknown');
   const activityByCode = new Map(rules.hourActivities.map((item) => [item.code, item]));
   const exemptionByCode = new Map(rules.exemptions.map((item) => [item.code, item]));
   const removedByCode = new Map((rules.removedExemptions ?? []).map((item) => [item.code, item]));
@@ -93,17 +105,38 @@ export function createPartnerService({ db, rules, clock = () => new Date() }) {
     });
   }
 
-  function grantConsent({ personId, partnerId }, actor) {
+  const endOfDay = (date) => `${date}T23:59:59.999Z`;
+  const ACTIVE_CONSENT = 'revoked_at IS NULL AND expires_at > ?';
+
+  // Reads the end date a person chose, or one year from today. Consent lasts through the end of that day, never longer than a year.
+  function consentEnd(expiresOn) {
+    const latest = new Date(clock().getTime() + CONSENT_MAXIMUM_DAYS * DAY_MS).toISOString().slice(0, 10);
+    if (expiresOn === undefined) return endOfDay(latest);
+    if (!isValidDate(expiresOn)) throw reject(400, 'invalid_value', 'expiresOn must be a real date, YYYY-MM-DD.');
+    if (expiresOn <= now().slice(0, 10)) throw reject(400, 'invalid_value', 'expiresOn must be after today.');
+    if (expiresOn > latest) throw reject(400, 'invalid_value', `Consent can last at most ${CONSENT_MAXIMUM_DAYS} days. The latest date is ${latest}.`);
+    return endOfDay(expiresOn);
+  }
+
+  // A person agrees to share records with one partner until a date no more than a year away. Granting again to change the date
+  // updates the active consent. Granting with no date to an active consent changes nothing.
+  function grantConsent({ personId, partnerId, expiresOn }, actor) {
     requireId(personId, 'Person ID');
     requireId(partnerId, 'Partner ID');
     if (!db.prepare('SELECT 1 FROM partners WHERE id = ?').get(partnerId)) throw reject(404, 'partner_not_found', 'That partner is not registered.');
-    const active = db.prepare('SELECT id FROM partner_consents WHERE person_id = ? AND partner_id = ? AND revoked_at IS NULL').get(personId, partnerId);
-    if (active) return { personId, partnerId, active: true };
+    const end = consentEnd(expiresOn);
+    const active = db.prepare(`SELECT id, expires_at FROM partner_consents WHERE person_id = ? AND partner_id = ? AND ${ACTIVE_CONSENT}`).get(personId, partnerId, now());
+    if (active && expiresOn === undefined) return { personId, partnerId, active: true, expiresAt: active.expires_at };
     return withTransaction(db, () => {
       const at = now();
-      db.prepare('INSERT INTO partner_consents (person_id, partner_id, granted_at) VALUES (?, ?, ?)').run(personId, partnerId, at);
-      appendAudit(db, { actor, event: 'consent.granted', details: { personId, partnerId }, at });
-      return { personId, partnerId, active: true };
+      if (active) {
+        db.prepare('UPDATE partner_consents SET expires_at = ? WHERE id = ?').run(end, active.id);
+        appendAudit(db, { actor, event: 'consent.expiry_changed', details: { personId, partnerId, expiresAt: end }, at });
+      } else {
+        db.prepare('INSERT INTO partner_consents (person_id, partner_id, granted_at, expires_at) VALUES (?, ?, ?, ?)').run(personId, partnerId, at, end);
+        appendAudit(db, { actor, event: 'consent.granted', details: { personId, partnerId, expiresAt: end }, at });
+      }
+      return { personId, partnerId, active: true, expiresAt: end };
     });
   }
 
@@ -168,18 +201,30 @@ export function createPartnerService({ db, rules, clock = () => new Date() }) {
   }
 
   function rejectAndLog(error, record) {
-    appendAudit(db, {
-      actor: `partner:${typeof record?.partnerId === 'string' ? record.partnerId.slice(0, 64) : 'unknown'}`,
-      event: 'partner.record_rejected',
-      details: { reason: error.code, recordId: typeof record?.recordId === 'string' ? record.recordId.slice(0, 64) : null },
-      at: now(),
-    });
+    const partnerId = claimedPartner(record);
+    const seen = refusalLog.hit(partnerId);
+    if (seen.allowed) {
+      appendAudit(db, {
+        actor: `partner:${partnerId}`,
+        event: 'partner.record_rejected',
+        details: { reason: error.code, recordId: typeof record?.recordId === 'string' ? record.recordId.slice(0, 64) : null },
+        at: now(),
+      });
+    } else if (seen.count === seen.limit + 1) {
+      appendAudit(db, { actor: `partner:${partnerId}`, event: 'partner.rejections_suppressed', details: { loggedPerMinute: seen.limit }, at: now() });
+    }
     return error;
   }
 
   // Accepts one signed record from a partner. Every check runs on the server; nothing the partner says is trusted
   // until the signature, the partner's approval, its type and the person's consent all pass.
   function submitRecord({ record, signature }) {
+    const claimed = claimedPartner(record);
+    const turn = attempts.hit(claimed);
+    if (!turn.allowed) {
+      if (turn.count === turn.limit + 1) appendAudit(db, { actor: `partner:${claimed}`, event: 'partner.rate_limited', details: { perMinute: turn.limit }, at: now() });
+      throw new AppError(429, 'rate_limited', `Too many records a minute from this partner. Wait ${turn.retryAfterSeconds} seconds, then send again. Records already accepted are not repeated.`, { retryAfterSeconds: turn.retryAfterSeconds });
+    }
     let rule;
     let partner;
     try {
@@ -191,10 +236,12 @@ export function createPartnerService({ db, rules, clock = () => new Date() }) {
       if (!rule.allowedTypes.includes(partner.partner_type)) {
         throw reject(403, 'not_allowed_for_partner_type', `A ${partner.partner_type} partner cannot send this kind of record.`);
       }
-      const consent = db
-        .prepare('SELECT 1 FROM partner_consents WHERE person_id = ? AND partner_id = ? AND revoked_at IS NULL')
-        .get(record.personId, record.partnerId);
-      if (!consent) throw reject(403, 'no_consent', 'This person has not given this partner consent to share records.');
+      const consent = db.prepare(`SELECT 1 FROM partner_consents WHERE person_id = ? AND partner_id = ? AND ${ACTIVE_CONSENT}`).get(record.personId, record.partnerId, now());
+      if (!consent) {
+        const last = db.prepare('SELECT revoked_at, expires_at FROM partner_consents WHERE person_id = ? AND partner_id = ? ORDER BY id DESC LIMIT 1').get(record.personId, record.partnerId);
+        if (last && last.revoked_at === null) throw reject(403, 'consent_expired', `This person's consent for this partner ended on ${String(last.expires_at).slice(0, 10)}. They need to give it again.`);
+        throw reject(403, 'no_consent', 'This person has not given this partner consent to share records.');
+      }
       const duplicate = db.prepare('SELECT 1 FROM partner_records WHERE partner_id = ? AND record_id = ?').get(record.partnerId, record.recordId);
       if (duplicate) throw reject(409, 'duplicate_record', 'This partner already sent a record with that recordId.');
       if (record.replaces !== undefined) {
@@ -361,6 +408,33 @@ export function createPartnerService({ db, rules, clock = () => new Date() }) {
     });
   }
 
+  // The newest consent for each partner this person has dealt with: active, ending soon (within 30 days), expired or revoked.
+  function consentsFor(personId) {
+    const at = now();
+    const soon = new Date(clock().getTime() + CONSENT_SOON_DAYS * DAY_MS).toISOString();
+    const rows = db
+      .prepare(`SELECT c.*, p.name AS partner_name FROM partner_consents c JOIN partners p ON p.id = c.partner_id WHERE c.person_id = ? ORDER BY c.id ASC`)
+      .all(personId);
+    const newest = new Map(rows.map((row) => [row.partner_id, row]));
+    return [...newest.values()].map((row) => {
+      let status = 'active';
+      if (row.revoked_at !== null) status = 'revoked';
+      else if (!(row.expires_at > at)) status = 'expired';
+      else if (row.expires_at <= soon) status = 'ending_soon';
+      return { personId, partnerId: row.partner_id, partnerName: row.partner_name, grantedAt: row.granted_at, expiresAt: row.expires_at, revokedAt: row.revoked_at, status };
+    });
+  }
+
+  // Active consents across all people, so staff can see which ones end soon. Only the newest consent per person and partner counts.
+  function listConsents(status = 'ending_soon') {
+    const wanted = ['active', 'ending_soon', 'expired', 'revoked', 'all'];
+    if (!wanted.includes(status)) throw reject(400, 'invalid_value', `status must be one of: ${wanted.join(', ')}.`);
+    const people = db.prepare('SELECT DISTINCT person_id FROM partner_consents ORDER BY person_id').all();
+    const all = people.flatMap((row) => consentsFor(row.person_id));
+    const picked = status === 'all' ? all : all.filter((consent) => consent.status === status || (status === 'active' && consent.status === 'ending_soon'));
+    return { status, consents: picked.sort((a, b) => String(a.expiresAt).localeCompare(String(b.expiresAt))).slice(0, 500) };
+  }
+
   // The case ledger for one person: every record with its source, who reviewed it, and what still needs a person's attention.
   function personLedger(personId) {
     requireId(personId, 'Person ID');
@@ -370,21 +444,23 @@ export function createPartnerService({ db, rules, clock = () => new Date() }) {
          WHERE r.person_id = ? ORDER BY COALESCE(r.month, r.starts_on) ASC, r.received_at ASC, r.id ASC`,
       )
       .all(personId);
-    const consentActive = (partnerId) => Boolean(db.prepare('SELECT 1 FROM partner_consents WHERE person_id = ? AND partner_id = ? AND revoked_at IS NULL').get(personId, partnerId));
+    const consents = consentsFor(personId);
+    const revoked = (partnerId) => consents.some((consent) => consent.partnerId === partnerId && consent.status === 'revoked');
+    const consentActive = (partnerId) => consents.some((consent) => consent.partnerId === partnerId && consent.status !== 'revoked');
     const entries = rows.map((row) => {
       const flags = [];
       if (row.review_status === 'pending') flags.push('Waiting for staff review');
       if (row.superseded_by) flags.push(`Replaced by ${row.superseded_by}`);
       if (row.review_status === 'approved' && row.partner_status !== 'approved') flags.push('The sending partner is now suspended. Review this record again.');
-      if (row.review_status === 'approved' && !consentActive(row.partner_id)) flags.push('The person has revoked consent for this partner. Review this record again.');
+      if (row.review_status === 'approved' && (revoked(row.partner_id) || !consentActive(row.partner_id))) flags.push('The person has revoked consent for this partner. Review this record again.');
       if (citationFor(row) === null) flags.push('No citation in the rule file');
       return { ...describeRow(row), flags };
     });
     const months = [...new Set(rows.map((row) => row.month ?? row.starts_on.slice(0, 7)))].sort();
     const span = months.length > 0 ? monthsBetween(months[0], months[months.length - 1]).slice(0, MAXIMUM_STATUS_MONTHS) : [];
     const status = span.length > 0 ? monthlyStatus(personId, span[0], span[span.length - 1]) : null;
-    return { personId, entries, needsAttention: entries.filter((entry) => entry.flags.some((flag) => !flag.startsWith('Replaced'))).length, monthlyStatus: status };
+    return { personId, entries, consents, needsAttention: entries.filter((entry) => entry.flags.some((flag) => !flag.startsWith('Replaced'))).length, monthlyStatus: status };
   }
 
-  return { registerPartner, setPartnerStatus, grantConsent, revokeConsent, submitRecord, monthlyStatus, listRecords, reviewRecord, personLedger };
+  return { registerPartner, setPartnerStatus, grantConsent, revokeConsent, submitRecord, monthlyStatus, listRecords, reviewRecord, personLedger, listConsents };
 }

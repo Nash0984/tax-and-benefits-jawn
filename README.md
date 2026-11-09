@@ -78,7 +78,7 @@ A test of whether community partners can send SNAP time-limit records (ABAWD hou
 
 Routes: `POST /api/partner/records`, `GET /api/abawd/people/{personId}/months?from=YYYY-MM&to=YYYY-MM`, `GET /api/partner/spec`. The routes `POST /api/admin/partners`, `POST /api/admin/partners/{id}/status`, `POST /api/consents` and `POST /api/consents/revoke` stand in for state staff screens and a consent screen.
 
-Not done yet: sign-in for staff and people, network access beyond this computer, rate limits, key rotation, a partner web form, and a government security review.
+Not done yet: sign-in for people who give consent, network access beyond this computer, key rotation, and a government security review. Staff sign-in, the partner web form, consent expiry and rate limits are covered in the sections below.
 
 ## Cited-rules MCP server
 
@@ -142,7 +142,7 @@ A record from a partner now waits as pending. It counts in the monthly status on
 - A database made before this change keeps counting its old records: they are marked approved by "migration".
 - Routes: `GET /api/admin/partner-records?status=pending|approved|declined|all`, `POST /api/admin/partner-records/{partnerId}/{recordId}/review` with `{decision, note}`, and `GET /api/admin/people/{personId}/ledger`.
 
-Still not built: partner sign-in beyond the signature, consent expiry, rate limits, key rotation, the earned-income ledger with benefit changes from the Partner Change Reporting sketch, and a security review.
+Still not built: partner sign-in beyond the signature, key rotation, the earned-income ledger with benefit changes from the Partner Change Reporting sketch, and a security review.
 
 ## Staff sign-in
 
@@ -157,3 +157,22 @@ Every staff route needs a signed-in account. The applicant page, the partner por
 - **Audit.** Sign-ins, failed sign-ins (never the password), sign-outs, account changes and password changes go into the hash-chained log.
 
 Still open: the server answers only on this computer over plain HTTP, so the cookie has no `Secure` flag. Put it behind TLS before any other machine reaches it. There is no sign-in for the person who gives consent, no two-factor step and no password rotation policy.
+
+## Consent expiry
+
+A person's consent for a partner now ends. The research asks for "one consent per partner, with an expiry, revocable at any time".
+
+- `POST /api/consents` takes an optional `expiresOn` (YYYY-MM-DD). With no date, consent lasts 365 days. A date must be after today and no more than 365 days out. Consent lasts through the end of that day.
+- Granting again with a new `expiresOn` changes the active consent. Granting with no date to an active consent changes nothing.
+- After the end date the partner is refused with `consent_expired` and the date. A revoked consent is refused with `no_consent`.
+- A record received while consent was valid keeps its place. Only revoking flags approved records for another look.
+- `GET /api/admin/consents?status=ending_soon|active|expired|revoked|all` lists consents for staff. The review page shows those ending within 30 days, and each person's consents sit at the top of their ledger.
+- An older database gives each old consent one year from its grant date. A consent with no end date counts as ended.
+
+## Rate limits
+
+- **Partner records.** 600 attempts a minute for each partner ID the sender claims, accepted or refused. Past that the answer is `429 rate_limited` with a `Retry-After` header. The portal stops, keeps the unsent rows approved and shows the wait. Rows already sent are not repeated.
+- **Audit log.** A refusal is written to the audit log, so 20 refusals a minute for one partner ID are logged one by one. After that the log gets a single `partner.rejections_suppressed` line for the minute, and a `partner.rate_limited` line when a partner first hits the cap.
+- **Public routes.** 300 POSTs a minute per sender address across partner records, consents and applicant uploads, and 30 sign-in attempts a minute.
+- Limits live in memory and reset when the server restarts. Counts use fixed one-minute windows, so a burst at a window edge can briefly pass double the limit. Set different numbers with the `partnerLimits` and `rateLimits` options of `createServer`.
+- The server answers only on this computer, so every sender shares one address today. Check the address handling again before putting the server behind a proxy.

@@ -83,6 +83,7 @@ CREATE TABLE IF NOT EXISTS partner_consents (
   person_id TEXT NOT NULL,
   partner_id TEXT NOT NULL REFERENCES partners (id),
   granted_at TEXT NOT NULL,
+  expires_at TEXT,
   revoked_at TEXT
 );
 
@@ -158,12 +159,27 @@ function addReviewColumns(db) {
     UPDATE partner_records SET review_status = 'approved', reviewed_by = 'migration', reviewed_at = received_at;`);
 }
 
+// A consent made before expiry existed has no end date. It is given one year from the day it was granted, so
+// each old consent keeps working for a while and then ends like every new one. A row with no end date counts as ended.
+function addConsentExpiry(db) {
+  const columns = db.prepare('PRAGMA table_info(partner_consents)').all().map((column) => column.name);
+  if (columns.includes('expires_at')) return;
+  db.exec('ALTER TABLE partner_consents ADD COLUMN expires_at TEXT');
+  const update = db.prepare('UPDATE partner_consents SET expires_at = ? WHERE id = ?');
+  for (const row of db.prepare('SELECT id, granted_at FROM partner_consents').all()) {
+    const end = new Date(row.granted_at);
+    end.setUTCFullYear(end.getUTCFullYear() + 1);
+    update.run(end.toISOString(), row.id);
+  }
+}
+
 export function openDatabase(path) {
   const db = new DatabaseSync(path);
   db.exec('PRAGMA foreign_keys = ON');
   if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
   db.exec(SCHEMA);
   addReviewColumns(db);
+  addConsentExpiry(db);
   return db;
 }
 
