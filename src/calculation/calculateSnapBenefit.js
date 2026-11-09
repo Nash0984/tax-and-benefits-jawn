@@ -27,11 +27,11 @@ export function validateFacts(facts) {
   }
 }
 
-function valueForSize(table, size) {
+export function valueForSize(table, size) {
   return size <= 8 ? table.bySize[String(size)] : table.bySize['8'] + (size - 8) * table.eachAdditionalMember;
 }
 
-function standardDeductionForSize(rules, size) {
+export function standardDeductionForSize(rules, size) {
   return size >= 6 ? rules.standardDeduction.sixOrMoreMembers : rules.standardDeduction.bySize[String(size)];
 }
 

@@ -71,10 +71,47 @@ npm test
 A test of whether community partners can send SNAP time-limit records (ABAWD hours and exemptions) straight to a state. It is a spike to prove the parts work, not a finished product.
 
 - `spec/abawd-partner-api.openapi.json` is the open standard (OpenAPI 3.1, CC0). It defines two record types: monthly hours and an exemption with dates.
-- `rules/abawd/abawd-pl119-21.json` holds the time-limit rules after Public Law 119-21 as dated data: ages 18 to 64, a child under 14, 80 hours a month, the remaining exemptions and the three removed ones. It also says which partner types may send which records. Citations marked `"verified": false` still need a check against the statute.
+- `rules/abawd/abawd-pl119-21.json` holds the time-limit rules after Public Law 119-21 as dated data: ages 18 to 64, a child under 14, 80 hours a month, the remaining exemptions and the three removed ones. It also says which partner types may send which records. The citations were checked against the law text on 2026-11-09. An entry marked `"verified": false` is still open, and the file lists the open items under `verification`: the age maximum (the statute reads "over 65", FNS guidance uses 64), state implementation dates, and the Indian definitions.
 - `src/partners/` checks each record: the Ed25519 signature, that the partner is approved and its type may send that record, that the person has consented, and that the recordId is new. Every accepted or refused record goes into the audit log.
 - `scripts/partner-sign.js` is all a partner needs: `node scripts/partner-sign.js keys my-org` makes a key pair, and `node scripts/partner-sign.js sign my-org.key record.json` prints the signed body to send.
 
 Routes: `POST /api/partner/records`, `GET /api/abawd/people/{personId}/months?from=YYYY-MM&to=YYYY-MM`, `GET /api/partner/spec`. The routes `POST /api/admin/partners`, `POST /api/admin/partners/{id}/status`, `POST /api/consents` and `POST /api/consents/revoke` stand in for state staff screens and a consent screen.
 
 Not done yet: sign-in for staff and people, network access beyond this computer, rate limits, key rotation, a partner web form, and a government security review.
+
+## Cited-rules MCP server
+
+A reference librarian for AI assistants. An assistant asks a SNAP rule question. The server answers from the rule files in `rules/` and returns the regulation citation with the answer. When the rule files give no cited source, it says "I cannot confirm that" and lists what it can answer. It never answers from memory.
+
+It runs on this computer over standard input and output, reads only the files in `rules/`, makes no network calls and takes no file paths from requests. It needs only Node and adds no installs. Each message is one line of JSON, capped at 64 KiB.
+
+Run it by hand with `npm run mcp`. To use it from Claude Desktop or Claude Code, add this to the MCP server config (use the full path to this folder):
+
+```json
+{
+  "mcpServers": {
+    "cited-rules": {
+      "command": "node",
+      "args": ["/path/to/income-verification-screens/src/mcp/start.js"]
+    }
+  }
+}
+```
+
+In Claude Code the same server can be added with `claude mcp add cited-rules -- node /path/to/income-verification-screens/src/mcp/start.js`.
+
+Tools:
+
+- `snap_limits`: gross and net monthly income limits, maximum allotment and standard deduction for a household size (1 to 17) on a date (default today). Refuses a date no rule set covers.
+- `snap_benefit`: the monthly benefit for household facts, with every calculation step, its rule and its citation. Facts left out default to 0 or false, and the answer lists the defaults it used.
+- `abawd_rules`: the time-limit rules after Public Law 119-21 for a topic (`age`, `dependent_child`, `hours`, `exemptions`, `removed_exemptions`), with each entry's citation and verified flag.
+- `list_rule_sets`: the id, effective dates and sources of every rule set.
+
+Every result has `citations` and `ruleSetId` in its structured content.
+
+Limits:
+
+- Two ABAWD answers are still open: the age band (the statute reads "over 65", FNS guidance uses 64) and the Indian exemption definitions. The server marks them "citation not yet verified" and, for age, repeats the open question.
+- A figure with no citation in the rule file is refused with "I cannot confirm that".
+- The maximum allotment has no citation key of its own. It is cited under `householdShare`, the benefit formula.
+- The SNAP coverage limits listed under "What the calculation covers" apply to `snap_benefit`.
