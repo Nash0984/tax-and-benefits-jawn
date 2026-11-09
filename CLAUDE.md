@@ -70,6 +70,8 @@ These come from the research and the legal basis. They are the starting position
 | Identity proofing for partner staff (NIST 800-63) | Not done |
 | Earned-income ledger with benefit changes (Partner Change Reporting sketch) | Not done |
 | Security review against NIST SP 800-53 moderate | Not done |
+| License | Done: Apache-2.0 for code, CC0 for spec, rules and sample data |
+| Applicant routes use a 4 digit application number as the only credential | Not done. Next, with a CI workflow (user said "both" on 2026-11-09: this fix and the dated actions) |
 | A state that names partner records as accepted proof | Not found yet. This gates real use. |
 
 ## Scope: what else is open
@@ -80,4 +82,5 @@ The partner portal is one track. The research also lists the cited-rules MCP ser
 
 - The user's preferences for this session: ask clarifying questions before long answers, and keep replies short (answer first, short sentences, numbers and names, no dashes). The user can change these at any time.
 - Branch `claude/optimistic-babbage-qscamj`. After a merge: `git fetch origin && git checkout -B claude/optimistic-babbage-qscamj origin/main`, then push normally (a force push is denied). Open a draft PR, subscribe to it, and fix Codacy and CI findings. The Copilot reviewer check can fail with no output and is not this repo's CI.
+- License (decided 2026-11-09): code is Apache-2.0, and the spec, rule files and sample data are CC0. The user said not to hold work for the Maryland ownership question, a secret scan or a lawyer review right now. Do not raise those as blockers again unless the user does.
 - Keep secrets, real personal data and real case data out of the repo and the tests. Sample data is synthetic. If real data is ever needed, raise it first, because that is where the security review gates apply.

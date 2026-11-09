@@ -189,3 +189,9 @@ Until now `/api/consents` was open, so anyone could grant consent for any person
 - **Routes.** `GET /api/person/session`, `POST /api/person/signin`, `POST /api/person/signout`, `GET /api/person/consents`, `POST /api/person/consents`, `POST /api/person/consents/revoke`.
 
 Still open: the access code proves only that a staff member handed it over, so the identity check is as strong as that conversation. There is no phone or text delivery, no way to see a code that was lost (issue a new one), and the cookie has no `Secure` flag until the server sits behind TLS.
+
+## License
+
+- The code is under the Apache License 2.0 (`LICENSE`). It carries a patent grant, which agencies and their vendors look for.
+- The open standard in `spec/`, the rule files in `rules/` and the sample data in `sample/` are under CC0 1.0 (`LICENSE-CC0`), so anyone can copy and build on them freely.
+- Partner registry data, real records and pooled results are not in this repository and are not covered by either license.
