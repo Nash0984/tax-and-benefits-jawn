@@ -46,10 +46,38 @@ export async function api(path, { method = 'GET', body, headers = {}, rawBody } 
   } catch {
     data = null;
   }
+  if (response.status === 401 && data?.error === 'sign_in_required') {
+    redirectToSignIn();
+  }
   if (!response.ok) {
     throw new ApiError(response.status, data?.error ?? 'error', data?.message ?? 'Something went wrong. Try again.', data?.details);
   }
   return data;
+}
+
+export function redirectToSignIn() {
+  window.location.href = `/signin.html?next=${encodeURIComponent(window.location.pathname)}`;
+}
+
+// Staff pages call this first. A visitor who is not signed in, or who must still pick a new password, goes to the sign-in page.
+export async function requireStaff() {
+  const session = await api('/api/session');
+  if (!session.user || session.user.mustChangePassword) {
+    redirectToSignIn();
+    return new Promise(() => {}); // the page is leaving, so nothing after this runs
+  }
+  return session;
+}
+
+export function wireSignOut(button) {
+  button.addEventListener('click', async () => {
+    try {
+      await api('/api/auth/signout', { method: 'POST', body: {} });
+    } catch {
+      // the session may already have ended; go to the sign-in page either way
+    }
+    window.location.href = '/signin.html';
+  });
 }
 
 export const dollars = (amount) => `$${Number(amount).toLocaleString('en-US')}`;

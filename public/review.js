@@ -1,6 +1,6 @@
 // Staff review of partner records. Nothing a partner sends counts until staff approve it here.
 // The queue is oldest first. No score orders it, so a claim is never ranked by a guess about the person.
-import { h, api, formatDateTime } from './shared.js';
+import { h, api, formatDateTime, requireStaff, wireSignOut } from './shared.js';
 
 const state = { filter: 'pending', records: [], selected: null, ledger: null, busy: false };
 const queueList = document.getElementById('queue-list');
@@ -139,10 +139,8 @@ async function load(keepKey) {
 }
 
 filter.addEventListener('change', () => { state.filter = filter.value; state.selected = null; load(); });
-const reviewerName = document.getElementById('reviewer-name');
-api('/api/session').then(
-  (session) => { reviewerName.textContent = session.caseworkerName; },
-  () => { reviewerName.textContent = 'Reviewer name unavailable'; },
-);
+const session = await requireStaff();
+document.getElementById('reviewer-name').textContent = session.user.displayName;
+wireSignOut(document.getElementById('sign-out'));
 render();
 load();

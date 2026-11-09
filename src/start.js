@@ -10,6 +10,7 @@ import { createDocumentStore } from './documents/documentStore.js';
 import { createEmployerRecordSource } from './income/employerRecordSource.js';
 import { seedSampleCases } from './seed/seedSampleCases.js';
 import { createServer } from './server/createServer.js';
+import { createStaffAuth } from './auth/staffAuth.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -27,6 +28,10 @@ const ruleSets = loadRuleSets(join(root, 'rules'));
 const db = openDatabase(join(dataDirectory, 'app.db'));
 const added = seedSampleCases(db, readJsonFile('sample', 'cases.json'));
 
+// A new data folder has no staff accounts. Make the first admin with a temporary password, shown once below.
+const staffAuth = createStaffAuth({ db });
+const firstAdmin = staffAuth.countUsers() === 0 ? staffAuth.createUser({ username: 'admin', displayName: 'Administrator', role: 'admin' }, 'startup') : null;
+
 const server = createServer({
   db,
   ruleSets,
@@ -43,7 +48,16 @@ server.listen(port, '127.0.0.1', () => {
   console.log(`Income verification tool is running.`);
   console.log(`  Caseworker page: http://localhost:${port}/caseworker.html`);
   console.log(`  Applicant page:  http://localhost:${port}/apply.html`);
+  console.log(`  Staff sign in:   http://localhost:${port}/signin.html`);
   console.log(`  Data folder:     ${dataDirectory}`);
+  if (firstAdmin) {
+    console.log('');
+    console.log('  First sign-in (shown once, you choose a new password at first sign-in):');
+    console.log(`    username: ${firstAdmin.user.username}`);
+    console.log(`    password: ${firstAdmin.temporaryPassword}`);
+    console.log('  Add staff with: node scripts/staff-admin.js add USERNAME "Display Name" caseworker');
+    console.log('');
+  }
   if (added > 0) console.log(`  Loaded ${added} sample cases.`);
   console.log(`  Audit log:       ${audit.ok ? `${audit.checked} entries, chain intact` : `BROKEN at entry ${audit.firstBadSequence}`}`);
   console.log('Press Ctrl+C to stop.');

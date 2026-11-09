@@ -1,0 +1,175 @@
+// Staff accounts and sign-in sessions. Passwords are stored as salted scrypt hashes. A session cookie holds a random
+// token and the database holds only the token's SHA-256, so a copy of the database cannot be used to sign in.
+import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { appendAudit } from '../audit/auditLog.js';
+import { withTransaction } from '../database/openDatabase.js';
+import { AppError } from '../errors.js';
+
+export const ROLES = ['caseworker', 'admin'];
+export const MINIMUM_PASSWORD_LENGTH = 12;
+export const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+export const ABSOLUTE_TIMEOUT_MS = 8 * 60 * 60 * 1000;
+export const MAXIMUM_FAILED_ATTEMPTS = 5;
+export const LOCK_MS = 15 * 60 * 1000;
+
+const USERNAME_PATTERN = /^[a-z0-9][a-z0-9._-]{2,31}$/;
+const SCRYPT = { N: 16384, r: 8, p: 1, keyLength: 32 };
+const GENERIC_FAILURE = 'Wrong username or password, or the account is locked. If you tried several times, wait 15 minutes.';
+// Checked when the username is unknown, so a missing account takes as long to refuse as a wrong password.
+const DUMMY_HASH = hashPassword('not-a-real-password');
+
+const reject = (status, code, message) => new AppError(status, code, message);
+const sha256 = (text) => createHash('sha256').update(text).digest('hex');
+
+export function hashPassword(password) {
+  const salt = randomBytes(16);
+  const hash = scryptSync(password, salt, SCRYPT.keyLength, { N: SCRYPT.N, r: SCRYPT.r, p: SCRYPT.p });
+  return `scrypt$${SCRYPT.N}$${salt.toString('base64')}$${hash.toString('base64')}`;
+}
+
+export function checkPassword(password, stored) {
+  const [scheme, cost, salt, hash] = String(stored).split('$');
+  if (scheme !== 'scrypt') return false;
+  const expected = Buffer.from(hash ?? '', 'base64');
+  const actual = scryptSync(password, Buffer.from(salt ?? '', 'base64'), expected.length, { N: Number(cost), r: SCRYPT.r, p: SCRYPT.p });
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
+}
+
+// 16 characters from an alphabet with no look-alike letters. Shown once, then changed at first sign-in.
+export function generatePassword() {
+  const alphabet = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return Array.from(randomBytes(16), (byte) => alphabet.charAt(byte % alphabet.length)).join('');
+}
+
+function checkNewPassword(password, username) {
+  if (typeof password !== 'string' || password.length < MINIMUM_PASSWORD_LENGTH) throw reject(400, 'weak_password', `The password must be at least ${MINIMUM_PASSWORD_LENGTH} characters.`);
+  if (password.length > 200) throw reject(400, 'weak_password', 'The password is too long.');
+  if (password.toLowerCase().includes(username.toLowerCase())) throw reject(400, 'weak_password', 'The password must not contain the username.');
+}
+
+const publicUser = (row) => ({ id: row.id, username: row.username, displayName: row.display_name, role: row.role, mustChangePassword: row.must_change_password === 1 });
+
+export function createStaffAuth({ db, clock = () => new Date() }) {
+  const now = () => clock().toISOString();
+
+  const countUsers = () => db.prepare('SELECT COUNT(*) AS n FROM staff_users').get().n;
+
+  // Makes an account. Without a password it makes a temporary one, returns it once, and forces a change at first sign-in.
+  function createUser({ username, displayName, role, password }, actor) {
+    const name = typeof username === 'string' ? username.trim().toLowerCase() : '';
+    if (!USERNAME_PATTERN.test(name)) throw reject(400, 'invalid_value', 'The username is 3 to 32 lowercase letters, digits, dots, dashes or underscores.');
+    if (typeof displayName !== 'string' || displayName.trim() === '' || displayName.length > 100) throw reject(400, 'invalid_value', 'The display name is 1 to 100 characters.');
+    if (!ROLES.includes(role)) throw reject(400, 'invalid_value', `The role must be one of: ${ROLES.join(', ')}.`);
+    if (db.prepare('SELECT 1 FROM staff_users WHERE username = ?').get(name)) throw reject(409, 'user_exists', 'That username is taken.');
+    const temporary = password === undefined;
+    const chosen = temporary ? generatePassword() : password;
+    if (!temporary) checkNewPassword(chosen, name);
+    return withTransaction(db, () => {
+      const at = now();
+      const result = db
+        .prepare('INSERT INTO staff_users (username, display_name, role, password_hash, must_change_password, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+        .run(name, displayName.trim(), role, hashPassword(chosen), temporary ? 1 : 0, at);
+      appendAudit(db, { actor, event: 'staff.created', details: { username: name, role }, at });
+      return { user: { id: Number(result.lastInsertRowid), username: name, displayName: displayName.trim(), role, mustChangePassword: temporary }, temporaryPassword: temporary ? chosen : undefined };
+    });
+  }
+
+  function listUsers() {
+    return db.prepare('SELECT * FROM staff_users ORDER BY username').all().map((row) => ({ ...publicUser(row), disabled: row.disabled_at !== null, lockedUntil: row.locked_until }));
+  }
+
+  function setDisabled(username, disabled, actor) {
+    const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(String(username).toLowerCase());
+    if (!row) throw reject(404, 'user_not_found', 'No such staff account.');
+    if (disabled && row.role === 'admin' && db.prepare("SELECT COUNT(*) AS n FROM staff_users WHERE role = 'admin' AND disabled_at IS NULL").get().n <= 1) {
+      throw reject(409, 'last_admin', 'This is the only active admin. Make another admin first.');
+    }
+    return withTransaction(db, () => {
+      const at = now();
+      db.prepare('UPDATE staff_users SET disabled_at = ? WHERE id = ?').run(disabled ? at : null, row.id);
+      if (disabled) db.prepare('DELETE FROM staff_sessions WHERE user_id = ?').run(row.id);
+      appendAudit(db, { actor, event: disabled ? 'staff.disabled' : 'staff.enabled', details: { username: row.username }, at });
+      return { username: row.username, disabled };
+    });
+  }
+
+  function resetPassword(username, actor) {
+    const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(String(username).toLowerCase());
+    if (!row) throw reject(404, 'user_not_found', 'No such staff account.');
+    const temporary = generatePassword();
+    return withTransaction(db, () => {
+      const at = now();
+      db.prepare('UPDATE staff_users SET password_hash = ?, must_change_password = 1, failed_attempts = 0, locked_until = NULL WHERE id = ?').run(hashPassword(temporary), row.id);
+      db.prepare('DELETE FROM staff_sessions WHERE user_id = ?').run(row.id);
+      appendAudit(db, { actor, event: 'staff.password_reset', details: { username: row.username }, at });
+      return { username: row.username, temporaryPassword: temporary };
+    });
+  }
+
+  function signIn(username, password) {
+    const name = typeof username === 'string' ? username.trim().toLowerCase().slice(0, 64) : '';
+    const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(name);
+    const at = now();
+    const locked = row?.locked_until && row.locked_until > at;
+    const good = checkPassword(typeof password === 'string' ? password.slice(0, 200) : '', row?.password_hash ?? DUMMY_HASH);
+    if (!row || locked || row.disabled_at !== null || !good) {
+      // The failure is saved first and the error thrown after, because an error inside the transaction would undo the count and the log entry.
+      withTransaction(db, () => {
+        if (row && !locked && row.disabled_at === null) {
+          const failures = row.failed_attempts + 1;
+          const lockUntil = failures >= MAXIMUM_FAILED_ATTEMPTS ? new Date(clock().getTime() + LOCK_MS).toISOString() : null;
+          db.prepare('UPDATE staff_users SET failed_attempts = ?, locked_until = ? WHERE id = ?').run(lockUntil ? 0 : failures, lockUntil, row.id);
+        }
+        appendAudit(db, { actor: 'anonymous', event: 'staff.sign_in_failed', details: { username: name, locked: Boolean(locked) }, at });
+      });
+      throw reject(401, 'sign_in_failed', GENERIC_FAILURE);
+    }
+    return withTransaction(db, () => {
+      const token = randomBytes(32).toString('base64url');
+      const expiresAt = new Date(clock().getTime() + ABSOLUTE_TIMEOUT_MS).toISOString();
+      db.prepare('UPDATE staff_users SET failed_attempts = 0, locked_until = NULL WHERE id = ?').run(row.id);
+      db.prepare('INSERT INTO staff_sessions (token_hash, user_id, created_at, last_seen_at, expires_at) VALUES (?, ?, ?, ?, ?)').run(sha256(token), row.id, at, at, expiresAt);
+      appendAudit(db, { actor: row.display_name, event: 'staff.signed_in', details: { username: row.username }, at });
+      return { token, expiresAt, user: publicUser(row) };
+    });
+  }
+
+  // Returns the signed-in user for a cookie token, or null. A session ends after 30 idle minutes or 8 hours in all.
+  function userForToken(token) {
+    if (typeof token !== 'string' || token.length < 20 || token.length > 100) return null;
+    const hash = sha256(token);
+    const session = db.prepare('SELECT * FROM staff_sessions WHERE token_hash = ?').get(hash);
+    if (!session) return null;
+    const time = clock().getTime();
+    const idleEnd = new Date(session.last_seen_at).getTime() + IDLE_TIMEOUT_MS;
+    if (session.expires_at <= now() || idleEnd <= time) {
+      db.prepare('DELETE FROM staff_sessions WHERE token_hash = ?').run(hash);
+      return null;
+    }
+    const row = db.prepare('SELECT * FROM staff_users WHERE id = ?').get(session.user_id);
+    if (!row || row.disabled_at !== null) return null;
+    db.prepare('UPDATE staff_sessions SET last_seen_at = ? WHERE token_hash = ?').run(now(), hash);
+    return publicUser(row);
+  }
+
+  function signOut(token, user) {
+    if (typeof token !== 'string') return;
+    db.prepare('DELETE FROM staff_sessions WHERE token_hash = ?').run(sha256(token));
+    if (user) appendAudit(db, { actor: user.displayName, event: 'staff.signed_out', details: { username: user.username }, at: now() });
+  }
+
+  function changePassword(user, { currentPassword, newPassword }) {
+    const row = db.prepare('SELECT * FROM staff_users WHERE id = ?').get(user.id);
+    if (typeof currentPassword !== 'string' || !checkPassword(currentPassword.slice(0, 200), row.password_hash)) throw reject(403, 'wrong_password', 'The current password is wrong.');
+    checkNewPassword(newPassword, row.username);
+    if (newPassword === currentPassword) throw reject(400, 'weak_password', 'Choose a password you have not used just now.');
+    return withTransaction(db, () => {
+      const at = now();
+      db.prepare('UPDATE staff_users SET password_hash = ?, must_change_password = 0 WHERE id = ?').run(hashPassword(newPassword), row.id);
+      appendAudit(db, { actor: row.display_name, event: 'staff.password_changed', details: { username: row.username }, at });
+      return { changed: true };
+    });
+  }
+
+  return { countUsers, createUser, listUsers, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword };
+}

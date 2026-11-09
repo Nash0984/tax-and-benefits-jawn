@@ -9,14 +9,20 @@ import { createDocumentStore } from '../../src/documents/documentStore.js';
 import { createEmployerRecordSource } from '../../src/income/employerRecordSource.js';
 import { seedSampleCases } from '../../src/seed/seedSampleCases.js';
 import { createServer } from '../../src/server/createServer.js';
+import { createStaffAuth } from '../../src/auth/staffAuth.js';
+
+export const TEST_PASSWORD = 'correct-horse-battery';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const readJson = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
 
-export async function startTestServer() {
+export async function startTestServer({ signedIn = true, clock } = {}) {
   const db = openDatabase(':memory:');
   const uploads = mkdtempSync(join(tmpdir(), 'income-uploads-'));
-  const fixedClock = () => new Date('2026-11-06T15:00:00Z');
+  const fixedClock = clock ?? (() => new Date('2026-11-06T15:00:00Z'));
+  const staff = createStaffAuth({ db, clock: fixedClock });
+  staff.createUser({ username: 'tester', displayName: 'Test Caseworker', role: 'admin', password: TEST_PASSWORD }, 'test setup');
+  staff.createUser({ username: 'worker', displayName: 'Plain Caseworker', role: 'caseworker', password: TEST_PASSWORD }, 'test setup');
   seedSampleCases(db, readJson('sample', 'cases.json'), { clock: fixedClock });
   const server = createServer({
     db,
@@ -33,8 +39,12 @@ export async function startTestServer() {
   const { port } = server.address();
   const baseUrl = `http://127.0.0.1:${port}`;
 
-  async function call(path, { method = 'GET', body, headers = {}, rawBody } = {}) {
+  let cookie = null;
+
+  async function call(path, { method = 'GET', body, headers = {}, rawBody, anonymous = false, as } = {}) {
     const init = { method, headers: { ...headers } };
+    const useCookie = as !== undefined ? as : anonymous ? null : cookie;
+    if (useCookie) init.headers.cookie = useCookie;
     if (rawBody !== undefined) init.body = rawBody;
     else if (body !== undefined) {
       init.headers['content-type'] = 'application/json';
@@ -51,7 +61,17 @@ export async function startTestServer() {
     return { status: response.status, json, text, headers: response.headers };
   }
 
+  // Signs in over HTTP and returns the cookie to pass as `as`. With no argument it signs the default user in for later calls.
+  async function signIn(username, password = TEST_PASSWORD) {
+    const response = await fetch(baseUrl + '/api/auth/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
+    const set = response.headers.get('set-cookie');
+    return { status: response.status, cookie: set ? set.split(';')[0] : null, json: await response.json() };
+  }
+  if (signedIn) cookie = (await signIn('tester')).cookie;
+
   return {
+    staff,
+    signIn,
     db,
     port,
     baseUrl,

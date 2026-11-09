@@ -56,7 +56,7 @@ npm test
 
 ## Not built yet
 
-- Sign-in, roles and a supervisor who can approve a different amount. Today "Send to supervisor" locks the case until someone returns it.
+- A supervisor role who can approve a different amount. Today "Send to supervisor" locks the case until someone returns it.
 - A real income data source and the connection to an agency's case system.
 - Notices, appeal rights and interviews.
 - Translations and phone-sized layouts. The pages are fluid but were checked on desktop only.
@@ -142,4 +142,18 @@ A record from a partner now waits as pending. It counts in the monthly status on
 - A database made before this change keeps counting its old records: they are marked approved by "migration".
 - Routes: `GET /api/admin/partner-records?status=pending|approved|declined|all`, `POST /api/admin/partner-records/{partnerId}/{recordId}/review` with `{decision, note}`, and `GET /api/admin/people/{personId}/ledger`.
 
-Still not built: partner and staff sign-in (any visitor on the local network can review), consent expiry, rate limits, key rotation, the earned-income ledger with benefit changes from the Partner Change Reporting sketch, and a security review.
+Still not built: partner sign-in beyond the signature, consent expiry, rate limits, key rotation, the earned-income ledger with benefit changes from the Partner Change Reporting sketch, and a security review.
+
+## Staff sign-in
+
+Every staff route needs a signed-in account. The applicant page, the partner portal, the consent routes and the rules page stay open, because those people are not staff. A new route is closed by default.
+
+- **First run.** A new data folder gets one admin named `admin` with a temporary password printed once in the console. The first sign-in makes you choose your own.
+- **Accounts.** Two roles: `caseworker` (cases, partner review, ledger) and `admin` (also registers and suspends partners and adds staff). Manage them with `node scripts/staff-admin.js list | add USERNAME "Display Name" caseworker|admin | reset USERNAME | disable USERNAME | enable USERNAME`, or with `GET/POST /api/admin/staff`.
+- **Passwords.** Salted scrypt hashes. At least 12 characters, not containing the username. A temporary password must be changed before anything else works.
+- **Sessions.** A random token in an HttpOnly, SameSite=Strict cookie. The database keeps only its SHA-256. A session ends after 30 idle minutes or 8 hours in all, at sign-out, or when the account is disabled or reset.
+- **Lockout.** Five wrong passwords lock an account for 15 minutes. A wrong password, an unknown user and a locked account all get the same answer.
+- **Names on decisions.** The audit log and each decision carry the signed-in person's display name. The `caseworkerName` setting is no longer used.
+- **Audit.** Sign-ins, failed sign-ins (never the password), sign-outs, account changes and password changes go into the hash-chained log.
+
+Still open: the server answers only on this computer over plain HTTP, so the cookie has no `Secure` flag. Put it behind TLS before any other machine reaches it. There is no sign-in for the person who gives consent, no two-factor step and no password rotation policy.
