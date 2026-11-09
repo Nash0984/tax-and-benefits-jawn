@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRuleSets } from '../../src/calculation/snapRules.js';
-import { loadAbawdRules } from '../../src/partners/abawdRules.js';
+import { checkAbawdRules } from '../../src/partners/abawdRules.js';
 import { openDatabase } from '../../src/database/openDatabase.js';
 import { createDocumentStore } from '../../src/documents/documentStore.js';
 import { createEmployerRecordSource } from '../../src/income/employerRecordSource.js';
@@ -21,7 +21,7 @@ export async function startTestServer() {
   const server = createServer({
     db,
     ruleSets: loadRuleSets(join(root, 'rules')),
-    abawdRules: loadAbawdRules(join(root, 'rules', 'abawd', 'abawd-pl119-21.json')),
+    abawdRules: checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl119-21.json')),
     partnerApiSpec: readJson('spec', 'abawd-partner-api.openapi.json'),
     options: { agencyName: 'Test Agency', caseworkerName: 'Test Caseworker', helpPhone: '555-0100' },
     employerRecords: createEmployerRecordSource(readJson('sample', 'employer-records.json')),
