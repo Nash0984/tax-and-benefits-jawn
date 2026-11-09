@@ -78,3 +78,40 @@ A test of whether community partners can send SNAP time-limit records (ABAWD hou
 Routes: `POST /api/partner/records`, `GET /api/abawd/people/{personId}/months?from=YYYY-MM&to=YYYY-MM`, `GET /api/partner/spec`. The routes `POST /api/admin/partners`, `POST /api/admin/partners/{id}/status`, `POST /api/consents` and `POST /api/consents/revoke` stand in for state staff screens and a consent screen.
 
 Not done yet: sign-in for staff and people, network access beyond this computer, rate limits, key rotation, a partner web form, and a government security review.
+
+## Cited-rules MCP server
+
+A reference librarian for AI assistants. An assistant asks a SNAP rule question. The server answers from the rule files in `rules/` and returns the regulation citation with the answer. When the rule files give no cited source, it says "I cannot confirm that" and lists what it can answer. It never answers from memory.
+
+It runs on this computer over standard input and output, reads only the files in `rules/`, makes no network calls and takes no file paths from requests. It needs only Node and adds no installs. Each message is one line of JSON, capped at 64 KiB.
+
+Run it by hand with `npm run mcp`. To use it from Claude Desktop or Claude Code, add this to the MCP server config (use the full path to this folder):
+
+```json
+{
+  "mcpServers": {
+    "cited-rules": {
+      "command": "node",
+      "args": ["/path/to/income-verification-screens/src/mcp/start.js"]
+    }
+  }
+}
+```
+
+In Claude Code the same server can be added with `claude mcp add cited-rules -- node /path/to/income-verification-screens/src/mcp/start.js`.
+
+Tools:
+
+- `snap_limits`: gross and net monthly income limits, maximum allotment and standard deduction for a household size (1 to 17) on a date (default today). Refuses a date no rule set covers.
+- `snap_benefit`: the monthly benefit for household facts, with every calculation step, its rule and its citation. Facts left out default to 0 or false, and the answer lists the defaults it used.
+- `abawd_rules`: the time-limit rules after Public Law 119-21 for a topic (`age`, `dependent_child`, `hours`, `exemptions`, `removed_exemptions`), with each entry's citation and verified flag.
+- `list_rule_sets`: the id, effective dates and sources of every rule set.
+
+Every result has `citations` and `ruleSetId` in its structured content.
+
+Limits:
+
+- ABAWD citations are not yet verified. Every entry in `rules/abawd/abawd-pl119-21.json` is marked `"verified": false`, and the server says "citation not yet verified" for each.
+- The ABAWD file gives no citation for the age range (18 to 64), the 80 monthly hours, the 3 countable months or the 36-month period, so the server refuses those figures. Adding a citation to the file turns the answer on.
+- The maximum allotment has no citation key of its own. It is cited under `householdShare`, the benefit formula.
+- The SNAP coverage limits listed under "What the calculation covers" apply to `snap_benefit`.
