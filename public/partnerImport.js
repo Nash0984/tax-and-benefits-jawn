@@ -12,7 +12,7 @@ export function parseCsv(text) {
   let row = [];
   let cell = '';
   let quoted = false;
-  const source = String(text).replace(/^﻿/, '');
+  const source = String(text).replace(/^\uFEFF/, '');
   for (let i = 0; i < source.length; i += 1) {
     const char = source.charAt(i);
     if (quoted) {
@@ -51,11 +51,9 @@ export function readSheet(text) {
   const missing = SHEET_COLUMNS.filter((name) => !header.includes(name));
   if (missing.length > 0) throw new Error(`The first row must name these columns: ${SHEET_COLUMNS.join(', ')}. Missing: ${missing.join(', ')}.`);
   return table.slice(1).map((cells, index) => {
-    const row = { line: index + 2, personId: '', month: '', activity: '', hours: '' };
-    header.forEach((name, column) => {
-      if (name) row[name] = (cells[column] ?? '').trim();
-    });
-    return row;
+    // Each cell is paired with its column name first, so no value is ever used as a property name.
+    const named = header.map((name, column) => [name, (cells[column] ?? '').trim()]).filter(([name]) => name !== null);
+    return { line: index + 2, personId: '', month: '', activity: '', hours: '', ...Object.fromEntries(named) };
   });
 }
 
@@ -118,11 +116,17 @@ const toBytes = (base64) => Uint8Array.from(atob(base64), (char) => char.charCod
 const toBase64 = (bytes) => btoa(String.fromCharCode(...bytes));
 
 // Reads the private key file written by `node scripts/partner-sign.js keys NAME`. The key stays in memory.
+const PEM_DASHES = '-----';
+
 export async function importPrivateKey(pem) {
-  const match = /-----BEGIN PRIVATE KEY-----([\s\S]+?)-----END PRIVATE KEY-----/.exec(String(pem));
-  if (!match) throw new Error('That file is not a private key. Use the .key file made by partner-sign.js.');
+  const lines = String(pem).trim().split(/\r?\n/);
+  const begin = `${PEM_DASHES}BEGIN PRIVATE KEY${PEM_DASHES}`;
+  const end = `${PEM_DASHES}END PRIVATE KEY${PEM_DASHES}`;
+  if (lines.length < 3 || lines[0].trim() !== begin || lines[lines.length - 1].trim() !== end) {
+    throw new Error('That file is not a private key. Use the .key file made by partner-sign.js.');
+  }
   try {
-    return await crypto.subtle.importKey('pkcs8', toBytes(match[1].replace(/\s+/g, '')), { name: 'Ed25519' }, false, ['sign']);
+    return await crypto.subtle.importKey('pkcs8', toBytes(lines.slice(1, -1).join('').replace(/\s+/g, '')), { name: 'Ed25519' }, false, ['sign']);
   } catch {
     throw new Error('This browser could not read that key. It must be an Ed25519 key, and the browser must support Ed25519 signing.');
   }
