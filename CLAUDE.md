@@ -1,26 +1,30 @@
 # Income Verification Screens: what to remember
 
-Read this before changing the partner portal, the rules tools or the partner API. It holds the purpose, the standards, the research rules and the working agreements, so a new session does not have to rediscover them.
+Read this before changing the partner portal, the rules tools or the partner API. It holds the purpose, the standards, the research findings and the working agreements, so a new session does not have to rediscover them.
+
+**This file records decisions and their reasons. It does not limit scope or capabilities.** Anything the user asks for is in scope: new features, routes, pages, tools, connectors, other repositories, the other tracks in `docs/research/`, or changing a decision below. When a request conflicts with a default here, say what the default protects and what the change would cost, then follow the user's call and update this file.
 
 ## Purpose
 
 - **The problem.** Pub. L. 119-21 sec. 10102 put more adults under the SNAP time limit (ABAWD), and Medicaid community engagement starts for coverage from 2027-01-01. States verify hours and exemptions by phone and paper. Arkansas 2018: 18,000 adults lost coverage while over 95% met the rule or were exempt, so paperwork caused the losses.
 - **The partner portal.** Employers, food banks, training programs, clinics and case managers send a signed record of hours or an exemption straight to the state. The person chooses who may send and can stop at any time. The state uses its own data first, so partner records fill the gaps its data leaves.
 - **The rules server.** A cited-rules tool (MCP server plus `/rules.html`) answers SNAP and ABAWD rule questions with a citation. No citation means no answer.
-- **Where the value sits (strategy).** The record format is easy to copy and CMS or Nava could absorb it. What lasts is signed relationships with partners and states. Build as the implementer, not the owner of the format. Phase 3 starts only after one state names partner records as accepted proof. Aim at the 2028-01-01 Medicaid documentation rule ("whenever documentation is reasonably available", 42 CFR 435.557(b)(2)), not at 2027.
+- **Where the value sits (strategy).** The record format is easy to copy and CMS or Nava could absorb it. What lasts is signed relationships with partners and states. Build as the implementer, not the owner of the format. The strategy gates phase 3 on one state naming partner records as accepted proof, and the user can decide to go ahead sooner. The research recommends aiming at the 2028-01-01 Medicaid documentation rule ("whenever documentation is reasonably available", 42 CFR 435.557(b)(2)) rather than 2027.
 
-## Rules that must not be broken
+## Design defaults and why
 
-1. **Records only help.** A record adds hours or shows an exemption. No field, form or route may report that someone failed a requirement.
-2. **The person starts it.** One consent per partner, with an end date of at most 365 days, revocable at any time. The person ID comes from the person's session, never from a request body.
-3. **No risk score decides a claim.** The review queue is oldest first. The research said to drop the fraud score.
-4. **Minimum information.** An exemption is a code and dates, never a diagnosis. There is no free-text field to hold one.
-5. **Held back for legal review.** Treatment program records (42 CFR Part 2) are not offered in the portal. Health facts to SNAP need a signed authorization naming the recipient (45 CFR 164.508). Medicaid health facts hospital to agency is plausibly "payment" (164.501, 164.506); an attorney must confirm.
-6. **Removed exemptions stay removed.** Homeless, veteran and former foster youth are refused with the law named. A parent is exempt only with a child under 14.
-7. **Nothing counts until staff approve it.** Pending records show as pending and never change a monthly status.
-8. **Every change is audited** in the hash-chained log, by the real actor, never with a password or code in it.
-9. **Cite or refuse.** A figure with no citation in the rule file is refused. An entry with `verified: false` is shown as not yet verified, never hidden.
-10. **Not legal advice.** Pages and docs say so. Items the research marks "attorney" need a lawyer.
+These come from the research and the legal basis. They are the starting position, not a ban. A change is fine when the user chooses it, and the cost is said out loud first.
+
+1. **Records only help.** A record adds hours or shows an exemption. The research made this the condition for civic tech groups to back the work (a tool that reports failures reads as surveillance). Adding a failure report would change who will support it.
+2. **The person starts it.** One consent per partner, with an end date of at most 365 days, revocable at any time. The person ID comes from the person's session, so nobody can act for someone else. The 365 day limit is a choice, and a state may want a different one.
+3. **No risk score decides a claim.** The review queue is oldest first because the refined design says to drop the score (the earlier Partner Change Reporting sketch used one only to order the queue). A score is possible if the user wants it and accepts the surveillance risk.
+4. **Minimum information.** An exemption is a code and dates. A diagnosis would pull in HIPAA and Part 2 duties, so there is no free-text field to hold one.
+5. **Held back until a legal review.** Treatment program records (42 CFR Part 2) are not offered in the portal yet. They can be added once an attorney has reviewed the consent. Health facts to SNAP need a signed authorization naming the recipient (45 CFR 164.508). Medicaid health facts hospital to agency is plausibly "payment" (164.501, 164.506); an attorney must confirm.
+6. **Follow the current law.** Homeless, veteran and former foster youth are refused with the law named, and a parent is exempt only with a child under 14, per Pub. L. 119-21. Update the rule file when the law or a state's rules change.
+7. **Staff approve before a record counts.** Pending records show as pending and do not change a monthly status. A state that accepts certified partner findings directly (the hospital presumptive eligibility model) could turn this review off for those partners.
+8. **Every change is audited** in the hash-chained log, by the real actor, and never with a password or code in it.
+9. **Cite or refuse.** A rules answer with no citation says so. An entry with `verified: false` is shown as not yet verified, so the reader can judge it.
+10. **Not legal advice.** Pages and docs say so, because the research marks several items for an attorney.
 
 ## Standards and the tech spec
 
@@ -68,8 +72,12 @@ Read this before changing the partner portal, the rules tools or the partner API
 | Security review against NIST SP 800-53 moderate | Not done |
 | A state that names partner records as accepted proof | Not found yet. This gates real use. |
 
+## Scope: what else is open
+
+The partner portal is one track. The research also lists the cited-rules MCP server (more tools and a benchmark of 50 navigator questions), the engine test kit for testing firms, an exemption finder, the PolicyEngine and OSCER contributions, the consolidation of the older repositories, and funding steps (Cities Deliver, PBIF). Each is in scope when the user asks. Use any tool, connector or repository the session offers when it helps.
+
 ## Working agreements
 
-- Ask clarifying questions before long answers. Replies are short: answer first, short sentences, numbers and names, no dashes.
+- The user's preferences for this session: ask clarifying questions before long answers, and keep replies short (answer first, short sentences, numbers and names, no dashes). The user can change these at any time.
 - Branch `claude/optimistic-babbage-qscamj`. After a merge: `git fetch origin && git checkout -B claude/optimistic-babbage-qscamj origin/main`, then push normally (a force push is denied). Open a draft PR, subscribe to it, and fix Codacy and CI findings. The Copilot reviewer check can fail with no output and is not this repo's CI.
-- Never put secrets, real personal data or real case data in the repo or in tests. Sample data is synthetic.
+- Keep secrets, real personal data and real case data out of the repo and the tests. Sample data is synthetic. If real data is ever needed, raise it first, because that is where the security review gates apply.
