@@ -133,3 +133,13 @@ test('fiscal year 2026 table values match the FNS memo', () => {
   assert.equal(rules.minimumBenefit, 24);
   assert.equal(rules.maximumExcessShelterDeduction, 744);
 });
+
+test('rounds the earned income deduction and half of income to whole dollars at each step (7 CFR 273.10(e)(1)(ii)(A))', () => {
+  const fy2027 = findRuleSet(ruleSets, 'SNAP', '2026-11-01');
+  const result = calculateSnapBenefit({ ...baseFacts, householdSize: 2, earnedIncome: 1227, shelterCosts: 784, initialMonth: false }, fy2027);
+  // 20% of $1,227 is $245.40 and rounds to $245. Half of the $765 left after the standard deduction is $382.50 and rounds to $383.
+  // The shelter deduction is $784 - $383 = $401 and net income is $765 - $401 = $364, so the benefit is $562 - $110 = $452.
+  // A State that keeps cents and rounds once gets net income $363 and a benefit of $453. 7 CFR 273.10(e)(1)(ii) leaves that choice to the State.
+  assert.equal(result.netIncome, 364);
+  assert.equal(result.benefit, 452);
+});

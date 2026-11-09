@@ -156,7 +156,7 @@ test('abawd_rules: the age band is answered with its open conflict, and unknown 
   const result = call('abawd_rules', { topic: 'age' });
   assert.equal(result.isError, false);
   assert.equal(result.structuredContent.figures.ageRange.verified, false);
-  assert.match(result.content[0].text, /18 through 64 \(7 U\.S\.C\. 2015\(o\)\(3\)\(A\), citation not yet verified\)/);
+  assert.match(result.content[0].text, /18 through 64 \(7 U\.S\.C\. 2015\(o\)\(3\)\(A\); FNS memo 2025-10-03, citation not yet verified\)/);
   assert.match(result.content[0].text, /over 65/);
   assert.equal(call('abawd_rules', { topic: 'nonsense' }).isError, true);
 });
