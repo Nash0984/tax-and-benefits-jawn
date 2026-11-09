@@ -69,11 +69,24 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
     const set = response.headers.get('set-cookie');
     return { status: response.status, cookie: set ? set.split(';')[0] : null, json: await response.json() };
   }
+  // A person signs in with an access code a staff member issued. Returns the cookie to pass as `as`.
+  async function personSignIn(personId, code) {
+    const response = await fetch(baseUrl + '/api/person/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ personId, code }) });
+    const set = response.headers.get('set-cookie');
+    return { status: response.status, cookie: set ? set.split(';')[0] : null, json: await response.json(), setCookie: set };
+  }
+  // Staff issue a code, then the person signs in with it.
+  async function personSession(personId) {
+    const issued = await call(`/api/admin/people/${personId}/access-code`, { method: 'POST', body: {}, as: (await signIn('tester')).cookie });
+    return { ...(await personSignIn(personId, issued.json.code)), code: issued.json.code };
+  }
   if (signedIn) cookie = (await signIn('tester')).cookie;
 
   return {
     staff,
     signIn,
+    personSignIn,
+    personSession,
     db,
     port,
     baseUrl,

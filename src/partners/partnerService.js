@@ -120,7 +120,7 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
 
   // A person agrees to share records with one partner until a date no more than a year away. Granting again to change the date
   // updates the active consent. Granting with no date to an active consent changes nothing.
-  function grantConsent({ personId, partnerId, expiresOn }, actor) {
+  function grantConsent({ personId, partnerId, expiresOn }, actor, via = 'staff') {
     requireId(personId, 'Person ID');
     requireId(partnerId, 'Partner ID');
     if (!db.prepare('SELECT 1 FROM partners WHERE id = ?').get(partnerId)) throw reject(404, 'partner_not_found', 'That partner is not registered.');
@@ -131,16 +131,16 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
       const at = now();
       if (active) {
         db.prepare('UPDATE partner_consents SET expires_at = ? WHERE id = ?').run(end, active.id);
-        appendAudit(db, { actor, event: 'consent.expiry_changed', details: { personId, partnerId, expiresAt: end }, at });
+        appendAudit(db, { actor, event: 'consent.expiry_changed', details: { personId, partnerId, expiresAt: end, via }, at });
       } else {
         db.prepare('INSERT INTO partner_consents (person_id, partner_id, granted_at, expires_at) VALUES (?, ?, ?, ?)').run(personId, partnerId, at, end);
-        appendAudit(db, { actor, event: 'consent.granted', details: { personId, partnerId, expiresAt: end }, at });
+        appendAudit(db, { actor, event: 'consent.granted', details: { personId, partnerId, expiresAt: end, via }, at });
       }
       return { personId, partnerId, active: true, expiresAt: end };
     });
   }
 
-  function revokeConsent({ personId, partnerId }, actor) {
+  function revokeConsent({ personId, partnerId }, actor, via = 'staff') {
     requireId(personId, 'Person ID');
     requireId(partnerId, 'Partner ID');
     return withTransaction(db, () => {
@@ -148,7 +148,7 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
       const result = db
         .prepare('UPDATE partner_consents SET revoked_at = ? WHERE person_id = ? AND partner_id = ? AND revoked_at IS NULL')
         .run(at, personId, partnerId);
-      if (result.changes > 0) appendAudit(db, { actor, event: 'consent.revoked', details: { personId, partnerId }, at });
+      if (result.changes > 0) appendAudit(db, { actor, event: 'consent.revoked', details: { personId, partnerId, via }, at });
       return { personId, partnerId, active: false };
     });
   }
@@ -425,6 +425,11 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
     });
   }
 
+  // Partners a person may choose to share with: only those the state has approved and not suspended.
+  function listApprovedPartners() {
+    return db.prepare("SELECT id, name, partner_type FROM partners WHERE status = 'approved' ORDER BY name").all().map((row) => ({ id: row.id, name: row.name, partnerType: row.partner_type }));
+  }
+
   // Active consents across all people, so staff can see which ones end soon. Only the newest consent per person and partner counts.
   function listConsents(status = 'ending_soon') {
     const wanted = ['active', 'ending_soon', 'expired', 'revoked', 'all'];
@@ -462,5 +467,5 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
     return { personId, entries, consents, needsAttention: entries.filter((entry) => entry.flags.some((flag) => !flag.startsWith('Replaced'))).length, monthlyStatus: status };
   }
 
-  return { registerPartner, setPartnerStatus, grantConsent, revokeConsent, submitRecord, monthlyStatus, listRecords, reviewRecord, personLedger, listConsents };
+  return { registerPartner, setPartnerStatus, grantConsent, revokeConsent, submitRecord, monthlyStatus, listRecords, reviewRecord, personLedger, listConsents, consentsFor, listApprovedPartners };
 }
