@@ -1,5 +1,8 @@
 // Calculates a SNAP household's eligibility and monthly benefit from household facts and a rule set.
 // All money is whole dollars per month. Each step carries the rule text and the regulation it comes from.
+// Rounding: 7 CFR 273.10(e)(1)(ii) lets each State choose how it rounds net income. This calculation rounds each deduction
+// and each half-of-income step to the nearest dollar, a valid reading of option (A). A State that keeps cents and rounds once
+// (Georgia does) can differ by $1. The 30 percent step rounds up, which is option (1) of 273.10(e)(2)(ii)(A).
 
 const roundPercent = (value, percent) => Math.floor((value * percent + 50) / 100); // nearest dollar, .50 rounds up
 const ceilPercent = (value, percent) => Math.floor((value * percent + 99) / 100); // next higher dollar

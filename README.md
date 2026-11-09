@@ -33,6 +33,7 @@ The tool only answers on this computer. It has no sign-in, so do not use real cl
 
 - `rules/` holds each fiscal year's SNAP limits, deductions and allotments as dated data, with sources and regulation citations. The tool picks the rule file whose dates contain the application date. To add a year, copy a file, change the numbers and dates, and run `npm test`.
 - `src/calculation/` holds the calculation. It takes household facts and a rule set and returns the benefit and every step. It has no database or web code, so it is tested alone.
+- Rounding follows one of the choices 7 CFR 273.10(e)(1)(ii) leaves to each State: every deduction and each half-of-income step rounds to the nearest dollar. A State that keeps cents and rounds once, as Georgia does, can differ by $1. In a 3,000-household test the net income differed in about 5% of cases and the benefit in about 1.6%. Matching such a State would need a per-State rounding setting, which this tool does not have yet.
 - `src/cases/` and `src/applications/` hold the actions a caseworker and an applicant can take. The server recomputes every calculation. It never trusts an amount from the browser.
 - `src/audit/` keeps an append-only log where each row includes the hash of the row before it. Changing or deleting a row in the middle breaks the chain, and "Check audit log" finds it.
 - `src/income/employerRecordSource.js` is where a real income data source plugs in. It reads `sample/employer-records.json` today.
