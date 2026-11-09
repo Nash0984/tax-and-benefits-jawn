@@ -52,7 +52,7 @@ export function readSheet(text) {
   if (missing.length > 0) throw new Error(`The first row must name these columns: ${SHEET_COLUMNS.join(', ')}. Missing: ${missing.join(', ')}.`);
   return table.slice(1).map((cells, index) => {
     // Each cell is paired with its column name first, so no value is ever used as a property name.
-    const named = header.map((name, column) => [name, (cells[column] ?? '').trim()]).filter(([name]) => name !== null);
+    const named = header.map((name, column) => [name, (cells.at(column) ?? '').trim()]).filter(([name]) => name !== null);
     return { line: index + 2, personId: '', month: '', activity: '', hours: '', ...Object.fromEntries(named) };
   });
 }
@@ -125,11 +125,16 @@ export async function importPrivateKey(pem) {
   if (lines.length < 3 || lines[0].trim() !== begin || lines[lines.length - 1].trim() !== end) {
     throw new Error('That file is not a private key. Use the .key file made by partner-sign.js.');
   }
+  const unreadable = 'This browser could not read that key. It must be an Ed25519 key, and the browser must support Ed25519 signing.';
+  let bytes = null;
   try {
-    return await crypto.subtle.importKey('pkcs8', toBytes(lines.slice(1, -1).join('').replace(/\s+/g, '')), { name: 'Ed25519' }, false, ['sign']);
+    bytes = toBytes(lines.slice(1, -1).join('').replace(/\s+/g, ''));
   } catch {
-    throw new Error('This browser could not read that key. It must be an Ed25519 key, and the browser must support Ed25519 signing.');
+    throw new Error(unreadable);
   }
+  const key = await crypto.subtle.importKey('pkcs8', bytes, { name: 'Ed25519' }, false, ['sign']).catch(() => null);
+  if (key === null) throw new Error(unreadable);
+  return key;
 }
 
 export async function signRecord(privateKey, record) {
