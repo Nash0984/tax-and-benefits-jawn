@@ -8,6 +8,7 @@ import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { AppError } from '../errors.js';
 import { createPartnerService } from '../partners/partnerService.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
+import { PERSON_ABSOLUTE_TIMEOUT_MS, createPersonAuth } from '../auth/personAuth.js';
 import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
 
@@ -30,6 +31,7 @@ const SECURITY_HEADERS = {
 };
 
 const SESSION_COOKIE = 'ivs_session';
+const PERSON_COOKIE = 'ivs_person';
 
 function readCookie(request, name) {
   for (const part of (request.headers.cookie ?? '').split(';')) {
@@ -40,7 +42,7 @@ function readCookie(request, name) {
 }
 
 // HttpOnly keeps the token away from page scripts. SameSite=Strict stops other sites from making the browser send it.
-const sessionCookie = (token, maxAgeSeconds) => `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAgeSeconds}`;
+const sessionCookie = (token, maxAgeSeconds, name = SESSION_COOKIE) => `${name}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAgeSeconds}`;
 
 function sendJson(response, status, body, extraHeaders = {}) {
   const text = JSON.stringify(body);
@@ -113,6 +115,7 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
   const partners = abawdRules ? createPartnerService({ db, rules: abawdRules, clock, limits: partnerLimits }) : null;
   const applications = createApplicationService({ db, employerRecords, documentStore, clock });
   const staffAuth = createStaffAuth({ db, clock });
+  const personAuth = createPersonAuth({ db, clock });
   const limits = { ...DEFAULT_RATE_LIMITS, ...rateLimits };
   // Public POST routes (partner records, consents, applicant uploads) are counted by the sender's address, and sign-ins have a tighter count.
   const publicPosts = createRateLimiter({ limit: limits.publicPostsPerMinute, windowMs: 60 * 1000, clock });
@@ -127,6 +130,7 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
   // 'passwordChange' (a staff member who must still choose a new password).
   const route = (method, pattern, handler, access = 'staff') => routes.push({ method, pattern: new RegExp(`^${pattern}$`), handler, access });
   const publicRoute = (method, pattern, handler) => route(method, pattern, handler, 'public');
+  const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
 
@@ -233,13 +237,42 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
       status: 200,
       body: partners.reviewRecord(match[1], match[2], await readJson(request), user.displayName),
     }));
+    route('POST', '/api/admin/people/([A-Za-z0-9-]+)/access-code', async (match, _request, user) => ({ status: 201, body: personAuth.issueCode(match[1], user.displayName) }));
+    publicRoute('GET', '/api/person/session', async (_match, request) => ({
+      status: 200,
+      body: { agencyName: options.agencyName, helpPhone: options.helpPhone ?? '', person: personAuth.personForToken(readCookie(request, PERSON_COOKIE)) },
+    }));
+    publicRoute('POST', '/api/person/signin', async (_match, request) => {
+      limitRequest(signIns, request);
+      const { personId, code } = await readJson(request);
+      const result = personAuth.signIn(personId, code);
+      return { status: 200, body: { personId: result.personId }, headers: { 'set-cookie': sessionCookie(result.token, Math.floor(PERSON_ABSOLUTE_TIMEOUT_MS / 1000), PERSON_COOKIE) } };
+    });
+    personRoute('POST', '/api/person/signout', async (_match, request, person) => {
+      personAuth.signOut(readCookie(request, PERSON_COOKIE), person);
+      return { status: 200, body: { signedOut: true }, headers: { 'set-cookie': sessionCookie('', 0, PERSON_COOKIE) } };
+    });
+    // The person's own consents and the partners they may choose. The person ID always comes from the session, never from the request.
+    personRoute('GET', '/api/person/consents', async (_match, _request, person) => ({
+      status: 200,
+      body: { personId: person.personId, consents: partners.consentsFor(person.personId), partners: partners.listApprovedPartners() },
+    }));
+    personRoute('POST', '/api/person/consents', async (_match, request, person) => {
+      const { partnerId, expiresOn } = await readJson(request);
+      if (!partners.listApprovedPartners().some((partner) => partner.id === partnerId)) throw new AppError(404, 'partner_not_available', 'That organization is not available.');
+      return { status: 201, body: partners.grantConsent({ personId: person.personId, partnerId, expiresOn }, `person:${person.personId}`, 'person') };
+    });
+    personRoute('POST', '/api/person/consents/revoke', async (_match, request, person) => {
+      const { partnerId } = await readJson(request);
+      return { status: 200, body: partners.revokeConsent({ personId: person.personId, partnerId }, `person:${person.personId}`, 'person') };
+    });
     route('GET', '/api/admin/consents', async (_match, request) => {
       const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
       return { status: 200, body: partners.listConsents(query.get('status') ?? 'ending_soon') };
     });
     route('GET', '/api/admin/people/([A-Za-z0-9-]+)/ledger', async (match) => ({ status: 200, body: partners.personLedger(match[1]) }));
-    publicRoute('POST', '/api/consents', async (_match, request) => ({ status: 201, body: partners.grantConsent(await readJson(request), 'person') }));
-    publicRoute('POST', '/api/consents/revoke', async (_match, request) => ({ status: 200, body: partners.revokeConsent(await readJson(request), 'person') }));
+    route('POST', '/api/consents', async (_match, request, user) => ({ status: 201, body: partners.grantConsent(await readJson(request), user.displayName, 'staff') }));
+    route('POST', '/api/consents/revoke', async (_match, request, user) => ({ status: 200, body: partners.revokeConsent(await readJson(request), user.displayName, 'staff') }));
     route('GET', '/api/abawd/people/([A-Za-z0-9-]+)/months', async (match, request) => {
       const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
       return { status: 200, body: partners.monthlyStatus(match[1], query.get('from'), query.get('to')) };
@@ -272,6 +305,12 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
     if (access === 'public') {
       if (request.method === 'POST') limitRequest(publicPosts, request);
       return null;
+    }
+    if (access === 'person') {
+      if (request.method === 'POST') limitRequest(publicPosts, request);
+      const person = personAuth.personForToken(readCookie(request, PERSON_COOKIE));
+      if (!person) throw new AppError(401, 'person_sign_in_required', 'Sign in with your access code to continue.');
+      return person;
     }
     const user = staffAuth.userForToken(readCookie(request, SESSION_COOKIE));
     if (!user) throw new AppError(401, 'sign_in_required', 'Sign in to continue.');

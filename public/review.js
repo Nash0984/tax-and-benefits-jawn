@@ -71,6 +71,21 @@ function ledgerSection(ledger) {
     h('p', { class: 'footnote' }, ledger.monthlyStatus?.note ?? ''));
 }
 
+// Staff give a person a one-time code after checking who they are. The code is shown once, so it has to be read out or handed over now.
+function accessCodeBox(personId) {
+  const out = h('div', { 'aria-live': 'polite' });
+  const button = h('button', { type: 'button', class: 'button button-secondary' }, 'Give this person an access code');
+  button.addEventListener('click', async () => {
+    try {
+      const issued = await api(`/api/admin/people/${personId}/access-code`, { method: 'POST', body: {} });
+      out.replaceChildren(messageBox('success', `Access code: ${issued.code}`, `Give it to the person in private, after you check who they are. It works once, ends ${formatDateTime(issued.expiresAt)}, and replaces any earlier code. They sign in at /consent.html.`));
+    } catch (error) {
+      out.replaceChildren(messageBox('error', 'No code made', error.message));
+    }
+  });
+  return h('div', {}, h('p', { class: 'section-note' }, 'The person chooses who may send records at the consent page. They need a code from you to sign in.'), h('div', { class: 'button-row' }, button), out);
+}
+
 function decisionForm(record) {
   const note = h('textarea', { class: 'input', id: 'review-note', name: 'note', maxlength: 500, 'aria-describedby': 'note-hint' });
   const out = h('div', { 'aria-live': 'polite' });
@@ -130,7 +145,8 @@ function render() {
     record.reviewStatus === 'pending' ? decisionForm(record) : null,
     h('section', { class: 'section' }, h('h2', {}, 'Case ledger'),
       h('p', { class: 'section-note' }, 'Every record for this person, with its source and who reviewed it. Approved records are checked again if the partner is suspended or the person revokes consent.'),
-      state.ledger ? ledgerSection(state.ledger) : h('p', { class: 'section-note', role: 'status' }, 'Loading...')),
+      state.ledger ? ledgerSection(state.ledger) : h('p', { class: 'section-note', role: 'status' }, 'Loading...'),
+      accessCodeBox(record.personId)),
   ].filter(Boolean));
 }
 

@@ -76,9 +76,9 @@ A test of whether community partners can send SNAP time-limit records (ABAWD hou
 - `src/partners/` checks each record: the Ed25519 signature, that the partner is approved and its type may send that record, that the person has consented, and that the recordId is new. Every accepted or refused record goes into the audit log.
 - `scripts/partner-sign.js` is all a partner needs: `node scripts/partner-sign.js keys my-org` makes a key pair, and `node scripts/partner-sign.js sign my-org.key record.json` prints the signed body to send.
 
-Routes: `POST /api/partner/records`, `GET /api/abawd/people/{personId}/months?from=YYYY-MM&to=YYYY-MM`, `GET /api/partner/spec`. The routes `POST /api/admin/partners`, `POST /api/admin/partners/{id}/status`, `POST /api/consents` and `POST /api/consents/revoke` stand in for state staff screens and a consent screen.
+Routes: `POST /api/partner/records`, `GET /api/abawd/people/{personId}/months?from=YYYY-MM&to=YYYY-MM`, `GET /api/partner/spec`. The routes `POST /api/admin/partners` and `POST /api/admin/partners/{id}/status` stand in for state staff screens. Consent is covered in the consent sections below.
 
-Not done yet: sign-in for people who give consent, network access beyond this computer, key rotation, and a government security review. Staff sign-in, the partner web form, consent expiry and rate limits are covered in the sections below.
+Not done yet: network access beyond this computer, key rotation, and a government security review. Staff sign-in, the partner web form, the consent screen, consent expiry and rate limits are covered in the sections below.
 
 ## Cited-rules MCP server
 
@@ -146,7 +146,7 @@ Still not built: partner sign-in beyond the signature, key rotation, the earned-
 
 ## Staff sign-in
 
-Every staff route needs a signed-in account. The applicant page, the partner portal, the consent routes and the rules page stay open, because those people are not staff. A new route is closed by default.
+Every staff route needs a signed-in account. The applicant page, the partner portal and the rules page stay open, because those people are not staff. The person's consent routes have their own sign-in (see Consent screen). A new route is closed by default.
 
 - **First run.** A new data folder gets one admin named `admin` with a temporary password printed once in the console. The first sign-in makes you choose your own.
 - **Accounts.** Two roles: `caseworker` (cases, partner review, ledger) and `admin` (also registers and suspends partners and adds staff). Manage them with `node scripts/staff-admin.js list | add USERNAME "Display Name" caseworker|admin | reset USERNAME | disable USERNAME | enable USERNAME`, or with `GET/POST /api/admin/staff`.
@@ -156,13 +156,13 @@ Every staff route needs a signed-in account. The applicant page, the partner por
 - **Names on decisions.** The audit log and each decision carry the signed-in person's display name. The `caseworkerName` setting is no longer used.
 - **Audit.** Sign-ins, failed sign-ins (never the password), sign-outs, account changes and password changes go into the hash-chained log.
 
-Still open: the server answers only on this computer over plain HTTP, so the cookie has no `Secure` flag. Put it behind TLS before any other machine reaches it. There is no sign-in for the person who gives consent, no two-factor step and no password rotation policy.
+Still open: the server answers only on this computer over plain HTTP, so the cookie has no `Secure` flag. Put it behind TLS before any other machine reaches it. There is no two-factor step and no password rotation policy.
 
 ## Consent expiry
 
 A person's consent for a partner now ends. The research asks for "one consent per partner, with an expiry, revocable at any time".
 
-- `POST /api/consents` takes an optional `expiresOn` (YYYY-MM-DD). With no date, consent lasts 365 days. A date must be after today and no more than 365 days out. Consent lasts through the end of that day.
+- A person's choice goes through `POST /api/person/consents`, and staff record a paper or phone consent with `POST /api/consents`. Both take an optional `expiresOn` (YYYY-MM-DD). With no date, consent lasts 365 days. A date must be after today and no more than 365 days out. Consent lasts through the end of that day.
 - Granting again with a new `expiresOn` changes the active consent. Granting with no date to an active consent changes nothing.
 - After the end date the partner is refused with `consent_expired` and the date. A revoked consent is refused with `no_consent`.
 - A record received while consent was valid keeps its place. Only revoking flags approved records for another look.
@@ -176,3 +176,16 @@ A person's consent for a partner now ends. The research asks for "one consent pe
 - **Public routes.** 300 POSTs a minute per sender address across partner records, consents and applicant uploads, and 30 sign-in attempts a minute.
 - Limits live in memory and reset when the server restarts. Counts use fixed one-minute windows, so a burst at a window edge can briefly pass double the limit. Set different numbers with the `partnerLimits` and `rateLimits` options of `createServer`.
 - The server answers only on this computer, so every sender shares one address today. Check the address handling again before putting the server behind a proxy.
+
+## Consent screen
+
+Until now `/api/consents` was open, so anyone could grant consent for any person. It is staff-only now, and a person manages their own consent at `/consent.html`.
+
+- **Getting in.** A staff member checks who the person is, in an office or on a call, then presses "Give this person an access code" on the review page (or `POST /api/admin/people/{personId}/access-code`). The code has 12 characters in three groups, such as `ABCD-EFGH-JKLM`. It works once, ends after 24 hours, and replaces any earlier unused code. It is shown once and the database keeps only its hash.
+- **Signing in.** The person enters their person ID and the code. Spaces, dashes and lower case are fine. A wrong code, the wrong person and an unknown person all get the same answer. Five wrong codes lock that person ID for 15 minutes.
+- **Session.** A separate HttpOnly, SameSite=Strict cookie. It ends after 15 idle minutes, one hour in all, or at sign-out. A person session opens no staff route, and a staff session opens no person route.
+- **What the person can do.** See their consents, say yes to an approved partner for 3 months, 6 months or 1 year, stop sharing at any time, and share again. A suspended partner is hidden. The person ID always comes from the session, so nobody can act for someone else.
+- **Audit.** Code issue, sign-in, failed sign-in (never the code), sign-out, and each consent change go into the log as `person:ID`, with `via: person` or `via: staff`.
+- **Routes.** `GET /api/person/session`, `POST /api/person/signin`, `POST /api/person/signout`, `GET /api/person/consents`, `POST /api/person/consents`, `POST /api/person/consents/revoke`.
+
+Still open: the access code proves only that a staff member handed it over, so the identity check is as strong as that conversation. There is no phone or text delivery, no way to see a code that was lost (issue a new one), and the cookie has no `Secure` flag until the server sits behind TLS.

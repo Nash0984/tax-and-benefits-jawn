@@ -48,10 +48,10 @@ describe('rate limiter', () => {
 describe('consent expiry', () => {
   let app;
   let now = new Date('2026-11-06T15:00:00Z').getTime();
-  const consent = (body) => app.call('/api/consents', { method: 'POST', body });
   const send = (id, person) => app.call('/api/partner/records', { method: 'POST', body: hours(id, person) });
   // The clock jumps months ahead in these tests, so staff sign in again for each call, as a real person would.
   const asStaff = async (path, options = {}) => app.call(path, { ...options, as: (await app.signIn('tester')).cookie });
+  const consent = (body) => asStaff('/api/consents', { method: 'POST', body });
 
   before(async () => {
     app = await startTestServer({ clock: () => new Date(now) });
@@ -116,7 +116,7 @@ describe('consent expiry', () => {
   });
 
   test('a revoked consent still reads as revoked, not expired', async () => {
-    await app.call('/api/consents/revoke', { method: 'POST', body: { personId: 'person-2', partnerId: 'pantry-5' } });
+    await asStaff('/api/consents/revoke', { method: 'POST', body: { personId: 'person-2', partnerId: 'pantry-5' } });
     const refused = await send('rec-4', 'person-2');
     assert.equal(refused.json.error, 'no_consent');
     assert.equal((await asStaff('/api/admin/people/person-2/ledger')).json.consents[0].status, 'revoked');
