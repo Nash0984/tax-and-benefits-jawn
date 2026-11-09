@@ -28,6 +28,7 @@ const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'no-referrer',
   'x-frame-options': 'DENY',
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
 };
 
 const SESSION_COOKIE = 'ivs_session';
@@ -42,7 +43,7 @@ function readCookie(request, name) {
 }
 
 // HttpOnly keeps the token away from page scripts. SameSite=Strict stops other sites from making the browser send it.
-const sessionCookie = (token, maxAgeSeconds, name = SESSION_COOKIE) => `${name}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAgeSeconds}`;
+const sessionCookie = (token, maxAgeSeconds, name = SESSION_COOKIE) => `${name}=${token}; HttpOnly; SameSite=Strict; Secure; Path=/; Max-Age=${maxAgeSeconds}`;
 
 function sendJson(response, status, body, extraHeaders = {}) {
   const text = JSON.stringify(body);
