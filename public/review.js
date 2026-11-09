@@ -139,6 +139,10 @@ async function load(keepKey) {
 }
 
 filter.addEventListener('change', () => { state.filter = filter.value; state.selected = null; load(); });
-api('/api/session').then((session) => { document.getElementById('reviewer-name').textContent = session.caseworkerName; }).catch(() => {});
+const reviewerName = document.getElementById('reviewer-name');
+api('/api/session').then(
+  (session) => { reviewerName.textContent = session.caseworkerName; },
+  () => { reviewerName.textContent = 'Reviewer name unavailable'; },
+);
 render();
 load();
