@@ -128,15 +128,15 @@ test('snap_benefit: bad facts and uncovered dates are refused', () => {
   assert.match(early.content[0].text, /I cannot confirm that/);
 });
 
-test('abawd_rules: exemptions carry citations and flag the one not yet verified', () => {
+test('abawd_rules: every exemption now carries a verified citation', () => {
   const result = call('abawd_rules', { topic: 'exemptions' });
   assert.equal(result.isError, false);
   const data = result.structuredContent;
   assert.equal(data.ruleSetId, 'abawd-pl119-21');
   assert.equal(data.exemptions.length, 7);
   assert.ok(data.exemptions.every((entry) => entry.citation));
-  assert.deepEqual(data.exemptions.filter((entry) => !entry.verified).map((entry) => entry.code), ['indian']);
-  assert.match(result.content[0].text, /citation not yet verified/);
+  assert.deepEqual(data.exemptions.filter((entry) => !entry.verified).map((entry) => entry.code), []);
+  assert.match(result.content[0].text, /indian: .*1603\(28\).*citation verified/);
 });
 
 test('abawd_rules: dependent child, hours and removed exemptions', () => {
