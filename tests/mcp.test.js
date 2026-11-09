@@ -128,33 +128,36 @@ test('snap_benefit: bad facts and uncovered dates are refused', () => {
   assert.match(early.content[0].text, /I cannot confirm that/);
 });
 
-test('abawd_rules: exemptions carry citations and a not-yet-verified note', () => {
+test('abawd_rules: exemptions carry citations and flag the one not yet verified', () => {
   const result = call('abawd_rules', { topic: 'exemptions' });
   assert.equal(result.isError, false);
   const data = result.structuredContent;
   assert.equal(data.ruleSetId, 'abawd-pl119-21');
   assert.equal(data.exemptions.length, 7);
-  assert.ok(data.exemptions.every((entry) => entry.verified === false && entry.citation));
+  assert.ok(data.exemptions.every((entry) => entry.citation));
+  assert.deepEqual(data.exemptions.filter((entry) => !entry.verified).map((entry) => entry.code), ['indian']);
   assert.match(result.content[0].text, /citation not yet verified/);
 });
 
 test('abawd_rules: dependent child, hours and removed exemptions', () => {
   const child = call('abawd_rules', { topic: 'dependent_child' }).structuredContent;
   assert.equal(child.dependentChild.underAge, 14);
-  assert.equal(child.dependentChild.citation, '7 U.S.C. 2015(o)(3) as amended by Pub. L. 119-21');
+  assert.equal(child.dependentChild.citation, '7 U.S.C. 2015(o)(3)(C), as amended by Pub. L. 119-21 sec. 10102(a)');
   const hours = call('abawd_rules', { topic: 'hours' });
   assert.equal(hours.structuredContent.hourActivities.length, 3);
-  assert.match(hours.content[0].text, /I cannot confirm that: monthlyHoursRequired/);
+  assert.equal(hours.structuredContent.figures.monthlyHoursRequired.value, 80);
+  assert.match(hours.content[0].text, /Required hours: 80 a month \(7 CFR 273\.24\(a\)\(1\)\(i\)/);
   const removed = call('abawd_rules', { topic: 'removed_exemptions' }).structuredContent;
   assert.deepEqual(removed.removedExemptions.map((entry) => entry.code), ['homeless', 'veteran', 'former_foster_youth']);
+  assert.ok(removed.removedExemptions.every((entry) => entry.verified && /sec\. 10102/.test(entry.removedBy)));
 });
 
-test('abawd_rules: the age range has no citation in the file, so it is refused', () => {
+test('abawd_rules: the age band is answered with its open conflict, and unknown topics are refused', () => {
   const result = call('abawd_rules', { topic: 'age' });
-  assert.equal(result.isError, true);
-  assert.match(result.content[0].text, /I cannot confirm that/);
-  assert.match(result.content[0].text, /exemptions/);
-  assert.ok(!/\b64\b/.test(result.content[0].text));
+  assert.equal(result.isError, false);
+  assert.equal(result.structuredContent.figures.ageRange.verified, false);
+  assert.match(result.content[0].text, /18 through 64 \(7 U\.S\.C\. 2015\(o\)\(3\)\(A\), citation not yet verified\)/);
+  assert.match(result.content[0].text, /over 65/);
   assert.equal(call('abawd_rules', { topic: 'nonsense' }).isError, true);
 });
 

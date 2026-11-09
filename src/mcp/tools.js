@@ -132,17 +132,28 @@ function abawdRules(rawArgs, context) {
   const rules = context.abawdRules;
   const topic = args.topic;
   const want = (name) => topic === undefined || topic === name;
-  // The rule file gives these figures without a citation, so the server refuses them.
   const uncited = [];
-  if (want('age')) uncited.push({ item: 'ageRange', reason: 'no citation in the rule file' });
-  if (want('hours')) uncited.push({ item: 'monthlyHoursRequired', reason: 'no citation in the rule file' });
-  if (topic === undefined) uncited.push({ item: 'countableMonthsAllowed', reason: 'no citation in the rule file' }, { item: 'periodMonths', reason: 'no citation in the rule file' });
-  const structured = { ruleSetId: rules.id, effective: rules.effective, sources: rules.sources, citations: [], uncited };
+  const structured = { ruleSetId: rules.id, effective: rules.effective, sources: rules.sources, citations: [], uncited, figures: {} };
   const lines = [`ABAWD time-limit rules, rule set ${rules.id}, effective from ${rules.effective.from}.`];
+  // A figure with no citation in the rule file is refused. A cited figure is shown with its verified flag.
+  const addFigure = (key, text, value) => {
+    const entry = rules.citations?.[key];
+    if (!entry?.citation) {
+      uncited.push({ item: key, reason: 'no citation in the rule file' });
+      return;
+    }
+    structured.figures[key] = { value, citation: entry.citation, verified: entry.verified === true };
+    structured.citations.push({ item: key, citation: entry.citation, verified: entry.verified === true });
+    lines.push(`${text} (${entry.citation}, ${verifiedText(entry)}).`);
+  };
   const addEntries = (key, entries) => {
     structured[key] = entries.map(citedEntry);
     structured.citations.push(...entries.map((entry) => ({ item: `${key}.${entry.code}`, citation: entry.citation, verified: entry.verified === true })));
   };
+  if (want('age')) {
+    addFigure('ageRange', `Age band in this file: ${rules.ageRange.min} through ${rules.ageRange.max}`, rules.ageRange);
+    if (rules.citations?.ageRange?.verified !== true) lines.push(`Open question: ${rules.verification?.openItems?.[0] ?? 'see the rule file'}`);
+  }
   if (want('dependent_child')) {
     const child = rules.exemptions.find((entry) => entry.code === 'child_under_14');
     structured.dependentChild = { underAge: rules.dependentChildUnderAge, ...citedEntry(child) };
@@ -150,17 +161,22 @@ function abawdRules(rawArgs, context) {
     lines.push(`Dependent child: a person responsible for a child under ${rules.dependentChildUnderAge} is exempt (${child.citation}, ${verifiedText(child)}).`);
   }
   if (want('hours')) {
+    addFigure('monthlyHoursRequired', `Required hours: ${rules.monthlyHoursRequired} a month`, rules.monthlyHoursRequired);
     addEntries('hourActivities', rules.hourActivities);
     lines.push('Activities that count toward the monthly hours:', ...rules.hourActivities.map(entryLine));
+  }
+  if (topic === undefined) {
+    addFigure('countableMonthsAllowed', `Countable months allowed: ${rules.countableMonthsAllowed}`, rules.countableMonthsAllowed);
+    addFigure('periodMonths', `Period: ${rules.periodMonths} months`, rules.periodMonths);
   }
   if (want('exemptions')) {
     addEntries('exemptions', rules.exemptions);
     lines.push('Exemptions:', ...rules.exemptions.map(entryLine));
   }
   if (want('removed_exemptions')) {
-    structured.removedExemptions = rules.removedExemptions.map((entry) => ({ code: entry.code, label: entry.label, removedBy: entry.removedBy }));
-    structured.citations.push(...rules.removedExemptions.map((entry) => ({ item: `removedExemptions.${entry.code}`, citation: entry.removedBy, verified: false, note: 'Entry names the amending law only, with no section and no verified flag.' })));
-    lines.push('Exemptions removed:', ...rules.removedExemptions.map((entry) => `- ${entry.code}: ${entry.label} (removed by ${entry.removedBy}, citation not yet verified)`));
+    structured.removedExemptions = rules.removedExemptions.map((entry) => ({ code: entry.code, label: entry.label, removedBy: entry.removedBy, verified: entry.verified === true }));
+    structured.citations.push(...rules.removedExemptions.map((entry) => ({ item: `removedExemptions.${entry.code}`, citation: entry.removedBy, verified: entry.verified === true })));
+    lines.push('Exemptions removed:', ...rules.removedExemptions.map((entry) => `- ${entry.code}: ${entry.label} (removed by ${entry.removedBy}, ${verifiedText(entry)})`));
   }
   for (const item of uncited) lines.push(`I cannot confirm that: ${item.item} (${item.reason}).`);
   if (structured.citations.some((entry) => entry.verified === false)) lines.push('Note: citation not yet verified for entries marked above. Check them against the statute text before relying on them.');

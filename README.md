@@ -71,7 +71,7 @@ npm test
 A test of whether community partners can send SNAP time-limit records (ABAWD hours and exemptions) straight to a state. It is a spike to prove the parts work, not a finished product.
 
 - `spec/abawd-partner-api.openapi.json` is the open standard (OpenAPI 3.1, CC0). It defines two record types: monthly hours and an exemption with dates.
-- `rules/abawd/abawd-pl119-21.json` holds the time-limit rules after Public Law 119-21 as dated data: ages 18 to 64, a child under 14, 80 hours a month, the remaining exemptions and the three removed ones. It also says which partner types may send which records. Citations marked `"verified": false` still need a check against the statute.
+- `rules/abawd/abawd-pl119-21.json` holds the time-limit rules after Public Law 119-21 as dated data: ages 18 to 64, a child under 14, 80 hours a month, the remaining exemptions and the three removed ones. It also says which partner types may send which records. The citations were checked against the law text on 2026-11-09. An entry marked `"verified": false` is still open, and the file lists the open items under `verification`: the age maximum (the statute reads "over 65", FNS guidance uses 64), state implementation dates, and the Indian definitions.
 - `src/partners/` checks each record: the Ed25519 signature, that the partner is approved and its type may send that record, that the person has consented, and that the recordId is new. Every accepted or refused record goes into the audit log.
 - `scripts/partner-sign.js` is all a partner needs: `node scripts/partner-sign.js keys my-org` makes a key pair, and `node scripts/partner-sign.js sign my-org.key record.json` prints the signed body to send.
 
@@ -111,7 +111,7 @@ Every result has `citations` and `ruleSetId` in its structured content.
 
 Limits:
 
-- ABAWD citations are not yet verified. Every entry in `rules/abawd/abawd-pl119-21.json` is marked `"verified": false`, and the server says "citation not yet verified" for each.
-- The ABAWD file gives no citation for the age range (18 to 64), the 80 monthly hours, the 3 countable months or the 36-month period, so the server refuses those figures. Adding a citation to the file turns the answer on.
+- Two ABAWD answers are still open: the age band (the statute reads "over 65", FNS guidance uses 64) and the Indian exemption definitions. The server marks them "citation not yet verified" and, for age, repeats the open question.
+- A figure with no citation in the rule file is refused with "I cannot confirm that".
 - The maximum allotment has no citation key of its own. It is cited under `householdShare`, the benefit formula.
 - The SNAP coverage limits listed under "What the calculation covers" apply to `snap_benefit`.
