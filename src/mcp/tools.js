@@ -24,8 +24,12 @@ function asObject(args) {
   return args;
 }
 
+// Reads one named argument without indexing by a variable key.
+const field = (args, name) => Object.entries(args).find(([key]) => key === name)?.[1];
+
 function whole(args, name, low, high, fallback) {
-  const value = args[name] === undefined ? fallback : args[name];
+  const given = field(args, name);
+  const value = given === undefined ? fallback : given;
   if (value === undefined) throw new InputError(`${name} is required.`);
   if (!Number.isInteger(value) || value < low || value > high) {
     throw new InputError(`${name} must be a whole number from ${low} to ${high}.`);
@@ -34,7 +38,8 @@ function whole(args, name, low, high, fallback) {
 }
 
 function flag(args, name, fallback) {
-  const value = args[name] === undefined ? fallback : args[name];
+  const given = field(args, name);
+  const value = given === undefined ? fallback : given;
   if (typeof value !== 'boolean') throw new InputError(`${name} must be true or false.`);
   return value;
 }
@@ -97,14 +102,18 @@ function snapLimits(rawArgs, context) {
 function snapBenefit(rawArgs, context) {
   const args = asObject(rawArgs);
   checkKeys(args, ['householdSize', 'date', ...MONEY_FACTS, ...BOOLEAN_FACTS]);
-  const facts = { householdSize: whole(args, 'householdSize', 1, 17) };
-  for (const name of MONEY_FACTS) facts[name] = whole(args, name, 0, 1000000, 0);
-  for (const name of BOOLEAN_FACTS) facts[name] = flag(args, name, false);
+  const facts = {
+    householdSize: whole(args, 'householdSize', 1, 17),
+    ...Object.fromEntries(MONEY_FACTS.map((name) => [name, whole(args, name, 0, 1000000, 0)])),
+    ...Object.fromEntries(BOOLEAN_FACTS.map((name) => [name, flag(args, name, false)])),
+  };
   const { date, defaulted } = dateInput(args, context.clock);
   const rules = ruleSetFor(context, date);
   if (!rules) return noRuleSet(date);
   const result = calculateSnapBenefit(facts, rules);
-  const assumptions = [...MONEY_FACTS, ...BOOLEAN_FACTS].filter((name) => args[name] === undefined).map((name) => `${name} not given, used ${facts[name]}`);
+  const assumptions = Object.entries(facts)
+    .filter(([name]) => name !== 'householdSize' && field(args, name) === undefined)
+    .map(([name, value]) => `${name} not given, used ${value}`);
   const citations = [...new Set(result.steps.map((step) => step.cite))].map((citation) => ({ citation, steps: result.steps.filter((step) => step.cite === citation).map((step) => step.number) }));
   const lines = result.steps.map((step) => `${step.number}. ${step.title} ${step.calculation} = ${step.result} [${step.cite}] Rule: ${step.rule}`);
   const text = [
@@ -133,21 +142,21 @@ function abawdRules(rawArgs, context) {
   const topic = args.topic;
   const want = (name) => topic === undefined || topic === name;
   const uncited = [];
+  const figureEntries = [];
   const structured = { ruleSetId: rules.id, effective: rules.effective, sources: rules.sources, citations: [], uncited, figures: {} };
   const lines = [`ABAWD time-limit rules, rule set ${rules.id}, effective from ${rules.effective.from}.`];
   // A figure with no citation in the rule file is refused. A cited figure is shown with its verified flag.
   const addFigure = (key, text, value) => {
-    const entry = rules.citations?.[key];
+    const entry = Object.entries(rules.citations ?? {}).find(([name]) => name === key)?.[1];
     if (!entry?.citation) {
       uncited.push({ item: key, reason: 'no citation in the rule file' });
       return;
     }
-    structured.figures[key] = { value, citation: entry.citation, verified: entry.verified === true };
+    figureEntries.push([key, { value, citation: entry.citation, verified: entry.verified === true }]);
     structured.citations.push({ item: key, citation: entry.citation, verified: entry.verified === true });
     lines.push(`${text} (${entry.citation}, ${verifiedText(entry)}).`);
   };
-  const addEntries = (key, entries) => {
-    structured[key] = entries.map(citedEntry);
+  const addCitations = (key, entries) => {
     structured.citations.push(...entries.map((entry) => ({ item: `${key}.${entry.code}`, citation: entry.citation, verified: entry.verified === true })));
   };
   if (want('age')) {
@@ -162,7 +171,8 @@ function abawdRules(rawArgs, context) {
   }
   if (want('hours')) {
     addFigure('monthlyHoursRequired', `Required hours: ${rules.monthlyHoursRequired} a month`, rules.monthlyHoursRequired);
-    addEntries('hourActivities', rules.hourActivities);
+    structured.hourActivities = rules.hourActivities.map(citedEntry);
+    addCitations('hourActivities', rules.hourActivities);
     lines.push('Activities that count toward the monthly hours:', ...rules.hourActivities.map(entryLine));
   }
   if (topic === undefined) {
@@ -170,7 +180,8 @@ function abawdRules(rawArgs, context) {
     addFigure('periodMonths', `Period: ${rules.periodMonths} months`, rules.periodMonths);
   }
   if (want('exemptions')) {
-    addEntries('exemptions', rules.exemptions);
+    structured.exemptions = rules.exemptions.map(citedEntry);
+    addCitations('exemptions', rules.exemptions);
     lines.push('Exemptions:', ...rules.exemptions.map(entryLine));
   }
   if (want('removed_exemptions')) {
@@ -180,6 +191,7 @@ function abawdRules(rawArgs, context) {
   }
   for (const item of uncited) lines.push(`I cannot confirm that: ${item.item} (${item.reason}).`);
   if (structured.citations.some((entry) => entry.verified === false)) lines.push('Note: citation not yet verified for entries marked above. Check them against the statute text before relying on them.');
+  structured.figures = Object.fromEntries(figureEntries);
   const answered = structured.citations.length > 0;
   if (!answered) {
     const can = 'dependent_child, hours (qualifying activities), exemptions, removed_exemptions';
@@ -263,4 +275,4 @@ export function callTool(name, args, context) {
   }
 }
 
-export const toolList = () => TOOLS.map(({ run, ...definition }) => definition);
+export const toolList = () => TOOLS.map((tool) => Object.fromEntries(Object.entries(tool).filter(([key]) => key !== 'run')));

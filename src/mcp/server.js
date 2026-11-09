@@ -18,6 +18,7 @@ const failure = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, mes
 // Reads only the repo's own rule files. No path comes from a request.
 export function loadRules() {
   const snapRuleSets = loadRuleSets(fileURLToPath(RULES_DIR));
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- a fixed path inside the repo, never built from a request
   const abawd = JSON.parse(readFileSync(fileURLToPath(new URL('abawd/abawd-pl119-21.json', RULES_DIR)), 'utf8'));
   return { snapRuleSets, abawdRules: checkAbawdRules(abawd) };
 }
