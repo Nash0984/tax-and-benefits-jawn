@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ABAWD Community Partner Records API",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "summary": "An open standard for community partners to send signed SNAP ABAWD hours and exemption records to a state.",
-    "description": "Each partner holds an Ed25519 key. The state registers the partner's public key. A partner signs each record: the signature is Ed25519 over the record written as canonical JSON (keys sorted at every level, no spaces), sent in base64. The state checks the signature, the partner's approval and type, and the person's consent before accepting a record. Exemption records carry a code and dates only, never a diagnosis.",
+    "description": "Each partner holds an Ed25519 key. The state registers the partner's public key. A partner signs each record: the signature is Ed25519 over the record written as canonical JSON (keys sorted at every level, no spaces), sent in base64. The state checks the signature, the partner's approval and type, and the person's consent before it receives a record. A received record waits as pending until state staff approve it, and only approved records count. Consent is the person's own choice, lasts at most 365 days and can be stopped at any time. A record can add hours or show an exemption. It can never report that someone failed a requirement. Exemption records carry a code and dates only, never a diagnosis. Each partner is limited to 600 attempts a minute, accepted or refused.",
     "license": { "name": "CC0-1.0", "identifier": "CC0-1.0" }
   },
   "paths": {
@@ -17,18 +17,25 @@
           "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SignedRecord" } } }
         },
         "responses": {
-          "201": { "description": "Accepted", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Accepted" } } } },
+          "201": { "description": "Received. The record is pending until state staff approve it.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Accepted" } } } },
           "400": { "$ref": "#/components/responses/Problem" },
           "401": { "$ref": "#/components/responses/Problem" },
           "403": { "$ref": "#/components/responses/Problem" },
           "409": { "$ref": "#/components/responses/Problem" },
-          "422": { "$ref": "#/components/responses/Problem" }
+          "413": { "$ref": "#/components/responses/Problem" },
+          "415": { "$ref": "#/components/responses/Problem" },
+          "422": { "$ref": "#/components/responses/Problem" },
+          "429": {
+            "description": "Too many attempts. Wait the number of seconds in Retry-After, then send again. Records already received are not repeated.",
+            "headers": { "Retry-After": { "description": "Seconds to wait", "schema": { "type": "integer", "minimum": 1 } } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } } }
+          }
         }
       }
     },
     "/api/abawd/people/{personId}/months": {
       "get": {
-        "summary": "Month-by-month status for one person, from accepted partner records (state staff only)",
+        "summary": "Month-by-month status for one person, from records staff approved (state staff only, needs staff sign-in)",
         "operationId": "monthlyStatus",
         "parameters": [
           { "name": "personId", "in": "path", "required": true, "schema": { "$ref": "#/components/schemas/Id" } },
@@ -91,10 +98,27 @@
           "endsOn": { "$ref": "#/components/schemas/Date" }
         }
       },
+      "Problem": {
+        "type": "object",
+        "required": ["error", "message"],
+        "properties": {
+          "error": {
+            "description": "A stable code to act on. The message is for people and can change.",
+            "enum": [
+              "invalid_json", "json_required", "body_too_large", "invalid_record", "unsupported_version", "invalid_value", "issued_in_future",
+              "unknown_activity", "unknown_exemption", "exemption_removed", "partner_not_found", "bad_signature", "partner_suspended",
+              "not_allowed_for_partner_type", "no_consent", "consent_expired", "duplicate_record", "cannot_replace", "already_replaced", "rate_limited"
+            ]
+          },
+          "message": { "type": "string" },
+          "details": { "type": "object", "properties": { "retryAfterSeconds": { "type": "integer" } }, "description": "Present on rate_limited." }
+        }
+      },
       "Accepted": {
         "type": "object",
         "properties": {
-          "accepted": { "const": true },
+          "accepted": { "const": true, "description": "The record was received. It does not count until staff approve it." },
+          "reviewStatus": { "const": "pending" },
           "recordId": { "type": "string" },
           "receivedAt": { "type": "string", "format": "date-time" },
           "citation": { "type": "string" }
@@ -104,14 +128,7 @@
     "responses": {
       "Problem": {
         "description": "Refused, with a code and a plain message",
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": { "error": { "type": "string" }, "message": { "type": "string" } }
-            }
-          }
-        }
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } } }
       }
     }
   }
