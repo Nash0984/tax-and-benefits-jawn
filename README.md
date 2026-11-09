@@ -131,4 +131,15 @@ The browser signing needs a browser with Ed25519 in Web Crypto (current Chrome, 
 
 `docs/research/` holds the working documents this build follows: the brainstorm and options, the master findings and strategy, the partner change reporting sketch, the test kit trial offer draft and the open-source contribution backlog. Design points taken from them: the person starts each share and can revoke it, records only help, only a category and dates leave a clinic, the state uses its own data first, and no risk score decides a claim.
 
-Still not built for the portal: partner and staff sign-in, a staff review queue with the case ledger from the Partner Change Reporting sketch, consent expiry, rate limits, key rotation, and a security review.
+## Staff review and case ledger
+
+A record from a partner now waits as pending. It counts in the monthly status only after staff approve it on `/review.html`.
+
+- The queue is oldest first. No score orders it, so a claim is never ranked by a guess about the person.
+- Staff approve or decline each record. A decline needs a reason. Both go into the audit log with the reviewer's name.
+- A correction replaces the earlier record only when staff approve it, so the old record keeps counting while the fix waits.
+- The case ledger lists every record for a person with its source, reviewer and notes. It flags approved records again if the sending partner is later suspended or the person revokes consent.
+- A database made before this change keeps counting its old records: they are marked approved by "migration".
+- Routes: `GET /api/admin/partner-records?status=pending|approved|declined|all`, `POST /api/admin/partner-records/{partnerId}/{recordId}/review` with `{decision, note}`, and `GET /api/admin/people/{personId}/ledger`.
+
+Still not built: partner and staff sign-in (any visitor on the local network can review), consent expiry, rate limits, key rotation, the earned-income ledger with benefit changes from the Partner Change Reporting sketch, and a security review.

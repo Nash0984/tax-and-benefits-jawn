@@ -1,0 +1,148 @@
+// Staff review of partner records. Nothing a partner sends counts until staff approve it here.
+// The queue is oldest first. No score orders it, so a claim is never ranked by a guess about the person.
+import { h, api, formatDateTime } from './shared.js';
+
+const state = { filter: 'pending', records: [], selected: null, ledger: null, busy: false };
+const queueList = document.getElementById('queue-list');
+const queueSummary = document.getElementById('queue-summary');
+const detail = document.getElementById('detail');
+const filter = document.getElementById('queue-filter');
+
+const keyOf = (record) => `${record.partnerId}/${record.recordId}`;
+const STATUS_CHIP = new Map([['pending', ['chip-check', 'Waiting']], ['approved', ['chip-done', 'Approved']], ['declined', ['chip-hold', 'Declined']]]);
+const MONTH_CHIP = new Map([['met', ['chip-done', 'Met the hours']], ['short', ['chip-check', 'Short of the hours']], ['exempt', ['chip-ready', 'Exempt']]]);
+
+function describe(record) {
+  const d = record.detail;
+  return record.recordType === 'hours' ? `${d.month}: ${d.hours} hours of ${d.activity}` : `${d.code}, ${d.startsOn} to ${d.endsOn}`;
+}
+
+const row = (label, value) => h('div', { class: 'box-row' }, h('span', { class: 'label' }, label), h('span', { class: 'value' }, value));
+const statusChip = (status) => h('span', { class: `chip ${STATUS_CHIP.get(status)[0]}` }, STATUS_CHIP.get(status)[1]);
+
+function renderQueue() {
+  queueSummary.textContent = state.records.length === 0 ? 'Nothing here.' : `${state.records.length} ${state.records.length === 1 ? 'record' : 'records'}, oldest first.`;
+  queueList.replaceChildren(...state.records.map((record) => {
+    const button = h('button', { type: 'button', class: 'queue-row queue-row-stack', 'aria-current': state.selected && keyOf(state.selected) === keyOf(record) ? 'true' : 'false' },
+      h('span', { class: 'queue-row-name' }, record.partnerName),
+      h('span', { class: 'queue-row-meta' }, describe(record)),
+      h('span', { class: 'queue-row-meta' }, `Person ${record.personId}, received ${formatDateTime(record.receivedAt)}`),
+      statusChip(record.reviewStatus));
+    button.addEventListener('click', () => select(record));
+    return button;
+  }));
+}
+
+function messageBox(kind, title, text) {
+  return h('div', { class: `message message-${kind}`, role: kind === 'error' ? 'alert' : 'status' }, h('strong', {}, title), text ? h('p', {}, text) : null);
+}
+
+function ledgerSection(ledger) {
+  if (!ledger || ledger.entries.length === 0) return h('p', { class: 'section-note' }, 'No records for this person yet.');
+  const entries = h('div', { class: 'table-wrap' }, h('table', { class: 'sheet' },
+    h('thead', {}, h('tr', {}, ['Record', 'Source', 'Review', 'Notes'].map((c) => h('th', { scope: 'col' }, c)))),
+    h('tbody', {}, ledger.entries.map((entry) => h('tr', {},
+      h('td', {}, describe(entry), h('br'), h('span', { class: 'section-note' }, entry.citation ?? 'No citation')),
+      h('td', {}, `${entry.partnerName} (${entry.partnerType})`, h('br'), h('span', { class: 'section-note' }, `${entry.recordId}, received ${formatDateTime(entry.receivedAt)}`)),
+      h('td', {}, statusChip(entry.reviewStatus), entry.reviewedBy ? h('span', { class: 'section-note' }, ` ${entry.reviewedBy}, ${formatDateTime(entry.reviewedAt)}`) : null, entry.reviewNote ? h('p', { class: 'section-note' }, entry.reviewNote) : null),
+      h('td', {}, entry.flags.length === 0 ? '' : entry.flags.map((flag) => h('p', { class: 'section-note' }, flag))))))));
+  const months = ledger.monthlyStatus?.months ?? [];
+  return h('div', { class: 'section-body' },
+    ledger.needsAttention > 0 ? messageBox('warning', `${ledger.needsAttention} ${ledger.needsAttention === 1 ? 'record needs' : 'records need'} attention`, 'See the notes column.') : null,
+    entries,
+    months.length > 0 ? h('div', { class: 'box' }, months.map((month) => {
+      const [cls, label] = MONTH_CHIP.get(month.status);
+      return row(month.month, h('span', {}, h('span', { class: `chip ${cls}` }, label), ` ${month.hours} hours`, month.pendingRecords > 0 ? ` (${month.pendingRecords} waiting for review)` : ''));
+    })) : null,
+    h('p', { class: 'footnote' }, ledger.monthlyStatus?.note ?? ''));
+}
+
+function decisionForm(record) {
+  const note = h('textarea', { class: 'input', id: 'review-note', name: 'note', maxlength: 500, 'aria-describedby': 'note-hint' });
+  const out = h('div', { 'aria-live': 'polite' });
+  const act = async (decision) => {
+    if (state.busy) return;
+    state.busy = true;
+    try {
+      await api(`/api/admin/partner-records/${record.partnerId}/${record.recordId}/review`, { method: 'POST', body: { decision, note: note.value } });
+      state.busy = false;
+      await load(keyOf(record));
+    } catch (error) {
+      state.busy = false;
+      out.replaceChildren(messageBox('error', 'Not saved', error.message));
+    }
+  };
+  const approve = h('button', { type: 'button', class: 'button' }, 'Approve');
+  const decline = h('button', { type: 'button', class: 'button button-secondary' }, 'Decline');
+  approve.addEventListener('click', () => act('approve'));
+  decline.addEventListener('click', () => act('decline'));
+  return h('section', { class: 'decision' }, h('h2', {}, 'Your decision'),
+    h('p', { class: 'section-note' }, 'The signature, the partner type and the person\'s consent were checked when this arrived. Check what the state already knows about this person first. A partner record fills a gap that state data leaves.'),
+    h('div', { class: 'field' }, h('label', { for: 'review-note' }, 'Note'), note, h('span', { class: 'hint', id: 'note-hint' }, 'Required to decline. Up to 500 characters.')),
+    h('div', { class: 'button-row' }, approve, decline), out);
+}
+
+async function select(record) {
+  state.selected = record;
+  state.ledger = null;
+  renderQueue();
+  render();
+  try {
+    state.ledger = await api(`/api/admin/people/${record.personId}/ledger`);
+  } catch (error) {
+    detail.append(messageBox('error', 'Could not load the ledger', error.message));
+    return;
+  }
+  render();
+}
+
+function render() {
+  const record = state.selected;
+  if (!record) {
+    detail.replaceChildren(h('div', { class: 'detail-head' }, h('div', {}, h('h1', {}, 'Partner records'),
+      h('p', {}, 'Pick a record to see where it came from and everything else on file for the person. A record can add hours or show an exemption. It cannot report a failure.'))));
+    return;
+  }
+  detail.replaceChildren(...[
+    h('div', { class: 'detail-head' }, h('div', {}, h('h1', {}, describe(record)), h('p', {}, `Person ${record.personId}`)), statusChip(record.reviewStatus)),
+    h('div', { class: 'box' },
+      row('Sent by', `${record.partnerName} (${record.partnerType})`),
+      row('Record', record.recordId),
+      row('Rule', record.citation ?? 'No citation in the rule file'),
+      row('Received', formatDateTime(record.receivedAt)),
+      record.replaces ? row('Corrects', record.replaces) : null,
+      record.reviewedBy ? row('Reviewed by', `${record.reviewedBy}, ${formatDateTime(record.reviewedAt)}`) : null),
+    record.reviewStatus === 'pending' ? decisionForm(record) : null,
+    h('section', { class: 'section' }, h('h2', {}, 'Case ledger'),
+      h('p', { class: 'section-note' }, 'Every record for this person, with its source and who reviewed it. Approved records are checked again if the partner is suspended or the person revokes consent.'),
+      state.ledger ? ledgerSection(state.ledger) : h('p', { class: 'section-note', role: 'status' }, 'Loading...')),
+  ].filter(Boolean));
+}
+
+async function load(keepKey) {
+  try {
+    state.records = (await api(`/api/admin/partner-records?status=${state.filter}`)).records;
+  } catch (error) {
+    queueSummary.textContent = error.message;
+    return;
+  }
+  const same = keepKey ? state.records.find((r) => keyOf(r) === keepKey) : null;
+  state.selected = same ?? state.selected;
+  if (state.selected && !state.records.some((r) => keyOf(r) === keyOf(state.selected))) {
+    // The record left this filter (it was reviewed). Show it from the full list so the reviewer sees the result.
+    const all = (await api('/api/admin/partner-records?status=all')).records;
+    state.selected = all.find((r) => keyOf(r) === keyOf(state.selected)) ?? null;
+  }
+  renderQueue();
+  if (state.selected) await select(state.selected);
+  else render();
+}
+
+filter.addEventListener('change', () => { state.filter = filter.value; state.selected = null; load(); });
+const reviewerName = document.getElementById('reviewer-name');
+api('/api/session').then(
+  (session) => { reviewerName.textContent = session.caseworkerName; },
+  () => { reviewerName.textContent = 'Reviewer name unavailable'; },
+);
+render();
+load();

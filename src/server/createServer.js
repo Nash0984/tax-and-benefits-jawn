@@ -178,6 +178,15 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
       status: 200,
       body: partners.setPartnerStatus(match[1], (await readJson(request)).status, caseworker),
     }));
+    route('GET', '/api/admin/partner-records', async (_match, request) => {
+      const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+      return { status: 200, body: partners.listRecords(query.get('status') ?? 'pending') };
+    });
+    route('POST', '/api/admin/partner-records/([A-Za-z0-9-]+)/([A-Za-z0-9-]+)/review', async (match, request) => ({
+      status: 200,
+      body: partners.reviewRecord(match[1], match[2], await readJson(request), caseworker),
+    }));
+    route('GET', '/api/admin/people/([A-Za-z0-9-]+)/ledger', async (match) => ({ status: 200, body: partners.personLedger(match[1]) }));
     route('POST', '/api/consents', async (_match, request) => ({ status: 201, body: partners.grantConsent(await readJson(request), 'person') }));
     route('POST', '/api/consents/revoke', async (_match, request) => ({ status: 200, body: partners.revokeConsent(await readJson(request), 'person') }));
     route('GET', '/api/abawd/people/([A-Za-z0-9-]+)/months', async (match, request) => {

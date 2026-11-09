@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partner Review</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="banner">
+    <div class="banner-inner">
+      <div class="banner-title">Partner Review</div>
+      <div class="banner-tools">
+        <span id="reviewer-name"></span>
+        <a class="banner-link" href="/">Case Manager</a>
+        <a class="banner-link" href="/rules.html">Cited rules</a>
+        <a class="banner-link" href="/partner.html">Partner portal</a>
+      </div>
+    </div>
+  </header>
+  <div class="page" id="page">
+    <nav class="queue" aria-labelledby="queue-heading">
+      <div class="queue-head">
+        <h2 id="queue-heading">Records to review</h2>
+        <p id="queue-summary"></p>
+        <div class="field">
+          <label for="queue-filter">Show</label>
+          <select class="input" id="queue-filter">
+            <option value="pending">Waiting for review</option>
+            <option value="approved">Approved</option>
+            <option value="declined">Declined</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+      </div>
+      <div id="queue-list"></div>
+    </nav>
+    <main class="detail" id="detail"></main>
+  </div>
+  <script type="module" src="/review.js"></script>
+</body>
+</html>

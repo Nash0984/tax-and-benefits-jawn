@@ -90,6 +90,11 @@ describe('portal against the real server', () => {
     const again = await send(row);
     assert.equal(again.status, 409);
     assert.equal(again.json.error, 'duplicate_record');
+    const before = await app.call('/api/abawd/people/person-1/months?from=2026-10&to=2026-10');
+    assert.equal(before.json.months[0].status, 'short', 'a record waits for staff before it counts');
+    assert.equal(before.json.months[0].pendingRecords, 1);
+    const approved = await app.call(`/api/admin/partner-records/pantry-1/${recordIdFor('imp-test', 2)}/review`, { method: 'POST', body: { decision: 'approve' } });
+    assert.equal(approved.status, 200, approved.text);
     const status = await app.call('/api/abawd/people/person-1/months?from=2026-10&to=2026-10');
     assert.equal(status.json.months[0].status, 'met');
   });
@@ -117,7 +122,7 @@ describe('portal against the real server', () => {
   });
 
   test('the pages and scripts are served', async () => {
-    for (const path of ['/partner.html', '/partner.js', '/partnerImport.js', '/canonicalJson.js', '/rules.html', '/rules.js']) {
+    for (const path of ['/partner.html', '/partner.js', '/partnerImport.js', '/canonicalJson.js', '/rules.html', '/rules.js', '/review.html', '/review.js']) {
       const result = await app.call(path);
       assert.equal(result.status, 200, path);
     }
