@@ -184,7 +184,7 @@ Nothing is open: no PR is pending. Working branch `claude/optimistic-babbage-qsc
 - Answered 2026-11-09: Apache-2.0 for code, CC0 for spec, rules and sample data. `LICENSE` and `LICENSE-CC0` are in the repo. The user said not to worry about the Maryland question, a secret scan or a lawyer review right now.
 - How should applicants prove it is their application: a long random token, or an access code issued like the person consent code? (not decided)
 - Key rotation or the person-ID handoff first, after the track above? (not yet answered)
-- Does the user want the Copilot reviewer check turned off or fixed? It fails with empty output on every PR and is not this repo's CI.
+- Answered 2026-11-09: ignore the `copilot-pull-request-reviewer` check. Do not investigate, comment on or report it.
 - Three ABAWD citation items remain open: the age maximum (statute "over 65" against FNS 18 to 64), state implementation dates, the Indian definitions.
 - Who owns the Maryland-era work, and what can be reused? (from the research, needs a lawyer)
 - Does community engagement count as HIPAA "payment", and can one consent cover Medicaid, SNAP and treatment records? (attorney)
