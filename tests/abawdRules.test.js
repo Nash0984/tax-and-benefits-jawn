@@ -31,3 +31,27 @@ test('a rule marked verified names a primary source and open items stay listed',
 test('the effective date is the enactment date, not a state implementation date', () => {
   assert.equal(rules.effective.from, '2025-07-04');
 });
+
+test('every state implementation row names its source, a quote and a real date or null', () => {
+  assert.ok(rules.stateImplementation.length >= 12);
+  for (const row of rules.stateImplementation) {
+    assert.match(row.state, /^[A-Z]{2}$/);
+    assert.ok(row.source.length > 0 && row.quote.length > 0, `${row.state} needs a source and a quote`);
+    assert.ok(['statewide', 'partial'].includes(row.scope), `${row.state} needs a scope`);
+    if (row.scope === 'partial') {
+      // A partial rollout must name its areas, and its date fields stay null so nobody reads them as statewide.
+      assert.ok(row.partial.areas.length > 0 && row.partial.from.length > 0, `${row.state} must name the partial areas`);
+      for (const key of ['ageBandFrom', 'removalsFrom', 'indianExemptionFrom']) assert.equal(row[key], null, `${row.state} ${key} must be null for a partial rollout`);
+    }
+    for (const key of ['ageBandFrom', 'removalsFrom', 'indianExemptionFrom']) {
+      assert.ok(row[key] === null || /^\d{4}-\d{2}-\d{2}$/.test(row[key]), `${row.state} ${key} must be a date or null`);
+    }
+  }
+});
+
+test('the Indian exemption is verified and states all three definitions', () => {
+  const indian = rules.exemptions.find((entry) => entry.code === 'indian');
+  assert.equal(indian.verified, true);
+  assert.match(indian.citation, /25 U\.S\.C\. 1603\(13\), 1603\(28\) and 1679\(a\)/);
+  assert.deepEqual(Object.keys(indian.definitions), ['indian', 'urbanIndian', 'californiaIndian']);
+});
