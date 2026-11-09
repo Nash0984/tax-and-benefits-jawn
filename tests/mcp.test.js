@@ -27,9 +27,9 @@ test('ping returns an empty result', () => {
   assert.deepEqual(request('ping').result, {});
 });
 
-test('tools/list names the four tools with input schemas', () => {
+test('tools/list names the five tools with input schemas', () => {
   const { tools } = request('tools/list').result;
-  assert.deepEqual(tools.map((tool) => tool.name), ['snap_limits', 'snap_benefit', 'abawd_rules', 'list_rule_sets']);
+  assert.deepEqual(tools.map((tool) => tool.name), ['snap_limits', 'snap_benefit', 'abawd_rules', 'abawd_status', 'list_rule_sets']);
   for (const tool of tools) {
     assert.equal(tool.inputSchema.type, 'object');
     assert.ok(tool.description.length > 20);
@@ -254,7 +254,7 @@ test('stdio process: initialize, tools/list and tools/call over newline-delimite
   assert.equal(replies.length, 6); // the notification gets no reply
   assert.equal(replies[0].id, 1);
   assert.equal(replies[0].result.protocolVersion, '2025-06-18');
-  assert.equal(replies[1].result.tools.length, 4);
+  assert.equal(replies[1].result.tools.length, 5);
   assert.equal(replies[2].result.structuredContent.maximumAllotment, 298);
   assert.equal(replies[3].error.code, -32700);
   assert.equal(replies[4].error.code, -32601);
@@ -268,4 +268,40 @@ test('stdio process: an oversize line gets an error and the session continues', 
   const { replies } = await runSession([huge, JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'ping' })]);
   assert.equal(replies[0].error.code, -32600);
   assert.equal(replies[1].id, 9);
+});
+
+test('abawd_status: meets, falls short, exempt, and ignores a removed exemption', () => {
+  const result = call('abawd_status', {
+    age: 30,
+    months: [
+      { month: '2026-03', hours: 80 },
+      { month: '2026-01', hours: 20 },
+      { month: '2026-02', hours: 0, exemptions: ['pregnant'] },
+      { month: '2026-04', hours: 10, exemptions: ['veteran'] },
+    ],
+  });
+  assert.equal(result.isError, false);
+  const data = result.structuredContent;
+  assert.deepEqual(data.months.map((m) => [m.month, m.status]), [['2026-01', 'short'], ['2026-02', 'exempt'], ['2026-03', 'met'], ['2026-04', 'short']]);
+  assert.equal(data.shortMonths, 2);
+  assert.equal(data.months[3].ignoredRemoved[0].code, 'veteran');
+  assert.ok(data.citations.some((c) => c.item === 'monthlyHoursRequired' && c.citation.includes('273.24')));
+  assert.ok(data.citations.some((c) => c.item === 'exemptions.pregnant'));
+});
+
+test('abawd_status: age outside the band means not subject, and age 65 raises the open question', () => {
+  const young = call('abawd_status', { age: 17, months: [{ month: '2026-01', hours: 0 }] }).structuredContent;
+  assert.equal(young.months[0].status, 'not_subject');
+  assert.equal(young.citations[0].verified, false);
+  const sixtyFive = call('abawd_status', { age: 65, months: [{ month: '2026-01' }] }).structuredContent;
+  assert.equal(sixtyFive.months[0].status, 'not_subject');
+  assert.ok(sixtyFive.notes.some((note) => note.includes('open question')));
+});
+
+test('abawd_status: refuses bad input without guessing', () => {
+  for (const args of [{}, { months: [] }, { months: [{ month: '2026-13' }] }, { months: [{ month: '2026-01' }, { month: '2026-01' }] }, { months: [{ month: '2026-01', exemptions: ['astronaut'] }] }, { months: [{ month: '2026-01', hours: 1.5 }] }, { months: [{ month: '2026-01' }], extra: 1 }]) {
+    const result = call('abawd_status', args);
+    assert.equal(result.isError, true, JSON.stringify(args));
+    assert.match(result.content[0].text, /Invalid input/);
+  }
 });

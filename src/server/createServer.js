@@ -7,6 +7,7 @@ import { createCaseService } from '../cases/caseService.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { AppError } from '../errors.js';
 import { createPartnerService } from '../partners/partnerService.js';
+import { callTool, toolList } from '../mcp/tools.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -144,9 +145,32 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
     };
   });
 
+  if (abawdRules) {
+    // The same cited-rules tools the MCP server offers, over HTTP for the rules page. Read-only; nothing is stored.
+    const rulesContext = { clock, snapRuleSets: ruleSets, abawdRules };
+    route('GET', '/api/rules/tools', async () => ({ status: 200, body: { tools: toolList() } }));
+    route('POST', '/api/rules/tools/([a-z_]+)', async (match, request) => {
+      const outcome = callTool(match[1], await readJson(request), rulesContext);
+      if (!outcome) throw new AppError(404, 'unknown_tool', 'No rules tool has that name.');
+      if (outcome.isError) return { status: 422, body: { error: 'rules_refused', message: outcome.text } };
+      return { status: 200, body: { text: outcome.text, ...outcome.structured } };
+    });
+  }
+
   if (partners) {
     // Partner API for ABAWD hours and exemption records. Partners sign each record with their own key.
     // The admin and consent routes stand in for state staff screens and a person's consent screen.
+    route('GET', '/api/partner/rules', async () => ({
+      status: 200,
+      body: {
+        ruleSetId: abawdRules.id,
+        monthlyHoursRequired: abawdRules.monthlyHoursRequired,
+        activities: abawdRules.hourActivities.map((a) => ({ code: a.code, label: a.label, partnerTypes: a.partnerTypes, citation: a.citation })),
+        maximumHoursInOneRecord: abawdRules.maximumHoursInOneRecord,
+        exemptions: abawdRules.exemptions.map((e) => ({ code: e.code, label: e.label, partnerTypes: e.partnerTypes, citation: e.citation })),
+        removedExemptions: abawdRules.removedExemptions.map((e) => ({ code: e.code, label: e.label, removedBy: e.removedBy })),
+      },
+    }));
     route('GET', '/api/partner/spec', async () => ({ status: 200, body: partnerApiSpec ?? {} }));
     route('POST', '/api/partner/records', async (_match, request) => ({ status: 201, body: partners.submitRecord(await readJson(request)) }));
     route('POST', '/api/admin/partners', async (_match, request) => ({ status: 201, body: partners.registerPartner(await readJson(request), caseworker) }));

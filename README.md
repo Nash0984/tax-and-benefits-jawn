@@ -116,3 +116,19 @@ Limits:
 - A figure with no citation in the rule file is refused with "I cannot confirm that".
 - The maximum allotment has no citation key of its own. It is cited under `householdShare`, the benefit formula.
 - The SNAP coverage limits listed under "What the calculation covers" apply to `snap_benefit`.
+
+## Rules page and partner portal
+
+Two pages sit beside the case manager. Both run on the same server (`npm start`).
+
+- `/rules.html` asks the cited-rules tools over HTTP: income limits, SNAP benefit steps, an ABAWD month check, and the rules in force. Every answer names its citation. An entry marked "not yet verified" is shown that way, and the open items from the research (age maximum, state dates, Indian definitions) stay visible. The routes are `GET /api/rules/tools` and `POST /api/rules/tools/{name}`.
+- The MCP server has a fifth tool, `abawd_status`: hours and exemption codes by month in, met, short, exempt or not subject out, with the rule behind each month. It does not decide whether the person received SNAP that month.
+- `/partner.html` lets a partner load a private key file, read a sign-in sheet (CSV with personId, month, activity, hours), approve each row, then sign and send in the browser. The key stays in the page. Rows with problems cannot be approved. The state still checks the signature, partner type, consent and rules on every row. The page can add hours or show an exemption and has no way to report a failure. Treatment program exemptions are held back until a legal review under 42 CFR Part 2, and the three exemptions removed by Pub. L. 119-21 are not offered. Routes: `GET /api/partner/rules` plus the existing partner routes.
+
+The browser signing needs a browser with Ed25519 in Web Crypto (current Chrome, Firefox and Safari).
+
+## Research behind the design
+
+`docs/research/` holds the working documents this build follows: the brainstorm and options, the master findings and strategy, the partner change reporting sketch, the test kit trial offer draft and the open-source contribution backlog. Design points taken from them: the person starts each share and can revoke it, records only help, only a category and dates leave a clinic, the state uses its own data first, and no risk score decides a claim.
+
+Still not built for the portal: partner and staff sign-in, a staff review queue with the case ledger from the Partner Change Reporting sketch, consent expiry, rate limits, key rotation, and a security review.
