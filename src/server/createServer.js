@@ -7,6 +7,7 @@ import { createCaseService } from '../cases/caseService.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { AppError } from '../errors.js';
 import { createPartnerService } from '../partners/partnerService.js';
+import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
 import { callTool, toolList } from '../mcp/tools.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
@@ -27,10 +28,24 @@ const SECURITY_HEADERS = {
   'x-frame-options': 'DENY',
 };
 
-function sendJson(response, status, body) {
+const SESSION_COOKIE = 'ivs_session';
+
+function readCookie(request, name) {
+  for (const part of (request.headers.cookie ?? '').split(';')) {
+    const at = part.indexOf('=');
+    if (at > 0 && part.slice(0, at).trim() === name) return part.slice(at + 1).trim();
+  }
+  return null;
+}
+
+// HttpOnly keeps the token away from page scripts. SameSite=Strict stops other sites from making the browser send it.
+const sessionCookie = (token, maxAgeSeconds) => `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAgeSeconds}`;
+
+function sendJson(response, status, body, extraHeaders = {}) {
   const text = JSON.stringify(body);
   response.writeHead(status, {
     ...SECURITY_HEADERS,
+    ...extraHeaders,
     'content-type': 'application/json; charset=utf-8',
     'cache-control': 'no-store',
     'content-length': Buffer.byteLength(text),
@@ -94,39 +109,59 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
   const cases = createCaseService({ db, ruleSets, clock });
   const partners = abawdRules ? createPartnerService({ db, rules: abawdRules, clock }) : null;
   const applications = createApplicationService({ db, employerRecords, documentStore, clock });
-  const caseworker = options.caseworkerName;
+  const staffAuth = createStaffAuth({ db, clock });
 
   const routes = [];
-  const route = (method, pattern, handler) => routes.push({ method, pattern: new RegExp(`^${pattern}$`), handler });
+  // access: 'staff' (the default, so a new route is closed until someone opens it), 'admin', 'public', or
+  // 'passwordChange' (a staff member who must still choose a new password).
+  const route = (method, pattern, handler, access = 'staff') => routes.push({ method, pattern: new RegExp(`^${pattern}$`), handler, access });
+  const publicRoute = (method, pattern, handler) => route(method, pattern, handler, 'public');
+  const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
 
-  route('GET', '/api/session', async () => ({ status: 200, body: { agencyName: options.agencyName, caseworkerName: caseworker, helpPhone: options.helpPhone ?? '' } }));
+  publicRoute('GET', '/api/session', async (_match, request) => ({
+    status: 200,
+    body: { agencyName: options.agencyName, helpPhone: options.helpPhone ?? '', user: staffAuth.userForToken(readCookie(request, SESSION_COOKIE)) },
+  }));
+  publicRoute('POST', '/api/auth/signin', async (_match, request) => {
+    const { username, password } = await readJson(request);
+    const result = staffAuth.signIn(username, password);
+    return { status: 200, body: { user: result.user }, headers: { 'set-cookie': sessionCookie(result.token, Math.floor(ABSOLUTE_TIMEOUT_MS / 1000)) } };
+  });
+  route('POST', '/api/auth/signout', async (_match, request, user) => {
+    staffAuth.signOut(readCookie(request, SESSION_COOKIE), user);
+    return { status: 200, body: { signedOut: true }, headers: { 'set-cookie': sessionCookie('', 0) } };
+  }, 'passwordChange');
+  route('POST', '/api/auth/password', async (_match, request, user) => ({ status: 200, body: staffAuth.changePassword(user, await readJson(request)) }), 'passwordChange');
+  adminRoute('GET', '/api/admin/staff', async () => ({ status: 200, body: { staff: staffAuth.listUsers() } }));
+  adminRoute('POST', '/api/admin/staff', async (_match, request, user) => ({ status: 201, body: staffAuth.createUser(await readJson(request), user.displayName) }));
+
   route('GET', '/api/cases', async () => ({ status: 200, body: { cases: cases.listCases() } }));
   route('GET', '/api/cases/([0-9]+)', async (match) => ({ status: 200, body: cases.getCase(idOf(match)) }));
-  route('PATCH', '/api/cases/([0-9]+)/household', async (match, request) => ({
+  route('PATCH', '/api/cases/([0-9]+)/household', async (match, request, user) => ({
     status: 200,
-    body: cases.updateHousehold(idOf(match), await readJson(request), caseworker),
+    body: cases.updateHousehold(idOf(match), await readJson(request), user.displayName),
   }));
-  route('POST', '/api/cases/([0-9]+)/income/confirm', async (match, request) => ({
+  route('POST', '/api/cases/([0-9]+)/income/confirm', async (match, request, user) => ({
     status: 200,
-    body: cases.confirmIncome(idOf(match), await readJson(request), caseworker),
+    body: cases.confirmIncome(idOf(match), await readJson(request), user.displayName),
   }));
-  route('POST', '/api/cases/([0-9]+)/decision', async (match, request) => {
+  route('POST', '/api/cases/([0-9]+)/decision', async (match, request, user) => {
     const body = await readJson(request);
-    const result = cases.decide(idOf(match), { ...body, idempotencyKey: request.headers['idempotency-key'] }, caseworker);
+    const result = cases.decide(idOf(match), { ...body, idempotencyKey: request.headers['idempotency-key'] }, user.displayName);
     return { status: result.replayed ? 200 : 201, body: result.case };
   });
-  route('POST', '/api/cases/([0-9]+)/escalate', async (match, request) => ({
+  route('POST', '/api/cases/([0-9]+)/escalate', async (match, request, user) => ({
     status: 200,
-    body: cases.escalate(idOf(match), await readJson(request), caseworker),
+    body: cases.escalate(idOf(match), await readJson(request), user.displayName),
   }));
-  route('POST', '/api/cases/([0-9]+)/release', async (match) => ({
+  route('POST', '/api/cases/([0-9]+)/release', async (match, _request, user) => ({
     status: 200,
-    body: cases.releaseEscalation(idOf(match), caseworker),
+    body: cases.releaseEscalation(idOf(match), user.displayName),
   }));
-  route('POST', '/api/cases/([0-9]+)/reopen', async (match, request) => ({
+  route('POST', '/api/cases/([0-9]+)/reopen', async (match, request, user) => ({
     status: 200,
-    body: cases.reopen(idOf(match), await readJson(request), caseworker),
+    body: cases.reopen(idOf(match), await readJson(request), user.displayName),
   }));
   route('GET', '/api/audit/verify', async () => ({ status: 200, body: verifyAuditLog(db) }));
 
@@ -148,8 +183,8 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
   if (abawdRules) {
     // The same cited-rules tools the MCP server offers, over HTTP for the rules page. Read-only; nothing is stored.
     const rulesContext = { clock, snapRuleSets: ruleSets, abawdRules };
-    route('GET', '/api/rules/tools', async () => ({ status: 200, body: { tools: toolList() } }));
-    route('POST', '/api/rules/tools/([a-z_]+)', async (match, request) => {
+    publicRoute('GET', '/api/rules/tools', async () => ({ status: 200, body: { tools: toolList() } }));
+    publicRoute('POST', '/api/rules/tools/([a-z_]+)', async (match, request) => {
       const outcome = callTool(match[1], await readJson(request), rulesContext);
       if (!outcome) throw new AppError(404, 'unknown_tool', 'No rules tool has that name.');
       if (outcome.isError) return { status: 422, body: { error: 'rules_refused', message: outcome.text } };
@@ -160,7 +195,7 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
   if (partners) {
     // Partner API for ABAWD hours and exemption records. Partners sign each record with their own key.
     // The admin and consent routes stand in for state staff screens and a person's consent screen.
-    route('GET', '/api/partner/rules', async () => ({
+    publicRoute('GET', '/api/partner/rules', async () => ({
       status: 200,
       body: {
         ruleSetId: abawdRules.id,
@@ -171,37 +206,37 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
         removedExemptions: abawdRules.removedExemptions.map((e) => ({ code: e.code, label: e.label, removedBy: e.removedBy })),
       },
     }));
-    route('GET', '/api/partner/spec', async () => ({ status: 200, body: partnerApiSpec ?? {} }));
-    route('POST', '/api/partner/records', async (_match, request) => ({ status: 201, body: partners.submitRecord(await readJson(request)) }));
-    route('POST', '/api/admin/partners', async (_match, request) => ({ status: 201, body: partners.registerPartner(await readJson(request), caseworker) }));
-    route('POST', '/api/admin/partners/([A-Za-z0-9-]+)/status', async (match, request) => ({
+    publicRoute('GET', '/api/partner/spec', async () => ({ status: 200, body: partnerApiSpec ?? {} }));
+    publicRoute('POST', '/api/partner/records', async (_match, request) => ({ status: 201, body: partners.submitRecord(await readJson(request)) }));
+    adminRoute('POST', '/api/admin/partners', async (_match, request, user) => ({ status: 201, body: partners.registerPartner(await readJson(request), user.displayName) }));
+    adminRoute('POST', '/api/admin/partners/([A-Za-z0-9-]+)/status', async (match, request, user) => ({
       status: 200,
-      body: partners.setPartnerStatus(match[1], (await readJson(request)).status, caseworker),
+      body: partners.setPartnerStatus(match[1], (await readJson(request)).status, user.displayName),
     }));
     route('GET', '/api/admin/partner-records', async (_match, request) => {
       const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
       return { status: 200, body: partners.listRecords(query.get('status') ?? 'pending') };
     });
-    route('POST', '/api/admin/partner-records/([A-Za-z0-9-]+)/([A-Za-z0-9-]+)/review', async (match, request) => ({
+    route('POST', '/api/admin/partner-records/([A-Za-z0-9-]+)/([A-Za-z0-9-]+)/review', async (match, request, user) => ({
       status: 200,
-      body: partners.reviewRecord(match[1], match[2], await readJson(request), caseworker),
+      body: partners.reviewRecord(match[1], match[2], await readJson(request), user.displayName),
     }));
     route('GET', '/api/admin/people/([A-Za-z0-9-]+)/ledger', async (match) => ({ status: 200, body: partners.personLedger(match[1]) }));
-    route('POST', '/api/consents', async (_match, request) => ({ status: 201, body: partners.grantConsent(await readJson(request), 'person') }));
-    route('POST', '/api/consents/revoke', async (_match, request) => ({ status: 200, body: partners.revokeConsent(await readJson(request), 'person') }));
+    publicRoute('POST', '/api/consents', async (_match, request) => ({ status: 201, body: partners.grantConsent(await readJson(request), 'person') }));
+    publicRoute('POST', '/api/consents/revoke', async (_match, request) => ({ status: 200, body: partners.revokeConsent(await readJson(request), 'person') }));
     route('GET', '/api/abawd/people/([A-Za-z0-9-]+)/months', async (match, request) => {
       const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
       return { status: 200, body: partners.monthlyStatus(match[1], query.get('from'), query.get('to')) };
     });
   }
 
-  route('GET', '/api/applications/([0-9]+)', async (match) => ({ status: 200, body: applications.getApplication(match[1]) }));
-  route('GET', '/api/applications/([0-9]+)/documents', async (match) => ({ status: 200, body: { documents: applications.listDocuments(match[1]) } }));
-  route('POST', '/api/applications/([0-9]+)/income-lookup', async (match) => ({
+  publicRoute('GET', '/api/applications/([0-9]+)', async (match) => ({ status: 200, body: applications.getApplication(match[1]) }));
+  publicRoute('GET', '/api/applications/([0-9]+)/documents', async (match) => ({ status: 200, body: { documents: applications.listDocuments(match[1]) } }));
+  publicRoute('POST', '/api/applications/([0-9]+)/income-lookup', async (match) => ({
     status: 200,
     body: applications.lookupEmployerRecord(match[1]),
   }));
-  route('POST', '/api/applications/([0-9]+)/documents', async (match, request) => {
+  publicRoute('POST', '/api/applications/([0-9]+)/documents', async (match, request) => {
     const buffer = await readBody(request, MAXIMUM_DOCUMENT_BYTES + 1024);
     let name = 'pay-stub';
     try {
@@ -211,10 +246,20 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
     }
     return { status: 201, body: applications.saveDocument(match[1], buffer, name) };
   });
-  route('POST', '/api/applications/([0-9]+)/income', async (match, request) => ({
+  publicRoute('POST', '/api/applications/([0-9]+)/income', async (match, request) => ({
     status: 201,
     body: applications.submitIncome(match[1], await readJson(request)),
   }));
+
+  // Every route outside 'public' needs a signed-in staff member. A person who must still choose a new password can do nothing else.
+  function authorize(access, request) {
+    if (access === 'public') return null;
+    const user = staffAuth.userForToken(readCookie(request, SESSION_COOKIE));
+    if (!user) throw new AppError(401, 'sign_in_required', 'Sign in to continue.');
+    if (user.mustChangePassword && access !== 'passwordChange') throw new AppError(403, 'password_change_required', 'Choose a new password before you continue.');
+    if (access === 'admin' && user.role !== 'admin') throw new AppError(403, 'admin_only', 'Only an admin can do that.');
+    return user;
+  }
 
   async function serveStatic(request, response, pathname) {
     const requested = pathname === '/' ? '/caseworker.html' : pathname;
@@ -242,12 +287,13 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
           if (candidate.method !== request.method) continue;
           const match = candidate.pattern.exec(pathname);
           if (!match) continue;
-          const result = await candidate.handler(match, request);
+          const user = authorize(candidate.access, request);
+          const result = await candidate.handler(match, request, user);
           if (result.raw) {
             response.writeHead(result.status, { ...SECURITY_HEADERS, ...result.headers, 'content-length': result.raw.length });
             response.end(result.raw);
           } else {
-            sendJson(response, result.status, result.body);
+            sendJson(response, result.status, result.body, result.headers);
           }
           return;
         }
