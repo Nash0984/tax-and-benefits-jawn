@@ -434,8 +434,19 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
   function listConsents(status = 'ending_soon') {
     const wanted = ['active', 'ending_soon', 'expired', 'revoked', 'all'];
     if (!wanted.includes(status)) throw reject(400, 'invalid_value', `status must be one of: ${wanted.join(', ')}.`);
-    const people = db.prepare('SELECT DISTINCT person_id FROM partner_consents ORDER BY person_id').all();
-    const all = people.flatMap((row) => consentsFor(row.person_id));
+
+    const at = now();
+    const soon = new Date(clock().getTime() + CONSENT_SOON_DAYS * DAY_MS).toISOString();
+    const rows = db.prepare('SELECT c.*, p.name AS partner_name FROM partner_consents c JOIN partners p ON p.id = c.partner_id ORDER BY c.id ASC').all();
+    const newest = new Map(rows.map((row) => [`${row.person_id}:${row.partner_id}`, row]));
+    const all = [...newest.values()].map((row) => {
+      let currentStatus = 'active';
+      if (row.revoked_at !== null) currentStatus = 'revoked';
+      else if (!(row.expires_at > at)) currentStatus = 'expired';
+      else if (row.expires_at <= soon) currentStatus = 'ending_soon';
+      return { personId: row.person_id, partnerId: row.partner_id, partnerName: row.partner_name, grantedAt: row.granted_at, expiresAt: row.expires_at, revokedAt: row.revoked_at, status: currentStatus };
+    });
+
     const picked = status === 'all' ? all : all.filter((consent) => consent.status === status || (status === 'active' && consent.status === 'ending_soon'));
     return { status, consents: picked.sort((a, b) => String(a.expiresAt).localeCompare(String(b.expiresAt))).slice(0, 500) };
   }
