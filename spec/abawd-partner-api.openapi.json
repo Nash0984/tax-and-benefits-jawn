@@ -1,0 +1,118 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ABAWD Community Partner Records API",
+    "version": "1.0.0",
+    "summary": "An open standard for community partners to send signed SNAP ABAWD hours and exemption records to a state.",
+    "description": "Each partner holds an Ed25519 key. The state registers the partner's public key. A partner signs each record: the signature is Ed25519 over the record written as canonical JSON (keys sorted at every level, no spaces), sent in base64. The state checks the signature, the partner's approval and type, and the person's consent before accepting a record. Exemption records carry a code and dates only, never a diagnosis.",
+    "license": { "name": "CC0-1.0", "identifier": "CC0-1.0" }
+  },
+  "paths": {
+    "/api/partner/records": {
+      "post": {
+        "summary": "Send one signed hours or exemption record",
+        "operationId": "submitRecord",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SignedRecord" } } }
+        },
+        "responses": {
+          "201": { "description": "Accepted", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Accepted" } } } },
+          "400": { "$ref": "#/components/responses/Problem" },
+          "401": { "$ref": "#/components/responses/Problem" },
+          "403": { "$ref": "#/components/responses/Problem" },
+          "409": { "$ref": "#/components/responses/Problem" },
+          "422": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    },
+    "/api/abawd/people/{personId}/months": {
+      "get": {
+        "summary": "Month-by-month status for one person, from accepted partner records (state staff only)",
+        "operationId": "monthlyStatus",
+        "parameters": [
+          { "name": "personId", "in": "path", "required": true, "schema": { "$ref": "#/components/schemas/Id" } },
+          { "name": "from", "in": "query", "required": true, "schema": { "$ref": "#/components/schemas/Month" } },
+          { "name": "to", "in": "query", "required": true, "schema": { "$ref": "#/components/schemas/Month" } }
+        ],
+        "responses": { "200": { "description": "Status by month" }, "400": { "$ref": "#/components/responses/Problem" } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Id": { "type": "string", "pattern": "^[A-Za-z0-9-]{3,64}$" },
+      "Month": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$", "examples": ["2026-10"] },
+      "Date": { "type": "string", "format": "date" },
+      "SignedRecord": {
+        "type": "object",
+        "required": ["record", "signature"],
+        "properties": {
+          "record": { "$ref": "#/components/schemas/Record" },
+          "signature": { "type": "string", "contentEncoding": "base64", "description": "Ed25519 signature over canonical JSON of record" }
+        }
+      },
+      "Record": {
+        "type": "object",
+        "required": ["schemaVersion", "recordId", "partnerId", "personId", "recordType", "issuedAt"],
+        "properties": {
+          "schemaVersion": { "const": "1.0" },
+          "recordId": { "$ref": "#/components/schemas/Id", "description": "Unique per partner. A repeat is refused." },
+          "partnerId": { "$ref": "#/components/schemas/Id" },
+          "personId": { "$ref": "#/components/schemas/Id", "description": "The state's ID for the person, given to the partner with consent." },
+          "recordType": { "enum": ["hours", "exemption"] },
+          "issuedAt": { "type": "string", "format": "date-time" },
+          "replaces": { "$ref": "#/components/schemas/Id", "description": "recordId of this partner's earlier record that this one corrects." },
+          "hours": { "$ref": "#/components/schemas/Hours" },
+          "exemption": { "$ref": "#/components/schemas/Exemption" }
+        },
+        "oneOf": [
+          { "properties": { "recordType": { "const": "hours" } }, "required": ["hours"] },
+          { "properties": { "recordType": { "const": "exemption" } }, "required": ["exemption"] }
+        ]
+      },
+      "Hours": {
+        "type": "object",
+        "required": ["month", "activity", "hours"],
+        "properties": {
+          "month": { "$ref": "#/components/schemas/Month" },
+          "activity": { "enum": ["work", "volunteer", "training"] },
+          "hours": { "type": "integer", "minimum": 0, "maximum": 744 }
+        }
+      },
+      "Exemption": {
+        "type": "object",
+        "required": ["code", "startsOn", "endsOn"],
+        "properties": {
+          "code": {
+            "enum": ["medically_unfit", "pregnant", "child_under_14", "caring_for_incapacitated", "treatment_program", "student_half_time", "indian"]
+          },
+          "startsOn": { "$ref": "#/components/schemas/Date" },
+          "endsOn": { "$ref": "#/components/schemas/Date" }
+        }
+      },
+      "Accepted": {
+        "type": "object",
+        "properties": {
+          "accepted": { "const": true },
+          "recordId": { "type": "string" },
+          "receivedAt": { "type": "string", "format": "date-time" },
+          "citation": { "type": "string" }
+        }
+      }
+    },
+    "responses": {
+      "Problem": {
+        "description": "Refused, with a code and a plain message",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": { "error": { "type": "string" }, "message": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

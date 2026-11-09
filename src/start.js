@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { verifyAuditLog } from './audit/auditLog.js';
 import { loadRuleSets } from './calculation/snapRules.js';
+import { loadAbawdRules } from './partners/abawdRules.js';
 import { openDatabase } from './database/openDatabase.js';
 import { createDocumentStore } from './documents/documentStore.js';
 import { createEmployerRecordSource } from './income/employerRecordSource.js';
@@ -29,6 +30,8 @@ const added = seedSampleCases(db, readJsonFile('sample', 'cases.json'));
 const server = createServer({
   db,
   ruleSets,
+  abawdRules: loadAbawdRules(join(root, 'rules', 'abawd', 'abawd-pl119-21.json')),
+  partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'),
   options,
   employerRecords: createEmployerRecordSource(readJsonFile('sample', 'employer-records.json')),
   documentStore: createDocumentStore(join(dataDirectory, 'uploads')),

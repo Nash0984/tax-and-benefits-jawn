@@ -65,3 +65,16 @@ npm test
 ## Earlier version
 
 `project/` holds the first version of the two screens, built for the Claude Design canvas with made-up data and no server.
+
+## ABAWD partner records (feasibility spike)
+
+A test of whether community partners can send SNAP time-limit records (ABAWD hours and exemptions) straight to a state. It is a spike to prove the parts work, not a finished product.
+
+- `spec/abawd-partner-api.openapi.json` is the open standard (OpenAPI 3.1, CC0). It defines two record types: monthly hours and an exemption with dates.
+- `rules/abawd/abawd-pl119-21.json` holds the time-limit rules after Public Law 119-21 as dated data: ages 18 to 64, a child under 14, 80 hours a month, the remaining exemptions and the three removed ones. It also says which partner types may send which records. Citations marked `"verified": false` still need a check against the statute.
+- `src/partners/` checks each record: the Ed25519 signature, that the partner is approved and its type may send that record, that the person has consented, and that the recordId is new. Every accepted or refused record goes into the audit log.
+- `scripts/partner-sign.js` is all a partner needs: `node scripts/partner-sign.js keys my-org` makes a key pair, and `node scripts/partner-sign.js sign my-org.key record.json` prints the signed body to send.
+
+Routes: `POST /api/partner/records`, `GET /api/abawd/people/{personId}/months?from=YYYY-MM&to=YYYY-MM`, `GET /api/partner/spec`. The routes `POST /api/admin/partners`, `POST /api/admin/partners/{id}/status`, `POST /api/consents` and `POST /api/consents/revoke` stand in for state staff screens and a consent screen.
+
+Not done yet: sign-in for staff and people, network access beyond this computer, rate limits, key rotation, a partner web form, and a government security review.
