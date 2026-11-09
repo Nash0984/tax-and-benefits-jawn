@@ -3,6 +3,7 @@
 import { h, api, formatDateTime, requireStaff, wireSignOut } from './shared.js';
 
 const state = { filter: 'pending', records: [], selected: null, ledger: null, busy: false };
+const endingSoon = h('section', { class: 'section' });
 const queueList = document.getElementById('queue-list');
 const queueSummary = document.getElementById('queue-summary');
 const detail = document.getElementById('detail');
@@ -37,6 +38,18 @@ function messageBox(kind, title, text) {
   return h('div', { class: `message message-${kind}`, role: kind === 'error' ? 'alert' : 'status' }, h('strong', {}, title), text ? h('p', {}, text) : null);
 }
 
+const CONSENT_LABEL = new Map([['active', ['chip-done', 'Active']], ['ending_soon', ['chip-check', 'Ends soon']], ['expired', ['chip-hold', 'Ended']], ['revoked', ['chip-hold', 'Revoked']]]);
+const day = (iso) => String(iso).slice(0, 10);
+
+function consentBox(consents) {
+  if (!consents || consents.length === 0) return null;
+  return h('div', { class: 'box' }, h('div', { class: 'box-title' }, h('strong', {}, 'Consent to share records')),
+    consents.map((consent) => {
+      const [cls, label] = CONSENT_LABEL.get(consent.status);
+      return row(consent.partnerName, h('span', {}, h('span', { class: `chip ${cls}` }, label), consent.status === 'revoked' ? ` revoked ${day(consent.revokedAt)}` : ` through ${day(consent.expiresAt)}`));
+    }));
+}
+
 function ledgerSection(ledger) {
   if (!ledger || ledger.entries.length === 0) return h('p', { class: 'section-note' }, 'No records for this person yet.');
   const entries = h('div', { class: 'table-wrap' }, h('table', { class: 'sheet' },
@@ -48,6 +61,7 @@ function ledgerSection(ledger) {
       h('td', {}, entry.flags.length === 0 ? '' : entry.flags.map((flag) => h('p', { class: 'section-note' }, flag))))))));
   const months = ledger.monthlyStatus?.months ?? [];
   return h('div', { class: 'section-body' },
+    consentBox(ledger.consents),
     ledger.needsAttention > 0 ? messageBox('warning', `${ledger.needsAttention} ${ledger.needsAttention === 1 ? 'record needs' : 'records need'} attention`, 'See the notes column.') : null,
     entries,
     months.length > 0 ? h('div', { class: 'box' }, months.map((month) => {
@@ -100,7 +114,8 @@ function render() {
   const record = state.selected;
   if (!record) {
     detail.replaceChildren(h('div', { class: 'detail-head' }, h('div', {}, h('h1', {}, 'Partner records'),
-      h('p', {}, 'Pick a record to see where it came from and everything else on file for the person. A record can add hours or show an exemption. It cannot report a failure.'))));
+      h('p', {}, 'Pick a record to see where it came from and everything else on file for the person. A record can add hours or show an exemption. It cannot report a failure.'))),
+      endingSoon);
     return;
   }
   detail.replaceChildren(...[
@@ -139,8 +154,20 @@ async function load(keepKey) {
 }
 
 filter.addEventListener('change', () => { state.filter = filter.value; state.selected = null; load(); });
+async function loadEndingSoon() {
+  try {
+    const { consents } = await api('/api/admin/consents?status=ending_soon');
+    endingSoon.replaceChildren(h('h2', {}, 'Consents ending within 30 days'),
+      consents.length === 0 ? h('p', { class: 'section-note' }, 'None.') : h('div', { class: 'box' }, consents.map((consent) => row(`${consent.partnerName}, person ${consent.personId}`, `through ${day(consent.expiresAt)}`))),
+      h('p', { class: 'section-note' }, 'After a consent ends the partner can no longer send records for that person. The person can give it again for up to a year.'));
+  } catch (error) {
+    endingSoon.replaceChildren(messageBox('error', 'Could not load consents', error.message));
+  }
+}
+
 const session = await requireStaff();
 document.getElementById('reviewer-name').textContent = session.user.displayName;
 wireSignOut(document.getElementById('sign-out'));
 render();
+loadEndingSoon();
 load();

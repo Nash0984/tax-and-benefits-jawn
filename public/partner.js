@@ -5,7 +5,7 @@ import { buildRecord, exemptionProblems, importPrivateKey, newBatchId, readSheet
 
 const HELD_BACK = new Set(['treatment_program']); // substance treatment records wait for legal review (42 CFR Part 2)
 
-const state = { partnerId: '', key: null, rules: null, rows: [], batchId: newBatchId(), nextLine: 1, confirmed: false };
+const state = { partnerId: '', key: null, rules: null, rows: [], batchId: newBatchId(), nextLine: 1, confirmed: false, notice: '' };
 const sections = document.getElementById('sections');
 const live = h('div', { 'aria-live': 'polite' });
 const reviewHost = h('div');
@@ -119,10 +119,11 @@ function reviewSection() {
   confirm.addEventListener('change', () => { state.confirmed = confirm.checked; });
   const canSend = state.key && /^[A-Za-z0-9-]{3,64}$/.test(state.partnerId) && approvedRows.length > 0;
   const sendButton = h('button', { class: 'button', type: 'button', disabled: !canSend }, `Sign and send ${approvedRows.length} ${approvedRows.length === 1 ? 'row' : 'rows'}`);
-  const progress = h('p', { class: 'section-note', role: 'status' });
+  const progress = h('p', { class: 'section-note', role: 'status' }, state.notice);
   sendButton.addEventListener('click', async () => {
     if (!confirm.checked) { progress.textContent = 'Tick the box to confirm these rows come from your own records and the people agreed to share them.'; return; }
     sendButton.disabled = true;
+    state.notice = '';
     for (const row of approvedRows) {
       try {
         const record = buildRecord({ partnerId: state.partnerId, row, recordId: recordIdFor(state.batchId, row.line), issuedAt: new Date().toISOString() });
@@ -130,6 +131,11 @@ function reviewSection() {
         await api('/api/partner/records', { method: 'POST', body });
         row.result = { ok: true, text: 'Sent' };
       } catch (error) {
+        if (error.code === 'rate_limited') {
+          // The state asked for a pause. Stop here; rows not yet tried stay approved and rows already sent are not repeated.
+          state.notice = error.message;
+          break;
+        }
         row.result = error.code === 'duplicate_record' ? { ok: true, text: 'Already sent' } : { ok: false, text: error.message };
       }
       row.approved = row.result.ok ? false : row.approved;

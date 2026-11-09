@@ -8,6 +8,7 @@ import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { AppError } from '../errors.js';
 import { createPartnerService } from '../partners/partnerService.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
+import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
@@ -105,11 +106,21 @@ function safeFileName(name) {
   return name.replace(/[^A-Za-z0-9._ -]/g, '_').slice(0, 120);
 }
 
-export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date() }) {
+export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
+
+export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {} }) {
   const cases = createCaseService({ db, ruleSets, clock });
-  const partners = abawdRules ? createPartnerService({ db, rules: abawdRules, clock }) : null;
+  const partners = abawdRules ? createPartnerService({ db, rules: abawdRules, clock, limits: partnerLimits }) : null;
   const applications = createApplicationService({ db, employerRecords, documentStore, clock });
   const staffAuth = createStaffAuth({ db, clock });
+  const limits = { ...DEFAULT_RATE_LIMITS, ...rateLimits };
+  // Public POST routes (partner records, consents, applicant uploads) are counted by the sender's address, and sign-ins have a tighter count.
+  const publicPosts = createRateLimiter({ limit: limits.publicPostsPerMinute, windowMs: 60 * 1000, clock });
+  const signIns = createRateLimiter({ limit: limits.signInsPerMinute, windowMs: 60 * 1000, clock });
+  function limitRequest(limiter, request) {
+    const turn = limiter.hit(request.socket.remoteAddress ?? 'unknown');
+    if (!turn.allowed) throw new AppError(429, 'rate_limited', `Too many requests. Wait ${turn.retryAfterSeconds} seconds and try again.`, { retryAfterSeconds: turn.retryAfterSeconds });
+  }
 
   const routes = [];
   // access: 'staff' (the default, so a new route is closed until someone opens it), 'admin', 'public', or
@@ -124,6 +135,7 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
     body: { agencyName: options.agencyName, helpPhone: options.helpPhone ?? '', user: staffAuth.userForToken(readCookie(request, SESSION_COOKIE)) },
   }));
   publicRoute('POST', '/api/auth/signin', async (_match, request) => {
+    limitRequest(signIns, request);
     const { username, password } = await readJson(request);
     const result = staffAuth.signIn(username, password);
     return { status: 200, body: { user: result.user }, headers: { 'set-cookie': sessionCookie(result.token, Math.floor(ABSOLUTE_TIMEOUT_MS / 1000)) } };
@@ -221,6 +233,10 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
       status: 200,
       body: partners.reviewRecord(match[1], match[2], await readJson(request), user.displayName),
     }));
+    route('GET', '/api/admin/consents', async (_match, request) => {
+      const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+      return { status: 200, body: partners.listConsents(query.get('status') ?? 'ending_soon') };
+    });
     route('GET', '/api/admin/people/([A-Za-z0-9-]+)/ledger', async (match) => ({ status: 200, body: partners.personLedger(match[1]) }));
     publicRoute('POST', '/api/consents', async (_match, request) => ({ status: 201, body: partners.grantConsent(await readJson(request), 'person') }));
     publicRoute('POST', '/api/consents/revoke', async (_match, request) => ({ status: 200, body: partners.revokeConsent(await readJson(request), 'person') }));
@@ -253,7 +269,10 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
 
   // Every route outside 'public' needs a signed-in staff member. A person who must still choose a new password can do nothing else.
   function authorize(access, request) {
-    if (access === 'public') return null;
+    if (access === 'public') {
+      if (request.method === 'POST') limitRequest(publicPosts, request);
+      return null;
+    }
     const user = staffAuth.userForToken(readCookie(request, SESSION_COOKIE));
     if (!user) throw new AppError(401, 'sign_in_required', 'Sign in to continue.');
     if (user.mustChangePassword && access !== 'passwordChange') throw new AppError(403, 'password_change_required', 'Choose a new password before you continue.');
@@ -303,7 +322,8 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
       await serveStatic(request, response, pathname);
     } catch (error) {
       if (error instanceof AppError) {
-        sendJson(response, error.status, { error: error.code, message: error.message, details: error.details });
+        const wait = error.status === 429 && error.details?.retryAfterSeconds ? { 'retry-after': String(error.details.retryAfterSeconds) } : {};
+        sendJson(response, error.status, { error: error.code, message: error.message, details: error.details }, wait);
       } else {
         console.error(error);
         sendJson(response, 500, { error: 'server_error', message: 'Something went wrong on this computer. Try again.' });
