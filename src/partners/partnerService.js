@@ -233,16 +233,13 @@ export function createPartnerService({ db, rules, clock = () => new Date() }) {
         signature,
         record.replaces ?? null,
       );
-      if (record.replaces !== undefined) {
-        db.prepare('UPDATE partner_records SET superseded_by = ? WHERE partner_id = ? AND record_id = ?').run(record.recordId, record.partnerId, record.replaces);
-      }
       appendAudit(db, {
         actor: `partner:${record.partnerId}`,
         event: 'partner.record_accepted',
         details: { recordId: record.recordId, personId: record.personId, recordType: record.recordType, replaces: record.replaces ?? null, citation: rule.citation },
         at: receivedAt,
       });
-      return { accepted: true, recordId: record.recordId, receivedAt, citation: rule.citation };
+      return { accepted: true, reviewStatus: 'pending', recordId: record.recordId, receivedAt, citation: rule.citation };
     });
   }
 
@@ -253,19 +250,22 @@ export function createPartnerService({ db, rules, clock = () => new Date() }) {
     if (!MONTH_PATTERN.test(from ?? '') || !MONTH_PATTERN.test(to ?? '') || from > to) throw reject(400, 'invalid_value', 'from and to must be months, YYYY-MM, with from first.');
     const months = monthsBetween(from, to);
     if (months.length > MAXIMUM_STATUS_MONTHS) throw reject(400, 'invalid_value', `Ask for ${MAXIMUM_STATUS_MONTHS} months or fewer.`);
-    const records = db.prepare('SELECT * FROM partner_records WHERE person_id = ? AND superseded_by IS NULL').all(personId);
+    const records = db.prepare("SELECT * FROM partner_records WHERE person_id = ? AND superseded_by IS NULL AND review_status = 'approved'").all(personId);
+    const pendingRows = db.prepare("SELECT * FROM partner_records WHERE person_id = ? AND review_status = 'pending'").all(personId);
     const result = months.map((month) => {
       const { first, last } = monthBounds(month);
       const exemptions = records.filter((row) => row.record_type === 'exemption' && row.starts_on <= last && row.ends_on >= first);
       const hourRows = records.filter((row) => row.record_type === 'hours' && row.month === month);
       const hours = hourRows.reduce((sum, row) => sum + row.hours, 0);
       const sources = (rows) => rows.map((row) => ({ partnerId: row.partner_id, recordId: row.record_id }));
+      const pending = pendingRows.filter((row) => (row.record_type === 'hours' ? row.month === month : row.starts_on <= last && row.ends_on >= first)).length;
       if (exemptions.length > 0) {
         return {
           month,
           status: 'exempt',
           exemptions: exemptions.map((row) => ({ code: row.exemption_code, citation: exemptionByCode.get(row.exemption_code)?.citation ?? null })),
           hours,
+          pendingRecords: pending,
           sources: sources([...exemptions, ...hourRows]),
         };
       }
@@ -274,6 +274,7 @@ export function createPartnerService({ db, rules, clock = () => new Date() }) {
         status: hours >= rules.monthlyHoursRequired ? 'met' : 'short',
         hours,
         hoursRequired: rules.monthlyHoursRequired,
+        pendingRecords: pending,
         sources: sources(hourRows),
       };
     });
@@ -285,9 +286,105 @@ export function createPartnerService({ db, rules, clock = () => new Date() }) {
       shortMonths,
       countableMonthsAllowed: rules.countableMonthsAllowed,
       periodMonths: rules.periodMonths,
-      note: 'A short month counts toward the time limit only if the person received SNAP that month. The state decides that from the case file.',
+      note: 'Counts only records staff approved. A short month counts toward the time limit only if the person received SNAP that month. The state decides that from the case file.',
     };
   }
 
-  return { registerPartner, setPartnerStatus, grantConsent, revokeConsent, submitRecord, monthlyStatus };
+
+  const summarize = (row) => (row.record_type === 'hours' ? { month: row.month, activity: row.activity, hours: row.hours } : { code: row.exemption_code, startsOn: row.starts_on, endsOn: row.ends_on });
+  const citationFor = (row) => (row.record_type === 'hours' ? activityByCode.get(row.activity)?.citation : exemptionByCode.get(row.exemption_code)?.citation) ?? null;
+
+  function describeRow(row) {
+    return {
+      partnerId: row.partner_id,
+      partnerName: row.partner_name,
+      partnerType: row.partner_type,
+      recordId: row.record_id,
+      personId: row.person_id,
+      recordType: row.record_type,
+      detail: summarize(row),
+      citation: citationFor(row),
+      issuedAt: row.issued_at,
+      receivedAt: row.received_at,
+      replaces: row.replaces_record_id,
+      supersededBy: row.superseded_by,
+      reviewStatus: row.review_status,
+      reviewedBy: row.reviewed_by,
+      reviewedAt: row.reviewed_at,
+      reviewNote: row.review_note,
+    };
+  }
+
+  const REVIEW_STATUSES = ['pending', 'approved', 'declined'];
+
+  // The review queue: oldest first. No score ranks it, so a claim is never ordered by a guess about the person.
+  function listRecords(status = 'pending') {
+    if (status !== 'all' && !REVIEW_STATUSES.includes(status)) throw reject(400, 'invalid_value', 'status must be pending, approved, declined or all.');
+    const rows = db
+      .prepare(
+        `SELECT r.*, p.name AS partner_name, p.partner_type AS partner_type FROM partner_records r JOIN partners p ON p.id = r.partner_id
+         WHERE (? = 'all' OR r.review_status = ?) ORDER BY r.received_at ASC, r.id ASC LIMIT 500`,
+      )
+      .all(status, status);
+    return { status, records: rows.map(describeRow) };
+  }
+
+  // Staff approve or decline one received record. Only approved records count in the monthly status. A decline needs a reason.
+  function reviewRecord(partnerId, recordId, { decision, note } = {}, actor) {
+    requireId(partnerId, 'Partner ID');
+    requireId(recordId, 'Record ID');
+    if (!['approve', 'decline'].includes(decision)) throw reject(400, 'invalid_value', 'decision must be approve or decline.');
+    const cleanNote = typeof note === 'string' ? note.trim() : '';
+    if (cleanNote.length > 500) throw reject(400, 'invalid_value', 'The note is 500 characters or fewer.');
+    if (decision === 'decline' && cleanNote === '') throw reject(400, 'note_required', 'Say why the record is declined.');
+    const row = db.prepare('SELECT * FROM partner_records WHERE partner_id = ? AND record_id = ?').get(partnerId, recordId);
+    if (!row) throw reject(404, 'record_not_found', 'No such record.');
+    if (row.review_status !== 'pending') throw reject(409, 'already_reviewed', `This record was already ${row.review_status}.`);
+    return withTransaction(db, () => {
+      const at = now();
+      const status = decision === 'approve' ? 'approved' : 'declined';
+      if (status === 'approved' && row.replaces_record_id !== null) {
+        const old = db.prepare('SELECT * FROM partner_records WHERE partner_id = ? AND record_id = ?').get(partnerId, row.replaces_record_id);
+        if (old.superseded_by) throw reject(409, 'already_replaced', 'The record this one corrects was already replaced.');
+        db.prepare('UPDATE partner_records SET superseded_by = ? WHERE partner_id = ? AND record_id = ?').run(recordId, partnerId, row.replaces_record_id);
+      }
+      db.prepare('UPDATE partner_records SET review_status = ?, reviewed_by = ?, reviewed_at = ?, review_note = ? WHERE partner_id = ? AND record_id = ?').run(
+        status,
+        actor,
+        at,
+        cleanNote === '' ? null : cleanNote,
+        partnerId,
+        recordId,
+      );
+      appendAudit(db, { actor, event: `partner.record_${status}`, details: { partnerId, recordId, personId: row.person_id, recordType: row.record_type, note: cleanNote }, at });
+      return { partnerId, recordId, reviewStatus: status, reviewedBy: actor, reviewedAt: at };
+    });
+  }
+
+  // The case ledger for one person: every record with its source, who reviewed it, and what still needs a person's attention.
+  function personLedger(personId) {
+    requireId(personId, 'Person ID');
+    const rows = db
+      .prepare(
+        `SELECT r.*, p.name AS partner_name, p.partner_type AS partner_type, p.status AS partner_status FROM partner_records r JOIN partners p ON p.id = r.partner_id
+         WHERE r.person_id = ? ORDER BY COALESCE(r.month, r.starts_on) ASC, r.received_at ASC, r.id ASC`,
+      )
+      .all(personId);
+    const consentActive = (partnerId) => Boolean(db.prepare('SELECT 1 FROM partner_consents WHERE person_id = ? AND partner_id = ? AND revoked_at IS NULL').get(personId, partnerId));
+    const entries = rows.map((row) => {
+      const flags = [];
+      if (row.review_status === 'pending') flags.push('Waiting for staff review');
+      if (row.superseded_by) flags.push(`Replaced by ${row.superseded_by}`);
+      if (row.review_status === 'approved' && row.partner_status !== 'approved') flags.push('The sending partner is now suspended. Review this record again.');
+      if (row.review_status === 'approved' && !consentActive(row.partner_id)) flags.push('The person has revoked consent for this partner. Review this record again.');
+      if (citationFor(row) === null) flags.push('No citation in the rule file');
+      return { ...describeRow(row), flags };
+    });
+    const months = [...new Set(rows.map((row) => row.month ?? row.starts_on.slice(0, 7)))].sort();
+    const span = months.length > 0 ? monthsBetween(months[0], months[months.length - 1]).slice(0, MAXIMUM_STATUS_MONTHS) : [];
+    const status = span.length > 0 ? monthlyStatus(personId, span[0], span[span.length - 1]) : null;
+    return { personId, entries, needsAttention: entries.filter((entry) => entry.flags.some((flag) => !flag.startsWith('Replaced'))).length, monthlyStatus: status };
+  }
+
+  return { registerPartner, setPartnerStatus, grantConsent, revokeConsent, submitRecord, monthlyStatus, listRecords, reviewRecord, personLedger };
 }

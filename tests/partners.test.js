@@ -14,6 +14,15 @@ function signed(record, privateKey) {
 }
 
 let counter = 0;
+
+// Staff approve every pending record for these partners, as the review queue would.
+async function approveAllPending(app) {
+  const { json } = await app.call('/api/admin/partner-records?status=pending');
+  for (const record of json.records) {
+    const result = await app.call(`/api/admin/partner-records/${record.partnerId}/${record.recordId}/review`, { method: 'POST', body: { decision: 'approve' } });
+    assert.equal(result.status, 200, result.text);
+  }
+}
 function hoursRecord(partnerId, personId, month, hours, activity, extra = {}) {
   counter += 1;
   return {
@@ -132,6 +141,7 @@ describe('ABAWD partner records API', () => {
     assert.equal((await send(signed(first, foodBank.privateKey))).status, 201);
     const fix = hoursRecord('food-bank-1', 'person-100', '2026-07', 85, 'volunteer', { replaces: first.recordId });
     assert.equal((await send(signed(fix, foodBank.privateKey))).status, 201);
+    await approveAllPending(app);
     const { json } = await app.call('/api/abawd/people/person-100/months?from=2026-07&to=2026-07');
     assert.equal(json.months[0].hours, 85);
     assert.equal(json.months[0].status, 'met');
@@ -143,6 +153,7 @@ describe('ABAWD partner records API', () => {
       (await send(signed(exemptionRecord('clinic-1', 'person-100', 'medically_unfit', '2026-10-15', '2026-11-30'), clinic.privateKey))).status,
       201,
     );
+    await approveAllPending(app);
     const { status, json } = await app.call('/api/abawd/people/person-100/months?from=2026-08&to=2026-11');
     assert.equal(status, 200);
     const byMonth = Object.fromEntries(json.months.map((item) => [item.month, item]));

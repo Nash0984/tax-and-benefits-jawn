@@ -104,6 +104,10 @@ CREATE TABLE IF NOT EXISTS partner_records (
   signature TEXT NOT NULL,
   replaces_record_id TEXT,
   superseded_by TEXT,
+  review_status TEXT NOT NULL DEFAULT 'pending' CHECK (review_status IN ('pending', 'approved', 'declined')),
+  reviewed_by TEXT,
+  reviewed_at TEXT,
+  review_note TEXT,
   UNIQUE (partner_id, record_id)
 );
 
@@ -121,11 +125,24 @@ CREATE TABLE IF NOT EXISTS audit_log (
 );
 `;
 
+// A database made before staff review existed has no review columns. Its records were already counted, so they
+// are marked approved by "migration" and keep counting; every record received from now on starts as pending.
+function addReviewColumns(db) {
+  const columns = db.prepare('PRAGMA table_info(partner_records)').all().map((column) => column.name);
+  if (columns.includes('review_status')) return;
+  db.exec(`ALTER TABLE partner_records ADD COLUMN review_status TEXT NOT NULL DEFAULT 'pending' CHECK (review_status IN ('pending', 'approved', 'declined'));
+    ALTER TABLE partner_records ADD COLUMN reviewed_by TEXT;
+    ALTER TABLE partner_records ADD COLUMN reviewed_at TEXT;
+    ALTER TABLE partner_records ADD COLUMN review_note TEXT;
+    UPDATE partner_records SET review_status = 'approved', reviewed_by = 'migration', reviewed_at = received_at;`);
+}
+
 export function openDatabase(path) {
   const db = new DatabaseSync(path);
   db.exec('PRAGMA foreign_keys = ON');
   if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
   db.exec(SCHEMA);
+  addReviewColumns(db);
   return db;
 }
 
