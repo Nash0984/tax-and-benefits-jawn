@@ -399,6 +399,12 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     }
     return { status: 201, body: staffAuth.issueClerkLink(match[1], `staff:${user.id}`) };
   });
+  adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/details', async (match, request) => {
+    const input = await readJson(request);
+    // Recheck after reading the body so a revoked administrator cannot submit a delayed write.
+    const user = authorize('admin', request);
+    return { status: 200, body: staffAuth.updateUser(match[1], input, `staff:${user.id}`) };
+  });
   adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/status', async (match, request, user) => {
     const input = await readJson(request);
     if (Object.keys(input).join(',') !== 'disabled' || typeof input.disabled !== 'boolean') {

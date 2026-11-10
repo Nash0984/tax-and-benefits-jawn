@@ -31,6 +31,7 @@ test('every staff management API rejects anonymous, unapproved, caseworker and d
     ['/api/admin/staff', post(grant('created'))],
     ['/api/admin/staff/worker/link', post({ identityVerified: true })],
     ['/api/admin/staff/worker/status', post({ disabled: true })],
+    ['/api/admin/staff/worker/details', post({ displayName: 'Corrected Staff', role: 'admin' })],
   ];
   for (const [id, expected] of [[null, 401], ['user_Unapproved', 403], ['user_Worker', 403]]) {
     app.identity(id);
@@ -290,4 +291,170 @@ test('staff history follows exact-host agency permissions and ignores forged sco
   assert.equal((await app.call('/api/admin/staff/history', { anonymous: true, headers: { host: 'untrusted.invalid' } })).status, 403);
   assert.equal(verifyAuditLog(app.db).ok, true);
   assert.equal(verifyAuditLog(alternateDb).ok, true);
+});
+
+test('editing a linked grant preserves IDs, credentials, case history and audit attribution while permissions change next request', async (t) => {
+  const app = await clerkApp(t);
+  app.identity('user_Admin');
+  const before = app.db.prepare("SELECT * FROM staff_users WHERE username = 'worker'").get();
+  const cases = app.db.prepare('SELECT * FROM cases ORDER BY id').all();
+  const audit = app.db.prepare('SELECT * FROM audit_log ORDER BY seq').all();
+  const edited = await app.call('/api/admin/staff/worker/details', post({ displayName: '  Corrected Staff  ', role: 'admin' }));
+  assert.equal(edited.status, 200);
+  assert.equal(edited.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(edited.json.user, {
+    id: before.id, username: 'worker', displayName: 'Corrected Staff', role: 'admin', isOwner: false, mustChangePassword: false,
+  });
+  assert.equal(/password|clerk_user_id|code_hash/.test(edited.text.replace('mustChangePassword', '')), false);
+  const after = app.db.prepare("SELECT * FROM staff_users WHERE username = 'worker'").get();
+  assert.deepEqual({ ...after }, { ...before, display_name: 'Corrected Staff', role: 'admin' });
+  assert.deepEqual(app.db.prepare('SELECT * FROM cases ORDER BY id').all(), cases);
+  assert.deepEqual(app.db.prepare('SELECT * FROM audit_log ORDER BY seq LIMIT ?').all(audit.length), audit);
+  const event = app.db.prepare('SELECT * FROM audit_log ORDER BY seq DESC LIMIT 1').get();
+  assert.equal(event.event, 'staff.updated');
+  assert.equal(event.actor, 'staff:1');
+  assert.deepEqual(JSON.parse(event.details_json), {
+    userId: before.id, username: 'worker',
+    before: { displayName: 'Plain Caseworker', role: 'caseworker' },
+    after: { displayName: 'Corrected Staff', role: 'admin' },
+  });
+  assert.equal(/password|clerk|code|token/.test(event.details_json), false);
+  const history = await app.call('/api/admin/staff/history', { anonymous: true });
+  assert.deepEqual(history.json.history[0], {
+    actor: 'tester', targetAccount: 'worker', action: 'Staff details or role updated', timestamp: event.at,
+  });
+  assert.equal(history.text.includes('Corrected Staff'), false, 'History must not return raw before/after details');
+  app.identity('user_Worker');
+  assert.equal((await app.call('/api/admin/staff', { anonymous: true })).status, 200);
+  assert.equal((await app.call('/api/session', { anonymous: true })).json.user.displayName, 'Corrected Staff');
+  app.identity('user_Admin');
+  assert.equal((await app.call('/api/admin/staff/worker/details', post({ displayName: 'Corrected Staff', role: 'caseworker' }))).status, 200);
+  app.identity('user_Worker');
+  assert.equal((await app.call('/api/admin/staff', { anonymous: true })).status, 403);
+  assert.equal((await app.call('/api/cases', { anonymous: true })).status, 200);
+  assert.equal(verifyAuditLog(app.db).ok, true);
+});
+
+test('detail edits reject invalid and extra fields atomically, including ownership, status and identity changes', async (t) => {
+  const app = await clerkApp(t);
+  app.identity('user_Admin');
+  const input = { displayName: 'Corrected Staff', role: 'caseworker' };
+  const before = app.db.prepare('SELECT * FROM staff_users').all();
+  const audit = app.db.prepare('SELECT * FROM audit_log ORDER BY seq').all();
+  for (const body of [
+    {}, null, [], 'wrong', { ...input, role: 'owner' }, { ...input, role: null },
+    { ...input, displayName: '' }, { ...input, displayName: '   ' },
+    { ...input, displayName: 42 }, { ...input, displayName: 'x'.repeat(101) },
+    ...['id', 'username', 'isOwner', 'is_owner', 'clerk_user_id', 'clerkUserId', 'disabled', 'agencyId', 'password', 'code'].map((key) => ({ ...input, [key]: 'forged' })),
+  ]) {
+    assert.equal((await app.call('/api/admin/staff/worker/details', post(body))).status, 400);
+  }
+  assert.equal((await app.call('/api/admin/staff/missing/details', post(input))).status, 404);
+  assert.deepEqual(app.db.prepare('SELECT * FROM staff_users').all(), before);
+  assert.deepEqual(app.db.prepare('SELECT * FROM audit_log ORDER BY seq').all(), audit);
+  assert.equal((await app.call('/api/admin/staff/worker/details', {
+    ...post(input), headers: { origin: 'https://untrusted.invalid' },
+  })).status, 403);
+});
+
+test('self-demotion protects the last active admin and otherwise ends admin access on the next request', async (t) => {
+  const app = await clerkApp(t);
+  app.identity('user_Admin');
+  const edit = () => app.call('/api/admin/staff/tester/details', post({ displayName: 'Former Admin', role: 'caseworker' }));
+  assert.equal((await edit()).json.error, 'last_admin');
+  app.staff.createUser({ username: 'inactiveadmin', displayName: 'Disabled Admin', role: 'admin', password: TEST_PASSWORD }, 'test');
+  app.staff.setDisabled('inactiveadmin', true, 'test');
+  assert.equal((await edit()).json.error, 'last_admin', 'Disabled administrators cannot satisfy the active-admin guard');
+  // A disabled administrator can still have their details/role corrected without being re-enabled.
+  assert.equal((await app.call('/api/admin/staff/inactiveadmin/details', post({ displayName: 'Inactive Staff', role: 'caseworker' }))).status, 200);
+  assert.equal(app.staff.listUsers().find((u) => u.username === 'inactiveadmin').disabled, true);
+  app.staff.createUser({ username: 'activeadmin', displayName: 'Active Admin', role: 'admin', password: TEST_PASSWORD }, 'test');
+  assert.equal((await edit()).status, 200);
+  assert.equal((await app.call('/api/admin/staff', { anonymous: true })).status, 403);
+  assert.equal((await edit()).status, 403);
+  assert.equal((await app.call('/api/cases', { anonymous: true })).status, 200);
+  assert.equal((await app.call('/api/session', { anonymous: true })).json.user.role, 'caseworker');
+});
+
+test('owners can correct names but nobody can demote, transfer or remove ownership through edits', async (t) => {
+  const app = await clerkApp(t);
+  app.staff.assignOwner('tester', 'test');
+  app.identity('user_Admin');
+  assert.equal((await app.call('/api/admin/staff/worker/details', post({ displayName: 'Other Admin', role: 'admin' }))).status, 200);
+  for (const identity of ['user_Admin', 'user_Worker']) {
+    app.identity(identity);
+    assert.equal((await app.call('/api/admin/staff/tester/details', post({ displayName: 'Owner Name', role: 'caseworker' }))).json.error, 'owner_protected');
+    assert.equal((await app.call('/api/admin/staff/tester/details', post({ displayName: 'Owner Name', role: 'admin', isOwner: false }))).status, 400);
+  }
+  assert.equal((await app.call('/api/admin/staff/tester/details', post({ displayName: 'Owner Name', role: 'admin' }))).status, 200);
+  assert.equal(app.staff.userForClerkId('user_Admin').isOwner, true);
+  assert.equal(app.staff.userForClerkId('user_Worker').isOwner, false);
+  assert.equal(verifyAuditLog(app.db).ok, true);
+});
+
+test('disabled and unlinked grant edits preserve status and pending codes; no-op edits create no audit event', async (t) => {
+  const app = await clerkApp(t);
+  app.identity('user_Admin');
+  const issued = app.staff.createClerkGrant(grant('pendingedit'), 'staff:1');
+  const links = app.db.prepare('SELECT * FROM staff_clerk_links').all();
+  const body = { displayName: 'Pending Administrator', role: 'admin' };
+  assert.equal((await app.call('/api/admin/staff/pendingedit/details', post(body))).status, 200);
+  assert.deepEqual(app.db.prepare('SELECT * FROM staff_clerk_links').all(), links);
+  const audit = app.db.prepare('SELECT * FROM audit_log').all();
+  assert.equal((await app.call('/api/admin/staff/pendingedit/details', post(body))).status, 200);
+  assert.deepEqual(app.db.prepare('SELECT * FROM audit_log').all(), audit);
+  app.identity('user_PendingEdit');
+  assert.equal((await app.call('/api/staff/link', post({ code: issued.link.code }))).json.user.role, 'admin');
+  app.identity('user_Admin');
+  app.staff.setDisabled('pendingedit', true, 'staff:1');
+  const before = app.db.prepare("SELECT * FROM staff_users WHERE username = 'pendingedit'").get();
+  assert.equal((await app.call('/api/admin/staff/pendingedit/details', post({ displayName: 'Still Disabled', role: 'caseworker' }))).status, 200);
+  const after = app.db.prepare("SELECT * FROM staff_users WHERE username = 'pendingedit'").get();
+  assert.deepEqual({ ...after }, { ...before, display_name: 'Still Disabled', role: 'caseworker' });
+  app.identity('user_PendingEdit');
+  assert.equal((await app.call('/api/cases', { anonymous: true })).status, 403);
+  assert.equal((await app.call('/api/admin/staff/worker/details', post(body))).status, 403);
+});
+
+test('edits authorize and mutate only the exact-host agency, ignoring forged scope and metadata', async (t) => {
+  const app = await clerkApp(t, { multiAgency: true });
+  const altDb = app.agencyDbs.get('synthetic-alt');
+  const alternate = createStaffAuth({ db: altDb });
+  app.link(alternate, 'worker', 'user_Admin');
+  app.link(alternate, 'tester', 'user_AltAdmin');
+  app.identity('user_Admin');
+  const before = altDb.prepare('SELECT * FROM staff_users').all();
+  const altAudit = altDb.prepare('SELECT * FROM audit_log').all();
+  const body = { displayName: 'Default Only', role: 'admin' };
+  const forged = { 'x-forwarded-host': 'synthetic-alt.localhost', 'x-agency-id': 'synthetic-alt', 'x-clerk-role': 'admin' };
+  assert.equal((await app.call('/api/admin/staff/worker/details?agencyId=synthetic-alt', { ...post(body), headers: forged })).status, 200);
+  assert.deepEqual(altDb.prepare('SELECT * FROM staff_users').all(), before);
+  assert.deepEqual(altDb.prepare('SELECT * FROM audit_log').all(), altAudit);
+  const otherHost = { host: 'synthetic-alt.localhost', 'x-forwarded-host': 'synthetic-demo.localhost', 'x-clerk-role': 'admin' };
+  assert.equal((await app.call('/api/admin/staff/worker/details', { ...post(body), headers: otherHost })).status, 403);
+  app.staff.createClerkGrant(grant('onlyprimary'), 'staff:1');
+  app.identity('user_AltAdmin');
+  assert.equal((await app.call('/api/admin/staff/onlyprimary/details', { ...post(body), headers: otherHost })).status, 404);
+  assert.equal((await app.call('/api/admin/staff/worker/details', { ...post({ ...body, displayName: 'Alternate Only' }), headers: otherHost })).status, 200);
+  assert.equal(app.staff.listUsers().find((u) => u.username === 'worker').displayName, 'Default Only');
+  assert.equal(alternate.listUsers().find((u) => u.username === 'worker').displayName, 'Alternate Only');
+  assert.equal((await app.call('/api/admin/staff/worker/details', post(body))).status, 403);
+  assert.equal(verifyAuditLog(app.db).ok, true);
+  assert.equal(verifyAuditLog(altDb).ok, true);
+});
+
+test('legacy local sessions also pick up corrected names and permissions without replacement sessions', async (t) => {
+  const app = await startTestServer();
+  t.after(() => app.close());
+  const worker = await app.signIn('worker');
+  assert.equal((await app.call('/api/admin/staff/worker/details', {
+    method: 'POST', body: { displayName: 'Local Admin', role: 'admin' },
+  })).status, 200);
+  assert.equal((await app.call('/api/admin/staff', { as: worker.cookie })).status, 200);
+  assert.equal((await app.call('/api/session', { as: worker.cookie })).json.user.displayName, 'Local Admin');
+  assert.equal((await app.call('/api/admin/staff/worker/details', {
+    method: 'POST', body: { displayName: 'Local Worker', role: 'caseworker' },
+  })).status, 200);
+  assert.equal((await app.call('/api/admin/staff', { as: worker.cookie })).status, 403);
+  assert.equal((await app.call('/api/cases', { as: worker.cookie })).status, 200);
 });

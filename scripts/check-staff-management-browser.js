@@ -22,8 +22,14 @@ for (let index = 0; index < 55; index++) {
   appendAudit(app.db, { actor: 'staff:1', event: 'staff.enabled', details: { username: 'worker' } });
 }
 let historyMode = 'normal';
+let detailsMode = 'normal';
 let historyRequests = 0;
 const fixture = createServer(async (request, response) => {
+  if (request.url.endsWith('/details') && detailsMode === 'error') {
+    response.writeHead(503, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+    response.end(JSON.stringify({ message: 'Synthetic save failure' }));
+    return;
+  }
   if (request.url.startsWith('/api/admin/staff/history')) {
     historyRequests++;
     if (historyMode !== 'normal') {
@@ -156,7 +162,14 @@ try {
   await evaluate("document.querySelector('#refresh-staff-history').click()");
   await wait("document.querySelectorAll('.staff-history-entry').length === 50");
   assert.equal(await evaluate("Array.from(document.querySelectorAll('.staff-row')).find(row=>row.textContent.includes('@tester')).textContent.includes('Owner')"), true);
-  assert.equal(await evaluate("Array.from(document.querySelectorAll('.staff-row')).find(row=>row.textContent.includes('@tester')).querySelectorAll('button').length"), 0);
+  assert.equal(await evaluate("Array.from(document.querySelectorAll('.staff-row')).find(row=>row.textContent.includes('@tester')).querySelectorAll('button').length"), 1);
+  await evaluate("document.querySelector('#edit-staff-tester').click()");
+  assert.equal(await evaluate("document.activeElement.id"), 'edit-name-tester');
+  assert.equal(await evaluate("document.querySelector('#edit-role-tester').disabled"), true);
+  await evaluate("document.querySelector('#edit-name-tester').value='Corrected Owner';document.querySelector('#edit-name-tester').dispatchEvent(new Event('input'));document.querySelector('#edit-name-tester').form.requestSubmit()");
+  await wait("document.querySelector('#staff-actor').textContent.includes('Corrected Owner')");
+  await wait("!document.querySelector('#create-submit').disabled");
+  assert.equal(app.staff.userForClerkId('user_BrowserAdmin').isOwner, true);
   await evaluate("document.querySelector('#username').value='browserworker';document.querySelector('#displayName').value='Synthetic Browser Worker';document.querySelector('#create-form').requestSubmit();");
   assert.equal(app.staff.countUsers(), 2, 'Unchecked identity verification must prevent creation');
   await evaluate("document.querySelector('#identityVerified').focus()");
@@ -189,22 +202,63 @@ try {
   await key('Enter', 'Enter', 13);
   await wait(`${rowFor}?.textContent.includes('Disabled')`);
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM staff_clerk_links').get().n, 0);
+  await evaluate("document.querySelector('#edit-staff-browserworker').click()");
+  await evaluate("document.querySelector('#edit-name-browserworker').value='Disabled Corrected Staff';document.querySelector('#edit-name-browserworker').dispatchEvent(new Event('input'));document.querySelector('#edit-name-browserworker').form.requestSubmit()");
+  await wait(`${rowFor}?.textContent.includes('Disabled Corrected Staff') && !document.querySelector('#create-submit').disabled`);
+  assert.equal(app.staff.listUsers().find((user) => user.username === 'browserworker').disabled, true);
   await evaluate(`Array.from(${rowFor}.querySelectorAll('button')).find(b=>b.textContent==='Enable staff').click()`);
   await wait(`${rowFor}?.textContent.includes('Enabled') && !document.querySelector('#create-submit').disabled`);
   assert.equal(app.staff.listUsers().find((user) => user.username === 'browserworker').linkExpiresAt, null);
   await wait("document.querySelector('.staff-history-entry')?.textContent.includes('Staff access enabled')");
   assert.equal(await evaluate("document.querySelector('#staff-history').textContent.includes('browserworker')"), true);
+  // Cancel is non-mutating and returns keyboard focus to the edit action.
+  await evaluate("document.querySelector('#edit-staff-browserworker').click();document.querySelector('#edit-name-browserworker').value='Discard this';document.querySelector('#edit-name-browserworker').dispatchEvent(new Event('input'));Array.from(document.querySelector('#edit-name-browserworker').form.querySelectorAll('button')).find(b=>b.textContent==='Cancel').click()");
+  assert.equal(await evaluate("document.activeElement.id"), 'edit-staff-browserworker');
+  assert.equal(app.staff.listUsers().find((user) => user.username === 'browserworker').displayName, 'Disabled Corrected Staff');
+  await evaluate("document.querySelector('#edit-staff-browserworker').click();document.querySelector('#edit-name-browserworker').value='Retained Edit';document.querySelector('#edit-name-browserworker').dispatchEvent(new Event('input'));document.querySelector('#edit-role-browserworker').value='admin';document.querySelector('#edit-role-browserworker').dispatchEvent(new Event('change'));document.querySelector('#edit-name-browserworker').form.requestSubmit()");
+  assert.equal(app.staff.listUsers().find((user) => user.username === 'browserworker').role, 'caseworker', 'Unchecked role confirmation must block saving');
+  assert.equal(await evaluate("document.querySelector('#edit-name-browserworker').value"), 'Retained Edit');
+  detailsMode = 'error';
+  await evaluate("document.querySelector('#edit-name-browserworker').form.querySelector('input[type=checkbox]').click();document.querySelector('#edit-name-browserworker').form.requestSubmit()");
+  await wait("document.querySelector('#page-notice').textContent.includes('Synthetic save failure') && !document.querySelector('#create-submit').disabled");
+  assert.equal(await evaluate("document.querySelector('#edit-name-browserworker').value"), 'Retained Edit');
+  assert.equal(await evaluate("document.querySelector('#edit-role-browserworker').value"), 'admin');
+  detailsMode = 'normal';
+  await evaluate("document.querySelector('#edit-name-browserworker').form.requestSubmit()");
+  await wait(`${rowFor}?.textContent.includes('Retained Edit') && !document.querySelector('#create-submit').disabled`);
+  assert.equal(app.staff.listUsers().find((user) => user.username === 'browserworker').role, 'admin');
+  await wait("document.querySelector('.staff-history-entry')?.textContent.includes('Staff details or role updated')");
+  await evaluate("document.querySelector('#edit-staff-browserworker').click()");
   await mkdir('generated-artifacts', { recursive: true });
   for (const width of [390, 768, 820, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
     await delay(100);
     assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Page overflow at ${width}px`);
     assert.equal(await evaluate("Array.from(document.querySelectorAll('input,select')).filter(el=>!el.labels?.length && !el.getAttribute('aria-label')).length"), 0);
+    await evaluate("document.querySelector('#edit-name-browserworker').scrollIntoView()");
+    const editImage = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70, captureBeyondViewport: false });
+    await writeFile(`generated-artifacts/staff-edit-${width}.jpg`, Buffer.from(editImage.data, 'base64'));
     await evaluate("document.querySelector('#history-heading').scrollIntoView()");
     assert.equal(await evaluate("Array.from(document.querySelectorAll('.staff-history-field')).every(el=>el.scrollWidth<=el.clientWidth)"), true, `History content overflow at ${width}px`);
     const image = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70, captureBeyondViewport: false });
     await writeFile(`generated-artifacts/staff-management-${width}.jpg`, Buffer.from(image.data, 'base64'));
   }
+  // Promote a linked worker, then verify the self-demotion confirmation and immediate restricted screen.
+  await evaluate("Array.from(document.querySelector('#edit-name-browserworker').form.querySelectorAll('button')).find(b=>b.textContent==='Cancel').click();document.querySelector('#edit-staff-worker').click();document.querySelector('#edit-role-worker').value='admin';document.querySelector('#edit-role-worker').dispatchEvent(new Event('change'));document.querySelector('#edit-name-worker').form.querySelector('input[type=checkbox]').click();document.querySelector('#edit-name-worker').form.requestSubmit()");
+  await wait("!document.querySelector('#edit-name-worker') && !document.querySelector('#create-submit').disabled");
+  assert.equal(app.staff.userForClerkId('user_BrowserWorker').role, 'admin');
+  await evaluate(`fetch('/api/auth/signin',{method:'POST',body:JSON.stringify({username:'worker',password:${JSON.stringify(TEST_PASSWORD)}})}).then(()=>location.reload())`);
+  await wait("document.querySelectorAll('.staff-row').length === 3 && !document.querySelector('#create-submit').disabled");
+  await wait("document.querySelectorAll('.staff-history-entry').length === 50");
+  await evaluate("document.querySelector('#edit-staff-worker').click();document.querySelector('#edit-role-worker').value='caseworker';document.querySelector('#edit-role-worker').dispatchEvent(new Event('change'))");
+  assert.equal(await evaluate("document.querySelector('#edit-name-worker').form.textContent.includes('I will lose staff-management access')"), true);
+  const beforeDemotion = historyRequests;
+  await evaluate("document.querySelector('#edit-name-worker').form.querySelector('input[type=checkbox]').click();document.querySelector('#edit-name-worker').form.requestSubmit()");
+  await wait("document.querySelector('.staff-role-block')?.textContent.includes('Your role is now caseworker')");
+  assert.equal(await evaluate("document.activeElement.id"), 'staff-restricted');
+  assert.equal(await evaluate("document.querySelectorAll('#create-form,.staff-row,#staff-history').length"), 0);
+  assert.equal(historyRequests, beforeDemotion, 'Self-demotion must not request privileged history');
+  assert.equal(app.staff.userForClerkId('user_BrowserWorker').role, 'caseworker');
   // Sign in with a different synthetic account, exercising the actual restricted UI.
   const beforeCaseworker = historyRequests;
   await evaluate(`fetch('/api/auth/signin',{method:'POST',body:JSON.stringify({username:'worker',password:${JSON.stringify(TEST_PASSWORD)}})}).then(()=>location.reload())`);
@@ -213,7 +267,7 @@ try {
   assert.equal(await evaluate("document.querySelectorAll('#staff-history,.staff-history-entry').length"), 0);
   assert.equal(historyRequests, beforeCaseworker, 'Caseworker page must not request history');
   assert.equal(exceptions.length, 0, 'No uncaught browser errors');
-  console.log('Staff UI passed: staff operations, history refresh/pagination/error/retry/empty states, code preservation on history failure, caseworker restriction, keyboard focus, labels, and 390/768/1280px history layouts. Clerk sign-in itself was not tested.');
+  console.log('Staff UI passed: name/role editing, cancel, failed-save retry, role confirmation, owner protection, disabled edits, self-demotion, staff operations, history states, code preservation, keyboard focus, labels, and 390/768/820/1280px layouts. Clerk sign-in itself was not tested.');
 } finally {
   socket?.close();
   browser.kill('SIGTERM');

@@ -14,7 +14,7 @@ const usernameInput = document.getElementById('username');
 const usernameError = document.getElementById('username-error');
 let accessHistory = null;
 
-const state = { staff: [], busy: false, pendingDisable: null, loading: true };
+const state = { staff: [], busy: false, pendingDisable: null, loading: true, editing: null, actor: null };
 
 function clearDisplayedCode() {
   codePanel.hidden = true;
@@ -101,6 +101,83 @@ function makeDisableConfirmation(staff) {
   );
 }
 
+function beginEdit(staff) {
+  state.pendingDisable = null;
+  state.editing = { username: staff.username, displayName: staff.displayName, role: staff.role, confirmed: false };
+  renderList();
+  document.getElementById(`edit-name-${staff.username}`)?.focus();
+}
+
+function closeEdit(username) {
+  state.editing = null;
+  renderList();
+  document.getElementById(`edit-staff-${username}`)?.focus();
+}
+
+function makeEditForm(staff) {
+  const draft = state.editing;
+  const nameId = `edit-name-${staff.username}`;
+  const roleId = `edit-role-${staff.username}`;
+  const hintId = `edit-hint-${staff.username}`;
+  const name = h('input', {
+    id: nameId, class: 'input input-wide', required: true, maxlength: '100', value: draft.displayName,
+    disabled: state.busy,
+    oninput: (event) => { draft.displayName = event.target.value; },
+  });
+  const role = h('select', {
+    id: roleId, class: 'input input-wide', disabled: state.busy || staff.isOwner,
+    'aria-describedby': hintId,
+    onchange: (event) => {
+      draft.role = event.target.value;
+      draft.confirmed = false;
+      renderList();
+      document.getElementById(roleId)?.focus();
+    },
+  },
+  h('option', { value: 'caseworker' }, 'Caseworker'),
+  h('option', { value: 'admin' }, 'Administrator'));
+  role.value = draft.role;
+  const changedRole = draft.role !== staff.role;
+  const selfDemotion = staff.id === state.actor.id && changedRole && draft.role === 'caseworker';
+  const form = h('form', {
+    class: 'staff-confirm', 'aria-label': `Edit ${staff.username}`,
+    onsubmit: (event) => {
+      event.preventDefault();
+      if (state.busy) return;
+      if (!name.value.trim()) {
+        name.setCustomValidity('Enter a display name.');
+        name.reportValidity();
+        name.setCustomValidity('');
+        return;
+      }
+      if (!form.reportValidity()) return;
+      saveDetails(staff, { displayName: draft.displayName.trim(), role: draft.role });
+    },
+  },
+  h('div', { class: 'field' }, h('label', { for: nameId }, 'Display name'), name),
+  h('div', { class: 'field' }, h('label', { for: roleId }, 'Agency role'), role),
+  h('p', { id: hintId }, staff.isOwner
+    ? 'The owner must remain an administrator. Ownership cannot be transferred here.'
+    : 'Administrators can manage agency staff. Role changes apply on the next request.'),
+  h('p', {}, 'The username, account identity, case history, and enabled or disabled status will not change.'));
+  if (changedRole) {
+    form.append(h('label', { class: 'check' },
+      h('input', {
+        type: 'checkbox', required: true, checked: draft.confirmed, disabled: state.busy,
+        onchange: (event) => { draft.confirmed = event.target.checked; },
+      }),
+      h('span', {}, selfDemotion
+        ? 'I understand I will lose staff-management access immediately after saving. Another administrator must restore it.'
+        : `I confirm changing ${staff.username} from ${roleLabel(staff)} to ${draft.role === 'admin' ? 'Administrator' : 'Caseworker'}.`),
+    ));
+  }
+  form.append(h('div', { class: 'button-row' },
+    h('button', { type: 'submit', class: 'button', disabled: state.busy }, 'Save changes'),
+    h('button', { type: 'button', class: 'button button-secondary', disabled: state.busy, onclick: () => closeEdit(staff.username) }, 'Cancel'),
+  ));
+  return form;
+}
+
 function renderStaffRow(staff) {
   const role = roleLabel(staff);
   const meta = [
@@ -113,7 +190,15 @@ function renderStaffRow(staff) {
   }
 
   const actions = h('div', { class: 'staff-row-actions' });
-  if (!staff.disabled && !staff.linked) {
+  if (state.editing?.username === staff.username) {
+    actions.append(makeEditForm(staff));
+  } else {
+    actions.append(h('button', {
+      id: `edit-staff-${staff.username}`, type: 'button', class: 'button button-secondary',
+      disabled: state.busy, onclick: () => beginEdit(staff),
+    }, 'Edit details'));
+  }
+  if (state.editing?.username !== staff.username && !staff.disabled && !staff.linked) {
     const verificationId = `verify-link-${staff.username}`;
     const verification = h('input', {
       type: 'checkbox',
@@ -145,7 +230,7 @@ function renderStaffRow(staff) {
     );
   }
 
-  if (!staff.isOwner) {
+  if (!staff.isOwner && state.editing?.username !== staff.username) {
     if (state.pendingDisable === staff.username) {
       actions.append(makeDisableConfirmation(staff));
     } else {
@@ -156,6 +241,7 @@ function renderStaffRow(staff) {
         onclick: () => {
           if (staff.disabled) updateStatus(staff.username, false);
           else {
+            state.editing = null;
             state.pendingDisable = staff.username;
             renderList();
             document.querySelector('.staff-confirm button')?.focus();
@@ -284,6 +370,50 @@ async function updateStatus(username, disabled) {
   }
 }
 
+async function saveDetails(staff, details) {
+  clearDisplayedCode();
+  clearNotice();
+  setBusy(true);
+  try {
+    const result = await api(`/api/admin/staff/${encodeURIComponent(staff.username)}/details`, {
+      method: 'POST', body: details,
+    });
+    state.editing = null;
+    if (result.user.id === state.actor.id) {
+      state.actor = result.user;
+      document.getElementById('staff-actor').textContent = `${result.user.displayName}${result.user.isOwner ? ' · Agency owner' : ''}`;
+      if (result.user.role !== 'admin') {
+        // Do not issue a privileged refresh after a successful self-demotion.
+        showRestrictedAccess('Your role is now caseworker. Your changes were saved, and staff-management access has ended. Another agency administrator must restore it.');
+        return;
+      }
+    }
+    await loadStaff();
+    void refreshHistorySafely();
+    showNotice('success', 'Staff details saved', `${result.user.username} is now ${result.user.displayName}, ${roleLabel(result.user)}. Account identity and case history are unchanged.`);
+  } catch (error) {
+    showNotice('error', 'Could not save staff details', error.message || 'Try again.');
+  } finally {
+    setBusy(false);
+    pageNotice.focus();
+  }
+}
+
+function showRestrictedAccess(message) {
+  state.staff = [];
+  state.editing = null;
+  state.loading = false;
+  document.getElementById('staff-page').replaceChildren(
+    h('section', { class: 'staff-role-block', role: 'alert', tabindex: '-1', id: 'staff-restricted' },
+      h('span', { class: 'staff-kicker' }, 'Restricted access'),
+      h('h1', {}, 'Staff management is for agency admins'),
+      h('p', {}, message),
+      h('p', {}, h('a', { href: '/caseworker.html' }, 'Return to the case manager workspace')),
+    ),
+  );
+  document.getElementById('staff-restricted').focus();
+}
+
 usernameInput.addEventListener('input', () => {
   const valid = !usernameInput.value || usernamePattern.test(usernameInput.value);
   usernameInput.setAttribute('aria-invalid', valid ? 'false' : 'true');
@@ -370,6 +500,7 @@ async function start() {
   }
 
   applyAgencyBranding(session);
+  state.actor = session.user;
   document.getElementById('staff-loading').hidden = true;
   document.getElementById('staff-page').hidden = false;
   wireSignOut(document.getElementById('sign-out'));
@@ -380,15 +511,7 @@ async function start() {
   const isOwner = session.user.isOwner === true;
   const isAdmin = session.user.role === 'admin';
   if (!isOwner && !isAdmin) {
-    state.loading = false;
-    document.getElementById('staff-page').replaceChildren(
-      h('section', { class: 'staff-role-block', role: 'alert' },
-        h('span', { class: 'staff-kicker' }, 'Restricted access'),
-        h('h1', {}, 'Staff management is for agency admins'),
-        h('p', {}, 'Your agency role is caseworker. Caseworkers can review benefits-verification work, but cannot create staff grants or change staff access. If you need this access, contact your agency admin or owner.'),
-        h('p', {}, h('a', { href: '/caseworker.html' }, 'Return to the case manager workspace')),
-      ),
-    );
+    showRestrictedAccess('Your agency role is caseworker. Caseworkers can review benefits-verification work, but cannot create staff grants or change staff access. If you need this access, contact your agency admin or owner.');
     return;
   }
   accessHistory = createStaffAccessHistory(document.getElementById('staff-history'));

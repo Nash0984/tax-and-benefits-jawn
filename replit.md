@@ -45,9 +45,19 @@ Ownership is exclusive per agency; once established, setup cannot replace it. Th
 
 After owner setup, use **Staff management** in the caseworker header for routine staff administration on the selected agency hostname. Both owners and active administrators may grant the administrator or caseworker role. Identity verification is required before code issuance. A code appears once with its exact expiry; save it only through the agency-approved private delivery process before dismissing or leaving the page. Reissuing replaces the old code. Anyone holding a code can claim the grant while signed into Clerk, so verify the intended account holder before sharing. Linked accounts cannot be rebound here. Disabling ends local access on the next request, invalidates pending codes, and preserves the Clerk identity, local role, and history; enabling does not restore invalidated codes. No invitations or messages are sent.
 
+Use **Edit details** on an existing staff row to correct its display name or change its
+caseworker/administrator role. Username, local ID, Clerk linkage, access status, pending
+link codes and case history stay unchanged. Disabled accounts may be corrected without
+re-enabling them. Role changes require confirmation in the screen and take effect on the
+next request. Self-demotion ends staff-management access after saving; another active
+administrator must restore it. The owner must remain an administrator, and the last
+active administrator cannot be demoted. Ownership cannot be granted or transferred here.
+Edits are audited with before/after names and roles, never credentials; unchanged saves
+do not add audit events.
+
 **Staff access history** on that page is read-only and restricted to active administrators,
 including the owner. It shows agency account usernames, action and exact UTC timestamp for
-grant creation, access-link issuance/consumption and enable/disable events. Refresh shows
+grant creation, name/role edits, access-link issuance/consumption and enable/disable events. Refresh shows
 the newest 50 entries; **Load older entries** continues through earlier records. It never
 returns raw audit details, codes, hashes, Clerk identities or household events. Known staff
 actors resolve to agency usernames; private Shell actions are labeled as private staff

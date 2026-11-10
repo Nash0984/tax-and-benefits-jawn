@@ -210,6 +210,41 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
       }));
   }
 
+  // Update the existing grant only: identity linkage, status, codes and case history stay intact.
+  function updateUser(username, input, actor) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)
+      || Object.keys(input).sort().join(',') !== 'displayName,role'
+      || typeof input.displayName !== 'string' || !input.displayName.trim() || input.displayName.length > 100
+      || !ROLES.includes(input.role)) {
+      throw reject(400, 'invalid_value', 'Provide a display name of 1 to 100 characters and a caseworker or admin role.');
+    }
+    return withTransaction(db, () => {
+      const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(String(username).toLowerCase());
+      if (!row) throw reject(404, 'user_not_found', 'No such staff account.');
+      if (row.is_owner === 1 && input.role !== 'admin') {
+        throw reject(409, 'owner_protected', 'The owner must remain an administrator. Ownership cannot be changed here.');
+      }
+      if (row.role === 'admin' && input.role !== 'admin' && row.disabled_at === null
+        && db.prepare("SELECT COUNT(*) AS n FROM staff_users WHERE role = 'admin' AND disabled_at IS NULL").get().n <= 1) {
+        throw reject(409, 'last_admin', 'This is the only active admin. Make another active admin first.');
+      }
+      const displayName = input.displayName.trim();
+      if (displayName !== row.display_name || input.role !== row.role) {
+        db.prepare('UPDATE staff_users SET display_name = ?, role = ? WHERE id = ?').run(displayName, input.role, row.id);
+        appendAudit(db, {
+          actor, event: 'staff.updated',
+          details: {
+            userId: row.id, username: row.username,
+            before: { displayName: row.display_name, role: row.role },
+            after: { displayName, role: input.role },
+          },
+          at: now(),
+        });
+      }
+      return { user: publicUser(db.prepare('SELECT * FROM staff_users WHERE id = ?').get(row.id)) };
+    });
+  }
+
   function setDisabled(username, disabled, actor) {
     const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(String(username).toLowerCase());
     if (!row) throw reject(404, 'user_not_found', 'No such staff account.');
@@ -307,5 +342,5 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     });
   }
 
-  return { countUsers, createUser, createClerkGrant, listUsers, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup, userForClerkId, completeClerkOwnerSetup, issueClerkLink, linkClerkAccount };
+  return { countUsers, createUser, createClerkGrant, listUsers, updateUser, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup, userForClerkId, completeClerkOwnerSetup, issueClerkLink, linkClerkAccount };
 }

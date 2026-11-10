@@ -6,6 +6,7 @@ const ACTIONS = {
   'staff.clerk_linked': 'Access link consumed',
   'staff.enabled': 'Staff access enabled',
   'staff.disabled': 'Staff access disabled',
+  'staff.updated': 'Staff details or role updated',
 };
 const USERNAME = /^[a-z0-9][a-z0-9._-]{2,31}$/;
 const PAGE_SIZE = 50;
@@ -17,7 +18,7 @@ export function readStaffAccessHistory(db, before = null) {
     throw new AppError(400, 'invalid_value', 'Choose a valid history page.');
   }
   const rows = db.prepare(`SELECT seq, at, actor, event, details_json FROM audit_log
-    WHERE case_id IS NULL AND event IN (?, ?, ?, ?, ?) AND seq < ?
+    WHERE case_id IS NULL AND event IN (${Object.keys(ACTIONS).map(() => '?').join(', ')}) AND seq < ?
     ORDER BY seq DESC LIMIT ?`)
     .all(...Object.keys(ACTIONS), before === null ? Number.MAX_SAFE_INTEGER : Number(before), PAGE_SIZE + 1);
   const accountById = db.prepare('SELECT username FROM staff_users WHERE id = ?');
