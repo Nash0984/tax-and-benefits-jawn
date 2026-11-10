@@ -135,6 +135,12 @@ CREATE TABLE IF NOT EXISTS staff_sessions (
   expires_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS staff_owner_setup (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  code_hash TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS person_codes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   person_id TEXT NOT NULL,
@@ -232,6 +238,11 @@ export function openDatabase(path) {
   db.exec(SCHEMA);
   addReviewColumns(db);
   addConsentExpiry(db);
+  const staffColumns = db.prepare('PRAGMA table_info(staff_users)').all().map((column) => column.name);
+  if (!staffColumns.includes('is_owner')) {
+    db.exec("ALTER TABLE staff_users ADD COLUMN is_owner INTEGER NOT NULL DEFAULT 0 CHECK (is_owner IN (0, 1) AND (is_owner = 0 OR role = 'admin'))");
+  }
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_single_owner ON staff_users(is_owner) WHERE is_owner = 1');
   return db;
 }
 

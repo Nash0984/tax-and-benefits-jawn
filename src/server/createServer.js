@@ -291,6 +291,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       branding: currentRuntime().profile.branding,
       programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
       user: staffAuth.userForToken(readCookie(request, SESSION_COOKIE)),
+      ownerSetupRequired: !staffAuth.hasOwner(),
     },
   }));
   publicRoute('POST', '/api/auth/signin', async (_match, request) => {
@@ -298,6 +299,13 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     const { username, password } = await readJson(request);
     const result = staffAuth.signIn(username, password);
     return { status: 200, body: { user: result.user }, headers: { 'set-cookie': sessionCookie(result.token, Math.floor(ABSOLUTE_TIMEOUT_MS / 1000)) } };
+  });
+  publicRoute('POST', '/api/auth/setup-owner', async (_match, request) => {
+    limitRequest(signIns, request);
+    const input = await readJson(request);
+    const { user } = staffAuth.completeOwnerSetup(input);
+    const result = staffAuth.signIn(user.username, input.password);
+    return { status: 201, body: { user: result.user }, headers: { 'set-cookie': sessionCookie(result.token, Math.floor(ABSOLUTE_TIMEOUT_MS / 1000)) } };
   });
   route('POST', '/api/auth/signout', async (_match, request, user) => {
     staffAuth.signOut(readCookie(request, SESSION_COOKIE), user);

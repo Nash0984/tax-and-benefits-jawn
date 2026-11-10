@@ -47,7 +47,7 @@ function checkNewPassword(password, username) {
   if (password.toLowerCase().includes(username.toLowerCase())) throw reject(400, 'weak_password', 'The password must not contain the username.');
 }
 
-const publicUser = (row) => ({ id: row.id, username: row.username, displayName: row.display_name, role: row.role, mustChangePassword: row.must_change_password === 1 });
+const publicUser = (row) => ({ id: row.id, username: row.username, displayName: row.display_name, role: row.role, isOwner: row.is_owner === 1, mustChangePassword: row.must_change_password === 1 });
 
 export function createStaffAuth({ db, clock = () => new Date() }) {
   const now = () => clock().toISOString();
@@ -55,7 +55,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
   const countUsers = () => db.prepare('SELECT COUNT(*) AS n FROM staff_users').get().n;
 
   // Makes an account. Without a password it makes a temporary one, returns it once, and forces a change at first sign-in.
-  function createUser({ username, displayName, role, password }, actor) {
+  function insertUser({ username, displayName, role, password }, actor) {
     const name = typeof username === 'string' ? username.trim().toLowerCase() : '';
     if (!USERNAME_PATTERN.test(name)) throw reject(400, 'invalid_value', 'The username is 3 to 32 lowercase letters, digits, dots, dashes or underscores.');
     if (typeof displayName !== 'string' || displayName.trim() === '' || displayName.length > 100) throw reject(400, 'invalid_value', 'The display name is 1 to 100 characters.');
@@ -64,13 +64,67 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     const temporary = password === undefined;
     const chosen = temporary ? generatePassword() : password;
     if (!temporary) checkNewPassword(chosen, name);
+    const at = now();
+    const result = db
+      .prepare('INSERT INTO staff_users (username, display_name, role, password_hash, must_change_password, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+      .run(name, displayName.trim(), role, hashPassword(chosen), temporary ? 1 : 0, at);
+    appendAudit(db, { actor, event: 'staff.created', details: { username: name, role }, at });
+    return { user: publicUser(db.prepare('SELECT * FROM staff_users WHERE id = ?').get(Number(result.lastInsertRowid))), temporaryPassword: temporary ? chosen : undefined };
+  }
+
+  function createUser(input, actor) {
+    return withTransaction(db, () => insertUser(input, actor));
+  }
+
+  const hasOwner = () => Boolean(db.prepare('SELECT 1 FROM staff_users WHERE is_owner = 1').get());
+  function requireUnclaimedOwner() {
+    if (hasOwner()) throw reject(409, 'owner_already_set', 'An owner is already set up for this agency. Sign in with that account.');
+  }
+
+  // Trusted Shell only: no HTTP route exposes setup-code issuance or ownership assignment.
+  function issueOwnerSetup(actor) {
     return withTransaction(db, () => {
-      const at = now();
-      const result = db
-        .prepare('INSERT INTO staff_users (username, display_name, role, password_hash, must_change_password, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-        .run(name, displayName.trim(), role, hashPassword(chosen), temporary ? 1 : 0, at);
-      appendAudit(db, { actor, event: 'staff.created', details: { username: name, role }, at });
-      return { user: { id: Number(result.lastInsertRowid), username: name, displayName: displayName.trim(), role, mustChangePassword: temporary }, temporaryPassword: temporary ? chosen : undefined };
+      requireUnclaimedOwner();
+      const code = randomBytes(32).toString('base64url');
+      const expiresAt = new Date(clock().getTime() + 30 * 60 * 1000).toISOString();
+      db.prepare('INSERT OR REPLACE INTO staff_owner_setup (id, code_hash, expires_at) VALUES (1, ?, ?)').run(sha256(code), expiresAt);
+      appendAudit(db, { actor, event: 'owner.setup_issued', at: now() });
+      return { code, expiresAt };
+    });
+  }
+
+  function recordOwner(userId, actor) {
+    db.prepare('UPDATE staff_users SET is_owner = 1 WHERE id = ?').run(userId);
+    db.prepare('DELETE FROM staff_owner_setup').run();
+    appendAudit(db, { actor, event: 'owner.established', details: { userId }, at: now() });
+    return { user: publicUser(db.prepare('SELECT * FROM staff_users WHERE id = ?').get(userId)) };
+  }
+
+  function assignOwner(username, actor) {
+    return withTransaction(db, () => {
+      requireUnclaimedOwner();
+      const name = typeof username === 'string' ? username.trim().toLowerCase() : '';
+      const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(name);
+      if (!row || row.role !== 'admin' || row.disabled_at !== null) throw reject(400, 'owner_needs_admin', 'Choose an existing, active administrator account.');
+      return recordOwner(row.id, actor);
+    });
+  }
+
+  function completeOwnerSetup(input) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)
+      || Object.keys(input).sort().join(',') !== 'code,displayName,password,username') {
+      throw reject(400, 'invalid_value', 'Provide the setup code, username, display name, and password.');
+    }
+    return withTransaction(db, () => {
+      requireUnclaimedOwner();
+      const setup = db.prepare('SELECT * FROM staff_owner_setup WHERE id = 1').get();
+      if (typeof input.code !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(input.code)
+        || !setup || setup.expires_at <= now() || sha256(input.code) !== setup.code_hash) {
+        throw reject(401, 'invalid_owner_setup', 'The setup code is invalid or expired. Generate a new code in the private Shell.');
+      }
+      if (typeof input.password !== 'string') throw reject(400, 'weak_password', 'Choose a password of at least 12 characters.');
+      const result = insertUser({ username: input.username, displayName: input.displayName, password: input.password, role: 'admin' }, 'owner setup');
+      return recordOwner(result.user.id, 'owner setup');
     });
   }
 
@@ -81,6 +135,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
   function setDisabled(username, disabled, actor) {
     const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(String(username).toLowerCase());
     if (!row) throw reject(404, 'user_not_found', 'No such staff account.');
+    if (disabled && row.is_owner === 1) throw reject(409, 'owner_protected', 'The owner account cannot be disabled.');
     if (disabled && row.role === 'admin' && db.prepare("SELECT COUNT(*) AS n FROM staff_users WHERE role = 'admin' AND disabled_at IS NULL").get().n <= 1) {
       throw reject(409, 'last_admin', 'This is the only active admin. Make another admin first.');
     }
@@ -171,5 +226,5 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     });
   }
 
-  return { countUsers, createUser, listUsers, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword };
+  return { countUsers, createUser, listUsers, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup };
 }

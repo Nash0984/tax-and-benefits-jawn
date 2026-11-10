@@ -59,4 +59,8 @@ document.getElementById('agency-title').textContent = `${session.agencyName} sta
 document.title = `${session.agencyName} staff sign in`;
 if (session.user && !session.user.mustChangePassword) window.location.href = next;
 else if (session.user) showChange(undefined);
-else app.replaceChildren(h('h1', {}, 'Staff sign in'), signInForm());
+else app.replaceChildren(h('h1', {}, 'Staff sign in'), signInForm(), ...(session.ownerSetupRequired ? [
+  h('section', { class: 'section' }, h('h2', {}, 'First-time owner setup'),
+    h('p', {}, 'The agency owner has not been set up. A private Shell setup code is required.'),
+    h('a', { href: '/setup.html' }, 'Set up the owner account')),
+] : []));

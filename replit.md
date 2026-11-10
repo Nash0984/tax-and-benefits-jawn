@@ -8,25 +8,30 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 
 - `/` or `/caseworker.html`: caseworker page (requires staff sign-in).
 - `/signin.html`: staff sign-in.
+- `/setup.html`: one-time agency owner setup, protected by a private Shell code.
 - `/apply.html`: applicant page; staff must issue a one-time code for sample application 4826 from the caseworker screen.
 - `/partner.html`: partner portal.
 - `/rules.html`: cited rules.
 
-## First staff sign-in
+## First owner account
 
-On first startup an `admin` account is created for each new synthetic agency store. In the project's private Shell, reset the default agency admin with:
-
-```
-node scripts/staff-admin.js reset admin
-```
-
-The command displays a new temporary password only in that Shell. Do not paste it in chat or save it in source. Sign in as `admin`, then choose a new password when prompted. Startup workflow logs do not print credentials.
-
-For another configured agency, include its ID:
+New agency stores do not create a default staff account. In the project's private Shell, generate a one-time owner setup code:
 
 ```
-node scripts/staff-admin.js reset admin --agency synthetic-alt
+node scripts/staff-admin.js setup-owner --agency synthetic-demo
 ```
+
+Open `/setup.html` in the app preview. Enter the code, choose your username and display name, and set your own password. The new account becomes that agency's owner and administrator and is signed in. The code expires after 30 minutes, works once, and is replaced by a newly issued code. Only a hash is stored. Do not paste codes or passwords in chat, put them in URLs, or save them in source. Workflow logs never print credentials.
+
+If you already have an administrator account from an earlier version, keep that account and its password:
+
+```
+node scripts/staff-admin.js assign-owner admin --agency synthetic-demo
+```
+
+Replace `admin` with your actual administrator username. This private Shell command designates an existing active administrator without resetting its password or changing records. Ownership is exclusive per agency; once established, setup is closed and cannot be used to replace the owner. The owner cannot be disabled. Normal administrator creation cannot grant ownership. For recovery, the private Shell's existing `reset USERNAME --agency AGENCY_ID` command still works.
+
+For another configured agency, use its ID (for example `synthetic-alt`) and open that agency's hostname. The Replit preview selects `synthetic-demo`; its setup form cannot use another agency's code. Owner access never spans agency stores.
 
 ## Agency routing, storage and safety
 

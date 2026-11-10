@@ -48,7 +48,15 @@ const db = openDatabase(join(dataDirectory, 'app.db'));
 const staff = createStaffAuth({ db });
 try {
   if (command === 'list') {
-    for (const user of staff.listUsers()) console.log(`${user.username}\t${user.role}\t${user.displayName}${user.disabled ? '\t(disabled)' : ''}${user.mustChangePassword ? '\t(must change password)' : ''}`);
+    for (const user of staff.listUsers()) console.log(`${user.username}\t${user.isOwner ? 'owner' : user.role}\t${user.displayName}${user.disabled ? '\t(disabled)' : ''}${user.mustChangePassword ? '\t(must change password)' : ''}`);
+  } else if (command === 'setup-owner' && args.length === 1) {
+    const result = staff.issueOwnerSetup(actor);
+    console.log(`Owner setup for agency ${agencyId}. Open /setup.html on that agency's site.`);
+    console.log(`Setup code (private, shown once): ${result.code}`);
+    console.log(`Expires: ${result.expiresAt}. A new code replaces the previous one. Do not share it or put it in a URL.`);
+  } else if (command === 'assign-owner' && username && args.length === 2) {
+    const { user } = staff.assignOwner(username, actor);
+    console.log(`Existing administrator ${user.username} is now the owner for agency ${agencyId}. Its password and records were not changed.`);
   } else if (command === 'add' && username && displayName && role) {
     const { user, temporaryPassword } = staff.createUser({ username, displayName, role }, actor);
     console.log(`Made ${user.username} (${user.role}). Temporary password, shown once: ${temporaryPassword}`);
@@ -59,7 +67,7 @@ try {
     staff.setDisabled(username, command === 'disable', actor);
     console.log(`${username} is ${command}d.`);
   } else {
-    console.error('Use: list | add USERNAME "Display Name" caseworker|admin | reset USERNAME | disable USERNAME | enable USERNAME [--agency AGENCY_ID]');
+    console.error('Use: setup-owner | assign-owner USERNAME | list | add USERNAME "Display Name" caseworker|admin | reset USERNAME | disable USERNAME | enable USERNAME [--agency AGENCY_ID]');
     process.exitCode = 1;
   }
 } catch (error) {

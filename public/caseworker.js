@@ -484,7 +484,7 @@ const session = await requireStaff();
 applyAgencyBranding(session);
 wireSignOut(document.getElementById('sign-out'));
 document.getElementById('agency-title').textContent = `${session.agencyName} Case Manager`;
-document.getElementById('caseworker-name').textContent = session.user.displayName;
+document.getElementById('caseworker-name').textContent = `${session.user.displayName}${session.user.isOwner ? ' · Agency owner' : ''}`;
 document.title = `${session.agencyName} Case Manager`;
 
 const fromHash = /^#case-(\d+)$/.exec(location.hash);

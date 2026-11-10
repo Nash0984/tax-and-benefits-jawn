@@ -69,9 +69,7 @@ const tenants = agencyRuntime.agencies.map((agency) => {
   const db = openDatabase(join(tenantDirectory, 'app.db'));
   const added = seedSampleCases(db, sampleCases);
   const staffAuth = createStaffAuth({ db });
-  const firstAdmin = staffAuth.countUsers() === 0
-    ? staffAuth.createUser({ username: 'admin', displayName: 'Administrator', role: 'admin' }, 'startup')
-    : null;
+  const ownerSetupRequired = !staffAuth.hasOwner();
   const partnerRules = partnerRuleSets.get(agency.partnerRuleSetId);
   if (!partnerRules) throw new Error(`Agency ${agency.agencyId} references an unavailable partner rule set.`);
   const agencyOptions = {
@@ -114,7 +112,7 @@ const tenants = agencyRuntime.agencies.map((agency) => {
     server,
     db,
     added,
-    firstAdmin,
+    ownerSetupRequired,
   };
 });
 // The preview alias is already included in the tenant hostnames above.
@@ -127,14 +125,14 @@ server.listen(port, host, () => {
   console.log(`  Applicant page:  http://localhost:${port}/apply.html`);
   console.log(`  Staff sign in:   http://localhost:${port}/signin.html`);
   console.log(`  Agency stores:   ${tenants.length} isolated synthetic SQLite stores under ${dataDirectory}`);
-  const newAdmins = tenants.filter((tenant) => tenant.firstAdmin);
-  if (newAdmins.length > 0) {
+  const unclaimedAgencies = tenants.filter((tenant) => tenant.ownerSetupRequired);
+  if (unclaimedAgencies.length > 0) {
     console.log('');
-    console.log('  New agency admin accounts created. In your private Shell, reset each temporary password:');
-    for (const tenant of newAdmins) {
-      console.log(`    node scripts/staff-admin.js reset admin --agency ${tenant.agencyId}`);
+    console.log('  Owner setup required. Generate a private setup code in your Shell:');
+    for (const tenant of unclaimedAgencies) {
+      console.log(`    node scripts/staff-admin.js setup-owner --agency ${tenant.agencyId}`);
     }
-    console.log('  Use each temporary password at that agency hostname, then choose a new password at sign-in.');
+    console.log('  Then open /setup.html on that agency hostname. Existing accounts are unchanged.');
     console.log('');
   }
   for (const tenant of tenants) {
