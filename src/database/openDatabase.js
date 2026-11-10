@@ -180,7 +180,8 @@ CREATE TABLE IF NOT EXISTS applicant_codes (
   issued_by TEXT NOT NULL,
   created_at TEXT NOT NULL,
   expires_at TEXT NOT NULL,
-  used_at TEXT
+  used_at TEXT,
+  revoked_at TEXT
 );
 CREATE INDEX IF NOT EXISTS applicant_codes_case ON applicant_codes (case_id);
 
@@ -198,6 +199,42 @@ CREATE TABLE IF NOT EXISTS applicant_sessions (
   expires_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS applicant_sessions_case ON applicant_sessions (case_id);
+
+-- Synthetic-only messaging configuration and operation metadata. No message bodies or codes.
+CREATE TABLE IF NOT EXISTS code_delivery_policy (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  policy_json TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS code_delivery_destinations (
+  id TEXT PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  channel TEXT NOT NULL CHECK (channel IN ('email', 'sms')),
+  destination TEXT,
+  status TEXT NOT NULL CHECK (status IN ('pending', 'verified', 'withdrawn', 'expired')),
+  created_at TEXT NOT NULL,
+  verified_at TEXT,
+  verified_by INTEGER,
+  consent_at TEXT,
+  consent_version TEXT
+);
+CREATE INDEX IF NOT EXISTS delivery_destinations_case ON code_delivery_destinations (case_id);
+CREATE TABLE IF NOT EXISTS code_deliveries (
+  id TEXT PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  destination_id TEXT NOT NULL REFERENCES code_delivery_destinations (id),
+  destination_hash TEXT NOT NULL,
+  actor_id INTEGER NOT NULL,
+  credential_id INTEGER REFERENCES applicant_codes (id),
+  operation_key TEXT NOT NULL UNIQUE,
+  request_hash TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending', 'simulated_delivered', 'failed', 'unknown', 'cancelled')),
+  reason TEXT NOT NULL,
+  policy_revision INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  provider_reference TEXT
+);
+CREATE INDEX IF NOT EXISTS code_deliveries_window ON code_deliveries (created_at);
 
 CREATE TABLE IF NOT EXISTS audit_log (
   seq INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -251,6 +288,9 @@ export function openDatabase(path) {
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_single_owner ON staff_users(is_owner) WHERE is_owner = 1');
   if (!staffColumns.includes('clerk_user_id')) db.exec('ALTER TABLE staff_users ADD COLUMN clerk_user_id TEXT');
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_clerk_identity ON staff_users(clerk_user_id) WHERE clerk_user_id IS NOT NULL');
+  if (!db.prepare('PRAGMA table_info(applicant_codes)').all().some((column) => column.name === 'revoked_at')) {
+    db.exec('ALTER TABLE applicant_codes ADD COLUMN revoked_at TEXT');
+  }
   return db;
 }
 

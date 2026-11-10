@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft pilot communications policy and synthetic test plan</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; line-height: 1.6; color: #172b3a; background: #f4f6f8; }
+    body { margin: 0; }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; background: white; }
+    h1, h2, h3 { line-height: 1.25; }
+    h2 { margin-top: 36px; border-bottom: 1px solid #cdd7de; padding-bottom: 8px; }
+    a { color: #075b9b; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid #075b9b; outline-offset: 3px; }
+    .warning { background: #fff3d6; border-left: 5px solid #8b5a00; padding: 16px; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+    th, td { text-align: left; vertical-align: top; border: 1px solid #cdd7de; padding: 10px; }
+    th { background: #edf2f6; }
+    caption { font-weight: 700; text-align: left; margin-bottom: 8px; }
+    li { margin: 6px 0; }
+    code { overflow-wrap: anywhere; }
+    .meta { color: #465d6d; }
+    @media (max-width: 600px) { main { padding: 20px 16px 40px; } h1 { font-size: 1.8rem; } th, td { padding: 8px; } }
+    @media print { main { max-width: none; padding: 0; } body { background: white; } h2, h3 { break-after: avoid; } tr { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="meta">Prepared November 10, 2026 · For agency and product review</p>
+    <h1>Draft pilot communications policy</h1>
+    <p>White-label applicant communications, secure code delivery, and synthetic testing.</p>
+    <p class="warning"><strong>Not approved for real use.</strong> Build the white-label system before selecting a pilot agency. Synthetic-only contact fields and offline delivery simulations are authorized for development. This proposed policy is not legal advice, a compliance certification, or authorization to collect real contacts or send real messages. No pilot agency or live channel, provider, verification process, consent process, or retention schedule has been approved. All real delivery remains disabled.</p>
+  </header>
+
+  <nav aria-label="Document sections">
+    <a href="#scope">Scope</a> · <a href="#approvals">Approval decisions</a> ·
+    <a href="#verification">Verification and consent</a> · <a href="#workflow">Delivery workflow</a> ·
+    <a href="#retention">Retention</a> · <a href="#tests">Test plan</a> · <a href="#sources">Sources</a>
+  </nav>
+
+  <section id="scope">
+    <h2>1. Purpose and boundaries</h2>
+    <p>The product direction is agency-branded email, text, chat, phone, postal mail, and contact-center support. These are separate capabilities, not blanket permission to deliver credentials through every channel.</p>
+    <ul>
+      <li><strong>General support:</strong> Public information, navigation, and human handoff. Staff must verify identity before discussing private case information.</li>
+      <li><strong>Notifications:</strong> Minimal reminders under a separately approved purpose and channel consent. Electronic reminders do not replace legally required notices without agency authorization.</li>
+      <li><strong>Access credentials:</strong> Security-sensitive codes granting access to applicant records. These require an approved authentication design, not merely a working messaging provider.</li>
+      <li><strong>Mail:</strong> Notices or a separately designed activation process with an approved mailing address and suitable lifetime. Do not post a short-lived login code.</li>
+      <li><strong>Contact center:</strong> Agency-scoped queues, assignment, interaction history, escalation, operating hours, language assistance, and accessible alternatives. No call recording by default; recording requires a separate legal, consent, access, and retention review.</li>
+    </ul>
+    <p>The manual synthetic code-issuing workflow retains its 24-hour lifetime. The separate offline delivery workflow issues codes with a configurable lifetime of 1–10 minutes (10 by default). Neither workflow is a compliance certification. The manual lifetime must not be presented as compliant with NIST out-of-band authentication requirements.</p>
+    <p><strong>Authentication gate:</strong> NIST SP 800-63B-4 prohibits email for out-of-band authentication, with distinct exceptions for email-address confirmation and certain recovery processes. SMS and voice over the telephone network are restricted authenticators. Where its out-of-band model applies, authentication must complete within 10 minutes and a secret may be accepted only once. The agency must select the required assurance level and authentication method before code delivery is built or approved. An agency waiver does not make a prohibited method NIST-compliant. [1]</p>
+  </section>
+
+  <section id="approvals">
+    <h2>2. Required agency decisions</h2>
+    <p>Every decision below is <strong>pending</strong>. Product-owner approval to prototype is not agency security or operational approval. Record approver, date, policy version, scope, and the approval evidence reference for each decision.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Approval register — all entries pending</caption>
+        <thead><tr><th scope="col">Decision</th><th scope="col">Required owner and evidence</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Agency and pilot scope</th><td>Agency sponsor identifies jurisdiction, programs, eligible users, synthetic environment, and accountable operations owner.</td></tr>
+          <tr><th scope="row">Authentication and identity</th><td>Security owner approves assurance level, staff identity checks, destination binding and changes, account recovery, shared-device risks, and nondigital alternatives.</td></tr>
+          <tr><th scope="row">Channels and providers</th><td>Procurement/security approve each purpose and channel, sender identity, actual application API permissions, subprocessors, data location, incident terms, and required agreements.</td></tr>
+          <tr><th scope="row">Consent and accessibility</th><td>Privacy/legal and service owners approve wording, evidence collection, withdrawal, safe contact preferences, authorized representatives, language support, and accessible alternatives.</td></tr>
+          <tr><th scope="row">Retention and disclosure</th><td>Records officer/legal classify each record category, approve periods and triggers, holds, public-records handling, export, deletion, backups, and provider retention.</td></tr>
+          <tr><th scope="row">Operational release</th><td>Security and operations accept test evidence, abuse thresholds, staff training, incident response, support hours, and rollback/disable procedures before any live use.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Provider candidates, not selections:</strong> Evaluate Twilio's application API for SMS/voice and Resend's application API for email notifications. At the November 10, 2026 connection check, neither application API was connected. The available Twilio Agent-only MCP connection cannot power the application. Recheck connections, permissions, provider terms, and sandbox behavior after a provider is selected; do not send an exploratory message to prove access.</p>
+    <p>Each agency needs its own approved branding and identifiable sender, configuration, staff permissions, destination and consent records, and audit boundary. Reuse the application's exact-host agency selection and isolated stores; do not accept an agency identifier from the send form as authority.</p>
+  </section>
+
+  <section id="verification">
+    <h2>3. Proposed destination verification and consent</h2>
+    <ol>
+      <li>Authorized staff authenticate in the correct agency and access a case they are permitted to handle. Supervisor status alone does not replace agency permission to send.</li>
+      <li>Staff complete the agency-approved identity process. A case number, date of birth, caller ID, incoming chat, or inbox/phone possession alone is not sufficient proof of identity.</li>
+      <li>Only after policy approval, collect the minimum destination needed for the chosen purpose. Confirm safe contact conditions, including shared devices, voicemail, representatives, language, and accessibility preferences.</li>
+      <li>Bind the destination to the applicant using the approved process. Any possession challenge is a separate, limited verification flow; never use an unverified destination to send an applicant access code.</li>
+      <li>Record verification status, method reference, verifier, time, and applicable policy version. Avoid retaining copies of identity evidence in the communications record.</li>
+      <li>Capture channel- and purpose-specific consent, with wording version, collection method, time, agency, and evidence reference. Use an approved written/electronic method that meets the selected provider's requirements; do not assume an informal staff checkbox is enough. Consent must identify the sender and explain use and withdrawal. Twilio's policy includes additional requirements when customers obtain consent from their downstream users. [2]</li>
+      <li>A changed destination becomes unverified and requires fresh binding and applicable consent. Withdrawal blocks future sends for that purpose, cancels queued attempts where possible, and offers an alternative channel. Define separately whether a security concern also requires credential/session revocation.</li>
+    </ol>
+    <p>Draft consent wording for legal review: “I choose to receive [purpose] from [agency] at [destination] through [channel]. I understand how to stop these messages and how to use [alternative].” Add channel-specific frequency, charges, STOP/HELP instructions, and required disclosures before approval. No prechecked consent and no bundled marketing permission.</p>
+  </section>
+
+  <section id="workflow">
+    <h2>4. Proposed staff delivery workflow</h2>
+    <ol>
+      <li>Show only active, verified, consented destinations belonging to the selected agency and case. Display a masked destination, verification time, channel, purpose, and expiry.</li>
+      <li>Require an explicit confirmation for this send: “I verified identity under the agency process and confirm this approved destination.” Do not accept a new free-text destination in the send action.</li>
+      <li>Issue and send the newly generated code in a coordinated operation. Persist only its hash. Do not ask staff to copy an old code into a message or store a plaintext code for retries.</li>
+      <li>Check permission, agency, verification, consent, code validity, revocation, and limits again on the server immediately before dispatch. Fail closed when any check is unavailable.</li>
+      <li>Use a server-enforced idempotency key scoped to agency, case, credential, and operation. Repeating the same confirmed request returns its existing status; a conflicting payload is rejected. Persist non-secret operation metadata before dispatch.</li>
+      <li>After a timeout or interrupted send, show <strong>unknown</strong>, not failed. Do not automatically send a second code while provider acceptance is uncertain. Reconcile using supported provider lookup/idempotency features; if uncertainty remains, require explicit staff handling under the approved procedure.</li>
+      <li>After a definite failure, staff may explicitly issue and confirm a replacement under the limits. Invalidate the previous code and sessions. Never resend a consumed, revoked, replaced, or expired credential.</li>
+      <li>Revocation cancels pending work and invalidates access immediately. An already dispatched message cannot be recalled; explain that its code is no longer valid.</li>
+    </ol>
+    <p><strong>Proposed synthetic limits, not an approved operational policy:</strong> one send per case per 60 seconds; no more than three attempts per case or verified destination in 15 minutes; no more than 20 attempts per staff member in 15 minutes; an agency-wide circuit breaker with a threshold set before provider-connected testing. Count attempts across staff and restarts. A matching idempotent replay must not dispatch again or count as a new send. Credential replacement must not reset authentication-failure counters or delivery limits.</p>
+    <p><strong>Statuses:</strong> blocked, pending, provider-accepted, delivered (only when supported and confirmed), failed, unknown, cancelled, and expired. “Delivered” does not mean read or identity-verified. Track credential state separately from transport state, so a late delivery receipt cannot restore revoked access.</p>
+    <p>Validate provider callback signatures and replay behavior before accepting status updates. Resolve callbacks from a stored provider/agency mapping, not a caller-supplied agency ID. Unknown message IDs and invalid signatures must not reveal case or agency information.</p>
+    <p><strong>Illustrative content, not an approved template:</strong> “[Agency-approved sender]: Your access code is [code]. It expires at [time and time zone]. Do not share it. If you did not request this, contact [approved support].” Use an approved neutral sender when safety requires it. Do not include applicant name, application number, program participation, benefit amounts, diagnoses, income, attachments, or case narratives. Keep codes out of links, subjects, analytics, transcripts, and call recordings.</p>
+  </section>
+
+  <section id="retention">
+    <h2>5. Data protection and retention proposal</h2>
+    <p>No universal competitor retention period was established. Periods must follow the pilot's records classification, contract, law, and holds. SNAP generally requires program records for at least three years from the month of origin, with additional rules and exceptions; this is not a blanket three-year rule for every provider copy or credential. [4]</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Proposed handling — durations require agency approval</caption>
+        <thead><tr><th scope="col">Category</th><th scope="col">Handling and retention decision</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Plaintext code and message body</th><td>Transient dispatch only; no application database, durable queue, logs, browser storage, telemetry, or transcript storage. Remove transient references promptly. Hash-only credential storage. If an asynchronous design needs recoverable secrets, stop for a separate security review rather than silently adding plaintext storage.</td></tr>
+          <tr><th scope="row">Contact destination</th><td>Collect only after approval. Protect with access control and encryption at rest and in transit; mask in staff views. Set review/deletion triggers for stale or replaced destinations. Avoid raw contacts in URLs, logs, error messages, and analytics.</td></tr>
+          <tr><th scope="row">Consent and verification evidence</th><td>Retain minimum policy/evidence references and events for the agency schedule and applicable provider/legal requirements. Withdrawal does not automatically authorize deleting required evidence; keep a protected suppression record where needed.</td></tr>
+          <tr><th scope="row">Audit and delivery metadata</th><td>Agency, internal case/credential reference, actor reference, destination reference, channel, purpose, policy/template version, request reference, timestamps, provider message reference, normalized result, and reason category only. No code, body, full destination, or raw provider error. Records officer sets retention and hold rules.</td></tr>
+          <tr><th scope="row">Provider data and backups</th><td>Document content/contact retention, restricted compliance copies, support access, location, subprocessors, deletion, and backup aging. Twilio redaction limits visibility but does not promise immediate complete deletion; confirm feature availability and compatibility for the selected product. [3]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Keep operational logs separate from required case records. Provide controlled agency export and deletion workflows respecting holds and immutable audit requirements. Do not promise blanket erasure. Review all error reporting and webhook payload handling for personal data and secrets.</p>
+    <p>If a destination is wrong or disclosure is suspected: stop new sends, revoke the credential and related access, preserve only necessary incident evidence, notify the agency security owner, and follow its incident and notification process. Never contact another destination automatically as an unapproved fallback.</p>
+  </section>
+
+  <section id="tests">
+    <h2>6. Synthetic test plan and acceptance gates</h2>
+    <p><strong>This is the full acceptance plan, not a claim that every release gate has passed.</strong> The implemented development workflow uses an in-process provider simulator with no network access. Use fictional agencies and cases and constrained fixtures such as <code>synthetic-applicant@example.invalid</code>. Automated checks cover the offline workflow; provider callbacks and live operational checks remain future gates. A provider trial account or sandbox can still send real messages: provider-connected tests require separate explicit approval, staff-controlled allowlisted endpoints, approved test credentials, and a verified no-public-delivery configuration. Never use applicant endpoints.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Required tests before accepting a delivery implementation</caption>
+        <thead><tr><th scope="col">Scenario</th><th scope="col">Expected result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Unapproved environment or channel</th><td>Live mode defaults off; startup or dispatch refuses missing policy approval and provider configuration. No network request occurs.</td></tr>
+          <tr><th scope="row">Staff authorization and confirmation</th><td>Anonymous, applicant, partner, expired staff, wrong-role, and cross-origin requests fail. Missing explicit confirmation fails server-side.</td></tr>
+          <tr><th scope="row">Destination and consent</th><td>Reject unverified, changed, inactive, wrong-case, withdrawn, wrong-purpose, wrong-channel, or wrong-agency destinations. Crafted free-text destination overrides are refused.</td></tr>
+          <tr><th scope="row">Successful send</th><td>Exactly one minimal message goes to the approved synthetic destination. Only a code hash is stored. UI shows supported status without asserting receipt or identity.</td></tr>
+          <tr><th scope="row">Idempotency and concurrency</th><td>Double click, concurrent workers, request replay, and restart cause no second dispatch. Reused keys with different operations fail; identical keys in other agencies do not expose records.</td></tr>
+          <tr><th scope="row">Definite failures and retries</th><td>Simulate permission rejection, invalid sender, provider rate limit, invalid destination, and undeliverable result. Show sanitized failure categories. Replacement requires confirmation, respects limits, and invalidates old access.</td></tr>
+          <tr><th scope="row">Uncertain outcomes and crashes</th><td>Simulate timeout before/after provider acceptance, crash after dispatch before status persistence, and missing receipt. Mark unknown; do not blindly retry or claim exactly-once delivery where the provider cannot guarantee it.</td></tr>
+          <tr><th scope="row">Revocation, expiry, and races</th><td>Revoke or replace before dispatch and during provider delay; withdraw consent while queued; change destination while pending. Block future dispatch where possible. Expired/consumed/old codes never authenticate. Late receipts cannot reactivate access.</td></tr>
+          <tr><th scope="row">Rate limits and abuse</th><td>Use a controlled clock to verify each limit and boundary, staff switching, process restart, concurrent requests, and replacement codes. No reset of failed-authentication counters on issue. Shared devices do not silently lock out unrelated applicants without an approved recovery route.</td></tr>
+          <tr><th scope="row">Cross-agency isolation</th><td>Use two stores with overlapping case numbers and conflicting IDs. Forged host, forwarded host, agency parameter, staff cookie, destination ID, message ID, and callback metadata cannot read or send for the other agency.</td></tr>
+          <tr><th scope="row">Callback authenticity and ordering</th><td>Reject forged signatures, unknown IDs, replays, and invalid state changes. Handle duplicated and out-of-order valid events without changing credential state or issuing messages.</td></tr>
+          <tr><th scope="row">Audit and privacy</th><td>Assert required metadata and correct agency/actor. Scan database, logs, traces, errors, browser storage, transcripts, and test outputs for sentinel codes, bodies, and raw contacts. Provider errors are mapped, not dumped.</td></tr>
+          <tr><th scope="row">Accessibility and usability</th><td>Exercise keyboard-only staff confirmation, screen-reader labels/status, phone/tablet/desktop layout, masked destination identification, expiry time zone, unknown/failure handling, and accessible nondigital fallback.</td></tr>
+          <tr><th scope="row">Retention and incident handling</th><td>With synthetic clocks and approved schedules, test expiry, holds, deletion, backup aging, suppression, agency export boundaries, emergency disable, and credential revocation without leaking message contents.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Release gates</h3>
+    <ol>
+      <li><strong>Synthetic development gate:</strong> Build and test agency-configurable, offline behavior before pilot selection. Accept only constrained synthetic destinations and preserve existing access controls. Agency selection is not a development prerequisite.</li>
+      <li><strong>Agency onboarding gate:</strong> Named agency owners approve the register, templates, assurance design, numerical limits, and records schedule before real contacts or live delivery are enabled. Select the provider and verify its actual application API connection and permissions; an Agent-only connection is not sufficient.</li>
+      <li><strong>Provider test gate:</strong> Separate approval for controlled, allowlisted provider testing with documented delivery and retention behavior.</li>
+      <li><strong>Real-use gate:</strong> Agency security, privacy, procurement, accessibility, records, and operations acceptance, including incident procedures and staff training. Live use stays disabled until this gate is satisfied.</li>
+    </ol>
+    <p>No publishing is authorized by this draft. Offline feature completion is separate from provider integration and agency onboarding. The offline simulator must never silently fall back to a real provider, and no configuration flag in its staff interface can enable live delivery.</p>
+  </section>
+
+  <section id="sources">
+    <h2>7. Evidence and market context</h2>
+    <p>Sources checked November 10, 2026. Provider terms and features must be checked again when selecting a service.</p>
+    <ol>
+      <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B-4: Authentication and Authenticator Management</a> — authentication, restricted methods, expiry, and retention guidance. Applicability and assurance level require agency determination.</li>
+      <li><a href="https://www.twilio.com/en-us/legal/messaging-policy">Twilio Messaging Policy</a> — sender identification, consent, evidence, and withdrawal requirements.</li>
+      <li><a href="https://www.twilio.com/docs/messaging/guides/privacy-message-redaction">Twilio Message Redaction</a> — limits of redaction, retained compliance data, and product compatibility.</li>
+      <li><a href="https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-272/section-272.1">7 CFR 272.1</a> — SNAP disclosure restrictions and program-record retention, including exceptions.</li>
+      <li><a href="https://maximus.com/health-services/eligibility-and-enrollment">Maximus eligibility and enrollment services</a> — market example of multichannel enrollment/contact-center services, not proof of an internal security or retention policy.</li>
+      <li><a href="https://www.getcalfresh.org/en/support">GetCalFresh support</a> and <a href="https://cdss.ca.gov/inforesources/cdss-programs/calfresh-outreach/getcalfresh-transition">California's GetCalFresh transition guidance</a> — continuing chat, text, and email support; application functions transitioned to BenefitsCal. Not evidence of code-delivery approval.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

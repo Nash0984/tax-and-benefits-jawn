@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { request } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+test('startup assigns the Replit development alias once and serves its exact-host health check', async (t) => {
+  const probe = createServer();
+  await new Promise((resolve) => probe.listen(0, '127.0.0.1', resolve));
+  const port = probe.address().port;
+  await new Promise((resolve) => probe.close(resolve));
+  const directory = mkdtempSync(join(tmpdir(), 'delivery-startup-'));
+  const child = spawn(process.execPath, ['src/start.js'], {
+    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, REPLIT_DEV_DOMAIN: 'preview.example.replit.dev' },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  t.after(async () => {
+    if (child.exitCode === null) {
+      child.kill('SIGTERM');
+      await new Promise((resolve) => child.once('exit', resolve));
+    }
+    rmSync(directory, { recursive: true, force: true });
+  });
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('Startup did not become ready.')), 10_000);
+    child.once('exit', () => { clearTimeout(timer); reject(new Error('Startup exited before serving requests.')); });
+    child.stdout.on('data', (chunk) => {
+      if (chunk.toString().includes('Income verification tool is running.')) { clearTimeout(timer); resolve(); }
+    });
+  });
+  const status = await new Promise((resolve, reject) => {
+    const req = request({ hostname: '127.0.0.1', port, path: '/healthz', headers: { host: 'preview.example.replit.dev' } }, (res) => {
+      res.resume();
+      res.on('end', () => resolve(res.statusCode));
+    });
+    req.on('error', reject);
+    req.end();
+  });
+  assert.equal(status, 200);
+});

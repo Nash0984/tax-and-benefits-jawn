@@ -62,6 +62,17 @@ Clerk's managed environment supplies its secret and publishable keys; never copy
 
 See `docs/agency-isolation.md` for the storage and identity boundary and the checks required before any production data or live adapter is used. `docs/agency-tenancy.md` describes the runtime layout and staff account commands. This remains a synthetic development app; do not add real agency records.
 
+## Synthetic applicant code delivery
+
+Each caseworker case now includes **Applicant code delivery**. Add a constrained fictional
+email (`synthetic-applicant@example.invalid`) or SMS fixture (`+15005550001`–`+15005550009`),
+verify the synthetic identity/destination/consent, and simulate delivered, failed, or unknown
+outcomes. Admins can configure each agency's sandbox policy. No real contacts are accepted,
+no messages leave the app, and live delivery cannot be enabled through these settings.
+The white-label platform is built before selecting a pilot agency; agency approval gates
+real use, not synthetic development. Provider API selection/connection remains onboarding
+work. See `docs/code-delivery.md` and the draft policy for boundaries and usage.
+
 ## Checks
 
 Run `npm test` for the complete Node test suite. Local use outside Replit remains `npm start` on loopback port 3000.

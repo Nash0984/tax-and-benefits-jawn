@@ -26,24 +26,30 @@ export function createApplicantAuth({ db, clock = () => new Date() }) {
     return row;
   }
 
-  function invalidate(caseId, at) {
-    db.prepare('UPDATE applicant_codes SET used_at = ? WHERE case_id = ? AND used_at IS NULL').run(at, caseId);
+  function invalidate(caseId, at, { clearFailures = true } = {}) {
+    db.prepare('UPDATE applicant_codes SET used_at = ?, revoked_at = ? WHERE case_id = ? AND used_at IS NULL').run(at, at, caseId);
     db.prepare('DELETE FROM applicant_sessions WHERE case_id = ?').run(caseId);
-    db.prepare('DELETE FROM applicant_access WHERE case_id = ?').run(caseId);
+    if (clearFailures) db.prepare('DELETE FROM applicant_access WHERE case_id = ?').run(caseId);
+    db.prepare("UPDATE code_deliveries SET status = 'cancelled', reason = 'access_revoked' WHERE case_id = ? AND status = 'pending'").run(caseId);
   }
 
-  function issueCode(caseId, actor) {
+  function issueCodeWithinTransaction(caseId, actor, { lifetimeMs = APPLICANT_CODE_LIFETIME_MS, preserveFailures = true } = {}) {
     const row = loadCase(caseId);
     const code = generateAccessCode();
-    return withTransaction(db, () => {
-      const at = now();
-      const expiresAt = new Date(clock().getTime() + APPLICANT_CODE_LIFETIME_MS).toISOString();
-      invalidate(caseId, at);
-      db.prepare('INSERT INTO applicant_codes (case_id, code_hash, issued_by, created_at, expires_at) VALUES (?, ?, ?, ?, ?)')
-        .run(caseId, sha256(normalizeCode(code)), actor, at, expiresAt);
-      appendAudit(db, { actor, event: 'applicant.code_issued', caseId, details: { expiresAt }, at });
-      return { applicationNumber: row.application_number, code, expiresAt };
-    });
+    if (!Number.isSafeInteger(lifetimeMs) || lifetimeMs < 60_000 || lifetimeMs > APPLICANT_CODE_LIFETIME_MS) {
+      throw new TypeError('Invalid applicant code lifetime.');
+    }
+    const at = now();
+    const expiresAt = new Date(clock().getTime() + lifetimeMs).toISOString();
+    invalidate(caseId, at, { clearFailures: !preserveFailures });
+    db.prepare('INSERT INTO applicant_codes (case_id, code_hash, issued_by, created_at, expires_at) VALUES (?, ?, ?, ?, ?)')
+      .run(caseId, sha256(normalizeCode(code)), actor, at, expiresAt);
+    appendAudit(db, { actor, event: 'applicant.code_issued', caseId, details: { expiresAt }, at });
+    return { applicationNumber: row.application_number, code, expiresAt };
+  }
+
+  function issueCode(caseId, actor, settings) {
+    return withTransaction(db, () => issueCodeWithinTransaction(caseId, actor, settings));
   }
 
   function revoke(caseId, actor) {
@@ -116,5 +122,5 @@ export function createApplicantAuth({ db, clock = () => new Date() }) {
     if (session) appendAudit(db, { actor: 'applicant', event: 'applicant.signed_out', caseId: session.case_id, at: now() });
   }
 
-  return { issueCode, revoke, signIn, applicationForToken, signOut };
+  return { issueCode, issueCodeWithinTransaction, revoke, signIn, applicationForToken, signOut };
 }

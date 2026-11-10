@@ -18,6 +18,7 @@ import { createAgencyProfile } from '../iee/agencyProfile.js';
 import { createLegacyAgencyProfile } from '../iee/agencyRuntime.js';
 import { normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
+import { createCodeDelivery } from '../messaging/codeDelivery.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -183,6 +184,9 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         signIns: createRateLimiter({ limit: rateLimits.signInsPerMinute ?? DEFAULT_RATE_LIMITS.signInsPerMinute, windowMs: 60 * 1000, clock }),
       },
     };
+    runtime.codeDelivery = createCodeDelivery({
+      db: input.db, applicantAuth: runtime.applicantAuth, agencyId: profile.agencyId, displayName: profile.displayName, clock,
+    });
     agencies.set(profile.agencyId, runtime);
     for (const host of input.hostnames) {
       const hostname = String(host).toLowerCase().replace(/\.$/, '');
@@ -233,6 +237,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const staffAuth = proxyService('staffAuth');
   const personAuth = proxyService('personAuth');
   const applicantAuth = proxyService('applicantAuth');
+  const codeDelivery = proxyService('codeDelivery');
   const rulesContext = proxyObject('rulesContext');
   const partnerRules = new Proxy({}, {
     get(_target, property) {
@@ -281,6 +286,24 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }));
   route('POST', '/api/cases/([0-9]+)/applicant-access/revoke', async (match, _request, user) => ({
     status: 200, body: applicantAuth.revoke(idOf(match), user.displayName),
+  }));
+  route('GET', '/api/cases/([0-9]+)/code-delivery', async (match, _request, user) => ({
+    status: 200, body: codeDelivery.view(idOf(match), user),
+  }));
+  adminRoute('PUT', '/api/code-delivery/policy', async (_match, request, user) => ({
+    status: 200, body: codeDelivery.updatePolicy(await readJson(request), user),
+  }));
+  route('POST', '/api/cases/([0-9]+)/code-delivery/destinations', async (match, request, user) => ({
+    status: 201, body: codeDelivery.addDestination(idOf(match), await readJson(request), user),
+  }));
+  route('POST', '/api/cases/([0-9]+)/code-delivery/destinations/([a-fA-F0-9-]+)/verify', async (match, request, user) => ({
+    status: 200, body: codeDelivery.verifyDestination(idOf(match), match[2], await readJson(request), user),
+  }));
+  route('POST', '/api/cases/([0-9]+)/code-delivery/destinations/([a-fA-F0-9-]+)/withdraw', async (match, request, user) => ({
+    status: 200, body: codeDelivery.withdrawDestination(idOf(match), match[2], await readJson(request), user),
+  }));
+  route('POST', '/api/cases/([0-9]+)/code-delivery/send', async (match, request, user) => ({
+    status: 201, body: await codeDelivery.send(idOf(match), await readJson(request), user),
   }));
 
   publicRoute('GET', '/api/session', async (_match, request) => ({

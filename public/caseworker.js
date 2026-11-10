@@ -1,4 +1,5 @@
 import { api, ApiError, applyAgencyBranding, chevron, dollars, formatDate, formatDateTime, h, requireStaff, wireSignOut } from './shared.js';
+import { codeDeliverySection } from './codeDelivery.js';
 
 const STATUS_LABELS = {
   awaiting_applicant: ['Waiting on applicant', 'chip-waiting'],
@@ -456,6 +457,7 @@ function renderDetail() {
       chip(detail.status),
     ),
     applicantAccessSection(detail),
+    codeDeliverySection(detail.id),
     incomeSection(detail),
     householdSection(detail),
     calculationSection(detail),
