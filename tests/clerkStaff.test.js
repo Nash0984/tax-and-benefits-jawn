@@ -105,7 +105,7 @@ test('verified Clerk requests stay forbidden until linked; authorization remains
   assert.equal((await app.call('/api/staff/link', post({ code: link.code }))).status, 200);
   assert.equal((await app.call('/api/cases', { anonymous: true })).status, 200);
   assert.equal((await app.call('/api/applications/4826', { anonymous: true })).status, 401);
-  const result = await app.call('/api/admin/staff', post({ username: 'newworker', displayName: 'Synthetic Worker', role: 'caseworker' }));
+  const result = await app.call('/api/admin/staff', post({ username: 'newworker', displayName: 'Synthetic Worker', role: 'caseworker', identityVerified: true }));
   assert.equal(result.status, 201);
   assert.ok(result.json.link.code);
   assert.equal(result.json.temporaryPassword, undefined);

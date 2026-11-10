@@ -158,8 +158,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     });
   }
 
-  function issueClerkLink(username, actor) {
-    return withTransaction(db, () => {
+  function insertClerkLink(username, actor) {
       const row = db.prepare('SELECT * FROM staff_users WHERE username = ? AND disabled_at IS NULL').get(String(username).trim().toLowerCase());
       if (!row) throw reject(404, 'user_not_found', 'Choose an active staff account.');
       if (row.clerk_user_id) throw reject(409, 'staff_already_linked', 'This staff account is already linked to Clerk.');
@@ -168,6 +167,17 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
       db.prepare('INSERT OR REPLACE INTO staff_clerk_links(user_id, code_hash, expires_at) VALUES (?, ?, ?)').run(row.id, sha256(code), expiresAt);
       appendAudit(db, { actor, event: 'staff.clerk_link_issued', details: { userId: row.id }, at: now() });
       return { code, expiresAt };
+  }
+
+  function issueClerkLink(username, actor) {
+    return withTransaction(db, () => insertClerkLink(username, actor));
+  }
+
+  // Grant creation and code issuance succeed together. No local password is exposed.
+  function createClerkGrant(input, actor) {
+    return withTransaction(db, () => {
+      const { user } = insertUser({ username: input.username, displayName: input.displayName, role: input.role }, actor);
+      return { user, link: insertClerkLink(user.username, actor) };
     });
   }
 
@@ -190,7 +200,14 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
   }
 
   function listUsers() {
-    return db.prepare('SELECT * FROM staff_users ORDER BY username').all().map((row) => ({ ...publicUser(row), disabled: row.disabled_at !== null, lockedUntil: row.locked_until }));
+    return db.prepare(`SELECT u.id, u.username, u.display_name, u.role, u.is_owner, u.must_change_password,
+      u.disabled_at, u.locked_until, u.clerk_user_id IS NOT NULL AS linked, l.expires_at AS link_expires_at
+      FROM staff_users u LEFT JOIN staff_clerk_links l ON l.user_id = u.id ORDER BY u.username`).all()
+      .map((row) => ({
+        ...publicUser(row), disabled: row.disabled_at !== null, lockedUntil: row.locked_until,
+        linked: row.linked === 1,
+        linkExpiresAt: row.disabled_at === null && !row.linked && row.link_expires_at > now() ? row.link_expires_at : null,
+      }));
   }
 
   function setDisabled(username, disabled, actor) {
@@ -290,5 +307,5 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     });
   }
 
-  return { countUsers, createUser, listUsers, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup, userForClerkId, completeClerkOwnerSetup, issueClerkLink, linkClerkAccount };
+  return { countUsers, createUser, createClerkGrant, listUsers, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup, userForClerkId, completeClerkOwnerSetup, issueClerkLink, linkClerkAccount };
 }

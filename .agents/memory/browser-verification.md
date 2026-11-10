@@ -8,3 +8,9 @@ Check actual browser-testing capability before relying on the documented testing
 **Why:** On 2026-11-10, the available testing skill described a testing-kind subagent, but the callback rejected that kind. The installed Chromium browser and its DevTools protocol still supported interactive authentication and upload verification without installing dependencies.
 
 **How to apply:** Recheck capability in future sessions rather than assuming the callback remains unavailable. If it is rejected, use the installed browser with isolated test profiles and synthetic accounts. Do not bypass application authentication or change real staff credentials for screenshots.
+
+Keep isolated UI-fixture results separate from identity-provider verification. A fixture that supplies the verified-identity boundary can validate the actual staff UI and agency authorization, but cannot establish that real Clerk sign-in, cookie refresh, or account recovery works.
+
+**Why:** The browser-testing callback is not always available, so local fixture coverage may be the only safe automated option without changing existing accounts.
+
+**How to apply:** Keep fixture authentication inside optional test scripts and isolated stores, never in production routes. State explicitly which identity-provider behavior was not verified; do not treat synthetic fixture success as a live sign-in check.

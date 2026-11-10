@@ -11,6 +11,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/sign-in` and `/sign-up`: branded Clerk staff identity screens, including callback subpaths.
 - `/signin.html`: compatibility redirect to Clerk sign-in.
 - `/staff-access`: connect a verified Clerk identity to an approved agency staff account.
+- `/staff-management.html`: owners and active administrators can list agency staff, create grants, issue/reissue link codes, and enable/disable access.
 - `/setup.html`: agency owner setup after Clerk sign-in, protected by a private Shell code.
 - `/apply.html`: applicant page; staff must issue a one-time code for sample application 4826 from the caseworker screen.
 - `/partner.html`: partner portal.
@@ -41,6 +42,8 @@ node scripts/staff-admin.js issue-staff-link admin --agency synthetic-demo
 Sign in through Clerk and enter the returned one-time code at `/staff-access`. Existing owners use the same link command and keep their owner designation; do not create a replacement account. Identity must be verified before delivering a staff link code. Codes expire after 30 minutes and are stored only as hashes. Linking preserves local IDs, roles, ownership, and case/audit history, while ending legacy staff sessions.
 
 Ownership is exclusive per agency; once established, setup cannot replace it. The owner cannot be disabled. Normal administrator creation cannot grant ownership. Staff passwords and recovery now belong to Clerk; the app no longer accepts legacy staff passwords/cookies or its old staff password-reset endpoint. Applicant and person/consent sessions are unchanged.
+
+After owner setup, use **Staff management** in the caseworker header for routine staff administration on the selected agency hostname. Both owners and active administrators may grant the administrator or caseworker role. Identity verification is required before code issuance. A code appears once with its exact expiry; save it only through the agency-approved private delivery process before dismissing or leaving the page. Reissuing replaces the old code. Anyone holding a code can claim the grant while signed into Clerk, so verify the intended account holder before sharing. Linked accounts cannot be rebound here. Disabling ends local access on the next request, invalidates pending codes, and preserves the Clerk identity, local role, and history; enabling does not restore invalidated codes. No invitations or messages are sent.
 
 For another configured agency, use its ID (for example `synthetic-alt`) and open that agency's hostname. The Replit preview selects `synthetic-demo`; its setup form cannot use another agency's code. Owner access never spans agency stores.
 
@@ -76,3 +79,5 @@ work. See `docs/code-delivery.md` and the draft policy for boundaries and usage.
 ## Checks
 
 Run `npm test` for the complete Node test suite. Local use outside Replit remains `npm start` on loopback port 3000.
+
+Run `node scripts/check-staff-management-browser.js` when Chromium is available for the optional isolated synthetic staff-management UI regression. It checks create/reissue, one-time code display, enable/disable, owner/caseworker restrictions, keyboard focus, labels, and phone/tablet/desktop widths. Its test-only gateway uses normal synthetic local sessions to supply the Clerk verified-identity boundary; it does not exercise real Clerk sign-in or modify the running app's users/stores. Screenshots are saved only after dismissing codes, under ignored `generated-artifacts/`.

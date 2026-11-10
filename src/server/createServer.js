@@ -352,10 +352,29 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   route('POST', '/api/auth/password', async (_match, request, user) => ({ status: 200, body: staffAuth.changePassword(user, await readJson(request)) }), 'passwordChange');
   adminRoute('GET', '/api/admin/staff', async () => ({ status: 200, body: { staff: staffAuth.listUsers() } }));
   adminRoute('POST', '/api/admin/staff', async (_match, request, user) => {
-    const result = staffAuth.createUser(await readJson(request), user.displayName);
-    return { status: 201, body: staffAuthMode === 'clerk'
-      ? { user: result.user, link: staffAuth.issueClerkLink(result.user.username, user.displayName) }
-      : result };
+    const input = await readJson(request);
+    if (staffAuthMode === 'clerk') {
+      if (Object.keys(input).sort().join(',') !== 'displayName,identityVerified,role,username' || input.identityVerified !== true) {
+        throw new AppError(400, 'invalid_value', 'Provide username, display name, role, and confirmation that you verified the intended account holder.');
+      }
+      return { status: 201, body: staffAuth.createClerkGrant(input, `staff:${user.id}`) };
+    }
+    return { status: 201, body: staffAuth.createUser(input, user.displayName) };
+  });
+  adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/link', async (match, request, user) => {
+    if (staffAuthMode !== 'clerk') throw new AppError(409, 'clerk_required', 'Clerk account linking is not enabled.');
+    const input = await readJson(request);
+    if (Object.keys(input).join(',') !== 'identityVerified' || input.identityVerified !== true) {
+      throw new AppError(400, 'invalid_value', 'Confirm that you verified the intended account holder before issuing a code.');
+    }
+    return { status: 201, body: staffAuth.issueClerkLink(match[1], `staff:${user.id}`) };
+  });
+  adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/status', async (match, request, user) => {
+    const input = await readJson(request);
+    if (Object.keys(input).join(',') !== 'disabled' || typeof input.disabled !== 'boolean') {
+      throw new AppError(400, 'invalid_value', 'Provide disabled as true or false.');
+    }
+    return { status: 200, body: staffAuth.setDisabled(match[1], input.disabled, `staff:${user.id}`) };
   });
 
   route('GET', '/api/cases', async () => ({ status: 200, body: { cases: cases.listCases() } }));
