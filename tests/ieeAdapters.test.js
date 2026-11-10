@@ -140,6 +140,100 @@ test('adapter responses are validated and unexpected external fields are rejecte
   );
 });
 
+test('provider requests contain only validated fields and malformed request objects are rejected', async () => {
+  const received = [];
+  const registry = registryFor([profile], [{
+    id: 'synthetic-snap',
+    program: 'SNAP',
+    environment: 'synthetic',
+    readCase: async (request) => {
+      received.push(request);
+      return { externalCaseId: request.externalCaseId, program: 'SNAP', caseStatus: 'open' };
+    },
+    submitIncomeVerification: async (request) => {
+      received.push(request);
+      return {
+        externalCaseId: request.externalCaseId,
+        program: 'SNAP',
+        accepted: true,
+        receiptId: 'synthetic-receipt-1',
+      };
+    },
+  }]);
+  await registry.readCase({
+    agencyId: 'synthetic-demo',
+    program: 'SNAP',
+    externalCaseId: 'synthetic-case-001',
+    applicantName: 'must not reach provider',
+  });
+  await registry.submitIncomeVerification({
+    agencyId: 'synthetic-demo',
+    program: 'SNAP',
+    externalCaseId: 'synthetic-case-001',
+    status: 'verified',
+    idempotencyKey: 'synthetic-request-005',
+    householdIncome: 999999,
+  });
+  assert.deepEqual(received, [
+    { agencyId: 'synthetic-demo', externalCaseId: 'synthetic-case-001' },
+    {
+      agencyId: 'synthetic-demo',
+      externalCaseId: 'synthetic-case-001',
+      status: 'verified',
+      idempotencyKey: 'synthetic-request-005',
+    },
+  ]);
+  await assert.rejects(registry.readCase(null), { code: 'invalid_iee_request' });
+  await assert.rejects(registry.submitIncomeVerification([]), { code: 'invalid_iee_request' });
+});
+
+test('malformed submission responses and unbound or wrong-environment adapters fail closed', async () => {
+  const badResponse = registryFor([profile], [{
+    id: 'synthetic-snap',
+    program: 'SNAP',
+    environment: 'synthetic',
+    readCase: async () => ({
+      externalCaseId: 'synthetic-case-001',
+      program: 'SNAP',
+      caseStatus: 'open',
+    }),
+    submitIncomeVerification: async () => ({
+      externalCaseId: 'synthetic-case-001',
+      program: 'SNAP',
+      accepted: true,
+      receiptId: 'synthetic-receipt-1',
+      applicantName: 'must not pass through',
+    }),
+  }]);
+  await assert.rejects(
+    badResponse.submitIncomeVerification({
+      agencyId: 'synthetic-demo',
+      program: 'SNAP',
+      externalCaseId: 'synthetic-case-001',
+      status: 'verified',
+      idempotencyKey: 'synthetic-request-006',
+    }),
+    { code: 'invalid_iee_response' },
+  );
+
+  const missing = registryFor([profile], []);
+  await assert.rejects(
+    missing.readCase({ agencyId: 'synthetic-demo', program: 'SNAP', externalCaseId: 'synthetic-case-001' }),
+    { code: 'iee_adapter_mismatch' },
+  );
+  const wrongEnvironment = registryFor([profile], [{
+    id: 'synthetic-snap',
+    program: 'SNAP',
+    environment: 'live',
+    readCase: async () => ({}),
+    submitIncomeVerification: async () => ({}),
+  }]);
+  await assert.rejects(
+    wrongEnvironment.readCase({ agencyId: 'synthetic-demo', program: 'SNAP', externalCaseId: 'synthetic-case-001' }),
+    { code: 'iee_adapter_mismatch' },
+  );
+});
+
 test('duplicate agency and adapter IDs are rejected', () => {
   assert.throws(() => listAgencyProfiles([profile, profile]), { code: 'invalid_agency_profile' });
   assert.throws(() => listAgencyProfiles([profile, { ...alternateProfile, hostnames: profile.hostnames }]), { code: 'invalid_agency_profile' });

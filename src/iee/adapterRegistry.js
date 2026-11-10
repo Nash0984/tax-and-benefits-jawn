@@ -13,6 +13,13 @@ function adapterError(code, message) {
   return error;
 }
 
+function requestFields(value) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    throw adapterError('invalid_iee_request', 'An IEE request must be an object.');
+  }
+  return value;
+}
+
 function validateAdapter(adapter) {
   if (adapter === null || typeof adapter !== 'object' || Array.isArray(adapter)) {
     throw adapterError('invalid_iee_adapter', 'An IEE adapter must be an object.');
@@ -99,13 +106,15 @@ export function createIeeAdapterRegistry({ profiles, adapters, ruleSetIdsByProgr
     return adapter;
   }
 
-  async function readCase({ agencyId, program, externalCaseId }) {
+  async function readCase(input) {
+    const { agencyId, program, externalCaseId } = requestFields(input);
     const id = validateExternalCaseId(externalCaseId);
     const adapter = resolve(agencyId, program);
     return validateReadResponse(await adapter.readCase({ agencyId, externalCaseId: id }), program, id);
   }
 
-  async function submitIncomeVerification({ agencyId, program, externalCaseId, status, idempotencyKey }) {
+  async function submitIncomeVerification(input) {
+    const { agencyId, program, externalCaseId, status, idempotencyKey } = requestFields(input);
     const id = validateExternalCaseId(externalCaseId);
     if (!VERIFICATION_STATUSES.has(status)) {
       throw adapterError('invalid_iee_request', 'status must be verified or insufficient_evidence.');
