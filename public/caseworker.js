@@ -42,10 +42,12 @@ async function run(action) {
 }
 
 async function refresh({ keepNotice = false } = {}) {
+  const selectedId = state.selectedId;
   const [{ cases }, detail] = await Promise.all([
     api('/api/cases'),
-    state.selectedId ? api(`/api/cases/${state.selectedId}`) : Promise.resolve(null),
+    selectedId ? api(`/api/cases/${selectedId}`) : Promise.resolve(null),
   ]);
+  if (selectedId !== state.selectedId) return;
   state.cases = cases;
   state.detail = detail;
   if (!keepNotice) state.notice = null;
@@ -53,6 +55,8 @@ async function refresh({ keepNotice = false } = {}) {
 
 async function select(id) {
   state.selectedId = id;
+  state.detail = null;
+  renderDetail();
   state.notice = null;
   state.decisionKey = newDecisionKey();
   history.replaceState(null, '', `#case-${id}`);
@@ -397,10 +401,51 @@ function decisionBar(detail) {
   }
 }
 
+function applicantAccessSection(detail) {
+  const confirmation = h('input', { type: 'checkbox' });
+  const output = h('div', { role: 'status', 'aria-live': 'polite' });
+  const issue = h('button', { type: 'button', class: 'button button-secondary', disabled: true }, 'Issue new access code');
+  confirmation.addEventListener('change', () => { issue.disabled = !confirmation.checked; });
+  issue.addEventListener('click', async () => {
+    issue.disabled = true;
+    try {
+      const result = await api(`/api/cases/${detail.id}/applicant-access`, { method: 'POST', body: {} });
+      output.replaceChildren(
+        h('p', {}, 'Give this code to the verified applicant through an approved channel. It is shown here only once.'),
+        h('p', {}, h('strong', {}, result.code)),
+        h('p', {}, `Expires ${formatDateTime(result.expiresAt)}. Earlier codes and sessions have been cancelled.`),
+      );
+      confirmation.checked = false;
+    } catch (error) {
+      output.replaceChildren(h('p', { role: 'alert' }, error.message));
+      issue.disabled = !confirmation.checked;
+    }
+  });
+  const revoke = h('button', { type: 'button', class: 'button button-secondary' }, 'Revoke applicant access');
+  revoke.addEventListener('click', async () => {
+    revoke.disabled = true;
+    try {
+      await api(`/api/cases/${detail.id}/applicant-access/revoke`, { method: 'POST', body: {} });
+      output.replaceChildren(h('p', {}, 'Access revoked. All applicant codes and sessions for this case have ended.'));
+    } catch (error) {
+      output.replaceChildren(h('p', { role: 'alert' }, error.message));
+    } finally {
+      revoke.disabled = false;
+    }
+  });
+  return h('section', { class: 'section' },
+    h('h2', {}, 'Applicant access'),
+    h('p', {}, 'Issue a one-time code after verifying the applicant’s identity. Replacing a code or revoking access immediately ends existing applicant sessions for this case.'),
+    h('label', { class: 'check' }, confirmation, 'I verified this applicant’s identity using the agency’s process.'),
+    h('div', { class: 'button-row' }, issue, revoke),
+    output,
+  );
+}
+
 function renderDetail() {
   const detail = state.detail;
   if (!detail) {
-    detailRoot.replaceChildren(h('p', { class: 'section-note' }, 'Choose a case from the list.'));
+    detailRoot.replaceChildren(h('p', { class: 'section-note', role: 'status' }, state.selectedId ? 'Loading case…' : 'Choose a case from the list.'));
     return;
   }
   detailRoot.replaceChildren(
@@ -410,6 +455,7 @@ function renderDetail() {
       h('div', {}, h('h1', {}, detail.householdName), h('p', {}, `SNAP application ${detail.applicationNumber}, household of ${detail.household.size}, applied ${formatDate(detail.appliedOn)}, due ${formatDate(detail.dueOn)}`)),
       chip(detail.status),
     ),
+    applicantAccessSection(detail),
     incomeSection(detail),
     householdSection(detail),
     calculationSection(detail),

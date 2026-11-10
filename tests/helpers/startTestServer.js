@@ -82,6 +82,12 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
     const issued = await call(`/api/admin/people/${personId}/access-code`, { method: 'POST', body: {}, as: (await signIn('tester')).cookie });
     return { ...(await personSignIn(personId, issued.json.code)), code: issued.json.code };
   }
+  async function applicantSession(applicationNumber) {
+    const caseId = db.prepare('SELECT id FROM cases WHERE application_number = ?').get(applicationNumber).id;
+    const issued = await call(`/api/cases/${caseId}/applicant-access`, { method: 'POST', body: {}, as: (await signIn('tester')).cookie });
+    const signed = await call('/api/applicant/signin', { method: 'POST', body: { applicationNumber, code: issued.json.code }, anonymous: true });
+    return { ...signed, code: issued.json.code, cookie: signed.headers.get('set-cookie')?.split(';')[0] ?? null };
+  }
   if (signedIn) cookie = (await signIn('tester')).cookie;
 
   return {
@@ -89,6 +95,7 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
     signIn,
     personSignIn,
     personSession,
+    applicantSession,
     db,
     port,
     baseUrl,

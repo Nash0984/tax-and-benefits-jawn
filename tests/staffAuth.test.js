@@ -34,7 +34,7 @@ describe('who can reach what', () => {
     assert.equal((await app.call('/api/partner/rules')).status, 200);
     assert.equal((await app.call('/api/partner/spec')).status, 200);
     assert.equal((await app.call('/api/rules/tools')).status, 200);
-    assert.equal((await app.call('/api/applications/1')).status !== 401, true);
+    assert.equal((await app.call('/api/applications/1')).status, 401, 'applicant records need a separate applicant session');
     assert.equal((await app.call('/api/partner/records', { method: 'POST', body: {} })).status, 400, 'a partner record is checked by signature, not by cookie');
   });
 

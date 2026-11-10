@@ -1,1 +1,2 @@
 - [Host-routing tests](host-routing-tests.md) — use a client that preserves an explicit Host header when verifying agency routing.
+- [Browser verification availability](browser-verification.md) — verify tester availability; installed Chromium can exercise real authentication without changing it.

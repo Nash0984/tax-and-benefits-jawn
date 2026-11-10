@@ -8,7 +8,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 
 - `/` or `/caseworker.html`: caseworker page (requires staff sign-in).
 - `/signin.html`: staff sign-in.
-- `/apply.html`: applicant page; sample application number 4826.
+- `/apply.html`: applicant page; staff must issue a one-time code for sample application 4826 from the caseworker screen.
 - `/partner.html`: partner portal.
 - `/rules.html`: cited rules.
 
@@ -28,7 +28,7 @@ The first start seeds fictional cases into the default synthetic agency's SQLite
 
 Tenant selection is based on an exact configured hostname. Local `localhost` and the Replit preview map to the default profile; the synthetic profile hostnames are also configured for local checks. The server ignores caller-supplied agency IDs and forwarded-host headers when selecting tenant data. See `docs/agency-tenancy.md` for the data layout and staff-admin commands.
 
-Use synthetic data only. This setup is for development, not an agency production deployment. Applicant access still relies on an application number without applicant authentication. Do not enter real household, income, health, or identity information.
+Use synthetic data only. This setup is for development, not an agency production deployment. Applicant routes require an application number and a one-time code issued by staff after identity verification. Codes and sessions are application- and agency-scoped, separate from staff and consent sessions. Do not enter real household, income, health, or identity information.
 
 Only explicitly configured agency hostnames, loopback aliases, and the runtime-provided `REPLIT_DEV_DOMAIN` are accepted as request hosts. Cross-origin writes remain blocked. Staff sign-in, roles, password changes, and Secure/HttpOnly/SameSite=Strict cookies remain enabled. Staff and partner identities are stored per agency database. Replit preview framing is allowed only when the Replit development domain is present. If third-party cookies are blocked in the embedded preview, open the preview in a separate browser tab for staff sign-in.
 

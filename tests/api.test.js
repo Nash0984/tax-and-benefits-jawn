@@ -172,7 +172,7 @@ describe('caseworker API', () => {
 
   test('sending a case to a supervisor locks it until it is returned', async () => {
     const id = app.caseIdFor('4826');
-    await app.call('/api/applications/4826/income', { method: 'POST', body: { method: 'employer_record' } });
+    await app.call('/api/applications/4826/income', { method: 'POST', body: { method: 'employer_record' }, as: (await app.applicantSession('4826')).cookie });
     const sent = await app.call(`/api/cases/${id}/escalate`, { method: 'POST', body: { reason: 'Household reports a shelter cost that needs a second look' } });
     assert.equal(sent.status, 200);
     assert.equal(sent.json.status, 'with_supervisor');
@@ -203,50 +203,53 @@ describe('caseworker API', () => {
 
 describe('applicant API', () => {
   let app;
+  let applicantCookie;
+  const applicantCall = (path, options = {}) => app.call(path, { as: applicantCookie, ...options });
   before(async () => {
     app = await startTestServer();
+    applicantCookie = (await app.applicantSession('4826')).cookie;
   });
   after(async () => {
     await app.close();
   });
 
-  test('unknown and malformed application numbers get clear answers', async () => {
-    assert.equal((await app.call('/api/applications/9999')).status, 404);
-    assert.equal((await app.call('/api/applications/12')).status, 400); // fewer than 3 digits
-    const found = await app.call('/api/applications/4826');
+  test('a session cannot enumerate other application numbers', async () => {
+    assert.equal((await applicantCall('/api/applications/9999')).status, 403);
+    assert.equal((await applicantCall('/api/applications/12')).status, 403);
+    const found = await applicantCall('/api/applications/4826');
     assert.equal(found.json.awaitingIncome, true);
   });
 
   test('the instant check finds a record for 4826 and nothing for an application without one', async () => {
-    const found = await app.call('/api/applications/4826/income-lookup', { method: 'POST', body: {} });
+    const found = await applicantCall('/api/applications/4826/income-lookup', { method: 'POST', body: {} });
     assert.equal(found.json.found, true);
     assert.equal(found.json.monthlyPay, 1100);
-    const missing = await app.call('/api/applications/4822/income-lookup', { method: 'POST', body: {} });
+    const missing = await applicantCall('/api/applications/4822/income-lookup', { method: 'POST', body: {}, as: (await app.applicantSession('4822')).cookie });
     assert.equal(missing.status, 409); // already sent
   });
 
   test('pay stubs: only real photos and PDFs are accepted, and at least one is needed', async () => {
-    const none = await app.call('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement' } });
+    const none = await applicantCall('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement' } });
     assert.equal(none.status, 409);
     assert.equal(none.json.error, 'no_documents');
-    const text = await app.call('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.from('just text, not a photo'), headers: { 'x-file-name': 'paystub.png' } });
+    const text = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.from('just text, not a photo'), headers: { 'x-file-name': 'paystub.png' } });
     assert.equal(text.status, 415);
-    const empty = await app.call('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.alloc(0) });
+    const empty = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.alloc(0) });
     assert.equal(empty.status, 400);
-    const tooBig = await app.call('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.alloc(10 * 1024 * 1024 + 4096) });
+    const tooBig = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.alloc(10 * 1024 * 1024 + 4096) });
     assert.equal(tooBig.status, 413);
-    const png = await app.call('/api/applications/4826/documents', { method: 'POST', rawBody: PNG, headers: { 'x-file-name': encodeURIComponent('october pay stub.png') } });
+    const png = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: PNG, headers: { 'x-file-name': encodeURIComponent('october pay stub.png') } });
     assert.equal(png.status, 201);
     assert.equal(png.json.contentType, 'image/png');
-    const pdf = await app.call('/api/applications/4826/documents', { method: 'POST', rawBody: PDF, headers: { 'x-file-name': '..%2F..%2Fescape.pdf' } });
+    const pdf = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: PDF, headers: { 'x-file-name': '..%2F..%2Fescape.pdf' } });
     assert.equal(pdf.status, 201);
     assert.equal(pdf.json.name, '....escape.pdf'); // path separators are removed from stored names
-    const list = await app.call('/api/applications/4826/documents');
+    const list = await applicantCall('/api/applications/4826/documents');
     assert.equal(list.json.documents.length, 2);
   });
 
   test('sending pay stubs moves the case to the caseworker, who can open the file', async () => {
-    const sent = await app.call('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement' } });
+    const sent = await applicantCall('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement' } });
     assert.equal(sent.status, 201);
     const id = app.caseIdFor('4826');
     const detail = await app.call(`/api/cases/${id}`);
@@ -256,9 +259,9 @@ describe('applicant API', () => {
     assert.equal(file.status, 200);
     assert.equal(file.headers.get('content-type'), 'image/png');
     assert.equal(file.headers.get('content-security-policy'), 'sandbox');
-    const again = await app.call('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement' } });
+    const again = await applicantCall('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement' } });
     assert.equal(again.status, 409);
-    const lateUpload = await app.call('/api/applications/4826/documents', { method: 'POST', rawBody: PNG });
+    const lateUpload = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: PNG });
     assert.equal(lateUpload.status, 409);
   });
 });

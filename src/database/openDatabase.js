@@ -161,6 +161,32 @@ CREATE TABLE IF NOT EXISTS person_sessions (
   expires_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS applicant_codes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  code_hash TEXT NOT NULL,
+  issued_by TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  used_at TEXT
+);
+CREATE INDEX IF NOT EXISTS applicant_codes_case ON applicant_codes (case_id);
+
+CREATE TABLE IF NOT EXISTS applicant_access (
+  case_id INTEGER PRIMARY KEY REFERENCES cases (id),
+  failed_attempts INTEGER NOT NULL DEFAULT 0,
+  locked_until TEXT
+);
+
+CREATE TABLE IF NOT EXISTS applicant_sessions (
+  token_hash TEXT PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  created_at TEXT NOT NULL,
+  last_seen_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS applicant_sessions_case ON applicant_sessions (case_id);
+
 CREATE TABLE IF NOT EXISTS audit_log (
   seq INTEGER PRIMARY KEY AUTOINCREMENT,
   at TEXT NOT NULL,

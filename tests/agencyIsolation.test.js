@@ -154,14 +154,29 @@ test('agency hosts route to separate databases, sessions, documents, partner rec
   assert.deepEqual(betaCases.json.cases.map((item) => item.householdName), ['Beta Synthetic Household']);
   assert.equal((await call(beta.hostname, '/api/cases', { cookie: alphaCookie })).status, 401, 'a staff session from another agency is not accepted');
 
+  const alphaCode = await call(alpha.hostname, '/api/cases/1/applicant-access', { method: 'POST', body: {}, cookie: alphaCookie });
+  const betaCode = await call(beta.hostname, '/api/cases/1/applicant-access', { method: 'POST', body: {}, cookie: betaCookie });
+  assert.equal((await call(beta.hostname, '/api/applicant/signin', {
+    method: 'POST', body: { applicationNumber: '4826', code: alphaCode.json.code },
+  })).status, 401, 'an applicant code is agency-specific even when application numbers coincide');
+  const alphaApplicant = await call(alpha.hostname, '/api/applicant/signin', {
+    method: 'POST', body: { applicationNumber: '4826', code: alphaCode.json.code },
+  });
+  const betaApplicant = await call(beta.hostname, '/api/applicant/signin', {
+    method: 'POST', body: { applicationNumber: '4826', code: betaCode.json.code },
+  });
+  const alphaApplicantCookie = alphaApplicant.headers.get('set-cookie').split(';')[0];
+  const betaApplicantCookie = betaApplicant.headers.get('set-cookie').split(';')[0];
+  assert.equal((await call(beta.hostname, '/api/applications/4826', { cookie: alphaApplicantCookie })).status, 401);
   const upload = await call(alpha.hostname, '/api/applications/4826/documents', {
     method: 'POST',
+    cookie: alphaApplicantCookie,
     rawBody: Buffer.from('%PDF-1.4\nSynthetic document\n%%EOF'),
     headers: { 'content-type': 'application/pdf', 'x-file-name': 'alpha-synthetic.pdf' },
   });
   assert.equal(upload.status, 201, upload.text);
-  assert.equal((await call(alpha.hostname, '/api/applications/4826/documents')).json.documents.length, 1);
-  assert.equal((await call(beta.hostname, '/api/applications/4826/documents')).json.documents.length, 0);
+  assert.equal((await call(alpha.hostname, '/api/applications/4826/documents', { cookie: alphaApplicantCookie })).json.documents.length, 1);
+  assert.equal((await call(beta.hostname, '/api/applications/4826/documents', { cookie: betaApplicantCookie })).json.documents.length, 0);
   assert.equal((await call(beta.hostname, '/api/documents/1', { cookie: betaCookie })).status, 404);
 
   const keys = generateKeyPairSync('ed25519');

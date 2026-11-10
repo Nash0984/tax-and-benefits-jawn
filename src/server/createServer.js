@@ -10,6 +10,7 @@ import { AppError } from '../errors.js';
 import { createPartnerService } from '../partners/partnerService.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
 import { PERSON_ABSOLUTE_TIMEOUT_MS, createPersonAuth } from '../auth/personAuth.js';
+import { APPLICANT_ABSOLUTE_TIMEOUT_MS, createApplicantAuth } from '../auth/applicantAuth.js';
 import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
 
@@ -34,6 +35,7 @@ const SECURITY_HEADERS = {
 
 const SESSION_COOKIE = 'ivs_session';
 const PERSON_COOKIE = 'ivs_person';
+const APPLICANT_COOKIE = 'ivs_applicant';
 
 function readCookie(request, name) {
   for (const part of (request.headers.cookie ?? '').split(';')) {
@@ -124,6 +126,7 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
   const applications = createApplicationService({ db, employerRecords, documentStore, clock });
   const staffAuth = createStaffAuth({ db, clock });
   const personAuth = createPersonAuth({ db, clock });
+  const applicantAuth = createApplicantAuth({ db, clock });
   const limits = { ...DEFAULT_RATE_LIMITS, ...rateLimits };
   // Public POST routes (partner records, consents, applicant uploads) are counted by the sender's address, and sign-ins have a tighter count.
   const publicPosts = createRateLimiter({ limit: limits.publicPostsPerMinute, windowMs: 60 * 1000, clock });
@@ -141,6 +144,31 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
+
+  publicRoute('GET', '/api/applicant/session', async (_match, request) => ({
+    status: 200,
+    body: { application: applicantAuth.applicationForToken(readCookie(request, APPLICANT_COOKIE)) },
+  }));
+  publicRoute('POST', '/api/applicant/signin', async (_match, request) => {
+    limitRequest(signIns, request);
+    const { applicationNumber, code } = await readJson(request);
+    const result = applicantAuth.signIn(applicationNumber, code);
+    return {
+      status: 200,
+      body: { applicationNumber: result.applicationNumber, expiresAt: result.expiresAt },
+      headers: { 'set-cookie': sessionCookie(result.token, APPLICANT_ABSOLUTE_TIMEOUT_MS / 1000, APPLICANT_COOKIE) },
+    };
+  });
+  publicRoute('POST', '/api/applicant/signout', async (_match, request) => {
+    applicantAuth.signOut(readCookie(request, APPLICANT_COOKIE));
+    return { status: 200, body: { signedOut: true }, headers: { 'set-cookie': sessionCookie('', 0, APPLICANT_COOKIE) } };
+  });
+  route('POST', '/api/cases/([0-9]+)/applicant-access', async (match, _request, user) => ({
+    status: 201, body: applicantAuth.issueCode(idOf(match), user.displayName),
+  }));
+  route('POST', '/api/cases/([0-9]+)/applicant-access/revoke', async (match, _request, user) => ({
+    status: 200, body: applicantAuth.revoke(idOf(match), user.displayName),
+  }));
 
   publicRoute('GET', '/api/session', async (_match, request) => ({
     status: 200,
@@ -297,13 +325,13 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
     });
   }
 
-  publicRoute('GET', '/api/applications/([0-9]+)', async (match) => ({ status: 200, body: applications.getApplication(match[1]) }));
-  publicRoute('GET', '/api/applications/([0-9]+)/documents', async (match) => ({ status: 200, body: { documents: applications.listDocuments(match[1]) } }));
-  publicRoute('POST', '/api/applications/([0-9]+)/income-lookup', async (match) => ({
+  route('GET', '/api/applications/([0-9]+)', async (match) => ({ status: 200, body: applications.getApplication(match[1]) }), 'applicant');
+  route('GET', '/api/applications/([0-9]+)/documents', async (match) => ({ status: 200, body: { documents: applications.listDocuments(match[1]) } }), 'applicant');
+  route('POST', '/api/applications/([0-9]+)/income-lookup', async (match) => ({
     status: 200,
     body: applications.lookupEmployerRecord(match[1]),
-  }));
-  publicRoute('POST', '/api/applications/([0-9]+)/documents', async (match, request) => {
+  }), 'applicant');
+  route('POST', '/api/applications/([0-9]+)/documents', async (match, request) => {
     const buffer = await readBody(request, MAXIMUM_DOCUMENT_BYTES + 1024);
     let name = 'pay-stub';
     try {
@@ -312,14 +340,21 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
       name = 'pay-stub';
     }
     return { status: 201, body: applications.saveDocument(match[1], buffer, name) };
-  });
-  publicRoute('POST', '/api/applications/([0-9]+)/income', async (match, request) => ({
+  }, 'applicant');
+  route('POST', '/api/applications/([0-9]+)/income', async (match, request) => ({
     status: 201,
     body: applications.submitIncome(match[1], await readJson(request)),
-  }));
+  }), 'applicant');
 
   // Every route outside 'public' needs a signed-in staff member. A person who must still choose a new password can do nothing else.
-  function authorize(access, request) {
+  function authorize(access, request, match) {
+    if (access === 'applicant') {
+      if (request.method === 'POST') limitRequest(publicPosts, request);
+      const application = applicantAuth.applicationForToken(readCookie(request, APPLICANT_COOKIE));
+      if (!application) throw new AppError(401, 'applicant_sign_in_required', 'Sign in with your application number and a new access code to continue.');
+      if (application.applicationNumber !== match[1]) throw new AppError(403, 'application_not_available', 'You can only access the application you signed in to.');
+      return application;
+    }
     if (access === 'public') {
       if (request.method === 'POST') limitRequest(publicPosts, request);
       return null;
@@ -365,7 +400,7 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
           if (candidate.method !== request.method) continue;
           const match = candidate.pattern.exec(pathname);
           if (!match) continue;
-          const user = authorize(candidate.access, request);
+          const user = authorize(candidate.access, request, match);
           const result = await candidate.handler(match, request, user);
           if (result.raw) {
             response.writeHead(result.status, { ...SECURITY_HEADERS, ...result.headers, 'content-length': result.raw.length });

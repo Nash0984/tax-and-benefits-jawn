@@ -12,7 +12,34 @@ const state = {
   documents: [],
   uploading: false,
   error: '',
+  signedIn: false,
 };
+const signOutButton = document.getElementById('applicant-sign-out');
+
+function clearApplicant(message = '') {
+  Object.assign(state, { step: 'find', applicationNumber: '', method: '', found: null, lookupDone: false, right: 'yes', documents: [], uploading: false, error: message, signedIn: false });
+  signOutButton.hidden = true;
+  render();
+}
+
+signOutButton.addEventListener('click', async () => {
+  try {
+    await api('/api/applicant/signout', { method: 'POST', body: {} });
+    clearApplicant();
+  } catch (error) {
+    clearApplicant('Could not confirm sign-out. Close this browser tab and contact the agency if needed.');
+    signOutButton.hidden = false;
+  }
+});
+
+let lastActivity = Date.now();
+for (const event of ['pointerdown', 'keydown']) document.addEventListener(event, () => { lastActivity = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (state.signedIn && Date.now() - lastActivity >= 15 * 60 * 1000) {
+    clearApplicant('For your safety you were signed out after inactivity. Ask the agency for a new code.');
+    api('/api/applicant/signout', { method: 'POST', body: {} }).catch(() => {});
+  }
+}, 30_000);
 
 const STEP_NUMBER = { find: 0, choose: 1, 'review-auto': 2, docs: 2, send: 3, done: 3 };
 
@@ -23,6 +50,10 @@ function go(step) {
 }
 
 function fail(error) {
+  if (error instanceof ApiError && error.code === 'applicant_sign_in_required') {
+    clearApplicant('Your session ended. Ask the agency for a new access code to sign in again.');
+    return;
+  }
   state.error = error instanceof ApiError ? error.message : 'Something went wrong. Try again.';
   state.uploading = false;
   render();
@@ -47,16 +78,25 @@ const button = (label, { type = 'button', secondary = false, onclick, disabled =
 
 function findStep() {
   const input = h('input', { class: 'input input-wide', id: 'application-number', name: 'application', inputmode: 'numeric', autocomplete: 'off', value: state.applicationNumber, required: true, pattern: '[0-9]{3,12}' });
+  const codeInput = h('input', { class: 'input input-wide', id: 'applicant-code', name: 'code', type: 'text', autocomplete: 'one-time-code', autocapitalize: 'characters', spellcheck: 'false', maxlength: 64, required: true, 'aria-describedby': 'code-hint' });
+  const submit = button('Sign in to my application', { type: 'submit' });
   return h(
     'form',
     {
       onsubmit: async (event) => {
         event.preventDefault();
+        submit.disabled = true;
         state.applicationNumber = input.value.trim();
         try {
+          await api('/api/applicant/signin', { method: 'POST', body: { applicationNumber: state.applicationNumber, code: codeInput.value } });
+          codeInput.value = '';
+          state.signedIn = true;
+          state.step = 'choose';
+          signOutButton.hidden = false;
+          lastActivity = Date.now();
           const application = await api(`/api/applications/${encodeURIComponent(state.applicationNumber)}`);
           if (!application.awaitingIncome) {
-            fail(new ApiError(409, 'already_sent', 'Your income was already sent for this application.'));
+            go('done');
             return;
           }
           state.documents = [];
@@ -66,11 +106,12 @@ function findStep() {
         }
       },
     },
-    h('h1', {}, 'Find your application'),
-    h('p', {}, 'Enter the application number from your letter or receipt. Then you can show us your income.'),
+    h('h1', {}, 'Sign in to your application'),
+    h('p', {}, 'Use the application number and one-time access code your agency gave you. A code works once and expires after 24 hours.'),
     h('div', { class: 'field' }, h('label', { for: 'application-number' }, 'Application number'), input, h('span', { class: 'hint' }, 'It has 3 to 12 digits. Example: 4826')),
+    h('div', { class: 'field' }, h('label', { for: 'applicant-code' }, 'One-time access code'), codeInput, h('span', { class: 'hint', id: 'code-hint' }, 'Example format: ABCD-EFGH-JKMP. Spaces and dashes are optional. Contact the agency if you need a new code.')),
     errorBox(),
-    button('Find my application', { type: 'submit' }),
+    submit,
   );
 }
 
@@ -270,4 +311,17 @@ document.title = `${session.agencyName} Food Benefits: Apply`;
 
 const fromAddress = new URLSearchParams(location.search).get('application');
 if (fromAddress && /^[0-9]{3,12}$/.test(fromAddress)) state.applicationNumber = fromAddress;
+try {
+  const existing = await api('/api/applicant/session');
+  if (existing.application) {
+    state.applicationNumber = existing.application.applicationNumber;
+    state.signedIn = true;
+    signOutButton.hidden = false;
+    const application = await api(`/api/applications/${state.applicationNumber}`);
+    state.documents = (await api(`/api/applications/${state.applicationNumber}/documents`)).documents;
+    state.step = application.awaitingIncome ? 'choose' : 'done';
+  }
+} catch (error) {
+  fail(error);
+}
 render();

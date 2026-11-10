@@ -15,11 +15,11 @@ npm start
 Then open:
 
 - Caseworker page: http://localhost:3000/caseworker.html
-- Applicant page: http://localhost:3000/apply.html (try application number 4826)
+- Applicant page: http://localhost:3000/apply.html (staff must issue an access code for sample application 4826 first)
 
 The first start creates a `data` folder with the database and uploaded files, and loads six sample cases. To start over, stop the tool and delete the `data` folder. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `replit.md` for Replit setup and first staff sign-in instructions.
 
-Staff routes require staff sign-in. Applicant pages still use an application number without applicant authentication, so this development app is not ready for real household or income data. Use synthetic sample data only.
+Staff routes require staff sign-in. Applicants need their application number and a one-time access code issued by staff after an identity check. This development app is still not approved for real household or income data. Use synthetic sample data only.
 
 ## Synthetic agency profiles
 
@@ -27,7 +27,7 @@ The development server routes exact agency hostnames to separate SQLite database
 
 ## Try it
 
-1. On the applicant page, use application 4826, choose "Check my income for me", and send.
+1. Sign in as staff, select sample application 4826, and use **Applicant access** to issue a code after checking the identity-confirmation box. On the applicant page, enter 4826 and that code, choose "Check my income for me", and send.
 2. On the caseworker page, open the Ford household. The calculation appears, and each step opens to show its rule and citation.
 3. Type a wrong amount and press "Approve and save". The server refuses it and says what the rules give.
 4. Approve the right amount. Check the case history, then use "Check audit log" at the top.
@@ -198,7 +198,15 @@ Until now `/api/consents` was open, so anyone could grant consent for any person
 - **Audit.** Code issue, sign-in, failed sign-in (never the code), sign-out, and each consent change go into the log as `person:ID`, with `via: person` or `via: staff`.
 - **Routes.** `GET /api/person/session`, `POST /api/person/signin`, `POST /api/person/signout`, `GET /api/person/consents`, `POST /api/person/consents`, `POST /api/person/consents/revoke`.
 
-Still open: the access code proves only that a staff member handed it over, so the identity check is as strong as that conversation. There is no phone or text delivery, no way to see a code that was lost (issue a new one), and the cookie has no `Secure` flag until the server sits behind TLS.
+Still open: the access code proves only that a staff member handed it over, so the identity check is as strong as that conversation. There is no phone or text delivery and no way to see a code that was lost (issue a new one). Cookies use `Secure`, `HttpOnly`, and `SameSite=Strict`; hosted use requires HTTPS.
+
+## Applicant income access
+
+The income-upload flow uses separate applicant credentials, not staff or partner-consent sessions. In a case's **Applicant access** section, staff confirm an identity check and issue a random 12-character code. The server returns it once and stores only its hash. The code expires after 24 hours and can be exchanged once for an applicant session. Issuing another code invalidates earlier codes and ends existing applicant sessions for that case; staff may also revoke access without issuing a code.
+
+All application status, payroll lookup, document-list, document-upload, and income-submission routes require that applicant's session and reject other application numbers. Sessions end after 15 idle minutes or one hour in total; sign-out ends the server session. Five failed attempts lock sign-in for that application for 15 minutes, with an additional address-based request limit and a generic error for unknown numbers.
+
+Codes and session tokens are not recorded in audit entries or application logs, placed in URLs, or saved in browser storage. Staff identity verification and secure code delivery are agency responsibilities; this feature does not send SMS or email. Existing synthetic records are preserved by additive database tables only.
 
 ## License
 

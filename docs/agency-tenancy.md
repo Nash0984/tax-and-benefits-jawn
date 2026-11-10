@@ -30,5 +30,5 @@ The session endpoints return only the configured display name and two validated 
 - Tenant selection is server-side hostname routing. `X-Forwarded-Host` and caller-supplied agency IDs are not used to select a database.
 - Hostnames must be unique, explicit, lowercase DNS names without wildcards, ports, or paths.
 - `GET /healthz` checks only the database selected by the requested configured hostname and returns no tenant data.
-- The applicant page still uses an application number without applicant authentication. Separate tenant databases prevent one agency's routes from querying another agency's database, but they do not authenticate applicants to their own agency's records. Keep synthetic data only until the applicant access-code feature is implemented and reviewed.
+- Applicant income routes require a separate, application-scoped session obtained with a staff-issued one-time code. Codes and sessions are stored in the selected agency database, so coinciding application numbers do not allow cross-agency access. Staff must verify identity and deliver codes through an approved channel. Keep synthetic data only until the complete product has had agency security and operational review.
 - The profiles are synthetic. There is no state IEE connection, no production data migration, and no production deployment authorization in this foundation.
