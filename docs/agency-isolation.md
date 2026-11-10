@@ -17,3 +17,19 @@ The uploaded notes from a separate platform are design input only; they do not e
 ## Verification boundary
 
 Automated tests use two fictional agencies with separate in-memory SQLite databases and upload folders. Tests verify that host selection, staff and applicant sessions, cases, application uploads, partner records, consents, and audit views remain within the selected agency. They do not constitute a production security assessment or verification of a state identity provider, reverse proxy, or live IEE connection.
+
+## Agency backup and restore
+
+The recovery script creates a directory-form recovery unit containing one agency's `app.db`, its direct upload files, and a manifest with SHA-256 checksums. It accepts only an agency ID present in the runtime configuration. Restore checks the package format, selected agency ID, every checksum, SQLite integrity, and foreign-key integrity before changing the store. It replaces only that agency's database, SQLite sidecars, and uploads; it does not copy data into another agency or change agency configuration.
+
+Stop the application before either operation. This is necessary to keep database changes and file uploads fixed while the recovery unit is copied or restored. Keep backup directories in a restricted location outside the agency data directory; they contain the same sensitive records as the source store. Do not put backup files in source control or use real applicant records for testing.
+
+```sh
+# Stop the app first; use a new, access-restricted destination directory.
+node scripts/agency-recovery.js backup --agency synthetic-demo --output /secure/backups/synthetic-demo-2026-11-10
+
+# Restore only after stopping the app; the backup agency must match --agency.
+node scripts/agency-recovery.js restore --agency synthetic-demo --from /secure/backups/synthetic-demo-2026-11-10
+```
+
+The backup is published only after the complete database, uploads, and manifest have been written. Restore validates the entire recovery unit before staging replacement files and rolls back in-process file replacement errors. Keep an independent copy of backups and test recovery periodically using fictional records. The automated recovery test backs up fictional Alpha data, changes it, restores it, and confirms that fictional Beta's database and upload remain unchanged. The script is a local recovery mechanism, not an encrypted off-site backup service or a production recovery certification.

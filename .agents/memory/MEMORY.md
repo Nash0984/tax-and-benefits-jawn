@@ -3,3 +3,4 @@
 - [Browser verification availability](browser-verification.md) — verify tester availability; installed Chromium can exercise real authentication without changing it.
 - [Build dependency licenses](build-dependency-licenses.md) — inspect the resolved dependency tree, including optional peers, before assuming a permissive toolchain.
 - [Communications direction](communications-product-direction.md) — White-label multichannel support is intended; agency verification, consent, and retention requirements remain undecided.
+- [SQLite WAL backup checks](sqlite-wal-backup.md) — Read-only validation can create WAL sidecars; clean them only from isolated copies after closing.
