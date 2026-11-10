@@ -47,6 +47,12 @@ function checkTables(ruleSet) {
 export function validateRuleSet(ruleSet) {
   const problems = [];
   if (typeof ruleSet.id !== 'string' || ruleSet.id === '') problems.push('id is missing');
+  if (!Array.isArray(ruleSet.stateCodes)
+    || ruleSet.stateCodes.length === 0
+    || ruleSet.stateCodes.some((code) => typeof code !== 'string' || !/^[A-Z]{2}$/.test(code))
+    || new Set(ruleSet.stateCodes).size !== ruleSet.stateCodes.length) {
+    problems.push('stateCodes must list unique two-letter jurisdiction codes');
+  }
   problems.push(...checkEffectiveDates(ruleSet), ...checkTables(ruleSet));
   for (const name of REQUIRED_NUMBERS) {
     if (typeof ruleSet[name] !== 'number') problems.push(`${name} is missing`);

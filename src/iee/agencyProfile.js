@@ -1,0 +1,136 @@
+export const IEE_PROGRAMS = Object.freeze(['SNAP', 'MEDICAID']);
+
+const STATE_CODES = new Set([
+  'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA',
+  'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK',
+  'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY', 'DC',
+]);
+const AGENCY_ID = /^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/;
+const ADAPTER_ID = /^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/;
+const RULE_SET_ID = /^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/;
+const HEX_COLOR = /^#[\da-fA-F]{6}$/;
+const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+function invalid(message) {
+  const error = new TypeError(message);
+  error.code = 'invalid_agency_profile';
+  return error;
+}
+
+function exactKeys(value, allowed, label) {
+  if (!isRecord(value)) throw invalid(`${label} must be an object.`);
+  for (const key of Object.keys(value)) {
+    if (!allowed.has(key)) throw invalid(`${label} contains an unsupported field.`);
+  }
+}
+
+function validateProgramConfig(program, config) {
+  exactKeys(config, new Set(['enabled', 'ieeAdapterId', 'ruleSetId']), `${program} configuration`);
+  if (typeof config.enabled !== 'boolean') throw invalid(`${program}.enabled must be a boolean.`);
+  if (!config.enabled) {
+    if (config.ieeAdapterId !== null || config.ruleSetId !== null) {
+      throw invalid(`Disabled ${program} must not reference an adapter or rule set.`);
+    }
+    return { enabled: false, ieeAdapterId: null, ruleSetId: null };
+  }
+  if (typeof config.ieeAdapterId !== 'string' || !ADAPTER_ID.test(config.ieeAdapterId)) {
+    throw invalid(`Enabled ${program} needs a valid adapter ID.`);
+  }
+  if (typeof config.ruleSetId !== 'string' || !RULE_SET_ID.test(config.ruleSetId)) {
+    throw invalid(`Enabled ${program} needs a valid rule set ID.`);
+  }
+  return { enabled: true, ieeAdapterId: config.ieeAdapterId, ruleSetId: config.ruleSetId };
+}
+
+/** Validate and freeze an agency's white-label and program-to-adapter configuration. */
+export function createAgencyProfile(value) {
+  exactKeys(value, new Set(['agencyId', 'displayName', 'stateCode', 'environment', 'branding', 'programs']), 'Agency profile');
+  if (typeof value.agencyId !== 'string' || !AGENCY_ID.test(value.agencyId)) throw invalid('agencyId must be a lowercase ID.');
+  if (typeof value.displayName !== 'string' || value.displayName.trim() === '' || value.displayName.length > 100) {
+    throw invalid('displayName must be 1 to 100 characters.');
+  }
+  if (!['synthetic', 'live'].includes(value.environment)) throw invalid('environment must be synthetic or live.');
+  if (value.stateCode !== null && (typeof value.stateCode !== 'string' || !STATE_CODES.has(value.stateCode))) {
+    throw invalid('stateCode must be a supported US state code or null for a synthetic profile.');
+  }
+  if (value.environment === 'live' && value.stateCode === null) throw invalid('Live agency profiles must identify a state.');
+
+  exactKeys(value.branding, new Set(['primaryColor', 'accentColor']), 'branding');
+  for (const color of [value.branding.primaryColor, value.branding.accentColor]) {
+    if (typeof color !== 'string' || !HEX_COLOR.test(color)) throw invalid('Brand colors must be six-digit hexadecimal colors.');
+  }
+
+  exactKeys(value.programs, new Set(['SNAP', 'MEDICAID']), 'programs');
+  if (!Object.hasOwn(value.programs, 'SNAP') || !Object.hasOwn(value.programs, 'MEDICAID')) {
+    throw invalid('SNAP and MEDICAID must each have an explicit configuration.');
+  }
+  const programs = Object.fromEntries(
+    IEE_PROGRAMS.map((program) => [program, validateProgramConfig(program, value.programs[program])]),
+  );
+  const profile = {
+    agencyId: value.agencyId,
+    displayName: value.displayName.trim(),
+    stateCode: value.stateCode,
+    environment: value.environment,
+    branding: { ...value.branding },
+    programs,
+  };
+  Object.freeze(profile.branding);
+  for (const program of Object.values(profile.programs)) Object.freeze(program);
+  Object.freeze(profile.programs);
+  return Object.freeze(profile);
+}
+
+export function listAgencyProfiles(profiles) {
+  if (!Array.isArray(profiles) || profiles.length === 0) throw invalid('At least one agency profile is required.');
+  const result = profiles.map(createAgencyProfile);
+  const ids = new Set();
+  for (const profile of result) {
+    if (ids.has(profile.agencyId)) throw invalid(`Duplicate agency ID: ${profile.agencyId}.`);
+    ids.add(profile.agencyId);
+  }
+  return Object.freeze(result);
+}
+
+/** Ensure enabled program bindings refer only to that program's loaded rule sets. */
+export function validateAgencyRuleSetBindings(profiles, ruleSetIdsByProgram) {
+  if (ruleSetIdsByProgram === null || typeof ruleSetIdsByProgram !== 'object' || Array.isArray(ruleSetIdsByProgram)) {
+    throw invalid('Rule set IDs must be supplied separately for each program.');
+  }
+  const idsByProgram = new Map();
+  for (const program of IEE_PROGRAMS) {
+    const ruleSets = ruleSetIdsByProgram[program];
+    if (!Array.isArray(ruleSets)) throw invalid(`${program} rule sets must be a list.`);
+    const byId = new Map();
+    for (const ruleSet of ruleSets) {
+      exactKeys(ruleSet, new Set(['id', 'stateCodes']), `${program} rule set`);
+      if (typeof ruleSet.id !== 'string' || !RULE_SET_ID.test(ruleSet.id)
+        || !Array.isArray(ruleSet.stateCodes)
+        || ruleSet.stateCodes.some((code) => typeof code !== 'string' || !STATE_CODES.has(code))
+        || new Set(ruleSet.stateCodes).size !== ruleSet.stateCodes.length) {
+        throw invalid(`${program} rule sets need a valid ID and unique state codes.`);
+      }
+      if (byId.has(ruleSet.id)) throw invalid(`Duplicate ${program} rule set ID: ${ruleSet.id}.`);
+      byId.set(ruleSet.id, new Set(ruleSet.stateCodes));
+    }
+    idsByProgram.set(program, byId);
+  }
+  for (const profile of listAgencyProfiles(profiles)) {
+    for (const program of IEE_PROGRAMS) {
+      const binding = profile.programs[program];
+      if (!binding.enabled) continue;
+      const stateCodes = idsByProgram.get(program).get(binding.ruleSetId);
+      if (!stateCodes) {
+        const error = new TypeError(`Agency ${profile.agencyId} references an unknown ${program} rule set.`);
+        error.code = 'agency_ruleset_not_supported';
+        throw error;
+      }
+      if (profile.stateCode !== null && !stateCodes.has(profile.stateCode)) {
+        const error = new TypeError(`Agency ${profile.agencyId}'s ${program} rule set does not cover its state.`);
+        error.code = 'agency_ruleset_jurisdiction_mismatch';
+        throw error;
+      }
+    }
+  }
+  return true;
+}

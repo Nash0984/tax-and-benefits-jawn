@@ -11,6 +11,8 @@ import { createEmployerRecordSource } from './income/employerRecordSource.js';
 import { seedSampleCases } from './seed/seedSampleCases.js';
 import { createServer } from './server/createServer.js';
 import { createStaffAuth } from './auth/staffAuth.js';
+import { createIeeAdapterRegistry } from './iee/adapterRegistry.js';
+import { createSyntheticSnapAdapter } from './iee/syntheticSnapAdapter.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -27,6 +29,15 @@ mkdirSync(dataDirectory, { recursive: true });
 
 const options = { agencyName: '[AGENCY NAME]', caseworkerName: '[CASEWORKER NAME]', helpPhone: '[PHONE NUMBER]', ...readJsonFile('agency-options.json') };
 const ruleSets = loadRuleSets(join(root, 'rules'));
+const ieeProfileConfig = readJsonFile('config', 'iee-agency-profiles.json');
+const ieeAdapterRegistry = createIeeAdapterRegistry({
+  profiles: ieeProfileConfig.profiles,
+  adapters: [createSyntheticSnapAdapter()],
+  ruleSetIdsByProgram: {
+    SNAP: ruleSets.filter((ruleSet) => ruleSet.program === 'SNAP').map(({ id, stateCodes }) => ({ id, stateCodes })),
+    MEDICAID: [],
+  },
+});
 const db = openDatabase(join(dataDirectory, 'app.db'));
 const added = seedSampleCases(db, readJsonFile('sample', 'cases.json'));
 
@@ -63,6 +74,7 @@ server.listen(port, host, () => {
     console.log('');
   }
   if (added > 0) console.log(`  Loaded ${added} sample cases.`);
+  console.log(`  IEE adapter config: ${ieeAdapterRegistry.agencyProfiles.length} synthetic profiles; no live connections.`);
   console.log(`  Audit log:       ${audit.ok ? `${audit.checked} entries, chain intact` : `BROKEN at entry ${audit.firstBadSequence}`}`);
   console.log('Press Ctrl+C to stop.');
 });

@@ -2,11 +2,11 @@
 
 A local tool for checking a household's income and deciding a SNAP benefit. A caseworker page shows the income on file, the benefit calculation step by step with the regulation behind each step, and a decision bar that refuses any amount that does not match the calculation. An applicant page lets a household show its income by an instant check or by uploading pay stubs. Every action goes into a tamper-evident audit log.
 
-It runs on one computer with no installs beyond Node. All people, employers and cases in the sample data are made up.
+It runs with Node.js and no third-party packages. All people, employers and cases in the sample data are fictional.
 
 ## Run it
 
-You need Node 22.13 or newer. Check with `node --version` in a terminal.
+You need Node 22.13 or newer. On Replit, click **Run** to start the existing app preview. For local use, check `node --version` and run:
 
 ```
 npm start
@@ -17,9 +17,9 @@ Then open:
 - Caseworker page: http://localhost:3000/caseworker.html
 - Applicant page: http://localhost:3000/apply.html (try application number 4826)
 
-The first start creates a `data` folder with the database and uploaded files, and loads six sample cases. To start over, stop the tool and delete the `data` folder. To use another port, set `PORT` (for example `PORT=3100 npm start`).
+The first start creates a `data` folder with the database and uploaded files, and loads six sample cases. To start over, stop the tool and delete the `data` folder. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `replit.md` for Replit setup and first staff sign-in instructions.
 
-The tool only answers on this computer. It has no sign-in, so do not use real client information until sign-in and roles are added.
+Staff routes require staff sign-in. Applicant pages still use an application number without applicant authentication, so this development app is not ready for real household or income data. Use synthetic sample data only.
 
 ## Try it
 
@@ -100,6 +100,12 @@ Run it by hand with `npm run mcp`. To use it from Claude Desktop or Claude Code,
 ```
 
 In Claude Code the same server can be added with `claude mcp add cited-rules -- node /path/to/income-verification-screens/src/mcp/start.js`.
+
+## State IEE adapter foundation
+
+The app validates a synthetic, white-label agency profile and a program-scoped IEE adapter registry on startup. `config/iee-agency-profiles.json` contains fictional sample profiles. The only adapter is an in-memory SNAP test adapter; it makes no network calls, saves no results, and is not wired to applicant or caseworker routes. Medicaid is explicitly disabled and does not share SNAP adapters or rule sets.
+
+This is a development boundary, not support for any state IEE system. A live adapter needs the agency's approved vendor contract and sandbox, authentication requirements, allowed data fields, and security review. See `docs/iee-adapter-foundation.md`. Keep using synthetic data; do not publish or enter real household information.
 
 Tools:
 
