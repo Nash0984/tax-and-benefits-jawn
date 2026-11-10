@@ -40,6 +40,10 @@ Only explicitly configured agency hostnames, loopback aliases, and the runtime-p
 
 No additional secrets or external services are required for the sample-data app. The existing `SESSION_SECRET` is not used by this app's database-backed authentication.
 
+## Post-merge setup
+
+`.replit` points to `scripts/post-merge.sh`. The hook checks that Node's SQLite runtime is available and runs the isolated test suite before automatic workflow reconciliation. There are currently no third-party dependencies to install or assets to build. The hook never resets, reseeds, moves, or migrates agency stores; additive schema initialization remains part of application startup. Update the hook if future changes introduce dependency installation or a build step.
+
 See `docs/agency-isolation.md` for the storage and identity boundary and the checks required before any production data or live adapter is used. `docs/agency-tenancy.md` describes the runtime layout and staff account commands. This remains a synthetic development app; do not add real agency records.
 
 ## Checks
