@@ -12,6 +12,14 @@ const HEX_COLOR = /^#[\da-fA-F]{6}$/;
 const HOSTNAME = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/;
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
+function contrastOnWhite(hex) {
+  const channels = hex.slice(1).match(/../g).map((channel) => Number.parseInt(channel, 16) / 255);
+  const luminance = channels
+    .map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+  return 1.05 / (luminance + 0.05);
+}
+
 function invalid(message) {
   const error = new TypeError(message);
   error.code = 'invalid_agency_profile';
@@ -23,13 +31,6 @@ function exactKeys(value, allowed, label) {
   for (const key of Object.keys(value)) {
     if (!allowed.has(key)) throw invalid(`${label} contains an unsupported field.`);
   }
-}
-
-function whiteContrast(hex) {
-  const channels = [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16) / 255)
-    .map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4));
-  const luminance = channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
-  return 1.05 / (luminance + 0.05);
 }
 
 function validateProgramConfig(program, config) {
@@ -72,8 +73,8 @@ export function createAgencyProfile(value) {
   for (const color of [value.branding.primaryColor, value.branding.accentColor]) {
     if (typeof color !== 'string' || !HEX_COLOR.test(color)) throw invalid('Brand colors must be six-digit hexadecimal colors.');
   }
-  if (whiteContrast(value.branding.primaryColor) < 4.5) {
-    throw invalid('The primary brand color must meet 4.5:1 contrast with white text.');
+  if (contrastOnWhite(value.branding.primaryColor) < 4.5) {
+    throw invalid('branding.primaryColor must have at least 4.5:1 contrast on white.');
   }
 
   exactKeys(value.programs, new Set(['SNAP', 'MEDICAID']), 'programs');

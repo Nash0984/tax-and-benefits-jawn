@@ -178,4 +178,8 @@ function rulesInForcePanel() {
   return panel('Rules in force', 'The time-limit rules after Pub. L. 119-21. Open items from the research are shown, not hidden: the age maximum (statute "over 65" against FNS 18 to 64), state implementation dates, and the Indian definitions.', h('div', { class: 'button-row' }, button), box);
 }
 
+const agencySession = await api('/api/session');
+applyAgencyBranding(agencySession);
+document.getElementById('agency-title').textContent = `${agencySession.agencyName} Cited Rules`;
+document.title = `${agencySession.agencyName} Cited Rules`;
 document.getElementById('panels').append(limitsPanel(), benefitPanel(), abawdStatusPanel(), rulesInForcePanel());

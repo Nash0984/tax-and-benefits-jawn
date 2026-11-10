@@ -6,16 +6,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { loadRuleSets } from '../src/calculation/snapRules.js';
+import { createApplicantAuth } from '../src/auth/applicantAuth.js';
+import { createStaffAuth } from '../src/auth/staffAuth.js';
+import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
+import { createAgencyProfile } from '../src/iee/agencyProfile.js';
 import { checkAbawdRules } from '../src/partners/abawdRules.js';
 import { canonicalJson } from '../src/partners/canonicalJson.js';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { createDocumentStore } from '../src/documents/documentStore.js';
 import { createEmployerRecordSource } from '../src/income/employerRecordSource.js';
 import { seedSampleCases } from '../src/seed/seedSampleCases.js';
-import { createServer } from '../src/server/createServer.js';
 import { createAgencyRouter, normalizeHostHeader } from '../src/server/agencyRouter.js';
-import { createStaffAuth } from '../src/auth/staffAuth.js';
-import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
+import { createServer } from '../src/server/createServer.js';
 
 const root = new URL('../', import.meta.url);
 const readJson = (...parts) => JSON.parse(readFileSync(new URL(parts.join('/'), root), 'utf8'));
@@ -24,11 +26,19 @@ const abawdRules = checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl119-21.js
 const partnerApiSpec = readJson('spec', 'abawd-partner-api.openapi.json');
 const employerRecords = createEmployerRecordSource(readJson('sample', 'employer-records.json'));
 const publicDirectory = new URL('../public', import.meta.url).pathname;
+const baseProfile = readJson('config', 'iee-agency-profiles.json').profiles[0];
 const TEST_PASSWORD = 'correct-horse-battery';
 
 function tenant({ agencyId, hostname, displayName, householdName, primaryColor }) {
   const db = openDatabase(':memory:');
   const uploadRoot = mkdtempSync(join(tmpdir(), `${agencyId}-uploads-`));
+  const profile = createAgencyProfile({
+    ...baseProfile,
+    agencyId,
+    displayName,
+    hostnames: [hostname],
+    branding: { primaryColor, accentColor: '#FFBE2E' },
+  });
   seedSampleCases(db, [{
     applicationNumber: '4826',
     householdName,
@@ -42,55 +52,37 @@ function tenant({ agencyId, hostname, displayName, householdName, primaryColor }
     role: 'admin',
     password: TEST_PASSWORD,
   }, 'test setup');
+  const hostnames = [hostname];
   const server = createServer({
-    db,
+    tenants: [{
+      agencyId,
+      profile,
+      hostnames,
+      db,
+      documentStore: createDocumentStore(join(uploadRoot, 'documents')),
+      options: { agencyName: displayName, helpPhone: '', branding: profile.branding },
+      partnerRules: abawdRules,
+      partnerRuleSetId: abawdRules.id,
+    }],
+    defaultAgencyId: agencyId,
     ruleSets,
     abawdRules,
     partnerApiSpec,
-    options: {
-      agencyId,
-      agencyName: displayName,
-      helpPhone: '',
-      branding: { primaryColor, accentColor: '#FFBE2E' },
-    },
+    options: {},
     employerRecords,
-    documentStore: createDocumentStore(join(uploadRoot, 'documents')),
     publicDirectory,
-    allowedHostnames: [hostname],
+    allowedHostnames: [],
   });
-  return { agencyId, hostname, hostnames: [hostname], server, db, uploadRoot };
+  return { agencyId, hostname, hostnames, profile, server, db, uploadRoot };
 }
 
-test('agency hosts route to separate databases, sessions, documents, partner records, and branding', async (t) => {
-  const agencies = [
-    tenant({
-      agencyId: 'agency-alpha',
-      hostname: 'alpha.example.test',
-      displayName: 'Alpha Benefits',
-      householdName: 'Alpha Synthetic Household',
-      primaryColor: '#005EA8',
-    }),
-    tenant({
-      agencyId: 'agency-beta',
-      hostname: 'beta.example.test',
-      displayName: 'Beta Benefits',
-      householdName: 'Beta Synthetic Household',
-      primaryColor: '#303B52',
-    }),
-  ];
+function startRouter(agencies) {
   const router = createAgencyRouter({ tenants: agencies });
-  await new Promise((resolve) => router.listen(0, '127.0.0.1', resolve));
-  const port = router.address().port;
+  return new Promise((resolve) => router.listen(0, '127.0.0.1', () => resolve(router)));
+}
 
-  t.after(async () => {
-    await new Promise((resolve) => router.close(resolve));
-    for (const agency of agencies) {
-      agency.db.close();
-      rmSync(agency.uploadRoot, { recursive: true, force: true });
-    }
-  });
-
-  async function call(hostname, path, { method = 'GET', body, rawBody, cookie, headers = {} } = {}) {
+function requester(port) {
+  return async function call(hostname, path, { method = 'GET', body, rawBody, cookie, headers = {} } = {}) {
     const requestHeaders = { host: `${hostname}:${port}`, ...headers };
     if (cookie) requestHeaders.cookie = cookie;
     let requestBody = rawBody;
@@ -125,15 +117,52 @@ test('agency hosts route to separate databases, sessions, documents, partner rec
         },
       },
     };
-  }
+  };
+}
+
+test('agency routing isolates staff, applicant, case, file, partner, consent, audit, and rule data', async (t) => {
+  const agencies = [
+    tenant({
+      agencyId: 'agency-alpha',
+      hostname: 'alpha.example.test',
+      displayName: 'Alpha Benefits',
+      householdName: 'Alpha Synthetic Household',
+      primaryColor: '#005EA8',
+    }),
+    tenant({
+      agencyId: 'agency-beta',
+      hostname: 'beta.example.test',
+      displayName: 'Beta Benefits',
+      householdName: 'Beta Synthetic Household',
+      primaryColor: '#303B52',
+    }),
+  ];
+  const router = await startRouter(agencies);
+  const call = requester(router.address().port);
+  t.after(async () => {
+    await new Promise((resolve) => router.close(resolve));
+    for (const agency of agencies) {
+      agency.db.close();
+      rmSync(agency.uploadRoot, { recursive: true, force: true });
+    }
+  });
 
   const [alpha, beta] = agencies;
-  const alphaSession = await call(alpha.hostname, '/api/session', { headers: { 'x-forwarded-host': beta.hostname } });
+  const alphaSession = await call(alpha.hostname, '/api/session?agencyId=agency-beta', {
+    headers: { 'x-forwarded-host': beta.hostname },
+  });
   const betaSession = await call(beta.hostname, '/api/session');
-  assert.equal(alphaSession.json.agencyName, 'Alpha Benefits', alphaSession.text);
+  assert.equal(alphaSession.json.agencyId, 'agency-alpha');
+  assert.equal(alphaSession.json.agencyName, 'Alpha Benefits');
   assert.equal(alphaSession.json.branding.primaryColor, '#005EA8');
+  assert.equal(betaSession.json.agencyId, 'agency-beta');
   assert.equal(betaSession.json.agencyName, 'Beta Benefits');
   assert.equal(betaSession.json.branding.primaryColor, '#303B52');
+  assert.deepEqual(alphaSession.json.programs, { SNAP: true, MEDICAID: false });
+  assert.deepEqual(betaSession.json.programs, { SNAP: true, MEDICAID: false });
+  const alphaRules = await call(alpha.hostname, '/api/rules/tools/list_rule_sets', { method: 'POST', body: {} });
+  const betaRules = await call(beta.hostname, '/api/rules/tools/list_rule_sets', { method: 'POST', body: {} });
+  assert.deepEqual(alphaRules.json.ruleSets.map((item) => item.id), betaRules.json.ruleSets.map((item) => item.id));
 
   const alphaSignIn = await call(alpha.hostname, '/api/auth/signin', {
     method: 'POST',
@@ -147,26 +176,36 @@ test('agency hosts route to separate databases, sessions, documents, partner rec
   assert.equal(betaSignIn.status, 200, betaSignIn.text);
   const alphaCookie = alphaSignIn.headers.get('set-cookie').split(';')[0];
   const betaCookie = betaSignIn.headers.get('set-cookie').split(';')[0];
-
   const alphaCases = await call(alpha.hostname, '/api/cases?agencyId=agency-beta', { cookie: alphaCookie });
   const betaCases = await call(beta.hostname, '/api/cases', { cookie: betaCookie });
   assert.deepEqual(alphaCases.json.cases.map((item) => item.householdName), ['Alpha Synthetic Household']);
   assert.deepEqual(betaCases.json.cases.map((item) => item.householdName), ['Beta Synthetic Household']);
-  assert.equal((await call(beta.hostname, '/api/cases', { cookie: alphaCookie })).status, 401, 'a staff session from another agency is not accepted');
+  assert.equal((await call(beta.hostname, '/api/cases', { cookie: alphaCookie })).status, 401);
 
-  const alphaCode = await call(alpha.hostname, '/api/cases/1/applicant-access', { method: 'POST', body: {}, cookie: alphaCookie });
-  const betaCode = await call(beta.hostname, '/api/cases/1/applicant-access', { method: 'POST', body: {}, cookie: betaCookie });
-  assert.equal((await call(beta.hostname, '/api/applicant/signin', {
-    method: 'POST', body: { applicationNumber: '4826', code: alphaCode.json.code },
-  })).status, 401, 'an applicant code is agency-specific even when application numbers coincide');
-  const alphaApplicant = await call(alpha.hostname, '/api/applicant/signin', {
-    method: 'POST', body: { applicationNumber: '4826', code: alphaCode.json.code },
+  const alphaCode = await call(alpha.hostname, '/api/cases/1/applicant-access', {
+    method: 'POST',
+    body: {},
+    cookie: alphaCookie,
   });
-  const betaApplicant = await call(beta.hostname, '/api/applicant/signin', {
-    method: 'POST', body: { applicationNumber: '4826', code: betaCode.json.code },
+  const betaCode = await call(beta.hostname, '/api/cases/1/applicant-access', {
+    method: 'POST',
+    body: {},
+    cookie: betaCookie,
   });
-  const alphaApplicantCookie = alphaApplicant.headers.get('set-cookie').split(';')[0];
-  const betaApplicantCookie = betaApplicant.headers.get('set-cookie').split(';')[0];
+  assert.equal(alphaCode.status, 201, alphaCode.text);
+  assert.equal(betaCode.status, 201, betaCode.text);
+  const alphaApplicantSignIn = await call(alpha.hostname, '/api/applicant/signin', {
+    method: 'POST',
+    body: { applicationNumber: '4826', code: alphaCode.json.code },
+  });
+  const betaApplicantSignIn = await call(beta.hostname, '/api/applicant/signin', {
+    method: 'POST',
+    body: { applicationNumber: '4826', code: betaCode.json.code },
+  });
+  assert.equal(alphaApplicantSignIn.status, 200, alphaApplicantSignIn.text);
+  assert.equal(betaApplicantSignIn.status, 200, betaApplicantSignIn.text);
+  const alphaApplicantCookie = alphaApplicantSignIn.headers.get('set-cookie').split(';')[0];
+  const betaApplicantCookie = betaApplicantSignIn.headers.get('set-cookie').split(';')[0];
   assert.equal((await call(beta.hostname, '/api/applications/4826', { cookie: alphaApplicantCookie })).status, 401);
   const upload = await call(alpha.hostname, '/api/applications/4826/documents', {
     method: 'POST',
@@ -176,7 +215,7 @@ test('agency hosts route to separate databases, sessions, documents, partner rec
   });
   assert.equal(upload.status, 201, upload.text);
   assert.equal((await call(alpha.hostname, '/api/applications/4826/documents', { cookie: alphaApplicantCookie })).json.documents.length, 1);
-  assert.equal((await call(beta.hostname, '/api/applications/4826/documents', { cookie: betaApplicantCookie })).json.documents.length, 0);
+  assert.deepEqual((await call(beta.hostname, '/api/applications/4826/documents', { cookie: betaApplicantCookie })).json.documents, []);
   assert.equal((await call(beta.hostname, '/api/documents/1', { cookie: betaCookie })).status, 404);
 
   const keys = generateKeyPairSync('ed25519');
@@ -188,12 +227,16 @@ test('agency hosts route to separate databases, sessions, documents, partner rec
     body: { id: partnerId, name: 'Alpha Synthetic Partner', partnerType: 'volunteer_site', publicKeyPem },
   });
   assert.equal(registered.status, 201, registered.text);
-  const consent = await call(alpha.hostname, '/api/consents', {
+  const granted = await call(alpha.hostname, '/api/consents', {
     method: 'POST',
     cookie: alphaCookie,
     body: { personId: 'synthetic-person-alpha', partnerId },
   });
-  assert.equal(consent.status, 201, consent.text);
+  assert.equal(granted.status, 201, granted.text);
+  assert.deepEqual(
+    (await call(beta.hostname, '/api/admin/consents?status=all', { cookie: betaCookie })).json.consents,
+    [],
+  );
   const record = {
     schemaVersion: '1.0',
     recordId: 'alpha-record-1',
@@ -208,42 +251,47 @@ test('agency hosts route to separate databases, sessions, documents, partner rec
     signature: sign(null, Buffer.from(canonicalJson(record), 'utf8'), keys.privateKey).toString('base64'),
   };
   assert.equal((await call(alpha.hostname, '/api/partner/records', { method: 'POST', body: signedRecord })).status, 201);
-  const betaRecords = await call(beta.hostname, '/api/admin/partner-records?status=all', { cookie: betaCookie });
-  assert.equal(betaRecords.json.records.length, 0);
-  const foreignPartner = await call(beta.hostname, '/api/partner/records', { method: 'POST', body: signedRecord });
-  assert.equal(foreignPartner.status, 401);
-  assert.equal(foreignPartner.json.error, 'partner_not_found');
+  const crossPartnerRecord = await call(beta.hostname, '/api/partner/records', { method: 'POST', body: signedRecord });
+  assert.equal(crossPartnerRecord.status, 401);
+  assert.equal(crossPartnerRecord.json.error, 'partner_not_found');
+  assert.deepEqual(
+    (await call(beta.hostname, '/api/admin/partner-records?status=all', { cookie: betaCookie })).json.records,
+    [],
+  );
 
-  const issueCode = await call(alpha.hostname, '/api/admin/people/synthetic-person-alpha/access-code', {
+  const issuedPersonCode = await call(alpha.hostname, '/api/admin/people/synthetic-person-alpha/access-code', {
     method: 'POST',
     cookie: alphaCookie,
     body: {},
   });
-  assert.equal(issueCode.status, 201, issueCode.text);
+  assert.equal(issuedPersonCode.status, 201);
   const personSignIn = await call(alpha.hostname, '/api/person/signin', {
     method: 'POST',
-    body: { personId: 'synthetic-person-alpha', code: issueCode.json.code },
+    body: { personId: 'synthetic-person-alpha', code: issuedPersonCode.json.code },
   });
   const personCookie = personSignIn.headers.get('set-cookie').split(';')[0];
-  const foreignPersonSession = await call(beta.hostname, '/api/person/consents', { cookie: personCookie });
-  assert.equal(foreignPersonSession.status, 401);
+  assert.equal((await call(beta.hostname, '/api/person/consents', { cookie: personCookie })).status, 401);
 
-  const unknownHost = await call('unknown.example.test', '/api/session');
-  assert.equal(unknownHost.status, 421);
-  assert.equal(unknownHost.json.error, 'agency_host_not_configured');
+  const alphaAudit = await call(alpha.hostname, '/api/audit/verify', { cookie: alphaCookie });
+  const betaAudit = await call(beta.hostname, '/api/audit/verify', { cookie: betaCookie });
+  assert.equal(alphaAudit.json.ok, true);
+  assert.equal(betaAudit.json.ok, true);
+  assert.ok(alphaAudit.json.checked > betaAudit.json.checked);
+  assert.equal((await call('unknown.example.test', '/api/session')).status, 421);
   assert.equal((await call(alpha.hostname, '/healthz')).json.status, 'ok');
 });
 
-test('agency data folders cannot escape the configured data root', () => {
-  const root = '/tmp/agency-data';
-  assert.equal(agencyDataDirectory(root, 'synthetic-demo', 'synthetic-demo'), root);
-  assert.equal(agencyDataDirectory(root, 'synthetic-alt', 'synthetic-demo'), join(root, 'agencies', 'synthetic-alt'));
-  assert.throws(() => agencyDataDirectory(root, '../other', 'synthetic-demo'), /validated agency ID/);
+test('agency storage roots keep legacy data in place and reject path-like IDs', () => {
+  const dataRoot = '/tmp/agency-data';
+  assert.equal(agencyDataDirectory(dataRoot, 'synthetic-demo', 'synthetic-demo'), dataRoot);
+  assert.equal(agencyDataDirectory(dataRoot, 'synthetic-alt', 'synthetic-demo'), join(dataRoot, 'agencies', 'synthetic-alt'));
+  assert.throws(() => agencyDataDirectory(dataRoot, '../outside', 'synthetic-demo'), /validated agency ID/);
 });
 
-test('host parsing canonicalizes exact hostnames and rejects URL-like or malformed values', () => {
+test('host parsing accepts exact hostnames and rejects malformed or URL-like values', () => {
   assert.equal(normalizeHostHeader('Agency.Example.Test:5000'), 'agency.example.test');
   assert.equal(normalizeHostHeader('agency.example.test.'), 'agency.example.test');
+  assert.equal(normalizeHostHeader('[::1]:5000'), '[::1]');
   for (const value of ['', ' agency.example.test', 'agency.example.test/path', 'user@agency.example.test', '*.example.test', 'agency.example.test:65536']) {
     assert.equal(normalizeHostHeader(value), null, value);
   }

@@ -1,4 +1,5 @@
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { request as httpRequest } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,24 +11,58 @@ import { createEmployerRecordSource } from '../../src/income/employerRecordSourc
 import { seedSampleCases } from '../../src/seed/seedSampleCases.js';
 import { createServer } from '../../src/server/createServer.js';
 import { createStaffAuth } from '../../src/auth/staffAuth.js';
+import { createAgencyRuntime } from '../../src/iee/agencyRuntime.js';
 
 export const TEST_PASSWORD = 'correct-horse-battery';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const readJson = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
 
-export async function startTestServer({ signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview } = {}) {
+export async function startTestServer({ signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false } = {}) {
   const db = openDatabase(':memory:');
   const uploads = mkdtempSync(join(tmpdir(), 'income-uploads-'));
+  const agencyDbs = new Map([['synthetic-demo', db]]);
+  const agencyUploads = new Map([['synthetic-demo', uploads]]);
   const fixedClock = clock ?? (() => new Date('2026-11-06T15:00:00Z'));
   const staff = createStaffAuth({ db, clock: fixedClock });
   staff.createUser({ username: 'tester', displayName: 'Test Caseworker', role: 'admin', password: TEST_PASSWORD }, 'test setup');
   staff.createUser({ username: 'worker', displayName: 'Plain Caseworker', role: 'caseworker', password: TEST_PASSWORD }, 'test setup');
-  seedSampleCases(db, readJson('sample', 'cases.json'), { clock: fixedClock });
+  const sampleCases = readJson('sample', 'cases.json');
+  seedSampleCases(db, sampleCases, { clock: fixedClock });
+  const rules = loadRuleSets(join(root, 'rules'));
+  const partnerRules = checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl119-21.json'));
+  let tenants;
+  let defaultAgencyId;
+  if (multiAgency) {
+    const profiles = readJson('config', 'iee-agency-profiles.json').profiles;
+    const runtimeConfig = createAgencyRuntime({ profiles, runtime: readJson('config', 'agency-runtime.json') });
+    tenants = runtimeConfig.agencies.map((agency) => {
+      let tenantDb = db;
+      let tenantUploads = uploads;
+      if (agency.agencyId !== 'synthetic-demo') {
+        tenantDb = openDatabase(':memory:');
+        tenantUploads = mkdtempSync(join(tmpdir(), `income-uploads-${agency.agencyId}-`));
+        agencyDbs.set(agency.agencyId, tenantDb);
+        agencyUploads.set(agency.agencyId, tenantUploads);
+        const tenantStaff = createStaffAuth({ db: tenantDb, clock: fixedClock });
+        tenantStaff.createUser({ username: 'tester', displayName: `${agency.profile.displayName} Admin`, role: 'admin', password: TEST_PASSWORD }, 'test setup');
+        tenantStaff.createUser({ username: 'worker', displayName: `${agency.profile.displayName} Worker`, role: 'caseworker', password: TEST_PASSWORD }, 'test setup');
+        seedSampleCases(tenantDb, sampleCases, { clock: fixedClock });
+      }
+      return {
+        ...agency,
+        options: { ...agency.options, helpPhone: '555-0100' },
+        db: tenantDb,
+        documentStore: createDocumentStore(tenantUploads),
+        partnerRules,
+      };
+    });
+    defaultAgencyId = runtimeConfig.defaultAgencyId;
+  }
   const server = createServer({
-    db,
-    ruleSets: loadRuleSets(join(root, 'rules')),
-    abawdRules: checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl119-21.json')),
+    ...(multiAgency ? { tenants, defaultAgencyId } : { db }),
+    ruleSets: rules,
+    abawdRules: partnerRules,
     partnerApiSpec: readJson('spec', 'abawd-partner-api.openapi.json'),
     options: { agencyName: 'Test Agency', caseworkerName: 'Test Caseworker', helpPhone: '555-0100' },
     employerRecords: createEmployerRecordSource(readJson('sample', 'employer-records.json')),
@@ -43,19 +78,39 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
   const { port } = server.address();
   const baseUrl = `http://127.0.0.1:${port}`;
 
+  async function httpCall(path, { method = 'GET', headers = {}, body } = {}) {
+    const host = headers.host ?? `127.0.0.1:${port}`;
+    const requestHeaders = { ...headers, host };
+    delete requestHeaders.host;
+    return new Promise((resolve, reject) => {
+      const request = httpRequest({ hostname: '127.0.0.1', port, path, method, headers: { ...requestHeaders, host } }, (response) => {
+        const chunks = [];
+        response.on('data', (chunk) => chunks.push(chunk));
+        response.on('end', () => resolve({
+          status: response.statusCode,
+          text: Buffer.concat(chunks).toString('utf8'),
+          headers: new Headers(response.headers),
+        }));
+      });
+      request.on('error', reject);
+      request.end(body);
+    });
+  }
+
   let cookie = null;
 
   async function call(path, { method = 'GET', body, headers = {}, rawBody, anonymous = false, as } = {}) {
-    const init = { method, headers: { ...headers } };
+    const requestHeaders = { ...headers };
     const useCookie = as !== undefined ? as : anonymous ? null : cookie;
-    if (useCookie) init.headers.cookie = useCookie;
-    if (rawBody !== undefined) init.body = rawBody;
+    if (useCookie) requestHeaders.cookie = useCookie;
+    let requestBody;
+    if (rawBody !== undefined) requestBody = rawBody;
     else if (body !== undefined) {
-      init.headers['content-type'] = 'application/json';
-      init.body = JSON.stringify(body);
+      requestHeaders['content-type'] = 'application/json';
+      requestBody = JSON.stringify(body);
     }
-    const response = await fetch(baseUrl + path, init);
-    const text = await response.text();
+    const response = await httpCall(new URL(path, baseUrl).pathname + new URL(path, baseUrl).search, { method, headers: requestHeaders, body: requestBody });
+    const text = response.text;
     let json = null;
     try {
       json = JSON.parse(text);
@@ -66,21 +121,21 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
   }
 
   // Signs in over HTTP and returns the cookie to pass as `as`. With no argument it signs the default user in for later calls.
-  async function signIn(username, password = TEST_PASSWORD) {
-    const response = await fetch(baseUrl + '/api/auth/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
+  async function signIn(username, password = TEST_PASSWORD, host = '127.0.0.1') {
+    const response = await httpCall('/api/auth/signin', { method: 'POST', headers: { host, 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
     const set = response.headers.get('set-cookie');
-    return { status: response.status, cookie: set ? set.split(';')[0] : null, json: await response.json() };
+    return { status: response.status, cookie: set ? set.split(';')[0] : null, json: JSON.parse(response.text) };
   }
   // A person signs in with an access code a staff member issued. Returns the cookie to pass as `as`.
-  async function personSignIn(personId, code) {
-    const response = await fetch(baseUrl + '/api/person/signin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ personId, code }) });
+  async function personSignIn(personId, code, host = '127.0.0.1') {
+    const response = await httpCall('/api/person/signin', { method: 'POST', headers: { host, 'content-type': 'application/json' }, body: JSON.stringify({ personId, code }) });
     const set = response.headers.get('set-cookie');
-    return { status: response.status, cookie: set ? set.split(';')[0] : null, json: await response.json(), setCookie: set };
+    return { status: response.status, cookie: set ? set.split(';')[0] : null, json: JSON.parse(response.text), setCookie: set };
   }
   // Staff issue a code, then the person signs in with it.
-  async function personSession(personId) {
-    const issued = await call(`/api/admin/people/${personId}/access-code`, { method: 'POST', body: {}, as: (await signIn('tester')).cookie });
-    return { ...(await personSignIn(personId, issued.json.code)), code: issued.json.code };
+  async function personSession(personId, host = '127.0.0.1') {
+    const issued = await call(`/api/admin/people/${personId}/access-code`, { method: 'POST', body: {}, headers: { host }, as: (await signIn('tester', TEST_PASSWORD, host)).cookie });
+    return { ...(await personSignIn(personId, issued.json.code, host)), code: issued.json.code };
   }
   async function applicantSession(applicationNumber) {
     const caseId = db.prepare('SELECT id FROM cases WHERE application_number = ?').get(applicationNumber).id;
@@ -97,14 +152,16 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
     personSession,
     applicantSession,
     db,
+    agencyDbs,
     port,
     baseUrl,
     call,
     caseIdFor: (applicationNumber) => db.prepare('SELECT id FROM cases WHERE application_number = ?').get(applicationNumber).id,
+    caseIdForAgency: (agencyId, applicationNumber) => agencyDbs.get(agencyId).prepare('SELECT id FROM cases WHERE application_number = ?').get(applicationNumber).id,
     async close() {
       await new Promise((resolve) => server.close(resolve));
-      db.close();
-      rmSync(uploads, { recursive: true, force: true });
+      for (const tenantDb of agencyDbs.values()) tenantDb.close();
+      for (const directory of agencyUploads.values()) rmSync(directory, { recursive: true, force: true });
     },
   };
 }

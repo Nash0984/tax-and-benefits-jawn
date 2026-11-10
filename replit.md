@@ -14,13 +14,19 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 
 ## First staff sign-in
 
-On first startup an `admin` account is created. In the project's private Shell, run:
+On first startup an `admin` account is created for each new synthetic agency store. In the project's private Shell, reset the default agency admin with:
 
 ```
 node scripts/staff-admin.js reset admin
 ```
 
 The command displays a new temporary password only in that Shell. Do not paste it in chat or save it in source. Sign in as `admin`, then choose a new password when prompted. Startup workflow logs do not print credentials.
+
+For another configured agency, include its ID:
+
+```
+node scripts/staff-admin.js reset admin --agency synthetic-alt
+```
 
 ## Agency routing, storage and safety
 
@@ -33,6 +39,8 @@ Use synthetic data only. This setup is for development, not an agency production
 Only explicitly configured agency hostnames, loopback aliases, and the runtime-provided `REPLIT_DEV_DOMAIN` are accepted as request hosts. Cross-origin writes remain blocked. Staff sign-in, roles, password changes, and Secure/HttpOnly/SameSite=Strict cookies remain enabled. Staff and partner identities are stored per agency database. Replit preview framing is allowed only when the Replit development domain is present. If third-party cookies are blocked in the embedded preview, open the preview in a separate browser tab for staff sign-in.
 
 No additional secrets or external services are required for the sample-data app. The existing `SESSION_SECRET` is not used by this app's database-backed authentication.
+
+See `docs/agency-isolation.md` for the storage and identity boundary and the checks required before any production data or live adapter is used. `docs/agency-tenancy.md` describes the runtime layout and staff account commands. This remains a synthetic development app; do not add real agency records.
 
 ## Checks
 

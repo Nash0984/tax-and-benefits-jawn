@@ -31,6 +31,7 @@ test('agency profiles reject unsafe IDs, CSS values, live profiles without a sta
     { ...profile, agencyId: '../other-agency' },
     { ...profile, branding: { ...profile.branding, primaryColor: 'url(javascript:alert(1))' } },
     { ...profile, branding: { ...profile.branding, primaryColor: '#FFFFFF' } },
+    { ...profile, branding: { ...profile.branding, primaryColor: '#F0F0F0' } },
     { ...profile, hostnames: ['*.agency.example.gov'] },
     { ...profile, environment: 'live' },
     { ...profile, unexpectedlyEnabled: true },

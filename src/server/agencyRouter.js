@@ -16,7 +16,7 @@ export function normalizeHostHeader(header) {
     const parsed = new URL(`http://${header}`);
     if (parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) return null;
     const hostname = parsed.hostname.toLowerCase().replace(/\.$/, '');
-    return HOSTNAME.test(hostname) ? hostname : null;
+    return hostname === '[::1]' || HOSTNAME.test(hostname) ? hostname : null;
   } catch {
     return null;
   }

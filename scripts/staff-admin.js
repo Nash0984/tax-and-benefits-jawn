@@ -16,15 +16,32 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const baseDataDirectory = resolve(process.env.DATA_DIRECTORY ?? join(root, 'data'));
 const profileConfig = JSON.parse(readFileSync(join(root, 'config', 'iee-agency-profiles.json'), 'utf8'));
 const profiles = listAgencyProfiles(profileConfig.profiles);
-const agencyId = process.env.APP_AGENCY_ID ?? profileConfig.defaultAgencyId;
+const runtimeConfig = JSON.parse(readFileSync(join(root, 'config', 'agency-runtime.json'), 'utf8'));
+const args = process.argv.slice(2);
+const agencyFlag = args.indexOf('--agency');
+if (agencyFlag !== -1 && (args.indexOf('--agency', agencyFlag + 1) !== -1 || !args[agencyFlag + 1])) {
+  console.error('Use --agency AGENCY_ID once, with a configured agency ID.');
+  process.exit(1);
+}
+const cliAgencyId = agencyFlag === -1 ? undefined : args[agencyFlag + 1];
+const agencyId = cliAgencyId ?? process.env.APP_AGENCY_ID ?? runtimeConfig.defaultAgencyId;
+if (cliAgencyId && process.env.APP_AGENCY_ID && cliAgencyId !== process.env.APP_AGENCY_ID) {
+  console.error('--agency and APP_AGENCY_ID select different agencies.');
+  process.exit(1);
+}
 if (!profiles.some((profile) => profile.agencyId === agencyId)
   || !profiles.some((profile) => profile.agencyId === profileConfig.legacyDataAgencyId)) {
-  console.error('APP_AGENCY_ID must name a configured agency.');
+  console.error('Choose an agency ID from the configured agency profiles.');
+  process.exit(1);
+}
+if (!runtimeConfig.agencies.some((agency) => agency.agencyId === agencyId)) {
+  console.error('Choose an agency ID from config/agency-runtime.json.');
   process.exit(1);
 }
 const dataDirectory = agencyDataDirectory(baseDataDirectory, agencyId, profileConfig.legacyDataAgencyId);
 mkdirSync(dataDirectory, { recursive: true });
-const [command, username, displayName, role] = process.argv.slice(2);
+if (agencyFlag !== -1) args.splice(agencyFlag, 2);
+const [command, username, displayName, role] = args;
 const actor = 'staff-admin script';
 
 const db = openDatabase(join(dataDirectory, 'app.db'));
@@ -42,7 +59,7 @@ try {
     staff.setDisabled(username, command === 'disable', actor);
     console.log(`${username} is ${command}d.`);
   } else {
-    console.error('Use: list | add USERNAME "Display Name" caseworker|admin | reset USERNAME | disable USERNAME | enable USERNAME');
+    console.error('Use: list | add USERNAME "Display Name" caseworker|admin | reset USERNAME | disable USERNAME | enable USERNAME [--agency AGENCY_ID]');
     process.exitCode = 1;
   }
 } catch (error) {

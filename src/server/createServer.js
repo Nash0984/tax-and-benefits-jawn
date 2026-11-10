@@ -1,5 +1,6 @@
 import { createServer as createHttpServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { verifyAuditLog } from '../audit/auditLog.js';
@@ -13,6 +14,9 @@ import { PERSON_ABSOLUTE_TIMEOUT_MS, createPersonAuth } from '../auth/personAuth
 import { APPLICANT_ABSOLUTE_TIMEOUT_MS, createApplicantAuth } from '../auth/applicantAuth.js';
 import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
+import { createAgencyProfile } from '../iee/agencyProfile.js';
+import { createLegacyAgencyProfile } from '../iee/agencyRuntime.js';
+import { normalizeHostHeader } from './agencyRouter.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -114,23 +118,131 @@ function safeFileName(name) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false }) {
-  const trustedHostnames = new Set(allowedHostnames);
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false }) {
+  const requestScope = new AsyncLocalStorage();
+  const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
+  const tenantInputs = configuredTenants ?? [{
+    agencyId: legacyProfile.agencyId,
+    profile: legacyProfile,
+    hostnames: [...LOCAL_HOSTNAMES, ...allowedHostnames],
+    options,
+    db,
+    documentStore,
+    partnerRules: abawdRules,
+  }];
+  if (!Array.isArray(tenantInputs) || tenantInputs.length === 0) throw new TypeError('At least one agency data store is required.');
+
+  const agencies = new Map();
+  const agencyByHostname = new Map();
+  for (const input of tenantInputs) {
+    if (!input || typeof input !== 'object' || !input.db || !Array.isArray(input.hostnames)) {
+      throw new TypeError('Each agency needs a database and an explicit hostname list.');
+    }
+    const profile = createAgencyProfile(input.profile);
+    if (profile.environment !== 'synthetic') throw new TypeError('Live agency profiles are not enabled in this development server.');
+    if (!input.documentStore) throw new TypeError(`Agency ${profile.agencyId} needs its own document store.`);
+    if (agencies.has(profile.agencyId)) throw new TypeError(`Agency ${profile.agencyId} is configured more than once.`);
+    const agencyOptions = {
+      ...options,
+      ...input.options,
+      agencyName: profile.displayName,
+    };
+    const boundSnapRules = profile.programs.SNAP.enabled
+      ? ruleSets.find((ruleSet) => ruleSet.id === profile.programs.SNAP.ruleSetId && ruleSet.program === 'SNAP')
+      : null;
+    if (profile.programs.SNAP.enabled && !boundSnapRules) {
+      throw new TypeError(`Agency ${profile.agencyId} must bind SNAP to one loaded SNAP rule set.`);
+    }
+    // The explicit profile binding identifies the agency's rule family. Keep its dated history
+    // available for older cases, but do not expose other jurisdictions' SNAP rule families.
+    const selectedRuleSets = boundSnapRules
+      ? ruleSets.filter((ruleSet) => ruleSet.program === 'SNAP'
+        && (profile.stateCode ? ruleSet.stateCodes.includes(profile.stateCode) : ruleSet.area === boundSnapRules.area))
+      : [];
+    const partnerRules = profile.programs.SNAP.enabled ? (input.partnerRules ?? abawdRules) : null;
+    if (input.partnerRuleSetId && partnerRules?.id !== input.partnerRuleSetId) {
+      throw new TypeError(`Agency ${profile.agencyId} partner rules do not match its explicit rule-set binding.`);
+    }
+    const runtime = {
+      agencyId: profile.agencyId,
+      profile,
+      options: agencyOptions,
+      db: input.db,
+      documentStore: input.documentStore,
+      partnerRules,
+      rulesContext: { clock, snapRuleSets: selectedRuleSets, abawdRules: partnerRules },
+      cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, clock }),
+      partners: partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, clock, limits: partnerLimits }) : null,
+      applications: createApplicationService({ db: input.db, employerRecords, documentStore: input.documentStore, clock }),
+      staffAuth: createStaffAuth({ db: input.db, clock }),
+      personAuth: createPersonAuth({ db: input.db, clock }),
+      applicantAuth: createApplicantAuth({ db: input.db, clock }),
+      limiters: {
+        publicPosts: createRateLimiter({ limit: rateLimits.publicPostsPerMinute ?? DEFAULT_RATE_LIMITS.publicPostsPerMinute, windowMs: 60 * 1000, clock }),
+        signIns: createRateLimiter({ limit: rateLimits.signInsPerMinute ?? DEFAULT_RATE_LIMITS.signInsPerMinute, windowMs: 60 * 1000, clock }),
+      },
+    };
+    agencies.set(profile.agencyId, runtime);
+    for (const host of input.hostnames) {
+      const hostname = String(host).toLowerCase().replace(/\.$/, '');
+      if (!LOCAL_HOSTNAMES.has(hostname) && !/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/.test(hostname)) {
+        throw new TypeError(`Agency ${profile.agencyId} has an invalid hostname.`);
+      }
+      if (agencyByHostname.has(hostname)) throw new TypeError(`Hostname ${hostname} is assigned to multiple agencies.`);
+      agencyByHostname.set(hostname, runtime);
+    }
+  }
+  const fallbackAgencyId = defaultAgencyId ?? legacyProfile.agencyId;
+  if (!agencies.has(fallbackAgencyId)) throw new TypeError('The default agency must have a configured data store.');
+  const trustedHostnames = new Set(agencyByHostname.keys());
   const pageSecurityHeaders = { ...SECURITY_HEADERS };
   if (preview) {
     pageSecurityHeaders['content-security-policy'] = SECURITY_HEADERS['content-security-policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self' https://replit.com https://*.replit.dev");
     delete pageSecurityHeaders['x-frame-options'];
   }
-  const cases = createCaseService({ db, ruleSets, clock });
-  const partners = abawdRules ? createPartnerService({ db, rules: abawdRules, clock, limits: partnerLimits }) : null;
-  const applications = createApplicationService({ db, employerRecords, documentStore, clock });
-  const staffAuth = createStaffAuth({ db, clock });
-  const personAuth = createPersonAuth({ db, clock });
-  const applicantAuth = createApplicantAuth({ db, clock });
-  const limits = { ...DEFAULT_RATE_LIMITS, ...rateLimits };
-  // Public POST routes (partner records, consents, applicant uploads) are counted by the sender's address, and sign-ins have a tighter count.
-  const publicPosts = createRateLimiter({ limit: limits.publicPostsPerMinute, windowMs: 60 * 1000, clock });
-  const signIns = createRateLimiter({ limit: limits.signInsPerMinute, windowMs: 60 * 1000, clock });
+  const currentRuntime = () => {
+    const runtime = requestScope.getStore();
+    if (!runtime) throw new AppError(403, 'agency_scope_required', 'This request has no verified agency scope.');
+    return runtime;
+  };
+  const proxyObject = (key) => new Proxy({}, {
+    get(_target, property) {
+      const value = currentRuntime()[key]?.[property];
+      if (typeof value === 'function') return value.bind(currentRuntime()[key]);
+      return value;
+    },
+  });
+  const proxyService = (key) => new Proxy({}, {
+    get(_target, property) {
+      return (...args) => {
+        const service = currentRuntime()[key];
+        if (!service) throw new AppError(403, 'program_not_enabled', 'This service is not enabled for this agency.');
+        const method = service[property];
+        if (typeof method !== 'function') throw new TypeError(`The agency service does not provide ${String(property)}.`);
+        return method.apply(service, args);
+      };
+    },
+  });
+  const dbForRequest = proxyObject('db');
+  const optionsForRequest = proxyObject('options');
+  const documentStoreForRequest = proxyService('documentStore');
+  const cases = proxyService('cases');
+  const partners = proxyService('partners');
+  const applications = proxyService('applications');
+  const staffAuth = proxyService('staffAuth');
+  const personAuth = proxyService('personAuth');
+  const applicantAuth = proxyService('applicantAuth');
+  const rulesContext = proxyObject('rulesContext');
+  const partnerRules = new Proxy({}, {
+    get(_target, property) {
+      const value = currentRuntime().partnerRules;
+      if (!value) throw new AppError(403, 'program_not_enabled', 'Partner services are not enabled for this agency.');
+      return value[property];
+    },
+  });
+  const publicPosts = { hit: (...args) => currentRuntime().limiters.publicPosts.hit(...args) };
+  const signIns = { hit: (...args) => currentRuntime().limiters.signIns.hit(...args) };
+  // Public POST routes and sign-ins are counted independently for each agency.
   function limitRequest(limiter, request) {
     const turn = limiter.hit(request.socket.remoteAddress ?? 'unknown');
     if (!turn.allowed) throw new AppError(429, 'rate_limited', `Too many requests. Wait ${turn.retryAfterSeconds} seconds and try again.`, { retryAfterSeconds: turn.retryAfterSeconds });
@@ -173,9 +285,11 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
   publicRoute('GET', '/api/session', async (_match, request) => ({
     status: 200,
     body: {
-      agencyName: options.agencyName,
-      helpPhone: options.helpPhone ?? '',
-      branding: options.branding ?? null,
+      agencyId: currentRuntime().agencyId,
+      agencyName: optionsForRequest.agencyName,
+      helpPhone: optionsForRequest.helpPhone ?? '',
+      branding: currentRuntime().profile.branding,
+      programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
       user: staffAuth.userForToken(readCookie(request, SESSION_COOKIE)),
     },
   }));
@@ -220,14 +334,14 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
     status: 200,
     body: cases.reopen(idOf(match), await readJson(request), user.displayName),
   }));
-  route('GET', '/api/audit/verify', async () => ({ status: 200, body: verifyAuditLog(db) }));
+  route('GET', '/api/audit/verify', async () => ({ status: 200, body: verifyAuditLog(dbForRequest) }));
 
   route('GET', '/api/documents/([0-9]+)', async (match) => {
-    const row = db.prepare('SELECT original_name, content_type, stored_name FROM documents WHERE id = ?').get(Number(match[1]));
+    const row = dbForRequest.prepare('SELECT original_name, content_type, stored_name FROM documents WHERE id = ?').get(Number(match[1]));
     if (!row) throw new AppError(404, 'document_not_found', 'That document does not exist.');
     return {
       status: 200,
-      raw: documentStore.read(row.stored_name),
+      raw: documentStoreForRequest.read(row.stored_name),
       headers: {
         'content-type': row.content_type,
         'content-disposition': `inline; filename="${safeFileName(row.original_name)}"`,
@@ -239,9 +353,21 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
 
   if (abawdRules) {
     // The same cited-rules tools the MCP server offers, over HTTP for the rules page. Read-only; nothing is stored.
-    const rulesContext = { clock, snapRuleSets: ruleSets, abawdRules };
-    publicRoute('GET', '/api/rules/tools', async () => ({ status: 200, body: { tools: toolList() } }));
+    publicRoute('GET', '/api/rules/tools', async () => {
+      if (!currentRuntime().profile.programs.SNAP.enabled) {
+        throw new AppError(403, 'program_not_enabled', 'SNAP tools are not enabled for this agency.');
+      }
+      const tools = toolList().filter((tool) => currentRuntime().partnerRules
+        || (!tool.name.startsWith('abawd_') && tool.name !== 'list_rule_sets'));
+      return { status: 200, body: { tools } };
+    });
     publicRoute('POST', '/api/rules/tools/([a-z_]+)', async (match, request) => {
+      if (!currentRuntime().profile.programs.SNAP.enabled) {
+        throw new AppError(403, 'program_not_enabled', 'SNAP tools are not enabled for this agency.');
+      }
+      if ((!currentRuntime().partnerRules && (match[1].startsWith('abawd_') || match[1] === 'list_rule_sets'))) {
+        throw new AppError(403, 'program_not_enabled', 'Partner rule tools are not enabled for this agency.');
+      }
       const outcome = callTool(match[1], await readJson(request), rulesContext);
       if (!outcome) throw new AppError(404, 'unknown_tool', 'No rules tool has that name.');
       if (outcome.isError) return { status: 422, body: { error: 'rules_refused', message: outcome.text } };
@@ -255,15 +381,19 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
     publicRoute('GET', '/api/partner/rules', async () => ({
       status: 200,
       body: {
-        ruleSetId: abawdRules.id,
-        monthlyHoursRequired: abawdRules.monthlyHoursRequired,
-        activities: abawdRules.hourActivities.map((a) => ({ code: a.code, label: a.label, partnerTypes: a.partnerTypes, citation: a.citation })),
-        maximumHoursInOneRecord: abawdRules.maximumHoursInOneRecord,
-        exemptions: abawdRules.exemptions.map((e) => ({ code: e.code, label: e.label, partnerTypes: e.partnerTypes, citation: e.citation })),
-        removedExemptions: abawdRules.removedExemptions.map((e) => ({ code: e.code, label: e.label, removedBy: e.removedBy })),
+        agencyId: currentRuntime().agencyId,
+        ruleSetId: partnerRules.id,
+        monthlyHoursRequired: partnerRules.monthlyHoursRequired,
+        activities: partnerRules.hourActivities.map((a) => ({ code: a.code, label: a.label, partnerTypes: a.partnerTypes, citation: a.citation })),
+        maximumHoursInOneRecord: partnerRules.maximumHoursInOneRecord,
+        exemptions: partnerRules.exemptions.map((e) => ({ code: e.code, label: e.label, partnerTypes: e.partnerTypes, citation: e.citation })),
+        removedExemptions: partnerRules.removedExemptions.map((e) => ({ code: e.code, label: e.label, removedBy: e.removedBy })),
       },
     }));
-    publicRoute('GET', '/api/partner/spec', async () => ({ status: 200, body: partnerApiSpec ?? {} }));
+    publicRoute('GET', '/api/partner/spec', async () => {
+      if (!currentRuntime().partnerRules) throw new AppError(403, 'program_not_enabled', 'Partner services are not enabled for this agency.');
+      return { status: 200, body: partnerApiSpec ?? {} };
+    });
     publicRoute('POST', '/api/partner/records', async (_match, request) => ({ status: 201, body: partners.submitRecord(await readJson(request)) }));
     adminRoute('POST', '/api/admin/partners', async (_match, request, user) => ({ status: 201, body: partners.registerPartner(await readJson(request), user.displayName) }));
     adminRoute('POST', '/api/admin/partners/([A-Za-z0-9-]+)/status', async (match, request, user) => ({
@@ -282,9 +412,11 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
     publicRoute('GET', '/api/person/session', async (_match, request) => ({
       status: 200,
       body: {
-        agencyName: options.agencyName,
-        helpPhone: options.helpPhone ?? '',
-        branding: options.branding ?? null,
+        agencyId: currentRuntime().agencyId,
+        agencyName: optionsForRequest.agencyName,
+        helpPhone: optionsForRequest.helpPhone ?? '',
+        branding: currentRuntime().profile.branding,
+        programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
         person: personAuth.personForToken(readCookie(request, PERSON_COOKIE)),
       },
     }));
@@ -396,21 +528,27 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
       checkRequestOrigin(request, trustedHostnames);
       const { pathname } = new URL(request.url ?? '/', 'http://localhost');
       if (pathname.startsWith('/api/')) {
-        for (const candidate of routes) {
-          if (candidate.method !== request.method) continue;
-          const match = candidate.pattern.exec(pathname);
-          if (!match) continue;
-          const user = authorize(candidate.access, request, match);
-          const result = await candidate.handler(match, request, user);
-          if (result.raw) {
-            response.writeHead(result.status, { ...SECURITY_HEADERS, ...result.headers, 'content-length': result.raw.length });
-            response.end(result.raw);
-          } else {
-            sendJson(response, result.status, result.body, result.headers);
+        const hostname = normalizeHostHeader(request.headers.host);
+        const runtime = hostname ? agencyByHostname.get(hostname) : null;
+        if (!runtime) throw new AppError(403, 'agency_scope_required', 'This request has no verified agency scope.');
+        await requestScope.run(runtime, async () => {
+          for (const candidate of routes) {
+            if (candidate.method !== request.method) continue;
+            const match = candidate.pattern.exec(pathname);
+            if (!match) continue;
+            const user = authorize(candidate.access, request, match);
+            const result = await candidate.handler(match, request, user);
+            if (result.raw) {
+              response.writeHead(result.status, { ...SECURITY_HEADERS, ...result.headers, 'content-length': result.raw.length });
+              response.end(result.raw);
+            } else {
+              sendJson(response, result.status, result.body, result.headers);
+            }
+            return;
           }
-          return;
-        }
-        throw new AppError(404, 'not_found', 'There is no such page in this tool.');
+          throw new AppError(404, 'not_found', 'There is no such page in this tool.');
+        });
+        return;
       }
       if (request.method !== 'GET' && request.method !== 'HEAD') throw new AppError(405, 'method_not_allowed', 'That method is not allowed.');
       await serveStatic(request, response, pathname);

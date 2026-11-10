@@ -17,7 +17,7 @@ Then open:
 - Caseworker page: http://localhost:3000/caseworker.html
 - Applicant page: http://localhost:3000/apply.html (staff must issue an access code for sample application 4826 first)
 
-The first start creates a `data` folder with the database and uploaded files, and loads six sample cases. To start over, stop the tool and delete the `data` folder. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `replit.md` for Replit setup and first staff sign-in instructions.
+The first start creates one SQLite database and upload folder per configured synthetic agency, and loads six sample cases into each. `localhost` is the `synthetic-demo` agency; `synthetic-alt.localhost` is the second fictional profile. Existing `data/app.db` and `data/uploads/` remain assigned only to the default agency; the other synthetic store is under `data/agencies/synthetic-alt/`. To start over, stop the tool and delete the `data` folder. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `replit.md` for Replit setup and first staff sign-in instructions.
 
 Staff routes require staff sign-in. Applicants need their application number and a one-time access code issued by staff after an identity check. This development app is still not approved for real household or income data. Use synthetic sample data only.
 
@@ -42,7 +42,8 @@ The development server routes exact agency hostnames to separate SQLite database
 - `src/audit/` keeps an append-only log where each row includes the hash of the row before it. Changing or deleting a row in the middle breaks the chain, and "Check audit log" finds it.
 - `src/income/employerRecordSource.js` is where a real income data source plugs in. It reads `sample/employer-records.json` today.
 - `public/` holds the two pages. They are plain JavaScript with no outside files.
-- `agency-options.json` sets the agency name, the caseworker name and the help phone number shown on the pages.
+- `config/agency-runtime.json` assigns exact request hostnames, help phone numbers, and partner rule sets to synthetic agencies; the validated white-label name and theme come from `config/iee-agency-profiles.json`. `agency-options.json` remains a help-phone fallback for the default synthetic agency.
+- Agency records, staff and applicant sessions, partner data, consents, audit logs and uploads are isolated by separate SQLite files and upload folders. See `docs/agency-isolation.md` before changing the storage or identity boundary.
 
 ## What the calculation covers
 

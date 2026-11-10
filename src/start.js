@@ -16,6 +16,7 @@ import { createSyntheticSnapAdapter } from './iee/syntheticSnapAdapter.js';
 import { listAgencyProfiles } from './iee/agencyProfile.js';
 import { agencyDataDirectory } from './tenancy/agencyStorage.js';
 import { createAgencyRouter } from './server/agencyRouter.js';
+import { createAgencyRuntime } from './iee/agencyRuntime.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -30,16 +31,23 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 const dataDirectory = resolve(process.env.DATA_DIRECTORY ?? join(root, 'data'));
 mkdirSync(dataDirectory, { recursive: true });
 
-const baseOptions = { agencyName: '[AGENCY NAME]', caseworkerName: '[CASEWORKER NAME]', helpPhone: '[PHONE NUMBER]', ...readJsonFile('agency-options.json') };
+const options = { helpPhone: '[PHONE NUMBER]', ...readJsonFile('agency-options.json') };
 const ruleSets = loadRuleSets(join(root, 'rules'));
 const ieeProfileConfig = readJsonFile('config', 'iee-agency-profiles.json');
 const agencyProfiles = listAgencyProfiles(ieeProfileConfig.profiles);
 const profilesById = new Map(agencyProfiles.map((profile) => [profile.agencyId, profile]));
-const defaultAgencyId = process.env.APP_DEFAULT_AGENCY_ID ?? ieeProfileConfig.defaultAgencyId;
+const runtimeConfig = readJsonFile('config', 'agency-runtime.json');
+const defaultAgencyId = runtimeConfig.defaultAgencyId;
 const legacyDataAgencyId = ieeProfileConfig.legacyDataAgencyId;
-if (!profilesById.has(defaultAgencyId) || !profilesById.has(legacyDataAgencyId)) {
+if (defaultAgencyId !== ieeProfileConfig.defaultAgencyId
+  || !profilesById.has(defaultAgencyId)
+  || !profilesById.has(legacyDataAgencyId)) {
   throw new Error('The default and legacy-storage agency IDs must match configured agency profiles.');
 }
+const agencyRuntime = createAgencyRuntime({
+  profiles: agencyProfiles,
+  runtime: { ...runtimeConfig, defaultAgencyId },
+});
 const ieeAdapterRegistry = createIeeAdapterRegistry({
   profiles: agencyProfiles,
   adapters: [createSyntheticSnapAdapter()],
@@ -48,58 +56,93 @@ const ieeAdapterRegistry = createIeeAdapterRegistry({
     MEDICAID: [],
   },
 });
-const aliases = { localhost: defaultAgencyId, '127.0.0.1': defaultAgencyId };
+const sampleCases = readJsonFile('sample', 'cases.json');
+const employerRecords = createEmployerRecordSource(readJsonFile('sample', 'employer-records.json'));
+const partnerRuleSet = checkAbawdRules(readJsonFile('rules', 'abawd', 'abawd-pl119-21.json'));
+const partnerRuleSets = new Map([[partnerRuleSet.id, partnerRuleSet]]);
+const aliases = {};
 if (previewHostname) aliases[previewHostname] = defaultAgencyId;
-const tenants = agencyProfiles.map((profile) => {
-  const tenantDataDirectory = agencyDataDirectory(dataDirectory, profile.agencyId, legacyDataAgencyId);
-  mkdirSync(tenantDataDirectory, { recursive: true });
-  const db = openDatabase(join(tenantDataDirectory, 'app.db'));
-  const added = seedSampleCases(db, readJsonFile('sample', 'cases.json'));
 
-  // Every agency database has its own staff account and session store.
+const tenants = agencyRuntime.agencies.map((agency) => {
+  const tenantDirectory = agencyDataDirectory(dataDirectory, agency.agencyId, legacyDataAgencyId);
+  mkdirSync(tenantDirectory, { recursive: true });
+  const db = openDatabase(join(tenantDirectory, 'app.db'));
+  const added = seedSampleCases(db, sampleCases);
   const staffAuth = createStaffAuth({ db });
   const firstAdmin = staffAuth.countUsers() === 0
     ? staffAuth.createUser({ username: 'admin', displayName: 'Administrator', role: 'admin' }, 'startup')
     : null;
-  const tenantAliases = Object.keys(aliases).filter((hostname) => aliases[hostname] === profile.agencyId);
+  const partnerRules = partnerRuleSets.get(agency.partnerRuleSetId);
+  if (!partnerRules) throw new Error(`Agency ${agency.agencyId} references an unavailable partner rule set.`);
+  const agencyOptions = {
+    ...agency.options,
+    helpPhone: agency.agencyId === defaultAgencyId && agency.options.helpPhone === '[PHONE NUMBER]'
+      ? options.helpPhone
+      : agency.options.helpPhone,
+  };
+  const hostnames = [...new Set([
+    ...agency.hostnames,
+    ...agency.profile.hostnames,
+    ...Object.keys(aliases).filter((hostname) => aliases[hostname] === agency.agencyId),
+  ])];
+  const documentStore = createDocumentStore(join(tenantDirectory, 'uploads'));
   const server = createServer({
-    db,
+    tenants: [{
+      agencyId: agency.agencyId,
+      profile: agency.profile,
+      hostnames,
+      db,
+      documentStore,
+      options: agencyOptions,
+      partnerRules,
+      partnerRuleSetId: agency.partnerRuleSetId,
+    }],
+    defaultAgencyId: agency.agencyId,
     ruleSets,
-    abawdRules: checkAbawdRules(readJsonFile('rules', 'abawd', 'abawd-pl119-21.json')),
+    abawdRules: partnerRuleSet,
     partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'),
-    options: {
-      ...baseOptions,
-      agencyId: profile.agencyId,
-      agencyName: profile.displayName,
-      branding: profile.branding,
-    },
-    employerRecords: createEmployerRecordSource(readJsonFile('sample', 'employer-records.json')),
-    documentStore: createDocumentStore(join(tenantDataDirectory, 'uploads')),
+    options,
+    employerRecords,
     publicDirectory: join(root, 'public'),
-    allowedHostnames: [...profile.hostnames, ...tenantAliases],
+    allowedHostnames: [],
     preview: Boolean(previewHostname),
   });
-  return { agencyId: profile.agencyId, hostnames: profile.hostnames, server, db, dataDirectory: tenantDataDirectory, added, firstAdmin };
+  return {
+    agencyId: agency.agencyId,
+    profile: agency.profile,
+    hostnames,
+    server,
+    db,
+    added,
+    firstAdmin,
+  };
 });
 const server = createAgencyRouter({ tenants, aliases });
 
 server.listen(port, host, () => {
-  console.log(`Income verification tool is running.`);
+  console.log('Income verification tool is running.');
   console.log(`  Caseworker page: http://localhost:${port}/caseworker.html`);
   console.log(`  Applicant page:  http://localhost:${port}/apply.html`);
   console.log(`  Staff sign in:   http://localhost:${port}/signin.html`);
-  console.log(`  Tenant data:     ${tenants.length} isolated agency stores under ${dataDirectory}`);
-  for (const tenant of tenants) {
-    if (tenant.added > 0) console.log(`  Agency ${tenant.agencyId}: loaded ${tenant.added} synthetic cases.`);
-    const audit = verifyAuditLog(tenant.db);
-    console.log(`  Agency ${tenant.agencyId} audit: ${audit.ok ? `${audit.checked} entries, chain intact` : `BROKEN at entry ${audit.firstBadSequence}`}`);
-    if (tenant.firstAdmin) {
-      console.log(`  First admin created for ${tenant.agencyId}. In a private Shell, run:`);
-      console.log(`    APP_AGENCY_ID=${tenant.agencyId} node scripts/staff-admin.js reset admin`);
-      console.log('  Use that temporary password there, then choose a new password at sign-in.');
+  console.log(`  Agency stores:   ${tenants.length} isolated synthetic SQLite stores under ${dataDirectory}`);
+  const newAdmins = tenants.filter((tenant) => tenant.firstAdmin);
+  if (newAdmins.length > 0) {
+    console.log('');
+    console.log('  New agency admin accounts created. In your private Shell, reset each temporary password:');
+    for (const tenant of newAdmins) {
+      console.log(`    node scripts/staff-admin.js reset admin --agency ${tenant.agencyId}`);
     }
+    console.log('  Use each temporary password at that agency hostname, then choose a new password at sign-in.');
+    console.log('');
+  }
+  for (const tenant of tenants) {
+    if (tenant.added > 0) console.log(`  Loaded ${tenant.added} sample cases for ${tenant.profile.displayName} (${tenant.agencyId}).`);
   }
   console.log(`  IEE adapter config: ${ieeAdapterRegistry.agencyProfiles.length} synthetic profiles; no live connections.`);
+  for (const tenant of tenants) {
+    const audit = verifyAuditLog(tenant.db);
+    console.log(`  ${tenant.agencyId} audit: ${audit.ok ? `${audit.checked} entries, chain intact` : `BROKEN at entry ${audit.firstBadSequence}`}`);
+  }
   console.log('Press Ctrl+C to stop.');
 });
 

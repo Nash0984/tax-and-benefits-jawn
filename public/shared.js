@@ -66,15 +66,24 @@ function darkenHex(color, factor = 0.78) {
 }
 
 export function applyAgencyBranding(session) {
-  const branding = session?.branding;
-  if (!branding || typeof branding !== 'object') return;
+  const primary = session?.branding?.primaryColor;
+  const accent = session?.branding?.accentColor;
+  const colorPattern = /^#[0-9a-fA-F]{6}$/;
+  if (!colorPattern.test(primary ?? '') || !colorPattern.test(accent ?? '')) return;
+
+  const channels = primary.slice(1).match(/../g).map((value) => Number.parseInt(value, 16));
+  const color = (values) => `#${values.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('')}`;
   const root = document.documentElement;
-  const primary = darkenHex(branding.primaryColor, 1);
-  const primaryDark = darkenHex(branding.primaryColor);
-  const accent = darkenHex(branding.accentColor, 1);
-  if (primary) root.style.setProperty('--primary', primary);
-  if (primaryDark) root.style.setProperty('--primary-dark', primaryDark);
-  if (accent) root.style.setProperty('--agency-accent', accent);
+  root.style.setProperty('--agency-primary', primary);
+  root.style.setProperty('--agency-primary-dark', color(channels.map((value) => value * 0.78)));
+  root.style.setProperty('--agency-primary-tint', color(channels.map((value) => value * 0.08 + 255 * 0.92)));
+  root.style.setProperty('--agency-accent', accent);
+  root.style.setProperty('--primary', primary);
+  root.style.setProperty('--primary-dark', color(channels.map((value) => value * 0.78)));
+  root.style.setProperty('--primary-tint', color(channels.map((value) => value * 0.08 + 255 * 0.92)));
+  if (/^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/.test(session.agencyId ?? '')) {
+    root.dataset.agencyId = session.agencyId;
+  }
 }
 
 // Staff pages call this first. A visitor who is not signed in, or who must still pick a new password, goes to the sign-in page.
