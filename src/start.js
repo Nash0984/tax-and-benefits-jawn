@@ -17,6 +17,7 @@ import { listAgencyProfiles } from './iee/agencyProfile.js';
 import { agencyDataDirectory } from './tenancy/agencyStorage.js';
 import { createAgencyRouter } from './server/agencyRouter.js';
 import { createAgencyRuntime } from './iee/agencyRuntime.js';
+import { createClerkGateway } from './server/clerkGateway.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -104,6 +105,7 @@ const tenants = agencyRuntime.agencies.map((agency) => {
     publicDirectory: join(root, 'public'),
     allowedHostnames: [],
     preview: Boolean(previewHostname),
+    staffAuthMode: 'clerk',
   });
   return {
     agencyId: agency.agencyId,
@@ -117,7 +119,8 @@ const tenants = agencyRuntime.agencies.map((agency) => {
 });
 // The preview alias is already included in the tenant hostnames above.
 // Register it only once; the router rejects conflicting hostname assignments.
-const server = createAgencyRouter({ tenants });
+const router = createAgencyRouter({ tenants });
+const server = createClerkGateway({ router, tenants, publicDirectory: join(root, 'public'), preview: Boolean(previewHostname) });
 
 server.listen(port, host, () => {
   console.log('Income verification tool is running.');

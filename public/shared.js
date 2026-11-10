@@ -49,6 +49,7 @@ export async function api(path, { method = 'GET', body, headers = {}, rawBody } 
   if (response.status === 401 && data?.error === 'sign_in_required') {
     redirectToSignIn();
   }
+  if (response.status === 403 && data?.error === 'staff_access_required') window.location.href = '/staff-access';
   if (!response.ok) {
     throw new ApiError(response.status, data?.error ?? 'error', data?.message ?? 'Something went wrong. Try again.', data?.details);
   }
@@ -88,7 +89,23 @@ export function applyAgencyBranding(session) {
 
 // Staff pages call this first. A visitor who is not signed in, or who must still pick a new password, goes to the sign-in page.
 export async function requireStaff() {
+  const initial = await api('/api/session');
+  if (initial.staffAuthProvider === 'clerk') {
+    try {
+      const client = await import('/auth-build/staff-auth.js');
+      await client.waitForStaffAuth();
+    } catch {
+      document.body.replaceChildren(h('main', { class: 'applicant' }, h('h1', {}, 'Staff sign-in unavailable'),
+        h('p', { role: 'alert' }, 'Secure sign-in could not load. Refresh this page, or open the app in a separate browser tab.'),
+        h('a', { href: '/' }, 'Return home')));
+      return new Promise(() => {});
+    }
+  }
   const session = await api('/api/session');
+  if (session.staffAuthProvider === 'clerk' && !session.user && session.clerkSignedIn) {
+    window.location.href = '/staff-access';
+    return new Promise(() => {});
+  }
   if (!session.user || session.user.mustChangePassword) {
     redirectToSignIn();
     return new Promise(() => {}); // the page is leaving, so nothing after this runs
@@ -98,6 +115,12 @@ export async function requireStaff() {
 
 export function wireSignOut(button) {
   button.addEventListener('click', async () => {
+    const session = await api('/api/session');
+    if (session.staffAuthProvider === 'clerk') {
+      const client = await import('/auth-build/staff-auth.js');
+      await client.signOutStaff();
+      return;
+    }
     try {
       await api('/api/auth/signout', { method: 'POST', body: {} });
     } catch {

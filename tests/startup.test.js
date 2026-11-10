@@ -18,7 +18,9 @@ test('the actual startup accepts the Replit preview hostname exactly once', { ti
   const previewHostname = 'synthetic-preview.example.test';
   const child = spawn(process.execPath, ['src/start.js'], {
     cwd: new URL('../', import.meta.url),
-    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, REPLIT_DEV_DOMAIN: previewHostname },
+    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, REPLIT_DEV_DOMAIN: previewHostname,
+      CLERK_PUBLISHABLE_KEY: `pk_test_${Buffer.from('synthetic.clerk.accounts.dev$').toString('base64')}`,
+      CLERK_SECRET_KEY: 'sk_test_synthetic_fixture_not_a_real_key' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   t.after(async () => {
@@ -58,7 +60,9 @@ test('the actual startup accepts the Replit preview hostname exactly once', { ti
     });
   }
   assert.equal(await get(previewHostname, '/healthz'), 200);
-  assert.equal(await get(previewHostname, '/signin.html'), 200);
+  assert.equal(await get(previewHostname, '/signin.html'), 302);
+  assert.equal(await get(previewHostname, '/sign-in'), 200);
+  assert.equal(await get(previewHostname, '/sign-up/sso-callback'), 200);
   assert.equal(await get('localhost', '/healthz'), 200);
   assert.equal(await get('synthetic-alt.localhost', '/healthz'), 200);
   assert.equal(await get('unconfigured.example.test', '/healthz'), 421);

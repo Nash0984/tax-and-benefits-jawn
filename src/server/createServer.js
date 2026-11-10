@@ -17,6 +17,7 @@ import { callTool, toolList } from '../mcp/tools.js';
 import { createAgencyProfile } from '../iee/agencyProfile.js';
 import { createLegacyAgencyProfile } from '../iee/agencyRuntime.js';
 import { normalizeHostHeader } from './agencyRouter.js';
+import { clerkContentSecurityPolicy } from './clerkSecurity.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -118,7 +119,7 @@ function safeFileName(name) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false }) {
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local' }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -290,22 +291,36 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       helpPhone: optionsForRequest.helpPhone ?? '',
       branding: currentRuntime().profile.branding,
       programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
-      user: staffAuth.userForToken(readCookie(request, SESSION_COOKIE)),
+      user: staffAuthMode === 'clerk' ? staffAuth.userForClerkId(request.staffClerkId) : staffAuth.userForToken(readCookie(request, SESSION_COOKIE)),
       ownerSetupRequired: !staffAuth.hasOwner(),
+      staffAuthProvider: staffAuthMode,
+      clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
     },
   }));
   publicRoute('POST', '/api/auth/signin', async (_match, request) => {
+    if (staffAuthMode === 'clerk') throw new AppError(410, 'use_clerk', 'Use Clerk sign-in. Local staff passwords are no longer accepted.');
     limitRequest(signIns, request);
     const { username, password } = await readJson(request);
     const result = staffAuth.signIn(username, password);
     return { status: 200, body: { user: result.user }, headers: { 'set-cookie': sessionCookie(result.token, Math.floor(ABSOLUTE_TIMEOUT_MS / 1000)) } };
   });
   publicRoute('POST', '/api/auth/setup-owner', async (_match, request) => {
+    if (staffAuthMode === 'clerk') throw new AppError(410, 'use_clerk', 'Sign in with Clerk, then use agency owner setup.');
     limitRequest(signIns, request);
     const input = await readJson(request);
     const { user } = staffAuth.completeOwnerSetup(input);
     const result = staffAuth.signIn(user.username, input.password);
     return { status: 201, body: { user: result.user }, headers: { 'set-cookie': sessionCookie(result.token, Math.floor(ABSOLUTE_TIMEOUT_MS / 1000)) } };
+  });
+  publicRoute('POST', '/api/staff/link', async (_match, request) => {
+    if (staffAuthMode !== 'clerk' || !request.staffClerkId) throw new AppError(401, 'sign_in_required', 'Sign in with Clerk to continue.');
+    limitRequest(signIns, request);
+    return { status: 200, body: staffAuth.linkClerkAccount(await readJson(request), request.staffClerkId) };
+  });
+  publicRoute('POST', '/api/staff/claim-owner', async (_match, request) => {
+    if (staffAuthMode !== 'clerk' || !request.staffClerkId) throw new AppError(401, 'sign_in_required', 'Sign in with Clerk to continue.');
+    limitRequest(signIns, request);
+    return { status: 201, body: staffAuth.completeClerkOwnerSetup(await readJson(request), request.staffClerkId) };
   });
   route('POST', '/api/auth/signout', async (_match, request, user) => {
     staffAuth.signOut(readCookie(request, SESSION_COOKIE), user);
@@ -313,7 +328,12 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }, 'passwordChange');
   route('POST', '/api/auth/password', async (_match, request, user) => ({ status: 200, body: staffAuth.changePassword(user, await readJson(request)) }), 'passwordChange');
   adminRoute('GET', '/api/admin/staff', async () => ({ status: 200, body: { staff: staffAuth.listUsers() } }));
-  adminRoute('POST', '/api/admin/staff', async (_match, request, user) => ({ status: 201, body: staffAuth.createUser(await readJson(request), user.displayName) }));
+  adminRoute('POST', '/api/admin/staff', async (_match, request, user) => {
+    const result = staffAuth.createUser(await readJson(request), user.displayName);
+    return { status: 201, body: staffAuthMode === 'clerk'
+      ? { user: result.user, link: staffAuth.issueClerkLink(result.user.username, user.displayName) }
+      : result };
+  });
 
   route('GET', '/api/cases', async () => ({ status: 200, body: { cases: cases.listCases() } }));
   route('GET', '/api/cases/([0-9]+)', async (match) => ({ status: 200, body: cases.getCase(idOf(match)) }));
@@ -505,8 +525,12 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       if (!person) throw new AppError(401, 'person_sign_in_required', 'Sign in with your access code to continue.');
       return person;
     }
-    const user = staffAuth.userForToken(readCookie(request, SESSION_COOKIE));
-    if (!user) throw new AppError(401, 'sign_in_required', 'Sign in to continue.');
+    const user = staffAuthMode === 'clerk' ? staffAuth.userForClerkId(request.staffClerkId) : staffAuth.userForToken(readCookie(request, SESSION_COOKIE));
+    if (!user) {
+      if (staffAuthMode === 'clerk' && request.staffClerkId) throw new AppError(403, 'staff_access_required', 'This Clerk account has no active staff access for this agency.');
+      throw new AppError(401, 'sign_in_required', 'Sign in to continue.');
+    }
+    if (staffAuthMode === 'clerk' && access === 'passwordChange') throw new AppError(410, 'use_clerk', 'Manage your session and password through Clerk.');
     if (user.mustChangePassword && access !== 'passwordChange') throw new AppError(403, 'password_change_required', 'Choose a new password before you continue.');
     if (access === 'admin' && user.role !== 'admin') throw new AppError(403, 'admin_only', 'Only an admin can do that.');
     return user;
@@ -525,7 +549,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     const type = CONTENT_TYPES[extname(filePath)];
     if (!type) throw new AppError(404, 'not_found', 'Not found.');
     const content = await readFile(filePath);
-    response.writeHead(200, { ...pageSecurityHeaders, 'content-type': type, 'cache-control': 'no-store', 'content-length': content.length });
+    response.writeHead(200, { ...pageSecurityHeaders, ...(staffAuthMode === 'clerk' ? { 'content-security-policy': clerkContentSecurityPolicy(preview) } : {}), 'content-type': type, 'cache-control': 'no-store', 'content-length': content.length });
     response.end(request.method === 'HEAD' ? undefined : content);
   }
 

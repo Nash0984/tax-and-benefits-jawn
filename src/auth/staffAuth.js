@@ -128,6 +128,67 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     });
   }
 
+  function checkClerkId(id) {
+    if (typeof id !== 'string' || !/^user_[A-Za-z0-9]{1,100}$/.test(id)) throw reject(401, 'sign_in_required', 'Sign in with Clerk to continue.');
+  }
+
+  function userForClerkId(id) {
+    if (typeof id !== 'string' || !/^user_[A-Za-z0-9]{1,100}$/.test(id)) return null;
+    const row = db.prepare('SELECT * FROM staff_users WHERE clerk_user_id = ? AND disabled_at IS NULL').get(id);
+    return row ? { ...publicUser(row), mustChangePassword: false } : null;
+  }
+
+  function completeClerkOwnerSetup(input, clerkId) {
+    checkClerkId(clerkId);
+    if (!input || Object.keys(input).sort().join(',') !== 'code,displayName,username') {
+      throw reject(400, 'invalid_value', 'Provide the setup code, username, and display name.');
+    }
+    return withTransaction(db, () => {
+      requireUnclaimedOwner();
+      if (db.prepare('SELECT 1 FROM staff_users WHERE clerk_user_id = ?').get(clerkId)) throw reject(409, 'staff_already_linked', 'This identity already has an agency account. Use the private Shell to designate an existing administrator as owner.');
+      const setup = db.prepare('SELECT * FROM staff_owner_setup WHERE id = 1').get();
+      if (typeof input.code !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(input.code)
+        || !setup || setup.expires_at <= now() || sha256(input.code) !== setup.code_hash) {
+        throw reject(401, 'invalid_owner_setup', 'The setup code is invalid or expired. Generate a new code in the private Shell.');
+      }
+      // Local passwords are not usable in Clerk mode and are never returned.
+      const result = insertUser({ username: input.username, displayName: input.displayName, role: 'admin' }, 'Clerk owner setup');
+      db.prepare('UPDATE staff_users SET clerk_user_id = ?, must_change_password = 0 WHERE id = ?').run(clerkId, result.user.id);
+      return recordOwner(result.user.id, 'Clerk owner setup');
+    });
+  }
+
+  function issueClerkLink(username, actor) {
+    return withTransaction(db, () => {
+      const row = db.prepare('SELECT * FROM staff_users WHERE username = ? AND disabled_at IS NULL').get(String(username).trim().toLowerCase());
+      if (!row) throw reject(404, 'user_not_found', 'Choose an active staff account.');
+      if (row.clerk_user_id) throw reject(409, 'staff_already_linked', 'This staff account is already linked to Clerk.');
+      const code = randomBytes(32).toString('base64url');
+      const expiresAt = new Date(clock().getTime() + 30 * 60 * 1000).toISOString();
+      db.prepare('INSERT OR REPLACE INTO staff_clerk_links(user_id, code_hash, expires_at) VALUES (?, ?, ?)').run(row.id, sha256(code), expiresAt);
+      appendAudit(db, { actor, event: 'staff.clerk_link_issued', details: { userId: row.id }, at: now() });
+      return { code, expiresAt };
+    });
+  }
+
+  function linkClerkAccount(input, clerkId) {
+    checkClerkId(clerkId);
+    if (!input || Object.keys(input).join(',') !== 'code' || typeof input.code !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(input.code)) {
+      throw reject(401, 'invalid_staff_link', 'The link code is invalid or expired.');
+    }
+    return withTransaction(db, () => {
+      if (db.prepare('SELECT 1 FROM staff_users WHERE clerk_user_id = ?').get(clerkId)) throw reject(409, 'staff_already_linked', 'This identity is already linked to an agency staff account.');
+      const row = db.prepare(`SELECT u.* FROM staff_clerk_links l JOIN staff_users u ON u.id = l.user_id
+        WHERE l.code_hash = ? AND l.expires_at > ? AND u.disabled_at IS NULL AND u.clerk_user_id IS NULL`).get(sha256(input.code), now());
+      if (!row) throw reject(401, 'invalid_staff_link', 'The link code is invalid or expired.');
+      db.prepare('UPDATE staff_users SET clerk_user_id = ?, must_change_password = 0, failed_attempts = 0, locked_until = NULL WHERE id = ?').run(clerkId, row.id);
+      db.prepare('DELETE FROM staff_sessions WHERE user_id = ?').run(row.id);
+      db.prepare('DELETE FROM staff_clerk_links WHERE user_id = ?').run(row.id);
+      appendAudit(db, { actor: 'Clerk account linking', event: 'staff.clerk_linked', details: { userId: row.id }, at: now() });
+      return { user: userForClerkId(clerkId) };
+    });
+  }
+
   function listUsers() {
     return db.prepare('SELECT * FROM staff_users ORDER BY username').all().map((row) => ({ ...publicUser(row), disabled: row.disabled_at !== null, lockedUntil: row.locked_until }));
   }
@@ -142,7 +203,10 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     return withTransaction(db, () => {
       const at = now();
       db.prepare('UPDATE staff_users SET disabled_at = ? WHERE id = ?').run(disabled ? at : null, row.id);
-      if (disabled) db.prepare('DELETE FROM staff_sessions WHERE user_id = ?').run(row.id);
+      if (disabled) {
+        db.prepare('DELETE FROM staff_sessions WHERE user_id = ?').run(row.id);
+        db.prepare('DELETE FROM staff_clerk_links WHERE user_id = ?').run(row.id);
+      }
       appendAudit(db, { actor, event: disabled ? 'staff.disabled' : 'staff.enabled', details: { username: row.username }, at });
       return { username: row.username, disabled };
     });
@@ -226,5 +290,5 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     });
   }
 
-  return { countUsers, createUser, listUsers, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup };
+  return { countUsers, createUser, listUsers, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup, userForClerkId, completeClerkOwnerSetup, issueClerkLink, linkClerkAccount };
 }

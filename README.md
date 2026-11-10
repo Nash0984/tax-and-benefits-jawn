@@ -27,7 +27,7 @@ The development server routes exact agency hostnames to separate SQLite database
 
 ## Try it
 
-First establish an owner account: run `node scripts/staff-admin.js setup-owner --agency synthetic-demo` in the private Shell, then enter the one-time code at `/setup.html` and choose your credentials. If you already have an administrator, use `node scripts/staff-admin.js assign-owner USERNAME --agency synthetic-demo` instead to preserve that account. See `replit.md` for the full setup and recovery instructions.
+First create or sign in to your Clerk identity. For a new agency owner, run `node scripts/staff-admin.js setup-owner --agency synthetic-demo` in the private Shell, then enter the code and choose your agency username at `/setup.html`. To preserve an existing administrator/owner, use `assign-owner USERNAME` if needed, then `issue-staff-link USERNAME` with the same agency flag and redeem the link code at `/staff-access`. See `replit.md` for the full transition instructions.
 
 1. Sign in as staff, select sample application 4826, and use **Applicant access** to issue a code after checking the identity-confirmation box. On the applicant page, enter 4826 and that code, choose "Check my income for me", and send.
 2. On the caseworker page, open the Ford household. The calculation appears, and each step opens to show its rule and citation.
@@ -161,15 +161,14 @@ Still not built: partner sign-in beyond the signature, key rotation, the earned-
 
 Every staff route needs a signed-in account. The applicant page, the partner portal and the rules page stay open, because those people are not staff. The person's consent routes have their own sign-in (see Consent screen). A new route is closed by default.
 
-- **First run.** No default staff account is created. A private Shell code unlocks `/setup.html` once, where the first account created becomes the agency owner with administrator permissions. Codes are random, stored only as hashes, and expire after 30 minutes. Existing staff are not silently assigned ownership; a trusted Shell operator can designate an existing active admin using `assign-owner`.
+- **Identity and first run.** Clerk handles staff signup/sign-in, email verification, passwords, recovery, and session management. Public signup grants no agency privileges. A private Shell code unlocks the first owner grant at `/setup.html` after Clerk sign-in. Existing staff/owners use a separate trusted link code to preserve their account IDs, roles, ownership, and history. Both code types expire after 30 minutes and are stored only as hashes. Existing staff are never silently matched by email or assigned ownership.
 - **Accounts.** Two staff permission roles: `caseworker` (cases, partner review, ledger) and `admin` (also registers and suspends partners and adds staff). One administrator per agency is additionally designated owner, shown in the caseworker header and staff listing. Ownership cannot be granted through normal staff creation, replaced through public setup, or disabled. Manage staff with `node scripts/staff-admin.js list | add USERNAME "Display Name" caseworker|admin | reset USERNAME | disable USERNAME | enable USERNAME`, or with `GET/POST /api/admin/staff`.
-- **Passwords.** Salted scrypt hashes. At least 12 characters, not containing the username. A temporary password must be changed before anything else works.
-- **Sessions.** A random token in an HttpOnly, SameSite=Strict cookie. The database keeps only its SHA-256. A session ends after 30 idle minutes or 8 hours in all, at sign-out, or when the account is disabled or reset.
-- **Lockout.** Five wrong passwords lock an account for 15 minutes. A wrong password, an unknown user and a locked account all get the same answer.
+- **Credentials and sessions.** Runtime staff APIs accept only server-verified Clerk identities with an active grant in the selected agency database. Legacy passwords and staff cookies are no longer accepted. Historical password hashes remain untouched for data preservation, not as a login fallback. Clerk's browser SDK keeps staff session cookies current and handles sign-out directly. Disabling a local staff grant immediately removes that agency's access.
+- **Approval.** Account link and owner-grant attempts are rate-limited; issuing another code invalidates the earlier code. No request header, public metadata, or browser field can select its own staff role or grant ownership.
 - **Names on decisions.** The audit log and each decision carry the signed-in person's display name. The `caseworkerName` setting is no longer used.
 - **Audit.** Sign-ins, failed sign-ins (never the password), sign-outs, account changes and password changes go into the hash-chained log.
 
-Cookies use `Secure`, `HttpOnly`, and `SameSite=Strict`; hosted use requires HTTPS. There is no two-factor step, owner-transfer workflow, or password rotation policy yet. Keep synthetic data only pending security and agency operational review.
+Hosted use requires HTTPS. Clerk's account security settings govern staff sign-in; MFA and enterprise SSO have not been enabled by this change. There is no owner-transfer workflow yet. Development and production Clerk identities are separate. Keep synthetic data only pending security and agency operational review.
 
 ## Consent expiry
 
