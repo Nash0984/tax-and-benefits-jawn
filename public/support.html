@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Support workspace</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/support.css">
+</head>
+<body class="support-body">
+  <header class="banner">
+    <div class="banner-inner support-banner">
+      <div class="banner-title" id="agency-title">Support workspace</div>
+      <div class="banner-tools">
+        <span id="support-actor"></span>
+        <a class="banner-link" href="/caseworker.html">Case manager</a>
+        <button type="button" class="banner-button" id="sign-out">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <div id="support-loading" class="support-loading" role="status">
+    <span class="support-skeleton support-skeleton-title"></span>
+    <span class="support-skeleton"></span>
+    <span class="support-skeleton support-skeleton-short"></span>
+    <span class="visually-hidden">Loading support workspace</span>
+  </div>
+  <main id="support-page" class="support-page" hidden>
+    <div id="support-notice" class="support-notice" tabindex="-1" aria-live="polite"></div>
+    <div id="support-content"></div>
+  </main>
+  <script type="module" src="/support.js"></script>
+</body>
+</html>

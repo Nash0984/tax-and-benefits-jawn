@@ -1,0 +1,434 @@
+import { api, applyAgencyBranding, h, requireStaff, wireSignOut } from './shared.js';
+
+const loading = document.getElementById('support-loading');
+const page = document.getElementById('support-page');
+const root = document.getElementById('support-content');
+const notice = document.getElementById('support-notice');
+const state = { session: null, data: null, detail: null, busy: false, loading: false, view: 'overview', filter: 'all', search: '' };
+const labels = {
+  category: { general: 'General', private_case: 'Private case', legal_notice: 'Legal notice' },
+  queue: { general: 'General', casework: 'Casework', notices: 'Notices', escalation: 'Escalation' },
+  status: { open: 'Open', awaiting_human: 'Awaiting a person', escalated: 'Escalated', resolved: 'Resolved' },
+  channel: { email: 'Email', sms: 'SMS', chat: 'Chat', phone: 'Phone', mail: 'Mail' },
+  language: { en: 'English', es: 'Spanish', fr: 'French', other: 'Other' },
+  accessibility: { standard: 'Standard', large_print: 'Large print', screen_reader: 'Screen reader', relay: 'Relay' },
+  outcome: { simulated_received: 'Simulated received', simulated_delivered: 'Simulated delivered', failed: 'Failed', unknown: 'Unknown' },
+  event: { created: 'Interaction created', verified: 'Verification attested', message: 'Template interaction recorded', inbound: 'Inbound simulation recorded', outbound: 'Outbound simulation recorded', assign: 'Assigned', assigned: 'Assigned', handoff: 'Handed off', escalate: 'Escalated', escalated: 'Escalated', resolve: 'Resolved', resolved: 'Resolved', reopen: 'Reopened', reopened: 'Reopened', preferences: 'Preferences updated' },
+};
+const weekdayNames = [{ value: 1, label: 'Monday' }, { value: 2, label: 'Tuesday' }, { value: 3, label: 'Wednesday' }, { value: 4, label: 'Thursday' }, { value: 5, label: 'Friday' }, { value: 6, label: 'Saturday' }, { value: 0, label: 'Sunday' }];
+const option = (value, text, selected = false, disabled = false) => h('option', { value, selected, disabled }, text);
+const field = (label, control, hint) => h('div', { class: 'field' }, h('label', { for: control.id }, label), control, hint ? h('span', { class: 'hint' }, hint) : null);
+const button = (text, handler, className = 'support-button', disabled = false) => h('button', { type: 'button', class: className, onclick: handler, disabled: disabled || state.busy }, text);
+const chip = (text, modifier = '') => h('span', { class: `support-chip ${modifier}`.trim() }, text);
+const textVal = (obj, key) => labels[key]?.[obj?.[key]] || obj?.[key] || '—';
+const isAdmin = () => state.session?.user?.role === 'admin';
+
+function showNotice(kind, title, message, retry) {
+  const items = [h('strong', {}, title), h('p', {}, message)];
+  if (retry) items.push(button('Try again', retry, 'support-button support-button-secondary'));
+  notice.replaceChildren(h('div', { class: `message message-${kind}`, role: kind === 'error' ? 'alert' : 'status' }, ...items));
+  notice.focus();
+}
+function clearNotice() { notice.replaceChildren(); }
+function setBusy(value) { state.busy = value; render(); }
+function dateTime(value) {
+  if (!value) return '—';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+function safeName(staffId) {
+  return state.data?.staff?.find((person) => String(person.id) === String(staffId))?.displayName || (staffId ? `Staff ${staffId}` : 'Unassigned');
+}
+function pushInteraction(id) {
+  const url = new URL(window.location.href);
+  if (id) url.searchParams.set('id', id);
+  else url.searchParams.delete('id');
+  window.history.pushState({}, '', url);
+  if (id) loadDetail(id);
+  else { state.detail = null; state.view = 'overview'; render(); }
+}
+window.addEventListener('popstate', () => {
+  const id = new URLSearchParams(window.location.search).get('id');
+  if (id) loadDetail(id); else { state.detail = null; state.view = 'overview'; render(); }
+});
+
+async function loadWorkspace() {
+  state.loading = true;
+  render();
+  try {
+    const data = await api('/api/support');
+    state.data = data;
+    state.loading = false;
+    clearNotice();
+    const id = new URLSearchParams(window.location.search).get('id');
+    if (id) await loadDetail(id);
+    else render();
+  } catch (error) {
+    state.loading = false;
+    root.replaceChildren(h('section', { class: 'support-card support-error-page', role: 'alert' },
+      h('span', { class: 'support-eyebrow' }, 'Workspace unavailable'),
+      h('h1', {}, 'Support workspace could not be opened'),
+      h('p', { class: 'support-muted' }, error.message || 'Try again in a moment.'),
+      button('Retry loading workspace', loadWorkspace, 'support-button support-button-secondary')));
+    showNotice('error', 'Access or connection issue', error.message || 'The support service did not respond.');
+  }
+}
+async function loadDetail(id) {
+  state.detail = null;
+  state.view = 'detail';
+  render();
+  try {
+    state.detail = await api(`/api/support/interactions/${encodeURIComponent(id)}`);
+    state.view = 'detail';
+    clearNotice();
+    render();
+  } catch (error) {
+    state.detail = null;
+    state.view = 'overview';
+    root.replaceChildren(h('section', { class: 'support-card support-error-page', role: 'alert' },
+      h('span', { class: 'support-eyebrow' }, 'Interaction unavailable'),
+      h('h1', {}, 'No interaction details are shown'),
+      h('p', { class: 'support-muted' }, error.message || 'This record could not be loaded.'),
+      button('Return to queue', () => pushInteraction(null), 'support-button support-button-secondary'),
+      button('Retry this interaction', () => loadDetail(id), 'support-link-button')));
+    showNotice('error', 'Interaction could not be loaded', error.message || 'No detail has been retained on screen.');
+  }
+}
+
+function banner() {
+  const policy = state.data?.policy;
+  const mode = state.data?.mode === 'synthetic';
+  return h('div', { class: 'support-layout' },
+    h('aside', { class: 'support-rail', 'aria-label': 'Workspace navigation and safety' },
+      h('section', { class: 'support-brand-card' },
+        h('span', { class: 'eyebrow' }, 'Agency workspace'),
+        h('h2', {}, state.data?.agencyName || state.session?.agencyName || 'Support'),
+        h('p', {}, 'Shared queue for safe, staff-led support practice.')),
+      h('nav', { class: 'support-nav', 'aria-label': 'Support workspace' },
+        navButton('Overview & queue', 'overview'),
+        ...(state.data?.canConfigure && isAdmin() ? [navButton('Response hours', 'policy')] : [])),
+      h('section', { class: 'support-safety', 'aria-label': 'Simulation disclosure' },
+        h('strong', {}, mode ? 'Simulation only' : 'Not live contact'),
+        h('p', {}, 'No external connections. No call recording. Every outcome is synthetic; legal notices are not delivered.'),
+        policy ? h('p', { class: 'support-hours' }, `Hours shown in ${policy.timeZone}: ${shortDays(policy.days)} · ${policy.opens}–${policy.closes}`) : null)));
+}
+function navButton(title, view) {
+  return h('button', { type: 'button', 'aria-current': state.view === view ? 'page' : null, onclick: () => { state.view = view; state.detail = null; render(); } }, title);
+}
+function shortDays(days = []) { return weekdayNames.filter((day) => days.includes(day.value)).map((day) => day.label.slice(0, 3)).join(', ') || 'No days set'; }
+function topHead(title, subtitle, actions = []) {
+  return h('section', { class: 'support-workspace-head' },
+    h('div', {}, h('span', { class: 'support-eyebrow' }, 'Shared support / synthetic environment'), h('h1', {}, title), h('p', {}, subtitle)),
+    actions.length ? h('div', { class: 'support-head-actions' }, ...actions) : null);
+}
+function counts() {
+  const rows = state.data?.interactions || [];
+  const count = (status) => rows.filter((item) => item.status === status).length;
+  return h('div', { class: 'support-metrics', 'aria-label': 'Queue summary' },
+    metric('All interactions', rows.length), metric('Open', count('open')), metric('Awaiting a person', count('awaiting_human')), metric('Escalated', count('escalated')));
+}
+function metric(label, value) { return h('div', { class: 'support-metric' }, h('span', {}, label), h('strong', {}, String(value))); }
+function createForm() {
+  const form = h('form', { class: 'support-card', onsubmit: async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const body = {
+      channel: data.get('channel'), category: data.get('category'), language: data.get('language'),
+      accessibility: data.get('accessibility'), contactFixture: data.get('contactFixture'),
+    };
+    const submit = form.querySelector('[type=submit]');
+    submit.disabled = true;
+    try {
+      const detail = await api('/api/support/interactions', { method: 'POST', body });
+      if (detail?.id) {
+        state.data.interactions = [detail, ...(state.data.interactions || [])];
+        state.detail = detail;
+        state.view = 'detail';
+        pushInteraction(detail.id);
+      } else {
+        await loadWorkspace();
+      }
+    } catch (error) { showNotice('error', 'Could not create interaction', error.message || 'Try again.'); submit.disabled = false; }
+  } },
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Start a synthetic interaction'), h('p', {}, 'No real contact details or message text are collected.'))),
+    h('div', { class: 'support-panel-warning' }, 'Credentials and applicant codes are blocked here. Use the dedicated ', h('a', { href: '/caseworker.html#code-delivery' }, 'applicant code workflow'), ' for code delivery.'),
+    h('div', { class: 'support-form-grid' },
+      field('Channel', h('select', { class: 'input', id: 'new-channel', name: 'channel', required: true }, ...(state.data.channels || []).map((item) => option(item, textVal({ channel: item }, 'channel'))))),
+      field('Category', h('select', { class: 'input', id: 'new-category', name: 'category', required: true },
+        option('general', 'General'), option('private_case', 'Private case'), option('legal_notice', 'Legal notice'))),
+      field('Language', h('select', { class: 'input', id: 'new-language', name: 'language', required: true }, ...Object.entries(labels.language).map(([value, label]) => option(value, label)))),
+      field('Accessibility', h('select', { class: 'input', id: 'new-accessibility', name: 'accessibility', required: true }, ...Object.entries(labels.accessibility).map(([value, label]) => option(value, label)))),
+      field('Synthetic contact fixture', h('select', { class: 'input', id: 'new-fixture', name: 'contactFixture', required: true },
+        option('none', 'No contact fixture'), option('email_fixture', 'Synthetic email fixture'), option('phone_fixture', 'Synthetic phone fixture'), option('mail_fixture', 'Synthetic mail fixture')),
+        'Fixtures do not connect to a real person.'),
+    ),
+    h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button' }, 'Create interaction'), button('Cancel', () => { state.createOpen = false; render(); }, 'support-button support-button-secondary')));
+  return form;
+}
+function queuePanel() {
+  let rows = state.data?.interactions || [];
+  if (state.filter !== 'all') rows = rows.filter((item) => item.status === state.filter);
+  if (state.search.trim()) {
+    const query = state.search.trim().toLowerCase();
+    rows = rows.filter((item) => `${item.contactLabel || ''} ${item.id || ''} ${item.category || ''} ${item.queue || ''}`.toLowerCase().includes(query));
+  }
+  const search = h('input', { class: 'input input-wide', id: 'queue-search', type: 'search', value: state.search, placeholder: 'Find by label or record ID', 'aria-label': 'Search interaction queue' });
+  search.addEventListener('input', () => { state.search = search.value; render(); document.getElementById('queue-search')?.focus(); });
+  const filter = h('select', { class: 'input', id: 'queue-filter', 'aria-label': 'Filter queue by status' },
+    option('all', 'All statuses', state.filter === 'all'),
+    ...Object.entries(labels.status).map(([value, label]) => option(value, label, state.filter === value)));
+  filter.addEventListener('change', () => { state.filter = filter.value; render(); });
+  const list = rows.length ? h('div', { class: 'support-record-list' }, ...rows.map(recordRow)) :
+    h('div', { class: 'support-empty' },
+      h('strong', {}, (state.data.interactions || []).length ? 'No matches in this view' : 'The support queue is clear'),
+      h('p', {}, (state.data.interactions || []).length ? 'Adjust your status filter or search term.' : 'Create a synthetic interaction to rehearse a safe, template-based support flow.'),
+      !(state.data.interactions || []).length ? button('Create synthetic interaction', () => { state.createOpen = true; render(); }) : null);
+  return h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Interaction queue'), h('p', {}, `${rows.length} ${rows.length === 1 ? 'record' : 'records'} in this view`)), button('Refresh', loadWorkspace, 'support-button support-button-secondary')),
+    h('div', { class: 'support-toolbar' }, field('Search', search), field('Status', filter)),
+    list);
+}
+function recordRow(item) {
+  const sensitive = item.category !== 'general';
+  return h('article', { class: 'support-record' },
+    h('div', {},
+      h('div', { class: 'support-record-title' }, h('span', {}, item.contactLabel || 'Synthetic interaction'), chip(textVal(item, 'status'), item.status === 'escalated' ? 'support-chip-warn' : item.status === 'resolved' ? 'support-chip-good' : ''), sensitive ? chip('Verification required', 'support-chip-warn') : null),
+      h('div', { class: 'support-record-meta' }, h('span', {}, `${textVal(item, 'channel')} · ${textVal(item, 'category')}`), h('span', {}, `Queue: ${textVal(item, 'queue')}`), h('span', {}, `Assigned: ${safeName(item.assignedTo)}`), h('span', {}, `Updated ${dateTime(item.updatedAt)}`)),
+    ),
+    button('Open record', () => pushInteraction(item.id), 'support-button support-button-secondary'));
+}
+function overview() {
+  const actions = [button(state.createOpen ? 'Close form' : 'New interaction', () => { state.createOpen = !state.createOpen; render(); })];
+  return h('div', { class: 'support-main' },
+    topHead('Support workspace', 'One shared view for synthetic support interactions, clear ownership, and safe next steps.', actions),
+    counts(),
+    state.createOpen ? createForm() : null,
+    queuePanel(),
+    h('p', { class: 'support-footer' }, 'Synthetic mode is enforced by the service. Do not enter credentials, applicant codes, or free-text message content.'));
+}
+function detailView(item) {
+  if (!item) return h('section', { class: 'support-card support-loading', role: 'status' }, h('span', { class: 'support-skeleton support-skeleton-title' }), h('span', { class: 'support-skeleton' }), h('span', { class: 'visually-hidden' }, 'Loading interaction detail'));
+  const sensitive = item.category === 'private_case' || item.category === 'legal_notice';
+  const adminLegal = item.category === 'legal_notice';
+  const verify = sensitive ? verificationPanel(item, adminLegal) : null;
+  return h('div', { class: 'support-main' },
+    h('div', { class: 'support-detail-head' }, h('div', {}, h('span', { class: 'support-eyebrow' }, `Interaction / ${textVal(item, 'queue')}`), h('h1', {}, item.contactLabel || 'Synthetic interaction'), h('p', { class: 'support-muted' }, `Record ${item.id}`)),
+      button('Back to queue', () => pushInteraction(null), 'support-button support-button-secondary')),
+    h('section', { class: 'support-card' },
+      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Interaction overview'), h('p', {}, 'All contact information shown here is synthetic.'))),
+      h('div', { class: 'support-facts' },
+        fact('Status', textVal(item, 'status')), fact('Channel', textVal(item, 'channel')), fact('Category', textVal(item, 'category')),
+        fact('Queue', textVal(item, 'queue')), fact('Assigned to', safeName(item.assignedTo)), fact('Language', textVal(item, 'language')),
+        fact('Accessibility', textVal(item, 'accessibility')), fact('Created', dateTime(item.createdAt)), fact('Updated', dateTime(item.updatedAt))),
+      h('div', { class: 'support-panel-warning', style: 'margin-top:14px' }, 'Simulation only. No external connection or call recording. No legal notice is actually delivered.')),
+    verify,
+    messagePanel(item),
+    assignmentPanel(item),
+    preferencesPanel(item),
+    workflowPanel(item),
+    historyPanel(item));
+}
+function fact(label, value) { return h('div', { class: 'support-fact' }, h('span', {}, label), h('strong', {}, value || '—')); }
+function verificationPanel(item, adminLegal) {
+  const active = item.verified === true;
+  const expires = item.verificationExpiresAt ? dateTime(item.verificationExpiresAt) : null;
+  const identity = h('input', { type: 'checkbox', id: 'verify-identity', required: true });
+  const authority = h('input', { type: 'checkbox', id: 'verify-authority', required: true });
+  const verifyButton = h('button', { type: 'submit', class: 'support-button', disabled: active || state.busy || (adminLegal && !isAdmin()) }, active ? 'Verified for this staff session' : 'Attest verification');
+  const form = h('form', { onsubmit: async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    verifyButton.disabled = true;
+    try {
+      const updated = await api(`/api/support/interactions/${encodeURIComponent(item.id)}/verify`, { method: 'POST', body: { identityVerified: true, authorityVerified: true } });
+      state.detail = updated; showNotice('success', 'Verification recorded', 'Attestation applies to this staff member for up to 10 minutes.'); render();
+    } catch (error) { showNotice('error', 'Verification could not be recorded', error.message || 'Try again.'); verifyButton.disabled = false; }
+  } },
+    h('label', { class: 'check', for: 'verify-identity' }, identity, h('span', {}, 'I verified the synthetic identity.')),
+    h('label', { class: 'check', for: 'verify-authority' }, authority, h('span', {}, 'I verified the case authorization.')),
+    verifyButton);
+  return h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Staff verification'), h('p', {}, 'Private case details and messages require staff-specific verification.'))),
+    adminLegal && !isAdmin() ? h('div', { class: 'support-panel-warning' }, 'Legal notice verification requires an administrator.') : null,
+    active ? h('p', { class: 'support-panel-warning' }, `Verification is active${expires ? ` until ${expires}` : ''}. Use it only for this staff member and this synthetic interaction.`) :
+      h('div', {}, h('p', { class: 'support-muted' }, 'This attestation confirms synthetic identity and case authorization. It expires after 10 minutes.'), form));
+}
+function messagePanel(item) {
+  const sensitive = item.category !== 'general';
+  const verified = item.verified === true;
+  const locked = item.contentLocked === true;
+  const templateOptions = (state.data?.templates || []).filter((t) => ['hours', 'documents', 'callback', 'notice'].includes(t.id));
+  const template = h('select', { class: 'input', id: 'message-template', name: 'templateId', required: true },
+    option('', 'Choose approved template'), ...templateOptions.map((item) => option(item.id, item.label)));
+  const direction = h('select', { class: 'input', id: 'message-direction', name: 'direction', required: true }, option('outbound', 'Outbound simulation'), option('inbound', 'Inbound simulation'));
+  const outcome = h('select', { class: 'input', id: 'message-outcome', name: 'outcome', required: true },
+    option('simulated_delivered', 'Simulated delivered'), option('failed', 'Failed'), option('unknown', 'Unknown'));
+  const noticeApproved = h('input', { type: 'checkbox', id: 'notice-approved', name: 'noticeApproved', required: item.category === 'legal_notice' });
+  const approvalRow = h('label', { class: 'check', for: 'notice-approved' }, noticeApproved, h('span', {}, 'I approve recording a legal-notice template simulation (not actual delivery).'));
+  function updateDirection() {
+    const inbound = direction.value === 'inbound';
+    outcome.replaceChildren(...(inbound ? [option('simulated_received', 'Simulated received')] : [
+      option('simulated_delivered', 'Simulated delivered'), option('failed', 'Failed'), option('unknown', 'Unknown'),
+    ]));
+    outcome.value = inbound ? 'simulated_received' : 'simulated_delivered';
+    approvalRow.hidden = !(item.category === 'legal_notice' && !inbound);
+    noticeApproved.required = item.category === 'legal_notice' && !inbound;
+  }
+  direction.addEventListener('change', updateDirection);
+  updateDirection();
+  const form = h('form', { class: 'support-form-grid', onsubmit: async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const isOutbound = direction.value === 'outbound';
+    const body = { templateId: template.value, direction: direction.value, outcome: outcome.value };
+    if (item.category === 'legal_notice' && isOutbound) body.noticeApproved = noticeApproved.checked;
+    const submit = form.querySelector('[type=submit]');
+    submit.disabled = true;
+    try {
+      state.detail = await api(`/api/support/interactions/${encodeURIComponent(item.id)}/messages`, { method: 'POST', body });
+      showNotice('success', 'Simulation outcome recorded', `Outcome: ${textVal({ outcome: outcome.value }, 'outcome')}. No message body was sent.`);
+      render();
+    } catch (error) { showNotice('error', 'Could not record simulation', error.message || 'Try again.'); submit.disabled = false; }
+  } },
+    field('Approved template', template, 'Only named templates are available; no message body is entered.'),
+    field('Direction', direction),
+    field('Outcome', outcome),
+    h('div', { class: 'field support-span-all' }, approvalRow),
+    h('div', { class: 'support-actions support-span-all' }, h('button', { type: 'submit', class: 'support-button', disabled: state.busy || (sensitive && !verified) || locked || (item.category === 'legal_notice' && !isAdmin()) }, 'Record simulated outcome')));
+  const disabledReason = locked ? 'Interaction content is locked; no template details are available.' :
+    sensitive && !verified ? 'Complete staff verification before recording a private or legal interaction.' :
+      item.category === 'legal_notice' && !isAdmin() ? 'Legal notice simulations are administrator-only.' : null;
+  return h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Template interaction'), h('p', {}, 'Choose an approved template and record only a truthful simulation outcome.'))),
+    disabledReason ? h('p', { class: 'support-panel-warning' }, disabledReason) : null,
+    h('p', { class: 'support-muted' }, 'Never enter real contact information, credentials, codes, or message text.'),
+    form);
+}
+function assignmentPanel(item) {
+  const staff = state.data?.staff || [];
+  const select = h('select', { class: 'input', id: 'assigned-staff', name: 'assignedTo' },
+    option('', 'Unassigned', item.assignedTo == null),
+    ...staff.map((person) => option(String(person.id), person.displayName, String(person.id) === String(item.assignedTo))));
+  const assign = button('Assign', () => patchInteraction(item, { action: 'assign', assignedTo: select.value ? Number(select.value) : null }), 'support-button support-button-secondary');
+  const handoff = button('Hand off', () => {
+    if (!select.value) { select.setCustomValidity('Choose a staff member for handoff.'); select.reportValidity(); select.setCustomValidity(''); return; }
+    patchInteraction(item, { action: 'handoff', assignedTo: Number(select.value) });
+  }, 'support-button support-button-secondary');
+  return h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Ownership & handoff'), h('p', {}, 'Keep the next responsible person visible. Escalations require an administrator to assign or resolve.'))),
+    h('div', { class: 'support-toolbar' }, field('Assign to', select), h('div', { class: 'support-actions' }, assign, handoff)));
+}
+function preferencesPanel(item) {
+  const language = h('select', { class: 'input', id: 'pref-language' }, ...Object.entries(labels.language).map(([value, label]) => option(value, label, item.language === value)));
+  const accessibility = h('select', { class: 'input', id: 'pref-accessibility' }, ...Object.entries(labels.accessibility).map(([value, label]) => option(value, label, item.accessibility === value)));
+  return h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Communication preferences'), h('p', {}, 'Set language and accessibility for the synthetic interaction.'))),
+    h('div', { class: 'support-form-grid' }, field('Language', language), field('Accessibility', accessibility)),
+    h('div', { class: 'support-actions', style: 'margin-top:14px' }, button('Save preferences', () => patchInteraction(item, { action: 'preferences', language: language.value, accessibility: accessibility.value }))));
+}
+function workflowPanel(item) {
+  const actions = [];
+  if (item.status !== 'escalated' && item.status !== 'resolved') actions.push(button('Escalate', () => patchInteraction(item, { action: 'escalate' }), 'support-button support-button-secondary'));
+  if (item.status !== 'resolved') actions.push(button('Resolve', () => patchInteraction(item, { action: 'resolve' }), 'support-button'));
+  if (item.status === 'resolved') actions.push(button('Reopen', () => patchInteraction(item, { action: 'reopen' }), 'support-button support-button-secondary'));
+  return h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Workflow'), h('p', {}, 'Caseworkers may escalate. Resolution follows agency permissions.'))),
+    h('div', { class: 'support-actions' }, ...actions));
+}
+async function patchInteraction(item, body) {
+  try {
+    const result = await api(`/api/support/interactions/${encodeURIComponent(item.id)}`, { method: 'PATCH', body });
+    state.detail = result;
+    await loadWorkspaceKeepDetail(item.id);
+    showNotice('success', 'Interaction updated', 'The latest workflow state is shown below.');
+  } catch (error) { showNotice('error', 'Could not update interaction', error.message || 'Try again.'); }
+}
+async function loadWorkspaceKeepDetail(id) {
+  try {
+    state.data = await api('/api/support');
+    state.detail = await api(`/api/support/interactions/${encodeURIComponent(id)}`);
+    render();
+  } catch (error) {
+    state.detail = null;
+    state.view = 'overview';
+    render();
+    showNotice('error', 'Could not refresh interaction', error.message || 'Interaction details have been cleared.');
+  }
+}
+function historyPanel(item) {
+  const events = item.history || [];
+  const list = events.length ? h('ol', { class: 'support-history' }, ...events.map((entry) => {
+    const details = [entry.actorId ? `Staff ${entry.actorId}` : 'System'];
+    if (!item.contentLocked && entry.templateId) details.push(`Template: ${(state.data.templates || []).find((t) => t.id === entry.templateId)?.label || entry.templateId}`);
+    if (entry.outcome) details.push(textVal(entry, 'outcome'));
+    return h('li', {}, h('time', { datetime: entry.at || '' }, dateTime(entry.at)), h('strong', {}, labels.event[entry.event] || entry.event || 'Activity'), h('small', {}, details.join(' · ')));
+  })) : h('div', { class: 'support-empty' }, h('strong', {}, 'No history yet'), h('p', {}, 'Recorded actions will appear here; message bodies are never stored or shown.'));
+  return h('section', { class: 'support-card' }, h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'History'), h('p', {}, item.contentLocked ? 'Template details are hidden for this locked interaction.' : 'Audit events only; no message bodies.'))), list);
+}
+function policyView() {
+  const policy = state.data.policy;
+  const tz = h('input', { class: 'input input-wide', type: 'text', id: 'policy-timezone', value: policy.timeZone, required: true, maxlength: '80', autocomplete: 'off' });
+  const opens = h('input', { class: 'input', type: 'time', id: 'policy-opens', value: policy.opens, required: true });
+  const closes = h('input', { class: 'input', type: 'time', id: 'policy-closes', value: policy.closes, required: true });
+  const days = h('fieldset', { class: 'support-policy-days' }, h('legend', {}, 'Response days'), ...weekdayNames.map((day) => {
+    const input = h('input', { type: 'checkbox', name: 'days', value: String(day.value), checked: policy.days.includes(day.value) });
+    return h('label', {}, input, h('span', {}, day.label));
+  }));
+  const roles = h('fieldset', { class: 'support-policy-days' }, h('legend', {}, 'Allowed staff roles'),
+    h('label', {}, h('input', { type: 'checkbox', checked: true, disabled: true }), h('span', {}, 'Administrator (always retained)')),
+    h('label', {}, h('input', { type: 'checkbox', name: 'caseworker-role', checked: policy.allowedRoles.includes('caseworker') }), h('span', {}, 'Caseworker')));
+  const form = h('form', { class: 'support-card', onsubmit: async (event) => {
+    event.preventDefault();
+    const selectedDays = [...form.querySelectorAll('input[name=days]:checked')].map((input) => Number(input.value));
+    const allowedRoles = ['admin'];
+    if (form.querySelector('[name=caseworker-role]').checked) allowedRoles.push('caseworker');
+    const body = { timeZone: tz.value.trim(), days: selectedDays, opens: opens.value, closes: closes.value, allowedRoles };
+    const submit = form.querySelector('[type=submit]');
+    submit.disabled = true;
+    try {
+      state.data = await api('/api/support/policy', { method: 'PUT', body });
+      showNotice('success', 'Response hours saved', 'The workspace policy has been updated.');
+      state.view = 'policy'; render();
+    } catch (error) { showNotice('error', 'Could not save response hours', error.message || 'Check the values and try again.'); submit.disabled = false; }
+  } },
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Response hours'), h('p', {}, 'These are staff response windows only; they do not activate a live contact center.'))),
+    h('div', { class: 'support-form-grid' }, field('Time zone', tz, 'Use a valid IANA time-zone name, such as America/Chicago.'), field('Opens', opens), field('Closes', closes)),
+    h('hr', { class: 'support-section-divider' }), days, roles,
+    h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button' }, 'Save response hours')));
+  return h('div', { class: 'support-main' },
+    topHead('Response hours', 'Administrator controls for the agency’s displayed synthetic support schedule.'),
+    h('div', { class: 'support-panel-warning' }, 'Synthetic mode is fixed. This setting does not enable external contact, recording, or actual legal notice delivery.'),
+    form);
+}
+function render() {
+  if (!state.data) return;
+  const body = state.view === 'policy' && state.data.canConfigure && isAdmin() ? policyView() :
+    state.view === 'detail' ? detailView(state.detail) : overview();
+  root.replaceChildren(h('div', { class: 'support-layout' },
+    h('aside', { class: 'support-rail', 'aria-label': 'Workspace navigation and safety' }, ...Array.from(banner().children[0].children)),
+    body));
+  // The rail is rebuilt independently above so that the primary content remains a single-column flow.
+}
+
+async function start() {
+  try {
+    state.session = await requireStaff();
+  } catch (error) {
+    loading.hidden = true;
+    page.hidden = false;
+    root.replaceChildren(h('section', { class: 'support-role-block', role: 'alert' },
+      h('span', { class: 'support-eyebrow' }, 'Staff session unavailable'),
+      h('h1', {}, 'Sign-in is required'),
+      h('p', {}, error.message || 'Refresh the page or sign in again.')));
+    return;
+  }
+  applyAgencyBranding(state.session);
+  wireSignOut(document.getElementById('sign-out'));
+  document.getElementById('agency-title').textContent = `${state.session.agencyName} Support`;
+  document.getElementById('support-actor').textContent = `${state.session.user.displayName}${state.session.user.isOwner ? ' · Agency owner' : ''}`;
+  document.title = `${state.session.agencyName} support workspace`;
+  loading.hidden = true;
+  page.hidden = false;
+  await loadWorkspace();
+}
+start();

@@ -19,6 +19,7 @@ import { createLegacyAgencyProfile } from '../iee/agencyRuntime.js';
 import { normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
 import { createCodeDelivery } from '../messaging/codeDelivery.js';
+import { createSupportWorkspace } from '../support/supportWorkspace.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -187,6 +188,9 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     runtime.codeDelivery = createCodeDelivery({
       db: input.db, applicantAuth: runtime.applicantAuth, agencyId: profile.agencyId, displayName: profile.displayName, clock,
     });
+    runtime.support = createSupportWorkspace({
+      db: input.db, agencyId: profile.agencyId, agencyName: profile.displayName, clock,
+    });
     agencies.set(profile.agencyId, runtime);
     for (const host of input.hostnames) {
       const hostname = String(host).toLowerCase().replace(/\.$/, '');
@@ -238,6 +242,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const personAuth = proxyService('personAuth');
   const applicantAuth = proxyService('applicantAuth');
   const codeDelivery = proxyService('codeDelivery');
+  const support = proxyService('support');
   const rulesContext = proxyObject('rulesContext');
   const partnerRules = new Proxy({}, {
     get(_target, property) {
@@ -262,6 +267,25 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
+  route('GET', '/api/support', async (_match, _request, user) => ({ status: 200, body: support.overview(user) }));
+  adminRoute('PUT', '/api/support/policy', async (_match, request, user) => ({
+    status: 200, body: support.updatePolicy(await readJson(request), user),
+  }));
+  route('POST', '/api/support/interactions', async (_match, request, user) => ({
+    status: 201, body: support.create(await readJson(request), user),
+  }));
+  route('GET', '/api/support/interactions/([a-fA-F0-9-]+)', async (match, _request, user) => ({
+    status: 200, body: support.detail(match[1], user),
+  }));
+  route('PATCH', '/api/support/interactions/([a-fA-F0-9-]+)', async (match, request, user) => ({
+    status: 200, body: support.update(match[1], await readJson(request), user),
+  }));
+  route('POST', '/api/support/interactions/([a-fA-F0-9-]+)/verify', async (match, request, user) => ({
+    status: 200, body: support.verify(match[1], await readJson(request), user),
+  }));
+  route('POST', '/api/support/interactions/([a-fA-F0-9-]+)/messages', async (match, request, user) => ({
+    status: 201, body: support.message(match[1], await readJson(request), user),
+  }));
 
   publicRoute('GET', '/api/applicant/session', async (_match, request) => ({
     status: 200,

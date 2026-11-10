@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
+import { SUPPORT_SCHEMA } from '../support/supportWorkspace.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS cases (
@@ -279,6 +280,7 @@ export function openDatabase(path) {
   db.exec('PRAGMA foreign_keys = ON');
   if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
   db.exec(SCHEMA);
+  db.exec(SUPPORT_SCHEMA);
   addReviewColumns(db);
   addConsentExpiry(db);
   const staffColumns = db.prepare('PRAGMA table_info(staff_users)').all().map((column) => column.name);

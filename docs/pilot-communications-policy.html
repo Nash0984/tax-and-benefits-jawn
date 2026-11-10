@@ -71,12 +71,19 @@
         </tbody>
       </table>
     </div>
-    <p><strong>Provider candidates, not selections:</strong> Evaluate Twilio's application API for SMS/voice and Resend's application API for email notifications. At the November 10, 2026 connection check, neither application API was connected. The available Twilio Agent-only MCP connection cannot power the application. Recheck connections, permissions, provider terms, and sandbox behavior after a provider is selected; do not send an exploratory message to prove access.</p>
+    <p><strong>Provider candidates, not selections:</strong> Evaluate Twilio's application API for SMS/voice and Resend's application API for email notifications. The shared support workspace currently supports synthetic records only. No provider application API is connected, and the available Twilio Agent-only MCP connection cannot power the application. Recheck connections, permissions, provider terms, and sandbox behavior after a provider is selected; do not send an exploratory message to prove access.</p>
     <p>Each agency needs its own approved branding and identifiable sender, configuration, staff permissions, destination and consent records, and audit boundary. Reuse the application's exact-host agency selection and isolated stores; do not accept an agency identifier from the send form as authority.</p>
   </section>
 
+  <section id="support-workspace">
+    <h2>4. Synthetic support workspace already implemented</h2>
+    <p>Staff can create agency-scoped synthetic interaction records for email, SMS, chat, phone, and mail; review a shared queue and history; assign staff, hand off to a human, escalate, resolve, and reopen; and set language, accessibility preferences, and agency response hours. These functions use isolated agency stores and existing staff authorization. Private-case interactions require short-lived staff-specific identity and authority verification. Legally required notice records are administrator-only simulations with an explicit approval step.</p>
+    <p>The workspace accepts no free-text message or case details, stores no real contact destination, and never handles security credentials. It uses fixed fictional contact fixtures and template identifiers only. Outcomes are labeled simulated, failed, or unknown; a simulated result is not a real send, a receipt, or a valid legal notice. Calls are not recorded. Synthetic interactions expire after seven days as a development default, not an approved retention policy.</p>
+    <p>Real channel connections, contact collection, provider-connected tests, recording, consent, and production retention remain independently approved onboarding gates. The workspace does not enable them or silently fall back to a real provider.</p>
+  </section>
+
   <section id="verification">
-    <h2>3. Proposed destination verification and consent</h2>
+    <h2>5. Proposed destination verification and consent</h2>
     <ol>
       <li>Authorized staff authenticate in the correct agency and access a case they are permitted to handle. Supervisor status alone does not replace agency permission to send.</li>
       <li>Staff complete the agency-approved identity process. A case number, date of birth, caller ID, incoming chat, or inbox/phone possession alone is not sufficient proof of identity.</li>
@@ -90,7 +97,7 @@
   </section>
 
   <section id="workflow">
-    <h2>4. Proposed staff delivery workflow</h2>
+    <h2>6. Proposed staff delivery workflow</h2>
     <ol>
       <li>Show only active, verified, consented destinations belonging to the selected agency and case. Display a masked destination, verification time, channel, purpose, and expiry.</li>
       <li>Require an explicit confirmation for this send: “I verified identity under the agency process and confirm this approved destination.” Do not accept a new free-text destination in the send action.</li>
@@ -108,7 +115,7 @@
   </section>
 
   <section id="retention">
-    <h2>5. Data protection and retention proposal</h2>
+    <h2>7. Data protection and retention proposal</h2>
     <p>No universal competitor retention period was established. Periods must follow the pilot's records classification, contract, law, and holds. SNAP generally requires program records for at least three years from the month of origin, with additional rules and exceptions; this is not a blanket three-year rule for every provider copy or credential. [4]</p>
     <div class="table-wrap">
       <table>
@@ -128,7 +135,7 @@
   </section>
 
   <section id="tests">
-    <h2>6. Synthetic test plan and acceptance gates</h2>
+    <h2>8. Synthetic test plan and acceptance gates</h2>
     <p><strong>This is the full acceptance plan, not a claim that every release gate has passed.</strong> The implemented development workflow uses an in-process provider simulator with no network access. Use fictional agencies and cases and constrained fixtures such as <code>synthetic-applicant@example.invalid</code>. Automated checks cover the offline workflow; provider callbacks and live operational checks remain future gates. A provider trial account or sandbox can still send real messages: provider-connected tests require separate explicit approval, staff-controlled allowlisted endpoints, approved test credentials, and a verified no-public-delivery configuration. Never use applicant endpoints.</p>
     <div class="table-wrap">
       <table>
@@ -163,7 +170,7 @@
   </section>
 
   <section id="sources">
-    <h2>7. Evidence and market context</h2>
+    <h2>9. Evidence and market context</h2>
     <p>Sources checked November 10, 2026. Provider terms and features must be checked again when selecting a service.</p>
     <ol>
       <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B-4: Authentication and Authenticator Management</a> — authentication, restricted methods, expiry, and retention guidance. Applicability and assurance level require agency determination.</li>
