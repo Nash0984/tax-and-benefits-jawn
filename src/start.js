@@ -117,7 +117,9 @@ const tenants = agencyRuntime.agencies.map((agency) => {
     firstAdmin,
   };
 });
-const server = createAgencyRouter({ tenants, aliases });
+// The preview alias is already included in the tenant hostnames above.
+// Register it only once; the router rejects conflicting hostname assignments.
+const server = createAgencyRouter({ tenants });
 
 server.listen(port, host, () => {
   console.log('Income verification tool is running.');
