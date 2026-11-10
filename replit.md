@@ -45,6 +45,16 @@ Ownership is exclusive per agency; once established, setup cannot replace it. Th
 
 After owner setup, use **Staff management** in the caseworker header for routine staff administration on the selected agency hostname. Both owners and active administrators may grant the administrator or caseworker role. Identity verification is required before code issuance. A code appears once with its exact expiry; save it only through the agency-approved private delivery process before dismissing or leaving the page. Reissuing replaces the old code. Anyone holding a code can claim the grant while signed into Clerk, so verify the intended account holder before sharing. Linked accounts cannot be rebound here. Disabling ends local access on the next request, invalidates pending codes, and preserves the Clerk identity, local role, and history; enabling does not restore invalidated codes. No invitations or messages are sent.
 
+**Staff access history** on that page is read-only and restricted to active administrators,
+including the owner. It shows agency account usernames, action and exact UTC timestamp for
+grant creation, access-link issuance/consumption and enable/disable events. Refresh shows
+the newest 50 entries; **Load older entries** continues through earlier records. It never
+returns raw audit details, codes, hashes, Clerk identities or household events. Known staff
+actors resolve to agency usernames; private Shell actions are labeled as private staff
+administration. Historical free-form actors that cannot be resolved safely are labeled
+**Agency operator (legacy record)**, and missing accounts are explicitly unavailable.
+The original audit records and hash chain are not modified by viewing history.
+
 For another configured agency, use its ID (for example `synthetic-alt`) and open that agency's hostname. The Replit preview selects `synthetic-demo`; its setup form cannot use another agency's code. Owner access never spans agency stores.
 
 ## Agency routing, storage and safety
@@ -80,4 +90,4 @@ work. See `docs/code-delivery.md` and the draft policy for boundaries and usage.
 
 Run `npm test` for the complete Node test suite. Local use outside Replit remains `npm start` on loopback port 3000.
 
-Run `node scripts/check-staff-management-browser.js` when Chromium is available for the optional isolated synthetic staff-management UI regression. It checks create/reissue, one-time code display, enable/disable, owner/caseworker restrictions, keyboard focus, labels, and phone/tablet/desktop widths. Its test-only gateway uses normal synthetic local sessions to supply the Clerk verified-identity boundary; it does not exercise real Clerk sign-in or modify the running app's users/stores. Screenshots are saved only after dismissing codes, under ignored `generated-artifacts/`.
+Run `node scripts/check-staff-management-browser.js` when Chromium is available for the optional isolated synthetic staff-management UI regression. It checks create/reissue, one-time code display, enable/disable, owner/caseworker restrictions, history pagination/refresh/error/retry/empty states, code preservation during history failures, keyboard focus, labels, and phone/tablet/desktop widths. Its test-only gateway uses normal synthetic local sessions to supply the Clerk verified-identity boundary; it does not exercise real Clerk sign-in or modify the running app's users/stores. Screenshots are saved only after dismissing codes, under ignored `generated-artifacts/`.

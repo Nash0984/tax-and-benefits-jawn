@@ -4,6 +4,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { verifyAuditLog } from '../audit/auditLog.js';
+import { readStaffAccessHistory } from '../audit/staffAccessHistory.js';
 import { createApplicationService } from '../applications/applicationService.js';
 import { createCaseService } from '../cases/caseService.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
@@ -375,6 +376,11 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }, 'passwordChange');
   route('POST', '/api/auth/password', async (_match, request, user) => ({ status: 200, body: staffAuth.changePassword(user, await readJson(request)) }), 'passwordChange');
   adminRoute('GET', '/api/admin/staff', async () => ({ status: 200, body: { staff: staffAuth.listUsers() } }));
+  adminRoute('GET', '/api/admin/staff/history', async (_match, request) => {
+    const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+    if (query.getAll('before').length > 1) throw new AppError(400, 'invalid_value', 'Choose a valid history page.');
+    return { status: 200, body: readStaffAccessHistory(dbForRequest, query.get('before')) };
+  });
   adminRoute('POST', '/api/admin/staff', async (_match, request, user) => {
     const input = await readJson(request);
     if (staffAuthMode === 'clerk') {

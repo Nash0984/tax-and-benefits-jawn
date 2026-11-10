@@ -11,13 +11,29 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer, TEST_PASSWORD } from '../tests/helpers/startTestServer.js';
+import { appendAudit } from '../src/audit/auditLog.js';
 
 const app = await startTestServer({ signedIn: false, staffAuthMode: 'clerk', clock: () => new Date() });
 app.staff.assignOwner('tester', 'synthetic browser fixture');
 for (const [username, identity] of [['tester', 'user_BrowserAdmin'], ['worker', 'user_BrowserWorker']]) {
   app.staff.linkClerkAccount({ code: app.staff.issueClerkLink(username, 'synthetic browser fixture').code }, identity);
 }
+for (let index = 0; index < 55; index++) {
+  appendAudit(app.db, { actor: 'staff:1', event: 'staff.enabled', details: { username: 'worker' } });
+}
+let historyMode = 'normal';
+let historyRequests = 0;
 const fixture = createServer(async (request, response) => {
+  if (request.url.startsWith('/api/admin/staff/history')) {
+    historyRequests++;
+    if (historyMode !== 'normal') {
+      response.writeHead(historyMode === 'error' ? 503 : 200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+      response.end(JSON.stringify(historyMode === 'error'
+        ? { message: 'Synthetic failure' }
+        : { history: [], nextBefore: null }));
+      return;
+    }
+  }
   if (request.url === '/api/auth/signin') {
     try {
       let body = '';
@@ -119,6 +135,26 @@ try {
   assert.equal(await evaluate("!document.querySelector('#staff-management-link').hidden"), true);
   await evaluate("document.querySelector('#staff-management-link').click()");
   await wait("document.querySelectorAll('.staff-row').length === 2");
+  await wait("document.querySelectorAll('.staff-history-entry').length === 50");
+  await evaluate("Array.from(document.querySelectorAll('#staff-history button')).find(b=>b.textContent==='Load older entries').focus()");
+  await key('Enter', 'Enter', 13);
+  await wait("document.querySelectorAll('.staff-history-entry').length > 50");
+  assert.equal(await evaluate("document.activeElement.classList.contains('staff-history-entry')"), true);
+  assert.equal(await evaluate("document.querySelector('.staff-history-entry time').dateTime.endsWith('Z')"), true);
+  historyMode = 'error';
+  await evaluate("document.querySelector('#refresh-staff-history').click()");
+  await wait("!!document.querySelector('.staff-history-error')");
+  historyMode = 'normal';
+  await evaluate("document.querySelector('.staff-history-error button').focus()");
+  await key('Enter', 'Enter', 13);
+  await wait("document.querySelectorAll('.staff-history-entry').length === 50 && !document.querySelector('.staff-history-error')");
+  assert.equal(await evaluate("document.activeElement.id"), 'refresh-staff-history');
+  historyMode = 'empty';
+  await evaluate("document.querySelector('#refresh-staff-history').click()");
+  await wait("!!document.querySelector('.staff-history-empty')");
+  historyMode = 'normal';
+  await evaluate("document.querySelector('#refresh-staff-history').click()");
+  await wait("document.querySelectorAll('.staff-history-entry').length === 50");
   assert.equal(await evaluate("Array.from(document.querySelectorAll('.staff-row')).find(row=>row.textContent.includes('@tester')).textContent.includes('Owner')"), true);
   assert.equal(await evaluate("Array.from(document.querySelectorAll('.staff-row')).find(row=>row.textContent.includes('@tester')).querySelectorAll('button').length"), 0);
   await evaluate("document.querySelector('#username').value='browserworker';document.querySelector('#displayName').value='Synthetic Browser Worker';document.querySelector('#create-form').requestSubmit();");
@@ -129,8 +165,12 @@ try {
   assert.equal(await evaluate("getComputedStyle(document.activeElement).outlineStyle !== 'none'"), true);
   await key('Tab', 'Tab', 9);
   assert.equal(await evaluate("document.activeElement.id"), 'create-submit');
+  historyMode = 'error';
   await key('Enter', 'Enter', 13);
   await wait("!document.querySelector('#staff-code').hidden");
+  await wait("!!document.querySelector('.staff-history-error')");
+  assert.equal(await evaluate("!document.querySelector('#staff-code').hidden"), true, 'History failure must not dismiss newly issued codes');
+  historyMode = 'normal';
   assert.equal(await evaluate("document.querySelector('#staff-code time').dateTime.length > 10"), true);
   assert.equal(await evaluate("document.activeElement.id"), 'staff-code-heading');
   // Inspect/select the code without returning it or losing the one-time display.
@@ -152,21 +192,28 @@ try {
   await evaluate(`Array.from(${rowFor}.querySelectorAll('button')).find(b=>b.textContent==='Enable staff').click()`);
   await wait(`${rowFor}?.textContent.includes('Enabled') && !document.querySelector('#create-submit').disabled`);
   assert.equal(app.staff.listUsers().find((user) => user.username === 'browserworker').linkExpiresAt, null);
+  await wait("document.querySelector('.staff-history-entry')?.textContent.includes('Staff access enabled')");
+  assert.equal(await evaluate("document.querySelector('#staff-history').textContent.includes('browserworker')"), true);
   await mkdir('generated-artifacts', { recursive: true });
-  for (const width of [390, 768, 1280]) {
+  for (const width of [390, 768, 820, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
     await delay(100);
     assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Page overflow at ${width}px`);
     assert.equal(await evaluate("Array.from(document.querySelectorAll('input,select')).filter(el=>!el.labels?.length && !el.getAttribute('aria-label')).length"), 0);
+    await evaluate("document.querySelector('#history-heading').scrollIntoView()");
+    assert.equal(await evaluate("Array.from(document.querySelectorAll('.staff-history-field')).every(el=>el.scrollWidth<=el.clientWidth)"), true, `History content overflow at ${width}px`);
     const image = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70, captureBeyondViewport: false });
     await writeFile(`generated-artifacts/staff-management-${width}.jpg`, Buffer.from(image.data, 'base64'));
   }
   // Sign in with a different synthetic account, exercising the actual restricted UI.
+  const beforeCaseworker = historyRequests;
   await evaluate(`fetch('/api/auth/signin',{method:'POST',body:JSON.stringify({username:'worker',password:${JSON.stringify(TEST_PASSWORD)}})}).then(()=>location.reload())`);
   await wait("document.querySelector('.staff-role-block')?.textContent.includes('caseworker')");
   assert.equal(await evaluate("document.querySelectorAll('#create-form,.staff-row').length"), 0);
+  assert.equal(await evaluate("document.querySelectorAll('#staff-history,.staff-history-entry').length"), 0);
+  assert.equal(historyRequests, beforeCaseworker, 'Caseworker page must not request history');
   assert.equal(exceptions.length, 0, 'No uncaught browser errors');
-  console.log('Staff UI passed: create, one-time display, reissue, refresh, disable/enable, owner protection, caseworker restriction, keyboard focus, labels, and 390/768/1280px layouts. Clerk sign-in itself was not tested.');
+  console.log('Staff UI passed: staff operations, history refresh/pagination/error/retry/empty states, code preservation on history failure, caseworker restriction, keyboard focus, labels, and 390/768/1280px history layouts. Clerk sign-in itself was not tested.');
 } finally {
   socket?.close();
   browser.kill('SIGTERM');

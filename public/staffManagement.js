@@ -1,4 +1,5 @@
 import { api, applyAgencyBranding, h, requireStaff, wireSignOut } from './shared.js';
+import { createStaffAccessHistory } from './staffAccessHistory.js';
 
 const usernamePattern = /^[a-z0-9][a-z0-9._-]{2,31}$/;
 const listRoot = document.getElementById('staff-list');
@@ -11,6 +12,7 @@ const refreshButton = document.getElementById('refresh-staff');
 const createStatus = document.getElementById('create-status');
 const usernameInput = document.getElementById('username');
 const usernameError = document.getElementById('username-error');
+let accessHistory = null;
 
 const state = { staff: [], busy: false, pendingDisable: null, loading: true };
 
@@ -233,6 +235,14 @@ async function loadStaff() {
   }
 }
 
+async function refreshHistorySafely() {
+  try {
+    await accessHistory?.refresh();
+  } catch {
+    // History is a separate, read-only view; it must not change the result of a staff operation.
+  }
+}
+
 async function issueStaffLink(username) {
   clearDisplayedCode();
   clearNotice();
@@ -243,6 +253,7 @@ async function issueStaffLink(username) {
       body: { identityVerified: true },
     });
     await loadStaff();
+    void refreshHistorySafely();
     showCode(result.code, result.expiresAt, 'Staff access link');
   } catch (error) {
     showNotice('error', 'Could not issue an access link', error.message || 'Try again.');
@@ -263,6 +274,7 @@ async function updateStatus(username, disabled) {
       body: { disabled },
     });
     await loadStaff();
+    void refreshHistorySafely();
     showNotice('success', disabled ? 'Staff access disabled' : 'Staff access enabled', `${result.username} is now ${result.disabled ? 'disabled' : 'enabled'}.`);
   } catch (error) {
     showNotice('error', 'Could not update staff status', error.message || 'Try again.');
@@ -324,6 +336,7 @@ createForm.addEventListener('submit', async (event) => {
     usernameInput.setAttribute('aria-invalid', 'false');
     usernameError.textContent = '';
     await loadStaff();
+    void refreshHistorySafely();
     createStatus.textContent = `${result.user?.displayName || displayName} added as ${role === 'admin' ? 'admin' : 'caseworker'}.`;
     if (result.link?.code && result.link?.expiresAt) showCode(result.link.code, result.link.expiresAt, 'One-time staff access code');
   } catch (error) {
@@ -378,7 +391,9 @@ async function start() {
     );
     return;
   }
+  accessHistory = createStaffAccessHistory(document.getElementById('staff-history'));
   await loadStaff();
+  await accessHistory.load();
 }
 
 start();
