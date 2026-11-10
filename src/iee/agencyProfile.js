@@ -9,6 +9,7 @@ const AGENCY_ID = /^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/;
 const ADAPTER_ID = /^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/;
 const RULE_SET_ID = /^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/;
 const HEX_COLOR = /^#[\da-fA-F]{6}$/;
+const HOSTNAME = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/;
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 function invalid(message) {
@@ -22,6 +23,13 @@ function exactKeys(value, allowed, label) {
   for (const key of Object.keys(value)) {
     if (!allowed.has(key)) throw invalid(`${label} contains an unsupported field.`);
   }
+}
+
+function whiteContrast(hex) {
+  const channels = [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16) / 255)
+    .map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4));
+  const luminance = channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  return 1.05 / (luminance + 0.05);
 }
 
 function validateProgramConfig(program, config) {
@@ -44,10 +52,15 @@ function validateProgramConfig(program, config) {
 
 /** Validate and freeze an agency's white-label and program-to-adapter configuration. */
 export function createAgencyProfile(value) {
-  exactKeys(value, new Set(['agencyId', 'displayName', 'stateCode', 'environment', 'branding', 'programs']), 'Agency profile');
+  exactKeys(value, new Set(['agencyId', 'displayName', 'stateCode', 'environment', 'hostnames', 'branding', 'programs']), 'Agency profile');
   if (typeof value.agencyId !== 'string' || !AGENCY_ID.test(value.agencyId)) throw invalid('agencyId must be a lowercase ID.');
   if (typeof value.displayName !== 'string' || value.displayName.trim() === '' || value.displayName.length > 100) {
     throw invalid('displayName must be 1 to 100 characters.');
+  }
+  if (!Array.isArray(value.hostnames) || value.hostnames.length === 0 || value.hostnames.length > 20
+    || value.hostnames.some((hostname) => typeof hostname !== 'string' || hostname !== hostname.toLowerCase() || !HOSTNAME.test(hostname))
+    || new Set(value.hostnames).size !== value.hostnames.length) {
+    throw invalid('Each agency needs unique, lowercase, exact hostnames without ports or wildcards.');
   }
   if (!['synthetic', 'live'].includes(value.environment)) throw invalid('environment must be synthetic or live.');
   if (value.stateCode !== null && (typeof value.stateCode !== 'string' || !STATE_CODES.has(value.stateCode))) {
@@ -58,6 +71,9 @@ export function createAgencyProfile(value) {
   exactKeys(value.branding, new Set(['primaryColor', 'accentColor']), 'branding');
   for (const color of [value.branding.primaryColor, value.branding.accentColor]) {
     if (typeof color !== 'string' || !HEX_COLOR.test(color)) throw invalid('Brand colors must be six-digit hexadecimal colors.');
+  }
+  if (whiteContrast(value.branding.primaryColor) < 4.5) {
+    throw invalid('The primary brand color must meet 4.5:1 contrast with white text.');
   }
 
   exactKeys(value.programs, new Set(['SNAP', 'MEDICAID']), 'programs');
@@ -72,6 +88,7 @@ export function createAgencyProfile(value) {
     displayName: value.displayName.trim(),
     stateCode: value.stateCode,
     environment: value.environment,
+    hostnames: Object.freeze([...value.hostnames]),
     branding: { ...value.branding },
     programs,
   };
@@ -85,9 +102,14 @@ export function listAgencyProfiles(profiles) {
   if (!Array.isArray(profiles) || profiles.length === 0) throw invalid('At least one agency profile is required.');
   const result = profiles.map(createAgencyProfile);
   const ids = new Set();
+  const hostnames = new Set();
   for (const profile of result) {
     if (ids.has(profile.agencyId)) throw invalid(`Duplicate agency ID: ${profile.agencyId}.`);
     ids.add(profile.agencyId);
+    for (const hostname of profile.hostnames) {
+      if (hostnames.has(hostname)) throw invalid(`Hostname ${hostname} is assigned to more than one agency.`);
+      hostnames.add(hostname);
+    }
   }
   return Object.freeze(result);
 }

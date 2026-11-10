@@ -1,6 +1,6 @@
 // Staff review of partner records. Nothing a partner sends counts until staff approve it here.
 // The queue is oldest first. No score orders it, so a claim is never ranked by a guess about the person.
-import { h, api, formatDateTime, requireStaff, wireSignOut } from './shared.js';
+import { h, api, applyAgencyBranding, formatDateTime, requireStaff, wireSignOut } from './shared.js';
 
 const state = { filter: 'pending', records: [], selected: null, ledger: null, busy: false };
 const endingSoon = h('section', { class: 'section' });
@@ -182,6 +182,9 @@ async function loadEndingSoon() {
 }
 
 const session = await requireStaff();
+applyAgencyBranding(session);
+document.getElementById('agency-title').textContent = `${session.agencyName} Partner Review`;
+document.title = `${session.agencyName} Partner Review`;
 document.getElementById('reviewer-name').textContent = session.user.displayName;
 wireSignOut(document.getElementById('sign-out'));
 render();

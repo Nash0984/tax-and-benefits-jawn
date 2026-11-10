@@ -21,6 +21,10 @@ The first start creates a `data` folder with the database and uploaded files, an
 
 Staff routes require staff sign-in. Applicant pages still use an application number without applicant authentication, so this development app is not ready for real household or income data. Use synthetic sample data only.
 
+## Synthetic agency profiles
+
+The development server routes exact agency hostnames to separate SQLite databases and upload folders. `localhost` and the Replit preview use the default synthetic agency; local browsers can use `synthetic-demo.localhost` or `synthetic-alt.localhost` to view the two fictional brands. See [`docs/agency-tenancy.md`](docs/agency-tenancy.md) before changing tenant configuration or storage.
+
 ## Try it
 
 1. On the applicant page, use application 4826, choose "Check my income for me", and send.

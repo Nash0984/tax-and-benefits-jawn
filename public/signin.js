@@ -1,5 +1,5 @@
 // Staff sign-in. After sign-in, a person with a temporary password must choose a new one before anything else.
-import { h, api } from './shared.js';
+import { h, api, applyAgencyBranding } from './shared.js';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(window.location.search);
@@ -54,6 +54,7 @@ function showChange(knownPassword) {
 }
 
 const session = await api('/api/session');
+applyAgencyBranding(session);
 document.getElementById('agency-title').textContent = `${session.agencyName} staff sign in`;
 document.title = `${session.agencyName} staff sign in`;
 if (session.user && !session.user.mustChangePassword) window.location.href = next;

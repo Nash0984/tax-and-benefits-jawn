@@ -1,0 +1,91 @@
+import { createServer as createHttpServer } from 'node:http';
+import { randomUUID } from 'node:crypto';
+
+const SECURITY_HEADERS = {
+  'content-type': 'application/json; charset=utf-8',
+  'cache-control': 'no-store',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+  'x-frame-options': 'DENY',
+};
+const HOSTNAME = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/;
+
+export function normalizeHostHeader(header) {
+  if (typeof header !== 'string' || header.length > 300 || header.trim() !== header) return null;
+  try {
+    const parsed = new URL(`http://${header}`);
+    if (parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) return null;
+    const hostname = parsed.hostname.toLowerCase().replace(/\.$/, '');
+    return HOSTNAME.test(hostname) ? hostname : null;
+  } catch {
+    return null;
+  }
+}
+
+function sendJson(response, status, body, requestId) {
+  const text = JSON.stringify(body);
+  response.writeHead(status, {
+    ...SECURITY_HEADERS,
+    'x-request-id': requestId,
+    'content-length': Buffer.byteLength(text),
+  });
+  response.end(text);
+}
+
+/**
+ * Routes each exact, configured hostname to an app instance backed by only that agency's database.
+ * Never accepts tenant identity from a path, query, body, or user-supplied forwarding header.
+ */
+export function createAgencyRouter({ tenants, aliases = {} }) {
+  if (!Array.isArray(tenants) || tenants.length === 0) throw new TypeError('At least one agency server is required.');
+  const byAgencyId = new Map();
+  const byHostname = new Map();
+  for (const tenant of tenants) {
+    if (!tenant || typeof tenant.agencyId !== 'string' || !tenant.server || !tenant.db
+      || !Array.isArray(tenant.hostnames) || tenant.hostnames.length === 0) {
+      throw new TypeError('Each agency server needs an ID, database, server, and exact hostnames.');
+    }
+    if (byAgencyId.has(tenant.agencyId)) throw new TypeError('Duplicate agency server ID.');
+    byAgencyId.set(tenant.agencyId, tenant);
+    for (const rawHostname of tenant.hostnames) {
+      const hostname = normalizeHostHeader(rawHostname);
+      if (!hostname || hostname !== rawHostname || byHostname.has(hostname)) throw new TypeError('Agency hostnames must be unique exact hostnames.');
+      byHostname.set(hostname, tenant);
+    }
+  }
+  for (const [rawHostname, agencyId] of Object.entries(aliases)) {
+    const hostname = normalizeHostHeader(rawHostname);
+    const tenant = byAgencyId.get(agencyId);
+    if (!hostname || hostname !== rawHostname || !tenant || byHostname.has(hostname)) {
+      throw new TypeError('Agency aliases must point to a configured agency without hostname conflicts.');
+    }
+    byHostname.set(hostname, tenant);
+  }
+
+  return createHttpServer((request, response) => {
+    const hostname = normalizeHostHeader(request.headers.host);
+    const tenant = hostname ? byHostname.get(hostname) : null;
+    const requestId = randomUUID();
+    if (!tenant) {
+      sendJson(response, 421, {
+        error: 'agency_host_not_configured',
+        message: 'This agency site is not configured.',
+        requestId,
+      }, requestId);
+      return;
+    }
+
+    if ((request.method === 'GET' || request.method === 'HEAD') && request.url === '/healthz') {
+      try {
+        tenant.db.prepare('SELECT 1 AS healthy').get();
+        sendJson(response, 200, { status: 'ok', requestId }, requestId);
+      } catch {
+        sendJson(response, 503, { status: 'unavailable', requestId }, requestId);
+      }
+      return;
+    }
+
+    request.requestId = requestId;
+    tenant.server.emit('request', request, response);
+  });
+}

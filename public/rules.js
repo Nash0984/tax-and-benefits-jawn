@@ -1,6 +1,6 @@
 // The rules page. Each form calls one cited-rules tool over HTTP and shows the answer with its citations.
 // A citation marked "not yet verified" is shown that way and never hidden.
-import { h, api, dollars } from './shared.js';
+import { h, api, applyAgencyBranding, dollars } from './shared.js';
 
 const callTool = (name, body) => api(`/api/rules/tools/${name}`, { method: 'POST', body });
 
@@ -44,6 +44,11 @@ function wire(form, box, build) {
 
 const optionalWhole = (data, name) => (data.get(name) === '' || data.get(name) === null ? undefined : Number(data.get(name)));
 const compact = (object) => Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined));
+
+const session = await api('/api/session');
+applyAgencyBranding(session);
+document.getElementById('agency-title').textContent = `${session.agencyName} Cited Rules`;
+document.title = `${session.agencyName} Cited Rules`;
 
 function limitsPanel() {
   const box = h('div', { 'aria-live': 'polite' });

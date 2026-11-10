@@ -1,4 +1,5 @@
 import { createServer as createHttpServer } from 'node:http';
+import { randomUUID } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { verifyAuditLog } from '../audit/auditLog.js';
@@ -143,7 +144,12 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
 
   publicRoute('GET', '/api/session', async (_match, request) => ({
     status: 200,
-    body: { agencyName: options.agencyName, helpPhone: options.helpPhone ?? '', user: staffAuth.userForToken(readCookie(request, SESSION_COOKIE)) },
+    body: {
+      agencyName: options.agencyName,
+      helpPhone: options.helpPhone ?? '',
+      branding: options.branding ?? null,
+      user: staffAuth.userForToken(readCookie(request, SESSION_COOKIE)),
+    },
   }));
   publicRoute('POST', '/api/auth/signin', async (_match, request) => {
     limitRequest(signIns, request);
@@ -247,7 +253,12 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
     route('POST', '/api/admin/people/([A-Za-z0-9-]+)/access-code', async (match, _request, user) => ({ status: 201, body: personAuth.issueCode(match[1], user.displayName) }));
     publicRoute('GET', '/api/person/session', async (_match, request) => ({
       status: 200,
-      body: { agencyName: options.agencyName, helpPhone: options.helpPhone ?? '', person: personAuth.personForToken(readCookie(request, PERSON_COOKIE)) },
+      body: {
+        agencyName: options.agencyName,
+        helpPhone: options.helpPhone ?? '',
+        branding: options.branding ?? null,
+        person: personAuth.personForToken(readCookie(request, PERSON_COOKIE)),
+      },
     }));
     publicRoute('POST', '/api/person/signin', async (_match, request) => {
       limitRequest(signIns, request);
@@ -344,6 +355,8 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
   }
 
   const server = createHttpServer(async (request, response) => {
+    const requestId = request.requestId ?? randomUUID();
+    response.setHeader('x-request-id', requestId);
     try {
       checkRequestOrigin(request, trustedHostnames);
       const { pathname } = new URL(request.url ?? '/', 'http://localhost');
@@ -371,8 +384,14 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
         const wait = error.status === 429 && error.details?.retryAfterSeconds ? { 'retry-after': String(error.details.retryAfterSeconds) } : {};
         sendJson(response, error.status, { error: error.code, message: error.message, details: error.details }, wait);
       } else {
-        console.error(error);
-        sendJson(response, 500, { error: 'server_error', message: 'Something went wrong on this computer. Try again.' });
+        console.error(JSON.stringify({
+          level: 'error',
+          event: 'http.request.failed',
+          requestId,
+          agencyId: options.agencyId ?? 'single-agency',
+          errorName: error instanceof Error ? error.name : 'UnknownError',
+        }));
+        sendJson(response, 500, { error: 'server_error', message: 'Something went wrong. Try again.', requestId });
       }
     }
   });

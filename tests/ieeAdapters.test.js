@@ -30,6 +30,8 @@ test('agency profiles reject unsafe IDs, CSS values, live profiles without a sta
   for (const changed of [
     { ...profile, agencyId: '../other-agency' },
     { ...profile, branding: { ...profile.branding, primaryColor: 'url(javascript:alert(1))' } },
+    { ...profile, branding: { ...profile.branding, primaryColor: '#FFFFFF' } },
+    { ...profile, hostnames: ['*.agency.example.gov'] },
     { ...profile, environment: 'live' },
     { ...profile, unexpectedlyEnabled: true },
     { ...profile, programs: { ...profile.programs, SNAP: { ...profile.programs.SNAP, ieeAdapterId: '../adapter' } } },
@@ -139,6 +141,7 @@ test('adapter responses are validated and unexpected external fields are rejecte
 
 test('duplicate agency and adapter IDs are rejected', () => {
   assert.throws(() => listAgencyProfiles([profile, profile]), { code: 'invalid_agency_profile' });
+  assert.throws(() => listAgencyProfiles([profile, { ...alternateProfile, hostnames: profile.hostnames }]), { code: 'invalid_agency_profile' });
   assert.throws(() => registryFor([profile], [createSyntheticSnapAdapter(), createSyntheticSnapAdapter()]), {
     code: 'duplicate_iee_adapter',
   });

@@ -1,4 +1,4 @@
-import { api, ApiError, dollars, h } from './shared.js';
+import { api, ApiError, applyAgencyBranding, dollars, h } from './shared.js';
 
 const app = document.getElementById('app');
 const state = {
@@ -256,12 +256,13 @@ function doneStep() {
 
 function render() {
   const steps = { find: findStep, choose: chooseStep, 'review-auto': reviewAutoStep, docs: docsStep, send: sendStep, done: doneStep };
-  app.replaceChildren(progress(), steps[state.step]());
+  app.replaceChildren(...[progress(), steps[state.step]()].filter(Boolean));
   app.querySelector('h1')?.setAttribute('tabindex', '-1');
   app.querySelector('h1')?.focus({ preventScroll: true });
 }
 
 const session = await api('/api/session');
+applyAgencyBranding(session);
 state.agencyName = session.agencyName;
 document.getElementById('agency-title').textContent = `${session.agencyName} Food Benefits`;
 document.getElementById('help-line').textContent = `Need help? Call ${session.helpPhone}.`;

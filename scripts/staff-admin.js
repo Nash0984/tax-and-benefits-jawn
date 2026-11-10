@@ -3,14 +3,27 @@
 //   node scripts/staff-admin.js add USERNAME "Display Name" caseworker|admin   makes a temporary password and prints it once
 //   node scripts/staff-admin.js reset USERNAME                                 makes a new temporary password and ends that person's sessions
 //   node scripts/staff-admin.js disable USERNAME | enable USERNAME
+import { readFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStaffAuth } from '../src/auth/staffAuth.js';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { AppError } from '../src/errors.js';
+import { listAgencyProfiles } from '../src/iee/agencyProfile.js';
+import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dataDirectory = resolve(process.env.DATA_DIRECTORY ?? join(root, 'data'));
+const baseDataDirectory = resolve(process.env.DATA_DIRECTORY ?? join(root, 'data'));
+const profileConfig = JSON.parse(readFileSync(join(root, 'config', 'iee-agency-profiles.json'), 'utf8'));
+const profiles = listAgencyProfiles(profileConfig.profiles);
+const agencyId = process.env.APP_AGENCY_ID ?? profileConfig.defaultAgencyId;
+if (!profiles.some((profile) => profile.agencyId === agencyId)
+  || !profiles.some((profile) => profile.agencyId === profileConfig.legacyDataAgencyId)) {
+  console.error('APP_AGENCY_ID must name a configured agency.');
+  process.exit(1);
+}
+const dataDirectory = agencyDataDirectory(baseDataDirectory, agencyId, profileConfig.legacyDataAgencyId);
+mkdirSync(dataDirectory, { recursive: true });
 const [command, username, displayName, role] = process.argv.slice(2);
 const actor = 'staff-admin script';
 

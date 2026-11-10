@@ -1,6 +1,6 @@
 // The partner portal. A partner loads a private key, reads a sign-in sheet, approves each row, and the page signs
 // and sends the approved rows. Nothing is sent until a person on the partner's staff approves the row.
-import { h, api } from './shared.js';
+import { h, api, applyAgencyBranding } from './shared.js';
 import { buildRecord, exemptionProblems, importPrivateKey, newBatchId, readSheet, recordIdFor, rowProblems, signRecord } from './partnerImport.js';
 
 const HELD_BACK = new Set(['treatment_program']); // substance treatment records wait for legal review (42 CFR Part 2)
@@ -169,6 +169,10 @@ function render() {
 }
 
 try {
+  const session = await api('/api/session');
+  applyAgencyBranding(session);
+  document.getElementById('agency-title').textContent = `${session.agencyName} Partner Portal`;
+  document.title = `${session.agencyName} Partner Portal`;
   state.rules = await api('/api/partner/rules');
 } catch (error) {
   live.replaceChildren(message('error', 'Could not load the rules', error.message));

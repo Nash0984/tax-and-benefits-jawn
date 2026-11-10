@@ -1,4 +1,4 @@
-import { api, ApiError, chevron, dollars, formatDate, formatDateTime, h, requireStaff, wireSignOut } from './shared.js';
+import { api, ApiError, applyAgencyBranding, chevron, dollars, formatDate, formatDateTime, h, requireStaff, wireSignOut } from './shared.js';
 
 const STATUS_LABELS = {
   awaiting_applicant: ['Waiting on applicant', 'chip-waiting'],
@@ -435,6 +435,7 @@ document.getElementById('verify-audit').addEventListener('click', async () => {
 });
 
 const session = await requireStaff();
+applyAgencyBranding(session);
 wireSignOut(document.getElementById('sign-out'));
 document.getElementById('agency-title').textContent = `${session.agencyName} Case Manager`;
 document.getElementById('caseworker-name').textContent = session.user.displayName;

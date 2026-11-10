@@ -59,6 +59,24 @@ export function redirectToSignIn() {
   window.location.href = `/signin.html?next=${encodeURIComponent(window.location.pathname)}`;
 }
 
+function darkenHex(color, factor = 0.78) {
+  if (typeof color !== 'string' || !/^#[\da-f]{6}$/i.test(color)) return null;
+  const channels = [1, 3, 5].map((start) => Number.parseInt(color.slice(start, start + 2), 16));
+  return `#${channels.map((channel) => Math.round(channel * factor).toString(16).padStart(2, '0')).join('')}`;
+}
+
+export function applyAgencyBranding(session) {
+  const branding = session?.branding;
+  if (!branding || typeof branding !== 'object') return;
+  const root = document.documentElement;
+  const primary = darkenHex(branding.primaryColor, 1);
+  const primaryDark = darkenHex(branding.primaryColor);
+  const accent = darkenHex(branding.accentColor, 1);
+  if (primary) root.style.setProperty('--primary', primary);
+  if (primaryDark) root.style.setProperty('--primary-dark', primaryDark);
+  if (accent) root.style.setProperty('--agency-accent', accent);
+}
+
 // Staff pages call this first. A visitor who is not signed in, or who must still pick a new password, goes to the sign-in page.
 export async function requireStaff() {
   const session = await api('/api/session');

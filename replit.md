@@ -22,13 +22,15 @@ node scripts/staff-admin.js reset admin
 
 The command displays a new temporary password only in that Shell. Do not paste it in chat or save it in source. Sign in as `admin`, then choose a new password when prompted. Startup workflow logs do not print credentials.
 
-## Storage and safety
+## Agency routing, storage and safety
 
-The first start seeds fictional cases into `data/app.db`; uploads are in `data/uploads/`. The entire `data/` folder is ignored by Git. Keep this existing storage structure; do not migrate databases as part of setup.
+The first start seeds fictional cases into the default synthetic agency's SQLite database. Each configured agency uses a separate database and upload folder. The existing `data/app.db` stays assigned to `synthetic-demo`; other agencies use `data/agencies/<agencyId>/`. The entire `data/` folder is ignored by Git. Do not move or migrate the existing database as part of setup.
 
-Use synthetic data only. This setup is for development, not an agency production deployment. Applicant access still relies on a four-digit application number. Do not enter real household, income, health, or identity information.
+Tenant selection is based on an exact configured hostname. Local `localhost` and the Replit preview map to the default profile; the synthetic profile hostnames are also configured for local checks. The server ignores caller-supplied agency IDs and forwarded-host headers when selecting tenant data. See `docs/agency-tenancy.md` for the data layout and staff-admin commands.
 
-Only loopback and the runtime-provided `REPLIT_DEV_DOMAIN` are accepted as request hosts. Cross-origin writes remain blocked. Staff sign-in, roles, password changes, and Secure/HttpOnly/SameSite=Strict cookies remain enabled. Replit preview framing is allowed only when the Replit development domain is present. If third-party cookies are blocked in the embedded preview, open the preview in a separate browser tab for staff sign-in.
+Use synthetic data only. This setup is for development, not an agency production deployment. Applicant access still relies on an application number without applicant authentication. Do not enter real household, income, health, or identity information.
+
+Only explicitly configured agency hostnames, loopback aliases, and the runtime-provided `REPLIT_DEV_DOMAIN` are accepted as request hosts. Cross-origin writes remain blocked. Staff sign-in, roles, password changes, and Secure/HttpOnly/SameSite=Strict cookies remain enabled. Staff and partner identities are stored per agency database. Replit preview framing is allowed only when the Replit development domain is present. If third-party cookies are blocked in the embedded preview, open the preview in a separate browser tab for staff sign-in.
 
 No additional secrets or external services are required for the sample-data app. The existing `SESSION_SECRET` is not used by this app's database-backed authentication.
 
