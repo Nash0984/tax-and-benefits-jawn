@@ -89,10 +89,10 @@ async function readJson(request) {
   }
 }
 
-function checkRequestOrigin(request) {
+function checkRequestOrigin(request, allowedHostnames) {
   const host = request.headers.host ?? '';
   const hostname = host.startsWith('[') ? host.slice(0, host.indexOf(']') + 1) : host.split(':')[0];
-  if (!LOCAL_HOSTNAMES.has(hostname)) throw new AppError(403, 'host_not_allowed', 'This tool only answers on this computer.');
+  if (!LOCAL_HOSTNAMES.has(hostname) && !allowedHostnames.has(hostname)) throw new AppError(403, 'host_not_allowed', 'This host is not allowed.');
   const origin = request.headers.origin;
   if (origin && request.method !== 'GET' && request.method !== 'HEAD') {
     let originHost;
@@ -111,7 +111,13 @@ function safeFileName(name) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {} }) {
+export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false }) {
+  const trustedHostnames = new Set(allowedHostnames);
+  const pageSecurityHeaders = { ...SECURITY_HEADERS };
+  if (preview) {
+    pageSecurityHeaders['content-security-policy'] = SECURITY_HEADERS['content-security-policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self' https://replit.com https://*.replit.dev");
+    delete pageSecurityHeaders['x-frame-options'];
+  }
   const cases = createCaseService({ db, ruleSets, clock });
   const partners = abawdRules ? createPartnerService({ db, rules: abawdRules, clock, limits: partnerLimits }) : null;
   const applications = createApplicationService({ db, employerRecords, documentStore, clock });
@@ -333,13 +339,13 @@ export function createServer({ db, ruleSets, abawdRules, partnerApiSpec, options
     const type = CONTENT_TYPES[extname(filePath)];
     if (!type) throw new AppError(404, 'not_found', 'Not found.');
     const content = await readFile(filePath);
-    response.writeHead(200, { ...SECURITY_HEADERS, 'content-type': type, 'cache-control': 'no-store', 'content-length': content.length });
+    response.writeHead(200, { ...pageSecurityHeaders, 'content-type': type, 'cache-control': 'no-store', 'content-length': content.length });
     response.end(request.method === 'HEAD' ? undefined : content);
   }
 
   const server = createHttpServer(async (request, response) => {
     try {
-      checkRequestOrigin(request);
+      checkRequestOrigin(request, trustedHostnames);
       const { pathname } = new URL(request.url ?? '/', 'http://localhost');
       if (pathname.startsWith('/api/')) {
         for (const candidate of routes) {

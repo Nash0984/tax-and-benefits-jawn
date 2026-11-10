@@ -16,6 +16,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
 
 const port = Number(process.env.PORT ?? 3000);
+const host = process.env.HOST ?? '127.0.0.1';
+const previewHostname = process.env.REPLIT_DEV_DOMAIN;
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   console.error('PORT must be a number from 1 to 65535.');
   process.exit(1);
@@ -41,9 +43,11 @@ const server = createServer({
   employerRecords: createEmployerRecordSource(readJsonFile('sample', 'employer-records.json')),
   documentStore: createDocumentStore(join(dataDirectory, 'uploads')),
   publicDirectory: join(root, 'public'),
+  allowedHostnames: previewHostname ? [previewHostname] : [],
+  preview: Boolean(previewHostname),
 });
 
-server.listen(port, '127.0.0.1', () => {
+server.listen(port, host, () => {
   const audit = verifyAuditLog(db);
   console.log(`Income verification tool is running.`);
   console.log(`  Caseworker page: http://localhost:${port}/caseworker.html`);
@@ -52,9 +56,9 @@ server.listen(port, '127.0.0.1', () => {
   console.log(`  Data folder:     ${dataDirectory}`);
   if (firstAdmin) {
     console.log('');
-    console.log('  First sign-in (shown once, you choose a new password at first sign-in):');
-    console.log(`    username: ${firstAdmin.user.username}`);
-    console.log(`    password: ${firstAdmin.temporaryPassword}`);
+    console.log('  Admin account created. In your private Shell, run:');
+    console.log('    node scripts/staff-admin.js reset admin');
+    console.log('  Use the temporary password there, then choose a new password at sign-in.');
     console.log('  Add staff with: node scripts/staff-admin.js add USERNAME "Display Name" caseworker');
     console.log('');
   }
