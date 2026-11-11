@@ -2,7 +2,7 @@ export const report = {
   title: "A competitive strategy for public benefits verification",
   subtitle: "Competitive landscape and human-centered product direction",
   date: "November 10, 2026",
-  pageCount: 13,
+  pageCount: 15,
   audience: "State and agency teams working across eligibility, verification, and applicant support",
   summary:
     "The imported verification app is a focused synthetic workspace, while separate live JAWN and QC repositories contain broader eligibility and quality-control code. Do not treat those codebases as one integrated deployment. The imported app's credible opportunity is an agency-controlled verification handoff that complements the system of record.",
@@ -410,9 +410,9 @@ export const report = {
       },
     ],
     predictive: [
-      "JAWN source contains 12-program QC prediction services, SNAP regression-tree advisories, disenrollment and reapplication scores, caseload/error/backlog forecasts, outcome logging and weight calibration, plus model cards, fairness/drift monitoring, and model-promotion gates. Prediction UI and API routes are present.",
+      "In jawnarch, the jawn-iee project contains 12-program QC prediction services, SNAP tree advisories, churn/reapplication scores, forecasts, outcome logging/calibration, model cards, fairness/drift monitoring, and promotion gates under source/quality-control/prediction, with API routes in source/api/routes. The separate jawn-benefits-portal project contains the PredictiveAnalytics UI.",
       "Treat these as code capabilities, not proven outcomes: model cards describe calibrated priors and pending empirical metrics. Churn scores use stored trained weights only when enough labeled outcomes and valid parameters exist; otherwise the code falls back to literature-based priors. Production accuracy, live deployment, and measured fairness were not verified.",
-      "QC Platform has rule-list screening and seeded model exercises plus rolling forecast baselines. Its current pipeline documentation says no final holdout has been run and no model deployment is established.",
+      "In the separate qc_platform repository, server/domain contains second_look_train, second_look_elements, model_monitoring, and error_rate_forecast. ml_pipeline/build_public_qc.py builds public USDA data. Its pipeline register describes seeded model exercises, no final holdout, and no established model deployment.",
     ],
     connectedSources: [
       "Miro contains a JAWN/QC design-system board and a QC screen-map board. These are design references, not proof that screens ship.",
@@ -423,7 +423,30 @@ export const report = {
     positioning:
       "Keep the overlay strategy for the imported app. Assess JAWN's broader integrated-eligibility code against full-suite competitors separately; do not present portfolio breadth as one shipped product.",
     transferImplication:
-      "This report does not recommend importing code. Features in sibling repositories are not current-app features. Any later transfer would need a named source project and exact module, then compatibility, license, dependency, security, tenant/auth/data-boundary, and synthetic-test review before adapting it here; it is not a switch that makes the feature live.",
+      "No sibling code has been imported. Reuse candidates are proposals for evaluation, not approved transfers or current-app features. A transfer requires a named module and compatibility, license, dependency, security, tenant/auth/data-boundary, and synthetic-test review before adapting it here; it is not a switch that makes the feature live.",
+    reuseCandidates: [
+      {
+        title: "Aggregate workload forecasting",
+        source: "jawnarch: artifacts/jawn-iee/source/quality-control/prediction/forecasting.service.ts",
+        benefit: "Could extend this app's basic support/review counts into agency-level workload and staffing estimates.",
+        adaptation: "Extract the statistical functions; replace PostgreSQL/Drizzle queries and tenant context with this app's agency-scoped data contract. Back-test against a simple baseline and show uncertainty.",
+        timing: "Best analytics reuse candidate once timestamp history is reliable; synthetic evaluation first.",
+      },
+      {
+        title: "Review-outcome monitoring",
+        source: "qc_platform: server/domain/model_monitoring.ts and second_look_backtest.ts",
+        benefit: "Could track whether a future evidence-quality check actually helps workers, with sample sizes, uncertainty, and thin-data warnings.",
+        adaptation: "Define verification-specific outcomes; SNAP QC payment-error labels are not interchangeable with this app's review results. Adapt storage, permissions, and alerts. Source files are marked proprietary, so confirm reuse rights.",
+        timing: "Useful after an assistive check and trustworthy outcome labels exist; not an applicant-ranking feature.",
+      },
+      {
+        title: "Model availability and approval guards",
+        source: "jawnarch: artifacts/jawn-iee/source/quality-control/prediction/modelPromotion.gates.ts and predictiveAnalytics.service.ts",
+        benefit: "Could keep future OCR/AI features from treating missing predictions as successful results and require evidence plus independent approval before activation.",
+        adaptation: "Adapt the pure checks and safety tests to task-specific metrics, this app's staff roles, agency boundaries, and model registry. Do not copy the existing accuracy thresholds blindly.",
+        timing: "Prioritize when adding ML; this app does not currently need a model registry. Check source licensing and dependencies before reuse.",
+      },
+    ],
     references: [
       {
         label: "JAWN live repository at inspected HEAD",

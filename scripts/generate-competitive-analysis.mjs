@@ -457,35 +457,62 @@ function pagePortfolioAudit() {
     report.portfolioAudit.summary,
   );
   for (const [index, item] of report.portfolioAudit.codebases.entries()) {
-    const height = 91;
+    const height = 137;
     card(margin, y, contentWidth, height, {
       fill: index === 1 ? pale : [255, 255, 255],
       border: index === 1 ? pale : line,
     });
-    paragraph(`${item.name}  |  ${item.repository}`, margin + 12, y + 16, contentWidth - 24, { size: 8.4, bold: true, leading: 10 });
-    paragraph(item.status, margin + 12, y + 31, contentWidth - 24, { size: 7, color: teal, leading: 8.2 });
-    paragraph(item.location, margin + 12, y + 43, contentWidth - 24, { size: 6.8, color: muted, leading: 8 });
-    paragraph(item.detail, margin + 12, y + 62, contentWidth - 24, { size: 6.9, leading: 8 });
+    paragraph(`${item.name}  |  ${item.repository}`, margin + 12, y + 20, contentWidth - 24, { size: 9.4, bold: true, leading: 11 });
+    paragraph(item.status, margin + 12, y + 38, contentWidth - 24, { size: 8, color: teal, leading: 10 });
+    paragraph(item.location, margin + 12, y + 55, contentWidth - 24, { size: 8, color: muted, leading: 10 });
+    paragraph(item.detail, margin + 12, y + 87, contentWidth - 24, { size: 8, leading: 10 });
     y += height + 6;
   }
-  y += 1;
+  y = paragraph(report.portfolioAudit.positioning, margin, y + 10, contentWidth, { size: 8.5, bold: true, leading: 11 }) + 12;
+  card(margin, y, contentWidth, 100, { fill: ink, border: ink });
+  label('What code transfer would mean', margin + 12, y + 20, [143, 219, 218]);
+  paragraph(report.portfolioAudit.transferImplication, margin + 12, y + 40, contentWidth - 24, { size: 8.4, color: [255, 255, 255], leading: 11 });
+}
+
+function pagePortfolioEvidence() {
+  let y = startPage(
+    'Portfolio evidence supplement',
+    'Prediction code is not a performance claim',
+    'These capabilities belong to the sibling projects named on the previous page, not to this imported app.',
+  );
   label('Predictive code and its limits', margin, y);
   y += 16;
   for (const item of report.portfolioAudit.predictive) {
-    y = bullet(item, margin + 2, y, contentWidth - 4, { size: 6.8, leading: 8.2 }) + 2;
+    y = bullet(item, margin + 2, y, contentWidth - 4, { size: 9, leading: 12 }) + 10;
   }
   y += 2;
   label('Connected-source checks', margin, y);
   y += 14;
-  y = paragraph(report.portfolioAudit.connectedSources.join(' '), margin, y, contentWidth, { size: 6.7, color: muted, leading: 8.1 }) + 8;
-  card(margin, y, contentWidth, 49, { fill: ink, border: ink });
-  paragraph(report.portfolioAudit.positioning, margin + 10, y + 15, contentWidth - 20, { size: 6.9, color: [255, 255, 255], leading: 8.2 });
-  paragraph(report.portfolioAudit.transferImplication, margin + 10, y + 31, contentWidth - 20, { size: 6.6, color: [255, 255, 255], leading: 7.8 });
-  y += 58;
+  for (const item of report.portfolioAudit.connectedSources) {
+    y = bullet(item, margin + 2, y, contentWidth - 4, { size: 8, color: muted, leading: 10 }) + 5;
+  }
+  y += 10;
   label('Live code and design references', margin, y);
   y += 14;
   for (const source of report.portfolioAudit.references) {
-    y = paragraph(`${source.label}: ${source.url}`, margin, y, contentWidth, { size: 6.2, color: teal, leading: 7.2 }) + 2;
+    y = paragraph(`${source.label}: ${source.url}`, margin, y, contentWidth, { size: 7, color: teal, leading: 9 }) + 5;
+  }
+}
+
+function pageReuseCandidates() {
+  let y = startPage(
+    'Prioritized reuse candidates',
+    'Where sibling code could help this app',
+    'Evaluation candidates, not approved imports. Each item names its source and the work required to become a feature in this project.',
+  );
+  for (const [index, item] of report.portfolioAudit.reuseCandidates.entries()) {
+    card(margin, y, contentWidth, 184, { fill: index === 0 ? pale : [255, 255, 255] });
+    paragraph(item.title, margin + 13, y + 21, contentWidth - 26, { size: 11, bold: true, leading: 13 });
+    paragraph(`Source: ${item.source}`, margin + 13, y + 42, contentWidth - 26, { size: 7.5, color: muted, leading: 9 });
+    paragraph(`Benefit: ${item.benefit}`, margin + 13, y + 72, contentWidth - 26, { size: 8.5, leading: 11 });
+    paragraph(`Adaptation: ${item.adaptation}`, margin + 13, y + 103, contentWidth - 26, { size: 8, leading: 10 });
+    paragraph(`When: ${item.timing}`, margin + 13, y + 155, contentWidth - 26, { size: 8, bold: true, leading: 10 });
+    y += 194;
   }
 }
 
@@ -503,6 +530,8 @@ pageSeven();
 pageEight();
 pageNine();
 pagePortfolioAudit();
+pagePortfolioEvidence();
+pageReuseCandidates();
 footer();
 doc.setProperties({
   title: report.title,

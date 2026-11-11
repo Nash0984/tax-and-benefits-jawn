@@ -5,3 +5,4 @@
 - [Communications direction](communications-product-direction.md) — White-label multichannel support is intended; agency verification, consent, and retention requirements remain undecided.
 - [SQLite WAL backup checks](sqlite-wal-backup.md) — Read-only validation can create WAL sidecars; clean them only from isolated copies after closing.
 - [Staff history privacy](staff-history-privacy.md) — Project only staff events; label unresolved legacy actors without exposing free-form identity data or rewriting the chain.
+- [Live code and project boundaries](live-code-project-boundaries.md) — Verify current source; distinguish sibling-project features and explain any proposed code transfer.
