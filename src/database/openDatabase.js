@@ -145,7 +145,8 @@ CREATE TABLE IF NOT EXISTS staff_owner_setup (
 CREATE TABLE IF NOT EXISTS staff_clerk_links (
   user_id INTEGER PRIMARY KEY REFERENCES staff_users(id),
   code_hash TEXT NOT NULL UNIQUE,
-  expires_at TEXT NOT NULL
+  expires_at TEXT NOT NULL,
+  email_hash TEXT
 );
 
 CREATE TABLE IF NOT EXISTS person_codes (
@@ -304,6 +305,9 @@ export function openDatabase(path) {
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_platform_identity ON staff_users(platform_owner_id) WHERE platform_owner_id IS NOT NULL');
   if (!db.prepare('PRAGMA table_info(applicant_codes)').all().some((column) => column.name === 'revoked_at')) {
     db.exec('ALTER TABLE applicant_codes ADD COLUMN revoked_at TEXT');
+  }
+  if (!db.prepare('PRAGMA table_info(staff_clerk_links)').all().some((column) => column.name === 'email_hash')) {
+    db.exec('ALTER TABLE staff_clerk_links ADD COLUMN email_hash TEXT');
   }
   return db;
 }

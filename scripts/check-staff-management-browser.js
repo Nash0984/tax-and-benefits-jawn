@@ -1,7 +1,7 @@
 // Optional browser regression: node scripts/check-staff-management-browser.js
 // Uses isolated in-memory synthetic stores only. Local password authentication in this
 // test-only gateway supplies the verified-identity boundary to the Clerk-mode router.
-// This exercises the real UI, roles, persistence and link-code APIs, NOT Clerk sign-in.
+// This exercises the real UI, roles, persistence and one-time email invitations, NOT Clerk sign-in.
 // No test route, identity override, or response adapter is installed in the running app.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -170,7 +170,7 @@ try {
   await wait("document.querySelector('#staff-actor').textContent.includes('Corrected Owner')");
   await wait("!document.querySelector('#create-submit').disabled");
   assert.equal(app.staff.userForClerkId('user_BrowserAdmin').isOwner, true);
-  await evaluate("document.querySelector('#username').value='browserworker';document.querySelector('#displayName').value='Synthetic Browser Worker';document.querySelector('#create-form').requestSubmit();");
+  await evaluate("document.querySelector('#username').value='browserworker';document.querySelector('#displayName').value='Synthetic Browser Worker';document.querySelector('#inviteEmail').value='browserworker@example.invalid';document.querySelector('#create-form').requestSubmit();");
   assert.equal(app.staff.countUsers(), 2, 'Unchecked identity verification must prevent creation');
   await evaluate("document.querySelector('#identityVerified').focus()");
   await key(' ', 'Space', 32);
@@ -180,23 +180,21 @@ try {
   assert.equal(await evaluate("document.activeElement.id"), 'create-submit');
   historyMode = 'error';
   await key('Enter', 'Enter', 13);
-  await wait("!document.querySelector('#staff-code').hidden");
+  await wait("document.querySelector('#create-status').textContent.includes('emailed')");
   await wait("!!document.querySelector('.staff-history-error')");
-  assert.equal(await evaluate("!document.querySelector('#staff-code').hidden"), true, 'History failure must not dismiss newly issued codes');
   historyMode = 'normal';
-  assert.equal(await evaluate("document.querySelector('#staff-code time').dateTime.length > 10"), true);
-  assert.equal(await evaluate("document.activeElement.id"), 'staff-code-heading');
-  // Inspect/select the code without returning it or losing the one-time display.
-  await evaluate("document.querySelector('.staff-code-value').click()");
-  assert.equal(await evaluate("!document.querySelector('#staff-code').hidden"), true);
-  await evaluate("document.querySelector('#dismiss-staff-code').click()");
-  assert.equal(await evaluate("document.querySelector('#staff-code').textContent"), '');
-  await evaluate(`${rowFor}.querySelector('input[type=checkbox]').click();Array.from(${rowFor}.querySelectorAll('button')).find(b=>b.textContent.includes('Replace')).click();`);
-  await wait("!document.querySelector('#staff-code').hidden");
+  const firstInviteCode = app.sentStaffInvites.at(-1).code;
+  assert.equal(await evaluate(`document.body.textContent.includes(${JSON.stringify(firstInviteCode)})`), false, 'Invitation codes must never appear in the staff page.');
+  await evaluate(`${rowFor}.querySelector('#invite-staff-browserworker').click()`);
+  await evaluate("document.querySelector('#invite-email-browserworker').value='browserworker@example.invalid';document.querySelector('#invite-confirm-browserworker').checked=true;document.querySelector('#invite-email-browserworker').form.requestSubmit()");
+  await wait("document.querySelector('#page-notice').textContent.includes('Invitation sent')");
+  const replacementCode = app.sentStaffInvites.at(-1).code;
+  assert.notEqual(replacementCode, firstInviteCode);
+  assert.equal(await evaluate(`document.body.textContent.includes(${JSON.stringify(replacementCode)})`), false);
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM staff_clerk_links').get().n, 1);
   await send('Page.reload');
   await wait("document.querySelectorAll('.staff-row').length === 3");
-  assert.equal(await evaluate("document.querySelector('#staff-code').textContent"), '');
+  assert.equal(await evaluate(`document.body.textContent.includes(${JSON.stringify(replacementCode)})`), false);
   await evaluate(`Array.from(${rowFor}.querySelectorAll('button')).find(b=>b.textContent==='Disable staff').click()`);
   assert.equal(await evaluate("document.activeElement.textContent"), 'Confirm disable');
   await key('Enter', 'Enter', 13);

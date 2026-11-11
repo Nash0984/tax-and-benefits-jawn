@@ -5,7 +5,6 @@ const usernamePattern = /^[a-z0-9][a-z0-9._-]{2,31}$/;
 const listRoot = document.getElementById('staff-list');
 const listSummary = document.getElementById('staff-list-summary');
 const pageNotice = document.getElementById('page-notice');
-const codePanel = document.getElementById('staff-code');
 const createForm = document.getElementById('create-form');
 const createButton = document.getElementById('create-submit');
 const refreshButton = document.getElementById('refresh-staff');
@@ -14,24 +13,7 @@ const usernameInput = document.getElementById('username');
 const usernameError = document.getElementById('username-error');
 let accessHistory = null;
 
-const state = { staff: [], busy: false, pendingDisable: null, loading: true, editing: null, actor: null };
-
-function clearDisplayedCode() {
-  codePanel.hidden = true;
-  codePanel.replaceChildren();
-}
-
-document.addEventListener('click', (event) => {
-  // Let the operator select/copy the code. Other actions dismiss it.
-  if (!codePanel.contains(event.target)) clearDisplayedCode();
-}, true);
-document.addEventListener('input', clearDisplayedCode, true);
-document.addEventListener('change', clearDisplayedCode, true);
-document.addEventListener('submit', clearDisplayedCode, true);
-window.addEventListener('pagehide', clearDisplayedCode);
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) clearDisplayedCode();
-});
+const state = { staff: [], busy: false, pendingDisable: null, loading: true, editing: null, inviting: null, actor: null };
 
 function clearNotice() {
   pageNotice.replaceChildren();
@@ -42,31 +24,6 @@ function showNotice(kind, title, message, retry) {
   if (retry) content.push(h('button', { type: 'button', class: 'button button-secondary staff-retry', onclick: retry }, 'Try again'));
   pageNotice.replaceChildren(h('div', { class: `message message-${kind}`, role: kind === 'error' ? 'alert' : 'status' }, ...content));
   pageNotice.focus();
-}
-
-function exactExpiry(expiresAt) {
-  return h('time', { datetime: expiresAt }, expiresAt);
-}
-
-function showCode(code, expiresAt, heading = 'One-time access code') {
-  if (typeof code !== 'string' || !code || typeof expiresAt !== 'string' || !expiresAt) return;
-  codePanel.hidden = false;
-  codePanel.replaceChildren(
-    h('h3', { id: 'staff-code-heading', tabindex: '-1' }, heading),
-    h('p', {}, 'This code is shown once and grants agency access to whoever redeems it while signed into Clerk at /staff-access. Verify the intended account holder before sharing it through an approved private channel. It works once; replacing it invalidates the previous code.'),
-    h('p', { class: 'staff-code-value' }, code),
-    h('p', { class: 'staff-code-expiry' }, 'Expires at ', exactExpiry(expiresAt)),
-    h('button', {
-      type: 'button',
-      class: 'button button-secondary',
-      id: 'dismiss-staff-code',
-      onclick: () => {
-        clearDisplayedCode();
-        createButton.focus();
-      },
-    }, 'Dismiss code'),
-  );
-  document.getElementById('staff-code-heading').focus();
 }
 
 function roleLabel(staff) {
@@ -178,6 +135,44 @@ function makeEditForm(staff) {
   return form;
 }
 
+function makeInvitationForm(staff) {
+  const emailId = `invite-email-${staff.username}`;
+  const confirmId = `invite-confirm-${staff.username}`;
+  const email = h('input', {
+    id: emailId, class: 'input', type: 'email', required: true, maxlength: '254',
+    autocomplete: 'email', value: state.inviting?.email ?? '', disabled: state.busy,
+  });
+  const verification = h('input', {
+    id: confirmId, type: 'checkbox', required: true, disabled: state.busy,
+  });
+  const form = h('form', {
+    class: 'staff-confirm',
+    'aria-label': `Email a staff invitation to ${staff.displayName}`,
+    onsubmit: (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      state.inviting = { username: staff.username, email: email.value };
+      issueStaffInvite(staff.username, email.value);
+    },
+  },
+  h('div', { class: 'field' },
+    h('label', { for: emailId }, 'Verified work email'),
+    email),
+  h('label', { class: 'check', for: confirmId }, verification,
+    h('span', {}, 'I confirmed this address belongs to the intended staff member.')),
+  h('div', { class: 'button-row' },
+    h('button', { type: 'submit', class: 'button', disabled: state.busy }, 'Send one-time invite'),
+    h('button', {
+      type: 'button', class: 'button button-secondary', disabled: state.busy,
+      onclick: () => {
+        state.inviting = null;
+        renderList();
+        document.getElementById(`invite-staff-${staff.username}`)?.focus();
+      },
+    }, 'Cancel')));
+  return form;
+}
+
 function renderStaffRow(staff) {
   const role = roleLabel(staff);
   const meta = [
@@ -199,35 +194,21 @@ function renderStaffRow(staff) {
     }, 'Edit details'));
   }
   if (state.editing?.username !== staff.username && !staff.disabled && !staff.linked) {
-    const verificationId = `verify-link-${staff.username}`;
-    const verification = h('input', {
-      type: 'checkbox',
-      id: verificationId,
-      required: true,
-      disabled: state.busy,
-      'aria-describedby': `${verificationId}-hint`,
-    });
-    const issue = h('button', {
-      type: 'button',
-      class: 'button button-secondary',
-      disabled: state.busy,
-      onclick: () => {
-        if (!verification.checked) {
-          verification.setCustomValidity('Verify this staff member’s identity before issuing an access code.');
-          verification.reportValidity();
-          verification.setCustomValidity('');
-          return;
-        }
-        issueStaffLink(staff.username);
-      },
-    }, staff.linkExpiresAt ? 'Replace pending link' : 'Issue access link');
-    verification.addEventListener('change', () => {
-      verification.setCustomValidity('');
-    });
-    actions.append(
-      h('label', { class: 'check', for: verificationId }, verification, h('span', { id: `${verificationId}-hint` }, 'I verified this staff member’s identity.')),
-      issue,
-    );
+    if (state.inviting?.username === staff.username) {
+      actions.append(makeInvitationForm(staff));
+    } else {
+      actions.append(h('button', {
+        id: `invite-staff-${staff.username}`,
+        type: 'button',
+        class: 'button button-secondary',
+        disabled: state.busy,
+        onclick: () => {
+          state.inviting = { username: staff.username, email: '' };
+          renderList();
+          document.getElementById(`invite-email-${staff.username}`)?.focus();
+        },
+      }, staff.linkExpiresAt ? 'Resend invitation' : 'Send invitation'));
+    }
   }
 
   if (!staff.isOwner && state.editing?.username !== staff.username) {
@@ -329,28 +310,33 @@ async function refreshHistorySafely() {
   }
 }
 
-async function issueStaffLink(username) {
-  clearDisplayedCode();
+async function issueStaffInvite(username, email) {
   clearNotice();
   setBusy(true);
   try {
-    const result = await api(`/api/admin/staff/${encodeURIComponent(username)}/link`, {
+    const result = await api(`/api/admin/staff/${encodeURIComponent(username)}/invite`, {
       method: 'POST',
-      body: { identityVerified: true },
+      body: { email, identityVerified: true },
     });
+    state.inviting = null;
     await loadStaff();
     void refreshHistorySafely();
-    showCode(result.code, result.expiresAt, 'Staff access link');
+    showNotice('success', 'Invitation sent', `A one-time access code was sent to the verified work email. It expires at ${result.expiresAt}.`);
   } catch (error) {
-    showNotice('error', 'Could not issue an access link', error.message || 'Try again.');
+    state.inviting = null;
+    await loadStaff();
+    if (error.code === 'staff_invite_failed') {
+      showNotice('error', 'Invitation could not be sent', 'The staff account is still unlinked. Check the sender settings, then use Resend invitation.');
+    } else {
+      showNotice('error', 'Could not send staff invitation', error.message || 'Try again.');
+    }
   } finally {
     setBusy(false);
-    if (!codePanel.hidden) document.getElementById('staff-code-heading')?.focus();
+    pageNotice.focus();
   }
 }
 
 async function updateStatus(username, disabled) {
-  clearDisplayedCode();
   clearNotice();
   state.pendingDisable = null;
   setBusy(true);
@@ -371,7 +357,6 @@ async function updateStatus(username, disabled) {
 }
 
 async function saveDetails(staff, details) {
-  clearDisplayedCode();
   clearNotice();
   setBusy(true);
   try {
@@ -422,7 +407,6 @@ usernameInput.addEventListener('input', () => {
 
 createForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  clearDisplayedCode();
   clearNotice();
   createStatus.textContent = '';
 
@@ -459,6 +443,7 @@ createForm.addEventListener('submit', async (event) => {
         username: usernameInput.value,
         displayName,
         role,
+        inviteEmail: document.getElementById('inviteEmail').value,
         identityVerified: true,
       },
     });
@@ -467,23 +452,24 @@ createForm.addEventListener('submit', async (event) => {
     usernameError.textContent = '';
     await loadStaff();
     void refreshHistorySafely();
-    createStatus.textContent = `${result.user?.displayName || displayName} added as ${role === 'admin' ? 'admin' : 'caseworker'}.`;
-    if (result.link?.code && result.link?.expiresAt) showCode(result.link.code, result.link.expiresAt, 'One-time staff access code');
+    createStatus.textContent = `${result.user?.displayName || displayName} added as ${role === 'admin' ? 'admin' : 'caseworker'}. The one-time invitation was emailed.`;
   } catch (error) {
-    showNotice('error', 'Could not create staff access', error.message || 'Try again.');
+    if (error.code === 'staff_invite_failed') {
+      createForm.reset();
+      await loadStaff();
+      showNotice('error', 'Staff account created, invitation not sent', 'The account is unlinked. Check the sender settings, then use Resend invitation in the staff list.');
+    } else {
+      showNotice('error', 'Could not create staff access', error.message || 'Try again.');
+    }
   } finally {
     setBusy(false);
-    if (!codePanel.hidden) document.getElementById('staff-code-heading')?.focus();
   }
 });
 
 refreshButton.addEventListener('click', () => {
-  clearDisplayedCode();
   clearNotice();
   loadStaff();
 });
-
-document.getElementById('sign-out').addEventListener('click', clearDisplayedCode, true);
 
 async function start() {
   let session;

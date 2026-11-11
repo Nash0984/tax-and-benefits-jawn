@@ -105,13 +105,13 @@ function Access({ setup = false }) {
     {session && !session.user && <>
       <section className="section">
         <h2>Already have an agency staff account?</h2>
-        <p>A trusted administrator must provide a one-time link code. This preserves your existing staff role, ownership, and case history.</p>
+         <p>A trusted administrator sends a one-time code to your verified work email. Sign in with the Clerk account that uses that same verified email; your agency role, ownership, and case history stay with the account.</p>
         <form onSubmit={(event) => submit(event, false)}>
           <div className="field"><label htmlFor="staff-link-code">Staff account link code</label><input className="input input-wide" id="staff-link-code" name="code" type="password" autoComplete="off" required maxLength={43} /></div>
           <button className="button" disabled={busy}>Connect staff account</button>
         </form>
       </section>
-      {session.ownerSetupRequired ? <section className="section">
+       {session.ownerSetupRequired ? <section className="section">
         <h2>Create the first owner for this agency</h2>
         <p>Use a private Shell code to authorize this account. The owner is an administrator of this agency only.</p>
         <details><summary>Get the private setup code</summary><p>In your private project Shell, run:</p><p><code>node scripts/staff-admin.js setup-owner --agency {session.agencyId}</code></p><p>Codes work once, expire after 30 minutes, and are never placed in a URL.</p></details>
@@ -121,12 +121,7 @@ function Access({ setup = false }) {
           <div className="field"><label htmlFor="owner-display-name">Agency display name</label><input className="input input-wide" id="owner-display-name" name="displayName" required maxLength={100} /></div>
           <button className="button" disabled={busy}>Establish owner access</button>
         </form>
-      </section> : <p>Owner setup is closed. If you are the existing owner, use a staff account link code to retain your ownership.</p>}
-      <details><summary>Private Shell instructions for existing accounts</summary>
-        <p>For an existing staff or owner account, a trusted operator runs:</p>
-        <p><code>node scripts/staff-admin.js issue-staff-link USERNAME --agency {session.agencyId}</code></p>
-        <p>Deliver the code only after verifying the intended account holder. Link codes authorize access and must remain private.</p>
-      </details>
+       </section> : <p>Owner setup is closed. Ask an agency administrator to send a new invitation to your verified work email.</p>}
     </>}
     <p><button className="button button-secondary" onClick={() => signOut({ redirectUrl: basePath || '/' })}>Sign out of Clerk</button></p>
   </>;

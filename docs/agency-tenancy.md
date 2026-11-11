@@ -12,16 +12,15 @@ Each agency gets a different SQLite database and upload directory. The existing 
 
 Staff users and sessions, applicant/person sessions, cases, income records, documents, decisions, partners, consents, partner records, and audit logs are all read from that request's agency database. Uploaded files use that agency's separate directory. The agency ID used in directory paths comes only from validated configuration.
 
-For routine staff administration, sign in as the agency owner or an active administrator on that agency's configured hostname and open `/staff-management.html` from the caseworker header. Grants, listings, code issuance, and enable/disable controls use only the hostname-selected agency store. Identity remains in Clerk; roles, ownership, and disabled state remain local. Codes are bearer credentials shown once and expire after 30 minutes. Verify identity and deliver privately; never put them in URLs, analytics, or logs.
+For routine staff administration, sign in as the agency owner or an active administrator on that agency's configured hostname and open `/staff-management.html` from the caseworker header. Grants, listings, emailed invitations, and enable/disable controls use only the hostname-selected agency store. Identity remains in Clerk; roles, ownership, and disabled state remain local. Invitation codes expire after 30 minutes, are bound to the verified primary Clerk email, and are sent only through Resend after an administrator confirms the recipient. The app stores a code-keyed HMAC rather than the email address; never put the address or code in logs or URLs.
 
 The private Shell remains available for initial provisioning and recovery. Select the agency's configured ID, for example:
 
 ```sh
 APP_AGENCY_ID=synthetic-alt node scripts/staff-admin.js list
-node scripts/staff-admin.js issue-staff-link admin --agency synthetic-alt
 ```
 
-Link issuance displays a one-time code in the private Shell only; do not paste it into chat or source files. Legacy password-reset commands do not change Clerk credentials.
+Use the agency staff-management screen to issue or resend invitation emails. Clerk-managed account linking is not exposed through a command that prints one-time access codes. Legacy password-reset commands do not change Clerk credentials.
 
 ## Branding
 

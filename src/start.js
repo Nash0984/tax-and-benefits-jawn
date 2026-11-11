@@ -19,6 +19,8 @@ import { createAgencyRouter } from './server/agencyRouter.js';
 import { createAgencyRuntime } from './iee/agencyRuntime.js';
 import { createClerkGateway } from './server/clerkGateway.js';
 import { createPlatformOwner, openPlatformDatabase } from './platform/platformOwner.js';
+import { createResendStaffInviteSender } from './messaging/resendStaffInvite.js';
+import { clerkClient } from '@clerk/express';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -108,6 +110,12 @@ const application = createServer({
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,
+  sendStaffInvite: createResendStaffInviteSender(),
+  getVerifiedClerkEmail: async (clerkId) => {
+    const identity = await clerkClient.users.getUser(clerkId);
+    const primary = identity.emailAddresses.find((address) => address.id === identity.primaryEmailAddressId);
+    return primary?.verification?.status === 'verified' ? primary.emailAddress : null;
+  },
 });
 for (const tenant of tenants) tenant.server = application;
 // The preview alias is already included in the tenant hostnames above.

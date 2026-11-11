@@ -18,7 +18,7 @@ export const TEST_PASSWORD = 'correct-horse-battery';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const readJson = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
 
-export async function startTestServer({ signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false, staffAuthMode = 'local', aiProviderAdapters = [], platformOwner } = {}) {
+export async function startTestServer({ signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false, staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail } = {}) {
   const db = openDatabase(':memory:');
   const uploads = mkdtempSync(join(tmpdir(), 'income-uploads-'));
   const agencyDbs = new Map([['synthetic-demo', db]]);
@@ -28,6 +28,12 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
   staff.createUser({ username: 'tester', displayName: 'Test Caseworker', role: 'admin', password: TEST_PASSWORD }, 'test setup');
   staff.createUser({ username: 'worker', displayName: 'Plain Caseworker', role: 'caseworker', password: TEST_PASSWORD }, 'test setup');
   const sampleCases = readJson('sample', 'cases.json');
+  const sentStaffInvites = [];
+  const sendTestStaffInvite = sendStaffInvite ?? Object.assign(
+    async (invitation) => { sentStaffInvites.push(invitation); },
+    { testOnlyAllowLocalHosts: true },
+  );
+  const getTestClerkEmail = getVerifiedClerkEmail ?? (async (clerkId) => `${String(clerkId).replace(/^user_/i, '').toLowerCase()}@example.invalid`);
   seedSampleCases(db, sampleCases, { clock: fixedClock });
   const rules = loadRuleSets(join(root, 'rules'));
   const partnerRules = checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl119-21.json'));
@@ -76,6 +82,8 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
     preview,
     aiProviderAdapters,
     platformOwner,
+    sendStaffInvite: sendTestStaffInvite,
+    getVerifiedClerkEmail: getTestClerkEmail,
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
@@ -151,6 +159,7 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
   return {
     server,
     staff,
+    sentStaffInvites,
     signIn,
     personSignIn,
     personSession,

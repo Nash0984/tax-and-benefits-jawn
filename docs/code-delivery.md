@@ -28,9 +28,11 @@ Open a case on `/caseworker.html` after staff sign-in. Under **Applicant code de
 6. Replace a destination by withdrawing it and adding/verifying a new one; verified
    destinations cannot be edited in place.
 
-No emails, texts, chat messages, phone calls, or mail are sent. A “simulated delivered”
-status is explicitly synthetic. Codes delivered to the simulator cannot be recovered for
-manual use; the separate existing manual issue workflow remains available.
+The applicant-delivery simulator sends no emails, texts, chat messages, phone calls, or
+mail. A “simulated delivered” status is explicitly synthetic. Codes delivered to the
+simulator cannot be recovered for manual use. Separately, staff account invitations may
+send a one-time Clerk-link code through Resend after an administrator confirms the
+recipient's verified work email; that does not enable applicant notifications.
 
 ## Per-agency configuration
 

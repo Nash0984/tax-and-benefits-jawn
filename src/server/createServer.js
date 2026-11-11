@@ -1,5 +1,5 @@
 import { createServer as createHttpServer } from 'node:http';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
@@ -26,6 +26,7 @@ import { createSyntheticSubmissionSimulator } from '../programs/syntheticSubmiss
 import { createAiProviderRegistry } from '../ai/providerRegistry.js';
 import { createAiProviderSettings } from '../ai/providerSettings.js';
 import { PLATFORM_ACCESS_MS, PLATFORM_REASONS } from '../platform/platformOwner.js';
+import { normalizeStaffInviteEmail, staffAccessUrlForRequest } from '../messaging/resendStaffInvite.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -128,7 +129,7 @@ function safeFileName(name) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', aiProviderAdapters = [], platformOwner = null }) {
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -192,6 +193,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       limiters: {
         publicPosts: createRateLimiter({ limit: rateLimits.publicPostsPerMinute ?? DEFAULT_RATE_LIMITS.publicPostsPerMinute, windowMs: 60 * 1000, clock }),
         signIns: createRateLimiter({ limit: rateLimits.signInsPerMinute ?? DEFAULT_RATE_LIMITS.signInsPerMinute, windowMs: 60 * 1000, clock }),
+        staffInvitations: createRateLimiter({ limit: rateLimits.staffInvitationsPerHour ?? 5, windowMs: 60 * 60 * 1000, clock }),
+        staffInvitationRecipients: createRateLimiter({ limit: rateLimits.staffInvitationPerRecipientPerHour ?? 3, windowMs: 60 * 60 * 1000, clock }),
       },
     };
     runtime.codeDelivery = createCodeDelivery({
@@ -222,6 +225,20 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     const runtime = requestScope.getStore();
     if (!runtime) throw new AppError(403, 'agency_scope_required', 'This request has no verified agency scope.');
     return runtime;
+  };
+  const logStaffInvite = (event, request, staffUserId) => {
+    const level = event.endsWith('failed') ? 'error' : 'info';
+    try {
+      console[level](JSON.stringify({
+        level,
+        event,
+        requestId: request.requestId,
+        agencyId: currentRuntime().agencyId,
+        staffUserId,
+      }));
+    } catch {
+      // Logging must never change invitation delivery or access state.
+    }
   };
   const proxyObject = (key) => new Proxy({}, {
     get(_target, property) {
@@ -274,9 +291,11 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   });
   const publicPosts = { hit: (...args) => currentRuntime().limiters.publicPosts.hit(...args) };
   const signIns = { hit: (...args) => currentRuntime().limiters.signIns.hit(...args) };
+  const staffInvitations = { hit: (...args) => currentRuntime().limiters.staffInvitations.hit(...args) };
+  const staffInvitationRecipients = { hit: (...args) => currentRuntime().limiters.staffInvitationRecipients.hit(...args) };
   // Public POST routes and sign-ins are counted independently for each agency.
-  function limitRequest(limiter, request) {
-    const turn = limiter.hit(request.socket.remoteAddress ?? 'unknown');
+  function limitRequest(limiter, request, key = request.socket.remoteAddress ?? 'unknown') {
+    const turn = limiter.hit(key);
     if (!turn.allowed) throw new AppError(429, 'rate_limited', `Too many requests. Wait ${turn.retryAfterSeconds} seconds and try again.`, { retryAfterSeconds: turn.retryAfterSeconds });
   }
 
@@ -366,6 +385,20 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     status: 201, body: await codeDelivery.send(idOf(match), await readJson(request), user),
   }));
 
+  publicRoute('GET', '/api/health', async (_match, request) => {
+    try {
+      dbForRequest.prepare('SELECT 1 AS healthy').get();
+      return { status: 200, body: { ok: true } };
+    } catch {
+      console.error(JSON.stringify({
+        level: 'error',
+        event: 'health.database_check_failed',
+        requestId: request.requestId,
+        agencyId: currentRuntime().agencyId,
+      }));
+      throw new AppError(503, 'service_unavailable', 'The service is temporarily unavailable.');
+    }
+  });
   publicRoute('GET', '/api/session', async (_match, request) => ({
     status: 200,
     body: {
@@ -435,7 +468,18 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   publicRoute('POST', '/api/staff/link', async (_match, request) => {
     if (staffAuthMode !== 'clerk' || !request.staffClerkId) throw new AppError(401, 'sign_in_required', 'Sign in with Clerk to continue.');
     limitRequest(signIns, request);
-    return { status: 200, body: staffAuth.linkClerkAccount(await readJson(request), request.staffClerkId) };
+    const input = await readJson(request);
+    if (!input || Object.keys(input).join(',') !== 'code' || typeof input.code !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(input.code)) {
+      throw new AppError(401, 'invalid_staff_link', 'The link code is invalid or expired.');
+    }
+    if (typeof getVerifiedClerkEmail !== 'function') throw new AppError(503, 'identity_verification_unavailable', 'Staff invitation verification is temporarily unavailable.');
+    let email;
+    try {
+      email = await getVerifiedClerkEmail(request.staffClerkId);
+    } catch {
+      throw new AppError(503, 'identity_verification_unavailable', 'Staff invitation verification is temporarily unavailable.');
+    }
+    return { status: 200, body: staffAuth.linkClerkAccount(input, request.staffClerkId, email) };
   });
   publicRoute('POST', '/api/staff/claim-owner', async (_match, request) => {
     if (staffAuthMode !== 'clerk' || !request.staffClerkId) throw new AppError(401, 'sign_in_required', 'Sign in with Clerk to continue.');
@@ -456,20 +500,71 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   adminRoute('POST', '/api/admin/staff', async (_match, request, user) => {
     const input = await readJson(request);
     if (staffAuthMode === 'clerk') {
-      if (Object.keys(input).sort().join(',') !== 'displayName,identityVerified,role,username' || input.identityVerified !== true) {
-        throw new AppError(400, 'invalid_value', 'Provide username, display name, role, and confirmation that you verified the intended account holder.');
+      if (Object.keys(input).sort().join(',') !== 'displayName,identityVerified,inviteEmail,role,username' || input.identityVerified !== true) {
+        throw new AppError(400, 'invalid_value', 'Provide username, display name, role, staff email, and confirmation that you verified the intended recipient.');
       }
-      return { status: 201, body: staffAuth.createClerkGrant(input, `staff:${user.id}`) };
+      if (typeof sendStaffInvite !== 'function' || sendStaffInvite.configured === false) {
+        throw new AppError(503, 'staff_invites_unavailable', 'Staff invitations are unavailable until the Resend sender address is configured.');
+      }
+      const email = normalizeStaffInviteEmail(input.inviteEmail);
+      const recipientKey = createHash('sha256').update(email).digest('hex');
+      limitRequest(staffInvitations, request, String(user.id));
+      limitRequest(staffInvitationRecipients, request, recipientKey);
+      const actor = `staff:${user.id}`;
+      const created = staffAuth.createClerkGrant(input, actor);
+      try {
+        await sendStaffInvite({
+          email,
+          code: created.link.code,
+          expiresAt: created.link.expiresAt,
+          accessUrl: staffAccessUrlForRequest(request, trustedHostnames, sendStaffInvite?.testOnlyAllowLocalHosts === true),
+        });
+        logStaffInvite('staff.invitation.send_accepted', request, created.user.id);
+      } catch (error) {
+        logStaffInvite('staff.invitation.delivery_failed', request, created.user.id);
+        staffAuth.cancelClerkLink(created.user.username, created.link.code, actor);
+        if (error instanceof AppError && error.code === 'staff_invites_unavailable') throw error;
+        throw new AppError(502, 'staff_invite_failed', 'The staff account was created, but its invitation could not be sent. Retry from the staff list.');
+      }
+      return { status: 201, body: { user: created.user, invitation: { expiresAt: created.link.expiresAt, sent: true } } };
     }
     return { status: 201, body: staffAuth.createUser(input, user.displayName) };
   });
-  adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/link', async (match, request, user) => {
+  adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/invite', async (match, request, user) => {
     if (staffAuthMode !== 'clerk') throw new AppError(409, 'clerk_required', 'Clerk account linking is not enabled.');
     const input = await readJson(request);
-    if (Object.keys(input).join(',') !== 'identityVerified' || input.identityVerified !== true) {
-      throw new AppError(400, 'invalid_value', 'Confirm that you verified the intended account holder before issuing a code.');
+    if (Object.keys(input).sort().join(',') !== 'email,identityVerified' || input.identityVerified !== true) {
+      throw new AppError(400, 'invalid_value', 'Provide the staff email and confirm that you verified the intended recipient.');
     }
-    return { status: 201, body: staffAuth.issueClerkLink(match[1], `staff:${user.id}`) };
+    if (typeof sendStaffInvite !== 'function' || sendStaffInvite.configured === false) {
+      throw new AppError(503, 'staff_invites_unavailable', 'Staff invitations are unavailable until the Resend sender address is configured.');
+    }
+    const email = normalizeStaffInviteEmail(input.email);
+    const recipientKey = createHash('sha256').update(email).digest('hex');
+    const actor = `staff:${user.id}`;
+    const target = staffAuth.assertClerkLinkTarget(match[1]);
+    let link = null;
+    try {
+      limitRequest(staffInvitations, request, String(user.id));
+      limitRequest(staffInvitationRecipients, request, recipientKey);
+      link = staffAuth.issueClerkLink(match[1], actor, email);
+      await sendStaffInvite({
+        email,
+        code: link.code,
+        expiresAt: link.expiresAt,
+        accessUrl: staffAccessUrlForRequest(request, trustedHostnames, sendStaffInvite?.testOnlyAllowLocalHosts === true),
+      });
+      logStaffInvite('staff.invitation.send_accepted', request, target.staffUserId);
+      return { status: 201, body: { sent: true, expiresAt: link.expiresAt } };
+    } catch (error) {
+      if (error instanceof AppError && ['rate_limited', 'user_not_found', 'staff_already_linked', 'platform_owner_protected'].includes(error.code)) throw error;
+      if (link) {
+        logStaffInvite('staff.invitation.delivery_failed', request, target.staffUserId);
+      }
+      if (link) staffAuth.cancelClerkLink(match[1], link.code, actor);
+      if (error instanceof AppError && error.code === 'staff_invites_unavailable') throw error;
+      throw new AppError(502, 'staff_invite_failed', 'The staff invitation could not be sent. Retry from the staff list.');
+    }
   });
   adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/details', async (match, request) => {
     const input = await readJson(request);
@@ -706,6 +801,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
 
   const server = createHttpServer(async (request, response) => {
     const requestId = request.requestId ?? randomUUID();
+    request.requestId = requestId;
     response.setHeader('x-request-id', requestId);
     try {
       checkRequestOrigin(request, trustedHostnames);

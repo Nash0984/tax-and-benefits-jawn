@@ -5,12 +5,21 @@ import { appendAudit, verifyAuditLog } from '../src/audit/auditLog.js';
 import { startTestServer, TEST_PASSWORD } from './helpers/startTestServer.js';
 
 const grant = (username, role = 'caseworker') => ({
-  username, displayName: 'Synthetic Staff', role, identityVerified: true,
+  username, displayName: 'Synthetic Staff', role, inviteEmail: `${username}@example.invalid`, identityVerified: true,
 });
 const post = (body) => ({ method: 'POST', body, anonymous: true });
 
 async function clerkApp(t, options = {}) {
-  const app = await startTestServer({ signedIn: false, staffAuthMode: 'clerk', ...options });
+  const app = await startTestServer({
+    signedIn: false,
+    staffAuthMode: 'clerk',
+    ...options,
+    rateLimits: {
+      staffInvitationsPerHour: 50,
+      staffInvitationPerRecipientPerHour: 50,
+      ...options.rateLimits,
+    },
+  });
   t.after(() => app.close());
   let identity = null;
   app.server.prependListener('request', (request) => { request.staffClerkId = identity; });
@@ -29,7 +38,7 @@ test('every staff management API rejects anonymous, unapproved, caseworker and d
     ['/api/admin/staff', { anonymous: true }],
     ['/api/admin/staff/history', { anonymous: true }],
     ['/api/admin/staff', post(grant('created'))],
-    ['/api/admin/staff/worker/link', post({ identityVerified: true })],
+    ['/api/admin/staff/worker/invite', post({ email: 'worker@example.invalid', identityVerified: true })],
     ['/api/admin/staff/worker/status', post({ disabled: true })],
     ['/api/admin/staff/worker/details', post({ displayName: 'Corrected Staff', role: 'admin' })],
   ];
@@ -45,7 +54,7 @@ test('every staff management API rejects anonymous, unapproved, caseworker and d
   assert.equal(app.db.prepare('SELECT disabled_at FROM staff_users WHERE username = ?').get('worker').disabled_at, null);
 });
 
-test('administrators create validated local grants, issue once-only codes and cannot grant ownership or rebind linked identities', async (t) => {
+test('administrators email one-time, email-bound staff invitations without exposing codes or retaining addresses', async (t) => {
   const app = await clerkApp(t);
   app.identity('user_Admin');
   for (const body of [
@@ -63,27 +72,39 @@ test('administrators create validated local grants, issue once-only codes and ca
   assert.equal(created.json.temporaryPassword, undefined);
   assert.equal(created.json.user.isOwner, false);
   assert.equal(created.json.user.role, 'caseworker');
-  const code = created.json.link.code;
+  const code = app.sentStaffInvites.at(-1).code;
   assert.ok(code);
+  assert.equal(created.json.invitation.sent, true);
+  assert.equal(JSON.stringify(created.json).includes(code), false);
   assert.equal((await app.call('/api/admin/staff', post(grant('newworker')))).status, 409);
   const list = await app.call('/api/admin/staff', { anonymous: true });
   const row = list.json.staff.find((staff) => staff.username === 'newworker');
   assert.equal(row.linked, false);
   assert.equal(row.disabled, false);
-  assert.equal(row.linkExpiresAt, created.json.link.expiresAt);
+  assert.equal(row.linkExpiresAt, created.json.invitation.expiresAt);
   assert.equal(list.text.includes(code), false);
+  assert.equal(list.text.includes('newworker@example.invalid'), false);
+  const storedLink = app.db.prepare('SELECT email_hash FROM staff_clerk_links').get();
+  assert.match(storedLink.email_hash, /^[0-9a-f]{64}$/);
+  assert.equal(storedLink.email_hash.includes('newworker@example.invalid'), false);
   assert.equal(/password_hash|code_hash|clerk_user_id/.test(list.text), false);
-  assert.equal((await app.call('/api/admin/staff/newworker/link', post({ identityVerified: false }))).status, 400);
-  const replacement = await app.call('/api/admin/staff/newworker/link', post({ identityVerified: true }));
+  assert.equal((await app.call('/api/admin/staff/newworker/invite', post({ email: 'newworker@example.invalid', identityVerified: false }))).status, 400);
+  assert.equal((await app.call('/api/admin/staff/newworker/invite', post({ email: 'bad-address', identityVerified: true }))).status, 400);
+  assert.equal(app.db.prepare('PRAGMA table_info(staff_users)').all().some((column) => column.name === 'inviteEmail'), false);
+  const replacement = await app.call('/api/admin/staff/newworker/invite', post({ email: 'newworker@example.invalid', identityVerified: true }));
   assert.equal(replacement.status, 201);
   assert.equal(replacement.headers.get('cache-control'), 'no-store');
+  assert.equal(replacement.json.sent, true);
+  const replacementCode = app.sentStaffInvites.at(-1).code;
+  app.identity('user_WrongRecipient');
+  assert.equal((await app.call('/api/staff/link', post({ code: replacementCode }))).status, 401);
   app.identity('user_NewWorker');
   assert.equal((await app.call('/api/staff/link', post({ code }))).status, 401);
-  assert.equal((await app.call('/api/staff/link', post({ code: replacement.json.code }))).json.user.role, 'caseworker');
+  assert.equal((await app.call('/api/staff/link', post({ code: replacementCode }))).json.user.role, 'caseworker');
   app.identity('user_Replay');
-  assert.equal((await app.call('/api/staff/link', post({ code: replacement.json.code }))).status, 401);
+  assert.equal((await app.call('/api/staff/link', post({ code: replacementCode }))).status, 401);
   app.identity('user_Admin');
-  assert.equal((await app.call('/api/admin/staff/newworker/link', post({ identityVerified: true }))).status, 409);
+  assert.equal((await app.call('/api/admin/staff/newworker/invite', post({ email: 'newworker@example.invalid', identityVerified: true }))).status, 409);
   const after = (await app.call('/api/admin/staff', { anonymous: true })).json.staff.find((staff) => staff.username === 'newworker');
   assert.equal(after.linked, true);
   assert.equal(after.linkExpiresAt, null);
@@ -91,7 +112,7 @@ test('administrators create validated local grants, issue once-only codes and ca
   assert.equal(administrator.status, 201);
   assert.equal(administrator.json.user.role, 'admin');
   assert.equal(administrator.json.user.isOwner, false);
-  assert.equal(JSON.stringify(app.db.prepare('SELECT * FROM audit_log').all()).includes(replacement.json.code), false);
+  assert.equal(JSON.stringify(app.db.prepare('SELECT * FROM audit_log').all()).includes(replacementCode), false);
   assert.equal(verifyAuditLog(app.db).ok, true);
 });
 
@@ -114,12 +135,13 @@ test('owner protection, exact status validation, immediate revocation and pendin
   assert.equal((await app.call('/api/cases', { anonymous: true })).status, 200);
   app.identity('user_Admin');
   const created = (await app.call('/api/admin/staff', post(grant('pending')))).json;
+  const pendingCode = app.sentStaffInvites.at(-1).code;
   assert.equal((await status('pending', { disabled: true })).status, 200);
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM staff_clerk_links').get().n, 0);
-  assert.equal((await app.call('/api/admin/staff/pending/link', post({ identityVerified: true }))).status, 404);
+  assert.equal((await app.call('/api/admin/staff/pending/invite', post({ email: 'pending@example.invalid', identityVerified: true }))).status, 404);
   assert.equal((await status('pending', { disabled: false })).status, 200);
   app.identity('user_Pending');
-  assert.equal((await app.call('/api/staff/link', post({ code: created.link.code }))).status, 401);
+  assert.equal((await app.call('/api/staff/link', post({ code: pendingCode }))).status, 401);
   app.identity('user_Admin');
   const list = (await app.call('/api/admin/staff', { anonymous: true })).json.staff;
   assert.equal(list.find((staff) => staff.username === 'tester').isOwner, true);
@@ -130,14 +152,66 @@ test('management-issued link codes expire at the exact deadline and never appear
   let time = new Date('2026-11-10T12:00:00Z');
   const app = await clerkApp(t, { clock: () => time });
   app.identity('user_Admin');
-  const issued = (await app.call('/api/admin/staff', post(grant('expiring')))).json.link;
+  const issued = (await app.call('/api/admin/staff', post(grant('expiring')))).json.invitation;
+  const code = app.sentStaffInvites.at(-1).code;
   assert.equal(issued.expiresAt, '2026-11-10T12:30:00.000Z');
   time = new Date(issued.expiresAt);
   app.identity('user_Expired');
-  assert.equal((await app.call('/api/staff/link', post({ code: issued.code }))).status, 401);
+  assert.equal((await app.call('/api/staff/link', post({ code }))).status, 401);
   app.identity('user_Admin');
   const row = (await app.call('/api/admin/staff', { anonymous: true })).json.staff.find((staff) => staff.username === 'expiring');
   assert.equal(row.linkExpiresAt, null);
+});
+
+test('a failed email delivery never exposes or leaves a usable staff link code', async (t) => {
+  let failDelivery = true;
+  const sent = [];
+  const sender = Object.assign(async (invitation) => {
+    if (failDelivery) throw new Error('synthetic provider failure');
+    sent.push(invitation);
+  }, { testOnlyAllowLocalHosts: true });
+  const app = await clerkApp(t, { sendStaffInvite: sender });
+  app.identity('user_Admin');
+  const response = await app.call('/api/admin/staff', post(grant('deliveryfailure')));
+  assert.equal(response.status, 502);
+  assert.equal(response.text.includes('synthetic provider failure'), false);
+  assert.equal(response.text.includes('deliveryfailure@example.invalid'), false);
+  assert.equal(app.staff.countUsers(), 3, 'The role record remains available for a later invitation retry.');
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM staff_clerk_links').get().n, 0);
+  assert.equal(app.staff.listUsers().find((row) => row.username === 'deliveryfailure').linked, false);
+  failDelivery = false;
+  const retry = await app.call('/api/admin/staff/deliveryfailure/invite', post({
+    email: 'deliveryfailure@example.invalid', identityVerified: true,
+  }));
+  assert.equal(retry.status, 201);
+  app.identity('user_DeliveryFailure');
+  assert.equal((await app.call('/api/staff/link', post({ code: sent.at(-1).code }))).status, 200);
+});
+
+test('staff invitations fail closed when the email sender is not configured', async (t) => {
+  const sender = Object.assign(async () => { throw new Error('must not send'); }, {
+    configured: false, testOnlyAllowLocalHosts: true,
+  });
+  const app = await clerkApp(t, { sendStaffInvite: sender });
+  app.identity('user_Admin');
+  const response = await app.call('/api/admin/staff', post(grant('disabledmail')));
+  assert.equal(response.status, 503);
+  assert.equal(app.staff.countUsers(), 2);
+  assert.equal(app.sentStaffInvites.length, 0);
+});
+
+test('rate limits block repeat invitation attempts without invalidating the existing invitation', async (t) => {
+  const app = await clerkApp(t, { rateLimits: { staffInvitationsPerHour: 1, staffInvitationPerRecipientPerHour: 3 } });
+  app.identity('user_Admin');
+  const created = await app.call('/api/admin/staff', post(grant('limitedworker')));
+  assert.equal(created.status, 201);
+  const code = app.sentStaffInvites.at(-1).code;
+  const blocked = await app.call('/api/admin/staff/limitedworker/invite', post({
+    email: 'limitedworker@example.invalid', identityVerified: true,
+  }));
+  assert.equal(blocked.status, 429);
+  app.identity('user_LimitedWorker');
+  assert.equal((await app.call('/api/staff/link', post({ code }))).status, 200);
 });
 
 test('staff management stays within the exact-host agency, even with forged scope and forwarding headers', async (t) => {
@@ -157,10 +231,10 @@ test('staff management stays within the exact-host agency, even with forged scop
   const list = await app.call('/api/admin/staff?agencyId=synthetic-demo', { anonymous: true, headers: otherHost });
   assert.equal(list.status, 200);
   assert.equal(list.json.staff.some((staff) => staff.username === 'agencyone'), false);
-  assert.equal((await app.call('/api/admin/staff/agencyone/link', { ...post({ identityVerified: true }), headers: otherHost })).status, 404);
+  assert.equal((await app.call('/api/admin/staff/agencyone/invite', { ...post({ email: 'agencyone@example.invalid', identityVerified: true }), headers: otherHost })).status, 404);
   assert.equal((await app.call('/api/admin/staff/agencyone/status', { ...post({ disabled: true }), headers: otherHost })).status, 404);
   app.identity('user_Fresh');
-  assert.equal((await app.call('/api/staff/link', { ...post({ code: created.json.link.code }), headers: otherHost })).status, 401);
+  assert.equal((await app.call('/api/staff/link', { ...post({ code: app.sentStaffInvites.at(-1).code }), headers: otherHost })).status, 401);
   app.identity('user_Admin');
   assert.equal((await app.call('/api/admin/staff', { ...post({ ...grant('forged'), agencyId: 'synthetic-alt' }) })).status, 400);
   assert.equal((await app.call('/api/admin/staff/worker/status', {
@@ -174,9 +248,10 @@ test('owners and administrators review only safe staff access fields without cha
   app.staff.assignOwner('tester', 'test');
   app.identity('user_Admin');
   const created = (await app.call('/api/admin/staff', post(grant('historyworker')))).json;
-  const replacement = (await app.call('/api/admin/staff/historyworker/link', post({ identityVerified: true }))).json;
+  const replacement = (await app.call('/api/admin/staff/historyworker/invite', post({ email: 'historyworker@example.invalid', identityVerified: true }))).json;
+  const replacementCode = app.sentStaffInvites.at(-1).code;
   app.identity('user_HistoryWorker');
-  assert.equal((await app.call('/api/staff/link', post({ code: replacement.code }))).status, 200);
+  assert.equal((await app.call('/api/staff/link', post({ code: replacementCode }))).status, 200);
   app.identity('user_Admin');
   for (const disabled of [true, false]) {
     assert.equal((await app.call('/api/admin/staff/historyworker/status', post({ disabled }))).status, 200);
@@ -211,7 +286,7 @@ test('owners and administrators review only safe staff access fields without cha
     assert.deepEqual(Object.keys(row).sort(), ['action', 'actor', 'targetAccount', 'timestamp']);
     assert.ok(Number.isFinite(Date.parse(row.timestamp)));
   }
-  for (const value of [...Object.values(secrets), created.link.code, replacement.code, 'private-case-actor', 'private-household-actor']) {
+  for (const value of [...Object.values(secrets), app.sentStaffInvites[0].code, replacementCode, 'private-case-actor', 'private-household-actor']) {
     assert.equal(response.text.includes(value), false);
   }
   assert.equal(/details_json|previous_hash|clerk_user_id|code_hash|case_id|"hash"/.test(response.text), false);

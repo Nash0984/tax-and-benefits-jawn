@@ -101,13 +101,18 @@ test('verified Clerk requests stay forbidden until linked; authorization remains
   app.server.prependListener('request', (request) => { request.staffClerkId = 'user_VerifiedTest'; });
   assert.equal((await app.call('/api/cases', { anonymous: true })).status, 403);
   assert.equal((await app.call('/api/session', { anonymous: true })).json.user, null);
-  const link = app.staff.issueClerkLink('tester', 'test operator');
+  const link = app.staff.issueClerkLink('tester', 'test operator', 'verifiedtest@example.invalid');
   assert.equal((await app.call('/api/staff/link', post({ code: link.code }))).status, 200);
   assert.equal((await app.call('/api/cases', { anonymous: true })).status, 200);
   assert.equal((await app.call('/api/applications/4826', { anonymous: true })).status, 401);
-  const result = await app.call('/api/admin/staff', post({ username: 'newworker', displayName: 'Synthetic Worker', role: 'caseworker', identityVerified: true }));
+  const result = await app.call('/api/admin/staff', post({
+    username: 'newworker', displayName: 'Synthetic Worker', role: 'caseworker',
+    inviteEmail: 'newworker@example.invalid', identityVerified: true,
+  }));
   assert.equal(result.status, 201);
-  assert.ok(result.json.link.code);
+  assert.equal(result.json.invitation.sent, true);
+  assert.equal(result.json.link, undefined);
+  assert.equal(result.text.includes(app.sentStaffInvites.at(-1).code), false);
   assert.equal(result.json.temporaryPassword, undefined);
   assert.equal(result.json.user.isOwner, false);
 });

@@ -1,9 +1,10 @@
 // Staff accounts and sign-in sessions. Passwords are stored as salted scrypt hashes. A session cookie holds a random
 // token and the database holds only the token's SHA-256, so a copy of the database cannot be used to sign in.
-import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
+import { normalizeStaffInviteEmail } from '../messaging/resendStaffInvite.js';
 
 export const ROLES = ['caseworker', 'admin'];
 export const MINIMUM_PASSWORD_LENGTH = 12;
@@ -54,6 +55,7 @@ const publicUser = (row) => ({ id: row.id, username: row.username, displayName: 
 
 export function createStaffAuth({ db, clock = () => new Date() }) {
   const now = () => clock().toISOString();
+  db.prepare('DELETE FROM staff_clerk_links WHERE expires_at <= ?').run(now());
 
   const countUsers = () => db.prepare('SELECT COUNT(*) AS n FROM staff_users WHERE platform_owner_id IS NULL').get().n;
 
@@ -163,40 +165,80 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     });
   }
 
-  function insertClerkLink(username, actor) {
-      const row = db.prepare('SELECT * FROM staff_users WHERE username = ? AND disabled_at IS NULL').get(String(username).trim().toLowerCase());
-      if (!row) throw reject(404, 'user_not_found', 'Choose an active staff account.');
-      protectPlatformAccount(row);
-      if (row.clerk_user_id) throw reject(409, 'staff_already_linked', 'This staff account is already linked to Clerk.');
+  function clerkLinkTarget(username) {
+    const row = db.prepare('SELECT * FROM staff_users WHERE username = ? AND disabled_at IS NULL').get(String(username).trim().toLowerCase());
+    if (!row) throw reject(404, 'user_not_found', 'Choose an active staff account.');
+    protectPlatformAccount(row);
+    if (row.clerk_user_id) throw reject(409, 'staff_already_linked', 'This staff account is already linked to Clerk.');
+    return row;
+  }
+
+  function insertClerkLink(username, actor, invitedEmail) {
+      const row = clerkLinkTarget(username);
       const code = randomBytes(32).toString('base64url');
       const expiresAt = new Date(clock().getTime() + 30 * 60 * 1000).toISOString();
-      db.prepare('INSERT OR REPLACE INTO staff_clerk_links(user_id, code_hash, expires_at) VALUES (?, ?, ?)').run(row.id, sha256(code), expiresAt);
+      const emailHash = invitedEmail === undefined
+        ? null
+        : createHmac('sha256', code).update(normalizeStaffInviteEmail(invitedEmail)).digest('hex');
+      db.prepare('INSERT OR REPLACE INTO staff_clerk_links(user_id, code_hash, expires_at, email_hash) VALUES (?, ?, ?, ?)').run(row.id, sha256(code), expiresAt, emailHash);
       appendAudit(db, { actor, event: 'staff.clerk_link_issued', details: { userId: row.id }, at: now() });
       return { code, expiresAt };
   }
 
-  function issueClerkLink(username, actor) {
-    return withTransaction(db, () => insertClerkLink(username, actor));
+  function issueClerkLink(username, actor, invitedEmail) {
+    return withTransaction(db, () => insertClerkLink(username, actor, invitedEmail));
+  }
+
+  function assertClerkLinkTarget(username) {
+    return { staffUserId: clerkLinkTarget(username).id };
+  }
+
+  function cancelClerkLink(username, code, actor) {
+    const name = String(username ?? '').trim().toLowerCase();
+    if (typeof code !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(code)) return { cancelled: false };
+    return withTransaction(db, () => {
+      const row = db.prepare('SELECT id FROM staff_users WHERE username = ? AND clerk_user_id IS NULL AND disabled_at IS NULL').get(name);
+      if (!row || db.prepare('DELETE FROM staff_clerk_links WHERE user_id = ? AND code_hash = ?').run(row.id, sha256(code)).changes === 0) {
+        return { cancelled: false };
+      }
+      appendAudit(db, { actor, event: 'staff.clerk_link_cancelled', details: { userId: row.id }, at: now() });
+      return { cancelled: true };
+    });
   }
 
   // Grant creation and code issuance succeed together. No local password is exposed.
   function createClerkGrant(input, actor) {
     return withTransaction(db, () => {
       const { user } = insertUser({ username: input.username, displayName: input.displayName, role: input.role }, actor);
-      return { user, link: insertClerkLink(user.username, actor) };
+      return { user, link: insertClerkLink(user.username, actor, input.inviteEmail) };
     });
   }
 
-  function linkClerkAccount(input, clerkId) {
+  function linkClerkAccount(input, clerkId, verifiedEmail) {
     checkClerkId(clerkId);
     if (!input || Object.keys(input).join(',') !== 'code' || typeof input.code !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(input.code)) {
       throw reject(401, 'invalid_staff_link', 'The link code is invalid or expired.');
     }
     return withTransaction(db, () => {
+      db.prepare('DELETE FROM staff_clerk_links WHERE expires_at <= ?').run(now());
       if (db.prepare('SELECT 1 FROM staff_users WHERE clerk_user_id = ?').get(clerkId)) throw reject(409, 'staff_already_linked', 'This identity is already linked to an agency staff account.');
-      const row = db.prepare(`SELECT u.* FROM staff_clerk_links l JOIN staff_users u ON u.id = l.user_id
+      const row = db.prepare(`SELECT u.*, l.email_hash FROM staff_clerk_links l JOIN staff_users u ON u.id = l.user_id
         WHERE l.code_hash = ? AND l.expires_at > ? AND u.disabled_at IS NULL AND u.clerk_user_id IS NULL AND u.platform_owner_id IS NULL`).get(sha256(input.code), now());
       if (!row) throw reject(401, 'invalid_staff_link', 'The link code is invalid or expired.');
+      if (verifiedEmail !== undefined && !row.email_hash) throw reject(401, 'invalid_staff_link', 'The link code is invalid or expired.');
+      if (row.email_hash) {
+        let emailHash;
+        try {
+          emailHash = createHmac('sha256', input.code).update(normalizeStaffInviteEmail(verifiedEmail)).digest('hex');
+        } catch {
+          throw reject(401, 'invalid_staff_link', 'The link code is invalid or expired.');
+        }
+        if (!/^[0-9a-f]{64}$/.test(row.email_hash)
+          || emailHash.length !== row.email_hash.length
+          || !timingSafeEqual(Buffer.from(emailHash, 'hex'), Buffer.from(row.email_hash, 'hex'))) {
+          throw reject(401, 'invalid_staff_link', 'The link code is invalid or expired.');
+        }
+      }
       db.prepare('UPDATE staff_users SET clerk_user_id = ?, must_change_password = 0, failed_attempts = 0, locked_until = NULL WHERE id = ?').run(clerkId, row.id);
       db.prepare('DELETE FROM staff_sessions WHERE user_id = ?').run(row.id);
       db.prepare('DELETE FROM staff_clerk_links WHERE user_id = ?').run(row.id);
@@ -206,6 +248,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
   }
 
   function listUsers() {
+    db.prepare('DELETE FROM staff_clerk_links WHERE expires_at <= ?').run(now());
     return db.prepare(`SELECT u.id, u.username, u.display_name, u.role, u.is_owner, u.must_change_password,
       u.disabled_at, u.locked_until, u.clerk_user_id IS NOT NULL AS linked, l.expires_at AS link_expires_at
       FROM staff_users u LEFT JOIN staff_clerk_links l ON l.user_id = u.id WHERE u.platform_owner_id IS NULL ORDER BY u.username`).all()
@@ -352,5 +395,5 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     });
   }
 
-  return { countUsers, createUser, createClerkGrant, listUsers, updateUser, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup, userForClerkId, completeClerkOwnerSetup, issueClerkLink, linkClerkAccount };
+  return { countUsers, createUser, createClerkGrant, listUsers, updateUser, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup, userForClerkId, completeClerkOwnerSetup, issueClerkLink, assertClerkLinkTarget, cancelClerkLink, linkClerkAccount };
 }

@@ -25,7 +25,7 @@
       <div>
         <span class="staff-kicker">Agency access</span>
         <h1 id="page-title">Staff management</h1>
-        <p>Create local agency staff accounts, correct display names, and change agency roles without replacing accounts or losing case history. Issue a one-time Clerk link only after verifying the recipient’s identity. These agency permissions are separate from your identity-provider sign-in.</p>
+          <p>Manage agency staff roles without replacing accounts or losing case history. Clerk handles sign-in; staff access stays in the agency’s local records.</p>
       </div>
       <a class="staff-top-link" href="/caseworker.html">Return to workspace</a>
     </section>
@@ -34,7 +34,7 @@
       <div class="staff-card-head">
         <div>
           <h2 id="create-heading">Add agency staff</h2>
-          <p>Grant access within this agency. No invitations are sent.</p>
+          <p>Send a one-time invitation to the staff member’s verified work email. The address is sent to Resend for delivery and is not retained by this app.</p>
         </div>
       </div>
       <form id="create-form" class="staff-form" novalidate>
@@ -49,6 +49,11 @@
           <input class="input input-wide" id="displayName" name="displayName" autocomplete="name" required maxlength="100">
         </div>
         <div class="field">
+          <label for="inviteEmail">Staff work email</label>
+          <input class="input input-wide" id="inviteEmail" name="inviteEmail" type="email" autocomplete="email" required maxlength="254" aria-describedby="invite-email-hint">
+          <span class="hint" id="invite-email-hint">Used once to deliver the invitation; it is not saved in the agency database.</span>
+        </div>
+        <div class="field">
           <label for="role">Agency role</label>
           <select class="input input-wide" id="role" name="role" required>
             <option value="caseworker">Caseworker</option>
@@ -58,18 +63,17 @@
         </div>
         <label class="check" for="identityVerified">
           <input id="identityVerified" name="identityVerified" type="checkbox" required>
-          <span>I verified this staff member’s identity using the agency’s process.</span>
+          <span>I verified this address belongs to the intended staff member.</span>
         </label>
         <div class="message message-warning">
-          <strong>Identity check required</strong>
-          <p>Anyone with this code can claim the agency grant while signed into Clerk at <code>/staff-access</code>. Verify the account holder before sharing privately through an approved channel. Codes expire after 30 minutes and work once.</p>
+          <strong>Invitation security</strong>
+          <p>The recipient must sign in with their own Clerk account. The emailed access code expires after 30 minutes and works once. Never forward it to someone else.</p>
         </div>
         <div class="staff-actions">
-          <button class="button" id="create-submit" type="submit">Create staff access</button>
+          <button class="button" id="create-submit" type="submit">Create account and email invitation</button>
         </div>
       </form>
       <div class="staff-inline-status" id="create-status" role="status" aria-live="polite"></div>
-      <section id="staff-code" class="staff-code-panel" data-staff-code hidden aria-labelledby="staff-code-heading" aria-live="polite"></section>
     </section>
     <section class="staff-card staff-list-card" aria-labelledby="list-heading">
       <div class="staff-list-heading">

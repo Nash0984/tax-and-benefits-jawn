@@ -2,6 +2,8 @@
 
 The income, caseworker, consent, and partner pages retain the imported Node.js/SQLite implementation. Staff identity is managed by Replit-provisioned Clerk, using an Express gateway and a small React authentication bundle built with esbuild. Node.js 22.13 or newer is required. Install the locked packages with `npm ci`; `npm start` builds the staff authentication bundle before starting the server.
 
+Keep app runtime dependencies portable; do not add Replit-only packages to application code. When an integration has no portable application SDK, prefer its standard server-side API and keep credentials in Replit Secrets.
+
 Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PORT=5000 npm start`.
 
 ## Pages
@@ -11,7 +13,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/sign-in` and `/sign-up`: branded Clerk staff identity screens, including callback subpaths.
 - `/signin.html`: compatibility redirect to Clerk sign-in.
 - `/staff-access`: connect a verified Clerk identity to an approved agency staff account.
-- `/staff-management.html`: owners and active administrators can list agency staff, create grants, issue/reissue link codes, and enable/disable access.
+- `/staff-management.html`: owners and active administrators can list agency staff, create grants, email/reissue invitations, and enable/disable access.
 - `/ai-provider-settings.html`: owners and active administrators configure agency-scoped provider profiles and assign registered adapters to explanation, document-assistance, or translation tasks.
 - `/setup.html`: agency owner setup after Clerk sign-in, protected by a private Shell code.
 - `/platform-owner.html`: private platform-owner setup, agency directory, audited temporary agency access, and platform access history.
@@ -40,17 +42,13 @@ If you already have an administrator account from an earlier version, keep that 
 node scripts/staff-admin.js assign-owner admin --agency synthetic-demo
 ```
 
-Replace `admin` with your actual administrator username. This command preserves the existing account and case history. Then link it to your Clerk identity:
-
-```
-node scripts/staff-admin.js issue-staff-link admin --agency synthetic-demo
-```
-
-Sign in through Clerk and enter the returned one-time code at `/staff-access`. Existing owners use the same link command and keep their owner designation; do not create a replacement account. Identity must be verified before delivering a staff link code. Codes expire after 30 minutes and are stored only as hashes. Linking preserves local IDs, roles, ownership, and case/audit history, while ending legacy staff sessions.
+Replace `admin` with your actual administrator username. This command preserves the existing account and case history. Then sign in through Clerk, open **Staff management**, and email a one-time invitation to the administrator's verified work address. The existing owner designation, role, local ID, and case/audit history stay with that account; linking it to Clerk ends legacy staff sessions.
 
 Ownership is exclusive per agency; once established, setup cannot replace it. The owner cannot be disabled. Normal administrator creation cannot grant ownership. Staff passwords and recovery now belong to Clerk; the app no longer accepts legacy staff passwords/cookies or its old staff password-reset endpoint. Applicant and person/consent sessions are unchanged.
 
-After owner setup, use **Staff management** in the caseworker header for routine staff administration on the selected agency hostname. Both owners and active administrators may grant the administrator or caseworker role. Identity verification is required before code issuance. A code appears once with its exact expiry; save it only through the agency-approved private delivery process before dismissing or leaving the page. Reissuing replaces the old code. Anyone holding a code can claim the grant while signed into Clerk, so verify the intended account holder before sharing. Linked accounts cannot be rebound here. Disabling ends local access on the next request, invalidates pending codes, and preserves the Clerk identity, local role, and history; enabling does not restore invalidated codes. No invitations or messages are sent.
+After owner setup, use **Staff management** in the caseworker header for routine staff administration on the selected agency hostname. Both owners and active administrators may grant the administrator or caseworker role. Verify the work email belongs to the intended staff member before sending an invitation. The app sends the address to Resend only for delivery, does not retain it, and binds the 30-minute one-time code to the recipient's verified primary Clerk email. Codes are not returned by the app, displayed in the browser, or written to application logs. Reissuing replaces the old code. Disabling ends local access on the next request and invalidates pending codes; enabling does not restore them. No email is sent during development tests.
+
+To enable invitations, store a Resend `sending_access` key restricted to a verified sender domain as the `RESEND_API_KEY` Secret. Set the non-secret `STAFF_INVITE_FROM` environment variable to the verified sender email address. No invitation is sent until an authorized administrator submits the staff-management form.
 
 Use **Edit details** on an existing staff row to correct its display name or change its
 caseworker/administrator role. Username, local ID, Clerk linkage, access status, pending

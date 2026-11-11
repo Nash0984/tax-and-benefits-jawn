@@ -67,22 +67,16 @@ try {
     const { user } = staff.assignOwner(username, actor);
     console.log(`Existing administrator ${user.username} is now the owner for agency ${agencyId}. Its password and records were not changed.`);
   } else if (command === 'issue-staff-link' && username && args.length === 2) {
-    requirePrivateTerminal();
-    const result = staff.issueClerkLink(username, actor);
-    console.log(`Private Clerk account link code for agency ${agencyId}, shown once: ${result.code}`);
-    console.log(`Expires: ${result.expiresAt}. The intended staff member must sign in with Clerk, then enter it at /staff-access. Do not share it with anyone else.`);
+    throw new AppError(409, 'use_staff_management', 'Staff identity links are delivered through Agency staff invitations. Use the staff-management screen and the recipient’s verified work email.');
   } else if (command === 'add' && username && displayName && role) {
+    if (process.env.CLERK_SECRET_KEY) {
+      throw new AppError(409, 'use_staff_management', 'Clerk-managed staff accounts must be created from Agency staff so the one-time invitation can be emailed securely.');
+    }
     requirePrivateTerminal();
     const { user, temporaryPassword } = staff.createUser({ username, displayName, role }, actor);
-    if (process.env.CLERK_SECRET_KEY) {
-      const link = staff.issueClerkLink(user.username, actor);
-      console.log(`Made ${user.username} (${user.role}). Private Clerk link code, shown once: ${link.code}`);
-      console.log(`Expires: ${link.expiresAt}. After identity verification, deliver privately for use at /staff-access.`);
-    } else {
-      console.log(`Made ${user.username} (${user.role}). Temporary password, shown once: ${temporaryPassword}`);
-    }
+    console.log(`Made ${user.username} (${user.role}). Temporary password, shown once: ${temporaryPassword}`);
   } else if (command === 'reset' && username) {
-    if (process.env.CLERK_SECRET_KEY) throw new AppError(409, 'use_clerk', 'Clerk manages staff passwords. Use Clerk password recovery; to connect an existing agency account, use issue-staff-link USERNAME.');
+    if (process.env.CLERK_SECRET_KEY) throw new AppError(409, 'use_clerk', 'Clerk manages staff passwords. Use Clerk password recovery; invite staff from the Agency staff screen.');
     requirePrivateTerminal();
     const result = staff.resetPassword(username, actor);
     console.log(`New temporary password for ${result.username}, shown once: ${result.temporaryPassword}`);
@@ -91,7 +85,7 @@ try {
     staff.setDisabled(username, command === 'disable', actor);
     console.log(`${username} is ${command}d.`);
   } else {
-    console.error('Use: setup-owner | assign-owner USERNAME | issue-staff-link USERNAME | list | add USERNAME "Display Name" caseworker|admin | disable USERNAME | enable USERNAME [--agency AGENCY_ID]');
+    console.error('Use: setup-owner | assign-owner USERNAME | list | add USERNAME "Display Name" caseworker|admin | disable USERNAME | enable USERNAME [--agency AGENCY_ID]');
     process.exitCode = 1;
   }
 } catch (error) {
