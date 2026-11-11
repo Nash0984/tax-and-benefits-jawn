@@ -41,11 +41,47 @@ Entries and protected request attempts/outcomes are hash-chain audited both cent
 
 `DATA_DIRECTORY/platform.db` holds only the pseudonymous Clerk binding, hashed credentials, temporary grants, and platform audit events. It uses file mode 0600 and remains outside source control. Household, income, and medical records remain in agency stores. The existing health check includes platform-store connectivity.
 
-The platform store must be included in an approved, encrypted SQLite-aware backup/restore procedure; copying only agency backups does not preserve platform ownership. Development and production Clerk identities/stores are separate. Provision and verify the role in the target environment; never copy development Clerk IDs into production. Nothing here publishes the app or authorizes real applicant data.
+The platform store is separate from agency backups. It now has a dedicated encrypted and signed recovery package. Use a target-specific private profile, encryption/signing keys, and identity-realm label. Environment, installation ID, pinned owner fingerprint, and key fingerprints must all match; a human-readable realm label alone is not proof of an identity-provider environment.
+
+### Private recovery procedure
+
+Run these commands in the **private Shell for the target environment**. Recovery-key commands prompt twice for a passphrase without echoing it. Use at least 20 characters, keep the passphrase in your approved password manager, and never place it in a command argument or environment variable.
+
+```sh
+# Generate encrypted private keys; store the directory outside the app workspace and Git.
+node scripts/platform-owner.js recovery-keygen --directory /secure/platform-recovery-keys
+
+# Create a one-time target profile after claiming the platform-owner account.
+node scripts/platform-owner.js recovery-init \
+  --profile /secure/platform-recovery-profile.json \
+  --environment development \
+  --identity-realm clerk-development-instance \
+  --key-directory /secure/platform-recovery-keys
+
+# Create an encrypted, signed, SQLite-consistent snapshot.
+node scripts/platform-owner.js recovery-backup \
+  --profile /secure/platform-recovery-profile.json \
+  --key-directory /secure/platform-recovery-keys \
+  --output /secure/encrypted-backups/platform-YYYY-MM-DD.pbak
+
+# Stop every process using the target DATA_DIRECTORY before replacing the store.
+node scripts/platform-owner.js recovery-restore \
+  --profile /secure/platform-recovery-profile.json \
+  --key-directory /secure/platform-recovery-keys \
+  --from /secure/encrypted-backups/platform-YYYY-MM-DD.pbak \
+  --confirm-stopped
+```
+
+Use separate profiles and recovery keys for development, staging, and production. Never copy development recovery configuration into production. Keep the profile and key directory **independent from the backup**, on encrypted, access-restricted storage, with a separately stored profile/key copy for disaster recovery. Keep files mode 0600, the private-key directory mode 0700, and the passphrase separate from the keys. Do not check in, upload publicly, or print private keys, profile files, backup contents, owner IDs, or passphrases. The `.pbak` content is encrypted with AES-256-GCM and an RSA-OAEP wrapped random key, and signed with Ed25519. The private key files are separately passphrase-encrypted. Backups are written as new files, not overwritten.
+
+Backup creation uses `VACUUM INTO` to capture SQLite consistently, including committed WAL records, without copying the live database sidecars. Restore refuses unless `--confirm-stopped` is given. That flag is an operator confirmation; it cannot detect every process that may hold the store open, so stop the app and scheduled/background processes first. Restore verifies the signature, authenticated encryption, SQLite integrity, foreign keys, audit chain, environment/install/realm/key profile, and the pinned Clerk identity fingerprint before replacing only `DATA_DIRECTORY/platform.db` and its SQLite sidecars. If the target database is unreadable, `--accept-damaged-target` is additionally required. A readable store linked to a different owner is always rejected, even with that option. Restore appends an audit event and revokes all included access grants and unused setup codes. Agency databases/uploads are not copied or changed. Existing setup-owner/agency recovery commands are separate.
+
+The target profile is created once and must not be overwritten. Retain it independently: after losing the app data directory, restore requires that profile and the encrypted-key recovery material. A recovery returns to the selected backup point; subsequent audit entries need their own retained copy if they must remain available. Nothing here publishes the app or authorizes handling real applicant data.
 
 Before production, verify real Clerk sign-in/recovery and the appropriate MFA policy, retention, monitoring, backup restoration, audit export/independent chain anchoring, and agency-approved support-access procedures. Hash-chained local logs alone are not a legal-compliance certification or protection against a trusted database operator truncating the log.
 
 ## Checks
 
 - `node --test tests/platformOwner.test.js`
+- `node --test tests/platformRecovery.test.js` (isolated synthetic stores, including SQLite WAL, cross-environment rejection, tamper rejection, damaged-store safeguards, owner/audit restart, and agency isolation)
 - `node scripts/check-platform-owner-browser.js` (isolated synthetic stores and a test-only Clerk identity/SDK boundary; does not test live Clerk sign-in)

@@ -115,4 +115,6 @@ Run `node scripts/check-program-directory-browser.js` when Chromium is available
 
 Run `node scripts/check-ai-provider-settings-browser.js` when Chromium is available to verify owner access, repair after invalid saved settings, no-provider state, keyboard focus, and phone/tablet/desktop widths.
 
+Platform ownership has its own encrypted recovery workflow, separate from `scripts/agency-recovery.js`; see `docs/platform-owner.md`. Run `node --test tests/platformRecovery.test.js` for its isolated WAL, tamper, environment, owner-restart, access-revocation, and agency-boundary checks.
+
 Run `node scripts/check-platform-owner-browser.js` for isolated platform-owner setup, agency entry/exit, access-history error/retry/empty states, labels, keyboard focus, and phone/tablet/desktop widths. Its test-only gateway supplies a verified Clerk identity boundary; live Clerk sign-in is not tested.
