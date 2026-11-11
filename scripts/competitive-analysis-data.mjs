@@ -432,7 +432,7 @@ export const report = {
         transfer: "Port only the pure exponential-smoothing and regression calculations into a small JavaScript module. Do not port its PostgreSQL/Drizzle query layer, database writes, or tenant service.",
         fit: "This app is plain Node.js with agency-specific SQLite stores. Build a new parameterized SQLite aggregate query over case dates/statuses; use the existing agency-selected store and reject cross-agency inputs.",
         validation: "Add node:test cases for empty/flat/rising series, missing days, horizons, date boundaries, and agency isolation. Back-test against a no-change baseline on synthetic aggregate data before displaying any forecast.",
-        limits: "No dedicated forecast test file or repository-level license declaration was found in the inspected JAWN tree. You confirmed transfer authority. Its seasonal factors and standard-deviation interval are not validated; do not transfer them or claim accuracy.",
+        limits: "No dedicated forecast test file or repository-level license declaration was found in the inspected JAWN tree. You confirmed that you own both repositories. Preserve source notices and check third-party dependency terms at integration. Its seasonal factors and standard-deviation interval are not validated; do not transfer them or claim accuracy.",
         priority: "Best first candidate after reliable aggregate history exists; current data is synthetic, so do not present it as operational capacity guidance.",
       },
       {
@@ -442,7 +442,7 @@ export const report = {
         transfer: "Reuse the pure Wilson interval and month-classification patterns only. Do not port the SNAP-specific ModelMonitoringService, QC labels, PostgreSQL access, agency policy, or alert plumbing.",
         fit: "First add an explicit, staff-adjudicated outcome for each synthetic evidence flag. Keep only agency-scoped aggregate counts; an eligibility approval/denial or generic audit event is not a model-quality label.",
         validation: "Test known synthetic true/false positives and negatives, missing outcomes, small samples, interval bounds, access roles, and agency isolation. Show rates and sample sizes; do not auto-block or rank applicants.",
-        limits: "QC Platform source is marked LicenseRef-Proprietary; you confirmed reuse authority. Retain applicable source notices and document the approved scope. Revisit any thin-sample threshold for this workflow.",
+        limits: "QC Platform source is marked LicenseRef-Proprietary; you confirmed that you own both repositories. Retain source notices and check contributor/dependency terms at integration. Revisit any thin-sample threshold for this workflow.",
         priority: "Second, after an assistive check and trustworthy verification-specific labels exist; do not use SNAP payment-error labels as substitutes.",
       },
       {
@@ -452,7 +452,7 @@ export const report = {
         transfer: "Port the pure gate function and its negative-case tests, not JAWN's prediction service or registry. Rewrite as JavaScript with node:test; this app has no TypeScript runtime or model registry today.",
         fit: "Map reviewer identity to the app's Clerk-backed staff roles and agency boundary. Require an explicit unavailable/blocked state until approval; model-specific thresholds must be chosen for the actual task.",
         validation: "Test missing/failed evidence, same-person trainer/reviewer, insufficient or risky fairness evidence, drift, and successful independent approval with synthetic fixtures.",
-        limits: "No repository-level license declaration was found in the inspected JAWN tree; you confirmed transfer authority. Preserve source notices. The gate is not a model, registry, or efficacy evidence; defer it until a predictive model is proposed.",
+        limits: "No repository-level license declaration was found in the inspected JAWN tree; you confirmed that you own both repositories. Preserve source notices and check third-party dependency terms at integration. The gate is not a model, registry, or efficacy evidence; defer it until a predictive model is proposed.",
         priority: "Defer until the first ML/OCR model enters design; no model is currently in this app.",
       },
     ],

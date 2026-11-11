@@ -7,7 +7,7 @@ Use current source code as the authority for capability status. Older memory, re
 
 Keep this imported app distinct from sibling repositories and from the individual app projects inside a monorepo. Never imply another project's feature is integrated here merely because its code is accessible.
 
-For transfer planning, the user confirmed authority to reuse code from both `jawnarch` and `qc_platform`. This does not make either repository open source or authorize reuse outside this project; preserve source notices and confirm scope before release.
+The user says they own both `jawnarch` and `qc_platform`. For transfers into this app, preserve source notices and check third-party contributor/dependency terms; repository ownership does not make every dependency open source or authorize reuse outside this project.
 
 **Why:** The user explicitly required that stale information not distort the live-code assessment and that reports identify which project owns each capability.
 
