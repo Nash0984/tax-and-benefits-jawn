@@ -244,6 +244,17 @@ function Preview() {
         report.githubFindings.historical.map((item) => e('p', { className: 'small muted', key: item }, `• ${item}`)),
         e(Card, { dark: true }, e('p', { className: 'small' }, report.githubFindings.productRecommendation)),
       ),
+      e(Page, { number: 18, kicker: 'Sister-project transfer opportunity', title: 'Philadelphia property-tax code is in JAWN', subtitle: report.portfolioAudit.philadelphiaTax.summary },
+        report.portfolioAudit.philadelphiaTax.programs.map((item) => e(Card, { key: item.code, tint: item.code === 'PHL_HOMESTEAD' },
+          e('h3', null, `${item.name} (${item.code})`),
+          e('p', { className: 'small muted' }, e('strong', null, 'Sibling source: '), item.source),
+          e('p', { className: 'small' }, item.detail),
+        )),
+        e('div', { className: 'section-label' }, 'Recommended first transfer'),
+        e(Card, { dark: true }, e('p', { className: 'small' }, report.portfolioAudit.philadelphiaTax.reusePlan)),
+        e('div', { className: 'section-label' }, 'Checks required before reuse'),
+        report.portfolioAudit.philadelphiaTax.safeguards.map((item) => e('p', { className: 'small muted', key: item }, `• ${item}`)),
+      ),
     ),
   );
 }

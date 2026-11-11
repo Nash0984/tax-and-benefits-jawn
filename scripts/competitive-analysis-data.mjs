@@ -2,7 +2,7 @@ export const report = {
   title: "A competitive strategy for public benefits verification",
   subtitle: "Competitive landscape and human-centered product direction",
   date: "November 10, 2026",
-  pageCount: 17,
+  pageCount: 18,
   audience: "State and agency teams working across eligibility, verification, and applicant support",
   summary:
     "The imported verification app is a focused synthetic workspace, while separate live JAWN and QC repositories contain broader eligibility and quality-control code. Do not treat those codebases as one integrated deployment. The imported app's credible opportunity is an agency-controlled verification handoff that complements the system of record.",
@@ -398,7 +398,7 @@ export const report = {
           "Separate monorepo; relevant projects live under artifacts/jawn-iee, artifacts/jawn-benefits-portal, artifacts/jawn-benefits-mobile, and artifacts/jawn-quality-control",
         status: "Live default-branch code inspected; HEAD dated November 9, 2026",
         detail:
-          "The monorepo contains distinct app projects for integrated eligibility, the benefits portal, mobile, and quality control. Current code includes SNAP and Medicaid journeys, partner and worker workflows, cross-enrollment, QC, and analytics. None is established as integrated into this imported app or deployed for an agency.",
+          "The monorepo contains distinct app projects for integrated eligibility, the benefits portal, mobile, and quality control. It also contains Philadelphia Homestead, LOOP, and senior tax-freeze rules, applicant pages, and submission routes. None is established as integrated into this imported app or deployed for an agency.",
       },
       {
         name: "QC Platform (qc_platform)",
@@ -458,6 +458,43 @@ export const report = {
     ],
     transferPlanSummary:
       "Recommended sequence: (1) test aggregate workload forecasting with synthetic data, and keep it advisory until the agency approves use of operational aggregate history; (2) add verification-specific adjudication labels before any outcome monitor; (3) defer model promotion gates until an actual model is proposed. Keep each agency's data in its existing isolated SQLite store, use only aggregate counts for forecasts/monitoring, preserve source notices, and add no TypeScript or ML dependency.",
+    philadelphiaTax: {
+      summary:
+        "The JAWN sibling monorepo contains Philadelphia property-tax applicant pages, submission routes, and policy models. This is separate from this Replit app and from Code for Philly's own property-tax DMN example; deployed or fully validated behavior is not established.",
+      programs: [
+        {
+          name: "Homestead Exemption",
+          code: "PHL_HOMESTEAD",
+          source:
+            "jawn-iee: source/api/db/authority/sources/axiomData/phl.rules.ts; source/engine/policy/parameters/phl_homestead.yaml; source/api/routes/phlCityPrograms.routes.ts. Applicant page: jawn-benefits-portal/source/pages/public/PhlHomesteadApplication.tsx.",
+          detail:
+            "The sister code models owner-occupied primary residence and a $100,000 assessed-value reduction. Its parameter source cites Ordinance No. 220730, effective tax year 2023.",
+        },
+        {
+          name: "LOOP",
+          code: "PHL_LOOP",
+          source:
+            "jawn-iee: source/engine/policy/adapters/jurisdictions/phl.rulesEngine.ts, source/api/db/authority/sources/axiomData/phl.rules.ts, and source/api/routes/phlCityPrograms.routes.ts. Applicant page: jawn-benefits-portal/source/pages/public/PhlLoopApplication.tsx.",
+          detail:
+            "The Longtime Owner Occupants Program has owner-occupancy, tenure, property-value, and assessment-increase conditions. The inspected rule-engine condition does not match its own two-part plain-language assessment-increase description.",
+        },
+        {
+          name: "Senior Tax Freeze",
+          code: "PHL_TAX_FREEZE / PHL_SENIOR_FREEZE",
+          source:
+            "jawn-iee: source/engine/policy/adapters/jurisdictions/phl.rulesEngine.ts and source/api/routes/phlCityPrograms.routes.ts. Applicant pages: jawn-benefits-portal/source/pages/public/PhlTaxFreezeApplication.tsx and PhlSeniorFreezeApplication.tsx.",
+          detail:
+            "The inspected code uses age, primary residence, and an annual-income limit. Program codes and citations differ across modules; verify the current official rule before reusing any amount.",
+        },
+      ],
+      reusePlan:
+        "Recommended first transfer: Homestead, because its stated owner-occupancy test is narrower than LOOP or income-tested tax freeze. First reconcile the current Philadelphia OPA source and effective date, then adapt the applicant page, submission contract, and one authoritative rule into a separate program flow and agency-scoped storage here. Preserve SNAP and Medicaid calculations and case types.",
+      safeguards: [
+        "The sibling implementation has multiple policy representations. Homestead appears in formal axioms and the policy snapshot but not in the inspected PhiladelphiaRulesEngine program union/switch; reconcile a single authoritative rule path before porting.",
+        "The $100,000 Homestead value is explicitly tied to tax year 2023, not verified as the current value. The sibling application submission route accepts passthrough fields; adapt using this app's strict input validation, applicant-code lifecycle, agency selection, and audit controls.",
+        "No dedicated unit tests for these Philadelphia property-tax rules surfaced in the targeted search. Add synthetic boundary tests and source-citation/effective-date tests before enabling any calculation or official notice.",
+      ],
+    },
     references: [
       {
         label: "JAWN live repository at inspected HEAD",

@@ -562,6 +562,35 @@ function pageGithubFindings() {
   paragraph(report.githubFindings.productRecommendation, margin + 10, y + 16, contentWidth - 20, { size: 6.6, color: [255, 255, 255], leading: 7.8 });
 }
 
+function pagePhiladelphiaTaxTransfer() {
+  let y = startPage(
+    'Sister-project transfer opportunity',
+    'Philadelphia property-tax code is in JAWN',
+    report.portfolioAudit.philadelphiaTax.summary,
+  );
+  for (const item of report.portfolioAudit.philadelphiaTax.programs) {
+    card(margin, y, contentWidth, 104, {
+      fill: item.code === 'PHL_HOMESTEAD' ? pale : [255, 255, 255],
+      border: item.code === 'PHL_HOMESTEAD' ? pale : line,
+    });
+    paragraph(`${item.name} (${item.code})`, margin + 10, y + 17, contentWidth - 20, { size: 8.4, bold: true, leading: 10 });
+    paragraph(`Sibling source: ${item.source}`, margin + 10, y + 33, contentWidth - 20, { size: 6.4, color: muted, leading: 7.4 });
+    paragraph(item.detail, margin + 10, y + 69, contentWidth - 20, { size: 6.8, leading: 8 });
+    y += 112;
+  }
+  y += 2;
+  label('Recommended first transfer', margin, y);
+  y += 14;
+  card(margin, y, contentWidth, 70, { fill: ink, border: ink });
+  paragraph(report.portfolioAudit.philadelphiaTax.reusePlan, margin + 10, y + 16, contentWidth - 20, { size: 7.1, color: [255, 255, 255], leading: 8.5 });
+  y += 81;
+  label('Checks required before reuse', margin, y);
+  y += 13;
+  for (const item of report.portfolioAudit.philadelphiaTax.safeguards) {
+    y = bullet(item, margin + 2, y, contentWidth - 4, { size: 6.6, color: muted, leading: 7.8 }) + 3;
+  }
+}
+
 await mkdir(outputDir, { recursive: true });
 pageOne();
 pageTwo();
@@ -580,6 +609,7 @@ pagePortfolioEvidence();
 pageReusePlans();
 pageModelGatePlan();
 pageGithubFindings();
+pagePhiladelphiaTaxTransfer();
 footer();
 doc.setProperties({
   title: report.title,
