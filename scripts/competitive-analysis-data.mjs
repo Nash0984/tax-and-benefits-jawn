@@ -1,7 +1,7 @@
 export const report = {
   title: "A competitive strategy for public benefits verification",
   subtitle: "Competitive landscape and human-centered product direction",
-  date: "November 10, 2026",
+  date: "November 11, 2026",
   pageCount: 18,
   audience: "State and agency teams working across eligibility, verification, and applicant support",
   summary:
@@ -460,7 +460,7 @@ export const report = {
       "Recommended sequence: (1) test aggregate workload forecasting with synthetic data, and keep it advisory until the agency approves use of operational aggregate history; (2) add verification-specific adjudication labels before any outcome monitor; (3) defer model promotion gates until an actual model is proposed. Keep each agency's data in its existing isolated SQLite store, use only aggregate counts for forecasts/monitoring, preserve source notices, and add no TypeScript or ML dependency.",
     philadelphiaTax: {
       summary:
-        "The JAWN sibling monorepo contains Philadelphia property-tax applicant pages, submission routes, and policy models. This is separate from this Replit app and from Code for Philly's own property-tax DMN example; deployed or fully validated behavior is not established.",
+        "The separate Nash0984/jawnarch monorepo contains Philadelphia property-tax applicant pages, submission routes, and policy models. This is separate from this Replit app and from Code for Philly's own property-tax DMN example; deployed or fully validated behavior is not established.",
       programs: [
         {
           name: "Homestead Exemption",
@@ -516,7 +516,7 @@ export const report = {
   },
   githubFindings: {
     summary:
-      "Focused GitHub search for public-benefit rules, applicant flows, reusable Node rules engines, and accessible government UI. Repository popularity or public availability is not proof of production quality; no outside code was copied or run.",
+      "Focused GitHub search for public-benefit rules, applicant flows, reusable Node rules engines, and accessible government UI. Every candidate is considered for direct reuse when rights and fit allow, or otherwise for inspiration; popularity or public availability is not proof of production quality. No outside code was copied or run.",
     candidates: [
       {
         name: "Benefit Decision Toolkit",
@@ -538,7 +538,7 @@ export const report = {
         secondaryUrl: "https://github.com/NYCOpportunity/ACCESS-NYC-Rules",
         status: "Official NYC projects; rules repositories updated in Oct/Nov 2026; no GitHub license identified",
         fit: "The Python screening-rules repo has a tests directory; the Drools repo organizes NYC SNAP and other program rules under source files such as accessnyc/rules/snap/SNAPAggregates.drl.",
-        recommendation: "Use only as a reference for jurisdiction-specific rule organization, change history, and test layout. Do not copy code or use NYC rules as another state's policy; the repositories have no license identified and are screening systems, not a nationwide IEE.",
+        recommendation: "Use its jurisdiction-specific rule organization, change history, and test layout as inspiration. Do not transfer NYC policy values to Pennsylvania; direct code reuse needs rights confirmation because no license was identified.",
       },
       {
         name: "U.S. Web Design System",
@@ -552,12 +552,12 @@ export const report = {
         url: "https://github.com/cal-itp/benefits",
         status: "Actively maintained government enrollment service · AGPL-3.0",
         fit: "Verifies a transit benefit and links the verified status to a contactless payment card. The separation of eligibility proof from the downstream partner transaction is a useful analogy for this app's partner-verification handoff.",
-        recommendation: "Use workflow and integration ideas only unless the product explicitly accepts AGPL obligations. It serves transit benefits, uses a different stack, and does not supply SNAP/Medicaid rules.",
+        recommendation: "Treat its workflow and integration code as a reuse candidate only if AGPL obligations are acceptable; otherwise adapt the separation of eligibility proof from partner transactions as inspiration. It does not supply SNAP/Medicaid rules.",
       },
     ],
     historical: [
-      "CMSgov/BenefitAssist is BSD-3 and contains old Node.js benefit-rule code for SNAP and Medicaid, but GitHub archived it in 2020 and the last commit shown is May 2018. Its Node 10/Restify 7/Grunt-era dependencies and stale rules make it a historical comparison, not a runtime to copy.",
-      "USDS/benefits-enrollment-prototype is a multi-benefit SNAP/Medicaid journey prototype, but its README says it is static and stores data only in sessionStorage; no license was identified. Use the journey as inspiration, not production code.",
+      "CMSgov/BenefitAssist is BSD-3 and contains old Node.js benefit-rule code for SNAP and Medicaid, but GitHub archived it in 2020 and the last commit shown is May 2018. Its rule structures can inform historical design; its Node 10/Restify 7/Grunt-era dependencies and stale rules make it unsuitable as a runtime without extensive modernization and current policy sources.",
+      "USDS/benefits-enrollment-prototype is a multi-benefit SNAP/Medicaid journey prototype, but its README says it is static and stores data only in sessionStorage; no license was identified. Use the journey as inspiration; do not transfer code without rights and a production data/security redesign.",
     ],
     productRecommendation:
       "Best return: retain this app's existing cited, effective-dated rules and add tests for each jurisdiction/program; borrow BDT's reusable-check organization and NYC's release/test discipline, but use official state sources. Improve applicant and staff screens with selected USWDS accessibility patterns. Prototype json-rules-engine only if rule authoring needs outgrow the current JSON configuration.",
