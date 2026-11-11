@@ -499,21 +499,41 @@ function pagePortfolioEvidence() {
   }
 }
 
-function pageReuseCandidates() {
+function drawReusePlan(item, y, height = 260) {
+  card(margin, y, contentWidth, height, { fill: [255, 255, 255] });
+  paragraph(item.title, margin + 13, y + 20, contentWidth - 26, { size: 10, bold: true, leading: 12 });
+  paragraph(`Source: ${item.source}`, margin + 13, y + 39, contentWidth - 26, { size: 7.1, color: muted, leading: 8.4 });
+  paragraph(`Benefit: ${item.benefit}`, margin + 13, y + 61, contentWidth - 26, { size: 7.3, leading: 9 });
+  paragraph(`Transfer: ${item.transfer}`, margin + 13, y + 88, contentWidth - 26, { size: 7.3, leading: 9 });
+  paragraph(`Fit here: ${item.fit}`, margin + 13, y + 120, contentWidth - 26, { size: 7.3, leading: 9 });
+  paragraph(`Validation: ${item.validation}`, margin + 13, y + 153, contentWidth - 26, { size: 7.2, leading: 8.7 });
+  paragraph(`Limit: ${item.limits}`, margin + 13, y + 187, contentWidth - 26, { size: 7.1, leading: 8.5 });
+  paragraph(`Priority: ${item.priority}`, margin + 13, y + 224, contentWidth - 26, { size: 7.2, bold: true, leading: 8.7 });
+}
+
+function pageReusePlans() {
   let y = startPage(
-    'Prioritized reuse candidates',
-    'Where sibling code could help this app',
-    'Evaluation candidates, not approved imports. Each item names its source and the work required to become a feature in this project.',
+    'Specific transfer plans',
+    'Aggregate forecasts and outcome monitoring',
+    'These plans transfer selected logic only, not sibling applications or their database, identity, or tenant layers.',
   );
-  for (const [index, item] of report.portfolioAudit.reuseCandidates.entries()) {
-    card(margin, y, contentWidth, 184, { fill: index === 0 ? pale : [255, 255, 255] });
-    paragraph(item.title, margin + 13, y + 21, contentWidth - 26, { size: 11, bold: true, leading: 13 });
-    paragraph(`Source: ${item.source}`, margin + 13, y + 42, contentWidth - 26, { size: 7.5, color: muted, leading: 9 });
-    paragraph(`Benefit: ${item.benefit}`, margin + 13, y + 72, contentWidth - 26, { size: 8.5, leading: 11 });
-    paragraph(`Adaptation: ${item.adaptation}`, margin + 13, y + 103, contentWidth - 26, { size: 8, leading: 10 });
-    paragraph(`When: ${item.timing}`, margin + 13, y + 155, contentWidth - 26, { size: 8, bold: true, leading: 10 });
-    y += 194;
-  }
+  drawReusePlan(report.portfolioAudit.reuseCandidates[0], y, 260);
+  y += 271;
+  drawReusePlan(report.portfolioAudit.reuseCandidates[1], y, 260);
+}
+
+function pageModelGatePlan() {
+  let y = startPage(
+    'Specific transfer plan',
+    'Defer model gates until a model exists',
+    'JAWN code offers a small governance primitive, not a predictive model or a ready-made registry.',
+  );
+  drawReusePlan(report.portfolioAudit.reuseCandidates[2], y, 260);
+  y += 274;
+  label('Recommended transfer order', margin, y);
+  y += 16;
+  card(margin, y, contentWidth, 83, { fill: ink, border: ink });
+  paragraph(report.portfolioAudit.transferPlanSummary, margin + 12, y + 18, contentWidth - 24, { size: 8, color: [255, 255, 255], leading: 10 });
 }
 
 await mkdir(outputDir, { recursive: true });
@@ -531,7 +551,8 @@ pageEight();
 pageNine();
 pagePortfolioAudit();
 pagePortfolioEvidence();
-pageReuseCandidates();
+pageReusePlans();
+pageModelGatePlan();
 footer();
 doc.setProperties({
   title: report.title,
