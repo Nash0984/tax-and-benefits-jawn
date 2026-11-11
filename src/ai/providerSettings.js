@@ -117,6 +117,11 @@ function defaultPolicy() {
 }
 
 function normalizeRequest(input, providerRegistry) {
+  // Preserve compatibility with the existing settings screen while the optional
+  // client-override editor is introduced.
+  if (isRecord(input) && !Object.hasOwn(input, 'clientOverrides')) {
+    input = { ...input, clientOverrides: [] };
+  }
   exactKeys(input, ['enabled', 'clientReference', 'profiles', 'taskRoutes', 'clientOverrides', 'revision'], 'Provider settings');
   if (typeof input.enabled !== 'boolean' || !Number.isSafeInteger(input.revision) || input.revision < 0
     || !Array.isArray(input.profiles) || input.profiles.length > 10
