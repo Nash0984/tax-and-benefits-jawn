@@ -2,9 +2,10 @@ export const report = {
   title: "A competitive strategy for public benefits verification",
   subtitle: "Competitive landscape and human-centered product direction",
   date: "November 10, 2026",
+  pageCount: 13,
   audience: "State and agency teams working across eligibility, verification, and applicant support",
   summary:
-    "This development app should not position itself as a replacement for a state's integrated eligibility and enrollment system. Its credible opportunity is a focused, agency-controlled verification workspace that improves the handoff between applicants, community partners, caseworkers, and the system of record.",
+    "The imported verification app is a focused synthetic workspace, while separate live JAWN and QC repositories contain broader eligibility and quality-control code. Do not treat those codebases as one integrated deployment. The imported app's credible opportunity is an agency-controlled verification handoff that complements the system of record.",
   recommendations: [
     "Prototype a traceable Proof-to-decision receipt spanning request, consent, evidence, human review, and next status.",
     "Treat differentiation as unproven: established vendors already advertise verification hubs, data-source integrations, and reduced-price offers.",
@@ -12,7 +13,7 @@ export const report = {
   ],
   appSnapshot: [
     "Present: synthetic SNAP income calculation and review, applicant access codes and document upload, partner records and consent, exemption flows, staff access controls, audit history, agency isolation, and a synthetic support workspace.",
-    "Not present: a live state IEE connection, an operational Medicaid workflow, provider-backed messaging, production authorization, or real-user validation.",
+    "Not present in this imported repo: a live state IEE connection, an operational Medicaid workflow, provider-backed messaging, production authorization, or real-user validation. Related JAWN code is inventoried separately in the appendix.",
     "The adapter registry is not yet called by the applicant or caseworker flows. The product is a development prototype, not a deployable state service.",
   ],
   alternatives: [
@@ -173,7 +174,7 @@ export const report = {
       "The partner review queue is oldest-first with no risk score. Audit histories and synthetic support-queue counts exist, but they are traceability/basic operational summaries—not predictive analytics.",
     ],
     adjacentResearch:
-      "The project brainstorms mention pay-stub field extraction, AI/rule benchmarks, SNAP quality-control warnings, and paperwork-loss early warning. Some refer to adjacent projects such as qc_platform or JAWN; they are proposals or separate-codebase work, not ML capabilities verified in this app.",
+      "Separate live repositories contain prediction and analytics code; they are not features of this imported app. The appendix distinguishes source-code capability from model validation, deployment, and observed accuracy.",
     opportunities: [
       {
         title: "Cited-rule AI evaluation kit",
@@ -377,7 +378,62 @@ export const report = {
     { id: 14, title: "Cúram third-party review listing", url: "https://topbusinesssoftware.com/products/Curam/reviews" },
   ],
   repositoryNote:
-    "Repository review covered applicant, caseworker, partner, consent, support, staff-management, and adapter flows. The synthetic adapter is not wired to the UI; Medicaid is disabled; no live state/vendor connection or ML/predictive pipeline was found. SNAP calculations and MCP tools are deterministic and cited. Internal brainstorms mention ML ideas, some from adjacent codebases, not shipped here.",
+    "This workspace's source was reviewed directly. Separate live codebases were also inspected at their current default-branch heads; their features are not assumed to be integrated here. See the code-coverage appendix for scope, model qualifications, connected-source checks, and audit limits.",
+  portfolioAudit: {
+    summary:
+      "The competitive position depends on which product is being discussed. This imported app is a verification overlay; JAWN and QC Platform are separate, broader codebases.",
+    codebases: [
+      {
+        name: "Imported verification app",
+        status: "Current Replit workspace source reviewed",
+        detail:
+          "Synthetic SNAP income and evidence workflows, applicant access, partner consent, caseworker review, exemptions, staff controls, and agency isolation. Its adapter registry is not wired to those flows; Medicaid and live provider connections are absent here.",
+      },
+      {
+        name: "JAWN (jawnarch)",
+        status: "Live default-branch code inspected; HEAD dated November 9, 2026",
+        detail:
+          "A separate integrated-eligibility codebase includes SNAP and Medicaid application paths, applicant and partner journeys, worker casework, quality control, cross-enrollment, and analytics. These are not established as integrated into the imported app or deployed for an agency.",
+      },
+      {
+        name: "QC Platform (qc_platform)",
+        status: "Live default-branch code inspected; HEAD dated November 9, 2026",
+        detail:
+          "A separate SNAP quality-control product includes advisory screening, pre-approval flags, fairness reporting, monitoring, and simple error-rate forecasts. Its pipeline register says seeded runs do not establish accuracy, final holdout testing has not run, and deployment is by request.",
+      },
+    ],
+    predictive: [
+      "JAWN source contains 12-program QC prediction services, SNAP regression-tree advisories, disenrollment and reapplication scores, caseload/error/backlog forecasts, outcome logging and weight calibration, plus model cards, fairness/drift monitoring, and model-promotion gates. Prediction UI and API routes are present.",
+      "Treat these as code capabilities, not proven outcomes: model cards describe calibrated priors and pending empirical metrics. Churn scores use stored trained weights only when enough labeled outcomes and valid parameters exist; otherwise the code falls back to literature-based priors. Production accuracy, live deployment, and measured fairness were not verified.",
+      "QC Platform has rule-list screening and seeded model exercises plus rolling forecast baselines. Its current pipeline documentation says no final holdout has been run and no model deployment is established.",
+    ],
+    connectedSources: [
+      "Miro contains a JAWN/QC design-system board and a QC screen-map board. These are design references, not proof that screens ship.",
+      "Notion portfolio pages are dated October 30–November 4 and marked unverified; they were used as discovery leads and checked against live repository code where possible.",
+      "Google Drive metadata showed project documents and code archives. Archive contents and unrelated or sensitive-looking files were not opened or treated as live-code evidence.",
+      "Linear surfaced a VITA Helper JAWN project and a tax-year issue; project tracking is not proof of implementation. Notion's cross-app search was unavailable at the current workspace access level, so connected-source discovery is incomplete.",
+    ],
+    positioning:
+      "Keep the overlay strategy for the imported app. Assess JAWN's broader integrated-eligibility code against full-suite competitors separately; do not present portfolio breadth as one shipped product.",
+    references: [
+      {
+        label: "JAWN live repository at inspected HEAD",
+        url: "https://github.com/Nash0984/jawnarch/tree/a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+      },
+      {
+        label: "QC Platform live repository at inspected HEAD",
+        url: "https://github.com/Nash0984/qc_platform/tree/a648c15854a1ece720727159fc4665a963f85633",
+      },
+      {
+        label: "JAWN and QC design-system board",
+        url: "https://miro.com/app/board/uXjVERXoLV0=/",
+      },
+      {
+        label: "QC Platform screen map",
+        url: "https://miro.com/app/board/uXjVEUytc1k=/",
+      },
+    ],
+  },
   limitations: [
     "This is a public-source snapshot, not a procurement assessment, product test, security certification, or legal interpretation.",
     "Vendor pages are marketing materials. Their customer counts, performance claims, and feature descriptions are not independent evaluations.",
@@ -385,5 +441,6 @@ export const report = {
     "No usable independent product-review corpus or customer interviews were available for this comparison. The Cúram review listing showed no ratings or reviews [14]. Weaknesses are framed as evidence gaps and risks, not competitor defects.",
     "The position map is directional and based on published scope, not verified architecture or measured usability.",
     "The PDF is not tagged for screen readers. The HTML preview provides semantic headings, a data table, and clickable source links.",
+    "Sibling repositories were source-inspected at their current default-branch heads, but their applications were not run and their deployed production state was not verified.",
   ],
 };
