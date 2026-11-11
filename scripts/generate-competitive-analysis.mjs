@@ -244,6 +244,108 @@ function pageFour() {
   });
 }
 
+function pageCompetitionOptions() {
+  let y = startPage(
+    'Competitive strategy',
+    'Four ways to compete, with one credible first move',
+    'These are strategic options, not claims about competitor weaknesses. The first route fits this prototype best; the others require different partners, funding, and proof.',
+  );
+  label('Strategic options', margin, y);
+  y += 18;
+  const gapX = 10;
+  const gapY = 10;
+  const boxW = (contentWidth - gapX) / 2;
+  const boxH = 154;
+  report.competitionOptions.forEach((option, index) => {
+    const col = index % 2;
+    const row = Math.floor(index / 2);
+    const bx = margin + col * (boxW + gapX);
+    const by = y + row * (boxH + gapY);
+    card(bx, by, boxW, boxH, {
+      fill: index === 0 ? pale : [255, 255, 255],
+      border: index === 0 ? pale : line,
+    });
+    paragraph(option.title, bx + 11, by + 18, boxW - 22, { size: 8.8, bold: true, leading: 10 });
+    label(option.label, bx + 11, by + 31, index === 0 ? teal : muted);
+    paragraph(`Targets: ${option.targets} [${option.refs.join(', ')}]`, bx + 11, by + 45, boxW - 22, { size: 6.9, color: muted, leading: 8.2 });
+    paragraph(`Move: ${option.move}`, bx + 11, by + 66, boxW - 22, { size: 7.1, leading: 8.4 });
+    paragraph(`Upside: ${option.advantage}`, bx + 11, by + 89, boxW - 22, { size: 7, color: muted, leading: 8.2 });
+    paragraph(`Risk: ${option.tradeoff}`, bx + 11, by + 108, boxW - 22, { size: 7, color: muted, leading: 8.2 });
+    paragraph(`Proof gate: ${option.proof}`, bx + 11, by + 129, boxW - 22, { size: 7, bold: true, leading: 8.2 });
+  });
+  y += 2 * (boxH + gapY) + 2;
+  label('Response by competitor', margin, y);
+  y += 17;
+  for (const item of report.competitorResponses) {
+    card(margin, y, contentWidth, 43, { fill: [255, 255, 255], border: line });
+    label(item.target, margin + 10, y + 17);
+    paragraph(`${item.response} [${item.refs.join(', ')}]`, margin + 147, y + 17, contentWidth - 160, { size: 7.1, color: muted, leading: 8.4 });
+    y += 49;
+  }
+  y += 2;
+  card(margin, y, contentWidth, 48, { fill: ink, border: ink });
+  paragraph('Recommended sequence: prove the agency-controlled overlay first; pursue an embedded partner route if procurement blocks direct adoption. Reconsider a full-suite challenge only after repeatable outcomes and delivery capacity exist.', margin + 12, y + 20, contentWidth - 24, { size: 7.7, color: [255, 255, 255], leading: 9.2 });
+}
+
+function pageNovelIdeas() {
+  let y = startPage(
+    'Competitive opportunities',
+    'Potentially novel ideas worth testing',
+    '“Novel” is not established by this public-source scan. The opportunity is in a distinctive combination and measurable execution—not a claim that competitors lack these features.',
+  );
+  label('Candidate product bets', margin, y);
+  y += 18;
+  for (const [index, idea] of report.novelIdeas.entries()) {
+    const height = 153;
+    card(margin, y, contentWidth, height, { fill: index === 1 ? pale : [255, 255, 255], border: index === 1 ? pale : line });
+    paragraph(`${index + 1}. ${idea.name}`, margin + 13, y + 20, contentWidth - 26, { size: 9.6, bold: true, leading: 11 });
+    paragraph(`Concept: ${idea.idea}`, margin + 13, y + 43, contentWidth - 26, { size: 7.5, leading: 9 });
+    paragraph(`Competitive angle: ${idea.competitiveAngle}`, margin + 13, y + 70, contentWidth - 26, { size: 7.5, leading: 9 });
+    paragraph(`What the scan shows: ${idea.pressure} [${idea.refs.join(', ')}]`, margin + 13, y + 97, contentWidth - 26, { size: 7.2, color: muted, leading: 8.6 });
+    paragraph(`Evidence to earn the claim: ${idea.test}`, margin + 13, y + 126, contentWidth - 26, { size: 7.2, bold: true, leading: 8.6 });
+    y += height + 9;
+  }
+  y += 1;
+  card(margin, y, contentWidth, 54, { fill: ink, border: ink });
+  paragraph(report.noveltyCaveat, margin + 12, y + 20, contentWidth - 24, { size: 7.5, color: [255, 255, 255], leading: 9 });
+}
+
+function pageMachineLearning() {
+  let y = startPage(
+    'Machine learning and predictive analytics',
+    'What exists now—and what could follow',
+    'The code review separates deterministic rules from learned models. The safest product opportunity is assistive and measurable, not automated eligibility or person-level risk scoring.',
+  );
+  label('Current implementation', margin, y);
+  y += 17;
+  card(margin, y, contentWidth, 119, { fill: pale, border: pale });
+  let currentY = y + 17;
+  for (const item of report.machineLearning.current) {
+    currentY = bullet(item, margin + 10, currentY, contentWidth - 20, { size: 7.5, leading: 9.2 }) + 3;
+  }
+  y += 128;
+  y = paragraph(report.machineLearning.adjacentResearch, margin, y, contentWidth, { size: 7.2, color: muted, leading: 9 }) + 10;
+  label('Build opportunities, ordered by safer proof', margin, y);
+  y += 17;
+  for (const [index, opportunity] of report.machineLearning.opportunities.entries()) {
+    const height = 91;
+    card(margin, y, contentWidth, height, { fill: index === 1 ? pale : [255, 255, 255], border: index === 1 ? pale : line });
+    paragraph(`${opportunity.title}  |  ${opportunity.type}`, margin + 12, y + 18, contentWidth - 24, { size: 8.5, bold: true, leading: 10 });
+    paragraph(`Build: ${opportunity.idea}`, margin + 12, y + 39, contentWidth - 24, { size: 7.1, leading: 8.4 });
+    paragraph(`Why it could help: ${opportunity.advantage}`, margin + 12, y + 58, contentWidth - 24, { size: 7, color: muted, leading: 8.2 });
+    paragraph(`Gate: ${opportunity.gate}`, margin + 12, y + 76, contentWidth - 24, { size: 7, bold: true, leading: 8.2 });
+    y += height + 7;
+  }
+  y += 2;
+  label('Guardrails for any model', margin, y);
+  y += 15;
+  card(margin, y, contentWidth, 100, { fill: ink, border: ink });
+  let guardY = y + 15;
+  for (const item of report.machineLearning.guardrails) {
+    guardY = bullet(item, margin + 12, guardY, contentWidth - 24, { size: 7.2, color: [255, 255, 255], leading: 8.6, dotColor: [143, 219, 218] }) + 2;
+  }
+}
+
 function pageFive() {
   let y = startPage('Design thinking | Discover and define', report.framework, 'A Double Diamond is appropriate because the buyer, scope, and usable product category are not yet proven. These are evidence-based hypotheses, not validated personas.');
   card(margin, y, contentWidth, 96, { fill: ink, border: ink });
@@ -353,6 +455,9 @@ pageOne();
 pageTwo();
 pageThree();
 pageFour();
+pageCompetitionOptions();
+pageNovelIdeas();
+pageMachineLearning();
 pageFive();
 pageSix();
 pageSeven();
@@ -383,6 +488,6 @@ const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${report.title} - Competitive analysis</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e9eff2;color:#182839;font:15px/1.48 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.toolbar{position:sticky;top:0;z-index:2;background:#182839;color:#fff;padding:12px max(20px,calc((100vw - 816px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}.toolbar a{color:#fff;border:1px solid #86c9c8;border-radius:6px;padding:8px 12px;text-decoration:none}.report{padding:24px 12px 50px}.page{width:min(816px,100%);min-height:1056px;margin:0 auto 24px;padding:64px 56px 62px;background:white;box-shadow:0 12px 36px #1b32411c;position:relative;overflow:hidden}.page:before{content:"";position:absolute;inset:0 0 auto;height:14px;background:#182839}.eyebrow{font-size:12px;letter-spacing:.13em;color:#00757c;font-weight:800;text-transform:uppercase}.page h1{font-size:35px;line-height:1.1;margin:16px 0 10px;letter-spacing:-.03em}.page h2{font-size:23px;line-height:1.15;margin:8px 0 12px;letter-spacing:-.02em}.page h3{font-size:16px;margin:0 0 6px}.subtitle{color:#576977;margin:0 0 28px}.hero{background:#182839;color:#fff;padding:34px;border-radius:12px;margin:28px 0}.hero h2{font-size:29px;color:#fff}.hero .small{color:#b9d8dd;font-size:12px}.lead{font-size:18px;line-height:1.55}.recommendations{display:grid;gap:12px;margin:16px 0 28px}.rec{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}.num{width:26px;height:26px;background:#00757c;color:white;border-radius:50%;display:grid;place-items:center;font-weight:800}.card{border:1px solid #d8e2e7;border-radius:10px;padding:15px 17px;margin:0 0 12px;break-inside:avoid}.tint{background:#eef7f7;border-color:#eef7f7}.dark{background:#182839;color:#fff;border:0}.muted{color:#576977}.small{font-size:12px}.vendor{padding:14px 16px;margin-bottom:9px}.vendor-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.tag{color:#00757c;font-size:11px;font-weight:700}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.table-wrap{overflow-x:auto;margin:18px 0}.matrix{width:100%;border-collapse:collapse;font-size:11px;min-width:640px}.matrix th{background:#182839;color:#fff;padding:10px 6px}.matrix td{border-bottom:1px solid #d8e2e7;padding:12px 6px;text-align:center}.matrix td:first-child{text-align:left;font-weight:700;width:160px}.matrix tr:nth-child(even){background:#f8fafb}.plot{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:24px;align-items:center}.chart{position:relative;border:1px solid #d8e2e7;background:linear-gradient(90deg,transparent 49.8%,#e8eef1 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#e8eef1 50%,transparent 50.2%),#fafcfc;aspect-ratio:1.1}.dot{position:absolute;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:white;font-size:10px;font-weight:800;background:#00757c;transform:translate(-50%,50%)}.dot.current{background:#bb4334}.legend{font-size:12px}.legend div{margin:8px 0}.hmw{font-size:17px;line-height:1.5}.insight{display:grid;grid-template-columns:108px 1fr;gap:10px}.label{font-size:10px;color:#576977;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.concept{min-height:170px}.forces{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.phase{min-height:150px}.source{margin:0 0 12px;font-size:12px}.source a{color:#006a71;word-break:break-word}.footer{position:absolute;bottom:28px;left:56px;right:56px;border-top:1px solid #d8e2e7;padding-top:8px;color:#576977;font-size:10px;display:flex;justify-content:space-between}.section-label{color:#00757c;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin:20px 0 10px}@media(max-width:650px){.page{min-height:0;padding:38px 22px 56px}.page h1{font-size:28px}.columns,.forces{grid-template-columns:1fr}.plot{grid-template-columns:1fr}.toolbar{padding:10px 14px;font-size:12px}.footer{left:22px;right:22px}.hero{padding:23px}.insight{grid-template-columns:1fr;gap:4px}}@media print{body{background:white}.toolbar{display:none}.report{padding:0}.page{width:8.5in;height:11in;min-height:11in;margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
-</style><style>.page .page-title{font-size:31px;line-height:1.1;margin:16px 0 10px;letter-spacing:-.03em}@media(max-width:650px){.page .page-title{font-size:28px}}</style></head><body><div class="toolbar"><strong>Competitive analysis | ${report.date}</strong><a href="./public-benefits-competitive-analysis.pdf" download>Download PDF</a></div><div id="root"></div><script>${script}</script></body></html>`;
+</style><style>.page .page-title{font-size:31px;line-height:1.1;margin:16px 0 10px;letter-spacing:-.03em}.strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.strategy-grid .card{margin:0;padding:12px}.strategy-responses{display:grid;gap:7px}.strategy-response{display:grid;grid-template-columns:130px 1fr;gap:12px;border:1px solid #d8e2e7;border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.4}.strategy-response strong{color:#00757c}@media(max-width:650px){.page .page-title{font-size:28px}.strategy-grid,.strategy-response{grid-template-columns:1fr}}</style></head><body><div class="toolbar"><strong>Competitive analysis | ${report.date}</strong><a href="./public-benefits-competitive-analysis.pdf" download>Download PDF</a></div><div id="root"></div><script>${script}</script></body></html>`;
 await writeFile(htmlPath, html, 'utf8');
 console.log(JSON.stringify({ pdfPath, htmlPath, pages: doc.getNumberOfPages(), pdfBytes: pdfBytes.length }));

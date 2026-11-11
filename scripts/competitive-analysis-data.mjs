@@ -1,12 +1,12 @@
 export const report = {
-  title: "A better verification layer for public benefits",
+  title: "A competitive strategy for public benefits verification",
   subtitle: "Competitive landscape and human-centered product direction",
   date: "November 10, 2026",
   audience: "State and agency teams working across eligibility, verification, and applicant support",
   summary:
     "This development app should not position itself as a replacement for a state's integrated eligibility and enrollment system. Its credible opportunity is a focused, agency-controlled verification workspace that improves the handoff between applicants, community partners, caseworkers, and the system of record.",
   recommendations: [
-    "Prototype one traceable applicant-to-worker evidence handoff: what is needed, why, the source and date, what was reviewed, and what happens next.",
+    "Prototype a traceable Proof-to-decision receipt spanning request, consent, evidence, human review, and next status.",
     "Treat differentiation as unproven: established vendors already advertise verification hubs, data-source integrations, and reduced-price offers.",
     "Keep SNAP and Medicaid separate; prove one approved program-specific sandbox connection before connecting live providers or household data.",
   ],
@@ -72,6 +72,137 @@ export const report = {
     offer:
       "The most important alternative is often the current state system, agency workarounds, phone/fax, spreadsheets, and no purchase. Any overlay must reduce work without creating a second source of truth.",
     refs: [1, 2, 9],
+  },
+  competitionOptions: [
+    {
+      title: "Agency-controlled overlay",
+      label: "Recommended first",
+      targets: "Cúram, BenePath, NextGen, Maximus, Vimo, and manual work",
+      move: "Keep eligibility decisions and the system of record with the agency. Add a white-label applicant-to-worker evidence handoff and program-bounded adapters.",
+      advantage: "Fits the current synthetic workflow and avoids competing feature-for-feature with full suites.",
+      tradeoff: "Risks creating a second screen and duplicate data entry. Vendors already advertise adjacent tools.",
+      proof: "Show lower rework or repeat contact, then pass one agency-approved vendor sandbox contract test.",
+      refs: [4, 5, 6, 7, 13],
+    },
+    {
+      title: "Embedded or partner module",
+      label: "Distribution option",
+      targets: "Established eligibility vendors and systems integrators",
+      move: "Offer Proof Path, Evidence Card, or Adapter Lab as a white-label module inside a vendor or integrator delivery.",
+      advantage: "Could use existing procurement, implementation, and support relationships.",
+      tradeoff: "Depends on partner APIs and priorities; can limit pricing power, product control, and direct agency access.",
+      proof: "Validate partner interest, define a bounded interface, and secure sandbox access before building to an assumed contract.",
+      refs: [4, 5, 6],
+    },
+    {
+      title: "Focused workflow specialist",
+      label: "Narrow challenger",
+      targets: "A repeated verification handoff that crosses applicants, partners, and staff",
+      move: "Solve one costly workflow exceptionally well, such as consented partner evidence submission and caseworker resolution.",
+      advantage: "Smaller scope makes a measurable pilot more plausible while preserving a state-configurable product.",
+      tradeoff: "A narrow product may overlap with portals, contact centers, and accuracy tools already marketed.",
+      proof: "Find an agency buyer and benchmark completion, staff handling time, and follow-up contacts against its current process.",
+      refs: [5, 7, 8, 9],
+    },
+    {
+      title: "Full-suite challenger",
+      label: "Defer",
+      targets: "Cúram, BenePath, and Deloitte HHS NextGen",
+      move: "Replace or modernize end-to-end eligibility, enrollment, case management, and constituent services.",
+      advantage: "Could address broad modernization budgets if backed by a proven delivery organization.",
+      tradeoff: "The current prototype lacks live state integration, operational Medicaid, complete service coverage, and production validation.",
+      proof: "Do not pursue without state sponsorship, mature delivery capacity, complete program requirements, and a funded procurement path.",
+      refs: [4, 5, 6],
+    },
+  ],
+  competitorResponses: [
+    {
+      target: "Cúram / BenePath / NextGen",
+      response: "Integrate with or complement the core platform; compete on a verified cross-role workflow, not a larger feature checklist.",
+      refs: [4, 5, 6, 13],
+    },
+    {
+      target: "Maximus",
+      response: "Benchmark evidence provenance and human review clarity; do not claim better accuracy without a controlled outcome study.",
+      refs: [7],
+    },
+    {
+      target: "Vimo",
+      response: "Test whether a connected applicant, partner, and worker evidence trail matters beyond portal access; Vimo already markets applicant and community-organization portals.",
+      refs: [8],
+    },
+    {
+      target: "Manual work / no purchase",
+      response: "Show less rework and repeat contact without creating a second authoritative record or forcing staff to re-enter data.",
+      refs: [1, 2, 9],
+    },
+  ],
+  novelIdeas: [
+    {
+      name: "Proof-to-decision receipt",
+      idea: "Carry one explainable evidence record from request and consent, through applicant/partner submission and human review, to an authoritative next status.",
+      competitiveAngle: "The proposed advantage is continuity across roles and systems—not another applicant portal or verification hub.",
+      pressure: "Vendors already advertise self-service, multi-source verification, and accuracy support. Public materials do not establish whether they provide this exact end-to-end experience.",
+      test: "Run the same synthetic task in the current workflow and prototype; compare completion, duplicate entry, and staff ability to explain the next action.",
+      refs: [5, 6, 7, 8, 9, 13],
+    },
+    {
+      name: "Agency-owned adapter conformance kit",
+      idea: "Give each agency a program- and version-specific synthetic test pack for allowed fields, consent scope, retries, failures, and audit expectations.",
+      competitiveAngle: "A portable, inspectable conformance result could reduce uncertainty when an agency changes vendors or adds a source.",
+      pressure: "Competitors advertise modular integration. No reviewed evidence proves a neutral test kit is absent or that agencies would buy it separately.",
+      test: "Ask agency integration teams and one approved vendor to run the same contract tests; measure setup time, defects caught, and portability.",
+      refs: [2, 3, 4, 6, 12, 13],
+    },
+    {
+      name: "Consent-bounded evidence card",
+      idea: "Show only the fields allowed for this agency and program, with source, timestamp, consent state, rule citation, discrepancy, and explicit human action.",
+      competitiveAngle: "The combination could make review more explainable while preserving separate SNAP and Medicaid boundaries.",
+      pressure: "Audit trails and caseworker tools are common enterprise claims; differentiation depends on usability, configurable permissions, and measured trust—not the label.",
+      test: "Use role-based synthetic scenarios; verify staff can trace a result and cannot see data outside the agency/program permission set.",
+      refs: [3, 9, 12],
+    },
+  ],
+  noveltyCaveat:
+    "These are potentially differentiating combinations, not verified first-to-market inventions. This scan is not an exhaustive product teardown, patent search, or freedom-to-operate opinion. Do not market an idea as unique until customer discovery and deeper competitor/IP review.",
+  machineLearning: {
+    current: [
+      "No trained or hosted ML model, model artifact, training pipeline, prediction endpoint, or predictive analytics dashboard was found in this repository.",
+      "The SNAP benefit engine is deterministic, effective-date-aware, and regulation-cited. Its calculation and rule-selection tests verify fixed inputs and expected outputs; this is rules software, not ML.",
+      "The MCP server exposes read-only, cited rule and calculation tools to external clients. It does not run an LLM or make predictions itself.",
+      "The partner review queue is oldest-first with no risk score. Audit histories and synthetic support-queue counts exist, but they are traceability/basic operational summaries—not predictive analytics.",
+    ],
+    adjacentResearch:
+      "The project brainstorms mention pay-stub field extraction, AI/rule benchmarks, SNAP quality-control warnings, and paperwork-loss early warning. Some refer to adjacent projects such as qc_platform or JAWN; they are proposals or separate-codebase work, not ML capabilities verified in this app.",
+    opportunities: [
+      {
+        title: "Cited-rule AI evaluation kit",
+        type: "Safest first AI-adjacent build",
+        idea: "Use versioned synthetic SNAP questions and expected cited answers to test external AI assistants for correct rules, citations, uncertainty refusals, and regressions.",
+        advantage: "Builds on the current deterministic rules engine and MCP tools without sending household data to a model.",
+        gate: "Have policy experts approve the synthetic cases and track answer, citation, and refusal accuracy by rule version.",
+      },
+      {
+        title: "Pay-stub reading assistance",
+        type: "First applied ML candidate",
+        idea: "Use OCR/layout models to suggest employer, pay date, gross pay, pay period, and year-to-date fields; check arithmetic and show a confidence value per field.",
+        advantage: "Could reduce manual reading while keeping the existing upload and caseworker-confirmation flow.",
+        gate: "Start with generated synthetic documents. A worker confirms every extracted value; low confidence abstains. Never infer fraud or set eligibility.",
+      },
+      {
+        title: "Aggregate workload forecasting",
+        type: "Predictive analytics candidate",
+        idea: "Forecast queue volume and age by agency, program, and period to help plan staff capacity, with uncertainty ranges.",
+        advantage: "Supports operations without predicting which person will comply, qualify, or make a claim.",
+        gate: "First establish reliable, minimal timestamp data and a descriptive baseline; require agency-approved retention and suppress small groups.",
+      },
+    ],
+    guardrails: [
+      "Keep eligibility, benefit amounts, exemptions, and statutory rule application deterministic, cited, and tested.",
+      "Do not use individual fraud, eligibility, noncompliance, or coverage-loss scores to deny, delay, or rank applicants. A later opt-in reminder study would need explicit agency approval and a support-only purpose; the current review queue remains oldest-first.",
+      "Keep training and evaluation data synthetic until an agency approves a specific use, data agreement, retention, security, and evaluation plan. Do not pool agency records by default.",
+      "For any later model, test error rates and confidence across document types and relevant populations; log model/version, allow abstention and correction, and require human confirmation.",
+    ],
   },
   matrix: {
     columns: ["This app", "Cúram", "BenePath", "NextGen", "Maximus", "Vimo"],
@@ -200,14 +331,14 @@ export const report = {
     {
       phase: "1. Validate the handoff",
       timing: "Before new live integrations",
-      work: "Map the applicant-to-worker journey with agency staff and community navigators. Prototype Proof Path + Evidence Card using synthetic records and separate SNAP/Medicaid journeys.",
-      gate: "Five moderated task sessions across applicant/helper and staff roles; no real household or medical data.",
+      work: "Map the applicant-to-worker journey with agency staff and community navigators. Prototype Proof Path + Evidence Card using synthetic records and create a versioned cited-rule benchmark for AI answers.",
+      gate: "Five moderated task sessions across applicant/helper and staff roles; benchmark uses synthetic questions only; no real household or medical data.",
     },
     {
       phase: "2. Improve the prototype",
       timing: "After workflow validation",
-      work: "Implement upload readiness feedback, true status explanations, evidence provenance, and next-action clarity. Add task-based tests across phone and desktop.",
-      gate: "At least 4 of 5 participants complete the target task without coaching; workers can identify source, rule, and next action.",
+      work: "Implement upload readiness feedback and evidence provenance. Test optional pay-stub OCR in shadow mode with synthetic documents; keep the deterministic calculator authoritative.",
+      gate: "At least 4 of 5 participants complete the target task without coaching; a worker confirms every extracted field and no prediction changes eligibility.",
     },
     {
       phase: "3. Prove one adapter",
@@ -246,7 +377,7 @@ export const report = {
     { id: 14, title: "Cúram third-party review listing", url: "https://topbusinesssoftware.com/products/Curam/reviews" },
   ],
   repositoryNote:
-    "Repository review covered the applicant, caseworker, partner, consent, support, staff-management, and agency adapter flows, plus docs/iee-adapter-foundation.md and docs/agency-isolation.md. The implementation notes explicitly state that the synthetic adapter is not wired to the UI, Medicaid is disabled, and no live state/vendor connection exists.",
+    "Repository review covered applicant, caseworker, partner, consent, support, staff-management, and adapter flows. The synthetic adapter is not wired to the UI; Medicaid is disabled; no live state/vendor connection or ML/predictive pipeline was found. SNAP calculations and MCP tools are deterministic and cited. Internal brainstorms mention ML ideas, some from adjacent codebases, not shipped here.",
   limitations: [
     "This is a public-source snapshot, not a procurement assessment, product test, security certification, or legal interpretation.",
     "Vendor pages are marketing materials. Their customer counts, performance claims, and feature descriptions are not independent evaluations.",
