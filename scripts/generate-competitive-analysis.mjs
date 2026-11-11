@@ -536,6 +536,32 @@ function pageModelGatePlan() {
   paragraph(report.portfolioAudit.transferPlanSummary, margin + 12, y + 18, contentWidth - 24, { size: 8, color: [255, 255, 255], leading: 10 });
 }
 
+function pageGithubFindings() {
+  let y = startPage(
+    'GitHub solution finder',
+    'Code and patterns worth evaluating',
+    report.githubFindings.summary,
+  );
+  for (const item of report.githubFindings.candidates) {
+    card(margin, y, contentWidth, 91, { fill: [255, 255, 255] });
+    paragraph(item.name, margin + 10, y + 16, contentWidth - 20, { size: 8.5, bold: true, leading: 10 });
+    paragraph(item.status, margin + 10, y + 29, contentWidth - 20, { size: 6.5, color: teal, leading: 7.5 });
+    paragraph(`${item.url}${item.secondaryUrl ? `  |  ${item.secondaryUrl}` : ''}`, margin + 10, y + 39, contentWidth - 20, { size: 5.8, color: muted, leading: 6.6 });
+    paragraph(item.fit, margin + 10, y + 53, contentWidth - 20, { size: 6.6, leading: 7.7 });
+    paragraph(`Suggested use: ${item.recommendation}`, margin + 10, y + 72, contentWidth - 20, { size: 6.4, leading: 7.4 });
+    y += 96;
+  }
+  y += 1;
+  label('Useful, but not production code', margin, y);
+  y += 13;
+  for (const item of report.githubFindings.historical) {
+    y = bullet(item, margin + 2, y, contentWidth - 4, { size: 6.3, color: muted, leading: 7.3 }) + 2;
+  }
+  y += 3;
+  card(margin, y, contentWidth, 53, { fill: ink, border: ink });
+  paragraph(report.githubFindings.productRecommendation, margin + 10, y + 16, contentWidth - 20, { size: 6.6, color: [255, 255, 255], leading: 7.8 });
+}
+
 await mkdir(outputDir, { recursive: true });
 pageOne();
 pageTwo();
@@ -553,6 +579,7 @@ pagePortfolioAudit();
 pagePortfolioEvidence();
 pageReusePlans();
 pageModelGatePlan();
+pageGithubFindings();
 footer();
 doc.setProperties({
   title: report.title,

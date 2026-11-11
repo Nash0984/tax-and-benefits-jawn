@@ -2,7 +2,7 @@ export const report = {
   title: "A competitive strategy for public benefits verification",
   subtitle: "Competitive landscape and human-centered product direction",
   date: "November 10, 2026",
-  pageCount: 16,
+  pageCount: 17,
   audience: "State and agency teams working across eligibility, verification, and applicant support",
   summary:
     "The imported verification app is a focused synthetic workspace, while separate live JAWN and QC repositories contain broader eligibility and quality-control code. Do not treat those codebases as one integrated deployment. The imported app's credible opportunity is an agency-controlled verification handoff that complements the system of record.",
@@ -477,6 +477,54 @@ export const report = {
       },
     ],
   },
+  githubFindings: {
+    summary:
+      "Focused GitHub search for public-benefit rules, applicant flows, reusable Node rules engines, and accessible government UI. Repository popularity or public availability is not proof of production quality; no outside code was copied or run.",
+    candidates: [
+      {
+        name: "Benefit Decision Toolkit",
+        url: "https://github.com/CodeForPhilly/benefit-decision-toolkit",
+        status: "MIT · 16 stars · 1,423 commits · active at inspected Nov 5, 2026 HEAD",
+        fit: "Its DMN/FEEL pattern separates reusable eligibility checks from jurisdiction/program decisions, with APIs and next-step content. The current DMN library is Philadelphia property-tax help, not SNAP or Medicaid.",
+        recommendation: "Use as a strong rule-authoring and source/next-step design reference. Do not import the whole Quarkus/Java + Solid/FormJS platform into this Node/SQLite app; reuse only a small MIT-licensed utility after a targeted fit review.",
+      },
+      {
+        name: "json-rules-engine",
+        url: "https://github.com/CacheControl/json-rules-engine",
+        status: "ISC · 3,147 stars · 541 commits · source updated Feb 2026; latest GitHub release listed Nov 2023",
+        fit: "A small Node rules engine for nested ALL/ANY conditions and asynchronous facts; its README states it avoids eval. It supplies generic mechanics, not benefits law, citations, or an eligibility calculation.",
+        recommendation: "A copyable package candidate only for a synthetic side-by-side prototype if staff-authored conditional rules become a requirement. Do not replace the existing cited, date-versioned SNAP calculator; check current release and open issues before adoption.",
+      },
+      {
+        name: "NYC Opportunity screening rules",
+        url: "https://github.com/NYCOpportunity/benefits-screening-rules",
+        secondaryUrl: "https://github.com/NYCOpportunity/ACCESS-NYC-Rules",
+        status: "Official NYC projects; rules repositories updated in Oct/Nov 2026; no GitHub license identified",
+        fit: "The Python screening-rules repo has a tests directory; the Drools repo organizes NYC SNAP and other program rules under source files such as accessnyc/rules/snap/SNAPAggregates.drl.",
+        recommendation: "Use only as a reference for jurisdiction-specific rule organization, change history, and test layout. Do not copy code or use NYC rules as another state's policy; the repositories have no license identified and are screening systems, not a nationwide IEE.",
+      },
+      {
+        name: "U.S. Web Design System",
+        url: "https://github.com/uswds/uswds",
+        status: "GSA design system · 7,240 stars · actively maintained",
+        fit: "Accessible form components, error and status patterns, typography, and design tokens are relevant to applicant intake and staff review. It can inform the current HTML/CSS without a React rewrite.",
+        recommendation: "Use its form, validation, and responsive-layout guidance as inspiration; selectively adopt individual components only after file-level license and asset checks. The repository combines public-domain GSA work with third-party assets under Apache, SIL OFL, MIT, and CC0 terms.",
+      },
+      {
+        name: "Cal-ITP Benefits",
+        url: "https://github.com/cal-itp/benefits",
+        status: "Actively maintained government enrollment service · AGPL-3.0",
+        fit: "Verifies a transit benefit and links the verified status to a contactless payment card. The separation of eligibility proof from the downstream partner transaction is a useful analogy for this app's partner-verification handoff.",
+        recommendation: "Use workflow and integration ideas only unless the product explicitly accepts AGPL obligations. It serves transit benefits, uses a different stack, and does not supply SNAP/Medicaid rules.",
+      },
+    ],
+    historical: [
+      "CMSgov/BenefitAssist is BSD-3 and contains old Node.js benefit-rule code for SNAP and Medicaid, but GitHub archived it in 2020 and the last commit shown is May 2018. Its Node 10/Restify 7/Grunt-era dependencies and stale rules make it a historical comparison, not a runtime to copy.",
+      "USDS/benefits-enrollment-prototype is a multi-benefit SNAP/Medicaid journey prototype, but its README says it is static and stores data only in sessionStorage; no license was identified. Use the journey as inspiration, not production code.",
+    ],
+    productRecommendation:
+      "Best return: retain this app's existing cited, effective-dated rules and add tests for each jurisdiction/program; borrow BDT's reusable-check organization and NYC's release/test discipline, but use official state sources. Improve applicant and staff screens with selected USWDS accessibility patterns. Prototype json-rules-engine only if rule authoring needs outgrow the current JSON configuration.",
+  },
   limitations: [
     "This is a public-source snapshot, not a procurement assessment, product test, security certification, or legal interpretation.",
     "Vendor pages are marketing materials. Their customer counts, performance claims, and feature descriptions are not independent evaluations.",
@@ -485,5 +533,6 @@ export const report = {
     "The position map is directional and based on published scope, not verified architecture or measured usability.",
     "The PDF is not tagged for screen readers. The HTML preview provides semantic headings, a data table, and clickable source links.",
     "Sibling repositories were source-inspected at their current default-branch heads, but their applications were not run and their deployed production state was not verified.",
+    "GitHub candidates were selected by relevance and source review, not a complete ecosystem survey. Stars and commit history do not prove security, accessibility, policy accuracy, procurement suitability, or production use.",
   ],
 };
