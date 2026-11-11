@@ -46,22 +46,33 @@ const actor = 'staff-admin script';
 
 const db = openDatabase(join(dataDirectory, 'app.db'));
 const staff = createStaffAuth({ db });
+function requirePrivateTerminal() {
+  if (!process.stdin.isTTY || !process.stdout.isTTY) {
+    throw new AppError(409, 'interactive_terminal_required',
+      'This command displays staff identifiers or one-time credentials. Run it directly in a private interactive Shell, not from a pipe, redirect, or automation log.');
+  }
+}
 try {
   if (command === 'list') {
+    requirePrivateTerminal();
     for (const user of staff.listUsers()) console.log(`${user.username}\t${user.isOwner ? 'owner' : user.role}\t${user.displayName}${user.disabled ? '\t(disabled)' : ''}${user.mustChangePassword ? '\t(must change password)' : ''}`);
   } else if (command === 'setup-owner' && args.length === 1) {
+    requirePrivateTerminal();
     const result = staff.issueOwnerSetup(actor);
     console.log(`Owner setup for agency ${agencyId}. Open /setup.html on that agency's site.`);
     console.log(`Setup code (private, shown once): ${result.code}`);
     console.log(`Expires: ${result.expiresAt}. A new code replaces the previous one. Do not share it or put it in a URL.`);
   } else if (command === 'assign-owner' && username && args.length === 2) {
+    requirePrivateTerminal();
     const { user } = staff.assignOwner(username, actor);
     console.log(`Existing administrator ${user.username} is now the owner for agency ${agencyId}. Its password and records were not changed.`);
   } else if (command === 'issue-staff-link' && username && args.length === 2) {
+    requirePrivateTerminal();
     const result = staff.issueClerkLink(username, actor);
     console.log(`Private Clerk account link code for agency ${agencyId}, shown once: ${result.code}`);
     console.log(`Expires: ${result.expiresAt}. The intended staff member must sign in with Clerk, then enter it at /staff-access. Do not share it with anyone else.`);
   } else if (command === 'add' && username && displayName && role) {
+    requirePrivateTerminal();
     const { user, temporaryPassword } = staff.createUser({ username, displayName, role }, actor);
     if (process.env.CLERK_SECRET_KEY) {
       const link = staff.issueClerkLink(user.username, actor);
@@ -72,9 +83,11 @@ try {
     }
   } else if (command === 'reset' && username) {
     if (process.env.CLERK_SECRET_KEY) throw new AppError(409, 'use_clerk', 'Clerk manages staff passwords. Use Clerk password recovery; to connect an existing agency account, use issue-staff-link USERNAME.');
+    requirePrivateTerminal();
     const result = staff.resetPassword(username, actor);
     console.log(`New temporary password for ${result.username}, shown once: ${result.temporaryPassword}`);
   } else if ((command === 'disable' || command === 'enable') && username) {
+    requirePrivateTerminal();
     staff.setDisabled(username, command === 'disable', actor);
     console.log(`${username} is ${command}d.`);
   } else {
