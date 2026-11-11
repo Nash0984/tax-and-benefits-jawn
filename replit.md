@@ -4,6 +4,20 @@ The income, caseworker, consent, and partner pages retain the imported Node.js/S
 
 Keep app runtime dependencies portable; do not add Replit-only packages to application code. When an integration has no portable application SDK, prefer its standard server-side API and keep credentials in Replit Secrets.
 
+## Required engineering practice for agents
+
+- Before changing code, inspect the current implementation, its callers, data boundaries, and related tests. Treat repository code and passing tests as the evidence of what works; use older notes only to find leads.
+- Use `skillSearch()` when the right skill is unclear, then read and follow the relevant primary or secondary `SKILL.md`. Load skills because their triggers match the work, not just to claim every skill was used.
+- Preserve existing capabilities by extending their current workflows. Do not remove, disable, or replace a working feature unless the user explicitly requests it.
+- For user-facing web changes, follow `make-ui-responsive-across-devices` and `meet-an-accessibility-baseline`; verify phone, tablet, and desktop layouts and keyboard focus.
+- For uploads, account data, consent, logs, or other personal information, follow `handle-personal-and-sensitive-data` and `validate-and-encode-untrusted-input`. Keep all test fixtures synthetic.
+- For server/API changes, follow `instrument-observability-and-graceful-errors`; use safe errors and avoid logging payloads, credentials, or personal data.
+- For Clerk changes, follow `clerk-auth`. For a third-party service, read `integrations` and that provider's integration skill before use. Agent-side MCP tools are not application runtime dependencies; connect an integration to the product only when a defined user workflow needs it.
+- Before implementing LLM behavior, follow `secure-ai-features-against-prompt-injection`; validate and audit model inputs, outputs, and their effect on decisions. This build currently has no model execution.
+- Keep program rules and application records separate by jurisdiction and program. SNAP and Medicaid must never share a decision adapter or determination path. A shared participant experience must not combine their rules, evidence, or legal outcomes.
+- Keep synthetic handoffs and adapter tests clearly distinct from live authority integrations. Do not describe a directory link or local simulation as an official application submission.
+- Run `npm test` and `npm run build` after code changes. Run the relevant browser checks for UI or auth work. For release work, follow `review-before-shipping`, `security-scan`, and `check-dependency-licenses`; if a review subagent is unavailable, perform the review directly.
+
 Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PORT=5000 npm start`.
 
 ## Pages
