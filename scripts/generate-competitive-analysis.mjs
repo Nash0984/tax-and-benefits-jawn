@@ -314,7 +314,7 @@ function pageMachineLearning() {
   let y = startPage(
     'Machine learning and predictive analytics',
     'What exists now—and what could follow',
-    'The code review separates deterministic rules from learned models. The safest product opportunity is assistive and measurable, not automated eligibility or person-level risk scoring.',
+    'In the imported app, no trained model was found. Separate live codebases contain prediction and analytics work; the appendix separates source code from validation and deployment evidence.',
   );
   label('Current implementation', margin, y);
   y += 17;
@@ -450,6 +450,45 @@ function pageNine() {
   paragraph(report.repositoryNote, margin, y, contentWidth, { size: 7.1, color: muted, leading: 9 });
 }
 
+function pagePortfolioAudit() {
+  let y = startPage(
+    'Code coverage supplement',
+    'What the live repositories contain',
+    report.portfolioAudit.summary,
+  );
+  for (const [index, item] of report.portfolioAudit.codebases.entries()) {
+    const height = 91;
+    card(margin, y, contentWidth, height, {
+      fill: index === 1 ? pale : [255, 255, 255],
+      border: index === 1 ? pale : line,
+    });
+    paragraph(`${item.name}  |  ${item.repository}`, margin + 12, y + 16, contentWidth - 24, { size: 8.4, bold: true, leading: 10 });
+    paragraph(item.status, margin + 12, y + 31, contentWidth - 24, { size: 7, color: teal, leading: 8.2 });
+    paragraph(item.location, margin + 12, y + 43, contentWidth - 24, { size: 6.8, color: muted, leading: 8 });
+    paragraph(item.detail, margin + 12, y + 62, contentWidth - 24, { size: 6.9, leading: 8 });
+    y += height + 6;
+  }
+  y += 1;
+  label('Predictive code and its limits', margin, y);
+  y += 16;
+  for (const item of report.portfolioAudit.predictive) {
+    y = bullet(item, margin + 2, y, contentWidth - 4, { size: 6.8, leading: 8.2 }) + 2;
+  }
+  y += 2;
+  label('Connected-source checks', margin, y);
+  y += 14;
+  y = paragraph(report.portfolioAudit.connectedSources.join(' '), margin, y, contentWidth, { size: 6.7, color: muted, leading: 8.1 }) + 8;
+  card(margin, y, contentWidth, 49, { fill: ink, border: ink });
+  paragraph(report.portfolioAudit.positioning, margin + 10, y + 15, contentWidth - 20, { size: 6.9, color: [255, 255, 255], leading: 8.2 });
+  paragraph(report.portfolioAudit.transferImplication, margin + 10, y + 31, contentWidth - 20, { size: 6.6, color: [255, 255, 255], leading: 7.8 });
+  y += 58;
+  label('Live code and design references', margin, y);
+  y += 14;
+  for (const source of report.portfolioAudit.references) {
+    y = paragraph(`${source.label}: ${source.url}`, margin, y, contentWidth, { size: 6.2, color: teal, leading: 7.2 }) + 2;
+  }
+}
+
 await mkdir(outputDir, { recursive: true });
 pageOne();
 pageTwo();
@@ -463,6 +502,7 @@ pageSix();
 pageSeven();
 pageEight();
 pageNine();
+pagePortfolioAudit();
 footer();
 doc.setProperties({
   title: report.title,

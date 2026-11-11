@@ -385,18 +385,25 @@ export const report = {
     codebases: [
       {
         name: "Imported verification app",
+        repository: "Nash0984/income-verification-screens",
+        location: "This Replit workspace; app source at the repository root",
         status: "Current Replit workspace source reviewed",
         detail:
           "Synthetic SNAP income and evidence workflows, applicant access, partner consent, caseworker review, exemptions, staff controls, and agency isolation. Its adapter registry is not wired to those flows; Medicaid and live provider connections are absent here.",
       },
       {
         name: "JAWN (jawnarch)",
+        repository: "Nash0984/jawnarch",
+        location:
+          "Separate monorepo; relevant projects live under artifacts/jawn-iee, artifacts/jawn-benefits-portal, artifacts/jawn-benefits-mobile, and artifacts/jawn-quality-control",
         status: "Live default-branch code inspected; HEAD dated November 9, 2026",
         detail:
-          "A separate integrated-eligibility codebase includes SNAP and Medicaid application paths, applicant and partner journeys, worker casework, quality control, cross-enrollment, and analytics. These are not established as integrated into the imported app or deployed for an agency.",
+          "The monorepo contains distinct app projects for integrated eligibility, the benefits portal, mobile, and quality control. Current code includes SNAP and Medicaid journeys, partner and worker workflows, cross-enrollment, QC, and analytics. None is established as integrated into this imported app or deployed for an agency.",
       },
       {
         name: "QC Platform (qc_platform)",
+        repository: "Nash0984/qc_platform",
+        location: "Separate standalone repository; server/, portal/, and ml_pipeline/",
         status: "Live default-branch code inspected; HEAD dated November 9, 2026",
         detail:
           "A separate SNAP quality-control product includes advisory screening, pre-approval flags, fairness reporting, monitoring, and simple error-rate forecasts. Its pipeline register says seeded runs do not establish accuracy, final holdout testing has not run, and deployment is by request.",
@@ -415,6 +422,8 @@ export const report = {
     ],
     positioning:
       "Keep the overlay strategy for the imported app. Assess JAWN's broader integrated-eligibility code against full-suite competitors separately; do not present portfolio breadth as one shipped product.",
+    transferImplication:
+      "This report does not recommend importing code. Features in sibling repositories are not current-app features. Any later transfer would need a named source project and exact module, then compatibility, license, dependency, security, tenant/auth/data-boundary, and synthetic-test review before adapting it here; it is not a switch that makes the feature live.",
     references: [
       {
         label: "JAWN live repository at inspected HEAD",
