@@ -1,0 +1,228 @@
+export const SNAP_INCOME_EVIDENCE_RULE_VERSION = 'snap-income-evidence-v1';
+export const SNAP_INCOME_CONSENT_VERSION = 'snap-income-consent-v2';
+
+export function snapIncomeConsentText(sourceMode, extractionProviderName = null) {
+  if (sourceMode === 'synthetic_payroll') {
+    return 'I agree to use the synthetic SNAP payroll source for this application. This is a test record only; it does not access a real employer, payroll, tax, or government system, share information with another program, or decide eligibility.';
+  }
+  if (sourceMode !== 'uploaded_document') return null;
+  const extractionDisclosure = extractionProviderName
+    ? ` The agency-selected document extraction provider is ${extractionProviderName}; it will receive this synthetic test file to suggest income facts for staff review only.`
+    : ' No document extraction provider is connected in this environment; staff will review the file.';
+  return `I confirm that any file I upload contains synthetic test information only, and I authorize staff to review it for this SNAP application.${extractionDisclosure} This does not authorize access to a real payroll, tax, or government system, share information with another program, or decide eligibility.`;
+}
+
+const RECORD = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const ADAPTER_ID = /^[a-z][a-z0-9-]{1,62}$/;
+const AGENCY_ID = /^[a-z0-9][a-z0-9-]{1,62}$/;
+const SOURCE_RECORD_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,119}$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function isValidIncomeDate(value) {
+  if (typeof value !== 'string' || !DATE.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+}
+
+function adapterError(message) {
+  const error = new TypeError(message);
+  error.code = 'invalid_income_source_adapter';
+  return error;
+}
+
+function exactKeys(value, keys) {
+  return RECORD(value) && Object.keys(value).sort().join(',') === [...keys].sort().join(',');
+}
+
+/**
+ * Server-side source adapters are bound to one agency and one program. Live
+ * adapters are rejected by default; the imported app currently runs synthetic
+ * profiles only. No provider URL or adapter choice comes from the browser.
+ */
+export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = [], allowLive = false } = {}) {
+  if (!Array.isArray(adapters) || !Array.isArray(bindings)) throw adapterError('Income adapters and bindings must be lists.');
+  const byId = new Map();
+  for (const adapter of adapters) {
+    if (!RECORD(adapter)
+      || typeof adapter.id !== 'string' || !ADAPTER_ID.test(adapter.id)
+      || typeof adapter.displayName !== 'string' || !adapter.displayName.trim() || adapter.displayName.length > 80
+      || adapter.program !== 'SNAP'
+      || !['synthetic', 'live'].includes(adapter.environment)
+      || (adapter.environment === 'live' && !allowLive)
+      || typeof adapter.lookup !== 'function') {
+      throw adapterError('Each income source adapter needs a valid ID, display name, SNAP scope, environment, and server-side lookup function.');
+    }
+    if (byId.has(adapter.id)) throw adapterError(`Income source adapter ${adapter.id} is registered more than once.`);
+    byId.set(adapter.id, Object.freeze({
+      id: adapter.id,
+      displayName: adapter.displayName.trim(),
+      program: adapter.program,
+      environment: adapter.environment,
+      lookup: adapter.lookup,
+    }));
+  }
+
+  const bindingMap = new Map();
+  for (const binding of bindings) {
+    if (!exactKeys(binding, ['agencyId', 'program', 'adapterId'])
+      || typeof binding.agencyId !== 'string' || !AGENCY_ID.test(binding.agencyId)
+      || binding.program !== 'SNAP'
+      || typeof binding.adapterId !== 'string' || !byId.has(binding.adapterId)) {
+      throw adapterError('Each source binding must identify an agency, SNAP, and an installed source adapter.');
+    }
+    const key = `${binding.agencyId}:SNAP`;
+    if (bindingMap.has(key)) throw adapterError(`An income source is already bound for ${binding.agencyId} and SNAP.`);
+    const adapter = byId.get(binding.adapterId);
+    if (adapter.program !== binding.program) throw adapterError('The source adapter program does not match its agency binding.');
+    bindingMap.set(key, adapter.id);
+  }
+
+  return Object.freeze({
+    async lookup({ agencyId, program, applicationNumber }) {
+      if (program !== 'SNAP' || typeof agencyId !== 'string' || !AGENCY_ID.test(agencyId)) {
+        throw adapterError('Income lookups require an exact agency and SNAP program scope.');
+      }
+      const adapterId = bindingMap.get(`${agencyId}:SNAP`);
+      if (!adapterId) return null;
+      const adapter = byId.get(adapterId);
+      const result = await adapter.lookup({ agencyId, program, applicationNumber });
+      if (result === null) return null;
+      const expectedKeys = ['sourceRecordId', 'employerName', 'monthlyPay', 'payFrequency', 'periodStart', 'periodEnd', 'sourceVerified', 'normalizationMethod', 'normalizationCitation'];
+      if (!exactKeys(result, expectedKeys)
+        || typeof result.sourceRecordId !== 'string' || !SOURCE_RECORD_ID.test(result.sourceRecordId)
+        || typeof result.employerName !== 'string' || result.employerName.length > 120
+        || !Number.isSafeInteger(result.monthlyPay) || result.monthlyPay < 0 || result.monthlyPay > 1000000
+        || result.payFrequency !== 'monthly'
+        || !isValidIncomeDate(result.periodStart) || !isValidIncomeDate(result.periodEnd) || result.periodStart > result.periodEnd
+        || typeof result.sourceVerified !== 'boolean'
+        || typeof result.normalizationMethod !== 'string' || !result.normalizationMethod.trim() || result.normalizationMethod.length > 80
+        || !(result.normalizationCitation === null || (typeof result.normalizationCitation === 'string' && result.normalizationCitation.length <= 300))) {
+        throw adapterError(`Income source adapter ${adapter.id} returned invalid or unsupported evidence.`);
+      }
+      return {
+        program: 'SNAP',
+        sourceAdapterId: adapter.id,
+        sourceName: adapter.displayName,
+        sourceEnvironment: adapter.environment,
+        sourceRecordId: result.sourceRecordId,
+        employerName: result.employerName,
+        monthlyPay: result.monthlyPay,
+        payFrequency: result.payFrequency,
+        periodStart: result.periodStart,
+        periodEnd: result.periodEnd,
+        sourceVerified: result.sourceVerified,
+        normalizationMethod: result.normalizationMethod,
+        normalizationCitation: result.normalizationCitation,
+      };
+    },
+  });
+}
+
+export function evaluateIncomeEvidence({ reportedMonthlyIncome, evidence }) {
+  const checks = [
+    { id: 'program_scope', passed: evidence?.program === 'SNAP' },
+    { id: 'source_provenance', passed: Boolean(evidence?.sourceAdapterId && evidence?.sourceRecordId && evidence?.sourceEnvironment) },
+    { id: 'normalized_monthly_amount', passed: Number.isSafeInteger(evidence?.monthlyPay) && evidence.monthlyPay >= 0 && evidence.monthlyPay <= 1000000 },
+    { id: 'pay_period', passed: isValidIncomeDate(evidence?.periodStart) && isValidIncomeDate(evidence?.periodEnd) && evidence.periodStart <= evidence.periodEnd },
+  ];
+  const invalidCheck = checks.find((check) => !check.passed);
+  if (invalidCheck) {
+    return {
+      status: 'unknown',
+      reasonCode: `invalid_${invalidCheck.id}`,
+      ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+      checks,
+    };
+  }
+  if (!Number.isSafeInteger(reportedMonthlyIncome) || reportedMonthlyIncome < 0 || reportedMonthlyIncome > 1000000) {
+    return {
+      status: 'unknown',
+      reasonCode: 'invalid_reported_amount',
+      ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+      checks,
+    };
+  }
+  const amountMatches = evidence.monthlyPay === reportedMonthlyIncome;
+  checks.push({ id: 'reported_amount_match', passed: amountMatches });
+  if (!amountMatches) {
+    return {
+      status: 'conflict',
+      reasonCode: 'reported_amount_mismatch',
+      ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+      checks,
+    };
+  }
+  if (!evidence.sourceVerified) {
+    return {
+      status: 'unknown',
+      reasonCode: 'source_requires_human_review',
+      ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+      checks,
+    };
+  }
+  return {
+    status: 'verified',
+    reasonCode: 'source_amount_matches_report',
+    ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+    checks,
+  };
+}
+
+export function validateIncomeExtractionCandidate(value, { documentCount = 20 } = {}) {
+  const invalid = () => {
+    const error = new TypeError('The document extractor returned an invalid income-evidence candidate.');
+    error.code = 'invalid_income_extraction';
+    return error;
+  };
+  if (!exactKeys(value, ['schemaVersion', 'items'])
+    || value.schemaVersion !== 'income-extraction-v1'
+    || !Array.isArray(value.items) || value.items.length > 20) throw invalid();
+  const items = value.items.map((item) => {
+    if (!exactKeys(item, ['documentIndex', 'grossPayCents', 'payFrequency', 'payPeriodStart', 'payPeriodEnd', 'payDate', 'confidence', 'pageNumber'])
+      || !Number.isInteger(item.documentIndex) || item.documentIndex < 0 || item.documentIndex >= documentCount
+      || !Number.isSafeInteger(item.grossPayCents) || item.grossPayCents < 0 || item.grossPayCents > 100000000
+      || !['weekly', 'biweekly', 'semimonthly', 'monthly', 'unknown'].includes(item.payFrequency)
+      || !isValidIncomeDate(item.payPeriodStart) || !isValidIncomeDate(item.payPeriodEnd) || item.payPeriodStart > item.payPeriodEnd
+      || !(item.payDate === null || isValidIncomeDate(item.payDate))
+      || typeof item.confidence !== 'number' || !Number.isFinite(item.confidence) || item.confidence < 0 || item.confidence > 1
+      || !Number.isInteger(item.pageNumber) || item.pageNumber < 1 || item.pageNumber > 1000) throw invalid();
+    return { ...item };
+  });
+  return { schemaVersion: value.schemaVersion, items };
+}
+
+// Model facts are never independently verified. These symbolic checks can find
+// contradictions, but even a matching candidate must be confirmed by a worker.
+export function evaluateExtractionCandidate({ candidate, reportedMonthlyIncome }) {
+  const periods = new Map();
+  let contradictoryPeriod = false;
+  let duplicatePeriod = false;
+  for (const item of candidate.items) {
+    const key = `${item.payPeriodStart}:${item.payPeriodEnd}:${item.payFrequency}`;
+    if (periods.has(key)) {
+      duplicatePeriod = true;
+      if (periods.get(key) !== item.grossPayCents) contradictoryPeriod = true;
+    }
+    periods.set(key, item.grossPayCents);
+  }
+  const singleMonthly = candidate.items.length === 1 && candidate.items[0].payFrequency === 'monthly';
+  const amountMatches = singleMonthly
+    ? candidate.items[0].grossPayCents === reportedMonthlyIncome * 100
+    : null;
+  const checks = [
+    { id: 'candidate_facts_present', passed: candidate.items.length > 0 },
+    { id: 'unique_period_evidence', passed: !duplicatePeriod },
+    { id: 'consistent_period_amounts', passed: !contradictoryPeriod },
+    { id: 'known_pay_frequency', passed: candidate.items.length > 0 && candidate.items.every((item) => item.payFrequency !== 'unknown') },
+    ...(singleMonthly ? [{ id: 'reported_amount_match', passed: amountMatches }] : []),
+    { id: 'human_confirmation', passed: false },
+  ];
+  return {
+    status: contradictoryPeriod || amountMatches === false ? 'conflict' : 'unknown',
+    reasonCode: contradictoryPeriod ? 'contradictory_extracted_amounts'
+      : amountMatches === false ? 'reported_amount_mismatch'
+        : 'extraction_candidate_requires_human_review',
+    ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+    checks,
+  };
+}

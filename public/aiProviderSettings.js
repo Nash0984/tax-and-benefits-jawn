@@ -194,7 +194,7 @@ form.addEventListener('submit', async (event) => {
     state.profiles = result.policy.profiles;
     state.taskRoutes = { ...result.policy.taskRoutes };
     render();
-    showNotice('success', 'Agency settings saved', 'These settings only configure provider selection. This build still makes no model calls.');
+    showNotice('success', 'Agency settings saved', 'SNAP extraction runs only through an enabled server-side adapter after the applicant notice names the provider. Provider settings never change sign-in or eligibility rules.');
   } catch (error) {
     showNotice('error', 'Settings were not saved', error.message);
   } finally {

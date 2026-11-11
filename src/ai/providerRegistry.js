@@ -1,6 +1,7 @@
 export const AI_TASKS = Object.freeze({
-  explanation: Object.freeze({ label: 'Plain-language explanation', capabilities: ['text', 'structured-output'] }),
+  explanation: Object.freeze({ label: 'Rules assistance and explanation', capabilities: ['text', 'structured-output'] }),
   document_assistance: Object.freeze({ label: 'Document assistance', capabilities: ['vision', 'structured-output'] }),
+  income_extraction: Object.freeze({ label: 'SNAP income document extraction', capabilities: ['vision', 'structured-output'] }),
   translation: Object.freeze({ label: 'Translation', capabilities: ['text', 'structured-output'] }),
 });
 
@@ -35,7 +36,8 @@ export function createAiProviderRegistry(adapters = []) {
       || new Set(adapter.capabilities).size !== adapter.capabilities.length
       || !Array.isArray(adapter.tasks)
       || adapter.tasks.some((item) => !TASK_IDS.has(item))
-      || new Set(adapter.tasks).size !== adapter.tasks.length) {
+      || new Set(adapter.tasks).size !== adapter.tasks.length
+      || (adapter.tasks.includes('income_extraction') && typeof adapter.extractIncomeEvidence !== 'function')) {
       throw invalid('A provider adapter must declare a valid ID, display name, capabilities, tasks, model validator, and server-side generate function.');
     }
     for (const task of adapter.tasks) {
@@ -52,6 +54,7 @@ export function createAiProviderRegistry(adapters = []) {
       tasks: Object.freeze([...adapter.tasks]),
       validateModelId: adapter.validateModelId,
       generate: adapter.generate,
+      extractIncomeEvidence: adapter.extractIncomeEvidence,
     }));
   }
 

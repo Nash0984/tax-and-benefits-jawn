@@ -6,6 +6,8 @@ import { extname, join, normalize, sep } from 'node:path';
 import { verifyAuditLog } from '../audit/auditLog.js';
 import { readStaffAccessHistory } from '../audit/staffAccessHistory.js';
 import { createApplicationService } from '../applications/applicationService.js';
+import { createIncomeSourceAdapterRegistry } from '../income/incomeEvidence.js';
+import { createSyntheticPayrollAdapter } from '../income/employerRecordSource.js';
 import { createCaseService } from '../cases/caseService.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { AppError } from '../errors.js';
@@ -25,6 +27,9 @@ import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../programs/pr
 import { createSyntheticSubmissionSimulator } from '../programs/syntheticSubmissionSimulator.js';
 import { createAiProviderRegistry } from '../ai/providerRegistry.js';
 import { createAiProviderSettings } from '../ai/providerSettings.js';
+import { createIncomeExtractionService } from '../ai/incomeExtraction.js';
+import { createRulesEngine } from '../rules/rulesEngine.js';
+import { createAiCallScope } from '../ai/callScope.js';
 import { PLATFORM_ACCESS_MS, PLATFORM_REASONS } from '../platform/platformOwner.js';
 import { normalizeStaffInviteEmail, staffAccessUrlForRequest } from '../messaging/resendStaffInvite.js';
 
@@ -175,6 +180,35 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     if (input.partnerRuleSetId && partnerRules?.id !== input.partnerRuleSetId) {
       throw new TypeError(`Agency ${profile.agencyId} partner rules do not match its explicit rule-set binding.`);
     }
+    const configuredIncomeSourceAdapters = input.incomeSourceAdapters
+      ?? (employerRecords ? [createSyntheticPayrollAdapter(employerRecords)] : []);
+    const incomeSourceBindings = input.incomeSourceBindings
+      ?? (profile.programs.SNAP.enabled && configuredIncomeSourceAdapters.some((adapter) => adapter.id === 'synthetic-employer-record')
+        ? [{ agencyId: profile.agencyId, program: 'SNAP', adapterId: 'synthetic-employer-record' }]
+        : []);
+    const incomeSourceRegistry = createIncomeSourceAdapterRegistry({
+      adapters: configuredIncomeSourceAdapters,
+      bindings: incomeSourceBindings,
+      allowLive: false,
+    });
+    const aiProviderSettings = createAiProviderSettings({
+      db: input.db,
+      agencyId: profile.agencyId,
+      providerRegistry: aiProviderRegistry,
+      clock,
+    });
+    const aiCallScope = createAiCallScope();
+    const incomeExtractionService = createIncomeExtractionService({
+      aiCallScope,
+      providerRegistry: aiProviderRegistry,
+      providerSettings: aiProviderSettings,
+      agencyId: profile.agencyId,
+      environment: profile.environment,
+    });
+    const rulesEngine = createRulesEngine({
+      db: input.db, providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings,
+      agencyId: profile.agencyId, environment: profile.environment, aiCallScope, clock,
+    });
     const runtime = {
       agencyId: profile.agencyId,
       profile,
@@ -183,11 +217,21 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       documentStore: input.documentStore,
       partnerRules,
       rulesContext: { clock, snapRuleSets: selectedRuleSets, abawdRules: partnerRules },
-      cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, clock }),
+      cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, clock }),
       partners: partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, clock, limits: partnerLimits }) : null,
-      applications: createApplicationService({ db: input.db, employerRecords, documentStore: input.documentStore, clock }),
+      applications: createApplicationService({
+        db: input.db,
+        agencyId: profile.agencyId,
+        incomeSourceRegistry,
+        incomeExtractionService,
+        rulesEngine,
+        aiCallScope,
+        documentStore: input.documentStore,
+        clock,
+      }),
       staffAuth: createStaffAuth({ db: input.db, clock }),
-      aiProviderSettings: createAiProviderSettings({ db: input.db, agencyId: profile.agencyId, providerRegistry: aiProviderRegistry, clock }),
+      aiProviderSettings,
+      rulesEngine,
       personAuth: createPersonAuth({ db: input.db, clock }),
       applicantAuth: createApplicantAuth({ db: input.db, clock }),
       limiters: {
@@ -268,6 +312,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const personAuth = proxyService('personAuth');
   const applicantAuth = proxyService('applicantAuth');
   const aiProviderSettings = proxyService('aiProviderSettings');
+  const rulesEngine = proxyService('rulesEngine');
   const codeDelivery = proxyService('codeDelivery');
   const support = proxyService('support');
   const syntheticSubmissionSimulator = createSyntheticSubmissionSimulator({ clock });
@@ -582,17 +627,26 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
 
   route('GET', '/api/cases', async () => ({ status: 200, body: { cases: cases.listCases() } }));
   route('GET', '/api/cases/([0-9]+)', async (match) => ({ status: 200, body: cases.getCase(idOf(match)) }));
+  route('GET', '/api/cases/([0-9]+)/rules-evaluations/([a-f0-9-]{36})', async (match) => ({
+    status: 200, body: rulesEngine.readRun(idOf(match), match[2]),
+  }));
+  route('GET', '/api/cases/([0-9]+)/income-ai-actions/([a-f0-9-]{36})', async (match) => ({
+    status: 200, body: cases.getIncomeAiAction(idOf(match), match[2]),
+  }));
+  route('POST', '/api/cases/([0-9]+)/evaluate', async (match, _request, user) => ({
+    status: 200, body: await cases.evaluateRules(idOf(match), user.displayName),
+  }));
   route('PATCH', '/api/cases/([0-9]+)/household', async (match, request, user) => ({
     status: 200,
     body: cases.updateHousehold(idOf(match), await readJson(request), user.displayName),
   }));
   route('POST', '/api/cases/([0-9]+)/income/confirm', async (match, request, user) => ({
     status: 200,
-    body: cases.confirmIncome(idOf(match), await readJson(request), user.displayName),
+    body: await cases.confirmIncome(idOf(match), await readJson(request), user.displayName),
   }));
   route('POST', '/api/cases/([0-9]+)/decision', async (match, request, user) => {
     const body = await readJson(request);
-    const result = cases.decide(idOf(match), { ...body, idempotencyKey: request.headers['idempotency-key'] }, user.displayName);
+    const result = await cases.decide(idOf(match), { ...body, idempotencyKey: request.headers['idempotency-key'] }, user.displayName);
     return { status: result.replayed ? 200 : 201, body: result.case };
   });
   route('POST', '/api/cases/([0-9]+)/escalate', async (match, request, user) => ({
@@ -732,9 +786,17 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
 
   route('GET', '/api/applications/([0-9]+)', async (match) => ({ status: 200, body: applications.getApplication(match[1]) }), 'applicant');
   route('GET', '/api/applications/([0-9]+)/documents', async (match) => ({ status: 200, body: { documents: applications.listDocuments(match[1]) } }), 'applicant');
-  route('POST', '/api/applications/([0-9]+)/income-lookup', async (match) => ({
+  route('POST', '/api/applications/([0-9]+)/income-consent', async (match, request) => ({
+    status: 201,
+    body: applications.grantIncomeConsent(match[1], await readJson(request)),
+  }), 'applicant');
+  route('POST', '/api/applications/([0-9]+)/income-consent/revoke', async (match, request) => ({
     status: 200,
-    body: applications.lookupEmployerRecord(match[1]),
+    body: applications.revokeIncomeConsent(match[1], await readJson(request)),
+  }), 'applicant');
+  route('POST', '/api/applications/([0-9]+)/income-lookup', async (match, request) => ({
+    status: 200,
+    body: await applications.lookupEmployerRecord(match[1], await readJson(request)),
   }), 'applicant');
   route('POST', '/api/applications/([0-9]+)/documents', async (match, request) => {
     const buffer = await readBody(request, MAXIMUM_DOCUMENT_BYTES + 1024);
@@ -744,11 +806,11 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     } catch {
       name = 'pay-stub';
     }
-    return { status: 201, body: applications.saveDocument(match[1], buffer, name) };
+    return { status: 201, body: applications.saveDocument(match[1], buffer, name, request.headers['x-income-consent-id']) };
   }, 'applicant');
   route('POST', '/api/applications/([0-9]+)/income', async (match, request) => ({
     status: 201,
-    body: applications.submitIncome(match[1], await readJson(request)),
+    body: await applications.submitIncome(match[1], await readJson(request), { requestId: request.requestId }),
   }), 'applicant');
 
   // Every route outside 'public' needs a signed-in staff member. A person who must still choose a new password can do nothing else.

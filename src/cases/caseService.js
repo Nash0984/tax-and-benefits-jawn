@@ -1,8 +1,11 @@
+import { createHash, randomUUID } from 'node:crypto';
 import { appendAudit } from '../audit/auditLog.js';
 import { calculateSnapBenefit } from '../calculation/calculateSnapBenefit.js';
 import { findRuleSet } from '../calculation/snapRules.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
+import { isValidIncomeDate, SNAP_INCOME_EVIDENCE_RULE_VERSION } from '../income/incomeEvidence.js';
+import { rulesInputHash } from '../rules/rulesEngine.js';
 
 export function addDays(date, days) {
   const result = new Date(`${date}T00:00:00Z`);
@@ -32,7 +35,7 @@ function reasonText(value, name) {
 
 const dollars = (n) => `$${n.toLocaleString('en-US')}`;
 
-export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
+export function createCaseService({ db, ruleSets, rulesEngine, clock = () => new Date() }) {
   const now = () => clock().toISOString();
 
   function loadCase(id) {
@@ -43,6 +46,29 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
 
   function loadIncome(caseId) {
     return db.prepare('SELECT * FROM income_records WHERE case_id = ?').get(caseId) ?? null;
+  }
+
+  function loadIncomeVerification(caseId) {
+    const row = db.prepare(
+      'SELECT * FROM income_verification_runs WHERE case_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1',
+    ).get(caseId);
+    if (!row) return null;
+    return {
+      id: row.id,
+      program: row.program,
+      sourceAdapterId: row.source_adapter_id,
+      sourceRecordId: row.source_record_id,
+      status: row.outcome,
+      reasonCode: row.reason_code,
+      ruleVersion: row.rule_version,
+      consentId: row.consent_id,
+      extractionStatus: row.extraction_status,
+      evidence: JSON.parse(row.evidence_json),
+      checks: JSON.parse(row.checks_json),
+      reviewedBy: row.reviewed_by,
+      reviewedAt: row.reviewed_at,
+      createdAt: row.created_at,
+    };
   }
 
   function factsFor(caseRow, income) {
@@ -88,7 +114,16 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
   function getCase(id) {
     const caseRow = loadCase(id);
     const income = loadIncome(id);
+    const incomeVerification = loadIncomeVerification(id);
     const { calculation, problem } = calculationFor(caseRow, income);
+    const rulesEvaluation = rulesEngine.latest(id);
+    if (rulesEvaluation) {
+      const rules = findRuleSet(ruleSets, 'SNAP', caseRow.applied_on);
+      let policyRevision = null;
+      try { policyRevision = rulesEngine.getLlmDisclosure().policyRevision; } catch { /* Display remains available for repair. */ }
+      rulesEvaluation.stale = !calculation || rulesEvaluation.inputHash !== rulesInputHash('snap', factsFor(caseRow, income), rules)
+        || rulesEvaluation.policyRevision !== policyRevision;
+    }
     const documents = db
       .prepare('SELECT id, original_name, content_type, size_bytes, uploaded_at FROM documents WHERE case_id = ? ORDER BY id')
       .all(id)
@@ -140,8 +175,10 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
         confirmedBy: income.confirmed_by,
         confirmedAt: income.confirmed_at,
       } : null,
+      incomeVerification,
       documents,
       calculation,
+      rulesEvaluation,
       calculationProblem: problem,
       decision: decisionRow ? {
         id: decisionRow.id,
@@ -150,6 +187,7 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
         decidedBy: decisionRow.decided_by,
         decidedAt: decisionRow.decided_at,
         ruleSetId: decisionRow.rule_set_id,
+        rulesRunId: decisionRow.rules_run_id,
       } : null,
       escalation: escalationRow ? { reason: escalationRow.reason, sentBy: escalationRow.sent_by, sentAt: escalationRow.sent_at } : null,
       history,
@@ -203,7 +241,36 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
     });
   }
 
-  function confirmIncome(id, body, actor) {
+  async function confirmIncome(id, body, actor) {
+    const initial = loadCase(id);
+    const initialIncome = loadIncome(id);
+    if (initial.status !== 'needs_confirmation' || !initialIncome) throw new AppError(409, 'nothing_to_confirm', 'This case has no income waiting for your confirmation.');
+    if (!body || Object.keys(body).some((key) => !['amount', 'periodEnd', 'periodStart', 'evidenceAttested', 'resolutionNote'].includes(key))
+      || body.evidenceAttested !== true) throw new AppError(400, 'evidence_attestation_required', 'Confirm that you reviewed the source evidence, and enter the monthly amount and income period.');
+    const reviewedAmount = wholeNumber(body.amount, 'The amount on the pay statement', 0, 1000000);
+    const resolutionNote = body.resolutionNote ?? '';
+    if (typeof resolutionNote !== 'string' || resolutionNote.length > 1000
+      || (reviewedAmount !== initial.reported_monthly_income && resolutionNote.trim().length < 5)) {
+      throw new AppError(409, 'discrepancy_resolution_required', 'Document how you resolved the difference from the applicant’s reported income.');
+    }
+    if (!isValidIncomeDate(body.periodStart) || !isValidIncomeDate(body.periodEnd) || body.periodStart > body.periodEnd) {
+      throw new AppError(400, 'invalid_value', 'Enter valid start and end dates for the income period you reviewed.');
+    }
+    const initialVerification = loadIncomeVerification(id);
+    const reviewedEvidence = {
+      program: 'SNAP', sourceAdapterId: 'caseworker-document-review', sourceRecordId: `case-${id}-review-${randomUUID()}`,
+      sourceEnvironment: 'human_review', monthlyPay: reviewedAmount, payFrequency: 'monthly',
+      periodStart: body.periodStart, periodEnd: body.periodEnd, sourceVerified: true,
+      normalizationMethod: 'caseworker-confirmed-monthly', normalizationCitation: null,
+      documentIds: initialVerification?.evidence?.documentIds ?? [],
+      aiActionId: initialVerification?.evidence?.aiActionId ?? null,
+      priorExtraction: initialVerification?.evidence?.extraction ?? initialVerification?.evidence?.priorExtraction ?? null,
+      reviewAttestation: { reviewedOriginal: true, resolutionNote: resolutionNote.trim(), actor,
+        reportedMonthlyIncome: initial.reported_monthly_income, reviewedAt: now() },
+    };
+    const evaluation = await rulesEngine.evaluateIncome({
+      caseId: id, actor, facts: { reportedMonthlyIncome: initial.reported_monthly_income, evidence: reviewedEvidence },
+    });
     return withTransaction(db, () => {
       const caseRow = loadCase(id);
       const income = loadIncome(id);
@@ -211,12 +278,43 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
         throw new AppError(409, 'nothing_to_confirm', 'This case has no income waiting for your confirmation.');
       }
       const amount = wholeNumber(body.amount, 'The amount on the pay statement', 0, 1000000);
+      if (!isValidIncomeDate(body.periodStart) || !isValidIncomeDate(body.periodEnd)
+        || body.periodStart > body.periodEnd) {
+        throw new AppError(400, 'invalid_value', 'Enter valid start and end dates for the income period you reviewed.');
+      }
       const confirmedAt = now();
+      const priorVerification = loadIncomeVerification(id);
+      if (income.id !== initialIncome.id || caseRow.reported_monthly_income !== initial.reported_monthly_income
+        || priorVerification?.id !== initialVerification?.id) {
+        throw new AppError(409, 'income_changed', 'Income evidence changed during review. Refresh and try again.');
+      }
       db.prepare('UPDATE income_records SET found_monthly = ?, confirmed_by = ?, confirmed_at = ? WHERE id = ?').run(
         amount,
         actor,
         confirmedAt,
         income.id,
+      );
+      const evidence = { ...reviewedEvidence, rulesEvaluation: evaluation.rulesEvaluation };
+      const verification = evaluation;
+      const verificationId = randomUUID();
+      db.prepare(
+        `INSERT INTO income_verification_runs
+         (id, case_id, program, source_adapter_id, source_record_id, outcome, reason_code, rule_version, consent_id, extraction_status, evidence_json, checks_json, reviewed_by, reviewed_at, created_at)
+         VALUES (?, ?, 'SNAP', ?, ?, ?, ?, ?, ?, 'manual_review', ?, ?, ?, ?, ?)`,
+      ).run(
+        verificationId,
+        id,
+        evidence.sourceAdapterId,
+        evidence.sourceRecordId,
+        verification.status,
+        verification.reasonCode,
+        SNAP_INCOME_EVIDENCE_RULE_VERSION,
+        priorVerification?.consentId ?? null,
+        JSON.stringify(evidence),
+        JSON.stringify(verification.checks),
+        actor,
+        confirmedAt,
+        confirmedAt,
       );
       db.prepare("UPDATE cases SET status = 'ready' WHERE id = ?").run(id);
       appendAudit(db, {
@@ -229,19 +327,63 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
           source: income.source,
           amount,
           reported: caseRow.reported_monthly_income,
+          verificationId,
+          verificationStatus: verification.status,
+          evidenceHash: createHash('sha256').update(JSON.stringify(evidence)).digest('hex'),
+          checksHash: createHash('sha256').update(JSON.stringify(verification.checks)).digest('hex'),
+          periodStart: body.periodStart,
+          periodEnd: body.periodEnd,
         },
       });
       return getCase(id);
     });
   }
 
-  function decide(id, body, actor) {
+  async function evaluateRules(id, actor) {
+    const row = loadCase(id);
+    const income = loadIncome(id);
+    const { calculation, problem } = calculationFor(row, income);
+    if (!calculation) throw new AppError(409, 'case_not_ready', problem ?? 'Confirm the income before evaluating SNAP rules.');
+    await rulesEngine.evaluateSnap({ caseId: id, actor, facts: factsFor(row, income),
+      rules: findRuleSet(ruleSets, 'SNAP', row.applied_on), reference: calculation });
+    return getCase(id);
+  }
+
+  function getIncomeAiAction(id, actionId) {
+    loadCase(id);
+    const row = db.prepare('SELECT * FROM ai_income_actions WHERE case_id = ? AND id = ?').get(id, actionId);
+    if (!row) throw new AppError(404, 'income_action_not_found', 'That income extraction action does not exist.');
+    return { ...row, inputManifest: JSON.parse(row.input_manifest_json), output: row.output_json ? JSON.parse(row.output_json) : null };
+  }
+
+  async function decide(id, body, actor) {
     const action = body.action;
     if (action !== 'approve' && action !== 'deny') throw new AppError(400, 'invalid_value', 'The action must be approve or deny.');
     const key = body.idempotencyKey;
     if (typeof key !== 'string' || key.length < 8 || key.length > 100) {
       throw new AppError(400, 'invalid_value', 'An idempotency key of 8 to 100 characters is required.');
     }
+    const previous = db.prepare('SELECT id, case_id FROM decisions WHERE idempotency_key = ?').get(key);
+    if (previous) {
+      if (previous.case_id !== id) throw new AppError(409, 'key_reused', 'That idempotency key belongs to a different case.');
+      return { replayed: true, case: getCase(id) };
+    }
+    const initial = loadCase(id);
+    const initialIncome = loadIncome(id);
+    if (initial.status !== 'ready' || !initialIncome || initialIncome.found_monthly === null) {
+      throw new AppError(409, 'case_not_ready', 'The case is not ready for a decision.');
+    }
+    const evidenceReview = loadIncomeVerification(id);
+    if (evidenceReview?.status === 'conflict'
+      && (!evidenceReview.evidence.reviewAttestation?.reviewedOriginal
+        || evidenceReview.evidence.reviewAttestation.resolutionNote?.trim().length < 5)) {
+      throw new AppError(409, 'discrepancy_resolution_required', 'Resolve and document the income discrepancy before deciding.');
+    }
+    if (evidenceReview?.status === 'unknown' || (!evidenceReview && initial.is_synthetic !== 1)) {
+      throw new AppError(409, 'income_evidence_unverified', 'Review the income evidence before deciding.');
+    }
+    const evaluated = await evaluateRules(id, actor);
+    const evaluation = evaluated.rulesEvaluation;
     return withTransaction(db, () => {
       const replay = db.prepare('SELECT id, case_id FROM decisions WHERE idempotency_key = ?').get(key);
       if (replay) {
@@ -255,6 +397,11 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
       }
       const { calculation, problem } = calculationFor(caseRow, income);
       if (!calculation) throw new AppError(409, 'no_rules', problem);
+      const currentRules = findRuleSet(ruleSets, 'SNAP', caseRow.applied_on);
+      if (evaluation.status !== 'completed' || evaluation.inputHash !== rulesInputHash('snap', factsFor(caseRow, income), currentRules)
+        || evaluation.policyRevision !== rulesEngine.getLlmDisclosure().policyRevision) {
+        throw new AppError(409, 'rules_evaluation_stale', 'Facts or provider controls changed during evaluation. Review and retry.');
+      }
 
       let amount = 0;
       if (action === 'approve') {
@@ -280,8 +427,8 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
 
       const decidedAt = now();
       db.prepare(
-        `INSERT INTO decisions (case_id, action, amount, rule_set_id, outcome, inputs_json, steps_json, decided_by, decided_at, idempotency_key)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO decisions (case_id, action, amount, rule_set_id, outcome, inputs_json, steps_json, decided_by, decided_at, idempotency_key, rules_run_id)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(
         id,
         action,
@@ -293,6 +440,7 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
         actor,
         decidedAt,
         key,
+        evaluation.id,
       );
       db.prepare("UPDATE cases SET status = 'decided' WHERE id = ?").run(id);
       appendAudit(db, {
@@ -303,6 +451,8 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
         details: {
           summary: action === 'approve' ? `Approved ${dollars(amount)} per month.` : `Denied. ${calculation.reason}`,
           ruleSetId: calculation.ruleSetId,
+          rulesRunId: evaluation.id,
+          llmStatus: evaluation.llmStatus,
           outcome: calculation.outcome,
           amount,
           inputs: factsFor(caseRow, income),
@@ -364,5 +514,5 @@ export function createCaseService({ db, ruleSets, clock = () => new Date() }) {
     });
   }
 
-  return { listCases, getCase, updateHousehold, confirmIncome, decide, escalate, releaseEscalation, reopen };
+  return { listCases, getCase, getIncomeAiAction, updateHousehold, confirmIncome, evaluateRules, decide, escalate, releaseEscalation, reopen };
 }

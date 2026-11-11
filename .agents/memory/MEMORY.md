@@ -7,3 +7,4 @@
 - [Staff history privacy](staff-history-privacy.md) — Project only staff events; label unresolved legacy actors without exposing free-form identity data or rewriting the chain.
 - [Live code and project boundaries](live-code-project-boundaries.md) — Verify current source; distinguish sibling-project features and explain any proposed code transfer.
 - [Public-benefits platform direction](public-benefits-platform-direction.md) — Combine federal, state, and Philadelphia City programs in one experience with auditable neuro-symbolic and LLM support.
+- [Z3 runtime](z3-runtime.md) — Z3 5.4.1 context-option initialization breaks before solving; proof settings need isolated module configuration.

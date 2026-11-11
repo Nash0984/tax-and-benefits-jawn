@@ -207,11 +207,23 @@ test('agency routing isolates staff, applicant, case, file, partner, consent, au
   const alphaApplicantCookie = alphaApplicantSignIn.headers.get('set-cookie').split(';')[0];
   const betaApplicantCookie = betaApplicantSignIn.headers.get('set-cookie').split(';')[0];
   assert.equal((await call(beta.hostname, '/api/applications/4826', { cookie: alphaApplicantCookie })).status, 401);
+  const alphaNotice = await call(alpha.hostname, '/api/applications/4826', { cookie: alphaApplicantCookie });
+  const alphaIncomeConsent = await call(alpha.hostname, '/api/applications/4826/income-consent', {
+    method: 'POST', cookie: alphaApplicantCookie,
+    body: { accepted: true, sourceMode: 'uploaded_document', noticeId: alphaNotice.json.incomeConsentNoticeIds.uploaded_document },
+  });
+  assert.equal(alphaIncomeConsent.status, 201, alphaIncomeConsent.text);
+  const wrongAgencyConsent = await call(beta.hostname, '/api/applications/4826/documents', {
+    method: 'POST', cookie: betaApplicantCookie,
+    rawBody: Buffer.from('%PDF-1.4\nSynthetic document\n%%EOF'),
+    headers: { 'x-income-consent-id': alphaIncomeConsent.json.consentId },
+  });
+  assert.equal(wrongAgencyConsent.status, 409);
   const upload = await call(alpha.hostname, '/api/applications/4826/documents', {
     method: 'POST',
     cookie: alphaApplicantCookie,
     rawBody: Buffer.from('%PDF-1.4\nSynthetic document\n%%EOF'),
-    headers: { 'content-type': 'application/pdf', 'x-file-name': 'alpha-synthetic.pdf' },
+    headers: { 'content-type': 'application/pdf', 'x-file-name': 'alpha-synthetic.pdf', 'x-income-consent-id': alphaIncomeConsent.json.consentId },
   });
   assert.equal(upload.status, 201, upload.text);
   assert.equal((await call(alpha.hostname, '/api/applications/4826/documents', { cookie: alphaApplicantCookie })).json.documents.length, 1);

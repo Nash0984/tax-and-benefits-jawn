@@ -22,6 +22,7 @@ const emptySettings = (revision) => ({
   taskRoutes: {
     explanation: null,
     document_assistance: null,
+    income_extraction: null,
     translation: null,
   },
 });
@@ -52,7 +53,7 @@ test('provider settings page is a gated agency admin screen with no browser cred
   const page = await app.call('/ai-provider-settings.html', { anonymous: true });
   assert.equal(page.status, 200);
   assert.match(page.text, /This cannot lock the owner out/);
-  assert.match(page.text, /no model calls are made/i);
+  assert.match(page.text, /SNAP document extraction can return only schema-checked candidate income facts/i);
   assert.match(page.text, /Never enter applicant data or credentials/);
   assert.doesNotMatch(page.text, /type="password"|api[_-]?key/i);
   assert.match((await app.call('/caseworker.html', { anonymous: true })).text, /ai-provider-settings-link/);
@@ -82,13 +83,13 @@ test('owner can configure agency task routes and still sign in if provider setti
       enabled: true,
       clientReference: 'client-contract-ref-2030',
       profiles: [{ profileId: 'primary-text', providerId: 'synthetic-text', modelId: 'synthetic-model-v1', enabled: true }],
-      taskRoutes: { explanation: 'primary-text', document_assistance: null, translation: null },
+      taskRoutes: { explanation: 'primary-text', document_assistance: null, income_extraction: null, translation: null },
     },
   });
   assert.equal(saved.status, 200);
   assert.equal(saved.json.revision, 1);
   assert.equal(saved.json.policy.enabled, true);
-  assert.equal(saved.json.executionAvailable, false);
+  assert.equal(saved.json.executionAvailable, true);
   const audit = app.db.prepare("SELECT details_json FROM audit_log WHERE event = 'ai_provider_policy.updated'").get();
   assert.ok(audit);
   assert.equal(audit.details_json.includes('client-contract-ref-2030'), false);
@@ -131,7 +132,7 @@ test('Clerk-linked owner retains agency provider controls without changing authe
       enabled: false,
       clientReference: 'owner-controlled-agency-reference',
       profiles: [],
-      taskRoutes: { explanation: null, document_assistance: null, translation: null },
+      taskRoutes: { explanation: null, document_assistance: null, income_extraction: null, translation: null },
     },
   });
   assert.equal(saved.status, 200);
@@ -150,7 +151,7 @@ test('provider settings reject unregistered providers, credential fields, unsupp
     enabled: false,
     clientReference: null,
     profiles: [],
-    taskRoutes: { explanation: null, document_assistance: null, translation: null },
+    taskRoutes: { explanation: null, document_assistance: null, income_extraction: null, translation: null },
   };
   const unknown = await app.call('/api/admin/ai-provider-settings', {
     method: 'PUT', as: admin.cookie,
@@ -170,7 +171,7 @@ test('provider settings reject unregistered providers, credential fields, unsupp
     body: {
       ...base,
       profiles: [{ profileId: 'text-only', providerId: 'synthetic-text', modelId: 'synthetic-model-v1', enabled: true }],
-      taskRoutes: { explanation: null, document_assistance: 'text-only', translation: null },
+      taskRoutes: { explanation: null, document_assistance: 'text-only', income_extraction: null, translation: null },
     },
   });
   assert.equal(unsupported.status, 409);
@@ -196,7 +197,7 @@ test('agency provider settings remain isolated in separate agency databases', as
       enabled: false,
       clientReference: 'synthetic-alt-client',
       profiles: [],
-      taskRoutes: { explanation: null, document_assistance: null, translation: null },
+      taskRoutes: { explanation: null, document_assistance: null, income_extraction: null, translation: null },
     },
   });
   assert.equal(updated.status, 200);

@@ -1,0 +1,180 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { runZ3 } from '../src/rules/z3Engine.js';
+import { calculateSnapBenefit } from '../src/calculation/calculateSnapBenefit.js';
+import { findRuleSet, loadRuleSets } from '../src/calculation/snapRules.js';
+import { createRulesEngine } from '../src/rules/rulesEngine.js';
+import { createAiProviderRegistry } from '../src/ai/providerRegistry.js';
+import { evaluateIncomeEvidence } from '../src/income/incomeEvidence.js';
+import { startTestServer } from './helpers/startTestServer.js';
+
+const rules = findRuleSet(loadRuleSets(fileURLToPath(new URL('../rules/', import.meta.url))), 'SNAP', '2026-01-15');
+const base = { householdSize: 1, hasElderlyOrDisabledMember: false, categoricallyEligible: false,
+  earnedIncome: 0, unearnedIncome: 0, dependentCare: 0, medicalExpenses: 0, shelterCosts: 0, initialMonth: true };
+
+test('real Z3 independently derives SNAP thresholds, deductions, rounding and minimum-benefit outcomes', async () => {
+  const fixtures = [
+    {}, { earnedIncome: 1200 }, { earnedIncome: 1696 }, { earnedIncome: 1697 },
+    { householdSize: 3, earnedIncome: 2000, shelterCosts: 1200, dependentCare: 100 },
+    { hasElderlyOrDisabledMember: true, unearnedIncome: 1900, medicalExpenses: 400, shelterCosts: 1400 },
+    { categoricallyEligible: true, earnedIncome: 8000, initialMonth: false },
+    { householdSize: 2, categoricallyEligible: true, earnedIncome: 8000, initialMonth: false },
+    { householdSize: 3, categoricallyEligible: true, earnedIncome: 8000 },
+    { householdSize: 17, earnedIncome: 1000000 },
+    { earnedIncome: 5, unearnedIncome: 209, shelterCosts: 103 },
+  ];
+  for (const changes of fixtures) {
+    const facts = { ...base, ...changes };
+    const expected = calculateSnapBenefit(facts, rules);
+    const solved = await runZ3({ kind: 'snap', facts, rules });
+    assert.equal(solved.status, 'sat');
+    assert.equal(solved.uniqueness, 'unsat', 'No different constrained output can satisfy these same facts and rules.');
+    assert.match(solved.solver, /5\.4\.1/);
+    assert.match(solved.smtlib, /assert/);
+    assert.ok(solved.proof);
+    assert.match(solved.uniquenessAssertion, /distinct/);
+    assert.equal(solved.model.benefit, expected.benefit, JSON.stringify(changes));
+    assert.equal(solved.model.net_income, expected.netIncome);
+    assert.equal(solved.model.household_share, expected.householdShare);
+    assert.equal(solved.model.outcome_code,
+      ['benefit', 'not_eligible_gross', 'not_eligible_net', 'no_benefit_initial_month', 'no_benefit'].indexOf(expected.outcome));
+  }
+});
+
+test('Z3 candidate evidence can expose a conflict but never turns model confidence into verified income', async () => {
+  const item = { grossPayCents: 110000, payFrequency: 'monthly', payPeriodStart: '2026-10-01', payPeriodEnd: '2026-10-31' };
+  const matching = await runZ3({ kind: 'candidate', facts: { reportedMonthlyIncome: 1100, candidate: { items: [item] } } });
+  assert.equal(matching.model.outcome_code, 2);
+  const conflict = await runZ3({ kind: 'candidate', facts: { reportedMonthlyIncome: 1100,
+    candidate: { items: [item, { ...item, grossPayCents: 120000 }] } } });
+  assert.equal(conflict.model.outcome_code, 1);
+});
+
+test('Z3 income checks match the reference on missing, invalid, conflicting and unverified evidence', async () => {
+  const evidence = { program: 'SNAP', sourceAdapterId: 'synthetic-source', sourceRecordId: 'test-record',
+    sourceEnvironment: 'synthetic', monthlyPay: 1100, sourceVerified: true, periodStart: '2026-10-01', periodEnd: '2026-10-31' };
+  for (const candidate of [null, evidence, { ...evidence, program: 'Medicaid' }, { ...evidence, sourceRecordId: null },
+    { ...evidence, periodStart: '2026-02-30' }, { ...evidence, monthlyPay: -1 },
+    { ...evidence, sourceVerified: false }, { ...evidence, monthlyPay: 1200 }]) {
+    const facts = { reportedMonthlyIncome: 1100, evidence: candidate };
+    const reference = evaluateIncomeEvidence(facts);
+    const result = await runZ3({ kind: 'income', facts });
+    assert.equal(result.status, 'sat');
+    assert.equal(result.model.outcome_code, ['verified', 'conflict', 'unknown'].indexOf(reference.status));
+    assert.ok(result.proof);
+  }
+});
+
+test('tenant LLM controls, audit replay, schema rejection, owner recovery and human decisions work together', async (t) => {
+  let mode = 'valid';
+  const calls = [];
+  const app = await startTestServer({ aiProviderAdapters: [{
+    id: 'synthetic-rules', displayName: 'Synthetic Rules Reviewer', capabilities: ['text', 'structured-output'],
+    tasks: ['explanation'], validateModelId: (id) => id === 'rules-test-v1',
+    generate: async (input) => {
+      calls.push(input);
+      const result = { schemaVersion: 'rules-assistance-v1', summary: 'Review the cited calculation steps before making the staff decision.', flags: [] };
+      return mode === 'valid' ? result : { ...result, decision: 'approve' };
+    },
+  }] });
+  t.after(() => app.close());
+  const id = app.caseIdFor('4821');
+  const first = await app.call(`/api/cases/${id}/evaluate`, { method: 'POST' });
+  assert.equal(first.status, 200, first.text);
+  assert.equal(first.json.rulesEvaluation.llmStatus, 'disabled');
+  assert.equal(calls.length, 0);
+  const settings = await app.call('/api/admin/ai-provider-settings');
+  const enabled = await app.call('/api/admin/ai-provider-settings', { method: 'PUT', body: {
+    ...settings.json.policy, revision: settings.json.revision, enabled: true,
+    profiles: [{ profileId: 'rules-review', providerId: 'synthetic-rules', modelId: 'rules-test-v1', enabled: true }],
+    taskRoutes: { ...settings.json.policy.taskRoutes, explanation: 'rules-review' },
+  } });
+  assert.equal(enabled.status, 200, enabled.text);
+  const evaluated = await app.call(`/api/cases/${id}/evaluate`, { method: 'POST' });
+  assert.equal(evaluated.status, 200, evaluated.text);
+  assert.equal(evaluated.json.rulesEvaluation.llmStatus, 'completed');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].input.program, 'SNAP');
+  assert.equal(calls[0].input.householdName, undefined);
+  assert.equal(calls[0].tools, undefined);
+  assert.equal((await app.call('/api/cases')).json.cases.find((c) => c.id === id).status, 'ready');
+  const run = await app.call(`/api/cases/${id}/rules-evaluations/${evaluated.json.rulesEvaluation.id}`);
+  assert.equal(run.status, 200);
+  assert.ok(run.json.solver.smtlib);
+  assert.ok(run.json.reference.steps.every((step) => step.cite));
+  assert.match(run.json.llm_output_hash, /^[0-9a-f]{64}$/);
+  assert.equal((await app.call(`/api/cases/${id}/rules-evaluations/${run.json.id}`, { anonymous: true })).status, 401);
+  assert.equal((await app.call(`/api/cases/${app.caseIdFor('4823')}/rules-evaluations/${run.json.id}`)).status, 404);
+
+  mode = 'invalid';
+  const failed = await app.call(`/api/cases/${id}/evaluate`, { method: 'POST' });
+  assert.equal(failed.status, 503);
+  assert.equal(failed.json.error, 'invalid_rules_assistance');
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM decisions WHERE case_id = ?').get(id).n, 0);
+  assert.equal(app.db.prepare('SELECT status FROM rules_engine_runs WHERE id = ?').get(failed.json.details.rulesEvaluation.id).status, 'failed');
+  assert.equal((await app.call('/api/session')).status, 200);
+
+  const disabled = await app.call('/api/admin/ai-provider-settings', { method: 'PUT', body: {
+    ...enabled.json.policy, revision: enabled.json.revision, enabled: false,
+    profiles: enabled.json.policy.profiles.map(({ adapterAvailable, ...profile }) => profile),
+  } });
+  assert.equal(disabled.status, 200, disabled.text);
+  const off = await app.call(`/api/cases/${id}/evaluate`, { method: 'POST' });
+  assert.equal(off.status, 200, off.text);
+  assert.equal(off.json.rulesEvaluation.llmStatus, 'disabled');
+  assert.equal(calls.length, 2, 'No hidden provider call after an explicit toggle off.');
+  const decision = await app.call(`/api/cases/${id}/decision`, { method: 'POST',
+    headers: { 'idempotency-key': 'human-rules-decision' }, body: { action: 'approve', amount: off.json.calculation.benefit } });
+  assert.equal(decision.status, 201, decision.text);
+  assert.ok(decision.json.decision.rulesRunId);
+  assert.equal((await app.call('/api/audit/verify')).json.ok, true);
+});
+
+test('a reference calculation disagreement fails closed and is recorded', async (t) => {
+  const app = await startTestServer();
+  t.after(() => app.close());
+  const engine = createRulesEngine({ db: app.db, agencyId: 'synthetic-demo', environment: 'synthetic',
+    providerRegistry: createAiProviderRegistry(), providerSettings: { read: () => ({
+      revision: 0, policy: { enabled: false, profiles: [], taskRoutes: {}, clientOverrides: [] },
+    }) } });
+  await assert.rejects(() => engine.evaluateSnap({ caseId: app.caseIdFor('4821'), actor: 'synthetic test',
+    facts: base, rules, reference: { ...calculateSnapBenefit(base, rules), benefit: 9999 } }),
+  { code: 'rules_implementation_conflict' });
+  assert.equal(app.db.prepare("SELECT COUNT(*) AS n FROM rules_engine_runs WHERE status = 'failed'").get().n, 1);
+});
+
+test('staff model calls respect later withdrawal and provider-specific renewal and block unmarked data', async (t) => {
+  let calls = 0;
+  const app = await startTestServer({ aiProviderAdapters: [{
+    id: 'consent-reviewer', displayName: 'Synthetic Consent Reviewer', capabilities: ['text', 'structured-output'],
+    tasks: ['explanation'], validateModelId: (id) => id === 'review-v1',
+    generate: async () => { calls++; return { schemaVersion: 'rules-assistance-v1', summary: 'Check the cited derivation.', flags: [] }; },
+  }] });
+  t.after(() => app.close());
+  const settings = await app.call('/api/admin/ai-provider-settings');
+  assert.equal((await app.call('/api/admin/ai-provider-settings', { method: 'PUT', body: {
+    ...settings.json.policy, revision: settings.json.revision, enabled: true,
+    profiles: [{ profileId: 'review', providerId: 'consent-reviewer', modelId: 'review-v1', enabled: true }],
+    taskRoutes: { ...settings.json.policy.taskRoutes, explanation: 'review' },
+  } })).status, 200);
+  const applicant = await app.applicantSession('4821');
+  const consent = await app.incomeConsent('4821', 'synthetic_payroll', applicant.cookie);
+  assert.equal(consent.status, 201, consent.text);
+  const id = app.caseIdFor('4821');
+  assert.equal((await app.call('/api/applications/4821/income-consent/revoke', {
+    method: 'POST', as: applicant.cookie, body: { consentId: consent.json.consentId },
+  })).status, 200);
+  const blocked = await app.call(`/api/cases/${id}/evaluate`, { method: 'POST' });
+  assert.equal(blocked.status, 409, blocked.text);
+  assert.equal(blocked.json.error, 'income_consent_required');
+  assert.equal(calls, 0);
+  assert.equal((await app.incomeConsent('4821', 'synthetic_payroll', applicant.cookie)).status, 201);
+  assert.equal((await app.call(`/api/cases/${id}/evaluate`, { method: 'POST' })).status, 200);
+  assert.equal(calls, 1);
+  app.db.prepare('UPDATE cases SET is_synthetic = 0 WHERE id = ?').run(id);
+  const realBlocked = await app.call(`/api/cases/${id}/evaluate`, { method: 'POST' });
+  assert.equal(realBlocked.status, 503);
+  assert.equal(realBlocked.json.error, 'real_data_ai_not_authorized');
+  assert.equal(calls, 1);
+});

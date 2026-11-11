@@ -185,21 +185,27 @@ describe('caseworker API', () => {
     const early = await app.call(`/api/cases/${id}/decision`, { method: 'POST', headers: { 'idempotency-key': 'early-decision-4822' }, body: { action: 'approve', amount: 1 } });
     assert.equal(early.status, 409);
     assert.equal(early.json.error, 'case_not_ready');
-    const negative = await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: { amount: -5 } });
+    const negative = await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: { amount: -5, periodStart: '2026-10-01', periodEnd: '2026-10-31', evidenceAttested: true } });
     assert.equal(negative.status, 400);
-    const text = await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: { amount: '1350' } });
+    const text = await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: { amount: '1350', periodStart: '2026-10-01', periodEnd: '2026-10-31', evidenceAttested: true } });
     assert.equal(text.status, 400);
-    const confirmed = await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: { amount: 1350 } });
+    const confirmed = await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: { amount: 1350, periodStart: '2026-10-01', periodEnd: '2026-10-31', evidenceAttested: true } });
     assert.equal(confirmed.status, 200);
     assert.equal(confirmed.json.status, 'ready');
     assert.equal(confirmed.json.calculation.benefit, 47);
-    const twice = await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: { amount: 1350 } });
+    assert.equal(confirmed.json.incomeVerification.status, 'verified');
+    assert.equal(confirmed.json.incomeVerification.reviewedBy, 'Test Caseworker');
+    const twice = await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: { amount: 1350, periodStart: '2026-10-01', periodEnd: '2026-10-31', evidenceAttested: true } });
     assert.equal(twice.status, 409);
   });
 
   test('household facts change the calculation and are written to the history', async () => {
     const id = app.caseIdFor('4824');
-    await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: { amount: 900 } });
+    const unresolved = await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST',
+      body: { amount: 900, periodStart: '2026-10-01', periodEnd: '2026-10-31', evidenceAttested: true } });
+    assert.equal(unresolved.status, 409);
+    assert.equal(unresolved.json.error, 'discrepancy_resolution_required');
+    await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: { amount: 900, periodStart: '2026-10-01', periodEnd: '2026-10-31', evidenceAttested: true, resolutionNote: 'Synthetic source evidence establishes the reviewed amount.' } });
     const before = await app.call(`/api/cases/${id}`);
     assert.equal(before.json.calculation.benefit, 155);
     const changed = await app.call(`/api/cases/${id}/household`, { method: 'PATCH', body: { shelterCosts: 700 } });
@@ -214,7 +220,11 @@ describe('caseworker API', () => {
 
   test('sending a case to a supervisor locks it until it is returned', async () => {
     const id = app.caseIdFor('4826');
-    await app.call('/api/applications/4826/income', { method: 'POST', body: { method: 'employer_record' }, as: (await app.applicantSession('4826')).cookie });
+    const applicant = await app.applicantSession('4826');
+    const consent = await app.incomeConsent('4826', 'synthetic_payroll', applicant.cookie);
+    await app.call('/api/applications/4826/income', {
+      method: 'POST', body: { method: 'employer_record', consentId: consent.json.consentId }, as: applicant.cookie,
+    });
     const sent = await app.call(`/api/cases/${id}/escalate`, { method: 'POST', body: { reason: 'Household reports a shelter cost that needs a second look' } });
     assert.equal(sent.status, 200);
     assert.equal(sent.json.status, 'with_supervisor');
@@ -262,28 +272,45 @@ describe('applicant API', () => {
     assert.equal(found.json.awaitingIncome, true);
   });
 
-  test('the instant check finds a record for 4826 and nothing for an application without one', async () => {
-    const found = await applicantCall('/api/applications/4826/income-lookup', { method: 'POST', body: {} });
+  test('SNAP source lookup is consented, provenance-linked, and isolated from eligibility approval', async () => {
+    const missingConsent = await applicantCall('/api/applications/4826/income-lookup', { method: 'POST', body: {} });
+    assert.equal(missingConsent.status, 400);
+    const consent = await app.incomeConsent('4826', 'synthetic_payroll', applicantCookie);
+    assert.equal(consent.status, 201);
+    assert.equal(consent.json.program, 'SNAP');
+    assert.equal(consent.json.consentVersion, 'snap-income-consent-v2');
+    assert.match(consent.json.consentText, /synthetic SNAP payroll source/i);
+    const found = await applicantCall('/api/applications/4826/income-lookup', {
+      method: 'POST',
+      body: { consentId: consent.json.consentId },
+    });
     assert.equal(found.json.found, true);
     assert.equal(found.json.monthlyPay, 1100);
-    const missing = await applicantCall('/api/applications/4822/income-lookup', { method: 'POST', body: {}, as: (await app.applicantSession('4822')).cookie });
+    assert.equal(found.json.program, 'SNAP');
+    assert.equal(found.json.source.environment, 'synthetic');
+    assert.equal(found.json.source.recordId, 'synthetic-payroll-4826-v1');
+    assert.equal(found.json.verification.status, 'verified');
+    assert.equal(found.json.verification.ruleVersion, 'snap-income-evidence-v1');
+    const missing = await applicantCall('/api/applications/4822/income-lookup', { method: 'POST', body: { consentId: consent.json.consentId }, as: (await app.applicantSession('4822')).cookie });
     assert.equal(missing.status, 409); // already sent
   });
 
-  test('pay stubs: only real photos and PDFs are accepted, and at least one is needed', async () => {
-    const none = await applicantCall('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement' } });
+  test('document uploads require SNAP consent and only supported files are accepted', async () => {
+    const consent = await app.incomeConsent('4826', 'uploaded_document', applicantCookie);
+    const consentId = consent.json.consentId;
+    const none = await applicantCall('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement', consentId } });
     assert.equal(none.status, 409);
     assert.equal(none.json.error, 'no_documents');
-    const text = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.from('just text, not a photo'), headers: { 'x-file-name': 'paystub.png' } });
+    const text = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.from('just text, not a photo'), headers: { 'x-file-name': 'paystub.png', 'x-income-consent-id': consentId } });
     assert.equal(text.status, 415);
-    const empty = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.alloc(0) });
+    const empty = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.alloc(0), headers: { 'x-income-consent-id': consentId } });
     assert.equal(empty.status, 400);
-    const tooBig = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.alloc(10 * 1024 * 1024 + 4096) });
+    const tooBig = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: Buffer.alloc(10 * 1024 * 1024 + 4096), headers: { 'x-income-consent-id': consentId } });
     assert.equal(tooBig.status, 413);
-    const png = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: PNG, headers: { 'x-file-name': encodeURIComponent('october pay stub.png') } });
+    const png = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: PNG, headers: { 'x-file-name': encodeURIComponent('october pay stub.png'), 'x-income-consent-id': consentId } });
     assert.equal(png.status, 201);
     assert.equal(png.json.contentType, 'image/png');
-    const pdf = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: PDF, headers: { 'x-file-name': '..%2F..%2Fescape.pdf' } });
+    const pdf = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: PDF, headers: { 'x-file-name': '..%2F..%2Fescape.pdf', 'x-income-consent-id': consentId } });
     assert.equal(pdf.status, 201);
     assert.equal(pdf.json.name, '....escape.pdf'); // path separators are removed from stored names
     const list = await applicantCall('/api/applications/4826/documents');
@@ -291,20 +318,47 @@ describe('applicant API', () => {
   });
 
   test('sending pay stubs moves the case to the caseworker, who can open the file', async () => {
-    const sent = await applicantCall('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement' } });
+    const consent = await app.incomeConsent('4826', 'uploaded_document', applicantCookie);
+    const sent = await applicantCall('/api/applications/4826/income', {
+      method: 'POST',
+      body: { method: 'pay_statement', consentId: consent.json.consentId },
+    });
     assert.equal(sent.status, 201);
     const id = app.caseIdFor('4826');
     const detail = await app.call(`/api/cases/${id}`);
     assert.equal(detail.json.status, 'needs_confirmation');
     assert.equal(detail.json.documents.length, 2);
+    assert.equal(detail.json.incomeVerification.status, 'unknown');
+    assert.equal(detail.json.incomeVerification.extractionStatus, 'not_configured');
     const file = await app.call(`/api/documents/${detail.json.documents[0].id}`);
     assert.equal(file.status, 200);
     assert.equal(file.headers.get('content-type'), 'image/png');
     assert.equal(file.headers.get('content-security-policy'), 'sandbox');
-    const again = await applicantCall('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement' } });
+    const again = await applicantCall('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement', consentId: consent.json.consentId } });
     assert.equal(again.status, 409);
-    const lateUpload = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: PNG });
+    const lateUpload = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: PNG, headers: { 'x-income-consent-id': consent.json.consentId } });
     assert.equal(lateUpload.status, 409);
+  });
+
+  test('an applicant can withdraw consent before using a SNAP source', async (t) => {
+    const isolatedApp = await startTestServer();
+    t.after(() => isolatedApp.close());
+    const session = await isolatedApp.applicantSession('4826');
+    const consent = await isolatedApp.incomeConsent('4826', 'synthetic_payroll', session.cookie);
+    const revoked = await isolatedApp.call('/api/applications/4826/income-consent/revoke', {
+      as: session.cookie,
+      method: 'POST',
+      body: { consentId: consent.json.consentId },
+    });
+    assert.equal(revoked.status, 200);
+    assert.equal(revoked.json.revoked, true);
+    const lookup = await isolatedApp.call('/api/applications/4826/income-lookup', {
+      as: session.cookie,
+      method: 'POST',
+      body: { consentId: consent.json.consentId },
+    });
+    assert.equal(lookup.status, 409);
+    assert.equal(lookup.json.error, 'income_consent_required');
   });
 });
 

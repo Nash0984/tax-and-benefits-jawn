@@ -34,7 +34,7 @@ async function run(action) {
   } catch (error) {
     if (error instanceof ApiError) {
       showNotice('error', 'That did not work', error.message);
-      if (error.details?.calculated !== undefined || error.status === 409) await refresh({ keepNotice: true });
+      if (error.details?.calculated !== undefined || error.details?.rulesEvaluation || error.status === 409) await refresh({ keepNotice: true });
     } else {
       throw error;
     }
@@ -106,6 +106,103 @@ function compareBox(detail) {
   return h('div', { class: 'box' }, ...rows);
 }
 
+function incomeVerificationPanel(detail) {
+  const verification = detail.incomeVerification;
+  if (!verification) return null;
+  const title = verification.status === 'verified'
+    ? 'Evidence is consistent'
+    : verification.status === 'conflict'
+      ? 'Evidence conflicts with the report'
+      : 'Evidence needs staff review';
+  const message = verification.reasonCode === 'document_extraction_not_configured'
+    ? 'No document-extraction provider is connected in this environment. Read the synthetic file and record the monthly amount and period below.'
+    : verification.extractionStatus === 'candidate'
+      ? 'The configured provider returned suggested facts only. Check each suggestion against the source file, apply the agency’s SNAP budgeting rules, and confirm the amount yourself.'
+    : verification.status === 'verified'
+      ? 'The source amount matches the applicant report. This checks evidence consistency only; a SNAP eligibility decision is still separate.'
+      : verification.status === 'conflict'
+        ? 'The source amount and applicant report differ. Resolve or document the discrepancy before making an eligibility decision.'
+        : 'The available evidence is incomplete or not independently confirmed. Keep this in staff review.';
+  const evidence = verification.evidence ?? {};
+  const rows = [
+    ['Program', verification.program],
+    ['Source adapter', verification.sourceAdapterId ?? 'Not connected'],
+    ['Source record', verification.sourceRecordId ?? 'Not available'],
+    ['Income period', evidence.periodStart && evidence.periodEnd ? `${evidence.periodStart} to ${evidence.periodEnd}` : 'Not recorded'],
+    ['Normalization method', evidence.normalizationMethod ?? 'Not applied'],
+    ['Primary-source citation', evidence.normalizationCitation ?? 'No policy conversion applied by this consistency check'],
+    ['Rule version', verification.ruleVersion],
+    ['Document-extraction action', evidence.aiActionId ?? 'No model extraction was performed'],
+    ['Z3 evaluation reference', evidence.rulesEvaluation?.id ?? 'No evaluation was recorded'],
+    ['LLM rules assistance', evidence.rulesEvaluation?.llmStatus ?? 'Not recorded'],
+    ['Consent version', verification.consentId ? 'Recorded for this SNAP source' : 'Not recorded'],
+  ];
+  const checkLabels = {
+    program_scope: 'Program is SNAP',
+    source_provenance: 'Source provenance is present',
+    normalized_monthly_amount: 'Monthly amount is valid',
+    pay_period: 'Income period is valid',
+    reported_amount_match: 'Amount matches applicant report',
+    document_present: 'Document is present',
+    income_extractor: 'Document extraction provider is connected',
+    human_confirmation: 'Caseworker confirmed the income evidence',
+    candidate_facts_present: 'Candidate income facts are present',
+    unique_period_evidence: 'Duplicate income periods are not being double-counted',
+    consistent_period_amounts: 'Extracted amounts for the same period agree',
+    known_pay_frequency: 'Pay frequency is known',
+  };
+  const extraction = verification.evidence?.extraction ?? verification.evidence?.priorExtraction;
+  const candidates = extraction?.candidate?.items ?? [];
+  const hasWeeklyConversionCandidate = candidates.some((candidate) => ['weekly', 'biweekly'].includes(candidate.payFrequency));
+  const candidateCards = candidates.map((candidate) => h(
+    'div',
+    { class: 'box-row' },
+    h('span', { class: 'label' }, `Provider suggestion · document ${candidate.documentIndex + 1}, page ${candidate.pageNumber}`),
+    h('span', { class: 'value' }, `${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(candidate.grossPayCents / 100)} gross · ${candidate.payFrequency} · ${candidate.payPeriodStart} to ${candidate.payPeriodEnd} · ${Math.round(candidate.confidence * 100)}% model confidence`),
+  ));
+  return h(
+    'div',
+    { class: `message ${verification.status === 'verified' ? 'message-success' : verification.status === 'conflict' ? 'message-warning' : 'message-info'}` },
+    h('strong', {}, title),
+    h('p', {}, message),
+    h('dl', { class: 'verification-facts' }, ...rows.flatMap(([label, value]) => [
+      h('dt', {}, label),
+      h('dd', {}, value ?? 'Not available'),
+    ])),
+    h('ul', { class: 'verification-checks' }, ...verification.checks.map((check) =>
+      h('li', {}, `${check.passed ? 'Passed' : 'Needs review'} — ${checkLabels[check.id] ?? check.id}`),
+    )),
+    evidence.rulesEvaluation?.id ? h('a', {
+      class: 'text-link', href: `/api/cases/${detail.id}/rules-evaluations/${evidence.rulesEvaluation.id}`,
+      target: '_blank', rel: 'noopener',
+    }, 'Open the income rules evaluation audit JSON') : '',
+    evidence.aiActionId ? h('p', {}, h('a', {
+      class: 'text-link', href: `/api/cases/${detail.id}/income-ai-actions/${evidence.aiActionId}`,
+      target: '_blank', rel: 'noopener',
+    }, 'Open the document-extraction action audit JSON')) : '',
+    candidates.length
+      ? h('div', { class: 'box extraction-candidates' },
+        h('div', { class: 'box-title' }, h('strong', {}, 'Unverified provider suggestions'), h('span', {}, `Provider: ${extraction.providerId}. These are not verified facts.`)),
+        ...candidateCards,
+      )
+      : null,
+    hasWeeklyConversionCandidate
+      ? h('p', { class: 'section-note' },
+        'Primary source: ',
+        h('a', {
+          href: 'https://www.ecfr.gov/current/title-7/section-273.10',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+        }, '7 CFR 273.10(c)(2)(i)'),
+        ' describes weekly ×4.3 and biweekly ×2.15 when a full month is anticipated; a State agency PA conversion standard or the exact anticipated monthly amount may apply. This app does not select a state method.',
+      )
+      : null,
+    verification.reviewedBy
+      ? h('p', { class: 'section-note' }, `Reviewed by ${verification.reviewedBy} at ${formatDateTime(verification.reviewedAt)}.`)
+      : null,
+  );
+}
+
 function incomeSection(detail) {
   const { income } = detail;
   const section = h('section', { class: 'section', 'aria-labelledby': 'income-heading' }, h('h2', { id: 'income-heading' }, '1. Income on file'));
@@ -123,12 +220,13 @@ function incomeSection(detail) {
     return section;
   }
 
-  const sourceName = income.source === 'employer_record' ? 'Employer payroll record' : 'Pay statement from the applicant';
+  const sourceName = income.source === 'employer_record' ? 'Synthetic payroll source' : 'Applicant-provided document';
   const sourceText =
     income.source === 'employer_record'
-      ? `Received through the applicant's instant income check${income.employerName ? ` from ${income.employerName}` : ''}.`
-      : 'Uploaded by the applicant. Read it and enter the amount it shows.';
+      ? `Local test fixture${income.employerName ? `: ${income.employerName}` : ''}. No employer or payroll provider was contacted.`
+      : 'Uploaded by the applicant. Read the synthetic file and enter the monthly amount and period established under the agency’s SNAP rules.';
   section.append(h('div', { class: 'box' }, h('div', { class: 'box-title' }, h('strong', {}, sourceName), h('span', {}, sourceText))));
+  if (detail.incomeVerification) section.append(incomeVerificationPanel(detail));
 
   if (income.source === 'pay_statement') {
     const list = detail.documents.length
@@ -151,7 +249,29 @@ function incomeSection(detail) {
   section.append(compareBox(detail));
 
   if (detail.status === 'needs_confirmation') {
-    const input = h('input', { class: 'input', id: 'statement-amount', type: 'number', inputmode: 'numeric', min: '0', step: '1', required: true });
+    const extraction = detail.incomeVerification?.evidence?.extraction ?? detail.incomeVerification?.evidence?.priorExtraction;
+    const candidates = extraction?.candidate?.items ?? [];
+    const singleMonthlyCandidate = candidates.length === 1
+      && candidates[0].payFrequency === 'monthly'
+      && candidates[0].grossPayCents % 100 === 0
+      ? candidates[0]
+      : null;
+    const input = h('input', {
+      class: 'input',
+      id: 'statement-amount',
+      type: 'number',
+      inputmode: 'numeric',
+      min: '0',
+      step: '1',
+      value: singleMonthlyCandidate ? String(singleMonthlyCandidate.grossPayCents / 100) : '',
+      required: true,
+    });
+    const periodStart = h('input', { class: 'input', id: 'statement-period-start', type: 'date', value: singleMonthlyCandidate?.payPeriodStart ?? '', required: true });
+    const periodEnd = h('input', { class: 'input', id: 'statement-period-end', type: 'date', value: singleMonthlyCandidate?.payPeriodEnd ?? '', required: true });
+    const attested = h('input', { id: 'income-evidence-attested', type: 'checkbox', required: true });
+    const resolution = h('textarea', { class: 'input', id: 'income-resolution', maxlength: '1000',
+      required: input.value !== '' && Number(input.value) !== detail.reportedMonthlyIncome });
+    input.addEventListener('input', () => { resolution.required = Number(input.value) !== detail.reportedMonthlyIncome; });
     section.append(
       h(
         'form',
@@ -160,13 +280,30 @@ function incomeSection(detail) {
           onsubmit: (event) => {
             event.preventDefault();
             run(async () => {
-              state.detail = await api(`/api/cases/${detail.id}/income/confirm`, { method: 'POST', body: { amount: Number(input.value) } });
+              state.detail = await api(`/api/cases/${detail.id}/income/confirm`, {
+                method: 'POST',
+                body: {
+                  amount: Number(input.value),
+                  periodStart: periodStart.value,
+                  periodEnd: periodEnd.value,
+                  evidenceAttested: attested.checked,
+                  resolutionNote: resolution.value,
+                },
+              });
               await refresh();
-              showNotice('success', 'Income confirmed', 'The calculation is ready below.');
+              showNotice('success', 'Income review recorded', 'The evidence result and the monthly amount are saved. The eligibility decision remains separate.');
             });
           },
         },
-        h('div', { class: 'field' }, h('label', { for: 'statement-amount' }, 'Monthly amount on the pay statement'), input, h('span', { class: 'hint' }, 'Whole dollars, before taxes.')),
+        h('p', {}, 'Enter the monthly gross amount after applying the agency’s SNAP budgeting method. The evidence consistency check does not choose a state conversion rule.'),
+        h('div', { class: 'form-grid' },
+          h('div', { class: 'field' }, h('label', { for: 'statement-amount' }, 'Monthly gross amount established'), input, h('span', { class: 'hint' }, 'Whole dollars, before taxes.')),
+          h('div', { class: 'field' }, h('label', { for: 'statement-period-start' }, 'Income period starts'), periodStart),
+          h('div', { class: 'field' }, h('label', { for: 'statement-period-end' }, 'Income period ends'), periodEnd),
+        ),
+        h('div', { class: 'field' }, h('label', { for: 'income-evidence-attested' }, attested, ' I reviewed the original source evidence and established this monthly amount under the agency’s SNAP policy.')),
+        h('div', { class: 'field' }, h('label', { for: 'income-resolution' }, 'Discrepancy resolution'),
+          resolution, h('span', { class: 'hint' }, 'Required if the reviewed amount differs from the applicant report. Explain the evidence and how the discrepancy was resolved.')),
         h('div', { class: 'button-row' }, h('button', { class: 'button', type: 'submit' }, 'Confirm income')),
       ),
     );
@@ -262,6 +399,29 @@ function calculationSection(detail) {
     { class: 'section', 'aria-labelledby': 'calculation-heading' },
     h('h2', { id: 'calculation-heading' }, '2. How the benefit is calculated'),
     h('p', { class: 'section-note' }, `Rules: ${calculation.ruleSetId}. Open a step to see its rule.`),
+    h('div', { class: 'box', id: 'rules-engine-status' },
+      h('h3', {}, 'Rules execution and AI assistance'),
+      h('p', {}, detail.rulesEvaluation && !detail.rulesEvaluation.stale
+        ? `Z3: ${detail.rulesEvaluation.solverStatus ?? 'not completed'}. Alternative-result check: ${detail.rulesEvaluation.counterexampleStatus ?? 'not completed'}. LLM assistance: ${detail.rulesEvaluation.llmStatus}.`
+        : 'The amounts below are a reference calculation. A fresh Z3 evaluation runs before any staff decision; LLM assistance follows agency controls.'),
+      detail.rulesEvaluation?.stale ? h('p', { class: 'section-note' }, 'Facts, rules, or provider settings changed; the previous evaluation is not current.') : '',
+      detail.rulesEvaluation?.summary ? h('div', {},
+        h('strong', {}, 'AI-generated review summary — advisory, not a legal proof'),
+        h('p', {}, detail.rulesEvaluation.summary)) : '',
+      ...(detail.rulesEvaluation?.flags ?? []).map((flag) => h('p', { class: 'section-note' }, `AI review flag: ${flag.ruleId} — ${flag.reasonCode}. Staff must assess this advisory flag.`)),
+      detail.rulesEvaluation
+        ? h('a', { class: 'text-link', href: `/api/cases/${detail.id}/rules-evaluations/${detail.rulesEvaluation.id}`, target: '_blank', rel: 'noopener' }, 'Open the evaluation audit JSON')
+        : '',
+      detail.status !== 'decided' ? h('div', { class: 'button-row' },
+        h('button', { class: 'button button-secondary', type: 'button', onclick: (event) => {
+          event.currentTarget.disabled = true;
+          run(async () => {
+            state.detail = await api(`/api/cases/${detail.id}/evaluate`, { method: 'POST' });
+            showNotice('success', 'Rules evaluated', 'Z3 checked the loaded SNAP rules. Final approval remains with authorized staff.');
+          });
+        } }, 'Evaluate rules and configured AI assistance')) : '',
+      h('p', { class: 'section-note' }, 'A satisfiable constraint model is not itself a benefit approval or proof of legal completeness. Loaded policy coverage, evidence, and the staff decision remain distinct.'),
+    ),
     h(
       'div',
       { class: 'steps' },

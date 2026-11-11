@@ -258,6 +258,19 @@ export function createAiProviderSettings({ db, agencyId, providerRegistry, clock
         configurationError = 'Saved provider settings could not be read. AI routing is disabled; save the displayed defaults to replace them. Sign-in and other agency functions are unaffected.';
       }
     }
+    const incomeRoute = resolveAiProviderRoute(policy, 'income_extraction', agencyId);
+    const incomeProfile = incomeRoute.profileId
+      ? policy.profiles.find((profile) => profile.profileId === incomeRoute.profileId)
+      : null;
+    const incomeExtractionAvailable = Boolean(
+      incomeRoute.enabled
+      && incomeProfile?.enabled
+      && providerRegistry.supports(incomeProfile.providerId, 'income_extraction', incomeProfile.modelId),
+    );
+    const rulesRoute = resolveAiProviderRoute(policy, 'explanation', agencyId);
+    const rulesProfile = policy.profiles.find((profile) => profile.profileId === rulesRoute.profileId);
+    const rulesAssistanceAvailable = Boolean(rulesRoute.enabled && rulesProfile?.enabled
+      && providerRegistry.supports(rulesProfile.providerId, 'explanation', rulesProfile.modelId));
     return {
       agencyId,
       revision: row?.revision ?? 0,
@@ -276,8 +289,8 @@ export function createAiProviderSettings({ db, agencyId, providerRegistry, clock
         label: AI_TASKS[taskId].label,
         capabilities: [...AI_TASKS[taskId].capabilities],
       }])),
-      executionAvailable: false,
-      notice: 'No model calls are enabled in this development build. Provider settings cannot affect sign-in, owner access, benefit rules, or application submission.',
+      executionAvailable: incomeExtractionAvailable || rulesAssistanceAvailable,
+      notice: `SNAP extraction: ${incomeExtractionAvailable ? 'enabled with named-provider applicant consent' : 'off'}. LLM rules assistance: ${rulesAssistanceAvailable ? 'enabled' : 'off'}. Z3 rules execution remains required. Turning LLM assistance off is explicit and audited; an enabled provider failure does not silently switch it off. Final eligibility decisions remain with authorized staff. Owner sign-in and settings recovery are independent.`,
     };
   }
 

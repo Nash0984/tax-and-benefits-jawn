@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS cases (
   dependent_care INTEGER NOT NULL DEFAULT 0 CHECK (dependent_care >= 0),
   medical_expenses INTEGER NOT NULL DEFAULT 0 CHECK (medical_expenses >= 0),
   reported_monthly_income INTEGER NOT NULL CHECK (reported_monthly_income >= 0),
+  is_synthetic INTEGER NOT NULL DEFAULT 0 CHECK (is_synthetic IN (0, 1)),
   status TEXT NOT NULL CHECK (status IN ('awaiting_applicant', 'needs_confirmation', 'ready', 'decided', 'with_supervisor')),
   created_at TEXT NOT NULL
 );
@@ -30,6 +31,100 @@ CREATE TABLE IF NOT EXISTS income_records (
   confirmed_by TEXT,
   confirmed_at TEXT
 );
+
+CREATE TABLE IF NOT EXISTS income_consents (
+  id TEXT PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  program TEXT NOT NULL CHECK (program = 'SNAP'),
+  source_mode TEXT NOT NULL CHECK (source_mode IN ('synthetic_payroll', 'uploaded_document')),
+  consent_version TEXT NOT NULL,
+  consent_text TEXT NOT NULL,
+  provider_id TEXT,
+  provider_name TEXT,
+  provider_model_id TEXT,
+  rules_provider_id TEXT,
+  rules_model_id TEXT,
+  accepted_at TEXT NOT NULL,
+  revoked_at TEXT
+);
+
+CREATE INDEX IF NOT EXISTS income_consents_case ON income_consents (case_id, accepted_at);
+CREATE TABLE IF NOT EXISTS income_processing_locks (
+  case_id INTEGER PRIMARY KEY REFERENCES cases (id),
+  token TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ai_income_actions (
+  id TEXT PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  consent_id TEXT NOT NULL REFERENCES income_consents (id),
+  program TEXT NOT NULL CHECK (program = 'SNAP'),
+  provider_id TEXT NOT NULL,
+  model_id TEXT NOT NULL,
+  policy_revision INTEGER NOT NULL,
+  prompt_version TEXT NOT NULL,
+  prompt_hash TEXT NOT NULL,
+  instructions_text TEXT NOT NULL,
+  schema_version TEXT NOT NULL,
+  input_manifest_json TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('started', 'succeeded', 'failed')),
+  output_json TEXT CHECK (output_json IS NULL OR length(output_json) <= 65536),
+  output_hash TEXT,
+  error_code TEXT,
+  started_at TEXT NOT NULL,
+  completed_at TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ai_income_action_inflight ON ai_income_actions (case_id) WHERE status = 'started';
+
+CREATE TABLE IF NOT EXISTS rules_engine_runs (
+  id TEXT PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  program TEXT NOT NULL CHECK (program = 'SNAP'),
+  kind TEXT NOT NULL CHECK (kind IN ('snap', 'income', 'candidate')),
+  input_hash TEXT NOT NULL,
+  input_json TEXT NOT NULL,
+  reference_json TEXT NOT NULL,
+  compiler_version TEXT NOT NULL,
+  rule_version TEXT NOT NULL,
+  policy_revision INTEGER NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('started', 'completed', 'failed')),
+  solver_json TEXT,
+  llm_status TEXT NOT NULL,
+  provider_id TEXT,
+  model_id TEXT,
+  prompt_version TEXT,
+  prompt_hash TEXT,
+  instructions_text TEXT,
+  llm_input_json TEXT,
+  llm_authority_json TEXT,
+  llm_output_json TEXT,
+  llm_output_hash TEXT,
+  error_code TEXT,
+  started_at TEXT NOT NULL,
+  completed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS rules_engine_case ON rules_engine_runs (case_id, kind, started_at);
+
+CREATE TABLE IF NOT EXISTS income_verification_runs (
+  id TEXT PRIMARY KEY,
+  case_id INTEGER NOT NULL REFERENCES cases (id),
+  program TEXT NOT NULL CHECK (program = 'SNAP'),
+  source_adapter_id TEXT,
+  source_record_id TEXT,
+  outcome TEXT NOT NULL CHECK (outcome IN ('verified', 'conflict', 'unknown')),
+  reason_code TEXT NOT NULL,
+  rule_version TEXT NOT NULL,
+  consent_id TEXT REFERENCES income_consents (id),
+  extraction_status TEXT NOT NULL CHECK (extraction_status IN ('not_used', 'not_configured', 'candidate', 'failed', 'manual_review')),
+  evidence_json TEXT NOT NULL,
+  checks_json TEXT NOT NULL,
+  reviewed_by TEXT,
+  reviewed_at TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS income_verification_case ON income_verification_runs (case_id, created_at);
 
 CREATE TABLE IF NOT EXISTS documents (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -54,6 +149,7 @@ CREATE TABLE IF NOT EXISTS decisions (
   decided_by TEXT NOT NULL,
   decided_at TEXT NOT NULL,
   idempotency_key TEXT NOT NULL UNIQUE,
+  rules_run_id TEXT REFERENCES rules_engine_runs (id),
   reopened_at TEXT,
   reopened_by TEXT,
   reopen_reason TEXT
@@ -286,6 +382,23 @@ function addConsentExpiry(db) {
   }
 }
 
+function addIncomeConsentProviderColumns(db) {
+  const columns = db.prepare('PRAGMA table_info(income_consents)').all().map((column) => column.name);
+  if (!columns.includes('provider_id')) db.exec('ALTER TABLE income_consents ADD COLUMN provider_id TEXT');
+  if (!columns.includes('provider_name')) db.exec('ALTER TABLE income_consents ADD COLUMN provider_name TEXT');
+  if (!columns.includes('provider_model_id')) db.exec('ALTER TABLE income_consents ADD COLUMN provider_model_id TEXT');
+  if (!columns.includes('rules_provider_id')) db.exec('ALTER TABLE income_consents ADD COLUMN rules_provider_id TEXT');
+  if (!columns.includes('rules_model_id')) db.exec('ALTER TABLE income_consents ADD COLUMN rules_model_id TEXT');
+  const caseColumns = db.prepare('PRAGMA table_info(cases)').all().map((column) => column.name);
+  if (!caseColumns.includes('is_synthetic')) db.exec('ALTER TABLE cases ADD COLUMN is_synthetic INTEGER NOT NULL DEFAULT 0 CHECK (is_synthetic IN (0, 1))');
+  const decisionColumns = db.prepare('PRAGMA table_info(decisions)').all().map((column) => column.name);
+  if (!decisionColumns.includes('rules_run_id')) db.exec('ALTER TABLE decisions ADD COLUMN rules_run_id TEXT REFERENCES rules_engine_runs (id)');
+  const rulesColumns = db.prepare('PRAGMA table_info(rules_engine_runs)').all().map((column) => column.name);
+  if (!rulesColumns.includes('reference_json')) db.exec("ALTER TABLE rules_engine_runs ADD COLUMN reference_json TEXT NOT NULL DEFAULT '{}'");
+  if (!rulesColumns.includes('instructions_text')) db.exec('ALTER TABLE rules_engine_runs ADD COLUMN instructions_text TEXT');
+  if (!rulesColumns.includes('llm_authority_json')) db.exec('ALTER TABLE rules_engine_runs ADD COLUMN llm_authority_json TEXT');
+}
+
 export function openDatabase(path) {
   const db = new DatabaseSync(path);
   db.exec('PRAGMA foreign_keys = ON');
@@ -294,6 +407,7 @@ export function openDatabase(path) {
   db.exec(SUPPORT_SCHEMA);
   addReviewColumns(db);
   addConsentExpiry(db);
+  addIncomeConsentProviderColumns(db);
   const staffColumns = db.prepare('PRAGMA table_info(staff_users)').all().map((column) => column.name);
   if (!staffColumns.includes('is_owner')) {
     db.exec("ALTER TABLE staff_users ADD COLUMN is_owner INTEGER NOT NULL DEFAULT 0 CHECK (is_owner IN (0, 1) AND (is_owner = 0 OR role = 'admin'))");

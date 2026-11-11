@@ -7,6 +7,11 @@ const state = {
   agencyName: 'the agency',
   method: '',
   found: null,
+  verification: null,
+  consentId: null,
+  consentMode: null,
+  consentNotices: {},
+  consentNoticeIds: {},
   lookupDone: false,
   right: 'yes',
   documents: [],
@@ -16,8 +21,22 @@ const state = {
 };
 const signOutButton = document.getElementById('applicant-sign-out');
 
+function readConsentState(application) {
+  state.consentNotices = application.incomeConsentNotices ?? {};
+  state.consentNoticeIds = application.incomeConsentNoticeIds ?? {};
+  state.latestConsent = application.latestIncomeConsent;
+  state.submittedSourceMode = application.incomeSourceMode;
+  const consent = application.latestIncomeConsent;
+  state.consentId = consent && !consent.revoked ? consent.id : null;
+  state.consentMode = consent && !consent.revoked ? consent.sourceMode : null;
+}
+
 function clearApplicant(message = '') {
-  Object.assign(state, { step: 'find', applicationNumber: '', method: '', found: null, lookupDone: false, right: 'yes', documents: [], uploading: false, error: message, signedIn: false });
+  Object.assign(state, {
+    step: 'find', applicationNumber: '', method: '', found: null, verification: null,
+    consentId: null, consentMode: null, consentNotices: {}, consentNoticeIds: {}, lookupDone: false,
+    right: 'yes', documents: [], uploading: false, error: message, signedIn: false,
+  });
   signOutButton.hidden = true;
   render();
 }
@@ -95,6 +114,9 @@ function findStep() {
           signOutButton.hidden = false;
           lastActivity = Date.now();
           const application = await api(`/api/applications/${encodeURIComponent(state.applicationNumber)}`);
+          state.consentNotices = application.incomeConsentNotices ?? {};
+          state.consentNoticeIds = application.incomeConsentNoticeIds ?? {};
+          readConsentState(application);
           if (!application.awaitingIncome) {
             go('done');
             return;
@@ -116,6 +138,16 @@ function findStep() {
 }
 
 function chooseStep() {
+  const sourceMode = state.method === 'auto' ? 'synthetic_payroll' : 'uploaded_document';
+  const consentText = h('p', { class: 'section-note' }, state.method
+    ? (state.consentNotices[sourceMode] ?? 'Review the SNAP income data notice before continuing.')
+    : 'Choose a source to review its SNAP-specific consent notice.');
+  const consentCheckbox = h('input', {
+    type: 'checkbox',
+    id: 'income-consent',
+    checked: state.consentId !== null && state.consentMode === sourceMode,
+    disabled: !state.method,
+  });
   const choice = (value, title, text) =>
     h(
       'label',
@@ -128,6 +160,10 @@ function chooseStep() {
         onchange: () => {
           state.method = value;
           state.error = '';
+          const selectedMode = value === 'auto' ? 'synthetic_payroll' : 'uploaded_document';
+          consentCheckbox.disabled = false;
+          consentCheckbox.checked = state.consentId !== null && state.consentMode === selectedMode;
+          consentText.textContent = state.consentNotices[selectedMode] ?? 'Review the SNAP income data notice before continuing.';
         },
       }),
       h('span', {}, h('span', { class: 'choice-title' }, title), h('span', { class: 'choice-text' }, text)),
@@ -141,13 +177,46 @@ function chooseStep() {
           fail(new ApiError(400, 'choice', 'Choose one way to show your income.'));
           return;
         }
+        const selectedSourceMode = state.method === 'auto' ? 'synthetic_payroll' : 'uploaded_document';
+        if (!(state.consentId && state.consentMode === selectedSourceMode)) {
+          if (!consentCheckbox.checked) {
+            fail(new ApiError(400, 'income_consent_required', 'Review and accept the SNAP income notice to continue.'));
+            return;
+          }
+          try {
+            const consent = await api(`/api/applications/${state.applicationNumber}/income-consent`, {
+              method: 'POST',
+              body: {
+                accepted: true,
+                sourceMode: selectedSourceMode,
+                noticeId: state.consentNoticeIds[selectedSourceMode],
+              },
+            });
+            state.consentId = consent.consentId;
+            state.consentMode = consent.sourceMode;
+          } catch (error) {
+            if (error instanceof ApiError && error.code === 'income_notice_changed') {
+              const updated = await api(`/api/applications/${state.applicationNumber}`);
+              state.consentNotices = updated.incomeConsentNotices;
+              state.consentNoticeIds = updated.incomeConsentNoticeIds;
+              state.consentId = null;
+              state.consentMode = null;
+            }
+            fail(error);
+            return;
+          }
+        }
         if (state.method === 'docs') {
           go('docs');
           return;
         }
         try {
-          const lookup = await api(`/api/applications/${state.applicationNumber}/income-lookup`, { method: 'POST', body: {} });
+          const lookup = await api(`/api/applications/${state.applicationNumber}/income-lookup`, {
+            method: 'POST',
+            body: { consentId: state.consentId },
+          });
           state.found = lookup.found ? lookup : null;
+          state.verification = lookup.verification ?? null;
           state.lookupDone = true;
           state.right = 'yes';
           go('review-auto');
@@ -157,17 +226,44 @@ function chooseStep() {
       },
     },
     h('h1', {}, 'How do you want to show your income?'),
-    h('p', {}, 'We need to see what you earn from your job. Choose the way that is easier for you. You can change your mind before you send.'),
+    h('p', {}, 'Choose the synthetic SNAP income source you want to use. This build uses test records and test files; it is designed for agency-configured sources, but no real provider is connected here.'),
     h(
       'fieldset',
       {},
       h('legend', { class: 'visually-hidden' }, 'Choose how to show your income'),
-      choice('auto', 'Check my income for me', 'We look up your pay from your employer. It takes about 2 minutes. You see what we found before it goes anywhere.'),
-      choice('docs', 'Upload my pay stubs', 'Take photos of your recent pay stubs or choose files from your computer. A caseworker reads them. Have them ready.'),
+      choice('auto', 'Use a synthetic payroll record', 'This reads a local test fixture, not an employer or payroll company. You can review what it found before sending it to staff.'),
+      choice('docs', 'Upload a synthetic test file', 'Use a fabricated pay statement only. Any agency-configured AI provider is named in the consent notice; staff must review the evidence.'),
+    ),
+    h(
+      'div',
+      { class: 'consent-panel' },
+      h('label', { class: 'check', for: 'income-consent' }, consentCheckbox, 'I agree to the following SNAP-only use:'),
+      consentText,
     ),
     errorBox(),
-    h('p', { class: 'section-note' }, `Authorized staff at ${state.agencyName} can review this test information. It does not establish eligibility or a real benefit. You can stop at any step.`),
-    button(state.method === 'auto' ? 'Check my income' : state.method === 'docs' ? 'Add my pay stubs' : 'Continue to the next step', { type: 'submit' }),
+    h('p', { class: 'section-note' }, `Authorized staff at ${state.agencyName} can review this SNAP information. An evidence match is not an eligibility decision or a benefit award.`),
+    h('div', { class: 'button-row' },
+      button(state.method === 'auto' ? 'Check synthetic source' : state.method === 'docs' ? 'Add synthetic file' : 'Continue to the next step', { type: 'submit' }),
+      state.consentId
+        ? button('Withdraw consent', {
+          secondary: true,
+          onclick: async () => {
+            try {
+              await api(`/api/applications/${state.applicationNumber}/income-consent/revoke`, {
+                method: 'POST',
+                body: { consentId: state.consentId },
+              });
+              state.consentId = null;
+              state.consentMode = null;
+              state.error = 'Consent withdrawn. Review the notice again before using an income source.';
+              render();
+            } catch (error) {
+              fail(error);
+            }
+          },
+        })
+        : null,
+    ),
   );
 }
 
@@ -177,8 +273,8 @@ function reviewAutoStep() {
       'div',
       { class: 'applicant-block' },
       h('h1', {}, 'We could not find your pay'),
-      h('div', { class: 'message message-warning' }, h('strong', {}, 'No pay record matched your name.'), h('p', {}, 'You can upload your pay stubs instead.')),
-      h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), button('Upload pay stubs', { onclick: () => { state.method = 'docs'; go('docs'); } })),
+      h('div', { class: 'message message-warning' }, h('strong', {}, 'No synthetic source record matched this application.'), h('p', {}, 'You can use a synthetic test file instead.')),
+      h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), button('Use a synthetic test file', { onclick: () => { state.method = 'docs'; go('choose'); } })),
     );
   }
   const radio = (value, label) =>
@@ -192,11 +288,17 @@ function reviewAutoStep() {
       },
     },
     h('h1', {}, 'Is this your pay?'),
-    h('p', {}, 'We found one job that matches your name.'),
-    h('dl', { class: 'pay-card' }, h('dt', {}, 'Employer'), h('dd', {}, state.found.employerName), h('dt', {}, 'Pay before taxes'), h('dd', { class: 'pay-figure' }, `${dollars(state.found.monthlyPay)} per month`)),
+    h('p', {}, 'This local synthetic SNAP source returned one test record. It is not a real employer or payroll verification.'),
+    h('dl', { class: 'pay-card' },
+      h('dt', {}, 'Source record'), h('dd', {}, state.found.source.recordId),
+      h('dt', {}, 'Synthetic employer label'), h('dd', {}, state.found.employerName),
+      h('dt', {}, 'Monthly gross income'), h('dd', { class: 'pay-figure' }, `${dollars(state.found.monthlyPay)} per month`),
+      h('dt', {}, 'Income period'), h('dd', {}, `${state.found.source.periodStart} to ${state.found.source.periodEnd}`),
+      h('dt', {}, 'Consistency check'), h('dd', {}, state.verification.status === 'verified' ? 'Synthetic source matches the applicant report' : state.verification.status === 'conflict' ? 'Amounts differ; staff review required' : 'Needs staff review'),
+    ),
     h('fieldset', {}, h('legend', {}, 'Is this right?'), radio('yes', 'Yes, this is my pay'), radio('no', 'No, this is not right')),
     state.right === 'no'
-      ? h('div', { class: 'message message-warning' }, h('p', {}, 'No problem. You can upload your pay stubs instead.'), button('Upload pay stubs', { onclick: () => { state.method = 'docs'; go('docs'); } }))
+      ? h('div', { class: 'message message-warning' }, h('p', {}, 'No problem. You can use a synthetic test file instead.'), button('Use a synthetic test file', { onclick: () => { state.method = 'docs'; go('choose'); } }))
       : null,
     h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), state.right === 'yes' ? button('Yes, review and send', { type: 'submit' }) : null),
   );
@@ -217,7 +319,14 @@ function docsStep() {
       render();
       for (const file of files) {
         try {
-          await api(`/api/applications/${state.applicationNumber}/documents`, { method: 'POST', rawBody: file, headers: { 'x-file-name': encodeURIComponent(file.name) } });
+          await api(`/api/applications/${state.applicationNumber}/documents`, {
+            method: 'POST',
+            rawBody: file,
+            headers: {
+              'x-file-name': encodeURIComponent(file.name),
+              'x-income-consent-id': state.consentId ?? '',
+            },
+          });
         } catch (error) {
           state.error = `${file.name}: ${error instanceof ApiError ? error.message : 'could not be added.'}`;
           break;
@@ -246,10 +355,10 @@ function docsStep() {
       },
     },
     h('h1', {}, 'Add your pay stubs'),
-    h('p', {}, 'Add your most recent pay stubs. Make sure your name, the dates and the pay amount are easy to read.'),
+    h('p', {}, 'Add a fabricated test pay statement only, never real household data. A configured AI extractor can suggest facts; a caseworker must review the evidence and confirm the monthly amount.'),
     picker,
     h('label', { class: 'button button-secondary', for: 'pay-stub-files', role: 'button' }, state.uploading ? 'Adding...' : 'Add a pay stub'),
-    h('p', { class: 'section-note' }, 'Photos (JPG or PNG) or PDF files, up to 10 MB each.'),
+    h('p', { class: 'section-note' }, 'Photos (JPG or PNG) or PDF files, up to 10 MB each. The file is stored in this agency’s separate test workspace.'),
     state.documents.length
       ? h('ul', { class: 'file-list' }, ...state.documents.map((document) => h('li', {}, h('span', {}, document.name), h('span', { class: 'ok' }, 'Added'))))
       : null,
@@ -261,15 +370,22 @@ function docsStep() {
 function sendStep() {
   const summary =
     state.method === 'auto' && state.found
-      ? `${state.found.employerName}: ${dollars(state.found.monthlyPay)} per month, found by the instant check`
-      : `${state.documents.length} pay stub${state.documents.length === 1 ? '' : 's'} to be read by a caseworker`;
+      ? `${dollars(state.found.monthlyPay)} per month from synthetic source ${state.found.source.recordId}`
+      : `${state.documents.length} synthetic test file${state.documents.length === 1 ? '' : 's'} for caseworker review`;
   return h(
     'form',
     {
       onsubmit: async (event) => {
         event.preventDefault();
         try {
-          await api(`/api/applications/${state.applicationNumber}/income`, { method: 'POST', body: { method: state.method === 'auto' ? 'employer_record' : 'pay_statement' } });
+          await api(`/api/applications/${state.applicationNumber}/income`, {
+            method: 'POST',
+            body: {
+              method: state.method === 'auto' ? 'employer_record' : 'pay_statement',
+              consentId: state.consentId,
+            },
+          });
+          readConsentState(await api(`/api/applications/${state.applicationNumber}`));
           go('done');
         } catch (error) {
           fail(error);
@@ -278,20 +394,58 @@ function sendStep() {
     },
     h('h1', {}, 'Review and send'),
     h('div', { class: 'pay-card' }, h('dl', {}, h('dt', {}, 'Income you are sending'), h('dd', {}, summary))),
-    h('p', { class: 'section-note' }, 'By sending, you say the information is true. A caseworker will look at it.'),
+    h('p', { class: 'section-note' }, 'By sending, you confirm this is synthetic test information. A staff member reviews conflicts and makes any eligibility decision; this step does not approve benefits.'),
     errorBox(),
     h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go(state.method === 'auto' ? 'review-auto' : 'docs') }), button('Send to my caseworker', { type: 'submit' })),
   );
+}
+
+function ongoingConsentPanel() {
+  const mode = state.submittedSourceMode;
+  if (!mode) return null;
+  const latest = state.latestConsent;
+  const accepted = latest && !latest.revoked && latest.current;
+  const checkbox = h('input', { type: 'checkbox', id: 'renew-income-consent', required: true });
+  return h('section', { class: 'section consent-panel', 'aria-labelledby': 'ongoing-consent-heading' },
+    h('h2', { id: 'ongoing-consent-heading' }, 'Income-processing permission'),
+    h('p', {}, state.consentNotices[mode]),
+    h('p', {}, accepted ? 'Your current notice is accepted.' : latest?.revoked
+      ? 'Permission has been withdrawn. Further model processing is blocked.' : 'Review and accept the current provider notice before further model processing.'),
+    !accepted ? h('form', { onsubmit: async (event) => {
+      event.preventDefault();
+      try {
+        await api(`/api/applications/${state.applicationNumber}/income-consent`, { method: 'POST',
+          body: { accepted: checkbox.checked, sourceMode: mode, noticeId: state.consentNoticeIds[mode] } });
+        readConsentState(await api(`/api/applications/${state.applicationNumber}`));
+        state.error = '';
+        render();
+      } catch (error) {
+        readConsentState(await api(`/api/applications/${state.applicationNumber}`));
+        fail(error);
+      }
+    } }, h('label', { for: 'renew-income-consent' }, checkbox, ' I accept the current SNAP income-processing notice.'),
+    button('Accept current notice', { type: 'submit' })) : null,
+    latest && !latest.revoked ? button('Withdraw processing permission', { secondary: true, onclick: async () => {
+      try {
+        await api(`/api/applications/${state.applicationNumber}/income-consent/revoke`, { method: 'POST', body: { consentId: latest.id } });
+        readConsentState(await api(`/api/applications/${state.applicationNumber}`));
+        state.error = '';
+        render();
+      } catch (error) { fail(error); }
+    } }) : null,
+    h('p', { class: 'section-note' }, 'Withdrawal stops future model calls and attempts to cancel calls still running. It cannot recall data already transmitted or erase the existing case and audit records.'),
+    errorBox());
 }
 
 function doneStep() {
   return h(
     'div',
     { class: 'applicant-block' },
-    h('div', { class: 'message message-success' }, h('h1', {}, 'Income recorded in the demo'), h('p', {}, `Synthetic application ${state.applicationNumber}`)),
+    h('div', { class: 'message message-success' }, h('h1', {}, 'Income received for staff review'), h('p', {}, `Synthetic SNAP application ${state.applicationNumber}`)),
     h('h2', {}, 'What happens next'),
     h('p', {}, 'The record is available in this development app for staff review. No application was sent to a government authority. This flow does not send a text message or mail a decision letter.'),
     h('p', {}, 'To correct the test record, ask the person who supplied your access code and give your synthetic application number.'),
+    ongoingConsentPanel(),
     h('a', { href: '/programs/' }, 'Find official program application options'),
   );
 }
@@ -300,8 +454,8 @@ function render() {
   const steps = { find: findStep, choose: chooseStep, 'review-auto': reviewAutoStep, docs: docsStep, send: sendStep, done: doneStep };
   app.replaceChildren(
     h('div', { class: 'message message-warning', id: 'development-notice', role: 'note' },
-      h('strong', {}, 'Development demo — synthetic data only'),
-      h('p', {}, 'Do not enter real household or medical information or upload real pay stubs. This SNAP income-review demo does not submit a government application.')),
+      h('strong', {}, 'Development environment — synthetic data only'),
+      h('p', {}, 'Do not enter real household or medical information or upload real pay stubs. This build uses test data and does not connect to employers or government systems or submit an official application.')),
     ...[progress(), steps[state.step]()].filter(Boolean),
   );
   app.querySelector('h1')?.setAttribute('tabindex', '-1');
@@ -324,6 +478,9 @@ try {
     state.signedIn = true;
     signOutButton.hidden = false;
     const application = await api(`/api/applications/${state.applicationNumber}`);
+      state.consentNotices = application.incomeConsentNotices ?? {};
+      state.consentNoticeIds = application.incomeConsentNoticeIds ?? {};
+    readConsentState(application);
     state.documents = (await api(`/api/applications/${state.applicationNumber}/documents`)).documents;
     state.step = application.awaitingIncome ? 'choose' : 'done';
   }

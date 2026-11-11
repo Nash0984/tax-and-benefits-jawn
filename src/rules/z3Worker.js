@@ -1,0 +1,118 @@
+import { parentPort, workerData } from 'node:worker_threads';
+import { init, killThreads } from 'z3-solver';
+import { validateFacts, valueForSize, standardDeductionForSize } from '../calculation/calculateSnapBenefit.js';
+import { isValidIncomeDate } from '../income/incomeEvidence.js';
+
+const api = await init();
+try {
+  // The 5.4.1 JS binding checks context options before its context pointer exists.
+  // Set proof production on this worker's isolated Z3 module instead.
+  api.setParam('proof', 'true');
+  const c = new api.Context('benefits');
+  const solver = new c.Solver();
+  solver.set('timeout', 5000);
+  const values = {};
+  const integer = (name, value) => {
+    const v = c.Int.const(name);
+    solver.add(v.eq(value));
+    values[name] = v;
+    return v;
+  };
+  const derived = (name, expression) => {
+    const v = c.Int.const(name);
+    solver.add(v.eq(expression));
+    values[name] = v;
+    return v;
+  };
+  const max = (a, b) => c.If(c.Int.val(a).ge(b), a, b);
+  const nonnegative = (a) => c.If(a.ge(0), a, 0);
+  const { kind, facts, rules } = workerData;
+  if (kind === 'snap') {
+    validateFacts(facts);
+    const earned = integer('earned_income', facts.earnedIncome);
+    const unearned = integer('unearned_income', facts.unearnedIncome);
+    const care = integer('dependent_care', facts.dependentCare);
+    const medical = integer('medical_expenses', facts.medicalExpenses);
+    const shelter = integer('shelter_costs', facts.shelterCosts);
+    const gross = derived('gross_income', earned.add(unearned));
+    const earnedDeduction = derived('earned_deduction', earned.mul(rules.earnedIncomeDeductionPercent).add(50).div(100));
+    const medicalDeduction = derived('medical_deduction',
+      facts.hasElderlyOrDisabledMember ? nonnegative(medical.sub(rules.excessMedicalThreshold)) : c.Int.val(0));
+    const beforeShelter = derived('income_before_shelter', nonnegative(gross
+      .sub(earnedDeduction).sub(standardDeductionForSize(rules, facts.householdSize)).sub(medicalDeduction).sub(care)));
+    const half = derived('half_income', beforeShelter.mul(rules.excessShelterHalfIncomePercent).add(50).div(100));
+    const excess = nonnegative(shelter.sub(half));
+    const shelterDeduction = derived('shelter_deduction', facts.hasElderlyOrDisabledMember ? excess
+      : c.If(excess.le(rules.maximumExcessShelterDeduction), excess, rules.maximumExcessShelterDeduction));
+    const net = derived('net_income', nonnegative(beforeShelter.sub(shelterDeduction)));
+    const share = derived('household_share', net.mul(rules.householdSharePercent).add(99).div(100));
+    const allotment = derived('allotment_before_minimum', c.Int.val(valueForSize(rules.maximumAllotment, facts.householdSize)).sub(share));
+    const grossFails = facts.categoricallyEligible || facts.hasElderlyOrDisabledMember
+      ? c.Bool.val(false) : gross.gt(valueForSize(rules.grossMonthlyIncomeLimit, facts.householdSize));
+    const netFails = facts.categoricallyEligible ? c.Bool.val(false) : net.gt(valueForSize(rules.netMonthlyIncomeLimit, facts.householdSize));
+    // Outcome codes are fixed compiler vocabulary, never supplied by an LLM.
+    const outcome = derived('outcome_code', c.If(grossFails, 1, c.If(netFails, 2,
+      facts.initialMonth
+        ? c.If(allotment.lt(rules.initialMonthMinimumAllotment), 3, c.If(allotment.le(0), 4, 0))
+        : facts.householdSize <= 2 ? 0 : c.If(allotment.le(0), 4, 0))));
+    derived('benefit', c.If(outcome.eq(0),
+      !facts.initialMonth && facts.householdSize <= 2 ? max(rules.minimumBenefit, allotment) : allotment, 0));
+  } else if (kind === 'income') {
+    const evidence = facts.evidence;
+    const amount = integer('monthly_amount', Number.isSafeInteger(evidence?.monthlyPay) ? evidence.monthlyPay : -1);
+    const reported = integer('reported_amount', Number.isSafeInteger(facts.reportedMonthlyIncome) ? facts.reportedMonthlyIncome : -1);
+    const program = integer('snap_program', evidence?.program === 'SNAP' ? 1 : 0);
+    const provenance = integer('source_provenance', evidence?.sourceAdapterId && evidence?.sourceRecordId && evidence?.sourceEnvironment ? 1 : 0);
+    const validDates = isValidIncomeDate(evidence?.periodStart) && isValidIncomeDate(evidence?.periodEnd);
+    const dates = integer('valid_period_dates', validDates ? 1 : 0);
+    const start = integer('period_start', validDates ? Math.trunc(Date.parse(evidence.periodStart) / 86400000) : 0);
+    const end = integer('period_end', validDates ? Math.trunc(Date.parse(evidence.periodEnd) / 86400000) : 0);
+    const verified = integer('source_verified', evidence?.sourceVerified === true ? 1 : 0);
+    const valid = c.And(program.eq(1), provenance.eq(1), dates.eq(1), start.le(end),
+      amount.ge(0), amount.le(1000000), reported.ge(0), reported.le(1000000));
+    // 0 verified, 1 conflict, 2 unknown; matching model facts alone never verifies a source.
+    derived('outcome_code', c.If(valid, c.If(amount.neq(reported), 1, c.If(verified.eq(1), 0, 2)), 2));
+  } else if (kind === 'candidate') {
+    const items = facts.candidate.items;
+    const report = integer('reported_amount_cents', facts.reportedMonthlyIncome * 100);
+    const contradictions = [];
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const amount = integer(`gross_pay_cents_${i}`, item.grossPayCents);
+      if (items.length === 1 && item.payFrequency === 'monthly') contradictions.push(amount.neq(report));
+      for (let j = 0; j < i; j++) {
+        const other = items[j];
+        if (item.payPeriodStart === other.payPeriodStart && item.payPeriodEnd === other.payPeriodEnd && item.payFrequency === other.payFrequency) {
+          contradictions.push(amount.neq(values[`gross_pay_cents_${j}`]));
+        }
+      }
+    }
+    derived('outcome_code', c.If(contradictions.length ? c.Or(...contradictions) : c.Bool.val(false), 1, 2));
+  } else {
+    throw new Error('Unsupported solver job.');
+  }
+  // Capture the executable constraints before checking; no post-check model assignments.
+  const smtlib = solver.toString();
+  const status = await solver.check();
+  if (status !== 'sat') {
+    parentPort.postMessage({ status, solver: api.getFullVersion(), smtlib, model: null });
+  } else {
+    const model = solver.model();
+    const decoded = Object.fromEntries(Object.entries(values).map(([name, value]) => [name, Number(model.eval(value).toString())]));
+    const outputs = kind === 'snap' ? ['outcome_code', 'benefit', 'net_income', 'household_share'] : ['outcome_code'];
+    const alternate = c.Or(...outputs.map((name) => values[name].neq(decoded[name])));
+    solver.add(alternate);
+    const uniqueness = await solver.check();
+    const proof = uniqueness === 'unsat' ? solver.proof()?.toString() ?? null : null;
+    if (proof && Buffer.byteLength(proof) > 1024 * 1024) throw new Error('Proof exceeds the supported evidence limit.');
+    parentPort.postMessage({
+      status, solver: api.getFullVersion(), smtlib, uniqueness, uniquenessAssertion: alternate.toString(), proof,
+      model: decoded,
+    });
+  }
+} catch {
+  parentPort.postMessage({ status: 'failed', reasonCode: 'solver_execution_failed' });
+} finally {
+  await killThreads(api.em);
+  parentPort.close();
+}

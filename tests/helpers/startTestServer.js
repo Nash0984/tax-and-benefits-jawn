@@ -154,6 +154,13 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
     const signed = await call('/api/applicant/signin', { method: 'POST', body: { applicationNumber, code: issued.json.code }, anonymous: true });
     return { ...signed, code: issued.json.code, cookie: signed.headers.get('set-cookie')?.split(';')[0] ?? null };
   }
+  async function incomeConsent(applicationNumber, sourceMode, applicantCookie) {
+    const application = await call(`/api/applications/${applicationNumber}`, { as: applicantCookie });
+    return call(`/api/applications/${applicationNumber}/income-consent`, {
+      method: 'POST', as: applicantCookie,
+      body: { accepted: true, sourceMode, noticeId: application.json.incomeConsentNoticeIds[sourceMode] },
+    });
+  }
   if (signedIn) cookie = (await signIn('tester')).cookie;
 
   return {
@@ -164,6 +171,7 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
     personSignIn,
     personSession,
     applicantSession,
+    incomeConsent,
     db,
     agencyDbs,
     port,

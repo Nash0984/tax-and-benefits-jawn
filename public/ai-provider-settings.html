@@ -26,7 +26,7 @@
       <div>
         <span class="staff-kicker">Agency-controlled AI routing</span>
         <h1 id="page-title">Provider settings</h1>
-        <p>Configure provider profiles per agency and assign them to specific tasks. Each agency's settings remain in its isolated store.</p>
+          <p>Configure provider profiles per agency and assign them to specific tasks. SNAP document extraction is a separate, consent-gated task; each agency's settings remain in its isolated store.</p>
       </div>
       <a class="staff-top-link" href="/caseworker.html">Return to workspace</a>
     </section>
@@ -51,7 +51,7 @@
       </div>
       <label class="check" for="routing-enabled">
         <input id="routing-enabled" name="enabled" type="checkbox">
-        <span>Enable configured routes when model execution is connected</span>
+        <span>Enable configured routes</span>
       </label>
       <div id="task-routes" class="ai-task-routes"></div>
       <section class="ai-profiles" aria-labelledby="profiles-title">
@@ -91,7 +91,7 @@
     </form>
     <section class="staff-card ai-boundary-note" aria-labelledby="decision-boundary-title">
       <h2 id="decision-boundary-title">Decision boundary</h2>
-      <p>Provider selection is configuration only in this build; no model calls are made. Future model output must remain an explanation or assistive draft. Cited, versioned symbolic rules remain the sole eligibility decision-maker, and provider failures must never block owner sign-in or program access.</p>
+      <p>SNAP document extraction can return only schema-checked candidate income facts after the applicant notice names the selected provider. A caseworker must verify the source and monthly amount. Model output cannot determine eligibility, calculate benefits, or submit an application. Cited, versioned SNAP rules remain the decision authority; provider failures must never block owner sign-in or program access.</p>
     </section>
   </main>
   <script type="module" src="/aiProviderSettings.js"></script>

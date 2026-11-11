@@ -14,7 +14,7 @@ test('all applicant routes reject application numbers alone, staff cookies, and 
   t.after(() => app.close());
   const consent = await app.personSession('person-1');
   const routes = [
-    ['GET', ''], ['GET', '/documents'], ['POST', '/income-lookup'],
+    ['GET', ''], ['GET', '/documents'], ['POST', '/income-consent'], ['POST', '/income-consent/revoke'], ['POST', '/income-lookup'],
     ['POST', '/documents'], ['POST', '/income'],
   ];
   for (const [method, suffix] of routes) {
@@ -35,7 +35,7 @@ test('codes are single-use, hashed, case-scoped, and absent from audit data', as
   assert.match(access.headers.get('set-cookie'), /HttpOnly; SameSite=Strict; Secure/);
   assert.match(access.code, /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
   assert.equal((await app.call('/api/applications/4826', { as: access.cookie })).status, 200);
-  for (const [method, suffix] of [['GET', ''], ['GET', '/documents'], ['POST', '/documents'], ['POST', '/income-lookup'], ['POST', '/income']]) {
+  for (const [method, suffix] of [['GET', ''], ['GET', '/documents'], ['POST', '/income-consent'], ['POST', '/income-consent/revoke'], ['POST', '/documents'], ['POST', '/income-lookup'], ['POST', '/income']]) {
     const result = await app.call(`/api/applications/4821${suffix}`, { as: access.cookie, method, body: method === 'POST' ? {} : undefined });
     assert.equal(result.status, 403);
   }
