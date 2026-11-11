@@ -2,18 +2,18 @@ export const report = {
   title: "A competitive strategy for public benefits verification",
   subtitle: "Competitive landscape and human-centered product direction",
   date: "November 11, 2026",
-  pageCount: 18,
+  pageCount: 19,
   audience: "State and agency teams working across eligibility, verification, and applicant support",
   summary:
-    "The imported verification app is a focused synthetic workspace, while separate live JAWN and QC repositories contain broader eligibility and quality-control code. Do not treat those codebases as one integrated deployment. The imported app's credible opportunity is an agency-controlled verification handoff that complements the system of record.",
+    "The imported verification app is a focused synthetic workspace, while separate live JAWN and QC repositories contain broader eligibility and quality-control code. Do not treat those codebases as one integrated deployment. The product opportunity is one federal/state/City program-finding experience with separate, traceable program decisions and official handoffs.",
   recommendations: [
     "Prototype a traceable Proof-to-decision receipt spanning request, consent, evidence, human review, and next status.",
     "Treat differentiation as unproven: established vendors already advertise verification hubs, data-source integrations, and reduced-price offers.",
-    "Keep SNAP and Medicaid separate; prove one approved program-specific sandbox connection before connecting live providers or household data.",
+    "Bring federal, state, and Philadelphia City options into one applicant journey, while keeping each program's authority, rules, evidence, result, and submission path distinct. Use existing City combined applications until an approved direct integration exists.",
   ],
   appSnapshot: [
     "Present: synthetic SNAP income calculation and review, applicant access codes and document upload, partner records and consent, exemption flows, staff access controls, audit history, agency isolation, and a synthetic support workspace.",
-    "Not present in this imported repo: a live state IEE connection, an operational Medicaid workflow, provider-backed messaging, production authorization, or real-user validation. Related JAWN code is inventoried separately in the appendix.",
+    "Not present in this imported repo: a live state IEE connection, an operational Medicaid workflow, a City program navigator, provider-backed messaging, production authorization, or real-user validation. Related JAWN code is inventoried separately.",
     "The adapter registry is not yet called by the applicant or caseworker flows. The product is a development prototype, not a deployable state service.",
   ],
   alternatives: [
@@ -421,7 +421,7 @@ export const report = {
       "Linear surfaced a VITA Helper JAWN project and a tax-year issue; project tracking is not proof of implementation. Notion's cross-app search was unavailable at the current workspace access level, so connected-source discovery is incomplete.",
     ],
     positioning:
-      "Keep the overlay strategy for the imported app. Assess JAWN's broader integrated-eligibility code against full-suite competitors separately; do not present portfolio breadth as one shipped product.",
+      "Keep the imported app distinct from JAWN and QC. Build a cross-level program-finding experience as a complementary overlay, with authority-specific determinations and handoffs; do not present portfolio breadth as one shipped product.",
     transferImplication:
       "No sibling code has been imported. The following pages recommend selective transfers in order, conditional on the listed prerequisites; none is yet an app feature. Each requires compatibility, license, dependency, security, tenant/auth/data-boundary, and synthetic-test review before adaptation. A transfer is not a switch that makes a feature live.",
     reuseCandidates: [
@@ -460,7 +460,7 @@ export const report = {
       "Recommended sequence: (1) test aggregate workload forecasting with synthetic data, and keep it advisory until the agency approves use of operational aggregate history; (2) add verification-specific adjudication labels before any outcome monitor; (3) defer model promotion gates until an actual model is proposed. Keep each agency's data in its existing isolated SQLite store, use only aggregate counts for forecasts/monitoring, preserve source notices, and add no TypeScript or ML dependency.",
     philadelphiaTax: {
       summary:
-        "The separate Nash0984/jawnarch monorepo contains Philadelphia property-tax applicant pages, submission routes, and policy models. This is separate from this Replit app and from Code for Philly's own property-tax DMN example; deployed or fully validated behavior is not established.",
+        "The separate Nash0984/jawnarch monorepo has 13 PHL-coded seed records and local applicant pages/routes, but its coverage is not fully aligned. Current Philadelphia sources already offer a five-program property-tax application and one water-assistance application. Neither is integrated into this Replit app.",
       programs: [
         {
           name: "Homestead Exemption",
@@ -488,12 +488,68 @@ export const report = {
         },
       ],
       reusePlan:
-        "Recommended first transfer: Homestead, because its stated owner-occupancy test is narrower than LOOP or income-tested tax freeze. First reconcile the current Philadelphia OPA source and effective date, then adapt the applicant page, submission contract, and one authoritative rule into a separate program flow and agency-scoped storage here. Preserve SNAP and Medicaid calculations and case types.",
+        "Recommended first build: a cross-level program directory and source registry, with a clearly labeled handoff to Philadelphia's current five-in-one property-tax and single water-assistance applications. Do not duplicate those forms until an authorized integration path is established. Add in-app determinations only after each City rule, effective date, and legal audit requirement is verified; preserve separate SNAP/Medicaid rules and synthetic-only data.",
       safeguards: [
-        "The sibling implementation has multiple policy representations. Homestead appears in formal axioms and the policy snapshot but not in the inspected PhiladelphiaRulesEngine program union/switch; reconcile a single authoritative rule path before porting.",
-        "The $100,000 Homestead value is explicitly tied to tax year 2023, not verified as the current value. The sibling application submission route accepts passthrough fields; adapt using this app's strict input validation, applicant-code lifecycle, agency selection, and audit controls.",
-        "No dedicated unit tests for these Philadelphia property-tax rules surfaced in the targeted search. Add synthetic boundary tests and source-citation/effective-date tests before enabling any calculation or official notice.",
+        "JAWN's catalog, page metadata, policy axioms, generic rule engine, and routes do not align. Its two tax-freeze identifiers do not map cleanly to the City's distinct Low-Income and Senior freezes, and the generic engine does not include Homestead.",
+        "The sibling seed contains stale policy examples (including Homestead's tax-year-2023 value and 2024 income references). Do not carry its thresholds into this app; use the current official City source and effective date for each entry.",
+        "The inspected local application routes accept loosely validated fields, and no focused PHL property-tax unit tests surfaced. New flows need strict allowlists, agency boundaries, audit controls, and synthetic boundary tests.",
       ],
+    },
+    cityProgramInventory: {
+      groups: [
+        {
+          title: "Philadelphia property-tax application",
+          items: [
+            "Homestead Exemption",
+            "Longtime Owner Occupants Program (LOOP)",
+            "Low-Income Tax Freeze",
+            "Senior Tax Freeze",
+            "Real Estate Tax Installment Plan",
+          ],
+          status:
+            "The City announced a single application for all five programs in October 2026. JAWN lacks a clear one-to-one mapping for the Low-Income Freeze and Installment Plan.",
+          sourceLabel: "Philadelphia combined property-tax application (Oct. 23, 2026)",
+          sourceUrl:
+            "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        },
+        {
+          title: "Other Revenue and homeowner services",
+          items: [
+            "Owner-occupied Real Estate Tax Payment Agreement (OOPA)",
+            "Real Estate Tax Deferral",
+            "Active Duty Tax Credit",
+            "Catastrophic-loss property assessment adjustment",
+            "Nonprofit Real Estate Tax exemption",
+            "Wage Tax refund",
+            "BIRT small-business exemption",
+          ],
+          status:
+            "These appear in current City Revenue service pages; some serve businesses or property owners rather than household-benefit applicants.",
+          sourceLabel: "Philadelphia Department of Revenue: homeowner programs",
+          sourceUrl:
+            "https://www.phila.gov/departments/department-of-revenue/programs/for-homeowners",
+        },
+        {
+          title: "Water, utilities, housing, and local services",
+          items: [
+            "Water Customer Assistance (including TAP and senior discount)",
+            "JAWN water-program codes: TAP, WRAP, and SPLASH (current mapping needs review)",
+            "Utility Emergency Services Fund (UESF; local partner, not City-only)",
+            "Basic Systems Repair Program (BSRP)",
+            "PHL City ID (municipal service)",
+            "Tribal TANF referral/navigation (partner navigation, not City TANF)",
+          ],
+          status:
+            "JAWN contains local intake pages and/or routes for these entries, but source ownership and current eligibility logic must be verified separately.",
+          sourceLabel: "Philadelphia Water: customer assistance",
+          sourceUrl:
+            "https://www.phila.gov/services/payments-assistance-taxes/water-bills/water-bill-affordability-assistance-programs-payment-plans/apply-for-water-bill-customer-assistance",
+        },
+      ],
+      crossLevel:
+        "Show federal, Pennsylvania, Philadelphia City, and local-partner options in one discovery experience. Keep eligibility tests, evidence, determinations, audit requirements, and application destinations specific to each program and responsible authority.",
+      scopeLimit:
+        "This inventory covers programs found in the current JAWN PHL seed/pages/routes and current official Philadelphia Revenue and Water overview pages. It is not a census of all City services such as parks, permits, 311, or every department initiative.",
     },
     references: [
       {
@@ -511,6 +567,18 @@ export const report = {
       {
         label: "QC Platform screen map",
         url: "https://miro.com/app/board/uXjVEUytc1k=/",
+      },
+      {
+        label: "Philadelphia five-program property-tax application (2026)",
+        url: "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+      },
+      {
+        label: "Philadelphia Revenue homeowner programs",
+        url: "https://www.phila.gov/departments/department-of-revenue/programs/for-homeowners",
+      },
+      {
+        label: "Philadelphia Water customer assistance",
+        url: "https://www.phila.gov/services/payments-assistance-taxes/water-bills/water-bill-affordability-assistance-programs-payment-plans/apply-for-water-bill-customer-assistance",
       },
     ],
   },

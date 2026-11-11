@@ -255,6 +255,16 @@ function Preview() {
         e('div', { className: 'section-label' }, 'Checks required before reuse'),
         report.portfolioAudit.philadelphiaTax.safeguards.map((item) => e('p', { className: 'small muted', key: item }, `• ${item}`)),
       ),
+      e(Page, { number: 19, kicker: 'Cross-level product direction', title: 'One journey, separate program decisions', subtitle: report.portfolioAudit.cityProgramInventory.scopeLimit },
+        report.portfolioAudit.cityProgramInventory.groups.map((group) => e(Card, { key: group.title, tint: true },
+          e('h3', null, group.title),
+          e('p', { className: 'small' }, group.items.join(' · ')),
+          e('p', { className: 'small muted' }, group.status),
+          e('p', { className: 'small' }, e('a', { href: group.sourceUrl, target: '_blank', rel: 'noreferrer' }, group.sourceLabel)),
+        )),
+        e('div', { className: 'section-label' }, 'Design and audit boundary'),
+        e(Card, { dark: true }, e('p', { className: 'small' }, report.portfolioAudit.cityProgramInventory.crossLevel)),
+      ),
     ),
   );
 }

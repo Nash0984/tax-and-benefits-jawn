@@ -591,6 +591,26 @@ function pagePhiladelphiaTaxTransfer() {
   }
 }
 
+function pagePhiladelphiaProgramInventory() {
+  let y = startPage(
+    'Cross-level product direction',
+    'One journey, separate program decisions',
+    report.portfolioAudit.cityProgramInventory.scopeLimit,
+  );
+  for (const group of report.portfolioAudit.cityProgramInventory.groups) {
+    card(margin, y, contentWidth, 118, { fill: pale, border: pale });
+    paragraph(group.title, margin + 10, y + 16, contentWidth - 20, { size: 8, bold: true, leading: 9.5 });
+    paragraph(group.items.join(' · '), margin + 10, y + 33, contentWidth - 20, { size: 6.5, leading: 7.7 });
+    paragraph(group.status, margin + 10, y + 64, contentWidth - 20, { size: 6.3, color: muted, leading: 7.5 });
+    paragraph(`${group.sourceLabel}: ${group.sourceUrl}`, margin + 10, y + 94, contentWidth - 20, { size: 5.9, color: teal, leading: 7 });
+    y += 126;
+  }
+  label('Design and audit boundary', margin, y + 2);
+  y += 16;
+  card(margin, y, contentWidth, 66, { fill: ink, border: ink });
+  paragraph(report.portfolioAudit.cityProgramInventory.crossLevel, margin + 10, y + 16, contentWidth - 20, { size: 7.1, color: [255, 255, 255], leading: 8.5 });
+}
+
 await mkdir(outputDir, { recursive: true });
 pageOne();
 pageTwo();
@@ -610,6 +630,7 @@ pageReusePlans();
 pageModelGatePlan();
 pageGithubFindings();
 pagePhiladelphiaTaxTransfer();
+pagePhiladelphiaProgramInventory();
 footer();
 doc.setProperties({
   title: report.title,
