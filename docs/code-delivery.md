@@ -111,14 +111,21 @@ The default provider is `src/messaging/syntheticProvider.js`; it has no network 
 Do not replace it with an Agent-only MCP call. The application must eventually use an
 approved provider's supported application API.
 
-The connection check on November 10, 2026 found Twilio's Agent-only MCP available, but
-neither Twilio nor Resend's application API connected. No external provider connection,
-permissions check against a connected account, or network delivery was performed.
-Provider selection and connection are deliberately deferred for the pre-pilot build.
-This feature does **not** claim to have implemented or tested a Resend/Twilio API adapter.
-Build that adapter with the selected connection's official setup instructions, permitted
-test recipients, authenticated callbacks, supported idempotency semantics, and data
-retention controls before provider-connected tests. Keep real delivery disabled.
+As of November 11, 2026, Resend is configured server-side for a read-only API status check.
+The JAWN contact-center source was reviewed and its queue, call-control, callback-reminder,
+compliance, and performance patterns were adapted to this app's per-agency SQLite support
+workspace. Only synthetic call state and short-lived staff reminders are stored; no phone
+provider is connected, and the Agent-only MCP cannot power application code.
+The status check does not send email, and this feature still uses only the offline
+synthetic provider for delivery. No message adapter, provider delivery, live call, or
+provider-connected test has been implemented. Agency consent, approved retention,
+sender/caller identity, and operations approval remain required before live operations.
+Build delivery only after approval, using the chosen connection's official setup
+instructions, permitted test recipients, authenticated callbacks, supported idempotency
+semantics, and data-retention controls. Keep real delivery and call recording disabled.
+Practice scripts and FAQs in the support UI are draft examples, not agency-approved
+benefit guidance. The knowledge base intentionally has no program-specific content until
+an agency supplies approved references.
 
 Email notifications and email authentication are different capabilities. Do not claim
 an emailed login code satisfies NIST out-of-band authentication requirements. The
@@ -143,3 +150,8 @@ withdrawal, keyboard confirmation, staff-role restrictions, and layouts at 390/7
 Screenshots are written to ignored `generated-artifacts/`; it does not touch existing
 staff credentials or use a real messaging provider. Chromium must be installed
 (`CHROMIUM_PATH` may specify its executable).
+
+Run `node scripts/check-support-contact-center-browser.js` for the optional Chromium
+check of the JAWN-derived synthetic phone queue and call controls. It exercises the
+staff UI, keyboard start, hold/resume, warm transfer, end, no-destination/no-recording
+boundaries, and layouts at 390/768/1280px using isolated test data only.

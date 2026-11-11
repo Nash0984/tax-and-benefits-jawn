@@ -22,6 +22,7 @@ import { createLegacyAgencyProfile } from '../iee/agencyRuntime.js';
 import { normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
 import { createCodeDelivery } from '../messaging/codeDelivery.js';
+import { createCommunicationProviderStatus } from '../messaging/communicationProviderStatus.js';
 import { createSupportWorkspace } from '../support/supportWorkspace.js';
 import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../programs/programDirectory.js';
 import { createSyntheticSubmissionSimulator } from '../programs/syntheticSubmissionSimulator.js';
@@ -134,7 +135,7 @@ function safeFileName(name) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null }) {
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -352,7 +353,10 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
-  route('GET', '/api/support', async (_match, _request, user) => ({ status: 200, body: support.overview(user) }));
+  route('GET', '/api/support', async (_match, _request, user) => ({
+    status: 200,
+    body: { ...support.overview(user), communications: await communicationProviderStatus.overview() },
+  }));
   adminRoute('PUT', '/api/support/policy', async (_match, request, user) => ({
     status: 200, body: support.updatePolicy(await readJson(request), user),
   }));
@@ -370,6 +374,12 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }));
   route('PATCH', '/api/support/interactions/([a-fA-F0-9-]+)', async (match, request, user) => ({
     status: 200, body: support.update(match[1], await readJson(request), user),
+  }));
+  route('POST', '/api/support/interactions/([a-fA-F0-9-]+)/calls', async (match, request, user) => ({
+    status: 200, body: support.callControl(match[1], await readJson(request), user),
+  }));
+  route('POST', '/api/support/interactions/([a-fA-F0-9-]+)/appointments', async (match, request, user) => ({
+    status: 200, body: support.appointmentControl(match[1], await readJson(request), user),
   }));
   route('POST', '/api/support/interactions/([a-fA-F0-9-]+)/verify', async (match, request, user) => ({
     status: 200, body: support.verify(match[1], await readJson(request), user),

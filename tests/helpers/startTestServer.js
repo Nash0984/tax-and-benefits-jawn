@@ -81,6 +81,29 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
     allowedHostnames,
     preview,
     aiProviderAdapters,
+    communicationProviderStatus: {
+      async overview() {
+        return {
+          providers: {
+            email: { name: 'Resend', status: 'not_configured' },
+            sms: { name: 'Phone/SMS provider', status: 'not_connected' },
+            voice: { name: 'Phone/SMS provider', status: 'not_connected' },
+          },
+          contactCenter: {
+            source: 'JAWN', status: 'adapted', mode: 'synthetic',
+            capabilities: [
+              'practice_queue', 'hold_resume', 'warm_transfer', 'call_end',
+              'callback_reminders', 'draft_guidance', 'compliance_status', 'synthetic_performance',
+            ],
+            liveCallsEnabled: false,
+          },
+          liveDeliveryEnabled: false,
+          callRecordingEnabled: false,
+          liveDeliveryBlockedBy: ['Agency consent', 'Approved retention policy', 'Approved sender identity', 'Operations approval'],
+          liveCallingBlockedBy: ['Connected phone/SMS provider', 'Agency consent', 'Approved retention policy', 'Approved caller identity', 'Operations approval'],
+        };
+      },
+    },
     platformOwner,
     sendStaffInvite: sendTestStaffInvite,
     getVerifiedClerkEmail: getTestClerkEmail,

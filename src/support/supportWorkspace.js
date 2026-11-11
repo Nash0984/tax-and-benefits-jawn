@@ -23,7 +23,33 @@ CREATE TABLE IF NOT EXISTS support_verifications (
   interaction_id TEXT NOT NULL REFERENCES support_interactions(id) ON DELETE CASCADE,
   actor_id INTEGER NOT NULL, expires_at TEXT NOT NULL,
   PRIMARY KEY(interaction_id, actor_id)
-);`;
+);
+CREATE TABLE IF NOT EXISTS support_calls (
+  id TEXT PRIMARY KEY,
+  interaction_id TEXT NOT NULL REFERENCES support_interactions(id) ON DELETE CASCADE,
+  state TEXT NOT NULL CHECK (state IN ('practice_connected', 'practice_held', 'practice_ended')),
+  assigned_to INTEGER REFERENCES staff_users(id),
+  started_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  ended_at TEXT
+);
+CREATE INDEX IF NOT EXISTS support_calls_interaction ON support_calls(interaction_id, started_at);
+CREATE UNIQUE INDEX IF NOT EXISTS support_one_active_practice_call
+  ON support_calls(interaction_id)
+  WHERE state IN ('practice_connected', 'practice_held');
+CREATE TABLE IF NOT EXISTS support_callback_appointments (
+  id TEXT PRIMARY KEY,
+  interaction_id TEXT NOT NULL REFERENCES support_interactions(id) ON DELETE CASCADE,
+  scheduled_at TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('scheduled', 'cancelled')),
+  assigned_to INTEGER REFERENCES staff_users(id),
+  created_by INTEGER NOT NULL REFERENCES staff_users(id),
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS support_callback_by_time ON support_callback_appointments(status, scheduled_at);
+CREATE UNIQUE INDEX IF NOT EXISTS support_one_scheduled_callback
+  ON support_callback_appointments(interaction_id) WHERE status = 'scheduled';`;
 
 const CHANNELS = ['email', 'sms', 'chat', 'phone', 'mail'];
 const CATEGORIES = ['general', 'private_case', 'legal_notice'];
@@ -81,11 +107,17 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
   }
   function summary(item, user) {
     const expires = verification(item, user);
+    const call = db.prepare(`SELECT id, state, assigned_to AS assignedTo, started_at AS startedAt,
+      updated_at AS updatedAt, ended_at AS endedAt FROM support_calls
+      WHERE interaction_id = ? ORDER BY started_at DESC LIMIT 1`).get(item.id) ?? null;
+    const appointment = db.prepare(`SELECT id, scheduled_at AS scheduledAt, status,
+      assigned_to AS assignedTo, created_at AS createdAt FROM support_callback_appointments
+      WHERE interaction_id = ? ORDER BY created_at DESC LIMIT 1`).get(item.id) ?? null;
     return {
       id: item.id, channel: item.channel, category: item.category, queue: item.queue,
       status: item.status, assignedTo: item.assigned_to, language: item.language,
       accessibility: item.accessibility, createdAt: item.created_at, updatedAt: item.updated_at,
-      contactLabel: FIXTURES[item.contact_fixture], verified: Boolean(expires),
+      contactLabel: FIXTURES[item.contact_fixture], verified: Boolean(expires), call, appointment,
     };
   }
   function event(item, user, name, templateId = null, outcome = null) {
@@ -108,6 +140,20 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
       .map((entry) => locked ? { ...entry, templateId: null } : entry);
     return { ...summary(item, user), verificationExpiresAt: expires, contentLocked: locked, history };
   }
+  function contactCenterStats() {
+    const stats = db.prepare(`SELECT
+      COUNT(DISTINCT i.id) AS phoneInteractions,
+      COUNT(DISTINCT CASE WHEN c.state IN ('practice_connected', 'practice_held') THEN i.id END) AS activePracticeCalls,
+      COUNT(DISTINCT CASE WHEN i.status = 'awaiting_human' THEN i.id END) AS awaitingHuman,
+      COUNT(DISTINCT CASE WHEN s.disabled_at IS NULL THEN i.assigned_to END) AS assignedStaff,
+      COUNT(DISTINCT CASE WHEN a.status = 'scheduled' THEN i.id END) AS scheduledCallbacks
+      FROM support_interactions i
+      LEFT JOIN support_calls c ON c.interaction_id = i.id
+      LEFT JOIN support_callback_appointments a ON a.interaction_id = i.id
+      LEFT JOIN staff_users s ON s.id = i.assigned_to
+      WHERE i.channel = 'phone'`).get();
+    return Object.fromEntries(Object.entries(stats).map(([key, value]) => [key, Number(value)]));
+  }
   function overview(user) {
     permitted(user);
     expire();
@@ -115,6 +161,7 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
       agencyName, mode: 'synthetic', liveEnabled: false, recordingEnabled: false,
       policy: policy(), canConfigure: user.role === 'admin', channels: CHANNELS, templates: TEMPLATES,
       staff: db.prepare('SELECT id, display_name AS displayName, role FROM staff_users WHERE disabled_at IS NULL AND platform_owner_id IS NULL ORDER BY display_name').all(),
+      contactCenterStats: contactCenterStats(),
       interactions: db.prepare('SELECT * FROM support_interactions ORDER BY updated_at DESC, rowid DESC LIMIT 200').all().map((item) => summary(item, user)),
     };
   }
@@ -190,6 +237,11 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     let queue = item.queue;
     let language = item.language;
     let accessibility = item.accessibility;
+    const activeCall = db.prepare(`SELECT 1 FROM support_calls
+      WHERE interaction_id = ? AND state IN ('practice_connected', 'practice_held')`).get(id);
+    if (activeCall && ['assign', 'handoff', 'escalate', 'resolve', 'reopen'].includes(action)) {
+      fail(409, 'support_call_active', 'End the practice call before changing ownership or resolving the interaction.');
+    }
     if (item.status === 'escalated' && ['assign', 'resolve', 'reopen', 'handoff'].includes(action)) admin(user);
     if (item.status === 'resolved' && action !== 'reopen') fail(409, 'support_resolved', 'Reopen this interaction first.');
     if (['assign', 'handoff'].includes(action)) {
@@ -229,6 +281,128 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     });
     return detail(id, user);
   }
+  function callControl(id, input, user) {
+    permitted(user);
+    expire();
+    const action = choice(input?.action, ['start', 'hold', 'resume', 'warm_transfer', 'end']);
+    fields(input, action === 'warm_transfer' ? ['action', 'assignedTo'] : ['action']);
+    const item = row(id);
+    if (item.channel !== 'phone') fail(400, 'support_phone_required', 'Practice call controls are only available for phone interactions.');
+    if (item.status === 'resolved') fail(409, 'support_resolved', 'Reopen this interaction first.');
+    if (item.status === 'escalated') admin(user);
+    if (item.category === 'legal_notice') admin(user);
+    if (item.category !== 'general' && !verification(item, user)) {
+      fail(403, 'support_verification_required', 'Verify synthetic identity and authority before using private interaction controls.');
+    }
+    if (action === 'start' && user.role !== 'admin' && item.assigned_to !== user.id) {
+      fail(403, 'support_assignment_required', 'Assign this phone interaction to yourself before starting its practice call.');
+    }
+    const at = now();
+    withTransaction(db, () => {
+      const current = db.prepare(`SELECT * FROM support_calls
+        WHERE interaction_id = ? ORDER BY started_at DESC LIMIT 1`).get(id);
+      if (action === 'start') {
+        if (current && current.state !== 'practice_ended') {
+          fail(409, 'support_call_already_active', 'End the current practice call before starting another.');
+        }
+        const callId = randomUUID();
+        db.prepare(`INSERT INTO support_calls
+          (id, interaction_id, state, assigned_to, started_at, updated_at, ended_at)
+          VALUES (?, ?, 'practice_connected', ?, ?, ?, NULL)`)
+          .run(callId, id, item.assigned_to ?? user.id, at, at);
+      } else {
+        if (!current || current.state === 'practice_ended') {
+          fail(409, 'support_call_not_active', 'Start a practice call before using call controls.');
+        }
+        if (user.role !== 'admin' && current.assigned_to !== user.id) {
+          fail(403, 'support_assignment_required', 'Only the assigned worker or an administrator may control this practice call.');
+        }
+        if (action === 'hold') {
+          if (current.state !== 'practice_connected') fail(409, 'support_call_not_connected', 'Only an active practice call can be put on hold.');
+          db.prepare(`UPDATE support_calls SET state = 'practice_held', updated_at = ? WHERE id = ?`).run(at, current.id);
+        } else if (action === 'resume') {
+          if (current.state !== 'practice_held') fail(409, 'support_call_not_held', 'Only a held practice call can be resumed.');
+          db.prepare(`UPDATE support_calls SET state = 'practice_connected', updated_at = ? WHERE id = ?`).run(at, current.id);
+        } else if (action === 'warm_transfer') {
+          if (current.state !== 'practice_connected') fail(409, 'support_call_not_connected', 'Resume the practice call before transferring it.');
+          const targetId = input.assignedTo;
+          if (!Number.isSafeInteger(targetId) || targetId === user.id
+            || !db.prepare('SELECT 1 FROM staff_users WHERE id = ? AND disabled_at IS NULL').get(targetId)) {
+            fail(400, 'support_invalid_assignee', 'Choose another active staff member in this agency.');
+          }
+          if (user.role !== 'admin' && current.assigned_to !== user.id) {
+            fail(403, 'support_assignment_required', 'Only the assigned worker or an administrator may transfer this practice call.');
+          }
+          db.prepare('UPDATE support_interactions SET assigned_to = ?, status = ?, queue = ? WHERE id = ?')
+            .run(targetId, 'awaiting_human', item.queue, id);
+          db.prepare('UPDATE support_calls SET assigned_to = ?, updated_at = ? WHERE id = ?')
+            .run(targetId, at, current.id);
+          db.prepare('DELETE FROM support_verifications WHERE interaction_id = ?').run(id);
+        } else if (action === 'end') {
+          db.prepare(`UPDATE support_calls SET state = 'practice_ended', updated_at = ?, ended_at = ? WHERE id = ?`)
+            .run(at, at, current.id);
+        }
+      }
+      event(item, user, `call_${action}`, null, 'practice_only');
+    });
+    return detail(id, user);
+  }
+  function appointmentControl(id, input, user) {
+    permitted(user);
+    expire();
+    const action = choice(input?.action, ['schedule', 'cancel']);
+    fields(input, action === 'schedule' ? ['action', 'scheduledAt'] : ['action']);
+    const item = row(id);
+    if (item.channel !== 'phone') fail(400, 'support_phone_required', 'Callback reminders are only available for phone interactions.');
+    if (item.status === 'resolved') fail(409, 'support_resolved', 'Reopen this interaction first.');
+    if (item.status === 'escalated' || item.category === 'legal_notice') admin(user);
+    if (item.category !== 'general' && !verification(item, user)) {
+      fail(403, 'support_verification_required', 'Verify synthetic identity and authority before scheduling a private callback.');
+    }
+    if (user.role !== 'admin' && item.assigned_to !== user.id) {
+      fail(403, 'support_assignment_required', 'Assign this phone interaction to yourself before managing its callback reminder.');
+    }
+    const activeCall = db.prepare(`SELECT 1 FROM support_calls
+      WHERE interaction_id = ? AND state IN ('practice_connected', 'practice_held')`).get(id);
+    if (activeCall) fail(409, 'support_call_active', 'End the practice call before changing its callback reminder.');
+
+    const at = now();
+    withTransaction(db, () => {
+      const current = db.prepare(`SELECT * FROM support_callback_appointments
+        WHERE interaction_id = ? AND status = 'scheduled'`).get(id);
+      if (action === 'schedule') {
+        const scheduledAt = input.scheduledAt;
+        if (typeof scheduledAt !== 'string'
+          || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(scheduledAt)) {
+          fail(400, 'invalid_callback_time', 'Choose a valid callback date and time.');
+        }
+        const target = new Date(scheduledAt);
+        const delay = target.getTime() - clock().getTime();
+        if (!Number.isFinite(target.getTime()) || target.toISOString() !== scheduledAt
+          || delay <= 0 || delay > 6 * 86400000) {
+          fail(400, 'invalid_callback_time', 'Choose a callback time within the next 6 days.');
+        }
+        if (current) fail(409, 'callback_already_scheduled', 'Cancel the existing callback reminder before scheduling another.');
+        const callbackAssignee = item.assigned_to ?? user.id;
+        if (!db.prepare('SELECT 1 FROM staff_users WHERE id = ? AND disabled_at IS NULL').get(callbackAssignee)) {
+          fail(400, 'support_invalid_assignee', 'Assign the callback to active staff in this agency.');
+        }
+        db.prepare(`INSERT INTO support_callback_appointments
+          (id, interaction_id, scheduled_at, status, assigned_to, created_by, created_at, updated_at)
+          VALUES (?, ?, ?, 'scheduled', ?, ?, ?, ?)`)
+          .run(randomUUID(), id, scheduledAt, callbackAssignee, user.id, at, at);
+      } else {
+        if (!current) fail(409, 'callback_not_scheduled', 'There is no scheduled callback reminder to cancel.');
+        if (user.role !== 'admin' && current.assigned_to !== user.id) {
+          fail(403, 'support_assignment_required', 'Only the assigned staff member or an administrator may cancel this callback reminder.');
+        }
+        db.prepare(`UPDATE support_callback_appointments SET status = 'cancelled', updated_at = ? WHERE id = ?`)
+          .run(at, current.id);
+      }
+      event(item, user, action === 'schedule' ? 'callback_scheduled' : 'callback_cancelled', null, 'practice_only');
+    });
+    return detail(id, user);
+  }
   function updatePolicy(input, user) {
     permitted(user);
     admin(user);
@@ -253,5 +427,5 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     });
     return overview(user);
   }
-  return { overview, create, detail, verify, message, update, updatePolicy };
+  return { overview, create, detail, verify, message, update, callControl, appointmentControl, updatePolicy };
 }

@@ -89,6 +89,18 @@
 .support-history time { color: var(--support-muted); font-size: 13px; }
 .support-history small { grid-column: 2; color: var(--support-muted); }
 .support-panel-warning { padding: 12px 14px; background: #f8efdb; border-left: 4px solid var(--support-accent); color: #494433; font-size: 14px; }
+.support-call-transfer { margin: 4px 0 14px; }
+.support-call-note { margin-top: 12px; }
+.support-reference { padding: 12px 4px; border-top: 1px solid var(--support-line); }
+.support-reference summary { min-height: 32px; cursor: pointer; font-weight: 750; }
+.support-reference ol { margin: 8px 0 0; padding-left: 24px; }
+.support-reference li, .support-reference p { margin-top: 6px; color: var(--support-muted); }
+.support-gate-list { margin: 0; padding-left: 22px; }
+.support-gate-list li { margin: 6px 0; }
+.support-table-wrap { max-width: 100%; overflow-x: auto; }
+.support-status-table { width: 100%; border-collapse: collapse; }
+.support-status-table th, .support-status-table td { padding: 11px 12px; border-bottom: 1px solid var(--support-line); text-align: left; }
+.support-status-table th { font-size: 13px; color: var(--support-muted); }
 .support-policy-days { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .support-card fieldset.support-policy-days { flex-direction: row; }
 .support-policy-days label { display: flex; align-items: center; gap: 7px; min-height: 36px; }
@@ -116,6 +128,10 @@
   .support-history li { grid-template-columns: 1fr; }
   .support-history small { grid-column: 1; }
   .support-head-actions, .support-head-actions .support-button { width: 100%; }
+  .support-status-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .support-status-table, .support-status-table tbody, .support-status-table tr, .support-status-table th, .support-status-table td { display: block; width: 100%; }
+  .support-status-table tr { padding: 8px 0; border-bottom: 1px solid var(--support-line); }
+  .support-status-table th, .support-status-table td { padding: 3px 0; border: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .support-skeleton { animation: none; }
