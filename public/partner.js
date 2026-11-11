@@ -47,8 +47,8 @@ function identitySection() {
   });
   return h('section', { class: 'section' }, h('h2', {}, '1. Your organization'),
     h('div', { class: 'form-grid' },
-      field('partner-id', 'Partner ID', partnerId, 'The ID the state gave you.'),
-      field('key-file', 'Private key file', keyFile, 'The .key file from partner-sign.js. The state holds the matching public key.')),
+      field('partner-id', 'Partner ID', partnerId, 'The ID registered for your synthetic test organization.'),
+      field('key-file', 'Private key file', keyFile, 'The test .key file from partner-sign.js. This app holds the matching public key.')),
     status);
 }
 
@@ -118,7 +118,7 @@ function reviewSection() {
   const confirm = h('input', { type: 'checkbox', id: 'confirm', name: 'confirm', checked: state.confirmed });
   confirm.addEventListener('change', () => { state.confirmed = confirm.checked; });
   const canSend = state.key && /^[A-Za-z0-9-]{3,64}$/.test(state.partnerId) && approvedRows.length > 0;
-  const sendButton = h('button', { class: 'button', type: 'button', disabled: !canSend }, `Sign and send ${approvedRows.length} ${approvedRows.length === 1 ? 'row' : 'rows'}`);
+  const sendButton = h('button', { class: 'button', type: 'button', disabled: !canSend }, `Sign and submit ${approvedRows.length} test ${approvedRows.length === 1 ? 'row' : 'rows'}`);
   const progress = h('p', { class: 'section-note', role: 'status' }, state.notice);
   sendButton.addEventListener('click', async () => {
     if (!confirm.checked) { progress.textContent = 'Tick the box to confirm these rows come from your own records and the people agreed to share them.'; return; }
@@ -129,14 +129,14 @@ function reviewSection() {
         const record = buildRecord({ partnerId: state.partnerId, row, recordId: recordIdFor(state.batchId, row.line), issuedAt: new Date().toISOString() });
         const body = await signRecord(state.key, record);
         await api('/api/partner/records', { method: 'POST', body });
-        row.result = { ok: true, text: 'Sent' };
+        row.result = { ok: true, text: 'Recorded in demo' };
       } catch (error) {
         if (error.code === 'rate_limited') {
-          // The state asked for a pause. Stop here; rows not yet tried stay approved and rows already sent are not repeated.
+          // The local API asked for a pause. Leave untried rows approved without repeating accepted rows.
           state.notice = error.message;
           break;
         }
-        row.result = error.code === 'duplicate_record' ? { ok: true, text: 'Already sent' } : { ok: false, text: error.message };
+        row.result = error.code === 'duplicate_record' ? { ok: true, text: 'Already recorded in demo' } : { ok: false, text: error.message };
       }
       row.approved = row.result.ok ? false : row.approved;
     }
@@ -156,7 +156,7 @@ function reviewSection() {
   const approveAll = h('button', { class: 'button button-secondary', type: 'button' }, 'Approve every row that passes');
   approveAll.addEventListener('click', () => { for (const row of rows) if (!row.result?.ok && problemsFor(row).length === 0) row.approved = true; render(); });
   return h('section', { class: 'section' }, h('h2', {}, '3. Review and send'),
-    h('p', { class: 'section-note' }, 'Rows with a problem cannot be approved. Fix them in the sheet and load it again, or type them by hand. The state still checks the signature, your partner type, the person\'s consent and the rules on every row.'),
+    h('p', { class: 'section-note' }, 'Rows with a problem cannot be approved. Fix them in the sheet and load it again, or type them by hand. This app checks the signature, partner type, consent and rules on every row. No record is sent to a state system.'),
     table,
     h('div', { class: 'button-row' }, approveAll),
     h('label', { class: 'check' }, confirm, 'These rows come from our own records, and the people named agreed to share them with us.'),

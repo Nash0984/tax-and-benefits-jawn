@@ -1,6 +1,6 @@
 // The consent screen. A person signs in with an access code a staff member gave them, then chooses which organizations may
 // send the state their hours or an exemption, and for how long. They can stop sharing at any time.
-import { h, api, applyAgencyBranding } from './shared.js';
+import { h, api, applyAgencyBranding, helpContactText } from './shared.js';
 
 const app = document.getElementById('app');
 const signOutButton = document.getElementById('sign-out');
@@ -108,6 +108,6 @@ const session = await api('/api/person/session');
 applyAgencyBranding(session);
 document.getElementById('agency-title').textContent = `${session.agencyName} consent`;
 document.title = `${session.agencyName} consent`;
-document.getElementById('help-line').textContent = `Need help? Call ${session.helpPhone}.`;
+document.getElementById('help-line').textContent = helpContactText(session.helpPhone);
 if (session.person) await showConsents().catch(() => signInView());
 else signInView();

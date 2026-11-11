@@ -783,7 +783,9 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }
 
   async function serveStatic(request, response, pathname) {
-    const requested = pathname === '/' ? '/caseworker.html' : pathname;
+    const requested = pathname === '/' ? '/caseworker.html'
+      : pathname === '/programs' || pathname === '/programs/' ? '/programs/index.html'
+        : pathname;
     const decoded = decodeURIComponent(requested);
     const relative = normalize(decoded).replace(/^[/\\]+/, '');
     const filePath = join(publicDirectory, relative);

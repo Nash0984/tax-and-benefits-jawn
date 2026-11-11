@@ -1,4 +1,4 @@
-import { api, ApiError, applyAgencyBranding, dollars, h } from './shared.js';
+import { api, ApiError, applyAgencyBranding, dollars, h, helpContactText } from './shared.js';
 
 const app = document.getElementById('app');
 const state = {
@@ -166,7 +166,7 @@ function chooseStep() {
       choice('docs', 'Upload my pay stubs', 'Take photos of your recent pay stubs or choose files from your computer. A caseworker reads them. Have them ready.'),
     ),
     errorBox(),
-    h('p', { class: 'section-note' }, `Only your caseworker at ${state.agencyName} sees this. We use it to work out your benefit. You can stop at any step.`),
+    h('p', { class: 'section-note' }, `Authorized staff at ${state.agencyName} can review this test information. It does not establish eligibility or a real benefit. You can stop at any step.`),
     button(state.method === 'auto' ? 'Check my income' : state.method === 'docs' ? 'Add my pay stubs' : 'Continue to the next step', { type: 'submit' }),
   );
 }
@@ -288,16 +288,22 @@ function doneStep() {
   return h(
     'div',
     { class: 'applicant-block' },
-    h('div', { class: 'message message-success' }, h('h1', {}, 'Your income was sent'), h('p', {}, `Application ${state.applicationNumber}`)),
+    h('div', { class: 'message message-success' }, h('h1', {}, 'Income recorded in the demo'), h('p', {}, `Synthetic application ${state.applicationNumber}`)),
     h('h2', {}, 'What happens next'),
-    h('ol', {}, h('li', {}, 'A caseworker checks your income.'), h('li', {}, 'If we need something else, we text you.'), h('li', {}, 'You get a letter with the decision. It explains how the amount was worked out.')),
-    h('p', {}, 'To change something, call the number below and give your application number.'),
+    h('p', {}, 'The record is available in this development app for staff review. No application was sent to a government authority. This flow does not send a text message or mail a decision letter.'),
+    h('p', {}, 'To correct the test record, ask the person who supplied your access code and give your synthetic application number.'),
+    h('a', { href: '/programs/' }, 'Find official program application options'),
   );
 }
 
 function render() {
   const steps = { find: findStep, choose: chooseStep, 'review-auto': reviewAutoStep, docs: docsStep, send: sendStep, done: doneStep };
-  app.replaceChildren(...[progress(), steps[state.step]()].filter(Boolean));
+  app.replaceChildren(
+    h('div', { class: 'message message-warning', id: 'development-notice', role: 'note' },
+      h('strong', {}, 'Development demo — synthetic data only'),
+      h('p', {}, 'Do not enter real household or medical information or upload real pay stubs. This SNAP income-review demo does not submit a government application.')),
+    ...[progress(), steps[state.step]()].filter(Boolean),
+  );
   app.querySelector('h1')?.setAttribute('tabindex', '-1');
   app.querySelector('h1')?.focus({ preventScroll: true });
 }
@@ -306,7 +312,7 @@ const session = await api('/api/session');
 applyAgencyBranding(session);
 state.agencyName = session.agencyName;
 document.getElementById('agency-title').textContent = `${session.agencyName} Food Benefits`;
-document.getElementById('help-line').textContent = `Need help? Call ${session.helpPhone}.`;
+document.getElementById('help-line').textContent = helpContactText(session.helpPhone);
 document.title = `${session.agencyName} Food Benefits: Apply`;
 
 const fromAddress = new URLSearchParams(location.search).get('application');

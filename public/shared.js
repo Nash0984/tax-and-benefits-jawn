@@ -1,5 +1,13 @@
 // Small helpers shared by both pages. Text is always added as text, never as HTML.
 
+export function helpContactText(phone) {
+  const value = typeof phone === 'string' ? phone.trim() : '';
+  if ((value.match(/\d/g) ?? []).length < 7) {
+    return 'No support phone is configured for this development demo. Ask the person who supplied your access code for help.';
+  }
+  return `Need help? Call ${value}.`;
+}
+
 export function h(tag, props = {}, ...children) {
   const element = document.createElement(tag);
   for (const [name, value] of Object.entries(props)) {

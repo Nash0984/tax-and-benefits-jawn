@@ -55,10 +55,13 @@ describe('caseworker API', () => {
   });
 
   test('serves the public directory page without staff authentication', async () => {
-    const page = await app.call('/programs/index.html', { anonymous: true });
-    assert.equal(page.status, 200);
-    assert.match(page.text, /Find a program/);
-    assert.match(page.text, /simulation-form/);
+    for (const path of ['/programs', '/programs/', '/programs/index.html']) {
+      const page = await app.call(path, { anonymous: true });
+      assert.equal(page.status, 200, path);
+      assert.match(page.text, /Find a program/);
+      assert.match(page.text, /simulation-form/);
+      assert.match(page.text, /Open synthetic SNAP demo/);
+    }
   });
 
   test('simulates only a no-data local routing check, never an authority submission', async () => {

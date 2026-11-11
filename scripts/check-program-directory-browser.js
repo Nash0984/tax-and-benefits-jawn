@@ -73,7 +73,7 @@ try {
   };
   await send('Page.enable');
   await send('Runtime.enable');
-  await send('Page.navigate', { url: `${app.baseUrl}/programs/index.html` });
+  await send('Page.navigate', { url: `${app.baseUrl}/programs/` });
   await wait("document.querySelector('#result-count')?.textContent.includes('27 of 27')");
 
   assert.equal(await evaluate("document.querySelectorAll('.program-card').length"), 27);
@@ -102,8 +102,28 @@ try {
     await wait('document.documentElement.clientWidth > 0');
     assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `No horizontal overflow at ${width}px`);
   }
+  for (const path of ['/apply.html', '/partner.html']) {
+    await send('Page.navigate', { url: `${app.baseUrl}${path}` });
+    await wait("document.body.textContent.includes('Development demo')");
+    if (path === '/apply.html') {
+      await wait("document.querySelector('#application-number')");
+      assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /does not submit a government application/);
+      assert.doesNotMatch(await evaluate("document.querySelector('#help-line').textContent"), /\[PHONE NUMBER\]/);
+      await evaluate("document.querySelector('#application-number').focus()");
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+      assert.equal(await evaluate("document.activeElement.id"), 'applicant-code');
+    } else {
+      await wait("document.querySelector('#partner-id')");
+      assert.match(await evaluate('document.body.textContent'), /not a state system/);
+    }
+    for (const width of [390, 768, 1280]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
+      assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `${path}: no horizontal overflow at ${width}px`);
+    }
+  }
   assert.deepEqual(exceptions, []);
-  console.log('Program directory browser checks passed: filters, source-review state, simulated route, focus, and 390/768/1280px layouts.');
+  console.log('Public workflow browser checks passed: directory alias, filters, synthetic routing/disclosures, applicant keyboard navigation, and 390/768/1280px layouts.');
 } finally {
   socket?.close();
   const browserExited = once(browser, 'exit').catch(() => {});
