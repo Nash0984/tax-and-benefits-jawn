@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI provider settings</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/staffManagement.css">
+  <link rel="stylesheet" href="/aiProviderSettings.css">
+</head>
+<body>
+  <header class="banner">
+    <div class="banner-inner">
+      <div class="banner-title" id="agency-title">AI provider settings</div>
+      <div class="banner-tools">
+        <span id="settings-actor"></span>
+        <a class="banner-link" href="/caseworker.html">Case Manager</a>
+        <button type="button" class="banner-button" id="sign-out">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <p id="settings-loading" role="status">Checking agency authorization…</p>
+  <main class="staff-page ai-settings-page" id="settings-page" hidden>
+    <section class="staff-intro" aria-labelledby="page-title">
+      <div>
+        <span class="staff-kicker">Agency-controlled AI routing</span>
+        <h1 id="page-title">Provider settings</h1>
+        <p>Configure provider profiles per agency and assign them to specific tasks. Each agency's settings remain in its isolated store.</p>
+      </div>
+      <a class="staff-top-link" href="/caseworker.html">Return to workspace</a>
+    </section>
+    <div id="settings-notice" class="staff-notice" role="status" aria-live="polite" tabindex="-1"></div>
+    <section class="staff-card ai-owner-boundary" aria-labelledby="owner-boundary-title">
+      <h2 id="owner-boundary-title">This cannot lock the owner out</h2>
+      <p>Provider settings do not change staff sign-in, owner status, agency roles, benefit rules, or application submission. The owner can return here and disable routing even if a provider is unavailable.</p>
+      <p id="execution-notice"></p>
+    </section>
+    <form id="provider-settings-form" class="staff-card ai-provider-form">
+      <div class="staff-card-head">
+        <div>
+          <h2>Agency configuration</h2>
+          <p>Provider credentials are never entered or stored here. Provider adapters must be installed on the server before they can be selected.</p>
+        </div>
+        <span id="agency-role" class="staff-pill staff-pill-owner"></span>
+      </div>
+      <div class="field">
+        <label for="client-reference">Client or contract reference (optional)</label>
+        <input class="input input-wide" id="client-reference" name="clientReference" maxlength="120" autocomplete="off" aria-describedby="client-reference-hint">
+        <span class="hint" id="client-reference-hint">Use a non-personal client or contract code only. Never enter applicant data or credentials; this reference is not sent to a model.</span>
+      </div>
+      <label class="check" for="routing-enabled">
+        <input id="routing-enabled" name="enabled" type="checkbox">
+        <span>Enable configured routes when model execution is connected</span>
+      </label>
+      <div id="task-routes" class="ai-task-routes"></div>
+      <section class="ai-profiles" aria-labelledby="profiles-title">
+        <div>
+          <h3 id="profiles-title">Provider profiles</h3>
+          <p>One agency can configure multiple providers and choose a different profile for each task.</p>
+        </div>
+        <div id="provider-catalog" class="ai-provider-catalog" role="status"></div>
+        <fieldset id="profile-fieldset" class="ai-profile-fieldset" disabled>
+          <legend>Add a provider profile</legend>
+          <div class="ai-profile-fields">
+            <div class="field">
+              <label for="profile-id">Profile ID</label>
+              <input class="input" id="profile-id" maxlength="64" pattern="[a-z0-9][a-z0-9-]{0,62}[a-z0-9]?" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="provider-id">Installed provider adapter</label>
+              <select class="input" id="provider-id"></select>
+            </div>
+            <div class="field">
+              <label for="model-id">Model ID</label>
+              <input class="input" id="model-id" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}" autocomplete="off">
+            </div>
+            <label class="check" for="profile-enabled">
+              <input id="profile-enabled" type="checkbox">
+              <span>Enable this profile</span>
+            </label>
+          </div>
+          <button class="button button-secondary" id="add-profile" type="button">Add profile</button>
+        </fieldset>
+        <div id="provider-profiles" class="ai-provider-profiles"></div>
+      </section>
+      <div class="ai-save-row">
+        <button class="button" id="save-settings" type="submit">Save agency settings</button>
+        <span id="settings-revision" class="hint"></span>
+      </div>
+    </form>
+    <section class="staff-card ai-boundary-note" aria-labelledby="decision-boundary-title">
+      <h2 id="decision-boundary-title">Decision boundary</h2>
+      <p>Provider selection is configuration only in this build; no model calls are made. Future model output must remain an explanation or assistive draft. Cited, versioned symbolic rules remain the sole eligibility decision-maker, and provider failures must never block owner sign-in or program access.</p>
+    </section>
+  </main>
+  <script type="module" src="/aiProviderSettings.js"></script>
+</body>
+</html>

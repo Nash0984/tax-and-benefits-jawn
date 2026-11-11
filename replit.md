@@ -12,6 +12,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/signin.html`: compatibility redirect to Clerk sign-in.
 - `/staff-access`: connect a verified Clerk identity to an approved agency staff account.
 - `/staff-management.html`: owners and active administrators can list agency staff, create grants, issue/reissue link codes, and enable/disable access.
+- `/ai-provider-settings.html`: owners and active administrators configure agency-scoped provider profiles and assign registered adapters to explanation, document-assistance, or translation tasks.
 - `/setup.html`: agency owner setup after Clerk sign-in, protected by a private Shell code.
 - `/apply.html`: applicant page; staff must issue a one-time code for sample application 4826 from the caseworker screen.
 - `/programs/index.html`: public, source-linked Philadelphia-area development directory. Its development-only route test sends no application data and cannot determine eligibility or contact an authority.
@@ -94,8 +95,10 @@ verify the synthetic identity/destination/consent, and simulate delivered, faile
 outcomes. Admins can configure each agency's sandbox policy. No real contacts are accepted,
 no messages leave the app, and live delivery cannot be enabled through these settings.
 The white-label platform is built before selecting a pilot agency; agency approval gates
-real use, not synthetic development. Provider API selection/connection remains onboarding
-work. See `docs/code-delivery.md` and the draft policy for boundaries and usage.
+real use, not synthetic development. Provider profiles and task routing are configurable per agency,
+but this build registers no AI adapters and makes no model calls. Adding a provider remains a
+server-side adapter and onboarding step; see `docs/ai-provider-routing.md` and
+`docs/code-delivery.md` for boundaries.
 
 ## Checks
 
@@ -104,3 +107,5 @@ Run `npm test` for the complete Node test suite. Local use outside Replit remain
 Run `node scripts/check-staff-management-browser.js` when Chromium is available for the optional isolated synthetic staff-management UI regression. It checks create/reissue, one-time code display, enable/disable, owner/caseworker restrictions, history pagination/refresh/error/retry/empty states, code preservation during history failures, keyboard focus, labels, and phone/tablet/desktop widths. Its test-only gateway uses normal synthetic local sessions to supply the Clerk verified-identity boundary; it does not exercise real Clerk sign-in or modify the running app's users/stores. Screenshots are saved only after dismissing codes, under ignored `generated-artifacts/`.
 
 Run `node scripts/check-program-directory-browser.js` when Chromium is available to verify directory search/filtering, source-review protections, the no-data synthetic route test, visible focus, and phone/tablet/desktop widths.
+
+Run `node scripts/check-ai-provider-settings-browser.js` when Chromium is available to verify owner access, repair after invalid saved settings, no-provider state, keyboard focus, and phone/tablet/desktop widths.

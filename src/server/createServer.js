@@ -23,6 +23,8 @@ import { createCodeDelivery } from '../messaging/codeDelivery.js';
 import { createSupportWorkspace } from '../support/supportWorkspace.js';
 import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../programs/programDirectory.js';
 import { createSyntheticSubmissionSimulator } from '../programs/syntheticSubmissionSimulator.js';
+import { createAiProviderRegistry } from '../ai/providerRegistry.js';
+import { createAiProviderSettings } from '../ai/providerSettings.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -124,7 +126,7 @@ function safeFileName(name) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local' }) {
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', aiProviderAdapters = [] }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -140,6 +142,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
 
   const agencies = new Map();
   const agencyByHostname = new Map();
+  const aiProviderRegistry = createAiProviderRegistry(aiProviderAdapters);
   for (const input of tenantInputs) {
     if (!input || typeof input !== 'object' || !input.db || !Array.isArray(input.hostnames)) {
       throw new TypeError('Each agency needs a database and an explicit hostname list.');
@@ -181,6 +184,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       partners: partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, clock, limits: partnerLimits }) : null,
       applications: createApplicationService({ db: input.db, employerRecords, documentStore: input.documentStore, clock }),
       staffAuth: createStaffAuth({ db: input.db, clock }),
+      aiProviderSettings: createAiProviderSettings({ db: input.db, agencyId: profile.agencyId, providerRegistry: aiProviderRegistry, clock }),
       personAuth: createPersonAuth({ db: input.db, clock }),
       applicantAuth: createApplicantAuth({ db: input.db, clock }),
       limiters: {
@@ -244,6 +248,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const staffAuth = proxyService('staffAuth');
   const personAuth = proxyService('personAuth');
   const applicantAuth = proxyService('applicantAuth');
+  const aiProviderSettings = proxyService('aiProviderSettings');
   const codeDelivery = proxyService('codeDelivery');
   const support = proxyService('support');
   const syntheticSubmissionSimulator = createSyntheticSubmissionSimulator({ clock });
@@ -274,6 +279,12 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   route('GET', '/api/support', async (_match, _request, user) => ({ status: 200, body: support.overview(user) }));
   adminRoute('PUT', '/api/support/policy', async (_match, request, user) => ({
     status: 200, body: support.updatePolicy(await readJson(request), user),
+  }));
+  adminRoute('GET', '/api/admin/ai-provider-settings', async () => ({
+    status: 200, body: aiProviderSettings.read(),
+  }));
+  adminRoute('PUT', '/api/admin/ai-provider-settings', async (_match, request, user) => ({
+    status: 200, body: aiProviderSettings.update(await readJson(request), user),
   }));
   route('POST', '/api/support/interactions', async (_match, request, user) => ({
     status: 201, body: support.create(await readJson(request), user),

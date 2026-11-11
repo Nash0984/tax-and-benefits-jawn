@@ -18,7 +18,7 @@ export const TEST_PASSWORD = 'correct-horse-battery';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const readJson = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
 
-export async function startTestServer({ signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false, staffAuthMode = 'local' } = {}) {
+export async function startTestServer({ signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false, staffAuthMode = 'local', aiProviderAdapters = [] } = {}) {
   const db = openDatabase(':memory:');
   const uploads = mkdtempSync(join(tmpdir(), 'income-uploads-'));
   const agencyDbs = new Map([['synthetic-demo', db]]);
@@ -74,6 +74,7 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
     partnerLimits,
     allowedHostnames,
     preview,
+    aiProviderAdapters,
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();

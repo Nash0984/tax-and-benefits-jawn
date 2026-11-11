@@ -488,6 +488,7 @@ wireSignOut(document.getElementById('sign-out'));
 document.getElementById('agency-title').textContent = `${session.agencyName} Case Manager`;
 document.getElementById('caseworker-name').textContent = `${session.user.displayName}${session.user.isOwner ? ' · Agency owner' : ''}`;
 document.getElementById('staff-management-link').hidden = !(session.user.isOwner || session.user.role === 'admin');
+document.getElementById('ai-provider-settings-link').hidden = session.user.role !== 'admin';
 document.title = `${session.agencyName} Case Manager`;
 
 const fromHash = /^#case-(\d+)$/.exec(location.hash);

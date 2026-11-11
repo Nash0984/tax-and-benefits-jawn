@@ -1,0 +1,46 @@
+.ai-settings-page { grid-template-columns: minmax(0, 1fr); }
+.ai-settings-page > * { grid-column: 1 / -1; }
+.ai-owner-boundary {
+  border-top-color: var(--agency-accent);
+  background: var(--warning-tint);
+}
+.ai-owner-boundary h2,
+.ai-boundary-note h2 { font-size: 20px; }
+.ai-owner-boundary p,
+.ai-boundary-note p { margin-top: 8px; color: var(--ink-mid); max-width: 900px; }
+.ai-provider-form { display: flex; flex-direction: column; gap: 20px; }
+.ai-provider-form .staff-card-head { margin-bottom: 0; }
+.ai-provider-form .field { min-width: 0; }
+.ai-provider-form .input { max-width: 100%; }
+.ai-provider-form fieldset { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--line-strong); }
+.ai-provider-form fieldset:disabled { opacity: .8; }
+.ai-provider-form legend { padding: 0 6px; font-weight: 700; }
+.ai-task-routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 14px; }
+.ai-task-route { padding: 14px; border: 1px solid var(--line); background: #fffefa; }
+.ai-task-route label { display: block; font-weight: 700; margin-bottom: 6px; }
+.ai-task-route p { margin-top: 5px; font-size: 13px; color: var(--ink-soft); }
+.ai-profile-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 14px; align-items: end; }
+.ai-profile-fields .check { min-height: 44px; }
+.ai-provider-catalog {
+  padding: 14px;
+  color: var(--ink-mid);
+  background: var(--primary-tint);
+  border-left: 4px solid var(--primary);
+}
+.ai-provider-catalog:empty { display: none; }
+.ai-provider-profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.ai-provider-profile { min-width: 0; padding: 14px; border: 1px solid var(--line); background: #fffefa; }
+.ai-provider-profile h4 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.ai-provider-profile p { margin: 4px 0; color: var(--ink-soft); font-size: 14px; overflow-wrap: anywhere; }
+.ai-provider-profile .button { margin-top: 10px; }
+.ai-save-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.ai-save-row .hint { overflow-wrap: anywhere; }
+.ai-empty { color: var(--ink-soft); }
+
+@media (max-width: 640px) {
+  .ai-settings-page { padding: 20px 16px 42px; }
+  .ai-provider-form { padding: 16px; }
+  .ai-provider-form .staff-card-head { flex-direction: column; }
+  .ai-provider-form fieldset { padding: 12px; }
+  .ai-save-row .button { width: 100%; }
+}

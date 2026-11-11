@@ -237,6 +237,16 @@ CREATE TABLE IF NOT EXISTS code_deliveries (
 );
 CREATE INDEX IF NOT EXISTS code_deliveries_window ON code_deliveries (created_at);
 
+-- Provider routing is stored per agency database. It contains no API credentials
+-- and cannot affect staff authentication or program rule configuration.
+CREATE TABLE IF NOT EXISTS ai_provider_policy (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  policy_json TEXT NOT NULL,
+  revision INTEGER NOT NULL CHECK (revision >= 1),
+  updated_at TEXT NOT NULL,
+  updated_by TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS audit_log (
   seq INTEGER PRIMARY KEY AUTOINCREMENT,
   at TEXT NOT NULL,
