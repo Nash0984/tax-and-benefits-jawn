@@ -547,7 +547,7 @@ export const report = {
         },
       ],
       crossLevel:
-        "Show federal, Pennsylvania, Philadelphia City, and local-partner options in one discovery experience. Keep eligibility tests, evidence, determinations, audit requirements, and application destinations specific to each program and responsible authority.",
+        "Bring federal, Pennsylvania, Philadelphia City, and local-partner options into one discovery and application journey. The long-term goal is complete applications submitted through each responsible authority's approved adapter; until an interface and permission are verified, official-site links remain handoffs. Keep each program's rules, evidence, determinations, audit requirements, and submission receipts separate.",
       scopeLimit:
         "This inventory covers programs found in the current JAWN PHL seed/pages/routes and current official Philadelphia Revenue and Water overview pages. It is not a census of all City services such as parks, permits, 311, or every department initiative.",
     },

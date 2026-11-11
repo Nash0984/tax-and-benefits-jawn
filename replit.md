@@ -14,6 +14,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/staff-management.html`: owners and active administrators can list agency staff, create grants, issue/reissue link codes, and enable/disable access.
 - `/setup.html`: agency owner setup after Clerk sign-in, protected by a private Shell code.
 - `/apply.html`: applicant page; staff must issue a one-time code for sample application 4826 from the caseworker screen.
+- `/programs/index.html`: public, source-linked Philadelphia-area development directory. Its development-only route test sends no application data and cannot determine eligibility or contact an authority.
 - `/partner.html`: partner portal.
 - `/rules.html`: cited rules.
 
@@ -101,3 +102,5 @@ work. See `docs/code-delivery.md` and the draft policy for boundaries and usage.
 Run `npm test` for the complete Node test suite. Local use outside Replit remains `npm start` on loopback port 3000.
 
 Run `node scripts/check-staff-management-browser.js` when Chromium is available for the optional isolated synthetic staff-management UI regression. It checks create/reissue, one-time code display, enable/disable, owner/caseworker restrictions, history pagination/refresh/error/retry/empty states, code preservation during history failures, keyboard focus, labels, and phone/tablet/desktop widths. Its test-only gateway uses normal synthetic local sessions to supply the Clerk verified-identity boundary; it does not exercise real Clerk sign-in or modify the running app's users/stores. Screenshots are saved only after dismissing codes, under ignored `generated-artifacts/`.
+
+Run `node scripts/check-program-directory-browser.js` when Chromium is available to verify directory search/filtering, source-review protections, the no-data synthetic route test, visible focus, and phone/tablet/desktop widths.

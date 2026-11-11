@@ -21,6 +21,8 @@ import { normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
 import { createCodeDelivery } from '../messaging/codeDelivery.js';
 import { createSupportWorkspace } from '../support/supportWorkspace.js';
+import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../programs/programDirectory.js';
+import { createSyntheticSubmissionSimulator } from '../programs/syntheticSubmissionSimulator.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -244,6 +246,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const applicantAuth = proxyService('applicantAuth');
   const codeDelivery = proxyService('codeDelivery');
   const support = proxyService('support');
+  const syntheticSubmissionSimulator = createSyntheticSubmissionSimulator({ clock });
   const rulesContext = proxyObject('rulesContext');
   const partnerRules = new Proxy({}, {
     get(_target, property) {
@@ -286,6 +289,15 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }));
   route('POST', '/api/support/interactions/([a-fA-F0-9-]+)/messages', async (match, request, user) => ({
     status: 201, body: support.message(match[1], await readJson(request), user),
+  }));
+
+  publicRoute('GET', '/api/programs', async () => ({
+    status: 200,
+    body: { ...PROGRAM_DIRECTORY_METADATA, programs: listProgramDirectory() },
+  }));
+  publicRoute('POST', '/api/programs/simulate', async (_match, request) => ({
+    status: 200,
+    body: syntheticSubmissionSimulator.run(await readJson(request), listProgramDirectory()),
   }));
 
   publicRoute('GET', '/api/applicant/session', async (_match, request) => ({

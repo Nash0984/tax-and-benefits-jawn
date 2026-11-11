@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7ef">
+  <title>Philadelphia-area benefits and assistance</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/programs/programs.css">
+</head>
+<body>
+  <header class="directory-banner">
+    <div class="directory-banner-inner">
+      <div class="wordmark"><span class="mark" aria-hidden="true">PA</span><span>Benefits &amp; assistance directory</span></div>
+        <a href="/apply.html">Continue existing SNAP review</a>
+    </div>
+  </header>
+  <main class="directory-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Philadelphia and nearby communities</p>
+        <h1 id="page-title">Find a program.<br>Know who decides.</h1>
+        <p class="intro-copy">Browse public benefits and local assistance, then go directly to the agency or partner responsible for the next step.</p>
+        <div class="trust-note"><span class="trust-mark" aria-hidden="true">i</span><span>This directory does not collect applicant information. You will not submit an application here.</span></div>
+      </div>
+      <aside class="intro-aside" aria-label="How to use this directory">
+        <strong>A clear handoff, not a promise</strong>
+        <p>Each listing names the authority that controls program rules and decisions. Check the official source for current requirements.</p>
+      </aside>
+    </section>
+
+    <section class="notice" aria-labelledby="directory-notice-heading">
+      <strong id="directory-notice-heading">Important information</strong>
+      <p id="disclaimer">Loading directory details…</p>
+    </section>
+
+    <section aria-labelledby="directory-heading">
+      <div class="directory-heading">
+        <h2 id="directory-heading">Browse programs</h2>
+        <p class="directory-meta" id="review-meta">Review date: loading</p>
+      </div>
+      <form class="filters" id="filters" role="search">
+        <div class="filter-field">
+          <label for="program-search">Search programs</label>
+          <input class="filter-input" id="program-search" type="search" autocomplete="off" placeholder="Try “food” or “water”">
+        </div>
+        <div class="filter-field">
+          <label for="jurisdiction-filter">Jurisdiction</label>
+          <select class="filter-input" id="jurisdiction-filter"><option value="">All jurisdictions</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="category-filter">Type of assistance</label>
+          <select class="filter-input" id="category-filter"><option value="">All categories</option></select>
+        </div>
+        <button class="clear-button" type="button" id="clear-filters">Clear filters</button>
+      </form>
+      <div class="result-line"><span id="result-count" aria-live="polite">Loading programs…</span><span>Links open the responsible agency or partner.</span></div>
+      <div class="program-list" id="program-list" aria-live="polite" aria-busy="true">
+        <div class="skeleton-row" aria-hidden="true"></div>
+        <div class="skeleton-row" aria-hidden="true"></div>
+      </div>
+      <div id="directory-state" class="state-panel" hidden></div>
+    </section>
+
+    <section class="simulation-panel" aria-labelledby="simulation-heading">
+      <p class="eyebrow">Development-only test</p>
+      <h2 id="simulation-heading">Check the local handoff wiring</h2>
+      <p>This test sends only a program ID and a fixed synthetic fixture reference to the local simulator. It does not build a complete application, evaluate eligibility, or contact an agency.</p>
+      <form id="simulation-form" class="simulation-form">
+        <div class="filter-field">
+          <label for="simulation-program">Program route</label>
+          <select class="filter-input" id="simulation-program" required></select>
+        </div>
+        <button class="clear-button" type="submit" id="simulation-button">Run synthetic route test</button>
+      </form>
+      <div class="simulation-result" id="simulation-result" role="status" aria-live="polite" hidden></div>
+      <div class="simulation-result simulation-error" id="simulation-error" role="alert" hidden></div>
+    </section>
+
+    <footer class="footer-note">
+      <p id="footer-review"></p>
+      <p>For current rules, deadlines, and application instructions, use the official source linked with each program.</p>
+      <p id="coverage-note"></p>
+    </footer>
+  </main>
+  <script type="module" src="/programs/programs.js"></script>
+</body>
+</html>

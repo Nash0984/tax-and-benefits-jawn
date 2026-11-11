@@ -43,6 +43,45 @@ describe('caseworker API', () => {
     assert.equal(byNumber['4821'].dueOn, '2026-12-03');
   });
 
+  test('publishes a source-linked cross-level program directory without requiring sign-in', async () => {
+    const { status, json } = await app.call('/api/programs', { anonymous: true });
+    assert.equal(status, 200);
+    assert.equal(json.demoOnly, true);
+    assert.equal(json.programs.length >= 25, true);
+    assert.ok(json.programs.some((program) => program.shortName === 'SNAP' && program.workflowStatus === 'synthetic-review'));
+    assert.ok(json.programs.some((program) => program.shortName === 'LOOP' && program.level === 'city'));
+    assert.ok(json.programs.some((program) => program.shortName === 'PACE / PACENET' && program.level === 'state'));
+    assert.match(json.disclaimer, /does not determine eligibility or submit applications/i);
+  });
+
+  test('serves the public directory page without staff authentication', async () => {
+    const page = await app.call('/programs/index.html', { anonymous: true });
+    assert.equal(page.status, 200);
+    assert.match(page.text, /Find a program/);
+    assert.match(page.text, /simulation-form/);
+  });
+
+  test('simulates only a no-data local routing check, never an authority submission', async () => {
+    const { status, json } = await app.call('/api/programs/simulate', {
+      method: 'POST',
+      anonymous: true,
+      body: { programId: 'phl-homestead', fixtureId: 'synthetic-route-test-v1' },
+    });
+    assert.equal(status, 200);
+    assert.equal(json.simulation, true);
+    assert.equal(json.programId, 'phl-homestead');
+    assert.equal(json.fullApplicationComplete, false);
+    assert.equal(json.applicationDataSent, false);
+    assert.equal(json.eligibilityDecision, 'not_evaluated');
+    const refused = await app.call('/api/programs/simulate', {
+      method: 'POST',
+      anonymous: true,
+      body: { programId: 'phl-wrap-candidate', fixtureId: 'synthetic-route-test-v1' },
+    });
+    assert.equal(refused.status, 409);
+    assert.equal(refused.json.error, 'program_source_unverified');
+  });
+
   test('a ready case comes with a server-side calculation and the rule set it used', async () => {
     const { json } = await app.call(`/api/cases/${app.caseIdFor('4821')}`);
     assert.equal(json.calculation.ruleSetId, 'snap-fy2027-48-states-dc');
