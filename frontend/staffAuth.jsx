@@ -61,6 +61,7 @@ function Home() {
       <div className="button-row"><a className="button" href="/sign-in">Staff sign in</a><a className="button button-secondary" href="/apply.html">Applicant income access</a></div>
       <p><a href="/partner.html">Partner verification portal</a></p>
       <p>Setting up an agency? <a href="/setup.html">Establish the owner account</a>. A private setup code is required.</p>
+      <p>Operating the whole platform? <a href="/platform-owner.html">Platform-owner setup and console</a>. A separate private setup code is required.</p>
     </Show>
   </>;
 }
@@ -74,7 +75,8 @@ function Access({ setup = false }) {
     if (isLoaded && isSignedIn) api('/api/session').then(setSession).catch((error) => setError(error.message));
   }, [isLoaded, isSignedIn]);
   useEffect(() => {
-    if (!setup && session?.user) window.location.replace('/caseworker.html');
+    if (!setup && session?.isPlatformOwner) window.location.replace('/platform-owner.html');
+    else if (!setup && session?.user) window.location.replace('/caseworker.html');
   }, [setup, session]);
   if (!isLoaded) return <p role="status">Loading secure staff access…</p>;
   if (!isSignedIn) return <><h1>{setup ? 'Set up the agency owner' : 'Staff access'}</h1>
@@ -96,6 +98,7 @@ function Access({ setup = false }) {
   return <>
     <h1>{setup ? 'Establish the agency owner' : 'Connect your staff account'}</h1>
     <p>You are signed in with Clerk. Access to this agency still requires approval; public signup never grants ownership.</p>
+    <p>Setting up or operating the whole platform? <a href="/platform-owner.html">Open platform-owner setup and console</a>.</p>
     {error && <div className="message message-error" role="alert">{error}</div>}
     {!session && !error && <p role="status">Checking agency access…</p>}
     {session?.user && <p>Your agency account is connected{session.user.isOwner ? ' as owner' : ''}. <a href="/caseworker.html">Open the workspace</a>.</p>}

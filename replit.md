@@ -14,12 +14,17 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/staff-management.html`: owners and active administrators can list agency staff, create grants, issue/reissue link codes, and enable/disable access.
 - `/ai-provider-settings.html`: owners and active administrators configure agency-scoped provider profiles and assign registered adapters to explanation, document-assistance, or translation tasks.
 - `/setup.html`: agency owner setup after Clerk sign-in, protected by a private Shell code.
+- `/platform-owner.html`: private platform-owner setup, agency directory, audited temporary agency access, and platform access history.
 - `/apply.html`: applicant page; staff must issue a one-time code for sample application 4826 from the caseworker screen.
 - `/programs/index.html`: public, source-linked Philadelphia-area development directory. Its development-only route test sends no application data and cannot determine eligibility or contact an authority.
 - `/partner.html`: partner portal.
 - `/rules.html`: cited rules.
 
 ## First owner account
+
+For the **platform-wide owner**, run `node scripts/platform-owner.js setup-owner` in your private Shell, sign in with your own Clerk identity, and open `/platform-owner.html` to enter the one-time code. This is separate from agency ownership. Setup closes once claimed; agency administrators cannot change platform ownership. Agency access requires a listed reason and lasts 15 minutes, with central and agency audit events and an on-screen exit control. See `docs/platform-owner.md` for the exact trust, backup, and verification boundaries. Never paste the code into chat.
+
+The instructions below establish an **agency owner only**.
 
 New agency stores do not create a default staff account. In the project's private Shell, generate a one-time owner setup code:
 
@@ -77,7 +82,7 @@ Tenant selection is based on an exact configured hostname. Local `localhost` and
 
 Use synthetic data only. This setup is for development, not an agency production deployment. Applicant routes require an application number and a one-time code issued by staff after identity verification. Codes and sessions are application- and agency-scoped, separate from staff and consent sessions. Do not enter real household, income, health, or identity information.
 
-Only explicitly configured agency hostnames, loopback aliases, and the runtime-provided `REPLIT_DEV_DOMAIN` are accepted as request hosts. Cross-origin writes remain blocked. Clerk verifies staff sessions; the selected agency database supplies roles, active status, and ownership. Caller-supplied identity headers or Clerk profile metadata cannot grant access. The static staff pages keep the Clerk browser SDK loaded to refresh its session cookie. Replit preview framing is allowed only in development. If cookies are blocked in the embedded preview, open the preview in a separate browser tab.
+Only explicitly configured agency hostnames, loopback aliases, and the runtime-provided `REPLIT_DEV_DOMAIN` are accepted as request hosts. Cross-origin writes remain blocked. Clerk verifies staff sessions; the selected agency database supplies ordinary roles, active status, and ownership. Only an explicitly issued, expiring platform-owner grant can override staff agency scope; public/applicant/person requests remain host-scoped. Caller-supplied identity headers or Clerk profile metadata cannot grant access. The static staff pages keep the Clerk browser SDK loaded to refresh its session cookie. Replit preview framing is allowed only in development. If cookies are blocked in the embedded preview, open the preview in a separate browser tab.
 
 Clerk's managed environment supplies its secret and publishable keys; never copy or print them. The frontend receives only the publishable key. Clerk handles staff account identity data; household, income, medical, and document records are never sent to Clerk. The existing `SESSION_SECRET` is not used. The canonical Clerk proxy is mounted before routes and streams raw request bodies. Development and production Clerk users are separate; do not copy development identity IDs or grants into production. Production owner provisioning must be configured and verified in that target environment before any live rollout. Nothing is automatically published.
 
@@ -109,3 +114,5 @@ Run `node scripts/check-staff-management-browser.js` when Chromium is available 
 Run `node scripts/check-program-directory-browser.js` when Chromium is available to verify directory search/filtering, source-review protections, the no-data synthetic route test, visible focus, and phone/tablet/desktop widths.
 
 Run `node scripts/check-ai-provider-settings-browser.js` when Chromium is available to verify owner access, repair after invalid saved settings, no-provider state, keyboard focus, and phone/tablet/desktop widths.
+
+Run `node scripts/check-platform-owner-browser.js` for isolated platform-owner setup, agency entry/exit, access-history error/retry/empty states, labels, keyboard focus, and phone/tablet/desktop widths. Its test-only gateway supplies a verified Clerk identity boundary; live Clerk sign-in is not tested.

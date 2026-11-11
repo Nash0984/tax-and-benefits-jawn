@@ -2,7 +2,7 @@
 
 ## Request routing
 
-Each agency profile has a list of exact hostnames. The outer HTTP router maps the request's `Host` to one configured agency server; it does not accept an agency ID from a URL, query string, request body, cookie claim, or forwarded-host header. Unknown or malformed hosts receive a generic `421` response.
+Each agency profile has a list of exact hostnames. The outer HTTP router maps the request's `Host` to a configured agency runtime. A shared dispatcher preserves separate database/upload services and exact-host scope for ordinary traffic; untrusted agency IDs, URL/query values, cookies, and forwarded headers cannot select a store. Unknown or malformed hosts receive a generic `421` response. Only the separate platform-owner role may issue a host-bound 15-minute audited grant that selects another configured agency for staff/admin endpoints. Public/applicant/person requests retain host scope. See `platform-owner.md`.
 
 The Replit preview hostname and local `localhost`/`127.0.0.1` aliases map to the configured default synthetic agency. The two synthetic profiles can also be exercised at `synthetic-demo.localhost` and `synthetic-alt.localhost` in a local browser or with an explicit `Host` header in tests.
 
@@ -29,7 +29,7 @@ The session endpoints return only the configured display name and two validated 
 
 ## Verification boundary and limitations
 
-- Tenant selection is server-side hostname routing. `X-Forwarded-Host` and caller-supplied agency IDs are not used to select a database.
+- Ordinary tenant selection is server-side hostname routing. `X-Forwarded-Host` and untrusted agency IDs cannot select a database; only validated platform-owner grants may override staff scope.
 - Hostnames must be unique, explicit, lowercase DNS names without wildcards, ports, or paths.
 - `GET /healthz` checks only the database selected by the requested configured hostname and returns no tenant data.
 - Applicant income routes require a separate, application-scoped session obtained with a staff-issued one-time code. Codes and sessions are stored in the selected agency database, so coinciding application numbers do not allow cross-agency access. Staff must verify identity and deliver codes through an approved channel. Keep synthetic data only until the complete product has had agency security and operational review.

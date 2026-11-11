@@ -50,6 +50,7 @@ export async function api(path, { method = 'GET', body, headers = {}, rawBody } 
     redirectToSignIn();
   }
   if (response.status === 403 && data?.error === 'staff_access_required') window.location.href = '/staff-access';
+  if (response.status === 403 && data?.error === 'platform_access_required') window.location.href = '/platform-owner.html';
   if (!response.ok) {
     throw new ApiError(response.status, data?.error ?? 'error', data?.message ?? 'Something went wrong. Try again.', data?.details);
   }
@@ -102,6 +103,10 @@ export async function requireStaff() {
     }
   }
   const session = await api('/api/session');
+  if (!session.user && session.isPlatformOwner) {
+    window.location.href = '/platform-owner.html';
+    return new Promise(() => {});
+  }
   if (session.staffAuthProvider === 'clerk' && !session.user && session.clerkSignedIn) {
     window.location.href = '/staff-access';
     return new Promise(() => {});
@@ -109,6 +114,28 @@ export async function requireStaff() {
   if (!session.user || session.user.mustChangePassword) {
     redirectToSignIn();
     return new Promise(() => {}); // the page is leaving, so nothing after this runs
+  }
+  if (session.platformAccess && !document.getElementById('platform-access-banner')) {
+    const access = session.platformAccess;
+    const status = h('span', { role: 'status' });
+    const leave = h('button', { type: 'button', class: 'button button-secondary', onclick: async () => {
+      leave.disabled = true;
+      try {
+        await api('/api/platform/exit', { method: 'POST', body: {} });
+        window.location.href = '/platform-owner.html';
+      } catch (error) {
+        status.textContent = error.message;
+        leave.disabled = false;
+      }
+    } }, 'End agency access');
+    document.body.prepend(h('aside', { id: 'platform-access-banner', class: 'message message-warning', 'aria-label': 'Audited platform-owner access' },
+      h('strong', {}, `Platform owner · ${access.agencyId}`),
+      h('p', {}, `Audited access: ${access.reasonCode.replaceAll('_', ' ')}. Expires ${new Date(access.expiresAt).toLocaleTimeString()}. Application consent and decision rules still apply.`),
+      h('a', { href: '/platform-owner.html' }, 'Platform console'), ' ', leave, status));
+    const expiry = new Date(access.expiresAt).getTime();
+    const checkExpiry = () => { if (Date.now() >= expiry) window.location.href = '/platform-owner.html'; };
+    setTimeout(checkExpiry, Math.max(0, expiry - Date.now()) + 100);
+    document.addEventListener('visibilitychange', checkExpiry);
   }
   return session;
 }
@@ -118,7 +145,11 @@ export function wireSignOut(button) {
     const session = await api('/api/session');
     if (session.staffAuthProvider === 'clerk') {
       const client = await import('/auth-build/staff-auth.js');
-      await client.signOutStaff();
+      try {
+        if (session.isPlatformOwner) await api('/api/platform/exit', { method: 'POST', body: {} });
+      } finally {
+        await client.signOutStaff();
+      }
       return;
     }
     try {

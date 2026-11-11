@@ -300,6 +300,8 @@ export function openDatabase(path) {
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_single_owner ON staff_users(is_owner) WHERE is_owner = 1');
   if (!staffColumns.includes('clerk_user_id')) db.exec('ALTER TABLE staff_users ADD COLUMN clerk_user_id TEXT');
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_clerk_identity ON staff_users(clerk_user_id) WHERE clerk_user_id IS NOT NULL');
+  if (!staffColumns.includes('platform_owner_id')) db.exec('ALTER TABLE staff_users ADD COLUMN platform_owner_id TEXT');
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_platform_identity ON staff_users(platform_owner_id) WHERE platform_owner_id IS NOT NULL');
   if (!db.prepare('PRAGMA table_info(applicant_codes)').all().some((column) => column.name === 'revoked_at')) {
     db.exec('ALTER TABLE applicant_codes ADD COLUMN revoked_at TEXT');
   }

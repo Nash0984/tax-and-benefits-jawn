@@ -18,6 +18,7 @@ import { agencyDataDirectory } from './tenancy/agencyStorage.js';
 import { createAgencyRouter } from './server/agencyRouter.js';
 import { createAgencyRuntime } from './iee/agencyRuntime.js';
 import { createClerkGateway } from './server/clerkGateway.js';
+import { createPlatformOwner, openPlatformDatabase } from './platform/platformOwner.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -31,6 +32,8 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 }
 const dataDirectory = resolve(process.env.DATA_DIRECTORY ?? join(root, 'data'));
 mkdirSync(dataDirectory, { recursive: true });
+const platformDb = openPlatformDatabase(join(dataDirectory, 'platform.db'));
+const platformOwner = createPlatformOwner({ db: platformDb });
 
 const options = { helpPhone: '[PHONE NUMBER]', ...readJsonFile('agency-options.json') };
 const ruleSets = loadRuleSets(join(root, 'rules'));
@@ -85,41 +88,31 @@ const tenants = agencyRuntime.agencies.map((agency) => {
     ...Object.keys(aliases).filter((hostname) => aliases[hostname] === agency.agencyId),
   ])];
   const documentStore = createDocumentStore(join(tenantDirectory, 'uploads'));
-  const server = createServer({
-    tenants: [{
-      agencyId: agency.agencyId,
-      profile: agency.profile,
-      hostnames,
-      db,
-      documentStore,
-      options: agencyOptions,
-      partnerRules,
-      partnerRuleSetId: agency.partnerRuleSetId,
-    }],
-    defaultAgencyId: agency.agencyId,
-    ruleSets,
-    abawdRules: partnerRuleSet,
-    partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'),
-    options,
-    employerRecords,
-    publicDirectory: join(root, 'public'),
-    allowedHostnames: [],
-    preview: Boolean(previewHostname),
-    staffAuthMode: 'clerk',
-  });
   return {
     agencyId: agency.agencyId,
     profile: agency.profile,
     hostnames,
-    server,
     db,
+    documentStore,
+    options: agencyOptions,
+    partnerRules,
+    partnerRuleSetId: agency.partnerRuleSetId,
     added,
     ownerSetupRequired,
   };
 });
+// Shared request dispatcher; tenant databases/uploads and ordinary exact-host
+// selection remain separate. Only audited platform grants can select another store.
+const application = createServer({
+  tenants, defaultAgencyId, ruleSets, abawdRules: partnerRuleSet,
+  partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
+  employerRecords, publicDirectory: join(root, 'public'),
+  preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,
+});
+for (const tenant of tenants) tenant.server = application;
 // The preview alias is already included in the tenant hostnames above.
 // Register it only once; the router rejects conflicting hostname assignments.
-const router = createAgencyRouter({ tenants });
+const router = createAgencyRouter({ tenants, healthCheck: () => platformDb.prepare('SELECT 1 AS healthy').get() });
 const server = createClerkGateway({ router, tenants, publicDirectory: join(root, 'public'), preview: Boolean(previewHostname) });
 
 server.listen(port, host, () => {
@@ -128,6 +121,10 @@ server.listen(port, host, () => {
   console.log(`  Applicant page:  http://localhost:${port}/apply.html`);
   console.log(`  Staff sign in:   http://localhost:${port}/signin.html`);
   console.log(`  Agency stores:   ${tenants.length} isolated synthetic SQLite stores under ${dataDirectory}`);
+  if (!platformOwner.hasOwner()) {
+    console.log('  Platform owner not claimed. In your private Shell: node scripts/platform-owner.js setup-owner');
+    console.log('  Then sign in with Clerk and open /platform-owner.html. Setup codes are never printed in workflow logs.');
+  }
   const unclaimedAgencies = tenants.filter((tenant) => tenant.ownerSetupRequired);
   if (unclaimedAgencies.length > 0) {
     console.log('');
@@ -153,6 +150,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {
     server.close(() => {
       for (const tenant of tenants) tenant.db.close();
+      platformDb.close();
       process.exit(0);
     });
   });

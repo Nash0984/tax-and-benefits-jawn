@@ -114,7 +114,7 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     return {
       agencyName, mode: 'synthetic', liveEnabled: false, recordingEnabled: false,
       policy: policy(), canConfigure: user.role === 'admin', channels: CHANNELS, templates: TEMPLATES,
-      staff: db.prepare('SELECT id, display_name AS displayName, role FROM staff_users WHERE disabled_at IS NULL ORDER BY display_name').all(),
+      staff: db.prepare('SELECT id, display_name AS displayName, role FROM staff_users WHERE disabled_at IS NULL AND platform_owner_id IS NULL ORDER BY display_name').all(),
       interactions: db.prepare('SELECT * FROM support_interactions ORDER BY updated_at DESC, rowid DESC LIMIT 200').all().map((item) => summary(item, user)),
     };
   }

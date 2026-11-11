@@ -25,6 +25,7 @@ import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../programs/pr
 import { createSyntheticSubmissionSimulator } from '../programs/syntheticSubmissionSimulator.js';
 import { createAiProviderRegistry } from '../ai/providerRegistry.js';
 import { createAiProviderSettings } from '../ai/providerSettings.js';
+import { PLATFORM_ACCESS_MS, PLATFORM_REASONS } from '../platform/platformOwner.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -48,6 +49,7 @@ const SECURITY_HEADERS = {
 const SESSION_COOKIE = 'ivs_session';
 const PERSON_COOKIE = 'ivs_person';
 const APPLICANT_COOKIE = 'ivs_applicant';
+const PLATFORM_COOKIE = '__Host-ivs_platform';
 
 function readCookie(request, name) {
   for (const part of (request.headers.cookie ?? '').split(';')) {
@@ -126,7 +128,7 @@ function safeFileName(name) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', aiProviderAdapters = [] }) {
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', aiProviderAdapters = [], platformOwner = null }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -253,6 +255,16 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const support = proxyService('support');
   const syntheticSubmissionSimulator = createSyntheticSubmissionSimulator({ clock });
   const rulesContext = proxyObject('rulesContext');
+  const platformIdentity = (request) => staffAuthMode === 'clerk' && platformOwner
+    ? platformOwner.ownerForClerk(request.staffClerkId) : null;
+  function sessionUser(request) {
+    if (request.platformAccess) return platformOwner.member(currentRuntime().db, request.platformAccess.ownerId);
+    return staffAuthMode === 'clerk' ? staffAuth.userForClerkId(request.staffClerkId) : staffAuth.userForToken(readCookie(request, SESSION_COOKIE));
+  }
+  function requirePlatformService() {
+    if (!platformOwner || staffAuthMode !== 'clerk') throw new AppError(503, 'platform_unavailable', 'Platform-owner access is not configured in this environment.');
+    return platformOwner;
+  }
   const partnerRules = new Proxy({}, {
     get(_target, property) {
       const value = currentRuntime().partnerRules;
@@ -362,11 +374,48 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       helpPhone: optionsForRequest.helpPhone ?? '',
       branding: currentRuntime().profile.branding,
       programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
-      user: staffAuthMode === 'clerk' ? staffAuth.userForClerkId(request.staffClerkId) : staffAuth.userForToken(readCookie(request, SESSION_COOKIE)),
+      user: sessionUser(request),
+      isPlatformOwner: Boolean(platformIdentity(request)),
+      platformAccess: request.platformAccess ? {
+        agencyId: request.platformAccess.agencyId, reasonCode: request.platformAccess.reasonCode, expiresAt: request.platformAccess.expiresAt,
+      } : null,
       ownerSetupRequired: !staffAuth.hasOwner(),
       staffAuthProvider: staffAuthMode,
       clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
     },
+  }));
+  publicRoute('GET', '/api/platform/session', async (_match, request) => {
+    const owner = platformIdentity(request);
+    const access = owner ? platformOwner.accessFor(request.staffClerkId, readCookie(request, PLATFORM_COOKIE), normalizeHostHeader(request.headers.host)) : null;
+    return { status: 200, body: {
+      staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
+      ownerSetupRequired: Boolean(platformOwner && !platformOwner.hasOwner()),
+      isPlatformOwner: Boolean(owner),
+      activeAccess: access ? { agencyId: access.agencyId, reasonCode: access.reasonCode, expiresAt: access.expiresAt } : null,
+      reasons: PLATFORM_REASONS,
+      agencies: owner ? [...agencies.values()].map((agency) => ({
+        agencyId: agency.agencyId, displayName: agency.profile.displayName, ownerConfigured: agency.staffAuth.hasOwner(),
+      })) : [],
+    } };
+  });
+  publicRoute('POST', '/api/platform/claim-owner', async (_match, request) => {
+    limitRequest(signIns, request);
+    return { status: 201, body: requirePlatformService().claim(await readJson(request), request.staffClerkId) };
+  });
+  publicRoute('POST', '/api/platform/access', async (_match, request) => {
+    limitRequest(signIns, request);
+    const result = requirePlatformService().begin(await readJson(request), request.staffClerkId, normalizeHostHeader(request.headers.host), agencies);
+    return { status: 201, body: { access: result.access, workspaceUrl: '/caseworker.html' },
+      headers: { 'set-cookie': sessionCookie(result.token, PLATFORM_ACCESS_MS / 1000, PLATFORM_COOKIE) } };
+  });
+  publicRoute('POST', '/api/platform/exit', async (_match, request) => {
+    const input = await readJson(request);
+    if (Object.keys(input).length) throw new AppError(400, 'invalid_platform_input', 'Do not provide fields when ending access.');
+    return { status: 200, body: requirePlatformService().end(request.staffClerkId, readCookie(request, PLATFORM_COOKIE), normalizeHostHeader(request.headers.host), agencies),
+      headers: { 'set-cookie': sessionCookie('', 0, PLATFORM_COOKIE) } };
+  });
+  publicRoute('GET', '/api/platform/history', async (_match, request) => ({
+    status: 200, body: requirePlatformService().history(request.staffClerkId),
   }));
   publicRoute('POST', '/api/auth/signin', async (_match, request) => {
     if (staffAuthMode === 'clerk') throw new AppError(410, 'use_clerk', 'Use Clerk sign-in. Local staff passwords are no longer accepted.');
@@ -626,8 +675,9 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       if (!person) throw new AppError(401, 'person_sign_in_required', 'Sign in with your access code to continue.');
       return person;
     }
-    const user = staffAuthMode === 'clerk' ? staffAuth.userForClerkId(request.staffClerkId) : staffAuth.userForToken(readCookie(request, SESSION_COOKIE));
+    const user = sessionUser(request);
     if (!user) {
+      if (platformIdentity(request)) throw new AppError(403, 'platform_access_required', 'Choose an agency and an access reason in the platform-owner console first.');
       if (staffAuthMode === 'clerk' && request.staffClerkId) throw new AppError(403, 'staff_access_required', 'This Clerk account has no active staff access for this agency.');
       throw new AppError(401, 'sign_in_required', 'Sign in to continue.');
     }
@@ -662,15 +712,43 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       const { pathname } = new URL(request.url ?? '/', 'http://localhost');
       if (pathname.startsWith('/api/')) {
         const hostname = normalizeHostHeader(request.headers.host);
-        const runtime = hostname ? agencyByHostname.get(hostname) : null;
+        let runtime = hostname ? agencyByHostname.get(hostname) : null;
         if (!runtime) throw new AppError(403, 'agency_scope_required', 'This request has no verified agency scope.');
+        // Ordinary users remain exact-host scoped. Only a server-verified Clerk
+        // platform owner with a host-bound, expiring audited grant may switch scope.
+        request.platformAccess = null;
+        const selectedRoute = routes.find((item) => item.method === request.method && item.pattern.test(pathname));
+        const scopedStaffRoute = selectedRoute && (selectedRoute.access === 'staff' || selectedRoute.access === 'admin' || selectedRoute.access === 'passwordChange');
+        if (platformOwner && staffAuthMode === 'clerk' && (scopedStaffRoute || pathname === '/api/session')) {
+          const access = platformOwner.accessFor(request.staffClerkId, readCookie(request, PLATFORM_COOKIE), hostname);
+          if (access && agencies.has(access.agencyId)) {
+            runtime = agencies.get(access.agencyId);
+            request.platformAccess = access;
+          }
+        }
         await requestScope.run(runtime, async () => {
           for (const candidate of routes) {
             if (candidate.method !== request.method) continue;
             const match = candidate.pattern.exec(pathname);
             if (!match) continue;
             const user = authorize(candidate.access, request, match);
-            const result = await candidate.handler(match, request, user);
+            const elevated = request.platformAccess && candidate.access !== 'public';
+            const auditDetails = { requestId, method: request.method, route: candidate.pattern.source };
+            // Keep record reads traceable without storing raw paths, queries,
+            // filenames, household names, or submitted payloads.
+            const caseTarget = /^\/api\/cases\/([0-9]+)(?:\/|$)/.exec(pathname);
+            const documentTarget = /^\/api\/documents\/([0-9]+)(?:\/|$)/.exec(pathname);
+            if (caseTarget && Number.isSafeInteger(Number(caseTarget[1]))) auditDetails.caseId = Number(caseTarget[1]);
+            if (documentTarget && Number.isSafeInteger(Number(documentTarget[1]))) auditDetails.documentId = Number(documentTarget[1]);
+            if (elevated) platformOwner.recordRequest(request.platformAccess, runtime.db, { ...auditDetails, status: 'started' });
+            let result;
+            try {
+              result = await candidate.handler(match, request, user);
+            } catch (error) {
+              if (elevated) platformOwner.recordRequest(request.platformAccess, runtime.db, { ...auditDetails, status: error.status ?? 500 });
+              throw error;
+            }
+            if (elevated) platformOwner.recordRequest(request.platformAccess, runtime.db, { ...auditDetails, status: result.status });
             if (result.raw) {
               response.writeHead(result.status, { ...SECURITY_HEADERS, ...result.headers, 'content-length': result.raw.length });
               response.end(result.raw);

@@ -1,0 +1,138 @@
+// Isolated synthetic browser regression. A test-only gateway supplies the verified
+// Clerk identity and SDK boundary. This does NOT test live Clerk sign-in.
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { mkdtemp, readFile, rm, mkdir, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
+import { startTestServer } from '../tests/helpers/startTestServer.js';
+
+const control = openPlatformDatabase(':memory:');
+const platform = createPlatformOwner({ db: control });
+const app = await startTestServer({ signedIn: false, multiAgency: true, staffAuthMode: 'clerk', platformOwner: platform, clock: () => new Date() });
+let identity = null;
+let historyMode = 'normal';
+const fixture = createServer((request, response) => {
+  request.staffClerkId = identity;
+  if (request.url === '/auth-build/staff-auth.js') {
+    response.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' });
+    response.end("export async function waitForStaffAuth(){}; export async function signOutStaff(){location.href='/platform-owner.html'}");
+    return;
+  }
+  if (request.url === '/api/platform/history' && historyMode !== 'normal') {
+    response.writeHead(historyMode === 'error' ? 503 : 200, { 'content-type': 'application/json' });
+    response.end(JSON.stringify(historyMode === 'error' ? { message: 'Synthetic history failure' } : { events: [] }));
+    return;
+  }
+  app.server.emit('request', request, response);
+});
+await new Promise((resolve) => fixture.listen(0, '127.0.0.1', resolve));
+const baseUrl = `http://127.0.0.1:${fixture.address().port}`;
+const profile = await mkdtemp(join(tmpdir(), 'platform-owner-browser-'));
+const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
+  '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
+  '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank',
+], { stdio: 'ignore' });
+let socket;
+try {
+  let port;
+  for (let i = 0; i < 100; i++) {
+    try { port = (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]; break; }
+    catch { await delay(50); }
+  }
+  if (!port) throw new Error('Chromium did not start.');
+  const page = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
+  socket = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+  let sequence = 0;
+  const pending = new Map();
+  const exceptions = [];
+  socket.onmessage = ({ data }) => {
+    const value = JSON.parse(data);
+    if (value.id) {
+      const call = pending.get(value.id);
+      if (!call) return;
+      clearTimeout(call.timer);
+      pending.delete(value.id);
+      if (value.error) call.reject(new Error(value.error.message));
+      else call.resolve(value.result);
+    } else if (value.method === 'Runtime.exceptionThrown') exceptions.push(value.params.exceptionDetails.text);
+  };
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = ++sequence;
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error(`Browser command timed out: ${method}`)); }, 15000);
+    pending.set(id, { resolve, reject, timer });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+  const evaluate = async (expression) => {
+    const result = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true, userGesture: true });
+    if (result.exceptionDetails) throw new Error('Browser evaluation failed.');
+    return result.result?.value;
+  };
+  const wait = async (expression) => {
+    for (let i = 0; i < 100; i++) { if (await evaluate(expression)) return; await delay(50); }
+    throw new Error(`UI state timed out: ${expression}`);
+  };
+  const navigate = async (path) => { await send('Page.navigate', { url: baseUrl + path }); };
+  await send('Page.enable');
+  await send('Runtime.enable');
+  await navigate('/platform-owner.html');
+  await wait("document.querySelector('h1')?.textContent==='Platform owner access'");
+  assert.equal(await evaluate("document.querySelector('#owner-setup-code')===null"), true);
+  identity = 'user_BrowserPlatform';
+  const setup = platform.issueSetup();
+  await navigate('/platform-owner.html');
+  await wait("document.querySelector('#owner-setup-code')!==null");
+  await evaluate(`document.querySelector('#owner-setup-code').value=${JSON.stringify(setup.code)};document.querySelector('#owner-setup-code').closest('form').requestSubmit()`);
+  await wait("document.querySelector('#owner-agency')!==null");
+  assert.equal(platform.hasOwner(), true);
+  assert.equal(await evaluate("document.querySelector('#owner-setup-code')===null"), true);
+  await wait("document.querySelector('#owner-history')?.getAttribute('aria-busy')==='false'");
+  for (const width of [390, 768, 1280]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `No overflow at ${width}px`);
+  }
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  assert.notEqual(await evaluate('getComputedStyle(document.activeElement).outlineStyle'), 'none');
+  const unlabeled = await evaluate("[...document.querySelectorAll('input,select')].filter(el=>!el.labels?.length&&!el.getAttribute('aria-label')).length");
+  assert.equal(unlabeled, 0);
+  await mkdir('generated-artifacts', { recursive: true });
+  const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 75 });
+  await writeFile('generated-artifacts/platform-owner-console.jpg', Buffer.from(shot.data, 'base64'));
+  historyMode = 'error';
+  await evaluate("document.querySelector('#owner-refresh-history').click()");
+  await wait("document.querySelector('#owner-history')?.textContent.includes('Synthetic history failure')");
+  historyMode = 'empty';
+  await evaluate("document.querySelector('#owner-refresh-history').click()");
+  await wait("document.querySelector('#owner-history')?.getAttribute('aria-busy')==='false'");
+  assert.match(await evaluate("document.querySelector('#owner-history').textContent"), /No .*events/i);
+  historyMode = 'normal';
+  await evaluate("document.querySelector('#owner-agency').value='synthetic-alt';document.querySelector('#owner-reason').value='staff_support';document.querySelector('#owner-agency').closest('form').requestSubmit()");
+  await wait("document.querySelector('#platform-access-banner')!==null");
+  assert.match(await evaluate("document.querySelector('#platform-access-banner').textContent"), /synthetic-alt/);
+  assert.equal(await evaluate("(async()=> (await (await fetch('/api/session')).json()).user.isPlatformOwner)()"), true);
+  await evaluate("document.querySelector('#platform-access-banner button').click()");
+  await wait("document.querySelector('#owner-agency')!==null");
+  assert.equal(await evaluate("(async()=> (await (await fetch('/api/platform/session')).json()).activeAccess)()"), null);
+  identity = 'user_OtherStaff';
+  await navigate('/platform-owner.html');
+  await wait("document.querySelector('h1')?.textContent==='Platform owner access required'");
+  assert.equal(await evaluate("document.querySelector('#owner-agency')===null"), true);
+  assert.deepEqual(exceptions, []);
+  console.log('Platform-owner browser checks passed: setup, denied state, agency entry/exit, audit history states, labels, focus, and 390/768/1280px layouts. Live Clerk sign-in not tested.');
+} finally {
+  socket?.close();
+  const exited = once(browser, 'exit').catch(() => {});
+  browser.kill('SIGTERM');
+  await Promise.race([exited, delay(2500)]);
+  if (browser.exitCode === null) { browser.kill('SIGKILL'); await exited; }
+  await new Promise((resolve) => fixture.close(resolve));
+  await app.close();
+  control.close();
+  await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+}

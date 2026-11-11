@@ -33,10 +33,11 @@ function sendJson(response, status, body, requestId) {
 }
 
 /**
- * Routes each exact, configured hostname to an app instance backed by only that agency's database.
- * Never accepts tenant identity from a path, query, body, or user-supplied forwarding header.
+ * Routes each exact, configured hostname to its registered application dispatcher.
+ * Ordinary tenant selection never trusts a path, query, body, or forwarding header.
+ * Audited platform-owner elevation is validated separately inside the dispatcher.
  */
-export function createAgencyRouter({ tenants, aliases = {} }) {
+export function createAgencyRouter({ tenants, aliases = {}, healthCheck }) {
   if (!Array.isArray(tenants) || tenants.length === 0) throw new TypeError('At least one agency server is required.');
   const byAgencyId = new Map();
   const byHostname = new Map();
@@ -78,6 +79,7 @@ export function createAgencyRouter({ tenants, aliases = {} }) {
     if ((request.method === 'GET' || request.method === 'HEAD') && request.url === '/healthz') {
       try {
         tenant.db.prepare('SELECT 1 AS healthy').get();
+        healthCheck?.();
         sendJson(response, 200, { status: 'ok', requestId }, requestId);
       } catch {
         sendJson(response, 503, { status: 'unavailable', requestId }, requestId);
