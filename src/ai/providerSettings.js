@@ -5,6 +5,7 @@ import { AI_TASKS } from './providerRegistry.js';
 
 const PROFILE_ID = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
 const MODEL_ID = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}$/;
+const CLIENT_OVERRIDE_REFERENCE = /^[a-z0-9][a-z0-9._-]{0,119}$/;
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
 const TASK_IDS = Object.freeze(Object.keys(AI_TASKS));
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -29,8 +30,55 @@ function normalizeClientReference(value) {
   return normalized || null;
 }
 
+function normalizeOverrideReference(value) {
+  if (typeof value !== 'string') throw invalid('Client override references must be non-personal codes.');
+  const normalized = value.trim().toLowerCase();
+  if (!CLIENT_OVERRIDE_REFERENCE.test(normalized)) {
+    throw invalid('Client override references may use letters, numbers, dots, underscores, and hyphens only.');
+  }
+  return normalized;
+}
+
+function normalizeStoredOverrides(value, profiles) {
+  if (!Array.isArray(value) || value.length > 100) {
+    throw new AppError(503, 'ai_provider_settings_unavailable', 'Client routing overrides are invalid. Sign-in and other agency functions are unaffected.');
+  }
+  const profileById = new Map(profiles.map((profile) => [profile.profileId, profile]));
+  const seenReferences = new Set();
+  return value.map((entry) => {
+    exactKeys(entry, ['clientReference', 'taskRoutes'], 'Stored client override');
+    let clientReference;
+    try {
+      clientReference = normalizeOverrideReference(entry.clientReference);
+    } catch {
+      throw new AppError(503, 'ai_provider_settings_unavailable', 'Client routing overrides are invalid. Sign-in and other agency functions are unaffected.');
+    }
+    if (seenReferences.has(clientReference) || !isRecord(entry.taskRoutes)) {
+      throw new AppError(503, 'ai_provider_settings_unavailable', 'Client routing overrides are invalid. Sign-in and other agency functions are unaffected.');
+    }
+    seenReferences.add(clientReference);
+    const taskRoutes = {};
+    for (const [taskId, profileId] of Object.entries(entry.taskRoutes)) {
+      const profile = profileById.get(profileId);
+      if (!TASK_IDS.includes(taskId) || typeof profileId !== 'string' || !profile) {
+        throw new AppError(503, 'ai_provider_settings_unavailable', 'Client routing overrides are invalid. Sign-in and other agency functions are unaffected.');
+      }
+      taskRoutes[taskId] = profileId;
+    }
+    if (!Object.keys(taskRoutes).length) {
+      throw new AppError(503, 'ai_provider_settings_unavailable', 'Client routing overrides are invalid. Sign-in and other agency functions are unaffected.');
+    }
+    return { clientReference, taskRoutes };
+  });
+}
+
 function normalizeStoredPolicy(value) {
-  exactKeys(value, ['enabled', 'clientReference', 'profiles', 'taskRoutes'], 'Stored provider settings');
+  const oldKeys = ['enabled', 'clientReference', 'profiles', 'taskRoutes'];
+  const currentKeys = [...oldKeys, 'clientOverrides'];
+  if (!isRecord(value) || ![oldKeys, currentKeys].some((keys) => Object.keys(value).sort().join(',') === [...keys].sort().join(','))) {
+    throw new AppError(503, 'ai_provider_settings_unavailable', 'Provider settings are invalid. Sign-in and other agency functions are unaffected.');
+  }
+  const clientOverrides = value.clientOverrides ?? [];
   if (typeof value.enabled !== 'boolean' || !Array.isArray(value.profiles)) {
     throw new AppError(503, 'ai_provider_settings_unavailable', 'Provider settings are invalid. Sign-in and other agency functions are unaffected.');
   }
@@ -54,22 +102,25 @@ function normalizeStoredPolicy(value) {
   if (new Set(profiles.map((profile) => profile.profileId)).size !== profiles.length) {
     throw new AppError(503, 'ai_provider_settings_unavailable', 'Provider settings are invalid. Sign-in and other agency functions are unaffected.');
   }
+  const normalizedOverrides = normalizeStoredOverrides(clientOverrides, profiles);
   return {
     enabled: value.enabled,
     clientReference: normalizeClientReference(value.clientReference),
     profiles,
     taskRoutes: Object.fromEntries(TASK_IDS.map((taskId) => [taskId, taskRoutes[taskId]])),
+    clientOverrides: normalizedOverrides,
   };
 }
 
 function defaultPolicy() {
-  return { enabled: false, clientReference: null, profiles: [], taskRoutes: emptyAssignments() };
+  return { enabled: false, clientReference: null, profiles: [], taskRoutes: emptyAssignments(), clientOverrides: [] };
 }
 
 function normalizeRequest(input, providerRegistry) {
-  exactKeys(input, ['enabled', 'clientReference', 'profiles', 'taskRoutes', 'revision'], 'Provider settings');
+  exactKeys(input, ['enabled', 'clientReference', 'profiles', 'taskRoutes', 'clientOverrides', 'revision'], 'Provider settings');
   if (typeof input.enabled !== 'boolean' || !Number.isSafeInteger(input.revision) || input.revision < 0
-    || !Array.isArray(input.profiles) || input.profiles.length > 10) {
+    || !Array.isArray(input.profiles) || input.profiles.length > 10
+    || !Array.isArray(input.clientOverrides) || input.clientOverrides.length > 100) {
     throw invalid('Provider settings contain invalid values.');
   }
   const profiles = input.profiles.map((profile) => {
@@ -102,8 +153,35 @@ function normalizeRequest(input, providerRegistry) {
     if (input.enabled && !profile.enabled) throw invalid(`Enable the provider profile assigned to ${AI_TASKS[taskId].label.toLowerCase()}.`);
     return [taskId, profileId];
   }));
-  if (input.enabled && !TASK_IDS.some((taskId) => normalizedRoutes[taskId] !== null)) {
-    throw invalid('Assign an enabled provider profile to at least one task before enabling AI.');
+  const seenReferences = new Set();
+  const clientOverrides = input.clientOverrides.map((entry) => {
+    exactKeys(entry, ['clientReference', 'taskRoutes'], 'Client override');
+    const clientReference = normalizeOverrideReference(entry.clientReference);
+    if (seenReferences.has(clientReference)) throw invalid('Client override references must be unique, ignoring letter case.');
+    seenReferences.add(clientReference);
+    if (!isRecord(entry.taskRoutes) || !Object.keys(entry.taskRoutes).length) {
+      throw invalid('Each client override must assign at least one task.');
+    }
+    const taskRoutes = {};
+    for (const [taskId, profileId] of Object.entries(entry.taskRoutes)) {
+      if (!TASK_IDS.includes(taskId) || typeof profileId !== 'string' || !PROFILE_ID.test(profileId)) {
+        throw invalid('Client override routes contain an unsupported task or profile ID.');
+      }
+      const profile = profileById.get(profileId);
+      if (!profile) throw invalid(`The ${taskId} client override must reference a configured provider profile.`);
+      if (!providerRegistry.supports(profile.providerId, taskId, profile.modelId)) {
+        throw new AppError(409, 'provider_task_unsupported', `The configured provider does not support ${AI_TASKS[taskId].label.toLowerCase()}.`);
+      }
+      if (input.enabled && !profile.enabled) {
+        throw invalid(`Enable the provider profile assigned to the ${AI_TASKS[taskId].label.toLowerCase()} client override.`);
+      }
+      taskRoutes[taskId] = profileId;
+    }
+    return { clientReference, taskRoutes };
+  });
+  if (input.enabled && !TASK_IDS.some((taskId) => normalizedRoutes[taskId] !== null)
+    && !clientOverrides.some((entry) => Object.keys(entry.taskRoutes).length > 0)) {
+    throw invalid('Assign an enabled provider profile to an agency route or client override before enabling AI.');
   }
   for (const profile of profiles) {
     if (profile.enabled && !providerRegistry.supports(profile.providerId, 'explanation', profile.modelId)
@@ -116,6 +194,30 @@ function normalizeRequest(input, providerRegistry) {
     clientReference: normalizeClientReference(input.clientReference),
     profiles,
     taskRoutes: normalizedRoutes,
+    clientOverrides,
+  };
+}
+
+/**
+ * Resolve a configured route deterministically. This selects a profile only;
+ * it never invokes a provider or sends the client reference to a model.
+ */
+export function resolveAiProviderRoute(policy, taskId, clientReference = null) {
+  if (!AI_TASKS[taskId]) throw invalid('The requested AI task is not supported.');
+  const reference = clientReference === null || clientReference === '' ? null : normalizeOverrideReference(clientReference);
+  const clientOverride = reference
+    ? (policy?.clientOverrides ?? []).find((entry) => entry.clientReference === reference) ?? null
+    : null;
+  const overrideProfileId = clientOverride?.taskRoutes?.[taskId] ?? null;
+  if (!policy?.enabled) {
+    return { enabled: false, profileId: null, source: 'disabled', matchedClientOverride: Boolean(clientOverride) };
+  }
+  const profileId = overrideProfileId ?? policy.taskRoutes?.[taskId] ?? null;
+  return {
+    enabled: Boolean(profileId),
+    profileId,
+    source: overrideProfileId ? 'client_override' : 'agency_default',
+    matchedClientOverride: Boolean(clientOverride),
   };
 }
 
@@ -135,9 +237,16 @@ export function createAiProviderSettings({ db, agencyId, providerRegistry, clock
           const adapter = providerRegistry.get(profile.providerId);
           return !adapter || !Object.keys(AI_TASKS).some((taskId) => providerRegistry.supports(profile.providerId, taskId, profile.modelId));
         });
-        if (invalidProfile) {
+        const invalidRoutes = (routes) => Object.entries(routes).some(([taskId, profileId]) => {
+          if (!profileId) return false;
+          const profile = policy.profiles.find((item) => item.profileId === profileId);
+          return !profile || !providerRegistry.supports(profile.providerId, taskId, profile.modelId);
+        });
+        const invalidRouting = invalidRoutes(policy.taskRoutes)
+          || policy.clientOverrides.some((entry) => invalidRoutes(entry.taskRoutes));
+        if (invalidProfile || invalidRouting) {
           policy = { ...policy, enabled: false };
-          configurationError = 'A configured provider adapter is no longer available. AI routing is disabled; remove the unavailable profile and save to repair these settings.';
+          configurationError = 'A configured provider adapter or task route is no longer available. AI routing is disabled; remove or replace the unavailable profile and save to repair these settings.';
         }
       } catch {
         policy = defaultPolicy();
@@ -196,6 +305,7 @@ export function createAiProviderSettings({ db, agencyId, providerRegistry, clock
           providerProfileIds: policy.profiles.map((profile) => profile.profileId),
           providerIds: [...new Set(policy.profiles.map((profile) => profile.providerId))],
           taskRoutes: policy.taskRoutes,
+          clientOverrideCount: policy.clientOverrides.length,
           revision: nextRevision,
         },
         at,
