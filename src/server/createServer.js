@@ -607,6 +607,34 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   publicRoute('POST', '/api/platform/rule-sources/([a-f0-9]{64})', async (match, request) => ({
     status: 200, body: requirePlatformService().updateRuleSource(request.staffClerkId, match[1], await readJson(request)),
   }));
+  publicRoute('GET', '/api/platform/authority-records', async (_match, request) => {
+    const url = new URL(request.url, 'https://platform.internal');
+    const allowed = new Set(['search', 'program', 'jurisdiction', 'verificationTier', 'limit', 'offset']);
+    for (const key of url.searchParams.keys()) {
+      if (!allowed.has(key) || url.searchParams.getAll(key).length !== 1) {
+        throw new AppError(400, 'invalid_authority_filter', 'Use one value for each supported authority-record filter.');
+      }
+    }
+    const numberFilter = (key, fallback, maximum) => {
+      const value = url.searchParams.get(key);
+      if (value === null) return fallback;
+      if (!/^\d{1,6}$/.test(value) || Number(value) > maximum) {
+        throw new AppError(400, 'invalid_authority_filter', `The ${key} filter is out of range.`);
+      }
+      return Number(value);
+    };
+    const filters = Object.fromEntries([...allowed]
+      .filter((key) => !['limit', 'offset'].includes(key) && url.searchParams.has(key))
+      .map((key) => [key, url.searchParams.get(key)]));
+    for (const [key, maximum] of [['search', 200], ['program', 100], ['jurisdiction', 100], ['verificationTier', 200]]) {
+      if ((filters[key] ?? '').length > maximum) {
+        throw new AppError(400, 'invalid_authority_filter', `The ${key} filter is too long.`);
+      }
+    }
+    filters.limit = numberFilter('limit', 20, 100);
+    filters.offset = numberFilter('offset', 0, 10000);
+    return { status: 200, body: requirePlatformService().listAuthorityRecords(request.staffClerkId, filters) };
+  });
   publicRoute('POST', '/api/auth/signin', async (_match, request) => {
     if (staffAuthMode === 'clerk') throw new AppError(410, 'use_clerk', 'Use Clerk sign-in. Local staff passwords are no longer accepted.');
     limitRequest(signIns, request);

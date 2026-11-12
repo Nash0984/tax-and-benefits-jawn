@@ -4,6 +4,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
+import { createAuthorityRegistry } from './authorityRegistry.js';
 import { createRuleSourceRegistry } from './ruleSourceRegistry.js';
 
 export const PLATFORM_ACCESS_MS = 15 * 60 * 1000;
@@ -81,6 +82,7 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
     return owner;
   }
   const ruleSourceRegistry = createRuleSourceRegistry({ db, requireOwner, clock });
+  const authorityRegistry = createAuthorityRegistry({ db, requireOwner, clock });
   function issueSetup() {
     return withTransaction(db, () => {
       if (hasOwner()) fail(409, 'platform_owner_already_set', 'Platform ownership is already established. Use the existing Clerk identity.');
@@ -195,5 +197,7 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
     updateRuleSource: ruleSourceRegistry.update,
     ruleSourceHistory: ruleSourceRegistry.history,
     ruleSourceRepositories: ruleSourceRegistry.repositories,
+    listAuthorityRecords: authorityRegistry.list,
+    authorityImport: authorityRegistry.imported,
   };
 }
