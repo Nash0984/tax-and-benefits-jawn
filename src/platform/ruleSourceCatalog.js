@@ -55,6 +55,14 @@ const repositorySnapshots = [
     snapshotDate: '2026-11-12',
     treeEntries: 23,
   },
+    {
+      name: 'Google Drive',
+      branch: 'Drive',
+      commit: 'metadata-index-2026-11-12',
+      sourceKind: 'google_drive',
+      snapshotDate: '2026-11-12',
+      treeEntries: null,
+    },
 ];
 
 const candidate = (repository, id, title, category, programs, jurisdictionScope, paths, notes) => {
@@ -74,6 +82,103 @@ const candidate = (repository, id, title, category, programs, jurisdictionScope,
 };
 
 export const RULE_SOURCE_REPOSITORIES = Object.freeze(repositorySnapshots);
+
+const driveArtifact = (
+  fileId,
+  name,
+  mimeType,
+  modifiedAt,
+  title,
+  category,
+  programs,
+  jurisdictionScope,
+  notes,
+) => {
+  const url = mimeType.includes('google-apps.spreadsheet')
+    || mimeType.includes('spreadsheetml')
+    ? `https://docs.google.com/spreadsheets/d/${fileId}/edit`
+    : mimeType.includes('google-apps.document')
+      ? `https://docs.google.com/document/d/${fileId}/edit`
+      : `https://drive.google.com/file/d/${fileId}/view`;
+  return {
+    id: `drive:${fileId}`,
+    repository: 'Google Drive',
+    branch: 'Drive',
+    commit: modifiedAt,
+    title,
+    category,
+    programs,
+    jurisdictionScope,
+    notes,
+    paths: [{
+      path: name,
+      url,
+      location: 'google_drive',
+      fileId,
+      mimeType,
+      modifiedAt,
+    }],
+  };
+};
+
+// These are existing portfolio source registers and evidence artifacts found in
+// Drive. We index their metadata and links only; the contents are not policy
+// activation, legal verification, or applicant/case data.
+const DRIVE_SOURCE_CATALOG = Object.freeze([
+  driveArtifact('1kZb1Qdvgop7TrplNrd5sgCNE5PlJgU50lFIpJdD2i04', 'CANONICAL_26-08-04_source_register', 'application/vnd.google-apps.spreadsheet', '2026-08-22T19:20:41.828Z', 'Canonical source register (current Drive copy)', 'source_register', ['MULTI'], 'Portfolio source research', 'Exported sheet has 11 rows and explicit citation, authority-level, date, and cross-reference fields. Internal evidence only; its rows and citations still require independent review.'),
+  driveArtifact('1vwJGHZ2mDenqBsfPjP2KmpZsDLW4hwTqfRrhbqcPKmQ', 'CANONICAL_26-08-04_source_register_v2', 'application/vnd.google-apps.spreadsheet', '2026-08-22T19:20:35.312Z', 'Canonical source register, version 2', 'source_register', ['MULTI'], 'Portfolio source research', 'Separate source-register version retained; not silently merged with other copies.'),
+  driveArtifact('1pukxlU-HH3FrHvB0-q-dzM5sZlJ0iB2UZicTO-eHckY', 'CANONICAL_26-08-04_source_register_v4.md', 'application/vnd.google-apps.document', '2026-08-10T01:05:12.269Z', 'Canonical source register, version 4', 'source_register', ['MULTI'], 'Portfolio source research', 'Separate source-register version retained; not silently merged with other copies.'),
+  driveArtifact('1rz2ccMQmbDo67HbCEi2TEFEqnv8l_Ab8v1gqxLAKzMI', 'CANONICAL_26-08-04_source_register', 'application/vnd.google-apps.spreadsheet', '2026-08-10T01:05:12.256Z', 'Canonical source register (earlier Drive copy)', 'source_register', ['MULTI'], 'Portfolio source research', 'Earlier duplicate copy retained for reconciliation; no equivalence or completeness claim.'),
+  driveArtifact('12K95wq7pKcN9KV-0kihdpdnrPcKCzsPRggK6PJQ5un0', 'source_register.md', 'application/vnd.google-apps.document', '2026-08-22T19:20:31.264Z', 'Source register narrative', 'source_register', ['MULTI'], 'Portfolio source research', 'Existing narrative register; index only and not an authority in itself.'),
+  driveArtifact('1xrCHXfEmr5r-xJkkO_6zGmkm0tjlw1FaVF1NPBbugQ4', 'source_register', 'application/vnd.google-apps.spreadsheet', '2026-08-22T19:20:31.260Z', 'Source register workbook', 'source_register', ['MULTI'], 'Portfolio source research', 'Existing workbook register; kept separate from other register copies.'),
+  driveArtifact('1fkfI_pBQbw6hVGoTmlgshNaiwgUpiKF1', 'source_register.json', 'application/json', '2026-08-10T01:05:07.039Z', 'Source register data export', 'source_register', ['MULTI'], 'Portfolio source research', 'Structured source-register export; indexed as an artifact, not promoted as verified authority.'),
+  driveArtifact('17sDA0bg3kpdatojezcA_76uZEZjIdtNF', 'master_source_register.csv', 'text/comma-separated-values', '2026-08-10T23:12:28.014Z', 'Master source register export', 'source_register', ['MULTI'], 'Portfolio source research', 'Export has 11 rows with status, source-file count, and resolution fields; duplicates and conflicts require reconciliation.'),
+  driveArtifact('1IM40xdUM9iwXpwKTnmbI025PNrJkLFStG2nzHA16FBI', 'CANONICAL_26-08-04_source_register', 'application/vnd.google-apps.spreadsheet', '2026-08-05T21:25:03.929Z', 'Canonical source register (earlier copy)', 'source_register', ['MULTI'], 'Portfolio source research', 'Earlier copy retained for reconciliation; no equivalence or completeness claim.'),
+  driveArtifact('1wSXE6y4VCmFfFvepU-MSywJwrAOUwaifNrP9mi_xi2U', 'source_register.md', 'application/vnd.google-apps.document', '2026-08-05T21:25:09.820Z', 'Source register narrative (earlier copy)', 'source_register', ['MULTI'], 'Portfolio source research', 'Earlier narrative copy retained for reconciliation.'),
+  driveArtifact('1xaWYwF9wZ4WXUbMCEmF2WIH_BYcsu9tHj7V0gjDy3Lc', 'source_register', 'application/vnd.google-apps.spreadsheet', '2026-08-05T21:25:09.443Z', 'Source register workbook (earlier copy)', 'source_register', ['MULTI'], 'Portfolio source research', 'Earlier workbook copy retained for reconciliation.'),
+  driveArtifact('1HWLl_R3g3V2T6gB_JZ4fjTam36YR5QZN', 'master_jurisdiction_register.csv', 'text/comma-separated-values', '2026-08-10T23:12:28.114Z', 'Master jurisdiction register', 'jurisdiction_register', ['MULTI'], 'U.S. jurisdictions and local overlays', 'Export has 55 jurisdiction rows and coverage/admin/source fields; row coverage does not establish that each policy is verified.'),
+  driveArtifact('136W184jQr86VusMwG9eQYZGOcfNpPefR', 'jurisdiction_register.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '2026-10-30T02:59:11.956Z', 'Jurisdiction register workbook', 'jurisdiction_register', ['MULTI'], 'U.S. jurisdictions and local overlays', 'Existing jurisdiction register copy; indexed without treating it as a complete or current authority set.'),
+  driveArtifact('17LZ-iQ8Vt_gG14WniuM3Et9j9YtdrAlO', 'jurisdiction_program_register.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '2026-10-30T02:59:11.485Z', 'Jurisdiction and program register', 'jurisdiction_register', ['MULTI'], 'U.S. jurisdictions and local overlays', 'Existing program-by-jurisdiction inventory; not evidence of verified coverage.'),
+  driveArtifact('1rM-K73UYGTXMIV2SFETi1F463K4t26a6', 'jurisdiction_program_register.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '2026-10-30T02:59:06.405Z', 'Jurisdiction and program register (separate copy)', 'jurisdiction_register', ['MULTI'], 'U.S. jurisdictions and local overlays', 'Separate file copy retained for reconciliation; not silently deduplicated.'),
+  driveArtifact('1qCWQLFmDNjiYzPidgWEtAsUlUYi1AuYE', 'jawn_ALL_program_jurisdiction_matrix.csv', 'text/comma-separated-values', '2026-09-09T15:07:26.466Z', 'Program-by-jurisdiction matrix', 'program_jurisdiction_matrix', ['MULTI'], 'U.S. states, territories, and selected localities', 'Export has 643 program/jurisdiction rows across 35 programs and 61 jurisdiction labels, with axiom/citation/parameter/engine-depth counts; counts are not verification.'),
+  driveArtifact('18ob9ODB4Dtcc5fYQiUVnwxEXDRd_dTpG', 'jawn_ALL_program_jurisdiction_matrix.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '2026-09-09T15:07:22.785Z', 'Program-by-jurisdiction matrix workbook', 'program_jurisdiction_matrix', ['MULTI'], 'U.S. states, territories, and selected localities', 'Workbook companion to the matrix; coverage labels require review.'),
+  driveArtifact('1c6WuUfdcXbGOCf_rPZ4Xz5n_EPuomuhp', 'jawn_ALL_snap_policy_registry_57.csv', 'text/comma-separated-values', '2026-09-05T19:44:08.383Z', 'SNAP policy registry, 57-jurisdiction export', 'policy_register', ['SNAP'], 'State, district, and territory candidates', 'Export has 57 jurisdiction rows with manual, agency, and administration fields; values and citations are candidates until checked against controlling primary sources.'),
+  driveArtifact('1V956uGTMu0OsLr6EMbCNqTs4jVU9vGHI', 'jawn_ALL_snap_policy_registry_57-1.csv', 'text/comma-separated-values', '2026-09-05T19:44:12.614Z', 'SNAP policy registry, alternate export', 'policy_register', ['SNAP'], 'State, district, and territory candidates', 'Separate export retained for conflict/version review; not treated as an approved rule package.'),
+  driveArtifact('1gg_rIuC9XUQ_Z4j_NTsHyTo0qq7njptj', 'axioms.csv', 'text/comma-separated-values', '2026-10-30T02:59:42.496Z', 'Axiom source-path inventory', 'axiom_inventory', ['MULTI'], 'Portfolio code and policy source families', 'Inventory maps 143 listed axiom IDs to source paths and program/jurisdiction labels; it does not contain proof of legal validity or activation.'),
+  driveArtifact('18Ut4IhMLIt-ur6qLhleTvpGBzQytDLE0zsHpOouyzjg', 'JAWN_MERGED_axioms_single_source', 'application/vnd.google-apps.spreadsheet', '2026-09-10T16:02:53.105Z', 'Merged axiom source workbook', 'axiom_inventory', ['MULTI'], 'Portfolio code and policy source families', 'Existing axiom consolidation workbook; preserve original record provenance and conflicts during any future normalization.'),
+  driveArtifact('1CitvqzkvhFpGMdEb7AUz-A4K_-dcdJcs', 'jawnarch-jurisdiction-code-files.tsv', 'text/tab-separated-values', '2026-10-30T02:59:28.779Z', 'JAWNarch jurisdiction-code file index', 'code_inventory', ['MULTI'], 'JAWNarch repository, not this application', 'Repository path/code scan inventory; broad substring matches are not proof of jurisdiction support.'),
+  driveArtifact('1lH0aXOwHta1eTJvcgYuZIHIE1Z5fAe7m', 'SNAP_Medicaid_Master_Register - Legal Authorities.csv', 'text/csv', '2026-10-07T19:18:27.330Z', 'SNAP and Medicaid legal-authority register export', 'authority_register', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Export has 191 authority rows. The seed manifest reports roughly 70% inherited TIER-C rows not independently checked; preserve each original tier, citation, and conflict, and do not upgrade verification on import.'),
+  driveArtifact('1TfAcsoubCPAGb_ZIqV41S8C361oWxEnjVg2wpUftpFM', 'SNAP_Medicaid_Master_Register - Legal Authorities', 'application/vnd.google-apps.spreadsheet', '2026-08-22T19:19:57.927Z', 'SNAP and Medicaid legal-authority register workbook', 'authority_register', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Separate workbook version retained; inherited verification status is not independent verification.'),
+  driveArtifact('1ctycVO2qOUwC2RQeWGsMbEljpuQWEMsB', 'SNAP_Medicaid_Master_Register.pdf', 'application/pdf', '2026-10-15T04:13:11.786Z', 'SNAP and Medicaid master register PDF', 'authority_register', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Reference copy indexed; PDF text/visual contents were not imported into this registry.'),
+  driveArtifact('1tPOQmbbYbItykIP6y2Jjkb4jxrq9RB1xA6ySE0XfFns', 'SNAP_Medicaid_Master_Register', 'application/vnd.google-apps.spreadsheet', '2026-08-22T19:20:01.446Z', 'SNAP and Medicaid master register workbook', 'authority_register', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Existing master workbook; separate authority and fact records before any future ingestion.'),
+  driveArtifact('14GPAYMCnIUz6O_qH-dE26yBLa2ptiBWe', 'DRAFT_26-08-11_v5_authority_and_fact_register_seed_manifest.md', 'text/markdown', '2026-10-07T19:18:15.068Z', 'V5 authority and fact register seed manifest', 'register_integration_plan', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Draft manifest explicitly requires preserving duplicates, inherited verification tiers, source-project provenance, and facts separately from authorities.'),
+  driveArtifact('1j1Pmub_cCtbwaj-LKG2BQqfFc3h6yVkfTRYRuGhE-50', 'DRAFT_26-08-11_v5_authority_and_fact_register_seed_manifest', 'application/vnd.google-apps.document', '2026-08-22T19:20:41.619Z', 'V5 authority and fact register seed manifest (document copy)', 'register_integration_plan', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Separate document version retained; preserve draft status and inherited caveats.'),
+  driveArtifact('1UUNAmARa5VbybRSrpIa8Ri4bn0HdQjAv', 'DRAFT_26-08-11_v5_authority_register_tracking_workbook.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '2026-10-07T19:18:02.804Z', 'V5 authority-register tracking workbook', 'register_workbook', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Tracking workbook metadata only; its validation and records have not been independently rechecked here.'),
+  driveArtifact('116plY-_R54CyDbnDm2oofgtNgcdXRDq0g7IyhpvAA9g', 'DRAFT_26-08-11_v5_authority_register_tracking_workbook', 'application/vnd.google-apps.spreadsheet', '2026-08-22T19:20:41.706Z', 'V5 authority-register tracking workbook (Google Sheet copy)', 'register_workbook', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Separate workbook copy retained for reconciliation.'),
+  driveArtifact('10cuEnP7Zxzof6kIBdBadjdMxygparzUS', 'authority_and_citation_register_integration_plan.md', 'text/markdown', '2026-10-07T19:17:59.948Z', 'Authority and citation register integration plan', 'register_integration_plan', ['SNAP', 'MEDICAID', 'CHIP', 'MULTI'], 'Federal baseline and jurisdictional authorities', 'Plan calls for distinct authority, fact, workflow, trace, rules, and QC records; implementation claims still require code-level evidence.'),
+  driveArtifact('1PBvMBDBhUPTezljtt923CRYyjTxlDDMhOpfRo7Bynqk', 'authority_and_citation_register_integration_plan', 'application/vnd.google-apps.document', '2026-08-22T19:20:41.860Z', 'Authority and citation register integration plan (document copy)', 'register_integration_plan', ['SNAP', 'MEDICAID', 'CHIP', 'MULTI'], 'Federal baseline and jurisdictional authorities', 'Separate Google Docs copy retained for reconciliation.'),
+  driveArtifact('1yy9Mdb2wLlPxtsZDW21JpyF5_3iit6eT', 'snap_275_12_exemptions_assets.md', 'text/markdown', '2026-10-30T02:59:06.645Z', 'SNAP exemption and asset-rule research notes', 'policy_research', ['SNAP'], 'Federal and selected jurisdictional policy', 'Research notes include citations and explicit verification caveats; verify each provision and effective date before use.'),
+  driveArtifact('17XKixB2T3dXohdsFUXWccokKq6QzSezq', 'State SNAP rule sources 2026-1.md', 'text/markdown', '2026-10-15T04:14:52.812Z', 'State SNAP rule-source review notes', 'policy_research', ['SNAP'], 'Selected state rules', 'Research file itself flags draft, stale, and unverified rule candidates; none are activated by this catalog.'),
+  driveArtifact('18U799545i78_TJ_B8gBT0emTQ39jgoZK', 'SNAP_QC_Handbook310_Requirements_Matrix.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '2026-10-30T02:59:19.258Z', 'SNAP QC Handbook 310 requirements matrix', 'requirements_matrix', ['SNAP'], 'Federal QC requirements with jurisdictional workflow context', 'Reference matrix; official handbook provisions and each implementation mapping still need primary-source verification.'),
+  driveArtifact('1qLTB1z260BVz9CHaZFatwyixZrFUSn5b', 'conformalScopeConformance.registry.json', 'application/json', '2026-10-07T19:17:13.282Z', 'Conformal scope conformance registry', 'formal_evidence', ['MULTI'], 'JAWN IEE candidate scopes', 'Registry states no supported scopes because complete jurisdiction/program/effective-period evidence and calibration are not established; donor artifact, not this app runtime.'),
+  driveArtifact('1GfbMCfnRuQVDbtttZcfN_eg0Mz2HRRIo', 'verification-evidence.json', 'application/json', '2026-10-07T19:16:06.123Z', 'JAWN verification evidence summary', 'formal_evidence', ['SNAP', 'MEDICAID', 'TANF', 'VITA'], 'Separate donor implementation', 'Stored test-summary claims are not independently reproduced in this app; retain as historical evidence, not a certification.'),
+  driveArtifact('1KX6jX4liMQLINvd2NhYQTWlOaJaG2f45', 'intake-registry-15-items.zip', 'application/zip', '2026-10-30T02:59:14.721Z', 'JAWN workspace intake archive and file registry', 'workspace_intake_archive', ['MULTI'], 'Separate JAWN workspace and its application artifacts', 'Inspected archive: its registry lists 134 files in 8 batches and 77 missing internal modules; it also contains a 466,239-path workspace map. This is a donor inventory, not code already in this app.'),
+  driveArtifact('1LvNl-1lIKXFtpIfH-zf2TWP_RoNRSsdl', 'reconciliation-evidence-20260805T183541Z.zip', 'application/zip', '2026-10-15T04:14:01.975Z', 'JAWN reconciliation evidence archive', 'reconciliation_archive', ['MULTI'], 'Separate JAWN repositories and project artifacts', 'Archive discovered by Drive metadata search; contents have not yet been enumerated or validated.'),
+  driveArtifact('1mhzQiiQRq0BBiBYQvSgOhvyu__5_OUos', 'CANONICAL_26-08-04_source_register.json', 'application/json', '2026-08-10T01:05:06.973Z', 'Canonical source register JSON export', 'source_register', ['MULTI'], 'Portfolio source research', 'Separate JSON export retained beside the spreadsheet and document versions; not assumed byte-equivalent.'),
+  driveArtifact('18SvUzIOAcu4PTxaYgnyF6w8SRocC1f_Z', 'CANONICAL_26-08-04_source_register_v2.json', 'application/json', '2026-08-10T01:05:06.936Z', 'Canonical source register v2 JSON export', 'source_register', ['MULTI'], 'Portfolio source research', 'Separate JSON version retained for reconciliation; not assumed byte-equivalent.'),
+  driveArtifact('1Dk6GEz3fBP2dbTgLJbEzKA7EvqTDrLzihhBYGchWwTE', 'CANONICAL_26-08-04_source_register_v2', 'application/vnd.google-apps.spreadsheet', '2026-08-05T21:25:06.686Z', 'Canonical source register v2 (earlier copy)', 'source_register', ['MULTI'], 'Portfolio source research', 'Earlier separate spreadsheet copy retained; not silently merged.'),
+  driveArtifact('1DiI1Da2IllNnlojCAwsX8hIT9SHLIKi5dQ8mz1v_2w8', 'CANONICAL_26-08-04_source_register_v4.md', 'application/vnd.google-apps.document', '2026-08-05T21:25:06.803Z', 'Canonical source register v4 (earlier copy)', 'source_register', ['MULTI'], 'Portfolio source research', 'Earlier separate document copy retained; version differences have not been reconciled.'),
+  driveArtifact('1uHS0RS_0yxlWTgf1-6dW03cbBMx8amJ0tXgLTvg5Z7c', 'source_register (1).md', 'application/vnd.google-apps.document', '2026-08-10T01:05:15.799Z', 'Source register narrative (separate copy)', 'source_register', ['MULTI'], 'Portfolio source research', 'Separate document copy retained; not assumed equivalent to the canonical register.'),
+  driveArtifact('1HyvCTSm54mkswflQIgM-Ep2anqQjbLaYVjWYtl5vbR8', 'source_register', 'application/vnd.google-apps.spreadsheet', '2026-08-10T01:05:15.498Z', 'Source register workbook (separate copy)', 'source_register', ['MULTI'], 'Portfolio source research', 'Separate spreadsheet copy retained for source reconciliation.'),
+  driveArtifact('1R3knBuj--Mhdswl_OVgdy3xdLMpP98AX', 'source_register.json', 'application/json', '2026-08-05T17:52:54.000Z', 'Source register JSON (earlier copy)', 'source_register', ['MULTI'], 'Portfolio source research', 'Earlier JSON copy retained; not assumed byte-equivalent to later exports.'),
+  driveArtifact('1lFRuS-hb4A-GVv3u0oACEyyZxRhEoyTB', 'master_jurisdiction_register-2.csv', 'text/comma-separated-values', '2026-08-10T23:12:29.831Z', 'Master jurisdiction register, copy 2', 'jurisdiction_register', ['MULTI'], 'U.S. jurisdictions and local overlays', 'Separate CSV copy retained; do not silently collapse jurisdiction conflicts.'),
+  driveArtifact('1SQxShfBoBQthVT_C_PVp5aMXNyN3BLV1', 'master_jurisdiction_register-1.csv', 'text/comma-separated-values', '2026-08-10T23:12:29.634Z', 'Master jurisdiction register, copy 1', 'jurisdiction_register', ['MULTI'], 'U.S. jurisdictions and local overlays', 'Separate CSV copy retained; not assumed equal to the other register versions.'),
+  driveArtifact('1UPXwi6h2LNirr7n6cFp0gNpHca7uSCGt', 'jawn_ALL_program_jurisdiction_matrix.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '2026-09-05T18:56:23.625Z', 'Program-by-jurisdiction matrix workbook (earlier copy)', 'program_jurisdiction_matrix', ['MULTI'], 'U.S. states, territories, and selected localities', 'Earlier workbook copy retained; data differences have not been reconciled.'),
+  driveArtifact('19fjyof1VLORoUvb8zNnF1oVbTQ5ia6fH', 'jawn_ALL_program_jurisdiction_matrix.csv', 'text/comma-separated-values', '2026-09-05T18:56:20.055Z', 'Program-by-jurisdiction matrix CSV (earlier copy)', 'program_jurisdiction_matrix', ['MULTI'], 'U.S. states, territories, and selected localities', 'Earlier CSV copy retained; data differences have not been reconciled.'),
+  driveArtifact('17rwLctfjYEUDKKt2zMThbI5XjISNMdL8fUAA5cNw9jc', 'SNAP_Medicaid_Master_Register (1)', 'application/vnd.google-apps.spreadsheet', '2026-08-22T19:20:04.744Z', 'SNAP and Medicaid master register (copy 1)', 'authority_register', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Separate master-register copy retained for reconciliation; inherited verification is not independent verification.'),
+  driveArtifact('1eQUYTxQ8RhA5RoMiMDSaKl4HY-cSMqsfmQpJccvunDk', 'SNAP_Medicaid_Master_Register (2)', 'application/vnd.google-apps.spreadsheet', '2026-08-22T19:20:07.872Z', 'SNAP and Medicaid master register (copy 2)', 'authority_register', ['SNAP', 'MEDICAID'], 'Federal baseline and jurisdictional authorities', 'Separate master-register copy retained for reconciliation; inherited verification is not independent verification.'),
+  driveArtifact('1NFRQ9EbS1GaQzoTOSrI0_Xh9OYkF1PKB', 'conformalScopeConformance.registry.json', 'application/json', '2026-10-06T22:37:14.816Z', 'Conformal scope conformance registry (earlier copy)', 'formal_evidence', ['MULTI'], 'JAWN IEE candidate scopes', 'Separate earlier registry copy retained; donor artifact, not this app runtime.'),
+]);
 
 // These records identify code/data families found in the full repository trees.
 // Their presence is provenance, not a claim that their policy content is correct
@@ -118,6 +223,11 @@ export const RULE_SOURCE_CATALOG = Object.freeze([
     'artifacts/jawn-iee/source/engine/policy/governedRules',
     'artifacts/jawn-iee/source/engine/policy/ontologies/ontology/data/state-rules',
   ], 'Includes typed TypeScript axioms and JSON rule families. Coverage varies by program and jurisdiction.'),
+  candidate('jawnarch', 'iee-explicit-rules-as-code-registry', 'JAWNarch explicit rules-as-code source registry', 'source_registry_implementation', ['SNAP', 'MEDICAID', 'TANF', 'LIHEAP', 'WIC', 'CHIP', 'CCDF', 'MULTI'], 'JAWN IEE source families; varies by program and jurisdiction', [
+    'artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.ts',
+    'artifacts/jawn-iee/source/api/db/authority/rulesAsCodeSourceRegistry.test.ts',
+    'research/jawn_source_registry_2026-09-01.md',
+  ], 'Pinned source declares 56 explicit families; its tests check source exports and provenance. This is a separate JAWN implementation and its own tests are not run here.'),
   candidate('jawnarch', 'iee-policy-parameter-seeds', 'JAWNarch policy parameter seeds', 'parameter_seed', ['SNAP', 'MEDICAID', 'TANF', 'LIHEAP', 'CHIP', 'CCDF', 'EITC', 'CTC', 'SECTION8', 'LIFELINE', 'WIC', 'MULTI'], 'Federal, state, and selected local parameters', [
     'artifacts/jawn-iee/source/api/db/authority/sources/seedProgramParameters.ts',
     'artifacts/jawn-iee/source/api/db/seeds/seedAllAxioms.ts',
@@ -168,6 +278,7 @@ export const RULE_SOURCE_CATALOG = Object.freeze([
     'api/db/seeds/seedProgramParameters.ts',
     'api/db/seeds/seedTerritoryJurisdictions.ts',
     'api/routes/adminAxiomCoverage.routes.ts',
+    'api/routes/policyAxiomCoverageHistory.routes.ts',
   ], 'Seed inventory and jurisdiction rows do not prove each program policy is verified or executable.'),
   candidate('JAWNmono1', 'monolith-policy-and-engine-variants', 'JAWNmono1 policy authoring and decision-table engines', 'engine_variant', ['SNAP', 'MULTI'], 'Selected state rules and federal policy', [
     'engine/policy/zenRuleEngine',
@@ -214,6 +325,13 @@ export const RULE_SOURCE_CATALOG = Object.freeze([
     'research/rules-mining/state-manual-sources.json',
     'research/rules-mining/STATE_UTILITY_CHECKED_2026-10-12.md',
   ], 'Staged utility/BBCE candidates only. Repository notes say source URLs are unchecked and identify incorrect staged values.'),
+  candidate('qc_platform', 'qc-source-evidence-catalog', 'QC platform research and source evidence catalog', 'source_evidence_catalog', ['SNAP', 'MEDICAID', 'MULTI'], 'QC product research and candidate federal/state source packets', [
+    'research/sources.json',
+    'research/sources',
+    'research/rules-mining/state-manual-sources.json',
+    'research/sources/ml-governance-01-nist-ai-rmf.md',
+    'research/sources/federal-workflow-01-handbook-310.md',
+  ], 'Includes saved source packets and research indexes; evidence quality varies, and research files do not prove runtime implementation or current legal authority.'),
   candidate('qc_platform', 'qc-database-and-model-seeds', 'QC sidecar SQL schema and synthetic seed', 'database_schema_seed', ['SNAP', 'MULTI'], 'Separate QC sidecar database', [
     'server/db/schema.sql',
     'server/db/001_software_owner_review.sql',
@@ -235,6 +353,7 @@ export const RULE_SOURCE_CATALOG = Object.freeze([
     'src/engine/riskLogic.service.ts',
   ], 'Kept as a separate historical implementation for comparison, not assumed current or correct.'),
   candidate('og2', 'repository-scan', 'og2 repository scan', 'repository_inventory', [], 'No rule-engine scope identified in the scanned tree', [], 'The complete tree contained no matching policy, rule, solver, seed, migration, or SQL paths.'),
+  ...DRIVE_SOURCE_CATALOG,
 ]);
 
 export function sourceUrl(repository, commit, path) {

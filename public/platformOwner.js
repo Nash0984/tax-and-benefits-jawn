@@ -372,8 +372,14 @@ function sourceRecord(source, onSaved) {
   } },
     h('div', { class: 'owner-source-fields' },
       labelledField('Source review', reviewSelect, 'A checked citation is not a legal approval or an active rule.', reviewSelect.id),
-      labelledField('Code transfer status', transferSelect, 'Use “Ported” only after code exists in this application.', transferSelect.id),
-      labelledField('Official primary-source URL', sourceUrl, 'HTTPS only. This registry stores the link; it does not fetch it.', sourceUrl.id),
+      labelledField(source.sourceKind === 'google_drive' ? 'Artifact integration status' : 'Code transfer status', transferSelect,
+        source.sourceKind === 'google_drive'
+          ? 'Use “Ported” only after content or a structured record is integrated into this application.'
+          : 'Use “Ported” only after code exists in this application.',
+        transferSelect.id),
+      labelledField('Official primary-source URL', sourceUrl,
+        'Use the government or other controlling source, not an internal Drive copy. HTTPS only; this registry does not fetch it.',
+        sourceUrl.id),
       labelledField('Specific citation', citation, 'Identify the document, section, page, or authoritative source detail.', citation.id),
       labelledField('Review note', reviewNote, 'Record limits, mismatches, uncertainty, or why a source is not authoritative.', reviewNote.id),
       labelledField('Transfer evidence', transferReference, 'Required when marking code as ported; use a destination path or link.', transferReference.id),
@@ -386,17 +392,21 @@ function sourceRecord(source, onSaved) {
   details.append(summary,
     h('div', { class: 'owner-source-body' },
       h('dl', { class: 'owner-source-meta' },
-        h('div', {}, h('dt', {}, 'Repository'), h('dd', {}, source.repositoryUrl
+        h('div', {}, h('dt', {}, source.sourceKind === 'google_drive' ? 'Source collection' : 'Repository'), h('dd', {}, source.repositoryUrl
           ? h('a', { href: source.repositoryUrl, target: '_blank', rel: 'noopener noreferrer' }, source.repository)
-          : `${source.repository} · current workspace`)),
-        h('div', {}, h('dt', {}, 'Pinned commit'), h('dd', {}, h('code', {}, source.commit))),
+          : source.sourceKind === 'google_drive' ? 'Google Drive · linked artifact' : `${source.repository} · current workspace`)),
+        h('div', {}, h('dt', {}, source.sourceKind === 'google_drive' ? 'Drive file modified' : 'Pinned commit'), h('dd', {}, h('code', {}, source.sourceKind === 'google_drive'
+          ? dateTime(source.paths[0]?.modifiedAt || source.commit)
+          : source.commit))),
         h('div', {}, h('dt', {}, 'Program scope'), h('dd', {}, source.programs.length ? source.programs.join(', ') : 'None identified')),
         h('div', {}, h('dt', {}, 'Jurisdiction scope'), h('dd', {}, text(source.jurisdictionScope))),
         h('div', {}, h('dt', {}, 'Category'), h('dd', {}, text(source.category))),
-        h('div', {}, h('dt', {}, 'Inventory snapshot'), h('dd', {}, text(source.snapshotDate))),
+        h('div', {}, h('dt', {}, source.sourceKind === 'google_drive' ? 'File type' : 'Inventory snapshot'), h('dd', {}, text(source.sourceKind === 'google_drive'
+          ? source.paths[0]?.mimeType
+          : source.snapshotDate))),
         h('div', {}, h('dt', {}, 'Record state'), h('dd', {}, source.current ? 'Current snapshot' : 'Older snapshot'))),
       h('p', { class: 'owner-source-copy' }, text(source.notes)),
-      h('h4', {}, 'Source paths'),
+      h('h4', {}, source.sourceKind === 'google_drive' ? 'Linked Drive artifact' : 'Source paths'),
       sourceLinks,
       form,
       h('div', { class: 'owner-source-history-heading' }, auditButton),
@@ -434,19 +444,23 @@ function ruleSourceRegistrySection() {
       });
       const result = await api(`/api/platform/rule-sources?${params.toString()}`);
       const sources = Array.isArray(result?.sources) ? result.sources : [];
-      const categories = [...new Set(sources.map((entry) => entry.category))].sort();
-      const programs = [...new Set(sources.flatMap((entry) => entry.programs))].sort();
+      const categories = Array.isArray(result?.categories)
+        ? result.categories
+        : [...new Set(sources.map((entry) => entry.category))].sort();
+      const programs = Array.isArray(result?.programs)
+        ? result.programs
+        : [...new Set(sources.flatMap((entry) => entry.programs))].sort();
       const repositories = Array.isArray(result?.repositories) ? result.repositories : [];
       const setOptions = (select, values, label, currentValue) => {
         select.replaceChildren(h('option', { value: '' }, label),
           ...values.map((value) => h('option', { value, selected: value === currentValue }, value)));
       };
-      setOptions(repository, repositories.map((entry) => entry.name), 'All repositories', filters.repository);
+      setOptions(repository, repositories.map((entry) => entry.name), 'All source collections', filters.repository);
       setOptions(category, categories, 'All categories', filters.category);
       setOptions(program, programs, 'All programs', filters.program);
       const from = result.total ? result.offset + 1 : 0;
       const to = Math.min(result.total, result.offset + result.limit);
-      status.textContent = `${from}–${to} of ${result.total} source records · ${repositories.length} repositories inventoried`;
+      status.textContent = `${from}–${to} of ${result.total} source records · ${repositories.length} source collections indexed`;
       previous.disabled = result.offset <= 0;
       next.disabled = result.offset + result.limit >= result.total;
       content.replaceChildren(sources.length
@@ -489,11 +503,11 @@ function ruleSourceRegistrySection() {
     h('div', { class: 'owner-section-heading owner-source-heading' },
       h('div', {}, h('span', { class: 'owner-kicker' }, 'CODE AND POLICY PROVENANCE'),
         h('h2', { id: 'owner-source-title' }, 'Rules and provenance registry'),
-        h('p', { class: 'owner-section-copy' }, 'Compare source implementations, seeds, SQL, migrations, partner workflows, and tests without merging away differences.')),
+        h('p', { class: 'owner-section-copy' }, 'Compare repository implementations with existing Drive authority, jurisdiction, axiom, and evidence registers without merging away differences.')),
       h('span', { class: 'owner-count' }, 'OWNER ONLY')),
     h('div', { class: 'owner-rule-note owner-source-warning' },
       h('strong', {}, 'Inventory only — no policy is activated'),
-      h('span', {}, 'A checked citation is not legal approval. This catalog does not execute imported rules or read agency case data. Verify current primary sources and test each transfer separately.')),
+      h('span', {}, 'Drive links are inventory references, not imported legal authority. A checked citation is not legal approval. This catalog does not execute candidate rules or read agency case data. Verify current primary sources and test each transfer separately.')),
     filterForm,
     status,
     content,

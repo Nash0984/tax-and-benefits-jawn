@@ -35,14 +35,26 @@ test('source registry retains separate repository variants and cannot activate c
     const platform = createPlatformOwner({ db });
     const setup = platform.issueSetup();
     platform.claim({ code: setup.code }, OWNER);
-    const result = platform.listRuleSources(OWNER);
-    assert.equal(result.repositories.length, 7);
-    assert.equal(result.sources.length, 26);
+    const result = platform.listRuleSources(OWNER, { limit: 100 });
+    assert.equal(result.repositories.length, 8);
+    assert.equal(result.sources.length, 81);
     assert.ok(result.sources.every((source) => source.executable === false
       && source.sourceReviewStatus === 'unreviewed'
       && source.transferStatus === 'not_started'));
+    const driveSources = result.sources.filter((source) => source.sourceKind === 'google_drive');
+    assert.equal(driveSources.length, 53);
+    assert.ok(driveSources.every((source) => source.paths.length === 1
+      && source.paths[0].location === 'google_drive'
+      && source.paths[0].url.startsWith('https://')
+      && source.paths[0].fileId
+      && source.paths[0].modifiedAt));
+    assert.ok(driveSources.some((source) => source.title === 'JAWN workspace intake archive and file registry'
+      && source.notes.includes('134 files in 8 batches')
+      && source.notes.includes('not code already in this app')));
     assert.equal(result.sources.some((source) => source.repository === 'jawnarch'
       && source.title.includes('neuro-symbolic')), true);
+    assert.equal(result.sources.some((source) => source.repository === 'jawnarch'
+      && source.title.includes('explicit rules-as-code source registry')), true);
     assert.equal(result.sources.some((source) => source.repository === 'JAWNmono1'
       && source.title.includes('neuro-symbolic')), true);
     assert.equal(result.sources.some((source) => source.repository === 'qc_platform'
@@ -53,7 +65,7 @@ test('source registry retains separate repository variants and cannot activate c
     assert.equal(emptyScan.paths.length, 0);
     assert.equal(verifyAuditLog(db).ok, true);
 
-    const reloaded = createPlatformOwner({ db }).listRuleSources(OWNER);
+    const reloaded = createPlatformOwner({ db }).listRuleSources(OWNER, { limit: 100 });
     assert.equal(reloaded.sources.length, result.sources.length);
   } finally {
     db.close();
@@ -143,7 +155,10 @@ test('source filters are allow-listed, bounded, and return stable pagination', a
 
   const first = await app.call('/api/platform/rule-sources?limit=2&offset=0');
   const second = await app.call('/api/platform/rule-sources?limit=2&offset=2');
-  assert.equal(first.json.total, 26);
+    assert.equal(first.json.total, 81);
+  assert.ok(first.json.categories.includes('authority_register'));
+  assert.ok(first.json.categories.includes('source_evidence_catalog'));
+  assert.ok(first.json.programs.includes('MEDICAID'));
   assert.equal(first.json.sources.length, 2);
   assert.equal(second.json.sources.length, 2);
   assert.notEqual(first.json.sources[0].id, second.json.sources[0].id);

@@ -79,11 +79,13 @@ export function createRuleSourceRegistry({ db, requireOwner, clock = () => new D
         programs_json=excluded.programs_json, jurisdiction_scope=excluded.jurisdiction_scope,
         paths_json=excluded.paths_json, notes=excluded.notes, updated_at=excluded.updated_at, is_current=1`);
       for (const item of RULE_SOURCE_CATALOG) {
-        const paths = item.paths.map((path) => ({
-          path,
-          url: sourceUrl(item.repository, item.commit, path),
-          location: item.repository === 'income-verification-screens' ? 'workspace' : 'repository',
-        }));
+        const paths = item.paths.map((entry) => typeof entry === 'string'
+          ? {
+            path: entry,
+            url: sourceUrl(item.repository, item.commit, entry),
+            location: item.repository === 'income-verification-screens' ? 'workspace' : 'repository',
+          }
+          : entry);
         insert.run(
           sourceId(item),
           item.id,
@@ -148,6 +150,8 @@ export function createRuleSourceRegistry({ db, requireOwner, clock = () => new D
       total: filtered.length,
       limit,
       offset,
+      categories: [...new Set(all.map((source) => source.category))].sort(),
+      programs: [...new Set(all.flatMap((source) => source.programs))].sort(),
       sources: filtered.slice(offset, offset + limit),
     };
   }
