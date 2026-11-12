@@ -132,7 +132,7 @@ function banner() {
         navButton('Scripts & FAQ', 'guidance'),
         navButton('Compliance', 'compliance'),
         navButton('Performance', 'performance'),
-        ...(state.data?.canConfigure && isAdmin() ? [navButton('Response hours', 'policy')] : [])),
+        ...(state.data?.canConfigure && isAdmin() ? [navButton('Workspace settings', 'policy')] : [])),
       h('section', { class: 'support-safety', 'aria-label': 'Simulation disclosure' },
         h('strong', {}, mode ? 'Simulation only' : 'Not live contact'),
         h('p', {}, `Email (Resend): ${providerStatus(providers.email?.status)}.`),
@@ -452,14 +452,20 @@ function guidanceCard(item, revision, adminView) {
     h('div', { class: 'support-card-head' },
       h('div', {}, h('span', { class: 'support-eyebrow' }, version.kind === 'reference_article' ? 'Reference article' : 'Call script'),
         h('h3', {}, version.title), h('p', {}, version.jurisdiction)),
-      chip(status === 'approved' ? 'Approved' : status === 'withdrawn' ? 'Withdrawn' : 'Pending review',
-        status === 'approved' ? 'support-chip-good' : 'support-chip-warn')),
+      h('div', { class: 'support-actions' },
+        chip(status === 'approved' ? 'Approved' : status === 'withdrawn' ? 'Withdrawn' : 'Pending review',
+          status === 'approved' ? 'support-chip-good' : 'support-chip-warn'),
+        status === 'approved' && version.reviewOverdue ? chip('Review overdue', 'support-chip-warn') : null)),
     h('p', { class: 'support-guidance-copy' }, version.content),
     h('div', { class: 'support-guidance-source' },
       h('span', {}, `Source: ${version.sourceTitle}`),
       h('a', { href: version.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Open source'),
       h('span', {}, `Source reviewed: ${version.reviewedOn}`),
+      status === 'approved' && version.reviewDueOn ? h('span', {}, `Review due: ${version.reviewDueOn}`) : null,
       version.approvedAt ? h('span', {}, `Approved: ${dateTime(version.approvedAt)} by ${version.reviewer}`) : null),
+    status === 'approved' && version.reviewOverdue
+      ? h('div', { class: 'support-panel-warning', role: 'status' }, `This approved guidance is overdue for review (due ${version.reviewDueOn}). Confirm the source and submit a new revision for independent approval.`)
+      : null,
     actions.length ? h('div', { class: 'support-actions' }, ...actions) : null);
   const cards = [];
   if (adminView && pending) {
@@ -503,6 +509,9 @@ function guidanceCard(item, revision, adminView) {
     h('summary', {}, `Revision history (${item.revisions.length})`),
     h('ol', { class: 'support-guidance-history' }, ...item.revisions.map((entry) => h('li', {},
       h('strong', {}, `Revision ${entry.revision} · ${entry.status.replace('_', ' ')}`),
+      entry.status === 'approved' && entry.reviewOverdue
+        ? h('p', { class: 'support-panel-warning' }, `Review overdue · due ${entry.reviewDueOn}`)
+        : null,
       h('p', {}, `${entry.title} · ${entry.jurisdiction}`),
       h('p', {}, entry.content),
       h('small', {}, `Submitted by ${entry.createdBy} · ${dateTime(entry.createdAt)}${entry.reviewer ? ` · reviewed by ${entry.reviewer} ${dateTime(entry.approvedAt)}` : ''}`))))) : null;
@@ -812,6 +821,10 @@ function policyView() {
   const tz = h('input', { class: 'input input-wide', type: 'text', id: 'policy-timezone', value: policy.timeZone, required: true, maxlength: '80', autocomplete: 'off' });
   const opens = h('input', { class: 'input', type: 'time', id: 'policy-opens', value: policy.opens, required: true });
   const closes = h('input', { class: 'input', type: 'time', id: 'policy-closes', value: policy.closes, required: true });
+  const reviewInterval = h('input', {
+    class: 'input', type: 'number', id: 'policy-guidance-review-interval',
+    value: policy.guidanceReviewIntervalDays, min: '1', max: '3650', step: '1', required: true,
+  });
   const days = h('fieldset', { class: 'support-policy-days' }, h('legend', {}, 'Response days'), ...weekdayNames.map((day) => {
     const input = h('input', { type: 'checkbox', name: 'days', value: String(day.value), checked: policy.days.includes(day.value) });
     return h('label', {}, input, h('span', {}, day.label));
@@ -824,21 +837,27 @@ function policyView() {
     const selectedDays = [...form.querySelectorAll('input[name=days]:checked')].map((input) => Number(input.value));
     const allowedRoles = ['admin'];
     if (form.querySelector('[name=caseworker-role]').checked) allowedRoles.push('caseworker');
-    const body = { timeZone: tz.value.trim(), days: selectedDays, opens: opens.value, closes: closes.value, allowedRoles };
+    const body = {
+      timeZone: tz.value.trim(), days: selectedDays, opens: opens.value, closes: closes.value, allowedRoles,
+      guidanceReviewIntervalDays: Number(reviewInterval.value),
+    };
     const submit = form.querySelector('[type=submit]');
     submit.disabled = true;
     try {
       state.data = await api('/api/support/policy', { method: 'PUT', body });
-      showNotice('success', 'Response hours saved', 'The workspace policy has been updated.');
+      showNotice('success', 'Workspace settings saved', 'Response hours and guidance review interval have been updated.');
       state.view = 'policy'; render();
-    } catch (error) { showNotice('error', 'Could not save response hours', error.message || 'Check the values and try again.'); submit.disabled = false; }
+    } catch (error) { showNotice('error', 'Could not save workspace settings', error.message || 'Check the values and try again.'); submit.disabled = false; }
   } },
     h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Response hours'), h('p', {}, 'These are staff response windows only; they do not activate a live contact center.'))),
     h('div', { class: 'support-form-grid' }, field('Time zone', tz, 'Use a valid IANA time-zone name, such as America/Chicago.'), field('Opens', opens), field('Closes', closes)),
+    h('hr', { class: 'support-section-divider' }),
+    h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Agency guidance review'), h('p', {}, 'Approved guidance is flagged overdue after this many days from its source review date.'))),
+    field('Review interval (days)', reviewInterval, 'Choose a whole number from 1 to 3650 days. A newly approved revision starts a new interval.'),
     h('hr', { class: 'support-section-divider' }), days, roles,
-    h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button' }, 'Save response hours')));
+    h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button' }, 'Save workspace settings')));
   return h('div', { class: 'support-main' },
-    topHead('Response hours', 'Administrator controls for the agency’s displayed synthetic support schedule.'),
+    topHead('Workspace settings', 'Administrator controls for response hours and agency guidance review.'),
     h('div', { class: 'support-panel-warning' }, 'Synthetic mode is fixed. This setting does not enable external contact, recording, or actual legal notice delivery.'),
     form);
 }

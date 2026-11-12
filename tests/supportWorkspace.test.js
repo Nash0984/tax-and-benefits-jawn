@@ -7,12 +7,12 @@ import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { startTestServer, TEST_PASSWORD } from './helpers/startTestServer.js';
 
 const clock = () => new Date('2026-11-10T12:00:00.000Z');
-function fixture(agencyId) {
+function fixture(agencyId, currentClock = clock) {
   const db = openDatabase(':memory:');
-  const auth = createStaffAuth({ db, clock });
+  const auth = createStaffAuth({ db, clock: currentClock });
   const admin = auth.createUser({ username: 'admin', displayName: 'Agency Admin', role: 'admin', password: 'correct-horse-battery' }, 'test').user;
   const worker = auth.createUser({ username: 'worker', displayName: 'Agency Worker', role: 'caseworker', password: 'correct-horse-battery' }, 'test').user;
-  const service = createSupportWorkspace({ db, agencyId, agencyName: `${agencyId} Support`, clock });
+  const service = createSupportWorkspace({ db, agencyId, agencyName: `${agencyId} Support`, clock: currentClock });
   return { db, auth, admin, worker, service };
 }
 
@@ -95,6 +95,61 @@ test('agency guidance requires independent approval and preserves approved revis
   assert.equal(verifyAuditLog(f.db).ok, true);
   const auditContent = JSON.stringify(f.db.prepare("SELECT details_json FROM audit_log WHERE event LIKE 'support.guidance_%'").all());
   assert.equal(auditContent.includes(guidance().content), false, 'audit records must not copy article text');
+});
+
+test('agency review intervals flag overdue approved guidance and a new approval restarts its interval', (t) => {
+  let currentDate = new Date('2026-11-10T12:00:00.000Z');
+  const f = fixture('agency-guidance-review-due', () => currentDate);
+  const reviewer = createReviewer(f.auth);
+  t.after(() => f.db.close());
+
+  const legacyPolicy = {
+    timeZone: 'UTC', days: [1, 2, 3, 4, 5], opens: '09:00', closes: '17:00',
+    allowedRoles: ['admin', 'caseworker'],
+  };
+  f.db.prepare('UPDATE support_policy SET policy_json = ? WHERE id = 1').run(JSON.stringify(legacyPolicy));
+  assert.equal(f.service.overview(f.admin).policy.guidanceReviewIntervalDays, 365,
+    'existing agency policies without the new setting receive the default interval');
+  assert.equal(f.service.updatePolicy(legacyPolicy, f.admin).policy.guidanceReviewIntervalDays, 365,
+    'older policy updates retain the default when the new setting is omitted');
+
+  const settings = {
+    timeZone: 'UTC', days: [1, 2, 3, 4, 5], opens: '09:00', closes: '17:00',
+    allowedRoles: ['admin', 'caseworker'], guidanceReviewIntervalDays: 3,
+  };
+  assert.equal(f.service.updatePolicy(settings, f.admin).policy.guidanceReviewIntervalDays, 3);
+  assert.throws(() => f.service.updatePolicy({ ...settings, guidanceReviewIntervalDays: 0 }, f.admin), {
+    status: 400, code: 'invalid_support_policy',
+  });
+  assert.throws(() => f.service.updatePolicy({ ...settings, guidanceReviewIntervalDays: 3651 }, f.admin), {
+    status: 400, code: 'invalid_support_policy',
+  });
+
+  const submitted = f.service.createGuidance(guidance(), f.admin);
+  const published = f.service.reviewGuidance(submitted.id, submitted.pendingRevision.id, { decision: 'approve' }, reviewer);
+  assert.equal(published.latestApproved.reviewDueOn, '2026-11-08');
+  assert.equal(published.latestApproved.reviewOverdue, true);
+  const staffGuidance = f.service.overview(f.worker).guidance[0];
+  assert.equal(staffGuidance.latestApproved.reviewOverdue, true, 'staff must see the overdue state');
+  assert.equal(staffGuidance.revisions, undefined, 'staff must not receive revision history');
+
+  const revised = f.service.reviseGuidance(submitted.id, guidance({
+    title: 'Updated document submission steps',
+    reviewedOn: '2026-11-09',
+    content: 'Explain current submission options and direct program-specific questions to trained staff.',
+  }), f.admin);
+  assert.equal(f.service.overview(f.worker).guidance[0].latestApproved.reviewOverdue, true,
+    'submitting a revision must not clear the warning before independent approval');
+  const republished = f.service.reviewGuidance(submitted.id, revised.pendingRevision.id, { decision: 'approve' }, reviewer);
+  assert.equal(republished.latestApproved.reviewDueOn, '2026-11-12');
+  assert.equal(republished.latestApproved.reviewOverdue, false, 'new approval must clear the current warning');
+  assert.equal(republished.revisions.length, 2, 'approving new guidance must preserve history');
+  assert.equal(republished.revisions[1].reviewOverdue, true, 'older approved revisions retain their review state');
+
+  currentDate = new Date('2026-11-13T12:00:00.000Z');
+  const overdueAgain = f.service.overview(f.worker).guidance[0].latestApproved;
+  assert.equal(overdueAgain.reviewDueOn, '2026-11-12');
+  assert.equal(overdueAgain.reviewOverdue, true);
 });
 
 test('agency administrators can withdraw published guidance without deleting history or auditing its content', (t) => {
@@ -327,8 +382,14 @@ test('separate agency stores cannot read, assign, or update another agency inter
   const article = a.service.createGuidance(guidance(), a.admin);
   const reviewer = createReviewer(a.auth);
   a.service.reviewGuidance(article.id, article.pendingRevision.id, { decision: 'approve' }, reviewer);
+  a.service.updatePolicy({
+    timeZone: 'UTC', days: [1, 2, 3, 4, 5], opens: '09:00', closes: '17:00',
+    allowedRoles: ['admin', 'caseworker'], guidanceReviewIntervalDays: 12,
+  }, a.admin);
   assert.equal(a.service.overview(a.worker).guidance.length, 1);
   assert.equal(b.service.overview(b.admin).guidance.length, 0, 'approved guidance must remain inside its agency store');
+  assert.equal(a.service.overview(a.admin).policy.guidanceReviewIntervalDays, 12);
+  assert.equal(b.service.overview(b.admin).policy.guidanceReviewIntervalDays, 365, 'review intervals must remain inside their agency store');
   assert.throws(() => b.service.reviseGuidance(article.id, guidance(), b.admin), { status: 404 });
 });
 

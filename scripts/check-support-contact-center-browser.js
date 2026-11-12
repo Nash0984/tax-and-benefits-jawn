@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer, TEST_PASSWORD } from '../tests/helpers/startTestServer.js';
 
-const app = await startTestServer({ signedIn: false, clock: () => new Date() });
+const app = await startTestServer({ signedIn: false, clock: () => new Date('2026-11-10T12:00:00.000Z') });
 const profile = await mkdtemp(join(tmpdir(), 'support-contact-center-'));
 const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
   '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
@@ -72,6 +72,25 @@ try {
   await wait("!!document.querySelector('.queue-row')");
   await send('Page.navigate', { url: `${app.baseUrl}/support.html` });
   await wait("!!document.querySelector('.support-main h1')");
+  const adminSession = await app.signIn('tester', TEST_PASSWORD);
+  const reviewer = app.staff.createUser({
+    username: 'guidance-reviewer', displayName: 'Guidance Reviewer', role: 'admin', password: TEST_PASSWORD,
+  }, 'synthetic browser test').user;
+  const firstRevision = await app.call('/api/support/guidance', {
+    method: 'POST', as: adminSession.cookie,
+    body: {
+      kind: 'reference_article', title: 'Browser test guidance', jurisdiction: 'Synthetic District',
+      sourceTitle: 'Synthetic agency handbook', sourceUrl: 'https://agency.example.gov/handbook',
+      reviewedOn: '2026-11-05',
+      content: 'Use the current approved submission process and direct program questions to trained staff.',
+    },
+  });
+  assert.equal(firstRevision.status, 201);
+  const reviewerSession = await app.signIn('guidance-reviewer', TEST_PASSWORD);
+  const firstApproval = await app.call(`/api/support/guidance/${firstRevision.json.id}/revisions/${firstRevision.json.pendingRevision.id}/review`, {
+    method: 'POST', as: reviewerSession.cookie, body: { decision: 'approve' },
+  });
+  assert.equal(firstApproval.status, 200);
 
   await clickText('Call center');
   await wait("document.querySelector('.support-main h1')?.textContent === 'Call center'");
@@ -119,7 +138,7 @@ try {
   await clickText('Scripts & FAQ');
   await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
   assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('not agency-approved scripts')"), true);
-  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No agency-approved benefit articles are configured')"), true);
+  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Browser test guidance')"), true);
   await clickText('Compliance');
   await wait("document.querySelector('.support-main h1')?.textContent === 'Compliance & safety'");
   assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Not connected')"), true);
@@ -134,6 +153,66 @@ try {
   assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No matching phone interactions')"), false);
   await evaluate(`(() => { const search=document.querySelector('#call-center-search'); search.value=''; search.dispatchEvent(new Event('input',{bubbles:true})); })()`);
   await wait("!!document.querySelector('#call-center-search')");
+
+  await clickText('Workspace settings');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Workspace settings'");
+  assert.equal(await evaluate("document.querySelector('#policy-guidance-review-interval')?.value"), '365');
+  assert.equal(await evaluate("document.querySelector('label[for=\"policy-guidance-review-interval\"]')?.textContent"), 'Review interval (days)');
+  await evaluate("document.querySelector('#policy-guidance-review-interval').value='3';document.querySelector('#policy-guidance-review-interval').closest('form').requestSubmit()");
+  await wait("document.querySelector('#support-notice')?.textContent.includes('Workspace settings saved')");
+  assert.equal(JSON.parse(app.db.prepare('SELECT policy_json FROM support_policy WHERE id=1').get().policy_json).guidanceReviewIntervalDays, 3);
+  await clickText('Scripts & FAQ');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
+  assert.equal(await evaluate("document.querySelector('.support-guidance-item .support-panel-warning')?.textContent.includes('due 2026-11-08')"), true,
+    'the admin guidance card should show its overdue due date');
+  await evaluate("document.querySelector('.support-guidance-entry details').open=true");
+  assert.equal(await evaluate("document.querySelector('.support-guidance-history')?.textContent.includes('Review overdue · due 2026-11-08')"), true,
+    'administrators should retain overdue state in revision history');
+
+  for (const width of [390, 768, 1280]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Guidance view overflows at ${width}px`);
+    await clickText('Workspace settings');
+    await wait("document.querySelector('.support-main h1')?.textContent === 'Workspace settings'");
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Workspace settings overflow at ${width}px`);
+    await clickText('Scripts & FAQ');
+    await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
+  }
+
+  await clickText('Sign out');
+  await wait("location.pathname === '/signin.html'");
+  await evaluate(`document.querySelector('#username').value='worker';document.querySelector('#password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('form').requestSubmit();`);
+  await wait("!!document.querySelector('.queue-row')");
+  await send('Page.navigate', { url: `${app.baseUrl}/support.html` });
+  await wait("!!document.querySelector('.support-main h1')");
+  await clickText('Scripts & FAQ');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
+  assert.equal(await evaluate("document.querySelector('.support-guidance-item .support-panel-warning')?.textContent.includes('due 2026-11-08')"), true,
+    'staff should see the overdue warning');
+  assert.equal(await evaluate("!document.querySelector('.support-guidance-history')"), true,
+    'staff should not receive administrator revision history');
+  const newRevision = await app.call(`/api/support/guidance/${firstRevision.json.id}/revisions`, {
+    method: 'POST', as: adminSession.cookie,
+    body: {
+      kind: 'reference_article', title: 'Updated browser test guidance', jurisdiction: 'Synthetic District',
+      sourceTitle: 'Synthetic agency handbook', sourceUrl: 'https://agency.example.gov/handbook',
+      reviewedOn: '2026-11-09',
+      content: 'Use current submission options and route program-specific questions to trained staff.',
+    },
+  });
+  assert.equal(newRevision.status, 201);
+  const secondApproval = await app.call(`/api/support/guidance/${firstRevision.json.id}/revisions/${newRevision.json.pendingRevision.id}/review`, {
+    method: 'POST', as: reviewerSession.cookie, body: { decision: 'approve' },
+  });
+  assert.equal(secondApproval.status, 200);
+  await send('Page.navigate', { url: `${app.baseUrl}/support.html` });
+  await wait("!!document.querySelector('.support-main h1')");
+  await clickText('Scripts & FAQ');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
+  assert.equal(await evaluate("!document.querySelector('.support-guidance-item .support-panel-warning')"), true,
+    'a newly approved revision should clear the staff warning');
+  assert.equal(await evaluate("document.querySelector('.support-guidance-source')?.textContent.includes('Review due: 2026-11-12')"), true);
+
   await mkdir('generated-artifacts', { recursive: true });
   for (const width of [390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
@@ -155,7 +234,7 @@ try {
     await writeFile(`generated-artifacts/support-contact-center-${width}.jpg`, Buffer.from(image.data, 'base64'));
   }
   assert.equal(exceptions.length, 0, exceptions.join('\n'));
-  console.log('PASS: authenticated support UI; synthetic queue and call controls; callback schedule/cancel; scripts/FAQ, compliance, performance; keyboard start; no dialing or recording; all views responsive at 390/768/1280px; no browser exceptions.');
+  console.log('PASS: authenticated support UI; guidance interval saved and overdue warnings visible to staff/admins; new approval clears current warning and preserves administrator history; settings and guidance views fit 390/768/1280px; synthetic queue/call controls, callback schedule/cancel, keyboard operation, and no browser exceptions.');
 } finally {
   if (socket) socket.close();
   browser.kill('SIGTERM');

@@ -97,7 +97,10 @@ const TEMPLATES = [
   { id: 'callback', label: 'Synthetic request for human callback' },
   { id: 'notice', label: 'Synthetic notice placeholder — not a legal notice' },
 ];
-const DEFAULT_POLICY = { timeZone: 'UTC', days: [1, 2, 3, 4, 5], opens: '09:00', closes: '17:00', allowedRoles: ['admin', 'caseworker'] };
+const DEFAULT_POLICY = {
+  timeZone: 'UTC', days: [1, 2, 3, 4, 5], opens: '09:00', closes: '17:00',
+  allowedRoles: ['admin', 'caseworker'], guidanceReviewIntervalDays: 365,
+};
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
 function fields(input, allowed) {
   if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some((key) => !allowed.includes(key))) {
@@ -164,7 +167,7 @@ function validateGuidance(input, clock) {
 export function createSupportWorkspace({ db, agencyId, agencyName, clock = () => new Date() }) {
   db.prepare('INSERT OR IGNORE INTO support_policy VALUES (1, ?)').run(JSON.stringify(DEFAULT_POLICY));
   const now = () => clock().toISOString();
-  const policy = () => JSON.parse(db.prepare('SELECT policy_json FROM support_policy WHERE id = 1').get().policy_json);
+  const policy = () => ({ ...DEFAULT_POLICY, ...JSON.parse(db.prepare('SELECT policy_json FROM support_policy WHERE id = 1').get().policy_json) });
   function permitted(user) {
     const active = user && db.prepare('SELECT id, role FROM staff_users WHERE id = ? AND disabled_at IS NULL').get(user.id);
     if (!active || active.role !== user.role || !policy().allowedRoles.includes(active.role)) {
@@ -205,13 +208,23 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     };
   }
   function guidanceRevision(row) {
+    const reviewDueOn = row.status === 'approved'
+      ? reviewDueDate(row.reviewed_on, policy().guidanceReviewIntervalDays)
+      : null;
     return {
       id: row.id, revision: row.revision_number, kind: row.kind, title: row.title,
       jurisdiction: row.jurisdiction, sourceTitle: row.source_title, sourceUrl: row.source_url,
       reviewedOn: row.reviewed_on, content: row.content, status: row.status,
       createdBy: row.created_by_name, createdById: row.created_by, createdAt: row.created_at,
       reviewer: row.reviewer_name, approvedAt: row.reviewed_at,
+      reviewDueOn,
+      reviewOverdue: reviewDueOn !== null && reviewDueOn < clock().toISOString().slice(0, 10),
     };
+  }
+  function reviewDueDate(reviewedOn, intervalDays) {
+    const due = new Date(`${reviewedOn}T00:00:00.000Z`);
+    due.setUTCDate(due.getUTCDate() + intervalDays);
+    return due.toISOString().slice(0, 10);
   }
   function listGuidance(user) {
     permitted(user);
@@ -636,6 +649,8 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     permitted(user);
     admin(user);
     fields(input, Object.keys(DEFAULT_POLICY));
+    const guidanceReviewIntervalDays = input.guidanceReviewIntervalDays
+      ?? policy().guidanceReviewIntervalDays;
     let validZone = false;
     if (typeof input.timeZone === 'string' && input.timeZone.length <= 80) {
       try { new Intl.DateTimeFormat('en', { timeZone: input.timeZone }); validZone = true; } catch { /* Reject invalid zones. */ }
@@ -646,11 +661,13 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
       || new Set(input.days).size !== input.days.length || input.days.some((day) => !Number.isInteger(day) || day < 0 || day > 6)
       || !Array.isArray(input.allowedRoles) || !input.allowedRoles.includes('admin')
       || input.allowedRoles.length > 2 || new Set(input.allowedRoles).size !== input.allowedRoles.length
-      || input.allowedRoles.some((role) => !['admin', 'caseworker'].includes(role))) {
-      fail(400, 'invalid_support_policy', 'Use valid response hours, timezone, days, and roles. Administrator access must remain enabled.');
+      || input.allowedRoles.some((role) => !['admin', 'caseworker'].includes(role))
+      || !Number.isInteger(guidanceReviewIntervalDays) || guidanceReviewIntervalDays < 1 || guidanceReviewIntervalDays > 3650) {
+      fail(400, 'invalid_support_policy', 'Use valid response hours, timezone, days, roles, and a guidance review interval from 1 to 3650 days. Administrator access must remain enabled.');
     }
     withTransaction(db, () => {
-      db.prepare('UPDATE support_policy SET policy_json = ? WHERE id = 1').run(JSON.stringify(input));
+      db.prepare('UPDATE support_policy SET policy_json = ? WHERE id = 1')
+        .run(JSON.stringify({ ...input, guidanceReviewIntervalDays }));
       db.prepare('DELETE FROM support_verifications').run();
       appendAudit(db, { actor: `staff:${user.id}`, event: 'support.policy_updated', at: now(), details: { agencyId, mode: 'synthetic' } });
     });
