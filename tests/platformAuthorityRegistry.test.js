@@ -45,6 +45,19 @@ test('authority seed preserves every source row, claim, tier, and historical sou
     assert.equal(result.records.length, 100);
     assert.ok(result.records.every((record) => record.executable === false && record.rejectionState === 'not_rejected'));
     assert.equal(new Set(result.records.map((record) => record.sourceRow)).size, 100);
+    const illinoisOption = result.records.find((record) => record.sourceRow === 56);
+    assert.equal(illinoisOption.packagePlacement.level, 'jurisdiction_overlay');
+    assert.deepEqual(illinoisOption.packagePlacement.inheritsFrom, ['federal/snap']);
+    assert.equal(illinoisOption.packagePlacement.rulesActivated, false);
+    const sharedMedicaidChip = result.records.find((record) => record.sourceRow === 50);
+    assert.deepEqual(sharedMedicaidChip.packagePlacement.packages.map((item) => item.id), [
+      'federal/medicaid',
+      'federal/chip',
+    ]);
+    const secondPage = platform.listAuthorityRecords(OWNER, { limit: 100, offset: 100 });
+    const unresolvedFederalRecord = secondPage.records.find((record) => record.sourceRow === 164);
+    assert.equal(unresolvedFederalRecord.packagePlacement.level, 'unmapped');
+    assert.equal(unresolvedFederalRecord.packagePlacement.executable, false);
     assert.equal(result.verificationCounts['TIER-A'], 61);
     assert.equal(result.verificationCounts['TIER-B'], 27);
     assert.equal(result.verificationCounts['TIER-C'], 102);
@@ -81,12 +94,17 @@ test('authority register is owner-only and filters imported rows without droppin
   assert.ok(filtered.json.records.length <= 5);
   assert.ok(filtered.json.records.every((record) => record.program === 'SNAP' && record.jurisdiction === 'Federal'));
   assert.ok(filtered.json.records.every((record) => record.executable === false && record.rejectionState === 'not_rejected'));
+  const overlays = await app.call('/api/platform/authority-records?packageLevel=jurisdiction_overlay&limit=5');
+  assert.equal(overlays.status, 200, overlays.text);
+  assert.ok(overlays.json.records.length > 0);
+  assert.ok(overlays.json.records.every((record) => record.packagePlacement.level === 'jurisdiction_overlay'));
 
   for (const path of [
     '/api/platform/authority-records?unknown=1',
     '/api/platform/authority-records?limit=101',
     '/api/platform/authority-records?limit=1&limit=2',
     '/api/platform/authority-records?verificationTier=REJECTED',
+    '/api/platform/authority-records?packageLevel=not-a-layer',
     `/api/platform/authority-records?search=${'x'.repeat(201)}`,
   ]) assert.equal((await app.call(path)).status, 400, path);
   assert.equal(verifyAuditLog(app.db).ok, true);

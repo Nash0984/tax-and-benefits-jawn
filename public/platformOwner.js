@@ -243,6 +243,13 @@ const SOURCE_TRANSFER_LABELS = {
   ported: 'Ported',
   deferred: 'Deferred',
 };
+const AUTHORITY_PACKAGE_LEVEL_LABELS = {
+  federal_baseline: 'Federal program baseline',
+  federal_state_varies: 'Federal authority, state variation',
+  jurisdiction_overlay: 'Jurisdiction option overlay',
+  jurisdiction_specific: 'Jurisdiction-specific rule',
+  unmapped: 'Needs package mapping',
+};
 
 function labelledField(label, control, hint, id) {
   return h('div', { class: 'field owner-source-field' },
@@ -521,6 +528,10 @@ function ruleSourceRegistrySection() {
 
 function authorityRecord(record) {
   const details = h('details', { class: 'owner-source-details owner-authority-record' });
+  const placement = record.packagePlacement || {};
+  const packagePaths = Array.isArray(placement.packages)
+    ? placement.packages.map((entry) => entry.id).join(' · ')
+    : '';
   details.append(h('summary', { class: 'owner-source-summary' },
     h('span', { class: 'owner-source-title' }, text(record.citation, 'Citation not provided')),
     h('span', { class: 'owner-source-badges' },
@@ -533,6 +544,13 @@ function authorityRecord(record) {
     ['Recorded status', record.status],
     ['Original verification note', record.verificationTier],
     ['Baseline relationship', record.baselineRelationship],
+    ['Candidate package layer', AUTHORITY_PACKAGE_LEVEL_LABELS[placement.level] || 'Needs package mapping'],
+    ['Candidate program packages', packagePaths || 'Not assigned'],
+    ['Candidate federal parent packages', Array.isArray(placement.inheritsFrom) && placement.inheritsFrom.length
+      ? placement.inheritsFrom.join(' · ')
+      : 'No parent inferred'],
+    ['Package mapping state', placement.mappingStatus || 'needs_mapping'],
+    ['Package map version', placement.version || 'Unavailable'],
     ['URL verification note', record.urlVerificationNote],
     ['Source file row', String(record.sourceRow)],
     ['Source file modified', dateTime(record.sourceModifiedAt)],
@@ -551,6 +569,9 @@ function authorityRecord(record) {
     h('dl', { class: 'owner-source-meta' }, ...fields.map(([label, value]) => h('div', {},
       h('dt', {}, label),
       h('dd', {}, text(value))))),
+    h('p', { class: 'owner-authority-package-note' },
+      text(placement.note, 'Candidate package placement only; no rules are activated.'),
+      ' Every package link remains non-executable and leaves the original source row unchanged.'),
     h('div', { class: 'owner-authority-notes' },
       h('h4', {}, 'Existing evidence and notes'),
       h('p', {}, text(record.notes, 'No notes in this row.')),
@@ -561,7 +582,7 @@ function authorityRecord(record) {
 }
 
 function authorityRegistrySection() {
-  let filters = { search: '', program: '', jurisdiction: '', verificationTier: '' };
+  let filters = { search: '', program: '', jurisdiction: '', verificationTier: '', packageLevel: '' };
   let offset = 0;
   const limit = 20;
   const content = h('div', { class: 'owner-source-results', 'aria-live': 'polite', 'aria-busy': 'true' });
@@ -576,6 +597,8 @@ function authorityRegistrySection() {
   const jurisdiction = h('select', { class: 'input input-wide', id: 'authority-jurisdiction' }, h('option', { value: '' }, 'All jurisdictions'));
   const verificationTier = h('select', { class: 'input input-wide', id: 'authority-tier' },
     h('option', { value: '' }, 'All verification tiers'));
+  const packageLevel = h('select', { class: 'input input-wide', id: 'authority-package-layer' },
+    h('option', { value: '' }, 'All package layers'));
   const status = h('p', { class: 'owner-source-count', role: 'status', 'aria-live': 'polite' });
   const sourceMetadata = h('p', { class: 'owner-authority-source', role: 'status' }, 'Loading source snapshot details…');
   const previous = h('button', { type: 'button', class: 'button button-secondary' }, 'Previous');
@@ -606,6 +629,13 @@ function authorityRegistrySection() {
       setOptions(program, result.programs || [], 'All programs', filters.program);
       setOptions(jurisdiction, result.jurisdictions || [], 'All jurisdictions', filters.jurisdiction);
       setOptions(verificationTier, result.verificationGrades || [], 'All verification tiers', filters.verificationTier);
+      packageLevel.replaceChildren(
+        h('option', { value: '' }, 'All package layers'),
+        ...(result.packageLevels || []).map((value) => h('option', {
+          value,
+          selected: value === filters.packageLevel,
+        }, AUTHORITY_PACKAGE_LEVEL_LABELS[value] || value)),
+      );
       const from = result.total ? result.offset + 1 : 0;
       const to = Math.min(result.total, result.offset + result.limit);
       const counts = result.verificationCounts || {};
@@ -635,6 +665,7 @@ function authorityRegistrySection() {
       program: program.value,
       jurisdiction: jurisdiction.value,
       verificationTier: verificationTier.value,
+      packageLevel: packageLevel.value,
     };
     offset = 0;
     loadRecords();
@@ -643,6 +674,7 @@ function authorityRegistrySection() {
     labelledField('Program', program, null, program.id),
     labelledField('Jurisdiction', jurisdiction, null, jurisdiction.id),
     labelledField('Recorded evidence tier', verificationTier, null, verificationTier.id),
+    labelledField('Candidate package layer', packageLevel, 'Proposed organization only; no rules are activated.', packageLevel.id),
     h('div', { class: 'owner-form-actions' }, h('button', { type: 'submit', class: 'button' }, 'Apply filters')));
   previous.addEventListener('click', () => { offset = Math.max(0, offset - limit); loadRecords(); });
   next.addEventListener('click', () => { offset += limit; loadRecords(); });

@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs';
 import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
+import {
+  AUTHORITY_PACKAGE_LEVELS,
+  buildAuthorityPackagePlacement,
+} from './authorityPackageMap.js';
 
 export const AUTHORITY_REGISTER_SOURCE = Object.freeze({
   fileId: '1lH0aXOwHta1eTJvcgYuZIHIE1Z5fAe7m',
@@ -144,6 +148,11 @@ function mapRecord(row) {
     sourceSha256: row.source_sha256,
     executable: false,
     rejectionState: 'not_rejected',
+    packagePlacement: buildAuthorityPackagePlacement({
+      program: row.program,
+      jurisdiction: row.jurisdiction,
+      baselineRelationship: row.baseline_relationship,
+    }),
   };
 }
 
@@ -252,7 +261,7 @@ export function createAuthorityRegistry({ db, requireOwner, clock = () => new Da
 
   function list(clerkId, filters = {}) {
     requireOwner(clerkId);
-    const allowedKeys = ['search', 'program', 'jurisdiction', 'verificationTier', 'limit', 'offset'];
+    const allowedKeys = ['search', 'program', 'jurisdiction', 'verificationTier', 'packageLevel', 'limit', 'offset'];
     if (!filters || Array.isArray(filters) || typeof filters !== 'object'
       || Object.keys(filters).some((key) => !allowedKeys.includes(key))) {
       fail(400, 'invalid_authority_filter', 'Only the listed source-register filters are accepted.');
@@ -271,6 +280,9 @@ export function createAuthorityRegistry({ db, requireOwner, clock = () => new Da
     if (filters.verificationTier && !['TIER-A', 'TIER-B', 'TIER-C', 'TIER-D', 'OTHER'].includes(filters.verificationTier)) {
       fail(400, 'invalid_authority_filter', 'Choose a listed verification tier.');
     }
+    if (filters.packageLevel && !AUTHORITY_PACKAGE_LEVELS.includes(filters.packageLevel)) {
+      fail(400, 'invalid_authority_filter', 'Choose a listed candidate package layer.');
+    }
     const allRows = db.prepare(`SELECT * FROM platform_authority_record
       WHERE source_file_id=? ORDER BY source_row ASC`).all(AUTHORITY_REGISTER_SOURCE.fileId);
     const all = allRows.map(mapRecord);
@@ -279,6 +291,7 @@ export function createAuthorityRegistry({ db, requireOwner, clock = () => new Da
       if (filters.program && record.program.toLocaleLowerCase() !== filters.program.toLocaleLowerCase()) return false;
       if (filters.jurisdiction && record.jurisdiction.toLocaleLowerCase() !== filters.jurisdiction.toLocaleLowerCase()) return false;
       if (filters.verificationTier && record.verificationGrade !== filters.verificationTier) return false;
+      if (filters.packageLevel && record.packagePlacement.level !== filters.packageLevel) return false;
       if (!search) return true;
       return [
         record.citation, record.program, record.jurisdiction, record.topic, record.status, record.notes,
@@ -300,6 +313,7 @@ export function createAuthorityRegistry({ db, requireOwner, clock = () => new Da
       programs: distinct('program'),
       jurisdictions: distinct('jurisdiction'),
       verificationGrades: ['TIER-A', 'TIER-B', 'TIER-C', 'TIER-D', 'OTHER'].filter((grade) => verificationCounts[grade] > 0),
+      packageLevels: AUTHORITY_PACKAGE_LEVELS.filter((level) => all.some((record) => record.packagePlacement.level === level)),
       verificationCounts,
       statuses: distinct('status'),
       source: {

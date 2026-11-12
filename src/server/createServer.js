@@ -621,7 +621,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }));
   publicRoute('GET', '/api/platform/authority-records', async (_match, request) => {
     const url = new URL(request.url, 'https://platform.internal');
-    const allowed = new Set(['search', 'program', 'jurisdiction', 'verificationTier', 'limit', 'offset']);
+    const allowed = new Set(['search', 'program', 'jurisdiction', 'verificationTier', 'packageLevel', 'limit', 'offset']);
     for (const key of url.searchParams.keys()) {
       if (!allowed.has(key) || url.searchParams.getAll(key).length !== 1) {
         throw new AppError(400, 'invalid_authority_filter', 'Use one value for each supported authority-record filter.');
