@@ -47,6 +47,26 @@
       <h2 id="history-heading">Staged and activated revisions</h2>
       <div id="revision-list" class="policy-list"></div>
     </section>
+    <section class="section" aria-labelledby="income-policy-heading">
+      <h2 id="income-policy-heading">Income evidence rules</h2>
+      <p class="policy-warning"><strong>Separate SNAP income-verification policy.</strong>
+        These versioned rules do not change benefit calculations or other programs. Synthetic tests check code agreement, not legal correctness. Sources are displayed as entered and are never fetched automatically. A human must review sources and activate a tested version.</p>
+      <h3>Policy currently selected for today</h3>
+      <div id="income-active-policy" class="policy-list"></div>
+      <h3>Stage an income-policy version</h3>
+      <p>Use a new version ID, effective dates, a monthly amount limit, and source citations. Income test records contain synthetic scenarios only and no case identifiers.</p>
+      <form id="income-policy-stage-form">
+        <div class="field">
+          <label for="income-policy-json">SNAP income evidence policy (JSON)</label>
+          <textarea id="income-policy-json" class="input policy-editor" spellcheck="false" required aria-describedby="income-policy-format-hint"></textarea>
+          <span id="income-policy-format-hint" class="hint">Only the evidence comparison threshold is editable; source verification, exact matching, and staff authority remain mandatory.</span>
+        </div>
+        <button class="button" type="submit">Stage income-policy version</button>
+      </form>
+      <div id="income-policy-stage-message" aria-live="polite"></div>
+      <h3>Income-policy history</h3>
+      <div id="income-policy-revisions" class="policy-list"></div>
+    </section>
   </main>
   <script type="module" src="/policy-admin.js"></script>
 </body>

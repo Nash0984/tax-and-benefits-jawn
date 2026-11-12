@@ -31,6 +31,7 @@ import { createAiProviderSettings } from '../ai/providerSettings.js';
 import { createIncomeExtractionService } from '../ai/incomeExtraction.js';
 import { createRulesEngine, RULES_COMPILER_VERSION } from '../rules/rulesEngine.js';
 import { createPolicyControlService } from '../rules/policyControlService.js';
+import { createIncomePolicyControlService } from '../rules/incomePolicyControlService.js';
 import { createAiCallScope } from '../ai/callScope.js';
 import { PLATFORM_ACCESS_MS, PLATFORM_REASONS } from '../platform/platformOwner.js';
 import { normalizeStaffInviteEmail, staffAccessUrlForRequest } from '../messaging/resendStaffInvite.js';
@@ -207,9 +208,14 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       agencyId: profile.agencyId,
       environment: profile.environment,
     });
+    const incomePolicyControls = profile.programs.SNAP.enabled
+      ? createIncomePolicyControlService({ db: input.db, agencyId: profile.agencyId, clock })
+      : null;
     const rulesEngine = createRulesEngine({
       db: input.db, providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings,
-      agencyId: profile.agencyId, environment: profile.environment, aiCallScope, clock,
+      agencyId: profile.agencyId, environment: profile.environment, aiCallScope,
+      incomePolicyForDate: (date) => incomePolicyControls?.policyForDate(date),
+      clock,
     });
     const policyControls = profile.programs.SNAP.enabled ? createPolicyControlService({
       db: input.db, agencyId: profile.agencyId, ruleSets: selectedRuleSets,
@@ -242,6 +248,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       aiProviderSettings,
       rulesEngine,
       policyControls,
+      incomePolicyControls,
       personAuth: createPersonAuth({ db: input.db, clock }),
       applicantAuth: createApplicantAuth({ db: input.db, clock }),
       limiters: {
@@ -394,6 +401,29 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }));
   adminRoute('POST', '/api/admin/policies/([0-9a-f-]{36})/activate', async (match, request, user) => ({
     status: 200, body: policyControlsForRequest().activate(match[1], await readJson(request), user.displayName),
+  }));
+  const incomePolicyControlsForRequest = () => {
+    const service = currentRuntime().incomePolicyControls;
+    if (!service) throw new AppError(403, 'program_not_enabled', 'SNAP income policy controls are not enabled for this agency.');
+    return service;
+  };
+  adminRoute('GET', '/api/admin/income-policies', async () => ({
+    status: 200, body: incomePolicyControlsForRequest().list(),
+  }));
+  adminRoute('POST', '/api/admin/income-policies', async (_match, request, user) => ({
+    status: 201, body: incomePolicyControlsForRequest().stage(await readJson(request), user.displayName),
+  }));
+  adminRoute('GET', '/api/admin/income-policies/([0-9a-f-]{36})', async (match) => ({
+    status: 200, body: incomePolicyControlsForRequest().getRevision(match[1]),
+  }));
+  adminRoute('POST', '/api/admin/income-policies/([0-9a-f-]{36})/test', async (match, _request, user) => ({
+    status: 200, body: await incomePolicyControlsForRequest().test(match[1], user.displayName),
+  }));
+  adminRoute('GET', '/api/admin/income-policy-tests/([0-9a-f-]{36})', async (match) => ({
+    status: 200, body: incomePolicyControlsForRequest().getTest(match[1]),
+  }));
+  adminRoute('POST', '/api/admin/income-policies/([0-9a-f-]{36})/activate', async (match, request, user) => ({
+    status: 200, body: incomePolicyControlsForRequest().activate(match[1], await readJson(request), user.displayName),
   }));
   adminRoute('PUT', '/api/admin/ai-provider-settings', async (_match, request, user) => ({
     status: 200, body: aiProviderSettings.update(await readJson(request), user),

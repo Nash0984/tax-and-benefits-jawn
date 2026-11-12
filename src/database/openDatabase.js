@@ -123,6 +123,43 @@ CREATE TABLE IF NOT EXISTS policy_test_runs (
 );
 CREATE INDEX IF NOT EXISTS policy_test_runs_revision ON policy_test_runs (policy_revision_id, started_at);
 
+-- Income-evidence policy history is isolated from benefit policy packages and
+-- contains synthetic test facts only, never applicant or case identifiers.
+CREATE TABLE IF NOT EXISTS income_policy_revisions (
+  id TEXT PRIMARY KEY,
+  agency_id TEXT NOT NULL,
+  program TEXT NOT NULL CHECK (program = 'SNAP'),
+  policy_id TEXT NOT NULL,
+  policy_json TEXT NOT NULL CHECK (length(policy_json) <= 65536),
+  policy_hash TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('staged', 'tested', 'activated', 'superseded')),
+  latest_test_id TEXT,
+  created_by TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  activated_by TEXT,
+  activated_at TEXT,
+  source_review_note TEXT,
+  UNIQUE (agency_id, policy_id)
+);
+CREATE INDEX IF NOT EXISTS income_policy_revisions_order ON income_policy_revisions (agency_id, created_at, id);
+CREATE INDEX IF NOT EXISTS income_policy_revisions_active ON income_policy_revisions (agency_id, program, status, activated_at);
+
+CREATE TABLE IF NOT EXISTS income_policy_test_runs (
+  id TEXT PRIMARY KEY,
+  agency_id TEXT NOT NULL,
+  policy_revision_id TEXT NOT NULL REFERENCES income_policy_revisions(id),
+  policy_hash TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('started', 'completed', 'failed')),
+  synthetic_only INTEGER NOT NULL DEFAULT 1 CHECK (synthetic_only = 1),
+  artifact_json TEXT CHECK (artifact_json IS NULL OR length(artifact_json) <= 16777216),
+  artifact_hash TEXT,
+  error_code TEXT,
+  actor TEXT NOT NULL,
+  started_at TEXT NOT NULL,
+  completed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS income_policy_test_revision ON income_policy_test_runs (policy_revision_id, started_at);
+
 CREATE TABLE IF NOT EXISTS rules_engine_runs (
   id TEXT PRIMARY KEY,
   case_id INTEGER NOT NULL REFERENCES cases (id),

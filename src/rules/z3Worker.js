@@ -68,17 +68,24 @@ try {
     const start = integer('period_start', validDates ? Math.trunc(Date.parse(evidence.periodStart) / 86400000) : 0);
     const end = integer('period_end', validDates ? Math.trunc(Date.parse(evidence.periodEnd) / 86400000) : 0);
     const verified = integer('source_verified', evidence?.sourceVerified === true ? 1 : 0);
+    const maximumMonthlyAmount = rules?.maximumMonthlyAmount ?? 1000000;
     const valid = c.And(program.eq(1), provenance.eq(1), dates.eq(1), start.le(end),
-      amount.ge(0), amount.le(1000000), reported.ge(0), reported.le(1000000));
+      amount.ge(0), amount.le(maximumMonthlyAmount), reported.ge(0), reported.le(maximumMonthlyAmount));
     // 0 verified, 1 conflict, 2 unknown; matching model facts alone never verifies a source.
     derived('outcome_code', c.If(valid, c.If(amount.neq(reported), 1, c.If(verified.eq(1), 0, 2)), 2));
   } else if (kind === 'candidate') {
     const items = facts.candidate.items;
     const report = integer('reported_amount_cents', facts.reportedMonthlyIncome * 100);
     const contradictions = [];
+    const maximumMonthlyAmount = rules?.maximumMonthlyAmount ?? 1000000;
+    const outOfPolicyRange = [
+      report.lt(0),
+      report.gt(maximumMonthlyAmount * 100),
+    ];
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
       const amount = integer(`gross_pay_cents_${i}`, item.grossPayCents);
+      if (item.payFrequency === 'monthly') outOfPolicyRange.push(amount.gt(maximumMonthlyAmount * 100));
       if (items.length === 1 && item.payFrequency === 'monthly') contradictions.push(amount.neq(report));
       for (let j = 0; j < i; j++) {
         const other = items[j];
@@ -87,7 +94,9 @@ try {
         }
       }
     }
-    derived('outcome_code', c.If(contradictions.length ? c.Or(...contradictions) : c.Bool.val(false), 1, 2));
+    const outsidePolicy = c.Or(...outOfPolicyRange);
+    const mismatch = contradictions.length ? c.Or(...contradictions) : c.Bool.val(false);
+    derived('outcome_code', c.If(outsidePolicy, 2, c.If(mismatch, 1, 2)));
   } else {
     throw new Error('Unsupported solver job.');
   }

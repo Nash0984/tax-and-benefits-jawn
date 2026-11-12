@@ -6,7 +6,11 @@ import { calculateSnapBenefit } from '../src/calculation/calculateSnapBenefit.js
 import { findRuleSet, loadRuleSets } from '../src/calculation/snapRules.js';
 import { createRulesEngine } from '../src/rules/rulesEngine.js';
 import { createAiProviderRegistry } from '../src/ai/providerRegistry.js';
-import { evaluateIncomeEvidence } from '../src/income/incomeEvidence.js';
+import {
+  DEFAULT_SNAP_INCOME_EVIDENCE_POLICY,
+  evaluateExtractionCandidate,
+  evaluateIncomeEvidence,
+} from '../src/income/incomeEvidence.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
 const rules = findRuleSet(loadRuleSets(fileURLToPath(new URL('../rules/', import.meta.url))), 'SNAP', '2026-01-15');
@@ -64,6 +68,52 @@ test('Z3 income checks match the reference on missing, invalid, conflicting and 
     assert.equal(result.model.outcome_code, ['verified', 'conflict', 'unknown'].indexOf(reference.status));
     assert.ok(result.proof);
   }
+});
+
+test('income-policy thresholds are versioned independently and the actual Z3 run records that exact version', async (t) => {
+  const app = await startTestServer();
+  t.after(() => app.close());
+  const policy = { ...structuredClone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY),
+    id: 'snap-income-threshold-test', maximumMonthlyAmount: 900 };
+  const facts = { reportedMonthlyIncome: 901, evidence: {
+    program: 'SNAP', sourceAdapterId: 'synthetic-source', sourceRecordId: 'test-record',
+    sourceEnvironment: 'synthetic', monthlyPay: 901, sourceVerified: true,
+    periodStart: '2026-10-01', periodEnd: '2026-10-31',
+  } };
+  assert.equal(evaluateIncomeEvidence(facts, policy).status, 'unknown');
+  const solved = await runZ3({ kind: 'income', facts, rules: policy });
+  assert.equal(solved.status, 'sat');
+  assert.equal(solved.uniqueness, 'unsat');
+  assert.ok(solved.proof);
+  assert.equal(solved.model.outcome_code, 2);
+
+  const engine = createRulesEngine({ db: app.db, agencyId: 'synthetic-demo', environment: 'synthetic',
+    providerRegistry: createAiProviderRegistry(), incomePolicyForDate: () => policy,
+    providerSettings: { read: () => ({
+      revision: 0, policy: { enabled: false, profiles: [], taskRoutes: {}, clientOverrides: [] },
+    }) } });
+  const result = await engine.evaluateIncome({ caseId: app.caseIdFor('4821'), actor: 'synthetic test', facts });
+  assert.equal(result.rulesEvaluation.ruleVersion, policy.id);
+  assert.equal(result.status, 'unknown');
+  const run = app.db.prepare('SELECT * FROM rules_engine_runs WHERE id=?').get(result.rulesEvaluation.id);
+  assert.equal(run.rule_version, policy.id);
+  assert.deepEqual(JSON.parse(run.input_json).rules, policy);
+
+  const candidateFacts = { reportedMonthlyIncome: 901, candidate: { items: [{
+    documentIndex: 0, grossPayCents: 90100, payFrequency: 'monthly',
+    payPeriodStart: '2026-10-01', payPeriodEnd: '2026-10-31', payDate: null,
+    confidence: 0.99, pageNumber: 1,
+  }] } };
+  const candidateReference = evaluateExtractionCandidate(candidateFacts, policy);
+  const candidateSolver = await runZ3({ kind: 'candidate', facts: candidateFacts, rules: policy });
+  assert.equal(candidateReference.status, 'unknown');
+  assert.equal(candidateSolver.model.outcome_code, 2);
+  const candidateRun = await engine.evaluateCandidate({
+    caseId: app.caseIdFor('4821'), actor: 'synthetic test', facts: candidateFacts,
+  });
+  assert.equal(candidateRun.ruleVersion, policy.id);
+  assert.equal(candidateRun.status, 'unknown');
+  assert.equal(app.db.prepare('SELECT rule_version FROM rules_engine_runs WHERE id=?').get(candidateRun.rulesEvaluation.id).rule_version, policy.id);
 });
 
 test('tenant LLM controls, audit replay, schema rejection, owner recovery and human decisions work together', async (t) => {

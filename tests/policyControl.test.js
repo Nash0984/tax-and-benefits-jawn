@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findRuleSet, loadRuleSets } from '../src/calculation/snapRules.js';
 import { createPolicyControlService } from '../src/rules/policyControlService.js';
+import { DEFAULT_SNAP_INCOME_EVIDENCE_POLICY } from '../src/income/incomeEvidence.js';
 import { startTestServer, TEST_PASSWORD } from './helpers/startTestServer.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -116,5 +117,78 @@ test('policy revisions are isolated to the agency database', async (t) => {
   });
   assert.equal(otherAgency.status, 200);
   assert.equal(otherAgency.json.revisions.length, 0);
+});
+
+test('income evidence policies have their own synthetic solver evidence and human activation lifecycle', async (t) => {
+  const app = await startTestServer({ multiAgency: true });
+  t.after(() => app.close());
+  const initial = await app.call('/api/admin/income-policies');
+  assert.equal(initial.status, 200);
+  assert.equal(initial.json.program, 'SNAP');
+  assert.equal(initial.json.activePolicy.id, DEFAULT_SNAP_INCOME_EVIDENCE_POLICY.id);
+  const policy = {
+    ...structuredClone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY),
+    id: 'snap-income-evidence-test-v2',
+    effective: { from: '2026-01-01', to: '2027-09-30' },
+    maximumMonthlyAmount: 2400,
+  };
+  const wrongProgram = { ...structuredClone(policy), program: 'Medicaid' };
+  assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: wrongProgram } })).status, 400);
+  assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { ruleSet: policy } })).status, 400);
+  const worker = await app.signIn('worker', TEST_PASSWORD);
+  assert.equal((await app.call('/api/admin/income-policies', { as: worker.cookie })).status, 403);
+
+  const staged = await app.call('/api/admin/income-policies', { method: 'POST', body: { policy } });
+  assert.equal(staged.status, 201, staged.text);
+  assert.equal(staged.json.policyId, policy.id);
+  const alternateAdmin = await app.signIn('tester', TEST_PASSWORD, 'synthetic-alt.localhost');
+  const otherAgency = await app.call('/api/admin/income-policies', {
+    headers: { host: 'synthetic-alt.localhost' }, as: alternateAdmin.cookie,
+  });
+  assert.equal(otherAgency.status, 200, otherAgency.text);
+  assert.equal(otherAgency.json.revisions.length, 0);
+  assert.equal(otherAgency.json.activePolicy.id, DEFAULT_SNAP_INCOME_EVIDENCE_POLICY.id);
+  assert.equal((await app.call(`/api/admin/income-policies/${staged.json.id}/activate`, {
+    method: 'POST', body: { sourceReviewed: true, reason: 'I reviewed the cited rule and effective dates.' },
+  })).status, 409);
+  const tested = await app.call(`/api/admin/income-policies/${staged.json.id}/test`, { method: 'POST', body: {} });
+  assert.equal(tested.status, 200, tested.text);
+  assert.equal(tested.json.syntheticOnly, true);
+  assert.match(tested.json.artifactHash, /^[a-f0-9]{64}$/);
+  assert.equal(tested.json.artifact.scenarioCount, 12);
+  assert.equal(tested.json.artifact.candidate.id, policy.id);
+  assert.equal(tested.json.artifact.candidate.exactPolicy.maximumMonthlyAmount, 2400);
+  assert.equal(tested.json.artifact.llmAssistance.status, 'not_used');
+  assert.ok(tested.json.artifact.comparisons.every((item) =>
+    item.baseline.solver.proof && item.candidate.solver.proof
+      && /^[a-f0-9]{64}$/.test(item.factsHash)
+      && /^[a-f0-9]{64}$/.test(item.candidate.solverHash)
+      && item.baseline.reference.status === ['verified', 'conflict', 'unknown'][item.baseline.solver.model.outcome_code]
+      && item.candidate.reference.status === ['verified', 'conflict', 'unknown'][item.candidate.solver.model.outcome_code]));
+
+  const rejectedActivation = await app.call(`/api/admin/income-policies/${staged.json.id}/activate`, {
+    method: 'POST', body: { sourceReviewed: false, reason: 'Not reviewed.' },
+  });
+  assert.equal(rejectedActivation.status, 400);
+  const activated = await app.call(`/api/admin/income-policies/${staged.json.id}/activate`, {
+    method: 'POST', body: { sourceReviewed: true, reason: 'I reviewed the cited rule and the effective dates for this SNAP version.' },
+  });
+  assert.equal(activated.status, 200, activated.text);
+  assert.equal(app.db.prepare('SELECT program FROM income_policy_revisions WHERE id=?').get(staged.json.id).program, 'SNAP');
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM income_policy_test_runs WHERE policy_revision_id=?').get(staged.json.id).n, 1);
+  assert.equal((await app.call('/api/admin/income-policies')).json.activePolicy.id, policy.id);
+  const applicant = await app.applicantSession('4826');
+  const consent = await app.incomeConsent('4826', 'synthetic_payroll', applicant.cookie);
+  const lookup = await app.call('/api/applications/4826/income-lookup', {
+    method: 'POST', as: applicant.cookie, body: { consentId: consent.json.consentId },
+  });
+  assert.equal(lookup.status, 200, lookup.text);
+  assert.equal(lookup.json.verification.ruleVersion, policy.id);
+  const evaluationRun = app.db.prepare('SELECT * FROM rules_engine_runs WHERE id=?')
+    .get(lookup.json.verification.rulesEvaluation.id);
+  assert.equal(evaluationRun.rule_version, policy.id);
+  assert.equal(JSON.parse(evaluationRun.input_json).rules.maximumMonthlyAmount, policy.maximumMonthlyAmount);
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM decisions').get().n, 0);
+  assert.equal((await app.call('/api/audit/verify')).json.ok, true);
 });
 

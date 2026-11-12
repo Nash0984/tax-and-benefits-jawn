@@ -7,7 +7,6 @@ import { EXTRACTION_INSTRUCTIONS, INCOME_EXTRACTION_PROMPT_VERSION } from '../ai
 import {
   snapIncomeConsentText,
   SNAP_INCOME_CONSENT_VERSION,
-  SNAP_INCOME_EVIDENCE_RULE_VERSION,
 } from '../income/incomeEvidence.js';
 
 const APPLICANT = 'applicant';
@@ -191,6 +190,7 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
     if (!evidence) return { found: false, program: 'SNAP' };
     const verification = await rulesEngine.evaluateIncome({
       caseId: row.id, actor: APPLICANT, facts: { reportedMonthlyIncome: row.reported_monthly_income, evidence },
+      policyDate: row.applied_on,
       authorizeLlm: () => requireConsent(row.id, body.consentId, 'synthetic_payroll'),
     });
     return {
@@ -371,12 +371,15 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
     const authorizeLlm = () => requireConsent(initial.id, body.consentId, sourceMode, providerId, disclosure?.modelId ?? null);
     const evaluation = body.method === 'employer_record'
       ? await rulesEngine.evaluateIncome({ caseId: initial.id, actor: APPLICANT,
-        facts: { reportedMonthlyIncome: initial.reported_monthly_income, evidence: sourceEvidence }, authorizeLlm })
+        facts: { reportedMonthlyIncome: initial.reported_monthly_income, evidence: sourceEvidence },
+        policyDate: initial.applied_on, authorizeLlm })
       : extraction.status === 'candidate'
         ? await rulesEngine.evaluateCandidate({ caseId: initial.id, actor: APPLICANT,
-          facts: { reportedMonthlyIncome: initial.reported_monthly_income, candidate: extraction.candidate }, authorizeLlm })
+          facts: { reportedMonthlyIncome: initial.reported_monthly_income, candidate: extraction.candidate },
+          policyDate: initial.applied_on, authorizeLlm })
         : await rulesEngine.evaluateIncome({ caseId: initial.id, actor: APPLICANT,
-          facts: { reportedMonthlyIncome: initial.reported_monthly_income, evidence: null }, authorizeLlm });
+          facts: { reportedMonthlyIncome: initial.reported_monthly_income, evidence: null },
+          policyDate: initial.applied_on, authorizeLlm });
 
     return withTransaction(db, () => {
       const row = loadApplication(number);
@@ -474,7 +477,7 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
           extraction.providerId ? `ai-provider:${extraction.providerId}` : null,
           outcome,
           reasonCode,
-          SNAP_INCOME_EVIDENCE_RULE_VERSION,
+          evaluation.ruleVersion,
           consent.id,
           extractionStatus,
           evidenceJson,

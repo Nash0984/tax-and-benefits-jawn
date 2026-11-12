@@ -6,7 +6,12 @@ const editor = $('policy-json');
 const active = $('active-rules');
 const revisions = $('revision-list');
 const errors = $('stage-message');
+const incomeEditor = $('income-policy-json');
+const incomeActive = $('income-active-policy');
+const incomeRevisions = $('income-policy-revisions');
+const incomeErrors = $('income-policy-stage-message');
 let page;
+let incomePage;
 
 function message(target, type, heading, content) {
   target.replaceChildren(h('div', { class: `message message-${type}`, role: type === 'error' ? 'alert' : 'status' },
@@ -49,6 +54,105 @@ async function showTest(target, runId) {
       h('p', {}, `SHA-256: ${run.artifactHash}. Optional LLM status: ${run.llmStatus}.`),
       run.llmOutput ? h('p', {}, `LLM assistance (advisory): ${run.llmOutput.summary}`) : null),
     table, ...formal);
+}
+
+function showIncomeTest(target, run) {
+  const artifact = run.artifact;
+  if (!artifact) return message(target, 'error', 'Test evidence unavailable', 'The test did not retain a completed artifact.');
+  const summary = h('div', { class: 'policy-comparison' },
+    h('table', {},
+      h('caption', {}, `${artifact.scenarioCount} synthetic scenarios. Matching reference and solver results show implementation parity, not legal approval.`),
+      h('thead', {}, h('tr', {}, ...['Synthetic scenario', 'Baseline', 'Candidate', 'Changed'].map((label) => h('th', { scope: 'col' }, label)))),
+      h('tbody', {}, artifact.comparisons.map((item) => h('tr', {},
+        h('th', { scope: 'row' }, item.scenarioId),
+        h('td', {}, `${item.baseline.reference.status} (${item.baseline.reference.reasonCode})`),
+        h('td', {}, `${item.candidate.reference.status} (${item.candidate.reference.reasonCode})`),
+        h('td', {}, item.changed ? 'Yes' : 'No'))))));
+  const evidence = artifact.comparisons.map((item) => h('details', {},
+    h('summary', {}, `${item.scenarioId}: hashes and Z3 proof evidence`),
+    h('p', {}, `Facts SHA-256: ${item.factsHash}`),
+    ...['baseline', 'candidate'].map((side) => {
+      const result = item[side];
+      return h('section', {},
+        h('h4', {}, `${side} policy ${result.policyVersion}`),
+        h('p', {}, `Policy SHA-256: ${result.policyHash}; input SHA-256: ${result.inputHash}; solver SHA-256: ${result.solverHash}`),
+        h('p', {}, `Solver ${result.solver.solver}; status ${result.solver.status}; uniqueness ${result.solver.uniqueness}; outcome ${result.solver.model.outcome_code}`),
+        h('details', {}, h('summary', {}, 'Synthetic facts, SMT-LIB, and proof'),
+          h('pre', { class: 'policy-editor-output' }, JSON.stringify(item.syntheticFacts, null, 2)),
+          h('pre', { class: 'policy-editor-output' }, result.solver.smtlib),
+          h('pre', { class: 'policy-editor-output' }, result.solver.proof)));
+    })));
+  target.replaceChildren(
+    h('div', { class: 'message message-info' }, h('strong', {}, `Income policy test ${run.status}`),
+      h('p', {}, `Candidate ${artifact.candidate.id} (${artifact.candidate.hash}) compared with ${artifact.baseline.id}.`),
+      h('p', {}, `Artifact SHA-256: ${run.artifactHash}. Optional LLM assistance: not used. Human activation required.`)),
+    summary, ...evidence);
+}
+
+function renderIncomePolicies() {
+  const policy = incomePage.activePolicy;
+  incomeActive.replaceChildren(h('article', { class: 'policy-card' },
+    h('h4', {}, policy.id),
+    h('p', {}, `SNAP income evidence; effective ${policy.effective.from} through ${policy.effective.to}; maximum monthly amount $${policy.maximumMonthlyAmount.toLocaleString('en-US')}.`),
+    linkSources(policy.sources),
+    h('details', {}, h('summary', {}, 'View exact active income policy'),
+      h('pre', { class: 'policy-editor-output' }, JSON.stringify(policy, null, 2)))));
+  if (!incomeEditor.dataset.initialized) {
+    incomeEditor.value = JSON.stringify(policy, null, 2);
+    incomeEditor.dataset.initialized = 'true';
+  }
+  incomeRevisions.replaceChildren(...incomePage.revisions.map((revision) => {
+    const testTargetId = `income-test-${revision.id}`;
+    const testButton = h('button', { class: 'button button-secondary', type: 'button',
+      disabled: !['staged', 'tested'].includes(revision.status),
+      onclick: async () => {
+        testButton.disabled = true;
+        const target = document.getElementById(testTargetId);
+        message(target, 'info', 'Testing synthetic income cases', 'Comparing the reference calculation and Z3 with synthetic edge cases.');
+        try {
+          const result = await api(`/api/admin/income-policies/${revision.id}/test`, { method: 'POST', body: {} });
+          await refresh();
+          showIncomeTest(document.getElementById(testTargetId), result);
+        } catch (error) {
+          testButton.disabled = false;
+          message(document.getElementById(testTargetId), 'error', 'Income policy test failed', error.message);
+        }
+      } }, 'Run synthetic income tests');
+    const sourceReview = h('input', { type: 'checkbox', required: true, id: `income-review-${revision.id}` });
+    const reason = h('textarea', { class: 'input', minlength: '20', maxlength: '500', required: true });
+    const activateButton = h('button', { class: 'button', type: 'submit', disabled: revision.status !== 'tested' }, 'Activate income rules');
+    const activateForm = h('form', { onsubmit: async (event) => {
+      event.preventDefault();
+      activateButton.disabled = true;
+      try {
+        await api(`/api/admin/income-policies/${revision.id}/activate`, { method: 'POST',
+          body: { sourceReviewed: sourceReview.checked, reason: reason.value } });
+        await refresh();
+        message(document.getElementById(testTargetId), 'success', 'Income rules activated',
+          'This version is selected by its effective dates. Benefit calculations and historical records remain separate.');
+      } catch (error) {
+        activateButton.disabled = false;
+        message(document.getElementById(testTargetId), 'error', 'Income rules not activated', error.message);
+      }
+    } }, h('div', { class: 'field' }, h('label', { for: sourceReview.id }, sourceReview,
+      ' I reviewed the cited source and effective dates. This is a human attestation, not automated legal approval.')),
+    h('div', { class: 'field' }, h('label', {}, 'Reason for activation'), reason), activateButton);
+    const target = h('div', { id: testTargetId, 'aria-live': 'polite' });
+    return h('article', { class: 'policy-card' },
+      h('h4', {}, `${revision.policyId} — ${revision.status}`),
+      h('p', {}, `Effective ${revision.effective.from} through ${revision.effective.to}; maximum monthly amount $${revision.maximumMonthlyAmount.toLocaleString('en-US')}.`),
+      h('p', {}, `Policy SHA-256: ${revision.policyHash}; created by ${revision.createdBy} at ${revision.createdAt}.`),
+      linkSources(revision.sources),
+      h('div', { class: 'policy-actions' }, testButton),
+      revision.latestTestId ? h('button', { class: 'button button-secondary', type: 'button',
+        onclick: async () => {
+          try {
+            const run = await api(`/api/admin/income-policy-tests/${revision.latestTestId}`);
+            showIncomeTest(target, run);
+          } catch (error) { message(target, 'error', 'Could not load test evidence', error.message); }
+        } }, 'Open latest income test') : null,
+      revision.status === 'tested' ? activateForm : null, target);
+  }));
 }
 
 function renderPolicies() {
@@ -113,8 +217,12 @@ function renderPolicies() {
 }
 
 async function refresh() {
-  page = await api('/api/admin/policies');
+  [page, incomePage] = await Promise.all([
+    api('/api/admin/policies'),
+    api('/api/admin/income-policies'),
+  ]);
   renderPolicies();
+  renderIncomePolicies();
 }
 
 const session = await api('/api/session');
@@ -129,6 +237,17 @@ $('stage-form').addEventListener('submit', async (event) => {
     message(errors, 'success', 'Policy version staged', `${revision.ruleSetId} is stored as a new version. It is not active until tested and explicitly approved.`);
     await refresh();
   } catch (error) { message(errors, 'error', 'Policy version not staged', error.message); }
+});
+$('income-policy-stage-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  try {
+    let policy;
+    try { policy = JSON.parse(incomeEditor.value); } catch { throw new Error('The income policy must be valid JSON.'); }
+    const revision = await api('/api/admin/income-policies', { method: 'POST', body: { policy } });
+    message(incomeErrors, 'success', 'Income policy version staged',
+      `${revision.policyId} is stored as an immutable SNAP income version. It is not active until tested and explicitly approved.`);
+    await refresh();
+  } catch (error) { message(incomeErrors, 'error', 'Income policy not staged', error.message); }
 });
 templates.addEventListener('change', () => {
   const selected = page.activeRuleSets.find((item) => item.id === templates.value);

@@ -4,7 +4,7 @@ import { calculateSnapBenefit } from '../calculation/calculateSnapBenefit.js';
 import { findRuleSet } from '../calculation/snapRules.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
-import { isValidIncomeDate, SNAP_INCOME_EVIDENCE_RULE_VERSION } from '../income/incomeEvidence.js';
+import { isValidIncomeDate } from '../income/incomeEvidence.js';
 import { rulesInputHash } from '../rules/rulesEngine.js';
 
 export function addDays(date, days) {
@@ -270,6 +270,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, clock = () => new
     };
     const evaluation = await rulesEngine.evaluateIncome({
       caseId: id, actor, facts: { reportedMonthlyIncome: initial.reported_monthly_income, evidence: reviewedEvidence },
+      policyDate: initial.applied_on,
     });
     return withTransaction(db, () => {
       const caseRow = loadCase(id);
@@ -308,7 +309,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, clock = () => new
         evidence.sourceRecordId,
         verification.status,
         verification.reasonCode,
-        SNAP_INCOME_EVIDENCE_RULE_VERSION,
+        evaluation.ruleVersion,
         priorVerification?.consentId ?? null,
         JSON.stringify(evidence),
         JSON.stringify(verification.checks),

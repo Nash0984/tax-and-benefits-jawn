@@ -1,5 +1,15 @@
 export const SNAP_INCOME_EVIDENCE_RULE_VERSION = 'snap-income-evidence-v1';
 export const SNAP_INCOME_CONSENT_VERSION = 'snap-income-consent-v2';
+export const DEFAULT_SNAP_INCOME_EVIDENCE_POLICY = Object.freeze({
+  id: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+  program: 'SNAP',
+  effective: { from: '1900-01-01', to: '9999-12-31' },
+  maximumMonthlyAmount: 1000000,
+  sources: [{
+    title: 'SNAP application processing — source reference only',
+    url: 'https://www.ecfr.gov/current/title-7/section-273.2',
+  }],
+});
 
 export function snapIncomeConsentText(sourceMode, extractionProviderName = null) {
   if (sourceMode === 'synthetic_payroll') {
@@ -118,11 +128,13 @@ export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = []
   });
 }
 
-export function evaluateIncomeEvidence({ reportedMonthlyIncome, evidence }) {
+export function evaluateIncomeEvidence({ reportedMonthlyIncome, evidence }, policy = DEFAULT_SNAP_INCOME_EVIDENCE_POLICY) {
+  const maximumMonthlyAmount = policy?.maximumMonthlyAmount ?? DEFAULT_SNAP_INCOME_EVIDENCE_POLICY.maximumMonthlyAmount;
+  const ruleVersion = policy?.id ?? SNAP_INCOME_EVIDENCE_RULE_VERSION;
   const checks = [
     { id: 'program_scope', passed: evidence?.program === 'SNAP' },
     { id: 'source_provenance', passed: Boolean(evidence?.sourceAdapterId && evidence?.sourceRecordId && evidence?.sourceEnvironment) },
-    { id: 'normalized_monthly_amount', passed: Number.isSafeInteger(evidence?.monthlyPay) && evidence.monthlyPay >= 0 && evidence.monthlyPay <= 1000000 },
+    { id: 'normalized_monthly_amount', passed: Number.isSafeInteger(evidence?.monthlyPay) && evidence.monthlyPay >= 0 && evidence.monthlyPay <= maximumMonthlyAmount },
     { id: 'pay_period', passed: isValidIncomeDate(evidence?.periodStart) && isValidIncomeDate(evidence?.periodEnd) && evidence.periodStart <= evidence.periodEnd },
   ];
   const invalidCheck = checks.find((check) => !check.passed);
@@ -130,15 +142,15 @@ export function evaluateIncomeEvidence({ reportedMonthlyIncome, evidence }) {
     return {
       status: 'unknown',
       reasonCode: `invalid_${invalidCheck.id}`,
-      ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+      ruleVersion,
       checks,
     };
   }
-  if (!Number.isSafeInteger(reportedMonthlyIncome) || reportedMonthlyIncome < 0 || reportedMonthlyIncome > 1000000) {
+  if (!Number.isSafeInteger(reportedMonthlyIncome) || reportedMonthlyIncome < 0 || reportedMonthlyIncome > maximumMonthlyAmount) {
     return {
       status: 'unknown',
       reasonCode: 'invalid_reported_amount',
-      ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+      ruleVersion,
       checks,
     };
   }
@@ -148,7 +160,7 @@ export function evaluateIncomeEvidence({ reportedMonthlyIncome, evidence }) {
     return {
       status: 'conflict',
       reasonCode: 'reported_amount_mismatch',
-      ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+      ruleVersion,
       checks,
     };
   }
@@ -156,14 +168,14 @@ export function evaluateIncomeEvidence({ reportedMonthlyIncome, evidence }) {
     return {
       status: 'unknown',
       reasonCode: 'source_requires_human_review',
-      ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+      ruleVersion,
       checks,
     };
   }
   return {
     status: 'verified',
     reasonCode: 'source_amount_matches_report',
-    ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+    ruleVersion,
     checks,
   };
 }
@@ -193,7 +205,11 @@ export function validateIncomeExtractionCandidate(value, { documentCount = 20 } 
 
 // Model facts are never independently verified. These symbolic checks can find
 // contradictions, but even a matching candidate must be confirmed by a worker.
-export function evaluateExtractionCandidate({ candidate, reportedMonthlyIncome }) {
+export function evaluateExtractionCandidate(
+  { candidate, reportedMonthlyIncome },
+  policy = DEFAULT_SNAP_INCOME_EVIDENCE_POLICY,
+) {
+  const maximumMonthlyAmount = policy?.maximumMonthlyAmount ?? DEFAULT_SNAP_INCOME_EVIDENCE_POLICY.maximumMonthlyAmount;
   const periods = new Map();
   let contradictoryPeriod = false;
   let duplicatePeriod = false;
@@ -209,20 +225,26 @@ export function evaluateExtractionCandidate({ candidate, reportedMonthlyIncome }
   const amountMatches = singleMonthly
     ? candidate.items[0].grossPayCents === reportedMonthlyIncome * 100
     : null;
+  const amountWithinPolicy = Number.isSafeInteger(reportedMonthlyIncome)
+    && reportedMonthlyIncome >= 0 && reportedMonthlyIncome <= maximumMonthlyAmount
+    && candidate.items.every((item) => item.payFrequency !== 'monthly'
+      || item.grossPayCents <= maximumMonthlyAmount * 100);
   const checks = [
     { id: 'candidate_facts_present', passed: candidate.items.length > 0 },
     { id: 'unique_period_evidence', passed: !duplicatePeriod },
     { id: 'consistent_period_amounts', passed: !contradictoryPeriod },
+    { id: 'income_amount_within_policy_limit', passed: amountWithinPolicy },
     { id: 'known_pay_frequency', passed: candidate.items.length > 0 && candidate.items.every((item) => item.payFrequency !== 'unknown') },
     ...(singleMonthly ? [{ id: 'reported_amount_match', passed: amountMatches }] : []),
     { id: 'human_confirmation', passed: false },
   ];
   return {
-    status: contradictoryPeriod || amountMatches === false ? 'conflict' : 'unknown',
-    reasonCode: contradictoryPeriod ? 'contradictory_extracted_amounts'
+    status: !amountWithinPolicy ? 'unknown' : contradictoryPeriod || amountMatches === false ? 'conflict' : 'unknown',
+    reasonCode: !amountWithinPolicy ? 'income_amount_outside_policy_limit'
+      : contradictoryPeriod ? 'contradictory_extracted_amounts'
       : amountMatches === false ? 'reported_amount_mismatch'
         : 'extraction_candidate_requires_human_review',
-    ruleVersion: SNAP_INCOME_EVIDENCE_RULE_VERSION,
+    ruleVersion: policy?.id ?? SNAP_INCOME_EVIDENCE_RULE_VERSION,
     checks,
   };
 }

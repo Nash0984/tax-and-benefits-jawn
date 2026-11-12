@@ -4,7 +4,11 @@ import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { resolveAiProviderRoute } from '../ai/providerSettings.js';
 import { AppError } from '../errors.js';
-import { evaluateIncomeEvidence, evaluateExtractionCandidate } from '../income/incomeEvidence.js';
+import {
+  DEFAULT_SNAP_INCOME_EVIDENCE_POLICY,
+  evaluateIncomeEvidence,
+  evaluateExtractionCandidate,
+} from '../income/incomeEvidence.js';
 
 export const RULES_COMPILER_VERSION = 'snap-z3-v1';
 const PROMPT_VERSION = 'rules-assistance-v1';
@@ -37,7 +41,11 @@ function validatePolicyImpactAssistance(value, scenarioIds) {
   return value;
 }
 
-export function createRulesEngine({ db, providerRegistry, providerSettings, agencyId, environment, aiCallScope, clock = () => new Date() }) {
+export function createRulesEngine({
+  db, providerRegistry, providerSettings, agencyId, environment, aiCallScope,
+  incomePolicyForDate = () => DEFAULT_SNAP_INCOME_EVIDENCE_POLICY,
+  clock = () => new Date(),
+}) {
   function getLlmDisclosure() {
     const settings = providerSettings.read();
     if (settings.configurationError) throw new AppError(503, 'ai_provider_settings_unavailable', 'Repair the agency provider configuration before evaluating rules.');
@@ -133,7 +141,7 @@ export function createRulesEngine({ db, providerRegistry, providerSettings, agen
     const id = randomUUID();
     const input = { kind, facts, rules };
     const inputHash = hash(input);
-    const ruleVersion = kind === 'snap' ? rules.id : reference.ruleVersion;
+    const ruleVersion = rules?.id ?? reference.ruleVersion;
     const at = clock().toISOString();
     const promptHash = hash(INSTRUCTIONS);
     withTransaction(db, () => {
@@ -270,10 +278,14 @@ export function createRulesEngine({ db, providerRegistry, providerSettings, agen
     getLlmDisclosure,
     explainPolicyImpact,
     evaluateSnap: (input) => evaluate({ ...input, kind: 'snap' }),
-    evaluateIncome: (input) => evaluate({ ...input, kind: 'income', rules: { version: 'snap-income-evidence-v1' },
-      reference: evaluateIncomeEvidence(input.facts) }),
-    evaluateCandidate: (input) => evaluate({ ...input, kind: 'candidate', rules: { version: 'snap-income-evidence-v1' },
-      reference: evaluateExtractionCandidate(input.facts) }),
+    evaluateIncome: (input) => {
+      const rules = incomePolicyForDate(input.policyDate);
+      return evaluate({ ...input, kind: 'income', rules, reference: evaluateIncomeEvidence(input.facts, rules) });
+    },
+    evaluateCandidate: (input) => {
+      const rules = incomePolicyForDate(input.policyDate);
+      return evaluate({ ...input, kind: 'candidate', rules, reference: evaluateExtractionCandidate(input.facts, rules) });
+    },
     latest(caseId, kind = 'snap') {
       const row = db.prepare('SELECT * FROM rules_engine_runs WHERE case_id = ? AND kind = ? ORDER BY started_at DESC, rowid DESC LIMIT 1').get(caseId, kind);
       if (!row) return null;

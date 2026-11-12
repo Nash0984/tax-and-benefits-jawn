@@ -1,6 +1,7 @@
 import { STATE_CODES } from '../iee/agencyProfile.js';
 import { validateRuleSet } from '../calculation/snapRules.js';
 
+const INCOME_POLICY_KEYS = ['id', 'program', 'effective', 'maximumMonthlyAmount', 'sources'];
 const POLICY_KEYS = [
   'id', 'program', 'area', 'stateCodes', 'effective', 'sources', 'grossMonthlyIncomeLimit',
   'netMonthlyIncomeLimit', 'maximumAllotment', 'standardDeduction', 'minimumBenefit',
@@ -92,5 +93,29 @@ export function validateEditableSnapPolicy(value, { area, stateCodes }) {
   }
   if (errors.length > 0) return errors;
   return validateRuleSet(value);
+}
+
+/** Validates a SNAP income-evidence policy, independently of benefit calculations. */
+export function validateEditableIncomePolicy(value) {
+  if (!matchesKeys(value, INCOME_POLICY_KEYS)) return ['Income policy must contain the supported SNAP evidence fields only.'];
+  const errors = [];
+  if (typeof value.id !== 'string' || !/^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/.test(value.id)) {
+    errors.push('Use a new lowercase income-policy version ID.');
+  }
+  if (value.program !== 'SNAP') errors.push('Income evidence policy is restricted to SNAP.');
+  if (!matchesKeys(value.effective, ['from', 'to']) || !isoDate(value.effective.from)
+    || !isoDate(value.effective.to) || value.effective.from > value.effective.to) {
+    errors.push('Effective dates must be real, ordered YYYY-MM-DD dates.');
+  }
+  if (!integerIn(value.maximumMonthlyAmount, 1, 1000000)) {
+    errors.push('maximumMonthlyAmount must be a whole-dollar amount from 1 to 1,000,000.');
+  }
+  if (!Array.isArray(value.sources) || value.sources.length === 0 || value.sources.length > 20
+    || value.sources.some((source) => !matchesKeys(source, ['title', 'url'])
+      || typeof source.title !== 'string' || source.title.trim().length < 3 || source.title.length > 200
+      || !validPublicHttpsUrl(source.url))) {
+    errors.push('Provide 1 to 20 titled HTTPS citations. The app does not fetch or validate source content.');
+  }
+  return errors;
 }
 
