@@ -12,6 +12,12 @@ CREATE TABLE IF NOT EXISTS support_guidance (
   created_by INTEGER NOT NULL REFERENCES staff_users(id),
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS support_guidance_replacements (
+  successor_guidance_id TEXT PRIMARY KEY REFERENCES support_guidance(id) ON DELETE CASCADE,
+  predecessor_guidance_id TEXT NOT NULL REFERENCES support_guidance(id),
+  linked_by INTEGER NOT NULL REFERENCES staff_users(id),
+  linked_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS support_guidance_revisions (
   id TEXT PRIMARY KEY,
   guidance_id TEXT NOT NULL REFERENCES support_guidance(id) ON DELETE CASCADE,
@@ -114,6 +120,7 @@ function choice(value, values) {
 
 const GUIDANCE_KINDS = ['script', 'reference_article'];
 const GUIDANCE_FIELDS = ['kind', 'title', 'jurisdiction', 'sourceTitle', 'sourceUrl', 'reviewedOn', 'content'];
+const NEW_GUIDANCE_FIELDS = [...GUIDANCE_FIELDS, 'replacesGuidanceId'];
 const GUIDANCE_PRIVACY_PATTERNS = [
   /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i,
   /(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}/,
@@ -133,8 +140,8 @@ function nonemptyText(value, label, maxLength) {
   return value.trim();
 }
 
-function validateGuidance(input, clock) {
-  fields(input, GUIDANCE_FIELDS);
+function validateGuidance(input, clock, isNew = false) {
+  fields(input, isNew ? NEW_GUIDANCE_FIELDS : GUIDANCE_FIELDS);
   const kind = choice(input.kind, GUIDANCE_KINDS);
   const title = nonemptyText(input.title, 'title', 160);
   const jurisdiction = nonemptyText(input.jurisdiction, 'jurisdiction', 120);
@@ -161,7 +168,13 @@ function validateGuidance(input, clock) {
   if ([title, jurisdiction, sourceTitle, content].some((value) => GUIDANCE_PRIVACY_PATTERNS.some((pattern) => pattern.test(value)))) {
     fail(400, 'support_guidance_private_content', 'Guidance cannot contain contact details, personal case identifiers, caller narratives, or transcripts.');
   }
-  return { kind, title, jurisdiction, sourceTitle, sourceUrl: sourceUrl.href, reviewedOn, content };
+  const replacementValue = isNew ? input.replacesGuidanceId : null;
+  const replacesGuidanceId = replacementValue == null || replacementValue === '' ? null : replacementValue;
+  if (replacesGuidanceId !== null
+    && (typeof replacesGuidanceId !== 'string' || replacesGuidanceId.length > 100 || !replacesGuidanceId.trim())) {
+    fail(400, 'invalid_support_guidance', 'Choose a valid withdrawn guidance item to replace.');
+  }
+  return { kind, title, jurisdiction, sourceTitle, sourceUrl: sourceUrl.href, reviewedOn, content, replacesGuidanceId };
 }
 
 export function createSupportWorkspace({ db, agencyId, agencyName, clock = () => new Date() }) {
@@ -250,11 +263,36 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
       }
       const pendingRevision = revisions.find((revision) => revision.status === 'pending_review') ?? null;
       if (pendingRevision) pendingRevision.canReview = pendingRevision.createdById !== user.id;
+      const replaces = db.prepare(`SELECT predecessor.id, revision.title
+        FROM support_guidance_replacements replacement
+        JOIN support_guidance predecessor ON predecessor.id = replacement.predecessor_guidance_id
+        LEFT JOIN support_guidance_revisions revision ON revision.id = (
+          SELECT approved.id FROM support_guidance_revisions approved
+          WHERE approved.guidance_id = predecessor.id AND approved.status = 'approved'
+          ORDER BY approved.revision_number DESC LIMIT 1
+        )
+        WHERE replacement.successor_guidance_id = ?`).get(guide.id);
+      const replacedBy = db.prepare(`SELECT successor.id, revision.title,
+          CASE WHEN withdrawal.guidance_id IS NOT NULL THEN 'withdrawn'
+            WHEN revision.status = 'approved' THEN 'approved'
+            WHEN revision.status = 'pending_review' THEN 'pending_review'
+            ELSE 'not_approved' END AS status
+        FROM support_guidance_replacements replacement
+        JOIN support_guidance successor ON successor.id = replacement.successor_guidance_id
+        LEFT JOIN support_guidance_withdrawals withdrawal ON withdrawal.guidance_id = successor.id
+        LEFT JOIN support_guidance_revisions revision
+          ON revision.guidance_id = successor.id
+          AND revision.revision_number = (SELECT MAX(latest.revision_number)
+            FROM support_guidance_revisions latest WHERE latest.guidance_id = successor.id)
+        WHERE replacement.predecessor_guidance_id = ? ORDER BY successor.created_at, successor.id`)
+        .all(guide.id).map((item) => ({ id: item.id, title: item.title, status: item.status }));
       result.push({
         id: guide.id,
         latestApproved,
         pendingRevision,
         revisions,
+        replacesGuidance: replaces ? { id: replaces.id, title: replaces.title } : null,
+        replacedBy,
         withdrawal: withdrawal ? {
           withdrawnBy: withdrawal.withdrawn_by_name,
           withdrawnAt: withdrawal.withdrawn_at,
@@ -266,12 +304,26 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
   function createGuidance(input, user) {
     permitted(user);
     admin(user);
-    const guidance = validateGuidance(input, clock);
+    const guidance = validateGuidance(input, clock, true);
+    if (guidance.replacesGuidanceId) {
+      const predecessor = db.prepare('SELECT id FROM support_guidance WHERE id = ?')
+        .get(guidance.replacesGuidanceId);
+      if (!predecessor) fail(404, 'support_guidance_not_found', 'This guidance is not available in this agency.');
+      if (!db.prepare('SELECT 1 FROM support_guidance_withdrawals WHERE guidance_id = ?')
+        .get(guidance.replacesGuidanceId)) {
+        fail(409, 'support_guidance_replacement_not_withdrawn', 'Only withdrawn guidance can be marked as replaced.');
+      }
+    }
     const id = randomUUID();
     const revisionId = randomUUID();
     const at = now();
     withTransaction(db, () => {
       db.prepare('INSERT INTO support_guidance VALUES (?, ?, ?)').run(id, user.id, at);
+      if (guidance.replacesGuidanceId) {
+        db.prepare(`INSERT INTO support_guidance_replacements
+          (successor_guidance_id, predecessor_guidance_id, linked_by, linked_at)
+          VALUES (?, ?, ?, ?)`).run(id, guidance.replacesGuidanceId, user.id, at);
+      }
       db.prepare(`INSERT INTO support_guidance_revisions
         (id, guidance_id, revision_number, kind, title, jurisdiction, source_title, source_url,
          reviewed_on, content, status, created_by, created_at)

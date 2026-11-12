@@ -193,6 +193,67 @@ test('agency administrators can withdraw published guidance without deleting his
   assert.equal(verifyAuditLog(f.db).ok, true);
 });
 
+test('a new guidance item can replace withdrawn guidance after its own independent approval', (t) => {
+  const f = fixture('agency-guidance-replacement');
+  const reviewer = createReviewer(f.auth);
+  t.after(() => f.db.close());
+
+  const predecessor = f.service.createGuidance(guidance(), f.admin);
+  const approvedPredecessor = f.service.reviewGuidance(
+    predecessor.id, predecessor.pendingRevision.id, { decision: 'approve' }, reviewer,
+  );
+  f.service.withdrawGuidance(predecessor.id, reviewer);
+  const activeGuidance = f.service.createGuidance(guidance({ title: 'Still active guidance' }), f.admin);
+
+  assert.throws(() => f.service.createGuidance(guidance({
+    title: 'Invalid replacement', replacesGuidanceId: 'missing-guidance',
+  }), f.admin), { status: 404, code: 'support_guidance_not_found' });
+  assert.throws(() => f.service.createGuidance(guidance({
+    title: 'Invalid replacement', replacesGuidanceId: activeGuidance.id,
+  }), f.admin), { status: 409, code: 'support_guidance_replacement_not_withdrawn' });
+
+  const replacement = f.service.createGuidance(guidance({
+    title: 'Corrected document submission steps',
+    content: 'Explain the corrected submission options and offer an approved accessibility alternative.',
+    replacesGuidanceId: predecessor.id,
+  }), f.admin);
+  assert.equal(replacement.pendingRevision.status, 'pending_review');
+  assert.equal(replacement.latestApproved, null);
+  assert.deepEqual(replacement.replacesGuidance, {
+    id: predecessor.id, title: approvedPredecessor.latestApproved.title,
+  });
+  assert.deepEqual(f.service.overview(f.admin).guidance.find((item) => item.id === predecessor.id).replacedBy, [{
+    id: replacement.id, title: 'Corrected document submission steps', status: 'pending_review',
+  }]);
+  assert.deepEqual(f.service.overview(f.worker).guidance, [],
+    'neither the withdrawn predecessor nor a pending replacement is available to staff');
+
+  assert.throws(() => f.service.reviewGuidance(
+    replacement.id, replacement.pendingRevision.id, { decision: 'approve' }, f.admin,
+  ), { status: 403, code: 'support_guidance_independent_review_required' });
+  const publishedReplacement = f.service.reviewGuidance(
+    replacement.id, replacement.pendingRevision.id, { decision: 'approve' }, reviewer,
+  );
+  const staffGuidance = f.service.overview(f.worker).guidance;
+  assert.equal(staffGuidance.length, 1);
+  assert.equal(staffGuidance[0].id, replacement.id);
+  assert.equal(staffGuidance[0].latestApproved.title, 'Corrected document submission steps');
+  assert.equal(staffGuidance[0].replacesGuidance, undefined,
+    'replacement history is administrator-only');
+  assert.equal(staffGuidance[0].revisions, undefined,
+    'staff must not receive replacement or revision history');
+  assert.equal(publishedReplacement.revisions.length, 1);
+  const adminGuidance = f.service.overview(f.admin).guidance;
+  assert.equal(adminGuidance.length, 3, 'administrators retain both linked items and other submissions');
+  assert.equal(adminGuidance.some((item) => item.id === predecessor.id), true);
+  assert.equal(adminGuidance.some((item) => item.id === replacement.id), true);
+  assert.deepEqual(adminGuidance.find((item) => item.id === predecessor.id).replacedBy, [{
+    id: replacement.id, title: 'Corrected document submission steps', status: 'approved',
+  }]);
+  assert.equal(adminGuidance.find((item) => item.id === replacement.id).revisions.length, 1);
+  assert.equal(verifyAuditLog(f.db).ok, true);
+});
+
 test('support work is synthetic, persists history and gates sensitive details on staff-specific verification', (t) => {
   const f = fixture('agency-one');
   t.after(() => f.db.close());

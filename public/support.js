@@ -375,7 +375,7 @@ function guidanceView() {
   return h('div', { class: 'support-main' },
     topHead('Scripts & FAQ', 'Review generic practice examples and agency-published call guidance.',
       canManage ? [button('Add agency guidance', () => {
-        state.guidanceEditor = { id: null, values: { kind: 'script', title: '', jurisdiction: '', sourceTitle: '', sourceUrl: '', reviewedOn: '', content: '' } };
+        state.guidanceEditor = { id: null, values: { kind: 'script', title: '', jurisdiction: '', sourceTitle: '', sourceUrl: '', reviewedOn: '', content: '', replacesGuidanceId: '' } };
         render();
       })] : []),
     h('div', { class: 'support-panel-warning' }, 'Generic examples below are not agency-approved scripts or benefit policy. Only the separately labeled approved guidance has passed an independent agency administrator review.'),
@@ -414,6 +414,16 @@ function guidanceEditor(edit) {
   const sourceUrl = h('input', { id: 'guidance-source-url', name: 'sourceUrl', class: 'input', type: 'url', required: true, maxLength: 500, value: values.sourceUrl || '' });
   const reviewedOn = h('input', { id: 'guidance-reviewed-on', name: 'reviewedOn', class: 'input', type: 'date', required: true, value: values.reviewedOn || '' });
   const content = h('textarea', { id: 'guidance-content', name: 'content', class: 'input support-guidance-content', required: true, maxLength: 12000, rows: 8 }, values.content || '');
+  const replacement = !edit.id ? h('div', { class: 'field support-span-all' },
+    h('label', { for: 'guidance-replaces' }, 'Withdrawn guidance this replaces (optional)'),
+    h('select', { id: 'guidance-replaces', name: 'replacesGuidanceId', class: 'input' },
+      option('', 'No predecessor selected', !values.replacesGuidanceId),
+      ...(state.data?.guidance || []).filter((item) => item.withdrawal).map((item) => {
+        const priorVersion = item.latestApproved || item.revisions?.[0];
+        return option(item.id, `${priorVersion?.title || 'Untitled guidance'} · withdrawn ${dateTime(item.withdrawal.withdrawnAt)}`,
+          values.replacesGuidanceId === item.id);
+      })),
+    h('span', { class: 'hint' }, 'The new guidance remains pending until a different administrator approves it.')) : null;
   return h('form', { class: 'support-card', onsubmit: async (event) => {
     event.preventDefault();
     const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
@@ -426,7 +436,7 @@ function guidanceEditor(edit) {
       await api(path, { method: 'POST', body: payload });
       state.guidanceEditor = null;
       state.data = await api('/api/support');
-      showNotice('success', 'Revision submitted', 'A different agency administrator must review it before staff can use it as approved guidance.');
+      showNotice('success', 'Guidance submitted', 'A different agency administrator must review it before staff can use it as approved guidance.');
     } catch (error) {
       showNotice('error', 'Guidance was not submitted', error.message || 'Check the fields and try again.');
     } finally {
@@ -437,6 +447,7 @@ function guidanceEditor(edit) {
     h('h2', {}, edit.id ? 'Create a new revision' : 'Add agency guidance'),
     h('p', {}, 'Provide a jurisdiction, source, and source review date. Do not include contact details, transcripts, or case narratives.'))),
   h('div', { class: 'support-form-grid' },
+    replacement,
     field('Content type', kind), field('Title', title), field('Jurisdiction', jurisdiction),
     field('Source title', sourceTitle), field('HTTPS source URL', sourceUrl), field('Source reviewed on', reviewedOn),
     h('div', { class: 'field support-span-all' }, h('label', { for: content.id }, 'Guidance text'), content,
@@ -492,6 +503,16 @@ function guidanceCard(item, revision, adminView) {
     if (adminView && !item.withdrawal) {
       actions.push(button('Withdraw from staff', () => withdrawGuidance(item.id), 'support-button support-button-secondary'));
     }
+    if (adminView && item.withdrawal) {
+      actions.push(button('Create replacement', () => {
+        state.guidanceEditor = { id: null, values: {
+          kind: revision.kind, title: '', jurisdiction: revision.jurisdiction,
+          sourceTitle: '', sourceUrl: '', reviewedOn: '', content: '',
+          replacesGuidanceId: item.id,
+        } };
+        render();
+      }, 'support-button support-button-secondary'));
+    }
     cards.push(renderRevision(revision, item.withdrawal ? 'withdrawn' : 'approved', actions));
     if (item.withdrawal) cards.push(h('div', { class: 'support-panel-warning' },
       `Withdrawn ${dateTime(item.withdrawal.withdrawnAt)} by ${item.withdrawal.withdrawnBy}. Revision history remains available to administrators.`));
@@ -504,6 +525,15 @@ function guidanceCard(item, revision, adminView) {
       } };
       render();
     }, 'support-button support-button-secondary')));
+  }
+  if (adminView && item.replacesGuidance) {
+    cards.push(h('div', { class: 'support-panel-warning' },
+      `Submitted as a replacement for withdrawn guidance: ${item.replacesGuidance.title}. This item has its own review and approval history.`));
+  }
+  if (adminView && item.replacedBy?.length) {
+    cards.push(h('div', { class: 'support-panel-warning' },
+      ...item.replacedBy.map((successor) => h('p', {},
+        `Replacement: ${successor.title} · ${successor.status.replace('_', ' ')}`))));
   }
   const revisions = adminView ? h('details', { class: 'support-reference' },
     h('summary', {}, `Revision history (${item.revisions.length})`),
