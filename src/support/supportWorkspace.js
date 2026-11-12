@@ -34,6 +34,11 @@ CREATE INDEX IF NOT EXISTS support_guidance_revisions_order
   ON support_guidance_revisions(guidance_id, revision_number DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS support_guidance_one_pending_revision
   ON support_guidance_revisions(guidance_id) WHERE status = 'pending_review';
+CREATE TABLE IF NOT EXISTS support_guidance_withdrawals (
+  guidance_id TEXT PRIMARY KEY REFERENCES support_guidance(id) ON DELETE CASCADE,
+  withdrawn_by INTEGER NOT NULL REFERENCES staff_users(id),
+  withdrawn_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS support_interactions (
   id TEXT PRIMARY KEY, channel TEXT NOT NULL, category TEXT NOT NULL,
   queue TEXT NOT NULL, status TEXT NOT NULL, assigned_to INTEGER REFERENCES staff_users(id),
@@ -219,8 +224,12 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
         LEFT JOIN staff_users reviewer ON reviewer.id = r.reviewed_by
         WHERE r.guidance_id = ? ORDER BY r.revision_number DESC`).all(guide.id).map(guidanceRevision);
       const latestApproved = revisions.find((revision) => revision.status === 'approved') ?? null;
+      const withdrawal = db.prepare(`SELECT w.withdrawn_at, staff.display_name AS withdrawn_by_name
+        FROM support_guidance_withdrawals w
+        JOIN staff_users staff ON staff.id = w.withdrawn_by
+        WHERE w.guidance_id = ?`).get(guide.id) ?? null;
       if (user.role !== 'admin') {
-        if (latestApproved) {
+        if (latestApproved && !withdrawal) {
           const { createdById: _createdById, ...publishedRevision } = latestApproved;
           result.push({ id: guide.id, latestApproved: publishedRevision });
         }
@@ -233,6 +242,10 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
         latestApproved,
         pendingRevision,
         revisions,
+        withdrawal: withdrawal ? {
+          withdrawnBy: withdrawal.withdrawn_by_name,
+          withdrawnAt: withdrawal.withdrawn_at,
+        } : null,
       });
     }
     return result;
@@ -262,6 +275,9 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     admin(user);
     const guide = db.prepare('SELECT id FROM support_guidance WHERE id = ?').get(id);
     if (!guide) fail(404, 'support_guidance_not_found', 'This guidance is not available in this agency.');
+    if (db.prepare('SELECT 1 FROM support_guidance_withdrawals WHERE guidance_id = ?').get(id)) {
+      fail(409, 'support_guidance_withdrawn', 'Withdrawn guidance cannot be revised or republished.');
+    }
     if (db.prepare("SELECT 1 FROM support_guidance_revisions WHERE guidance_id = ? AND status = 'pending_review'").get(id)) {
       fail(409, 'support_guidance_review_pending', 'Finish reviewing the pending revision before submitting another.');
     }
@@ -289,6 +305,9 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     const revision = db.prepare(`SELECT * FROM support_guidance_revisions
       WHERE id = ? AND guidance_id = ?`).get(revisionId, id);
     if (!revision) fail(404, 'support_guidance_revision_not_found', 'This guidance revision is not available in this agency.');
+    if (db.prepare('SELECT 1 FROM support_guidance_withdrawals WHERE guidance_id = ?').get(id)) {
+      fail(409, 'support_guidance_withdrawn', 'Withdrawn guidance cannot be reviewed or republished.');
+    }
     if (revision.status !== 'pending_review') {
       fail(409, 'support_guidance_already_reviewed', 'Only a pending revision can be reviewed.');
     }
@@ -302,6 +321,30 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
         .run(status, user.id, at, revisionId, 'pending_review');
       appendAudit(db, { actor: `staff:${user.id}`, event: `support.guidance_revision_${status}`, at,
         details: { agencyId, guidanceId: id, revisionId, revision: revision.revision_number } });
+    });
+    return listGuidance(user).find((item) => item.id === id);
+  }
+  function withdrawGuidance(id, user) {
+    permitted(user);
+    admin(user);
+    const guide = db.prepare('SELECT id FROM support_guidance WHERE id = ?').get(id);
+    if (!guide) fail(404, 'support_guidance_not_found', 'This guidance is not available in this agency.');
+    if (!db.prepare("SELECT 1 FROM support_guidance_revisions WHERE guidance_id = ? AND status = 'approved'").get(id)) {
+      fail(409, 'support_guidance_not_published', 'Only published guidance can be withdrawn.');
+    }
+    if (db.prepare('SELECT 1 FROM support_guidance_withdrawals WHERE guidance_id = ?').get(id)) {
+      fail(409, 'support_guidance_already_withdrawn', 'This guidance has already been withdrawn.');
+    }
+    const at = now();
+    withTransaction(db, () => {
+      db.prepare('INSERT INTO support_guidance_withdrawals (guidance_id, withdrawn_by, withdrawn_at) VALUES (?, ?, ?)')
+        .run(id, user.id, at);
+      appendAudit(db, {
+        actor: `staff:${user.id}`,
+        event: 'support.guidance_withdrawn',
+        at,
+        details: { agencyId, guidanceId: id },
+      });
     });
     return listGuidance(user).find((item) => item.id === id);
   }
@@ -615,6 +658,6 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
   }
   return {
     overview, create, detail, verify, message, update, callControl, appointmentControl, updatePolicy,
-    listGuidance, createGuidance, reviseGuidance, reviewGuidance,
+    listGuidance, createGuidance, reviseGuidance, reviewGuidance, withdrawGuidance,
   };
 }

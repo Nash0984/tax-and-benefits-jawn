@@ -383,7 +383,7 @@ function guidanceView() {
     h('section', { class: 'support-card' },
       h('div', { class: 'support-card-head' }, h('div', {},
         h('h2', {}, 'Agency-approved guidance'),
-        h('p', {}, canManage ? 'Published versions are available to staff; pending and prior revisions are shown to administrators only.' : 'Use only the approved version shown here. Sources and review dates are included with each item.'))),
+        h('p', {}, canManage ? 'Published versions are available to staff; pending, withdrawn, and prior revisions are shown to administrators only.' : 'Use only the approved version shown here. Sources and review dates are included with each item.'))),
       canManage ? (adminCards.length ? adminCards : h('div', { class: 'support-empty' },
         h('strong', {}, 'No agency guidance yet'),
         h('p', {}, 'Add a script or reference article, then have a different agency administrator review it.')))
@@ -452,7 +452,7 @@ function guidanceCard(item, revision, adminView) {
     h('div', { class: 'support-card-head' },
       h('div', {}, h('span', { class: 'support-eyebrow' }, version.kind === 'reference_article' ? 'Reference article' : 'Call script'),
         h('h3', {}, version.title), h('p', {}, version.jurisdiction)),
-      chip(status === 'approved' ? 'Approved' : 'Pending review',
+      chip(status === 'approved' ? 'Approved' : status === 'withdrawn' ? 'Withdrawn' : 'Pending review',
         status === 'approved' ? 'support-chip-good' : 'support-chip-warn')),
     h('p', { class: 'support-guidance-copy' }, version.content),
     h('div', { class: 'support-guidance-source' },
@@ -463,16 +463,17 @@ function guidanceCard(item, revision, adminView) {
     actions.length ? h('div', { class: 'support-actions' }, ...actions) : null);
   const cards = [];
   if (adminView && pending) {
-    const reviewActions = pending.canReview ? [
+    const reviewActions = pending.canReview && !item.withdrawal ? [
       button('Approve revision', () => reviewGuidance(item.id, pending.id, 'approve'), 'support-button'),
       button('Reject revision', () => reviewGuidance(item.id, pending.id, 'reject'), 'support-button support-button-secondary'),
     ] : [];
     cards.push(renderRevision(pending, 'pending_review', reviewActions));
-    if (!pending.canReview) cards.push(h('div', { class: 'support-panel-warning' }, 'You submitted this revision. A different active agency administrator must review it.'));
+    if (item.withdrawal) cards.push(h('div', { class: 'support-panel-warning' }, 'This guidance was withdrawn and can no longer be reviewed or published.'));
+    else if (!pending.canReview) cards.push(h('div', { class: 'support-panel-warning' }, 'You submitted this revision. A different active agency administrator must review it.'));
   }
   if (revision) {
     const actions = [];
-    if (adminView && !pending) {
+    if (adminView && !pending && !item.withdrawal) {
       actions.push(button('Create new revision', () => {
       state.guidanceEditor = { id: item.id, values: {
         kind: revision.kind, title: revision.title, jurisdiction: revision.jurisdiction,
@@ -482,8 +483,13 @@ function guidanceCard(item, revision, adminView) {
       render();
       }, 'support-button support-button-secondary'));
     }
-    cards.push(renderRevision(revision, 'approved', actions));
-  } else if (adminView && editSource && !pending) {
+    if (adminView && !item.withdrawal) {
+      actions.push(button('Withdraw from staff', () => withdrawGuidance(item.id), 'support-button support-button-secondary'));
+    }
+    cards.push(renderRevision(revision, item.withdrawal ? 'withdrawn' : 'approved', actions));
+    if (item.withdrawal) cards.push(h('div', { class: 'support-panel-warning' },
+      `Withdrawn ${dateTime(item.withdrawal.withdrawnAt)} by ${item.withdrawal.withdrawnBy}. Revision history remains available to administrators.`));
+  } else if (adminView && editSource && !pending && !item.withdrawal) {
     cards.push(h('div', { class: 'support-actions' }, button('Create new revision', () => {
       state.guidanceEditor = { id: item.id, values: {
         kind: editSource.kind, title: editSource.title, jurisdiction: editSource.jurisdiction,
@@ -513,6 +519,19 @@ async function reviewGuidance(id, revisionId, decision) {
       decision === 'approve' ? 'The approved version is now available to agency staff.' : 'This revision will not be shown to staff as approved.');
   } catch (error) {
     showNotice('error', 'Review was not saved', error.message || 'Try again.');
+  } finally {
+    setBusy(false);
+  }
+}
+async function withdrawGuidance(id) {
+  if (!window.confirm('Withdraw this guidance from staff now? Administrators will retain its revision history.')) return;
+  setBusy(true);
+  try {
+    await api(`/api/support/guidance/${encodeURIComponent(id)}/withdraw`, { method: 'POST', body: {} });
+    state.data = await api('/api/support');
+    showNotice('success', 'Guidance withdrawn', 'Staff can no longer receive this item as approved guidance. Administrators can still review its history.');
+  } catch (error) {
+    showNotice('error', 'Guidance was not withdrawn', error.message || 'Try again.');
   } finally {
     setBusy(false);
   }

@@ -97,6 +97,47 @@ test('agency guidance requires independent approval and preserves approved revis
   assert.equal(auditContent.includes(guidance().content), false, 'audit records must not copy article text');
 });
 
+test('agency administrators can withdraw published guidance without deleting history or auditing its content', (t) => {
+  const f = fixture('agency-guidance-withdrawal');
+  const secondAdmin = createReviewer(f.auth);
+  t.after(() => f.db.close());
+
+  const submitted = f.service.createGuidance(guidance(), f.admin);
+  const published = f.service.reviewGuidance(submitted.id, submitted.pendingRevision.id, { decision: 'approve' }, secondAdmin);
+  const pending = f.service.reviseGuidance(submitted.id, guidance({ title: 'Replacement guidance' }), f.admin);
+  assert.equal(pending.latestApproved.revision, 1);
+  assert.equal(f.service.overview(f.worker).guidance.length, 1);
+  assert.throws(() => f.service.withdrawGuidance(submitted.id, f.worker), { status: 403 });
+  assert.throws(() => f.service.withdrawGuidance('not-a-guidance-id', f.admin), {
+    status: 404, code: 'support_guidance_not_found',
+  });
+
+  const withdrawn = f.service.withdrawGuidance(submitted.id, secondAdmin);
+  assert.equal(withdrawn.latestApproved.id, published.latestApproved.id);
+  assert.equal(withdrawn.pendingRevision.id, pending.pendingRevision.id);
+  assert.deepEqual(withdrawn.withdrawal, {
+    withdrawnBy: 'Guidance Reviewer', withdrawnAt: clock().toISOString(),
+  });
+  assert.deepEqual(f.service.overview(f.worker).guidance, [], 'staff must immediately stop receiving withdrawn guidance');
+  assert.equal(withdrawn.revisions.length, 2, 'administrators retain all prior and pending revisions');
+  assert.throws(() => f.service.withdrawGuidance(submitted.id, f.admin), {
+    status: 409, code: 'support_guidance_already_withdrawn',
+  });
+  assert.throws(() => f.service.reviewGuidance(submitted.id, pending.pendingRevision.id, { decision: 'approve' }, f.admin), {
+    status: 409, code: 'support_guidance_withdrawn',
+  });
+  assert.throws(() => f.service.reviseGuidance(submitted.id, guidance(), f.admin), {
+    status: 409, code: 'support_guidance_withdrawn',
+  });
+
+  const audit = f.db.prepare("SELECT actor, at, details_json FROM audit_log WHERE event = 'support.guidance_withdrawn'").get();
+  assert.equal(audit.actor, `staff:${secondAdmin.id}`);
+  assert.equal(audit.at, clock().toISOString());
+  assert.deepEqual(JSON.parse(audit.details_json), { agencyId: 'agency-guidance-withdrawal', guidanceId: submitted.id });
+  assert.equal(audit.details_json.includes(guidance().content), false);
+  assert.equal(verifyAuditLog(f.db).ok, true);
+});
+
 test('support work is synthetic, persists history and gates sensitive details on staff-specific verification', (t) => {
   const f = fixture('agency-one');
   t.after(() => f.db.close());
@@ -333,6 +374,25 @@ test('authenticated HTTP routes persist support work and keep it on the agency h
     method: 'POST', as: admin.cookie, body: { decision: 'approve' },
   });
   assert.equal(selfApproval.status, 403);
+  const reviewer = app.staff.createUser({
+    username: 'guidance-reviewer', displayName: 'Guidance Reviewer', role: 'admin', password: TEST_PASSWORD,
+  }, 'test setup').user;
+  const reviewerSession = await app.signIn('guidance-reviewer');
+  const approvedGuidance = await app.call(`/api/support/guidance/${guidanceSubmission.json.id}/revisions/${guidanceSubmission.json.pendingRevision.id}/review`, {
+    method: 'POST', as: reviewerSession.cookie, body: { decision: 'approve' },
+  });
+  assert.equal(approvedGuidance.status, 200);
+  const forbiddenWithdrawal = await app.call(`/api/support/guidance/${guidanceSubmission.json.id}/withdraw`, {
+    method: 'POST', as: worker.cookie, body: {},
+  });
+  assert.equal(forbiddenWithdrawal.status, 403);
+  const withdrawal = await app.call(`/api/support/guidance/${guidanceSubmission.json.id}/withdraw`, {
+    method: 'POST', as: admin.cookie, body: {},
+  });
+  assert.equal(withdrawal.status, 200);
+  assert.equal(withdrawal.json.withdrawal.withdrawnBy, 'Test Caseworker');
+  assert.deepEqual((await app.call('/api/support', { as: worker.cookie })).json.guidance, []);
+  assert.equal((await app.call('/api/support', { as: admin.cookie })).json.guidance[0].withdrawal.withdrawnAt, '2026-11-06T15:00:00.000Z');
   assert.equal(detail.status, 200);
   const patched = await app.call(`/api/support/interactions/${recordId}`, {
     method: 'PATCH', as: worker.cookie, body: { action: 'preferences', language: 'fr', accessibility: 'relay' },

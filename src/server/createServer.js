@@ -382,6 +382,9 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   adminRoute('POST', '/api/support/guidance/([a-fA-F0-9-]{36})/revisions/([a-fA-F0-9-]{36})/review', async (match, request, user) => ({
     status: 200, body: support.reviewGuidance(match[1], match[2], await readJson(request), user),
   }));
+  adminRoute('POST', '/api/support/guidance/([a-fA-F0-9-]{36})/withdraw', async (match, _request, user) => ({
+    status: 200, body: support.withdrawGuidance(match[1], user),
+  }));
   adminRoute('PUT', '/api/support/policy', async (_match, request, user) => ({
     status: 200, body: support.updatePolicy(await readJson(request), user),
   }));
