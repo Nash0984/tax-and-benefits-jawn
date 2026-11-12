@@ -19,6 +19,12 @@ The user wants multiple LLM provider options rather than a single-provider commi
 
 Provider settings should support both agency-level controls and task-specific provider choices, while preserving the owner's independent sign-in and ability to recover settings.
 
+The owner explicitly approved preserving the current app's existing ABAWD removed-exemption behavior unchanged. This approval applies to the current rules-as-code package, not to adding new exclusions or rejecting other imported rules.
+
+**Why:** The owner requires chat-popup approval before any rule is rejected, and specifically chose to keep the existing ABAWD logic rather than reopen it.
+
+**How to apply:** Keep the current package intact. Obtain separate owner approval through the chat popup before adding, removing, suppressing, or rejecting any other rule.
+
 Policy parameters must not be hard-coded in application logic. Maintain regularly updated, source-cited, jurisdiction/program-specific, effective-dated policy versions with an approval history; retain the exact version used for each decision. Treat changes as reviewed policy updates, not silent replacements of historical values.
 
 **Why:** The user explicitly said policy parameters require regular updates and must not be hard-coded. They also require comparison with sibling implementations without assuming those implementations are technically or legally correct.
