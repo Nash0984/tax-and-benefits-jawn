@@ -4,7 +4,7 @@ const loading = document.getElementById('support-loading');
 const page = document.getElementById('support-page');
 const root = document.getElementById('support-content');
 const notice = document.getElementById('support-notice');
-const state = { session: null, data: null, detail: null, busy: false, loading: false, view: 'overview', filter: 'all', search: '', contactSearch: '' };
+const state = { session: null, data: null, detail: null, busy: false, loading: false, view: 'overview', filter: 'all', search: '', contactSearch: '', guidanceEditor: null };
 const labels = {
   category: { general: 'General', private_case: 'Private case', legal_notice: 'Legal notice' },
   queue: { general: 'General', casework: 'Casework', notices: 'Notices', escalation: 'Escalation' },
@@ -26,7 +26,7 @@ const CALL_SCRIPTS = [
 const SUPPORT_FAQ = [
   { question: 'Can this workspace change a case or make an eligibility decision?', answer: 'No. This workspace supports staff routing and practice only; it does not make or change case decisions.' },
   { question: 'Are these phone controls live or recorded?', answer: 'No. They update synthetic practice state only. No phone provider is connected, and audio and transcripts are not captured.' },
-  { question: 'Where are approved benefit answers?', answer: 'No agency-approved benefit articles are configured here. Use the current, approved agency and jurisdiction references; do not rely on generic guidance for eligibility or legal advice.' },
+  { question: 'Where are approved benefit answers?', answer: 'Use the approved, source-linked agency guidance above when it covers the question. Otherwise consult current jurisdiction-specific references; generic examples are not policy.' },
   { question: 'Can I enter a caller number or case details?', answer: 'No. This workspace rejects destinations and free-text case details. Use only the fictional fixtures and approved fields.' },
 ];
 const option = (value, text, selected = false, disabled = false) => h('option', { value, selected, disabled }, text);
@@ -368,9 +368,28 @@ function appointmentsView() {
     h('div', { class: 'support-panel-warning' }, 'Reminder records expire with their synthetic interaction after seven days. Live callback operations and caller contact details are not enabled.'));
 }
 function guidanceView() {
+  const items = state.data?.guidance || [];
+  const canManage = state.data?.canManageGuidance && isAdmin();
+  const guidanceCards = items.filter((item) => item.latestApproved).map((item) => guidanceCard(item, item.latestApproved, false));
+  const adminCards = canManage ? items.map((item) => guidanceCard(item, item.latestApproved, true)) : [];
   return h('div', { class: 'support-main' },
-    topHead('Scripts & FAQ', 'Draft practice language and workspace guidance, adapted to the existing agency-scoped support flow.'),
-    h('div', { class: 'support-panel-warning' }, 'These examples are not agency-approved scripts or benefit policy. Agency leadership must review and approve any language before staff use it with callers.'),
+    topHead('Scripts & FAQ', 'Review generic practice examples and agency-published call guidance.',
+      canManage ? [button('Add agency guidance', () => {
+        state.guidanceEditor = { id: null, values: { kind: 'script', title: '', jurisdiction: '', sourceTitle: '', sourceUrl: '', reviewedOn: '', content: '' } };
+        render();
+      })] : []),
+    h('div', { class: 'support-panel-warning' }, 'Generic examples below are not agency-approved scripts or benefit policy. Only the separately labeled approved guidance has passed an independent agency administrator review.'),
+    state.guidanceEditor ? guidanceEditor(state.guidanceEditor) : null,
+    h('section', { class: 'support-card' },
+      h('div', { class: 'support-card-head' }, h('div', {},
+        h('h2', {}, 'Agency-approved guidance'),
+        h('p', {}, canManage ? 'Published versions are available to staff; pending and prior revisions are shown to administrators only.' : 'Use only the approved version shown here. Sources and review dates are included with each item.'))),
+      canManage ? (adminCards.length ? adminCards : h('div', { class: 'support-empty' },
+        h('strong', {}, 'No agency guidance yet'),
+        h('p', {}, 'Add a script or reference article, then have a different agency administrator review it.')))
+        : (guidanceCards.length ? guidanceCards : h('div', { class: 'support-empty' },
+          h('strong', {}, 'No approved agency guidance yet'),
+          h('p', {}, 'Ask an agency administrator to publish reviewed call guidance.')))),
     h('section', { class: 'support-card' },
       h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Practice scripts'), h('p', {}, 'General examples only; they do not replace local procedures.'))),
       ...CALL_SCRIPTS.map((script) => h('details', { class: 'support-reference' },
@@ -382,7 +401,121 @@ function guidanceView() {
         h('summary', {}, entry.question), h('p', {}, entry.answer)))),
     h('section', { class: 'support-card' },
       h('h2', {}, 'Knowledge base'),
-      h('p', { class: 'support-muted', style: 'margin-top:8px' }, 'No agency-approved benefit articles are configured. Use current jurisdiction-specific references for program questions; do not use generic guidance to explain a case or legal right.')));
+      h('p', { class: 'support-muted', style: 'margin-top:8px' }, 'Generic FAQs describe this synthetic workspace only. Do not use them to answer program eligibility or legal-rights questions.')));
+}
+function guidanceEditor(edit) {
+  const values = edit.values || {};
+  const title = h('input', { id: 'guidance-title', name: 'title', class: 'input', type: 'text', required: true, maxLength: 160, value: values.title || '' });
+  const kind = h('select', { id: 'guidance-kind', name: 'kind', class: 'input', required: true },
+    option('script', 'Call script', values.kind === 'script'),
+    option('reference_article', 'Reference article', values.kind === 'reference_article'));
+  const jurisdiction = h('input', { id: 'guidance-jurisdiction', name: 'jurisdiction', class: 'input', type: 'text', required: true, maxLength: 120, value: values.jurisdiction || '' });
+  const sourceTitle = h('input', { id: 'guidance-source-title', name: 'sourceTitle', class: 'input', type: 'text', required: true, maxLength: 200, value: values.sourceTitle || '' });
+  const sourceUrl = h('input', { id: 'guidance-source-url', name: 'sourceUrl', class: 'input', type: 'url', required: true, maxLength: 500, value: values.sourceUrl || '' });
+  const reviewedOn = h('input', { id: 'guidance-reviewed-on', name: 'reviewedOn', class: 'input', type: 'date', required: true, value: values.reviewedOn || '' });
+  const content = h('textarea', { id: 'guidance-content', name: 'content', class: 'input support-guidance-content', required: true, maxLength: 12000, rows: 8 }, values.content || '');
+  return h('form', { class: 'support-card', onsubmit: async (event) => {
+    event.preventDefault();
+    const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
+    state.guidanceEditor.values = payload;
+    setBusy(true);
+    try {
+      const path = edit.id
+        ? `/api/support/guidance/${encodeURIComponent(edit.id)}/revisions`
+        : '/api/support/guidance';
+      await api(path, { method: 'POST', body: payload });
+      state.guidanceEditor = null;
+      state.data = await api('/api/support');
+      showNotice('success', 'Revision submitted', 'A different agency administrator must review it before staff can use it as approved guidance.');
+    } catch (error) {
+      showNotice('error', 'Guidance was not submitted', error.message || 'Check the fields and try again.');
+    } finally {
+      setBusy(false);
+    }
+  } },
+  h('div', { class: 'support-card-head' }, h('div', {},
+    h('h2', {}, edit.id ? 'Create a new revision' : 'Add agency guidance'),
+    h('p', {}, 'Provide a jurisdiction, source, and source review date. Do not include contact details, transcripts, or case narratives.'))),
+  h('div', { class: 'support-form-grid' },
+    field('Content type', kind), field('Title', title), field('Jurisdiction', jurisdiction),
+    field('Source title', sourceTitle), field('HTTPS source URL', sourceUrl), field('Source reviewed on', reviewedOn),
+    h('div', { class: 'field support-span-all' }, h('label', { for: content.id }, 'Guidance text'), content,
+      h('span', { class: 'hint' }, 'Use general, reusable call instructions. Contact details, personal identifiers, case narratives, and transcripts are rejected.'))),
+  h('div', { class: 'support-actions' },
+    h('button', { type: 'submit', class: 'support-button', disabled: state.busy }, 'Submit for independent review'),
+    button('Cancel', () => { state.guidanceEditor = null; render(); }, 'support-button support-button-secondary')));
+}
+function guidanceCard(item, revision, adminView) {
+  const pending = item.pendingRevision;
+  const editSource = revision || item.revisions?.[0];
+  const renderRevision = (version, status, actions = []) => h('article', { class: 'support-guidance-item' },
+    h('div', { class: 'support-card-head' },
+      h('div', {}, h('span', { class: 'support-eyebrow' }, version.kind === 'reference_article' ? 'Reference article' : 'Call script'),
+        h('h3', {}, version.title), h('p', {}, version.jurisdiction)),
+      chip(status === 'approved' ? 'Approved' : 'Pending review',
+        status === 'approved' ? 'support-chip-good' : 'support-chip-warn')),
+    h('p', { class: 'support-guidance-copy' }, version.content),
+    h('div', { class: 'support-guidance-source' },
+      h('span', {}, `Source: ${version.sourceTitle}`),
+      h('a', { href: version.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Open source'),
+      h('span', {}, `Source reviewed: ${version.reviewedOn}`),
+      version.approvedAt ? h('span', {}, `Approved: ${dateTime(version.approvedAt)} by ${version.reviewer}`) : null),
+    actions.length ? h('div', { class: 'support-actions' }, ...actions) : null);
+  const cards = [];
+  if (adminView && pending) {
+    const reviewActions = pending.canReview ? [
+      button('Approve revision', () => reviewGuidance(item.id, pending.id, 'approve'), 'support-button'),
+      button('Reject revision', () => reviewGuidance(item.id, pending.id, 'reject'), 'support-button support-button-secondary'),
+    ] : [];
+    cards.push(renderRevision(pending, 'pending_review', reviewActions));
+    if (!pending.canReview) cards.push(h('div', { class: 'support-panel-warning' }, 'You submitted this revision. A different active agency administrator must review it.'));
+  }
+  if (revision) {
+    const actions = [];
+    if (adminView && !pending) {
+      actions.push(button('Create new revision', () => {
+      state.guidanceEditor = { id: item.id, values: {
+        kind: revision.kind, title: revision.title, jurisdiction: revision.jurisdiction,
+        sourceTitle: revision.sourceTitle, sourceUrl: revision.sourceUrl,
+        reviewedOn: revision.reviewedOn, content: revision.content,
+      } };
+      render();
+      }, 'support-button support-button-secondary'));
+    }
+    cards.push(renderRevision(revision, 'approved', actions));
+  } else if (adminView && editSource && !pending) {
+    cards.push(h('div', { class: 'support-actions' }, button('Create new revision', () => {
+      state.guidanceEditor = { id: item.id, values: {
+        kind: editSource.kind, title: editSource.title, jurisdiction: editSource.jurisdiction,
+        sourceTitle: editSource.sourceTitle, sourceUrl: editSource.sourceUrl,
+        reviewedOn: editSource.reviewedOn, content: editSource.content,
+      } };
+      render();
+    }, 'support-button support-button-secondary')));
+  }
+  const revisions = adminView ? h('details', { class: 'support-reference' },
+    h('summary', {}, `Revision history (${item.revisions.length})`),
+    h('ol', { class: 'support-guidance-history' }, ...item.revisions.map((entry) => h('li', {},
+      h('strong', {}, `Revision ${entry.revision} · ${entry.status.replace('_', ' ')}`),
+      h('p', {}, `${entry.title} · ${entry.jurisdiction}`),
+      h('p', {}, entry.content),
+      h('small', {}, `Submitted by ${entry.createdBy} · ${dateTime(entry.createdAt)}${entry.reviewer ? ` · reviewed by ${entry.reviewer} ${dateTime(entry.approvedAt)}` : ''}`))))) : null;
+  return h('div', { class: 'support-guidance-entry' }, ...cards, revisions);
+}
+async function reviewGuidance(id, revisionId, decision) {
+  setBusy(true);
+  try {
+    await api(`/api/support/guidance/${encodeURIComponent(id)}/revisions/${encodeURIComponent(revisionId)}/review`, {
+      method: 'POST', body: { decision },
+    });
+    state.data = await api('/api/support');
+    showNotice('success', decision === 'approve' ? 'Revision approved' : 'Revision rejected',
+      decision === 'approve' ? 'The approved version is now available to agency staff.' : 'This revision will not be shown to staff as approved.');
+  } catch (error) {
+    showNotice('error', 'Review was not saved', error.message || 'Try again.');
+  } finally {
+    setBusy(false);
+  }
 }
 function complianceView() {
   const comms = state.data?.communications || {};

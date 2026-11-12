@@ -373,6 +373,15 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     status: 200,
     body: { ...support.overview(user), communications: await communicationProviderStatus.overview() },
   }));
+  adminRoute('POST', '/api/support/guidance', async (_match, request, user) => ({
+    status: 201, body: support.createGuidance(await readJson(request), user),
+  }));
+  adminRoute('POST', '/api/support/guidance/([a-fA-F0-9-]{36})/revisions', async (match, request, user) => ({
+    status: 201, body: support.reviseGuidance(match[1], await readJson(request), user),
+  }));
+  adminRoute('POST', '/api/support/guidance/([a-fA-F0-9-]{36})/revisions/([a-fA-F0-9-]{36})/review', async (match, request, user) => ({
+    status: 200, body: support.reviewGuidance(match[1], match[2], await readJson(request), user),
+  }));
   adminRoute('PUT', '/api/support/policy', async (_match, request, user) => ({
     status: 200, body: support.updatePolicy(await readJson(request), user),
   }));

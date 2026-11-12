@@ -13,8 +13,89 @@ function fixture(agencyId) {
   const admin = auth.createUser({ username: 'admin', displayName: 'Agency Admin', role: 'admin', password: 'correct-horse-battery' }, 'test').user;
   const worker = auth.createUser({ username: 'worker', displayName: 'Agency Worker', role: 'caseworker', password: 'correct-horse-battery' }, 'test').user;
   const service = createSupportWorkspace({ db, agencyId, agencyName: `${agencyId} Support`, clock });
-  return { db, admin, worker, service };
+  return { db, auth, admin, worker, service };
 }
+
+function guidance(overrides = {}) {
+  return {
+    kind: 'reference_article',
+    title: 'Document submission steps',
+    jurisdiction: 'North District',
+    sourceTitle: 'North District service handbook',
+    sourceUrl: 'https://agency.example.gov/service-handbook',
+    reviewedOn: '2026-11-05',
+    content: 'Explain the current document submission options and offer an approved accessibility alternative.',
+    ...overrides,
+  };
+}
+
+function createReviewer(auth) {
+  return auth.createUser({
+    username: 'reviewer', displayName: 'Guidance Reviewer', role: 'admin', password: 'correct-horse-battery',
+  }, 'test').user;
+}
+
+test('agency guidance requires independent approval and preserves approved revision history', (t) => {
+  const f = fixture('agency-guidance');
+  const secondAdmin = createReviewer(f.auth);
+  t.after(() => f.db.close());
+
+  const submitted = f.service.createGuidance(guidance(), f.admin);
+  assert.equal(submitted.pendingRevision.status, 'pending_review');
+  assert.equal(submitted.pendingRevision.revision, 1);
+  assert.equal(submitted.latestApproved, null);
+  assert.equal(f.service.overview(f.worker).guidance.length, 0, 'staff must not receive unapproved content');
+  assert.throws(() => f.service.createGuidance(guidance(), f.worker), { status: 403 });
+  assert.throws(() => f.service.reviewGuidance(submitted.id, submitted.pendingRevision.id, { decision: 'approve' }, f.admin), {
+    status: 403, code: 'support_guidance_independent_review_required',
+  });
+  assert.throws(() => f.service.createGuidance(guidance({ content: 'The caller said they live at 123 Main Street.' }), f.admin), {
+    status: 400, code: 'support_guidance_private_content',
+  });
+  assert.throws(() => f.service.createGuidance(guidance({ content: 'Call the household at 215-555-0100.' }), f.admin), {
+    status: 400, code: 'support_guidance_private_content',
+  });
+  assert.throws(() => f.service.createGuidance(guidance({ sourceUrl: 'http://agency.example.gov/guide' }), f.admin), {
+    status: 400, code: 'invalid_support_guidance',
+  });
+  assert.throws(() => f.service.createGuidance(guidance({ sourceUrl: 'https://agency.example.gov/guide?email=caller@example.org' }), f.admin), {
+    status: 400, code: 'invalid_support_guidance',
+  });
+
+  const approved = f.service.reviewGuidance(submitted.id, submitted.pendingRevision.id, { decision: 'approve' }, secondAdmin);
+  assert.equal(approved.latestApproved.status, 'approved');
+  assert.equal(approved.latestApproved.reviewer, 'Guidance Reviewer');
+  assert.equal(approved.latestApproved.sourceTitle, 'North District service handbook');
+  assert.equal(approved.latestApproved.reviewedOn, '2026-11-05');
+  assert.equal(f.service.overview(f.worker).guidance[0].latestApproved.content, guidance().content);
+  assert.equal(f.service.overview(f.worker).guidance[0].revisions, undefined, 'staff must not receive draft history');
+
+  const revised = f.service.reviseGuidance(submitted.id, guidance({
+    title: 'Updated document submission steps',
+    content: 'Explain the approved document submission options and route program-specific questions to trained staff.',
+  }), f.admin);
+  assert.equal(revised.pendingRevision.revision, 2);
+  assert.equal(revised.latestApproved.revision, 1, 'the current approved version stays published while a revision is pending');
+  assert.throws(() => f.service.reviseGuidance(submitted.id, guidance(), f.admin), {
+    status: 409, code: 'support_guidance_review_pending',
+  });
+  const published = f.service.reviewGuidance(submitted.id, revised.pendingRevision.id, { decision: 'approve' }, secondAdmin);
+  assert.equal(published.latestApproved.revision, 2);
+  assert.equal(published.revisions.length, 2);
+  assert.equal(published.revisions[1].content, guidance().content);
+  const rejectedDraft = f.service.createGuidance(guidance({ title: 'Alternate callback instructions' }), f.admin);
+  const rejected = f.service.reviewGuidance(rejectedDraft.id, rejectedDraft.pendingRevision.id, { decision: 'reject' }, secondAdmin);
+  assert.equal(rejected.pendingRevision, null);
+  assert.equal(f.service.overview(f.worker).guidance.length, 1, 'rejected drafts must never appear as approved');
+  const resubmitted = f.service.reviseGuidance(rejectedDraft.id, guidance({
+    title: 'Alternate callback instructions',
+    content: 'Offer the approved agency callback process and record no caller details in the guidance.',
+  }), f.admin);
+  assert.equal(resubmitted.pendingRevision.revision, 2, 'rejected guidance can be revised and submitted again');
+  assert.equal(verifyAuditLog(f.db).ok, true);
+  const auditContent = JSON.stringify(f.db.prepare("SELECT details_json FROM audit_log WHERE event LIKE 'support.guidance_%'").all());
+  assert.equal(auditContent.includes(guidance().content), false, 'audit records must not copy article text');
+});
 
 test('support work is synthetic, persists history and gates sensitive details on staff-specific verification', (t) => {
   const f = fixture('agency-one');
@@ -202,6 +283,12 @@ test('separate agency stores cannot read, assign, or update another agency inter
   assert.throws(() => b.service.callControl(alpha.id, { action: 'start' }, b.admin), { status: 404 });
   assert.throws(() => b.service.appointmentControl(alpha.id, { action: 'cancel' }, b.admin), { status: 404 });
   assert.equal(b.service.overview(b.admin).interactions.length, 0);
+  const article = a.service.createGuidance(guidance(), a.admin);
+  const reviewer = createReviewer(a.auth);
+  a.service.reviewGuidance(article.id, article.pendingRevision.id, { decision: 'approve' }, reviewer);
+  assert.equal(a.service.overview(a.worker).guidance.length, 1);
+  assert.equal(b.service.overview(b.admin).guidance.length, 0, 'approved guidance must remain inside its agency store');
+  assert.throws(() => b.service.reviseGuidance(article.id, guidance(), b.admin), { status: 404 });
 });
 
 test('authenticated HTTP routes persist support work and keep it on the agency host', async (t) => {
@@ -230,6 +317,22 @@ test('authenticated HTTP routes persist support work and keep it on the agency h
   assert.equal(overview.json.communications.callRecordingEnabled, false);
   assert.equal(overview.json.communications.contactCenter.source, 'JAWN');
   assert.equal(overview.json.communications.contactCenter.mode, 'synthetic');
+  assert.deepEqual(overview.json.guidance, []);
+  const guidanceSubmission = await app.call('/api/support/guidance', {
+    method: 'POST', as: admin.cookie, body: guidance(),
+  });
+  assert.equal(guidanceSubmission.status, 201);
+  assert.equal(guidanceSubmission.json.pendingRevision.status, 'pending_review');
+  const workerGuidance = await app.call('/api/support', { as: worker.cookie });
+  assert.deepEqual(workerGuidance.json.guidance, [], 'pending guidance must not appear for staff');
+  const forbiddenGuidance = await app.call('/api/support/guidance', {
+    method: 'POST', as: worker.cookie, body: guidance(),
+  });
+  assert.equal(forbiddenGuidance.status, 403);
+  const selfApproval = await app.call(`/api/support/guidance/${guidanceSubmission.json.id}/revisions/${guidanceSubmission.json.pendingRevision.id}/review`, {
+    method: 'POST', as: admin.cookie, body: { decision: 'approve' },
+  });
+  assert.equal(selfApproval.status, 403);
   assert.equal(detail.status, 200);
   const patched = await app.call(`/api/support/interactions/${recordId}`, {
     method: 'PATCH', as: worker.cookie, body: { action: 'preferences', language: 'fr', accessibility: 'relay' },

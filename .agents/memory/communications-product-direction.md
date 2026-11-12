@@ -14,3 +14,9 @@ Provider connection status must be distinct from delivery capability. Show a pro
 **Why:** A provider can be configured without having permissions for a read-only account endpoint, and a successful API connection is not agency approval to contact real people.
 
 **How to apply:** Keep probes server-side, bounded, and free of recipient data. Never use a test send or call as a health check, and do not let a successful probe bypass consent, retention, sender-identity, or operations gates.
+
+**Guidance revision practice:** Only an independently approved agency revision is staff guidance. A pending or rejected revision must not displace the last approved version.
+
+**Why:** Staff need a reviewable correction path without turning unreviewed text into policy or abruptly removing guidance that remains approved.
+
+**How to apply:** Preserve numbered revisions, reviewer identity, jurisdictional source, and review date. Publish a replacement only after an authorized reviewer approves it; keep draft history administrator-only.

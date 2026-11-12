@@ -7,6 +7,33 @@ export const SUPPORT_SCHEMA = `
 CREATE TABLE IF NOT EXISTS support_policy (
   id INTEGER PRIMARY KEY CHECK(id = 1), policy_json TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS support_guidance (
+  id TEXT PRIMARY KEY,
+  created_by INTEGER NOT NULL REFERENCES staff_users(id),
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS support_guidance_revisions (
+  id TEXT PRIMARY KEY,
+  guidance_id TEXT NOT NULL REFERENCES support_guidance(id) ON DELETE CASCADE,
+  revision_number INTEGER NOT NULL CHECK (revision_number > 0),
+  kind TEXT NOT NULL CHECK (kind IN ('script', 'reference_article')),
+  title TEXT NOT NULL,
+  jurisdiction TEXT NOT NULL,
+  source_title TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  reviewed_on TEXT NOT NULL,
+  content TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending_review', 'approved', 'rejected')),
+  created_by INTEGER NOT NULL REFERENCES staff_users(id),
+  created_at TEXT NOT NULL,
+  reviewed_by INTEGER REFERENCES staff_users(id),
+  reviewed_at TEXT,
+  UNIQUE (guidance_id, revision_number)
+);
+CREATE INDEX IF NOT EXISTS support_guidance_revisions_order
+  ON support_guidance_revisions(guidance_id, revision_number DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS support_guidance_one_pending_revision
+  ON support_guidance_revisions(guidance_id) WHERE status = 'pending_review';
 CREATE TABLE IF NOT EXISTS support_interactions (
   id TEXT PRIMARY KEY, channel TEXT NOT NULL, category TEXT NOT NULL,
   queue TEXT NOT NULL, status TEXT NOT NULL, assigned_to INTEGER REFERENCES staff_users(id),
@@ -77,6 +104,58 @@ function choice(value, values) {
   return value;
 }
 
+const GUIDANCE_KINDS = ['script', 'reference_article'];
+const GUIDANCE_FIELDS = ['kind', 'title', 'jurisdiction', 'sourceTitle', 'sourceUrl', 'reviewedOn', 'content'];
+const GUIDANCE_PRIVACY_PATTERNS = [
+  /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i,
+  /(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}/,
+  /\b\d{3}-\d{2}-\d{4}\b/,
+  /\b(?:case|application|client|account)\s*(?:number|no\.?|#|id)\s*[:#-]?\s*[A-Z0-9-]{3,}\b/i,
+  /\b(?:date of birth|social security number|ssn|dob)\b/i,
+  /\b(?:caller|client|applicant|customer)\s*:\s/i,
+  /\b(?:caller|client|applicant|customer)\b.{0,60}\b(?:said|reported|stated|told|shared|disclosed)\b/i,
+  /\b(?:transcript|call recording|recorded call)\b/i,
+];
+
+function nonemptyText(value, label, maxLength) {
+  if (typeof value !== 'string' || !value.trim() || value.trim().length > maxLength
+    || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)) {
+    fail(400, 'invalid_support_guidance', `Enter a valid ${label} of no more than ${maxLength} characters.`);
+  }
+  return value.trim();
+}
+
+function validateGuidance(input, clock) {
+  fields(input, GUIDANCE_FIELDS);
+  const kind = choice(input.kind, GUIDANCE_KINDS);
+  const title = nonemptyText(input.title, 'title', 160);
+  const jurisdiction = nonemptyText(input.jurisdiction, 'jurisdiction', 120);
+  const sourceTitle = nonemptyText(input.sourceTitle, 'source title', 200);
+  const content = nonemptyText(input.content, 'guidance text', 12000);
+  const reviewedOn = input.reviewedOn;
+  if (typeof reviewedOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(reviewedOn)
+    || Number.isNaN(Date.parse(`${reviewedOn}T00:00:00.000Z`))
+    || new Date(`${reviewedOn}T00:00:00.000Z`).toISOString().slice(0, 10) !== reviewedOn
+    || reviewedOn > clock().toISOString().slice(0, 10)) {
+    fail(400, 'invalid_support_guidance', 'Use a valid source review date that is not in the future.');
+  }
+  let sourceUrl;
+  try {
+    sourceUrl = new URL(input.sourceUrl);
+  } catch {
+    fail(400, 'invalid_support_guidance', 'Use a valid HTTPS source URL.');
+  }
+  if (sourceUrl.protocol !== 'https:' || sourceUrl.username || sourceUrl.password
+    || sourceUrl.href.length > 500
+    || GUIDANCE_PRIVACY_PATTERNS.slice(0, 3).some((pattern) => pattern.test(sourceUrl.href))) {
+    fail(400, 'invalid_support_guidance', 'Use a valid HTTPS source URL without embedded credentials.');
+  }
+  if ([title, jurisdiction, sourceTitle, content].some((value) => GUIDANCE_PRIVACY_PATTERNS.some((pattern) => pattern.test(value)))) {
+    fail(400, 'support_guidance_private_content', 'Guidance cannot contain contact details, personal case identifiers, caller narratives, or transcripts.');
+  }
+  return { kind, title, jurisdiction, sourceTitle, sourceUrl: sourceUrl.href, reviewedOn, content };
+}
+
 export function createSupportWorkspace({ db, agencyId, agencyName, clock = () => new Date() }) {
   db.prepare('INSERT OR IGNORE INTO support_policy VALUES (1, ?)').run(JSON.stringify(DEFAULT_POLICY));
   const now = () => clock().toISOString();
@@ -120,6 +199,112 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
       contactLabel: FIXTURES[item.contact_fixture], verified: Boolean(expires), call, appointment,
     };
   }
+  function guidanceRevision(row) {
+    return {
+      id: row.id, revision: row.revision_number, kind: row.kind, title: row.title,
+      jurisdiction: row.jurisdiction, sourceTitle: row.source_title, sourceUrl: row.source_url,
+      reviewedOn: row.reviewed_on, content: row.content, status: row.status,
+      createdBy: row.created_by_name, createdById: row.created_by, createdAt: row.created_at,
+      reviewer: row.reviewer_name, approvedAt: row.reviewed_at,
+    };
+  }
+  function listGuidance(user) {
+    permitted(user);
+    const guides = db.prepare('SELECT id FROM support_guidance ORDER BY created_at DESC, id').all();
+    const result = [];
+    for (const guide of guides) {
+      const revisions = db.prepare(`SELECT r.*, author.display_name AS created_by_name, reviewer.display_name AS reviewer_name
+        FROM support_guidance_revisions r
+        JOIN staff_users author ON author.id = r.created_by
+        LEFT JOIN staff_users reviewer ON reviewer.id = r.reviewed_by
+        WHERE r.guidance_id = ? ORDER BY r.revision_number DESC`).all(guide.id).map(guidanceRevision);
+      const latestApproved = revisions.find((revision) => revision.status === 'approved') ?? null;
+      if (user.role !== 'admin') {
+        if (latestApproved) {
+          const { createdById: _createdById, ...publishedRevision } = latestApproved;
+          result.push({ id: guide.id, latestApproved: publishedRevision });
+        }
+        continue;
+      }
+      const pendingRevision = revisions.find((revision) => revision.status === 'pending_review') ?? null;
+      if (pendingRevision) pendingRevision.canReview = pendingRevision.createdById !== user.id;
+      result.push({
+        id: guide.id,
+        latestApproved,
+        pendingRevision,
+        revisions,
+      });
+    }
+    return result;
+  }
+  function createGuidance(input, user) {
+    permitted(user);
+    admin(user);
+    const guidance = validateGuidance(input, clock);
+    const id = randomUUID();
+    const revisionId = randomUUID();
+    const at = now();
+    withTransaction(db, () => {
+      db.prepare('INSERT INTO support_guidance VALUES (?, ?, ?)').run(id, user.id, at);
+      db.prepare(`INSERT INTO support_guidance_revisions
+        (id, guidance_id, revision_number, kind, title, jurisdiction, source_title, source_url,
+         reviewed_on, content, status, created_by, created_at)
+        VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, 'pending_review', ?, ?)`)
+        .run(revisionId, id, guidance.kind, guidance.title, guidance.jurisdiction, guidance.sourceTitle,
+          guidance.sourceUrl, guidance.reviewedOn, guidance.content, user.id, at);
+      appendAudit(db, { actor: `staff:${user.id}`, event: 'support.guidance_revision_submitted', at,
+        details: { agencyId, guidanceId: id, revisionId, revision: 1, kind: guidance.kind } });
+    });
+    return listGuidance(user).find((item) => item.id === id);
+  }
+  function reviseGuidance(id, input, user) {
+    permitted(user);
+    admin(user);
+    const guide = db.prepare('SELECT id FROM support_guidance WHERE id = ?').get(id);
+    if (!guide) fail(404, 'support_guidance_not_found', 'This guidance is not available in this agency.');
+    if (db.prepare("SELECT 1 FROM support_guidance_revisions WHERE guidance_id = ? AND status = 'pending_review'").get(id)) {
+      fail(409, 'support_guidance_review_pending', 'Finish reviewing the pending revision before submitting another.');
+    }
+    const guidance = validateGuidance(input, clock);
+    const revision = db.prepare('SELECT COALESCE(MAX(revision_number), 0) + 1 AS next FROM support_guidance_revisions WHERE guidance_id = ?').get(id).next;
+    const revisionId = randomUUID();
+    const at = now();
+    withTransaction(db, () => {
+      db.prepare(`INSERT INTO support_guidance_revisions
+        (id, guidance_id, revision_number, kind, title, jurisdiction, source_title, source_url,
+         reviewed_on, content, status, created_by, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_review', ?, ?)`)
+        .run(revisionId, id, revision, guidance.kind, guidance.title, guidance.jurisdiction,
+          guidance.sourceTitle, guidance.sourceUrl, guidance.reviewedOn, guidance.content, user.id, at);
+      appendAudit(db, { actor: `staff:${user.id}`, event: 'support.guidance_revision_submitted', at,
+        details: { agencyId, guidanceId: id, revisionId, revision, kind: guidance.kind } });
+    });
+    return listGuidance(user).find((item) => item.id === id);
+  }
+  function reviewGuidance(id, revisionId, input, user) {
+    permitted(user);
+    admin(user);
+    fields(input, ['decision']);
+    const decision = choice(input.decision, ['approve', 'reject']);
+    const revision = db.prepare(`SELECT * FROM support_guidance_revisions
+      WHERE id = ? AND guidance_id = ?`).get(revisionId, id);
+    if (!revision) fail(404, 'support_guidance_revision_not_found', 'This guidance revision is not available in this agency.');
+    if (revision.status !== 'pending_review') {
+      fail(409, 'support_guidance_already_reviewed', 'Only a pending revision can be reviewed.');
+    }
+    if (revision.created_by === user.id) {
+      fail(403, 'support_guidance_independent_review_required', 'A different active agency administrator must review this revision.');
+    }
+    const at = now();
+    const status = decision === 'approve' ? 'approved' : 'rejected';
+    withTransaction(db, () => {
+      db.prepare('UPDATE support_guidance_revisions SET status = ?, reviewed_by = ?, reviewed_at = ? WHERE id = ? AND status = ?')
+        .run(status, user.id, at, revisionId, 'pending_review');
+      appendAudit(db, { actor: `staff:${user.id}`, event: `support.guidance_revision_${status}`, at,
+        details: { agencyId, guidanceId: id, revisionId, revision: revision.revision_number } });
+    });
+    return listGuidance(user).find((item) => item.id === id);
+  }
   function event(item, user, name, templateId = null, outcome = null) {
     const at = now();
     db.prepare('INSERT INTO support_history VALUES (?, ?, ?, ?, ?, ?, ?)')
@@ -160,6 +345,7 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     return {
       agencyName, mode: 'synthetic', liveEnabled: false, recordingEnabled: false,
       policy: policy(), canConfigure: user.role === 'admin', channels: CHANNELS, templates: TEMPLATES,
+      canManageGuidance: user.role === 'admin', guidance: listGuidance(user),
       staff: db.prepare('SELECT id, display_name AS displayName, role FROM staff_users WHERE disabled_at IS NULL AND platform_owner_id IS NULL ORDER BY display_name').all(),
       contactCenterStats: contactCenterStats(),
       interactions: db.prepare('SELECT * FROM support_interactions ORDER BY updated_at DESC, rowid DESC LIMIT 200').all().map((item) => summary(item, user)),
@@ -427,5 +613,8 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     });
     return overview(user);
   }
-  return { overview, create, detail, verify, message, update, callControl, appointmentControl, updatePolicy };
+  return {
+    overview, create, detail, verify, message, update, callControl, appointmentControl, updatePolicy,
+    listGuidance, createGuidance, reviseGuidance, reviewGuidance,
+  };
 }
