@@ -141,7 +141,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, clock = () => new
       .prepare('SELECT * FROM escalations WHERE case_id = ? AND released_at IS NULL ORDER BY id DESC LIMIT 1')
       .get(id);
     const history = db
-      .prepare('SELECT seq, at, actor, event, details_json FROM audit_log WHERE case_id = ? ORDER BY seq')
+      .prepare("SELECT seq, at, actor, event, details_json FROM audit_log WHERE case_id = ? AND event != 'document.read' ORDER BY seq")
       .all(id)
       .map((row) => ({
         sequence: row.seq,

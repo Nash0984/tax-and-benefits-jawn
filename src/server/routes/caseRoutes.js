@@ -1,4 +1,5 @@
 import { appendAudit, verifyAuditLog } from '../../audit/auditLog.js';
+import { readDocumentAccessHistory } from '../../audit/documentAccessHistory.js';
 import { AppError } from '../../errors.js';
 
 function safeFileName(name) {
@@ -16,6 +17,10 @@ export function registerCaseRoutes({
 }) {
   route('GET', '/api/cases', async () => ({ status: 200, body: { cases: cases.listCases() } }));
   route('GET', '/api/cases/([0-9]+)', async (match) => ({ status: 200, body: cases.getCase(idOf(match)) }));
+  route('GET', '/api/cases/([0-9]+)/document-access', async (match) => ({
+    status: 200,
+    body: readDocumentAccessHistory(dbForRequest, idOf(match)),
+  }), 'admin');
   route('GET', '/api/cases/([0-9]+)/rules-evaluations/([a-f0-9-]{36})', async (match) => ({
     status: 200, body: rulesEngine.readRun(idOf(match), match[2]),
   }));

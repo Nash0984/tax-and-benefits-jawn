@@ -9,7 +9,7 @@ const STATUS_LABELS = {
   with_supervisor: ['With supervisor', 'chip-hold'],
 };
 
-const state = { cases: [], selectedId: null, detail: null, notice: null, decisionKey: null };
+const state = { cases: [], selectedId: null, detail: null, documentAccessHistory: [], canReviewDocumentAccess: false, notice: null, decisionKey: null };
 
 const queueList = document.getElementById('queue-list');
 const queueSummary = document.getElementById('queue-summary');
@@ -44,13 +44,17 @@ async function run(action) {
 
 async function refresh({ keepNotice = false } = {}) {
   const selectedId = state.selectedId;
-  const [{ cases }, detail] = await Promise.all([
+  const [{ cases }, detail, documentAccess] = await Promise.all([
     api('/api/cases'),
     selectedId ? api(`/api/cases/${selectedId}`) : Promise.resolve(null),
+    selectedId && state.canReviewDocumentAccess
+      ? api(`/api/cases/${selectedId}/document-access`)
+      : Promise.resolve(null),
   ]);
   if (selectedId !== state.selectedId) return;
   state.cases = cases;
   state.detail = detail;
+  state.documentAccessHistory = documentAccess?.history ?? [];
   if (!keepNotice) state.notice = null;
 }
 
@@ -450,6 +454,24 @@ function historySection(detail) {
   );
 }
 
+function documentAccessSection() {
+  const entries = state.documentAccessHistory.map((entry) =>
+    h('li', {},
+      h('time', { datetime: entry.at }, formatDateTime(entry.at)),
+      h('span', {}, `Document ${entry.documentId} · Opened by ${entry.staff}`),
+    ),
+  );
+  return h(
+    'section',
+    { class: 'section', 'aria-labelledby': 'document-access-heading' },
+    h('h2', { id: 'document-access-heading' }, 'Document access'),
+    h('p', { class: 'section-note' }, 'Staff document opens for this case. Filenames and file contents are not included.'),
+    entries.length
+      ? h('ol', { class: 'history box' }, ...entries)
+      : h('p', { class: 'section-note', role: 'status' }, 'No staff document opens have been recorded for this case.'),
+  );
+}
+
 function disclosureForm(summaryText, label, buttonText, onSubmit) {
   const textarea = h('textarea', { class: 'input', required: true, minlength: '5', maxlength: '500', id: `reason-${buttonText.replace(/\W+/g, '-').toLowerCase()}` });
   return h(
@@ -619,6 +641,7 @@ function renderDetail() {
     applicantAccessSection(detail),
     codeDeliverySection(detail.id),
     incomeSection(detail),
+    state.canReviewDocumentAccess ? documentAccessSection() : null,
     householdSection(detail),
     calculationSection(detail),
     historySection(detail),
@@ -643,6 +666,7 @@ document.getElementById('verify-audit').addEventListener('click', async () => {
 });
 
 const session = await requireStaff();
+state.canReviewDocumentAccess = session.user.role === 'admin';
 applyAgencyBranding(session);
 wireSignOut(document.getElementById('sign-out'));
 document.getElementById('agency-title').textContent = `${session.agencyName} Case Manager`;

@@ -14,6 +14,7 @@ import { checkAbawdRules } from '../src/partners/abawdRules.js';
 import { canonicalJson } from '../src/partners/canonicalJson.js';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { createDocumentStore } from '../src/documents/documentStore.js';
+import { appendAudit } from '../src/audit/auditLog.js';
 import { createEmployerRecordSource } from '../src/income/employerRecordSource.js';
 import { seedSampleCases } from '../src/seed/seedSampleCases.js';
 import { createAgencyRouter, normalizeHostHeader } from '../src/server/agencyRouter.js';
@@ -50,6 +51,12 @@ function tenant({ agencyId, hostname, displayName, householdName, primaryColor }
     username: 'admin',
     displayName: `${displayName} Administrator`,
     role: 'admin',
+    password: TEST_PASSWORD,
+  }, 'test setup');
+  createStaffAuth({ db }).createUser({
+    username: 'worker',
+    displayName: `${displayName} Caseworker`,
+    role: 'caseworker',
     password: TEST_PASSWORD,
   }, 'test setup');
   const hostnames = [hostname];
@@ -172,10 +179,15 @@ test('agency routing isolates staff, applicant, case, file, partner, consent, au
     method: 'POST',
     body: { username: 'admin', password: TEST_PASSWORD },
   });
+  const alphaWorkerSignIn = await call(alpha.hostname, '/api/auth/signin', {
+    method: 'POST',
+    body: { username: 'worker', password: TEST_PASSWORD },
+  });
   assert.equal(alphaSignIn.status, 200, alphaSignIn.text);
   assert.equal(betaSignIn.status, 200, betaSignIn.text);
   const alphaCookie = alphaSignIn.headers.get('set-cookie').split(';')[0];
   const betaCookie = betaSignIn.headers.get('set-cookie').split(';')[0];
+  const alphaWorkerCookie = alphaWorkerSignIn.headers.get('set-cookie').split(';')[0];
   const alphaCases = await call(alpha.hostname, '/api/cases?agencyId=agency-beta', { cookie: alphaCookie });
   const betaCases = await call(beta.hostname, '/api/cases', { cookie: betaCookie });
   assert.deepEqual(alphaCases.json.cases.map((item) => item.householdName), ['Alpha Synthetic Household']);
@@ -231,13 +243,54 @@ test('agency routing isolates staff, applicant, case, file, partner, consent, au
   const alphaDocumentId = alpha.db.prepare('SELECT id FROM documents').get().id;
   const alphaDocumentRead = await call(alpha.hostname, `/api/documents/${alphaDocumentId}`, { cookie: alphaCookie });
   assert.equal(alphaDocumentRead.status, 200, alphaDocumentRead.text);
-  const alphaReadEvent = alpha.db.prepare("SELECT actor, event, case_id, details_json FROM audit_log WHERE event = 'document.read'").get();
+  const alphaReadEvent = alpha.db.prepare("SELECT at, actor, event, case_id, details_json FROM audit_log WHERE event = 'document.read'").get();
   assert.equal(alphaReadEvent.actor, `staff:${alpha.db.prepare("SELECT id FROM staff_users WHERE username = 'admin'").get().id}`);
   assert.equal(alphaReadEvent.event, 'document.read');
   assert.equal(alphaReadEvent.case_id, alpha.db.prepare("SELECT id FROM cases WHERE application_number = '4826'").get().id);
   assert.deepEqual(JSON.parse(alphaReadEvent.details_json), { documentId: alphaDocumentId });
   assert.equal(beta.db.prepare("SELECT COUNT(*) AS n FROM audit_log WHERE event = 'document.read'").get().n, 0);
   assert.equal((await call(beta.hostname, '/api/documents/1', { cookie: betaCookie })).status, 404);
+  const alphaCaseId = alphaReadEvent.case_id;
+  appendAudit(alpha.db, {
+    actor: 'Legacy operator label must not be shown',
+    event: 'document.read',
+    caseId: alphaCaseId,
+    details: { documentId: alphaDocumentId, filename: 'must-not-be-returned.pdf' },
+    at: '2026-11-11T12:00:00.000Z',
+  });
+  appendAudit(alpha.db, {
+    actor: 'staff:999',
+    event: 'document.read',
+    caseId: alphaCaseId,
+    details: { documentId: alphaDocumentId },
+    at: '2026-11-11T13:00:00.000Z',
+  });
+  const alphaDocumentAccess = await call(alpha.hostname, `/api/cases/${alphaCaseId}/document-access`, { cookie: alphaCookie });
+  assert.equal(alphaDocumentAccess.status, 200, alphaDocumentAccess.text);
+  assert.deepEqual(alphaDocumentAccess.json.history, [
+    {
+      at: '2026-11-11T13:00:00.000Z',
+      documentId: alphaDocumentId,
+      staff: 'Unavailable staff account',
+    },
+    {
+      at: '2026-11-11T12:00:00.000Z',
+      documentId: alphaDocumentId,
+      staff: 'Agency operator (legacy record)',
+    },
+    {
+      at: alphaReadEvent.at,
+      documentId: alphaDocumentId,
+      staff: 'Alpha Benefits Administrator',
+    },
+  ]);
+  assert.equal(alphaDocumentAccess.text.includes('must-not-be-returned.pdf'), false);
+  assert.equal(alphaDocumentAccess.text.includes('Synthetic document'), false);
+  assert.equal((await call(alpha.hostname, `/api/cases/${alphaCaseId}/document-access`, { cookie: alphaWorkerCookie })).status, 403);
+  assert.deepEqual((await call(beta.hostname, '/api/cases/1/document-access', { cookie: betaCookie })).json.history, []);
+  assert.equal((await call(beta.hostname, `/api/cases/${alphaCaseId}/document-access`, { cookie: alphaCookie })).status, 401);
+  const alphaCaseDetail = await call(alpha.hostname, `/api/cases/${alphaCaseId}`, { cookie: alphaWorkerCookie });
+  assert.equal(alphaCaseDetail.json.history.some((entry) => entry.event === 'document.read'), false);
 
   const keys = generateKeyPairSync('ed25519');
   const publicKeyPem = keys.publicKey.export({ type: 'spki', format: 'pem' });
