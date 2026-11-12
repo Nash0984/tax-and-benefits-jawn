@@ -228,6 +228,15 @@ test('agency routing isolates staff, applicant, case, file, partner, consent, au
   assert.equal(upload.status, 201, upload.text);
   assert.equal((await call(alpha.hostname, '/api/applications/4826/documents', { cookie: alphaApplicantCookie })).json.documents.length, 1);
   assert.deepEqual((await call(beta.hostname, '/api/applications/4826/documents', { cookie: betaApplicantCookie })).json.documents, []);
+  const alphaDocumentId = alpha.db.prepare('SELECT id FROM documents').get().id;
+  const alphaDocumentRead = await call(alpha.hostname, `/api/documents/${alphaDocumentId}`, { cookie: alphaCookie });
+  assert.equal(alphaDocumentRead.status, 200, alphaDocumentRead.text);
+  const alphaReadEvent = alpha.db.prepare("SELECT actor, event, case_id, details_json FROM audit_log WHERE event = 'document.read'").get();
+  assert.equal(alphaReadEvent.actor, `staff:${alpha.db.prepare("SELECT id FROM staff_users WHERE username = 'admin'").get().id}`);
+  assert.equal(alphaReadEvent.event, 'document.read');
+  assert.equal(alphaReadEvent.case_id, alpha.db.prepare("SELECT id FROM cases WHERE application_number = '4826'").get().id);
+  assert.deepEqual(JSON.parse(alphaReadEvent.details_json), { documentId: alphaDocumentId });
+  assert.equal(beta.db.prepare("SELECT COUNT(*) AS n FROM audit_log WHERE event = 'document.read'").get().n, 0);
   assert.equal((await call(beta.hostname, '/api/documents/1', { cookie: betaCookie })).status, 404);
 
   const keys = generateKeyPairSync('ed25519');

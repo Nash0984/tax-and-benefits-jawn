@@ -1,4 +1,4 @@
-import { verifyAuditLog } from '../../audit/auditLog.js';
+import { appendAudit, verifyAuditLog } from '../../audit/auditLog.js';
 import { AppError } from '../../errors.js';
 
 function safeFileName(name) {
@@ -52,12 +52,20 @@ export function registerCaseRoutes({
   }));
   route('GET', '/api/audit/verify', async () => ({ status: 200, body: verifyAuditLog(dbForRequest) }));
 
-  route('GET', '/api/documents/([0-9]+)', async (match) => {
-    const row = dbForRequest.prepare('SELECT original_name, content_type, stored_name FROM documents WHERE id = ?').get(Number(match[1]));
+  route('GET', '/api/documents/([0-9]+)', async (match, _request, user) => {
+    const documentId = Number(match[1]);
+    const row = dbForRequest.prepare('SELECT case_id, original_name, content_type, stored_name FROM documents WHERE id = ?').get(documentId);
     if (!row) throw new AppError(404, 'document_not_found', 'That document does not exist.');
+    const raw = documentStoreForRequest.read(row.stored_name);
+    appendAudit(dbForRequest, {
+      actor: `staff:${user.id}`,
+      event: 'document.read',
+      caseId: row.case_id,
+      details: { documentId },
+    });
     return {
       status: 200,
-      raw: documentStoreForRequest.read(row.stored_name),
+      raw,
       headers: {
         'content-type': row.content_type,
         'content-disposition': `inline; filename="${safeFileName(row.original_name)}"`,

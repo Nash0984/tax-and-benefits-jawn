@@ -372,6 +372,23 @@ describe('applicant API', () => {
     assert.equal(file.status, 200);
     assert.equal(file.headers.get('content-type'), 'image/png');
     assert.equal(file.headers.get('content-security-policy'), 'sandbox');
+    const documentId = detail.json.documents[0].id;
+    const caseId = app.caseIdFor('4826');
+    const expectedActor = `staff:${app.db.prepare("SELECT id FROM staff_users WHERE username = 'tester'").get().id}`;
+    const accessEvent = app.db.prepare("SELECT actor, event, case_id, details_json FROM audit_log WHERE event = 'document.read' ORDER BY seq DESC LIMIT 1").get();
+    assert.equal(accessEvent.actor, expectedActor);
+    assert.equal(accessEvent.event, 'document.read');
+    assert.equal(accessEvent.case_id, caseId);
+    assert.deepEqual(JSON.parse(accessEvent.details_json), { documentId });
+    assert.equal(accessEvent.details_json.includes('pay stub'), false);
+    const successfulReadCount = app.db.prepare("SELECT COUNT(*) AS n FROM audit_log WHERE event = 'document.read'").get().n;
+    app.db.prepare('UPDATE documents SET stored_name = ? WHERE id = ?').run('0000000000000000-000000000000.pdf', documentId);
+    const failedFileRead = await app.call(`/api/documents/${documentId}`);
+    assert.equal(failedFileRead.status, 500);
+    assert.equal(
+      app.db.prepare("SELECT COUNT(*) AS n FROM audit_log WHERE event = 'document.read'").get().n,
+      successfulReadCount,
+    );
     const again = await applicantCall('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement', consentId: consent.json.consentId } });
     assert.equal(again.status, 409);
     const lateUpload = await applicantCall('/api/applications/4826/documents', { method: 'POST', rawBody: PNG, headers: { 'x-income-consent-id': consent.json.consentId } });
