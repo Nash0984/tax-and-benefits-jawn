@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy control</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/policy-admin.css">
+</head>
+<body>
+  <header class="banner">
+    <div class="banner-inner">
+      <div class="banner-title" id="agency-title">Policy control</div>
+      <nav class="banner-tools" aria-label="Staff navigation">
+        <a class="banner-link" href="/caseworker.html">Case Manager</a>
+        <a class="banner-link" href="/rules.html">Cited Rules</a>
+      </nav>
+    </div>
+  </header>
+  <main class="tool-page policy-page" id="app">
+    <h1>SNAP policy versions</h1>
+    <p class="policy-warning"><strong>Development controls; not legal approval.</strong>
+      This agency uses synthetic data and is not connected to a live state system. The editor validates structure and HTTPS citations, not the accuracy of a source, legal interpretation, or federal/state approval. Review primary sources and effective dates before activating.</p>
+    <section aria-labelledby="stage-heading" class="section">
+      <h2 id="stage-heading">Stage a new policy version</h2>
+      <p>Policy values stay in this agency’s versioned policy records, not hard-coded UI rules. Start from a loaded SNAP package, give this version a new ID, and edit its values, dates, jurisdictions, and source citations.</p>
+      <form id="stage-form">
+        <div class="field">
+          <label for="base-package">Policy package template</label>
+          <select id="base-package" class="input" required></select>
+        </div>
+        <div class="field">
+          <label for="policy-json">SNAP policy package (JSON)</label>
+          <textarea id="policy-json" class="input policy-editor" spellcheck="false" required aria-describedby="policy-format-hint"></textarea>
+          <span id="policy-format-hint" class="hint">Only SNAP is executable by this engine today. Medicaid, other programs, and ABAWD partner rules remain separate rule systems and cannot be changed here.</span>
+        </div>
+        <button class="button" type="submit">Stage policy version</button>
+      </form>
+      <div id="stage-message" aria-live="polite"></div>
+    </section>
+    <section class="section" aria-labelledby="active-heading">
+      <h2 id="active-heading">Rule packages available to this agency</h2>
+      <div id="active-rules" class="policy-list"></div>
+    </section>
+    <section class="section" aria-labelledby="history-heading">
+      <h2 id="history-heading">Staged and activated revisions</h2>
+      <div id="revision-list" class="policy-list"></div>
+    </section>
+  </main>
+  <script type="module" src="/policy-admin.js"></script>
+</body>
+</html>

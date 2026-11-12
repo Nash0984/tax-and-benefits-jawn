@@ -1,0 +1,96 @@
+import { STATE_CODES } from '../iee/agencyProfile.js';
+import { validateRuleSet } from '../calculation/snapRules.js';
+
+const POLICY_KEYS = [
+  'id', 'program', 'area', 'stateCodes', 'effective', 'sources', 'grossMonthlyIncomeLimit',
+  'netMonthlyIncomeLimit', 'maximumAllotment', 'standardDeduction', 'minimumBenefit',
+  'initialMonthMinimumAllotment', 'earnedIncomeDeductionPercent', 'householdSharePercent',
+  'excessShelterHalfIncomePercent', 'excessMedicalThreshold', 'maximumExcessShelterDeduction',
+  'processingDays', 'citations',
+];
+const TABLE_KEYS = ['bySize', 'eachAdditionalMember'];
+const NUMERIC_KEYS = [
+  'minimumBenefit', 'initialMonthMinimumAllotment', 'earnedIncomeDeductionPercent',
+  'householdSharePercent', 'excessShelterHalfIncomePercent', 'excessMedicalThreshold',
+  'maximumExcessShelterDeduction', 'processingDays',
+];
+const CITATION_KEYS = [
+  'grossLimit', 'netLimit', 'eligibilityTests', 'earnedIncomeDeduction', 'standardDeduction',
+  'medicalDeduction', 'dependentCareDeduction', 'excessShelterDeduction', 'rounding',
+  'householdShare', 'minimumBenefit', 'initialMonthMinimum', 'noBenefitLargeHousehold',
+  'processingStandard',
+];
+const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const matchesKeys = (value, keys) => record(value)
+  && Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+const isoDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+  && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
+  && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+const integerIn = (value, min = 0, max = 1000000) => Number.isSafeInteger(value) && value >= min && value <= max;
+
+function validPublicHttpsUrl(value) {
+  if (typeof value !== 'string' || value.length > 2048) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && !url.port
+      && !['localhost', 'localhost.localdomain'].includes(url.hostname)
+      && !url.hostname.endsWith('.local') && !url.hostname.endsWith('.internal')
+      && !/^(\d{1,3}\.){3}\d{1,3}$/.test(url.hostname)
+      && !url.hostname.includes(':');
+  } catch { return false; }
+}
+
+/** Strictly validates editable SNAP policy input. This checks structure, not whether law is interpreted correctly. */
+export function validateEditableSnapPolicy(value, { area, stateCodes }) {
+  const errors = [];
+  if (!matchesKeys(value, POLICY_KEYS)) return ['Policy package must contain the supported SNAP fields only.'];
+  if (!/^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/.test(value.id)) errors.push('Use a new lowercase rule-set ID.');
+  if (value.program !== 'SNAP') errors.push('Only SNAP policy packages are executable by this rules engine today.');
+  if (typeof value.area !== 'string' || value.area.trim().length < 2 || value.area.length > 120 || value.area !== area) {
+    errors.push('Policy area must match this agency’s configured SNAP rule family.');
+  }
+  if (!Array.isArray(value.stateCodes) || value.stateCodes.length === 0
+    || value.stateCodes.length !== stateCodes.length
+    || value.stateCodes.some((code) => typeof code !== 'string' || !STATE_CODES.has(code))
+    || new Set(value.stateCodes).size !== value.stateCodes.length
+    || [...value.stateCodes].sort().join(',') !== [...stateCodes].sort().join(',')) {
+    errors.push('Jurisdictions must exactly match the agency’s configured SNAP rule family.');
+  }
+  if (!matchesKeys(value.effective, ['from', 'to']) || !isoDate(value.effective.from)
+    || !isoDate(value.effective.to) || value.effective.from > value.effective.to) {
+    errors.push('Effective dates must be real, ordered YYYY-MM-DD dates.');
+  }
+  if (!Array.isArray(value.sources) || value.sources.length === 0 || value.sources.length > 20
+    || value.sources.some((source) => !matchesKeys(source, ['title', 'url'])
+      || typeof source.title !== 'string' || source.title.trim().length < 3 || source.title.length > 200
+      || !validPublicHttpsUrl(source.url))) {
+    errors.push('Provide 1 to 20 titled HTTPS source links on public hosts. The app does not fetch or validate source content.');
+  }
+  for (const name of ['grossMonthlyIncomeLimit', 'netMonthlyIncomeLimit', 'maximumAllotment']) {
+    const table = value[name];
+    if (!matchesKeys(table, TABLE_KEYS) || !matchesKeys(table.bySize, ['1', '2', '3', '4', '5', '6', '7', '8'])
+      || Object.values(table.bySize).some((number) => !integerIn(number))
+      || !integerIn(table.eachAdditionalMember)) errors.push(`${name} must contain valid whole-dollar household-size values.`);
+  }
+  const deductions = value.standardDeduction;
+  if (!matchesKeys(deductions, ['bySize', 'sixOrMoreMembers'])
+    || !matchesKeys(deductions.bySize, ['1', '2', '3', '4', '5'])
+    || Object.values(deductions.bySize).some((number) => !integerIn(number))
+    || !integerIn(deductions.sixOrMoreMembers)) {
+    errors.push('standardDeduction must contain valid whole-dollar values.');
+  }
+  for (const name of NUMERIC_KEYS) {
+    const percent = ['earnedIncomeDeductionPercent', 'householdSharePercent', 'excessShelterHalfIncomePercent'].includes(name);
+    if (!integerIn(value[name], name === 'processingDays' ? 1 : 0,
+      percent ? 100 : name === 'processingDays' ? 365 : 1000000)) {
+      errors.push(`${name} must be a supported whole number${percent ? ' from 0 to 100' : ''}.`);
+    }
+  }
+  if (!matchesKeys(value.citations, CITATION_KEYS)
+    || Object.values(value.citations).some((citation) => typeof citation !== 'string' || citation.trim().length < 3 || citation.length > 500)) {
+    errors.push('Every supported SNAP calculation field needs a specific legal citation.');
+  }
+  if (errors.length > 0) return errors;
+  return validateRuleSet(value);
+}
+

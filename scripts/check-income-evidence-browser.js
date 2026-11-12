@@ -11,7 +11,9 @@ const app = await startTestServer({ aiProviderAdapters: [{
   id: 'synthetic-evidence', displayName: 'Synthetic Evidence Reviewer',
   capabilities: ['text', 'vision', 'structured-output'], tasks: ['income_extraction', 'explanation'],
   validateModelId: (id) => id === 'synthetic-v1',
-  generate: async () => ({ schemaVersion: 'rules-assistance-v1', summary: 'Review the cited income and benefit derivation.', flags: [] }),
+  generate: async ({ schemaVersion }) => schemaVersion === 'policy-impact-assistance-v1'
+    ? { schemaVersion, summary: 'The synthetic scenarios show the expected policy version difference.', flags: [] }
+    : { schemaVersion, summary: 'Review the cited income and benefit derivation.', flags: [] },
   extractIncomeEvidence: async () => ({ schemaVersion: 'income-extraction-v1', items: [{
     documentIndex: 0, grossPayCents: 110000, payFrequency: 'monthly',
     payPeriodStart: '2026-10-01', payPeriodEnd: '2026-10-31', payDate: '2026-10-31', confidence: 0.99, pageNumber: 1,
@@ -119,6 +121,32 @@ try {
   await evaluate("[...document.querySelectorAll('#detail button')].find(b=>b.textContent==='Evaluate rules and configured AI assistance').click()");
   await wait("document.querySelector('#rules-engine-status')?.textContent.includes('LLM assistance: completed')");
   assert.match(await evaluate("document.querySelector('#rules-engine-status').textContent"), /Alternative-result check: unsat/);
+  assert.equal(await evaluate("document.querySelector('#policy-control-link')?.hidden"), false);
+  await send('Page.navigate', { url: `${app.baseUrl}/policy-admin.html` });
+  await wait("document.querySelector('#stage-form')!==null");
+  await checkWidths();
+  await evaluate(`(() => {
+    const input=document.querySelector('#policy-json');
+    const policy=JSON.parse(input.value);
+    policy.id='snap-fy2028-browser-test';
+    policy.effective={from:'2027-10-01',to:'2028-09-30'};
+    policy.grossMonthlyIncomeLimit.bySize['1']+=5;
+    policy.sources=[{title:'Synthetic UI-test source; not independently verified',url:'https://www.ecfr.gov/current/title-7/section/273.9'}];
+    input.value=JSON.stringify(policy);input.dispatchEvent(new Event('input',{bubbles:true}));
+    document.querySelector('#stage-form').requestSubmit();
+  })()`);
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — staged')");
+  await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Run synthetic impact test').click()");
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — tested')");
+  await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Open latest test evidence').click()");
+  await wait("document.querySelector('#revision-list')?.textContent.includes('Impact test completed')");
+  await evaluate(`(() => {
+    const card=[...document.querySelectorAll('.policy-card')].find(c=>c.textContent.includes('snap-fy2028-browser-test — tested'));
+    card.querySelector('input[type=checkbox]').click();
+    card.querySelector('textarea').value='Reviewed the policy sources and approved the synthetic scenario results.';
+    card.querySelector('form').requestSubmit();
+  })()`);
+  await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — activated')");
   await mkdir('generated-artifacts', { recursive: true });
   const screenshot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 75 });
   await writeFile('generated-artifacts/income-staff-review.jpg', Buffer.from(screenshot.data, 'base64'));

@@ -77,6 +77,52 @@ CREATE TABLE IF NOT EXISTS ai_income_actions (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS ai_income_action_inflight ON ai_income_actions (case_id) WHERE status = 'started';
 
+CREATE TABLE IF NOT EXISTS policy_revisions (
+  id TEXT PRIMARY KEY,
+  agency_id TEXT NOT NULL,
+  program TEXT NOT NULL CHECK (program = 'SNAP'),
+  rule_set_id TEXT NOT NULL,
+  policy_json TEXT NOT NULL CHECK (length(policy_json) <= 65536),
+  policy_hash TEXT NOT NULL,
+  sources_json TEXT NOT NULL,
+  supersedes_json TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('staged', 'tested', 'activated', 'superseded')),
+  latest_test_id TEXT,
+  created_by TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  activated_by TEXT,
+  activated_at TEXT,
+  source_review_note TEXT
+);
+CREATE INDEX IF NOT EXISTS policy_revisions_order ON policy_revisions (created_at, id);
+CREATE INDEX IF NOT EXISTS policy_revisions_status ON policy_revisions (program, status);
+
+CREATE TABLE IF NOT EXISTS policy_test_runs (
+  id TEXT PRIMARY KEY,
+  agency_id TEXT NOT NULL,
+  policy_revision_id TEXT NOT NULL REFERENCES policy_revisions(id),
+  policy_hash TEXT NOT NULL,
+  baseline_manifest_json TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('started', 'completed', 'failed')),
+  llm_status TEXT NOT NULL CHECK (llm_status IN ('pending', 'disabled', 'completed', 'failed', 'not_called')),
+  llm_provider_id TEXT,
+  llm_model_id TEXT,
+  prompt_version TEXT,
+  prompt_hash TEXT,
+  instructions_text TEXT,
+  llm_input_json TEXT CHECK (llm_input_json IS NULL OR length(llm_input_json) <= 65536),
+  llm_output_json TEXT CHECK (llm_output_json IS NULL OR length(llm_output_json) <= 65536),
+  llm_output_hash TEXT,
+  llm_authority_json TEXT,
+  artifact_json TEXT CHECK (artifact_json IS NULL OR length(artifact_json) <= 16777216),
+  artifact_hash TEXT,
+  error_code TEXT,
+  actor TEXT NOT NULL,
+  started_at TEXT NOT NULL,
+  completed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS policy_test_runs_revision ON policy_test_runs (policy_revision_id, started_at);
+
 CREATE TABLE IF NOT EXISTS rules_engine_runs (
   id TEXT PRIMARY KEY,
   case_id INTEGER NOT NULL REFERENCES cases (id),
