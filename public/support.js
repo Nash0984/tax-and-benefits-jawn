@@ -456,6 +456,17 @@ function guidanceEditor(edit) {
     h('button', { type: 'submit', class: 'support-button', disabled: state.busy }, 'Submit for independent review'),
     button('Cancel', () => { state.guidanceEditor = null; render(); }, 'support-button support-button-secondary')));
 }
+function guidanceAnchorId(id) {
+  return `support-guidance-${String(id).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+}
+function guidanceStatusLabel(status) {
+  return ({
+    approved: 'Approved',
+    pending_review: 'Pending review',
+    withdrawn: 'Withdrawn',
+    not_approved: 'Not approved',
+  })[status] || 'Status unavailable';
+}
 function guidanceCard(item, revision, adminView) {
   const pending = item.pendingRevision;
   const editSource = revision || item.revisions?.[0];
@@ -527,13 +538,16 @@ function guidanceCard(item, revision, adminView) {
     }, 'support-button support-button-secondary')));
   }
   if (adminView && item.replacesGuidance) {
-    cards.push(h('div', { class: 'support-panel-warning' },
-      `Submitted as a replacement for withdrawn guidance: ${item.replacesGuidance.title}. This item has its own review and approval history.`));
+    cards.push(h('div', { class: 'support-panel-warning support-guidance-related' },
+      'Replaces withdrawn guidance: ',
+      h('a', { href: `#${guidanceAnchorId(item.replacesGuidance.id)}` }, item.replacesGuidance.title),
+      '. This item has its own review and approval history.'));
   }
   if (adminView && item.replacedBy?.length) {
-    cards.push(h('div', { class: 'support-panel-warning' },
+    cards.push(h('div', { class: 'support-panel-warning support-guidance-related' },
       ...item.replacedBy.map((successor) => h('p', {},
-        `Replacement: ${successor.title} · ${successor.status.replace('_', ' ')}`))));
+        `Replacement · ${guidanceStatusLabel(successor.status)}: `,
+        h('a', { href: `#${guidanceAnchorId(successor.id)}` }, successor.title)))));
   }
   const revisions = adminView ? h('details', { class: 'support-reference' },
     h('summary', {}, `Revision history (${item.revisions.length})`),
@@ -545,7 +559,10 @@ function guidanceCard(item, revision, adminView) {
       h('p', {}, `${entry.title} · ${entry.jurisdiction}`),
       h('p', {}, entry.content),
       h('small', {}, `Submitted by ${entry.createdBy} · ${dateTime(entry.createdAt)}${entry.reviewer ? ` · reviewed by ${entry.reviewer} ${dateTime(entry.approvedAt)}` : ''}`))))) : null;
-  return h('div', { class: 'support-guidance-entry' }, ...cards, revisions);
+  return h('div', {
+    class: 'support-guidance-entry',
+    ...(adminView ? { id: guidanceAnchorId(item.id), tabindex: '-1' } : {}),
+  }, ...cards, revisions);
 }
 async function reviewGuidance(id, revisionId, decision) {
   setBusy(true);
