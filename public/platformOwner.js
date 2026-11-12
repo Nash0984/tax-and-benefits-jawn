@@ -318,7 +318,10 @@ function sourceRecord(source, onSaved) {
     value: source.transferReference,
   });
   const reviewSelect = h('select', { class: 'input input-wide', id: `source-review-${source.id}`, name: 'sourceReviewStatus' },
-    ...Object.entries(SOURCE_REVIEW_LABELS).map(([value, label]) => h('option', {
+    ...(source.sourceReviewStatus === 'do_not_use'
+      ? [h('option', { value: 'do_not_use', selected: true, disabled: true }, 'Do not use — existing state; chat approval required')]
+      : []),
+    ...Object.entries(SOURCE_REVIEW_LABELS).filter(([value]) => value !== 'do_not_use').map(([value, label]) => h('option', {
       value,
       selected: value === source.sourceReviewStatus,
     }, label)));
@@ -371,7 +374,7 @@ function sourceRecord(source, onSaved) {
     }
   } },
     h('div', { class: 'owner-source-fields' },
-      labelledField('Source review', reviewSelect, 'A checked citation is not a legal approval or an active rule.', reviewSelect.id),
+      labelledField('Source review', reviewSelect, 'A checked citation is not a legal approval or active rule. Rejection requires owner approval through the chat popup.', reviewSelect.id),
       labelledField(source.sourceKind === 'google_drive' ? 'Artifact integration status' : 'Code transfer status', transferSelect,
         source.sourceKind === 'google_drive'
           ? 'Use “Ported” only after content or a structured record is integrated into this application.'
@@ -516,6 +519,152 @@ function ruleSourceRegistrySection() {
   return section;
 }
 
+function authorityRecord(record) {
+  const details = h('details', { class: 'owner-source-details owner-authority-record' });
+  details.append(h('summary', { class: 'owner-source-summary' },
+    h('span', { class: 'owner-source-title' }, text(record.citation, 'Citation not provided')),
+    h('span', { class: 'owner-source-badges' },
+      h('span', { class: 'owner-source-badge' }, text(record.program)),
+      h('span', { class: 'owner-source-badge owner-source-badge-muted' }, text(record.jurisdiction)),
+      h('span', { class: 'owner-source-badge owner-source-badge-muted' }, text(record.verificationGrade)))));
+
+  const fields = [
+    ['Topic', record.topic],
+    ['Recorded status', record.status],
+    ['Original verification note', record.verificationTier],
+    ['Baseline relationship', record.baselineRelationship],
+    ['URL verification note', record.urlVerificationNote],
+    ['Source file row', String(record.sourceRow)],
+    ['Source file modified', dateTime(record.sourceModifiedAt)],
+    ['Source SHA-256', record.sourceSha256],
+    ['Record SHA-256', record.sourceRecordHash],
+  ];
+  const primarySource = record.safePrimarySourceUrl
+    ? h('a', {
+      href: record.safePrimarySourceUrl,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    }, record.safePrimarySourceUrl)
+    : h('span', {}, text(record.primarySourceUrl, 'No source URL recorded'),
+      record.primarySourceUrl ? ' · not linked because it is not a safe HTTPS URL' : '');
+  details.append(h('div', { class: 'owner-source-body' },
+    h('dl', { class: 'owner-source-meta' }, ...fields.map(([label, value]) => h('div', {},
+      h('dt', {}, label),
+      h('dd', {}, text(value))))),
+    h('div', { class: 'owner-authority-notes' },
+      h('h4', {}, 'Existing evidence and notes'),
+      h('p', {}, text(record.notes, 'No notes in this row.')),
+      h('h4', {}, 'Primary source URL'),
+      h('p', { class: 'owner-authority-url' }, primarySource)),
+    h('p', { class: 'owner-authority-lineage' }, `Imported from ${record.sourceFileName}, row ${record.sourceRow}. Original source fields and verification status are preserved.`)));
+  return details;
+}
+
+function authorityRegistrySection() {
+  let filters = { search: '', program: '', jurisdiction: '', verificationTier: '' };
+  let offset = 0;
+  const limit = 20;
+  const content = h('div', { class: 'owner-source-results', 'aria-live': 'polite', 'aria-busy': 'true' });
+  const search = h('input', {
+    class: 'input input-wide',
+    id: 'authority-search',
+    type: 'search',
+    maxlength: '200',
+    placeholder: 'Search citations, topics, and evidence notes',
+  });
+  const program = h('select', { class: 'input input-wide', id: 'authority-program' }, h('option', { value: '' }, 'All programs'));
+  const jurisdiction = h('select', { class: 'input input-wide', id: 'authority-jurisdiction' }, h('option', { value: '' }, 'All jurisdictions'));
+  const verificationTier = h('select', { class: 'input input-wide', id: 'authority-tier' },
+    h('option', { value: '' }, 'All verification tiers'));
+  const status = h('p', { class: 'owner-source-count', role: 'status', 'aria-live': 'polite' });
+  const sourceMetadata = h('p', { class: 'owner-authority-source', role: 'status' }, 'Loading source snapshot details…');
+  const previous = h('button', { type: 'button', class: 'button button-secondary' }, 'Previous');
+  const next = h('button', { type: 'button', class: 'button button-secondary' }, 'Next');
+  const pagination = h('div', { class: 'owner-source-pagination' }, previous, next);
+
+  async function loadRecords() {
+    content.setAttribute('aria-busy', 'true');
+    content.replaceChildren(h('p', { role: 'status' }, 'Loading authority records…'));
+    try {
+      const params = new URLSearchParams();
+      Object.entries({ ...filters, limit, offset }).forEach(([key, value]) => {
+        if (value !== '' && value !== undefined) params.set(key, String(value));
+      });
+      const result = await api(`/api/platform/authority-records?${params.toString()}`);
+      const records = Array.isArray(result?.records) ? result.records : [];
+      const source = result?.source || {};
+      const sourceNodes = [
+        h('span', {}, `Source file: ${text(source.fileName)} · modified ${dateTime(source.modifiedAt)} · SHA-256 `),
+        h('code', {}, text(source.sha256)),
+      ];
+      if (source.url) sourceNodes.push(h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, 'Open original Drive file'));
+      sourceMetadata.replaceChildren(...sourceNodes);
+      const setOptions = (select, values, label, currentValue) => {
+        select.replaceChildren(h('option', { value: '' }, label),
+          ...values.map((value) => h('option', { value, selected: value === currentValue }, value)));
+      };
+      setOptions(program, result.programs || [], 'All programs', filters.program);
+      setOptions(jurisdiction, result.jurisdictions || [], 'All jurisdictions', filters.jurisdiction);
+      setOptions(verificationTier, result.verificationGrades || [], 'All verification tiers', filters.verificationTier);
+      const from = result.total ? result.offset + 1 : 0;
+      const to = Math.min(result.total, result.offset + result.limit);
+      const counts = result.verificationCounts || {};
+      status.textContent = `${from}–${to} of ${result.total} matching authority rows · ${result.totalRecords} imported · A ${counts['TIER-A'] || 0} · B ${counts['TIER-B'] || 0} · C ${counts['TIER-C'] || 0} · D ${counts['TIER-D'] || 0}`;
+      previous.disabled = result.offset <= 0;
+      next.disabled = result.offset + result.limit >= result.total;
+      content.replaceChildren(records.length
+        ? h('div', { class: 'owner-source-list' }, ...records.map(authorityRecord))
+        : h('div', { class: 'owner-source-empty' },
+          h('strong', {}, 'No matching authority rows'),
+          h('span', {}, 'Change the filters or search terms to see other imported records.')));
+    } catch (error) {
+      content.replaceChildren(h('div', { class: 'owner-history-error' },
+        h('strong', {}, 'Authority register could not be loaded'),
+        h('p', {}, error.message || 'Retry to load the imported source records.'),
+        h('button', { type: 'button', class: 'button button-secondary', onclick: loadRecords }, 'Retry register')));
+      status.textContent = 'Authority register unavailable';
+    } finally {
+      content.setAttribute('aria-busy', 'false');
+    }
+  }
+
+  const filterForm = h('form', { class: 'owner-source-filter-form', onsubmit: (event) => {
+    event.preventDefault();
+    filters = {
+      search: search.value.trim(),
+      program: program.value,
+      jurisdiction: jurisdiction.value,
+      verificationTier: verificationTier.value,
+    };
+    offset = 0;
+    loadRecords();
+  } },
+    labelledField('Search', search, null, search.id),
+    labelledField('Program', program, null, program.id),
+    labelledField('Jurisdiction', jurisdiction, null, jurisdiction.id),
+    labelledField('Recorded evidence tier', verificationTier, null, verificationTier.id),
+    h('div', { class: 'owner-form-actions' }, h('button', { type: 'submit', class: 'button' }, 'Apply filters')));
+  previous.addEventListener('click', () => { offset = Math.max(0, offset - limit); loadRecords(); });
+  next.addEventListener('click', () => { offset += limit; loadRecords(); });
+
+  const section = h('section', { class: 'owner-card owner-source-registry', 'aria-labelledby': 'owner-authority-title' },
+    h('div', { class: 'owner-section-heading owner-source-heading' },
+      h('div', {}, h('span', { class: 'owner-kicker' }, 'IMPORTED LEGAL AUTHORITY EVIDENCE'),
+        h('h2', { id: 'owner-authority-title' }, 'Existing SNAP and Medicaid authority register'),
+        h('p', { class: 'owner-section-copy' }, 'The original authority rows, verification tiers, citations, and notes are preserved for rules-as-code work. Filter by program, jurisdiction, tier, or search the recorded evidence.')),
+      h('span', { class: 'owner-count' }, 'OWNER ONLY')),
+    h('div', { class: 'owner-rule-note owner-source-warning' },
+      h('strong', {}, 'All rows retained · no rules rejected or activated'),
+      h('span', {}, 'This is the existing source register, not a current-law guarantee or executable policy. Previous verification notes are carried forward as recorded; disputed, incomplete, and non-HTTPS source entries remain visible. Rule rejection requires your approval through the chat popup.')),
+    sourceMetadata,
+    filterForm,
+    status,
+    content,
+    pagination);
+  loadRecords();
+  return section;
+}
+
 function renderOwner(session) {
   setHeader({ signOut: true, signedInLabel: 'Platform owner' });
   const agencies = Array.isArray(session.agencies) ? session.agencies : [];
@@ -613,6 +762,7 @@ function renderOwner(session) {
         accessForm)),
     session.activeAccess ? renderActiveAccess(session.activeAccess) : null,
     ruleSourceRegistrySection(),
+    authorityRegistrySection(),
     h('section', { class: 'owner-card owner-history-card', 'aria-labelledby': 'owner-history-title' },
       h('div', { class: 'owner-section-heading owner-history-heading' },
         h('div', {}, h('span', { class: 'owner-kicker' }, 'ACCOUNTABILITY RECORD'), h('h2', { id: 'owner-history-title' }, 'Platform access history'),

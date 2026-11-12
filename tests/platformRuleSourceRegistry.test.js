@@ -138,6 +138,20 @@ test('source review and transfer fields reject incomplete evidence and unsafe UR
     });
     assert.equal(response.status, 400, response.text);
   }
+  const rejection = await app.call(`/api/platform/rule-sources/${source.id}`, {
+    method: 'POST',
+    body: {
+      sourceReviewStatus: 'do_not_use',
+      transferStatus: 'not_started',
+      primarySourceUrl: 'https://example.gov/policy',
+      citation: 'Specific official section and page.',
+      reviewNote: 'The owner has not approved rejecting this rule.',
+      transferReference: '',
+      reason: 'A rejection needs chat approval.',
+    },
+  });
+  assert.equal(rejection.status, 409);
+  assert.equal(rejection.json.error, 'owner_chat_confirmation_required');
   const unchanged = await app.call(`/api/platform/rule-sources?repository=income-verification-screens`);
   assert.equal(unchanged.json.sources[0].sourceReviewStatus, 'unreviewed');
   assert.equal(verifyAuditLog(app.db).ok, true);

@@ -120,6 +120,7 @@ function safePrimarySourceUrl(value) {
 }
 
 function mapRecord(row) {
+  const tierMatch = row.verification_tier.match(/^TIER-[A-Z]/i);
   return {
     id: row.id,
     sourceRow: row.source_row,
@@ -131,6 +132,7 @@ function mapRecord(row) {
     status: row.status,
     notes: row.notes,
     verificationTier: row.verification_tier,
+    verificationGrade: tierMatch ? tierMatch[0].toUpperCase() : 'OTHER',
     primarySourceUrl: row.primary_source_url,
     safePrimarySourceUrl: safePrimarySourceUrl(row.primary_source_url),
     urlVerificationNote: row.url_verification_note,
@@ -250,12 +252,12 @@ export function createAuthorityRegistry({ db, requireOwner, clock = () => new Da
 
   function list(clerkId, filters = {}) {
     requireOwner(clerkId);
-    const allowedKeys = ['search', 'program', 'jurisdiction', 'verificationTier', 'status', 'limit', 'offset'];
+    const allowedKeys = ['search', 'program', 'jurisdiction', 'verificationTier', 'limit', 'offset'];
     if (!filters || Array.isArray(filters) || typeof filters !== 'object'
       || Object.keys(filters).some((key) => !allowedKeys.includes(key))) {
       fail(400, 'invalid_authority_filter', 'Only the listed source-register filters are accepted.');
     }
-    for (const key of ['search', 'program', 'jurisdiction', 'verificationTier', 'status']) {
+    for (const key of ['search', 'program', 'jurisdiction', 'verificationTier']) {
       if (filters[key] !== undefined && (typeof filters[key] !== 'string' || filters[key].length > 200)) {
         fail(400, 'invalid_authority_filter', `The ${key} filter is invalid or too long.`);
       }
@@ -266,6 +268,9 @@ export function createAuthorityRegistry({ db, requireOwner, clock = () => new Da
       || !Number.isInteger(offset) || offset < 0 || offset > 10000) {
       fail(400, 'invalid_authority_filter', 'The result page is out of range.');
     }
+    if (filters.verificationTier && !['TIER-A', 'TIER-B', 'TIER-C', 'TIER-D', 'OTHER'].includes(filters.verificationTier)) {
+      fail(400, 'invalid_authority_filter', 'Choose a listed verification tier.');
+    }
     const allRows = db.prepare(`SELECT * FROM platform_authority_record
       WHERE source_file_id=? ORDER BY source_row ASC`).all(AUTHORITY_REGISTER_SOURCE.fileId);
     const all = allRows.map(mapRecord);
@@ -273,8 +278,7 @@ export function createAuthorityRegistry({ db, requireOwner, clock = () => new Da
     const filtered = all.filter((record) => {
       if (filters.program && record.program.toLocaleLowerCase() !== filters.program.toLocaleLowerCase()) return false;
       if (filters.jurisdiction && record.jurisdiction.toLocaleLowerCase() !== filters.jurisdiction.toLocaleLowerCase()) return false;
-      if (filters.verificationTier && record.verificationTier !== filters.verificationTier) return false;
-      if (filters.status && record.status !== filters.status) return false;
+      if (filters.verificationTier && record.verificationGrade !== filters.verificationTier) return false;
       if (!search) return true;
       return [
         record.citation, record.program, record.jurisdiction, record.topic, record.status, record.notes,
@@ -286,6 +290,8 @@ export function createAuthorityRegistry({ db, requireOwner, clock = () => new Da
       WHERE source_file_id=? AND source_sha256=?`)
       .get(AUTHORITY_REGISTER_SOURCE.fileId, AUTHORITY_REGISTER_SOURCE.sha256);
     const distinct = (key) => [...new Set(all.map((record) => record[key]).filter(Boolean))].sort();
+    const verificationCounts = Object.fromEntries(['TIER-A', 'TIER-B', 'TIER-C', 'TIER-D', 'OTHER']
+      .map((grade) => [grade, all.filter((record) => record.verificationGrade === grade).length]));
     return {
       total: filtered.length,
       totalRecords: all.length,
@@ -293,7 +299,8 @@ export function createAuthorityRegistry({ db, requireOwner, clock = () => new Da
       offset,
       programs: distinct('program'),
       jurisdictions: distinct('jurisdiction'),
-      verificationTiers: distinct('verificationTier'),
+      verificationGrades: ['TIER-A', 'TIER-B', 'TIER-C', 'TIER-D', 'OTHER'].filter((grade) => verificationCounts[grade] > 0),
+      verificationCounts,
       statuses: distinct('status'),
       source: {
         fileId: snapshot.source_file_id,

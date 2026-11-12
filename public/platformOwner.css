@@ -425,6 +425,13 @@
 .owner-source-empty span { color: #6b7b72; font-size: 14px; }
 .owner-source-pagination { display: flex; justify-content: space-between; padding: 16px 24px 20px; }
 .owner-source-pagination button:disabled { opacity: .48; cursor: not-allowed; }
+.owner-authority-notes { margin-top: 14px; }
+.owner-authority-notes p { margin: 5px 0 12px; color: #465a4d; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.owner-authority-url { overflow-wrap: anywhere; }
+.owner-authority-url a { color: #255f50; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.owner-authority-lineage, .owner-authority-source { color: #61746a; font-size: 12px; overflow-wrap: anywhere; }
+.owner-authority-source { padding: 0 24px; }
+.owner-authority-source code { font: 11px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace; }
 
 @media (max-width: 900px) {
   .owner-shell { width: min(100% - 36px, 760px); padding-top: 32px; }
@@ -470,6 +477,7 @@
   .owner-source-body { padding: 0 18px 18px; }
   .owner-source-meta, .owner-source-fields { grid-template-columns: 1fr; }
   .owner-source-form { padding: 14px; }
+  .owner-authority-source { padding-inline: 18px; }
   .owner-source-pagination { gap: 10px; padding-inline: 18px; }
   .owner-source-pagination .button { flex: 1; }
   .owner-source-count { padding-inline: 18px; }

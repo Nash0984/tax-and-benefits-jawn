@@ -164,6 +164,9 @@ export function createRuleSourceRegistry({ db, requireOwner, clock = () => new D
     if (!REVIEW_STATUSES.has(input.sourceReviewStatus) || !TRANSFER_STATUSES.has(input.transferStatus)) {
       fail(400, 'invalid_rule_source_update', 'Choose a listed review and transfer status.');
     }
+    if (input.sourceReviewStatus === 'do_not_use') {
+      fail(409, 'owner_chat_confirmation_required', 'Do not reject or suppress this rule here. Ask the platform owner for approval through the chat popup first.');
+    }
     const sourceUrlValue = safeSourceUrl(input.primarySourceUrl);
     const citation = textField(input.citation, 'Citation', { max: 1200 });
     const reviewNote = textField(input.reviewNote, 'Review note', { max: 1000 });
