@@ -3,7 +3,6 @@ import { createHash, randomUUID } from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
-import { verifyAuditLog } from '../audit/auditLog.js';
 import { readStaffAccessHistory } from '../audit/staffAccessHistory.js';
 import { createApplicationService } from '../applications/applicationService.js';
 import { createIncomeSourceAdapterRegistry } from '../income/incomeEvidence.js';
@@ -36,6 +35,7 @@ import { PLATFORM_ACCESS_MS, PLATFORM_REASONS } from '../platform/platformOwner.
 import { normalizeStaffInviteEmail, staffAccessUrlForRequest } from '../messaging/resendStaffInvite.js';
 import { registerApplicantRoutes } from './routes/applicantRoutes.js';
 import { registerSupportRoutes } from './routes/supportRoutes.js';
+import { registerCaseRoutes } from './routes/caseRoutes.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -130,10 +130,6 @@ function checkRequestOrigin(request, allowedHostnames) {
     }
     if (originHost !== host) throw new AppError(403, 'origin_not_allowed', 'The request came from another site.');
   }
-}
-
-function safeFileName(name) {
-  return name.replace(/[^A-Za-z0-9._ -]/g, '_').slice(0, 120);
 }
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
@@ -379,7 +375,6 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     aiProviderSettings,
     currentRuntime,
   });
-
   publicRoute('GET', '/api/programs', async () => ({
     status: 200,
     body: { ...PROGRAM_DIRECTORY_METADATA, programs: listProgramDirectory() },
@@ -669,57 +664,14 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     return { status: 200, body: staffAuth.setDisabled(match[1], input.disabled, `staff:${user.id}`) };
   });
 
-  route('GET', '/api/cases', async () => ({ status: 200, body: { cases: cases.listCases() } }));
-  route('GET', '/api/cases/([0-9]+)', async (match) => ({ status: 200, body: cases.getCase(idOf(match)) }));
-  route('GET', '/api/cases/([0-9]+)/rules-evaluations/([a-f0-9-]{36})', async (match) => ({
-    status: 200, body: rulesEngine.readRun(idOf(match), match[2]),
-  }));
-  route('GET', '/api/cases/([0-9]+)/income-ai-actions/([a-f0-9-]{36})', async (match) => ({
-    status: 200, body: cases.getIncomeAiAction(idOf(match), match[2]),
-  }));
-  route('POST', '/api/cases/([0-9]+)/evaluate', async (match, _request, user) => ({
-    status: 200, body: await cases.evaluateRules(idOf(match), user.displayName),
-  }));
-  route('PATCH', '/api/cases/([0-9]+)/household', async (match, request, user) => ({
-    status: 200,
-    body: cases.updateHousehold(idOf(match), await readJson(request), user.displayName),
-  }));
-  route('POST', '/api/cases/([0-9]+)/income/confirm', async (match, request, user) => ({
-    status: 200,
-    body: await cases.confirmIncome(idOf(match), await readJson(request), user.displayName),
-  }));
-  route('POST', '/api/cases/([0-9]+)/decision', async (match, request, user) => {
-    const body = await readJson(request);
-    const result = await cases.decide(idOf(match), { ...body, idempotencyKey: request.headers['idempotency-key'] }, user.displayName);
-    return { status: result.replayed ? 200 : 201, body: result.case };
-  });
-  route('POST', '/api/cases/([0-9]+)/escalate', async (match, request, user) => ({
-    status: 200,
-    body: cases.escalate(idOf(match), await readJson(request), user.displayName),
-  }));
-  route('POST', '/api/cases/([0-9]+)/release', async (match, _request, user) => ({
-    status: 200,
-    body: cases.releaseEscalation(idOf(match), user.displayName),
-  }));
-  route('POST', '/api/cases/([0-9]+)/reopen', async (match, request, user) => ({
-    status: 200,
-    body: cases.reopen(idOf(match), await readJson(request), user.displayName),
-  }));
-  route('GET', '/api/audit/verify', async () => ({ status: 200, body: verifyAuditLog(dbForRequest) }));
-
-  route('GET', '/api/documents/([0-9]+)', async (match) => {
-    const row = dbForRequest.prepare('SELECT original_name, content_type, stored_name FROM documents WHERE id = ?').get(Number(match[1]));
-    if (!row) throw new AppError(404, 'document_not_found', 'That document does not exist.');
-    return {
-      status: 200,
-      raw: documentStoreForRequest.read(row.stored_name),
-      headers: {
-        'content-type': row.content_type,
-        'content-disposition': `inline; filename="${safeFileName(row.original_name)}"`,
-        'content-security-policy': 'sandbox',
-        'cache-control': 'no-store',
-      },
-    };
+  registerCaseRoutes({
+    route,
+    readJson,
+    idOf,
+    cases,
+    rulesEngine,
+    dbForRequest,
+    documentStoreForRequest,
   });
 
   if (abawdRules) {
