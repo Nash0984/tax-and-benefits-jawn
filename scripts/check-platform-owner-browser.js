@@ -92,6 +92,9 @@ try {
   assert.equal(platform.hasOwner(), true);
   assert.equal(await evaluate("document.querySelector('#owner-setup-code')===null"), true);
   await wait("document.querySelector('#owner-history')?.getAttribute('aria-busy')==='false'");
+  await wait("document.querySelector('#owner-source-title')?.textContent==='Rules and provenance registry'");
+  await wait("document.querySelector('#owner-authority-title')?.textContent==='Existing SNAP and Medicaid authority register'");
+  await wait("[...document.querySelectorAll('.owner-source-results')].length===2&&[...document.querySelectorAll('.owner-source-results')].every((element)=>element.getAttribute('aria-busy')==='false')");
   for (const width of [390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `No overflow at ${width}px`);
