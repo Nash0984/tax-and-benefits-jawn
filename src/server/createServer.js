@@ -567,6 +567,46 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   publicRoute('GET', '/api/platform/history', async (_match, request) => ({
     status: 200, body: requirePlatformService().history(request.staffClerkId),
   }));
+  publicRoute('GET', '/api/platform/rule-sources', async (_match, request) => {
+    const url = new URL(request.url, 'https://platform.internal');
+    const allowed = new Set(['search', 'repository', 'category', 'program', 'sourceReviewStatus', 'transferStatus', 'limit', 'offset']);
+    for (const key of url.searchParams.keys()) {
+      if (!allowed.has(key) || url.searchParams.getAll(key).length !== 1) {
+        throw new AppError(400, 'invalid_rule_source_filter', 'Use one value for each supported source filter.');
+      }
+    }
+    const numberFilter = (key, fallback, maximum) => {
+      const value = url.searchParams.get(key);
+      if (value === null) return fallback;
+      if (!/^\d{1,6}$/.test(value) || Number(value) > maximum) {
+        throw new AppError(400, 'invalid_rule_source_filter', `The ${key} filter is out of range.`);
+      }
+      return Number(value);
+    };
+    const filters = Object.fromEntries([...allowed]
+      .filter((key) => !['limit', 'offset'].includes(key) && url.searchParams.has(key))
+      .map((key) => [key, url.searchParams.get(key)]));
+    for (const [key, maximum] of [['search', 200], ['repository', 100], ['category', 80], ['program', 30]]) {
+      if ((filters[key] ?? '').length > maximum) {
+        throw new AppError(400, 'invalid_rule_source_filter', `The ${key} filter is too long.`);
+      }
+    }
+    if (filters.sourceReviewStatus && !['unreviewed', 'primary_source_checked', 'candidate_only', 'do_not_use'].includes(filters.sourceReviewStatus)) {
+      throw new AppError(400, 'invalid_rule_source_filter', 'Choose a listed source review status.');
+    }
+    if (filters.transferStatus && !['not_started', 'selected', 'ported', 'deferred'].includes(filters.transferStatus)) {
+      throw new AppError(400, 'invalid_rule_source_filter', 'Choose a listed transfer status.');
+    }
+    filters.limit = numberFilter('limit', 40, 100);
+    filters.offset = numberFilter('offset', 0, 10000);
+    return { status: 200, body: requirePlatformService().listRuleSources(request.staffClerkId, filters) };
+  });
+  publicRoute('GET', '/api/platform/rule-sources/([a-f0-9]{64})/history', async (match, request) => ({
+    status: 200, body: requirePlatformService().ruleSourceHistory(request.staffClerkId, match[1]),
+  }));
+  publicRoute('POST', '/api/platform/rule-sources/([a-f0-9]{64})', async (match, request) => ({
+    status: 200, body: requirePlatformService().updateRuleSource(request.staffClerkId, match[1], await readJson(request)),
+  }));
   publicRoute('POST', '/api/auth/signin', async (_match, request) => {
     if (staffAuthMode === 'clerk') throw new AppError(410, 'use_clerk', 'Use Clerk sign-in. Local staff passwords are no longer accepted.');
     limitRequest(signIns, request);

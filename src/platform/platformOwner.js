@@ -4,6 +4,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
+import { createRuleSourceRegistry } from './ruleSourceRegistry.js';
 
 export const PLATFORM_ACCESS_MS = 15 * 60 * 1000;
 export const PLATFORM_REASONS = Object.freeze([
@@ -36,7 +37,34 @@ export function openPlatformDatabase(path) {
     CREATE TABLE IF NOT EXISTS audit_log (
       seq INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, actor TEXT NOT NULL, event TEXT NOT NULL,
       case_id INTEGER, details_json TEXT NOT NULL, previous_hash TEXT NOT NULL, hash TEXT NOT NULL
-    );`);
+    );
+    CREATE TABLE IF NOT EXISTS platform_rule_source (
+      id TEXT PRIMARY KEY,
+      catalog_key TEXT NOT NULL,
+      repository TEXT NOT NULL,
+      branch TEXT NOT NULL,
+      commit_sha TEXT NOT NULL,
+      title TEXT NOT NULL,
+      category TEXT NOT NULL,
+      programs_json TEXT NOT NULL,
+      jurisdiction_scope TEXT NOT NULL,
+      paths_json TEXT NOT NULL,
+      notes TEXT NOT NULL,
+      source_review_status TEXT NOT NULL CHECK(source_review_status IN ('unreviewed','primary_source_checked','candidate_only','do_not_use')),
+      transfer_status TEXT NOT NULL CHECK(transfer_status IN ('not_started','selected','ported','deferred')),
+      primary_source_url TEXT NOT NULL DEFAULT '',
+      citation TEXT NOT NULL DEFAULT '',
+      review_note TEXT NOT NULL DEFAULT '',
+      transfer_reference TEXT NOT NULL DEFAULT '',
+      source_reviewed_by TEXT,
+      source_reviewed_at TEXT,
+      updated_at TEXT NOT NULL,
+      is_current INTEGER NOT NULL DEFAULT 1 CHECK(is_current IN (0,1))
+    );
+    CREATE INDEX IF NOT EXISTS platform_rule_source_current
+      ON platform_rule_source(is_current, repository, title);
+    CREATE INDEX IF NOT EXISTS platform_rule_source_catalog_key
+      ON platform_rule_source(catalog_key, commit_sha);`);
   if (path !== ':memory:') db.exec('PRAGMA journal_mode=WAL');
   return db;
 }
@@ -52,6 +80,7 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
     if (!owner) fail(403, 'platform_owner_required', 'Only the platform owner can do that.');
     return owner;
   }
+  const ruleSourceRegistry = createRuleSourceRegistry({ db, requireOwner, clock });
   function issueSetup() {
     return withTransaction(db, () => {
       if (hasOwner()) fail(409, 'platform_owner_already_set', 'Platform ownership is already established. Use the existing Clerk identity.');
@@ -160,5 +189,11 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
         documentId: Number.isSafeInteger(details.documentId) ? details.documentId : null };
     }) };
   }
-  return { hasOwner, ownerForClerk, requireOwner, issueSetup, claim, accessFor, begin, end, member, recordRequest, history };
+  return {
+    hasOwner, ownerForClerk, requireOwner, issueSetup, claim, accessFor, begin, end, member, recordRequest, history,
+    listRuleSources: ruleSourceRegistry.list,
+    updateRuleSource: ruleSourceRegistry.update,
+    ruleSourceHistory: ruleSourceRegistry.history,
+    ruleSourceRepositories: ruleSourceRegistry.repositories,
+  };
 }
