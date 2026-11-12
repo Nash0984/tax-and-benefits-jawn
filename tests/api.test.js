@@ -280,6 +280,8 @@ describe('applicant API', () => {
     assert.equal(consent.json.program, 'SNAP');
     assert.equal(consent.json.consentVersion, 'snap-income-consent-v2');
     assert.match(consent.json.consentText, /synthetic SNAP payroll source/i);
+    const documentNotice = await applicantCall('/api/applications/4826');
+    assert.match(documentNotice.json.incomeConsentNotices.uploaded_document, /staff will review the file/i);
     const wrongSourceConsent = await applicantCall('/api/applications/4826/documents', {
       method: 'POST',
       rawBody: PNG,
