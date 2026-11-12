@@ -1,4 +1,5 @@
 - [Agency data boundaries](agency-data-boundaries.md) — Keep exact-host selection, isolated stores, and per-agency rule bindings aligned.
+- [Project knowledge sources](project-knowledge-sources.md) — Keep live implementation evidence, owner decisions, research, memory, and task history in their distinct homes.
 - [Host-routing tests](host-routing-tests.md) — use a client that preserves an explicit Host header when verifying agency routing.
 - [Browser verification availability](browser-verification.md) — verify tester availability; installed Chromium can exercise real authentication without changing it.
 - [Build dependency licenses](build-dependency-licenses.md) — inspect the resolved dependency tree, including optional peers, before assuming a permissive toolchain.

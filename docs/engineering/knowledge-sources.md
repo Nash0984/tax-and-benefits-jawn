@@ -1,0 +1,45 @@
+# Project knowledge sources
+
+Last checked: 2026-11-12. This page is a navigation map, not a replacement for the sources it links to.
+
+## Canonical homes
+
+- `replit.md` contains Replit setup, current operating instructions, and engineering requirements.
+- `AGENTS.md` is the concise entry point for Codex-compatible agents; it points to the shared guidance instead of copying it.
+- `CLAUDE.md` contains product purpose, owner decisions and defaults with their reasons, plus the research map. Its implementation-status text is historical unless checked against current source.
+- `README.md` is the user-facing feature overview. Focused `docs/` pages describe technical boundaries and operating details.
+- `src/`, `public/`, `package.json`, `package-lock.json`, and `tests/` are the evidence for current implementation, dependencies, and tested behavior. Documentation summaries can lag.
+- `docs/research/` preserves research and proposals. `rules/` contains the app's rule data; citations and verification flags remain part of each rule. Research and source inventories do not themselves activate rules or prove runtime behavior.
+- `src/platform/ruleSourceCatalog.js` and its tests preserve prior portfolio and Google Drive inventories. Treat each repository, file version, verification tier, and transfer status separately; catalog presence does not mean code was copied or a rule was approved.
+- `.agents/memory/MEMORY.md` indexes durable agent lessons in focused topic files. It is not a substitute for current code or project instructions.
+- The project task list is the current task-status record. `handoff-income-verification-screens.md` is a historical handoff from 2026-11-09, not the current source of truth.
+- `docs/engineering/code-professionalization-inventory.md` is the existing focused code-structure inventory. Reuse it for prior file-boundary review rather than repeating that inventory.
+
+## Which source answers which question
+
+- Follow the user's current instruction for the requested scope. Durable owner decisions in `CLAUDE.md` are defaults and context, not a limit on future requests; update them when the owner changes a decision.
+- For what the app currently does, inspect live code, configuration, and relevant tests. For declared and locked dependencies, inspect `package.json` and `package-lock.json`.
+- For legal or policy claims, check the current primary authority and the applicable reviewed rule package. Neither old research nor a solver test proves that an encoding fully represents the law.
+- For a sibling repository, Drive item, or integration, verify that source directly before claiming it is available or integrated here. Existing inventories are leads to reuse, not proof of current contents.
+- Treat dated status tables, prior audits, and handoffs as historical evidence. Preserve them, but label conflicts and verify the live source before acting.
+
+## Conflicts recorded
+
+- `CLAUDE.md` and the 2026-11-09 handoff said “no dependencies.” Both are now labeled as stale; the current manifest and lockfile list 13 direct packages.
+- The pilot-status table in `CLAUDE.md` is explicitly marked historical. Its older “not done” entries are not current completion claims; check `README.md`, `replit.md`, source, and tests.
+- The handoff's former “source of truth” claim is replaced with a historical-context label and a pointer to the current task list and this map.
+
+## GitBook and GitHub check
+
+On 2026-11-12, the read-only GitHub remote was reachable. Before this local change, its `main` tree contained `CLAUDE.md` but no `AGENTS.md`, `CODEX.md`, GitBook configuration, GitBook references, or `.github` workflow/instruction files. This repository now has a short `AGENTS.md` entry point that links to shared guidance without duplicating it. The workspace scan likewise found no GitBook setup. The Google Drive search returned no GitBook-named file; broad full-text matches were unrelated documents. No GitBook integration was available, and the GitHub connector did not return a usable connection in this session.
+
+This verifies no repository-managed GitBook/GitHub synchronization was found. It does not reveal external GitBook workspace settings, so automatic synchronization cannot be confirmed or ruled out outside the repository. Treat GitBook as a documentation view, not as agent memory, unless an owner-provided workspace or configuration establishes otherwise.
+
+## Representative handoff checks
+
+- Dependency facts: `package.json` currently declares 13 direct packages, and `package-lock.json` locks them; `npm ls --depth=0 --omit=optional` resolved the direct package tree.
+- Program boundaries: `README.md`, `src/iee/agencyProfile.js`, `tests/ieeAdapters.test.js`, and `tests/agencyIsolation.test.js` confirm Medicaid is explicitly disabled rather than falling back to a SNAP adapter; check the specific route or adapter before making a capability claim.
+- Repository boundaries: `.agents/memory/live-code-project-boundaries.md` and `src/platform/ruleSourceCatalog.js` identify sibling code as separate candidates, not integrated features.
+- Prior research: consult `docs/research/`, the existing code-structure inventory, and the cataloged Drive/source-register variants before repeating discovery. Preserve unresolved version differences.
+- Integrations: follow `.local/skills/integrations/SKILL.md` and the relevant provider skill. An agent-side connection is not an application runtime dependency.
+- Modularity: consult `.agents/memory/modular-project-structure.md` and the existing code-structure inventory; split by responsibility and behavior boundaries, not file size alone.

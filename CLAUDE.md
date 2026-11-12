@@ -4,6 +4,8 @@ Read this before changing the partner portal, the rules tools or the partner API
 
 **This file records decisions and their reasons. It does not limit scope or capabilities.** Anything the user asks for is in scope: new features, routes, pages, tools, connectors, other repositories, the other tracks in `docs/research/`, or changing a decision below. When a request conflicts with a default here, say what the default protects and what the change would cost, then follow the user's call and update this file.
 
+Use [the project knowledge map](docs/engineering/knowledge-sources.md) to distinguish these durable decisions and research pointers from current implementation facts, agent memory, and temporary task history.
+
 ## Purpose
 
 - **The problem.** Pub. L. 119-21 sec. 10102 put more adults under the SNAP time limit (ABAWD), and Medicaid community engagement starts for coverage from 2027-01-01. States verify hours and exemptions by phone and paper. Arkansas 2018: 18,000 adults lost coverage while over 95% met the rule or were exempt, so paperwork caused the losses.
@@ -35,7 +37,7 @@ These come from the research and the legal basis. They are the starting position
 
 ## Best practices this repo follows
 
-- Node 22.13 or newer, no dependencies. Tests: `node --test`. Money is whole dollars.
+- Node 22.13 or newer. The earlier “no dependencies” statement is stale: `package.json` and `package-lock.json` currently declare and lock 13 direct packages. Tests: `node --test`. Money is whole dollars.
 - Closed by default: a route needs staff sign-in unless it is marked public. Public POSTs and sign-ins are rate limited.
 - Secrets are never stored: passwords are scrypt hashes, session tokens and access codes are stored as SHA-256 only.
 - Same answer for every sign-in failure. Lockouts are saved before the error is thrown (an error inside a transaction undoes the count).
@@ -56,6 +58,8 @@ These come from the research and the legal basis. They are the starting position
 - README.md describes each feature and its limits.
 
 ## Status against "still to build before a pilot"
+
+Historical implementation snapshot, not a current status report. Keep these entries as historical context; several capabilities have since changed. For current feature descriptions see `README.md` and `replit.md`, then verify the relevant source and tests before making a status claim.
 
 | Need | State |
 | --- | --- |

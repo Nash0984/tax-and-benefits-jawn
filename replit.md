@@ -7,6 +7,7 @@ Keep app runtime dependencies portable; do not add Replit-only packages to appli
 ## Required engineering practice for agents
 
 - Before changing code, inspect the current implementation, its callers, data boundaries, and related tests. Treat repository code and passing tests as the evidence of what works; use older notes only to find leads.
+- Use [the project knowledge map](docs/engineering/knowledge-sources.md) to find the canonical home for implementation facts, product decisions, research, durable agent memory, and temporary task status. Preserve dated notes, but do not treat them as current implementation evidence.
 - Use `skillSearch()` when the right skill is unclear, then read and follow the relevant primary or secondary `SKILL.md`. Load skills because their triggers match the work, not just to claim every skill was used.
 - Preserve existing capabilities by extending their current workflows. Do not remove, disable, or replace a working feature unless the user explicitly requests it.
 - For user-facing web changes, follow `make-ui-responsive-across-devices` and `meet-an-accessibility-baseline`; verify phone, tablet, and desktop layouts and keyboard focus.
