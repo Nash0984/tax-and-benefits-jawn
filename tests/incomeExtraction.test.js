@@ -134,3 +134,148 @@ test('enabled SNAP extraction is named in consent and remains a staff-reviewed c
   assert.equal(confirmed.json.status, 'ready');
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM income_verification_runs WHERE case_id = ?').get(caseId).n, 2);
 });
+
+test('revoked document consent blocks extraction while preserving uploaded evidence for staff review', async (t) => {
+  let extractionCalls = 0;
+  const adapter = {
+    ...syntheticVisionAdapter,
+    extractIncomeEvidence: async (...args) => {
+      extractionCalls += 1;
+      return syntheticVisionAdapter.extractIncomeEvidence(...args);
+    },
+  };
+  const app = await startTestServer({ signedIn: false, aiProviderAdapters: [adapter] });
+  t.after(() => app.close());
+  const owner = await app.signIn('tester');
+  const configured = await app.call('/api/admin/ai-provider-settings', {
+    method: 'PUT',
+    as: owner.cookie,
+    body: {
+      revision: 0,
+      enabled: true,
+      clientReference: null,
+      profiles: [{
+        profileId: 'income-vision',
+        providerId: 'synthetic-vision',
+        modelId: 'synthetic-vision-v1',
+        enabled: true,
+      }],
+      taskRoutes: {
+        explanation: null,
+        document_assistance: null,
+        income_extraction: 'income-vision',
+        translation: null,
+      },
+    },
+  });
+  assert.equal(configured.status, 200, configured.text);
+
+  const applicant = await app.applicantSession('4826');
+  const consent = await app.incomeConsent('4826', 'uploaded_document', applicant.cookie);
+  assert.equal(consent.status, 201);
+  const upload = await app.call('/api/applications/4826/documents', {
+    method: 'POST',
+    as: applicant.cookie,
+    rawBody: PNG,
+    headers: { 'x-file-name': 'synthetic-test.png', 'x-income-consent-id': consent.json.consentId },
+  });
+  assert.equal(upload.status, 201);
+
+  const revoked = await app.call('/api/applications/4826/income-consent/revoke', {
+    method: 'POST',
+    as: applicant.cookie,
+    body: { consentId: consent.json.consentId },
+  });
+  assert.equal(revoked.status, 200);
+  const submitted = await app.call('/api/applications/4826/income', {
+    method: 'POST',
+    as: applicant.cookie,
+    body: { method: 'pay_statement', consentId: consent.json.consentId },
+  });
+  assert.equal(submitted.status, 409);
+  assert.equal(submitted.json.error, 'income_consent_required');
+  assert.equal(extractionCalls, 0);
+
+  const caseId = app.caseIdFor('4826');
+  const staffView = await app.call(`/api/cases/${caseId}`, { as: owner.cookie });
+  assert.equal(staffView.json.documents.length, 1);
+  assert.equal(staffView.json.incomeVerification, null);
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM ai_income_actions WHERE case_id = ?').get(caseId).n, 0);
+  assert.deepEqual(
+    app.db.prepare("SELECT event FROM audit_log WHERE case_id = ? AND event IN ('income.consent_granted', 'document.added', 'income.consent_revoked') ORDER BY seq")
+      .all(caseId).map((row) => row.event),
+    ['income.consent_granted', 'document.added', 'income.consent_revoked'],
+  );
+});
+
+test('withdrawing consent aborts an in-flight document extraction before verification is saved', async (t) => {
+  let extractionStarted;
+  const started = new Promise((resolve) => { extractionStarted = resolve; });
+  let abortObserved = false;
+  const adapter = {
+    ...syntheticVisionAdapter,
+    extractIncomeEvidence: ({ signal }) => new Promise((_resolve, reject) => {
+      signal.addEventListener('abort', () => {
+        abortObserved = true;
+        reject(new Error('Extraction cancelled after consent withdrawal.'));
+      }, { once: true });
+      extractionStarted();
+    }),
+  };
+  const app = await startTestServer({ signedIn: false, aiProviderAdapters: [adapter] });
+  t.after(() => app.close());
+  const owner = await app.signIn('tester');
+  const configured = await app.call('/api/admin/ai-provider-settings', {
+    method: 'PUT',
+    as: owner.cookie,
+    body: {
+      revision: 0,
+      enabled: true,
+      clientReference: null,
+      profiles: [{
+        profileId: 'income-vision',
+        providerId: 'synthetic-vision',
+        modelId: 'synthetic-vision-v1',
+        enabled: true,
+      }],
+      taskRoutes: {
+        explanation: null,
+        document_assistance: null,
+        income_extraction: 'income-vision',
+        translation: null,
+      },
+    },
+  });
+  assert.equal(configured.status, 200, configured.text);
+
+  const applicant = await app.applicantSession('4826');
+  const consent = await app.incomeConsent('4826', 'uploaded_document', applicant.cookie);
+  const upload = await app.call('/api/applications/4826/documents', {
+    method: 'POST',
+    as: applicant.cookie,
+    rawBody: PNG,
+    headers: { 'x-file-name': 'synthetic-test.png', 'x-income-consent-id': consent.json.consentId },
+  });
+  assert.equal(upload.status, 201);
+
+  const submission = app.call('/api/applications/4826/income', {
+    method: 'POST',
+    as: applicant.cookie,
+    body: { method: 'pay_statement', consentId: consent.json.consentId },
+  });
+  await started;
+  const revoked = await app.call('/api/applications/4826/income-consent/revoke', {
+    method: 'POST',
+    as: applicant.cookie,
+    body: { consentId: consent.json.consentId },
+  });
+  assert.equal(revoked.status, 200);
+  assert.equal(abortObserved, true);
+  const result = await submission;
+  assert.equal(result.status, 409);
+  assert.equal(result.json.error, 'income_consent_required');
+
+  const caseId = app.caseIdFor('4826');
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM income_verification_runs WHERE case_id = ?').get(caseId).n, 0);
+  assert.equal(app.db.prepare("SELECT COUNT(*) AS n FROM audit_log WHERE case_id = ? AND event = 'income.evidence_checked'").get(caseId).n, 0);
+});

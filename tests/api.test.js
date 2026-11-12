@@ -280,6 +280,13 @@ describe('applicant API', () => {
     assert.equal(consent.json.program, 'SNAP');
     assert.equal(consent.json.consentVersion, 'snap-income-consent-v2');
     assert.match(consent.json.consentText, /synthetic SNAP payroll source/i);
+    const wrongSourceConsent = await applicantCall('/api/applications/4826/documents', {
+      method: 'POST',
+      rawBody: PNG,
+      headers: { 'x-file-name': 'not-consented.png', 'x-income-consent-id': consent.json.consentId },
+    });
+    assert.equal(wrongSourceConsent.status, 409);
+    assert.equal(wrongSourceConsent.json.error, 'income_consent_required');
     const found = await applicantCall('/api/applications/4826/income-lookup', {
       method: 'POST',
       body: { consentId: consent.json.consentId },
@@ -296,6 +303,7 @@ describe('applicant API', () => {
   });
 
   test('document uploads require SNAP consent and only supported files are accepted', async () => {
+    const auditStart = app.db.prepare('SELECT COALESCE(MAX(seq), 0) AS seq FROM audit_log').get().seq;
     const consent = await app.incomeConsent('4826', 'uploaded_document', applicantCookie);
     const consentId = consent.json.consentId;
     const none = await applicantCall('/api/applications/4826/income', { method: 'POST', body: { method: 'pay_statement', consentId } });
@@ -315,6 +323,36 @@ describe('applicant API', () => {
     assert.equal(pdf.json.name, '....escape.pdf'); // path separators are removed from stored names
     const list = await applicantCall('/api/applications/4826/documents');
     assert.equal(list.json.documents.length, 2);
+    const events = app.db.prepare("SELECT event FROM audit_log WHERE case_id = ? AND seq > ? AND event IN ('income.consent_granted', 'document.added') ORDER BY seq")
+      .all(app.caseIdFor('4826'), auditStart).map((row) => row.event);
+    assert.deepEqual(events, ['income.consent_granted', 'document.added', 'document.added']);
+  });
+
+  test('document upload limit is enforced without losing prior files or audit events', async (t) => {
+    const isolated = await startTestServer({ signedIn: false });
+    t.after(() => isolated.close());
+    const applicant = await isolated.applicantSession('4826');
+    const consent = await isolated.incomeConsent('4826', 'uploaded_document', applicant.cookie);
+    for (let index = 0; index < 10; index += 1) {
+      const upload = await isolated.call('/api/applications/4826/documents', {
+        method: 'POST',
+        as: applicant.cookie,
+        rawBody: PNG,
+        headers: { 'x-file-name': `synthetic-${index}.png`, 'x-income-consent-id': consent.json.consentId },
+      });
+      assert.equal(upload.status, 201);
+    }
+    const overflow = await isolated.call('/api/applications/4826/documents', {
+      method: 'POST',
+      as: applicant.cookie,
+      rawBody: PNG,
+      headers: { 'x-file-name': 'synthetic-overflow.png', 'x-income-consent-id': consent.json.consentId },
+    });
+    assert.equal(overflow.status, 409);
+    assert.equal(overflow.json.error, 'too_many_files');
+    const caseId = isolated.caseIdFor('4826');
+    assert.equal(isolated.db.prepare('SELECT COUNT(*) AS n FROM documents WHERE case_id = ?').get(caseId).n, 10);
+    assert.equal(isolated.db.prepare("SELECT COUNT(*) AS n FROM audit_log WHERE case_id = ? AND event = 'document.added'").get(caseId).n, 10);
   });
 
   test('sending pay stubs moves the case to the caseworker, who can open the file', async () => {

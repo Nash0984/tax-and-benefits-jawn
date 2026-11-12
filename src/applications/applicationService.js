@@ -1,27 +1,16 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
-import { detectDocumentType, MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { AppError } from '../errors.js';
 import { EXTRACTION_INSTRUCTIONS, INCOME_EXTRACTION_PROMPT_VERSION } from '../ai/incomeExtraction.js';
 import {
   snapIncomeConsentText,
   SNAP_INCOME_CONSENT_VERSION,
 } from '../income/incomeEvidence.js';
+import { createApplicationConsentService } from './applicationConsent.js';
+import { createApplicationDocumentService } from './applicationDocuments.js';
 
 const APPLICANT = 'applicant';
-const MAXIMUM_DOCUMENTS = 10;
-const CONSENT_MODES = new Set(['synthetic_payroll', 'uploaded_document']);
-
-function cleanFileName(name) {
-  const text = String(name ?? '')
-    // Removes control characters, backslashes, slashes and quotes. Accepts "pay stub.png", turns "../a\\b.pdf" into "..ab.pdf".
-    // eslint-disable-next-line no-control-regex -- the control characters are the point
-    .replace(/[\u0000-\u001f\u007f\\/"]/g, '')
-    .trim()
-    .slice(0, 120);
-  return text === '' ? 'pay-stub' : text;
-}
 
 export function createApplicationService({ db, agencyId, incomeSourceRegistry, incomeExtractionService, rulesEngine, aiCallScope, documentStore, clock = () => new Date() }) {
   const now = () => clock().toISOString();
@@ -82,98 +71,13 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
     }
   }
 
-  function requireConsent(caseId, consentId, sourceMode, expectedProviderId = null, expectedModelId = null) {
-    if (typeof consentId !== 'string' || !/^[0-9a-f-]{36}$/i.test(consentId)) {
-      throw new AppError(409, 'income_consent_required', 'Agree to the SNAP income data notice before continuing.');
-    }
-    const consent = db.prepare(
-      `SELECT id, source_mode, consent_version, consent_text, provider_id, provider_name, provider_model_id, accepted_at, revoked_at
-       FROM income_consents WHERE id = ? AND case_id = ? AND program = 'SNAP'`,
-    ).get(consentId, caseId);
-    if (!consent || consent.revoked_at || consent.source_mode !== sourceMode
-      || consent.consent_version !== SNAP_INCOME_CONSENT_VERSION
-      || consent.provider_id !== expectedProviderId
-      || consent.provider_model_id !== expectedModelId
-      || consent.consent_text !== currentNotice(sourceMode).text) {
-      throw new AppError(409, 'income_consent_required', 'The SNAP income data notice is missing or no longer active. Review it again to continue.');
-    }
-    return consent;
-  }
-
-  function grantIncomeConsent(number, body) {
-    if (!body || Object.keys(body).sort().join(',') !== 'accepted,noticeId,sourceMode'
-      || body.accepted !== true || !CONSENT_MODES.has(body.sourceMode)
-      || typeof body.noticeId !== 'string' || !/^[0-9a-f]{64}$/.test(body.noticeId)) {
-      throw new AppError(400, 'invalid_income_consent', 'Accept the SNAP income notice and select the data source before continuing.');
-    }
-    return withTransaction(db, () => {
-      const row = loadApplication(number);
-      if (row.status !== 'awaiting_applicant') {
-        const income = db.prepare('SELECT source FROM income_records WHERE case_id = ? ORDER BY id DESC LIMIT 1').get(row.id);
-        const existingMode = income?.source === 'employer_record' ? 'synthetic_payroll' : 'uploaded_document';
-        if (!income || body.sourceMode !== existingMode) throw new AppError(409, 'income_source_fixed', 'Renew consent for the income source already submitted.');
-      }
-      const acceptedAt = now();
-      const consentId = randomUUID();
-      const current = currentNotice(body.sourceMode);
-      if (body.noticeId !== current.noticeId) {
-        throw new AppError(409, 'income_notice_changed', 'The income processing notice changed. Review the updated provider notice before accepting.');
-      }
-      const { providerId, providerName, modelId, rulesProviderId, rulesModelId, text: notice } = current;
-      db.prepare(
-        `INSERT INTO income_consents
-         (id, case_id, program, source_mode, consent_version, consent_text, provider_id, provider_name, provider_model_id, rules_provider_id, rules_model_id, accepted_at)
-         VALUES (?, ?, 'SNAP', ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).run(consentId, row.id, body.sourceMode, SNAP_INCOME_CONSENT_VERSION, notice, providerId, providerName, modelId, rulesProviderId, rulesModelId, acceptedAt);
-      appendAudit(db, {
-        actor: APPLICANT,
-        event: 'income.consent_granted',
-        caseId: row.id,
-        at: acceptedAt,
-        details: {
-          summary: `Applicant accepted the SNAP income notice for ${body.sourceMode.replaceAll('_', ' ')}.`,
-          program: 'SNAP',
-          sourceMode: body.sourceMode,
-          consentVersion: SNAP_INCOME_CONSENT_VERSION,
-          providerId,
-        },
-      });
-      return {
-        consentId,
-        program: 'SNAP',
-        sourceMode: body.sourceMode,
-        consentVersion: SNAP_INCOME_CONSENT_VERSION,
-        consentText: notice,
-        providerName,
-        acceptedAt,
-      };
-    });
-  }
-
-  function revokeIncomeConsent(number, body) {
-    if (!body || Object.keys(body).sort().join(',') !== 'consentId') {
-      throw new AppError(400, 'invalid_income_consent', 'A valid consent record is required.');
-    }
-    return withTransaction(db, () => {
-      const row = loadApplication(number);
-      const revokedAt = now();
-      const consent = db.prepare(
-        `SELECT id, consent_version FROM income_consents
-         WHERE id = ? AND case_id = ? AND program = 'SNAP' AND revoked_at IS NULL`,
-      ).get(body.consentId, row.id);
-      if (!consent) throw new AppError(404, 'income_consent_not_found', 'That active SNAP consent record was not found.');
-      db.prepare('UPDATE income_consents SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL').run(revokedAt, consent.id);
-      const cancelledCalls = aiCallScope?.cancelCase(row.id) ?? 0;
-      appendAudit(db, {
-        actor: APPLICANT,
-        event: 'income.consent_revoked',
-        caseId: row.id,
-        at: revokedAt,
-        details: { summary: 'Applicant withdrew SNAP income-processing consent; later model calls must be blocked.', program: 'SNAP', consentVersion: consent.consent_version, cancelledCalls },
-      });
-      return { revoked: true, revokedAt };
-    });
-  }
+  const consentService = createApplicationConsentService({
+    db, loadApplication, currentNotice, now, aiCallScope,
+  });
+  const documentService = createApplicationDocumentService({
+    db, loadApplication, requireAwaiting, requireConsent: consentService.requireConsent,
+    extractionDisclosure, documentStore, now,
+  });
 
   async function lookupEmployerRecord(number, body) {
     if (!body || Object.keys(body).join(',') !== 'consentId') {
@@ -181,7 +85,7 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
     }
     const row = loadApplication(number);
     requireAwaiting(row);
-    requireConsent(row.id, body.consentId, 'synthetic_payroll');
+    consentService.requireConsent(row.id, body.consentId, 'synthetic_payroll');
     const evidence = await incomeSourceRegistry.lookup({
       agencyId,
       program: 'SNAP',
@@ -191,7 +95,7 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
     const verification = await rulesEngine.evaluateIncome({
       caseId: row.id, actor: APPLICANT, facts: { reportedMonthlyIncome: row.reported_monthly_income, evidence },
       policyDate: row.applied_on,
-      authorizeLlm: () => requireConsent(row.id, body.consentId, 'synthetic_payroll'),
+      authorizeLlm: () => consentService.requireConsent(row.id, body.consentId, 'synthetic_payroll'),
     });
     return {
       found: true,
@@ -211,44 +115,6 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
       },
       verification,
     };
-  }
-
-  function saveDocument(number, buffer, originalName, consentId) {
-    const row = loadApplication(number);
-    requireAwaiting(row);
-    const disclosure = extractionDisclosure();
-    requireConsent(row.id, consentId, 'uploaded_document', disclosure.providerId, disclosure.modelId);
-    if (buffer.length === 0) throw new AppError(400, 'empty_file', 'That file is empty.');
-    if (buffer.length > MAXIMUM_DOCUMENT_BYTES) throw new AppError(413, 'file_too_large', 'Files can be up to 10 MB.');
-    const type = detectDocumentType(buffer);
-    if (!type) throw new AppError(415, 'file_type_not_allowed', 'Add a photo (JPG or PNG) or a PDF.');
-    const count = db.prepare('SELECT COUNT(*) AS n FROM documents WHERE case_id = ?').get(row.id).n;
-    if (count >= MAXIMUM_DOCUMENTS) throw new AppError(409, 'too_many_files', 'You can add up to 10 files.');
-    const stored = documentStore.save(buffer, type.extension);
-    return withTransaction(db, () => {
-      const name = cleanFileName(originalName);
-      const uploadedAt = now();
-      db.prepare(
-        `INSERT INTO documents (case_id, original_name, content_type, size_bytes, sha256, stored_name, uploaded_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      ).run(row.id, name, type.contentType, buffer.length, stored.sha256, stored.storedName, uploadedAt);
-      appendAudit(db, {
-        actor: APPLICANT,
-        event: 'document.added',
-        caseId: row.id,
-        at: uploadedAt,
-        details: { summary: `Added ${name} (${type.contentType}, ${buffer.length} bytes).`, sha256: stored.sha256 },
-      });
-      return { name, contentType: type.contentType, sizeBytes: buffer.length };
-    });
-  }
-
-  function listDocuments(number) {
-    const row = loadApplication(number);
-    return db
-      .prepare('SELECT original_name, content_type, size_bytes FROM documents WHERE case_id = ? ORDER BY id')
-      .all(row.id)
-      .map((document) => ({ name: document.original_name, contentType: document.content_type, sizeBytes: document.size_bytes }));
   }
 
   async function submitIncome(number, body, options) {
@@ -279,7 +145,7 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
     const sourceMode = body.method === 'employer_record' ? 'synthetic_payroll' : 'uploaded_document';
     const disclosure = sourceMode === 'uploaded_document' ? extractionDisclosure() : null;
     const providerId = disclosure?.active ? disclosure.providerId : null;
-    requireConsent(initial.id, body.consentId, sourceMode, providerId, disclosure?.modelId ?? null);
+    consentService.requireConsent(initial.id, body.consentId, sourceMode, providerId, disclosure?.modelId ?? null);
     const sourceEvidence = body.method === 'employer_record'
       ? await incomeSourceRegistry.lookup({
         agencyId,
@@ -368,7 +234,7 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
       }
     }
 
-    const authorizeLlm = () => requireConsent(initial.id, body.consentId, sourceMode, providerId, disclosure?.modelId ?? null);
+    const authorizeLlm = () => consentService.requireConsent(initial.id, body.consentId, sourceMode, providerId, disclosure?.modelId ?? null);
     const evaluation = body.method === 'employer_record'
       ? await rulesEngine.evaluateIncome({ caseId: initial.id, actor: APPLICANT,
         facts: { reportedMonthlyIncome: initial.reported_monthly_income, evidence: sourceEvidence },
@@ -389,7 +255,7 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
       }
       const activeDisclosure = sourceMode === 'uploaded_document' ? extractionDisclosure() : null;
       const activeProviderId = activeDisclosure?.active ? activeDisclosure.providerId : null;
-      const consent = requireConsent(row.id, body.consentId, sourceMode, activeProviderId, activeDisclosure?.modelId ?? null);
+      const consent = consentService.requireConsent(row.id, body.consentId, sourceMode, activeProviderId, activeDisclosure?.modelId ?? null);
       const submittedAt = now();
       if (body.method === 'employer_record') {
         if (!sourceEvidence) throw new AppError(409, 'no_employer_record', 'We could not find a synthetic source record. Upload a synthetic test file instead.');
@@ -515,11 +381,11 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
 
   return {
     getApplication,
-    grantIncomeConsent,
-    revokeIncomeConsent,
+    grantIncomeConsent: consentService.grantIncomeConsent,
+    revokeIncomeConsent: consentService.revokeIncomeConsent,
     lookupEmployerRecord,
-    saveDocument,
-    listDocuments,
+    saveDocument: documentService.saveDocument,
+    listDocuments: documentService.listDocuments,
     submitIncome,
   };
 }
