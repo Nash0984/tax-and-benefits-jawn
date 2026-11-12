@@ -5,6 +5,10 @@ description: Preserve focused code and knowledge files instead of creating monol
 
 The owner requires no “God files” in application code or project knowledge. Keep distinct responsibilities in focused modules or topic files, with short entry points and indexes linking them together.
 
-**Why:** The platform and its accumulated research must remain understandable and maintainable by both humans and agents without concentrating unrelated responsibilities in one file.
+For general engineering methods, prefer independently maintained third-party standards, skills, and current official guidance over bespoke project conventions. Treat repository-created audits as project history and discovery evidence; check them against the live code, and document why when a project-specific constraint requires a different approach.
 
-**How to apply:** Give new functionality a clear responsibility and reuse existing focused modules before expanding a central file. Keep project instructions, durable decisions, source evidence, and temporary work status separate. Preserve capabilities and interfaces during any approved decomposition; modularity is not permission to reduce product scope.
+The owner describes this as code professionalization: the code was written during the preceding year and has not had outside review. Do not frame the work as converting a legacy system or assume a replacement architecture is needed.
+
+**Why:** The owner wants inconsistent, newly authored code brought to professional standards without treating it as old software or reducing its capabilities.
+
+**How to apply:** Prefer focused files and existing modules over central files that accumulate unrelated behavior. Keep instructions, durable decisions, source evidence, and temporary work status separate. Follow recognized, behavior-preserving refactoring and review practices; map responsibilities and callers first, preserve capabilities and interfaces, and validate behavior with tests. Modularity is not permission to reduce product scope.
