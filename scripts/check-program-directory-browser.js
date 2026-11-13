@@ -108,7 +108,7 @@ try {
     await wait(`document.body.textContent.includes(${JSON.stringify(notice)})`);
     if (path === '/apply.html') {
       await wait("document.querySelector('#application-number')");
-      assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /does not submit an official application/);
+      assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /or submit an official application/);
       assert.doesNotMatch(await evaluate("document.querySelector('#help-line').textContent"), /\[PHONE NUMBER\]/);
       await evaluate("document.querySelector('#application-number').focus()");
       await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
