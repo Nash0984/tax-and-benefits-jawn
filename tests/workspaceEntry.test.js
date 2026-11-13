@@ -50,6 +50,21 @@ test('fresh entry is neutral; query, cookies and forwarded hosts cannot select M
   assert.equal((await f.call('/api/session', { headers: { host: f.altHost } })).json.agencyId, 'synthetic-alt');
 });
 
+test('hosted preview does not publish agency URLs without verified hostnames', async (t) => {
+  const app = await startTestServer({
+    signedIn: false,
+    multiAgency: true,
+    neutralEntry: true,
+    neutralHostnames: ['preview.example.replit.dev'],
+  });
+  t.after(() => app.close());
+  const entry = await app.call('/api/entry', { headers: { host: 'preview.example.replit.dev' } });
+  assert.equal(entry.status, 200);
+  assert.equal(entry.json.agencies.length, 10);
+  assert.ok(entry.json.agencies.every((agency) => agency.url === null));
+  assert.equal(entry.json.currentAgencyId, null);
+});
+
 test('personal explicit preference is host-bound, server-revalidated, and does not transfer between identities', async (t) => {
   const f = await fixture(t);
   assert.equal((await f.select()).status, 401);
@@ -87,7 +102,15 @@ test('missing preferences, cross-origin writes, unavailable hosts, and forged su
   const forged = await f.call('/api/workspace/selection', { method: 'POST', headers: { host: f.host }, body: { agencyId: 'synthetic-demo', userId: 'user_Second' } });
   assert.equal(forged.status, 400);
   assert.equal(agencyEntryUrl({ hostnames: [f.host] }, { headers: { host: 'preview.example.replit.dev', 'x-forwarded-host': f.host } }), null);
-  assert.equal(agencyEntryUrl({ hostnames: ['benefits.example.test'] }, { headers: { host: 'preview.example.replit.dev' } }), 'https://benefits.example.test/');
+  assert.equal(agencyEntryUrl({ hostnames: ['benefits.example.org'] }, { headers: { host: 'preview.example.replit.dev' } }), null);
+  assert.equal(agencyEntryUrl({
+    hostnames: ['maryland-demo.localhost'],
+    verifiedHostnames: ['benefits.example.org'],
+  }, { headers: { host: 'preview.example.replit.dev' } }), 'https://benefits.example.org/');
+  assert.equal(agencyEntryUrl({
+    hostnames: ['maryland-demo.localhost'],
+    verifiedHostnames: ['benefits.example.org'],
+  }, { headers: { host: 'localhost:5000' } }), 'http://maryland-demo.localhost:5000/');
 });
 
 test('neutral owner entry requires explicit audited elevation; expired preferences cannot renew it', async (t) => {

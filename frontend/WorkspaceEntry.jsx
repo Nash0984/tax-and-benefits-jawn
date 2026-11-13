@@ -274,8 +274,9 @@ export default function WorkspaceEntry() {
                 <button className="button" type="button" onClick={openSelectedAgency}>Open selected agency</button>
               ) : (
                 <p className="message message-warning" role="status">
-                  {selectedAgency.displayName} has no supported destination at this time. Contact the agency for assistance.
-                  {' '}This preview does not provide public agency hostnames. The platform owner can use audited agency access from the console.
+                  {selectedAgency.displayName} does not have a public preview destination yet.
+                  {' '}The platform owner must verify an agency-specific hostname and configure ingress before publishing its link.
+                  {' '}For local development, use its configured .localhost hostname. Do not treat the neutral preview as an agency workspace.
                 </p>
               ))}
             </section>
@@ -323,7 +324,7 @@ export default function WorkspaceEntry() {
               <p>
                 {entry.preferenceStatus === 'available' && 'A saved workspace preference is available, but no destination is selected automatically.'}
                 {entry.preferenceStatus === 'none' && 'No workspace preference is saved. Choose a destination when you are ready.'}
-                {entry.preferenceStatus === 'unavailable' && 'A saved workspace preference is unavailable. Choose an agency above or ask the agency for help.'}
+                {entry.preferenceStatus === 'unavailable' && 'A saved workspace preference is unavailable. Confirm your agency access; for the hosted preview, the platform owner must verify the agency hostname and configure ingress.'}
                 {entry.preferenceStatus === 'owner_requires_elevation' && 'This identity requires platform-owner elevation before its workspace preference can be used. Only the platform-owner console can elevate access.'}
               </p>
             </section>

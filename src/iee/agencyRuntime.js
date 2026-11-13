@@ -37,7 +37,7 @@ export function createAgencyRuntime({ profiles, runtime }) {
   const seenInboundNumbers = new Set();
   const agencies = runtime.agencies.map((item) => {
     if (item === null || typeof item !== 'object' || Array.isArray(item)
-      || Object.keys(item).some((key) => !['agencyId', 'helpPhone', 'hostnames', 'partnerRuleSetId', 'inboundPhoneNumbers', 'inboundSmsEnabled'].includes(key))
+      || Object.keys(item).some((key) => !['agencyId', 'helpPhone', 'hostnames', 'verifiedHostnames', 'partnerRuleSetId', 'inboundPhoneNumbers', 'inboundSmsEnabled'].includes(key))
       || ['agencyId', 'helpPhone', 'hostnames', 'partnerRuleSetId'].some((key) => !(key in item))) {
       throw invalid('Each runtime agency must contain agencyId, hostnames, partnerRuleSetId, helpPhone, and optional inboundPhoneNumbers.');
     }
@@ -55,6 +55,20 @@ export function createAgencyRuntime({ profiles, runtime }) {
     const hostnames = [...new Set(item.hostnames.map(normalizeHostname))];
     for (const hostname of hostnames) {
       if (seenHosts.has(hostname)) throw invalid(`Hostname ${hostname} is assigned to more than one agency.`);
+      seenHosts.add(hostname);
+    }
+    const verifiedHostnames = item.verifiedHostnames ?? [];
+    if (!Array.isArray(verifiedHostnames) || verifiedHostnames.length > 20
+      || verifiedHostnames.some((hostname) => typeof hostname !== 'string'
+        || hostname !== hostname.toLowerCase() || normalizeHostname(hostname) !== hostname
+        || LOCAL_HOSTS.has(hostname) || hostname.endsWith('.localhost') || hostname.endsWith('.local')
+        || ['.test', '.example', '.invalid'].some((suffix) => hostname.endsWith(suffix))
+        || !hostname.includes('.'))
+      || new Set(verifiedHostnames).size !== verifiedHostnames.length) {
+      throw invalid(`Agency ${item.agencyId} verifiedHostnames must contain exact public DNS hostnames only.`);
+    }
+    for (const hostname of verifiedHostnames) {
+      if (seenHosts.has(hostname)) throw invalid(`Hostname ${hostname} is assigned to more than one agency or duplicated.`);
       seenHosts.add(hostname);
     }
     if (typeof item.helpPhone !== 'string' || item.helpPhone.length > 100) {
@@ -77,7 +91,8 @@ export function createAgencyRuntime({ profiles, runtime }) {
     return Object.freeze({
       agencyId: item.agencyId,
       profile,
-      hostnames: Object.freeze(hostnames),
+      hostnames: Object.freeze([...hostnames, ...verifiedHostnames]),
+      verifiedHostnames: Object.freeze([...verifiedHostnames]),
       inboundPhoneNumbers: Object.freeze([...inboundPhoneNumbers]),
       inboundSmsEnabled,
       partnerRuleSetId: item.partnerRuleSetId,

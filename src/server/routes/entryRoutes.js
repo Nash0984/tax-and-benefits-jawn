@@ -6,8 +6,9 @@ import { normalizeHostHeader } from '../agencyRouter.js';
 export function agencyEntryUrl(agency, request) {
   const current = normalizeHostHeader(request.headers.host);
   const local = (host) => host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host.endsWith('.localhost');
-  const hostname = agency.hostnames.find((host) => !local(host))
-    ?? (local(current ?? '') ? agency.hostnames.find((host) => host.endsWith('.localhost')) : null);
+  const hostname = local(current ?? '')
+    ? agency.hostnames.find((host) => host.endsWith('.localhost'))
+    : (agency.verifiedHostnames ?? []).find((host) => !local(host));
   if (!hostname) return null;
   const port = local(hostname) ? new URL(`http://${request.headers.host}`).port : '';
   return `${local(hostname) ? 'http' : 'https'}://${hostname}${port ? `:${port}` : ''}/`;

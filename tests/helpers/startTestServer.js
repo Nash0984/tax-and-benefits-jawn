@@ -23,7 +23,7 @@ export async function startTestServer({
   signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false,
   staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail,
   seedDocumentRetentionPolicy = true, telnyxWebhookPublicKey, inboundPhoneNumbersByAgency, inboundSmsEnabledByAgency,
-  jurisdictionIncomeSources = null, neutralEntry = false, workspacePreferences,
+  jurisdictionIncomeSources = null, neutralEntry = false, neutralHostnames: extraNeutralHostnames = [], workspacePreferences,
   supportContentEncryptionKey = 'test-only-inbound-reply-key-material-0123456789',
 } = {}) {
   const db = openDatabase(':memory:');
@@ -45,6 +45,9 @@ export async function startTestServer({
   if (seedDocumentRetentionPolicy) seedSyntheticRetentionPolicy(db, 'synthetic-demo');
   const rules = loadRuleSets(join(root, 'rules'));
   const partnerRules = checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl119-21.json'));
+  const neutralHostnames = neutralEntry
+    ? [...new Set(['localhost', '127.0.0.1', '[::1]', ...extraNeutralHostnames])]
+    : [];
   let tenants;
   let defaultAgencyId;
   if (multiAgency) {
@@ -69,7 +72,8 @@ export async function startTestServer({
         // Legacy role tests deliberately target a tenant on loopback. Neutral
         // entry tests opt in to the production routing instead.
         hostnames: agency.agencyId === 'synthetic-demo' && !neutralEntry
-          ? [...agency.hostnames, 'localhost', '127.0.0.1', '[::1]'] : agency.hostnames,
+          ? [...agency.hostnames, ...agency.verifiedHostnames, 'localhost', '127.0.0.1', '[::1]']
+          : [...agency.hostnames, ...agency.verifiedHostnames],
         options: { ...agency.options, helpPhone: '555-0100' },
         db: tenantDb,
         documentStore: createDocumentStore(tenantUploads),
@@ -80,7 +84,7 @@ export async function startTestServer({
   }
   const server = createServer({
     staffAuthMode,
-    ...(neutralEntry ? { neutralHostnames: ['localhost', '127.0.0.1', '[::1]'] } : {}),
+    ...(neutralEntry ? { neutralHostnames } : {}),
     workspacePreferences,
     ...(multiAgency ? { tenants, defaultAgencyId } : { db }),
     ruleSets: rules,
@@ -208,6 +212,8 @@ export async function startTestServer({
 
   return {
     server,
+    tenants,
+    neutralHostnames,
     staff,
     sentStaffInvites,
     signIn,

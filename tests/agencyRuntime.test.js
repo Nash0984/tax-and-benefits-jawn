@@ -15,8 +15,40 @@ test('runtime binds only validated synthetic profiles to exact unique hostnames'
   assert.deepEqual(configured.agencies.slice(0, 2).map((agency) => agency.agencyId), ['synthetic-demo', 'synthetic-alt']);
   assert.equal(configured.agencies.length, 10);
   assert.equal(new Set(configured.agencies.map(({ profile }) => profile.stateCode)).size, 10);
+  assert.ok(configured.agencies.every(({ verifiedHostnames }) => verifiedHostnames.length === 0));
   assert.ok(Object.isFrozen(configured.agencies));
   assert.ok(Object.isFrozen(configured.agencies[0].hostnames));
+  assert.ok(Object.isFrozen(configured.agencies[0].verifiedHostnames));
+});
+
+test('only explicitly verified public hostnames are eligible for agency preview links', () => {
+  const withVerifiedHostname = {
+    ...runtime,
+    agencies: runtime.agencies.map((agency, index) => index === 0
+      ? { ...agency, verifiedHostnames: ['md-benefits.example.org'] }
+      : agency),
+  };
+  const configured = createAgencyRuntime({ profiles, runtime: withVerifiedHostname });
+  assert.deepEqual(configured.agencies[0].verifiedHostnames, ['md-benefits.example.org']);
+  assert.ok(configured.agencies[0].hostnames.includes('md-benefits.example.org'));
+
+  for (const hostname of ['maryland-demo.localhost', 'agency.example.test', '*.example.org', 'UPPER.example.org']) {
+    const invalidHostname = {
+      ...runtime,
+      agencies: runtime.agencies.map((agency, index) => index === 0
+        ? { ...agency, verifiedHostnames: [hostname] }
+        : agency),
+    };
+    assert.throws(() => createAgencyRuntime({ profiles, runtime: invalidHostname }), { code: 'invalid_agency_runtime' }, hostname);
+  }
+
+  const duplicate = {
+    ...withVerifiedHostname,
+    agencies: withVerifiedHostname.agencies.map((agency, index) => index === 1
+      ? { ...agency, verifiedHostnames: ['md-benefits.example.org'] }
+      : agency),
+  };
+  assert.throws(() => createAgencyRuntime({ profiles, runtime: duplicate }), /assigned to more than one agency/);
 });
 
 test('jurisdiction demos have distinct state scopes and keep all provider receipt disabled', () => {

@@ -90,12 +90,14 @@ const tenants = agencyRuntime.agencies.map((agency) => {
   const hostnames = [...new Set([
     ...agency.hostnames,
     ...agency.profile.hostnames,
+    ...agency.verifiedHostnames,
   ])];
   const documentStore = createDocumentStore(join(tenantDirectory, 'uploads'));
   return {
     agencyId: agency.agencyId,
     profile: agency.profile,
     hostnames,
+    verifiedHostnames: agency.verifiedHostnames,
     db,
     documentStore,
     options: agencyOptions,

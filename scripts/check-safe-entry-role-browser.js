@@ -6,6 +6,7 @@ import { build } from 'esbuild';
 import { generateKeyPairSync } from 'node:crypto';
 import { createWorkspacePreferences } from '../src/auth/workspacePreferences.js';
 import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
+import { createAgencyRouter } from '../src/server/agencyRouter.js';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
 import { browserDriver } from './browser/driver.js';
 
@@ -14,6 +15,11 @@ const preferences = createWorkspacePreferences({ db: control });
 const platform = createPlatformOwner({ db: control });
 const app = await startTestServer({ signedIn: false, multiAgency: true, neutralEntry: true,
   workspacePreferences: preferences, platformOwner: platform, staffAuthMode: 'clerk', clock: () => new Date() });
+const agencyRouter = createAgencyRouter({
+  tenants: app.tenants.map((tenant) => ({ ...tenant, server: app.server })),
+  neutralHostnames: ['localhost', '127.0.0.1', '[::1]'],
+  entryServer: app.server,
+});
 app.staff.linkClerkAccount({ code: app.staff.issueClerkLink('tester', 'fixture').code }, 'user_First');
 app.staff.linkClerkAccount({ code: app.staff.issueClerkLink('worker', 'fixture').code }, 'user_Second');
 let identity = null;
@@ -53,7 +59,7 @@ const fixture = createServer((request, response) => {
     || (caseError && request.url === '/api/cases') || (rulesError && request.url === '/api/partner/rules')) {
     response.writeHead(503, { 'content-type': 'application/json' }); response.end(JSON.stringify({ message: 'Synthetic retryable failure' })); return;
   }
-  app.server.emit('request', request, response);
+  agencyRouter.emit('request', request, response);
 });
 await new Promise((resolve) => fixture.listen(0, '127.0.0.1', resolve));
 const port = fixture.address().port;
@@ -198,8 +204,27 @@ try {
   await navigate(base + '/');
   await wait("document.body.textContent.includes('Only the platform-owner console can elevate access')");
   await browser.responsive('Owner neutral entry');
+  identity = null;
+  const destinations = await evaluate("fetch('/api/entry').then(response=>response.json()).then(result=>result.agencies)");
+  assert.equal(destinations.length, 10, 'All configured agencies are listed');
+  for (const destination of destinations) {
+    assert.ok(destination.url, `${destination.displayName} has a local development destination`);
+    const target = new URL(destination.url);
+    assert.match(target.hostname, /\.localhost$/, `${destination.displayName} uses its exact local agency hostname`);
+    await navigate(target.href);
+    await wait("document.querySelector('#workspace-agency')");
+    const session = await evaluate("fetch('/api/session').then(response=>response.json())");
+    assert.equal(session.agencyId, destination.agencyId, `${destination.displayName} resolves to its isolated agency`);
+    assert.equal(session.agencyName, destination.displayName);
+    assert.equal(await evaluate("document.querySelectorAll('[aria-label=\"Agency role actions\"] article').length"), 8);
+    await navigate(new URL('/setup.html', target).href);
+    await wait("document.querySelector('#setup-code')");
+    assert.equal(await evaluate("document.body.textContent.includes('A public visitor cannot register without a private setup code.')"), true);
+  }
+  await navigate(`http://unconfigured.localhost:${port}/healthz`);
+  await wait("document.body.textContent.includes('No agency workspace is mapped to this hostname.')");
   assert.equal(browser.exceptions.length, 0, browser.exceptions.join('\n'));
-  console.log('PASS: neutral entry/retry/explicit agency navigation, identity-specific restore/revocation/account switch, partner registration/suspension, private consent-code handoff, grant/revoke consent, signed evidence and human review, reviewer denial, case error recovery, owner non-elevation, labels/focus and 390/768/1280px.');
+  console.log('PASS: neutral entry/retry/explicit agency navigation, ten exact local agency hosts, unknown-host denial, identity-specific restore/revocation/account switch, partner registration/suspension, private consent-code handoff, grant/revoke consent, signed evidence and human review, reviewer denial, case error recovery, owner non-elevation, labels/focus and 390/768/1280px.');
 } finally {
   await browser.close();
   await new Promise((resolve) => fixture.close(resolve));

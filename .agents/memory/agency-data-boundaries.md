@@ -9,6 +9,12 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Give each new agency validated configuration, a unique hostname, isolated stores, and explicit rule-set IDs. Preserve owner access independently of agency/provider settings, and require traceable elevated entry rather than weakening ordinary tenancy. Before live data, verify trusted ingress, audit retention, recovery, and agency-approved legal/security requirements; development checks are not production authorization.
 
+**Rule:** Keep the hosted preview jurisdiction-neutral. Offer public agency links only from the explicit verified-hostname list; local aliases are for local development and must not be promoted as hosted destinations.
+
+**Why:** The shared Replit preview hostname does not identify an agency, and a configured local alias is not evidence that an agency domain or ingress is ready.
+
+**How to apply:** Add a public hostname only after its owner verification and ingress are ready, route it through exact-host mapping to the agency's isolated store, and give users a clear next step when the hostname is missing or unmapped. Never select an agency from the neutral host, a path, a query, or caller-supplied ID.
+
 **Rule:** Only platform-owner accounts are independent of an agency. Agency owners and all other accounts remain agency-bound.
 
 **Why:** The owner explicitly confirmed this distinction to preserve global ownership without making agency-owner permissions global.

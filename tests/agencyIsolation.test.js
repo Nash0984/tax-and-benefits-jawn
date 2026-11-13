@@ -354,7 +354,10 @@ test('agency routing isolates staff, applicant, case, file, partner, consent, au
   assert.equal(alphaAudit.json.ok, true);
   assert.equal(betaAudit.json.ok, true);
   assert.ok(alphaAudit.json.checked > betaAudit.json.checked);
-  assert.equal((await call('unknown.example.test', '/api/session')).status, 421);
+  const unknownHost = await call('unknown.example.test', '/api/session');
+  assert.equal(unknownHost.status, 421);
+  assert.equal(unknownHost.json.error, 'agency_host_not_configured');
+  assert.match(unknownHost.json.nextStep, /neutral preview.*verify the agency hostname and configure ingress/);
   assert.equal((await call(alpha.hostname, '/healthz')).json.status, 'ok');
 });
 

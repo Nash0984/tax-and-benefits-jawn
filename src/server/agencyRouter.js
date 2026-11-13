@@ -74,7 +74,8 @@ export function createAgencyRouter({ tenants, aliases = {}, healthCheck, neutral
     if (!tenant && !neutral) {
       sendJson(response, 421, {
         error: 'agency_host_not_configured',
-        message: 'This agency site is not configured.',
+        message: 'No agency workspace is mapped to this hostname.',
+        nextStep: 'Return to the neutral preview to choose an agency, or ask the platform owner to verify the agency hostname and configure ingress.',
         requestId,
       }, requestId);
       return;
