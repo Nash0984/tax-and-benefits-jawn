@@ -9,6 +9,12 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Give each new agency validated configuration, a unique hostname, isolated stores, and explicit rule-set IDs. Preserve owner access independently of agency/provider settings, and require traceable elevated entry rather than weakening ordinary tenancy. Before live data, verify trusted ingress, audit retention, recovery, and agency-approved legal/security requirements; development checks are not production authorization.
 
+**Rule:** Maryland must never be the default loaded account or agency. Every product role must have explicit frontend and backend workflows, checked for technical correctness, domain logic, visual consistency, accessibility, and human-centered usability.
+
+**Why:** The owner explicitly required a non-Maryland default and end-to-end role-specific workflows, not merely different role labels or hidden buttons.
+
+**How to apply:** Check startup, host routing, agency selection, rule bindings, session restoration, and visible branding together. Preserve Maryland as an explicitly selected supported jurisdiction; do not satisfy the requirement by relabeling its existing data or silently weakening agency isolation.
+
 The user wants at least ten realistic jurisdiction-based sample agencies that are still unmistakably synthetic, using the actual rules applicable to their case dates. The product is a white-label network demonstration of loading records into agency databases, not a claim that government agencies are clients or that live government systems are connected.
 
 **Why:** The user explicitly distinguished realistic presentation from real agency participation.
