@@ -4,6 +4,24 @@ This pre-client white-label setup verifies platform-level API access only. It
 does not enable a channel, approve an agency, collect contacts, purchase numbers,
 configure webhooks, send messages, place calls, or enable recording/transcription.
 
+## Current status and deferred connection
+
+The final communications provider has not been selected. Telnyx is an exploratory
+server-side connection option, not a final provider commitment. Its app credential
+is unavailable, and no real account verification has been performed.
+
+The owner approved closing and merging this preparatory work with the actual
+provider connection deferred. Merging does not mean that any provider is connected,
+that an account check succeeded, or that live contact is authorized. Keep the
+support queue synthetic and live messaging, calling, recording, and transcription
+disabled.
+
+After the owner chooses the final provider and its app-level connection is
+available, use only that provider's server-side adapter for a bounded read-only
+account check. Do not request provider credentials before that decision, substitute
+an assistant-only MCP connection for an application connection, or use a test
+message or call to verify access. The setup below applies only if Telnyx is chosen.
+
 ## Setup
 
 1. Add `TELNYX_API_KEY` through Replit Secrets, never through chat or the browser.

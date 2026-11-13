@@ -195,16 +195,19 @@ contact records into an unrelated vendor inbox. [Replit integration overview](ht
    as distinct workflows unless they provide a real agent conversation, routing,
    and history capability.
 5. Compare outside providers only after this inventory. The owner selected an
-   owner-built queue with Telnyx as the development path; Telnyx is not connected,
-   and the selection does not authorize live use. All sends/calls remain disabled
+   owner-built queue and previously explored Telnyx as a development path, but the
+   final communications provider remains undecided. Telnyx is not connected, and
+   the exploration does not authorize live use. All sends/calls remain disabled
    until provider setup and each agency's gates are approved.
 
 ## Telnyx evaluation
 
-Telnyx is the selected development path for voice and SMS transport, not the
-contact-center inbox. A server-only, mock-tested connection checker now verifies
+Telnyx is an exploratory option for voice and SMS transport, not a final provider
+choice or the contact-center inbox. A server-only, mock-tested connection checker verifies
 account API access when `TELNYX_API_KEY` exists. The key is not yet configured,
-so account access has not been verified here. See the
+so account access has not been verified here. The owner approved merging the
+preparatory work with actual connection deferred until the final provider is
+chosen and its app-level connection is available. See the
 [setup and status guide](telnyx-connection-setup.md). No Telnyx Replit integration is
 available in this workspace, so any implementation would use a Replit Secret
 and a custom server-side adapter. The current app has no outbound
