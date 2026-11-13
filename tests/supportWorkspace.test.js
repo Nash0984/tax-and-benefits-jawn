@@ -372,8 +372,20 @@ test('JAWN-derived phone controls are synthetic, assigned, and never record call
   item = f.service.callControl(phone.id, { action: 'end' }, f.admin);
   assert.equal(item.call.state, 'practice_ended');
   assert.equal(item.call.endedAt, clock().toISOString());
+  f.service.create({
+    channel: 'email', category: 'general', language: 'en', accessibility: 'standard', contactFixture: 'none',
+  }, f.worker);
+  f.service.create({
+    channel: 'chat', category: 'general', language: 'en', accessibility: 'standard', contactFixture: 'none',
+  }, f.worker);
   assert.deepEqual(f.service.overview(f.admin).contactCenterStats, {
-    phoneInteractions: 1, activePracticeCalls: 0, awaitingHuman: 1, assignedStaff: 1, scheduledCallbacks: 0,
+    phoneInteractions: 1,
+    totalInteractions: 3,
+    activePracticeCalls: 0,
+    awaitingHuman: 1,
+    assignedStaff: 1,
+    scheduledCallbacks: 0,
+    interactionsByChannel: { email: 1, sms: 0, chat: 1, phone: 1, mail: 0 },
   });
   assert.deepEqual(item.history.filter((entry) => entry.event.startsWith('call_')).map((entry) => entry.event), [
     'call_start', 'call_hold', 'call_resume', 'call_warm_transfer', 'call_end',

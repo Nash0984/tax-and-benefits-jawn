@@ -21,6 +21,7 @@ import { normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
 import { createCodeDelivery } from '../messaging/codeDelivery.js';
 import { createCommunicationProviderStatus } from '../messaging/communicationProviderStatus.js';
+import { contactCenterProviderReport } from '../messaging/contactCenterProviderCatalog.js';
 import { createSupportWorkspace } from '../support/supportWorkspace.js';
 import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../programs/programDirectory.js';
 import { createSyntheticSubmissionSimulator } from '../programs/syntheticSubmissionSimulator.js';
@@ -510,6 +511,18 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   });
   publicRoute('GET', '/api/platform/history', async (_match, request) => ({
     status: 200, body: requirePlatformService().history(request.staffClerkId),
+  }));
+  publicRoute('GET', '/api/platform/contact-center-providers', async (_match, request) => {
+    const owner = requirePlatformService();
+    const selections = owner.listContactCenterProviders(request.staffClerkId).selections;
+    return {
+      status: 200,
+      body: contactCenterProviderReport(await communicationProviderStatus.overview(), selections),
+    };
+  });
+  publicRoute('PUT', '/api/platform/contact-center-providers', async (_match, request) => ({
+    status: 200,
+    body: requirePlatformService().updateContactCenterProvider(await readJson(request), request.staffClerkId),
   }));
   publicRoute('GET', '/api/platform/rule-sources', async (_match, request) => {
     const url = new URL(request.url, 'https://platform.internal');

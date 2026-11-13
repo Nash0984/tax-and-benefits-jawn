@@ -6,6 +6,7 @@ import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
 import { createAuthorityRegistry } from './authorityRegistry.js';
 import { createRuleSourceRegistry } from './ruleSourceRegistry.js';
+import { createContactCenterProviderSettings } from './contactCenterProviderSettings.js';
 
 export const PLATFORM_ACCESS_MS = 15 * 60 * 1000;
 export const PLATFORM_REASONS = Object.freeze([
@@ -83,6 +84,7 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
   }
   const ruleSourceRegistry = createRuleSourceRegistry({ db, requireOwner, clock });
   const authorityRegistry = createAuthorityRegistry({ db, requireOwner, clock });
+  const contactCenterProviderSettings = createContactCenterProviderSettings({ db, requireOwner, clock });
   function issueSetup() {
     return withTransaction(db, () => {
       if (hasOwner()) fail(409, 'platform_owner_already_set', 'Platform ownership is already established. Use the existing Clerk identity.');
@@ -199,5 +201,7 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
     ruleSourceRepositories: ruleSourceRegistry.repositories,
     listAuthorityRecords: authorityRegistry.list,
     authorityImport: authorityRegistry.imported,
+    listContactCenterProviders: contactCenterProviderSettings.list,
+    updateContactCenterProvider: contactCenterProviderSettings.update,
   };
 }

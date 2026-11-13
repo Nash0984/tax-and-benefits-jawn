@@ -29,6 +29,12 @@ The console lists configured agencies and their agency-owner setup status. Choos
 
 Console access does not require an active agency staff grant. The owner can return to the console and request access again after expiry. Agency/provider settings do not determine the global owner role.
 
+### Contact-center provider preferences
+
+The owner console lists reusable channel options and reports their application-level connection status, provider channel coverage, app-adapter readiness, and whether the existing contact-center workflow is enabled. The owner may save a platform-wide default provider preference for each channel. Changes persist in `DATA_DIRECTORY/platform.db` and are recorded in the platform audit log.
+
+These defaults are configuration preferences only. They do not add provider credentials, connect a Replit MCP to application code, create an adapter, activate external delivery, or authorize an agency to contact people. The app cannot inspect Replit's assistant-only MCP connection state from its runtime; the report distinguishes that from application API status. Tenant-specific consent, retention, sender/caller identity, and operations approvals remain independent and disabled by default.
+
 ## Isolation and accountability
 
 Ordinary staff, applicants, persons, and partners retain exact-host routing and separate SQLite/upload stores. The sole exception is a protected staff request carrying a server-validated platform access grant. Only that grant can select another configured agency on the current host. Public/applicant/person endpoints never use this override. An arbitrary agency ID, forwarded header, Clerk metadata claim, or stolen cookie from another identity cannot select a store.

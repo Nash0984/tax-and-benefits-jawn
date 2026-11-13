@@ -37,7 +37,8 @@
   <nav aria-label="Document sections">
     <a href="#scope">Scope</a> · <a href="#approvals">Approval decisions</a> ·
     <a href="#verification">Verification and consent</a> · <a href="#workflow">Delivery workflow</a> ·
-    <a href="#retention">Retention</a> · <a href="#tests">Test plan</a> · <a href="#sources">Sources</a>
+    <a href="#retention">Retention</a> · <a href="#tests">Test plan</a> ·
+    <a href="#code-inventory">Code inventory</a> · <a href="#sources">Sources</a>
   </nav>
 
   <section id="scope">
@@ -52,6 +53,11 @@
     </ul>
     <p>The manual synthetic code-issuing workflow retains its 24-hour lifetime. The separate offline delivery workflow issues codes with a configurable lifetime of 1–10 minutes (10 by default). Neither workflow is a compliance certification. The manual lifetime must not be presented as compliant with NIST out-of-band authentication requirements.</p>
     <p><strong>Authentication gate:</strong> NIST SP 800-63B-4 prohibits email for out-of-band authentication, with distinct exceptions for email-address confirmation and certain recovery processes. SMS and voice over the telephone network are restricted authenticators. Where its out-of-band model applies, authentication must complete within 10 minutes and a secret may be accepted only once. The agency must select the required assurance level and authentication method before code delivery is built or approved. An agency waiver does not make a prohibited method NIST-compliant. [1]</p>
+  </section>
+
+  <section id="code-inventory">
+    <h2>Current implementation inventory</h2>
+    <p>The current contact-center queue supports synthetic email, SMS, chat, phone, and postal-mail records. Resend is used only for staff invitations in this app; it does not make applicant support delivery live. Push delivery and an applicant in-app inbox are not implemented here. A source-level review of the owner's repositories and current Replit connections is documented in the <a href="contact-center-code-reuse-inventory.md">contact-center code and connection inventory</a>. This inventory is separate from approval of any provider, channel, consent process, or retention schedule.</p>
   </section>
 
   <section id="approvals">
@@ -71,7 +77,7 @@
         </tbody>
       </table>
     </div>
-    <p><strong>Provider candidates, not agency approvals:</strong> Resend's application API is configured server-side for a read-only connection-status check; no emails are sent. The JAWN contact-center source was reviewed and its call-control workflow was adapted to this app, but no phone/SMS provider is connected. Its Agent-only MCP connection cannot power application code. The support workspace remains synthetic-only, and no provider has been approved for an agency or delivery purpose. Recheck permissions, provider terms, and sandbox behavior before any provider-connected test; do not send an exploratory message or place a live call to prove access.</p>
+    <p><strong>Platform connection is not agency approval:</strong> Resend's read-only status check is separate from its staff-invitation sender. Telnyx is the selected development path; a server-side read-only account-access check is implemented, but its Secret is not yet configured. See the <a href="telnyx-connection-setup.md">Telnyx setup and status guide</a>. Adding a key cannot enable calls or messages. The JAWN call-control workflow is adapted for synthetic practice only. Agent-only MCP tools cannot power application code. Each future white-label agency must record its own consent, retention, identity, and operations decisions. No exploratory message or live call may be used to prove access without separate approval.</p>
     <p>Each agency needs its own approved branding and identifiable sender, configuration, staff permissions, destination and consent records, and audit boundary. Reuse the application's exact-host agency selection and isolated stores; do not accept an agency identifier from the send form as authority.</p>
   </section>
 

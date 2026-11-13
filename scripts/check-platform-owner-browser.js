@@ -89,6 +89,11 @@ try {
   await wait("document.querySelector('#owner-setup-code')!==null");
   await evaluate(`document.querySelector('#owner-setup-code').value=${JSON.stringify(setup.code)};document.querySelector('#owner-setup-code').closest('form').requestSubmit()`);
   await wait("document.querySelector('#owner-agency')!==null");
+  await wait("document.querySelector('#provider-default-voice')!==null");
+  assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('Preferences are not operational readiness')"), true);
+  assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('Not connected to this application')"), true);
+  assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('Live delivery')"), true);
+  assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('platform_default_selection_only')"), false);
   assert.equal(platform.hasOwner(), true);
   assert.equal(await evaluate("document.querySelector('#owner-setup-code')===null"), true);
   await wait("document.querySelector('#owner-history')?.getAttribute('aria-busy')==='false'");
@@ -99,11 +104,17 @@ try {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `No overflow at ${width}px`);
   }
+  await evaluate("document.querySelector('#provider-default-voice').value='bandwidth';document.querySelector('#provider-default-voice').closest('.owner-provider-channel').querySelector('.owner-provider-save').click()");
+  await wait("document.querySelector('#provider-default-voice').closest('.owner-provider-channel').querySelector('.owner-provider-save-status')?.textContent.includes('Platform default saved')");
+  assert.equal(await evaluate("(async()=> (await (await fetch('/api/platform/contact-center-providers')).json()).channels.find(c=>c.id==='voice').selectedProviderId)()"), 'bandwidth');
+  assert.equal(await evaluate("(async()=> (await (await fetch('/api/platform/contact-center-providers')).json()).liveCallingEnabled)()"), false);
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
   assert.notEqual(await evaluate('getComputedStyle(document.activeElement).outlineStyle'), 'none');
   const unlabeled = await evaluate("[...document.querySelectorAll('input,select')].filter(el=>!el.labels?.length&&!el.getAttribute('aria-label')).length");
   assert.equal(unlabeled, 0);
+  await evaluate("document.querySelector('.owner-provider-settings').scrollIntoView({block:'start'})");
+  await delay(150);
   await mkdir('generated-artifacts', { recursive: true });
   const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 75 });
   await writeFile('generated-artifacts/platform-owner-console.jpg', Buffer.from(shot.data, 'base64'));

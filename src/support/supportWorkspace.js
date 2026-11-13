@@ -435,17 +435,24 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
   }
   function contactCenterStats() {
     const stats = db.prepare(`SELECT
-      COUNT(DISTINCT i.id) AS phoneInteractions,
-      COUNT(DISTINCT CASE WHEN c.state IN ('practice_connected', 'practice_held') THEN i.id END) AS activePracticeCalls,
+      COUNT(DISTINCT CASE WHEN i.channel = 'phone' THEN i.id END) AS phoneInteractions,
+      COUNT(DISTINCT i.id) AS totalInteractions,
+      COUNT(DISTINCT CASE WHEN i.channel = 'phone' AND c.state IN ('practice_connected', 'practice_held') THEN i.id END) AS activePracticeCalls,
       COUNT(DISTINCT CASE WHEN i.status = 'awaiting_human' THEN i.id END) AS awaitingHuman,
       COUNT(DISTINCT CASE WHEN s.disabled_at IS NULL THEN i.assigned_to END) AS assignedStaff,
-      COUNT(DISTINCT CASE WHEN a.status = 'scheduled' THEN i.id END) AS scheduledCallbacks
+      COUNT(DISTINCT CASE WHEN i.channel = 'phone' AND a.status = 'scheduled' THEN i.id END) AS scheduledCallbacks
       FROM support_interactions i
       LEFT JOIN support_calls c ON c.interaction_id = i.id
       LEFT JOIN support_callback_appointments a ON a.interaction_id = i.id
-      LEFT JOIN staff_users s ON s.id = i.assigned_to
-      WHERE i.channel = 'phone'`).get();
-    return Object.fromEntries(Object.entries(stats).map(([key, value]) => [key, Number(value)]));
+      LEFT JOIN staff_users s ON s.id = i.assigned_to`).get();
+    const interactionsByChannel = Object.fromEntries(CHANNELS.map((channel) => [channel, 0]));
+    for (const row of db.prepare('SELECT channel, COUNT(*) AS count FROM support_interactions GROUP BY channel').all()) {
+      interactionsByChannel[row.channel] = Number(row.count);
+    }
+    return {
+      ...Object.fromEntries(Object.entries(stats).map(([key, value]) => [key, Number(value)])),
+      interactionsByChannel,
+    };
   }
   function overview(user) {
     permitted(user);

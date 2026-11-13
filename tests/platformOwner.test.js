@@ -19,12 +19,14 @@ test('platform ownership persists in its private store without copying agency me
     let service = createPlatformOwner({ db });
     const setup = service.issueSetup();
     service.claim({ code: setup.code }, OWNER);
+    service.updateContactCenterProvider({ channel: 'sms', providerId: 'twilio' }, OWNER);
     const firstId = service.ownerForClerk(OWNER).id;
     db.close();
     db = openPlatformDatabase(path);
     service = createPlatformOwner({ db });
     assert.equal(service.hasOwner(), true);
     assert.equal(service.ownerForClerk(OWNER).id, firstId);
+    assert.deepEqual(service.listContactCenterProviders(OWNER).selections, { sms: 'twilio' });
     assert.throws(() => service.issueSetup(), { code: 'platform_owner_already_set' });
     assert.equal(db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name='staff_users'").get().n, 0);
     assert.equal(statSync(path).mode & 0o777, 0o600);
@@ -106,6 +108,49 @@ test('only platform owner may list agencies, inspect history, or request reason-
   assert.equal((await app.call('/api/platform/access', {
     method: 'POST', body: { agencyId: 'synthetic-alt', reasonCode: 'configuration' }, headers: { origin: 'https://attacker.invalid' },
   })).status, 403);
+});
+
+test('platform owner can save auditable contact-provider preferences without enabling delivery', async (t) => {
+  const app = await fixture(t);
+  assert.equal((await app.call('/api/platform/contact-center-providers')).status, 401);
+  app.identity('user_AgencyAdmin');
+  assert.equal((await app.call('/api/platform/contact-center-providers')).status, 403);
+  app.claim();
+
+  const initial = await app.call('/api/platform/contact-center-providers');
+  assert.equal(initial.status, 200);
+  assert.equal(initial.json.scope, 'platform_default_selection_only');
+  assert.equal(initial.json.channels.length, 7);
+  assert.equal(initial.json.liveDeliveryEnabled, false);
+  assert.equal(initial.json.liveCallingEnabled, false);
+  assert.equal(initial.json.recordingEnabled, false);
+  const voice = initial.json.channels.find((channel) => channel.id === 'voice');
+  assert.equal(voice.selectedProviderId, 'telnyx');
+  assert.equal(voice.options.find((option) => option.id === 'telnyx').appAdapter, 'Read-only account check only');
+  assert.equal(voice.options.find((option) => option.id === 'telnyx').enablesContactCenter, false);
+
+  assert.equal((await app.call('/api/platform/contact-center-providers', {
+    method: 'PUT', body: { channel: 'voice', providerId: 'onesignal' },
+  })).status, 400);
+  assert.equal((await app.call('/api/platform/contact-center-providers', {
+    method: 'PUT', body: { channel: 'voice', providerId: 'telnyx', apiKey: 'must-not-be-accepted' },
+  })).status, 400);
+
+  const saved = await app.call('/api/platform/contact-center-providers', {
+    method: 'PUT', body: { channel: 'voice', providerId: 'bandwidth' },
+  });
+  assert.equal(saved.status, 200);
+  assert.deepEqual(saved.json.selections, { voice: 'bandwidth' });
+  const refreshed = await app.call('/api/platform/contact-center-providers');
+  assert.equal(refreshed.json.channels.find((channel) => channel.id === 'voice').selectedProviderId, 'bandwidth');
+  assert.equal(refreshed.json.liveDeliveryEnabled, false);
+  assert.equal(refreshed.json.liveCallingEnabled, false);
+  assert.equal(refreshed.json.recordingEnabled, false);
+  const events = app.control.prepare("SELECT event, details_json FROM audit_log WHERE event='platform.contact_provider.selected'").all();
+  assert.equal(events.length, 1);
+  assert.deepEqual(JSON.parse(events[0].details_json), { channel: 'voice', providerId: 'bandwidth' });
+  assert.equal(JSON.stringify(events).includes('must-not-be-accepted'), false);
+  assert.equal(verifyAuditLog(app.control).ok, true);
 });
 
 test('audited owner access selects only its approved agency; ordinary users and other hosts cannot reuse it', async (t) => {

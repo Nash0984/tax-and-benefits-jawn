@@ -4,7 +4,7 @@ const loading = document.getElementById('support-loading');
 const page = document.getElementById('support-page');
 const root = document.getElementById('support-content');
 const notice = document.getElementById('support-notice');
-const state = { session: null, data: null, detail: null, busy: false, loading: false, view: 'overview', filter: 'all', search: '', contactSearch: '', guidanceEditor: null };
+const state = { session: null, data: null, detail: null, busy: false, loading: false, view: 'overview', filter: 'all', search: '', contactSearch: '', contactChannel: 'all', guidanceEditor: null };
 const labels = {
   category: { general: 'General', private_case: 'Private case', legal_notice: 'Legal notice' },
   queue: { general: 'General', casework: 'Casework', notices: 'Notices', escalation: 'Escalation' },
@@ -113,10 +113,11 @@ function banner() {
   const mode = state.data?.mode === 'synthetic';
   const providers = state.data?.communications?.providers || {};
   const providerStatus = (status) => ({
-    connected: 'API verified',
+    connected: 'API access verified',
     configured_unverified: 'Key configured; API not verified',
     not_configured: 'Not connected',
     not_connected: 'Not connected',
+    not_applicable: 'Not applicable',
     unavailable: 'Status unavailable',
   })[status] || 'Status unavailable';
   return h('div', { class: 'support-layout' },
@@ -127,7 +128,7 @@ function banner() {
         h('p', {}, 'Shared queue for safe, staff-led support practice.')),
       h('nav', { class: 'support-nav', 'aria-label': 'Support workspace' },
         navButton('Overview & queue', 'overview'),
-        navButton('Call center', 'contact-center'),
+        navButton('Contact center', 'contact-center'),
         navButton('Appointments', 'appointments'),
         navButton('Scripts & FAQ', 'guidance'),
         navButton('Compliance', 'compliance'),
@@ -135,10 +136,10 @@ function banner() {
         ...(state.data?.canConfigure && isAdmin() ? [navButton('Workspace settings', 'policy')] : [])),
       h('section', { class: 'support-safety', 'aria-label': 'Simulation disclosure' },
         h('strong', {}, mode ? 'Simulation only' : 'Not live contact'),
-        h('p', {}, `Email (Resend): ${providerStatus(providers.email?.status)}.`),
+        h('p', {}, `Email (Resend): ${providerStatus(providers.email?.status)}; staff invitations only.`),
         h('p', {}, `SMS: ${providerStatus(providers.sms?.status)}. Voice: ${providerStatus(providers.voice?.status)}.`),
-        h('p', {}, 'JAWN-based call controls are practice-only; no phone provider is connected.'),
-        h('p', {}, 'Live delivery is disabled. Calls are not recorded. Every outcome is synthetic; legal notices are not delivered.'),
+        h('p', {}, 'Email, SMS, chat, voice, and postal-mail queue items are synthetic; no applicant contact is made.'),
+        h('p', {}, 'Live delivery and calls are disabled. Recording and transcription are off; notices are not mailed.'),
         policy ? h('p', { class: 'support-hours' }, `Hours shown in ${policy.timeZone}: ${shortDays(policy.days)} · ${policy.opens}–${policy.closes}`) : null)));
 }
 function navButton(title, view) {
@@ -236,40 +237,61 @@ function overview() {
     h('p', { class: 'support-footer' }, 'Synthetic mode is enforced by the service. Do not enter credentials, applicant codes, or free-text message content.'));
 }
 function contactCenterView() {
-  let rows = (state.data?.interactions || []).filter((item) => item.channel === 'phone');
+  let rows = state.data?.interactions || [];
+  if (state.contactChannel !== 'all') {
+    rows = rows.filter((item) => item.channel === state.contactChannel);
+  }
   if (state.contactSearch.trim()) {
     const query = state.contactSearch.trim().toLowerCase();
-    rows = rows.filter((item) => `${item.contactLabel || ''} ${item.id} ${item.category} ${item.queue}`.toLowerCase().includes(query));
+    rows = rows.filter((item) => `${item.contactLabel || ''} ${item.id} ${item.channel} ${item.category} ${item.queue}`.toLowerCase().includes(query));
   }
+  const channelFilter = h('select', {
+    class: 'input', id: 'contact-center-channel', 'aria-label': 'Filter by contact channel',
+  }, option('all', 'All channels', state.contactChannel === 'all'),
+  ...(state.data?.channels || []).map((channel) => option(channel, textVal({ channel }, 'channel'), state.contactChannel === channel)));
+  channelFilter.addEventListener('change', () => {
+    state.contactChannel = channelFilter.value;
+    render();
+  });
   const search = h('input', {
-    class: 'input input-wide', id: 'call-center-search', type: 'search',
+    class: 'input input-wide', id: 'contact-center-search', type: 'search',
     value: state.contactSearch, placeholder: 'Search synthetic record ID or fixture',
-    'aria-label': 'Search synthetic phone interactions',
+    'aria-label': 'Search synthetic contact-center interactions',
   });
   search.addEventListener('input', () => {
     state.contactSearch = search.value;
     render();
-    document.getElementById('call-center-search')?.focus();
+    document.getElementById('contact-center-search')?.focus();
   });
   const stats = state.data?.contactCenterStats || {};
+  const channelCounts = stats.interactionsByChannel || {};
+  const channels = state.data?.channels || [];
   return h('div', { class: 'support-main' },
-    topHead('Call center', 'JAWN-derived phone workflows adapted for staff practice. No real calls are placed.'),
-    h('div', { class: 'support-metrics', 'aria-label': 'Synthetic call center summary' },
-      metric('Phone interactions', stats.phoneInteractions ?? 0),
-      metric('Practice calls active', stats.activePracticeCalls ?? 0),
+    topHead('Contact center', 'One agency queue for email, SMS, chat, phone, and postal mail. The records and outcomes shown here are synthetic.'),
+    h('div', { class: 'support-metrics', 'aria-label': 'Synthetic contact-center summary' },
+      metric('All-channel records', stats.totalInteractions ?? 0),
       metric('Awaiting a person', stats.awaitingHuman ?? 0),
-      metric('Scheduled callbacks', stats.scheduledCallbacks ?? 0)),
+      metric('Assigned staff', stats.assignedStaff ?? 0),
+      metric('Practice voice calls', stats.activePracticeCalls ?? 0)),
+    h('section', { class: 'support-card' },
+      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Synthetic records by channel'), h('p', {}, 'These counts describe the current agency’s practice records, not live contacts.'))),
+      h('ul', { class: 'support-channel-summary', 'aria-label': 'Synthetic interactions by channel' },
+        ...channels.map((channel) => h('li', {},
+          h('span', {}, textVal({ channel }, 'channel')),
+          h('strong', {}, String(channelCounts[channel] ?? 0)))))),
     h('section', { class: 'support-card' },
       h('div', { class: 'support-card-head' },
-        h('div', {}, h('h2', {}, 'Recent phone interaction queue'), h('p', {}, 'Queue counts come from all of this agency’s synthetic phone records; this view lists the 200 most recently updated records.')),
+        h('div', {}, h('h2', {}, 'All-channel interaction queue'), h('p', {}, `Showing up to ${rows.length} recent synthetic records across the selected channel and search.`)),
         button('Refresh', loadWorkspace, 'support-button support-button-secondary')),
-      h('div', { class: 'support-toolbar' }, field('Find a synthetic interaction', search, 'This does not search applicant cases or live caller details.')),
+      h('div', { class: 'support-toolbar' },
+        field('Channel', channelFilter, 'Filter the shared queue by contact method.'),
+        field('Find a synthetic interaction', search, 'This does not search applicant cases or live contact details.')),
       rows.length
         ? h('div', { class: 'support-record-list' }, ...rows.map(recordRow))
         : h('div', { class: 'support-empty' },
-          h('strong', {}, state.contactSearch ? 'No matching phone interactions' : 'No phone interactions'),
-          h('p', {}, state.contactSearch ? 'Search only matches synthetic interaction records.' : 'Create a synthetic phone interaction from Overview & queue to practice assignment and call handling.'))),
-    h('div', { class: 'support-panel-warning' }, 'The phone provider is not connected. Practice controls never dial a number, store call audio, or create transcripts. Live calling and recording remain disabled.'));
+          h('strong', {}, state.contactSearch || state.contactChannel !== 'all' ? 'No matching interactions' : 'No interactions yet'),
+          h('p', {}, 'Create a synthetic interaction from Overview & queue to practice assignment and handoff across channels.'))),
+    h('div', { class: 'support-panel-warning' }, 'The queue does not send messages, open a live chat, place calls, or dispatch mail. Voice controls are practice-only; call recording and transcription remain off.'));
 }
 function localDateTime(value) {
   const date = new Date(value);
@@ -595,60 +617,129 @@ async function withdrawGuidance(id) {
 function complianceView() {
   const comms = state.data?.communications || {};
   const providers = comms.providers || {};
+  const channelCapabilities = comms.channelCapabilities || {};
   const statusText = (value) => ({
-    connected: 'API verified',
+    connected: 'API access verified',
     configured_unverified: 'Key configured; API not verified',
     not_configured: 'Not configured',
     not_connected: 'Not connected',
+    not_applicable: 'Not applicable',
     unavailable: 'Status unavailable',
   })[value] || 'Status unavailable';
-  const providerRow = (label, provider) => h('tr', {},
-    h('th', { scope: 'row' }, label),
-    h('td', {}, provider?.name || 'Provider not selected'),
-    h('td', {}, statusText(provider?.status)));
+  const capabilityText = (value) => ({
+    synthetic_only: 'Synthetic queue only',
+    practice_only: 'Practice controls only',
+    not_implemented: 'Not implemented here',
+    staff_workspace_only: 'Staff workspace only',
+  })[value] || 'Unavailable';
+  const channels = [
+    { key: 'email', label: 'Email' },
+    { key: 'sms', label: 'SMS/text' },
+    { key: 'chat', label: 'Web/app chat' },
+    { key: 'phone', label: 'Voice/phone' },
+    { key: 'mail', label: 'Postal mail' },
+    { key: 'push', label: 'Push notifications' },
+    { key: 'inApp', label: 'In-app messaging' },
+  ];
+  const providerFor = (channel) => {
+    const capability = channelCapabilities[channel.key] || {};
+    return capability.providerKey
+      ? providers[capability.providerKey]
+      : { name: capability.providerName, status: capability.providerStatus };
+  };
+  const providerRow = (channel) => {
+    const capability = channelCapabilities[channel.key] || {};
+    const provider = providerFor(channel) || {};
+    const authorization = capability.authorization || {};
+    const scope = provider.scope === 'staff_invitations_only' ? ' · staff invitations only'
+      : provider.scope === 'account_access_only' ? ' · account access only; no live delivery' : '';
+    const identityType = authorization.identityType || 'sender';
+    const approvalStatus = [
+      `Consent ${authorization.consent === 'recorded' ? 'recorded' : 'not recorded'}`,
+      `retention ${authorization.retention === 'approved' ? 'approved' : 'not approved'}`,
+      `${identityType} identity ${authorization.identity === 'approved' ? 'approved' : 'not approved'}`,
+      `operations ${authorization.operations === 'approved' ? 'approved' : 'not approved'}`,
+    ].join('; ');
+    const liveEnabled = channel.key === 'phone'
+      ? comms.contactCenter?.liveCallsEnabled === true
+      : authorization.liveDeliveryAuthorized === true && comms.liveDeliveryEnabled === true;
+    return h('tr', {},
+      h('th', { scope: 'row' }, channel.label),
+      h('td', {}, capabilityText(capability.capability)),
+      h('td', {}, `${provider.name || 'No provider selected'}: ${statusText(provider.status)}${scope}`),
+      h('td', {}, approvalStatus),
+      h('td', {}, liveEnabled ? 'Authorized' : 'Not authorized'));
+  };
+  const channelStatusCard = h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' },
+      h('div', {},
+        h('h2', {}, 'Channel capability and provider status'),
+        h('p', {}, 'Provider connection, app capability, agency approvals, and live authorization are separate.'))),
+    h('div', { class: 'support-table-wrap' },
+      h('table', { class: 'support-status-table' },
+        h('thead', {},
+          h('tr', {},
+            h('th', { scope: 'col' }, 'Channel'),
+            h('th', { scope: 'col' }, 'App capability'),
+            h('th', { scope: 'col' }, 'Provider connection'),
+            h('th', { scope: 'col' }, 'Agency approvals'),
+            h('th', { scope: 'col' }, 'Live use'))),
+        h('tbody', {}, ...channels.map(providerRow)))),
+    h('ul', { class: 'support-gate-list' },
+      ...channels
+        .filter((channel) => channelCapabilities[channel.key]?.detail)
+        .map((channel) => h('li', {}, `${channel.label}: ${channelCapabilities[channel.key].detail}`))),
+    h('p', { class: 'support-muted', style: 'margin-top:12px' },
+      `Contact-center source: ${comms.contactCenter?.source || 'not configured'}; mode: ${comms.contactCenter?.mode || 'unavailable'}.`));
+  const deliveryGateCard = h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' },
+      h('div', {},
+        h('h2', {}, 'Live delivery gates'),
+        h('p', {}, 'All external contact remains disabled until every applicable approval is recorded.'))),
+    h('ul', { class: 'support-gate-list' },
+      ...(comms.liveDeliveryBlockedBy || []).map((item) => h('li', {}, item))),
+    h('p', { class: 'support-muted' },
+      `Live delivery enabled: ${comms.liveDeliveryEnabled === true ? 'Yes' : 'No'}. Live calling enabled: ${comms.contactCenter?.liveCallsEnabled === true ? 'Yes' : 'No'}.`));
+  const recordingCard = h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' },
+      h('div', {},
+        h('h2', {}, 'Recording and data boundaries'),
+        h('p', {}, 'The current implementation is practice-only.'))),
+    h('ul', { class: 'support-gate-list' },
+      h('li', {}, `Call recording enabled: ${comms.callRecordingEnabled === true ? 'Yes' : 'No'}.`),
+      h('li', {}, `Call transcription enabled: ${comms.callTranscriptionEnabled === true ? 'Yes' : 'No'}.`),
+      h('li', {}, 'No live phone destinations, call audio, or transcripts are collected.'),
+      h('li', {}, 'Appointments are synthetic staff reminders and expire with their interaction.'),
+      h('li', {}, 'Agency consent, retention, sender/caller identity, and operations review remain separate release gates.')),
+    h('div', { class: 'support-card-head', style: 'margin-top:18px' },
+      h('div', {},
+        h('h3', {}, 'Voice authorization gates'),
+        h('p', {}, 'Voice operations are blocked independently from other channels.'))),
+    h('ul', { class: 'support-gate-list' },
+      ...(comms.liveCallingBlockedBy || []).map((item) => h('li', {}, item))));
+
   return h('div', { class: 'support-main' },
     topHead('Compliance & safety', 'Current connection state and controls for the synthetic workspace.'),
-    h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Provider status'), h('p', {}, 'Connection does not authorize sending or calling.'))),
-      h('div', { class: 'support-table-wrap' },
-        h('table', { class: 'support-status-table' },
-          h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Channel'), h('th', { scope: 'col' }, 'Connection'), h('th', { scope: 'col' }, 'Status'))),
-          h('tbody', {},
-            providerRow('Email', providers.email),
-            providerRow('SMS', providers.sms),
-            providerRow('Voice', providers.voice)))),
-      h('p', { class: 'support-muted', style: 'margin-top:12px' }, `Contact-center source: ${comms.contactCenter?.source || 'not configured'}; mode: ${comms.contactCenter?.mode || 'unavailable'}.`)),
-    h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Live delivery gates'), h('p', {}, 'All live operations remain disabled until every applicable approval is recorded.'))),
-      h('ul', { class: 'support-gate-list' }, ...(comms.liveDeliveryBlockedBy || []).map((item) => h('li', {}, item))),
-      h('p', { class: 'support-muted' }, `Live delivery enabled: ${comms.liveDeliveryEnabled === true ? 'Yes' : 'No'}. Live calling enabled: ${comms.contactCenter?.liveCallsEnabled === true ? 'Yes' : 'No'}.`)),
-    h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Live calling gates'), h('p', {}, 'Phone operations require their own provider and agency approvals.'))),
-      h('ul', { class: 'support-gate-list' }, ...(comms.liveCallingBlockedBy || []).map((item) => h('li', {}, item)))),
-    h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Recording and data boundaries'), h('p', {}, 'The current implementation is practice-only.'))),
-      h('ul', { class: 'support-gate-list' },
-        h('li', {}, `Call recording enabled: ${comms.callRecordingEnabled === true ? 'Yes' : 'No'}.`),
-        h('li', {}, 'No live phone destinations, call audio, or transcripts are collected.'),
-        h('li', {}, 'Appointments are synthetic staff reminders and expire with their interaction.'),
-        h('li', {}, 'Agency consent, retention, sender/caller identity, and operations review remain separate release gates.'))));
+    channelStatusCard,
+    deliveryGateCard,
+    recordingCard);
 }
 function performanceView() {
   const stats = state.data?.contactCenterStats || {};
-  const recent = (state.data?.interactions || []).filter((item) => item.channel === 'phone');
+  const recent = state.data?.interactions || [];
   const statuses = ['open', 'awaiting_human', 'escalated', 'resolved'];
   return h('div', { class: 'support-main' },
-    topHead('Performance', 'Counts from synthetic support records only; these are not live service-level metrics or staff ratings.'),
+    topHead('Performance', 'Counts from synthetic all-channel support records only; these are not live service-level metrics or staff ratings.'),
     h('div', { class: 'support-metrics', 'aria-label': 'Synthetic contact-center metrics' },
-      metric('Phone interactions', stats.phoneInteractions ?? 0),
-      metric('Active practice calls', stats.activePracticeCalls ?? 0),
+      metric('All-channel records', stats.totalInteractions ?? 0),
+      metric('Voice practice calls', stats.activePracticeCalls ?? 0),
       metric('Awaiting a person', stats.awaitingHuman ?? 0),
       metric('Scheduled reminders', stats.scheduledCallbacks ?? 0)),
     h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Recent phone records by status'), h('p', {}, `Counts below use the ${recent.length} most recently updated records in the current view.`))),
+      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Recent all-channel records by status'), h('p', {}, `Counts below use the ${recent.length} most recently updated records in the current view.`))),
       h('div', { class: 'support-facts' },
         ...statuses.map((status) => fact(textVal({ status }, 'status'), recent.filter((item) => item.status === status).length)),
-        fact('Staff with phone work', stats.assignedStaff ?? 0))),
+        fact('Staff with assigned work', stats.assignedStaff ?? 0))),
     h('div', { class: 'support-panel-warning' }, 'Do not use synthetic metrics to assess staff performance, public service levels, or agency compliance.'));
 }
 function detailView(item) {
