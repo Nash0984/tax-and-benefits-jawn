@@ -80,10 +80,30 @@ Accepted inbound SMS events create a separate `awaiting a person` queue item
 in the host-selected agency database. Retries are deduplicated by hashed
 provider event and message identifiers; delayed events create separate items
 and never update an existing interaction. The stored queue item and audit entry
-omit the message body, sender, destination, and raw provider payload. The
-receipt hashes expire with their interaction under the current seven-day
-synthetic retention behavior; that development retention is not an approved
-live-agency schedule.
+always omit sender numbers, destination numbers, and the raw provider payload.
+By default the message body is also discarded. An agency administrator can
+submit an inbound-reply content policy in Workspace settings, naming its
+purpose, permitted staff roles, and a 1–3650 day expiry schedule. A different
+active agency administrator must approve it before future inbound message text
+can be retained. No earlier reply is backfilled.
+
+When that policy is active, the message text is encrypted with AES-256-GCM
+before it is stored in the selected agency database. The encryption key is
+`SUPPORT_CONTENT_ENCRYPTION_KEY` when configured, otherwise `SESSION_SECRET`;
+the per-agency key is derived with HKDF and a domain separator. Keep the chosen
+secret stable while retained replies exist: changing it makes previously stored
+content unreadable. Staff review is available only to roles named in the active
+policy, through an authenticated agency-scoped endpoint, and each view is
+audited without the text. Expiration removes content and records an audit event.
+Approving a replacement policy or disabling retention removes previously
+retained reply content. The application does not add data to audit records or
+logs, and it never stores sender/destination numbers.
+
+This feature does not make provider receipt safe for a live agency by itself.
+Live profiles remain disabled in this development runtime; agencies must
+complete their separate consent, collection, security, identity, and operations
+reviews before operating a real inbound channel. The development seven-day
+queue behavior is not a substitute for a reviewed agency policy.
 
 This adapter receives inbound metadata only. It does not send replies, turn on
 outbound delivery, place calls, record or transcribe calls, or mark an agency

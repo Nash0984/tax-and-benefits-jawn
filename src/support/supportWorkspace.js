@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes, randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
@@ -71,6 +71,29 @@ CREATE TABLE IF NOT EXISTS support_provider_event_receipts (
   interaction_id TEXT NOT NULL UNIQUE REFERENCES support_interactions(id) ON DELETE CASCADE,
   received_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS support_reply_content_policies (
+  id TEXT PRIMARY KEY,
+  purpose TEXT NOT NULL CHECK (length(purpose) BETWEEN 3 AND 500),
+  access_roles_json TEXT NOT NULL,
+  retention_days INTEGER NOT NULL CHECK (retention_days BETWEEN 1 AND 3650),
+  status TEXT NOT NULL CHECK (status IN ('pending_review', 'approved', 'rejected', 'superseded', 'disabled')),
+  submitted_by INTEGER NOT NULL REFERENCES staff_users(id),
+  submitted_at TEXT NOT NULL,
+  reviewed_by INTEGER REFERENCES staff_users(id),
+  reviewed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS support_reply_policy_order
+  ON support_reply_content_policies(submitted_at DESC, id);
+CREATE TABLE IF NOT EXISTS support_reply_content (
+  interaction_id TEXT PRIMARY KEY REFERENCES support_interactions(id) ON DELETE CASCADE,
+  policy_id TEXT NOT NULL REFERENCES support_reply_content_policies(id),
+  ciphertext TEXT NOT NULL,
+  iv TEXT NOT NULL,
+  auth_tag TEXT NOT NULL,
+  received_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS support_reply_content_expiry ON support_reply_content(expires_at);
 CREATE TABLE IF NOT EXISTS support_history (
   id TEXT PRIMARY KEY, interaction_id TEXT NOT NULL REFERENCES support_interactions(id) ON DELETE CASCADE,
   event TEXT NOT NULL, at TEXT NOT NULL, actor_id INTEGER NOT NULL,
@@ -212,9 +235,15 @@ function validateGuidance(input, clock, isNew = false) {
   return { kind, title, jurisdiction, sourceTitle, sourceUrl: sourceUrl.href, reviewedOn, content, replacesGuidanceId };
 }
 
-export function createSupportWorkspace({ db, agencyId, agencyName, clock = () => new Date() }) {
+export function createSupportWorkspace({
+  db, agencyId, agencyName, clock = () => new Date(),
+  contentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET,
+}) {
   db.prepare('INSERT OR IGNORE INTO support_policy VALUES (1, ?)').run(JSON.stringify(DEFAULT_POLICY));
   const now = () => clock().toISOString();
+  const encryptionKey = typeof contentEncryptionKey === 'string' && Buffer.byteLength(contentEncryptionKey) >= 32
+    ? Buffer.from(hkdfSync('sha256', Buffer.from(contentEncryptionKey), Buffer.from(agencyId), Buffer.from('support-inbound-content-v1'), 32))
+    : null;
   const insertDefaultApproval = db.prepare(`INSERT OR IGNORE INTO support_live_contact_approvals
     (channel, purpose, approval_gate, status, policy_version, evidence_reference, updated_by, updated_at)
     VALUES (?, ?, ?, 'disabled', NULL, NULL, NULL, ?)`);
@@ -235,11 +264,68 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
   function admin(user) {
     if (user.role !== 'admin') fail(403, 'support_admin_required', 'An agency administrator must perform this action.');
   }
+  function activeReplyPolicy() {
+    return db.prepare(`SELECT * FROM support_reply_content_policies
+      WHERE status = 'approved' ORDER BY reviewed_at DESC, submitted_at DESC, id DESC LIMIT 1`).get() ?? null;
+  }
+  function replyCipherContext(interactionId, policyId) {
+    return Buffer.from(`${agencyId}\u0000${interactionId}\u0000${policyId}`);
+  }
+  function encryptReply(text, interactionId, policyId) {
+    const iv = randomBytes(12);
+    const cipher = createCipheriv('aes-256-gcm', encryptionKey, iv);
+    cipher.setAAD(replyCipherContext(interactionId, policyId));
+    const ciphertext = Buffer.concat([cipher.update(text, 'utf8'), cipher.final()]);
+    return { ciphertext: ciphertext.toString('base64'), iv: iv.toString('base64'), authTag: cipher.getAuthTag().toString('base64') };
+  }
+  function decryptReply(record, interactionId) {
+    const decipher = createDecipheriv('aes-256-gcm', encryptionKey, Buffer.from(record.iv, 'base64'));
+    decipher.setAAD(replyCipherContext(interactionId, record.policy_id));
+    decipher.setAuthTag(Buffer.from(record.auth_tag, 'base64'));
+    return Buffer.concat([
+      decipher.update(Buffer.from(record.ciphertext, 'base64')),
+      decipher.final(),
+    ]).toString('utf8');
+  }
+  function deleteRetainedReplies(reason, actor, policyId = null) {
+    const records = db.prepare(`SELECT interaction_id AS interactionId, policy_id AS policyId
+      FROM support_reply_content${policyId ? ' WHERE policy_id = ?' : ''}`)
+      .all(...(policyId ? [policyId] : []));
+    const at = now();
+    for (const record of records) {
+      appendAudit(db, {
+        actor,
+        event: `support.provider_reply_${reason}`,
+        at,
+        details: { agencyId, interactionId: record.interactionId, policyId: record.policyId },
+      });
+    }
+    db.prepare(`DELETE FROM support_reply_content${policyId ? ' WHERE policy_id = ?' : ''}`)
+      .run(...(policyId ? [policyId] : []));
+    return records.length;
+  }
   function expire() {
     // Development-only fixed lifetime; live retention needs separate agency approval.
     const cutoff = new Date(clock().getTime() - 7 * 86400000).toISOString();
-    db.prepare('DELETE FROM support_interactions WHERE updated_at <= ?').run(cutoff);
-    db.prepare('DELETE FROM support_verifications WHERE expires_at <= ?').run(now());
+    withTransaction(db, () => {
+      const at = now();
+      const expired = db.prepare(`SELECT interaction_id AS interactionId, policy_id AS policyId
+        FROM support_reply_content WHERE expires_at <= ?`).all(at);
+      for (const record of expired) {
+        appendAudit(db, {
+          actor: 'support-retention-service',
+          event: 'support.provider_reply_expired',
+          at,
+          details: { agencyId, interactionId: record.interactionId, policyId: record.policyId },
+        });
+      }
+      db.prepare('DELETE FROM support_reply_content WHERE expires_at <= ?').run(at);
+      db.prepare(`DELETE FROM support_interactions
+        WHERE updated_at <= ?
+          AND id NOT IN (SELECT interaction_id FROM support_reply_content WHERE expires_at > ?)`)
+        .run(cutoff, at);
+      db.prepare('DELETE FROM support_verifications WHERE expires_at <= ?').run(at);
+    });
   }
   function row(id) {
     const result = typeof id === 'string' && db.prepare('SELECT * FROM support_interactions WHERE id = ?').get(id);
@@ -265,6 +351,49 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
       source: item.source ?? 'staff_synthetic', provider: item.provider ?? null,
       contactLabel: FIXTURES[item.contact_fixture], verified: Boolean(expires), call, appointment,
     };
+  }
+  function replyReviewAllowed(user, item, active = activeReplyPolicy()) {
+    if (!encryptionKey || !active || item.source !== 'provider_inbound') return false;
+    let roles;
+    try { roles = JSON.parse(active.access_roles_json); } catch { return false; }
+    return Array.isArray(roles) && roles.includes(user.role);
+  }
+  function replyContentPolicy(user) {
+    const latest = db.prepare(`SELECT p.*, submitter.display_name AS submitted_by_name,
+      reviewer.display_name AS reviewed_by_name
+      FROM support_reply_content_policies p
+      JOIN staff_users submitter ON submitter.id = p.submitted_by
+      LEFT JOIN staff_users reviewer ON reviewer.id = p.reviewed_by
+      ORDER BY p.submitted_at DESC, p.id DESC LIMIT 1`).get() ?? null;
+    if (user.role !== 'admin') {
+      const active = activeReplyPolicy();
+      return { enabled: Boolean(active && replyReviewAllowed(user, { source: 'provider_inbound' }, active)) };
+    }
+    if (!latest) return { encryptionAvailable: Boolean(encryptionKey), active: null, pending: null };
+    const details = (record) => {
+      if (!record) return null;
+      const names = db.prepare(`SELECT submitter.display_name AS submittedBy, reviewer.display_name AS reviewedBy
+        FROM support_reply_content_policies p
+        JOIN staff_users submitter ON submitter.id = p.submitted_by
+        LEFT JOIN staff_users reviewer ON reviewer.id = p.reviewed_by WHERE p.id = ?`).get(record.id);
+      return {
+        id: record.id, purpose: record.purpose, accessRoles: JSON.parse(record.access_roles_json),
+        retentionDays: record.retention_days, status: record.status,
+        submittedById: record.submitted_by,
+        submittedBy: record.submitted_by_name ?? names?.submittedBy,
+        submittedAt: record.submitted_at,
+        reviewedBy: record.reviewed_by_name ?? names?.reviewedBy,
+        reviewedAt: record.reviewed_at,
+      };
+    };
+    const active = activeReplyPolicy();
+    const pending = db.prepare(`SELECT p.*, submitter.display_name AS submitted_by_name,
+      reviewer.display_name AS reviewed_by_name
+      FROM support_reply_content_policies p
+      JOIN staff_users submitter ON submitter.id = p.submitted_by
+      LEFT JOIN staff_users reviewer ON reviewer.id = p.reviewed_by
+      WHERE p.status = 'pending_review' ORDER BY p.submitted_at DESC, p.id DESC LIMIT 1`).get() ?? null;
+    return { encryptionAvailable: Boolean(encryptionKey), active: details(active), pending: details(pending), latest: details(latest) };
   }
   function guidanceRevision(row) {
     const reviewDueOn = row.status === 'approved'
@@ -477,7 +606,37 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     const history = db.prepare(`SELECT id, event, at, actor_id AS actorId, template_id AS templateId, outcome
       FROM support_history WHERE interaction_id = ? ORDER BY at, rowid`).all(id)
       .map((entry) => locked ? { ...entry, templateId: null } : entry);
-    return { ...summary(item, user), verificationExpiresAt: expires, contentLocked: locked, history };
+    const activeReply = activeReplyPolicy();
+    const retainedReply = db.prepare(`SELECT policy_id FROM support_reply_content
+      WHERE interaction_id = ? AND expires_at > ?`).get(id, now());
+    return {
+      ...summary(item, user), verificationExpiresAt: expires, contentLocked: locked, history,
+      canReviewInboundReply: Boolean(retainedReply && retainedReply.policy_id === activeReply?.id
+        && replyReviewAllowed(user, item, activeReply)),
+    };
+  }
+  function reviewInboundReply(id, user) {
+    permitted(user);
+    expire();
+    const item = row(id);
+    const active = activeReplyPolicy();
+    if (!replyReviewAllowed(user, item, active)) {
+      fail(403, 'support_reply_review_not_authorized', 'Your agency role is not authorized to review this inbound reply.');
+    }
+    const record = db.prepare(`SELECT policy_id, ciphertext, iv, auth_tag, expires_at
+      FROM support_reply_content WHERE interaction_id = ? AND expires_at > ?`)
+      .get(id, now());
+    if (!record || record.policy_id !== active.id) {
+      fail(404, 'support_reply_content_unavailable', 'No retained inbound reply is available for this interaction.');
+    }
+    const text = decryptReply(record, item.id);
+    appendAudit(db, {
+      actor: `staff:${user.id}`,
+      event: 'support.provider_reply_viewed',
+      at: now(),
+      details: { agencyId, interactionId: item.id, policyId: record.policy_id },
+    });
+    return { text, expiresAt: record.expires_at };
   }
   function contactCenterStats() {
     const stats = db.prepare(`SELECT
@@ -529,6 +688,7 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     return {
       agencyName, mode: 'synthetic', liveEnabled: false, recordingEnabled: false,
       policy: policy(), canConfigure: user.role === 'admin', channels: CHANNELS, templates: TEMPLATES,
+      replyContentPolicy: replyContentPolicy(user),
       liveContactApprovals: liveContactApprovals(),
       canManageGuidance: user.role === 'admin', guidance: listGuidance(user),
       staff: db.prepare('SELECT id, display_name AS displayName, role FROM staff_users WHERE disabled_at IS NULL AND platform_owner_id IS NULL ORDER BY display_name').all(),
@@ -584,6 +744,17 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
         .run(providerEventHash, providerMessageHash, interactionId, at);
       db.prepare('INSERT INTO support_history VALUES (?, ?, ?, ?, 0, NULL, ?)')
         .run(randomUUID(), interactionId, 'provider_received', at, 'verified_provider_event');
+      const replyPolicy = activeReplyPolicy();
+      if (encryptionKey && replyPolicy && typeof input.text === 'string'
+        && input.text.trim() && input.text.length <= 5000
+        && !/[\u0000-\u0008\u000b\u000c\u000e\u000f\u0010-\u001f\u007f]/.test(input.text)) {
+        const encrypted = encryptReply(input.text, interactionId, replyPolicy.id);
+        const expiresAt = new Date(clock().getTime() + replyPolicy.retention_days * 86400000).toISOString();
+        db.prepare(`INSERT INTO support_reply_content
+          (interaction_id, policy_id, ciphertext, iv, auth_tag, received_at, expires_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?)`)
+          .run(interactionId, replyPolicy.id, encrypted.ciphertext, encrypted.iv, encrypted.authTag, at, expiresAt);
+      }
       appendAudit(db, {
         actor: 'provider:telnyx',
         event: 'support.provider_inbound_received',
@@ -885,9 +1056,98 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     });
     return overview(user);
   }
+  function proposeReplyContentPolicy(input, user) {
+    permitted(user);
+    admin(user);
+    if (!encryptionKey) {
+      fail(503, 'support_reply_encryption_unavailable', 'Inbound reply retention requires a configured encryption key.');
+    }
+    fields(input, ['purpose', 'accessRoles', 'retentionDays']);
+    const purpose = input.purpose;
+    const accessRoles = input.accessRoles;
+    const retentionDays = input.retentionDays;
+    if (typeof purpose !== 'string' || purpose.trim().length < 3 || purpose.trim().length > 500
+      || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(purpose)
+      || !Array.isArray(accessRoles) || accessRoles.length < 1 || accessRoles.length > 2
+      || new Set(accessRoles).size !== accessRoles.length
+      || accessRoles.some((role) => !['admin', 'caseworker'].includes(role))
+      || !Number.isSafeInteger(retentionDays) || retentionDays < 1 || retentionDays > 3650) {
+      fail(400, 'invalid_support_reply_policy', 'Provide a purpose, one or more authorized staff roles, and a retention schedule from 1 to 3650 days.');
+    }
+    if (db.prepare("SELECT 1 FROM support_reply_content_policies WHERE status = 'pending_review'").get()) {
+      fail(409, 'support_reply_policy_review_pending', 'A pending inbound-reply policy must be reviewed before another can be submitted.');
+    }
+    const id = randomUUID();
+    const at = now();
+    withTransaction(db, () => {
+      db.prepare(`INSERT INTO support_reply_content_policies
+        (id, purpose, access_roles_json, retention_days, status, submitted_by, submitted_at, reviewed_by, reviewed_at)
+        VALUES (?, ?, ?, ?, 'pending_review', ?, ?, NULL, NULL)`)
+        .run(id, purpose.trim(), JSON.stringify(accessRoles), retentionDays, user.id, at);
+      appendAudit(db, {
+        actor: `staff:${user.id}`,
+        event: 'support.provider_reply_policy_submitted',
+        at,
+        details: { agencyId, policyId: id, accessRoles, retentionDays },
+      });
+    });
+    return overview(user);
+  }
+  function reviewReplyContentPolicy(id, input, user) {
+    permitted(user);
+    admin(user);
+    fields(input, ['decision']);
+    const decision = choice(input.decision, ['approve', 'reject']);
+    const draft = db.prepare(`SELECT * FROM support_reply_content_policies
+      WHERE id = ? AND status = 'pending_review'`).get(id);
+    if (!draft) fail(404, 'support_reply_policy_not_found', 'This pending inbound-reply policy is not available in this agency.');
+    if (draft.submitted_by === user.id) {
+      fail(403, 'support_reply_policy_independent_review_required', 'A different active agency administrator must review this policy.');
+    }
+    const at = now();
+    withTransaction(db, () => {
+      if (decision === 'approve') {
+        const previous = activeReplyPolicy();
+        if (previous) {
+          db.prepare(`UPDATE support_reply_content_policies SET status = 'superseded'
+            WHERE id = ? AND status = 'approved'`).run(previous.id);
+          deleteRetainedReplies('purged', `staff:${user.id}`, previous.id);
+        }
+      }
+      const status = decision === 'approve' ? 'approved' : 'rejected';
+      db.prepare(`UPDATE support_reply_content_policies
+        SET status = ?, reviewed_by = ?, reviewed_at = ? WHERE id = ? AND status = 'pending_review'`)
+        .run(status, user.id, at, id);
+      appendAudit(db, {
+        actor: `staff:${user.id}`,
+        event: `support.provider_reply_policy_${status}`,
+        at,
+        details: { agencyId, policyId: id },
+      });
+    });
+    return overview(user);
+  }
+  function disableReplyContentPolicy(user) {
+    permitted(user);
+    admin(user);
+    const at = now();
+    let deleted = 0;
+    withTransaction(db, () => {
+      deleted = deleteRetainedReplies('purged', `staff:${user.id}`);
+      db.prepare(`UPDATE support_reply_content_policies SET status = 'disabled', reviewed_by = ?, reviewed_at = ?
+        WHERE status IN ('approved', 'pending_review')`).run(user.id, at);
+      appendAudit(db, {
+        actor: `staff:${user.id}`,
+        event: 'support.provider_reply_policy_disabled',
+        at,
+        details: { agencyId, deletedReplyCount: deleted },
+      });
+    });
+    return overview(user);
+  }
   return {
     overview, create, detail, receiveTelnyxInbound, verify, message, update, callControl, appointmentControl, updatePolicy,
-    updateLiveContactApproval,
+    expire, updateLiveContactApproval, proposeReplyContentPolicy, reviewReplyContentPolicy, disableReplyContentPolicy, reviewInboundReply,
     listGuidance, createGuidance, reviseGuidance, reviewGuidance, withdrawGuidance,
   };
 }

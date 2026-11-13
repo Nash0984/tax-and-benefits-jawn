@@ -24,6 +24,7 @@ export async function startTestServer({
   staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail,
   seedDocumentRetentionPolicy = true, telnyxWebhookPublicKey, inboundPhoneNumbersByAgency, inboundSmsEnabledByAgency,
   jurisdictionIncomeSources = null, neutralEntry = false, workspacePreferences,
+  supportContentEncryptionKey = 'test-only-inbound-reply-key-material-0123456789',
 } = {}) {
   const db = openDatabase(':memory:');
   const uploads = mkdtempSync(join(tmpdir(), 'income-uploads-'));
@@ -96,6 +97,7 @@ export async function startTestServer({
     preview,
     aiProviderAdapters,
     telnyxWebhookPublicKey,
+    supportContentEncryptionKey,
     inboundPhoneNumbersByAgency,
     inboundSmsEnabledByAgency,
     jurisdictionIncomeSources,

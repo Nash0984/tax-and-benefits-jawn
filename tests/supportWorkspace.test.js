@@ -12,7 +12,10 @@ function fixture(agencyId, currentClock = clock) {
   const auth = createStaffAuth({ db, clock: currentClock });
   const admin = auth.createUser({ username: 'admin', displayName: 'Agency Admin', role: 'admin', password: 'correct-horse-battery' }, 'test').user;
   const worker = auth.createUser({ username: 'worker', displayName: 'Agency Worker', role: 'caseworker', password: 'correct-horse-battery' }, 'test').user;
-  const service = createSupportWorkspace({ db, agencyId, agencyName: `${agencyId} Support`, clock: currentClock });
+  const service = createSupportWorkspace({
+    db, agencyId, agencyName: `${agencyId} Support`, clock: currentClock,
+    contentEncryptionKey: 'test-only-inbound-reply-key-material-0123456789',
+  });
   return { db, auth, admin, worker, service };
 }
 

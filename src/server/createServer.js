@@ -139,7 +139,7 @@ function checkRequestOrigin(request, allowedHostnames) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null, telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY, inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null }) {
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null, telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY, supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET, inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -307,6 +307,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     });
     runtime.support = createSupportWorkspace({
       db: input.db, agencyId: profile.agencyId, agencyName: profile.displayName, clock,
+      contentEncryptionKey: supportContentEncryptionKey,
     });
     agencies.set(profile.agencyId, runtime);
     for (const host of input.hostnames) {
@@ -329,6 +330,16 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         errorName: error instanceof Error ? error.name : 'UnknownError',
       }));
     }
+    try {
+      runtime.support.expire();
+    } catch (error) {
+      console.error(JSON.stringify({
+        level: 'error',
+        event: 'support.retention_sweep_failed',
+        agencyId: runtime.agencyId,
+        errorName: error instanceof Error ? error.name : 'UnknownError',
+      }));
+    }
   }
   const retentionTimer = setInterval(() => {
     for (const runtime of agencies.values()) {
@@ -338,6 +349,16 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         console.error(JSON.stringify({
           level: 'error',
           event: 'document.retention_sweep_failed',
+          agencyId: runtime.agencyId,
+          errorName: error instanceof Error ? error.name : 'UnknownError',
+        }));
+      }
+      try {
+        runtime.support.expire();
+      } catch (error) {
+        console.error(JSON.stringify({
+          level: 'error',
+          event: 'support.retention_sweep_failed',
           agencyId: runtime.agencyId,
           errorName: error instanceof Error ? error.name : 'UnknownError',
         }));

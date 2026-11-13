@@ -4,7 +4,7 @@ const loading = document.getElementById('support-loading');
 const page = document.getElementById('support-page');
 const root = document.getElementById('support-content');
 const notice = document.getElementById('support-notice');
-const state = { session: null, data: null, detail: null, busy: false, loading: false, view: 'overview', filter: 'all', search: '', contactSearch: '', contactChannel: 'all', guidanceEditor: null };
+const state = { session: null, data: null, detail: null, replyContent: null, replyExpiryTimer: null, busy: false, loading: false, view: 'overview', filter: 'all', search: '', contactSearch: '', contactChannel: 'all', guidanceEditor: null };
 const labels = {
   category: { general: 'General', private_case: 'Private case', legal_notice: 'Legal notice' },
   queue: { general: 'General', casework: 'Casework', notices: 'Notices', escalation: 'Escalation' },
@@ -91,6 +91,11 @@ async function loadWorkspace() {
 }
 async function loadDetail(id) {
   state.detail = null;
+  if (state.replyContent?.interactionId !== id) {
+    state.replyContent = null;
+    clearTimeout(state.replyExpiryTimer);
+    state.replyExpiryTimer = null;
+  }
   state.view = 'detail';
   render();
   try {
@@ -862,7 +867,7 @@ function detailView(item) {
       button('Back to queue', () => pushInteraction(null), 'support-button support-button-secondary')),
     h('section', { class: 'support-card' },
       h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Interaction overview'), h('p', {}, item.source === 'provider_inbound'
-        ? 'Provider-verified inbound metadata only; message text and contact numbers are not stored.'
+        ? 'Provider-verified inbound metadata. Message text is retained only under an approved agency policy; phone numbers are never stored.'
         : 'All contact information shown here is synthetic.'))),
       h('div', { class: 'support-facts' },
         fact('Status', textVal(item, 'status')), fact('Channel', textVal(item, 'channel')), fact('Category', textVal(item, 'category')),
@@ -870,6 +875,7 @@ function detailView(item) {
         fact('Accessibility', textVal(item, 'accessibility')), fact('Created', dateTime(item.createdAt)), fact('Updated', dateTime(item.updatedAt))),
       h('div', { class: 'support-panel-warning', style: 'margin-top:14px' }, 'Simulation only. This workspace does not send messages or place calls. Calls are not recorded. No legal notice is actually delivered.')),
     verify,
+    item.source === 'provider_inbound' ? inboundReplyPanel(item) : null,
     item.channel === 'phone' ? phoneCallPanel(item) : null,
     item.channel === 'phone' ? callbackPanel(item) : null,
     messagePanel(item),
@@ -877,6 +883,55 @@ function detailView(item) {
     preferencesPanel(item),
     workflowPanel(item),
     historyPanel(item));
+}
+function inboundReplyPanel(item) {
+  const visible = item.canReviewInboundReply === true && state.replyContent?.interactionId === item.id;
+  const content = visible ? h('div', { class: 'support-panel-warning' },
+    h('strong', {}, 'Retained inbound reply'),
+    h('p', { class: 'support-reply-content' }, state.replyContent.text),
+    h('p', { class: 'support-muted' }, `Automatically removed ${dateTime(state.replyContent.expiresAt)}.`),
+    button('Hide reply', () => hideReplyContent(), 'support-button support-button-secondary')) : null;
+  const reviewButton = item.canReviewInboundReply
+    ? button(visible ? 'Refresh reply' : 'Review retained reply', async () => {
+      try {
+        const reply = await api(`/api/support/interactions/${encodeURIComponent(item.id)}/reply`);
+        state.replyContent = { interactionId: item.id, ...reply };
+        scheduleReplyContentExpiry(state.replyContent);
+        render();
+      } catch (error) { showNotice('error', 'Reply is unavailable', error.message || 'The retained reply could not be loaded.'); }
+    }, 'support-button support-button-secondary')
+    : null;
+  return h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' }, h('div', {},
+      h('h2', {}, 'Inbound reply'),
+      h('p', {}, item.canReviewInboundReply
+        ? 'Agency-approved staff may view this encrypted reply until its approved expiry.'
+        : 'No reply content is available to your role under the current agency-approved policy.'))),
+    content,
+    reviewButton,
+    h('p', { class: 'support-muted' }, 'Inbound review does not send a reply, start a call, or enable outbound messaging.'));
+}
+function hideReplyContent() {
+  clearTimeout(state.replyExpiryTimer);
+  state.replyExpiryTimer = null;
+  state.replyContent = null;
+  render();
+}
+function scheduleReplyContentExpiry(reply) {
+  clearTimeout(state.replyExpiryTimer);
+  const checkExpiry = () => {
+    const remaining = Date.parse(reply.expiresAt) - Date.now();
+    if (remaining <= 0) {
+      if (state.replyContent?.interactionId === reply.interactionId) {
+        state.replyContent = null;
+        render();
+      }
+      state.replyExpiryTimer = null;
+      return;
+    }
+    state.replyExpiryTimer = setTimeout(checkExpiry, Math.min(remaining, 60000));
+  };
+  checkExpiry();
 }
 function fact(label, value) { return h('div', { class: 'support-fact' }, h('span', {}, label), h('strong', {}, value || '—')); }
 function verificationPanel(item, adminLegal) {
@@ -1063,8 +1118,8 @@ function historyPanel(item) {
     if (!item.contentLocked && entry.templateId) details.push(`Template: ${(state.data.templates || []).find((t) => t.id === entry.templateId)?.label || entry.templateId}`);
     if (entry.outcome) details.push(textVal(entry, 'outcome'));
     return h('li', {}, h('time', { datetime: entry.at || '' }, dateTime(entry.at)), h('strong', {}, labels.event[entry.event] || entry.event || 'Activity'), h('small', {}, details.join(' · ')));
-  })) : h('div', { class: 'support-empty' }, h('strong', {}, 'No history yet'), h('p', {}, 'Recorded actions will appear here; message bodies are never stored or shown.'));
-  return h('section', { class: 'support-card' }, h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'History'), h('p', {}, item.contentLocked ? 'Template details are hidden for this locked interaction.' : 'Audit events only; no message bodies.'))), list);
+  })) : h('div', { class: 'support-empty' }, h('strong', {}, 'No history yet'), h('p', {}, 'Recorded actions appear here; reply text is never copied into history or audit records.'));
+  return h('section', { class: 'support-card' }, h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'History'), h('p', {}, item.contentLocked ? 'Template details are hidden for this locked interaction.' : 'Audit events only; reply text is kept separate.'))), list);
 }
 function policyView() {
   const policy = state.data.policy;
@@ -1109,7 +1164,85 @@ function policyView() {
   return h('div', { class: 'support-main' },
     topHead('Workspace settings', 'Administrator controls for response hours and agency guidance review.'),
     h('div', { class: 'support-panel-warning' }, 'Synthetic mode is fixed. This setting does not enable external contact, recording, or actual legal notice delivery.'),
-    form);
+    form,
+    replyContentPolicyPanel());
+}
+function replyContentPolicyPanel() {
+  const policy = state.data.replyContentPolicy || { encryptionAvailable: false, active: null, pending: null };
+  const purpose = h('textarea', { class: 'input', id: 'reply-policy-purpose', rows: 3, maxlength: '500', required: true },
+    policy.pending?.purpose || '');
+  const roles = h('fieldset', { class: 'support-policy-days' },
+    h('legend', {}, 'Staff roles allowed to review replies'),
+    ...[
+      ['admin', 'Agency administrators'],
+      ['caseworker', 'Caseworkers'],
+    ].map(([value, label]) => h('label', {},
+      h('input', { type: 'checkbox', name: 'reply-access-role', value, checked: policy.pending?.accessRoles?.includes(value) ?? true }),
+      h('span', {}, label))));
+  const retentionDays = h('input', {
+    class: 'input', type: 'number', id: 'reply-policy-retention-days', min: '1', max: '3650', step: '1', required: true,
+    value: policy.pending?.retentionDays ?? 30,
+  });
+  const form = h('form', { class: 'support-card', onsubmit: async (event) => {
+    event.preventDefault();
+    const accessRoles = [...form.querySelectorAll('input[name=reply-access-role]:checked')].map((input) => input.value);
+    const submit = form.querySelector('[type=submit]');
+    submit.disabled = true;
+    try {
+      state.data = await api('/api/support/reply-content-policy', {
+        method: 'POST', body: { purpose: purpose.value.trim(), accessRoles, retentionDays: Number(retentionDays.value) },
+      });
+      showNotice('success', 'Policy submitted for independent review', 'Message retention remains off until a different agency administrator approves it.');
+      render();
+    } catch (error) { showNotice('error', 'Policy was not submitted', error.message || 'Check the values and try again.'); submit.disabled = false; }
+  } },
+    h('div', { class: 'support-card-head' }, h('div', {},
+      h('h2', {}, 'Inbound reply content and retention'),
+      h('p', {}, 'Message bodies are off by default. A second agency administrator must approve the purpose, permitted roles, and expiry schedule.'))),
+    !policy.encryptionAvailable ? h('div', { class: 'support-panel-warning' }, 'Reply retention is unavailable because the server encryption key is not configured.') : null,
+    policy.active ? h('div', { class: 'support-facts' },
+      fact('Status', 'Approved'),
+      fact('Purpose', policy.active.purpose),
+      fact('Authorized roles', policy.active.accessRoles.join(', ')),
+      fact('Retention', `${policy.active.retentionDays} days`),
+      fact('Approved by', policy.active.reviewedBy || 'Agency administrator')) : h('p', { class: 'support-muted' }, 'No approved inbound-reply retention policy is active.'),
+    policy.pending ? h('div', { class: 'support-panel-warning' },
+      h('strong', {}, 'Awaiting independent approval'),
+      h('p', {}, `Purpose: ${policy.pending.purpose}`),
+      h('p', {}, `Access: ${policy.pending.accessRoles.join(', ')} · Expiry: ${policy.pending.retentionDays} days`),
+      h('p', {}, `Submitted by ${policy.pending.submittedBy || 'agency administrator'}.`),
+      String(policy.pending.submittedById) === String(state.session?.user?.id)
+        ? h('p', {}, 'The submitting administrator cannot approve their own policy.')
+        : h('div', { class: 'support-actions' },
+          button('Approve policy', () => reviewReplyContentPolicy(policy.pending.id, 'approve'), 'support-button'),
+          button('Reject policy', () => reviewReplyContentPolicy(policy.pending.id, 'reject'), 'support-button support-button-secondary'))) : null,
+    policy.active ? h('div', { class: 'support-actions' }, button('Disable retention and remove stored replies',
+      async () => {
+        try {
+          state.data = await api('/api/support/reply-content-policy/disable', { method: 'POST', body: {} });
+          hideReplyContent();
+          showNotice('success', 'Reply retention disabled', 'Stored inbound reply content has been removed from this agency’s active database.');
+          render();
+        } catch (error) { showNotice('error', 'Retention was not disabled', error.message || 'Try again.'); }
+      }, 'support-button support-button-secondary')) : null,
+    h('hr', { class: 'support-section-divider' }),
+    h('p', { class: 'support-muted' }, 'Only encrypted inbound reply text is retained. Sender and destination numbers, raw webhook payloads, and message text are never copied to audit records.'),
+    h('div', { class: 'support-form-grid' },
+      field('Approved purpose', purpose, 'State why staff need the inbound message content.'),
+      field('Retention schedule (days)', retentionDays, 'Choose a maximum from 1 to 3650 days. Expiration is calculated from receipt.')),
+    roles,
+    h('div', { class: 'support-actions' },
+      h('button', { type: 'submit', class: 'support-button', disabled: !policy.encryptionAvailable || Boolean(policy.pending) }, 'Submit for independent approval')));
+  return form;
+}
+async function reviewReplyContentPolicy(id, decision) {
+  try {
+    state.data = await api(`/api/support/reply-content-policy/${encodeURIComponent(id)}/review`, { method: 'POST', body: { decision } });
+    showNotice('success', `Policy ${decision === 'approve' ? 'approved' : 'rejected'}`, decision === 'approve'
+      ? 'Future replies may be retained only under this approved agency policy.'
+      : 'Inbound reply content retention remains disabled.');
+    render();
+  } catch (error) { showNotice('error', 'Policy review could not be saved', error.message || 'Try again.'); }
 }
 function render() {
   if (!state.data) return;

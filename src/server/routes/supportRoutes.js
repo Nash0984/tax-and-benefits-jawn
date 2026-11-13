@@ -31,6 +31,15 @@ export function registerSupportRoutes({
   adminRoute('PUT', '/api/support/live-contact-approvals', async (_match, request, user) => ({
     status: 200, body: support.updateLiveContactApproval(await readJson(request), user),
   }));
+  adminRoute('POST', '/api/support/reply-content-policy', async (_match, request, user) => ({
+    status: 201, body: support.proposeReplyContentPolicy(await readJson(request), user),
+  }));
+  adminRoute('POST', '/api/support/reply-content-policy/([a-fA-F0-9-]{36})/review', async (match, request, user) => ({
+    status: 200, body: support.reviewReplyContentPolicy(match[1], await readJson(request), user),
+  }));
+  adminRoute('POST', '/api/support/reply-content-policy/disable', async (_match, _request, user) => ({
+    status: 200, body: support.disableReplyContentPolicy(user),
+  }));
   adminRoute('GET', '/api/admin/ai-provider-settings', async () => ({
     status: 200, body: aiProviderSettings.read(),
   }));
@@ -105,6 +114,9 @@ export function registerSupportRoutes({
   }));
   route('GET', '/api/support/interactions/([a-fA-F0-9-]+)', async (match, _request, user) => ({
     status: 200, body: support.detail(match[1], user),
+  }));
+  route('GET', '/api/support/interactions/([a-fA-F0-9-]+)/reply', async (match, _request, user) => ({
+    status: 200, body: support.reviewInboundReply(match[1], user),
   }));
   route('PATCH', '/api/support/interactions/([a-fA-F0-9-]+)', async (match, request, user) => ({
     status: 200, body: support.update(match[1], await readJson(request), user),

@@ -55,12 +55,15 @@ function providerEvent(body) {
     providerEventId: data.id,
     providerMessageId: payload.id,
     destinations: payload.to.map((recipient) => recipient.phone_number),
+    text: typeof payload.text === 'string' ? payload.text : null,
   };
 }
 
 /**
  * Verifies Telnyx's Ed25519 signature over "<timestamp>|<raw request body>".
- * The returned object is deliberately limited to routing and deduplication metadata.
+ * The returned object omits sender numbers and raw payloads. Message text is
+ * passed only in memory to the agency support service, which retains it only
+ * when an approved encrypted-content policy is active.
  */
 export function verifyTelnyxInboundWebhook({
   body,

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { test } from 'node:test';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
-import { startTestServer } from './helpers/startTestServer.js';
+import { startTestServer, TEST_PASSWORD } from './helpers/startTestServer.js';
 
 const NOW = Date.parse('2026-11-06T15:00:00.000Z');
 const timestamp = String(Math.floor(NOW / 1000));
@@ -112,6 +112,111 @@ test('verified Telnyx replies enter only the configured agency queue and dedupli
   assert.equal(workspace.json.interactions.filter((item) => item.source === 'provider_inbound').length, 2);
   assert.equal(workspace.json.interactions.find((item) => item.source === 'provider_inbound').contactLabel, 'No contact stored');
   assert.equal(workspace.json.communications.liveDeliveryEnabled, false);
+  assert.equal(alpha.prepare('SELECT COUNT(*) AS count FROM support_reply_content').get().count, 0,
+    'message text remains discarded without an independently approved retention policy');
+});
+
+test('inbound reply retention requires independent approval, encrypts content, restricts review, and expires', async (t) => {
+  let currentNow = NOW;
+  const app = await startTestServer({
+    multiAgency: true,
+    clock: () => new Date(currentNow),
+    telnyxWebhookPublicKey: publicKeyPem,
+    inboundPhoneNumbersByAgency: { 'synthetic-demo': ['+15551230001'] },
+    inboundSmsEnabledByAgency: { 'synthetic-demo': true },
+  });
+  t.after(() => app.close());
+  const admin = await app.signIn('tester');
+  const worker = await app.signIn('worker');
+  const reviewerUser = app.staff.createUser({
+    username: 'reply-reviewer', displayName: 'Reply Reviewer', role: 'admin', password: TEST_PASSWORD,
+  }, 'test setup').user;
+  const reviewer = await app.signIn('reply-reviewer');
+  const policy = await app.call('/api/support/reply-content-policy', {
+    method: 'POST', as: admin.cookie,
+    body: { purpose: 'Resolve inbound requests for assistance', accessRoles: ['admin'], retentionDays: 1 },
+  });
+  assert.equal(policy.status, 201);
+  assert.equal(policy.json.replyContentPolicy.pending.status, 'pending_review');
+  assert.equal(policy.json.replyContentPolicy.active, null);
+  const selfReview = await app.call(`/api/support/reply-content-policy/${policy.json.replyContentPolicy.pending.id}/review`, {
+    method: 'POST', as: admin.cookie, body: { decision: 'approve' },
+  });
+  assert.equal(selfReview.status, 403);
+
+  const retainedText = 'I need help with my application status.';
+  const firstBody = event({
+    eventId: 'evt-content-001', messageId: 'msg-content-001', destination: '+15551230001',
+    occurredAt: new Date(currentNow).toISOString(), text: retainedText,
+  });
+  const post = (body, at = currentNow) => app.call('/api/provider/telnyx/inbound', {
+    method: 'POST', rawBody: body, headers: signedHeaders(body, String(Math.floor(at / 1000))),
+  });
+  assert.equal((await post(firstBody)).status, 200);
+  const agencyDb = app.agencyDbs.get('synthetic-demo');
+  const otherAgencyDb = app.agencyDbs.get('synthetic-alt');
+  assert.equal(otherAgencyDb.prepare('SELECT COUNT(*) AS count FROM support_reply_content').get().count, 0);
+  assert.equal(agencyDb.prepare('SELECT COUNT(*) AS count FROM support_reply_content').get().count, 0,
+    'pending policy cannot enable storage');
+  const approved = await app.call(`/api/support/reply-content-policy/${policy.json.replyContentPolicy.pending.id}/review`, {
+    method: 'POST', as: reviewer.cookie, body: { decision: 'approve' },
+  });
+  assert.equal(approved.status, 200);
+  assert.equal(approved.json.replyContentPolicy.active.status, 'approved');
+  assert.equal(approved.json.replyContentPolicy.active.reviewedBy, 'Reply Reviewer');
+
+  const secondBody = event({
+    eventId: 'evt-content-002', messageId: 'msg-content-002', destination: '+15551230001',
+    occurredAt: new Date(currentNow).toISOString(), text: retainedText,
+  });
+  assert.equal((await post(secondBody)).json.duplicate, false);
+  const interactionId = agencyDb.prepare(`SELECT id FROM support_interactions
+    WHERE source = 'provider_inbound' ORDER BY created_at DESC, rowid DESC LIMIT 1`).get().id;
+  const encrypted = agencyDb.prepare('SELECT * FROM support_reply_content WHERE interaction_id = ?').get(interactionId);
+  assert.ok(encrypted);
+  assert.notEqual(encrypted.ciphertext, retainedText);
+  assert.equal(JSON.stringify(encrypted).includes(retainedText), false);
+  assert.equal(JSON.stringify(agencyDb.prepare('SELECT * FROM audit_log').all()).includes(retainedText), false);
+  assert.equal(JSON.stringify(agencyDb.prepare('SELECT * FROM audit_log').all()).includes('+15559990000'), false);
+  assert.equal(agencyDb.prepare('SELECT COUNT(*) AS count FROM support_reply_content').get().count, 1);
+  const staffDetail = await app.call(`/api/support/interactions/${interactionId}`, { as: worker.cookie });
+  assert.equal(staffDetail.json.canReviewInboundReply, false);
+  assert.equal((await app.call(`/api/support/interactions/${interactionId}/reply`, { as: worker.cookie })).status, 403);
+  const adminDetail = await app.call(`/api/support/interactions/${interactionId}`, { as: reviewer.cookie });
+  assert.equal(adminDetail.json.canReviewInboundReply, true);
+  const reply = await app.call(`/api/support/interactions/${interactionId}/reply`, { as: reviewer.cookie });
+  assert.equal(reply.status, 200);
+  assert.equal(reply.json.text, retainedText);
+  assert.equal(reply.json.expiresAt, new Date(currentNow + 86400000).toISOString());
+  assert.equal((await app.call('/api/support', { as: reviewer.cookie })).json.communications.liveDeliveryEnabled, false);
+  assert.ok(reviewerUser.id);
+  assert.equal(agencyDb.prepare(`SELECT COUNT(*) AS count FROM audit_log
+    WHERE event = 'support.provider_reply_viewed'`).get().count, 1);
+
+  currentNow += 86400001;
+  const refreshedAdmin = await app.signIn('reply-reviewer');
+  assert.equal((await app.call(`/api/support/interactions/${interactionId}/reply`, { as: refreshedAdmin.cookie })).status, 404);
+  assert.equal(agencyDb.prepare('SELECT COUNT(*) AS count FROM support_reply_content').get().count, 0);
+  assert.equal(agencyDb.prepare(`SELECT COUNT(*) AS count FROM audit_log
+    WHERE event = 'support.provider_reply_expired'`).get().count, 1);
+  const latestBody = event({
+    eventId: 'evt-content-003', messageId: 'msg-content-003', destination: '+15551230001',
+    occurredAt: new Date(currentNow).toISOString(), text: 'Remove this reply when retention is disabled.',
+  });
+  assert.equal((await post(latestBody)).status, 200);
+  assert.equal(agencyDb.prepare('SELECT COUNT(*) AS count FROM support_reply_content').get().count, 1);
+  const disabled = await app.call('/api/support/reply-content-policy/disable', {
+    method: 'POST', as: refreshedAdmin.cookie, body: {},
+  });
+  assert.equal(disabled.status, 200);
+  assert.equal(disabled.json.replyContentPolicy.active, null);
+  assert.equal(agencyDb.prepare('SELECT COUNT(*) AS count FROM support_reply_content').get().count, 0);
+  assert.equal(agencyDb.prepare(`SELECT COUNT(*) AS count FROM audit_log
+    WHERE event = 'support.provider_reply_purged'`).get().count, 1);
+  const auditText = JSON.stringify(agencyDb.prepare('SELECT * FROM audit_log').all());
+  assert.equal(auditText.includes(retainedText), false);
+  assert.equal(auditText.includes('Remove this reply when retention is disabled.'), false);
+  assert.equal(auditText.includes('+15551230001'), false);
 });
 
 test('invalid, stale, and unconfigured Telnyx webhooks cannot create support interactions', async (t) => {
