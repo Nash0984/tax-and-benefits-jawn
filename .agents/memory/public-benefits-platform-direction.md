@@ -37,6 +37,30 @@ The owner explicitly approved preserving the current app's existing ABAWD remove
 
 **How to apply:** Keep the current package intact. Obtain separate owner approval through the chat popup before adding, removing, suppressing, or rejecting any other rule.
 
+The owner says that project content they asked to include in the repository is approved by them. Treat that as owner approval for project use and owner-reviewed evaluations, not as independent verification of every citation or legal interpretation; preserve explicit unresolved and unverified flags.
+
+**Why:** The owner clarified that repository material included at their request is approved, and identified themself as the policy expert and owner.
+
+**How to apply:** Attribute this approval to the owner, not an independent reviewer. Do not erase source-verification status, legal ambiguities, or scope limitations unless the owner separately resolves them.
+
+The intended product is the United States social safety net OS MCP: it should ultimately expose rules gathered across jurisdictions in this project and the related project, rather than remain limited to the current small SNAP-only tool set.
+
+**Why:** The owner explicitly named the product as the United States social safety net OS MCP and stated that it should make the broader rule collection available across jurisdictions.
+
+**How to apply:** Treat the current SNAP MCP as one starting slice, not the product boundary. Treat repository and Drive inventories as candidate source material, not live coverage. Reconcile versions and provenance, preserve program/jurisdiction/effective-date boundaries, and require source verification and appropriate independent review before exposing imported rules as answers. Describe current support separately from this intended end state.
+
+NYC's Benefits Platform is a product reference: it pairs a public benefits/program information dataset with a screening API that applies machine-readable eligibility criteria. The owner wants a comparable nationwide service delivered through MCP, extended with neuro-symbolic reasoning and as many useful MCP capabilities as can be supported, aiming for the broadest defensible coverage.
+
+**Why:** The owner explicitly pointed to NYC's benefits-screening model as the reference for a United States social safety net OS MCP, not merely as a competitor comparison.
+
+**How to apply:** Design both the discoverable program/catalog layer and the rule-backed screening/explanation layer. Add MCP tools for applicable rule lookup, screening/calculation, provenance and dated citations, coverage gaps, and safe next steps as evidence and integrations permit. Do not label NYC's existing API an MCP or claim national coverage from catalog size alone.
+
+The owner's LinkedIn screenshot refers to BetaNYC's `ny-data-registry-mcp`, not the NYC Benefits Screening API. BetaNYC's MCP catalogs New York data portals, searches indexed dataset metadata, explains how to query a source, and hands off retrieval to a specialized MCP; it complements rather than replaces those query services.
+
+**Why:** The user corrected the reference and asked that this example be understood alongside the NYC screening model and the Urban Institute screener research.
+
+**How to apply:** For the national safety-net MCP, combine a broad program/rule catalog with source and data-service discovery, neuro-symbolic screening, citations, coverage states, and carefully scoped handoffs. Distinguish rules merely cataloged from rules reviewed, executable, and available through a runtime tool; do not claim applicant/benefit coverage from source-count metrics.
+
 Policy parameters must not be hard-coded in application logic. Maintain regularly updated, source-cited, jurisdiction/program-specific, effective-dated policy versions with an approval history; retain the exact version used for each decision. Treat changes as reviewed policy updates, not silent replacements of historical values.
 
 **Why:** The user explicitly said policy parameters require regular updates and must not be hard-coded. They also require comparison with sibling implementations without assuming those implementations are technically or legally correct.
