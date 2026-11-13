@@ -126,7 +126,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, clock = () => new
     }
     const documents = db
       .prepare(`SELECT id, original_name, content_type, size_bytes, uploaded_at, retention_expires_at
-        FROM documents WHERE case_id=? AND access_blocked_at IS NULL AND retention_expires_at > ?
+        FROM documents WHERE case_id=? AND program='SNAP' AND access_blocked_at IS NULL AND retention_expires_at > ?
           AND NOT EXISTS (SELECT 1 FROM income_consents c WHERE c.id=documents.consent_id AND c.revoked_at IS NOT NULL)
         ORDER BY id`)
       .all(id, now())

@@ -23,30 +23,36 @@ function cleanFileName(name) {
 
 export function createApplicationDocumentService({
   db, loadApplication, requireAwaiting, requireConsent, extractionDisclosure, documentStore, now,
-  incomePolicyForDate, jurisdictionCode,
+  incomePolicyForDate, documentRetentionPolicyForDate, jurisdictionCode,
 }) {
-  function policyForRetention(at = now()) {
-    const policy = incomePolicyForDate(at.slice(0, 10));
+  function policyForRetention(at = now(), program = SNAP) {
+    const date = at.slice(0, 10);
+    const policy = documentRetentionPolicyForDate?.(program, date, jurisdictionCode)
+      ?? (program === SNAP ? incomePolicyForDate(date) : null);
     const retention = policy?.documentRetention;
-    if (!retention || policy.program !== SNAP || policy.jurisdictionCode !== jurisdictionCode) {
+    if (!retention || policy.program !== program || policy.jurisdictionCode !== jurisdictionCode) {
       throw new AppError(409, 'document_retention_policy_required',
-        'The agency must activate a reviewed SNAP retention rule for this jurisdiction before documents can be uploaded.');
+        `The agency must activate a reviewed ${program} retention rule for this jurisdiction before documents can be uploaded.`);
+    }
+    if (retention.retentionStart && retention.retentionStart !== 'upload_month') {
+      throw new AppError(409, 'document_retention_trigger_unsupported',
+        `This upload flow cannot apply the ${program} retention rule’s start event. Uploads remain disabled.`);
     }
     return { policy, retention };
   }
 
   function backfillUnscheduledDocuments() {
     const rows = db.prepare(`SELECT id, case_id, uploaded_at FROM documents
-      WHERE retention_expires_at IS NULL ORDER BY id`).all();
+      WHERE program=? AND retention_expires_at IS NULL ORDER BY id`).all(SNAP);
     if (rows.length === 0) return;
-    let active;
-    try {
-      active = policyForRetention();
-    } catch (error) {
-      if (error.code === 'document_retention_policy_required') return;
-      throw error;
-    }
     for (const row of rows) {
+      let active;
+      try {
+        active = policyForRetention(row.uploaded_at, SNAP);
+      } catch (error) {
+        if (error.code === 'document_retention_policy_required') continue;
+        throw error;
+      }
       const expiresAt = documentExpiry(row.uploaded_at, active.retention.retentionMonths);
       withTransaction(db, () => {
         const result = db.prepare(`UPDATE documents SET program=?, jurisdiction_code=?, retention_policy_id=?,
@@ -154,7 +160,8 @@ export function createApplicationDocumentService({
     if (buffer.length > MAXIMUM_DOCUMENT_BYTES) throw new AppError(413, 'file_too_large', 'Files can be up to 10 MB.');
     const type = detectDocumentType(buffer);
     if (!type) throw new AppError(415, 'file_type_not_allowed', 'Add a photo (JPG or PNG) or a PDF.');
-    const count = db.prepare('SELECT COUNT(*) AS n FROM documents WHERE case_id = ?').get(row.id).n;
+    const count = db.prepare('SELECT COUNT(*) AS n FROM documents WHERE case_id = ? AND program=?')
+      .get(row.id, SNAP).n;
     if (count >= MAXIMUM_DOCUMENTS) throw new AppError(409, 'too_many_files', 'You can add up to 10 files.');
     const stored = documentStore.save(buffer, type.extension);
     return withTransaction(db, () => {
@@ -193,10 +200,10 @@ export function createApplicationDocumentService({
     const row = loadApplication(number);
     return db
       .prepare(`SELECT original_name, content_type, size_bytes, retention_expires_at FROM documents
-        WHERE case_id=? AND access_blocked_at IS NULL AND retention_expires_at > ?
+        WHERE case_id=? AND program=? AND access_blocked_at IS NULL AND retention_expires_at > ?
           AND NOT EXISTS (SELECT 1 FROM income_consents c WHERE c.id=documents.consent_id AND c.revoked_at IS NOT NULL)
         ORDER BY id`)
-      .all(row.id, now())
+      .all(row.id, SNAP, now())
       .map((document) => ({
         name: document.original_name,
         contentType: document.content_type,
@@ -209,8 +216,9 @@ export function createApplicationDocumentService({
     expireDocuments();
     const document = db.prepare(`SELECT id, case_id, original_name, content_type, stored_name
       FROM documents WHERE id=? AND access_blocked_at IS NULL AND retention_expires_at > ?
+        AND program=?
         AND NOT EXISTS (SELECT 1 FROM income_consents c WHERE c.id=documents.consent_id AND c.revoked_at IS NOT NULL)`)
-      .get(id, now());
+      .get(id, now(), SNAP);
     if (!document) throw new AppError(404, 'document_not_found', 'That document does not exist.');
     const raw = documentStore.read(document.stored_name);
     appendAudit(db, {

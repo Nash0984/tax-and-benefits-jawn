@@ -160,6 +160,28 @@ CREATE TABLE IF NOT EXISTS income_policy_test_runs (
 );
 CREATE INDEX IF NOT EXISTS income_policy_test_revision ON income_policy_test_runs (policy_revision_id, started_at);
 
+-- Document-retention policies are independently versioned by program and
+-- jurisdiction. They do not inherit or mutate income-evidence policies.
+CREATE TABLE IF NOT EXISTS document_retention_policy_revisions (
+  id TEXT PRIMARY KEY,
+  agency_id TEXT NOT NULL,
+  program TEXT NOT NULL CHECK (program IN ('SNAP', 'MEDICAID', 'TAX')),
+  policy_id TEXT NOT NULL,
+  policy_json TEXT NOT NULL CHECK (length(policy_json) <= 65536),
+  policy_hash TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('staged', 'activated', 'superseded')),
+  created_by TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  activated_by TEXT,
+  activated_at TEXT,
+  source_review_note TEXT,
+  UNIQUE (agency_id, program, policy_id)
+);
+CREATE INDEX IF NOT EXISTS document_retention_policy_order
+  ON document_retention_policy_revisions (agency_id, program, created_at, id);
+CREATE INDEX IF NOT EXISTS document_retention_policy_active
+  ON document_retention_policy_revisions (agency_id, program, status, activated_at);
+
 CREATE TABLE IF NOT EXISTS rules_engine_runs (
   id TEXT PRIMARY KEY,
   case_id INTEGER NOT NULL REFERENCES cases (id),

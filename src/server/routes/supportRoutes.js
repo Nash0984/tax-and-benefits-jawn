@@ -79,6 +79,20 @@ export function registerSupportRoutes({
   adminRoute('POST', '/api/admin/income-policies/([0-9a-f-]{36})/activate', async (match, request, user) => ({
     status: 200, body: incomePolicyControlsForRequest().activate(match[1], await readJson(request), user.displayName),
   }));
+  const documentRetentionPolicyControlsForRequest = () => currentRuntime().documentRetentionPolicyControls;
+  adminRoute('GET', '/api/admin/document-retention-policies', async () => ({
+    status: 200, body: documentRetentionPolicyControlsForRequest().list(),
+  }));
+  adminRoute('POST', '/api/admin/document-retention-policies', async (_match, request, user) => ({
+    status: 201, body: documentRetentionPolicyControlsForRequest().stage(await readJson(request), user.displayName),
+  }));
+  adminRoute('GET', '/api/admin/document-retention-policies/([0-9a-f-]{36})', async (match) => ({
+    status: 200, body: documentRetentionPolicyControlsForRequest().getRevision(match[1]),
+  }));
+  adminRoute('POST', '/api/admin/document-retention-policies/([0-9a-f-]{36})/activate', async (match, request, user) => ({
+    status: 200,
+    body: documentRetentionPolicyControlsForRequest().activate(match[1], await readJson(request), user.displayName),
+  }));
   adminRoute('PUT', '/api/admin/ai-provider-settings', async (_match, request, user) => ({
     status: 200, body: aiProviderSettings.update(await readJson(request), user),
   }));

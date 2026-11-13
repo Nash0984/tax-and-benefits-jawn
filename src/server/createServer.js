@@ -30,6 +30,7 @@ import { createIncomeExtractionService } from '../ai/incomeExtraction.js';
 import { createRulesEngine, RULES_COMPILER_VERSION } from '../rules/rulesEngine.js';
 import { createPolicyControlService } from '../rules/policyControlService.js';
 import { createIncomePolicyControlService } from '../rules/incomePolicyControlService.js';
+import { createDocumentRetentionPolicyService } from '../rules/documentRetentionPolicyService.js';
 import { createAiCallScope } from '../ai/callScope.js';
 import { PLATFORM_ACCESS_MS, PLATFORM_REASONS } from '../platform/platformOwner.js';
 import { normalizeStaffInviteEmail, staffAccessUrlForRequest } from '../messaging/resendStaffInvite.js';
@@ -210,6 +211,18 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       ? createIncomePolicyControlService({ db: input.db, agencyId: profile.agencyId, jurisdictionCode, clock })
       : null;
     const incomePolicyForDate = (date) => incomePolicyControls?.policyForDate(date, jurisdictionCode);
+    const documentRetentionPolicyControls = createDocumentRetentionPolicyService({
+      db: input.db,
+      agencyId: profile.agencyId,
+      jurisdictionCode,
+      clock,
+      legacySnapPolicyForDate: (date) => incomePolicyControls?.policyForDate(date, jurisdictionCode) ?? null,
+    });
+    const documentRetentionPolicyForDate = (program, date, scopeJurisdiction) => {
+      const packagePolicy = documentRetentionPolicyControls.policyForDate(program, date, scopeJurisdiction);
+      if (packagePolicy) return packagePolicy;
+      return program === 'SNAP' ? incomePolicyControls?.policyForDate(date, scopeJurisdiction) ?? null : null;
+    };
     const rulesEngine = createRulesEngine({
       db: input.db, providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings,
       agencyId: profile.agencyId, environment: profile.environment, aiCallScope,
@@ -238,6 +251,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         agencyId: profile.agencyId,
         jurisdictionCode,
         incomePolicyForDate,
+        documentRetentionPolicyForDate,
         incomeSourceRegistry,
         incomeExtractionService,
         rulesEngine,
@@ -250,6 +264,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       rulesEngine,
       policyControls,
       incomePolicyControls,
+      documentRetentionPolicyControls,
       personAuth: createPersonAuth({ db: input.db, clock }),
       applicantAuth: createApplicantAuth({ db: input.db, clock }),
       limiters: {

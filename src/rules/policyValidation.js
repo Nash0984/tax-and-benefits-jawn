@@ -1,4 +1,4 @@
-import { STATE_CODES } from '../iee/agencyProfile.js';
+import { DOCUMENT_RETENTION_PROGRAMS, STATE_CODES } from '../iee/agencyProfile.js';
 import { validateRuleSet } from '../calculation/snapRules.js';
 
 const LEGACY_INCOME_POLICY_KEYS = ['id', 'program', 'effective', 'maximumMonthlyAmount', 'sources'];
@@ -150,6 +150,71 @@ export function validateEditableIncomePolicy(value, { jurisdictionCode = 'US' } 
       || typeof source.title !== 'string' || source.title.trim().length < 3 || source.title.length > 200
       || !validPublicHttpsUrl(source.url))) {
     errors.push('Provide 1 to 20 titled HTTPS citations. The app does not fetch or validate source content.');
+  }
+  return errors;
+}
+
+/** Validate the structure and scope of a standalone retention policy.
+ * Citation relevance and legal interpretation still require human review.
+ */
+export function validateDocumentRetentionPolicy(value, { jurisdictionCode = 'US' } = {}) {
+  const keys = ['id', 'program', 'jurisdictionCode', 'recordCategory', 'effective', 'documentRetention', 'sources'];
+  if (!matchesKeys(value, keys)) return ['Retention policy package must contain the supported program, scope, dates, and authority fields only.'];
+  const errors = [];
+  if (typeof value.id !== 'string' || !/^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/.test(value.id)) {
+    errors.push('Use a new lowercase retention-policy version ID.');
+  }
+  if (!DOCUMENT_RETENTION_PROGRAMS.includes(value.program)) {
+    errors.push('Retention policies are supported only for SNAP, MEDICAID, or TAX.');
+  } else if (value.program === 'SNAP') {
+    errors.push('SNAP retention remains managed by its SNAP-specific income-policy lifecycle.');
+  }
+  if (value.jurisdictionCode !== jurisdictionCode
+    || (value.jurisdictionCode !== 'US' && !STATE_CODES.has(value.jurisdictionCode))) {
+    errors.push(`Jurisdiction must match this agency’s configured ${jurisdictionCode} scope.`);
+  }
+  if (typeof value.recordCategory !== 'string'
+    || !/^[a-z][a-z0-9_]{1,63}$/.test(value.recordCategory)) {
+    errors.push('recordCategory must be a lowercase identifier for one specific kind of record.');
+  }
+  if (!matchesKeys(value.effective, ['from', 'to']) || !isoDate(value.effective.from)
+    || !isoDate(value.effective.to) || value.effective.from > value.effective.to) {
+    errors.push('Effective dates must be real, ordered YYYY-MM-DD dates.');
+  }
+  const retention = value.documentRetention;
+  if (!matchesKeys(retention, ['retentionMonths', 'retentionStart', 'afterConsentWithdrawal', 'sources'])) {
+    errors.push('documentRetention must include a period, start event, withdrawal handling, and reviewed source citations.');
+  } else {
+    if (!integerIn(retention.retentionMonths, 1, 1200)) {
+      errors.push('retentionMonths must be a whole number from 1 to 1,200.');
+    }
+    if (!['upload_month', 'case_closed', 'return_period_closed'].includes(retention.retentionStart)) {
+      errors.push('retentionStart must identify the legal event that begins the retention period.');
+    }
+    if (retention.afterConsentWithdrawal !== 'restrict_staff_access_until_expiry') {
+      errors.push('Consent withdrawal must block staff access without silently changing the retention deadline.');
+    }
+    if (!Array.isArray(retention.sources) || retention.sources.length === 0 || retention.sources.length > 20
+      || retention.sources.some((source) => !matchesKeys(source, ['title', 'url', 'level', 'scopeNote'])
+        || typeof source.title !== 'string' || source.title.trim().length < 3 || source.title.length > 200
+        || !validPublicHttpsUrl(source.url)
+        || !new URL(source.url).hostname.endsWith('.gov')
+        || !['federal', 'state', 'local'].includes(source.level)
+        || typeof source.scopeNote !== 'string' || source.scopeNote.trim().length < 12 || source.scopeNote.length > 500)) {
+      errors.push('Provide titled .gov citations with a level and a note explaining the authority’s record scope.');
+    } else {
+      const levels = new Set(retention.sources.map((source) => source.level));
+      if (!levels.has('federal')) errors.push('Include an applicable federal authority for the record category.');
+      if (jurisdictionCode !== 'US' && !levels.has('state') && !levels.has('local')) {
+        errors.push('Include an applicable state or local authority for this agency’s jurisdiction.');
+      }
+    }
+  }
+  if (!Array.isArray(value.sources) || value.sources.length === 0 || value.sources.length > 20
+    || value.sources.some((source) => !matchesKeys(source, ['title', 'url'])
+      || typeof source.title !== 'string' || source.title.trim().length < 3 || source.title.length > 200
+      || !validPublicHttpsUrl(source.url) || !new URL(source.url).hostname.endsWith('.gov'))) {
+    errors.push('Provide 1 to 20 titled HTTPS citations from official government hosts.');
   }
   return errors;
 }

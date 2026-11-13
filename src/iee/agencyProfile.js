@@ -1,4 +1,8 @@
 export const IEE_PROGRAMS = Object.freeze(['SNAP', 'MEDICAID']);
+// Tax preparation is not an IEE eligibility program, but its records still need
+// a distinct retention scope. Keep this catalog separate from agency adapter
+// bindings so document policy never implies that a program is enabled.
+export const DOCUMENT_RETENTION_PROGRAMS = Object.freeze(['SNAP', 'MEDICAID', 'TAX']);
 
 export const STATE_CODES = new Set([
   'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA',
