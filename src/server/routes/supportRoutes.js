@@ -28,6 +28,9 @@ export function registerSupportRoutes({
   adminRoute('PUT', '/api/support/policy', async (_match, request, user) => ({
     status: 200, body: support.updatePolicy(await readJson(request), user),
   }));
+  adminRoute('PUT', '/api/support/live-contact-approvals', async (_match, request, user) => ({
+    status: 200, body: support.updateLiveContactApproval(await readJson(request), user),
+  }));
   adminRoute('GET', '/api/admin/ai-provider-settings', async () => ({
     status: 200, body: aiProviderSettings.read(),
   }));

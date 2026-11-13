@@ -16,7 +16,10 @@ export function createContactCenterProviderSettings({ db, requireOwner, clock = 
   function list(clerkId) {
     requireOwner(clerkId);
     const rows = db.prepare('SELECT channel_id AS channelId, provider_id AS providerId FROM platform_contact_provider_selection').all();
-    return { selections: Object.fromEntries(rows.map(({ channelId, providerId }) => [channelId, providerId])) };
+    return {
+      scope: 'platform_default_selection_only',
+      selections: Object.fromEntries(rows.map(({ channelId, providerId }) => [channelId, providerId])),
+    };
   }
 
   function update(input, clerkId) {

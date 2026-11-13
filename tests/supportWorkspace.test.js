@@ -492,6 +492,28 @@ test('authenticated HTTP routes persist support work and keep it on the agency h
   assert.equal(overview.json.communications.callRecordingEnabled, false);
   assert.equal(overview.json.communications.contactCenter.source, 'JAWN');
   assert.equal(overview.json.communications.contactCenter.mode, 'synthetic');
+  assert.equal(overview.json.liveContactApprovals.length, 21);
+  assert.equal(overview.json.liveContactApprovals.every((record) =>
+    Object.values(record.approvals).every((approval) => approval.status === 'disabled')), true);
+  const workerApprovalUpdate = await app.call('/api/support/live-contact-approvals', {
+    method: 'PUT', as: worker.cookie,
+    body: {
+      channel: 'email', purpose: 'general_support', gate: 'consent', status: 'approved',
+      policyVersion: 'v1', evidenceReference: 'agency-record-123',
+    },
+  });
+  assert.equal(workerApprovalUpdate.status, 403);
+  const approvalUpdate = await app.call('/api/support/live-contact-approvals', {
+    method: 'PUT', as: admin.cookie,
+    body: {
+      channel: 'email', purpose: 'general_support', gate: 'consent', status: 'approved',
+      policyVersion: 'v1', evidenceReference: 'agency-record-123',
+    },
+  });
+  assert.equal(approvalUpdate.status, 200);
+  assert.equal(approvalUpdate.json.liveEnabled, false);
+  assert.equal((await app.call('/api/support', { as: worker.cookie })).json.liveContactApprovals.find((item) =>
+    item.channel === 'email' && item.purpose === 'general_support').approvals.consent.status, 'approved');
   assert.deepEqual(overview.json.guidance, []);
   const guidanceSubmission = await app.call('/api/support/guidance', {
     method: 'POST', as: admin.cookie, body: guidance(),
@@ -571,6 +593,11 @@ test('authenticated HTTP routes persist support work and keep it on the agency h
   assert.equal(policy.status, 403);
 
   const beta = await app.signIn('tester', TEST_PASSWORD, 'synthetic-alt.localhost');
+  const betaOverview = await app.call('/api/support', {
+    as: beta.cookie, headers: { host: 'synthetic-alt.localhost' },
+  });
+  assert.equal(betaOverview.json.liveContactApprovals.find((item) =>
+    item.channel === 'email' && item.purpose === 'general_support').approvals.consent.status, 'disabled');
   const hidden = await app.call(`/api/support/interactions/${recordId}`, {
     as: beta.cookie, headers: { host: 'synthetic-alt.localhost' },
   });
@@ -578,4 +605,54 @@ test('authenticated HTTP routes persist support work and keep it on the agency h
   const absent = await app.call('/api/support', { anonymous: true });
   assert.equal(absent.status, 401);
   assert.ok(admin.cookie);
+});
+
+test('live-contact approvals are disabled by default, agency-scoped, and reviewable by staff', (t) => {
+  const alpha = fixture('approval-alpha');
+  const beta = fixture('approval-beta');
+  t.after(() => { alpha.db.close(); beta.db.close(); });
+
+  const initial = alpha.service.overview(alpha.worker).liveContactApprovals;
+  assert.equal(initial.length, 21);
+  assert.equal(initial.every((record) => Object.values(record.approvals).every((approval) => approval.status === 'disabled')), true);
+  assert.equal(alpha.db.prepare('SELECT COUNT(*) AS count FROM support_live_contact_approvals').get().count, 84);
+  assert.equal(initial[0].approvals.consent.updatedBy, null);
+  assert.throws(() => alpha.service.updateLiveContactApproval({
+    channel: 'email', purpose: 'general_support', gate: 'consent', status: 'approved',
+    policyVersion: '', evidenceReference: '',
+  }, alpha.admin), { status: 400, code: 'invalid_live_contact_approval' });
+  assert.throws(() => alpha.service.updateLiveContactApproval({
+    channel: 'email', purpose: 'general_support', gate: 'consent', status: 'approved',
+    policyVersion: 'v1', evidenceReference: 'case-123',
+  }, alpha.admin), { status: 400, code: 'invalid_live_contact_approval' });
+  assert.throws(() => alpha.service.updateLiveContactApproval({
+    channel: 'email', purpose: 'general_support', gate: 'consent', status: 'approved',
+    policyVersion: 'v1', evidenceReference: 'approval-123',
+  }, alpha.worker), { status: 403 });
+
+  const updated = alpha.service.updateLiveContactApproval({
+    channel: 'email', purpose: 'general_support', gate: 'consent', status: 'approved',
+    policyVersion: 'v1', evidenceReference: 'agency-record-123',
+  }, alpha.admin);
+  const emailGeneral = updated.liveContactApprovals.find((item) =>
+    item.channel === 'email' && item.purpose === 'general_support');
+  assert.equal(emailGeneral.approvals.consent.status, 'approved');
+  assert.equal(emailGeneral.approvals.consent.policyVersion, 'v1');
+  assert.equal(emailGeneral.approvals.consent.evidenceReference, 'agency-record-123');
+  assert.equal(emailGeneral.approvals.retention.status, 'disabled');
+  assert.equal(emailGeneral.approvals.identity.status, 'disabled');
+  assert.equal(emailGeneral.approvals.operations.status, 'disabled');
+  assert.equal(alpha.service.overview(alpha.worker).liveContactApprovals.find((item) =>
+    item.channel === 'email' && item.purpose === 'general_support').approvals.consent.status, 'approved');
+  assert.equal(beta.service.overview(beta.admin).liveContactApprovals.find((item) =>
+    item.channel === 'email' && item.purpose === 'general_support').approvals.consent.status, 'disabled');
+  assert.equal(updated.liveEnabled, false);
+
+  const disabled = alpha.service.updateLiveContactApproval({
+    channel: 'email', purpose: 'general_support', gate: 'consent', status: 'disabled',
+    policyVersion: '', evidenceReference: '',
+  }, alpha.admin);
+  assert.equal(disabled.liveContactApprovals.find((item) =>
+    item.channel === 'email' && item.purpose === 'general_support').approvals.consent.status, 'disabled');
+  assert.equal(verifyAuditLog(alpha.db).ok, true);
 });

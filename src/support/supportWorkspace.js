@@ -7,6 +7,17 @@ export const SUPPORT_SCHEMA = `
 CREATE TABLE IF NOT EXISTS support_policy (
   id INTEGER PRIMARY KEY CHECK(id = 1), policy_json TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS support_live_contact_approvals (
+  channel TEXT NOT NULL,
+  purpose TEXT NOT NULL,
+  approval_gate TEXT NOT NULL CHECK (approval_gate IN ('consent', 'retention', 'identity', 'operations')),
+  status TEXT NOT NULL CHECK (status IN ('disabled', 'approved')),
+  policy_version TEXT,
+  evidence_reference TEXT,
+  updated_by INTEGER REFERENCES staff_users(id),
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (channel, purpose, approval_gate)
+);
 CREATE TABLE IF NOT EXISTS support_guidance (
   id TEXT PRIMARY KEY,
   created_by INTEGER NOT NULL REFERENCES staff_users(id),
@@ -90,6 +101,21 @@ CREATE UNIQUE INDEX IF NOT EXISTS support_one_scheduled_callback
   ON support_callback_appointments(interaction_id) WHERE status = 'scheduled';`;
 
 const CHANNELS = ['email', 'sms', 'chat', 'phone', 'mail'];
+const LIVE_APPROVAL_CHANNELS = [
+  { id: 'email', label: 'Email', identityType: 'sender' },
+  { id: 'sms', label: 'SMS/text', identityType: 'sender' },
+  { id: 'chat', label: 'Web/app chat', identityType: 'sender' },
+  { id: 'phone', label: 'Voice/phone', identityType: 'caller' },
+  { id: 'mail', label: 'Postal mail', identityType: 'sender' },
+  { id: 'push', label: 'Push notifications', identityType: 'sender' },
+  { id: 'inApp', label: 'Applicant in-app inbox', identityType: 'sender' },
+];
+const LIVE_APPROVAL_PURPOSES = [
+  { id: 'general_support', label: 'General support' },
+  { id: 'private_case_support', label: 'Private case support' },
+  { id: 'legal_notice', label: 'Legal notice' },
+];
+const LIVE_APPROVAL_GATES = ['consent', 'retention', 'identity', 'operations'];
 const CATEGORIES = ['general', 'private_case', 'legal_notice'];
 const LANGUAGES = ['en', 'es', 'fr', 'other'];
 const ACCESSIBILITY = ['standard', 'large_print', 'screen_reader', 'relay'];
@@ -180,6 +206,16 @@ function validateGuidance(input, clock, isNew = false) {
 export function createSupportWorkspace({ db, agencyId, agencyName, clock = () => new Date() }) {
   db.prepare('INSERT OR IGNORE INTO support_policy VALUES (1, ?)').run(JSON.stringify(DEFAULT_POLICY));
   const now = () => clock().toISOString();
+  const insertDefaultApproval = db.prepare(`INSERT OR IGNORE INTO support_live_contact_approvals
+    (channel, purpose, approval_gate, status, policy_version, evidence_reference, updated_by, updated_at)
+    VALUES (?, ?, ?, 'disabled', NULL, NULL, NULL, ?)`);
+  for (const channel of LIVE_APPROVAL_CHANNELS) {
+    for (const purpose of LIVE_APPROVAL_PURPOSES) {
+      for (const gate of LIVE_APPROVAL_GATES) {
+        insertDefaultApproval.run(channel.id, purpose.id, gate, now());
+      }
+    }
+  }
   const policy = () => ({ ...DEFAULT_POLICY, ...JSON.parse(db.prepare('SELECT policy_json FROM support_policy WHERE id = 1').get().policy_json) });
   function permitted(user) {
     const active = user && db.prepare('SELECT id, role FROM staff_users WHERE id = ? AND disabled_at IS NULL').get(user.id);
@@ -454,12 +490,36 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
       interactionsByChannel,
     };
   }
+  function liveContactApprovals() {
+    const saved = db.prepare(`SELECT channel, purpose, approval_gate AS gate, status, policy_version AS policyVersion,
+      evidence_reference AS evidenceReference, updated_by AS updatedBy, updated_at AS updatedAt
+      FROM support_live_contact_approvals`).all();
+    const byKey = new Map(saved.map((item) => [`${item.channel}:${item.purpose}:${item.gate}`, item]));
+    return LIVE_APPROVAL_CHANNELS.flatMap((channel) => LIVE_APPROVAL_PURPOSES.map((purpose) => ({
+      channel: channel.id,
+      channelLabel: channel.label,
+      purpose: purpose.id,
+      purposeLabel: purpose.label,
+      identityType: channel.identityType,
+      approvals: Object.fromEntries(LIVE_APPROVAL_GATES.map((gate) => {
+        const record = byKey.get(`${channel.id}:${purpose.id}:${gate}`);
+        return [gate, record ? {
+          status: record.status,
+          policyVersion: record.policyVersion,
+          evidenceReference: record.evidenceReference,
+          updatedBy: record.updatedBy,
+          updatedAt: record.updatedBy === null ? null : record.updatedAt,
+        } : { status: 'disabled', policyVersion: null, evidenceReference: null, updatedBy: null, updatedAt: null }];
+      })),
+    })));
+  }
   function overview(user) {
     permitted(user);
     expire();
     return {
       agencyName, mode: 'synthetic', liveEnabled: false, recordingEnabled: false,
       policy: policy(), canConfigure: user.role === 'admin', channels: CHANNELS, templates: TEMPLATES,
+      liveContactApprovals: liveContactApprovals(),
       canManageGuidance: user.role === 'admin', guidance: listGuidance(user),
       staff: db.prepare('SELECT id, display_name AS displayName, role FROM staff_users WHERE disabled_at IS NULL AND platform_owner_id IS NULL ORDER BY display_name').all(),
       contactCenterStats: contactCenterStats(),
@@ -732,8 +792,55 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     });
     return overview(user);
   }
+  function updateLiveContactApproval(input, user) {
+    permitted(user);
+    admin(user);
+    fields(input, ['channel', 'purpose', 'gate', 'status', 'policyVersion', 'evidenceReference']);
+    const channel = LIVE_APPROVAL_CHANNELS.find((item) => item.id === input.channel);
+    const purpose = LIVE_APPROVAL_PURPOSES.find((item) => item.id === input.purpose);
+    const gate = choice(input.gate, LIVE_APPROVAL_GATES);
+    const status = choice(input.status, ['disabled', 'approved']);
+    if (!channel || !purpose) fail(400, 'invalid_live_contact_approval', 'Choose a supported channel and contact purpose.');
+    const policyVersion = input.policyVersion;
+    const evidenceReference = input.evidenceReference;
+    const referencePattern = /^[A-Za-z][A-Za-z0-9._:/-]{0,119}$/;
+    if (status === 'approved') {
+      if (typeof policyVersion !== 'string' || !referencePattern.test(policyVersion.trim())
+        || typeof evidenceReference !== 'string' || !referencePattern.test(evidenceReference.trim())
+        || /(?:^|[._:/-])(?:case|applicant|client|ssn|dob|phone|email)(?:[._:/-]|$)/i.test(evidenceReference)) {
+        fail(400, 'invalid_live_contact_approval', 'Approved gates need an opaque policy version and agency evidence reference, not personal data.');
+      }
+    } else if ((policyVersion != null && (typeof policyVersion !== 'string' || policyVersion.length > 120))
+      || (evidenceReference != null && (typeof evidenceReference !== 'string' || evidenceReference.length > 120))) {
+      fail(400, 'invalid_live_contact_approval', 'Use a valid policy version and evidence reference.');
+    }
+    const at = now();
+    const savedVersion = status === 'approved' ? policyVersion.trim() : null;
+    const savedEvidence = status === 'approved' ? evidenceReference.trim() : null;
+    withTransaction(db, () => {
+      db.prepare(`INSERT INTO support_live_contact_approvals
+        (channel, purpose, approval_gate, status, policy_version, evidence_reference, updated_by, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(channel, purpose, approval_gate) DO UPDATE SET
+          status=excluded.status, policy_version=excluded.policy_version,
+          evidence_reference=excluded.evidence_reference, updated_by=excluded.updated_by,
+          updated_at=excluded.updated_at`)
+        .run(channel.id, purpose.id, gate, status, savedVersion, savedEvidence, user.id, at);
+      appendAudit(db, {
+        actor: `staff:${user.id}`,
+        event: status === 'approved' ? 'support.live_contact_gate_approved' : 'support.live_contact_gate_disabled',
+        at,
+        details: {
+          agencyId, channel: channel.id, purpose: purpose.id, gate, status,
+          policyVersion: savedVersion, evidenceReference: savedEvidence,
+        },
+      });
+    });
+    return overview(user);
+  }
   return {
     overview, create, detail, verify, message, update, callControl, appointmentControl, updatePolicy,
+    updateLiveContactApproval,
     listGuidance, createGuidance, reviseGuidance, reviewGuidance, withdrawGuidance,
   };
 }

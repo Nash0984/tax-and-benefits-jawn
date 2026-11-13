@@ -140,12 +140,28 @@ test('platform owner can save auditable contact-provider preferences without ena
     method: 'PUT', body: { channel: 'voice', providerId: 'bandwidth' },
   });
   assert.equal(saved.status, 200);
+  assert.equal(saved.json.scope, 'platform_default_selection_only');
   assert.deepEqual(saved.json.selections, { voice: 'bandwidth' });
   const refreshed = await app.call('/api/platform/contact-center-providers');
   assert.equal(refreshed.json.channels.find((channel) => channel.id === 'voice').selectedProviderId, 'bandwidth');
   assert.equal(refreshed.json.liveDeliveryEnabled, false);
   assert.equal(refreshed.json.liveCallingEnabled, false);
   assert.equal(refreshed.json.recordingEnabled, false);
+  const agencyAccess = await app.enter();
+  const workspace = await app.call('/api/support', { as: agencyAccess.cookie });
+  assert.equal(workspace.json.liveEnabled, false);
+  assert.equal(workspace.json.communications.liveDeliveryEnabled, false);
+  assert.equal(workspace.json.communications.contactCenter.liveCallsEnabled, false);
+  assert.equal(workspace.json.liveContactApprovals.every((record) =>
+    Object.values(record.approvals).every((approval) => approval.status === 'disabled')), true);
+  const phone = await app.call('/api/support/interactions', {
+    method: 'POST', as: agencyAccess.cookie,
+    body: { channel: 'phone', category: 'general', language: 'en', accessibility: 'standard', contactFixture: 'phone_fixture' },
+  });
+  const practiceCall = await app.call(`/api/support/interactions/${phone.json.id}/calls`, {
+    method: 'POST', as: agencyAccess.cookie, body: { action: 'start' },
+  });
+  assert.equal(practiceCall.json.call.state, 'practice_connected');
   const events = app.control.prepare("SELECT event, details_json FROM audit_log WHERE event='platform.contact_provider.selected'").all();
   assert.equal(events.length, 1);
   assert.deepEqual(JSON.parse(events[0].details_json), { channel: 'voice', providerId: 'bandwidth' });

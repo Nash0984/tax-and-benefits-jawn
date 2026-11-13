@@ -650,19 +650,13 @@ function complianceView() {
   const providerRow = (channel) => {
     const capability = channelCapabilities[channel.key] || {};
     const provider = providerFor(channel) || {};
-    const authorization = capability.authorization || {};
     const scope = provider.scope === 'staff_invitations_only' ? ' · staff invitations only'
       : provider.scope === 'account_access_only' ? ' · account access only; no live delivery' : '';
-    const identityType = authorization.identityType || 'sender';
-    const approvalStatus = [
-      `Consent ${authorization.consent === 'recorded' ? 'recorded' : 'not recorded'}`,
-      `retention ${authorization.retention === 'approved' ? 'approved' : 'not approved'}`,
-      `${identityType} identity ${authorization.identity === 'approved' ? 'approved' : 'not approved'}`,
-      `operations ${authorization.operations === 'approved' ? 'approved' : 'not approved'}`,
-    ].join('; ');
-    const liveEnabled = channel.key === 'phone'
-      ? comms.contactCenter?.liveCallsEnabled === true
-      : authorization.liveDeliveryAuthorized === true && comms.liveDeliveryEnabled === true;
+    const approvals = (state.data?.liveContactApprovals || []).filter((item) => item.channel === channel.key);
+    const fullyApprovedPurposes = approvals.filter((item) => Object.values(item.approvals)
+      .every((approval) => approval.status === 'approved')).length;
+    const approvalStatus = `${fullyApprovedPurposes} of ${approvals.length} purposes fully approved; see agency register`;
+    const liveEnabled = false;
     return h('tr', {},
       h('th', { scope: 'row' }, channel.label),
       h('td', {}, capabilityText(capability.capability)),
@@ -720,9 +714,121 @@ function complianceView() {
 
   return h('div', { class: 'support-main' },
     topHead('Compliance & safety', 'Current connection state and controls for the synthetic workspace.'),
+    liveContactApprovalRegister(),
     channelStatusCard,
     deliveryGateCard,
     recordingCard);
+}
+function liveContactApprovalRegister() {
+  const records = state.data?.liveContactApprovals || [];
+  const columns = [
+    { id: 'email', label: 'Email' },
+    { id: 'sms', label: 'SMS/text' },
+    { id: 'chat', label: 'Web/app chat' },
+    { id: 'phone', label: 'Voice/phone' },
+    { id: 'mail', label: 'Postal mail' },
+    { id: 'push', label: 'Push notifications' },
+    { id: 'inApp', label: 'Applicant in-app inbox' },
+  ];
+  const purposes = [
+    { id: 'general_support', label: 'General support' },
+    { id: 'private_case_support', label: 'Private case support' },
+    { id: 'legal_notice', label: 'Legal notice' },
+  ];
+  const gates = [
+    { id: 'consent', label: 'Consent' },
+    { id: 'retention', label: 'Retention' },
+    { id: 'identity', label: 'Sender/caller identity' },
+    { id: 'operations', label: 'Operations' },
+  ];
+  const rows = records.map((record) => h('tr', {},
+    h('th', { scope: 'row' }, record.channelLabel),
+    h('td', {}, record.purposeLabel),
+    ...gates.map(({ id, label }) => {
+      const approval = record.approvals[id];
+      const status = approval.status === 'approved' ? 'Approved' : 'Disabled';
+      const gateLabel = id === 'identity' && record.identityType === 'caller' ? 'Caller identity' : label;
+      const reviewer = safeName(approval.updatedBy);
+      const details = approval.updatedAt
+        ? ` · ${reviewer} · ${dateTime(approval.updatedAt)}${approval.policyVersion ? ` · policy ${approval.policyVersion}` : ''}${approval.evidenceReference ? ` · evidence ${approval.evidenceReference}` : ''}`
+        : '';
+      return h('td', {}, h('span', {
+        title: `${gateLabel}: ${status}${details}`,
+        class: approval.status === 'approved' ? 'support-chip support-chip-approved' : 'support-chip',
+      }, `${gateLabel}: ${status}`));
+    })));
+  const form = isAdmin() ? (() => {
+    const channel = h('select', { class: 'input', id: 'approval-channel', required: true },
+      ...columns.map((item) => option(item.id, item.label, item.id === 'email')));
+    const purpose = h('select', { class: 'input', id: 'approval-purpose', required: true },
+      ...purposes.map((item) => option(item.id, item.label, item.id === 'general_support')));
+    const gate = h('select', { class: 'input', id: 'approval-gate', required: true },
+      ...gates.map((item) => option(item.id, item.label, item.id === 'consent')));
+    const status = h('select', { class: 'input', id: 'approval-status', required: true },
+      option('disabled', 'Disabled', true), option('approved', 'Approved'));
+    const policyVersion = h('input', {
+      class: 'input', id: 'approval-policy-version', maxLength: 120,
+      placeholder: 'Policy version ID, such as policy-2026-v1', autocomplete: 'off',
+    });
+    const evidenceReference = h('input', {
+      class: 'input', id: 'approval-evidence-reference', maxLength: 120,
+      placeholder: 'Opaque agency approval record ID', autocomplete: 'off',
+    });
+    const updateRequirements = () => {
+      const required = status.value === 'approved';
+      policyVersion.required = required;
+      evidenceReference.required = required;
+    };
+    status.addEventListener('change', updateRequirements);
+    return h('form', { class: 'support-form-grid', onsubmit: async (event) => {
+      event.preventDefault();
+      updateRequirements();
+      if (!event.currentTarget.reportValidity()) return;
+      await updateLiveContactApproval({
+        channel: channel.value,
+        purpose: purpose.value,
+        gate: gate.value,
+        status: status.value,
+        policyVersion: policyVersion.value,
+        evidenceReference: evidenceReference.value,
+      });
+    } },
+    field('Channel', channel),
+    field('Purpose', purpose),
+    field('Approval area', gate),
+    field('Status', status),
+    field('Policy version', policyVersion, 'Required when approving a gate.'),
+    field('Evidence reference', evidenceReference, 'Use an agency record reference, not personal data.'),
+    h('div', { class: 'support-actions' },
+      h('button', { type: 'submit', class: 'support-button', disabled: state.busy }, 'Save agency approval status')));
+  })() : h('p', { class: 'support-muted' }, 'Staff can review these records; only an agency administrator can update them.');
+  return h('section', { class: 'support-card' },
+    h('div', { class: 'support-card-head' },
+      h('div', {},
+        h('h2', {}, 'This agency’s live-contact approval register'),
+        h('p', {}, 'Each channel and purpose has separate consent, retention, sender/caller identity, and operations records.'))),
+    h('div', { class: 'support-table-wrap' },
+      h('table', { class: 'support-status-table' },
+        h('thead', {}, h('tr', {},
+          h('th', { scope: 'col' }, 'Channel'),
+          h('th', { scope: 'col' }, 'Purpose'),
+          ...gates.map((item) => h('th', { scope: 'col' }, item.label)))),
+        h('tbody', {}, ...rows))),
+    form,
+    h('p', { class: 'support-panel-warning' },
+      'These agency records do not turn on live messaging or calling. Provider selection, connection checks, and live delivery remain separate.'));
+}
+async function updateLiveContactApproval(input) {
+  setBusy(true);
+  try {
+    const updated = await api('/api/support/live-contact-approvals', { method: 'PUT', body: input });
+    state.data = { ...state.data, ...updated };
+    showNotice('success', 'Agency approval status saved', 'The record is stored for this agency only. Live contact remains disabled.');
+  } catch (error) {
+    showNotice('error', 'Agency approval status was not saved', error.message || 'Check the fields and try again.');
+  } finally {
+    setBusy(false);
+  }
 }
 function performanceView() {
   const stats = state.data?.contactCenterStats || {};
