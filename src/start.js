@@ -22,6 +22,7 @@ import { createPlatformOwner, openPlatformDatabase } from './platform/platformOw
 import { createResendStaffInviteSender } from './messaging/resendStaffInvite.js';
 import { clerkClient } from '@clerk/express';
 import { createWorkspacePreferences } from './auth/workspacePreferences.js';
+import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -115,6 +116,7 @@ const application = createServer({
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,
   sendStaffInvite: createResendStaffInviteSender(),
+  aiProviderAdapters: createConfiguredAiProviderAdapters(),
   telnyxWebhookPublicKey: process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
   getVerifiedClerkEmail: async (clerkId) => {
     const identity = await clerkClient.users.getUser(clerkId);
