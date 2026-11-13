@@ -9,6 +9,12 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Give each new agency validated configuration, a unique hostname, isolated stores, and explicit rule-set IDs. Preserve owner access independently of agency/provider settings, and require traceable elevated entry rather than weakening ordinary tenancy. Before live data, verify trusted ingress, audit retention, recovery, and agency-approved legal/security requirements; development checks are not production authorization.
 
+**Rule:** Only platform-owner accounts are independent of an agency. Agency owners and all other accounts remain agency-bound.
+
+**Why:** The owner explicitly confirmed this distinction to preserve global ownership without making agency-owner permissions global.
+
+**How to apply:** Keep platform ownership separate from agency membership and preserve audited, time-limited agency entry. Do not interpret an agency-owner title as platform-wide authorization.
+
 **Rule:** Maryland must never be the default loaded account or agency. Every product role must have explicit frontend and backend workflows, checked for technical correctness, domain logic, visual consistency, accessibility, and human-centered usability.
 
 **Why:** The owner explicitly required a non-Maryland default and end-to-end role-specific workflows, not merely different role labels or hidden buttons.
