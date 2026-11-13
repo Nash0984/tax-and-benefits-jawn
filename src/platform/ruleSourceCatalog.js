@@ -2,9 +2,9 @@ const repositorySnapshots = [
   {
     name: 'income-verification-screens',
     branch: 'workspace',
-    commit: '84299b1794534029dc7975aacd46ee74214b2983',
+    commit: '8daeadaa833c0a7acdc08ec202279e396814c2c1',
     sourceKind: 'workspace',
-    snapshotDate: '2026-11-12',
+    snapshotDate: '2026-11-13',
     treeEntries: null,
   },
   {
@@ -32,12 +32,20 @@ const repositorySnapshots = [
     treeEntries: 1409,
   },
   {
+    name: 'qc_platform_ag',
+    branch: 'main',
+    commit: 'd0a01ca6428f3ca7a58c10522eaadb9bafc7e336',
+    sourceKind: 'github',
+    snapshotDate: '2026-11-13',
+    treeEntries: 1,
+  },
+  {
     name: 'apsllccode',
     branch: 'main',
-    commit: 'ae1b323ec562326925ed9e2926c51da5f8cc3bb8',
+    commit: 'dd3945552803a75fe40cf892d6b7420f00cb04c2',
     sourceKind: 'github',
-    snapshotDate: '2026-11-12',
-    treeEntries: 604,
+    snapshotDate: '2026-11-13',
+    treeEntries: 740,
   },
   {
     name: 'ogqc1',
@@ -163,6 +171,8 @@ const DRIVE_SOURCE_CATALOG = Object.freeze([
   driveArtifact('1qLTB1z260BVz9CHaZFatwyixZrFUSn5b', 'conformalScopeConformance.registry.json', 'application/json', '2026-10-07T19:17:13.282Z', 'Conformal scope conformance registry', 'formal_evidence', ['MULTI'], 'JAWN IEE candidate scopes', 'Registry states no supported scopes because complete jurisdiction/program/effective-period evidence and calibration are not established; donor artifact, not this app runtime.'),
   driveArtifact('1GfbMCfnRuQVDbtttZcfN_eg0Mz2HRRIo', 'verification-evidence.json', 'application/json', '2026-10-07T19:16:06.123Z', 'JAWN verification evidence summary', 'formal_evidence', ['SNAP', 'MEDICAID', 'TANF', 'VITA'], 'Separate donor implementation', 'Stored test-summary claims are not independently reproduced in this app; retain as historical evidence, not a certification.'),
   driveArtifact('1KX6jX4liMQLINvd2NhYQTWlOaJaG2f45', 'intake-registry-15-items.zip', 'application/zip', '2026-10-30T02:59:14.721Z', 'JAWN workspace intake archive and file registry', 'workspace_intake_archive', ['MULTI'], 'Separate JAWN workspace and its application artifacts', 'Inspected archive: its registry lists 134 files in 8 batches and 77 missing internal modules; it also contains a 466,239-path workspace map. This is a donor inventory, not code already in this app.'),
+  driveArtifact('19i7wGlsYxSq0n-s9_-vuye6khT17fEjY', 'Portfolio software design and verification — 2026-11-12.md', 'text/markdown', '2026-11-12T16:54:57.689Z', 'Portfolio software design and verification — 2026-11-12', 'portfolio_inventory', ['MULTI'], 'Cross-project software and document evidence', 'Points to the existing capability atlas and pinned-source review in apsllccode. The review is bounded, does not claim account-wide coverage, and distinguishes source evidence from verified runtime capability.'),
+  driveArtifact('1ohoYPcUhbx5sphm5B1kIVKvAEhKTxWlB', 'JAWN Private Inventories.zip', 'application/zip', '2026-11-12T11:54:38.259Z', 'JAWN Private Inventories — 2026-11-12', 'portfolio_inventory', ['MULTI'], 'Google Drive metadata and project inventories', 'Existing archive contains Drive indexes and summaries. Prior findings describe capped or incomplete listings; this turn reused those findings and did not repeat a bulk archive-body review. Inventory presence is not policy verification.'),
   driveArtifact('1LvNl-1lIKXFtpIfH-zf2TWP_RoNRSsdl', 'reconciliation-evidence-20260805T183541Z.zip', 'application/zip', '2026-10-15T04:14:01.975Z', 'JAWN reconciliation evidence archive', 'reconciliation_archive', ['MULTI'], 'Separate JAWN repositories and project artifacts', 'Archive discovered by Drive metadata search; contents have not yet been enumerated or validated.'),
   driveArtifact('1mhzQiiQRq0BBiBYQvSgOhvyu__5_OUos', 'CANONICAL_26-08-04_source_register.json', 'application/json', '2026-08-10T01:05:06.973Z', 'Canonical source register JSON export', 'source_register', ['MULTI'], 'Portfolio source research', 'Separate JSON export retained beside the spreadsheet and document versions; not assumed byte-equivalent.'),
   driveArtifact('18SvUzIOAcu4PTxaYgnyF6w8SRocC1f_Z', 'CANONICAL_26-08-04_source_register_v2.json', 'application/json', '2026-08-10T01:05:06.936Z', 'Canonical source register v2 JSON export', 'source_register', ['MULTI'], 'Portfolio source research', 'Separate JSON version retained for reconciliation; not assumed byte-equivalent.'),
@@ -332,6 +342,9 @@ export const RULE_SOURCE_CATALOG = Object.freeze([
     'research/sources/ml-governance-01-nist-ai-rmf.md',
     'research/sources/federal-workflow-01-handbook-310.md',
   ], 'Includes saved source packets and research indexes; evidence quality varies, and research files do not prove runtime implementation or current legal authority.'),
+  candidate('qc_platform_ag', 'repository-inventory', 'qc_platform_ag repository inventory', 'repository_inventory', [], 'Current GitHub default-branch tree only', [
+    'README.md',
+  ], 'The complete GitHub tree at this pinned revision contains one README and no code, rules, tests, seeds, migrations, or SQL paths. This does not rule out related work in other repositories, Replit projects, or Drive.'),
   candidate('qc_platform', 'qc-database-and-model-seeds', 'QC sidecar SQL schema and synthetic seed', 'database_schema_seed', ['SNAP', 'MULTI'], 'Separate QC sidecar database', [
     'server/db/schema.sql',
     'server/db/001_software_owner_review.sql',
@@ -346,6 +359,19 @@ export const RULE_SOURCE_CATALOG = Object.freeze([
     'artifacts/applied-policy-systems/src/components/ExtractionEngine.tsx',
     'artifacts/applied-policy-systems/tests/functions/ai.test.ts',
   ], 'Inspiration and candidate implementation only; do not treat generated logic as legal authority.'),
+  candidate('apsllccode', 'portfolio-capability-review', 'Existing portfolio capability atlas and evidence ledger', 'portfolio_capability_map', ['MULTI'], 'Six pinned software repositories plus selected Drive/workspace evidence; not account-wide', [
+    'docs/software-capability-review/atlas.md',
+    'docs/software-capability-review/sources.md',
+    'docs/software-capability-review/review-record.md',
+    'docs/software-capability-review/repositories.json',
+    'docs/software-capability-review/source-evidence.json',
+    'docs/software-capability-review/source-files.jsonl',
+    'docs/software-capability-review/reconciliation-summary.json',
+  ], 'Prior cross-project review to reuse rather than recreate. It distinguishes implemented, partial, documented, and unassessed evidence; its own report notes 31 unassessed catalogue entries and incomplete account-wide project coverage.'),
+  candidate('apsllccode', 'gitbook-documentation-sync', 'APS GitBook documentation publishing workflow', 'documentation_delivery', [], 'Separate APS documentation site', [
+    'gitbook-docs.yaml',
+    'scripts/sync-gitbook.mjs',
+  ], 'Sibling documentation workflow syncs a short allow-list of public docs through a token-backed script with explicit --apply. It is not this app runtime, not agent memory, and was not run because it can publish external changes.'),
   candidate('ogqc1', 'legacy-qc-z3', 'Earlier QC Z3 and prediction implementation', 'legacy_qc_engine', ['SNAP'], 'Older quality-control codebase', [
     'src/engine/z3Solver.service.ts',
     'src/engine/fns310PolicyRules.service.ts',

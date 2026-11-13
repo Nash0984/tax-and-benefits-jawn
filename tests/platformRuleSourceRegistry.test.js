@@ -36,13 +36,13 @@ test('source registry retains separate repository variants and cannot activate c
     const setup = platform.issueSetup();
     platform.claim({ code: setup.code }, OWNER);
     const result = platform.listRuleSources(OWNER, { limit: 100 });
-    assert.equal(result.repositories.length, 8);
-    assert.equal(result.sources.length, 81);
+    assert.equal(result.repositories.length, 9);
+    assert.equal(result.sources.length, 86);
     assert.ok(result.sources.every((source) => source.executable === false
       && source.sourceReviewStatus === 'unreviewed'
       && source.transferStatus === 'not_started'));
     const driveSources = result.sources.filter((source) => source.sourceKind === 'google_drive');
-    assert.equal(driveSources.length, 53);
+    assert.equal(driveSources.length, 55);
     assert.ok(driveSources.every((source) => source.paths.length === 1
       && source.paths[0].location === 'google_drive'
       && source.paths[0].url.startsWith('https://')
@@ -51,6 +51,10 @@ test('source registry retains separate repository variants and cannot activate c
     assert.ok(driveSources.some((source) => source.title === 'JAWN workspace intake archive and file registry'
       && source.notes.includes('134 files in 8 batches')
       && source.notes.includes('not code already in this app')));
+    assert.ok(driveSources.some((source) => source.title === 'Portfolio software design and verification — 2026-11-12'
+      && source.notes.includes('capability atlas')));
+    assert.ok(driveSources.some((source) => source.title === 'JAWN Private Inventories — 2026-11-12'
+      && source.notes.includes('capped or incomplete listings')));
     assert.equal(result.sources.some((source) => source.repository === 'jawnarch'
       && source.title.includes('neuro-symbolic')), true);
     assert.equal(result.sources.some((source) => source.repository === 'jawnarch'
@@ -59,6 +63,17 @@ test('source registry retains separate repository variants and cannot activate c
       && source.title.includes('neuro-symbolic')), true);
     assert.equal(result.sources.some((source) => source.repository === 'qc_platform'
       && source.category === 'staged_policy_data'), true);
+    const currentPortfolioAtlas = result.sources.find((source) => source.repository === 'apsllccode'
+      && source.category === 'portfolio_capability_map');
+    assert.ok(currentPortfolioAtlas);
+    assert.ok(currentPortfolioAtlas.paths.some((path) => path.path.endsWith('/atlas.md')));
+    assert.ok(currentPortfolioAtlas.notes.includes('31 unassessed'));
+    const limitedRepository = result.sources.find((source) => source.repository === 'qc_platform_ag');
+    assert.ok(limitedRepository);
+    assert.equal(limitedRepository.paths.length, 1);
+    assert.ok(limitedRepository.notes.includes('one README'));
+    assert.equal(result.repositories.find((repository) => repository.name === 'apsllccode').commit,
+      'dd3945552803a75fe40cf892d6b7420f00cb04c2');
     const currentWorkspaceSource = result.sources.find((source) => source.repository === 'income-verification-screens');
     assert.ok(currentWorkspaceSource.paths.every((path) => path.location === 'workspace' && path.url === null));
     const emptyScan = result.sources.find((source) => source.repository === 'og2');
@@ -169,7 +184,7 @@ test('source filters are allow-listed, bounded, and return stable pagination', a
 
   const first = await app.call('/api/platform/rule-sources?limit=2&offset=0');
   const second = await app.call('/api/platform/rule-sources?limit=2&offset=2');
-    assert.equal(first.json.total, 81);
+    assert.equal(first.json.total, 86);
   assert.ok(first.json.categories.includes('authority_register'));
   assert.ok(first.json.categories.includes('source_evidence_catalog'));
   assert.ok(first.json.programs.includes('MEDICAID'));

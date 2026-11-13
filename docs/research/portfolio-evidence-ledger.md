@@ -1,0 +1,50 @@
+# Portfolio evidence ledger
+
+**Checked:** 2026-11-13  
+**Purpose:** Track which portfolio sources were checked, at what revision, and what remains unknown. This points to existing inventories instead of copying their contents into another master file.
+
+## Source boundary
+
+This application is `income-verification-screens`. The sibling repositories below remain separate products; their code, databases, rules, and user records are not integrated here. The owner authorizes review and deliberate reuse of owned repositories, but authorization does not establish that a source is technically or legally correct.
+
+GitHub CLI currently exposes the eight repositories listed below. That is an access snapshot, not an account-wide Replit/GitHub/project census. Google Drive and earlier portfolio reports contain additional inventories. The existing capability atlas itself says its project coverage is incomplete.
+
+## Current repository evidence
+
+| Project or source | Version checked | What the source contains | Evidence state and limitation |
+| --- | --- | --- | --- |
+| `income-verification-screens` workspace | Local HEAD `8daeadaa833c0a7acdc08ec202279e396814c2c1`, 2026-11-13 | Current applicant, caseworker, partner, agency-owner, platform-owner, policy, source-registry, rules, audit, and MCP implementation; `src/platform/ruleSourceCatalog.js` is the owner-facing portfolio source index. | Current source selectively inspected in this task. Catalog, test, and navigation updates in this task are working-tree changes beyond that HEAD. Local workspace differs from GitHub `main` (`0e00bf4b95c84a1f46c39fe9ca4471e2c8f2ed7b`); do not conflate either with the other. |
+| `jawnarch` | `a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89`; tree 5,989 entries, not truncated | Integrated IEE, partner portal and mobile work; governed rules, axioms, source registry, seeds and migrations; separate VITA and QC products; partner and Medicaid community-engagement paths. | Prior atlas and selected source review exist. The atlas explicitly distinguishes integrated, partial, documented, and unassessed work; it does not establish full behavioral or legal verification. |
+| `JAWNmono1` | `09aaa591140bddbbc02ff50018860e80388f34c4`; tree 5,377 entries, not truncated | Earlier integrated implementation with separate neuro-symbolic engines, rule/parameter seeds, Medicaid work-requirement workflow, SNAP partner work, and its own database migrations. | Prior source map preserves this as a distinct version. Do not assume its behavior matches `jawnarch`. |
+| `qc_platform` | `d605b31cdedf801409908c7721b84c933fe98e2f`; tree 1,409 entries, not truncated | SNAP QC sidecar, learned second-look rules, predictive/forecasting logic, source packets, staged jurisdiction options, SQL schema, and synthetic seeds. | Separate QC product and data boundary. Existing readiness/source records are not a verified all-jurisdiction eligibility package. |
+| `qc_platform_ag` | `d0a01ca6428f3ca7a58c10522eaadb9bafc7e336`; tree 1 entry, not truncated | One `README.md`. | This exact GitHub tree contains no code, rules, tests, seeds, migrations, or SQL. This finding does not rule out related work in other projects or Drive. |
+| `apsllccode` | `dd3945552803a75fe40cf892d6b7420f00cb04c2`; tree 740 entries, not truncated | APS website and docs; portfolio capability atlas and source-file/repository evidence; GitBook configuration and a token-backed, explicit-apply docs sync script. | The repository is also the home of an existing portfolio review, not an integrated benefit application. The GitBook script can publish external documentation and was not run. |
+| `og2` | `584310cb36bb774e987e2658d8c7f95f871de42f`; tree 23 entries, not truncated | Historical overview and an embedded QC sidecar archive. | The existing atlas reports that archive contents matched all 148 tracked `ogqc1` files by path and SHA-256; this is a prior recorded check, not a new execution here. |
+| `ogqc1` | `a34c03c635994bfea9819d8865ae0508f0827074`; tree 178 entries, not truncated | Earlier extracted QC sidecar and interface work. | Retained as a distinct historical implementation; do not merge its claims with current QC or benefits applications. |
+| Google Drive | Selected current metadata checked 2026-11-13; portfolio inventory archive modified 2026-11-12 | The Drive inventory archive and a portfolio-design/verification report point to existing authority, jurisdiction, axiom, policy, and code indexes. | Prior review recorded 26,593 metadata items and 631 archive records, but explicitly did not establish full contents for every archive. This task reused its findings rather than repeating bulk archive review. The indexes have known omissions and are not proof of verified policy. |
+
+## Existing portfolio review to reuse
+
+`apsllccode` at the revision above contains the prior **Capability and product atlas**, source map, repository manifest, source-evidence records, source-file manifest, reconciliation summary, and review record:
+
+- [Capability atlas](https://github.com/Nash0984/apsllccode/blob/dd3945552803a75fe40cf892d6b7420f00cb04c2/docs/software-capability-review/atlas.md)
+- [Pinned sources](https://github.com/Nash0984/apsllccode/blob/dd3945552803a75fe40cf892d6b7420f00cb04c2/docs/software-capability-review/sources.md)
+- [Review boundaries and checks](https://github.com/Nash0984/apsllccode/blob/dd3945552803a75fe40cf892d6b7420f00cb04c2/docs/software-capability-review/review-record.md)
+- [Repository manifest](https://github.com/Nash0984/apsllccode/blob/dd3945552803a75fe40cf892d6b7420f00cb04c2/docs/software-capability-review/repositories.json)
+- [Detailed source-file index](https://github.com/Nash0984/apsllccode/blob/dd3945552803a75fe40cf892d6b7420f00cb04c2/docs/software-capability-review/source-files.jsonl)
+
+The existing atlas records 388 catalogue entries: 328 partial-runtime, 27 declared-only, two historical-only, and 31 unassessed. It covers six pinned software repositories and selected Drive/workspace evidence, not every account-owned project. The new live repository check found `apsllccode` advanced beyond the version used by that review and found `qc_platform_ag`, which was not in its six-repository set.
+
+The Drive items reused here are the owner-maintained **Portfolio software design and verification — 2026-11-12** document and **JAWN Private Inventories.zip**. The archive contains existing metadata indexes; the prior inventory itself notes capped/incomplete searches. Do not repeat its already completed archive review or present those counts as national legal coverage.
+
+## What to inspect next
+
+1. Reuse the atlas, source map, full path manifest, and Drive indexes before opening broad searches again. Check pinned revisions first and inspect only changed paths or unresolved claims.
+2. Find any additional Replit projects not represented by the eight GitHub CLI repositories or prior source maps. The current CLI list is not a complete account/project listing.
+3. For each proposed code transfer, trace its source, callers, schema, migrations, tests, security/data boundary, and license before adapting it. Do not replay sibling migrations into this app.
+4. Separate discovered source, source-reviewed rule, executable rule, and verified runtime capability. A cited authority, source count, solver proof, or sibling test is not by itself proof of correct legal encoding.
+5. Record new revisions and inspection depth here and in the owner-facing registry. Keep program, jurisdiction, effective-date, verification, and transfer states distinct.
+
+## Owner-facing registry
+
+The live application registry is seeded by `src/platform/ruleSourceCatalog.js`, served through the owner-only `/api/platform/rule-sources` routes, and shown in the **Rules and provenance registry** on `/platform-owner.html`. It is a maintained, reviewable evidence index—not an eligibility engine, a complete account census, or approval to activate policy. All new imports remain non-executable until independently reviewed through the appropriate policy lifecycle.

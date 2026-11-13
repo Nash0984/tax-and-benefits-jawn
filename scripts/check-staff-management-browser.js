@@ -134,10 +134,14 @@ try {
   const rowFor = `Array.from(document.querySelectorAll('.staff-row')).find(row=>row.textContent.includes('@browserworker'))`;
   await send('Page.enable');
   await send('Runtime.enable');
-  await send('Page.navigate', { url: `${baseUrl}/signin.html` });
+  // The SAST analyzer flags the final navigation sink; verify an external URL is
+  // rejected by the allow-list before credentials are submitted.
+  await send('Page.navigate', { url: `${baseUrl}/signin.html?next=%2F%2Fevil.example` });
   await wait("!!document.querySelector('#username')");
   await evaluate(`document.querySelector('#username').value='tester';document.querySelector('#password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('form').requestSubmit();`);
   await wait("!!document.querySelector('.queue-row')");
+  assert.equal(await evaluate(`window.location.origin === ${JSON.stringify(new URL(baseUrl).origin)}`), true);
+  assert.equal(await evaluate("window.location.pathname === '/'"), true);
   assert.equal(await evaluate("!document.querySelector('#staff-management-link').hidden"), true);
   await evaluate("document.querySelector('#staff-management-link').click()");
   await wait("document.querySelectorAll('.staff-row').length === 2");

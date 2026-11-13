@@ -92,10 +92,10 @@ try {
   });
   assert.equal(firstApproval.status, 200);
 
-  await clickText('Call center');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Call center'");
-  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No real calls are placed')"), true);
-  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No phone interactions')"), true);
+  await clickText('Contact center');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center'");
+  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('does not send messages') && document.querySelector('.support-main').textContent.includes('place calls')"), true);
+  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No interactions yet')"), true);
 
   await clickText('Overview & queue');
   await clickText('New interaction');
@@ -141,18 +141,18 @@ try {
   assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Browser test guidance')"), true);
   await clickText('Compliance');
   await wait("document.querySelector('.support-main h1')?.textContent === 'Compliance & safety'");
-  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Not connected')"), true);
+  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Not authorized')"), true);
   assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('Call recording enabled: No')"), true);
   await clickText('Performance');
   await wait("document.querySelector('.support-main h1')?.textContent === 'Performance'");
 
-  await clickText('Call center');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Call center'");
-  await evaluate(`(() => { const search=document.querySelector('#call-center-search'); search.value='Fictional phone fixture'; search.dispatchEvent(new Event('input',{bubbles:true})); })()`);
+  await clickText('Contact center');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center'");
+  await evaluate(`(() => { const search=document.querySelector('#contact-center-search'); search.value='Fictional phone fixture'; search.dispatchEvent(new Event('input',{bubbles:true})); })()`);
   await wait("document.querySelector('.support-main').textContent.includes('Fictional phone fixture')");
-  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No matching phone interactions')"), false);
-  await evaluate(`(() => { const search=document.querySelector('#call-center-search'); search.value=''; search.dispatchEvent(new Event('input',{bubbles:true})); })()`);
-  await wait("!!document.querySelector('#call-center-search')");
+  assert.equal(await evaluate("document.querySelector('.support-main').textContent.includes('No matching interactions')"), false);
+  await evaluate(`(() => { const search=document.querySelector('#contact-center-search'); search.value=''; search.dispatchEvent(new Event('input',{bubbles:true})); })()`);
+  await wait("!!document.querySelector('#contact-center-search')");
 
   await clickText('Workspace settings');
   await wait("document.querySelector('.support-main h1')?.textContent === 'Workspace settings'");
@@ -228,8 +228,8 @@ try {
       await wait(`document.querySelector('.support-main h1')?.textContent === ${JSON.stringify(heading)}`);
       assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Horizontal overflow on ${label} at ${width}px`);
     }
-    await clickText('Call center');
-    await wait("document.querySelector('.support-main h1')?.textContent === 'Call center'");
+    await clickText('Contact center');
+    await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center'");
     const image = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 });
     await writeFile(`generated-artifacts/support-contact-center-${width}.jpg`, Buffer.from(image.data, 'base64'));
   }

@@ -11,6 +11,7 @@ Last checked: 2026-11-12. This page is a navigation map, not a replacement for t
 - `src/`, `public/`, `package.json`, `package-lock.json`, and `tests/` are the evidence for current implementation, dependencies, and tested behavior. Documentation summaries can lag.
 - `docs/research/` preserves research and proposals. `rules/` contains the app's rule data; citations and verification flags remain part of each rule. Research and source inventories do not themselves activate rules or prove runtime behavior.
 - `src/platform/ruleSourceCatalog.js` and its tests preserve prior portfolio and Google Drive inventories. Treat each repository, file version, verification tier, and transfer status separately; catalog presence does not mean code was copied or a rule was approved.
+- `docs/research/portfolio-evidence-ledger.md` records the current GitHub CLI and Drive evidence snapshot and links to the existing `apsllccode` capability atlas, source map, and manifests. `docs/research/portfolio-capability-map.md` is a short navigation layer over that work, not a duplicate master inventory. Both explicitly preserve the prior review's unassessed entries and incomplete account-wide coverage.
 - `.agents/memory/MEMORY.md` indexes durable agent lessons in focused topic files. It is not a substitute for current code or project instructions.
 - The project task list is the current task-status record. `handoff-income-verification-screens.md` is a historical handoff from 2026-11-09, not the current source of truth.
 - `docs/engineering/code-professionalization-inventory.md` is the existing focused code-structure inventory. Reuse it for prior file-boundary review rather than repeating that inventory.
@@ -33,7 +34,7 @@ Last checked: 2026-11-12. This page is a navigation map, not a replacement for t
 
 On 2026-11-12, the read-only GitHub remote was reachable. Before this local change, its `main` tree contained `CLAUDE.md` but no `AGENTS.md`, `CODEX.md`, GitBook configuration, GitBook references, or `.github` workflow/instruction files. This repository now has a short `AGENTS.md` entry point that links to shared guidance without duplicating it. The workspace scan likewise found no GitBook setup. The Google Drive search returned no GitBook-named file; broad full-text matches were unrelated documents. No GitBook integration was available, and the GitHub connector did not return a usable connection in this session.
 
-This verifies no repository-managed GitBook/GitHub synchronization was found. It does not reveal external GitBook workspace settings, so automatic synchronization cannot be confirmed or ruled out outside the repository. Treat GitBook as a documentation view, not as agent memory, unless an owner-provided workspace or configuration establishes otherwise.
+This verifies no repository-managed GitBook/GitHub synchronization was found in this application. A later read-only GitHub CLI inspection found a separate `gitbook-docs.yaml` and token-backed `scripts/sync-gitbook.mjs` in `apsllccode`; that sibling script has an explicit `--apply` path and can publish external documentation. It was not run. Treat GitBook as a documentation publishing surface, not agent memory or app runtime, and do not infer synchronization for this repository from the sibling configuration.
 
 ## Representative handoff checks
 

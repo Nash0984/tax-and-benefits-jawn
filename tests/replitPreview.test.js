@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
 import { test } from 'node:test';
+import { clerkContentSecurityPolicy } from '../src/server/clerkSecurity.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
 function callHost(port, host, origin, method = 'GET') {
@@ -44,4 +45,12 @@ test('local mode keeps remote hosts and iframe embedding blocked', async () => {
   } finally {
     await app.close();
   }
+});
+
+test('Clerk protect probes on selected ports are allowed without widening other directives', () => {
+  const previewPolicy = clerkContentSecurityPolicy(true);
+  assert.match(previewPolicy, /connect-src[^;]*https:\/\/\*\.client\.protect\.clerk\.com:\*/);
+  assert.match(previewPolicy, /script-src 'self'/);
+  assert.match(previewPolicy, /frame-ancestors 'self' https:\/\/replit\.com/);
+  assert.doesNotMatch(previewPolicy, /script-src[^;]*client\.protect\.clerk\.com/);
 });
