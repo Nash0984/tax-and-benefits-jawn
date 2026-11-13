@@ -38,6 +38,7 @@ function tenant({ agencyId, hostname, displayName, householdName, primaryColor }
     ...baseProfile,
     agencyId,
     displayName,
+    stateCode: null,
     hostnames: [hostname],
     branding: { primaryColor, accentColor: '#FFBE2E' },
   });

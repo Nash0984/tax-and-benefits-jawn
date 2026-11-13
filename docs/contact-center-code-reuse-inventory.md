@@ -9,7 +9,7 @@ messages or calls were sent.
 | Channel or function | What is implemented here | What is not implemented here |
 | --- | --- | --- |
 | Email | Synthetic support-queue records. Resend is used by a separate staff-invitation flow and its API status check. | No applicant support mailbox, email thread, or live support-message delivery. |
-| SMS/text | Synthetic queue records. | No SMS provider or live send/receive path. |
+| SMS/text | Synthetic queue records plus a disabled-by-default Telnyx inbound webhook that verifies signatures, checks agency-specific destination bindings, deduplicates events, and stores metadata only. | No outbound SMS delivery. Inbound remains off until each agency has approved and configured its number, key, and data-handling gates. |
 | Web/app chat | Synthetic queue records categorized as chat. | No applicant-facing human conversation inbox or live chat connection. |
 | Voice/phone | Synthetic interactions, practice call state, handoff, and callback reminders. | No dialing, audio, recording, or transcription. |
 | Postal mail | Synthetic mail records and a notice placeholder. | No print, postage, or delivery workflow in this workspace. |
@@ -203,19 +203,21 @@ contact records into an unrelated vendor inbox. [Replit integration overview](ht
 ## Telnyx evaluation
 
 Telnyx is an exploratory option for voice and SMS transport, not a final provider
-choice or the contact-center inbox. A server-only, mock-tested connection checker verifies
-account API access when `TELNYX_API_KEY` exists. The key is not yet configured,
-so account access has not been verified here. The owner approved merging the
-preparatory work with actual connection deferred until the final provider is
-chosen and its app-level connection is available. See the
-[setup and status guide](telnyx-connection-setup.md). No Telnyx Replit integration is
-available in this workspace, so any implementation would use a Replit Secret
-and a custom server-side adapter. The current app has no outbound
-support-message service or provider webhook endpoint, so this is not a
-configuration-only change. It would require a new adapter and inbound event
-handling, with events mapped into the existing agency-scoped service only after
-contact collection, consent, retention, sender/caller identity, and operations
-rules have been approved.
+choice or the contact-center inbox. A server-only, mock-tested connection checker
+verifies account API access when `TELNYX_API_KEY` exists. Account access has not
+been verified here. The owner approved merging preparatory work with actual
+connection deferred until the final provider is chosen and its app-level
+connection is available. No Telnyx Replit integration is configured in this
+workspace; application API access and webhook verification use server-side
+configuration. See the [setup and status guide](telnyx-connection-setup.md).
+
+The inbound SMS adapter verifies Ed25519 webhooks and maps accepted events into
+the exact host-selected agency queue only when that agency is explicitly enabled
+and its destination number is bound. The configured demo agencies remain disabled
+and unconfigured; no real webhook was configured or exercised. There is still no
+outbound support-message service. Each agency's collection, consent, retention,
+identity, and operations approvals remain prerequisites to enabling real inbound
+collection.
 
 Telnyx's published pay-as-you-go rates currently start at $0.004 per SMS part
 plus carrier pass-through, $0.002 per minute for Voice API, $0.0032 per minute
@@ -249,12 +251,14 @@ before agency approval. The public DPA describes deletion of customer content
 after termination subject to legal retention; it does not by itself establish
 the app's operational retention schedule. [Privacy policy](https://telnyx.com/privacy-policy) · [Data processing addendum](https://telnyx.com/legal/data-processing-addendum)
 
-Inbound events require a public HTTPS webhook. Telnyx's Node.js SDK can verify
-Ed25519 signatures, but verification must use the exact raw request body and
-signature headers. Events may be duplicated, delayed, concurrent, or out of
-order, so the handler would need signature verification, replay protection,
-event-ID deduplication, durable queuing, and privacy-safe logs. No provider
-webhook has been configured or exercised. [Webhook handling](https://developers.telnyx.com/docs/development/api-fundamentals/webhooks/receiving-webhooks)
+Inbound events require a public HTTPS webhook. The app's handler verifies
+Ed25519 signatures against the exact raw request body and timestamp, rejects
+stale signatures, and requires an agency-bound destination number. Event and
+message identifiers are stored as hashes for deduplication while their queue
+item exists; distinct delayed events create separate queue entries instead of
+overwriting existing state. Message text, sender, destination, and raw payload
+are not retained or audited. No provider webhook has been configured or
+exercised. [Webhook handling](https://developers.telnyx.com/docs/development/api-fundamentals/webhooks/receiving-webhooks)
 
 JAWN's IVR uses TwiML `Say`, `Gather`, `Redirect`, `Enqueue`, and `Hangup`
 verbs, which Telnyx lists as supported in TeXML. That is a useful reuse path,

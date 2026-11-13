@@ -31,10 +31,10 @@ function publicStatus(status, telnyxStatus) {
         detail: 'Support interactions are synthetic; Resend is used only for staff invitations.',
       },
       sms: {
-        capability: 'synthetic_only',
+        capability: 'inbound_sms_adapter',
         providerKey: 'sms',
         authorization: pendingAuthorization(),
-        detail: 'Telnyx account access is checked separately from each future agency’s approvals. This synthetic queue does not send or receive texts.',
+        detail: 'Telnyx account access and agency approval are separate. Outbound delivery stays disabled; inbound SMS requires an explicit per-agency enablement and number binding.',
       },
       chat: {
         capability: 'synthetic_only',

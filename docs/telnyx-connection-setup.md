@@ -2,7 +2,9 @@
 
 This pre-client white-label setup verifies platform-level API access only. It
 does not enable a channel, approve an agency, collect contacts, purchase numbers,
-configure webhooks, send messages, place calls, or enable recording/transcription.
+send messages, place calls, or enable recording/transcription. A separate,
+disabled-by-default inbound SMS webhook adapter is available for agency-approved
+testing and operation.
 
 ## Current status and deferred connection
 
@@ -54,18 +56,50 @@ approval. Each future tenant must independently record channel/purpose consent,
 retention, sender/caller identity, and operations approval. Those records and
 recipient consent are not implemented as live configuration in this synthetic
 runtime. Default authorization is off for every channel; adding a key cannot
-change it. There is no live send/call route or inbound provider webhook.
+change outbound delivery or calling.
 
-Current support work and code delivery remain synthetic. The server still rejects
-live agency profiles. Recording and transcription remain off. A future live
-release must add tenant-scoped approval and recipient-consent enforcement,
-verified/deduplicated webhooks, retention processing, and explicit agency release
-controls before any real contact or dispatch can be enabled. External test calls
-and texts always require separate approval.
+## Inbound SMS webhook
+
+The application has a server-side Telnyx inbound SMS endpoint at
+`POST /api/provider/telnyx/inbound`. It is disabled unless both
+`inboundSmsEnabled` is explicitly set for an agency and that agency has one or
+more unique E.164 destinations in `inboundPhoneNumbers` in
+`config/agency-runtime.json`. Both sample agencies are disabled and have no
+numbers configured. The app continues to reject live agency profiles.
+
+Before enabling this route for a real agency, complete that agency's contact
+collection, consent, retention, identity, security, and operations approvals.
+Then provide `TELNYX_WEBHOOK_PUBLIC_KEY` through Replit Secrets and configure
+Telnyx to post each agency's events to that agency's own HTTPS hostname and the
+endpoint above. The key is used only to verify Telnyx's Ed25519 signature over
+the exact raw body and timestamp header. Requests older than five minutes,
+invalid signatures, unsupported events, and destinations not bound to that
+agency are rejected. The event body cannot choose an agency.
+
+Accepted inbound SMS events create a separate `awaiting a person` queue item
+in the host-selected agency database. Retries are deduplicated by hashed
+provider event and message identifiers; delayed events create separate items
+and never update an existing interaction. The stored queue item and audit entry
+omit the message body, sender, destination, and raw provider payload. The
+receipt hashes expire with their interaction under the current seven-day
+synthetic retention behavior; that development retention is not an approved
+live-agency schedule.
+
+This adapter receives inbound metadata only. It does not send replies, turn on
+outbound delivery, place calls, record or transcribe calls, or mark an agency
+approved. No provider webhook was configured or exercised as part of this work.
+
+Synthetic support work and code delivery remain the default. The server still
+rejects live agency profiles. Recording and transcription remain off. A future
+live release must add tenant-scoped approval and recipient-consent enforcement,
+an approved retention schedule, and explicit agency release controls before
+any real contact or outbound dispatch can be enabled. External test calls and
+texts always require separate approval.
 
 ## Verification
 
 Automated tests use injected mock responses only. They cover missing/restricted
 keys, successful access, errors, caching, concurrent checks, response disposal,
 credential privacy, and authorization remaining off after a successful probe.
-They do not send any external message or place any call.
+Webhook tests use generated signing keys and fictional agency numbers; they do
+not contact Telnyx, send any message, or place any call.

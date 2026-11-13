@@ -1,0 +1,17 @@
+.jurisdiction-workspace { width: 100%; max-width: 60rem; }
+.jurisdiction-workspace .jurisdiction-form { display: flex; flex-direction: row; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1rem 0; }
+.jurisdiction-form .field { flex: 1 1 14rem; min-width: 0; }
+.jurisdiction-form .input { width: 100%; }
+.jurisdiction-check { display: flex; align-items: center; gap: .75rem; flex-basis: 100%; min-height: 44px; }
+.jurisdiction-check input { width: 22px; height: 22px; flex-shrink: 0; }
+.jurisdiction-table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+.jurisdiction-table th, .jurisdiction-table td { text-align: left; padding: .75rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.jurisdiction-table caption { text-align: left; font-weight: 600; margin: .75rem 0; }
+#rule-context, #screen-result, #network-list { overflow-wrap: anywhere; }
+#rule-context ul { padding-left: 1.5rem; }
+#rule-context li { margin: .5rem 0; }
+@media (max-width: 600px) {
+  .jurisdiction-workspace .jurisdiction-form { align-items: stretch; flex-direction: column; }
+  .jurisdiction-form .field { flex: auto; width: 100%; }
+  .jurisdiction-table th, .jurisdiction-table td { padding: .5rem .25rem; font-size: .875rem; }
+}

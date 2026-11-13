@@ -4,7 +4,24 @@
 
 Each agency profile has a list of exact hostnames. The outer HTTP router maps the request's `Host` to a configured agency runtime. A shared dispatcher preserves separate database/upload services and exact-host scope for ordinary traffic; untrusted agency IDs, URL/query values, cookies, and forwarded headers cannot select a store. Unknown or malformed hosts receive a generic `421` response. Only the separate platform-owner role may issue a host-bound 15-minute audited grant that selects another configured agency for staff/admin endpoints. Public/applicant/person requests retain host scope. See `platform-owner.md`.
 
-The Replit preview hostname and local `localhost`/`127.0.0.1` aliases map to the configured default synthetic agency. The two synthetic profiles can also be exercised at `synthetic-demo.localhost` and `synthetic-alt.localhost` in a local browser or with an explicit `Host` header in tests.
+The Replit preview hostname and local `localhost`/`127.0.0.1` aliases map to the Maryland demo. Ten profiles represent distinct real-world jurisdictions using fictional agency brands:
+
+| Demo agency | Jurisdiction | Local hostname | Stable internal ID |
+| --- | --- | --- | --- |
+| Maryland Benefits Network (Synthetic Demo) | Maryland (`MD`) | `maryland-demo.localhost` | `synthetic-demo` |
+| Pennsylvania Benefits Network (Synthetic Demo) | Pennsylvania (`PA`) | `pennsylvania-demo.localhost` | `synthetic-alt` |
+| Delaware Benefits Network (Synthetic Demo) | Delaware (`DE`) | `delaware-demo.localhost` | `delaware-demo` |
+| District of Columbia Benefits Network (Synthetic Demo) | District of Columbia (`DC`) | `district-of-columbia-demo.localhost` | `district-of-columbia-demo` |
+| Virginia Benefits Network (Synthetic Demo) | Virginia (`VA`) | `virginia-demo.localhost` | `virginia-demo` |
+| California Benefits Network (Synthetic Demo) | California (`CA`) | `california-demo.localhost` | `california-demo` |
+| Connecticut Benefits Network (Synthetic Demo) | Connecticut (`CT`) | `connecticut-demo.localhost` | `connecticut-demo` |
+| Massachusetts Benefits Network (Synthetic Demo) | Massachusetts (`MA`) | `massachusetts-demo.localhost` | `massachusetts-demo` |
+| Washington Benefits Network (Synthetic Demo) | Washington (`WA`) | `washington-demo.localhost` | `washington-demo` |
+| Oregon Benefits Network (Synthetic Demo) | Oregon (`OR`) | `oregon-demo.localhost` | `oregon-demo` |
+
+The old `synthetic-demo.localhost` and `synthetic-alt.localhost` aliases remain supported. The network demonstrates loading fictional records into isolated agency databases; these names do not identify government clients or imply government affiliation. Existing IDs and storage locations are retained to preserve records, account links, and audit chains.
+
+All ten profiles explicitly use `environment: synthetic` and the synthetic SNAP adapter. Their state codes enforce jurisdiction scope, and their shared federal financial bindings select the existing 48-states/DC package. Separately versioned, source-checked state income tables are loaded into each agency's own database and applied by date. These do not establish complete state policy coverage. See [dated jurisdiction rules](jurisdiction-demo-rules.md) for exact scope and safeguards. Retention must be separately approved; a historical `US`-scoped policy is not silently converted to state approval. Medicaid stays disabled. No real support numbers, inbound destination bindings, or live messaging are enabled.
 
 ## Storage and identities
 
@@ -24,7 +41,7 @@ Use the agency staff-management screen to issue or resend invitation emails. Cle
 
 ## Branding
 
-The session endpoints return only the configured display name and two validated hexadecimal brand colors. Pages apply colors through CSS custom properties; primary colors must meet a 4.5:1 contrast ratio with white text. No agency-provided value is inserted as HTML or CSS text without validation.
+The session endpoints return the configured display name, jurisdiction code, synthetic environment marker, and two validated hexadecimal brand colors. Pages apply colors through CSS custom properties; primary colors must meet a 4.5:1 contrast ratio with white text. Synthetic workspaces display a network-demo disclaimer. No agency-provided value is inserted as HTML or CSS text without validation.
 
 ## Verification boundary and limitations
 

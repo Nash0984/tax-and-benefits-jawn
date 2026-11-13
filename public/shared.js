@@ -1,4 +1,5 @@
 // Small helpers shared by both pages. Text is always added as text, never as HTML.
+import { agencyDemoNotice } from './agencyDemo.js';
 
 export function helpContactText(phone) {
   const value = typeof phone === 'string' ? phone.trim() : '';
@@ -76,6 +77,18 @@ function darkenHex(color, factor = 0.78) {
 }
 
 export function applyAgencyBranding(session) {
+  const demoText = agencyDemoNotice(session);
+  let demoNotice = document.getElementById('agency-demo-notice');
+  if (demoText) {
+    if (!demoNotice) {
+      demoNotice = h('p', { id: 'agency-demo-notice', class: 'agency-demo-notice', role: 'note' });
+      document.querySelector('header.banner')?.after(demoNotice);
+    }
+    demoNotice.textContent = demoText;
+    if (session.jurisdictionIncomeRulesAvailable) demoNotice.append(' ', h('a', { href: '/jurisdiction-rules.html' }, 'Inspect jurisdiction rules and the ten-agency demo network.'));
+  } else {
+    demoNotice?.remove();
+  }
   const primary = session?.branding?.primaryColor;
   const accent = session?.branding?.accentColor;
   const colorPattern = /^#[0-9a-fA-F]{6}$/;

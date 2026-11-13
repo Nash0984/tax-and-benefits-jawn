@@ -26,6 +26,7 @@ test('provider status fails closed without a Resend key and keeps live features 
   assert.equal(result.callRecordingEnabled, false);
   assert.equal(result.callTranscriptionEnabled, false);
   assert.equal(result.channelCapabilities.email.capability, 'synthetic_only');
+  assert.equal(result.channelCapabilities.sms.capability, 'inbound_sms_adapter');
   assert.equal(result.channelCapabilities.email.authorization.consent, 'not_recorded');
   assert.equal(result.channelCapabilities.email.authorization.retention, 'not_approved');
   assert.equal(result.channelCapabilities.email.authorization.liveDeliveryAuthorized, false);

@@ -155,7 +155,7 @@ test('income evidence policies have their own synthetic solver evidence and huma
   const policy = {
     ...structuredClone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY),
     id: 'snap-income-evidence-test-v2',
-    jurisdictionCode: 'US',
+    jurisdictionCode: 'MD',
     effective: { from: '2026-01-01', to: '2027-09-30' },
     maximumMonthlyAmount: 2400,
     documentRetention: {
@@ -165,15 +165,21 @@ test('income evidence policies have their own synthetic solver evidence and huma
         title: '7 CFR 272.1(f) — SNAP program records',
         url: 'https://www.ecfr.gov/current/title-7/section-272.1',
         level: 'federal',
+      }, {
+        title: 'Synthetic Maryland retention authority — test fixture, not legal approval',
+        url: 'https://example.invalid/synthetic-md-retention',
+        level: 'state',
       }],
     },
   };
   const wrongProgram = { ...structuredClone(policy), program: 'Medicaid' };
   const tooShort = { ...structuredClone(policy), documentRetention: { ...policy.documentRetention, retentionMonths: 12 } };
   const wrongJurisdiction = { ...structuredClone(policy), jurisdictionCode: 'PA' };
+  const genericJurisdiction = { ...structuredClone(policy), jurisdictionCode: 'US' };
   assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: wrongProgram } })).status, 400);
   assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: tooShort } })).status, 400);
   assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: wrongJurisdiction } })).status, 400);
+  assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: genericJurisdiction } })).status, 400);
   assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { ruleSet: policy } })).status, 400);
   const worker = await app.signIn('worker', TEST_PASSWORD);
   assert.equal((await app.call('/api/admin/income-policies', { as: worker.cookie })).status, 403);

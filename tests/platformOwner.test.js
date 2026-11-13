@@ -97,7 +97,7 @@ test('only platform owner may list agencies, inspect history, or request reason-
     assert.equal((await app.call('/api/platform/access', { method: 'POST', body: { agencyId: 'synthetic-alt', reasonCode: 'configuration' } })).status, expected);
   }
   app.identity(OWNER);
-  assert.equal((await app.call('/api/platform/session')).json.agencies.length, 2);
+  assert.equal((await app.call('/api/platform/session')).json.agencies.length, 10);
   assert.equal((await app.call('/api/cases')).json.error, 'platform_access_required');
   for (const body of [
     { agencyId: 'synthetic-alt' },

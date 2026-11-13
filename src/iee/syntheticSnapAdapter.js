@@ -12,7 +12,9 @@ function reject(code, message) {
  * In-memory adapter for fictional test cases only. It performs no network requests,
  * reads no applicant details, and never writes results to a database.
  */
-export function createSyntheticSnapAdapter() {
+export function createSyntheticSnapAdapter({ agencyIds = ['synthetic-demo', 'synthetic-alt'] } = {}) {
+  if (!Array.isArray(agencyIds) || agencyIds.some((id) => typeof id !== 'string' || !AGENCY_ID.test(id))
+    || new Set(agencyIds).size !== agencyIds.length) throw new TypeError('Synthetic adapter agencies must be unique validated IDs.');
   const cases = new Map([
     ['synthetic-demo:synthetic-case-001', 'open'],
     ['synthetic-demo:synthetic-case-002', 'open'],
@@ -20,6 +22,11 @@ export function createSyntheticSnapAdapter() {
     ['synthetic-alt:synthetic-case-001', 'open'],
     ['synthetic-alt:synthetic-case-004', 'open'],
   ]);
+  for (const agencyId of agencyIds) {
+    if (agencyId === 'synthetic-demo' || agencyId === 'synthetic-alt') continue;
+    cases.set(`${agencyId}:synthetic-case-001`, 'open');
+    cases.set(`${agencyId}:synthetic-case-004`, 'open');
+  }
   const receipts = new Map();
 
   return Object.freeze({

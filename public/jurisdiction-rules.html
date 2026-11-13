@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dated jurisdiction rules · Synthetic network</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/jurisdiction-rules.css">
+</head>
+<body>
+  <div class="applicant-shell">
+    <header class="banner"><div class="banner-inner">
+      <div class="banner-title" id="agency-title">Dated jurisdiction rules</div>
+      <a class="banner-link" href="/">Return to workspace</a>
+    </div></header>
+    <main class="applicant jurisdiction-workspace">
+      <h1>Jurisdiction rules and source dates</h1>
+      <p>These are actual published SNAP income tables applied to fictional inputs. A financial screen is not a complete state eligibility decision.</p>
+      <section class="section" aria-labelledby="date-heading">
+        <h2 id="date-heading">Use the application’s date</h2>
+        <form id="date-form" class="jurisdiction-form">
+          <div class="field"><label for="application-date">Application date</label><input class="input" id="application-date" type="date" required></div>
+          <button class="button" type="submit">Find dated sources</button>
+        </form>
+        <div id="rule-context" aria-live="polite"></div>
+      </section>
+      <section class="section" aria-labelledby="screen-heading">
+        <h2 id="screen-heading">Try a synthetic income screen</h2>
+        <p>Do not enter real household information. Values are used for this request only, not saved as an application or approval.</p>
+        <form id="screen-form" class="jurisdiction-form">
+          <div class="field"><label for="household-size">Household size</label><input class="input" id="household-size" type="number" min="1" max="8" step="1" value="2" required></div>
+          <div class="field"><label for="gross-income">Gross monthly income in dollars</label><input class="input" id="gross-income" type="number" min="0" max="1000000" step="1" value="3608" required></div>
+          <label class="jurisdiction-check"><input id="service-authorized" type="checkbox"> Fictional scenario has authorized TANF-funded benefits or services</label>
+          <label class="jurisdiction-check"><input id="exceptions-cleared" type="checkbox"> Fictional scenario has no disqualifying circumstances</label>
+          <button class="button" type="submit">Run income screen</button>
+        </form>
+        <div id="screen-result" aria-live="polite"></div>
+      </section>
+      <section class="section" aria-labelledby="network-heading">
+        <h2 id="network-heading">Ten distinct jurisdiction workspaces</h2>
+        <p>Each configured demo has its own database, hostname boundary, branding, and policy-source records. This public list contains no case or staff data. Opening another agency’s case workspace requires its configured hostname or authorized platform-owner access.</p>
+        <div id="network-list"></div>
+      </section>
+    </main>
+    <footer class="footer"><div class="footer-inner">Synthetic network demonstration. No government affiliation, real case submissions, or live communications.</div></footer>
+  </div>
+  <script type="module" src="/jurisdiction-rules.js"></script>
+</body>
+</html>

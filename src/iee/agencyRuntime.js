@@ -34,10 +34,12 @@ export function createAgencyRuntime({ profiles, runtime }) {
   const profileById = new Map(agencyProfiles.map((profile) => [profile.agencyId, profile]));
   const seenIds = new Set();
   const seenHosts = new Set();
+  const seenInboundNumbers = new Set();
   const agencies = runtime.agencies.map((item) => {
     if (item === null || typeof item !== 'object' || Array.isArray(item)
-      || Object.keys(item).sort().join(',') !== 'agencyId,helpPhone,hostnames,partnerRuleSetId') {
-      throw invalid('Each runtime agency must contain only agencyId, hostnames, partnerRuleSetId, and helpPhone.');
+      || Object.keys(item).some((key) => !['agencyId', 'helpPhone', 'hostnames', 'partnerRuleSetId', 'inboundPhoneNumbers', 'inboundSmsEnabled'].includes(key))
+      || ['agencyId', 'helpPhone', 'hostnames', 'partnerRuleSetId'].some((key) => !(key in item))) {
+      throw invalid('Each runtime agency must contain agencyId, hostnames, partnerRuleSetId, helpPhone, and optional inboundPhoneNumbers.');
     }
     if (typeof item.agencyId !== 'string' || !AGENCY_ID.test(item.agencyId) || seenIds.has(item.agencyId)) {
       throw invalid('Runtime agency IDs must be valid and unique.');
@@ -61,11 +63,23 @@ export function createAgencyRuntime({ profiles, runtime }) {
     if (typeof item.partnerRuleSetId !== 'string' || !RULE_SET_ID.test(item.partnerRuleSetId)) {
       throw invalid(`Runtime agency ${item.agencyId} needs an explicit partner rule-set ID.`);
     }
+    const inboundPhoneNumbers = item.inboundPhoneNumbers ?? [];
+    const inboundSmsEnabled = item.inboundSmsEnabled ?? false;
+    if (!Array.isArray(inboundPhoneNumbers) || inboundPhoneNumbers.length > 100
+      || new Set(inboundPhoneNumbers).size !== inboundPhoneNumbers.length
+      || inboundPhoneNumbers.some((number) => typeof number !== 'string' || !/^\+[1-9]\d{7,14}$/.test(number)
+        || seenInboundNumbers.has(number))
+      || typeof inboundSmsEnabled !== 'boolean' || (inboundSmsEnabled && inboundPhoneNumbers.length === 0)) {
+      throw invalid('Inbound SMS enablement and unique agency E.164 number bindings must be valid.');
+    }
+    inboundPhoneNumbers.forEach((number) => seenInboundNumbers.add(number));
     seenIds.add(item.agencyId);
     return Object.freeze({
       agencyId: item.agencyId,
       profile,
       hostnames: Object.freeze(hostnames),
+      inboundPhoneNumbers: Object.freeze([...inboundPhoneNumbers]),
+      inboundSmsEnabled,
       partnerRuleSetId: item.partnerRuleSetId,
       options: Object.freeze({ agencyName: profile.displayName, helpPhone: item.helpPhone }),
     });

@@ -12,9 +12,9 @@ const labels = {
   channel: { email: 'Email', sms: 'SMS', chat: 'Chat', phone: 'Phone', mail: 'Mail' },
   language: { en: 'English', es: 'Spanish', fr: 'French', other: 'Other' },
   accessibility: { standard: 'Standard', large_print: 'Large print', screen_reader: 'Screen reader', relay: 'Relay' },
-  outcome: { simulated_received: 'Simulated received', simulated_delivered: 'Simulated delivered', failed: 'Failed', unknown: 'Unknown', practice_only: 'Practice only' },
+  outcome: { simulated_received: 'Simulated received', simulated_delivered: 'Simulated delivered', failed: 'Failed', unknown: 'Unknown', practice_only: 'Practice only', verified_provider_event: 'Verified provider event' },
   callState: { practice_connected: 'Practice call active', practice_held: 'Practice call on hold', practice_ended: 'Practice call ended' },
-  event: { created: 'Interaction created', verified: 'Verification attested', message: 'Template interaction recorded', inbound: 'Inbound simulation recorded', outbound: 'Outbound simulation recorded', assign: 'Assigned', assigned: 'Assigned', handoff: 'Handed off', escalate: 'Escalated', escalated: 'Escalated', resolve: 'Resolved', resolved: 'Resolved', reopen: 'Reopened', reopened: 'Reopened', preferences: 'Preferences updated', call_start: 'Practice call started', call_hold: 'Practice call put on hold', call_resume: 'Practice call resumed', call_warm_transfer: 'Practice call warm-transferred', call_end: 'Practice call ended', callback_scheduled: 'Practice callback reminder scheduled', callback_cancelled: 'Practice callback reminder cancelled' },
+  event: { created: 'Interaction created', verified: 'Verification attested', message: 'Template interaction recorded', inbound: 'Inbound simulation recorded', provider_received: 'Provider reply received', outbound: 'Outbound simulation recorded', assign: 'Assigned', assigned: 'Assigned', handoff: 'Handed off', escalate: 'Escalated', escalated: 'Escalated', resolve: 'Resolved', resolved: 'Resolved', reopen: 'Reopened', reopened: 'Reopened', preferences: 'Preferences updated', call_start: 'Practice call started', call_hold: 'Practice call put on hold', call_resume: 'Practice call resumed', call_warm_transfer: 'Practice call warm-transferred', call_end: 'Practice call ended', callback_scheduled: 'Practice callback reminder scheduled', callback_cancelled: 'Practice callback reminder cancelled' },
 };
 const weekdayNames = [{ value: 1, label: 'Monday' }, { value: 2, label: 'Tuesday' }, { value: 3, label: 'Wednesday' }, { value: 4, label: 'Thursday' }, { value: 5, label: 'Friday' }, { value: 6, label: 'Saturday' }, { value: 0, label: 'Sunday' }];
 const CALL_SCRIPTS = [
@@ -35,6 +35,9 @@ const button = (text, handler, className = 'support-button', disabled = false) =
 const chip = (text, modifier = '') => h('span', { class: `support-chip ${modifier}`.trim() }, text);
 const textVal = (obj, key) => labels[key]?.[obj?.[key]] || obj?.[key] || '—';
 const isAdmin = () => state.session?.user?.role === 'admin';
+const interactionTitle = (item) => item.source === 'provider_inbound'
+  ? `Verified inbound · ${item.provider || 'provider'}`
+  : item.contactLabel || 'Synthetic interaction';
 
 function showNotice(kind, title, message, retry) {
   const items = [h('strong', {}, title), h('p', {}, message)];
@@ -222,7 +225,7 @@ function recordRow(item) {
   const sensitive = item.category !== 'general';
   return h('article', { class: 'support-record' },
     h('div', {},
-      h('div', { class: 'support-record-title' }, h('span', {}, item.contactLabel || 'Synthetic interaction'), chip(textVal(item, 'status'), item.status === 'escalated' ? 'support-chip-warn' : item.status === 'resolved' ? 'support-chip-good' : ''), sensitive ? chip('Verification required', 'support-chip-warn') : null),
+      h('div', { class: 'support-record-title' }, h('span', {}, interactionTitle(item)), chip(textVal(item, 'status'), item.status === 'escalated' ? 'support-chip-warn' : item.status === 'resolved' ? 'support-chip-good' : ''), sensitive ? chip('Verification required', 'support-chip-warn') : null),
       h('div', { class: 'support-record-meta' }, h('span', {}, `${textVal(item, 'channel')} · ${textVal(item, 'category')}`), h('span', {}, `Queue: ${textVal(item, 'queue')}`), h('span', {}, `Assigned: ${safeName(item.assignedTo)}`), h('span', {}, `Updated ${dateTime(item.updatedAt)}`)),
     ),
     button('Open record', () => pushInteraction(item.id), 'support-button support-button-secondary'));
@@ -378,7 +381,7 @@ function appointmentsView() {
       rows.length
         ? h('div', { class: 'support-record-list' }, ...rows.map((item) => h('article', { class: 'support-record' },
           h('div', {},
-            h('div', { class: 'support-record-title' }, h('span', {}, item.contactLabel || 'Synthetic interaction'), chip('Scheduled')),
+            h('div', { class: 'support-record-title' }, h('span', {}, interactionTitle(item)), chip('Scheduled')),
             h('div', { class: 'support-record-meta' },
               h('span', {}, `When: ${dateTime(item.appointment.scheduledAt)}`),
               h('span', {}, `Assigned: ${safeName(item.appointment.assignedTo)}`),
@@ -628,6 +631,7 @@ function complianceView() {
   })[value] || 'Status unavailable';
   const capabilityText = (value) => ({
     synthetic_only: 'Synthetic queue only',
+    inbound_sms_adapter: 'Inbound SMS (agency-gated)',
     practice_only: 'Practice controls only',
     not_implemented: 'Not implemented here',
     staff_workspace_only: 'Staff workspace only',
@@ -854,10 +858,12 @@ function detailView(item) {
   const adminLegal = item.category === 'legal_notice';
   const verify = sensitive ? verificationPanel(item, adminLegal) : null;
   return h('div', { class: 'support-main' },
-    h('div', { class: 'support-detail-head' }, h('div', {}, h('span', { class: 'support-eyebrow' }, `Interaction / ${textVal(item, 'queue')}`), h('h1', {}, item.contactLabel || 'Synthetic interaction'), h('p', { class: 'support-muted' }, `Record ${item.id}`)),
+    h('div', { class: 'support-detail-head' }, h('div', {}, h('span', { class: 'support-eyebrow' }, `Interaction / ${textVal(item, 'queue')}`), h('h1', {}, interactionTitle(item)), h('p', { class: 'support-muted' }, `Record ${item.id}`)),
       button('Back to queue', () => pushInteraction(null), 'support-button support-button-secondary')),
     h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Interaction overview'), h('p', {}, 'All contact information shown here is synthetic.'))),
+      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Interaction overview'), h('p', {}, item.source === 'provider_inbound'
+        ? 'Provider-verified inbound metadata only; message text and contact numbers are not stored.'
+        : 'All contact information shown here is synthetic.'))),
       h('div', { class: 'support-facts' },
         fact('Status', textVal(item, 'status')), fact('Channel', textVal(item, 'channel')), fact('Category', textVal(item, 'category')),
         fact('Queue', textVal(item, 'queue')), fact('Assigned to', safeName(item.assignedTo)), fact('Language', textVal(item, 'language')),

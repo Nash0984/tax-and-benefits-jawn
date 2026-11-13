@@ -9,6 +9,18 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Give each new agency validated configuration, a unique hostname, isolated stores, and explicit rule-set IDs. Preserve owner access independently of agency/provider settings, and require traceable elevated entry rather than weakening ordinary tenancy. Before live data, verify trusted ingress, audit retention, recovery, and agency-approved legal/security requirements; development checks are not production authorization.
 
+The user wants at least ten realistic jurisdiction-based sample agencies that are still unmistakably synthetic, using the actual rules applicable to their case dates. The product is a white-label network demonstration of loading records into agency databases, not a claim that government agencies are clients or that live government systems are connected.
+
+**Why:** The user explicitly distinguished realistic presentation from real agency participation.
+
+**How to apply:** Use recognizable jurisdictions with fictional agency branding and visible synthetic-data labels. Preserve per-agency database boundaries and do not treat realistic names as policy approval, live credentials, or permission to collect real resident data.
+
+Do not derive state categorical-income tables from rounded federal limits or assume state tables follow the October federal fiscal-year clock. Distinguish exact source effective dates from a conservative source-review boundary when an end date is unstated.
+
+**Why:** Official state tables use different rounding and update calendars; current official pages can also mix newly dated tables with older narrative paragraphs.
+
+**How to apply:** Verify the specific primary-source table and application date, retain unresolved conflicts and coverage limits, and refuse unsupported date substitution rather than describing a federal-only calculation as complete state eligibility.
+
 For document retention, a primary citation must govern the specific record category, custodian, and start event before it can justify an app schedule. Medicaid's federal records rule is directed to state agencies; IRS preparer-copy requirements apply to signing preparers and do not automatically govern taxpayer uploads or benefits files. State records schedules likewise need a confirmed agency/contract relationship before applying to a platform copy.
 
 **Why:** The federal sources surfaced during retention work govern different record owners and triggers; applying their periods to the platform without establishing applicability would create a false compliance claim.

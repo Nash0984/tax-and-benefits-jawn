@@ -22,7 +22,8 @@ const readJson = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'ut
 export async function startTestServer({
   signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false,
   staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail,
-  seedDocumentRetentionPolicy = true,
+  seedDocumentRetentionPolicy = true, telnyxWebhookPublicKey, inboundPhoneNumbersByAgency, inboundSmsEnabledByAgency,
+  jurisdictionIncomeSources = null,
 } = {}) {
   const db = openDatabase(':memory:');
   const uploads = mkdtempSync(join(tmpdir(), 'income-uploads-'));
@@ -88,6 +89,10 @@ export async function startTestServer({
     allowedHostnames,
     preview,
     aiProviderAdapters,
+    telnyxWebhookPublicKey,
+    inboundPhoneNumbersByAgency,
+    inboundSmsEnabledByAgency,
+    jurisdictionIncomeSources,
     communicationProviderStatus: {
       async overview() {
         return {

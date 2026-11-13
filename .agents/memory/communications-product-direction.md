@@ -21,6 +21,12 @@ Provider connection status must be distinct from delivery capability. Show a pro
 
 **How to apply:** Keep probes server-side, bounded, and free of recipient data. Never use a test send or call as a health check, and do not let a successful probe bypass consent, retention, sender-identity, or operations gates.
 
+Inbound provider webhooks are a separate agency-scoped capability, not permission for outbound contact. Require fresh signature verification, exact-host routing plus an agency-owned destination allowlist, and event/message deduplication. Store only minimal queue metadata and hashed provider identifiers; do not retain raw payloads, message bodies, or sender/destination numbers. A delayed distinct event must not overwrite an earlier interaction.
+
+**Why:** Provider events can contain case details and contact information, and shared provider accounts can serve multiple white-label agencies. Authentication alone does not establish which agency owns a destination or approve collection and retention.
+
+**How to apply:** Leave inbound receipt off unless the agency has separately enabled it with a verified number binding and completed its collection, consent, retention, security, and operations review. Keep inbound receipt isolated from send/call operations and never treat the provider's agency claims as authorization.
+
 **Guidance revision practice:** Only an independently approved agency revision is staff guidance. A pending or rejected revision must not displace the last approved version.
 
 **Why:** Staff need a reviewable correction path without turning unreviewed text into policy or abruptly removing guidance that remains approved.

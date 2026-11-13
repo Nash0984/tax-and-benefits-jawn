@@ -35,7 +35,7 @@ function reasonText(value, name) {
 
 const dollars = (n) => `$${n.toLocaleString('en-US')}`;
 
-export function createCaseService({ db, ruleSets, rulesEngine, clock = () => new Date() }) {
+export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncomeRules = null, clock = () => new Date() }) {
   const now = () => clock().toISOString();
 
   function loadCase(id) {
@@ -87,6 +87,10 @@ export function createCaseService({ db, ruleSets, rulesEngine, clock = () => new
 
   function calculationFor(caseRow, income) {
     if (!income || income.found_monthly === null) return { calculation: null, problem: null };
+    const jurisdiction = jurisdictionIncomeRules?.forDate(caseRow.applied_on);
+    if (jurisdictionIncomeRules && !jurisdiction) {
+      return { calculation: null, problem: `No source-checked jurisdiction income table is loaded for ${caseRow.applied_on}. A shared federal table alone cannot establish this state's dated rules.` };
+    }
     const rules = findRuleSet(ruleSets, 'SNAP', caseRow.applied_on);
     if (!rules) {
       return {
@@ -94,7 +98,15 @@ export function createCaseService({ db, ruleSets, rulesEngine, clock = () => new
         problem: `No SNAP rules are loaded for an application filed on ${caseRow.applied_on}. Add a rule file for that date.`,
       };
     }
-    return { calculation: calculateSnapBenefit(factsFor(caseRow, income), rules), problem: null };
+    const facts = factsFor(caseRow, income);
+    const calculation = calculateSnapBenefit(facts, rules);
+    if (jurisdiction && !calculation.eligible && !facts.categoricallyEligible && !facts.hasElderlyOrDisabledMember) {
+      const limit = jurisdiction.grossMonthlyBySize[facts.householdSize - 1];
+      if (limit === undefined || facts.earnedIncome + facts.unearnedIncome <= limit) {
+        return { calculation: null, problem: `Review categorical eligibility under ${jurisdiction.id} before a denial. ${limit === undefined ? 'No exact state income table is loaded for this household size.' : `This household is within the published state gross-income limit of ${dollars(limit)}.`} Verify TANF-funded benefit/service authorization and disqualifications; income alone does not establish eligibility.` };
+      }
+    }
+    return { calculation, problem: null };
   }
 
   function listCases() {
@@ -182,6 +194,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, clock = () => new
       incomeVerification,
       documents,
       calculation,
+      jurisdictionIncomeContext: jurisdictionIncomeRules?.describe(caseRow.applied_on) ?? null,
       rulesEvaluation,
       calculationProblem: problem,
       decision: decisionRow ? {

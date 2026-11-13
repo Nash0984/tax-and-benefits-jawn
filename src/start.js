@@ -43,6 +43,7 @@ const ieeProfileConfig = readJsonFile('config', 'iee-agency-profiles.json');
 const agencyProfiles = listAgencyProfiles(ieeProfileConfig.profiles);
 const profilesById = new Map(agencyProfiles.map((profile) => [profile.agencyId, profile]));
 const runtimeConfig = readJsonFile('config', 'agency-runtime.json');
+const jurisdictionIncomeSources = readJsonFile('config', 'jurisdiction-snap-sources.json');
 const defaultAgencyId = runtimeConfig.defaultAgencyId;
 const legacyDataAgencyId = ieeProfileConfig.legacyDataAgencyId;
 if (defaultAgencyId !== ieeProfileConfig.defaultAgencyId
@@ -56,7 +57,7 @@ const agencyRuntime = createAgencyRuntime({
 });
 const ieeAdapterRegistry = createIeeAdapterRegistry({
   profiles: agencyProfiles,
-  adapters: [createSyntheticSnapAdapter()],
+  adapters: [createSyntheticSnapAdapter({ agencyIds: agencyProfiles.map((profile) => profile.agencyId) })],
   ruleSetIdsByProgram: {
     SNAP: ruleSets.filter((ruleSet) => ruleSet.program === 'SNAP').map(({ id, stateCodes }) => ({ id, stateCodes })),
     MEDICAID: [],
@@ -99,6 +100,8 @@ const tenants = agencyRuntime.agencies.map((agency) => {
     options: agencyOptions,
     partnerRules,
     partnerRuleSetId: agency.partnerRuleSetId,
+    inboundPhoneNumbers: agency.inboundPhoneNumbers,
+    inboundSmsEnabled: agency.inboundSmsEnabled,
     added,
     ownerSetupRequired,
   };
@@ -106,11 +109,13 @@ const tenants = agencyRuntime.agencies.map((agency) => {
 // Shared request dispatcher; tenant databases/uploads and ordinary exact-host
 // selection remain separate. Only audited platform grants can select another store.
 const application = createServer({
+  jurisdictionIncomeSources,
   tenants, defaultAgencyId, ruleSets, abawdRules: partnerRuleSet,
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,
   sendStaffInvite: createResendStaffInviteSender(),
+  telnyxWebhookPublicKey: process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
   getVerifiedClerkEmail: async (clerkId) => {
     const identity = await clerkClient.users.getUser(clerkId);
     const primary = identity.emailAddresses.find((address) => address.id === identity.primaryEmailAddressId);

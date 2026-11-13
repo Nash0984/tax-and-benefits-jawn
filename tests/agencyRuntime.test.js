@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { createAgencyRuntime } from '../src/iee/agencyRuntime.js';
+import { agencyDemoNotice } from '../public/agencyDemo.js';
+import { startTestServer } from './helpers/startTestServer.js';
 
 const profiles = JSON.parse(readFileSync(new URL('../config/iee-agency-profiles.json', import.meta.url), 'utf8')).profiles;
 const runtime = JSON.parse(readFileSync(new URL('../config/agency-runtime.json', import.meta.url), 'utf8'));
@@ -9,9 +11,57 @@ const runtime = JSON.parse(readFileSync(new URL('../config/agency-runtime.json',
 test('runtime binds only validated synthetic profiles to exact unique hostnames', () => {
   const configured = createAgencyRuntime({ profiles, runtime });
   assert.equal(configured.defaultAgencyId, 'synthetic-demo');
-  assert.deepEqual(configured.agencies.map((agency) => agency.agencyId), ['synthetic-demo', 'synthetic-alt']);
+  assert.deepEqual(configured.agencies.slice(0, 2).map((agency) => agency.agencyId), ['synthetic-demo', 'synthetic-alt']);
+  assert.equal(configured.agencies.length, 10);
+  assert.equal(new Set(configured.agencies.map(({ profile }) => profile.stateCode)).size, 10);
   assert.ok(Object.isFrozen(configured.agencies));
   assert.ok(Object.isFrozen(configured.agencies[0].hostnames));
+});
+
+test('jurisdiction demos have distinct state scopes and keep all provider receipt disabled', () => {
+  const configured = createAgencyRuntime({ profiles, runtime });
+  assert.deepEqual(configured.agencies.slice(0, 2).map(({ profile }) => [profile.displayName, profile.stateCode]), [
+    ['Maryland Benefits Network (Synthetic Demo)', 'MD'],
+    ['Pennsylvania Benefits Network (Synthetic Demo)', 'PA'],
+  ]);
+  for (const agency of configured.agencies) {
+    assert.equal(agency.profile.environment, 'synthetic');
+    assert.equal(agency.profile.programs.SNAP.ieeAdapterId, 'synthetic-snap');
+    assert.equal(agency.profile.programs.MEDICAID.enabled, false);
+    assert.equal(agency.inboundSmsEnabled, false);
+    assert.deepEqual(agency.inboundPhoneNumbers, []);
+    assert.equal(agency.options.helpPhone, '');
+  }
+  assert.notEqual(configured.agencies[0].profile.branding.primaryColor, configured.agencies[1].profile.branding.primaryColor);
+});
+
+test('named demo hosts and legacy aliases return the correct public agency metadata', async (t) => {
+  const app = await startTestServer({ multiAgency: true, signedIn: false });
+  t.after(() => app.close());
+  for (const [host, agencyId, stateCode, agencyName] of [
+    ['maryland-demo.localhost', 'synthetic-demo', 'MD', 'Maryland Benefits Network (Synthetic Demo)'],
+    ['synthetic-demo.localhost', 'synthetic-demo', 'MD', 'Maryland Benefits Network (Synthetic Demo)'],
+    ['pennsylvania-demo.localhost', 'synthetic-alt', 'PA', 'Pennsylvania Benefits Network (Synthetic Demo)'],
+    ['synthetic-alt.localhost', 'synthetic-alt', 'PA', 'Pennsylvania Benefits Network (Synthetic Demo)'],
+  ]) {
+    for (const path of ['/api/session?agencyId=untrusted', '/api/person/session']) {
+      const response = await app.call(path, { headers: { host } });
+      assert.equal(response.status, 200);
+      assert.equal(response.json.agencyId, agencyId);
+      assert.equal(response.json.agencyName, agencyName);
+      assert.equal(response.json.stateCode, stateCode);
+      assert.equal(response.json.environment, 'synthetic');
+      assert.match(agencyDemoNotice(response.json), /isolated database/);
+    }
+  }
+});
+
+test('network disclaimer identifies synthetic jurisdiction context without trusting arbitrary state markup', () => {
+  assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: 'MD' }), /MD jurisdiction.*Synthetic records only/);
+  assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: 'PA' }), /PA jurisdiction/);
+  assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: '<img>' }), /US jurisdiction/);
+  assert.equal(agencyDemoNotice({ environment: 'live', stateCode: 'MD' }), '');
+  assert.equal(agencyDemoNotice(null), '');
 });
 
 test('runtime refuses unconfigured agencies, duplicate hostnames, and live profiles', () => {
@@ -29,4 +79,30 @@ test('runtime refuses unconfigured agencies, duplicate hostnames, and live profi
     ? { ...profile, environment: 'live', stateCode: 'CA' }
     : profile);
   assert.throws(() => createAgencyRuntime({ profiles: liveProfiles, runtime }), /Live profiles cannot be enabled/);
+});
+
+test('runtime requires an agency-specific unique number before enabling inbound SMS', () => {
+  const missingNumber = {
+    ...runtime,
+    agencies: runtime.agencies.map((agency, index) => index === 0 ? { ...agency, inboundSmsEnabled: true } : agency),
+  };
+  assert.throws(() => createAgencyRuntime({ profiles, runtime: missingNumber }), { code: 'invalid_agency_runtime' });
+
+  const duplicateNumber = {
+    ...runtime,
+    agencies: runtime.agencies.map((agency, index) => ({
+      ...agency,
+      inboundPhoneNumbers: ['+15551230001'],
+      inboundSmsEnabled: index === 0,
+    })),
+  };
+  assert.throws(() => createAgencyRuntime({ profiles, runtime: duplicateNumber }), { code: 'invalid_agency_runtime' });
+
+  const repeatedNumber = {
+    ...runtime,
+    agencies: runtime.agencies.map((agency, index) => index === 0
+      ? { ...agency, inboundPhoneNumbers: ['+15551230001', '+15551230001'] }
+      : agency),
+  };
+  assert.throws(() => createAgencyRuntime({ profiles, runtime: repeatedNumber }), { code: 'invalid_agency_runtime' });
 });

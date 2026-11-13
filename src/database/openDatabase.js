@@ -510,6 +510,20 @@ function addIncomeConsentProviderColumns(db) {
   if (!rulesColumns.includes('llm_authority_json')) db.exec('ALTER TABLE rules_engine_runs ADD COLUMN llm_authority_json TEXT');
 }
 
+function addSupportInboundColumns(db) {
+  const columns = new Set(db.prepare('PRAGMA table_info(support_interactions)').all().map((column) => column.name));
+  if (!columns.has('source')) {
+    db.exec("ALTER TABLE support_interactions ADD COLUMN source TEXT NOT NULL DEFAULT 'staff_synthetic' CHECK (source IN ('staff_synthetic', 'provider_inbound'))");
+  }
+  if (!columns.has('provider')) db.exec('ALTER TABLE support_interactions ADD COLUMN provider TEXT');
+  db.exec(`CREATE TABLE IF NOT EXISTS support_provider_event_receipts (
+    provider_event_hash TEXT PRIMARY KEY,
+    provider_message_hash TEXT NOT NULL UNIQUE,
+    interaction_id TEXT NOT NULL UNIQUE REFERENCES support_interactions(id) ON DELETE CASCADE,
+    received_at TEXT NOT NULL
+  )`);
+}
+
 export function openDatabase(path) {
   const db = new DatabaseSync(path);
   db.exec('PRAGMA foreign_keys = ON');
@@ -519,6 +533,7 @@ export function openDatabase(path) {
   addReviewColumns(db);
   addConsentExpiry(db);
   addIncomeConsentProviderColumns(db);
+  addSupportInboundColumns(db);
   addDocumentRetentionColumns(db);
   const staffColumns = db.prepare('PRAGMA table_info(staff_users)').all().map((column) => column.name);
   if (!staffColumns.includes('is_owner')) {

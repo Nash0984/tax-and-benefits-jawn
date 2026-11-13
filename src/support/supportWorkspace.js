@@ -1,7 +1,8 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
+import { isE164PhoneNumber } from '../messaging/telnyxInboundWebhook.js';
 
 export const SUPPORT_SCHEMA = `
 CREATE TABLE IF NOT EXISTS support_policy (
@@ -60,7 +61,15 @@ CREATE TABLE IF NOT EXISTS support_interactions (
   id TEXT PRIMARY KEY, channel TEXT NOT NULL, category TEXT NOT NULL,
   queue TEXT NOT NULL, status TEXT NOT NULL, assigned_to INTEGER REFERENCES staff_users(id),
   language TEXT NOT NULL, accessibility TEXT NOT NULL, contact_fixture TEXT NOT NULL,
-  created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+  created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT 'staff_synthetic' CHECK (source IN ('staff_synthetic', 'provider_inbound')),
+  provider TEXT
+);
+CREATE TABLE IF NOT EXISTS support_provider_event_receipts (
+  provider_event_hash TEXT PRIMARY KEY,
+  provider_message_hash TEXT NOT NULL UNIQUE,
+  interaction_id TEXT NOT NULL UNIQUE REFERENCES support_interactions(id) ON DELETE CASCADE,
+  received_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS support_history (
   id TEXT PRIMARY KEY, interaction_id TEXT NOT NULL REFERENCES support_interactions(id) ON DELETE CASCADE,
@@ -253,6 +262,7 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
       id: item.id, channel: item.channel, category: item.category, queue: item.queue,
       status: item.status, assignedTo: item.assigned_to, language: item.language,
       accessibility: item.accessibility, createdAt: item.created_at, updatedAt: item.updated_at,
+      source: item.source ?? 'staff_synthetic', provider: item.provider ?? null,
       contactLabel: FIXTURES[item.contact_fixture], verified: Boolean(expires), call, appointment,
     };
   }
@@ -539,12 +549,49 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     choice(fixture, compatible[channel]);
     const id = randomUUID();
     withTransaction(db, () => {
-      db.prepare('INSERT INTO support_interactions VALUES (?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?)')
+      db.prepare(`INSERT INTO support_interactions
+        (id, channel, category, queue, status, assigned_to, language, accessibility, contact_fixture, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?)`)
         .run(id, channel, category, { general: 'general', private_case: 'casework', legal_notice: 'notices' }[category],
           'open', language, accessibility, fixture, now(), now());
       event(row(id), user, 'created');
     });
     return detail(id, user);
+  }
+  function receiveTelnyxInbound(input) {
+    if (!input || typeof input !== 'object'
+      || typeof input.providerEventId !== 'string' || input.providerEventId.length < 1 || input.providerEventId.length > 200
+      || typeof input.providerMessageId !== 'string' || input.providerMessageId.length < 1 || input.providerMessageId.length > 200
+      || !Array.isArray(input.destinations) || input.destinations.length < 1 || input.destinations.length > 10
+      || input.destinations.some((destination) => !isE164PhoneNumber(destination))) {
+      fail(400, 'invalid_provider_event', 'The provider event is not valid.');
+    }
+    const providerEventHash = createHash('sha256').update(`telnyx:event:${input.providerEventId}`).digest('hex');
+    const providerMessageHash = createHash('sha256').update(`telnyx:message:${input.providerMessageId}`).digest('hex');
+    const at = now();
+    const interactionId = randomUUID();
+    return withTransaction(db, () => {
+      if (db.prepare(`SELECT 1 FROM support_provider_event_receipts
+        WHERE provider_event_hash = ? OR provider_message_hash = ?`).get(providerEventHash, providerMessageHash)) {
+        return { accepted: true, duplicate: true };
+      }
+      db.prepare(`INSERT INTO support_interactions
+        (id, channel, category, queue, status, assigned_to, language, accessibility, contact_fixture,
+         created_at, updated_at, source, provider)
+        VALUES (?, 'sms', 'general', 'general', 'awaiting_human', NULL, 'en', 'standard', 'none', ?, ?, 'provider_inbound', 'telnyx')`)
+        .run(interactionId, at, at);
+      db.prepare('INSERT INTO support_provider_event_receipts VALUES (?, ?, ?, ?)')
+        .run(providerEventHash, providerMessageHash, interactionId, at);
+      db.prepare('INSERT INTO support_history VALUES (?, ?, ?, ?, 0, NULL, ?)')
+        .run(randomUUID(), interactionId, 'provider_received', at, 'verified_provider_event');
+      appendAudit(db, {
+        actor: 'provider:telnyx',
+        event: 'support.provider_inbound_received',
+        at,
+        details: { agencyId, interactionId, provider: 'telnyx', mode: 'verified_inbound' },
+      });
+      return { accepted: true, duplicate: false };
+    });
   }
   function verify(id, input, user) {
     permitted(user);
@@ -839,7 +886,7 @@ export function createSupportWorkspace({ db, agencyId, agencyName, clock = () =>
     return overview(user);
   }
   return {
-    overview, create, detail, verify, message, update, callControl, appointmentControl, updatePolicy,
+    overview, create, detail, receiveTelnyxInbound, verify, message, update, callControl, appointmentControl, updatePolicy,
     updateLiveContactApproval,
     listGuidance, createGuidance, reviseGuidance, reviewGuidance, withdrawGuidance,
   };

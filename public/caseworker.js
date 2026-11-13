@@ -394,7 +394,9 @@ function householdSection(detail) {
 
 function calculationSection(detail) {
   if (detail.calculationProblem) {
-    return h('section', { class: 'section' }, h('div', { class: 'message message-error', role: 'alert' }, h('strong', {}, 'No rules for this date'), h('p', {}, detail.calculationProblem)));
+    return h('section', { class: 'section' },
+      h('div', { class: 'message message-error', role: 'alert' }, h('strong', {}, 'Jurisdiction rules or eligibility review needed'), h('p', {}, detail.calculationProblem)),
+      detail.jurisdictionIncomeContext ? h('a', { href: `/jurisdiction-rules.html?date=${encodeURIComponent(detail.appliedOn)}` }, 'Inspect dated jurisdiction sources and coverage') : null);
   }
   if (!detail.calculation) return null;
   const calculation = detail.calculation;
@@ -402,6 +404,9 @@ function calculationSection(detail) {
     'section',
     { class: 'section', 'aria-labelledby': 'calculation-heading' },
     h('h2', { id: 'calculation-heading' }, '2. How the benefit is calculated'),
+    detail.jurisdictionIncomeContext ? h('p', { class: 'section-note' },
+      'Financial demonstration only; not complete state eligibility coverage. ',
+      h('a', { href: `/jurisdiction-rules.html?date=${encodeURIComponent(detail.appliedOn)}` }, 'Inspect dated state rules, sources, and remaining checks.')) : null,
     h('p', { class: 'section-note' }, `Rules: ${calculation.ruleSetId}. Open a step to see its rule.`),
     h('div', { class: 'box', id: 'rules-engine-status' },
       h('h3', {}, 'Rules execution and AI assistance'),

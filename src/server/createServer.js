@@ -20,6 +20,7 @@ import { createLegacyAgencyProfile } from '../iee/agencyRuntime.js';
 import { normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
 import { createCodeDelivery } from '../messaging/codeDelivery.js';
+import { verifyTelnyxInboundWebhook } from '../messaging/telnyxInboundWebhook.js';
 import { createCommunicationProviderStatus } from '../messaging/communicationProviderStatus.js';
 import { contactCenterProviderReport } from '../messaging/contactCenterProviderCatalog.js';
 import { createSupportWorkspace } from '../support/supportWorkspace.js';
@@ -38,6 +39,7 @@ import { normalizeStaffInviteEmail, staffAccessUrlForRequest } from '../messagin
 import { registerApplicantRoutes } from './routes/applicantRoutes.js';
 import { registerSupportRoutes } from './routes/supportRoutes.js';
 import { registerCaseRoutes } from './routes/caseRoutes.js';
+import { createJurisdictionIncomeRules } from '../rules/jurisdictionIncomeRules.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -136,7 +138,7 @@ function checkRequestOrigin(request, allowedHostnames) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null }) {
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null, telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY, inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -152,6 +154,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
 
   const agencies = new Map();
   const agencyByHostname = new Map();
+  const inboundNumberOwners = new Map();
   const aiProviderRegistry = createAiProviderRegistry(aiProviderAdapters);
   for (const input of tenantInputs) {
     if (!input || typeof input !== 'object' || !input.db || !Array.isArray(input.hostnames)) {
@@ -161,6 +164,22 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     if (profile.environment !== 'synthetic') throw new TypeError('Live agency profiles are not enabled in this development server.');
     if (!input.documentStore) throw new TypeError(`Agency ${profile.agencyId} needs its own document store.`);
     if (agencies.has(profile.agencyId)) throw new TypeError(`Agency ${profile.agencyId} is configured more than once.`);
+    const inboundPhoneNumbers = Object.hasOwn(inboundPhoneNumbersByAgency, profile.agencyId)
+      ? inboundPhoneNumbersByAgency[profile.agencyId]
+      : input.inboundPhoneNumbers ?? [];
+    if (!Array.isArray(inboundPhoneNumbers) || inboundPhoneNumbers.length > 100
+      || new Set(inboundPhoneNumbers).size !== inboundPhoneNumbers.length
+      || inboundPhoneNumbers.some((number) => typeof number !== 'string' || !/^\+[1-9]\d{7,14}$/.test(number)
+        || inboundNumberOwners.has(number))) {
+      throw new TypeError('Each inbound provider number must be a unique E.164 number assigned to one agency.');
+    }
+    inboundPhoneNumbers.forEach((number) => inboundNumberOwners.set(number, profile.agencyId));
+    const inboundSmsEnabled = Object.hasOwn(inboundSmsEnabledByAgency, profile.agencyId)
+      ? inboundSmsEnabledByAgency[profile.agencyId]
+      : input.inboundSmsEnabled ?? false;
+    if (typeof inboundSmsEnabled !== 'boolean' || (inboundSmsEnabled && inboundPhoneNumbers.length === 0)) {
+      throw new TypeError(`Agency ${profile.agencyId} needs an explicit inbound SMS enablement and number binding.`);
+    }
     const agencyOptions = {
       ...options,
       ...input.options,
@@ -237,15 +256,21 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       compilerVersion: RULES_COMPILER_VERSION,
       clock,
     }) : null;
+    const jurisdictionIncomeRules = jurisdictionIncomeSources && profile.stateCode
+      ? createJurisdictionIncomeRules({ db: input.db, agencyId: profile.agencyId, stateCode: profile.stateCode, sourcePack: jurisdictionIncomeSources, clock })
+      : null;
     const runtime = {
       agencyId: profile.agencyId,
       profile,
+      inboundPhoneNumbers: Object.freeze([...inboundPhoneNumbers]),
+      inboundSmsEnabled,
       options: agencyOptions,
       db: input.db,
       documentStore: input.documentStore,
       partnerRules,
       rulesContext: { clock, snapRuleSets: selectedRuleSets, abawdRules: partnerRules },
-      cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, clock }),
+      jurisdictionIncomeRules,
+      cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, jurisdictionIncomeRules, clock }),
       partners: partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, clock, limits: partnerLimits }) : null,
       applications: createApplicationService({
         db: input.db,
@@ -421,6 +446,24 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     aiProviderSettings,
     currentRuntime,
   });
+  publicRoute('POST', '/api/provider/telnyx/inbound', async (_match, request) => {
+    const runtime = currentRuntime();
+    if (!runtime.inboundSmsEnabled) {
+      throw new AppError(503, 'provider_webhook_unavailable', 'Inbound provider events are not configured.');
+    }
+    const body = await readBody(request, JSON_BODY_LIMIT);
+    const event = verifyTelnyxInboundWebhook({
+      body,
+      signature: request.headers['telnyx-signature-ed25519'],
+      timestamp: request.headers['telnyx-timestamp'],
+      publicKey: telnyxWebhookPublicKey,
+      clock: () => clock().getTime(),
+    });
+    if (event.destinations.length !== 1 || !runtime.inboundPhoneNumbers.includes(event.destinations[0])) {
+      throw new AppError(403, 'provider_destination_unrecognized', 'The inbound destination is not configured for this agency.');
+    }
+    return { status: 200, body: support.receiveTelnyxInbound(event) };
+  });
   publicRoute('GET', '/api/programs', async () => ({
     status: 200,
     body: { ...PROGRAM_DIRECTORY_METADATA, programs: listProgramDirectory() },
@@ -466,6 +509,9 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     body: {
       agencyId: currentRuntime().agencyId,
       agencyName: optionsForRequest.agencyName,
+      stateCode: currentRuntime().profile.stateCode,
+      environment: currentRuntime().profile.environment,
+      jurisdictionIncomeRulesAvailable: Boolean(currentRuntime().jurisdictionIncomeRules),
       helpPhone: optionsForRequest.helpPhone ?? '',
       branding: currentRuntime().profile.branding,
       programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
@@ -479,6 +525,26 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
     },
   }));
+  publicRoute('GET', '/api/demo/network', async () => ({
+    status: 200, body: { syntheticOnly: true, agencies: [...agencies.values()]
+      .filter((agency) => agency.profile.environment === 'synthetic')
+      .map((agency) => ({ agencyName: agency.profile.displayName, stateCode: agency.profile.stateCode,
+        jurisdictionIncomeRulesAvailable: Boolean(agency.jurisdictionIncomeRules) })) },
+  }));
+  publicRoute('GET', '/api/agency/jurisdiction-income-rules', async (_match, request) => {
+    const service = currentRuntime().jurisdictionIncomeRules;
+    if (!service) throw new AppError(404, 'jurisdiction_sources_not_configured', 'No dated jurisdiction income sources are configured for this workspace.');
+    const params = new URL(request.url, 'http://localhost').searchParams;
+    if ([...params.keys()].some((key) => key !== 'date') || params.getAll('date').length > 1) {
+      throw new AppError(400, 'invalid_query', 'Only one application date is accepted; the hostname selects the jurisdiction.');
+    }
+    return { status: 200, body: service.describe(params.get('date') ?? clock().toISOString().slice(0, 10)) };
+  });
+  publicRoute('POST', '/api/agency/jurisdiction-income-screen', async (_match, request) => {
+    const service = currentRuntime().jurisdictionIncomeRules;
+    if (!service) throw new AppError(404, 'jurisdiction_sources_not_configured', 'No dated jurisdiction income sources are configured for this workspace.');
+    return { status: 200, body: service.screen(await readJson(request)) };
+  });
   publicRoute('GET', '/api/platform/session', async (_match, request) => {
     const owner = platformIdentity(request);
     const access = owner ? platformOwner.accessFor(request.staffClerkId, readCookie(request, PLATFORM_COOKIE), normalizeHostHeader(request.headers.host)) : null;
@@ -795,6 +861,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       body: {
         agencyId: currentRuntime().agencyId,
         agencyName: optionsForRequest.agencyName,
+        stateCode: currentRuntime().profile.stateCode,
+        environment: currentRuntime().profile.environment,
         helpPhone: optionsForRequest.helpPhone ?? '',
         branding: currentRuntime().profile.branding,
         programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),

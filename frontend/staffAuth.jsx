@@ -5,6 +5,7 @@ import { publishableKeyFromHost } from '@clerk/react/internal';
 import { shadcn } from '@clerk/themes';
 import { Switch, Route, Redirect, useLocation, Router as WouterRouter } from 'wouter';
 import './staffAuth.css';
+import { agencyDemoNotice } from '../public/agencyDemo.js';
 
 const clerkPubKey = publishableKeyFromHost(
   window.location.hostname,
@@ -76,7 +77,7 @@ function Home() {
       <div className="workspace-intro">
         <p className="workspace-eyebrow">JAWN · Benefits operations</p>
         <h1>One shared workspace. Clear next steps.</h1>
-        <p className="workspace-lead">Applicants, agency teams, and community partners work through connected steps while each program keeps its own rules, evidence, and decisions.</p>
+        <p className="workspace-lead">See how a white-label benefits network presents sample records loaded into separate agency databases. Each jurisdiction keeps its own branding, access, program rules, evidence, and decisions.</p>
       </div>
       <p className="workspace-notice" role="note"><strong>Test environment · synthetic records only</strong><span>Use fictional information. SNAP and Medicaid workflows remain separate.</span></p>
       <div className="workspace-entry-grid" aria-label="Choose a workspace">
@@ -213,6 +214,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
     <SessionBridge />
     {renderPages && <div className="applicant-shell" style={agencyTheme(agency)}>
       <header className="banner"><div className="banner-inner"><div className="banner-title">{agency?.agencyName || 'JAWN'} · Benefits workspace</div></div></header>
+      {agencyDemoNotice(agency) && <p className="agency-demo-notice" role="note">{agencyDemoNotice(agency)} {agency?.jurisdictionIncomeRulesAvailable && <a href="/jurisdiction-rules.html">Inspect jurisdiction rules and the ten-agency demo network.</a>}</p>}
       <main className="applicant auth-main">
         <Switch>
           <Route path="/sign-in/*?"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /></Route>

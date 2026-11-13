@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
 
-const app = await startTestServer({ signedIn: false });
+const sourcePack = JSON.parse(await readFile(new URL('../config/jurisdiction-snap-sources.json', import.meta.url), 'utf8'));
+const app = await startTestServer({ signedIn: false, multiAgency: true, jurisdictionIncomeSources: sourcePack });
 const profile = await mkdtemp(join(tmpdir(), 'program-directory-browser-'));
 const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
   '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
@@ -123,8 +124,59 @@ try {
       assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `${path}: no horizontal overflow at ${width}px`);
     }
   }
+  for (const [hostname, jurisdiction, name, primary] of [
+    ['maryland-demo.localhost', 'MD', 'Maryland Benefits Network (Synthetic Demo)', '#005ea8'],
+    ['pennsylvania-demo.localhost', 'PA', 'Pennsylvania Benefits Network (Synthetic Demo)', '#303b52'],
+  ]) {
+    const port = new URL(app.baseUrl).port;
+    await send('Page.navigate', { url: `http://${hostname}:${port}/apply.html` });
+    await wait("Boolean(document.querySelector('#agency-demo-notice')) && Boolean(document.querySelector('#application-number'))");
+    assert.match(await evaluate("document.querySelector('#agency-title').textContent"), new RegExp(name.replace(/[()]/g, '\\$&')));
+    const disclaimer = await evaluate("document.querySelector('#agency-demo-notice').textContent");
+    assert.ok(disclaimer.includes(`${jurisdiction} jurisdiction`));
+    assert.match(disclaimer, /Synthetic records only.*isolated database.*no official government affiliation/);
+    assert.equal(await evaluate("getComputedStyle(document.documentElement).getPropertyValue('--agency-primary').trim().toLowerCase()"), primary);
+    await evaluate("document.querySelector('#application-number').focus()");
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    assert.equal(await evaluate('document.activeElement.id'), 'applicant-code');
+    for (const width of [390, 768, 1280]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
+      assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `${hostname}: no horizontal overflow at ${width}px`);
+    }
+  }
+  for (const [hostname, stateCode] of [
+    ['maryland-demo.localhost', 'MD'], ['pennsylvania-demo.localhost', 'PA'],
+    ['delaware-demo.localhost', 'DE'], ['district-of-columbia-demo.localhost', 'DC'],
+    ['virginia-demo.localhost', 'VA'], ['california-demo.localhost', 'CA'],
+    ['connecticut-demo.localhost', 'CT'], ['massachusetts-demo.localhost', 'MA'],
+    ['washington-demo.localhost', 'WA'], ['oregon-demo.localhost', 'OR'],
+  ]) {
+    await send('Page.navigate', { url: `http://${hostname}:${new URL(app.baseUrl).port}/jurisdiction-rules.html?date=2026-11-03` });
+    await wait("Boolean(document.querySelector('#rule-context h3'))");
+    assert.match(await evaluate("document.querySelector('#rule-context h3').textContent"), new RegExp(`^${stateCode} ·`));
+    assert.match(await evaluate("document.querySelector('#jurisdiction-count').textContent"), /10 synthetic jurisdictions/);
+    assert.equal(await evaluate("document.querySelectorAll('#network-list tbody tr').length"), 10);
+    await evaluate("document.querySelector('#household-size').focus()");
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+    assert.equal(await evaluate('document.activeElement.id'), 'gross-income');
+    await evaluate("document.querySelector('#screen-form').requestSubmit()");
+    await wait("document.querySelector('#screen-result').textContent.includes('Income screen result')");
+    assert.match(await evaluate("document.querySelector('#screen-result').textContent"), /Categorical eligibility established: No/);
+    if (stateCode === 'MD') assert.match(await evaluate("document.querySelector('#screen-result').textContent"), /Above.*3,607/);
+    if (stateCode === 'PA') assert.match(await evaluate("document.querySelector('#screen-result').textContent"), /Within.*3,608/);
+    for (const width of [390, 768, 1280]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
+      assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `${stateCode} rules: no overflow at ${width}px`);
+      assert.ok(await evaluate("document.querySelector('#date-form').getBoundingClientRect().height < 220"), `${stateCode} date form stays compact at ${width}px`);
+    }
+  }
+  await evaluate("document.querySelector('#application-date').value='2025-11-03';document.querySelector('#date-form').requestSubmit()");
+  await wait("document.querySelector('#rule-context').textContent.includes('No source-checked')");
+  assert.equal(await evaluate("document.querySelector('#rule-context table')===null"), true);
   assert.deepEqual(exceptions, []);
-  console.log('Public workflow browser checks passed: directory alias, filters, synthetic routing/disclosures, applicant keyboard navigation, and 390/768/1280px layouts.');
+  console.log('Public browser checks passed: directory/workflows, ten jurisdiction source pages and network records, MD/PA boundary difference, missing-date refusal, keyboard navigation, and 390/768/1280px layouts.');
 } finally {
   socket?.close();
   const browserExited = once(browser, 'exit').catch(() => {});
