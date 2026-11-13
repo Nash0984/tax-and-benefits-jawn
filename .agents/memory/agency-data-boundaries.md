@@ -15,6 +15,12 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Check startup, host routing, agency selection, rule bindings, session restoration, and visible branding together. Preserve Maryland as an explicitly selected supported jurisdiction; do not satisfy the requirement by relabeling its existing data or silently weakening agency isolation.
 
+**Rule:** Entry should depend on the returning user's own context, with neutral entry and agency selection as the default when no valid personal selection exists.
+
+**Why:** The owner requested remembered user context rather than a fixed jurisdiction default.
+
+**How to apply:** Bind remembered selections to the current authenticated identity and recheck authorization. Never carry the previous browser user's account into another person's session, infer authentication from a saved selection, or restore an expired owner elevation grant.
+
 The user wants at least ten realistic jurisdiction-based sample agencies that are still unmistakably synthetic, using the actual rules applicable to their case dates. The product is a white-label network demonstration of loading records into agency databases, not a claim that government agencies are clients or that live government systems are connected.
 
 **Why:** The user explicitly distinguished realistic presentation from real agency participation.
