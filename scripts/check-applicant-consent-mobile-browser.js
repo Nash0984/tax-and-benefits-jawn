@@ -162,6 +162,74 @@ try {
     assert.ok(metrics.consentLabel.right <= width, `${context}: consent choice fits at ${width}px`);
     assert.ok(metrics.noticeFontSize >= 14, `${context}: consent notice remains readable at ${width}px`);
   };
+  const assertConsentAtZoom = async (width, context) => {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width, height: 844, deviceScaleFactor: 2, mobile: true,
+    });
+    const layout = await evaluate(`(() => {
+      const root = document.documentElement;
+      const panel = document.querySelector('.consent-panel');
+      const notice = panel?.querySelector('.section-note');
+      const label = panel?.querySelector('label');
+      const feedback = document.querySelector('#app [role="alert"]');
+      return {
+        viewport: root.clientWidth,
+        devicePixelRatio: window.devicePixelRatio,
+        document: root.scrollWidth,
+        panel: panel && {
+          left: panel.getBoundingClientRect().left,
+          right: panel.getBoundingClientRect().right,
+        },
+        notice: notice && {
+          text: notice.textContent,
+          fontSize: Number.parseFloat(getComputedStyle(notice).fontSize),
+          scrollWidth: notice.scrollWidth,
+          clientWidth: notice.clientWidth,
+        },
+        label: label && {
+          right: label.getBoundingClientRect().right,
+          scrollWidth: label.scrollWidth,
+          clientWidth: label.clientWidth,
+        },
+        feedback: feedback && {
+          text: feedback.textContent,
+          scrollWidth: feedback.scrollWidth,
+          clientWidth: feedback.clientWidth,
+          right: feedback.getBoundingClientRect().right,
+        },
+      };
+    })()`);
+    assert.equal(layout.viewport, width, `${context}: 200% zoom uses half-width CSS layout`);
+    assert.equal(layout.devicePixelRatio, 2, `${context}: 200% zoom doubles the rendered pixel scale`);
+    assert.ok(layout.document <= width, `${context}: no horizontal page scrolling at 200% text zoom`);
+    assert.ok(layout.panel && layout.panel.left >= 0 && layout.panel.right <= width, `${context}: consent panel fits the zoomed viewport`);
+    assert.ok(layout.notice?.text, `${context}: complete consent notice remains present`);
+    assert.ok(layout.notice.fontSize >= 14, `${context}: consent notice remains readable before browser zoom`);
+    assert.ok(layout.notice.scrollWidth <= layout.notice.clientWidth, `${context}: consent notice wraps without horizontal clipping`);
+    assert.ok(layout.label && layout.label.right <= width, `${context}: consent control label fits the zoomed viewport`);
+    assert.ok(layout.label.scrollWidth <= layout.label.clientWidth, `${context}: consent control label is not clipped`);
+    if (layout.feedback) {
+      assert.ok(layout.feedback.text, `${context}: withdrawal feedback remains present`);
+      assert.ok(layout.feedback.right <= width, `${context}: withdrawal feedback fits the zoomed viewport`);
+      assert.ok(layout.feedback.scrollWidth <= layout.feedback.clientWidth, `${context}: withdrawal feedback is not clipped`);
+    }
+
+    const controls = await evaluate(`Array.from(document.querySelectorAll('#income-consent, .button-row button')).map((element) => {
+      element.scrollIntoView({ block: 'center' });
+      const rect = element.getBoundingClientRect();
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      return {
+        text: element.textContent || element.id,
+        visible: rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth,
+        operable: !element.disabled && (hit === element || element.contains(hit)),
+      };
+    })`);
+    assert.ok(controls.length >= 2, `${context}: consent checkbox and action controls are present`);
+    for (const control of controls) {
+      assert.ok(control.visible, `${context}: ${control.text} is visible without horizontal scrolling`);
+      assert.ok(control.operable, `${context}: ${control.text} can be operated`);
+    }
+  };
 
   await send('Page.enable');
   await send('Runtime.enable');
@@ -183,6 +251,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#app').textContent.includes('staff must review the evidence')"), true);
   await assertFitsPhone(390, 'source selection');
   await assertFitsPhone(360, 'source selection');
+  await assertConsentAtZoom(195, 'source selection');
   await setWidth(390);
 
   await evaluate("document.querySelector('#income-consent').click();document.querySelector('#app form').requestSubmit()");
@@ -216,13 +285,14 @@ try {
   await wait("document.querySelector('#app').textContent.includes('Consent withdrawn.')");
   assert.equal(await evaluate("document.querySelector('#income-consent').checked"), false);
   await assertFitsPhone(360, 'withdrawn consent');
+  await assertConsentAtZoom(195, 'withdrawn consent');
 
   await evaluate("document.querySelector('#income-consent').click();document.querySelector('#app form').requestSubmit()");
   await wait("!!document.querySelector('#pay-stub-files')");
   assert.equal(await evaluate("document.querySelector('#app h1').textContent"), 'Add your pay stubs');
   assert.equal(await evaluate("document.querySelector('.file-list li span')?.textContent"), 'synthetic-pay-stub.png', 'uploaded file remains available after consent is restored');
   assert.equal(exceptions.length, 0, 'No uncaught browser exceptions');
-  console.log('PASS: mobile file picker, upload success and retry, file list, review step, usable phone-width error feedback, consent flow, and staff-review notice.');
+  console.log('PASS: mobile upload and consent flows, including 200% zoom layout, visible controls, withdrawal feedback, and no horizontal scrolling.');
 } finally {
   socket?.close();
   const exited = new Promise((resolve) => browser.once('exit', resolve));
