@@ -104,10 +104,11 @@ try {
   }
   for (const path of ['/apply.html', '/partner.html']) {
     await send('Page.navigate', { url: `${app.baseUrl}${path}` });
-    await wait("document.body.textContent.includes('Development demo')");
+    const notice = path === '/apply.html' ? 'Development environment' : 'Development demo';
+    await wait(`document.body.textContent.includes(${JSON.stringify(notice)})`);
     if (path === '/apply.html') {
       await wait("document.querySelector('#application-number')");
-      assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /does not submit a government application/);
+      assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /does not submit an official application/);
       assert.doesNotMatch(await evaluate("document.querySelector('#help-line').textContent"), /\[PHONE NUMBER\]/);
       await evaluate("document.querySelector('#application-number').focus()");
       await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
