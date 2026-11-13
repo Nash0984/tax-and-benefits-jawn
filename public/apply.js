@@ -300,7 +300,7 @@ function reviewAutoStep() {
     state.right === 'no'
       ? h('div', { class: 'message message-warning' }, h('p', {}, 'No problem. You can use a synthetic test file instead.'), button('Use a synthetic test file', { onclick: () => { state.method = 'docs'; go('choose'); } }))
       : null,
-    h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), state.right === 'yes' ? button('Yes, review and send', { type: 'submit' }) : null),
+    h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), state.right === 'yes' ? button('Continue to review', { type: 'submit' }) : null),
   );
 }
 
@@ -392,8 +392,8 @@ function sendStep() {
         }
       },
     },
-    h('h1', {}, 'Review and send'),
-    h('div', { class: 'pay-card' }, h('dl', {}, h('dt', {}, 'Income you are sending'), h('dd', {}, summary))),
+    h('h1', {}, 'Review income information'),
+    h('div', { class: 'pay-card' }, h('dl', {}, h('dt', {}, 'Income evidence for staff review'), h('dd', {}, summary))),
     h('p', { class: 'section-note' }, 'By sending, you confirm this is synthetic test information. A staff member reviews conflicts and makes any eligibility decision; this step does not approve benefits.'),
     errorBox(),
     h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go(state.method === 'auto' ? 'review-auto' : 'docs') }), button('Send to my caseworker', { type: 'submit' })),
@@ -441,12 +441,12 @@ function doneStep() {
   return h(
     'div',
     { class: 'applicant-block' },
-    h('div', { class: 'message message-success' }, h('h1', {}, 'Income received for staff review'), h('p', {}, `Synthetic SNAP application ${state.applicationNumber}`)),
+    h('div', { class: 'message message-success' }, h('h1', {}, 'Income evidence received'), h('p', {}, `Synthetic SNAP review record ${state.applicationNumber}`)),
     h('h2', {}, 'What happens next'),
-    h('p', {}, 'The record is available in this development app for staff review. No application was sent to a government authority. This flow does not send a text message or mail a decision letter.'),
-    h('p', {}, 'To correct the test record, ask the person who supplied your access code and give your synthetic application number.'),
+    h('p', {}, 'Your income evidence is saved in this workspace for staff review. To complete the official SNAP filing, continue through Pennsylvania’s application route. This workflow does not send a decision letter or text message.'),
+    h('p', {}, 'To correct the synthetic review record, ask the person who supplied your access code and provide its number.'),
     ongoingConsentPanel(),
-    h('a', { href: '/programs/' }, 'Find official program application options'),
+    h('a', { href: '/programs/' }, 'View SNAP and other program pathways'),
   );
 }
 
@@ -455,7 +455,7 @@ function render() {
   app.replaceChildren(
     h('div', { class: 'message message-warning', id: 'development-notice', role: 'note' },
       h('strong', {}, 'Development environment — synthetic data only'),
-      h('p', {}, 'Do not enter real household or medical information or upload real pay stubs. This build uses test data and does not connect to employers or government systems or submit an official application.')),
+      h('p', {}, 'Use fabricated test records only; do not enter real household or medical information or upload real pay stubs. Employer verification and official filing use agency-approved connections.')),
     ...[progress(), steps[state.step]()].filter(Boolean),
   );
   app.querySelector('h1')?.setAttribute('tabindex', '-1');
@@ -465,9 +465,9 @@ function render() {
 const session = await api('/api/session');
 applyAgencyBranding(session);
 state.agencyName = session.agencyName;
-document.getElementById('agency-title').textContent = `${session.agencyName} Food Benefits`;
+document.getElementById('agency-title').textContent = `${session.agencyName} Benefits workspace`;
 document.getElementById('help-line').textContent = helpContactText(session.helpPhone);
-document.title = `${session.agencyName} Food Benefits: Apply`;
+document.title = `${session.agencyName} · SNAP income review`;
 
 const fromAddress = new URLSearchParams(location.search).get('application');
 if (fromAddress && /^[0-9]{3,12}$/.test(fromAddress)) state.applicationNumber = fromAddress;

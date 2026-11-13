@@ -274,7 +274,7 @@ try {
   await assertFitsPhone(360, 'uploaded document list');
   await setWidth(390);
   await evaluate("Array.from(document.querySelectorAll('#app button')).find(button=>button.textContent==='Review my pay stubs').click()");
-  await wait("document.querySelector('#app h1')?.textContent === 'Review and send'");
+  await wait("document.querySelector('#app h1')?.textContent === 'Review income information'");
   assert.equal(await evaluate("document.querySelector('#app').textContent.includes('1 synthetic test file for caseworker review')"), true);
   await evaluate("Array.from(document.querySelectorAll('#app button')).find(button=>button.textContent==='Back').click()");
   await wait("document.querySelector('#app h1')?.textContent === 'Add your pay stubs'");

@@ -4,7 +4,7 @@ import { helpContactText } from '../public/shared.js';
 
 test('missing and placeholder support numbers do not produce a fake call instruction', () => {
   for (const phone of [undefined, null, '', '  ', '[PHONE NUMBER]', 'not configured', '123']) {
-    assert.match(helpContactText(phone), /No support phone is configured/);
+    assert.match(helpContactText(phone), /No agency support phone is configured/);
     assert.doesNotMatch(helpContactText(phone), /Call|\[PHONE NUMBER\]/);
   }
 });

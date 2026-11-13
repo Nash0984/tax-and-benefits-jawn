@@ -64,8 +64,8 @@ function createCard(program) {
     if (applicationLink) side.append(applicationLink);
     if (program.id === 'snap-pa') {
       side.append(h('p', { class: 'snap-note' },
-        'This directory’s ', h('a', { href: '/apply.html' }, 'synthetic income-review workflow'),
-        ' is not a complete SNAP application and does not send an application to Pennsylvania. Use the official Pennsylvania link above to apply.'));
+        'Use the ', h('a', { href: '/apply.html' }, 'SNAP income review'),
+        ' to prepare evidence for staff review. For official program filing, continue through the Pennsylvania application link above.'));
     }
   }
 
@@ -131,7 +131,7 @@ function populateSimulationPrograms() {
 async function runSimulation(event) {
   event.preventDefault();
   simulationButton.disabled = true;
-  simulationButton.textContent = 'Checking local route…';
+  simulationButton.textContent = 'Checking route…';
   simulationResult.hidden = true;
   simulationError.hidden = true;
   try {
@@ -140,15 +140,15 @@ async function runSimulation(event) {
       body: { programId: simulationProgram.value, fixtureId: 'synthetic-route-test-v1' },
     });
     simulationResult.replaceChildren(
-      h('strong', {}, 'Simulation only — nothing was submitted'),
+      h('strong', {}, 'Route check passed — synthetic test only'),
       h('p', {}, result.message),
       h('dl', { class: 'simulation-facts' },
         h('div', {}, h('dt', {}, 'Program'), h('dd', {}, result.programName)),
         h('div', {}, h('dt', {}, 'Authority listed'), h('dd', {}, result.authority)),
-        h('div', {}, h('dt', {}, 'Local simulation reference'), h('dd', {}, result.receiptId)),
-        h('div', {}, h('dt', {}, 'Application complete'), h('dd', {}, 'No — not assessed')),
+        h('div', {}, h('dt', {}, 'Route-check reference'), h('dd', {}, result.receiptId)),
+        h('div', {}, h('dt', {}, 'Application status'), h('dd', {}, 'Not assessed by this test')),
         h('div', {}, h('dt', {}, 'Eligibility decision'), h('dd', {}, 'Not evaluated')),
-        h('div', {}, h('dt', {}, 'Sent to authority'), h('dd', {}, 'No')),
+        h('div', {}, h('dt', {}, 'Authority receipt'), h('dd', {}, 'Not part of this test')),
       ),
     );
     simulationResult.hidden = false;
@@ -157,7 +157,7 @@ async function runSimulation(event) {
     simulationError.hidden = false;
   } finally {
     simulationButton.disabled = false;
-    simulationButton.textContent = 'Run synthetic route test';
+    simulationButton.textContent = 'Run route check';
   }
 }
 
@@ -173,12 +173,8 @@ async function loadDirectory() {
     const directory = await api('/api/programs');
     if (!directory || !Array.isArray(directory.programs)) throw new Error('The directory response was incomplete.');
     programs = directory.programs;
-    document.title = directory.title || 'Philadelphia-area benefits and assistance';
-    document.getElementById('disclaimer').textContent = directory.disclaimer || 'This directory is informational. Official agencies and partners control program rules, decisions, and application channels.';
-    if (directory.demoOnly) {
-      const noticeHeading = document.getElementById('directory-notice-heading');
-      noticeHeading.textContent = 'Demonstration directory · important information';
-    }
+    document.title = `JAWN · ${directory.title || 'Benefits and assistance'}`;
+    document.getElementById('disclaimer').textContent = directory.disclaimer || 'Use the listed primary source to confirm current program requirements. The responsible authority controls eligibility decisions and final application processing.';
     const reviewed = formatDate(directory.reviewedOn);
     document.getElementById('review-meta').textContent = `Directory reviewed ${reviewed}`;
     document.getElementById('footer-review').textContent = `Directory information last reviewed: ${reviewed}.`;

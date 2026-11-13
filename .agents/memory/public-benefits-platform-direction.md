@@ -13,6 +13,18 @@ Use shared rules-engine infrastructure for policy/compliance evaluation across i
 
 The intended end state is complete applications submitted to the responsible governing authorities, not only eligibility discovery or links to external sites. Synthetic data is the current development/testing constraint, not a demo-only product scope; the user expects functional, production-intended software. Development must remain synthetic-only. The user confirmed that the project has no actual client/agency data; configured jurisdictions are not themselves evidence that content came directly from or is endorsed by a state government. Actual transmission must wait for each authority's approved interface and documented permission, consent, and data-handling requirements.
 
+Do not present a missing authority interface as an intended product limitation. State the current test or connection status at the point where it matters, while describing complete official application submission as a core product capability still requiring approved integrations.
+
+**Why:** The user explicitly corrected the wording that the product does not submit applications; that was never the product intent.
+
+**How to apply:** Keep simulations clearly labeled and never imply an official filing or receipt occurred. Frame absent agency integrations as implementation and authorization work, not as the product's intended boundary.
+
+The interface should use one consistent design language across applicant, staff, partner, policy, support, and owner workflows. Agency-specific colors may vary through validated shared theme tokens; typography, layout patterns, controls, status semantics, and accessibility behavior should remain shared.
+
+**Why:** The user requires a coherent platform and explicitly directed that every page share one well-designed visual language, while the project is intended to support white-label agencies.
+
+**How to apply:** Keep shared design tokens centralized; use tenant color overrides only through the same token layer, and keep page-specific CSS focused on component layout rather than separate palettes.
+
 Programs must not share applicant data with one another, including by reusing household facts, documents, or eligibility inputs across program tracks. A shared interface may connect navigation and status without combining program data. The user says `qc_platform` is intended as a sidecar for state enterprise benefits systems; keep that separate from this applicant platform and inspect its actual integration boundaries before proposing a connection.
 
 The user wants multiple LLM provider options rather than a single-provider commitment; no provider has been selected for this app.

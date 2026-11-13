@@ -46,21 +46,22 @@ describe('caseworker API', () => {
   test('publishes a source-linked cross-level program directory without requiring sign-in', async () => {
     const { status, json } = await app.call('/api/programs', { anonymous: true });
     assert.equal(status, 200);
-    assert.equal(json.demoOnly, true);
+    assert.equal(Object.hasOwn(json, 'demoOnly'), false);
     assert.equal(json.programs.length >= 25, true);
     assert.ok(json.programs.some((program) => program.shortName === 'SNAP' && program.workflowStatus === 'synthetic-review'));
     assert.ok(json.programs.some((program) => program.shortName === 'LOOP' && program.level === 'city'));
     assert.ok(json.programs.some((program) => program.shortName === 'PACE / PACENET' && program.level === 'state'));
-    assert.match(json.disclaimer, /does not determine eligibility or submit applications/i);
+    assert.match(json.disclaimer, /responsible authority controls eligibility decisions/i);
   });
 
   test('serves the public directory page without staff authentication', async () => {
     for (const path of ['/programs', '/programs/', '/programs/index.html']) {
       const page = await app.call(path, { anonymous: true });
       assert.equal(page.status, 200, path);
-      assert.match(page.text, /Find a program/);
+      assert.match(page.text, /One platform/);
       assert.match(page.text, /simulation-form/);
-      assert.match(page.text, /Open synthetic SNAP demo/);
+      assert.match(page.text, /SNAP income review/);
+      assert.match(page.text, /Technical route check/);
     }
   });
 

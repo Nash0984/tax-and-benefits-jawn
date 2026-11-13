@@ -10,9 +10,10 @@ test('program directory has unique records, safe links, and a reviewed source da
   assert.ok(programs.length >= 25);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(PROGRAM_DIRECTORY_METADATA.reviewedOn, '2026-11-11');
-  assert.equal(PROGRAM_DIRECTORY_METADATA.demoOnly, true);
-  assert.match(PROGRAM_DIRECTORY_METADATA.disclaimer, /does not determine eligibility or submit applications/i);
-  assert.match(PROGRAM_DIRECTORY_METADATA.coverageNote, /not a census/i);
+  assert.equal(Object.hasOwn(PROGRAM_DIRECTORY_METADATA, 'demoOnly'), false);
+  assert.match(PROGRAM_DIRECTORY_METADATA.disclaimer, /responsible authority controls eligibility decisions/i);
+  assert.match(PROGRAM_DIRECTORY_METADATA.coverageNote, /selected programs documented/i);
+  assert.ok(programs.some((program) => program.shortName === 'SNAP' && /income evidence review/.test(program.summary)));
 
   for (const program of programs) {
     assert.ok(program.name);
@@ -64,7 +65,7 @@ test('synthetic submission simulation is only a routing check and never claims a
   assert.equal(result.applicationDataSent, false);
   assert.equal(result.eligibilityDecision, 'not_evaluated');
   assert.equal(result.simulatedAt, '2026-11-11T12:00:00.000Z');
-  assert.match(result.message, /nothing was sent to an authority/i);
+  assert.match(result.message, /authority receipt/i);
 });
 
 test('synthetic route simulation rejects arbitrary payloads and unverified source candidates', () => {

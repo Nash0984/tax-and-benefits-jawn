@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7ef">
-  <title>Philadelphia-area benefits and assistance</title>
+  <meta name="theme-color" content="#203f37">
+  <title>JAWN · Philadelphia-area benefits and assistance</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/programs/programs.css">
@@ -12,26 +12,26 @@
 <body>
   <header class="directory-banner">
     <div class="directory-banner-inner">
-      <div class="wordmark"><span class="mark" aria-hidden="true">PA</span><span>Benefits &amp; assistance directory</span></div>
-        <a href="/apply.html">Open synthetic SNAP demo</a>
+      <div class="wordmark"><span class="mark" aria-hidden="true">J</span><span>JAWN <span aria-hidden="true">/</span> Benefits directory</span></div>
+        <a href="/apply.html">SNAP income review</a>
     </div>
   </header>
   <main class="directory-shell">
     <section class="intro" aria-labelledby="page-title">
       <div>
         <p class="eyebrow">Philadelphia and nearby communities</p>
-        <h1 id="page-title">Find a program.<br>Know who decides.</h1>
-        <p class="intro-copy">Browse public benefits and local assistance, then go directly to the agency or partner responsible for the next step.</p>
-        <div class="trust-note"><span class="trust-mark" aria-hidden="true">i</span><span>This directory does not collect applicant information. You will not submit an application here.</span></div>
+        <h1 id="page-title">One platform.<br>Clear next steps.</h1>
+        <p class="intro-copy">Explore covered programs and move into the right role-based workflow. Each program keeps its own jurisdiction, rules, decision-maker, and next step.</p>
+        <div class="trust-note"><span class="trust-mark" aria-hidden="true">i</span><span>SNAP, Medicaid, and local programs remain distinct. Each listing shows its authority, source, and current pathway.</span></div>
       </div>
       <aside class="intro-aside" aria-label="How to use this directory">
-        <strong>A clear handoff, not a promise</strong>
-        <p>Each listing names the authority that controls program rules and decisions. Check the official source for current requirements.</p>
+        <strong>Shared workspace. Clear accountability.</strong>
+        <p>Applicants, staff, and partners work through connected steps while each authority retains its rules and final decisions.</p>
       </aside>
     </section>
 
     <section class="notice" aria-labelledby="directory-notice-heading">
-      <strong id="directory-notice-heading">Important information</strong>
+      <strong id="directory-notice-heading">Program and pathway details</strong>
       <p id="disclaimer">Loading directory details…</p>
     </section>
 
@@ -55,7 +55,7 @@
         </div>
         <button class="clear-button" type="button" id="clear-filters">Clear filters</button>
       </form>
-      <div class="result-line"><span id="result-count" aria-live="polite">Loading programs…</span><span>Links open the responsible agency or partner.</span></div>
+      <div class="result-line"><span id="result-count" aria-live="polite">Loading programs…</span><span>Open the listed workflow or continue through the responsible agency or partner.</span></div>
       <div class="program-list" id="program-list" aria-live="polite" aria-busy="true">
         <div class="skeleton-row" aria-hidden="true"></div>
         <div class="skeleton-row" aria-hidden="true"></div>
@@ -64,18 +64,23 @@
     </section>
 
     <section class="simulation-panel" aria-labelledby="simulation-heading">
-      <p class="eyebrow">Development-only test</p>
-      <h2 id="simulation-heading">Check the local handoff wiring</h2>
-      <p>This test sends only a program ID and a fixed synthetic fixture reference to the local simulator. It does not build a complete application, evaluate eligibility, or contact an agency.</p>
-      <form id="simulation-form" class="simulation-form">
-        <div class="filter-field">
-          <label for="simulation-program">Program route</label>
-          <select class="filter-input" id="simulation-program" required></select>
+      <details id="routing-diagnostics">
+        <summary id="simulation-heading">Technical route check</summary>
+        <div class="simulation-content">
+          <p class="eyebrow">Internal workflow check</p>
+          <h2>Verify a program route</h2>
+          <p>This quality check uses a fixed synthetic reference. It records no application data, makes no eligibility decision, and contacts no agency.</p>
+          <form id="simulation-form" class="simulation-form">
+            <div class="filter-field">
+              <label for="simulation-program">Program route</label>
+              <select class="filter-input" id="simulation-program" required></select>
+            </div>
+            <button class="clear-button" type="submit" id="simulation-button">Run route check</button>
+          </form>
+          <div class="simulation-result" id="simulation-result" role="status" aria-live="polite" hidden></div>
+          <div class="simulation-result simulation-error" id="simulation-error" role="alert" hidden></div>
         </div>
-        <button class="clear-button" type="submit" id="simulation-button">Run synthetic route test</button>
-      </form>
-      <div class="simulation-result" id="simulation-result" role="status" aria-live="polite" hidden></div>
-      <div class="simulation-result simulation-error" id="simulation-error" role="alert" hidden></div>
+      </details>
     </section>
 
     <footer class="footer-note">

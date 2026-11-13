@@ -9,9 +9,9 @@ const programs = [
     level: 'federal-state',
     authority: 'Pennsylvania Department of Human Services',
     category: 'Food',
-    summary: 'Helps eligible households buy food. This Replit app has a synthetic SNAP income-review workflow; it does not submit a complete SNAP application.',
+    summary: 'Helps eligible households buy food. The SNAP workflow supports source-linked income evidence review and staff review; this environment uses synthetic records.',
     workflowStatus: 'synthetic-review',
-    statusLabel: 'Synthetic review only',
+    statusLabel: 'Income review · synthetic data',
     actionLabel: 'Open Pennsylvania SNAP application',
     actionUrl: 'https://www.pa.gov/services/dhs/apply-for-the-supplemental-nutrition-assistance-program-snap',
     sourceLabel: 'Pennsylvania DHS SNAP',
@@ -26,7 +26,7 @@ const programs = [
     level: 'federal-state',
     authority: 'Pennsylvania Department of Human Services',
     category: 'Health coverage',
-    summary: 'Pennsylvania Medical Assistance is the state Medicaid program. No Medicaid application or determination workflow is implemented in this app.',
+    summary: 'Pennsylvania Medical Assistance is the state Medicaid program. Use the linked official route for current requirements and application steps.',
     workflowStatus: 'official-handoff',
     statusLabel: 'Official state application',
     actionLabel: 'Open Pennsylvania benefits application',
@@ -43,7 +43,7 @@ const programs = [
     level: 'federal-state',
     authority: 'Pennsylvania Department of Human Services',
     category: 'Cash assistance',
-    summary: 'Pennsylvania cash assistance for eligible families. This app does not determine eligibility or submit a TANF application.',
+    summary: 'Pennsylvania cash assistance for eligible families. The state controls program requirements and application decisions.',
     workflowStatus: 'official-handoff',
     statusLabel: 'Official state application',
     actionLabel: 'Open Pennsylvania TANF application',
@@ -162,7 +162,7 @@ const programs = [
     level: 'city',
     authority: 'Philadelphia Department of Revenue',
     category: 'Property-tax relief',
-    summary: 'One of five property-tax programs on the City’s combined application. This app does not calculate LOOP eligibility.',
+    summary: 'One of five property-tax programs on the City’s combined application for qualifying homeowners.',
     workflowStatus: 'official-handoff',
     statusLabel: 'City combined application',
     actionLabel: 'Open Philadelphia five-in-one application',
@@ -332,7 +332,7 @@ const programs = [
     level: 'city',
     authority: 'Philadelphia Department of Revenue',
     category: 'Business tax relief',
-    summary: 'A City business-tax provision for qualifying businesses. This household-benefits app does not calculate business-tax eligibility.',
+    summary: 'A City business-tax provision that may reduce tax liability for qualifying businesses.',
     workflowStatus: 'official-handoff',
     statusLabel: 'Official City information',
     actionLabel: 'Open Philadelphia BIRT information',
@@ -465,11 +465,10 @@ const programs = [
 export const PROGRAM_DIRECTORY_METADATA = Object.freeze({
   title: 'Philadelphia-area benefits and assistance',
   reviewedOn,
-  demoOnly: true,
   coverageNote:
-    'Coverage: programs found in the current sibling-project catalog and current official Pennsylvania and Philadelphia sources. This is not a census of unrelated City services.',
+    'Current coverage includes selected programs documented in Pennsylvania and Philadelphia primary sources. Each listing shows its authority and available next step; additional jurisdictions require separate source and rule configuration.',
   disclaimer:
-    'This directory is informational. It does not determine eligibility or submit applications. Official agencies and partners control their rules, decisions, and submission channels. Use synthetic data only in this development app.',
+    'Use the listed primary source to confirm program requirements and deadlines. The responsible authority controls eligibility decisions and final application processing; available platform workflows vary by program and jurisdiction.',
 });
 
 export function listProgramDirectory() {

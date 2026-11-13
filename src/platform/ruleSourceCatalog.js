@@ -247,7 +247,7 @@ export const RULE_SOURCE_CATALOG = Object.freeze([
     'artifacts/jawn-iee/source/api/routes/workRequirement.routes.ts',
     'artifacts/jawn-benefits-portal/source/pages/applicant/MedicaidCEPortal.tsx',
     'artifacts/jawn-benefits-portal/source/pages/eligibility-worker/CommunityEngagementVerification.tsx',
-  ], 'SNAP partner certifications and Medicaid staff exemptions are separate; the portal does not submit Medicaid exemption packets.'),
+  ], 'SNAP partner certifications and Medicaid staff exemptions are separate; Medicaid exemption evidence requires its own program-specific submission path and authority connection.'),
   candidate('jawnarch', 'jawn-partner-security-tests', 'JAWNarch partner authorization tests', 'validation_test', ['SNAP', 'MEDICAID'], 'Partner organization and staff route checks', [
     'artifacts/jawn-iee/source/api/routes/partnerPortal.routes.contract.test.ts',
     'artifacts/jawn-iee/source/engine/hybrid/neuroSymbolicEngine/snapPolicy.fail-closed.test.ts',

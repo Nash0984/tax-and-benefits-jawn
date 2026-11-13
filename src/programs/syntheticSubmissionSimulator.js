@@ -33,7 +33,7 @@ export function createSyntheticSubmissionSimulator({ clock = () => new Date(), c
         fullApplicationComplete: false,
         applicationDataSent: false,
         eligibilityDecision: 'not_evaluated',
-        message: 'This tested local routing only. No application fields or personal data were included, no eligibility decision was made, and nothing was sent to an authority.',
+        message: 'This route test validated the local program path using a synthetic reference. It contains no applicant data and produces no eligibility result or authority receipt.',
       });
     },
   });

@@ -18,6 +18,24 @@ function stripBase(path) {
     : path;
 }
 if (!clerkPubKey) throw new Error('Clerk has not been configured.');
+function agencyTheme(session) {
+  const primary = session?.branding?.primaryColor;
+  const accent = session?.branding?.accentColor;
+  if (!/^#[\da-f]{6}$/i.test(primary ?? '') || !/^#[\da-f]{6}$/i.test(accent ?? '')) return undefined;
+  const channels = primary.slice(1).match(/../g).map((value) => Number.parseInt(value, 16));
+  const toHex = (values) => `#${values.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('')}`;
+  const dark = toHex(channels.map((value) => value * .78));
+  const tint = toHex(channels.map((value) => value * .08 + 255 * .92));
+  return {
+    '--agency-primary': primary,
+    '--agency-primary-dark': dark,
+    '--agency-primary-tint': tint,
+    '--agency-accent': accent,
+    '--primary': primary,
+    '--primary-dark': dark,
+    '--primary-tint': tint,
+  };
+}
 
 let clerkClient;
 let resolveReady;
@@ -52,18 +70,41 @@ async function api(path, body) {
 }
 
 function Home() {
-  return <>
+  return <div className="workspace-home">
     <Show when="signed-in"><Redirect to="/staff-access" /></Show>
     <Show when="signed-out">
-      <h1>Benefits verification workspace</h1>
-      <p>Applicants can report income, agency staff can review cases, and approved partners can submit verification records.</p>
-      <p className="section-note">Development environment. Use fictional records only. SNAP and Medicaid workflows remain separate.</p>
-      <div className="button-row"><a className="button" href="/sign-in">Staff sign in</a><a className="button button-secondary" href="/apply.html">Applicant income access</a></div>
-      <p><a href="/partner.html">Partner verification portal</a></p>
-      <p>Setting up an agency? <a href="/setup.html">Establish the owner account</a>. A private setup code is required.</p>
-      <p>Operating the whole platform? <a href="/platform-owner.html">Platform-owner setup and console</a>. A separate private setup code is required.</p>
+      <div className="workspace-intro">
+        <p className="workspace-eyebrow">JAWN · Benefits operations</p>
+        <h1>One shared workspace. Clear next steps.</h1>
+        <p className="workspace-lead">Applicants, agency teams, and community partners work through connected steps while each program keeps its own rules, evidence, and decisions.</p>
+      </div>
+      <p className="workspace-notice" role="note"><strong>Test environment · synthetic records only</strong><span>Use fictional information. SNAP and Medicaid workflows remain separate.</span></p>
+      <div className="workspace-entry-grid" aria-label="Choose a workspace">
+        <section className="workspace-entry">
+          <p className="workspace-entry-label">For applicants</p>
+          <h2>Income review</h2>
+          <p>Provide income evidence and follow its progress with your agency.</p>
+          <a className="button" href="/apply.html">Continue to income review</a>
+        </section>
+        <section className="workspace-entry">
+          <p className="workspace-entry-label">For agency teams</p>
+          <h2>Case review</h2>
+          <p>Review evidence, apply cited program rules, and record staff decisions.</p>
+          <a className="button button-secondary" href="/sign-in">Sign in to your agency</a>
+        </section>
+        <section className="workspace-entry">
+          <p className="workspace-entry-label">For community partners</p>
+          <h2>Partner evidence</h2>
+          <p>Submit consented work or exemption evidence for agency review.</p>
+          <a className="button button-secondary" href="/partner.html">Open partner workspace</a>
+        </section>
+      </div>
+      <div className="workspace-setup-links">
+        <p>Setting up an agency? <a href="/setup.html">Establish its owner account</a>. A private setup code is required.</p>
+        <p>Operating the full platform? <a href="/platform-owner.html">Open platform-owner setup and console</a>. A separate private setup code is required.</p>
+      </div>
     </Show>
-  </>;
+  </div>;
 }
 function Access({ setup = false }) {
   const { isLoaded, isSignedIn } = useAuth();
@@ -130,23 +171,25 @@ function ClerkProviderWithRoutes({ renderPages }) {
   const [, setLocation] = useLocation();
   const [agency, setAgency] = useState(null);
   useEffect(() => { api('/api/session').then(setAgency).catch(() => {}); }, []);
-  const ink = '#1b1b1b';
+  const ink = '#20352f';
+  const muted = '#526760';
+  const authPrimary = agency?.branding?.primaryColor || '#276253';
   const appearance = {
     theme: shadcn,
     options: { logoPlacement: 'inside', logoLinkUrl: basePath || '/', logoImageUrl: `${window.location.origin}${basePath}/logo.svg` },
     variables: {
-      colorPrimary: agency?.branding?.primaryColor || '#005EA8', colorForeground: ink, colorMutedForeground: '#454545',
-      colorDanger: '#B50909', colorBackground: '#FFFFFF', colorInput: '#FFFFFF', colorInputForeground: ink, colorNeutral: ink,
-      fontFamily: 'system-ui, sans-serif', borderRadius: '4px',
+      colorPrimary: authPrimary, colorForeground: ink, colorMutedForeground: muted,
+      colorDanger: '#963F36', colorBackground: '#FBFCF8', colorInput: '#FFFFFF', colorInputForeground: ink, colorNeutral: ink,
+      fontFamily: '"Segoe UI", system-ui, -apple-system, sans-serif', borderRadius: '6px',
     },
     elements: {
       rootBox: { width: '100%', display: 'flex', justifyContent: 'center' },
       cardBox: { width: '440px', maxWidth: '100%', background: '#fff', borderRadius: '8px', overflow: 'hidden' },
       card: { boxShadow: 'none', border: 'none', background: 'transparent' }, footer: { background: 'transparent' },
-      headerTitle: { color: ink }, headerSubtitle: { color: '#454545' }, socialButtonsBlockButtonText: { color: ink },
-      formFieldLabel: { color: ink }, footerActionLink: { color: '#005EA8' }, footerActionText: { color: '#454545' },
-      dividerText: { color: '#454545' }, identityPreviewEditButton: { color: '#005EA8' }, formFieldSuccessText: { color: '#216E1F' },
-      alertText: { color: '#8B0A03' }, formFieldInput: { color: ink, background: '#fff' },
+      headerTitle: { color: ink }, headerSubtitle: { color: muted }, socialButtonsBlockButtonText: { color: ink },
+      formFieldLabel: { color: ink }, footerActionLink: { color: authPrimary }, footerActionText: { color: muted },
+      dividerText: { color: muted }, identityPreviewEditButton: { color: authPrimary }, formFieldSuccessText: { color: '#286247' },
+      alertText: { color: '#963F36' }, formFieldInput: { color: ink, background: '#fff' },
       formButtonPrimary: { minHeight: '44px', color: '#FFFFFF' },
       logoBox: { height: '48px' }, logoImage: { height: '48px', width: '160px', maxHeight: '48px', objectFit: 'contain' },
     },
@@ -168,8 +211,8 @@ function ClerkProviderWithRoutes({ renderPages }) {
     routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
   >
     <SessionBridge />
-    {renderPages && <div className="applicant-shell">
-      <header className="banner"><div className="banner-inner"><div className="banner-title">{agency?.agencyName || 'Agency'} staff access</div></div></header>
+    {renderPages && <div className="applicant-shell" style={agencyTheme(agency)}>
+      <header className="banner"><div className="banner-inner"><div className="banner-title">{agency?.agencyName || 'JAWN'} · Benefits workspace</div></div></header>
       <main className="applicant auth-main">
         <Switch>
           <Route path="/sign-in/*?"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /></Route>

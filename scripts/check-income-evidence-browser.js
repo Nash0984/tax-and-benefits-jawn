@@ -99,9 +99,9 @@ try {
   await send('DOM.setFileInputFiles', { nodeId: fileNode.nodeId, files: [uploadPath] });
   await wait("document.querySelector('.file-list')?.textContent.includes('Added')");
   await evaluate("document.querySelector('#app form').requestSubmit()");
-  await wait("document.querySelector('#app h1')?.textContent==='Review and send'");
+  await wait("document.querySelector('#app h1')?.textContent==='Review income information'");
   await evaluate("document.querySelector('#app form').requestSubmit()");
-  await wait("document.querySelector('#app h1')?.textContent.includes('Income received')");
+  await wait("document.querySelector('#app h1')?.textContent.includes('Income evidence received')");
   await evaluate("[...document.querySelectorAll('#app button')].find(b=>b.textContent==='Withdraw processing permission').click()");
   await wait("document.querySelector('#app')?.textContent.includes('Permission has been withdrawn')");
   await evaluate("document.querySelector('#renew-income-consent').click();document.querySelector('#renew-income-consent').closest('form').requestSubmit()");

@@ -3,7 +3,7 @@
 export function helpContactText(phone) {
   const value = typeof phone === 'string' ? phone.trim() : '';
   if ((value.match(/\d/g) ?? []).length < 7) {
-    return 'No support phone is configured for this development demo. Ask the person who supplied your access code for help.';
+    return 'No agency support phone is configured for this workspace. Ask the person who gave you your access code for assistance.';
   }
   return `Need help? Call ${value}.`;
 }

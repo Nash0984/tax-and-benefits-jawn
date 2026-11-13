@@ -88,12 +88,12 @@ try {
   assert.equal(await evaluate("document.querySelector('.program-card.source-review .action-link')===null"), true);
   await evaluate("document.querySelector('#clear-filters').click()");
 
-  await evaluate("document.querySelector('#simulation-program').value='phl-homestead';document.querySelector('#simulation-form').requestSubmit()");
+  await evaluate("document.querySelector('#routing-diagnostics').open=true;document.querySelector('#simulation-program').value='phl-homestead';document.querySelector('#simulation-form').requestSubmit()");
   await wait("!document.querySelector('#simulation-result').hidden");
   const simulated = await evaluate("document.querySelector('#simulation-result').textContent");
-  assert.match(simulated, /nothing was submitted/i);
+  assert.match(simulated, /synthetic test only/i);
   assert.match(simulated, /Not evaluated|not evaluated/i);
-  assert.match(simulated, /Sent to authorityNo/);
+   assert.match(simulated, /Authority receiptNot part of this test/);
 
   await evaluate("document.querySelector('#program-search').focus()");
   assert.equal(await evaluate("document.activeElement.id==='program-search'"), true);
@@ -104,11 +104,11 @@ try {
   }
   for (const path of ['/apply.html', '/partner.html']) {
     await send('Page.navigate', { url: `${app.baseUrl}${path}` });
-    const notice = path === '/apply.html' ? 'Development environment' : 'Development demo';
+    const notice = 'Development environment';
     await wait(`document.body.textContent.includes(${JSON.stringify(notice)})`);
     if (path === '/apply.html') {
       await wait("document.querySelector('#application-number')");
-      assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /or submit an official application/);
+       assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /official filing use agency-approved connections/i);
       assert.doesNotMatch(await evaluate("document.querySelector('#help-line').textContent"), /\[PHONE NUMBER\]/);
       await evaluate("document.querySelector('#application-number').focus()");
       await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
@@ -116,7 +116,7 @@ try {
       assert.equal(await evaluate("document.activeElement.id"), 'applicant-code');
     } else {
       await wait("document.querySelector('#partner-id')");
-      assert.match(await evaluate('document.body.textContent'), /not a state system/);
+      assert.match(await evaluate('document.body.textContent'), /official state reporting follows the agency.s configured state-system workflow/i);
     }
     for (const width of [390, 768, 1280]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
