@@ -40,6 +40,7 @@ import { registerApplicantRoutes } from './routes/applicantRoutes.js';
 import { registerSupportRoutes } from './routes/supportRoutes.js';
 import { registerCaseRoutes } from './routes/caseRoutes.js';
 import { createJurisdictionIncomeRules } from '../rules/jurisdictionIncomeRules.js';
+import { registerEntryRoutes } from './routes/entryRoutes.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -138,7 +139,7 @@ function checkRequestOrigin(request, allowedHostnames) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null, telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY, inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null }) {
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null, telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY, inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -262,6 +263,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     const runtime = {
       agencyId: profile.agencyId,
       profile,
+      hostnames: Object.freeze([...input.hostnames]),
       inboundPhoneNumbers: Object.freeze([...inboundPhoneNumbers]),
       inboundSmsEnabled,
       options: agencyOptions,
@@ -343,9 +345,13 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     }
   }, 60_000);
   retentionTimer.unref();
-  const fallbackAgencyId = defaultAgencyId ?? legacyProfile.agencyId;
-  if (!agencies.has(fallbackAgencyId)) throw new TypeError('The default agency must have a configured data store.');
-  const trustedHostnames = new Set(agencyByHostname.keys());
+  if (defaultAgencyId != null && !agencies.has(defaultAgencyId)) throw new TypeError('The default agency must have a configured data store.');
+  if (neutralHostnames.some((host) => normalizeHostHeader(host) !== host || agencyByHostname.has(host))) {
+    throw new TypeError('Neutral hosts must be exact and cannot belong to an agency.');
+  }
+  const trustedHostnames = new Set([...agencyByHostname.keys(), ...neutralHostnames]);
+  const neutralSignIns = createRateLimiter({ limit: rateLimits.signInsPerMinute ?? DEFAULT_RATE_LIMITS.signInsPerMinute, windowMs: 60000, clock });
+  const neutralPosts = createRateLimiter({ limit: rateLimits.publicPostsPerMinute ?? DEFAULT_RATE_LIMITS.publicPostsPerMinute, windowMs: 60000, clock });
   const pageSecurityHeaders = { ...SECURITY_HEADERS };
   if (preview) {
     pageSecurityHeaders['content-security-policy'] = SECURITY_HEADERS['content-security-policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self' https://replit.com https://*.replit.dev");
@@ -419,8 +425,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       return value[property];
     },
   });
-  const publicPosts = { hit: (...args) => currentRuntime().limiters.publicPosts.hit(...args) };
-  const signIns = { hit: (...args) => currentRuntime().limiters.signIns.hit(...args) };
+  const publicPosts = { hit: (...args) => (requestScope.getStore()?.limiters.publicPosts ?? neutralPosts).hit(...args) };
+  const signIns = { hit: (...args) => (requestScope.getStore()?.limiters.signIns ?? neutralSignIns).hit(...args) };
   const staffInvitations = { hit: (...args) => currentRuntime().limiters.staffInvitations.hit(...args) };
   const staffInvitationRecipients = { hit: (...args) => currentRuntime().limiters.staffInvitationRecipients.hit(...args) };
   // Public POST routes and sign-ins are counted independently for each agency.
@@ -437,6 +443,11 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
+  registerEntryRoutes({
+    publicRoute, agencies, runtimeForRequest: () => requestScope.getStore(), workspacePreferences, platformIdentity,
+    readJson, readCookie, sessionCookie, staffAuthMode, platformOwner, platformCookie: PLATFORM_COOKIE,
+    personCookie: PERSON_COOKIE, applicantCookie: APPLICANT_COOKIE, staffCookie: SESSION_COOKIE,
+  });
   registerSupportRoutes({
     route,
     adminRoute,
@@ -504,7 +515,13 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       throw new AppError(503, 'service_unavailable', 'The service is temporarily unavailable.');
     }
   });
-  publicRoute('GET', '/api/session', async (_match, request) => ({
+  publicRoute('GET', '/api/session', async (_match, request) => !requestScope.getStore() ? ({
+    status: 200, body: {
+      agencyId: null, agencyName: 'JAWN', user: null, ownerSetupRequired: false,
+      isPlatformOwner: Boolean(platformIdentity(request)), platformAccess: null,
+      staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
+    },
+  }) : ({
     status: 200,
     body: {
       agencyId: currentRuntime().agencyId,
@@ -842,6 +859,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       return { status: 200, body: partnerApiSpec ?? {} };
     });
     publicRoute('POST', '/api/partner/records', async (_match, request) => ({ status: 201, body: partners.submitRecord(await readJson(request)) }));
+    adminRoute('GET', '/api/admin/partners', async () => ({ status: 200, body: partners.listPartners() }));
     adminRoute('POST', '/api/admin/partners', async (_match, request, user) => ({ status: 201, body: partners.registerPartner(await readJson(request), user.displayName) }));
     adminRoute('POST', '/api/admin/partners/([A-Za-z0-9-]+)/status', async (match, request, user) => ({
       status: 200,
@@ -938,7 +956,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }
 
   async function serveStatic(request, response, pathname) {
-    const requested = pathname === '/' ? '/caseworker.html'
+    const requested = pathname === '/' ? (staffAuthMode === 'clerk' ? '/staff-auth.html' : '/caseworker.html')
       : pathname === '/programs' || pathname === '/programs/' ? '/programs/index.html'
         : pathname;
     const decoded = decodeURIComponent(requested);
@@ -966,7 +984,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       if (pathname.startsWith('/api/')) {
         const hostname = normalizeHostHeader(request.headers.host);
         let runtime = hostname ? agencyByHostname.get(hostname) : null;
-        if (!runtime) throw new AppError(403, 'agency_scope_required', 'This request has no verified agency scope.');
+        const neutralAllowed = pathname === '/api/session' || pathname === '/api/entry'
+          || pathname === '/api/entry/signout' || pathname.startsWith('/api/platform/');
         // Ordinary users remain exact-host scoped. Only a server-verified Clerk
         // platform owner with a host-bound, expiring audited grant may switch scope.
         request.platformAccess = null;
@@ -978,6 +997,9 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
             runtime = agencies.get(access.agencyId);
             request.platformAccess = access;
           }
+        }
+        if (!runtime && !(neutralHostnames.includes(hostname) && neutralAllowed)) {
+          throw new AppError(403, 'agency_scope_required', 'Choose an agency from the home page, then open its configured site.');
         }
         await requestScope.run(runtime, async () => {
           for (const candidate of routes) {
@@ -1015,6 +1037,12 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         return;
       }
       if (request.method !== 'GET' && request.method !== 'HEAD') throw new AppError(405, 'method_not_allowed', 'That method is not allowed.');
+      if (neutralHostnames.includes(normalizeHostHeader(request.headers.host))
+        && pathname.endsWith('.html') && !['/staff-auth.html', '/platform-owner.html'].includes(pathname)) {
+        response.writeHead(303, { ...SECURITY_HEADERS, location: '/?entry=choose-agency', 'cache-control': 'no-store' });
+        response.end();
+        return;
+      }
       await serveStatic(request, response, pathname);
     } catch (error) {
       if (error instanceof AppError) {

@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createStaffAuth } from '../src/auth/staffAuth.js';
+import { createWorkspacePreferences } from '../src/auth/workspacePreferences.js';
+import { createPlatformOwner, openPlatformDatabase, PLATFORM_ACCESS_MS } from '../src/platform/platformOwner.js';
+import { agencyEntryUrl } from '../src/server/routes/entryRoutes.js';
+import { startTestServer } from './helpers/startTestServer.js';
+
+async function fixture(t) {
+  let time = Date.parse('2026-11-06T15:00:00Z');
+  const clock = () => new Date(time);
+  const control = openPlatformDatabase(':memory:');
+  const preferences = createWorkspacePreferences({ db: control });
+  const platform = createPlatformOwner({ db: control, clock });
+  const app = await startTestServer({ signedIn: false, multiAgency: true, neutralEntry: true,
+    staffAuthMode: 'clerk', platformOwner: platform, workspacePreferences: preferences, clock });
+  let identity = null;
+  app.server.prependListener('request', (request) => { request.staffClerkId = identity; });
+  const host = 'maryland-demo.localhost';
+  const altHost = 'pennsylvania-demo.localhost';
+  const staff = createStaffAuth({ db: app.db, clock });
+  staff.createUser({ username: 'backup', displayName: 'Synthetic backup administrator', role: 'admin', password: 'correct-horse-battery' }, 'fixture');
+  staff.linkClerkAccount({ code: staff.issueClerkLink('tester', 'fixture').code }, 'user_First');
+  staff.linkClerkAccount({ code: staff.issueClerkLink('worker', 'fixture').code }, 'user_Second');
+  t.after(async () => { await app.close(); control.close(); });
+  return { ...app, control, platform, preferences, staff, host, altHost,
+    identify(id) { identity = id; }, advance(ms) { time += ms; },
+    select(agencyId = 'synthetic-demo', selectedHost = host) {
+      return app.call('/api/workspace/selection', { method: 'POST', headers: { host: selectedHost }, body: { agencyId } });
+    },
+  };
+}
+
+test('fresh entry is neutral; query, cookies and forwarded hosts cannot select Maryland', async (t) => {
+  const f = await fixture(t);
+  for (const headers of [{}, { 'x-forwarded-host': f.host, cookie: 'agencyId=synthetic-demo; ivs_session=old-browser-person' }]) {
+    const session = await f.call('/api/session?agencyId=synthetic-demo', { headers });
+    assert.equal(session.json.agencyId, null);
+    assert.equal(session.json.user, null);
+    assert.equal(session.json.branding, undefined);
+    const entry = await f.call('/api/entry?agencyId=synthetic-demo', { headers });
+    assert.equal(entry.json.currentAgencyId, null);
+    assert.equal(entry.json.resume, null);
+    assert.equal(entry.json.agencies.length, 10);
+    assert.equal(JSON.stringify(entry.json).includes('household'), false);
+    assert.equal((await f.call('/api/cases', { headers })).json.error, 'agency_scope_required');
+  }
+  assert.equal((await f.call('/apply.html')).status, 303);
+  assert.equal((await f.call('/api/session', { headers: { host: f.host } })).json.agencyId, 'synthetic-demo');
+  assert.equal((await f.call('/api/session', { headers: { host: f.altHost } })).json.agencyId, 'synthetic-alt');
+});
+
+test('personal explicit preference is host-bound, server-revalidated, and does not transfer between identities', async (t) => {
+  const f = await fixture(t);
+  assert.equal((await f.select()).status, 401);
+  f.identify('user_First');
+  assert.equal((await f.select('synthetic-alt')).status, 400);
+  assert.equal((await f.select('synthetic-alt', f.altHost)).status, 403);
+  assert.equal((await f.select()).status, 200);
+  const entry = await f.call('/api/entry');
+  assert.equal(entry.json.resume.agencyId, 'synthetic-demo');
+  assert.match(entry.json.resume.url, /^http:\/\/maryland-demo\.localhost:\d+\//);
+  f.identify('user_Second');
+  assert.equal((await f.call('/api/entry')).json.resume, null);
+  f.identify(null);
+  assert.equal((await f.call('/api/entry')).json.resume, null);
+  f.identify('user_First');
+  assert.equal((await f.call('/api/entry')).json.resume.agencyId, 'synthetic-demo');
+  f.staff.setDisabled('tester', true, 'fixture');
+  const revoked = await f.call('/api/entry');
+  assert.equal(revoked.json.resume, null);
+  assert.equal(revoked.json.preferenceStatus, 'unavailable');
+  assert.equal((await f.select()).status, 403);
+  f.staff.setDisabled('tester', false, 'fixture');
+  assert.equal((await f.call('/api/entry')).json.resume, null, 'enabling does not resurrect a removed preference');
+  const rows = f.control.prepare('SELECT * FROM workspace_preferences').all();
+  assert.equal(JSON.stringify(rows).includes('user_'), false);
+});
+
+test('missing preferences, cross-origin writes, unavailable hosts, and forged subjects fail safely', async (t) => {
+  const f = await fixture(t);
+  f.identify('user_First');
+  f.preferences.set('user_First', 'deleted-agency');
+  assert.equal((await f.call('/api/entry')).json.preferenceStatus, 'unavailable');
+  const wrongOrigin = await f.call('/api/workspace/selection', { method: 'POST', headers: { host: f.host, origin: 'https://evil.invalid' }, body: { agencyId: 'synthetic-demo' } });
+  assert.equal(wrongOrigin.status, 403);
+  const forged = await f.call('/api/workspace/selection', { method: 'POST', headers: { host: f.host }, body: { agencyId: 'synthetic-demo', userId: 'user_Second' } });
+  assert.equal(forged.status, 400);
+  assert.equal(agencyEntryUrl({ hostnames: [f.host] }, { headers: { host: 'preview.example.replit.dev', 'x-forwarded-host': f.host } }), null);
+  assert.equal(agencyEntryUrl({ hostnames: ['benefits.example.test'] }, { headers: { host: 'preview.example.replit.dev' } }), 'https://benefits.example.test/');
+});
+
+test('neutral owner entry requires explicit audited elevation; expired preferences cannot renew it', async (t) => {
+  const f = await fixture(t);
+  const setup = f.platform.issueSetup();
+  f.platform.claim({ code: setup.code }, 'user_Owner');
+  f.identify('user_Owner');
+  f.preferences.set('user_Owner', 'synthetic-alt');
+  assert.equal((await f.call('/api/entry')).json.resume, null);
+  assert.equal((await f.call('/api/platform/session')).json.isPlatformOwner, true);
+  const access = await f.call('/api/platform/access', { method: 'POST', body: { agencyId: 'synthetic-alt', reasonCode: 'case_review' } });
+  assert.equal(access.status, 201, access.text);
+  const cookie = access.headers.get('set-cookie').split(';')[0];
+  assert.equal((await f.call('/api/cases', { as: cookie })).status, 200);
+  assert.equal((await f.call('/api/session', { as: cookie })).json.agencyId, 'synthetic-alt');
+  assert.equal((await f.select()).status, 403);
+  f.advance(PLATFORM_ACCESS_MS + 1);
+  assert.equal((await f.call('/api/cases', { as: cookie })).status, 403);
+  assert.equal((await f.call('/api/entry', { as: cookie })).json.resume, null);
+  assert.equal((await f.call('/api/session', { as: cookie })).json.agencyId, null);
+});
+
+test('switch account revokes local applicant/person sessions and clears every context cookie', async (t) => {
+  const f = await fixture(t);
+  const issued = f.staff.signIn('tester', 'correct-horse-battery');
+  f.identify('user_First');
+  const signout = await f.call('/api/entry/signout', { method: 'POST', body: {}, headers: { host: f.host }, as: `ivs_session=${issued.token}` });
+  assert.equal(signout.status, 200, signout.text);
+  assert.equal(f.staff.userForToken(issued.token), null);
+  for (const name of ['ivs_session', 'ivs_person', 'ivs_applicant', '__Host-ivs_platform']) {
+    assert.ok(signout.headers.get('set-cookie').includes(`${name}=;`));
+  }
+  assert.equal((await f.call('/api/entry/signout', { method: 'POST', body: {} })).status, 200);
+});

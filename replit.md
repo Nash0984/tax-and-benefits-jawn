@@ -23,8 +23,8 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 
 ## Pages
 
-- `/` or `/caseworker.html`: caseworker page (requires staff sign-in).
-- `/`: public landing page; signed-in users continue through agency authorization.
+- `/`: neutral workspace selector; active identity is displayed and continuation is deliberate.
+- `/caseworker.html`: caseworker page on an explicitly configured agency host (requires staff sign-in).
 - `/sign-in` and `/sign-up`: branded Clerk staff identity screens, including callback subpaths.
 - `/signin.html`: compatibility redirect to Clerk sign-in.
 - `/staff-access`: connect a verified Clerk identity to an approved agency staff account.
@@ -85,13 +85,19 @@ administration. Historical free-form actors that cannot be resolved safely are l
 **Agency operator (legacy record)**, and missing accounts are explicitly unavailable.
 The original audit records and hash chain are not modified by viewing history.
 
-For another configured agency, use its ID (for example `synthetic-alt`) and open that agency's hostname. The Replit preview selects `synthetic-demo`; its setup form cannot use another agency's code. Owner access never spans agency stores.
+For a configured agency, pass its ID explicitly (for example `--agency synthetic-alt`) and open that agency's hostname. The Replit preview and loopback hosts are neutral, with no agency setup scope. Agency-owner access never spans stores; only the independent platform owner may request audited temporary agency access.
 
 ## Agency routing, storage and safety
 
-The first start seeds fictional cases into the default synthetic agency's SQLite database. Each configured agency uses a separate database and upload folder. The existing `data/app.db` stays assigned to `synthetic-demo`; other agencies use `data/agencies/<agencyId>/`. The entire `data/` folder is ignored by Git. Do not move or migrate the existing database as part of setup.
+The first start seeds fictional cases into each configured synthetic agency's SQLite database. No agency is a startup default. Each configured agency uses a separate database and upload folder. The existing `data/app.db` stays assigned to `synthetic-demo`; other agencies use `data/agencies/<agencyId>/`. The entire `data/` folder is ignored by Git. Do not move or migrate the existing database as part of setup.
 
-Tenant selection is based on an exact configured hostname. Local `localhost` and the Replit preview map to the default profile; the synthetic profile hostnames are also configured for local checks. The server ignores caller-supplied agency IDs and forwarded-host headers when selecting tenant data. See `docs/agency-tenancy.md` for the data layout and staff-admin commands.
+Tenant selection is based on an exact configured hostname. Local loopback and Replit preview hosts provide neutral entry, not Maryland or another implicit agency. Named `.localhost` hosts support local checks; they are not public preview destinations. The selector fails explicitly when an agency has no reachable configured public host. Platform owners can still use audited access in preview; ordinary agency journeys require a configured, reachable agency host. The server ignores caller-supplied agency IDs and forwarded-host headers when selecting tenant data. See `docs/agency-tenancy.md` for the data layout and staff-admin commands.
+
+Authenticated staff may explicitly remember their own current authorized agency. The central preference stores only a hashed identity key and agency ID, never credentials, case details or grants. Every resume offer rechecks active agency membership and a validated destination. Entry never signs in a remembered user or auto-redirects into their workspace. Revoked/missing membership discards the preference; platform-owner preferences never renew elevation. Sign-out clears and revokes host-local applicant/person/staff sessions and ends current audited access before Clerk sign-out. Each agency host has its own cookies; a person must sign out of each separately opened applicant/person session before sharing a device.
+
+Reviewers can start the consent handoff before evidence exists using **Help a person manage partner consent** on `/review.html`. Agency administrators can **Register or suspend community partners** there using verified organization types and public keys only. Private signing keys remain with the partner. These are separate from consent, evidence review, and final benefit decisions.
+
+Run `node scripts/check-safe-entry-role-browser.js` for isolated neutral entry, explicit navigation, per-identity restore/revocation/switching, partner onboarding, consent handoff, signed evidence and review, denied administrator access, case recovery, keyboard labels/focus, and phone/tablet/desktop checks. It supplies the verified Clerk boundary in its test-only gateway and does not test live Clerk sign-in.
 
 Use synthetic data only. This setup is for development, not an agency production deployment. Applicant routes require an application number and a one-time code issued by staff after identity verification. Codes and sessions are application- and agency-scoped, separate from staff and consent sessions. Do not enter real household, income, health, or identity information.
 

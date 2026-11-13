@@ -9,9 +9,9 @@ import { CLERK_PROXY_PATH, clerkProxyMiddleware, getClerkProxyHost } from './cle
 import { normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
 
-export function createClerkGateway({ router, tenants, publicDirectory, preview }) {
+export function createClerkGateway({ router, tenants, neutralHostnames = [], publicDirectory, preview }) {
   if (!process.env.CLERK_SECRET_KEY || !process.env.CLERK_PUBLISHABLE_KEY) throw new Error('Clerk must be provisioned before starting the app.');
-  const hosts = new Set(tenants.flatMap((tenant) => tenant.hostnames));
+  const hosts = new Set([...tenants.flatMap((tenant) => tenant.hostnames), ...neutralHostnames]);
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {

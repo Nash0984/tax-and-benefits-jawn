@@ -121,7 +121,7 @@ try {
       if (await evaluate(expression)) return;
       await delay(50);
     }
-    console.error(await evaluate(`({notice:document.querySelector('#page-notice')?.textContent,status:document.querySelector('#create-status')?.textContent,invalid:Array.from(document.querySelectorAll('#create-form :invalid')).map(el=>el.id),busy:document.querySelector('#create-submit')?.disabled})`));
+    console.error(await evaluate(`({path:location.pathname,title:document.title,headings:[...document.querySelectorAll('h1,h2')].map(el=>el.textContent),body:document.body.textContent.slice(0,800),notice:document.querySelector('#page-notice')?.textContent,status:document.querySelector('#create-status')?.textContent,invalid:Array.from(document.querySelectorAll('#create-form :invalid')).map(el=>el.id),busy:document.querySelector('#create-submit')?.disabled})`));
     throw new Error(`UI condition timed out: ${expression}`);
   };
   const key = async (key, code, windowsVirtualKeyCode) => {
@@ -139,9 +139,14 @@ try {
   await send('Page.navigate', { url: `${baseUrl}/signin.html?next=%2F%2Fevil.example` });
   await wait("!!document.querySelector('#username')");
   await evaluate(`document.querySelector('#username').value='tester';document.querySelector('#password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('form').requestSubmit();`);
+  await wait("window.location.pathname==='/' && document.querySelector('#username')===null");
+  // The Clerk-mode test fixture cannot mirror local password auth into its
+  // separate identity provider. After the explicit fixture sign-in, exercise
+  // the real agency screen with its authenticated local session cookie.
+  await send('Page.navigate', { url: `${baseUrl}/caseworker.html` });
   await wait("!!document.querySelector('.queue-row')");
   assert.equal(await evaluate(`window.location.origin === ${JSON.stringify(new URL(baseUrl).origin)}`), true);
-  assert.equal(await evaluate("window.location.pathname === '/'"), true);
+  assert.equal(await evaluate("window.location.pathname === '/caseworker.html'"), true);
   assert.equal(await evaluate("!document.querySelector('#staff-management-link').hidden"), true);
   await evaluate("document.querySelector('#staff-management-link').click()");
   await wait("document.querySelectorAll('.staff-row').length === 2");

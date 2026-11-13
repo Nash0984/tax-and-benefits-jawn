@@ -98,12 +98,16 @@ async function showConsents() {
 signOutButton.addEventListener('click', async () => {
   try {
     await api('/api/person/signout', { method: 'POST', body: {} });
-  } catch {
-    // the session may already have ended; show the sign-in page either way
+  } catch (error) {
+    app.replaceChildren(h('h1', {}, 'Sign-out could not be confirmed'),
+      note('error', 'Keep this device private', `${error.message} Retry Sign out before giving the device to another person.`));
+    return;
   }
   signInView();
 });
 
+async function start() {
+try {
 const session = await api('/api/person/session');
 applyAgencyBranding(session);
 document.getElementById('agency-title').textContent = `${session.agencyName} consent`;
@@ -111,3 +115,10 @@ document.title = `${session.agencyName} consent`;
 document.getElementById('help-line').textContent = helpContactText(session.helpPhone);
 if (session.person) await showConsents().catch(() => signInView());
 else signInView();
+} catch (error) {
+  app.replaceChildren(h('h1', {}, 'Consent choices unavailable'), note('error', 'Could not load this agency', error.message),
+    h('button', { type: 'button', class: 'button button-secondary', onclick: start }, 'Retry'),
+    h('p', {}, h('a', { href: '/' }, 'Choose an agency or ask for a new access code')));
+}
+}
+start();

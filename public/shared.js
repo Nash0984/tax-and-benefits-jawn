@@ -60,6 +60,7 @@ export async function api(path, { method = 'GET', body, headers = {}, rawBody } 
   }
   if (response.status === 403 && data?.error === 'staff_access_required') window.location.href = '/staff-access';
   if (response.status === 403 && data?.error === 'platform_access_required') window.location.href = '/platform-owner.html';
+  if (response.status === 403 && data?.error === 'agency_scope_required') window.location.href = '/?entry=choose-agency';
   if (!response.ok) {
     throw new ApiError(response.status, data?.error ?? 'error', data?.message ?? 'Something went wrong. Try again.', data?.details);
   }
@@ -77,6 +78,10 @@ function darkenHex(color, factor = 0.78) {
 }
 
 export function applyAgencyBranding(session) {
+  const header = document.querySelector('.banner-tools, #owner-header-tools');
+  if (header && !document.getElementById('choose-workspace-link')) {
+    header.append(h('a', { id: 'choose-workspace-link', class: 'banner-link', href: '/' }, 'Workspace home'));
+  }
   const demoText = agencyDemoNotice(session);
   let demoNotice = document.getElementById('agency-demo-notice');
   if (demoText) {
@@ -163,6 +168,8 @@ export async function requireStaff() {
 
 export function wireSignOut(button) {
   button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
     const session = await api('/api/session');
     if (session.staffAuthProvider === 'clerk') {
       const client = await import('/auth-build/staff-auth.js');
@@ -173,14 +180,22 @@ export function wireSignOut(button) {
       }
       return;
     }
-    try {
-      await api('/api/auth/signout', { method: 'POST', body: {} });
-    } catch {
-      // the session may already have ended; go to the sign-in page either way
+    await api('/api/entry/signout', { method: 'POST', body: {} });
+    window.location.href = '/';
+    } catch (error) {
+      let feedback = document.getElementById('signout-error');
+      if (!feedback) {
+        feedback = h('p', { id: 'signout-error', class: 'message message-error', role: 'alert' });
+        button.closest('header, aside')?.after(feedback);
+      }
+      feedback.textContent = `Sign-out did not finish. ${error.message} Do not hand this device to another person yet. Retry Sign out.`;
+      button.disabled = false;
     }
-    window.location.href = '/signin.html';
   });
 }
+
+// A restored browser snapshot must not display a previous account's case page.
+if (typeof window !== 'undefined') window.addEventListener('pageshow', (event) => { if (event.persisted) window.location.reload(); });
 
 export const dollars = (amount) => `$${Number(amount).toLocaleString('en-US')}`;
 

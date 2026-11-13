@@ -37,7 +37,7 @@ function sendJson(response, status, body, requestId) {
  * Ordinary tenant selection never trusts a path, query, body, or forwarding header.
  * Audited platform-owner elevation is validated separately inside the dispatcher.
  */
-export function createAgencyRouter({ tenants, aliases = {}, healthCheck }) {
+export function createAgencyRouter({ tenants, aliases = {}, healthCheck, neutralHostnames = [], entryServer = null }) {
   if (!Array.isArray(tenants) || tenants.length === 0) throw new TypeError('At least one agency server is required.');
   const byAgencyId = new Map();
   const byHostname = new Map();
@@ -62,12 +62,16 @@ export function createAgencyRouter({ tenants, aliases = {}, healthCheck }) {
     }
     byHostname.set(hostname, tenant);
   }
+  if (neutralHostnames.some((host) => normalizeHostHeader(host) !== host || byHostname.has(host)) || (neutralHostnames.length && !entryServer)) {
+    throw new TypeError('Neutral hosts must be exact, unassigned, and have an entry server.');
+  }
 
   return createHttpServer((request, response) => {
     const hostname = normalizeHostHeader(request.headers.host);
     const tenant = hostname ? byHostname.get(hostname) : null;
+    const neutral = neutralHostnames.includes(hostname);
     const requestId = randomUUID();
-    if (!tenant) {
+    if (!tenant && !neutral) {
       sendJson(response, 421, {
         error: 'agency_host_not_configured',
         message: 'This agency site is not configured.',
@@ -78,7 +82,7 @@ export function createAgencyRouter({ tenants, aliases = {}, healthCheck }) {
 
     if ((request.method === 'GET' || request.method === 'HEAD') && request.url === '/healthz') {
       try {
-        tenant.db.prepare('SELECT 1 AS healthy').get();
+        if (tenant) tenant.db.prepare('SELECT 1 AS healthy').get();
         healthCheck?.();
         sendJson(response, 200, { status: 'ok', requestId }, requestId);
       } catch {
@@ -88,6 +92,6 @@ export function createAgencyRouter({ tenants, aliases = {}, healthCheck }) {
     }
 
     request.requestId = requestId;
-    tenant.server.emit('request', request, response);
+    (neutral ? entryServer : tenant.server).emit('request', request, response);
   });
 }

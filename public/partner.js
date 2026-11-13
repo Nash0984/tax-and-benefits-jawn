@@ -25,16 +25,18 @@ function addRow(row) {
   const line = row.line ?? state.nextLine;
   state.nextLine = Math.max(state.nextLine, line) + 1;
   state.rows.push({ kind: 'hours', approved: false, result: null, ...row, line });
+  state.confirmed = false;
 }
 
 // Step 1: who is sending
 function identitySection() {
   const status = h('p', { class: 'section-note', role: 'status' }, 'No key loaded.');
   const partnerId = h('input', { class: 'input', id: 'partner-id', name: 'partnerId', type: 'text', autocomplete: 'off', placeholder: 'food-bank-12' });
-  partnerId.addEventListener('input', () => { state.partnerId = partnerId.value.trim(); render(); });
+  partnerId.addEventListener('input', () => { state.partnerId = partnerId.value.trim(); state.confirmed = false; render(); });
   const keyFile = h('input', { class: 'input input-wide', id: 'key-file', type: 'file', accept: '.key,.pem,text/plain' });
   keyFile.addEventListener('change', async () => {
     state.key = null;
+    state.confirmed = false;
     const file = keyFile.files[0];
     if (!file) { status.textContent = 'No key loaded.'; render(); return; }
     try {
@@ -49,7 +51,10 @@ function identitySection() {
     h('div', { class: 'form-grid' },
       field('partner-id', 'Partner ID', partnerId, 'The ID registered for your synthetic test organization.'),
       field('key-file', 'Private key file', keyFile, 'The test .key file from partner-sign.js. This app holds the matching public key.')),
-    status);
+    status, h('button', { type: 'button', class: 'button button-secondary', onclick: () => {
+      state.key = null; state.partnerId = ''; state.rows = []; state.confirmed = false;
+      keyFile.value = ''; partnerId.value = ''; status.textContent = 'Partner key and draft rows cleared from this page.'; render();
+    } }, 'Clear key and drafts'));
 }
 
 // Step 2: the sheet
@@ -140,6 +145,7 @@ function reviewSection() {
       }
       row.approved = row.result.ok ? false : row.approved;
     }
+    state.confirmed = false;
     render();
   });
   const table = rows.length === 0 ? h('p', { class: 'section-note' }, 'No rows yet.') : h('div', { class: 'table-wrap' }, h('table', { class: 'sheet' },
@@ -151,12 +157,15 @@ function reviewSection() {
       const verdict = row.result ? h('span', { class: `chip ${row.result.ok ? 'chip-done' : 'chip-check'}` }, row.result.text)
         : problems.length > 0 ? h('span', {}, h('span', { class: 'chip chip-check' }, 'Fix first'), ' ', problems.join(' '))
         : h('span', { class: 'chip chip-ready' }, 'Ready to approve');
-      return h('tr', {}, h('td', {}, box), h('td', {}, String(row.line)), h('td', {}, row.personId || '(blank)'), h('td', {}, describe(row)), h('td', {}, verdict));
+      return h('tr', {}, h('td', {}, box), h('td', {}, String(row.line)), h('td', {}, row.personId || '(blank)'), h('td', {}, describe(row)), h('td', {}, verdict,
+        !row.result?.ok ? h('button', { type: 'button', class: 'button button-secondary', 'aria-label': `Remove row ${row.line}`, onclick: () => {
+          state.rows = state.rows.filter((entry) => entry !== row); state.confirmed = false; render();
+        } }, 'Remove') : null));
     }))));
   const approveAll = h('button', { class: 'button button-secondary', type: 'button' }, 'Approve every row that passes');
   approveAll.addEventListener('click', () => { for (const row of rows) if (!row.result?.ok && problemsFor(row).length === 0) row.approved = true; render(); });
   return h('section', { class: 'section' }, h('h2', {}, '3. Review and submit for agency review'),
-    h('p', { class: 'section-note' }, 'Rows with a problem cannot be approved. Fix them in the sheet and load it again, or type them by hand. The platform checks the signature, partner type, consent and rules on every row. Acceptance confirms staff review; verify official reporting through the agency’s state-system record.'),
+    h('p', { class: 'section-note' }, 'Rows with a problem cannot be approved. Remove and re-enter a row, or fix the sheet and load it again. The platform checks the signature, partner type, consent and rules on every row. Acceptance only records evidence for staff review; it is not a final decision or official reporting through the agency’s state system.'),
     table,
     h('div', { class: 'button-row' }, approveAll),
     h('label', { class: 'check' }, confirm, 'These rows come from our own records, and the people named agreed to share them with us.'),
@@ -168,14 +177,23 @@ function render() {
   reviewHost.replaceChildren(reviewSection());
 }
 
+async function loadRules() {
 try {
   const session = await api('/api/session');
   applyAgencyBranding(session);
   document.getElementById('agency-title').textContent = `${session.agencyName} Partner workspace`;
   document.title = `${session.agencyName} · Partner evidence`;
   state.rules = await api('/api/partner/rules');
+  const activity = document.getElementById('h-activity');
+  if (activity) activity.replaceChildren(...state.rules.activities.map((a) => h('option', { value: a.code }, `${a.label} (${a.code})`)));
+  const exemption = document.getElementById('x-code');
+  if (exemption) exemption.replaceChildren(...state.rules.exemptions.filter((item) => !HELD_BACK.has(item.code)).map((item) => h('option', { value: item.code }, item.label)));
+  live.replaceChildren();
 } catch (error) {
-  live.replaceChildren(message('error', 'Could not load the rules', error.message));
+  live.replaceChildren(message('error', 'Could not load the rules', error.message),
+    h('button', { type: 'button', class: 'button button-secondary', onclick: async () => { await loadRules(); render(); } }, 'Retry loading rules'));
 }
+}
+await loadRules();
 sections.replaceChildren(identitySection(), sheetSection(), exemptionSection(), reviewHost, live);
 render();

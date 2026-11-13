@@ -1,6 +1,7 @@
 // Staff review of partner records. Nothing a partner sends counts until staff approve it here.
 // The queue is oldest first. No score orders it, so a claim is never ranked by a guess about the person.
 import { h, api, applyAgencyBranding, formatDateTime, requireStaff, wireSignOut } from './shared.js';
+import { consentAccessEntry, partnerAdministration } from './partnerAccess.js';
 
 const state = { filter: 'pending', records: [], selected: null, ledger: null, busy: false };
 const endingSoon = h('section', { class: 'section' });
@@ -23,7 +24,7 @@ const statusChip = (status) => h('span', { class: `chip ${STATUS_CHIP.get(status
 
 function renderQueue() {
   queueSummary.textContent = state.records.length === 0 ? 'Nothing here.' : `${state.records.length} ${state.records.length === 1 ? 'record' : 'records'}, oldest first.`;
-  queueList.replaceChildren(...state.records.map((record) => {
+  queueList.replaceChildren(...(state.records.length ? state.records.map((record) => {
     const button = h('button', { type: 'button', class: 'queue-row queue-row-stack', 'aria-current': state.selected && keyOf(state.selected) === keyOf(record) ? 'true' : 'false' },
       h('span', { class: 'queue-row-name' }, record.partnerName),
       h('span', { class: 'queue-row-meta' }, describe(record)),
@@ -31,7 +32,9 @@ function renderQueue() {
       statusChip(record.reviewStatus));
     button.addEventListener('click', () => select(record));
     return button;
-  }));
+  }) : [h('p', { class: 'section-note', role: 'status' }, state.filter === 'pending'
+    ? 'No records are waiting. Partners need the person’s consent before submitting; new records will appear here for human review.'
+    : `No ${state.filter} records are available. Choose another status or check again later.`)]));
 }
 
 function messageBox(kind, title, text) {
@@ -117,9 +120,13 @@ async function select(record) {
   renderQueue();
   render();
   try {
-    state.ledger = await api(`/api/admin/people/${record.personId}/ledger`);
+    const ledger = await api(`/api/admin/people/${record.personId}/ledger`);
+    if (keyOf(state.selected ?? {}) !== keyOf(record)) return;
+    state.ledger = ledger;
   } catch (error) {
-    detail.append(messageBox('error', 'Could not load the ledger', error.message));
+    if (keyOf(state.selected ?? {}) !== keyOf(record)) return;
+    detail.append(messageBox('error', 'Could not load the ledger', error.message),
+      h('button', { type: 'button', class: 'button button-secondary', onclick: () => select(record) }, 'Retry ledger'));
     return;
   }
   render();
@@ -151,12 +158,18 @@ function render() {
 }
 
 async function load(keepKey) {
+  queueList.setAttribute('aria-busy', 'true');
+  queueSummary.textContent = 'Loading partner records…';
   try {
     state.records = (await api(`/api/admin/partner-records?status=${state.filter}`)).records;
   } catch (error) {
-    queueSummary.textContent = error.message;
+    queueSummary.textContent = 'Partner records could not be loaded.';
+    queueList.replaceChildren(messageBox('error', 'Could not load records', error.message),
+      h('button', { type: 'button', class: 'button button-secondary', onclick: () => load(keepKey) }, 'Retry records'));
+    queueList.setAttribute('aria-busy', 'false');
     return;
   }
+  queueList.setAttribute('aria-busy', 'false');
   const same = keepKey ? state.records.find((r) => keyOf(r) === keepKey) : null;
   state.selected = same ?? state.selected;
   if (state.selected && !state.records.some((r) => keyOf(r) === keyOf(state.selected))) {
@@ -177,7 +190,8 @@ async function loadEndingSoon() {
       consents.length === 0 ? h('p', { class: 'section-note' }, 'None.') : h('div', { class: 'box' }, consents.map((consent) => row(`${consent.partnerName}, person ${consent.personId}`, `through ${day(consent.expiresAt)}`))),
       h('p', { class: 'section-note' }, 'After a consent ends the partner can no longer send records for that person. The person can give it again for up to a year.'));
   } catch (error) {
-    endingSoon.replaceChildren(messageBox('error', 'Could not load consents', error.message));
+    endingSoon.replaceChildren(messageBox('error', 'Could not load consents', error.message),
+      h('button', { type: 'button', class: 'button button-secondary', onclick: loadEndingSoon }, 'Retry consent status'));
   }
 }
 
@@ -187,6 +201,8 @@ document.getElementById('agency-title').textContent = `${session.agencyName} Par
 document.title = `${session.agencyName} Partner Review`;
 document.getElementById('reviewer-name').textContent = session.user.displayName;
 wireSignOut(document.getElementById('sign-out'));
+document.getElementById('page').before(h('section', { class: 'applicant', 'aria-label': 'Partner and person access' },
+  consentAccessEntry(), session.user.role === 'admin' ? partnerAdministration() : null));
 render();
 loadEndingSoon();
 load();

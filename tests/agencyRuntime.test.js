@@ -10,7 +10,8 @@ const runtime = JSON.parse(readFileSync(new URL('../config/agency-runtime.json',
 
 test('runtime binds only validated synthetic profiles to exact unique hostnames', () => {
   const configured = createAgencyRuntime({ profiles, runtime });
-  assert.equal(configured.defaultAgencyId, 'synthetic-demo');
+  assert.equal(configured.defaultAgencyId, null);
+  assert.deepEqual(configured.neutralHostnames, ['localhost', '127.0.0.1', '[::1]']);
   assert.deepEqual(configured.agencies.slice(0, 2).map((agency) => agency.agencyId), ['synthetic-demo', 'synthetic-alt']);
   assert.equal(configured.agencies.length, 10);
   assert.equal(new Set(configured.agencies.map(({ profile }) => profile.stateCode)).size, 10);
@@ -71,7 +72,7 @@ test('runtime refuses unconfigured agencies, duplicate hostnames, and live profi
   );
   const duplicateHost = {
     ...runtime,
-    agencies: runtime.agencies.map((agency, index) => index === 1 ? { ...agency, hostnames: ['localhost'] } : agency),
+    agencies: runtime.agencies.map((agency, index) => index === 1 ? { ...agency, hostnames: ['maryland-demo.localhost'] } : agency),
   };
   assert.throws(() => createAgencyRuntime({ profiles, runtime: duplicateHost }), /assigned to more than one agency/);
 

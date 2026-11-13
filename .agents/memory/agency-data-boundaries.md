@@ -17,9 +17,9 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **Rule:** Maryland must never be the default loaded account or agency. Every product role must have explicit frontend and backend workflows, checked for technical correctness, domain logic, visual consistency, accessibility, and human-centered usability.
 
-**Why:** The owner explicitly required a non-Maryland default and end-to-end role-specific workflows, not merely different role labels or hidden buttons.
+**Why:** The owner explicitly required a non-Maryland default and end-to-end role-specific workflows, not merely different role labels or hidden buttons. They reiterated that usability matters alongside safety for all of these workflows.
 
-**How to apply:** Check startup, host routing, agency selection, rule bindings, session restoration, and visible branding together. Preserve Maryland as an explicitly selected supported jurisdiction; do not satisfy the requirement by relabeling its existing data or silently weakening agency isolation.
+**How to apply:** Check startup, host routing, agency selection, rule bindings, session restoration, and visible branding together. For every role, check discoverability, understandable status, next actions, handoffs, error recovery and preservation of entered work as well as permissions. Preserve Maryland as an explicitly selected supported jurisdiction; do not satisfy the requirement by relabeling its existing data or silently weakening agency isolation.
 
 **Rule:** Entry should depend on the returning user's own context, with neutral entry and agency selection as the default when no valid personal selection exists.
 

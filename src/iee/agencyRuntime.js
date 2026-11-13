@@ -24,8 +24,8 @@ function normalizeHostname(value) {
 export function createAgencyRuntime({ profiles, runtime }) {
   const agencyProfiles = listAgencyProfiles(profiles);
   if (runtime === null || typeof runtime !== 'object' || Array.isArray(runtime)
-    || Object.keys(runtime).sort().join(',') !== 'agencies,defaultAgencyId') {
-    throw invalid('Agency runtime configuration must contain only agencies and defaultAgencyId.');
+    || Object.keys(runtime).some((key) => !['agencies', 'defaultAgencyId', 'neutralHostnames'].includes(key))) {
+    throw invalid('Agency runtime configuration must contain agencies, defaultAgencyId, and optional neutralHostnames.');
   }
   if (!Array.isArray(runtime.agencies) || runtime.agencies.length === 0) {
     throw invalid('At least one runtime agency is required.');
@@ -85,9 +85,13 @@ export function createAgencyRuntime({ profiles, runtime }) {
     });
   });
 
-  if (!seenIds.has(runtime.defaultAgencyId)) throw invalid('defaultAgencyId must name a configured runtime agency.');
+  if (runtime.defaultAgencyId !== null && !seenIds.has(runtime.defaultAgencyId)) throw invalid('defaultAgencyId must be null or name a configured runtime agency.');
+  if (!Array.isArray(runtime.neutralHostnames ?? [])) throw invalid('neutralHostnames must be an array.');
+  const neutralHostnames = [...new Set((runtime.neutralHostnames ?? []).map(normalizeHostname))];
+  if (neutralHostnames.some((hostname) => seenHosts.has(hostname))) throw invalid('Neutral hostnames cannot be assigned to an agency.');
   return Object.freeze({
     defaultAgencyId: runtime.defaultAgencyId,
+    neutralHostnames: Object.freeze(neutralHostnames),
     agencies: Object.freeze(agencies),
   });
 }

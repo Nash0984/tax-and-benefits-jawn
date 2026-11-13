@@ -29,15 +29,28 @@ function showNotice(kind, title, text) {
 }
 
 async function run(action) {
+  if (state.busy) return;
+  state.busy = true;
+  detailRoot.setAttribute('aria-busy', 'true');
   try {
     await action();
   } catch (error) {
     if (error instanceof ApiError) {
       showNotice('error', 'That did not work', error.message);
-      if (error.details?.calculated !== undefined || error.details?.rulesEvaluation || error.status === 409) await refresh({ keepNotice: true });
+      if (error.details?.calculated !== undefined || error.details?.rulesEvaluation || error.status === 409) {
+        try { await refresh({ keepNotice: true }); } catch { /* Keep the original actionable error. */ }
+      } else {
+        renderNotice();
+        return; // Keep the user's entered facts so they can correct and retry.
+      }
     } else {
-      throw error;
+      showNotice('error', 'Could not complete this action', 'Try again. Your saved case has not been replaced.');
+      renderNotice();
+      return;
     }
+  } finally {
+    state.busy = false;
+    detailRoot.setAttribute('aria-busy', 'false');
   }
   renderAll();
 }
@@ -73,6 +86,7 @@ function renderQueue() {
   const ready = state.cases.filter((item) => item.status === 'ready').length;
   queueSummary.textContent = `${ready} ready to decide, ${waiting} need your check`;
   queueList.replaceChildren(
+    state.cases.length === 0 ? h('p', { class: 'section-note', role: 'status' }, 'No cases in this workspace. Ask your agency administrator about intake or refresh the queue.') : null,
     ...state.cases.map((item) =>
       h(
         'button',
@@ -500,16 +514,6 @@ function disclosureForm(summaryText, label, buttonText, onSubmit) {
 function decisionBar(detail) {
   const { calculation } = detail;
   const bar = h('section', { class: 'decision', 'aria-labelledby': 'decision-heading' }, h('h2', { id: 'decision-heading' }, '3. Decision'));
-  if (state.notice) {
-    bar.append(
-      h(
-        'div',
-        { class: `message message-${state.notice.kind}`, role: state.notice.kind === 'error' ? 'alert' : 'status' },
-        h('strong', {}, state.notice.title),
-        h('p', {}, state.notice.text),
-      ),
-    );
-  }
 
   if (detail.status === 'with_supervisor') {
     bar.append(
@@ -658,6 +662,20 @@ function renderDetail() {
 function renderAll() {
   renderQueue();
   renderDetail();
+  renderNotice();
+}
+
+function renderNotice() {
+  let region = document.getElementById('case-feedback');
+  if (!region) {
+    region = h('section', { id: 'case-feedback', 'aria-label': 'Case action feedback' });
+    detailRoot.prepend(region);
+  }
+  region.replaceChildren(state.notice ? h('div', {
+    class: `message message-${state.notice.kind}`, role: state.notice.kind === 'error' ? 'alert' : 'status',
+  }, h('strong', {}, state.notice.title), h('p', {}, state.notice.text),
+  state.notice.kind === 'error' ? h('button', { type: 'button', class: 'button button-secondary',
+    onclick: () => run(async () => { await refresh(); }) }, 'Reload saved case and queue') : null) : '');
 }
 
 document.getElementById('verify-audit').addEventListener('click', async () => {
@@ -680,6 +698,8 @@ document.getElementById('staff-management-link').hidden = !(session.user.isOwner
 document.getElementById('ai-provider-settings-link').hidden = session.user.role !== 'admin';
 document.getElementById('policy-control-link').hidden = session.user.role !== 'admin';
 document.title = `${session.agencyName} Case Manager`;
+queueSummary.after(h('button', { type: 'button', class: 'button button-secondary',
+  onclick: () => run(async () => { await refresh(); }) }, 'Refresh queue'));
 
 const fromHash = /^#case-(\d+)$/.exec(location.hash);
 await run(async () => {

@@ -23,7 +23,7 @@ export async function startTestServer({
   signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false,
   staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail,
   seedDocumentRetentionPolicy = true, telnyxWebhookPublicKey, inboundPhoneNumbersByAgency, inboundSmsEnabledByAgency,
-  jurisdictionIncomeSources = null,
+  jurisdictionIncomeSources = null, neutralEntry = false, workspacePreferences,
 } = {}) {
   const db = openDatabase(':memory:');
   const uploads = mkdtempSync(join(tmpdir(), 'income-uploads-'));
@@ -65,6 +65,10 @@ export async function startTestServer({
       }
       return {
         ...agency,
+        // Legacy role tests deliberately target a tenant on loopback. Neutral
+        // entry tests opt in to the production routing instead.
+        hostnames: agency.agencyId === 'synthetic-demo' && !neutralEntry
+          ? [...agency.hostnames, 'localhost', '127.0.0.1', '[::1]'] : agency.hostnames,
         options: { ...agency.options, helpPhone: '555-0100' },
         db: tenantDb,
         documentStore: createDocumentStore(tenantUploads),
@@ -75,6 +79,8 @@ export async function startTestServer({
   }
   const server = createServer({
     staffAuthMode,
+    ...(neutralEntry ? { neutralHostnames: ['localhost', '127.0.0.1', '[::1]'] } : {}),
+    workspacePreferences,
     ...(multiAgency ? { tenants, defaultAgencyId } : { db }),
     ruleSets: rules,
     abawdRules: partnerRules,

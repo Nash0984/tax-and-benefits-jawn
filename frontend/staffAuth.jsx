@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ClerkProvider, SignIn, SignUp, Show, useAuth, useClerk } from '@clerk/react';
+import { ClerkProvider, SignIn, SignUp, useAuth, useClerk } from '@clerk/react';
 import { publishableKeyFromHost } from '@clerk/react/internal';
 import { shadcn } from '@clerk/themes';
-import { Switch, Route, Redirect, useLocation, Router as WouterRouter } from 'wouter';
+import { Switch, Route, useLocation, Router as WouterRouter } from 'wouter';
 import './staffAuth.css';
 import { agencyDemoNotice } from '../public/agencyDemo.js';
+import WorkspaceEntry from './WorkspaceEntry.jsx';
 
 const clerkPubKey = publishableKeyFromHost(
   window.location.hostname,
@@ -51,14 +52,25 @@ export async function waitForStaffAuth() {
 }
 export async function signOutStaff() {
   await waitForStaffAuth();
+  await api('/api/entry/signout', {});
   await clerkClient.signOut({ redirectUrl: basePath || '/' });
 }
 function SessionBridge() {
   const clerk = useClerk();
-  const { isLoaded } = useAuth();
+  const { isLoaded, userId } = useAuth();
+  const previous = useRef(undefined);
   useEffect(() => {
-    if (isLoaded) { clerkClient = clerk; resolveReady(); }
-  }, [clerk, isLoaded]);
+    if (isLoaded) {
+      clerkClient = clerk;
+      resolveReady();
+      if (previous.current !== undefined && previous.current !== userId) {
+        // Do not leave the previous person's case data on a mounted staff page.
+        document.body.replaceChildren(Object.assign(document.createElement('p'), { textContent: 'Account changed. Returning to workspace selection…' }));
+        api('/api/entry/signout', {}).finally(() => window.location.replace('/'));
+      }
+      previous.current = userId;
+    }
+  }, [clerk, isLoaded, userId]);
   return null;
 }
 async function api(path, body) {
@@ -70,60 +82,22 @@ async function api(path, body) {
   return result;
 }
 
-function Home() {
-  return <div className="workspace-home">
-    <Show when="signed-in"><Redirect to="/staff-access" /></Show>
-    <Show when="signed-out">
-      <div className="workspace-intro">
-        <p className="workspace-eyebrow">JAWN · Benefits operations</p>
-        <h1>One shared workspace. Clear next steps.</h1>
-        <p className="workspace-lead">See how a white-label benefits network presents sample records loaded into separate agency databases. Each jurisdiction keeps its own branding, access, program rules, evidence, and decisions.</p>
-      </div>
-      <p className="workspace-notice" role="note"><strong>Test environment · synthetic records only</strong><span>Use fictional information. SNAP and Medicaid workflows remain separate.</span></p>
-      <div className="workspace-entry-grid" aria-label="Choose a workspace">
-        <section className="workspace-entry">
-          <p className="workspace-entry-label">For applicants</p>
-          <h2>Income review</h2>
-          <p>Provide income evidence and follow its progress with your agency.</p>
-          <a className="button" href="/apply.html">Continue to income review</a>
-        </section>
-        <section className="workspace-entry">
-          <p className="workspace-entry-label">For agency teams</p>
-          <h2>Case review</h2>
-          <p>Review evidence, apply cited program rules, and record staff decisions.</p>
-          <a className="button button-secondary" href="/sign-in">Sign in to your agency</a>
-        </section>
-        <section className="workspace-entry">
-          <p className="workspace-entry-label">For community partners</p>
-          <h2>Partner evidence</h2>
-          <p>Submit consented work or exemption evidence for agency review.</p>
-          <a className="button button-secondary" href="/partner.html">Open partner workspace</a>
-        </section>
-      </div>
-      <div className="workspace-setup-links">
-        <p>Setting up an agency? <a href="/setup.html">Establish its owner account</a>. A private setup code is required.</p>
-        <p>Operating the full platform? <a href="/platform-owner.html">Open platform-owner setup and console</a>. A separate private setup code is required.</p>
-      </div>
-    </Show>
-  </div>;
-}
 function Access({ setup = false }) {
   const { isLoaded, isSignedIn } = useAuth();
-  const { signOut } = useClerk();
   const [session, setSession] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     if (isLoaded && isSignedIn) api('/api/session').then(setSession).catch((error) => setError(error.message));
   }, [isLoaded, isSignedIn]);
-  useEffect(() => {
-    if (!setup && session?.isPlatformOwner) window.location.replace('/platform-owner.html');
-    else if (!setup && session?.user) window.location.replace('/caseworker.html');
-  }, [setup, session]);
   if (!isLoaded) return <p role="status">Loading secure staff access…</p>;
   if (!isSignedIn) return <><h1>{setup ? 'Set up the agency owner' : 'Staff access'}</h1>
     <p>First sign in or create your Clerk account. Signing up alone does not grant staff or owner permissions.</p>
     <a className="button" href="/sign-in">Sign in with Clerk</a><p><a href="/sign-up">Create a Clerk account</a></p></>;
+  if (session && !session.agencyId) return <><h1>Choose your agency first</h1>
+    <p>Agency owners and staff belong to a specific agency. No agency has been selected on this site.</p>
+    <a className="button" href="/">Choose an agency</a>
+    <p><a href="/platform-owner.html">Open the independent platform-owner console</a></p></>;
   async function submit(event, owner) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -134,16 +108,24 @@ function Access({ setup = false }) {
         ? { code: fields.get('code'), username: fields.get('username'), displayName: fields.get('displayName') }
         : { code: fields.get('code') });
       form.reset();
+      await api('/api/workspace/selection', { agencyId: session.agencyId });
       window.location.replace('/caseworker.html');
     } catch (error) { setError(error.message); } finally { setBusy(false); }
   }
   return <>
     <h1>{setup ? 'Establish the agency owner' : 'Connect your staff account'}</h1>
-    <p>You are signed in with Clerk. Access to this agency still requires approval; public signup never grants ownership.</p>
+    <p>You are signed in with Clerk. Workspace: <strong>{session?.agencyName || 'Checking agency…'}</strong>. Access to this agency still requires approval; public signup never grants ownership.</p>
+    <p><a href="/">Choose a different agency or account</a></p>
     <p>Setting up or operating the whole platform? <a href="/platform-owner.html">Open platform-owner setup and console</a>.</p>
-    {error && <div className="message message-error" role="alert">{error}</div>}
+    {error && <div className="message message-error" role="alert">{error} <button type="button" className="button button-secondary" onClick={() => { setError(''); api('/api/session').then(setSession).catch((e) => setError(e.message)); }}>Retry access check</button></div>}
     {!session && !error && <p role="status">Checking agency access…</p>}
-    {session?.user && <p>Your agency account is connected{session.user.isOwner ? ' as owner' : ''}. <a href="/caseworker.html">Open the workspace</a>.</p>}
+    {session?.isPlatformOwner && <p><a className="button" href="/platform-owner.html">Continue to platform console</a>. Agency access requires an explicit reason and expires after 15 minutes.</p>}
+    {session?.user && <div><p>Your agency account is connected{session.user.isOwner ? ' as owner' : ''}.</p>
+      <button className="button" disabled={busy} onClick={async () => {
+        setBusy(true); setError('');
+        try { await api('/api/workspace/selection', { agencyId: session.agencyId }); window.location.assign('/caseworker.html'); }
+        catch (e) { setError(e.message); setBusy(false); }
+      }}>Open my agency workspace</button></div>}
     {session && !session.user && <>
       <section className="section">
         <h2>Already have an agency staff account?</h2>
@@ -165,7 +147,7 @@ function Access({ setup = false }) {
         </form>
        </section> : <p>Owner setup is closed. Ask an agency administrator to send a new invitation to your verified work email.</p>}
     </>}
-    <p><button className="button button-secondary" onClick={() => signOut({ redirectUrl: basePath || '/' })}>Sign out of Clerk</button></p>
+    <p><button className="button button-secondary" onClick={() => signOutStaff().catch((e) => setError(e.message))}>Sign out of Clerk</button></p>
   </>;
 }
 function ClerkProviderWithRoutes({ renderPages }) {
@@ -221,7 +203,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
           <Route path="/sign-up/*?"><SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} /></Route>
           <Route path="/setup.html"><Access setup /></Route>
           <Route path="/staff-access"><Access /></Route>
-          <Route path="/" component={Home} />
+          <Route path="/" component={WorkspaceEntry} />
           <Route><h1>Page not found</h1><a href="/">Return home</a></Route>
         </Switch>
       </main>

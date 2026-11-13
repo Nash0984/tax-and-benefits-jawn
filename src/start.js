@@ -21,6 +21,7 @@ import { createClerkGateway } from './server/clerkGateway.js';
 import { createPlatformOwner, openPlatformDatabase } from './platform/platformOwner.js';
 import { createResendStaffInviteSender } from './messaging/resendStaffInvite.js';
 import { clerkClient } from '@clerk/express';
+import { createWorkspacePreferences } from './auth/workspacePreferences.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -36,6 +37,7 @@ const dataDirectory = resolve(process.env.DATA_DIRECTORY ?? join(root, 'data'));
 mkdirSync(dataDirectory, { recursive: true });
 const platformDb = openPlatformDatabase(join(dataDirectory, 'platform.db'));
 const platformOwner = createPlatformOwner({ db: platformDb });
+const workspacePreferences = createWorkspacePreferences({ db: platformDb });
 
 const options = { helpPhone: '[PHONE NUMBER]', ...readJsonFile('agency-options.json') };
 const ruleSets = loadRuleSets(join(root, 'rules'));
@@ -47,7 +49,7 @@ const jurisdictionIncomeSources = readJsonFile('config', 'jurisdiction-snap-sour
 const defaultAgencyId = runtimeConfig.defaultAgencyId;
 const legacyDataAgencyId = ieeProfileConfig.legacyDataAgencyId;
 if (defaultAgencyId !== ieeProfileConfig.defaultAgencyId
-  || !profilesById.has(defaultAgencyId)
+  || (defaultAgencyId !== null && !profilesById.has(defaultAgencyId))
   || !profilesById.has(legacyDataAgencyId)) {
   throw new Error('The default and legacy-storage agency IDs must match configured agency profiles.');
 }
@@ -67,8 +69,7 @@ const sampleCases = readJsonFile('sample', 'cases.json');
 const employerRecords = createEmployerRecordSource(readJsonFile('sample', 'employer-records.json'));
 const partnerRuleSet = checkAbawdRules(readJsonFile('rules', 'abawd', 'abawd-pl119-21.json'));
 const partnerRuleSets = new Map([[partnerRuleSet.id, partnerRuleSet]]);
-const aliases = {};
-if (previewHostname) aliases[previewHostname] = defaultAgencyId;
+const neutralHostnames = [...new Set([...agencyRuntime.neutralHostnames, ...(previewHostname ? [previewHostname] : [])])];
 
 const tenants = agencyRuntime.agencies.map((agency) => {
   const tenantDirectory = agencyDataDirectory(dataDirectory, agency.agencyId, legacyDataAgencyId);
@@ -88,7 +89,6 @@ const tenants = agencyRuntime.agencies.map((agency) => {
   const hostnames = [...new Set([
     ...agency.hostnames,
     ...agency.profile.hostnames,
-    ...Object.keys(aliases).filter((hostname) => aliases[hostname] === agency.agencyId),
   ])];
   const documentStore = createDocumentStore(join(tenantDirectory, 'uploads'));
   return {
@@ -110,7 +110,7 @@ const tenants = agencyRuntime.agencies.map((agency) => {
 // selection remain separate. Only audited platform grants can select another store.
 const application = createServer({
   jurisdictionIncomeSources,
-  tenants, defaultAgencyId, ruleSets, abawdRules: partnerRuleSet,
+  tenants, defaultAgencyId, neutralHostnames, workspacePreferences, ruleSets, abawdRules: partnerRuleSet,
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,
@@ -123,10 +123,8 @@ const application = createServer({
   },
 });
 for (const tenant of tenants) tenant.server = application;
-// The preview alias is already included in the tenant hostnames above.
-// Register it only once; the router rejects conflicting hostname assignments.
-const router = createAgencyRouter({ tenants, healthCheck: () => platformDb.prepare('SELECT 1 AS healthy').get() });
-const server = createClerkGateway({ router, tenants, publicDirectory: join(root, 'public'), preview: Boolean(previewHostname) });
+const router = createAgencyRouter({ tenants, neutralHostnames, entryServer: application, healthCheck: () => platformDb.prepare('SELECT 1 AS healthy').get() });
+const server = createClerkGateway({ router, tenants, neutralHostnames, publicDirectory: join(root, 'public'), preview: Boolean(previewHostname) });
 
 server.listen(port, host, () => {
   console.log('Income verification tool is running.');

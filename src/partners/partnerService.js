@@ -69,6 +69,10 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
     if (typeof name !== 'string' || name.trim() === '' || name.length > 200) throw reject(400, 'invalid_value', 'Partner name is 1 to 200 characters.');
     if (!rules.partnerTypes.includes(partnerType)) throw reject(400, 'unknown_partner_type', `Partner type must be one of: ${rules.partnerTypes.join(', ')}.`);
     let key;
+    if (typeof publicKeyPem !== 'string' || publicKeyPem.length > 10000
+      || !publicKeyPem.trim().startsWith('-----BEGIN PUBLIC KEY-----') || publicKeyPem.includes('PRIVATE KEY')) {
+      throw reject(400, 'invalid_public_key', 'Provide the organization’s public PEM key only. Never send a private key.');
+    }
     try {
       key = createPublicKey(publicKeyPem);
     } catch {
@@ -103,6 +107,11 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
       appendAudit(db, { actor, event: `partner.${status}`, details: { partnerId: id }, at });
       return { id, status };
     });
+  }
+
+  function listPartners() {
+    return { partnerTypes: [...rules.partnerTypes],
+      partners: db.prepare('SELECT id, name, partner_type AS partnerType, status, registered_at AS registeredAt FROM partners ORDER BY name, id').all() };
   }
 
   const endOfDay = (date) => `${date}T23:59:59.999Z`;
@@ -478,5 +487,5 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
     return { personId, entries, consents, needsAttention: entries.filter((entry) => entry.flags.some((flag) => !flag.startsWith('Replaced'))).length, monthlyStatus: status };
   }
 
-  return { registerPartner, setPartnerStatus, grantConsent, revokeConsent, submitRecord, monthlyStatus, listRecords, reviewRecord, personLedger, listConsents, consentsFor, listApprovedPartners };
+  return { registerPartner, setPartnerStatus, listPartners, grantConsent, revokeConsent, submitRecord, monthlyStatus, listRecords, reviewRecord, personLedger, listConsents, consentsFor, listApprovedPartners };
 }
