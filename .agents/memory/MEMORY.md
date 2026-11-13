@@ -7,7 +7,7 @@
 - [SQLite WAL backup checks](sqlite-wal-backup.md) — Read-only validation can create WAL sidecars; clean them only from isolated copies after closing.
 - [Staff history privacy](staff-history-privacy.md) — Project only staff events; label unresolved legacy actors without exposing free-form identity data or rewriting the chain.
 - [Live code and project boundaries](live-code-project-boundaries.md) — Verify current source; distinguish sibling-project features and explain any proposed code transfer.
-- [Public-benefits platform direction](public-benefits-platform-direction.md) — Build toward a cross-jurisdiction, full U.S. safety-net MCP while keeping rule provenance and legal review explicit.
+- [Public-benefits platform direction](public-benefits-platform-direction.md) — Treat MCP as an interface, not the platform boundary; reconcile the full sibling-project portfolio before claiming gaps.
 - [Partner API portal direction](partner-api-portal-direction.md) — The partner API portal should feel genuinely modern; clarify concrete capabilities before broad implementation.
 - [Z3 runtime](z3-runtime.md) — Z3 5.4.1 context-option initialization breaks before solving; proof settings need isolated module configuration.
 - [Ignored validation source data](ignored-validation-source-data.md) — clean task validation can omit ignored source files; verify approved data before interpreting test failures.

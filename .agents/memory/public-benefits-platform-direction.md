@@ -49,6 +49,12 @@ The intended product is the United States social safety net OS MCP: it should ul
 
 **How to apply:** Treat the current SNAP MCP as one starting slice, not the product boundary. Treat repository and Drive inventories as candidate source material, not live coverage. Reconcile versions and provenance, preserve program/jurisdiction/effective-date boundaries, and require source verification and appropriate independent review before exposing imported rules as answers. Describe current support separately from this intended end state.
 
+The owner states that extensive, potentially nationwide program, jurisdiction, rules-as-code, engine, and workflow work already exists across sibling projects and research. This is an owner assertion to investigate, not a verified coverage claim. Do not infer global gaps from this repository's counts, one registry, one “source of truth” label, or a single context window. The MCP is an optional product interface, not the boundary of the platform's capabilities.
+
+**Why:** The owner corrected repeated underestimation of portfolio scope and directed that the product not be narrowed to a generic MCP or have existing work rediscovered or duplicated.
+
+**How to apply:** Start from prior repository, Drive, and connected-service inventories and audits. Maintain an evidence ledger of sources inspected and pending, with project, revision/date, artifact family, evidence status, and known omissions. Reconcile historical claims against current sources and never call a portfolio search exhaustive while its indexes or source sets are known to be incomplete.
+
 NYC's Benefits Platform is a product reference: it pairs a public benefits/program information dataset with a screening API that applies machine-readable eligibility criteria. The owner wants a comparable nationwide service delivered through MCP, extended with neuro-symbolic reasoning and as many useful MCP capabilities as can be supported, aiming for the broadest defensible coverage.
 
 **Why:** The owner explicitly pointed to NYC's benefits-screening model as the reference for a United States social safety net OS MCP, not merely as a competitor comparison.
