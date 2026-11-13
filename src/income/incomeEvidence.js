@@ -3,8 +3,10 @@ export const SNAP_INCOME_CONSENT_VERSION = 'snap-income-consent-v2';
 export const DEFAULT_SNAP_INCOME_EVIDENCE_POLICY = Object.freeze({
   id: SNAP_INCOME_EVIDENCE_RULE_VERSION,
   program: 'SNAP',
+  jurisdictionCode: 'US',
   effective: { from: '1900-01-01', to: '9999-12-31' },
   maximumMonthlyAmount: 1000000,
+  documentRetention: null,
   sources: [{
     title: 'SNAP application processing — source reference only',
     url: 'https://www.ecfr.gov/current/title-7/section-273.2',

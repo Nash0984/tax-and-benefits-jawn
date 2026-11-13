@@ -91,10 +91,15 @@ function showIncomeTest(target, run) {
 
 function renderIncomePolicies() {
   const policy = incomePage.activePolicy;
+  const retention = policy.documentRetention;
   incomeActive.replaceChildren(h('article', { class: 'policy-card' },
     h('h4', {}, policy.id),
-    h('p', {}, `SNAP income evidence; effective ${policy.effective.from} through ${policy.effective.to}; maximum monthly amount $${policy.maximumMonthlyAmount.toLocaleString('en-US')}.`),
+    h('p', {}, `SNAP · ${policy.jurisdictionCode ?? incomePage.jurisdictionCode}; effective ${policy.effective.from} through ${policy.effective.to}; maximum monthly amount $${policy.maximumMonthlyAmount.toLocaleString('en-US')}.`),
+    h('p', {}, retention
+      ? `Document retention: ${retention.retentionMonths} calendar months. Staff access is blocked when consent is withdrawn; expired files and metadata are deleted.`
+      : 'Document retention is not approved in this policy version. Applicant uploads are blocked.'),
     linkSources(policy.sources),
+    retention ? linkSources(retention.sources) : null,
     h('details', {}, h('summary', {}, 'View exact active income policy'),
       h('pre', { class: 'policy-editor-output' }, JSON.stringify(policy, null, 2)))));
   if (!incomeEditor.dataset.initialized) {
@@ -140,7 +145,10 @@ function renderIncomePolicies() {
     const target = h('div', { id: testTargetId, 'aria-live': 'polite' });
     return h('article', { class: 'policy-card' },
       h('h4', {}, `${revision.policyId} — ${revision.status}`),
-      h('p', {}, `Effective ${revision.effective.from} through ${revision.effective.to}; maximum monthly amount $${revision.maximumMonthlyAmount.toLocaleString('en-US')}.`),
+      h('p', {}, `Jurisdiction ${revision.jurisdictionCode}; effective ${revision.effective.from} through ${revision.effective.to}; maximum monthly amount $${revision.maximumMonthlyAmount.toLocaleString('en-US')}.`),
+      h('p', {}, revision.documentRetention
+        ? `Document retention: ${revision.documentRetention.retentionMonths} calendar months; staff access is blocked after consent withdrawal.`
+        : 'No document-retention rule; uploads remain blocked under this version.'),
       h('p', {}, `Policy SHA-256: ${revision.policyHash}; created by ${revision.createdBy} at ${revision.createdAt}.`),
       linkSources(revision.sources),
       h('div', { class: 'policy-actions' }, testButton),

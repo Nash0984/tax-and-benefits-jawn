@@ -68,15 +68,18 @@ function verifyResult(policy, facts) {
   });
 }
 
-export function createIncomePolicyControlService({ db, agencyId, clock = () => new Date() }) {
+export function createIncomePolicyControlService({ db, agencyId, jurisdictionCode = 'US', clock = () => new Date() }) {
   const now = () => clock().toISOString();
 
   function requireHealthyAudit() {
     if (!verifyAuditLog(db).ok) fail(503, 'audit_unavailable', 'Income policy changes are disabled while the audit trail needs repair.');
   }
 
-  function validate(policy) {
-    const errors = validateEditableIncomePolicy(policy);
+  function validate(policy, { requireScope = false } = {}) {
+    const errors = validateEditableIncomePolicy(policy, { jurisdictionCode });
+    if (requireScope && (!Object.hasOwn(policy, 'jurisdictionCode') || !Object.hasOwn(policy, 'documentRetention'))) {
+      errors.push('New income policies must explicitly declare jurisdictionCode and documentRetention (use null when no retention rule is approved).');
+    }
     if (errors.length) throw new AppError(400, 'invalid_income_policy', errors.join(' '));
     if (Buffer.byteLength(canonicalJson(policy)) > 64 * 1024) {
       fail(413, 'income_policy_too_large', 'The income policy package exceeds the supported size.');
@@ -100,16 +103,21 @@ export function createIncomePolicyControlService({ db, agencyId, clock = () => n
     });
   }
 
-  function policyForDate(date) {
+  function policyForDate(date, scopeJurisdiction = jurisdictionCode) {
     const asOf = date ?? now().slice(0, 10);
     if (!dateValid(asOf)) throw new AppError(400, 'invalid_policy_date', 'Income policy lookup needs a valid YYYY-MM-DD date.');
+    if (scopeJurisdiction !== jurisdictionCode) {
+      return { ...clone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY), jurisdictionCode: scopeJurisdiction };
+    }
     const row = db.prepare(`SELECT policy_json FROM income_policy_revisions
       WHERE agency_id=? AND program='SNAP' AND status IN ('activated','superseded')
         AND activated_at IS NOT NULL
+        AND (json_extract(policy_json, '$.jurisdictionCode') = ?
+          OR json_type(policy_json, '$.jurisdictionCode') IS NULL)
         AND json_extract(policy_json, '$.effective.from') <= ?
         AND json_extract(policy_json, '$.effective.to') >= ?
-      ORDER BY activated_at DESC, id DESC LIMIT 1`).get(agencyId, asOf, asOf);
-    return row ? JSON.parse(row.policy_json) : clone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY);
+      ORDER BY activated_at DESC, id DESC LIMIT 1`).get(agencyId, scopeJurisdiction, asOf, asOf);
+    return row ? JSON.parse(row.policy_json) : { ...clone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY), jurisdictionCode: scopeJurisdiction };
   }
 
   function stage(input, actor) {
@@ -118,7 +126,7 @@ export function createIncomePolicyControlService({ db, agencyId, clock = () => n
       fail(400, 'invalid_income_policy_request', 'Provide only the income policy package.');
     }
     const policy = clone(input.policy);
-    validate(policy);
+    validate(policy, { requireScope: true });
     if (policy.id === DEFAULT_SNAP_INCOME_EVIDENCE_POLICY.id
       || db.prepare('SELECT 1 FROM income_policy_revisions WHERE agency_id=? AND policy_id=?').get(agencyId, policy.id)) {
       fail(409, 'income_policy_id_exists', 'Use a new income-policy version ID. Existing policy records are immutable.');
@@ -133,7 +141,12 @@ export function createIncomePolicyControlService({ db, agencyId, clock = () => n
         VALUES (?, ?, 'SNAP', ?, ?, ?, 'staged', ?, ?)`)
         .run(id, agencyId, policy.id, policyJson, policyHash, actor, at);
       appendAudit(db, { actor, event: 'income_policy.revision_staged', at,
-        details: { agencyId, program: 'SNAP', revisionId: id, policyId: policy.id, policyHash,
+        details: { agencyId, program: 'SNAP', jurisdictionCode: policy.jurisdictionCode,
+          documentRetention: policy.documentRetention ? {
+            retentionMonths: policy.documentRetention.retentionMonths,
+            afterConsentWithdrawal: policy.documentRetention.afterConsentWithdrawal,
+          } : null,
+          revisionId: id, policyId: policy.id, policyHash,
           effective: policy.effective, sourceCount: policy.sources.length } });
     });
     return getRevision(id);
@@ -145,7 +158,7 @@ export function createIncomePolicyControlService({ db, agencyId, clock = () => n
     if (!revision) fail(404, 'income_policy_revision_not_found', 'That income policy revision was not found.');
     if (!['staged', 'tested'].includes(revision.status)) fail(409, 'income_policy_revision_immutable', 'Only a staged income policy can be tested.');
     const policy = JSON.parse(revision.policy_json);
-    validate(policy);
+    validate(policy, { requireScope: true });
     const baseline = policyForDate(policy.effective.from);
     const scenarios = syntheticScenarios(policy);
     const runId = randomUUID();
@@ -178,6 +191,8 @@ export function createIncomePolicyControlService({ db, agencyId, clock = () => n
       const artifact = {
         assertion: 'Synthetic evidence consistency tests only; matching reference and Z3 outputs show implementation parity, not legal approval.',
         program: 'SNAP',
+        jurisdictionCode: policy.jurisdictionCode,
+        documentRetention: policy.documentRetention,
         syntheticOnly: true,
         candidate: { id: policy.id, hash: revision.policy_hash, exactPolicy: policy },
         baseline: { id: baseline.id, hash: digest(baseline), exactPolicy: baseline },
@@ -233,7 +248,7 @@ export function createIncomePolicyControlService({ db, agencyId, clock = () => n
       fail(409, 'income_policy_test_stale', 'Run a successful test against this exact income-policy version before activation.');
     }
     const policy = JSON.parse(revision.policy_json);
-    validate(policy);
+    validate(policy, { requireScope: true });
     const at = now();
     withTransaction(db, () => {
       db.prepare(`UPDATE income_policy_revisions SET status='superseded'
@@ -245,7 +260,12 @@ export function createIncomePolicyControlService({ db, agencyId, clock = () => n
         WHERE agency_id=? AND id=? AND status='tested'`)
         .run(actor, at, input.reason.trim(), agencyId, id);
       appendAudit(db, { actor, event: 'income_policy.revision_activated', at, details: {
-        agencyId, revisionId: id, policyId: policy.id, policyHash: revision.policy_hash,
+        agencyId, program: policy.program, jurisdictionCode: policy.jurisdictionCode,
+        documentRetention: policy.documentRetention ? {
+          retentionMonths: policy.documentRetention.retentionMonths,
+          afterConsentWithdrawal: policy.documentRetention.afterConsentWithdrawal,
+        } : null,
+        revisionId: id, policyId: policy.id, policyHash: revision.policy_hash,
         testRunId: testRun.id, testArtifactHash: testRun.artifact_hash,
         sourceReviewAttested: true, reasonHash: digest(input.reason.trim()), sourceCount: policy.sources.length,
       } });
@@ -258,7 +278,9 @@ export function createIncomePolicyControlService({ db, agencyId, clock = () => n
     return {
       id: row.id, agencyId: row.agency_id, program: row.program, policyId: row.policy_id,
       policyHash: row.policy_hash, status: row.status, effective: policy.effective,
-      maximumMonthlyAmount: policy.maximumMonthlyAmount, sources: policy.sources,
+      jurisdictionCode: policy.jurisdictionCode ?? jurisdictionCode,
+      maximumMonthlyAmount: policy.maximumMonthlyAmount, documentRetention: policy.documentRetention ?? null,
+      sources: policy.sources,
       latestTestId: row.latest_test_id, createdBy: row.created_by, createdAt: row.created_at,
       activatedBy: row.activated_by, activatedAt: row.activated_at, sourceReviewNote: row.source_review_note,
     };
@@ -268,7 +290,8 @@ export function createIncomePolicyControlService({ db, agencyId, clock = () => n
     return {
       agencyId,
       program: 'SNAP',
-      activePolicy: policyForDate(now().slice(0, 10)),
+      jurisdictionCode,
+      activePolicy: policyForDate(now().slice(0, 10), jurisdictionCode),
       revisions: db.prepare(`SELECT * FROM income_policy_revisions WHERE agency_id=?
         ORDER BY created_at DESC LIMIT 100`).all(agencyId).map(revisionSummary),
     };

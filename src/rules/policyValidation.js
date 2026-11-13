@@ -1,7 +1,8 @@
 import { STATE_CODES } from '../iee/agencyProfile.js';
 import { validateRuleSet } from '../calculation/snapRules.js';
 
-const INCOME_POLICY_KEYS = ['id', 'program', 'effective', 'maximumMonthlyAmount', 'sources'];
+const LEGACY_INCOME_POLICY_KEYS = ['id', 'program', 'effective', 'maximumMonthlyAmount', 'sources'];
+const INCOME_POLICY_KEYS = [...LEGACY_INCOME_POLICY_KEYS, 'jurisdictionCode', 'documentRetention'];
 const POLICY_KEYS = [
   'id', 'program', 'area', 'stateCodes', 'effective', 'sources', 'grossMonthlyIncomeLimit',
   'netMonthlyIncomeLimit', 'maximumAllotment', 'standardDeduction', 'minimumBenefit',
@@ -96,13 +97,47 @@ export function validateEditableSnapPolicy(value, { area, stateCodes }) {
 }
 
 /** Validates a SNAP income-evidence policy, independently of benefit calculations. */
-export function validateEditableIncomePolicy(value) {
-  if (!matchesKeys(value, INCOME_POLICY_KEYS)) return ['Income policy must contain the supported SNAP evidence fields only.'];
+export function validateEditableIncomePolicy(value, { jurisdictionCode = 'US' } = {}) {
+  if (!matchesKeys(value, INCOME_POLICY_KEYS) && !matchesKeys(value, LEGACY_INCOME_POLICY_KEYS)) {
+    return ['Income policy must contain the supported SNAP evidence fields only.'];
+  }
   const errors = [];
   if (typeof value.id !== 'string' || !/^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/.test(value.id)) {
     errors.push('Use a new lowercase income-policy version ID.');
   }
   if (value.program !== 'SNAP') errors.push('Income evidence policy is restricted to SNAP.');
+  if (Object.hasOwn(value, 'jurisdictionCode')
+    && value.jurisdictionCode !== jurisdictionCode) {
+    errors.push(`Jurisdiction must match this agency’s configured ${jurisdictionCode} scope.`);
+  }
+  if (Object.hasOwn(value, 'documentRetention') && value.documentRetention !== null) {
+    const retention = value.documentRetention;
+    if (!matchesKeys(retention, ['retentionMonths', 'afterConsentWithdrawal', 'sources'])) {
+      errors.push('documentRetention must include retentionMonths, afterConsentWithdrawal, and source citations.');
+    } else {
+      if (!integerIn(retention.retentionMonths, 36, 1200)) {
+        errors.push('SNAP document retention must be at least 36 calendar months and no more than 1,200 months.');
+      }
+      if (retention.afterConsentWithdrawal !== 'restrict_staff_access_until_expiry') {
+        errors.push('SNAP documents must become unavailable to staff after consent withdrawal and remain retained until their approved expiry.');
+      }
+      const validRetentionSources = Array.isArray(retention.sources)
+        && retention.sources.length > 0 && retention.sources.length <= 20
+        && retention.sources.every((source) => matchesKeys(source, ['title', 'url', 'level'])
+          && typeof source.title === 'string' && source.title.trim().length >= 3 && source.title.length <= 200
+          && validPublicHttpsUrl(source.url)
+          && ['federal', 'state', 'local'].includes(source.level));
+      if (!validRetentionSources) {
+        errors.push('Provide 1 to 20 titled HTTPS citations for the document-retention rule.');
+      } else {
+        const levels = new Set(retention.sources.map((source) => source.level));
+        if (!levels.has('federal')) errors.push('Include a federal authority for SNAP document retention.');
+        if (jurisdictionCode !== 'US' && !levels.has('state') && !levels.has('local')) {
+          errors.push('Include an applicable state or local retention authority for this agency’s jurisdiction.');
+        }
+      }
+    }
+  }
   if (!matchesKeys(value.effective, ['from', 'to']) || !isoDate(value.effective.from)
     || !isoDate(value.effective.to) || value.effective.from > value.effective.to) {
     errors.push('Effective dates must be real, ordered YYYY-MM-DD dates.');

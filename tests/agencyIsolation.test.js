@@ -19,6 +19,7 @@ import { createEmployerRecordSource } from '../src/income/employerRecordSource.j
 import { seedSampleCases } from '../src/seed/seedSampleCases.js';
 import { createAgencyRouter, normalizeHostHeader } from '../src/server/agencyRouter.js';
 import { createServer } from '../src/server/createServer.js';
+import { seedSyntheticRetentionPolicy } from './helpers/syntheticRetentionPolicy.js';
 
 const root = new URL('../', import.meta.url);
 const readJson = (...parts) => JSON.parse(readFileSync(new URL(parts.join('/'), root), 'utf8'));
@@ -47,6 +48,7 @@ function tenant({ agencyId, hostname, displayName, householdName, primaryColor }
     householdSize: 1,
     reportedMonthlyIncome: 1000,
   }], { clock: () => new Date('2026-11-10T12:00:00.000Z') });
+  seedSyntheticRetentionPolicy(db, agencyId);
   createStaffAuth({ db }).createUser({
     username: 'admin',
     displayName: `${displayName} Administrator`,

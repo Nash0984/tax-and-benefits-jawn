@@ -125,14 +125,18 @@ export function createCaseService({ db, ruleSets, rulesEngine, clock = () => new
         || rulesEvaluation.policyRevision !== policyRevision;
     }
     const documents = db
-      .prepare('SELECT id, original_name, content_type, size_bytes, uploaded_at FROM documents WHERE case_id = ? ORDER BY id')
-      .all(id)
+      .prepare(`SELECT id, original_name, content_type, size_bytes, uploaded_at, retention_expires_at
+        FROM documents WHERE case_id=? AND access_blocked_at IS NULL AND retention_expires_at > ?
+          AND NOT EXISTS (SELECT 1 FROM income_consents c WHERE c.id=documents.consent_id AND c.revoked_at IS NOT NULL)
+        ORDER BY id`)
+      .all(id, now())
       .map((row) => ({
         id: row.id,
         name: row.original_name,
         contentType: row.content_type,
         sizeBytes: row.size_bytes,
         uploadedAt: row.uploaded_at,
+        retentionExpiresAt: row.retention_expires_at,
       }));
     const decisionRow = db
       .prepare('SELECT * FROM decisions WHERE case_id = ? AND reopened_at IS NULL ORDER BY id DESC LIMIT 1')

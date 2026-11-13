@@ -1,10 +1,31 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
+import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { createAiProviderRegistry } from '../src/ai/providerRegistry.js';
 import { validateIncomeExtractionCandidate } from '../src/income/incomeEvidence.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
 const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
+
+test('SNAP document uploads stay blocked until the agency activates a retention rule', async (t) => {
+  const app = await startTestServer({ signedIn: false, seedDocumentRetentionPolicy: false });
+  t.after(() => app.close());
+  const applicant = await app.applicantSession('4826');
+  const notice = await app.call('/api/applications/4826', { as: applicant.cookie });
+  assert.match(notice.json.incomeConsentNotices.uploaded_document, /uploads are unavailable/i);
+  const consent = await app.incomeConsent('4826', 'uploaded_document', applicant.cookie);
+  const upload = await app.call('/api/applications/4826/documents', {
+    method: 'POST',
+    as: applicant.cookie,
+    rawBody: PNG,
+    headers: { 'x-income-consent-id': consent.json.consentId },
+  });
+  assert.equal(upload.status, 409);
+  assert.equal(upload.json.error, 'document_retention_policy_required');
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM documents').get().n, 0);
+});
 
 const syntheticVisionAdapter = {
   id: 'synthetic-vision',
@@ -135,7 +156,7 @@ test('enabled SNAP extraction is named in consent and remains a staff-reviewed c
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM income_verification_runs WHERE case_id = ?').get(caseId).n, 2);
 });
 
-test('revoked document consent blocks extraction while preserving uploaded evidence for staff review', async (t) => {
+test('revoked document consent blocks extraction and staff access while preserving required records', async (t) => {
   let extractionCalls = 0;
   const adapter = {
     ...syntheticVisionAdapter,
@@ -198,7 +219,13 @@ test('revoked document consent blocks extraction while preserving uploaded evide
 
   const caseId = app.caseIdFor('4826');
   const staffView = await app.call(`/api/cases/${caseId}`, { as: owner.cookie });
-  assert.equal(staffView.json.documents.length, 1);
+  assert.equal(staffView.json.documents.length, 0);
+  assert.equal(revoked.json.restrictedDocuments, 1);
+  const stored = app.db.prepare('SELECT stored_name, access_blocked_at FROM documents WHERE case_id=?').get(caseId);
+  assert.equal(stored.access_blocked_at, revoked.json.revokedAt);
+  assert.equal(existsSync(join(app.agencyUploads.get('synthetic-demo'), stored.stored_name)), true,
+    'SNAP records remain retained until their configured legal retention period ends');
+  assert.equal((await app.call('/api/documents/1', { as: owner.cookie })).status, 404);
   assert.equal(staffView.json.incomeVerification, null);
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM ai_income_actions WHERE case_id = ?').get(caseId).n, 0);
   assert.deepEqual(
@@ -206,6 +233,44 @@ test('revoked document consent blocks extraction while preserving uploaded evide
       .all(caseId).map((row) => row.event),
     ['income.consent_granted', 'document.added', 'income.consent_revoked'],
   );
+});
+
+test('expired income documents are deleted from metadata and file storage with an audit record', async (t) => {
+  let currentTime = new Date('2026-11-06T15:00:00.000Z');
+  const app = await startTestServer({ signedIn: false, clock: () => new Date(currentTime) });
+  t.after(() => app.close());
+  const applicant = await app.applicantSession('4826');
+  const consent = await app.incomeConsent('4826', 'uploaded_document', applicant.cookie);
+  const upload = await app.call('/api/applications/4826/documents', {
+    method: 'POST',
+    as: applicant.cookie,
+    rawBody: PNG,
+    headers: { 'x-file-name': 'synthetic-test.png', 'x-income-consent-id': consent.json.consentId },
+  });
+  assert.equal(upload.status, 201, upload.text);
+  assert.equal(upload.json.retentionExpiresAt, '2029-12-01T00:00:00.000Z');
+
+  const caseId = app.caseIdFor('4826');
+  const document = app.db.prepare('SELECT id, stored_name, retention_policy_id FROM documents WHERE case_id=?').get(caseId);
+  const filePath = join(app.agencyUploads.get('synthetic-demo'), document.stored_name);
+  assert.equal(existsSync(filePath), true);
+
+  currentTime = new Date('2029-12-01T00:00:00.000Z');
+  const admin = await app.signIn('tester');
+  const expiredFile = await app.call(`/api/documents/${document.id}`, { as: admin.cookie });
+  assert.equal(expiredFile.status, 404);
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM documents WHERE id=?').get(document.id).n, 0);
+  assert.equal(existsSync(filePath), false);
+  const deletion = app.db.prepare(`SELECT actor, event, case_id, details_json FROM audit_log
+    WHERE event='document.retention_deleted' ORDER BY seq DESC LIMIT 1`).get();
+  assert.equal(deletion.actor, 'document-retention-service');
+  assert.equal(deletion.case_id, caseId);
+  assert.deepEqual(JSON.parse(deletion.details_json), {
+    documentId: document.id,
+    policyId: document.retention_policy_id,
+    reason: 'retention_expired',
+  });
+  assert.equal(verifyAuditLog(app.db).ok, true);
 });
 
 test('withdrawing consent aborts an in-flight document extraction before verification is saved', async (t) => {

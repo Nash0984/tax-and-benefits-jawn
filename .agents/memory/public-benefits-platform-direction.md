@@ -31,6 +31,12 @@ Policy parameters must not be hard-coded in application logic. Maintain regularl
 
 **How to apply:** Keep policy values separate from engine code; validate new versions and boundary cases before activation, preserve source provenance and old versions, and do not confuse a solver proving consequences of an encoding with proof that the encoding accurately covers the law.
 
+Document retention belongs in the same versioned program- and jurisdiction-scoped rules, not in a global application default. Record the controlling policy on each uploaded document; distinguish applicant consent withdrawal (access restriction) from the legal retention deadline (deletion). Require cited federal and applicable state/local authorities before activating a state-scoped schedule. NIST media-sanitization guidance informs deletion procedures, not retention duration; do not apply IRS tax schedules to benefit records.
+
+**Why:** The user explicitly directed that document retention follow federal, state, program, agency, and jurisdiction rules through the comprehensive rules engine, and distinguished tax and NIST requirements.
+
+**How to apply:** Keep real uploads disabled until an approved, effective policy exists; preserve the policy version and audit deletion; separately verify storage and backup sanitization/expiration before handling real documents.
+
 Federal authority sources may be referenced by multiple program packages, but SNAP and Medicaid keep separate rules and workflows. Model state and local variation as explicit jurisdiction-scoped additions or overlays; retain grouped or ambiguous source labels until their scope is resolved.
 
 **Why:** The owner directed that federal rules-as-code be organized in line with established repository patterns while preserving distinct program workflows and all existing authority records.

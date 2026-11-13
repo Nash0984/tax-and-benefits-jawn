@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const MAXIMUM_DOCUMENT_BYTES = 10 * 1024 * 1024;
@@ -30,6 +30,16 @@ export function createDocumentStore(directory) {
     read(storedName) {
       if (!/^[0-9a-f]{16}-[0-9a-f]{12}\.(jpg|png|pdf)$/.test(storedName)) throw new Error('Invalid stored document name');
       return readFileSync(join(directory, storedName));
+    },
+    delete(storedName) {
+      if (!/^[0-9a-f]{16}-[0-9a-f]{12}\.(jpg|png|pdf)$/.test(storedName)) throw new Error('Invalid stored document name');
+      try {
+        unlinkSync(join(directory, storedName));
+        return true;
+      } catch (error) {
+        if (error?.code === 'ENOENT') return false;
+        throw error;
+      }
     },
   };
 }

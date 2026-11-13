@@ -12,13 +12,18 @@ import { seedSampleCases } from '../../src/seed/seedSampleCases.js';
 import { createServer } from '../../src/server/createServer.js';
 import { createStaffAuth } from '../../src/auth/staffAuth.js';
 import { createAgencyRuntime } from '../../src/iee/agencyRuntime.js';
+import { seedSyntheticRetentionPolicy } from './syntheticRetentionPolicy.js';
 
 export const TEST_PASSWORD = 'correct-horse-battery';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const readJson = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
 
-export async function startTestServer({ signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false, staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail } = {}) {
+export async function startTestServer({
+  signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false,
+  staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail,
+  seedDocumentRetentionPolicy = true,
+} = {}) {
   const db = openDatabase(':memory:');
   const uploads = mkdtempSync(join(tmpdir(), 'income-uploads-'));
   const agencyDbs = new Map([['synthetic-demo', db]]);
@@ -35,6 +40,7 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
   );
   const getTestClerkEmail = getVerifiedClerkEmail ?? (async (clerkId) => `${String(clerkId).replace(/^user_/i, '').toLowerCase()}@example.invalid`);
   seedSampleCases(db, sampleCases, { clock: fixedClock });
+  if (seedDocumentRetentionPolicy) seedSyntheticRetentionPolicy(db, 'synthetic-demo');
   const rules = loadRuleSets(join(root, 'rules'));
   const partnerRules = checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl119-21.json'));
   let tenants;
@@ -54,6 +60,7 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
         tenantStaff.createUser({ username: 'tester', displayName: `${agency.profile.displayName} Admin`, role: 'admin', password: TEST_PASSWORD }, 'test setup');
         tenantStaff.createUser({ username: 'worker', displayName: `${agency.profile.displayName} Worker`, role: 'caseworker', password: TEST_PASSWORD }, 'test setup');
         seedSampleCases(tenantDb, sampleCases, { clock: fixedClock });
+        if (seedDocumentRetentionPolicy) seedSyntheticRetentionPolicy(tenantDb, agency.agencyId);
       }
       return {
         ...agency,
@@ -197,6 +204,7 @@ export async function startTestServer({ signedIn = true, clock, rateLimits, part
     incomeConsent,
     db,
     agencyDbs,
+    agencyUploads,
     port,
     baseUrl,
     call,

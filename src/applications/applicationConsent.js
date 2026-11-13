@@ -6,7 +6,9 @@ import { SNAP_INCOME_CONSENT_VERSION } from '../income/incomeEvidence.js';
 
 const CONSENT_MODES = new Set(['synthetic_payroll', 'uploaded_document']);
 
-export function createApplicationConsentService({ db, loadApplication, currentNotice, now, aiCallScope }) {
+export function createApplicationConsentService({
+  db, loadApplication, currentNotice, now, aiCallScope, restrictDocumentsOnWithdrawal = () => 0,
+}) {
   function requireConsent(caseId, consentId, sourceMode, expectedProviderId = null, expectedModelId = null) {
     if (typeof consentId !== 'string' || !/^[0-9a-f-]{36}$/i.test(consentId)) {
       throw new AppError(409, 'income_consent_required', 'Agree to the SNAP income data notice before continuing.');
@@ -83,20 +85,29 @@ export function createApplicationConsentService({ db, loadApplication, currentNo
       const row = loadApplication(number);
       const revokedAt = now();
       const consent = db.prepare(
-        `SELECT id, consent_version FROM income_consents
+        `SELECT id, consent_version, source_mode FROM income_consents
          WHERE id = ? AND case_id = ? AND program = 'SNAP' AND revoked_at IS NULL`,
       ).get(body.consentId, row.id);
       if (!consent) throw new AppError(404, 'income_consent_not_found', 'That active SNAP consent record was not found.');
       db.prepare('UPDATE income_consents SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL').run(revokedAt, consent.id);
       const cancelledCalls = aiCallScope?.cancelCase(row.id) ?? 0;
+      const restrictedDocuments = consent.source_mode === 'uploaded_document'
+        ? restrictDocumentsOnWithdrawal(row.id, consent.id, revokedAt)
+        : 0;
       appendAudit(db, {
         actor: 'applicant',
         event: 'income.consent_revoked',
         caseId: row.id,
         at: revokedAt,
-        details: { summary: 'Applicant withdrew SNAP income-processing consent; later model calls must be blocked.', program: 'SNAP', consentVersion: consent.consent_version, cancelledCalls },
+        details: {
+          summary: 'Applicant withdrew SNAP income-processing consent; later model calls must be blocked.',
+          program: 'SNAP',
+          consentVersion: consent.consent_version,
+          cancelledCalls,
+          restrictedDocuments,
+        },
       });
-      return { revoked: true, revokedAt };
+      return { revoked: true, revokedAt, restrictedDocuments };
     });
   }
 

@@ -1,6 +1,5 @@
-import { appendAudit, verifyAuditLog } from '../../audit/auditLog.js';
+import { verifyAuditLog } from '../../audit/auditLog.js';
 import { readDocumentAccessHistory } from '../../audit/documentAccessHistory.js';
-import { AppError } from '../../errors.js';
 
 function safeFileName(name) {
   return name.replace(/[^A-Za-z0-9._ -]/g, '_').slice(0, 120);
@@ -11,12 +10,15 @@ export function registerCaseRoutes({
   readJson,
   idOf,
   cases,
+  applications,
   rulesEngine,
   dbForRequest,
-  documentStoreForRequest,
 }) {
   route('GET', '/api/cases', async () => ({ status: 200, body: { cases: cases.listCases() } }));
-  route('GET', '/api/cases/([0-9]+)', async (match) => ({ status: 200, body: cases.getCase(idOf(match)) }));
+  route('GET', '/api/cases/([0-9]+)', async (match) => {
+    applications.expireDocuments();
+    return { status: 200, body: cases.getCase(idOf(match)) };
+  });
   route('GET', '/api/cases/([0-9]+)/document-access', async (match) => ({
     status: 200,
     body: readDocumentAccessHistory(dbForRequest, idOf(match)),
@@ -59,21 +61,13 @@ export function registerCaseRoutes({
 
   route('GET', '/api/documents/([0-9]+)', async (match, _request, user) => {
     const documentId = Number(match[1]);
-    const row = dbForRequest.prepare('SELECT case_id, original_name, content_type, stored_name FROM documents WHERE id = ?').get(documentId);
-    if (!row) throw new AppError(404, 'document_not_found', 'That document does not exist.');
-    const raw = documentStoreForRequest.read(row.stored_name);
-    appendAudit(dbForRequest, {
-      actor: `staff:${user.id}`,
-      event: 'document.read',
-      caseId: row.case_id,
-      details: { documentId },
-    });
+    const document = applications.readDocument(documentId, user);
     return {
       status: 200,
-      raw,
+      raw: document.raw,
       headers: {
-        'content-type': row.content_type,
-        'content-disposition': `inline; filename="${safeFileName(row.original_name)}"`,
+        'content-type': document.content_type,
+        'content-disposition': `inline; filename="${safeFileName(document.original_name)}"`,
         'content-security-policy': 'sandbox',
         'cache-control': 'no-store',
       },

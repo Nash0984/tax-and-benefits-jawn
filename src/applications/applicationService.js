@@ -12,19 +12,30 @@ import { createApplicationDocumentService } from './applicationDocuments.js';
 
 const APPLICANT = 'applicant';
 
-export function createApplicationService({ db, agencyId, incomeSourceRegistry, incomeExtractionService, rulesEngine, aiCallScope, documentStore, clock = () => new Date() }) {
+export function createApplicationService({
+  db, agencyId, jurisdictionCode = 'US', incomePolicyForDate = () => null,
+  incomeSourceRegistry, incomeExtractionService, rulesEngine, aiCallScope, documentStore, clock = () => new Date(),
+}) {
   const now = () => clock().toISOString();
   const extractionDisclosure = () => incomeExtractionService?.getDisclosure()
     ?? { active: false, providerId: null, providerName: null, modelId: null };
   const currentNotice = (sourceMode) => {
     const disclosure = sourceMode === 'uploaded_document' ? extractionDisclosure() : null;
+    const activeIncomePolicy = sourceMode === 'uploaded_document'
+      ? incomePolicyForDate(now().slice(0, 10))
+      : null;
+    const retention = activeIncomePolicy?.documentRetention;
     const providerId = disclosure?.active ? disclosure.providerId : null;
     const providerName = disclosure?.active ? disclosure.providerName : null;
     const modelId = disclosure?.active ? disclosure.modelId : null;
     const rulesDisclosure = rulesEngine.getLlmDisclosure();
     const text = `${snapIncomeConsentText(sourceMode, providerName)} ${rulesDisclosure.enabled
       ? `Rules assistance uses ${rulesDisclosure.providerName ?? rulesDisclosure.providerId} (model ${rulesDisclosure.modelId}) to review minimized synthetic financial facts and rule traces. AI cannot change rules or make final decisions.`
-      : 'LLM rules assistance is off for this agency. Z3 rules checks still run.'}`;
+      : 'LLM rules assistance is off for this agency. Z3 rules checks still run.'} ${sourceMode === 'uploaded_document'
+      ? retention
+        ? `The active ${activeIncomePolicy.jurisdictionCode} SNAP rule ${activeIncomePolicy.id} retains uploaded files for ${retention.retentionMonths} calendar months from the month of upload. If consent is withdrawn, staff access is blocked immediately; the file remains stored until its scheduled deletion date.`
+        : 'This agency has no active approved document-retention rule for its SNAP jurisdiction. Uploads are unavailable until one is activated.'
+      : ''}`;
     const noticeId = createHash('sha256').update(JSON.stringify({
       version: SNAP_INCOME_CONSENT_VERSION, sourceMode, providerId, modelId, text,
     })).digest('hex');
@@ -71,12 +82,14 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
     }
   }
 
+  let documentService;
   const consentService = createApplicationConsentService({
     db, loadApplication, currentNotice, now, aiCallScope,
+    restrictDocumentsOnWithdrawal: (...args) => documentService?.restrictDocumentsOnWithdrawal(...args) ?? 0,
   });
-  const documentService = createApplicationDocumentService({
+  documentService = createApplicationDocumentService({
     db, loadApplication, requireAwaiting, requireConsent: consentService.requireConsent,
-    extractionDisclosure, documentStore, now,
+    extractionDisclosure, documentStore, now, incomePolicyForDate, jurisdictionCode,
   });
 
   async function lookupEmployerRecord(number, body) {
@@ -157,9 +170,12 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
     let aiActionId = null;
     if (body.method === 'pay_statement' && disclosure?.active) {
       if (initial.is_synthetic !== 1) throw new AppError(409, 'real_data_ai_not_authorized', 'Model extraction is restricted to explicitly marked synthetic development records.');
+      documentService.expireDocuments();
       const documents = db.prepare(
-        'SELECT id, content_type, size_bytes, sha256, stored_name FROM documents WHERE case_id = ? ORDER BY id',
-      ).all(initial.id);
+        `SELECT id, content_type, size_bytes, sha256, stored_name FROM documents
+         WHERE case_id=? AND consent_id=? AND access_blocked_at IS NULL AND retention_expires_at > ?
+         ORDER BY id`,
+      ).all(initial.id, body.consentId, now());
       if (documents.length === 0) throw new AppError(409, 'no_documents', 'Add at least one pay stub to continue.');
       aiActionId = randomUUID();
       const startedAt = now();
@@ -386,6 +402,8 @@ export function createApplicationService({ db, agencyId, incomeSourceRegistry, i
     lookupEmployerRecord,
     saveDocument: documentService.saveDocument,
     listDocuments: documentService.listDocuments,
+    expireDocuments: documentService.expireDocuments,
+    readDocument: documentService.readDocument,
     submitIncome,
   };
 }

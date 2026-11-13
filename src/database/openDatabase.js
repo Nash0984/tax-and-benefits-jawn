@@ -217,7 +217,13 @@ CREATE TABLE IF NOT EXISTS documents (
   size_bytes INTEGER NOT NULL,
   sha256 TEXT NOT NULL,
   stored_name TEXT NOT NULL,
-  uploaded_at TEXT NOT NULL
+  uploaded_at TEXT NOT NULL,
+  program TEXT NOT NULL DEFAULT 'SNAP',
+  jurisdiction_code TEXT NOT NULL DEFAULT 'US',
+  consent_id TEXT REFERENCES income_consents (id),
+  retention_policy_id TEXT,
+  retention_expires_at TEXT,
+  access_blocked_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS decisions (
@@ -491,6 +497,7 @@ export function openDatabase(path) {
   addReviewColumns(db);
   addConsentExpiry(db);
   addIncomeConsentProviderColumns(db);
+  addDocumentRetentionColumns(db);
   const staffColumns = db.prepare('PRAGMA table_info(staff_users)').all().map((column) => column.name);
   if (!staffColumns.includes('is_owner')) {
     db.exec("ALTER TABLE staff_users ADD COLUMN is_owner INTEGER NOT NULL DEFAULT 0 CHECK (is_owner IN (0, 1) AND (is_owner = 0 OR role = 'admin'))");
@@ -507,6 +514,25 @@ export function openDatabase(path) {
     db.exec('ALTER TABLE staff_clerk_links ADD COLUMN email_hash TEXT');
   }
   return db;
+}
+
+function addDocumentRetentionColumns(db) {
+  const columns = new Set(db.prepare('PRAGMA table_info(documents)').all().map((column) => column.name));
+  if (!columns.has('program')) db.exec("ALTER TABLE documents ADD COLUMN program TEXT NOT NULL DEFAULT 'SNAP'");
+  if (!columns.has('jurisdiction_code')) db.exec("ALTER TABLE documents ADD COLUMN jurisdiction_code TEXT NOT NULL DEFAULT 'US'");
+  if (!columns.has('consent_id')) db.exec('ALTER TABLE documents ADD COLUMN consent_id TEXT REFERENCES income_consents (id)');
+  if (!columns.has('retention_policy_id')) db.exec('ALTER TABLE documents ADD COLUMN retention_policy_id TEXT');
+  if (!columns.has('retention_expires_at')) db.exec('ALTER TABLE documents ADD COLUMN retention_expires_at TEXT');
+  if (!columns.has('access_blocked_at')) db.exec('ALTER TABLE documents ADD COLUMN access_blocked_at TEXT');
+  db.exec(`UPDATE documents SET consent_id=(
+      SELECT id FROM income_consents
+      WHERE income_consents.case_id=documents.case_id
+        AND income_consents.source_mode='uploaded_document'
+        AND income_consents.accepted_at <= documents.uploaded_at
+      ORDER BY income_consents.accepted_at DESC LIMIT 1
+    ) WHERE consent_id IS NULL;`);
+  db.exec(`CREATE INDEX IF NOT EXISTS documents_retention_expiry ON documents (retention_expires_at);
+    CREATE INDEX IF NOT EXISTS documents_consent ON documents (case_id, consent_id);`);
 }
 
 // Runs the work and saves every change together, or none of them if it throws.

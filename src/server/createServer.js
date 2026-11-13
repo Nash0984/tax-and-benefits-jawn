@@ -205,13 +205,15 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       agencyId: profile.agencyId,
       environment: profile.environment,
     });
+    const jurisdictionCode = profile.stateCode ?? 'US';
     const incomePolicyControls = profile.programs.SNAP.enabled
-      ? createIncomePolicyControlService({ db: input.db, agencyId: profile.agencyId, clock })
+      ? createIncomePolicyControlService({ db: input.db, agencyId: profile.agencyId, jurisdictionCode, clock })
       : null;
+    const incomePolicyForDate = (date) => incomePolicyControls?.policyForDate(date, jurisdictionCode);
     const rulesEngine = createRulesEngine({
       db: input.db, providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings,
       agencyId: profile.agencyId, environment: profile.environment, aiCallScope,
-      incomePolicyForDate: (date) => incomePolicyControls?.policyForDate(date),
+      incomePolicyForDate,
       clock,
     });
     const policyControls = profile.programs.SNAP.enabled ? createPolicyControlService({
@@ -234,6 +236,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       applications: createApplicationService({
         db: input.db,
         agencyId: profile.agencyId,
+        jurisdictionCode,
+        incomePolicyForDate,
         incomeSourceRegistry,
         incomeExtractionService,
         rulesEngine,
@@ -271,6 +275,33 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       agencyByHostname.set(hostname, runtime);
     }
   }
+  for (const runtime of agencies.values()) {
+    try {
+      runtime.applications.expireDocuments();
+    } catch (error) {
+      console.error(JSON.stringify({
+        level: 'error',
+        event: 'document.retention_sweep_failed',
+        agencyId: runtime.agencyId,
+        errorName: error instanceof Error ? error.name : 'UnknownError',
+      }));
+    }
+  }
+  const retentionTimer = setInterval(() => {
+    for (const runtime of agencies.values()) {
+      try {
+        runtime.applications.expireDocuments();
+      } catch (error) {
+        console.error(JSON.stringify({
+          level: 'error',
+          event: 'document.retention_sweep_failed',
+          agencyId: runtime.agencyId,
+          errorName: error instanceof Error ? error.name : 'UnknownError',
+        }));
+      }
+    }
+  }, 60_000);
+  retentionTimer.unref();
   const fallbackAgencyId = defaultAgencyId ?? legacyProfile.agencyId;
   if (!agencies.has(fallbackAgencyId)) throw new TypeError('The default agency must have a configured data store.');
   const trustedHostnames = new Set(agencyByHostname.keys());
@@ -318,7 +349,6 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   });
   const dbForRequest = proxyObject('db');
   const optionsForRequest = proxyObject('options');
-  const documentStoreForRequest = proxyService('documentStore');
   const cases = proxyService('cases');
   const partners = proxyService('partners');
   const applications = proxyService('applications');
@@ -669,9 +699,9 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     readJson,
     idOf,
     cases,
+    applications,
     rulesEngine,
     dbForRequest,
-    documentStoreForRequest,
   });
 
   if (abawdRules) {
@@ -906,5 +936,6 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       }
     }
   });
+  server.on('close', () => clearInterval(retentionTimer));
   return server;
 }

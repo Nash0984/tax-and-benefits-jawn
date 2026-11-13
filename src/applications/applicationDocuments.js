@@ -4,6 +4,12 @@ import { detectDocumentType, MAXIMUM_DOCUMENT_BYTES } from '../documents/documen
 import { AppError } from '../errors.js';
 
 const MAXIMUM_DOCUMENTS = 10;
+const SNAP = 'SNAP';
+
+export function documentExpiry(uploadedAt, retentionMonths) {
+  const [year, month] = uploadedAt.slice(0, 7).split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1 + retentionMonths + 1, 1)).toISOString();
+}
 
 function cleanFileName(name) {
   const text = String(name ?? '')
@@ -17,12 +23,133 @@ function cleanFileName(name) {
 
 export function createApplicationDocumentService({
   db, loadApplication, requireAwaiting, requireConsent, extractionDisclosure, documentStore, now,
+  incomePolicyForDate, jurisdictionCode,
 }) {
+  function policyForRetention(at = now()) {
+    const policy = incomePolicyForDate(at.slice(0, 10));
+    const retention = policy?.documentRetention;
+    if (!retention || policy.program !== SNAP || policy.jurisdictionCode !== jurisdictionCode) {
+      throw new AppError(409, 'document_retention_policy_required',
+        'The agency must activate a reviewed SNAP retention rule for this jurisdiction before documents can be uploaded.');
+    }
+    return { policy, retention };
+  }
+
+  function backfillUnscheduledDocuments() {
+    const rows = db.prepare(`SELECT id, case_id, uploaded_at FROM documents
+      WHERE retention_expires_at IS NULL ORDER BY id`).all();
+    if (rows.length === 0) return;
+    let active;
+    try {
+      active = policyForRetention();
+    } catch (error) {
+      if (error.code === 'document_retention_policy_required') return;
+      throw error;
+    }
+    for (const row of rows) {
+      const expiresAt = documentExpiry(row.uploaded_at, active.retention.retentionMonths);
+      withTransaction(db, () => {
+        const result = db.prepare(`UPDATE documents SET program=?, jurisdiction_code=?, retention_policy_id=?,
+          retention_expires_at=? WHERE id=? AND retention_expires_at IS NULL`)
+          .run(SNAP, jurisdictionCode, active.policy.id, expiresAt, row.id);
+        if (result.changes > 0) {
+          appendAudit(db, {
+            actor: 'document-retention-service',
+            event: 'document.retention_policy_applied',
+            caseId: row.case_id,
+            at: now(),
+            details: { documentId: row.id, policyId: active.policy.id, jurisdictionCode, expiresAt, migrated: true },
+          });
+        }
+      });
+    }
+  }
+
+  function restrictPreviouslyRevokedDocuments() {
+    const rows = db.prepare(`SELECT d.id, d.case_id, d.retention_policy_id, c.revoked_at
+      FROM documents d JOIN income_consents c ON c.id=d.consent_id
+      WHERE c.revoked_at IS NOT NULL AND d.access_blocked_at IS NULL ORDER BY d.id`).all();
+    for (const row of rows) {
+      withTransaction(db, () => {
+        const result = db.prepare('UPDATE documents SET access_blocked_at=? WHERE id=? AND access_blocked_at IS NULL')
+          .run(row.revoked_at, row.id);
+        if (result.changes > 0) {
+          appendAudit(db, {
+            actor: 'document-retention-service',
+            event: 'document.access_restricted_after_withdrawal',
+            caseId: row.case_id,
+            at: row.revoked_at,
+            details: { documentId: row.id, policyId: row.retention_policy_id, migrated: true },
+          });
+        }
+      });
+    }
+  }
+
+  function expireDocuments() {
+    restrictPreviouslyRevokedDocuments();
+    backfillUnscheduledDocuments();
+    const at = now();
+    const expired = db.prepare(`SELECT id, case_id, stored_name, retention_policy_id
+      FROM documents WHERE retention_expires_at IS NOT NULL AND retention_expires_at <= ? ORDER BY id`).all(at);
+    let deleted = 0;
+    for (const row of expired) {
+      try {
+        documentStore.delete(row.stored_name);
+      } catch {
+        withTransaction(db, () => {
+          appendAudit(db, {
+            actor: 'document-retention-service',
+            event: 'document.retention_deletion_failed',
+            caseId: row.case_id,
+            at,
+            details: { documentId: row.id, policyId: row.retention_policy_id, reason: 'file_storage_unavailable' },
+          });
+        });
+        continue;
+      }
+      withTransaction(db, () => {
+        const result = db.prepare(`DELETE FROM documents
+          WHERE id=? AND retention_expires_at IS NOT NULL AND retention_expires_at <= ?`).run(row.id, at);
+        if (result.changes > 0) {
+          appendAudit(db, {
+            actor: 'document-retention-service',
+            event: 'document.retention_deleted',
+            caseId: row.case_id,
+            at,
+            details: { documentId: row.id, policyId: row.retention_policy_id, reason: 'retention_expired' },
+          });
+          deleted += 1;
+        }
+      });
+    }
+    return { examined: expired.length, deleted };
+  }
+
+  function restrictDocumentsOnWithdrawal(caseId, consentId, revokedAt) {
+    const documents = db.prepare(`SELECT id, retention_policy_id FROM documents
+      WHERE case_id=? AND consent_id=? AND access_blocked_at IS NULL`).all(caseId, consentId);
+    for (const document of documents) {
+      db.prepare('UPDATE documents SET access_blocked_at=? WHERE id=? AND access_blocked_at IS NULL')
+        .run(revokedAt, document.id);
+      appendAudit(db, {
+        actor: 'document-retention-service',
+        event: 'document.access_restricted_after_withdrawal',
+        caseId,
+        at: revokedAt,
+        details: { documentId: document.id, policyId: document.retention_policy_id },
+      });
+    }
+    return documents.length;
+  }
+
   function saveDocument(number, buffer, originalName, consentId) {
+    expireDocuments();
     const row = loadApplication(number);
     requireAwaiting(row);
     const disclosure = extractionDisclosure();
     requireConsent(row.id, consentId, 'uploaded_document', disclosure.providerId, disclosure.modelId);
+    const { policy, retention } = policyForRetention();
     if (buffer.length === 0) throw new AppError(400, 'empty_file', 'That file is empty.');
     if (buffer.length > MAXIMUM_DOCUMENT_BYTES) throw new AppError(413, 'file_too_large', 'Files can be up to 10 MB.');
     const type = detectDocumentType(buffer);
@@ -34,27 +161,66 @@ export function createApplicationDocumentService({
       const name = cleanFileName(originalName);
       const uploadedAt = now();
       db.prepare(
-        `INSERT INTO documents (case_id, original_name, content_type, size_bytes, sha256, stored_name, uploaded_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      ).run(row.id, name, type.contentType, buffer.length, stored.sha256, stored.storedName, uploadedAt);
+        `INSERT INTO documents
+          (case_id, original_name, content_type, size_bytes, sha256, stored_name, uploaded_at,
+           program, jurisdiction_code, consent_id, retention_policy_id, retention_expires_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).run(row.id, name, type.contentType, buffer.length, stored.sha256, stored.storedName, uploadedAt,
+        SNAP, jurisdictionCode, consentId, policy.id, documentExpiry(uploadedAt, retention.retentionMonths));
       appendAudit(db, {
         actor: 'applicant',
         event: 'document.added',
         caseId: row.id,
         at: uploadedAt,
-        details: { summary: `Added ${name} (${type.contentType}, ${buffer.length} bytes).`, sha256: stored.sha256 },
+        details: {
+          summary: 'Applicant uploaded a SNAP income document.',
+          documentId: db.prepare('SELECT last_insert_rowid() AS id').get().id,
+          retentionPolicyId: policy.id,
+          retentionExpiresAt: documentExpiry(uploadedAt, retention.retentionMonths),
+        },
       });
-      return { name, contentType: type.contentType, sizeBytes: buffer.length };
+      return {
+        name,
+        contentType: type.contentType,
+        sizeBytes: buffer.length,
+        retentionExpiresAt: documentExpiry(uploadedAt, retention.retentionMonths),
+      };
     });
   }
 
   function listDocuments(number) {
+    expireDocuments();
     const row = loadApplication(number);
     return db
-      .prepare('SELECT original_name, content_type, size_bytes FROM documents WHERE case_id = ? ORDER BY id')
-      .all(row.id)
-      .map((document) => ({ name: document.original_name, contentType: document.content_type, sizeBytes: document.size_bytes }));
+      .prepare(`SELECT original_name, content_type, size_bytes, retention_expires_at FROM documents
+        WHERE case_id=? AND access_blocked_at IS NULL AND retention_expires_at > ?
+          AND NOT EXISTS (SELECT 1 FROM income_consents c WHERE c.id=documents.consent_id AND c.revoked_at IS NOT NULL)
+        ORDER BY id`)
+      .all(row.id, now())
+      .map((document) => ({
+        name: document.original_name,
+        contentType: document.content_type,
+        sizeBytes: document.size_bytes,
+        retentionExpiresAt: document.retention_expires_at,
+      }));
   }
 
-  return { saveDocument, listDocuments };
+  function readDocument(id, user) {
+    expireDocuments();
+    const document = db.prepare(`SELECT id, case_id, original_name, content_type, stored_name
+      FROM documents WHERE id=? AND access_blocked_at IS NULL AND retention_expires_at > ?
+        AND NOT EXISTS (SELECT 1 FROM income_consents c WHERE c.id=documents.consent_id AND c.revoked_at IS NOT NULL)`)
+      .get(id, now());
+    if (!document) throw new AppError(404, 'document_not_found', 'That document does not exist.');
+    const raw = documentStore.read(document.stored_name);
+    appendAudit(db, {
+      actor: `staff:${user.id}`,
+      event: 'document.read',
+      caseId: document.case_id,
+      details: { documentId: document.id },
+    });
+    return { ...document, raw };
+  }
+
+  return { saveDocument, listDocuments, expireDocuments, restrictDocumentsOnWithdrawal, readDocument };
 }

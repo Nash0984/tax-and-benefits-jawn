@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { findRuleSet, loadRuleSets } from '../src/calculation/snapRules.js';
 import { createPolicyControlService } from '../src/rules/policyControlService.js';
 import { DEFAULT_SNAP_INCOME_EVIDENCE_POLICY } from '../src/income/incomeEvidence.js';
+import { validateEditableIncomePolicy } from '../src/rules/policyValidation.js';
 import { startTestServer, TEST_PASSWORD } from './helpers/startTestServer.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -35,6 +36,31 @@ test('policy packages reject out-of-scope fields, unsafe links and unscoped juri
   assert.equal((await app.call('/api/admin/policies', { method: 'POST', body: { ruleSet: otherState } })).status, 400);
   const worker = await app.signIn('worker', TEST_PASSWORD);
   assert.equal((await app.call('/api/admin/policies', { as: worker.cookie })).status, 403);
+});
+
+test('state-scoped document retention requires both federal and state or local sources', () => {
+  const policy = {
+    ...structuredClone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY),
+    id: 'snap-state-retention-test-v1',
+    jurisdictionCode: 'PA',
+    documentRetention: {
+      retentionMonths: 36,
+      afterConsentWithdrawal: 'restrict_staff_access_until_expiry',
+      sources: [{
+        title: 'Federal SNAP retention minimum',
+        url: 'https://www.ecfr.gov/current/title-7/section-272.1',
+        level: 'federal',
+      }],
+    },
+  };
+  assert.ok(validateEditableIncomePolicy(policy, { jurisdictionCode: 'PA' })
+    .some((error) => /state or local retention authority/i.test(error)));
+  policy.documentRetention.sources.push({
+    title: 'Pennsylvania state records schedule',
+    url: 'https://www.pa.gov/',
+    level: 'state',
+  });
+  assert.deepEqual(validateEditableIncomePolicy(policy, { jurisdictionCode: 'PA' }), []);
 });
 
 test('an administrator stages, tests and activates a SNAP policy with actual Z3 evidence and restart-safe history', async (t) => {
@@ -120,7 +146,7 @@ test('policy revisions are isolated to the agency database', async (t) => {
 });
 
 test('income evidence policies have their own synthetic solver evidence and human activation lifecycle', async (t) => {
-  const app = await startTestServer({ multiAgency: true });
+  const app = await startTestServer({ multiAgency: true, seedDocumentRetentionPolicy: false });
   t.after(() => app.close());
   const initial = await app.call('/api/admin/income-policies');
   assert.equal(initial.status, 200);
@@ -129,11 +155,25 @@ test('income evidence policies have their own synthetic solver evidence and huma
   const policy = {
     ...structuredClone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY),
     id: 'snap-income-evidence-test-v2',
+    jurisdictionCode: 'US',
     effective: { from: '2026-01-01', to: '2027-09-30' },
     maximumMonthlyAmount: 2400,
+    documentRetention: {
+      retentionMonths: 48,
+      afterConsentWithdrawal: 'restrict_staff_access_until_expiry',
+      sources: [{
+        title: '7 CFR 272.1(f) — SNAP program records',
+        url: 'https://www.ecfr.gov/current/title-7/section-272.1',
+        level: 'federal',
+      }],
+    },
   };
   const wrongProgram = { ...structuredClone(policy), program: 'Medicaid' };
+  const tooShort = { ...structuredClone(policy), documentRetention: { ...policy.documentRetention, retentionMonths: 12 } };
+  const wrongJurisdiction = { ...structuredClone(policy), jurisdictionCode: 'PA' };
   assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: wrongProgram } })).status, 400);
+  assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: tooShort } })).status, 400);
+  assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: wrongJurisdiction } })).status, 400);
   assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { ruleSet: policy } })).status, 400);
   const worker = await app.signIn('worker', TEST_PASSWORD);
   assert.equal((await app.call('/api/admin/income-policies', { as: worker.cookie })).status, 403);
@@ -177,6 +217,7 @@ test('income evidence policies have their own synthetic solver evidence and huma
   assert.equal(app.db.prepare('SELECT program FROM income_policy_revisions WHERE id=?').get(staged.json.id).program, 'SNAP');
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM income_policy_test_runs WHERE policy_revision_id=?').get(staged.json.id).n, 1);
   assert.equal((await app.call('/api/admin/income-policies')).json.activePolicy.id, policy.id);
+  assert.deepEqual((await app.call('/api/admin/income-policies')).json.activePolicy.documentRetention, policy.documentRetention);
   const applicant = await app.applicantSession('4826');
   const consent = await app.incomeConsent('4826', 'synthetic_payroll', applicant.cookie);
   const lookup = await app.call('/api/applications/4826/income-lookup', {
