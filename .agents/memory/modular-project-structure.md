@@ -25,6 +25,12 @@ Every tracked file must be accounted for and governed by explicit standards, wit
 
 **How to apply:** Include all tracked paths in accountability checks. State preservation rules and validation limits explicitly; do not conflate parsing, uniform formatting, functional correctness and production readiness.
 
+One visual design language must apply across roles, including platform-owner screens; privileged functionality does not justify separate branding or styling conventions.
+
+**Why:** The owner identified the owner header and account screen as visibly inconsistent even while repository standards checks passed.
+
+**How to apply:** Reuse shared visual primitives and theme tokens, verify rendered screens at multiple widths, and test computed styles where consistency is contractual. File accountability and syntax checks do not establish visual consistency.
+
 **Why:** Duplicate source uploads and captures can be removed without losing unique work when a retained identical copy is confirmed.
 
 **How to apply:** Verify byte equality, retain one accessible copy, check path references, and preserve differing revisions, archives and uncertain material.

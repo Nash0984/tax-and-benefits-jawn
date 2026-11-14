@@ -73,6 +73,23 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 /* Page layout */
 .page { max-width: 1320px; margin: 0 auto; padding: 28px; display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
+.staff-page, .owner-shell { max-width: 1180px; margin: 0 auto; padding: 28px 24px 56px; }
+.staff-intro, .owner-intro {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 18px;
+  padding: 10px 0 18px; border-bottom: 2px solid var(--line-strong);
+}
+.staff-intro h1, .owner-intro h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 38px); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; }
+.staff-kicker, .owner-kicker {
+  display: block; margin-bottom: 7px; color: var(--primary-dark);
+  font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+}
+.staff-card, .owner-card {
+  min-width: 0; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--primary);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+}
+@media (max-width: 780px) {
+  .staff-page, .owner-shell { padding: 20px 16px 40px; }
+}
 .queue { flex: 1 1 280px; max-width: 360px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; }
 .queue-head { padding: 18px; border-bottom: 1px solid var(--line); background: #f4f7f2; }
 .queue-head h2 { font-size: 20px; }

@@ -1,7 +1,4 @@
 .staff-page {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 28px 24px 56px;
   display: grid;
   grid-template-columns: minmax(250px, 0.74fr) minmax(0, 1.65fr);
   gap: 24px;
@@ -9,31 +6,10 @@
 }
 .staff-intro {
   grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 18px;
-  padding: 10px 0 18px;
-  border-bottom: 2px solid var(--line-strong);
 }
-.staff-intro h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.12; letter-spacing: -0.035em; }
 .staff-intro p { color: var(--ink-soft); max-width: 640px; margin-top: 8px; }
-.staff-kicker {
-  display: block;
-  color: var(--primary-dark);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  margin-bottom: 7px;
-}
 .staff-card {
-  min-width: 0;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--primary);
   padding: 20px;
-  box-shadow: 0 8px 24px rgba(28, 48, 58, .055);
 }
 .staff-card h2 { font-size: 21px; letter-spacing: -.02em; }
 .staff-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 17px; }
@@ -181,7 +157,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 3px;
 }
 @media (max-width: 780px) {
-  .staff-page { grid-template-columns: 1fr; padding: 20px 16px 40px; gap: 16px; }
+  .staff-page { grid-template-columns: 1fr; gap: 16px; }
   .staff-intro { grid-column: auto; align-items: flex-start; flex-direction: column; }
   .staff-row { grid-template-columns: 1fr; }
   .staff-row-actions { min-width: 0; width: 100%; max-width: 340px; }
@@ -192,7 +168,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .staff-list-card { padding: 0; }
   .staff-list-heading { padding: 16px; }
   .staff-row { padding: 15px 16px; }
-  .staff-intro h1 { font-size: 30px; }
   .staff-actions .button { width: 100%; }
   .staff-history-heading { padding: 16px; flex-direction: column; align-items: stretch; }
   .staff-history-heading .button { width: 100%; }

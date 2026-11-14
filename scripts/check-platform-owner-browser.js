@@ -106,10 +106,51 @@ try {
   await wait("document.querySelector('.owner-source-title')?.textContent.includes('Existing portfolio capability atlas and evidence ledger')");
   await evaluate(`(() => { const search=document.querySelector('#source-search'); const repository=document.querySelector('#source-repository'); search.value=''; repository.value='qc_platform_ag'; repository.closest('form').requestSubmit(); })()`);
   await wait("document.querySelector('.owner-source-title')?.textContent.includes('qc_platform_ag repository inventory')");
+  // Compare actual page markup and styles, not duplicated expected CSS values.
+  // The reference contains only the public HTML shell; scripts cannot run.
+  await evaluate(`(async () => {
+    const markup = await (await fetch('/staff-management.html')).text();
+    const frame = document.createElement('iframe');
+    frame.id = 'design-reference';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.setAttribute('sandbox', 'allow-same-origin');
+    frame.tabIndex = -1;
+    frame.style.cssText = 'position:fixed;left:-20000px;top:0;width:100vw;height:900px;visibility:hidden;border:0';
+    const loaded = new Promise(resolve => frame.onload = resolve);
+    frame.srcdoc = markup.replace(/<script\\b[\\s\\S]*?<\\/script>/gi, '');
+    document.body.append(frame);
+    await loaded;
+  })()`);
   for (const width of [390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `No overflow at ${width}px`);
+    const mismatches = await evaluate(`(() => {
+      const reference = document.querySelector('#design-reference').contentDocument;
+      const comparisons = [
+        ['.banner', '.banner', ['backgroundColor', 'borderBottomColor', 'borderBottomWidth']],
+        ['.banner-inner', '.banner-inner', ['minHeight', 'paddingLeft', 'paddingRight', 'maxWidth']],
+        ['.banner-title', '.banner-title', ['fontFamily', 'fontSize', 'fontWeight']],
+        ['.owner-shell', '.staff-page', ['paddingLeft', 'paddingRight', 'paddingTop', 'maxWidth']],
+        ['.owner-intro h1', '.staff-intro h1', ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight']],
+        ['.owner-card', '.staff-card', ['backgroundColor', 'borderRadius', 'boxShadow']],
+      ];
+      return comparisons.flatMap(([ownerSelector, referenceSelector, properties]) => {
+        const owner = document.querySelector(ownerSelector);
+        const other = reference.querySelector(referenceSelector);
+        if (!owner || !other) return [ownerSelector + ': missing comparison element'];
+        const actual = getComputedStyle(owner);
+        const expected = reference.defaultView.getComputedStyle(other);
+        return properties.filter(property => actual[property] !== expected[property])
+          .map(property => ownerSelector + ': ' + property + ' (' + actual[property] + ' vs ' + expected[property] + ')');
+      });
+    })()`);
+    assert.deepEqual(mismatches, [], `Owner and staff share visual primitives at ${width}px`);
+    await evaluate('window.scrollTo(0, 0)');
+    await mkdir('generated-artifacts', { recursive: true });
+    const shellShot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80 });
+    await writeFile(`generated-artifacts/platform-owner-shell-${width}.jpg`, Buffer.from(shellShot.data, 'base64'));
   }
+  await evaluate("document.querySelector('#design-reference').remove()");
   await evaluate("document.querySelector('#provider-default-voice').value='bandwidth';document.querySelector('#provider-default-voice').closest('.owner-provider-channel').querySelector('.owner-provider-save').click()");
   await wait("document.querySelector('#provider-default-voice').closest('.owner-provider-channel').querySelector('.owner-provider-save-status')?.textContent.includes('Platform default saved')");
   assert.equal(await evaluate("(async()=> (await (await fetch('/api/platform/contact-center-providers')).json()).channels.find(c=>c.id==='voice').selectedProviderId)()"), 'bandwidth');

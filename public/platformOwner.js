@@ -14,18 +14,17 @@ function setHeader({ signOut = false, signedInLabel = '' } = {}) {
     wireSignOut(button);
   }
 }
-function pageIntro(kicker, title, description, number) {
+function pageIntro(kicker, title, description) {
   return h('section', { class: 'owner-intro' },
     h('div', { class: 'owner-intro-copy' },
       h('span', { class: 'owner-kicker' }, kicker),
       h('h1', {}, title),
-      h('p', {}, description)),
-    number ? h('div', { class: 'owner-index', 'aria-hidden': 'true' }, number) : null);
+      h('p', {}, description)));
 }
 
 function showFatal(message) {
   app.replaceChildren(
-    pageIntro('Platform operations', 'Console unavailable', 'The platform access check did not complete.', '—'),
+    pageIntro('Platform operations', 'Console unavailable', 'The platform access check did not complete.'),
     notice(message),
     h('button', { type: 'button', class: 'button button-secondary owner-retry', onclick: () => load() }, 'Try again'),
   );
@@ -34,14 +33,13 @@ function showFatal(message) {
 function renderSignedOut() {
   setHeader();
   app.replaceChildren(
-    pageIntro('Private operations', 'Platform owner access', 'This console is reserved for the designated platform owner. Sign in to continue.', '01'),
+    pageIntro('Private operations', 'Platform owner access', 'This console is reserved for the designated platform owner. Sign in to continue.'),
     h('section', { class: 'owner-card owner-gate-card' },
       h('div', { class: 'owner-card-index' }, 'IDENTITY FIRST'),
       h('div', { class: 'owner-card-content' },
         h('h2', {}, 'Sign in to the platform identity provider'),
         h('p', {}, 'Platform ownership is checked separately from agency staff access. A staff account is not required to establish or use the owner role.'),
-        h('a', { class: 'button owner-link-button', href: '/sign-in' }, 'Continue to sign in')),
-      h('div', { class: 'owner-card-aside', 'aria-hidden': 'true' }, '↗')),
+        h('a', { class: 'button owner-link-button', href: '/sign-in' }, 'Continue to sign in'))),
   );
 }
 
@@ -90,7 +88,7 @@ function renderSetup() {
     status);
 
   app.replaceChildren(
-    pageIntro('First-owner setup', 'Establish platform ownership', 'The first owner is claimed privately and explicitly. This page will never expose or generate a setup secret.', '01'),
+    pageIntro('First-owner setup', 'Establish platform ownership', 'The first owner is claimed privately and explicitly. This page will never expose or generate a setup secret.'),
     h('section', { class: 'owner-setup-layout' },
       h('div', { class: 'owner-card owner-setup-card' },
         h('div', { class: 'owner-card-topline' }, h('span', {}, 'ONE-TIME INITIALIZATION'), h('span', {}, '01 / 01')),
@@ -111,7 +109,7 @@ function renderSetup() {
 function renderDenied() {
   setHeader({ signOut: true, signedInLabel: 'Signed in' });
   app.replaceChildren(
-    pageIntro('Restricted console', 'Platform owner access required', 'Your identity is signed in, but it does not hold the platform owner role.', '02'),
+    pageIntro('Restricted console', 'Platform owner access required', 'Your identity is signed in, but it does not hold the platform owner role.'),
     h('section', { class: 'owner-denied-card' },
       h('div', { class: 'owner-denied-marker', 'aria-hidden': 'true' }, '×'),
       h('div', {},
@@ -468,7 +466,7 @@ function renderOwner(session) {
   historyButton.addEventListener('click', () => loadHistory(historyContainer, historyButton));
 
   const consoleContent = [
-    pageIntro('Owner console', 'Access with a reason.', 'Govern each agency workspace through visible, time-limited access. Every entry is accountable; no invisible superuser bypass.', '03'),
+    pageIntro('Owner console', 'Access with a reason.', 'Govern each agency workspace through visible, time-limited access. Every entry is accountable; no invisible superuser bypass.'),
     h('div', { class: 'owner-console-grid' },
       h('section', { class: 'owner-card owner-agencies-card', 'aria-labelledby': 'owner-agencies-title' },
         h('div', { class: 'owner-section-heading' },
