@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-8114bc9cdb16d92967c5125a",
+  "programCode": "wa_tanf",
+  "jurisdictionCode": "wa",
+  "rules": [
+    {
+      "id": "fr_wa_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "wa",
+      "programCode": "wa_tanf",
+      "ruleName": "Washington WorkFirst — Gross Income Test Against Payment Standard (WAC 388-478-0020)",
+      "description": "Washington WorkFirst gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=WA). Source: WAC 388-478-0020 (WSR 23-23-054, eff. 1/1/2024). Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "WAC 388-478-0020; RCW 74.08A.010; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_WA_TANF_VARIANT_2_RULES"
+      ],
+      "key": "afc448303dffc489891e2dff",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-wa-tanf-variant-2.rules.ts",
+        "sha256": "3448f11fda701c20a53e25a359e4598d8dc03e48d16884ea4501168f55b02a01"
+      }
+    },
+    {
+      "id": "fr_wa_tanf_60_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "wa",
+      "programCode": "wa_tanf",
+      "ruleName": "Washington WorkFirst — Federal 60-Month Lifetime Limit (RCW 74.08A.010)",
+      "description": "Washington WorkFirst (TANF) conforms to the federal 60-month lifetime limit. Washington does not impose a shorter state time limit; RCW 74.08A.010 mirrors 42 USC 608(a)(7). Countable WorkFirst months are tracked in ACES (WA DSHS eligibility system). SSP supplement of $88/month (WAC 388-835-0030) is available in addition to basic grant.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= workFirstCountableMonths 60))",
+      "statutoryCitation": "RCW 74.08A.010; WAC 388-478-0020; 42 USC 608(a)(7); 45 CFR 264.0",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_WA_TANF_RULES"
+      ],
+      "key": "d9c16e01bb08d996531fb456",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-wa-tanf.rules.ts",
+        "sha256": "e6f28ed038634bcd0c3d5fd3d9db2e74b4c80eaec7f003e3c5cf9f52acfde961"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

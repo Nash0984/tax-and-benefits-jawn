@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-4bd1f454784e4a231f30127f",
+  "programCode": "ccdf_tn",
+  "jurisdictionCode": "tn",
+  "rules": [
+    {
+      "id": "fr_tn_ccdf_85smi",
+      "tenantId": "us",
+      "jurisdictionCode": "tn",
+      "programCode": "ccdf_tn",
+      "ruleName": "TN CCDF Income Test — 85% SMI @needs-research (Tenn. Code Ann. § 71-3-501)",
+      "description": "Tennessee Child Care Certificate Program (CCDF): household gross monthly income estimated at not exceeding 85% of the CY2025 Tennessee State Median Income (SMI) for the household size (federal ceiling). @needs-research — verify against direct TN DHS CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 85 × stateMedianIncome (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 85 stateMedianIncome)))",
+      "statutoryCitation": "Tenn. Code Ann. § 71-3-501; TN DHS CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_TN_CCDF_RULES"
+      ],
+      "key": "d007d4c54a7b4bd451755748",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-tn-ccdf.rules.ts",
+        "sha256": "b548201322eb0175f86539a5eb97aa490a9015990f5cda2177645f498f14c7e5"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

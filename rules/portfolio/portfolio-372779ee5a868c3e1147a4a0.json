@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-372779ee5a868c3e1147a4a0",
+  "programCode": "nj_chip",
+  "jurisdictionCode": "nj",
+  "rules": [
+    {
+      "id": "fr_nj_chip_income_355fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nj",
+      "programCode": "nj_chip",
+      "ruleName": "New Jersey FamilyCare — CHIP Income Test (355% FPL; N.J. Admin. Code § 10:78-1.1)",
+      "description": "New Jersey FamilyCare (combined Medicaid/CHIP) covers children under 19 in households with income up to 355% of the Federal Poverty Level per the NJ CHIP State Plan. NJ FamilyCare is a joint Medicaid/CHIP program administered by NJ DMAHS. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 355 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 355 federalPovertyLevel)))",
+      "statutoryCitation": "N.J. Admin. Code § 10:78-1.1; 42 CFR § 457.310; 42 U.S.C. § 1397bb(b)(1)(B)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NJ_CHIP_RULES"
+      ],
+      "key": "7ee2f6ad9346045b9c729f00",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nj-chip.rules.ts",
+        "sha256": "f8cce2e397143e06b0541f6475c4cee34cba467828befae4bcaf28472ce0069f"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

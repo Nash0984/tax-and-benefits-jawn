@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-f587b70557097a51d3ff9c10",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "wa",
+  "rules": [
+    {
+      "id": "fr_wa_liheap_150fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "wa",
+      "programCode": "LIHEAP",
+      "ruleName": "WA LIHEAP Income Test — 150% FPL (WA Commerce LIHEAP State Plan CY2026; RCW 70.164)",
+      "description": "Washington Low Income Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. Washington uses the federal-ceiling approach (150% FPL per 42 U.S.C. § 8624(b)(2)) rather than 60% SMI. Department of Commerce administers through county-level Community Action Agencies; a weatherization linkage program is also available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 150 × federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 → FULL by Task #6294.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 150 federalPovertyLevel)))",
+      "statutoryCitation": "WA Commerce LIHEAP State Plan CY2026; RCW 70.164; 42 U.S.C. § 8624(b)(2)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_WA_LIHEAP_RULES"
+      ],
+      "key": "1ca098adeb426141a1b4de34",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-wa-liheap.rules.ts",
+        "sha256": "ca852d34cf228d3bb57fc80d7b40ec16d3962d99ee780142d8fc233d567bce7a"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

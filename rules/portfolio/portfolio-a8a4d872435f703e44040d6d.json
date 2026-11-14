@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-a8a4d872435f703e44040d6d",
+  "programCode": "ccdf_pa",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_ccdf_235fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "pa",
+      "programCode": "ccdf_pa",
+      "ruleName": "PA Child Care Works — Income Test (235% FPL; 55 Pa. Code § 3041.22)",
+      "description": "Pennsylvania Child Care Works (CCDF): household gross monthly income must not exceed 235% of the Federal Poverty Level for the household size. Pennsylvania has set one of the most generous CCDF income thresholds nationally — well above the federal 85% SMI ceiling (45 CFR 98.20). The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 235 × federalPovertyLevel. Activity requirement: parent/caretaker must be employed, in job training, or in an approved education program (55 Pa. Code § 3041.101). Sliding-fee copay schedule applies.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 235 federalPovertyLevel)))",
+      "statutoryCitation": "55 Pa. Code § 3041.22; 62 Pa. Stat. § 2210; PA OCDEL Child Care Works CCDF State Plan; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_PA_CCDF_RULES"
+      ],
+      "key": "7efda2e3367d474b2b4ca5fc",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-pa-ccdf.rules.ts",
+        "sha256": "9f96d7e6b537482051b58291903616457976df899119771c5a7d1ed0838be9ff"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

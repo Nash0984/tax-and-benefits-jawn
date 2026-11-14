@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-e24342e66f13d77bb0442687",
+  "programCode": "tn_tanf",
+  "jurisdictionCode": "tn",
+  "rules": [
+    {
+      "id": "fr_tn_tanf_income_gis",
+      "tenantId": "us",
+      "jurisdictionCode": "tn",
+      "programCode": "tn_tanf",
+      "ruleName": "Tennessee Families First — Gross Income Standard (GIS) Test (T.C.A. § 71-3-154)",
+      "description": "Tennessee Families First gross monthly income must not exceed the Gross Income Standard (GIS) for the household size, stored as maxGrossIncome in tanf_income_limits (jurisdictionCode=TN). Source: TN DHS Families First Income Standards and Allotments PDF (FF Gross column, eff. 7/1/2021). Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "T.C.A. § 71-3-154; T.C.A. § 71-3-124; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_TN_TANF_VARIANT_2_RULES"
+      ],
+      "key": "517e8da45c76e43c1f92ab05",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-tn-tanf-variant-2.rules.ts",
+        "sha256": "03b2600f0392335abc544492bc36ab668165da1afb36e9e3d1a94a8b8e04a7eb"
+      }
+    },
+    {
+      "id": "fr_tn_tanf_60_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "tn",
+      "programCode": "tn_tanf",
+      "ruleName": "Tennessee Families First — Federal 60-Month Lifetime Limit (T.C.A. § 71-3-154)",
+      "description": "Tennessee Families First (TANF) conforms to the federal 60-month lifetime limit. T.C.A. § 71-3-154 applies the federal ceiling (42 USC 608(a)(7)); Tennessee does not impose a shorter state time limit for the Families First program. Countable months tracked in TN DHS eligibility system.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= familiesFirstCountableMonths 60))",
+      "statutoryCitation": "T.C.A. § 71-3-154; T.C.A. § 71-3-124; 42 USC 608(a)(7); 45 CFR 264.0",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_TN_TANF_RULES"
+      ],
+      "key": "c47ae1a4c725ef54514cf14a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-tn-tanf.rules.ts",
+        "sha256": "f058b751719a498a8f46d7b6c75585960cc024a3bea3cb1e10ae3a5dd93ea2ed"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

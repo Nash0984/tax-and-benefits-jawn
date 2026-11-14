@@ -3,6 +3,7 @@ import { init, killThreads } from 'z3-solver';
 import { validateFacts, valueForSize, standardDeductionForSize } from '../calculation/calculateSnapBenefit.js';
 import { isValidIncomeDate } from '../income/incomeEvidence.js';
 import { compilePartnerMonth } from './partnerMonthConstraints.js';
+import { compilePortfolio } from './portfolioExpressions.js';
 
 const api = await init();
 try {
@@ -100,6 +101,8 @@ try {
     derived('outcome_code', c.If(outsidePolicy, 2, c.If(mismatch, 1, 2)));
   } else if (kind === 'partner_month') {
     compilePartnerMonth({ c, integer, derived, facts, rules });
+  } else if (kind === 'portfolio') {
+    compilePortfolio({ c, solver, values, facts, rules });
   } else {
     throw new Error('Unsupported solver job.');
   }
@@ -112,7 +115,8 @@ try {
     const model = solver.model();
     const decoded = Object.fromEntries(Object.entries(values).map(([name, value]) => [name, Number(model.eval(value).toString())]));
     const outputs = kind === 'snap' ? ['outcome_code', 'benefit', 'net_income', 'household_share']
-      : kind === 'partner_month' ? ['outcome_code', 'approved_hours', 'approved_exemptions', 'hours_deficit'] : ['outcome_code'];
+      : kind === 'partner_month' ? ['outcome_code', 'approved_hours', 'approved_exemptions', 'hours_deficit']
+        : kind === 'portfolio' ? ['outcome_code', ...rules.encodings.map((_item, index) => `portfolio_check_${index}`)] : ['outcome_code'];
     const alternate = c.Or(...outputs.map((name) => values[name].neq(decoded[name])));
     solver.add(alternate);
     const uniqueness = await solver.check();

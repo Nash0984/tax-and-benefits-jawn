@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-f4b8756b2e22e5842f01dd04",
+  "programCode": "ut_snap",
+  "jurisdictionCode": "ut",
+  "rules": [
+    {
+      "id": "fr_ut_snap_gross_income_130fpl",
+      "jurisdictionCode": "ut",
+      "programCode": "ut_snap",
+      "ruleName": "Utah SNAP — Gross Income Test (130% FPL; Utah Admin. Code R986-100-241)",
+      "description": "Utah SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome ≤ 130 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "Utah Admin. Code R986-100-241; 7 CFR 273.10(e)(1)(i)",
+      "sourceExports": [
+        "STATE_ENERGY_UT_SNAP_RULES"
+      ],
+      "key": "7aba96b87c9f510b6d08f989",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ut-snap.rules.ts",
+        "sha256": "6dba5e485c37aaae50ec39e9a4edbcce3c179ce117473a998295d183180f86cf"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

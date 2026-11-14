@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-3be6c857d090e8726d73df03",
+  "programCode": "va_snap",
+  "jurisdictionCode": "va",
+  "rules": [
+    {
+      "id": "fr_va_snap_gross_income_200fpl",
+      "jurisdictionCode": "va",
+      "programCode": "va_snap",
+      "ruleName": "Virginia SNAP — Gross Income Test (200% FPL BBCE; 22VAC40-295-40)",
+      "description": "Virginia SNAP broad-based categorical eligibility (BBCE) gross monthly income must not exceed 200% of the Federal Poverty Level. Virginia adopted BBCE at 200% FPL per 7 CFR 273.2(j). The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome ≤ 200 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "22VAC40-295-40; 7 CFR 273.2(j); 7 CFR 273.10(e)(1)(i)",
+      "sourceExports": [
+        "STATE_ENERGY_VA_SNAP_RULES"
+      ],
+      "key": "30ce2df47843d75024f74547",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-va-snap.rules.ts",
+        "sha256": "d1a1434a2202fc45505ad617b3c2375329840dc71a7daf20f55a4611923c5d0f"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

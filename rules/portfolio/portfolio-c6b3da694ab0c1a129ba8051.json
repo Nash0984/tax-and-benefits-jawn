@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-c6b3da694ab0c1a129ba8051",
+  "programCode": "CCDF",
+  "jurisdictionCode": "ga",
+  "rules": [
+    {
+      "id": "fr_ga_ccdf_85smi_full",
+      "tenantId": "us",
+      "jurisdictionCode": "ga",
+      "programCode": "CCDF",
+      "ruleName": "GA CCDF Income Test — 85% SMI (OCGA § 49-5-10; GA DECAL CCDF State Plan FY2024-2025)",
+      "description": "Georgia Child Care Assistance (CCDF): household gross monthly income must not exceed 85% of the CY2025 Georgia State Median Income (SMI) for the household size. Source-verified against OCGA § 49-5-10 and the GA DECAL CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). Georgia adopts the federal 85% SMI ceiling (45 CFR 98.20). GA DECAL administers through county DFCS offices. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 85 × stateMedianIncome. stateMedianIncome is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_ga_ccdf_85smi) → FULL by Task #6303.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 85 stateMedianIncome)))",
+      "statutoryCitation": "OCGA § 49-5-10; GA DECAL CCDF State Plan FY2024-2025; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_GA_CCDF_VARIANT_2_RULES"
+      ],
+      "key": "609b87b8ea878592a7dd5d05",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ga-ccdf-variant-2.rules.ts",
+        "sha256": "c31b39e7e47a527733561454999a1b1b1fd4543b6484c5c653c2a4de57f5923e"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

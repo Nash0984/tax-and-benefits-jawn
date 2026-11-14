@@ -2,10 +2,11 @@
 // and sends the approved rows. Nothing is sent until a person on the partner's staff approves the row.
 import { h, api, applyAgencyBranding } from './shared.js';
 import { buildRecord, exemptionProblems, importPrivateKey, newBatchId, readSheet, recordIdFor, rowProblems, signRecord } from './partnerImport.js';
+import { mountProgramEvidence } from './program-partner-submit.js';
 
 const HELD_BACK = new Set(['treatment_program']); // substance treatment records wait for legal review (42 CFR Part 2)
 
-const state = { partnerId: '', key: null, rules: null, rows: [], batchId: newBatchId(), nextLine: 1, confirmed: false, notice: '' };
+const state = { partnerId: '', key: null, keyNotice: '', rules: null, rows: [], batchId: newBatchId(), nextLine: 1, confirmed: false, notice: '' };
 const sections = document.getElementById('sections');
 const live = h('div', { 'aria-live': 'polite' });
 const reviewHost = h('div');
@@ -30,12 +31,14 @@ function addRow(row) {
 
 // Step 1: who is sending
 function identitySection() {
-  const status = h('p', { class: 'section-note', role: 'status' }, 'No key loaded.');
+  const status = h('p', { class: 'section-note', role: 'status' }, state.keyNotice || (state.key
+    ? 'Key loaded in this browser. It is not sent anywhere and is forgotten when you close the page.' : 'No key loaded.'));
   const partnerId = h('input', { class: 'input', id: 'partner-id', name: 'partnerId', type: 'text', autocomplete: 'off', placeholder: 'food-bank-12' });
   partnerId.addEventListener('input', () => { state.partnerId = partnerId.value.trim(); state.confirmed = false; render(); });
   const keyFile = h('input', { class: 'input input-wide', id: 'key-file', type: 'file', accept: '.key,.pem,text/plain' });
   keyFile.addEventListener('change', async () => {
     state.key = null;
+    state.keyNotice = '';
     state.confirmed = false;
     const file = keyFile.files[0];
     if (!file) { status.textContent = 'No key loaded.'; render(); return; }
@@ -43,6 +46,7 @@ function identitySection() {
       state.key = await importPrivateKey(await file.text());
       status.textContent = 'Key loaded in this browser. It is not sent anywhere and is forgotten when you close the page.';
     } catch (error) {
+      state.keyNotice = error.message;
       status.textContent = error.message;
     }
     render();
@@ -52,7 +56,7 @@ function identitySection() {
       field('partner-id', 'Partner ID', partnerId, 'The ID registered for your synthetic test organization.'),
       field('key-file', 'Private key file', keyFile, 'The test .key file from partner-sign.js. This app holds the matching public key.')),
     status, h('button', { type: 'button', class: 'button button-secondary', onclick: () => {
-      state.key = null; state.partnerId = ''; state.rows = []; state.confirmed = false;
+      state.key = null; state.keyNotice = ''; state.partnerId = ''; state.rows = []; state.confirmed = false;
       keyFile.value = ''; partnerId.value = ''; status.textContent = 'Partner key and draft rows cleared from this page.'; render();
     } }, 'Clear key and drafts'));
 }
@@ -197,3 +201,4 @@ try {
 await loadRules();
 sections.replaceChildren(identitySection(), sheetSection(), exemptionSection(), reviewHost, live);
 render();
+mountProgramEvidence(sections, () => ({ partnerId: state.partnerId, key: state.key }));

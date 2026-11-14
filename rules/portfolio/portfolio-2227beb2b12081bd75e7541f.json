@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2227beb2b12081bd75e7541f",
+  "programCode": "dc_tanf",
+  "jurisdictionCode": "dc",
+  "rules": [
+    {
+      "id": "fr_dc_tanf_time_limit_60",
+      "jurisdictionCode": "dc",
+      "programCode": "dc_tanf",
+      "ruleName": "District of Columbia TANF — 60-Month Lifetime Time Limit (DCMR 29 § 5204; D.C. Code § 4-205.19)",
+      "description": "DC TANF follows the federal 60-month lifetime limit per D.C. Code § 4-205.19 and DCMR Title 29 § 5204. DC does not impose a shorter state-level time limit. Households that have received TANF cash assistance (DC POWER) for 60 or more cumulative months are ineligible for further federally-funded TANF unless a hardship extension applies. Months during which a Family Violence Option (FVO) waiver was active are tolled per 29 DCMR § 5207.2. Axiom: totalTanfMonthsReceived < 60 is required for continued eligibility.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "time_limit",
+      "z3Logic": "(assert (< totalTanfMonthsReceived 60))",
+      "statutoryCitation": "DCMR 29 § 5204; D.C. Code § 4-205.19; 42 U.S.C. § 608(a)(7)(A)",
+      "sourceExports": [
+        "STATE_ENERGY_DC_TANF_RULES"
+      ],
+      "key": "ab9b971b67a3990045f63f60",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-dc-tanf.rules.ts",
+        "sha256": "6849f6e56911e90dc45abc976faf0863d35b1b23478d112531dffd1f48a9767b"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

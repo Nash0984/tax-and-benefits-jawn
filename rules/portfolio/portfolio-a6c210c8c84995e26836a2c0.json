@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-a6c210c8c84995e26836a2c0",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "nj",
+  "rules": [
+    {
+      "id": "fr_nj_liheap_60smi",
+      "tenantId": "us",
+      "jurisdictionCode": "nj",
+      "programCode": "LIHEAP",
+      "ruleName": "NJ LIHEAP Income Test — 60% State Median Income (NJ DCA LIHEAP State Plan CY2025; N.J.A.C. 5:71)",
+      "description": "New Jersey Universal Service Fund / LIHEAP: household gross monthly income must not exceed 60% of the CY2025 New Jersey State Median Income (SMI) for the household size. NJ DCA adopted the 60% SMI alternative per NJ DCA LIHEAP State Plan CY2025 and N.J.A.C. 5:71, consistent with 42 U.S.C. § 8624(b)(2). Note: NJ also operates the Universal Service Fund (USF) for utility assistance at 175% FPL as a parallel state-funded program. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 60 × smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 → FULL by Task #6294.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "NJ DCA LIHEAP State Plan CY2025; N.J.A.C. 5:71; 42 U.S.C. § 8624(b)(2)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_NJ_LIHEAP_RULES"
+      ],
+      "key": "76a1dae1a6d703ea55471a26",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nj-liheap.rules.ts",
+        "sha256": "0631c6f43b6ae8d261553c841a589062f1d6bbeb502b1475ff98c3de0ced53a1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-59173eea94315439fb7da773",
+  "programCode": "in_medicaid",
+  "jurisdictionCode": "in",
+  "rules": [
+    {
+      "id": "fr_in_medicaid_magi_138fpl",
+      "jurisdictionCode": "in",
+      "programCode": "in_medicaid",
+      "ruleName": "Indiana Medicaid — MAGI Income Test (138% FPL; 405 IAC 5-38-2)",
+      "description": "Indiana Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome ≤ 138 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "405 IAC 5-38-2; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
+      "sourceExports": [
+        "STATE_ENERGY_IN_MEDICAID_RULES"
+      ],
+      "key": "fb239aa51fba6c806b99b2ea",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-in-medicaid.rules.ts",
+        "sha256": "30338975af727bcdc2a9de26d993fb051642ea6540fd89c3b5afd38d431c4e54"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

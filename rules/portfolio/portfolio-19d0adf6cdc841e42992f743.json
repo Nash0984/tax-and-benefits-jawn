@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-19d0adf6cdc841e42992f743",
+  "programCode": "NSLP",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_nslp_free_130",
+      "jurisdictionCode": "us",
+      "programCode": "NSLP",
+      "ruleName": "NSLP Free Meals Income Test — 130% FPL",
+      "description": "National School Lunch Program: households with annual income at or below 130% FPL qualify for FREE meals. Categorical eligibility: households receiving SNAP, TANF, or FDPIR are automatically eligible for free meals. Directly certified for all children in foster care, Head Start, homeless, migrant, or runaway programs.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 annualHouseholdIncome) (* 130 annualFederalPovertyLevel)))",
+      "statutoryCitation": "42 U.S.C. § 1758(b)(1)(A); 7 CFR 245.6(b)(1)",
+      "sourceExports": [
+        "NSLP_FREE_MEALS_RULE",
+        "NSLP_RULES"
+      ],
+      "key": "866cc16324e73fefbeed2bcf",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/nslpRules.ts",
+        "sha256": "f6eccd2531e61518cf37159595df44a4505d7034d64e7e732fd929880094bb90"
+      }
+    },
+    {
+      "id": "fr_fed_nslp_reduced_185",
+      "jurisdictionCode": "us",
+      "programCode": "NSLP",
+      "ruleName": "NSLP Reduced-Price Meals Income Test — 185% FPL",
+      "description": "National School Lunch Program: households with annual income between 130% and 185% FPL qualify for REDUCED-PRICE meals (max $0.40/lunch, $0.30/breakfast). School Breakfast Program (SBP) uses identical income thresholds. 42 U.S.C. § 1758(b)(1)(B).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 annualHouseholdIncome) (* 185 annualFederalPovertyLevel)))",
+      "statutoryCitation": "42 U.S.C. § 1758(b)(1)(B); 7 CFR 245.6(b)(2)",
+      "sourceExports": [
+        "NSLP_REDUCED_MEALS_RULE",
+        "NSLP_RULES"
+      ],
+      "key": "4b0d2d68537b728677d5d4b5",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/nslpRules.ts",
+        "sha256": "f6eccd2531e61518cf37159595df44a4505d7034d64e7e732fd929880094bb90"
+      }
+    },
+    {
+      "id": "fr_fed_nslp_direct_cert",
+      "jurisdictionCode": "us",
+      "programCode": "NSLP",
+      "ruleName": "NSLP Direct Certification — SNAP/TANF/FDPIR Enrollment",
+      "description": "Children in households receiving SNAP, TANF, or FDPIR (Food Distribution Program on Indian Reservations) are directly certified for free meals without a separate income application. Schools match enrollment data against state agency records. Medicaid matching for direct certification is available in states that have implemented the Community Eligibility Provision (CEP) option.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "categorical_eligibility",
+      "z3Logic": "(assert (or snapEnrolled tanfEnrolled fdpirEnrolled))",
+      "statutoryCitation": "7 CFR 245.6(b)(4); 42 U.S.C. § 1758(b)(3)(F)",
+      "sourceExports": [
+        "NSLP_DIRECT_CERTIFICATION_RULE",
+        "NSLP_RULES"
+      ],
+      "key": "0313352bc17dad93cfe5d395",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/nslpRules.ts",
+        "sha256": "f6eccd2531e61518cf37159595df44a4505d7034d64e7e732fd929880094bb90"
+      }
+    },
+    {
+      "id": "fr_fed_nslp_school_enrollment",
+      "jurisdictionCode": "us",
+      "programCode": "NSLP",
+      "ruleName": "NSLP School Enrollment in Participating Institution",
+      "description": "NSLP benefits are available only to children enrolled in schools that participate in the program. Over 95% of public schools and many private non-profit schools participate. Home-schooled children are not eligible. Residential child care institutions (RCCIs) may also participate under separate provisions.",
+      "eligibilityDomain": "eligibility",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (and (> schoolAgeChildrenCount 0) enrolledInParticipatingSchool))",
+      "statutoryCitation": "7 CFR 245.2; 42 U.S.C. § 1751",
+      "sourceExports": [
+        "NSLP_SCHOOL_ENROLLMENT_RULE",
+        "NSLP_RULES"
+      ],
+      "key": "8a9fd6276677a35481004657",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/nslpRules.ts",
+        "sha256": "f6eccd2531e61518cf37159595df44a4505d7034d64e7e732fd929880094bb90"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

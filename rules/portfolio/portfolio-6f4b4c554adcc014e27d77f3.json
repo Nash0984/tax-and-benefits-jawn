@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-6f4b4c554adcc014e27d77f3",
+  "programCode": "nm_medicaid",
+  "jurisdictionCode": "nm",
+  "rules": [
+    {
+      "id": "fr_nm_medicaid_magi_138fpl",
+      "jurisdictionCode": "nm",
+      "programCode": "nm_medicaid",
+      "ruleName": "New Mexico Medicaid — MAGI Income Test (138% FPL; NMAC 8.200.400.11)",
+      "description": "New Mexico Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome ≤ 138 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "NMAC 8.200.400.11; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
+      "sourceExports": [
+        "STATE_ENERGY_NM_MEDICAID_RULES"
+      ],
+      "key": "fa63544451dae6abe047c930",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-nm-medicaid.rules.ts",
+        "sha256": "46b2d3ff04bafce4d2641e3fa04c4ec1a4c955083a616e0791be45aa5e1b83ea"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-9c899d2ad60ee82cb4e1e9db",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "tn",
+  "rules": [
+    {
+      "id": "fr_tn_liheap_60smi",
+      "tenantId": "us",
+      "jurisdictionCode": "tn",
+      "programCode": "LIHEAP",
+      "ruleName": "TN LIHEAP Income Test — 60% State Median Income (TN DHS LIHEAP State Plan CY2025; Tenn. Code Ann. § 71-5-151)",
+      "description": "Tennessee Low Income Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Tennessee State Median Income (SMI) for the household size. TN DHS adopted the 60% SMI alternative per TN DHS LIHEAP State Plan CY2025 and Tenn. Code Ann. § 71-5-151, consistent with 42 U.S.C. § 8624(b)(2). County-level Community Action Agencies administer; both heating and cooling components available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 60 × smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 → FULL by Task #6294.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "TN DHS LIHEAP State Plan CY2025; Tenn. Code Ann. § 71-5-151; 42 U.S.C. § 8624(b)(2)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_TN_LIHEAP_RULES"
+      ],
+      "key": "8c3683c3284f3fb30d747905",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-tn-liheap.rules.ts",
+        "sha256": "37e8beb9203dce5dc7170caf54db664d4afd9e11448ee12a912183459630573c"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

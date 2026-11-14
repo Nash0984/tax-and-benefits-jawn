@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-66189b18eb490fc952742975",
+  "programCode": "SECTION_8",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_section8_income_50ami",
+      "jurisdictionCode": "us",
+      "programCode": "SECTION_8",
+      "ruleName": "Section 8 HCV Income Test — 50% Area Median Income",
+      "description": "Housing Choice Voucher Program: household income must not exceed 50% of the area median income (AMI). HUD requires that 75% of all new admissions must be \"extremely low income\" (≤30% AMI) per 24 CFR 982.201(b)(2). Income limits are established annually by HUD and adjusted for household size.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 annualGrossIncome) (* 50 areaMedianIncome)))",
+      "statutoryCitation": "24 CFR 982.201(b)(1)(ii); 42 U.S.C. § 1437f(o)(4)",
+      "sourceExports": [
+        "SECTION8_INCOME_RULE",
+        "SECTION8_RULES"
+      ],
+      "key": "912ecd77b4517f839adc7db2",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/section8Rules.ts",
+        "sha256": "8c88d1a691ff591e5377e2494261dd4fc284cb542fafb3bedc0aa80236893632"
+      }
+    },
+    {
+      "id": "fr_fed_section8_eli_preference",
+      "jurisdictionCode": "us",
+      "programCode": "SECTION_8",
+      "ruleName": "Section 8 HCV Extremely Low Income Admission Preference — 30% AMI",
+      "description": "HUD requires that PHAs admit at least 75% of new HCV participants from extremely low income households (≤30% AMI). This creates a de facto priority preference. Households at 30–50% AMI (\"very low income\") remain eligible but may face longer wait times as PHAs fulfill the 75% ELI requirement. 24 CFR § 982.201(b)(2) requires PHAs to maintain the 75% ELI threshold annually.",
+      "eligibilityDomain": "income",
+      "ruleType": "preference_rule",
+      "z3Logic": "(assert (<= (* 100 annualGrossIncome) (* 30 areaMedianIncome)))",
+      "statutoryCitation": "24 CFR 982.201(b)(2); 42 U.S.C. § 1437f(o)(4)",
+      "sourceExports": [
+        "SECTION8_ELI_PREFERENCE_RULE",
+        "SECTION8_RULES"
+      ],
+      "key": "01b999093e06df66763432a5",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/section8Rules.ts",
+        "sha256": "8c88d1a691ff591e5377e2494261dd4fc284cb542fafb3bedc0aa80236893632"
+      }
+    },
+    {
+      "id": "fr_fed_section8_payment_standard",
+      "jurisdictionCode": "us",
+      "programCode": "SECTION_8",
+      "ruleName": "Section 8 HCV Payment Standard — 90–110% of HUD Fair Market Rent",
+      "description": "Manual review required: Section 8 subsidy must be calculated as max(0, the lesser of the PHA payment standard or actual rent minus the tenant contribution). The current case fact schema does not reliably provide tenant contribution, so no formal coverage or automated amount is asserted. PHAs set payment standards at 90–110% of HUD Fair Market Rents under 24 CFR § 982.505(b).",
+      "eligibilityDomain": "benefit_calculation",
+      "ruleType": "manual_review_required",
+      "z3Logic": "",
+      "statutoryCitation": "24 CFR 982.505; 42 U.S.C. § 1437f(o)(1)(B)",
+      "sourceExports": [
+        "SECTION8_PAYMENT_STANDARD_RULE",
+        "SECTION8_RULES"
+      ],
+      "key": "f2caaa4d1721bc064e3c79b7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/section8Rules.ts",
+        "sha256": "8c88d1a691ff591e5377e2494261dd4fc284cb542fafb3bedc0aa80236893632"
+      }
+    },
+    {
+      "id": "fr_fed_section8_citizenship",
+      "jurisdictionCode": "us",
+      "programCode": "SECTION_8",
+      "ruleName": "Section 8 HCV Citizenship/Eligible Non-Citizen Requirement",
+      "description": "At least one household member must be a U.S. citizen or eligible non-citizen (24 CFR § 982.201(b)(3)(i)). For mixed-status families, HCV assistance is pro-rated based on the number of eligible members. Non-citizen students on F-1 visas are not eligible; refugees, asylees, and certain other immigration categories qualify.",
+      "eligibilityDomain": "eligibility",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= eligibleMemberCount 1))",
+      "statutoryCitation": "24 CFR 982.201(b)(3); 42 U.S.C. § 1436a",
+      "sourceExports": [
+        "SECTION8_CITIZENSHIP_RULE",
+        "SECTION8_RULES"
+      ],
+      "key": "7897b514a0bf34d8fe97063f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/section8Rules.ts",
+        "sha256": "8c88d1a691ff591e5377e2494261dd4fc284cb542fafb3bedc0aa80236893632"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

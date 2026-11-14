@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-07a96d824ebd29bc982881b3",
+  "programCode": "ccdf_il",
+  "jurisdictionCode": "il",
+  "rules": [
+    {
+      "id": "fr_il_ccdf_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "il",
+      "programCode": "ccdf_il",
+      "ruleName": "IL CCDF Income Test — 185% FPL @source-cited (89 Ill. Adm. Code § 50.400)",
+      "description": "Illinois Child Care Assistance Program (CCAP/CCDF): household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size. @source-cited — derived from 89 Ill. Adm. Code § 50.400 and the IL IDHS CCDF State Plan FY2024-2025. Child Care Resource and Referral Agencies administer locally. Verify FY2026 schedule. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "89 Ill. Adm. Code § 50.400; IL IDHS CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_IL_CCDF_RULES"
+      ],
+      "key": "96a73f4ee76818a280373e26",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-il-ccdf.rules.ts",
+        "sha256": "4848ede4f69b576d5b6975f2d9f950f71f49ee59c704652d0b38fa83852cecf9"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-baa5ed360ececda904fdfb41",
+  "programCode": "CCDF",
+  "jurisdictionCode": "ma",
+  "rules": [
+    {
+      "id": "fr_ma_ccdf_85smi_full",
+      "tenantId": "us",
+      "jurisdictionCode": "ma",
+      "programCode": "CCDF",
+      "ruleName": "MA EEC Income Test — 85% SMI (M.G.L. c. 15D § 5; MA EEC CCDF State Plan FY2024-2025)",
+      "description": "Massachusetts Subsidized Child Care (EEC/CCDF): household gross monthly income must not exceed 85% of the CY2025 Massachusetts State Median Income (SMI) for the household size. Source-verified against M.G.L. c. 15D § 5 and the MA EEC CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). MA adopts the 85% SMI federal ceiling. MA EEC administers; community child care providers handle enrollment. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 85 × stateMedianIncome. stateMedianIncome is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_ma_ccdf_85smi) → FULL by Task #6303.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 85 stateMedianIncome)))",
+      "statutoryCitation": "M.G.L. c. 15D § 5; MA EEC Subsidized Child Care CCDF State Plan FY2024-2025; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_MA_CCDF_VARIANT_2_RULES"
+      ],
+      "key": "035d3235231e5b83a30cf7d1",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ma-ccdf-variant-2.rules.ts",
+        "sha256": "4742715793f0ebd6bd1a8b2e6a5a8aa5b8e7bd1164206e89ff3476bc1cc5db27"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

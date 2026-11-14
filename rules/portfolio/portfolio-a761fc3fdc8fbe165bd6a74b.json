@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-a761fc3fdc8fbe165bd6a74b",
+  "programCode": "in_snap",
+  "jurisdictionCode": "in",
+  "rules": [
+    {
+      "id": "fr_in_snap_gross_income_130fpl",
+      "jurisdictionCode": "in",
+      "programCode": "in_snap",
+      "ruleName": "Indiana SNAP — Gross Income Test (130% FPL; 465 IAC 2-4.1-12)",
+      "description": "Indiana SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome ≤ 130 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "465 IAC 2-4.1-12; 7 CFR 273.10(e)(1)(i)",
+      "sourceExports": [
+        "STATE_ENERGY_IN_SNAP_RULES"
+      ],
+      "key": "0716ea13c913a6079fcad560",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-in-snap.rules.ts",
+        "sha256": "f569226efd4994a591ca1a7f3905e3a5f556d4754d2555ba6a06271864778755"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

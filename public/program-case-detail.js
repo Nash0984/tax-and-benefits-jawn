@@ -1,0 +1,263 @@
+import { h } from './shared.js';
+import { hasPendingPartnerEvidence, renderProgramPartnerEvidence } from './program-case-partners.js';
+
+const field = (id, title, control, hint) => h('div', { class: 'field' },
+  h('label', { for: id }, title), control, hint ? h('span', { class: 'hint' }, hint) : null);
+const day = (value) => value ? new Date(`${String(value).slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : 'Not recorded';
+const time = (value) => value ? new Date(value).toLocaleString() : 'Not recorded';
+const sourceLine = (source = {}) => [source.repository, source.revision, source.path, source.sha256 && `SHA-256 ${source.sha256}`].filter(Boolean).join(' · ');
+const evidenceText = (value) => value === undefined || value === null ? 'Not supplied' :
+  typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+
+function factLabel(name) {
+  const words = name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_.-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : name;
+}
+
+function factControl(fact, value, applicant) {
+  const id = `fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+  const editable = !applicant || fact.editableByApplicant === true;
+  if (fact.type === 'Bool' && !editable) {
+    return h('input', { class: 'input input-wide', id, name: fact.name, type: 'text', readonly: true,
+      'aria-readonly': 'true', value: value === true ? 'True' : value === false ? 'False' : '' });
+  }
+  if (fact.type === 'Bool') {
+    return h('select', { class: 'input input-wide', id, name: fact.name, required: true },
+      h('option', { value: '', selected: value !== true && value !== false }, 'Choose true or false'),
+      h('option', { value: 'true', selected: value === true }, 'True'),
+      h('option', { value: 'false', selected: value === false }, 'False'));
+  }
+  const props = { class: 'input input-wide', id, name: fact.name, required: editable,
+    readonly: !editable, 'aria-readonly': !editable ? 'true' : undefined,
+    maxlength: fact.type === 'String' ? '120' : undefined };
+  if (fact.type === 'Int') {
+    props.type = 'number'; props.step = '1'; props.inputmode = 'numeric';
+    if (Number.isSafeInteger(fact.minimum)) props.min = String(fact.minimum);
+    if (value !== undefined && value !== null) props.value = String(value);
+  } else {
+    props.type = 'text'; props.maxlength = '120';
+    if (value !== undefined && value !== null) props.value = String(value);
+  }
+  if (applicant) props.autocomplete = 'off';
+  return h('input', props);
+}
+
+function caseHeader(view) {
+  return h('div', { class: 'pc-panel pc-case-heading' },
+    h('div', { class: 'pc-panel-head' },
+      h('div', {}, h('p', { class: 'pc-kicker' }, `${view.programCode} · ${view.jurisdictionCode}`),
+        h('h2', {}, view.reference || 'Program case')),
+      h('span', { class: 'pc-pill' }, String(view.state || 'in progress').replaceAll('_', ' '))),
+    h('div', { class: 'pc-meta' }, h('span', {}, `Case ${view.id}`), h('span', {}, `Version ${view.version}`),
+      h('span', {}, `Updated ${time(view.updatedAt)}`), h('span', {}, `Policy date ${day(view.policyDate)}`)));
+}
+
+function packagePanel(pkg) {
+  if (!pkg) return h('section', { class: 'pc-panel' }, h('h3', {}, 'Source package unavailable'),
+    h('p', { class: 'pc-muted' }, 'The package attached to this case was not included in the response.'));
+  const rules = (pkg.rules || []).map((rule) => h('article', { class: 'pc-rule' },
+    h('strong', {}, rule.ruleName || rule.key || rule.id || 'Named rule'),
+    h('p', {}, rule.description || 'No description supplied.'),
+    rule.statutoryCitation ? h('p', {}, h('strong', {}, 'Citation: '), rule.statutoryCitation) : null,
+    h('p', { class: 'pc-source' }, `Effective date: ${rule.effectiveDate || 'Not supplied'}${sourceLine(rule.source) ? ` · ${sourceLine(rule.source)}` : ''}`)));
+  const manual = (pkg.manualRules || []).map((rule) => h('li', {}, h('strong', {}, rule.ruleName || rule.key || 'Manual review'), ` — ${rule.reason || 'Reason not supplied.'}`));
+  return h('details', { class: 'disclosure pc-source-disclosure' },
+    h('summary', {}, 'Source package, citations, and provenance'),
+    h('div', { class: 'disclosure-body' },
+      h('p', { class: 'pc-muted' }, `${pkg.ruleCount ?? rules.length} named rules · ${pkg.programCode || ''} · ${pkg.jurisdictionCode || ''}`),
+      pkg.executionIssue ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Execution issue'), h('p', {}, pkg.executionIssue)) : null,
+      manual.length ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Manual rules require staff review'), h('ul', { class: 'pc-list' }, manual)) : null,
+      h('p', { class: 'pc-muted' }, 'Named source encodings are not comprehensive legal determinations. Citations may be inherited by the source package; their presence does not certify current legal coverage.'),
+      h('div', {}, rules.length ? rules : h('p', { class: 'pc-empty' }, 'No named rules were provided for this package.'))));
+}
+
+function factsPanel(view, applicant, actions, status) {
+  const definitions = view.package?.requiredFacts || [];
+  const controls = definitions.map((fact) => {
+    const value = view.facts?.[fact.name];
+    const editable = !applicant || fact.editableByApplicant === true;
+    const originLabel = applicant && !editable ? ' — staff-supplied policy/verified input (read-only)' : '';
+    const roleHint = fact.role === 'staff_verified_input' ? 'Staff-verified input.' : 'Reported case fact.';
+    const missingOrigin = applicant && !editable && (value === undefined || value === null || value === '');
+    const control = factControl(fact, value, applicant);
+    return h('div', { class: 'pc-fact' }, field(`fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`,
+      `${factLabel(fact.name)}${originLabel}`, control,
+      `Source symbol: ${fact.name} · Type: ${fact.type} · ${roleHint}${missingOrigin ? ' Staff must provide this value before facts can be saved.' : ''} Use the source's stated unit and meaning; do not infer a unit.`));
+  });
+  const formStatus = h('div', { class: 'pc-fact-status', 'aria-live': 'polite' });
+  const form = h('form', { class: 'pc-form' },
+    h('div', { class: 'pc-field-grid' }, controls.length ? controls : h('p', { class: 'pc-empty' }, 'This package lists no required facts.')),
+    h('div', { class: 'pc-actions' }, h('button', { class: 'button button-secondary', type: 'submit' }, 'Save program facts')),
+    formStatus);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const facts = {};
+    for (const fact of definitions) {
+      const original = view.facts?.[fact.name];
+      if (applicant && fact.editableByApplicant !== true) {
+        if (original === undefined || original === null || original === '') {
+          const fieldControl = form.elements.namedItem(fact.name);
+          fieldControl?.focus();
+          formStatus.replaceChildren(h('strong', {}, 'Staff input needed'), h('p', {},
+            'A staff member must supply this policy or verified value before you can save program facts.'));
+          return;
+        }
+        facts[fact.name] = original;
+        continue;
+      }
+      const control = form.elements.namedItem(fact.name);
+      if (fact.type === 'Bool') {
+        if (control.value === '') { control.focus(); return; }
+        facts[fact.name] = control.value === 'true';
+      } else if (fact.type === 'Int') {
+        if (!control.value || !Number.isSafeInteger(Number(control.value))) { control.focus(); return; }
+        facts[fact.name] = Number(control.value);
+      } else facts[fact.name] = control.value;
+    }
+    await actions.saveFacts({ version: view.version, facts }, form);
+  });
+  return h('section', { class: 'pc-panel' }, h('h3', {}, applicant ? 'Your program facts' : 'Program facts'),
+    h('p', { class: 'pc-muted' }, 'Facts belong only to this program case. They are not copied from household or other program records.'),
+    form);
+}
+
+function staffActions(view, actions, status) {
+  const pendingEvidence = hasPendingPartnerEvidence(view);
+  const evaluate = h('button', { class: 'button button-secondary', type: 'button' }, 'Run named-rule check');
+  evaluate.addEventListener('click', () => actions.evaluate({ version: view.version }, evaluate));
+  const decision = h('select', { class: 'input', id: 'decision-choice', required: true },
+    h('option', { value: '' }, 'Choose a staff decision'),
+    h('option', { value: 'approve', disabled: pendingEvidence }, 'Approve'),
+    h('option', { value: 'deny', disabled: pendingEvidence }, 'Deny'),
+    h('option', { value: 'request_information' }, 'Request information'));
+  const note = h('textarea', { class: 'input input-wide', id: 'decision-note', minlength: '10', maxlength: '1500', required: true });
+  const reviewed = h('input', { type: 'checkbox', id: 'manual-reviewed' });
+  const hasManual = (view.package?.manualRules || []).length > 0;
+  const submitDecision = h('button', { class: 'button', type: 'button' }, 'Record staff decision');
+  submitDecision.addEventListener('click', () => actions.decide({
+    version: view.version, decision: decision.value, note: note.value.trim(), manualRulesReviewed: reviewed.checked,
+  }, submitDecision));
+  const decisionBox = h('div', { class: 'pc-panel' }, h('h3', {}, 'Staff decision'),
+    h('p', { class: 'pc-muted' }, 'A named-rule check never makes this decision. A staff member must explicitly record the outcome and a reason.'),
+    pendingEvidence ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Pending partner evidence'),
+      h('p', {}, 'Review every pending signed partner claim before recording a final approve or deny decision. Requesting information remains available.')) : null,
+    h('div', { class: 'pc-field-grid' }, field('decision-choice', 'Decision', decision),
+      field('decision-note', 'Decision note (10–1,500 characters)', note, 'Explain the basis or the information needed.')),
+    hasManual ? h('label', { class: 'check' }, reviewed, h('span', {}, 'I reviewed the package’s manual rules.')) : null,
+    h('div', { class: 'pc-actions' }, evaluate, submitDecision), status);
+  return decisionBox;
+}
+
+function historyStatus(item) {
+  const status = String(item.status || '').toLowerCase();
+  const complete = status === 'completed' || status === 'complete';
+  const state = item.current === false ? 'Stale' : item.current === true ? 'Current' : 'Currentness unknown';
+  const llm = String(item.llmStatus || '').toLowerCase();
+  const aiOn = Boolean(item.assistance) || (Boolean(llm) &&
+    !['disabled', 'off', 'not_configured', 'not_used', 'not_run', 'skipped'].includes(llm));
+  return { complete, state, aiOn, status: status || 'status unavailable' };
+}
+
+function ruleCheckRow(rule) {
+  const outcome = rule.met === true ? 'Met' : rule.met === false ? 'Not met' : 'Result not recorded';
+  return h('article', { class: 'pc-rule' },
+    h('strong', {}, `${outcome} · ${rule.ruleName || rule.key || rule.ruleId || 'Named rule'}`),
+    rule.key ? h('p', { class: 'pc-source' }, `Rule key: ${rule.key}${rule.ruleId ? ` · Rule ID: ${rule.ruleId}` : ''}`) : null,
+    rule.citation ? h('p', {}, h('strong', {}, 'Citation: '), rule.citation) : h('p', { class: 'pc-source' }, 'No citation supplied for this check.'));
+}
+
+function assistancePanel(item) {
+  const summary = item.assistance?.summary;
+  const flags = Array.isArray(item.assistance?.flags) ? item.assistance.flags : [];
+  return h('section', { class: 'pc-assistance' }, h('h4', {}, 'AI-assisted explanation · not a determination'),
+    summary ? h('p', {}, evidenceText(summary)) : h('p', { class: 'pc-muted' }, 'No AI-assisted explanation was supplied.'),
+    flags.length ? h('ul', { class: 'pc-list' }, flags.map((flag) => h('li', {}, evidenceText(flag)))) : null);
+}
+
+function technicalEvidence(item) {
+  const solver = item.solver || {};
+  return h('details', { class: 'pc-technical-evidence' },
+    h('summary', {}, 'Technical evidence, model, and immutable hashes'),
+    h('dl', { class: 'pc-evidence' }, h('dt', {}, 'Input hash'), h('dd', {}, item.inputHash || 'Not supplied'),
+      h('dt', {}, 'Rule hash'), h('dd', {}, item.ruleHash || 'Not supplied'),
+      h('dt', {}, 'Proof status'), h('dd', {}, evidenceText(solver.proof)),
+      h('dt', {}, 'Uniqueness'), h('dd', {}, evidenceText(solver.uniqueness)),
+      h('dt', {}, 'AI status'), h('dd', {}, item.llmStatus || 'Not supplied'),
+      h('dt', {}, 'Assistance flags'), h('dd', {}, evidenceText(item.assistance?.flags))),
+    h('details', {}, h('summary', {}, 'Model details'), h('pre', { class: 'pc-pre' }, evidenceText(item.model ?? solver.model))),
+    h('details', {}, h('summary', {}, 'Full solver record'), h('pre', { class: 'pc-pre' }, evidenceText(solver))),
+    solver.smtlib ? h('details', {}, h('summary', {}, 'SMT-LIB evidence'), h('pre', { class: 'pc-pre' }, evidenceText(solver.smtlib))) : null,
+    solver.proof ? h('details', {}, h('summary', {}, 'Proof details'), h('pre', { class: 'pc-pre' }, evidenceText(solver.proof))) : null,
+    h('details', {}, h('summary', {}, 'Complete evaluation record'), h('pre', { class: 'pc-pre' }, evidenceText(item))));
+}
+
+function historyEntry(item) {
+  const state = historyStatus(item);
+  const checks = Array.isArray(item.ruleChecks) ? item.ruleChecks : [];
+  const manual = Array.isArray(item.manualRules) ? item.manualRules : [];
+  const statusLabel = state.complete ? 'Completed' : `Incomplete · ${state.status}`;
+  return h('details', { class: 'pc-history' },
+    h('summary', {}, `${time(item.createdAt)} · ${statusLabel} · ${state.state} · AI ${state.aiOn ? 'on' : 'off'}`),
+    h('p', { class: item.current === false || !state.complete ? 'message message-warning' : 'message message-info' },
+      `${statusLabel}. ${item.current === false ? 'This result is stale and does not reflect the current case inputs or rules.' :
+        item.current === true ? 'This result is current for its recorded inputs and rule package.' : 'Currentness was not supplied.'}`),
+    h('section', { class: 'pc-deterministic-checks' }, h('h4', {}, 'Deterministic rule checks'),
+      checks.length ? checks.map(ruleCheckRow) : h('p', { class: 'pc-muted' }, 'No deterministic per-rule results were recorded.')),
+    manual.length ? h('section', { class: 'pc-history-manual' }, h('h4', {}, 'Manual rules recorded for this evaluation'),
+      h('ul', { class: 'pc-list' }, manual.map((rule) => h('li', {}, typeof rule === 'string' ? rule :
+        `${rule.ruleName || rule.key || 'Manual rule'}${rule.reason ? ` — ${rule.reason}` : ''}`)))) : null,
+    state.complete ? assistancePanel(item) : null,
+    item.errorCode ? h('p', { class: 'message message-warning' }, `Recorded error code: ${item.errorCode}`) : null,
+    technicalEvidence(item));
+}
+
+function historyPanel(history = []) {
+  return h('section', { class: 'pc-panel' }, h('h3', {}, 'Evaluation history'),
+    history.length ? history.map(historyEntry) :
+      h('p', { class: 'pc-muted' }, 'No evaluation history was supplied for this case.'));
+}
+
+function closingSections(view, applicant, actions, status) {
+  const sections = [];
+  if (view.decision) sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Recorded staff decision'),
+    h('p', {}, `${view.decision.decision || 'Decision'} · ${view.decision.note || 'No note supplied'}`),
+    h('p', { class: 'pc-muted' }, `Recorded by ${view.decision.actor || 'staff'} · ${time(view.decision.at)} · Manual rules reviewed: ${view.decision.manualRulesReviewed ? 'Yes' : 'No'}`)));
+  if (applicant && !view.decision && ['draft', 'provided'].includes(view.state)) {
+    const attest = h('button', { class: 'button', type: 'button' }, 'Attest these facts');
+    attest.addEventListener('click', () => actions.attest({ version: view.version }, attest));
+    sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Applicant attestation'),
+      h('p', { class: 'pc-muted' }, 'Attestation records that you submitted these facts. It is not an eligibility decision.'),
+      attest, status));
+  }
+  if (!applicant && view.id) {
+    const issue = h('button', { class: 'button button-secondary', type: 'button' }, 'Issue applicant access code');
+    issue.addEventListener('click', () => actions.issueCode(issue));
+    const canSubmit = view.state === 'decided' && view.decision?.decision === 'approve';
+    const submit = h('button', { class: 'button', type: 'button', disabled: !canSubmit }, 'Send development submission');
+    submit.addEventListener('click', () => actions.submit({ version: view.version, idempotencyKey: crypto.randomUUID() }, submit));
+    sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Applicant access and submission'),
+      h('p', { class: 'pc-muted' }, 'The access code is displayed once. Applicant access is limited to this person’s bound program cases.'),
+      !canSubmit ? h('p', { class: 'pc-muted' }, 'A development submission is available only after the case is decided and staff explicitly approves it.') : null,
+      h('div', { class: 'pc-actions' }, issue, h('a', { class: 'button button-secondary', href: `/consent.html` }, 'Optional partner-specific consent'), submit),
+      status));
+  }
+  const submissions = view.submissions || [];
+  sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Submissions'),
+    h('p', { class: 'pc-muted' }, 'Development submissions produce explicitly synthetic receipts, never an authority receipt.'),
+    submissions.length ? submissions.map((item) => h('article', { class: 'pc-rule' },
+      h('strong', {}, `${item.status || 'Submission'} · ${item.environment || 'Environment not supplied'}`),
+      h('p', {}, `Receipt ${item.receiptId || 'not supplied'} · ${time(item.submittedAt)}`),
+      h('p', { class: 'pc-source' }, `Packet hash: ${item.packetHash || 'Not supplied'}`))) :
+      h('p', { class: 'pc-muted' }, 'No submission recorded.')));
+  return sections;
+}
+
+export function renderCase(view, { applicant = false, actions, status } = {}) {
+  const children = [caseHeader(view), factsPanel(view, applicant, actions, status),
+    renderProgramPartnerEvidence(view, { applicant, actions })];
+  if (!applicant) children.push(staffActions(view, actions, status));
+  children.push(...closingSections(view, applicant, actions, status), packagePanel(view.package));
+  if (!applicant) children.push(historyPanel(view.history));
+  else if (Array.isArray(view.history)) children.push(historyPanel(view.history));
+  return children;
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-d62cfb6766058fbc563ce7de",
+  "programCode": "ma_chip",
+  "jurisdictionCode": "ma",
+  "rules": [
+    {
+      "id": "fr_ma_chip_income_300fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ma",
+      "programCode": "ma_chip",
+      "ruleName": "Massachusetts MassHealth — CHIP Income Test (300% FPL; M.G.L. c. 118E § 9B)",
+      "description": "Massachusetts MassHealth (CHIP) covers children under 19 in households with income up to 300% of the Federal Poverty Level per the Massachusetts CHIP State Plan. MassHealth integrates Medicaid and CHIP as a unified program. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 300 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 300 federalPovertyLevel)))",
+      "statutoryCitation": "M.G.L. c. 118E § 9B; 42 CFR § 457.310; 42 U.S.C. § 1397bb(b)(1)(B)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_MA_CHIP_RULES"
+      ],
+      "key": "264f645c1ec6a8cf93d1cc4d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ma-chip.rules.ts",
+        "sha256": "4fc1fe0752c1a1e2be0741191105e87f8767f75f28dd35c65bde0d19baf81258"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

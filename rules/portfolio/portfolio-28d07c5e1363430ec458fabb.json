@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-28d07c5e1363430ec458fabb",
+  "programCode": "ccdf_ma",
+  "jurisdictionCode": "ma",
+  "rules": [
+    {
+      "id": "fr_ma_ccdf_85smi",
+      "tenantId": "us",
+      "jurisdictionCode": "ma",
+      "programCode": "ccdf_ma",
+      "ruleName": "MA CCDF Income Test — 85% SMI @needs-research (M.G.L. c. 15D § 5)",
+      "description": "Massachusetts Subsidized Child Care (CCDF): household gross monthly income estimated at not exceeding 85% of the CY2025 Massachusetts State Median Income (SMI) for the household size (federal ceiling). @needs-research — verify against direct MA EEC CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 85 × stateMedianIncome (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 85 stateMedianIncome)))",
+      "statutoryCitation": "M.G.L. c. 15D § 5; MA EEC CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_MA_CCDF_RULES"
+      ],
+      "key": "26384196e36dac03749af2e3",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ma-ccdf.rules.ts",
+        "sha256": "fb70d981a98ed40ced5f904cb22ab90f790d8e2dcdfb8548c68b5764df675b68"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

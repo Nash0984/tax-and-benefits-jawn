@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-ac42c4f72d050a55bbb177fc",
+  "programCode": "co_snap",
+  "jurisdictionCode": "co",
+  "rules": [
+    {
+      "id": "fr_co_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "co",
+      "programCode": "co_snap",
+      "ruleName": "Colorado SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "Colorado SNAP net monthly income must not exceed 100% FPL even under BBCE. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); 10 CCR 2506-1",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_CO_SNAP_VARIANT_2_RULES"
+      ],
+      "key": "c2980b5aaa0141d1954db1c7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-co-snap-variant-2.rules.ts",
+        "sha256": "dd222216dffae5acd861e1f87ee8fa9c06bc1640e0a723099f53978c2e724065"
+      }
+    },
+    {
+      "id": "fr_co_snap_bbce_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "co",
+      "programCode": "co_snap",
+      "ruleName": "Colorado SNAP — BBCE Gross Income Test (200% FPL; 10 CCR 2506-1)",
+      "description": "Colorado SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "10 CCR 2506-1; 7 CFR 273.2(j)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_CO_SNAP_RULES"
+      ],
+      "key": "6cb2545bb4bb6f17fa5432e4",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-co-snap.rules.ts",
+        "sha256": "f616e7ea39c2a91030a62267e851b6623bbee55845ea8934159bdc18cab22763"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

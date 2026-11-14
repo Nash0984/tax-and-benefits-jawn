@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-878475063389ad0794b0d2fa",
+  "programCode": "tn_chip",
+  "jurisdictionCode": "tn",
+  "rules": [
+    {
+      "id": "fr_tn_chip_income_250fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "tn",
+      "programCode": "tn_chip",
+      "ruleName": "Tennessee CoverKids — CHIP Income Test (250% FPL; T.C.A. § 71-3-154)",
+      "description": "Tennessee CoverKids (CHIP) covers children under 19 in households with income up to 250% of the Federal Poverty Level per the Tennessee CHIP State Plan. TN has not expanded Medicaid; CoverKids fills the gap for children above 195% FPL. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 250 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 250 federalPovertyLevel)))",
+      "statutoryCitation": "T.C.A. § 71-3-154; 42 CFR § 457.310; 42 U.S.C. § 1397bb(b)(1)(B)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_TN_CHIP_RULES"
+      ],
+      "key": "46f78deaffac581103b5e580",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-tn-chip.rules.ts",
+        "sha256": "5b18841351d4ac976727d826c8ad9200f64eab29347e6e3cd52adaae2647f52a"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

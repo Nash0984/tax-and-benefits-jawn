@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2623ecf96330b794db90f7a3",
+  "programCode": "ccdf_de",
+  "jurisdictionCode": "de",
+  "rules": [
+    {
+      "id": "fr_de_ccdf_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "de",
+      "programCode": "ccdf_de",
+      "ruleName": "DE CCDF Income Test — 185% FPL @needs-research (Del. Code tit. 31 § 509)",
+      "description": "Delaware Child Care Assistance (CCDF): household gross monthly income estimated at not exceeding 185% of the Federal Poverty Level for the household size. @needs-research — verify against direct DE DHSS CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "Del. Code tit. 31 § 509; DE DHSS CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_DE_CCDF_RULES"
+      ],
+      "key": "7956cf9c8c37e308f13793c5",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-de-ccdf.rules.ts",
+        "sha256": "ce12a760fb109913697c835ebaf5a151933d3b919727a88df1bff7ae21746916"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

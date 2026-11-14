@@ -181,6 +181,7 @@ try {
 
   await clickText('Sign out');
   await wait("location.pathname === '/signin.html'");
+  await wait("!!document.querySelector('#username') && !!document.querySelector('#password')");
   await evaluate(`document.querySelector('#username').value='worker';document.querySelector('#password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('form').requestSubmit();`);
   await wait("!!document.querySelector('.queue-row')");
   await send('Page.navigate', { url: `${app.baseUrl}/support.html` });

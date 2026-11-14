@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203f37">
+  <title>JAWN · Program cases</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/program-cases.css">
+</head>
+<body class="program-cases-page">
+  <a class="pc-skip" href="#main-content">Skip to case workspace</a>
+  <header class="banner">
+    <div class="banner-inner">
+      <div class="banner-title" id="agency-title">Program cases</div>
+      <nav class="banner-tools" aria-label="Workspace">
+        <span id="caseworker-name"></span>
+        <a class="banner-link" id="directory-link" href="/programs/index.html">Program directory</a>
+        <a class="banner-link" id="consent-link" href="/consent.html" hidden>Optional partner consent</a>
+        <button type="button" class="banner-button" id="sign-out">Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="pc-layout" tabindex="-1">
+    <section class="pc-intro" aria-labelledby="page-title">
+      <div>
+        <p class="pc-kicker" id="mode-kicker">STAFF WORKSPACE · SOURCE-BOUND RULE CHECKS</p>
+        <h1 id="page-title">Program cases</h1>
+        <p class="pc-lede" id="page-description">A separate record for each program, with a person making every final decision.</p>
+      </div>
+      <p class="pc-scope-note">A named-rule encoding check is not an automatic eligibility decision. Staff remain responsible for every final outcome.</p>
+    </section>
+    <p class="pc-live" id="page-status" role="status" aria-live="polite"></p>
+    <div class="pc-workspace" id="workspace">
+      <aside class="pc-rail" id="case-rail" aria-label="Program cases"></aside>
+      <section class="pc-content" id="case-content" aria-live="polite"></section>
+    </div>
+  </main>
+  <script type="module" src="/program-cases.js"></script>
+</body>
+</html>

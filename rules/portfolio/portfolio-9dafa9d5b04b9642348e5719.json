@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-9dafa9d5b04b9642348e5719",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "in",
+  "rules": [
+    {
+      "id": "fr_in_eap_60smi",
+      "jurisdictionCode": "in",
+      "programCode": "LIHEAP",
+      "ruleName": "IN EAP Income Test — 60% State Median Income (470 IAC 1-1-1)",
+      "description": "Indiana Energy Assistance Program (EAP): household gross income must not exceed 60% of the CY2025 State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. § 8624(b)(2)); Indiana has set a 60% SMI threshold per 470 IAC 1-1-1. The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents ≤ 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Benefit amounts are tiered by household income as a percentage of SMI.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 grossIncomeCents) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "470 IAC 1-1-1; 42 U.S.C. § 8624",
+      "sourceExports": [
+        "STATE_ENERGY_IN_LIHEAP_RULES"
+      ],
+      "key": "9b311151f5a70e76242086ea",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-in-liheap.rules.ts",
+        "sha256": "0784643d17c18a85206b5b2602a852e1f0ee2b96928f024f4fce0ca1ae3812ef"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

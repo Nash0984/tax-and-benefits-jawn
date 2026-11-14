@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-d1c5cffd20cc3e98809abd00",
+  "programCode": "CCDF",
+  "jurisdictionCode": "wa",
+  "rules": [
+    {
+      "id": "fr_wa_ccdf_60smi_full",
+      "tenantId": "us",
+      "jurisdictionCode": "wa",
+      "programCode": "CCDF",
+      "ruleName": "WA Working Connections Income Test — 60% SMI (WAC 110-15-0001; WA DCYF CCDF State Plan FY2024-2025)",
+      "description": "Washington Working Connections Child Care (CCDF): household gross monthly income must not exceed 60% of the CY2025 Washington State Median Income (SMI) for the household size. Source-verified against WAC 110-15-0001 and the WA DCYF CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). WA sets 60% SMI — below the 85% SMI federal ceiling. WA DCYF administers; county community services offices handle applications. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 60 × stateMedianIncome. stateMedianIncome is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_wa_ccdf_60smi) → FULL by Task #6303.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 60 stateMedianIncome)))",
+      "statutoryCitation": "WAC 110-15-0001; WA DCYF Working Connections CCDF State Plan FY2024-2025; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_WA_CCDF_VARIANT_2_RULES"
+      ],
+      "key": "8fc9a76f08cfc496e6c271b1",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-wa-ccdf-variant-2.rules.ts",
+        "sha256": "a27c27422b869cc9450aeb28eea3924a547106a5bec86da47691eb16f83c54c7"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

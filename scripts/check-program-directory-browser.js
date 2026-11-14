@@ -106,7 +106,7 @@ try {
   for (const path of ['/apply.html', '/partner.html']) {
     await send('Page.navigate', { url: `${app.baseUrl}${path}` });
     const notice = 'Development environment';
-    await wait(`document.body.textContent.includes(${JSON.stringify(notice)})`);
+    await wait(`!!document.body && document.body.textContent.includes(${JSON.stringify(notice)})`);
     if (path === '/apply.html') {
       await wait("document.querySelector('#application-number')");
        assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /official filing use agency-approved connections/i);

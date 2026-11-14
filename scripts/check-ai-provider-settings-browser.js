@@ -107,7 +107,7 @@ try {
   await wait("document.querySelector('#settings-page')?.hidden===false");
   assert.match(await evaluate("document.querySelector('#settings-actor').textContent"), /Agency owner/);
   assert.equal(await evaluate("document.querySelector('#profile-fieldset').disabled"), false);
-  assert.match(await evaluate("document.querySelector('#provider-catalog').textContent"), /server-side provider adapter available/);
+  assert.match(await evaluate("document.querySelector('#provider-catalog').textContent"), /server-side provider(?: adapter)? available/);
   await pressTab();
   assert.equal(await evaluate("document.activeElement.getAttribute('href')"), '/caseworker.html');
   assert.equal(await evaluate("getComputedStyle(document.activeElement).outlineStyle"), 'solid');

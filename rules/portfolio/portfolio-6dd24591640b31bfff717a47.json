@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-6dd24591640b31bfff717a47",
+  "programCode": "nj_snap",
+  "jurisdictionCode": "nj",
+  "rules": [
+    {
+      "id": "fr_nj_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nj",
+      "programCode": "nj_snap",
+      "ruleName": "New Jersey SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "New Jersey SNAP net monthly income must not exceed 100% FPL even under BBCE. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); N.J.A.C. 10:87-5.3(b)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NJ_SNAP_VARIANT_2_RULES"
+      ],
+      "key": "f98008e76be3ee69797d6e7e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nj-snap-variant-2.rules.ts",
+        "sha256": "f3634f726a69abca7975ec27418bbb6caa58a61e08aeeb7ad67ff9837a2e9839"
+      }
+    },
+    {
+      "id": "fr_nj_snap_bbce_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nj",
+      "programCode": "nj_snap",
+      "ruleName": "New Jersey SNAP — BBCE Gross Income Test (185% FPL; N.J.A.C. 10:87-5.3(b))",
+      "description": "New Jersey SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 185% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "N.J.A.C. 10:87-5.3(b); 7 CFR 273.2(j)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NJ_SNAP_RULES"
+      ],
+      "key": "519ecdcc52e018dfb22c8c93",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nj-snap.rules.ts",
+        "sha256": "c2b1b07657b91d443a663ee1bdfb04eaea37fc848c73ad5d61ca088dfd22ed14"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

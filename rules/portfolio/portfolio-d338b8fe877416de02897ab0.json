@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-d338b8fe877416de02897ab0",
+  "programCode": "mi_medicaid",
+  "jurisdictionCode": "mi",
+  "rules": [
+    {
+      "id": "fr_mi_medicaid_magi_138fpl",
+      "jurisdictionCode": "mi",
+      "programCode": "mi_medicaid",
+      "ruleName": "Michigan Medicaid — MAGI Income Test (138% FPL; MCL 400.106)",
+      "description": "Michigan Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome ≤ 138 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "MCL 400.106; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
+      "sourceExports": [
+        "STATE_ENERGY_MI_MEDICAID_RULES"
+      ],
+      "key": "07f381f906af5529fa4a0058",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-mi-medicaid.rules.ts",
+        "sha256": "fd8e3a3ca1754b825a1d6157672ec8c825bd67df5c8e683112d40f7c6563daf0"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-a57e5270cfcee58b746750b2",
+  "programCode": "nm_snap",
+  "jurisdictionCode": "nm",
+  "rules": [
+    {
+      "id": "fr_nm_snap_gross_income_165fpl",
+      "jurisdictionCode": "nm",
+      "programCode": "nm_snap",
+      "ruleName": "New Mexico SNAP — Gross Income Test (165% FPL BBCE; NMAC 8.139.120.10)",
+      "description": "New Mexico SNAP broad-based categorical eligibility (BBCE) gross monthly income must not exceed 165% of the Federal Poverty Level. New Mexico adopted BBCE at 165% FPL per 7 CFR 273.2(j) and NMAC 8.139.120. The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome ≤ 165 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 165 federalPovertyLevel)))",
+      "statutoryCitation": "NMAC 8.139.120.10; 7 CFR 273.2(j); 7 CFR 273.10(e)(1)(i)",
+      "sourceExports": [
+        "STATE_ENERGY_NM_SNAP_RULES"
+      ],
+      "key": "4958ade5064165b6e0262968",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-nm-snap.rules.ts",
+        "sha256": "336bbb8cb89842ca40aaf79182b94175989176be1fd9f94f90075e74b05d98b1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

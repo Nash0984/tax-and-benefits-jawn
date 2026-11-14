@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-794e7a40539dc2d0953b0f82",
+  "programCode": "ca_snap",
+  "jurisdictionCode": "ca",
+  "rules": [
+    {
+      "id": "fr_ca_snap_gross_income_200fpl",
+      "jurisdictionCode": "ca",
+      "programCode": "ca_snap",
+      "ruleName": "California SNAP (CalFresh) — Gross Income Test (200% FPL BBCE; 7 CCR § 63-502.11)",
+      "description": "California CalFresh broad-based categorical eligibility (BBCE) gross monthly income must not exceed 200% of the Federal Poverty Level. California adopted BBCE at 200% FPL per 7 CFR 273.2(j). The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome ≤ 200 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "7 CCR § 63-502.11; 7 CFR 273.2(j); 7 CFR 273.10(e)(1)(i)",
+      "sourceExports": [
+        "STATE_ENERGY_CA_SNAP_RULES"
+      ],
+      "key": "063f2df7f97bc6d62c6e21cb",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ca-snap.rules.ts",
+        "sha256": "8f690fe4af8326ea9f617b704830b4513c241d326d979334537944a468fd4f13"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

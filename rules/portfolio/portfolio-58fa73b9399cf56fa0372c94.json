@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-58fa73b9399cf56fa0372c94",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "oh",
+  "rules": [
+    {
+      "id": "fr_oh_liheap_175fpg",
+      "tenantId": "us",
+      "jurisdictionCode": "oh",
+      "programCode": "LIHEAP",
+      "ruleName": "OH HEAP Income Test — 175% FPG (OH HEAP Program Guidelines FFY2026; ORC § 122.85)",
+      "description": "Ohio Home Energy Assistance Program (HEAP/LIHEAP): household gross monthly income must not exceed 175% of the Federal Poverty Guidelines (FPG) for the household size. Ohio uses 175% FPG — above the 150% FPL federal floor (42 U.S.C. § 8624(b)(2)). FPG is the Ohio-regulatory term for the HHS Federal Poverty Level for the 48 contiguous states + DC (same numeric value as FPL). Ohio Development Services Agency administers HEAP; a crisis component is available for utility shut-off situations. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 175 × federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 → FULL by Task #6231.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 175 federalPovertyLevel)))",
+      "statutoryCitation": "OH HEAP Program Guidelines FFY2026; ORC § 122.85; 42 U.S.C. § 8624(b)(2)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_OH_LIHEAP_RULES"
+      ],
+      "key": "b918b7e963f5b7164f5e055d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-oh-liheap.rules.ts",
+        "sha256": "ed2df74d49514d42ebf35a649f8e66c287f56ed0f5ec15fc95fd573c7459b0c8"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

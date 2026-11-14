@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-da6e2da46ea4a57284bdd42b",
+  "programCode": "az_tanf",
+  "jurisdictionCode": "az",
+  "rules": [
+    {
+      "id": "fr_az_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "az_tanf",
+      "ruleName": "Arizona EMPOWER — Gross Income Test Against Payment Standard (A.R.S. § 46-292)",
+      "description": "Arizona EMPOWER gross monthly income must not exceed the eligibility threshold for the household size, stored as maxGrossIncome in tanf_income_limits (jurisdictionCode=AZ). Source: AZ DES EMPOWER (A.R.S. § 46-292), confirmed via az.db101.org. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "A.R.S. § 46-292; A.R.S. § 46-297; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_AZ_TANF_VARIANT_2_RULES"
+      ],
+      "key": "149c10605575be1744e3436c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-tanf-variant-2.rules.ts",
+        "sha256": "6e57346b09e3620a142ed4850c6c1bca0a72f5696baf6f9c1384b6a7ed86b48f"
+      }
+    },
+    {
+      "id": "fr_az_tanf_24_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "az_tanf",
+      "ruleName": "Arizona EMPOWER — 24-Month State Time Limit (A.R.S. § 46-297)",
+      "description": "Arizona EMPOWER (TANF) imposes a 24-month cumulative time limit within any 60-month period. Federal 60-month lifetime limit (42 USC 608(a)(7)) also applies as the outer ceiling. A.R.S. § 46-297 establishes the 24-month state limit. Countable Arizona EMPOWER months tracked in HEAplus (AZ DES eligibility system).",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= azEmpowerCountableMonths 24))",
+      "statutoryCitation": "A.R.S. § 46-297; A.R.S. § 46-292; 42 USC 608(a)(7); 45 CFR 264.0",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_AZ_TANF_RULES"
+      ],
+      "key": "7a318be563e5f686663d1b75",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-az-tanf.rules.ts",
+        "sha256": "53a7a0d0e394fee019ec8c5a37a566d7239e8032737a0ef3a1681666bcfd5766"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

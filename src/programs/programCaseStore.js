@@ -1,0 +1,101 @@
+import { randomUUID } from 'node:crypto';
+import { AppError } from '../errors.js';
+import { appendAudit } from '../audit/auditLog.js';
+import { withTransaction } from '../database/openDatabase.js';
+import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
+import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
+
+export const inputForProgramCase = (row) => ({ programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
+  policyDate: row.policy_date, facts: JSON.parse(row.facts_json), packageHash: row.package_hash });
+export function exactProgramInput(body, keys) {
+  if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).some((key) => !keys.includes(key))) {
+    throw new AppError(400, 'invalid_program_case', 'Use only the named fields for this action.');
+  }
+}
+export function createProgramCaseStore({ db, agencyId, catalog, clock, providerRevision }) {
+  const now = () => clock().toISOString();
+  const find = (id) => {
+    const row = db.prepare('SELECT * FROM program_cases WHERE id=? AND agency_id=?').get(id, agencyId);
+    if (!row) throw new AppError(404, 'program_case_not_found', 'That program case is unavailable.');
+    return row;
+  };
+  const currentPackage = (row) => {
+    const packageValue = catalog.get(row.package_id);
+    if (!packageValue || packageValue.hash !== row.package_hash) throw new AppError(409, 'program_policy_changed', 'The source package changed. Create a case against the current source version; the prior evidence remains retained.');
+    return packageValue;
+  };
+  const checkVersion = (row, version) => {
+    if (!Number.isSafeInteger(version) || row.version !== version) throw new AppError(409, 'program_case_changed', 'This case changed. Reload it before saving.');
+  };
+  const audit = (actor, event, row, extra = {}) => appendAudit(db, { actor, event, at: now(),
+    details: { caseId: row.id, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code, ...extra } });
+  function evidenceFor(row) {
+    return db.prepare(`SELECT e.*,p.status AS partner_status FROM program_case_partner_evidence e
+      JOIN partners p ON p.id=e.partner_id WHERE e.case_id=? AND e.agency_id=? ORDER BY e.created_at,e.id`).all(row.id, agencyId)
+      .map((item) => ({ id: item.id, partnerId: item.partner_id, recordHash: item.record_hash, record: JSON.parse(item.record_json),
+        signature: item.signature, status: item.status, review: item.review_json ? JSON.parse(item.review_json) : null,
+        partnerStatus: item.partner_status,
+        consentActive: Boolean(db.prepare(`SELECT 1 FROM partner_consents WHERE person_id=? AND partner_id=? AND revoked_at IS NULL
+          AND (expires_at IS NULL OR expires_at>?)`).get(row.person_id, item.partner_id, now())) }));
+  }
+  const input = (row) => ({ ...inputForProgramCase(row), partnerEvidence: evidenceFor(row) });
+  function list(personId) {
+    const where = personId === undefined ? 'agency_id=?' : 'agency_id=? AND person_id=?';
+    const params = personId === undefined ? [agencyId] : [agencyId, personId];
+    return { cases: db.prepare(`SELECT id,reference,program_code AS programCode,jurisdiction_code AS jurisdictionCode,state,version,updated_at AS updatedAt
+      FROM program_cases WHERE ${where} ORDER BY updated_at DESC,id LIMIT 100`).all(...params) };
+  }
+  function view(id, { applicant = false } = {}) {
+    const row = find(id);
+    const currentProviderRevision = providerRevision();
+    const packageSummary = catalog.list().find((item) => item.id === row.package_id);
+    const history = applicant ? [] : db.prepare('SELECT * FROM program_case_evaluations WHERE case_id=? AND agency_id=? ORDER BY created_at DESC,rowid DESC LIMIT 30')
+      .all(id, agencyId).map((run) => ({ id: run.id, status: run.status, inputHash: run.input_hash, ruleHash: run.rule_hash,
+        provider: JSON.parse(run.provider_json), ruleSnapshot: JSON.parse(run.rule_json), inputSnapshot: JSON.parse(run.input_json),
+        current: run.status === 'completed' && run.input_hash === evidenceHash(input(row))
+          && run.rule_hash === row.package_hash && run.provider_revision === currentProviderRevision,
+        ...(run.result_json ? JSON.parse(run.result_json) : {}), errorCode: run.error_code, createdAt: run.created_at, completedAt: run.completed_at }));
+    const submissions = db.prepare('SELECT id,packet_hash AS packetHash,receipt_id AS receiptId,submitted_at AS submittedAt FROM program_case_submissions WHERE case_id=? AND agency_id=? ORDER BY rowid DESC')
+      .all(id, agencyId).map((submission) => ({ ...submission, status: 'accepted-synthetic', environment: 'synthetic', authorityReceipt: false }));
+    return { id, reference: row.reference, personId: row.person_id, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
+      state: row.state, version: row.version, policyDate: row.policy_date, facts: JSON.parse(row.facts_json), package: packageSummary,
+      history, submissions, partnerEvidence: evidenceFor(row), attestation: row.attestation_json ? JSON.parse(row.attestation_json) : null,
+      decision: row.decision_json ? JSON.parse(row.decision_json) : null, updatedAt: row.updated_at, environment: 'synthetic' };
+  }
+  function create(body, actor) {
+    exactProgramInput(body, ['packageId', 'policyDate']);
+    const packageValue = catalog.get(body.packageId);
+    if (!packageValue) throw new AppError(400, 'invalid_program_package', 'Choose an available source package.');
+    if (typeof body.policyDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(body.policyDate) || !Number.isFinite(Date.parse(body.policyDate))
+      || new Date(body.policyDate).toISOString().slice(0, 10) !== body.policyDate) throw new AppError(400, 'invalid_policy_date', 'Choose a valid policy date.');
+    if (packageValue.rules.some((rule) => rule.effectiveDate && rule.effectiveDate > body.policyDate)) {
+      throw new AppError(409, 'program_policy_not_effective', 'At least one encoding begins after that date. Choose an appropriate dated package.');
+    }
+    const id = randomUUID();
+    const reference = `P-${id.slice(0, 8).toUpperCase()}`;
+    withTransaction(db, () => {
+      db.prepare(`INSERT INTO program_cases(id,agency_id,reference,person_id,package_id,package_hash,program_code,jurisdiction_code,policy_date,created_at,updated_at)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?)`).run(id, agencyId, reference, `pc-${id}`, packageValue.id, packageValue.hash,
+        packageValue.programCode, packageValue.jurisdictionCode, body.policyDate, now(), now());
+      audit(actor, 'program.case_created', find(id), { packageId: packageValue.id, packageHash: packageValue.hash, environment: 'synthetic' });
+    });
+    return view(id);
+  }
+  function saveFacts(id, body, actor) {
+    exactProgramInput(body, ['version', 'facts']);
+    const row = find(id); checkVersion(row, body.version);
+    const packageValue = currentPackage(row);
+    try { portfolioFactDeclarations(packageValue.encodings, body.facts); } catch {
+      throw new AppError(400, 'invalid_program_facts', 'Provide exactly the required fields, using their stated types and source units.');
+    }
+    withTransaction(db, () => {
+      checkVersion(find(id), body.version);
+      db.prepare("UPDATE program_cases SET facts_json=?,version=version+1,state='draft',decision_json=NULL,attestation_json=NULL,updated_at=? WHERE id=? AND agency_id=?")
+        .run(JSON.stringify(body.facts), now(), id, agencyId);
+      audit(actor, 'program.facts_saved', row, { beforeHash: evidenceHash(JSON.parse(row.facts_json)), afterHash: evidenceHash(body.facts),
+        invalidatedDecision: Boolean(row.decision_json), retainedPriorEvaluations: true });
+    });
+    return view(id);
+  }
+  return { find, currentPackage, checkVersion, audit, list, view, create, saveFacts, evidenceFor, input, now };
+}

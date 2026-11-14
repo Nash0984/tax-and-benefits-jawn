@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-f000a8fa1900e4682ecc5349",
+  "programCode": "ccdf_ga",
+  "jurisdictionCode": "ga",
+  "rules": [
+    {
+      "id": "fr_ga_ccdf_85smi",
+      "tenantId": "us",
+      "jurisdictionCode": "ga",
+      "programCode": "ccdf_ga",
+      "ruleName": "GA CCDF Income Test — 85% SMI @needs-research (OCGA § 49-5-10)",
+      "description": "Georgia Child Care Assistance (CCDF): household gross monthly income estimated at not exceeding 85% of the CY2025 Georgia State Median Income (SMI) for the household size (federal ceiling per 45 CFR 98.20). @needs-research — verify against direct GA DECAL CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 85 × stateMedianIncome (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 85 stateMedianIncome)))",
+      "statutoryCitation": "OCGA § 49-5-10; GA DECAL CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_GA_CCDF_RULES"
+      ],
+      "key": "e8748669bf2d6be860195139",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ga-ccdf.rules.ts",
+        "sha256": "ebebe66d14f6f88d453e1224a99eaea9ccf0c065aac08a89d2ab597678a4c83a"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

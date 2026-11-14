@@ -1,0 +1,272 @@
+import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
+import { renderCase } from './program-case-detail.js';
+import { createCaseActions } from './program-case-actions.js';
+const applicantMode = new URLSearchParams(location.search).get('applicant') === '1';
+const rail = document.getElementById('case-rail');
+const content = document.getElementById('case-content');
+const pageStatus = document.getElementById('page-status');
+const signOut = document.getElementById('sign-out');
+let catalog = { packages: [] };
+let cases = [];
+let selectedId = new URLSearchParams(location.search).get('case') || '';
+let currentCase = null;
+let applicantPerson = null;
+let staffSignoutWired = false;
+const dateToday = () => new Date().toISOString().slice(0, 10);
+const dateTime = (value) => value ? new Date(value).toLocaleString() : 'Not updated';
+const pretty = (value) => String(value || 'in progress').replaceAll('_', ' ');
+const casePath = (id, applicant = applicantMode) => `/api/${applicant ? 'person/' : ''}program-cases/${encodeURIComponent(id)}`;
+const field = (id, label, control, hint) => h('div', { class: 'field' },
+  h('label', { for: id }, label), control, hint ? h('span', { class: 'hint' }, hint) : null);
+const notice = (kind, title, message) => h('div', { class: `message message-${kind} pc-notice`, role: kind === 'error' ? 'alert' : 'status' },
+  h('strong', {}, title), message ? h('p', {}, message) : null);
+const unpackCase = (payload) => payload?.case || payload;
+
+function setStatus(message, isError = false) {
+  pageStatus.textContent = message || '';
+  pageStatus.classList.toggle('pc-status-error', isError);
+}
+
+function errorScreen(title, error, retry) {
+  content.replaceChildren(notice('error', title, error?.message || 'Try again in a moment.'),
+    h('button', { type: 'button', class: 'button button-secondary', onclick: retry }, 'Retry'));
+}
+
+async function withButton(button, task, message) {
+  if (button.disabled) return;
+  button.disabled = true;
+  setStatus(message);
+  try {
+    const result = await task();
+    const view = unpackCase(result);
+    if (view?.id) {
+      currentCase = view;
+      selectedId = view.id;
+      await refreshCases(false);
+      renderSelected();
+    }
+    setStatus('Saved.');
+    return result;
+  } catch (error) {
+    setStatus(error.message || 'This action did not finish. Your unsaved entries remain on screen.', true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function refreshCases(reloadCurrent = true) {
+  const path = applicantMode ? '/api/person/program-cases' : '/api/program-cases';
+  const result = await api(path);
+  cases = Array.isArray(result?.cases) ? result.cases : [];
+  renderRail();
+  if (reloadCurrent && selectedId && cases.some((item) => item.id === selectedId)) await openCase(selectedId);
+  else if (!cases.some((item) => item.id === selectedId)) {
+    selectedId = '';
+    currentCase = null;
+    renderSelected();
+  }
+}
+
+function renderRail() {
+  const heading = applicantMode ? 'Your cases' : 'Case queue';
+  const description = `${cases.length} separate program ${cases.length === 1 ? 'case' : 'cases'}`;
+  const rows = cases.map((item) => h('button', {
+    type: 'button', class: 'pc-case-item', 'aria-current': item.id === selectedId ? 'true' : null,
+    onclick: () => openCase(item.id),
+  }, h('strong', {}, item.reference || `${item.programCode} case`),
+  h('span', {}, `${item.programCode} · ${item.jurisdictionCode}`),
+  h('span', {}, `${pretty(item.state)} · Updated ${dateTime(item.updatedAt)}`)));
+  rail.replaceChildren(h('div', { class: 'pc-rail-head' }, h('h2', {}, heading), h('p', {}, description)),
+    h('div', { class: 'pc-case-list' }, rows.length ? rows :
+      h('div', { class: 'pc-empty' }, h('strong', {}, applicantMode ? 'No cases are linked to this sign-in' : 'No program cases yet'),
+        h('p', {}, applicantMode ? 'If you expected a case, contact the staff member who provided your access code.' : 'Start a separate case for a program from the source catalog.'))));
+}
+
+async function openCase(id) {
+  selectedId = id;
+  renderRail();
+  content.replaceChildren(h('section', { class: 'pc-panel pc-loading', 'aria-live': 'polite' },
+    h('span', { class: 'pc-skeleton pc-skeleton-heading', 'aria-hidden': 'true' }),
+    h('span', { class: 'pc-skeleton', 'aria-hidden': 'true' }), h('p', {}, 'Loading case details…')));
+  try {
+    const result = await api(casePath(id));
+    currentCase = unpackCase(result);
+    renderSelected();
+    const url = new URL(location.href);
+    url.searchParams.set('case', id);
+    history.replaceState(null, '', url);
+  } catch (error) {
+    errorScreen('Case details could not be loaded', error, () => openCase(id));
+  }
+}
+
+function showAccessCode(result, id) {
+  const applicantUrl = `/program-cases.html?applicant=1&case=${encodeURIComponent(id)}`;
+  const panel = h('section', { class: 'pc-panel', role: 'status' },
+    h('h3', {}, 'Access code — shown once'),
+    h('p', {}, `Person ID: ${result.personId || 'Not supplied'}`),
+    h('p', { class: 'pc-code' }, result.code || 'No code returned'),
+    h('p', { class: 'pc-muted' }, `Expires ${dateTime(result.expiresAt)}. Give the code and person ID directly to the intended applicant.`),
+    h('a', { class: 'button button-secondary', href: applicantUrl }, 'Open applicant sign-in'));
+  content.prepend(panel);
+  panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function renderSelected() {
+  if (!currentCase) {
+    renderStartPanel();
+    return;
+  }
+  content.replaceChildren(...renderCase(currentCase, { applicant: applicantMode,
+    actions: createCaseActions({ getCase: () => currentCase, applicant: applicantMode, withButton, setStatus, showAccessCode }) }));
+}
+
+function renderStartPanel() {
+  if (applicantMode) {
+    content.replaceChildren(notice('info', 'Your program information', 'Select a case to review or update its facts. Cases remain separate by program; staff make any final decision.'));
+    return;
+  }
+  const packages = catalog.packages || [];
+  const choices = h('select', { class: 'input input-wide', id: 'package-choice', required: true },
+    h('option', { value: '' }, 'Choose a source package'),
+    packages.map((pkg) => h('option', { value: pkg.id }, `${pkg.programCode} · ${pkg.jurisdictionCode} · ${pkg.ruleCount} named rules · ${pkg.sourceRevision?.slice(0, 8) || 'source version unavailable'}`)));
+  const policyDate = h('input', { class: 'input input-wide', id: 'policy-date', type: 'date', value: dateToday(), required: true });
+  const form = h('form', { class: 'pc-form' },
+    h('h2', {}, 'Start a program case'),
+    h('p', { class: 'pc-muted' }, 'A new record receives synthetic, program-specific identifiers. No person details are needed to create it. Facts are never copied from another program.'),
+    h('div', { class: 'pc-field-grid' },
+      field('package-choice', 'Source package', choices),
+      field('policy-date', 'Policy date', policyDate, 'Select the date used for this case’s named-rule check.')),
+    h('button', { type: 'submit', class: 'button', disabled: packages.length === 0 }, 'Create separate case'));
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    await withButton(button, async () => {
+      const result = await api('/api/program-cases', { method: 'POST', body: { packageId: choices.value, policyDate: policyDate.value } });
+      const view = unpackCase(result);
+      if (view?.id) {
+        currentCase = view; selectedId = view.id;
+        await refreshCases(false);
+        renderSelected();
+        setStatus('Separate program case created.');
+      }
+      return null;
+    }, 'Creating a program case…');
+  });
+  const packageInfo = packages.map((pkg) => h('details', { class: 'pc-package-row' },
+    h('summary', {}, `${pkg.programCode} · ${pkg.jurisdictionCode}`),
+    h('p', {}, `${pkg.ruleCount} named rules · ${pkg.requiredFacts?.length || 0} required facts`),
+    pkg.executionIssue ? h('p', { class: 'message message-warning' }, `Execution issue: ${pkg.executionIssue}`) : null));
+  content.replaceChildren(h('section', { class: 'pc-panel' }, form),
+    h('section', { class: 'pc-panel' }, h('h3', {}, 'Available source packages'),
+      h('p', { class: 'pc-muted' }, 'Citations may be inherited; their presence does not certify current legal coverage.'),
+      h('details', { class: 'pc-package-row' }, h('summary', {}, 'Catalog repository, revision, and scope'),
+        h('p', {}, `Repository: ${catalog.repository || 'Not supplied'}`),
+        h('p', {}, `Revision: ${catalog.revision || 'Not supplied'}`),
+        h('p', {}, `Scope: ${catalog.scope || 'Not supplied'}`)),
+      packageInfo.length ? packageInfo : h('p', { class: 'pc-empty' }, 'No source packages were returned. Retry to check the catalog.')));
+}
+
+async function loadCatalog() {
+  const response = await api('/api/program-cases/catalog');
+  catalog = response || { packages: [] };
+}
+
+async function staffStart() {
+  try {
+    const session = await requireStaff();
+    applyAgencyBranding(session);
+    const agency = session.agencyName || session.agency?.name;
+    if (agency) document.getElementById('agency-title').textContent = `${agency} · Program cases`;
+    document.getElementById('caseworker-name').textContent = session.user?.name || session.user?.email || '';
+    if (!staffSignoutWired) {
+      wireSignOut(signOut);
+      staffSignoutWired = true;
+    }
+    document.getElementById('mode-kicker').textContent = 'STAFF WORKSPACE · SOURCE-BOUND RULE CHECKS';
+    document.getElementById('page-description').textContent = 'Create a separate program record, review its named sources, and record an explicit staff decision.';
+    await loadCatalog();
+    await refreshCases();
+    if (!selectedId) renderStartPanel();
+  } catch (error) {
+    errorScreen('Program case workspace unavailable', error, staffStart);
+  }
+}
+
+function applicantSignIn() {
+  const personId = h('input', { class: 'input input-wide', id: 'person-id', type: 'text', autocomplete: 'off', required: true });
+  const code = h('input', { class: 'input input-wide', id: 'person-code', type: 'text', autocomplete: 'one-time-code', autocapitalize: 'characters', required: true });
+  const form = h('form', { class: 'pc-form' },
+    h('h2', {}, 'Sign in to your program case'),
+    h('p', { class: 'pc-muted' }, 'Use the person ID and one-time access code given to you by staff. This view only shows cases linked to your sign-in.'),
+    field('person-id', 'Your person ID', personId, 'The identifier on the notice from your agency.'),
+    field('person-code', 'Your access code', code, 'A staff member gives you this code.'),
+    h('button', { class: 'button', type: 'submit' }, 'Continue'));
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+      const result = await api('/api/person/signin', { method: 'POST', body: { personId: personId.value.trim(), code: code.value.trim() } });
+      applicantPerson = result?.person || personId.value.trim();
+      signOut.hidden = false;
+      try {
+        await refreshCases();
+        setStatus('Signed in. Only cases bound to your account are shown.');
+      } catch (error) {
+        errorScreen('Signed in, but your cases could not be loaded', error, async () => {
+          try { await refreshCases(); } catch (retryError) { errorScreen('Your cases are still unavailable', retryError, applicantStart); }
+        });
+      }
+    } catch (error) {
+      setStatus(error.message, true);
+      code.value = '';
+      code.focus();
+    } finally { button.disabled = false; }
+  });
+  content.replaceChildren(h('section', { class: 'pc-panel' }, form));
+}
+
+async function applicantSignOut() {
+  signOut.disabled = true;
+  try {
+    await api('/api/person/signout', { method: 'POST', body: {} });
+    applicantPerson = null; cases = []; currentCase = null; selectedId = '';
+    signOut.hidden = true;
+    renderRail();
+    applicantSignIn();
+    setStatus('You are signed out.');
+  } catch (error) { setStatus(`Sign-out could not be confirmed: ${error.message}`, true); }
+  finally { signOut.disabled = false; }
+}
+
+async function applicantStart() {
+  document.body.classList.add('pc-applicant');
+  document.getElementById('mode-kicker').textContent = 'APPLICANT VIEW · PRIVATE PROGRAM RECORDS';
+  document.getElementById('page-description').textContent = 'Review and update only the facts in your own program cases.';
+  document.getElementById('directory-link').hidden = true;
+  document.getElementById('consent-link').hidden = false;
+  document.getElementById('consent-link').href = '/consent.html';
+  document.getElementById('agency-title').textContent = 'Your program cases';
+  signOut.hidden = true;
+  signOut.addEventListener('click', applicantSignOut);
+  try {
+    const session = await api('/api/person/session');
+    applyAgencyBranding(session);
+    if (session?.agencyName) document.getElementById('agency-title').textContent = `${session.agencyName} · Your cases`;
+    applicantPerson = session?.person || null;
+    if (!applicantPerson) {
+      renderRail();
+      applicantSignIn();
+      return;
+    }
+    signOut.hidden = false;
+    await refreshCases();
+  } catch (error) {
+    renderRail();
+    errorScreen('Applicant case view unavailable', error, applicantStart);
+  }
+}
+
+if (applicantMode) applicantStart();
+else staffStart();

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-fea01f6e6af2a22277f5ad7d",
+  "programCode": "ccdf_mi",
+  "jurisdictionCode": "mi",
+  "rules": [
+    {
+      "id": "fr_mi_ccdf_150fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "mi",
+      "programCode": "ccdf_mi",
+      "ruleName": "MI CCDF Income Test — 150% FPL (Michigan CCDF State Plan; Mich. Admin. Code R400.5001)",
+      "description": "Michigan Great Start Scholarship (CCDF): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. Michigan uses 150% FPL. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 150 × federalPovertyLevel. Activity requirement: employment, job search, school, or training (MCL § 722.11a(2)).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 150 federalPovertyLevel)))",
+      "statutoryCitation": "Mich. Admin. Code R400.5001; MCL § 722.11a; Michigan CCDF State Plan FY2024-2025; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_MI_CCDF_RULES"
+      ],
+      "key": "83e287c2accfa3d256312e0c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-mi-ccdf.rules.ts",
+        "sha256": "c7885d4cb546aac8e12b3219d8a0c53568992419f11d4fb628f2230ebd911c0f"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

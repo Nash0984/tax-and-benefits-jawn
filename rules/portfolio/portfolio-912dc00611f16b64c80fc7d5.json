@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-912dc00611f16b64c80fc7d5",
+  "programCode": "ma_snap",
+  "jurisdictionCode": "ma",
+  "rules": [
+    {
+      "id": "fr_ma_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ma",
+      "programCode": "ma_snap",
+      "ruleName": "Massachusetts SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "Massachusetts SNAP net monthly income must not exceed 100% FPL even under BBCE. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); 106 CMR 363.230",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_MA_SNAP_VARIANT_2_RULES"
+      ],
+      "key": "076c4243eded16849f7fae63",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ma-snap-variant-2.rules.ts",
+        "sha256": "b694b3941e2a6a96d0e3314eadcce8df5fda7740d74104dc91c577cf6d1431f3"
+      }
+    },
+    {
+      "id": "fr_ma_snap_bbce_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ma",
+      "programCode": "ma_snap",
+      "ruleName": "Massachusetts SNAP — BBCE Gross Income Test (200% FPL; 106 CMR 363.230)",
+      "description": "Massachusetts SNAP (formerly Food Stamps) uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level. BBCE eliminates the asset test for qualifying households (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "106 CMR 363.230; 7 CFR 273.2(j)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_MA_SNAP_RULES"
+      ],
+      "key": "51756e90af3b4df54ba8d814",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ma-snap.rules.ts",
+        "sha256": "0ca3777448f40344b7c8848efe109c58991e4939d617a94e8696dc6eabcbc94e"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

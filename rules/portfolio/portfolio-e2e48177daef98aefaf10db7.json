@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-e2e48177daef98aefaf10db7",
+  "programCode": "ccdf_nj",
+  "jurisdictionCode": "nj",
+  "rules": [
+    {
+      "id": "fr_nj_ccdf_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nj",
+      "programCode": "ccdf_nj",
+      "ruleName": "NJ CCDF Income Test — 200% FPL @needs-research (N.J.A.C. 10:15)",
+      "description": "New Jersey Child Care Assistance (CCDF): household gross monthly income estimated at not exceeding 200% of the Federal Poverty Level for the household size. @needs-research — verify against direct NJ DHS CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "N.J.A.C. 10:15; NJ DHS CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_NJ_CCDF_RULES"
+      ],
+      "key": "4b85117ef8b8554ade43fe29",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nj-ccdf.rules.ts",
+        "sha256": "40799ee342421f2460f2b0a3f54897106294c58617cb7689d311e661c20a703f"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

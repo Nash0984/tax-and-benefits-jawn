@@ -12,8 +12,11 @@ import { AppError } from '../errors.js';
 import { createPartnerService } from '../partners/partnerService.js';
 import { createPartnerEvaluationService } from '../rules/partnerEvaluationService.js';
 import { registerPartnerEvaluationRoutes } from './routes/partnerEvaluationRoutes.js';
+import { createProgramCaseService } from '../programs/programCaseService.js';
+import { registerProgramCaseRoutes } from './routes/programCaseRoutes.js';
+import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
-import { PERSON_ABSOLUTE_TIMEOUT_MS, createPersonAuth } from '../auth/personAuth.js';
+import { createPersonAuth } from '../auth/personAuth.js';
 import { createApplicantAuth } from '../auth/applicantAuth.js';
 import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
@@ -267,6 +270,11 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       db: input.db, agencyId: profile.agencyId, partners: partnerService, rules: partnerRules,
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, environment: profile.environment, clock,
     }) : null;
+    const agencyPersonAuth = createPersonAuth({ db: input.db, clock });
+    const programCases = createProgramCaseService({
+      db: input.db, agencyId: profile.agencyId, environment: profile.environment,
+      providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth, clock,
+    });
     const runtime = {
       agencyId: profile.agencyId,
       profile,
@@ -282,6 +290,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, jurisdictionIncomeRules, clock }),
       partners: partnerService,
       partnerEvaluations,
+      programCases,
       applications: createApplicationService({
         db: input.db,
         agencyId: profile.agencyId,
@@ -301,7 +310,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       policyControls,
       incomePolicyControls,
       documentRetentionPolicyControls,
-      personAuth: createPersonAuth({ db: input.db, clock }),
+      personAuth: agencyPersonAuth,
       applicantAuth: createApplicantAuth({ db: input.db, clock }),
       limiters: {
         publicPosts: createRateLimiter({ limit: rateLimits.publicPostsPerMinute ?? DEFAULT_RATE_LIMITS.publicPostsPerMinute, windowMs: 60 * 1000, clock }),
@@ -428,6 +437,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const cases = proxyService('cases');
   const partners = proxyService('partners');
   const partnerEvaluations = proxyService('partnerEvaluations');
+  const programCases = proxyService('programCases');
   const applications = proxyService('applications');
   const staffAuth = proxyService('staffAuth');
   const personAuth = proxyService('personAuth');
@@ -473,6 +483,17 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
+  registerProgramCaseRoutes({ route, publicRoute, personRoute, cases: programCases, readJson });
+  registerPersonSessionRoutes({
+    publicRoute, personRoute, personAuth, readCookie, readJson, cookieName: PERSON_COOKIE, sessionCookie,
+    limitSignIn: (request) => limitRequest(signIns, request),
+    sessionInfo: () => ({
+      agencyId: currentRuntime().agencyId, agencyName: optionsForRequest.agencyName,
+      stateCode: currentRuntime().profile.stateCode, environment: currentRuntime().profile.environment,
+      helpPhone: optionsForRequest.helpPhone ?? '', branding: currentRuntime().profile.branding,
+      programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
+    }),
+  });
   registerEntryRoutes({
     publicRoute, agencies, runtimeForRequest: () => requestScope.getStore(), workspacePreferences, platformIdentity,
     readJson, readCookie, sessionCookie, staffAuthMode, platformOwner, platformCookie: PLATFORM_COOKIE,
@@ -905,29 +926,6 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       body: partners.reviewRecord(match[1], match[2], await readJson(request), user.displayName),
     }));
     route('POST', '/api/admin/people/([A-Za-z0-9-]+)/access-code', async (match, _request, user) => ({ status: 201, body: personAuth.issueCode(match[1], user.displayName) }));
-    publicRoute('GET', '/api/person/session', async (_match, request) => ({
-      status: 200,
-      body: {
-        agencyId: currentRuntime().agencyId,
-        agencyName: optionsForRequest.agencyName,
-        stateCode: currentRuntime().profile.stateCode,
-        environment: currentRuntime().profile.environment,
-        helpPhone: optionsForRequest.helpPhone ?? '',
-        branding: currentRuntime().profile.branding,
-        programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
-        person: personAuth.personForToken(readCookie(request, PERSON_COOKIE)),
-      },
-    }));
-    publicRoute('POST', '/api/person/signin', async (_match, request) => {
-      limitRequest(signIns, request);
-      const { personId, code } = await readJson(request);
-      const result = personAuth.signIn(personId, code);
-      return { status: 200, body: { personId: result.personId }, headers: { 'set-cookie': sessionCookie(result.token, Math.floor(PERSON_ABSOLUTE_TIMEOUT_MS / 1000), PERSON_COOKIE) } };
-    });
-    personRoute('POST', '/api/person/signout', async (_match, request, person) => {
-      personAuth.signOut(readCookie(request, PERSON_COOKIE), person);
-      return { status: 200, body: { signedOut: true }, headers: { 'set-cookie': sessionCookie('', 0, PERSON_COOKIE) } };
-    });
     // The person's own consents and the partners they may choose. The person ID always comes from the session, never from the request.
     personRoute('GET', '/api/person/consents', async (_match, _request, person) => ({
       status: 200,

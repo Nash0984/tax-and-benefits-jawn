@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-5c76529741149616dac14384",
+  "programCode": "co_tanf",
+  "jurisdictionCode": "co",
+  "rules": [
+    {
+      "id": "fr_co_tanf_income_need_standard",
+      "tenantId": "us",
+      "jurisdictionCode": "co",
+      "programCode": "co_tanf",
+      "ruleName": "Colorado Works — Gross Income Test Against Need Standard (9 CCR 2503-6)",
+      "description": "Colorado Works gross monthly income must not exceed the Need Standard for the household size, stored as maxGrossIncome in tanf_income_limits (jurisdictionCode=CO). Source: 9 CCR 2503-6 (CDHS); confirmed via CO DB101. CO income limit = Need Standard (~130% FPL) — among the most generous nationally. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "9 CCR 2503-6; C.R.S. § 26-2-703; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_CO_TANF_VARIANT_2_RULES"
+      ],
+      "key": "e851c92f56f08b1d9e6f083f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-co-tanf-variant-2.rules.ts",
+        "sha256": "0cbf1b330a29dd723d9352cf1db1a329681a1202b34b788ee0ea89c02c77603b"
+      }
+    },
+    {
+      "id": "fr_co_tanf_60_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "co",
+      "programCode": "co_tanf",
+      "ruleName": "Colorado Works — Federal 60-Month Lifetime Limit (C.R.S. § 26-2-706)",
+      "description": "Colorado Works (TANF) conforms to the federal 60-month lifetime limit. C.R.S. § 26-2-706 imposes the federal ceiling (42 USC 608(a)(7)); county human services departments may impose shorter county-level limits under local discretion. Countable months tracked in CBMS (Colorado Benefits Management System).",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= coWorksCountableMonths 60))",
+      "statutoryCitation": "C.R.S. § 26-2-706; 9 CCR 2503-6; 42 USC 608(a)(7); 45 CFR 264.0",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_CO_TANF_RULES"
+      ],
+      "key": "6fed64273537ee15fe8f501a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-co-tanf.rules.ts",
+        "sha256": "d889bde0c1cc176a7026e77b82070fa4e1a43f4fdb3e2189dc5d3c27a562993e"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

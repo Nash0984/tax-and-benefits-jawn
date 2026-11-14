@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-7a169e9d84616a6227e01e94",
+  "programCode": "de_tanf",
+  "jurisdictionCode": "de",
+  "rules": [
+    {
+      "id": "fr_de_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "de",
+      "programCode": "de_tanf",
+      "ruleName": "Delaware TANF — Gross Income Test Against Payment Standard (31 Del. C. § 508)",
+      "description": "Delaware TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=DE). Source: DE DHSS DSS TANF Policy Manual; income limit 17% FPL — most restrictive tier. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "31 Del. C. § 508; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_DE_TANF_VARIANT_2_RULES"
+      ],
+      "key": "40686dcec7775dc681ea6896",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-de-tanf-variant-2.rules.ts",
+        "sha256": "468ecae28f7a04b39e035fb059e144cbad8c93f178149296fda27c62fde83255"
+      }
+    },
+    {
+      "id": "fr_de_tanf_48_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "de",
+      "programCode": "de_tanf",
+      "ruleName": "Delaware TANF — 48-Month State Time Limit (31 Del. C. § 508)",
+      "description": "Delaware TANF imposes a 48-month cumulative time limit on cash assistance, shorter than the federal 60-month lifetime limit (42 USC 608(a)(7)). Source: DE DHSS DSS TANF Policy Manual (TANF State Plan FY2023–2026). Countable Delaware TANF months include all months of DE cash assistance receipt.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= deTanfCountableMonths 48))",
+      "statutoryCitation": "31 Del. C. § 508; 42 USC 608(a)(7); 45 CFR 264.0",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_DE_TANF_RULES"
+      ],
+      "key": "3dfbf68b3c7591c1e2885f49",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-de-tanf.rules.ts",
+        "sha256": "9a29d5498a0e2bec53c9797b8700f817e73047f1ed1c354c1b7db2dba4d6374b"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}
