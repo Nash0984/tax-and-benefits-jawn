@@ -57,6 +57,10 @@ corruption; preserve recoverable history.
 * Run focused tests for a small change; run `npm test` and `npm run build` for
   broad application changes. Exercise changed user journeys with the relevant
   `scripts/check-*-browser.js` checks. Hygiene checks do not replace those tests.
+* `npm run test:coverage` runs the suite with Node's built-in coverage and writes
+  the ignored `lcov.info`. The CircleCI job in `.circleci/config.yml` runs it on
+  every push and uploads the report to Codacy; the job needs the project variable
+  `CODACY_PROJECT_TOKEN`, which is never committed.
 * Before a commit, inspect `git diff --check`, the staged diff and new paths for
   secrets or real personal data. Stage only the intended changes. Use a concise,
   imperative commit subject describing the outcome; never commit runtime data,
