@@ -35,14 +35,14 @@ function renderCatalog() {
   profileFieldset.disabled = state.providers.length === 0;
   if (!state.providers.length) {
     providerCatalog.replaceChildren(
-      h('strong', {}, 'No provider credentials are configured for this server.'),
-      h('p', {}, 'Supported direct providers are OpenAI, Anthropic Claude, Google Gemini, xAI, and OpenRouter. Add a provider key as a server-only environment secret; it will never appear in this page. Calls remain off until an agency administrator enables a profile and task route.'),
+      h('strong', {}, 'No compatible model provider is available to this app yet.'),
+      h('p', {}, 'For Replit-managed development access, approve the provider integration in the Project Editor. Once its server-side credentials are available, the provider will appear here. Never enter provider credentials on this agency settings page.'),
     );
     return;
   }
   providerCatalog.replaceChildren(
-    h('strong', {}, `${state.providers.length} server-side provider adapter${state.providers.length === 1 ? '' : 's'} available`),
-    h('p', {}, 'Only server-configured adapters are selectable. Browser input cannot supply an endpoint or credential; model output is checked against the required schema.'),
+    h('strong', {}, `${state.providers.length} server-side provider${state.providers.length === 1 ? '' : 's'} available`),
+    h('p', {}, 'Only server-side providers are selectable. Browser input cannot supply an endpoint or credential; model output is checked against the required schema.'),
   );
 }
 
