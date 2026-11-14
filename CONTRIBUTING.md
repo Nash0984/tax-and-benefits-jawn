@@ -7,6 +7,9 @@ monorepo. Use Node's version requirement in `package.json`, `npm ci`, and the
 locked dependency versions. See `config/repository.json` for the machine-readable
 layout and entry points. No repository reorganization is needed to start work.
 
+See [tracked inputs and workspace-only material](docs/testing/repository-inputs.md)
+before promoting an ignored file; global ignore rules can hide useful test code.
+
 Read `AGENTS.md`, then follow the knowledge map for the area being changed.
 Historical reports and sibling-project inventories are evidence leads, not live
 implementation status. Do not assume that one inventory exhausts the platform.
