@@ -5,8 +5,9 @@ import { jsPDF } from 'jspdf';
 import { report } from './competitive-analysis-data.mjs';
 
 const outputDir = resolve('generated-artifacts');
-const pdfPath = resolve(outputDir, 'public-benefits-competitive-analysis.pdf');
-const htmlPath = resolve(outputDir, 'public-benefits-competitive-analysis.html');
+// Preserve the earlier research without overwriting the current assessment.
+const pdfPath = resolve(outputDir, 'historical-competitive-analysis-2026-11-11.pdf');
+const htmlPath = resolve(outputDir, 'historical-competitive-analysis-2026-11-11.html');
 const doc = new jsPDF({ unit: 'pt', format: 'letter', compress: true });
 const pageWidth = 612;
 const pageHeight = 792;

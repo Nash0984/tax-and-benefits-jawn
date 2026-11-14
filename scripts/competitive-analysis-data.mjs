@@ -1,5 +1,7 @@
+// Historical research snapshot. Current assessment: reports/commercial-report.mjs.
+// Implementation and transfer-status claims below must not be reused as current facts.
 export const report = {
-  title: "A competitive strategy for public benefits verification",
+  title: "Historical research: public benefits verification",
   subtitle: "Competitive landscape and human-centered product direction",
   date: "November 11, 2026",
   pageCount: 19,
