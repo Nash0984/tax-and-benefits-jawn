@@ -8,3 +8,9 @@ Use the category-specific sources in [the project knowledge map](../../docs/engi
 **Why:** Older status notes and handoffs can predate substantial implementation changes, while owner decisions and research context must remain available without being mistaken for runtime evidence.
 
 **How to apply:** Before describing a capability or repeating research, follow the map to the source for that claim and identify whether it is current, historical, or unverified.
+
+Memory is context, not a second task queue or an independent completion gate. Product ambitions establish direction; the accepted task establishes the work and its completion criteria. Do not silently add new prerequisites, reinterpret development as demo-only scope, or substitute a sequence of isolated improvements for completing the accepted integration.
+
+**Why:** Broad discovery and safety reminders can otherwise be misread as instructions to restart research or wait for live approvals even when the current work is authorized synthetic development.
+
+**How to apply:** Check relevant memory once, reconcile conflicts with current instructions and evidence, then continue from recorded progress. Reopen a verified result only when its inputs changed or a concrete defect emerged. Track progress and unresolved task criteria in the task's existing work records, not memory; an unrelated blocked capability does not block all other work.

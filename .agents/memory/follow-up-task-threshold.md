@@ -3,7 +3,7 @@ name: Follow-up task threshold
 description: Project-specific guidance for deciding whether work belongs in a separate follow-up.
 ---
 
-**Rule:** Complete the accepted task's requirements and appropriate verification before marking it done. Do not treat follow-up suggestions as a required count or a way to move unfinished in-scope work elsewhere. Suggest a follow-up only when the work is genuinely critical, actionable, outside the current task's scope, and cannot reasonably be completed as part of it. If no item meets that bar, suggest none.
+**Rule:** The owner's preference is to finish accepted requirements and appropriate verification rather than replace them with a growing suggestion backlog. Follow-ups must not be used to move unfinished in-scope work elsewhere. Prefer genuinely critical, actionable, out-of-scope work that cannot reasonably be completed within the accepted task; follow the current task workflow when presenting suggestions.
 
 **Why:** The project owner considers every suggested task needed rather than optional and wants assigned tasks completed fully rather than split across follow-ups without a clear reason.
 

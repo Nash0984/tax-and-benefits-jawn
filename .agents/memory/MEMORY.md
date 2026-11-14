@@ -3,11 +3,11 @@
 - [Host-routing tests](host-routing-tests.md) — use a client that preserves an explicit Host header when verifying agency routing.
 - [Browser verification availability](browser-verification.md) — verify tester availability; installed Chromium can exercise real authentication without changing it.
 - [Build dependency licenses](build-dependency-licenses.md) — inspect the resolved dependency tree, including optional peers, before assuming a permissive toolchain.
-- [Communications direction](communications-product-direction.md) — White-label multichannel support is intended; agency verification, consent, and retention requirements remain undecided.
+- [Communications direction](communications-product-direction.md) — Build white-label channels; distinguish provider connectivity from agency-specific live-use approval.
 - [SQLite WAL backup checks](sqlite-wal-backup.md) — Read-only validation can create WAL sidecars; clean them only from isolated copies after closing.
 - [Staff history privacy](staff-history-privacy.md) — Project only staff events; label unresolved legacy actors without exposing free-form identity data or rewriting the chain.
 - [Live code and project boundaries](live-code-project-boundaries.md) — Verify current source; distinguish sibling-project features and explain any proposed code transfer.
-- [Public-benefits platform direction](public-benefits-platform-direction.md) — Treat MCP as an interface, not the platform boundary; reconcile the full sibling-project portfolio before claiming gaps.
+- [Public-benefits platform direction](public-benefits-platform-direction.md) — National OS scope; MCP is one interface. Reuse portfolio evidence without restarting discovery.
 - [Partner API portal direction](partner-api-portal-direction.md) — The partner API portal should feel genuinely modern; clarify concrete capabilities before broad implementation.
 - [Z3 runtime](z3-runtime.md) — Z3 5.4.1 context-option initialization breaks before solving; proof settings need isolated module configuration.
 - [Ignored validation source data](ignored-validation-source-data.md) — clean task validation can omit ignored source files; verify approved data before interpreting test failures.

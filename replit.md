@@ -119,9 +119,11 @@ verify the synthetic identity/destination/consent, and simulate delivered, faile
 outcomes. Admins can configure each agency's sandbox policy. No real contacts are accepted,
 no messages leave the app, and live delivery cannot be enabled through these settings.
 The white-label platform is built before selecting a pilot agency; agency approval gates
-real use, not synthetic development. Provider profiles and task routing are configurable per agency,
-but this build registers no AI adapters and makes no model calls. Adding a provider remains a
-server-side adapter and onboarding step; see `docs/ai-provider-routing.md` and
+real use, not synthetic development. Provider profiles and task routing are configurable per agency.
+Server-side adapters exist for OpenAI, Anthropic, Google Gemini, xAI, and OpenRouter; each is registered
+only when its server credential is configured, and registration itself makes no model call.
+Execution additionally requires an enabled agency route and its workflow controls. Adapter presence
+does not establish a live connection or a verified provider call; see `docs/ai-provider-routing.md` and
 `docs/code-delivery.md` for boundaries.
 
 ## Checks

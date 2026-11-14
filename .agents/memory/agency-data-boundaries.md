@@ -33,7 +33,7 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Bind remembered selections to the current authenticated identity and recheck authorization. Never carry the previous browser user's account into another person's session, infer authentication from a saved selection, or restore an expired owner elevation grant.
 
-The user wants at least ten realistic jurisdiction-based sample agencies that are still unmistakably synthetic, using the actual rules applicable to their case dates. The product is a white-label network demonstration of loading records into agency databases, not a claim that government agencies are clients or that live government systems are connected.
+The user wants at least ten realistic jurisdiction-based sample agencies that are still unmistakably synthetic, using the actual rules applicable to their case dates. These development fixtures demonstrate loading records into isolated agency stores; they do not limit the product to a demonstration or imply that government agencies are clients or live systems are connected.
 
 **Why:** The user explicitly distinguished realistic presentation from real agency participation.
 
@@ -49,4 +49,4 @@ For document retention, a primary citation must govern the specific record categ
 
 **Why:** The federal sources surfaced during retention work govern different record owners and triggers; applying their periods to the platform without establishing applicability would create a false compliance claim.
 
-**How to apply:** Keep unconfirmed policies inactive, describe exactly which records each source covers, require explicit state/local sources for state-scoped schedules, and refuse uploads until a reviewed policy matches the actual workflow.
+**How to apply:** Keep unconfirmed policies inactive, describe exactly which records each source covers, require explicit state/local sources for state-scoped schedules, and refuse real uploads until a reviewed policy matches the actual workflow. Do not turn a live-data authorization requirement into a blocker on isolated synthetic fixtures and development tests.

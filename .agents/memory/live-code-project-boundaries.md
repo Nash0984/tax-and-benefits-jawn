@@ -5,11 +5,11 @@ description: Keep current source-code evidence and sibling-project capabilities 
 
 Use current source code as the authority for capability status. Older memory, reports, design artifacts, and connected-service documents are discovery leads, not proof of the live implementation.
 
-For portfolio assessments, search every accessible repository and nested project for relevant evidence, including embedded source archives. Replace unsupported status labels with concrete code behavior. Trace actual callers and each configured entrypoint: a paused launcher does not prove every runtime is paused, and a solver-labelled path does not prove it invokes a solver. Preserve substantive overlapping implementations without assuming they are identical or treating lack of deployment as lack of engineering work.
+For portfolio-wide assessments, cover every accessible repository and nested project for relevant evidence, including embedded source archives. Record inspected versions and pending areas progressively; this is not a requirement to repeat the whole assessment before each implementation change. Resume from the existing ledger and refresh only evidence affected by source changes or a specific unresolved question. Replace unsupported status labels with concrete code behavior. Trace actual callers and each configured entrypoint: a paused launcher does not prove every runtime is paused, and a solver-labelled path does not prove it invokes a solver. Preserve substantive overlapping implementations without assuming they are identical or treating lack of deployment as lack of engineering work.
 
 Keep this imported app distinct from sibling repositories and from the individual app projects inside a monorepo. Never imply another project's feature is integrated here merely because its code is accessible.
 
-The owner says the repositories they own are solely theirs and that they are the only person who has worked on or seen them; they authorize reuse of their code without ownership concerns. The currently reachable GitHub account exposes seven repositories. Verify each repository's live source and preserve third-party dependency/provider terms when transferring code.
+The owner authorizes inspection and reuse of their repository code. An account listing or earlier accessible-repository count is a dated access snapshot, never a ceiling on the portfolio. Verify the source relevant to a transfer and preserve third-party dependency/provider terms.
 
 The owner identifies `jawnarch` as the most capable sibling implementation and wants it treated as the primary reuse reference, while comparing `JAWNmono1` for complementary strengths to combine where useful.
 
