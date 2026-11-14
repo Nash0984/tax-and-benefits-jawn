@@ -13,5 +13,6 @@
 - [Ignored validation source data](ignored-validation-source-data.md) — clean task validation can omit ignored source files; verify approved data before interpreting test failures.
 - [Guidance withdrawal](guidance-withdrawal.md) — withdrawn guidance remains retired; a corrected publication must be separately created and reviewed.
 - [Modular project structure](modular-project-structure.md) — No God files: keep code responsibilities and knowledge topics focused, with short indexes.
+- [Platform design language](platform-design-language.md) — Verify and show all-screen consistency; keep white-label discovery separate from agency access.
 - [Follow-up task threshold](follow-up-task-threshold.md) — Finish in-scope work; suggest only critical, actionable work that cannot fit in the current task.
 - [AI provider routing](ai-provider-routing.md) — Keep model choice task-scoped and tenant-isolated, with owner controls and development-only shared billing.

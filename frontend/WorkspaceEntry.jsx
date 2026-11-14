@@ -182,7 +182,7 @@ export default function WorkspaceEntry() {
     return (
       <div className="workspace-home" aria-busy="true">
         <div className="workspace-intro">
-          <p className="workspace-eyebrow">JAWN · Benefits operations</p>
+          <p className="workspace-eyebrow">Benefits and services</p>
           <h1>Finding your next step</h1>
           <p className="workspace-lead">Checking the workspaces available to this identity.</p>
         </div>
@@ -194,14 +194,14 @@ export default function WorkspaceEntry() {
   return (
     <div className="workspace-home">
       <header className="workspace-intro">
-        <p className="workspace-eyebrow">JAWN · Benefits operations</p>
+        <p className="workspace-eyebrow">Benefits and services</p>
         <h1>Your identity, your next step.</h1>
         <p className="workspace-lead">
           Choose a destination deliberately. Signing in identifies you; it does not choose an agency or grant a staff role.
         </p>
       </header>
 
-      <section className="workspace-entry" aria-labelledby="identity-heading">
+      <section className="workspace-entry box" aria-labelledby="identity-heading">
         <p className="workspace-entry-label">Active identity</p>
         <h2 id="identity-heading">{isSignedIn ? displayIdentity(user) : 'Signed out'}</h2>
         <p>
@@ -235,7 +235,7 @@ export default function WorkspaceEntry() {
       ) : (
         <>
           {entry?.resume && (
-            <section className="workspace-entry" aria-labelledby="resume-heading">
+            <section className="workspace-entry box" aria-labelledby="resume-heading">
               <p className="workspace-entry-label">Returning staff</p>
               <h2 id="resume-heading">Resume {entry.resume.displayName}</h2>
               <p>This destination is offered for your deliberate choice and will be checked again by the server.</p>
@@ -248,7 +248,7 @@ export default function WorkspaceEntry() {
           )}
 
           {agencies.length > 0 && (
-            <section className="workspace-entry" aria-labelledby="agency-heading">
+            <section className="workspace-entry box" aria-labelledby="agency-heading">
               <p className="workspace-entry-label">Choose an agency</p>
               <h2 id="agency-heading">Select a destination</h2>
               {new URLSearchParams(window.location.search).get('entry') === 'choose-agency' &&
@@ -292,7 +292,7 @@ export default function WorkspaceEntry() {
                 </p>
                 <div className="workspace-entry-grid" aria-label="Agency role actions">
                   {ROLE_LINKS.map((link) => (
-                    <article className="workspace-entry" key={link.href}>
+                    <article className="workspace-entry box" key={link.href}>
                       <p className="workspace-entry-label">{link.label}</p>
                       <h2>{link.title}</h2>
                       <p>{link.description}</p>
@@ -332,7 +332,7 @@ export default function WorkspaceEntry() {
         </>
       )}
 
-      <p className="workspace-notice" role="note">
+      <p className="workspace-notice message message-warning" role="note">
         <strong>Test environment · synthetic records only</strong>
         <span>Use fictional information. SNAP and Medicaid workflows remain separate.</span>
       </p>

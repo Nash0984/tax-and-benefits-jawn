@@ -78,6 +78,9 @@ function darkenHex(color, factor = 0.78) {
 }
 
 export function applyAgencyBranding(session) {
+  if (session?.agencyName && !document.title.startsWith(session.agencyName)) {
+    document.title = `${session.agencyName} · ${document.title.replace(/^JAWN · /, '')}`;
+  }
   const header = document.querySelector('.banner-tools, #owner-header-tools');
   if (header && !document.getElementById('choose-workspace-link')) {
     header.append(h('a', { id: 'choose-workspace-link', class: 'banner-link', href: '/' }, 'Workspace home'));
@@ -98,6 +101,12 @@ export function applyAgencyBranding(session) {
   const accent = session?.branding?.accentColor;
   const colorPattern = /^#[0-9a-fA-F]{6}$/;
   if (!colorPattern.test(primary ?? '') || !colorPattern.test(accent ?? '')) return;
+  let theme = document.querySelector('meta[name="theme-color"]');
+  if (!theme) {
+    theme = h('meta', { name: 'theme-color' });
+    document.head.append(theme);
+  }
+  theme.content = primary;
 
   const channels = primary.slice(1).match(/../g).map((value) => Number.parseInt(value, 16));
   const color = (values) => `#${values.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('')}`;
@@ -122,9 +131,14 @@ export async function requireStaff() {
       const client = await import('/auth-build/staff-auth.js');
       await client.waitForStaffAuth();
     } catch {
-      document.body.replaceChildren(h('main', { class: 'applicant' }, h('h1', {}, 'Staff sign-in unavailable'),
+      const main = document.querySelector('main') ?? h('main');
+      main.hidden = false;
+      main.className = 'applicant';
+      main.replaceChildren(h('h1', {}, 'Staff sign-in unavailable'),
         h('p', { role: 'alert' }, 'Secure sign-in could not load. Refresh this page, or open the app in a separate browser tab.'),
-        h('a', { href: '/' }, 'Return home')));
+        h('a', { class: 'button', href: '/' }, 'Return home'));
+      if (!main.isConnected) document.body.append(main);
+      for (const status of document.querySelectorAll('body > [role="status"]')) status.hidden = true;
       return new Promise(() => {});
     }
   }

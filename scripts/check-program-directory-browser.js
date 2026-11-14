@@ -175,6 +175,26 @@ try {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
       assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `${hostname}: no horizontal overflow at ${width}px`);
     }
+    await send('Page.navigate', { url: `http://${hostname}:${port}/programs/` });
+    await wait(`document.querySelector('#directory-context')?.dataset.jurisdiction === ${JSON.stringify(jurisdiction)}`);
+    assert.ok((await evaluate("document.querySelector('#agency-title').textContent")).includes(name));
+    assert.ok((await evaluate('document.title')).includes(name));
+    assert.equal(await evaluate("getComputedStyle(document.documentElement).getPropertyValue('--agency-primary').trim().toLowerCase()"), primary);
+    assert.equal(await evaluate("document.querySelector('#jurisdiction-filter').value"), jurisdiction);
+    assert.equal(await evaluate("document.querySelector('meta[name=\"theme-color\"]').content.toLowerCase()"), primary);
+    if (jurisdiction === 'MD') {
+      assert.equal(await evaluate("document.querySelectorAll('.program-card').length"), 0, 'PA listings must not be presented as MD listings');
+      await evaluate("document.querySelector('#jurisdiction-filter').value='PA';document.querySelector('#jurisdiction-filter').dispatchEvent(new Event('change',{bubbles:true}))");
+      assert.ok(await evaluate("document.querySelectorAll('.program-card').length > 0"), 'A helper can deliberately discover neighboring PA programs');
+      await evaluate("document.querySelector('#clear-filters').click()");
+      assert.equal(await evaluate("document.querySelector('#jurisdiction-filter').value"), 'PA', 'Clearing search must not silently change discovery jurisdiction');
+      assert.equal(await evaluate("document.querySelector('#directory-context').dataset.agencyJurisdiction"), 'MD');
+      assert.ok((await evaluate("document.querySelector('#agency-title').textContent")).includes(name), 'Discovery must not switch the agency');
+    }
+    for (const width of [390, 768, 1280]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
+      assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `${hostname}: public directory stays within ${width}px`);
+    }
   }
   for (const [hostname, stateCode] of [
     ['maryland-demo.localhost', 'MD'], ['pennsylvania-demo.localhost', 'PA'],

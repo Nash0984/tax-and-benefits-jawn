@@ -1,4 +1,5 @@
-import { api, h } from '/shared.js';
+import { api, h, applyAgencyBranding } from '/shared.js';
+import { matchesProgramJurisdiction, matchesSourceJurisdiction } from './jurisdiction.js';
 
 const list = document.getElementById('program-list');
 const familyList = document.getElementById('family-list');
@@ -107,7 +108,7 @@ function filteredPrograms() {
   return programs.filter((program) =>
     (!query || programMatchesText(program, query)) &&
     (!familyId || program.familyId === familyId) &&
-    (!jurisdiction || program.jurisdiction === jurisdiction) &&
+    matchesProgramJurisdiction(program, jurisdiction) &&
     (!category || program.category === category));
 }
 
@@ -119,10 +120,10 @@ function familyMatchesText(family, query) {
 }
 
 function createFamilyCard(family, familyPrograms) {
-  const available = family.status === 'listings-available' && family.instanceCount > 0;
+  const available = familyPrograms.length > 0;
   const workflows = Array.isArray(family.sourceWorkflows) ? family.sourceWorkflows : [];
   const hasWorkflows = workflows.length > 0;
-  const actualCount = Number.isFinite(family.instanceCount) ? family.instanceCount : familyPrograms.length;
+  const actualCount = familyPrograms.length;
   const card = h('article', { class: `family-card${available ? '' : ' family-card-config'}` });
   const status = available ? 'Local listings available' : hasWorkflows ? 'Source workflows available' : 'Jurisdiction setup needed';
   const action = available
@@ -133,7 +134,6 @@ function createFamilyCard(family, familyPrograms) {
       onclick: () => {
         familyFilter.value = family.id;
         searchInput.value = '';
-        jurisdictionFilter.value = '';
         categoryFilter.value = '';
         render();
         listingHeading.tabIndex = -1;
@@ -212,7 +212,6 @@ function sourceWorkflowPicker(family, workflows) {
 function resetFilters() {
   searchInput.value = '';
   familyFilter.value = '';
-  jurisdictionFilter.value = '';
   categoryFilter.value = '';
   render();
   searchInput.focus();
@@ -235,10 +234,10 @@ function render() {
     if (selectedFamily && family.id !== selectedFamily) return false;
     const linked = programs.filter((program) => program.familyId === family.id);
     const linkedAfterScope = linked.filter((program) =>
-      (!jurisdiction || program.jurisdiction === jurisdiction) &&
+      matchesProgramJurisdiction(program, jurisdiction) &&
       (!category || program.category === category));
     const sourceAfterScope = (family.sourceWorkflows || []).some((workflow) =>
-      !jurisdiction || String(workflow.jurisdictionCode || '').toUpperCase() === jurisdiction.toUpperCase());
+      matchesSourceJurisdiction(workflow, jurisdiction));
     const textHit = familyMatchesText(family, query);
     const listingHit = linked.some((program) => programMatchesText(program, query));
     if (jurisdiction && linkedAfterScope.length === 0 && !sourceAfterScope) return false;
@@ -246,13 +245,30 @@ function render() {
     return textHit || listingHit || Boolean(selectedFamily);
   });
 
-  familyList.replaceChildren(...familyCards.map((family) => createFamilyCard(
-    family, programs.filter((program) => program.familyId === family.id),
-  )));
+  familyList.replaceChildren(...familyCards.map((family) => {
+    const scopedPrograms = programs.filter((program) => program.familyId === family.id
+      && matchesProgramJurisdiction(program, jurisdiction));
+    const scopedWorkflows = (family.sourceWorkflows || []).filter((workflow) =>
+      matchesSourceJurisdiction(workflow, jurisdiction));
+    return createFamilyCard({
+      ...family,
+      sourceWorkflows: scopedWorkflows,
+      jurisdictions: [...new Set([
+        ...scopedPrograms.map((program) => program.jurisdiction),
+        ...scopedWorkflows.map((workflow) => workflow.jurisdictionCode.toUpperCase()),
+      ])],
+    }, scopedPrograms);
+  }));
   list.replaceChildren(...matches.map(createCard));
   list.hidden = matches.length === 0;
   listingHeading.hidden = matches.length === 0;
   count.textContent = `${familyCards.length} ${familyCards.length === 1 ? 'family' : 'families'} in view · ${matches.length} of ${programs.length} jurisdiction-specific listings shown`;
+  const context = document.getElementById('directory-context');
+  context.textContent = jurisdiction
+    ? `Exploring: ${jurisdiction}. Listings may have additional local requirements.`
+    : 'Choose a jurisdiction below, or explore all jurisdictions.';
+  if (jurisdiction) context.dataset.jurisdiction = jurisdiction;
+  else delete context.dataset.jurisdiction;
 
   if (!matches.length && !familyCards.length) {
     showEmpty('No programs match those filters', 'Try another search term or remove one of the filters. Program families and local listings are shown separately.', true);
@@ -354,13 +370,18 @@ async function loadDirectory() {
   statePanel.hidden = true;
   count.textContent = 'Loading directory…';
   try {
-    const directory = await api('/api/programs');
+    const [directory, session] = await Promise.all([api('/api/programs'), api('/api/session')]);
     if (!directory || !Array.isArray(directory.programs) || !Array.isArray(directory.families)) {
       throw new Error('The directory response did not include program listings and family coverage.');
     }
     programs = directory.programs;
     families = directory.families;
-    document.title = `JAWN · ${directory.title || 'Nationwide safety-net directory'}`;
+    applyAgencyBranding(session);
+    const agencyName = session?.agencyId && session.agencyName ? session.agencyName : '';
+    const jurisdiction = /^[A-Z]{2}$/.test(session?.stateCode ?? '') ? session.stateCode : '';
+    document.getElementById('agency-title').textContent = agencyName ? `${agencyName} · Benefits directory` : 'Benefits directory';
+    document.title = `${agencyName || 'Benefits'} · Program directory`;
+    document.getElementById('directory-context').dataset.agencyJurisdiction = jurisdiction;
     document.getElementById('disclaimer').textContent = directory.disclaimer || 'Family coverage is informational. Use an actual listing to confirm current requirements and follow the responsible authority’s instructions.';
     const reviewed = formatDate(directory.reviewedOn);
     document.getElementById('review-meta').textContent = `Local listings reviewed ${reviewed}`;
@@ -368,9 +389,13 @@ async function loadDirectory() {
     document.getElementById('coverage-note').textContent = directory.coverageNote || '';
     populateFamilyFilter();
     populateFilter(jurisdictionFilter, [
+      ...(jurisdiction ? [jurisdiction] : []),
       ...programs.map((program) => program.jurisdiction),
       ...families.flatMap((family) => family.jurisdictions || []),
     ], 'All jurisdictions');
+    if (jurisdiction && [...jurisdictionFilter.options].some((option) => option.value === jurisdiction)) {
+      jurisdictionFilter.value = jurisdiction;
+    }
     populateFilter(categoryFilter, [...programs, ...families].map((entry) => entry.category), 'All categories');
     populateSimulationPrograms();
     simulationProgram.disabled = false;

@@ -65,7 +65,18 @@ function SessionBridge() {
       resolveReady();
       if (previous.current !== undefined && previous.current !== userId) {
         // Do not leave the previous person's case data on a mounted staff page.
-        document.body.replaceChildren(Object.assign(document.createElement('p'), { textContent: 'Account changed. Returning to workspace selection…' }));
+        const header = Object.assign(document.createElement('header'), { className: 'banner' });
+        const headerInner = Object.assign(document.createElement('div'), { className: 'banner-inner' });
+        headerInner.append(Object.assign(document.createElement('div'), { className: 'banner-title', textContent: 'Benefits workspace' }));
+        header.append(headerInner);
+        const main = Object.assign(document.createElement('main'), { className: 'applicant' });
+        main.append(
+          Object.assign(document.createElement('h1'), { textContent: 'Account changed' }),
+          Object.assign(document.createElement('p'), { className: 'message message-info', textContent: 'Returning to workspace selection…' }),
+          Object.assign(document.createElement('a'), { className: 'button', href: '/', textContent: 'Continue to workspace selection' }),
+        );
+        main.setAttribute('aria-live', 'polite');
+        document.body.replaceChildren(header, main);
         api('/api/entry/signout', {}).finally(() => window.location.replace('/'));
       }
       previous.current = userId;
@@ -90,7 +101,7 @@ function Access({ setup = false }) {
   useEffect(() => {
     if (isLoaded && isSignedIn) api('/api/session').then(setSession).catch((error) => setError(error.message));
   }, [isLoaded, isSignedIn]);
-  if (!isLoaded) return <p role="status">Loading secure staff access…</p>;
+  if (!isLoaded) return <p className="message message-info auth-state" role="status">Loading secure staff access…</p>;
   if (!isSignedIn) return <><h1>{setup ? 'Set up the agency owner' : 'Staff access'}</h1>
     <p>First sign in or create your Clerk account. Signing up alone does not grant staff or owner permissions.</p>
     <a className="button" href="/sign-in">Sign in with Clerk</a><p><a href="/sign-up">Create a Clerk account</a></p></>;
@@ -118,7 +129,7 @@ function Access({ setup = false }) {
     <p><a href="/">Choose a different agency or account</a></p>
     <p>Setting up or operating the whole platform? <a href="/platform-owner.html">Open platform-owner setup and console</a>.</p>
     {error && <div className="message message-error" role="alert">{error} <button type="button" className="button button-secondary" onClick={() => { setError(''); api('/api/session').then(setSession).catch((e) => setError(e.message)); }}>Retry access check</button></div>}
-    {!session && !error && <p role="status">Checking agency access…</p>}
+    {!session && !error && <p className="message message-info auth-state" role="status">Checking agency access…</p>}
     {session?.isPlatformOwner && <p><a className="button" href="/platform-owner.html">Continue to platform console</a>. Agency access requires an explicit reason and expires after 15 minutes.</p>}
     {session?.user && <div><p>Your agency account is connected{session.user.isOwner ? ' as owner' : ''}.</p>
       <button className="button" disabled={busy} onClick={async () => {
@@ -151,30 +162,46 @@ function Access({ setup = false }) {
   </>;
 }
 function ClerkProviderWithRoutes({ renderPages }) {
-  const [, setLocation] = useLocation();
+  const [authPath, setLocation] = useLocation();
   const [agency, setAgency] = useState(null);
   useEffect(() => { api('/api/session').then(setAgency).catch(() => {}); }, []);
-  const ink = '#20352f';
-  const muted = '#526760';
-  const authPrimary = agency?.branding?.primaryColor || '#276253';
+  useEffect(() => {
+    const purpose = authPath.startsWith('/sign-up') ? 'Create identity'
+      : authPath.startsWith('/sign-in') ? 'Sign in' : 'Benefits workspace';
+    document.title = `${agency?.agencyName || 'Benefits workspace'} · ${purpose}`;
+  }, [agency?.agencyName, authPath]);
+  const sharedTheme = getComputedStyle(document.documentElement);
+  const token = (name, fallback) => sharedTheme.getPropertyValue(name).trim() || fallback;
+  const ink = token('--ink', '#253630');
+  const muted = token('--ink-soft', '#586c63');
+  const authPrimary = agency?.branding?.primaryColor || token('--primary', '#276253');
   const appearance = {
     theme: shadcn,
     options: { logoPlacement: 'inside', logoLinkUrl: basePath || '/', logoImageUrl: `${window.location.origin}${basePath}/logo.svg` },
     variables: {
       colorPrimary: authPrimary, colorForeground: ink, colorMutedForeground: muted,
-      colorDanger: '#963F36', colorBackground: '#FBFCF8', colorInput: '#FFFFFF', colorInputForeground: ink, colorNeutral: ink,
-      fontFamily: '"Segoe UI", system-ui, -apple-system, sans-serif', borderRadius: '6px',
+      colorDanger: token('--error', '#963f36'), colorBackground: token('--paper', '#fbfcf8'),
+      colorInput: token('--paper', '#fbfcf8'), colorInputForeground: ink, colorNeutral: ink,
+      fontFamily: token('--font', 'system-ui, sans-serif'), borderRadius: token('--radius-control', '7px'),
     },
     elements: {
       rootBox: { width: '100%', display: 'flex', justifyContent: 'center' },
-      cardBox: { width: '440px', maxWidth: '100%', background: '#fff', borderRadius: '8px', overflow: 'hidden' },
+      cardBox: { width: '440px', maxWidth: '100%', background: token('--paper', '#fbfcf8'),
+        borderRadius: token('--radius-card', '9px'), boxShadow: token('--shadow-card', 'none'),
+        border: `1px solid ${token('--line', '#d5dfd9')}`, overflow: 'hidden' },
       card: { boxShadow: 'none', border: 'none', background: 'transparent' }, footer: { background: 'transparent' },
-      headerTitle: { color: ink }, headerSubtitle: { color: muted }, socialButtonsBlockButtonText: { color: ink },
+      headerTitle: { color: ink, fontFamily: token('--font-display', 'Georgia, serif'),
+        fontSize: token('--page-title', '40px'), fontWeight: 500, lineHeight: 1.15, letterSpacing: '-.035em' },
+      headerSubtitle: { color: muted }, socialButtonsBlockButtonText: { color: ink },
       formFieldLabel: { color: ink }, footerActionLink: { color: authPrimary }, footerActionText: { color: muted },
       dividerText: { color: muted }, identityPreviewEditButton: { color: authPrimary }, formFieldSuccessText: { color: '#286247' },
-      alertText: { color: '#963F36' }, formFieldInput: { color: ink, background: '#fff' },
+      alertText: { color: token('--error', '#963f36') },
+      formFieldInput: { color: ink, background: token('--paper', '#fbfcf8'), minHeight: '44px',
+        border: `1px solid ${token('--line-strong', '#758a7e')}` },
+      socialButtonsBlockButton: { minHeight: '44px' },
       formButtonPrimary: { minHeight: '44px', color: '#FFFFFF' },
-      logoBox: { height: '48px' }, logoImage: { height: '48px', width: '160px', maxHeight: '48px', objectFit: 'contain' },
+      logoBox: { height: '48px', ...(agency?.agencyId ? { display: 'none' } : {}) },
+      logoImage: { height: '48px', width: '160px', maxHeight: '48px', objectFit: 'contain' },
     },
   };
   return <ClerkProvider
@@ -197,7 +224,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
     {renderPages && <div className="applicant-shell" style={agencyTheme(agency)}>
       <header className="banner"><div className="banner-inner"><div className="banner-title">{agency?.agencyName || 'JAWN'} · Benefits workspace</div></div></header>
       {agencyDemoNotice(agency) && <p className="agency-demo-notice" role="note">{agencyDemoNotice(agency)} {agency?.jurisdictionIncomeRulesAvailable && <a href="/jurisdiction-rules.html">Inspect jurisdiction rules and the ten-agency demo network.</a>}</p>}
-      <main className="applicant auth-main">
+      <main className="applicant auth-main content-shell">
         <Switch>
           <Route path="/sign-in/*?"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /></Route>
           <Route path="/sign-up/*?"><SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} /></Route>

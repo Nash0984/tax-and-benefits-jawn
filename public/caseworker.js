@@ -86,7 +86,7 @@ function renderQueue() {
   const ready = state.cases.filter((item) => item.status === 'ready').length;
   queueSummary.textContent = `${ready} ready to decide, ${waiting} need your check`;
   queueList.replaceChildren(
-    state.cases.length === 0 ? h('p', { class: 'section-note', role: 'status' }, 'No cases in this workspace. Ask your agency administrator about intake or refresh the queue.') : null,
+    ...(state.cases.length === 0 ? [h('p', { class: 'section-note', role: 'status' }, 'No cases in this workspace. Ask your agency administrator about intake or refresh the queue.')] : []),
     ...state.cases.map((item) =>
       h(
         'button',
