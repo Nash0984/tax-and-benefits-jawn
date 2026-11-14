@@ -19,6 +19,12 @@ Repository handoffs must be useful to both humans and agents. Prefer linked, foc
 
 The owner authorizes deleting true duplicates, not merely similar files.
 
+Every tracked file must be accounted for and governed by explicit standards, with no unexplained exclusions. Historical, generated, legal and hidden files remain maintained; their maintenance methods and validators can differ.
+
+**Why:** The owner explicitly rejected “maintained files” as an exclusion that could conceal neglected repository content.
+
+**How to apply:** Include all tracked paths in accountability checks. State preservation rules and validation limits explicitly; do not conflate parsing, uniform formatting, functional correctness and production readiness.
+
 **Why:** Duplicate source uploads and captures can be removed without losing unique work when a retained identical copy is confirmed.
 
 **How to apply:** Verify byte equality, retain one accessible copy, check path references, and preserve differing revisions, archives and uncertain material.

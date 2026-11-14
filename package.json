@@ -14,6 +14,8 @@
     "mcp": "node src/mcp/start.js",
     "repo:status": "node scripts/repository-status.js",
     "repo:check": "node scripts/repository-status.js --check",
+    "standards:check": "node scripts/standards/check.js",
+    "standards:inventory": "node scripts/standards/check.js --json",
     "report:competitive-analysis": "node scripts/reports/generate-commercial-report.mjs",
     "test": "node --test"
   },
@@ -32,5 +34,10 @@
     "react-dom": "^19.3.1",
     "wouter": "^3.13.0",
     "z3-solver": "^5.4.1"
+  },
+  "devDependencies": {
+    "csv-parse": "^7.0.3",
+    "prettier": "^3.10.1",
+    "smol-toml": "^1.9.1"
   }
 }

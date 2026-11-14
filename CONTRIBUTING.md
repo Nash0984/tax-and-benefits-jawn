@@ -16,6 +16,12 @@ implementation status. Do not assume that one inventory exhausts the platform.
 
 ## Check the current state
 
+Every tracked file must have a purpose, maintenance responsibility and explicit
+validation/formatting standard. Run `npm run standards:check`; use
+`npm run --silent standards:inventory` for the complete machine-readable inventory.
+See [file standards](docs/engineering/file-standards.md) for scope and limitations.
+Stage intended new files before checking so Git includes them in the inventory.
+
 ```sh
 npm run repo:status
 npm run --silent repo:status -- --json

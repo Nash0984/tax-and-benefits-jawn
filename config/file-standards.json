@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "accountableOwner": "Repository owner",
+  "policyDocument": "docs/engineering/file-standards.md",
+  "types": [
+    {
+      "id": "javascript",
+      "extensions": [".js", ".mjs"],
+      "validator": "javascript",
+      "format": "Preserve module-local style; parse as modern ECMAScript modules."
+    },
+    {
+      "id": "react",
+      "extensions": [".jsx"],
+      "validator": "babel",
+      "format": "Preserve component-local style; Prettier Babel parser validates JSX."
+    },
+    {
+      "id": "json",
+      "extensions": [".json"],
+      "validator": "json",
+      "format": "Strict JSON; preserve data ordering and generated lockfile formatting."
+    },
+    {
+      "id": "markdown",
+      "extensions": [".md"],
+      "validator": "markdown",
+      "format": "CommonMark-compatible Markdown; preserve quotations, tables and historical evidence."
+    },
+    {
+      "id": "html",
+      "extensions": [".html"],
+      "validator": "html",
+      "format": "HTML parser validation; preserve whitespace-sensitive content and existing layout."
+    },
+    {
+      "id": "css",
+      "extensions": [".css"],
+      "validator": "css",
+      "format": "CSS parser validation; preserve cascade and existing local style."
+    },
+    {
+      "id": "toml",
+      "extensions": [".toml"],
+      "paths": [".replit"],
+      "validator": "toml",
+      "format": "TOML syntax; generated platform metadata is changed by its generator."
+    },
+    {
+      "id": "shell",
+      "extensions": [".sh"],
+      "validator": "shell",
+      "format": "Bash syntax; preserve script behavior and executable mode."
+    },
+    {
+      "id": "csv",
+      "extensions": [".csv"],
+      "validator": "csv",
+      "format": "RFC 4180-style CSV with unique headers and consistent row widths; preserve source values."
+    },
+    {
+      "id": "svg",
+      "extensions": [".svg"],
+      "validator": "html",
+      "format": "SVG markup parser validation; preserve asset geometry. Not an XML conformance or accessibility audit."
+    },
+    {
+      "id": "editorconfig",
+      "paths": [".editorconfig"],
+      "validator": "text",
+      "format": "EditorConfig configuration; UTF-8 text. Review changes against editorconfig.org."
+    },
+    {
+      "id": "npm-configuration",
+      "paths": [".npmrc"],
+      "validator": "text",
+      "format": "npm configuration syntax; review setting names against official npm documentation."
+    },
+    {
+      "id": "ignore",
+      "paths": [".gitignore", ".replitignore"],
+      "validator": "text",
+      "format": "Line-oriented ignore patterns; review path effects with repo:check. No automatic whitespace rewriting."
+    },
+    {
+      "id": "license",
+      "paths": ["LICENSE", "LICENSE-CC0"],
+      "validator": "text",
+      "format": "Preserve legal text verbatim; license changes require explicit owner approval."
+    },
+    {
+      "id": "workflow",
+      "extensions": [".yml", ".yaml"],
+      "validator": "yaml",
+      "format": "YAML parser validation; GitHub Actions semantics remain subject to CI execution."
+    }
+  ],
+  "purposes": [
+    {
+      "id": "platform-metadata",
+      "paths": [".agents/agent_assets_metadata.toml"],
+      "responsibility": "Repository owner reviews; Replit asset tooling regenerates metadata.",
+      "validation": "TOML syntax and common text checks; never manually rewrite generated values."
+    },
+    {
+      "id": "dependency-lock",
+      "paths": ["package-lock.json"],
+      "responsibility": "Repository owner reviews dependency updates; npm generates lockfile.",
+      "validation": "JSON syntax; npm ci in CI validates manifest compatibility. Do not hand-edit dependency resolutions."
+    },
+    {
+      "id": "memory",
+      "prefixes": [".agents/memory/"],
+      "responsibility": "Contributors maintain durable decisions and links, not implementation status.",
+      "validation": "Markdown parsing; human review for duplication, privacy and stale instructions."
+    },
+    {
+      "id": "historical-agent-evidence",
+      "prefixes": [".jules/"],
+      "responsibility": "Repository owner preserves historical evidence; contributors label superseded advice.",
+      "validation": "Markdown parsing; preserve provenance and do not execute archived instructions."
+    },
+    {
+      "id": "application",
+      "prefixes": ["src/", "frontend/", "public/"],
+      "responsibility": "Contributors maintain domain behavior; repository owner approves changes.",
+      "validation": "Type parser; npm test and npm run build; relevant browser checks for changed user journeys."
+    },
+    {
+      "id": "policy",
+      "prefixes": ["rules/"],
+      "responsibility": "Repository owner and authorized policy reviewers maintain rules and provenance.",
+      "validation": "Type parser and policy tests; primary-source and effective-date review remains required."
+    },
+    {
+      "id": "tests",
+      "prefixes": ["tests/"],
+      "responsibility": "Contributors maintain regression coverage and synthetic fixtures.",
+      "validation": "Type parser and npm test; retain tenant, role and program isolation coverage."
+    },
+    {
+      "id": "tooling",
+      "prefixes": ["scripts/"],
+      "responsibility": "Contributors maintain reproducible tools and their tests.",
+      "validation": "Type parser, focused tool tests and documented command execution."
+    },
+    {
+      "id": "configuration",
+      "prefixes": ["config/", ".github/"],
+      "responsibility": "Repository owner reviews configuration and CI; contributors maintain schemas.",
+      "validation": "Type parser, standards tests and repository metadata tests."
+    },
+    {
+      "id": "documentation",
+      "prefixes": ["docs/"],
+      "responsibility": "Contributors maintain focused references; preserve attributed historical research.",
+      "validation": "Markdown/data parser and documentation consistency tests; current claims must match code."
+    },
+    {
+      "id": "contracts",
+      "prefixes": ["spec/"],
+      "responsibility": "Contributors maintain versioned public contracts.",
+      "validation": "Type parser and API compatibility tests."
+    },
+    {
+      "id": "synthetic-examples",
+      "prefixes": ["sample/"],
+      "responsibility": "Contributors maintain synthetic examples without personal data.",
+      "validation": "Type parser and consuming service tests."
+    },
+    {
+      "id": "design-assets",
+      "prefixes": ["project/"],
+      "responsibility": "Repository owner and contributors maintain design sources.",
+      "validation": "Type parser; inspect rendered output when design assets change."
+    },
+    {
+      "id": "repository-entry-points",
+      "paths": [
+        ".editorconfig",
+        ".gitignore",
+        ".replit",
+        ".replitignore",
+        ".prettierrc.json",
+        ".npmrc",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "replit.md",
+        "handoff-income-verification-screens.md",
+        "package.json",
+        "agency-options.json",
+        "LICENSE",
+        "LICENSE-CC0"
+      ],
+      "responsibility": "Repository owner reviews project instructions, legal terms and runtime configuration.",
+      "validation": "Type parser, repository health and documentation consistency tests."
+    }
+  ],
+  "strictFormatting": {
+    "prefixes": ["scripts/standards/"],
+    "paths": [
+      "config/file-standards.json",
+      ".prettierrc.json",
+      "tests/fileStandards.test.js",
+      "docs/engineering/file-standards.md",
+      ".github/workflows/standards.yml"
+    ],
+    "reason": "Enforce Prettier on this new standards infrastructure. All other tracked files retain explicitly declared type-specific formatting to avoid unreviewed behavioral, legal or evidence changes."
+  }
+}
