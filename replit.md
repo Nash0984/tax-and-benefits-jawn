@@ -33,7 +33,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/setup.html`: agency owner setup after Clerk sign-in, protected by a private Shell code.
 - `/platform-owner.html`: private platform-owner setup, agency directory, audited temporary agency access, and platform access history.
 - `/apply.html`: applicant page; staff must issue a one-time code for sample application 4826 from the caseworker screen.
-- `/programs/index.html`: public, source-linked Philadelphia-area development directory. Its development-only route test sends no application data and cannot determine eligibility or contact an authority.
+- `/programs/index.html`: unified public directory of broader program families and their jurisdiction-specific listings, including existing Pennsylvania/Philadelphia entries. Families without local setup have no application action. Its development-only route test sends no application data and cannot determine eligibility or contact an authority.
 - `/partner.html`: partner portal.
 - `/rules.html`: cited rules.
 

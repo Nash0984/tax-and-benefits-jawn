@@ -55,6 +55,13 @@ function dateTime(value) {
 function safeName(staffId) {
   return state.data?.staff?.find((person) => String(person.id) === String(staffId))?.displayName || (staffId ? `Staff ${staffId}` : 'Unassigned');
 }
+async function loadSupportData() {
+  const data = await api('/api/support');
+  const liveContactApprovalHistory = isAdmin()
+    ? await api('/api/support/live-contact-approval-history')
+    : [];
+  return { ...data, liveContactApprovalHistory };
+}
 function pushInteraction(id) {
   const url = new URL(window.location.href);
   if (id) url.searchParams.set('id', id);
@@ -72,8 +79,7 @@ async function loadWorkspace() {
   state.loading = true;
   render();
   try {
-    const data = await api('/api/support');
-    state.data = data;
+    state.data = await loadSupportData();
     state.loading = false;
     clearNotice();
     const id = new URLSearchParams(window.location.search).get('id');
@@ -465,7 +471,7 @@ function guidanceEditor(edit) {
         : '/api/support/guidance';
       await api(path, { method: 'POST', body: payload });
       state.guidanceEditor = null;
-      state.data = await api('/api/support');
+      state.data = await loadSupportData();
       showNotice('success', 'Guidance submitted', 'A different agency administrator must review it before staff can use it as approved guidance.');
     } catch (error) {
       showNotice('error', 'Guidance was not submitted', error.message || 'Check the fields and try again.');
@@ -600,7 +606,7 @@ async function reviewGuidance(id, revisionId, decision) {
     await api(`/api/support/guidance/${encodeURIComponent(id)}/revisions/${encodeURIComponent(revisionId)}/review`, {
       method: 'POST', body: { decision },
     });
-    state.data = await api('/api/support');
+    state.data = await loadSupportData();
     showNotice('success', decision === 'approve' ? 'Revision approved' : 'Revision rejected',
       decision === 'approve' ? 'The approved version is now available to agency staff.' : 'This revision will not be shown to staff as approved.');
   } catch (error) {
@@ -614,7 +620,7 @@ async function withdrawGuidance(id) {
   setBusy(true);
   try {
     await api(`/api/support/guidance/${encodeURIComponent(id)}/withdraw`, { method: 'POST', body: {} });
-    state.data = await api('/api/support');
+    state.data = await loadSupportData();
     showNotice('success', 'Guidance withdrawn', 'Staff can no longer receive this item as approved guidance. Administrators can still review its history.');
   } catch (error) {
     showNotice('error', 'Guidance was not withdrawn', error.message || 'Try again.');
@@ -766,6 +772,42 @@ function liveContactApprovalRegister() {
         class: approval.status === 'approved' ? 'support-chip support-chip-approved' : 'support-chip',
       }, `${gateLabel}: ${status}`));
     })));
+  const history = state.data?.liveContactApprovalHistory || [];
+  const historyView = isAdmin()
+    ? h('details', { class: 'support-approval-history' },
+      h('summary', {}, `Approval change history (${history.length})`),
+      history.length ? h('div', { class: 'support-table-wrap' },
+        h('table', { class: 'support-status-table' },
+          h('thead', {}, h('tr', {},
+            ...['Channel', 'Purpose', 'Approval area', 'Status', 'Changed by', 'Changed at', 'Policy version', 'Evidence reference']
+              .map((label) => h('th', { scope: 'col' }, label)))),
+          h('tbody', {}, ...history.map((entry) => h('tr', {},
+            h('th', { scope: 'row' },
+              h('span', { class: 'support-approval-history-label' }, 'Channel'),
+              entry.channelLabel),
+            h('td', {},
+              h('span', { class: 'support-approval-history-label' }, 'Purpose'),
+              entry.purposeLabel),
+            h('td', {},
+              h('span', { class: 'support-approval-history-label' }, 'Approval area'),
+              entry.gateLabel),
+            h('td', {},
+              h('span', { class: 'support-approval-history-label' }, 'Status'),
+              entry.status === 'approved' ? 'Approved' : 'Disabled'),
+            h('td', {},
+              h('span', { class: 'support-approval-history-label' }, 'Changed by'),
+              entry.actor),
+            h('td', {},
+              h('span', { class: 'support-approval-history-label' }, 'Changed at'),
+              h('time', { datetime: entry.at || '' }, dateTime(entry.at))),
+            h('td', {},
+              h('span', { class: 'support-approval-history-label' }, 'Policy version'),
+              entry.policyVersion || '—'),
+            h('td', {},
+              h('span', { class: 'support-approval-history-label' }, 'Evidence reference'),
+              entry.evidenceReference || '—')))))
+      ) : h('p', { class: 'support-muted' }, 'No approval changes have been recorded yet.'))
+    : null;
   const form = isAdmin() ? (() => {
     const channel = h('select', { class: 'input', id: 'approval-channel', required: true },
       ...columns.map((item) => option(item.id, item.label, item.id === 'email')));
@@ -824,14 +866,15 @@ function liveContactApprovalRegister() {
           ...gates.map((item) => h('th', { scope: 'col' }, item.label)))),
         h('tbody', {}, ...rows))),
     form,
+    historyView,
     h('p', { class: 'support-panel-warning' },
       'These agency records do not turn on live messaging or calling. Provider selection, connection checks, and live delivery remain separate.'));
 }
 async function updateLiveContactApproval(input) {
   setBusy(true);
   try {
-    const updated = await api('/api/support/live-contact-approvals', { method: 'PUT', body: input });
-    state.data = { ...state.data, ...updated };
+    await api('/api/support/live-contact-approvals', { method: 'PUT', body: input });
+    state.data = await loadSupportData();
     showNotice('success', 'Agency approval status saved', 'The record is stored for this agency only. Live contact remains disabled.');
   } catch (error) {
     showNotice('error', 'Agency approval status was not saved', error.message || 'Check the fields and try again.');
@@ -1101,7 +1144,7 @@ async function patchInteraction(item, body) {
 }
 async function loadWorkspaceKeepDetail(id) {
   try {
-    state.data = await api('/api/support');
+    state.data = await loadSupportData();
     state.detail = await api(`/api/support/interactions/${encodeURIComponent(id)}`);
     render();
   } catch (error) {
@@ -1149,7 +1192,8 @@ function policyView() {
     const submit = form.querySelector('[type=submit]');
     submit.disabled = true;
     try {
-      state.data = await api('/api/support/policy', { method: 'PUT', body });
+      await api('/api/support/policy', { method: 'PUT', body });
+      state.data = await loadSupportData();
       showNotice('success', 'Workspace settings saved', 'Response hours and guidance review interval have been updated.');
       state.view = 'policy'; render();
     } catch (error) { showNotice('error', 'Could not save workspace settings', error.message || 'Check the values and try again.'); submit.disabled = false; }

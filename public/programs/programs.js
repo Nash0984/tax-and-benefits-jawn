@@ -1,9 +1,12 @@
 import { api, h } from '/shared.js';
 
 const list = document.getElementById('program-list');
+const familyList = document.getElementById('family-list');
+const listingHeading = document.getElementById('listing-heading');
 const statePanel = document.getElementById('directory-state');
 const filtersForm = document.getElementById('filters');
 const searchInput = document.getElementById('program-search');
+const familyFilter = document.getElementById('family-filter');
 const jurisdictionFilter = document.getElementById('jurisdiction-filter');
 const categoryFilter = document.getElementById('category-filter');
 const count = document.getElementById('result-count');
@@ -14,6 +17,8 @@ const simulationButton = document.getElementById('simulation-button');
 const simulationResult = document.getElementById('simulation-result');
 const simulationError = document.getElementById('simulation-error');
 let programs = [];
+let families = [];
+let directoryLoaded = false;
 
 function approvedSourceUrl(value) {
   try {
@@ -29,8 +34,7 @@ function approvedSourceUrl(value) {
 function safeExternalLink(url, label, className = 'source-link') {
   const approvedUrl = approvedSourceUrl(url);
   if (!approvedUrl) return null;
-  const link = h('a', { class: className, href: approvedUrl, target: '_blank', rel: 'noopener noreferrer' }, label);
-  return link;
+  return h('a', { class: className, href: approvedUrl, target: '_blank', rel: 'noopener noreferrer' }, label);
 }
 
 function formatDate(value) {
@@ -46,15 +50,17 @@ function createCard(program) {
   const headingRow = h('div', { class: 'card-topline' },
     h('h3', {}, program.name),
     h('span', { class: 'short-name' }, program.shortName));
+  const tags = h('div', { class: 'tags', 'aria-label': 'Program details' },
+    program.familyName ? h('span', { class: 'tag family-tag' }, `Family: ${program.familyName}`) : null,
+    h('span', { class: 'tag' }, program.jurisdiction),
+    h('span', { class: 'tag' }, program.category));
   const left = h('div', {},
     headingRow,
     h('p', { class: 'card-summary' }, program.summary),
-    h('div', { class: 'tags', 'aria-label': 'Program details' },
-      h('span', { class: 'tag' }, program.jurisdiction),
-      h('span', { class: 'tag' }, program.category)));
-
+    tags);
   const status = h('p', { class: 'status-line' }, program.statusLabel);
-  const authority = h('p', { class: 'authority' }, h('strong', {}, isSourceReview ? 'Responsible authority' : 'Decision-maker'), program.authority);
+  const authority = h('p', { class: 'authority' },
+    h('strong', {}, isSourceReview ? 'Responsible authority' : 'Decision-maker'), program.authority);
   const side = h('div', { class: 'card-side' }, status, authority);
 
   if (isSourceReview) {
@@ -68,7 +74,6 @@ function createCard(program) {
         ' to prepare evidence for staff review. For official program filing, continue through the Pennsylvania application link above.'));
     }
   }
-
   if (program.sourceUrl && program.sourceLabel) {
     const sourceLink = safeExternalLink(program.sourceUrl, `Verify details: ${program.sourceLabel} (opens in a new tab)`);
     if (sourceLink) side.append(sourceLink);
@@ -77,59 +82,158 @@ function createCard(program) {
   return card;
 }
 
+function normalized(value) {
+  return String(value || '').toLocaleLowerCase();
+}
+
+function programMatchesText(program, query) {
+  const searchable = [program.name, program.shortName, program.jurisdiction, program.level, program.authority,
+    program.category, program.summary, program.statusLabel, program.familyName, program.familyId].filter(Boolean).join(' ');
+  return !query || normalized(searchable).includes(query);
+}
+
 function filteredPrograms() {
-  const query = searchInput.value.trim().toLocaleLowerCase();
+  const query = normalized(searchInput.value.trim());
+  const familyId = familyFilter.value;
   const jurisdiction = jurisdictionFilter.value;
   const category = categoryFilter.value;
-  return programs.filter((program) => {
-    const searchable = [program.name, program.shortName, program.jurisdiction, program.level, program.authority,
-      program.category, program.summary, program.statusLabel].filter(Boolean).join(' ').toLocaleLowerCase();
-    return (!query || searchable.includes(query)) &&
-      (!jurisdiction || program.jurisdiction === jurisdiction) &&
-      (!category || program.category === category);
-  });
+  return programs.filter((program) =>
+    (!query || programMatchesText(program, query)) &&
+    (!familyId || program.familyId === familyId) &&
+    (!jurisdiction || program.jurisdiction === jurisdiction) &&
+    (!category || program.category === category));
 }
 
-function showEmpty(title, message, withReset) {
-  statePanel.replaceChildren(h('h3', {}, title), h('p', {}, message));
-  if (withReset) {
-    statePanel.append(h('button', { class: 'clear-button', type: 'button', onclick: resetFilters }, 'Clear filters'));
+function familyMatchesText(family, query) {
+  const searchable = [family.id, family.name, family.category, family.summary, family.coverageNote,
+    ...(family.jurisdictions || [])].filter(Boolean).join(' ');
+  return !query || normalized(searchable).includes(query);
+}
+
+function createFamilyCard(family, familyPrograms) {
+  const available = family.status === 'listings-available' && family.instanceCount > 0;
+  const actualCount = Number.isFinite(family.instanceCount) ? family.instanceCount : familyPrograms.length;
+  const card = h('article', { class: `family-card${available ? '' : ' family-card-config'}` });
+  const status = available ? 'Local listings available' : 'Jurisdiction setup needed';
+  const action = available
+    ? h('button', {
+      class: 'family-view-button',
+      type: 'button',
+      'aria-label': `Show all listings for ${family.name}`,
+      onclick: () => {
+        familyFilter.value = family.id;
+        searchInput.value = '';
+        jurisdictionFilter.value = '';
+        categoryFilter.value = '';
+        render();
+        listingHeading.tabIndex = -1;
+        listingHeading.focus({ preventScroll: true });
+        listingHeading.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      },
+    }, `View ${actualCount} ${actualCount === 1 ? 'listing' : 'listings'}`)
+    : h('span', { class: 'family-no-action' }, 'No local listing yet');
+  card.append(
+    h('div', { class: 'family-card-top' },
+      h('span', { class: 'family-category' }, family.category),
+      h('span', { class: `family-status${available ? ' is-available' : ''}` }, status)),
+    h('h3', {}, family.name),
+    h('p', { class: 'family-summary' }, family.summary),
+    h('p', { class: 'family-coverage' }, family.coverageNote),
+    h('div', { class: 'family-card-bottom' },
+      h('span', { class: 'family-listing-count' },
+        available ? `${actualCount} directory ${actualCount === 1 ? 'listing' : 'listings'}` : 'Directory coverage only'),
+      action),
+  );
+  if (family.jurisdictions?.length) {
+    card.append(h('p', { class: 'family-jurisdictions' }, `Listed jurisdictions: ${family.jurisdictions.join(', ')}`));
   }
-  statePanel.hidden = false;
-  list.hidden = true;
-}
-
-function render() {
-  const matches = filteredPrograms();
-  list.replaceChildren(...matches.map(createCard));
-  list.hidden = matches.length === 0;
-  statePanel.hidden = matches.length !== 0;
-  count.textContent = `Showing ${matches.length} of ${programs.length} programs`;
-  if (!matches.length) showEmpty('No programs match those filters', 'Try a different search term or remove one of the filters.', true);
+  return card;
 }
 
 function resetFilters() {
   searchInput.value = '';
+  familyFilter.value = '';
   jurisdictionFilter.value = '';
   categoryFilter.value = '';
   render();
   searchInput.focus();
 }
 
+function showEmpty(title, message, withReset) {
+  statePanel.replaceChildren(h('h3', {}, title), h('p', {}, message));
+  if (withReset) statePanel.append(h('button', { class: 'clear-button', type: 'button', onclick: resetFilters }, 'Clear filters'));
+  statePanel.hidden = false;
+}
+
+function render() {
+  if (!directoryLoaded) return;
+  const query = normalized(searchInput.value.trim());
+  const matches = filteredPrograms();
+  const jurisdiction = jurisdictionFilter.value;
+  const category = categoryFilter.value;
+  const selectedFamily = familyFilter.value;
+  const familyCards = families.filter((family) => {
+    if (selectedFamily && family.id !== selectedFamily) return false;
+    const linked = programs.filter((program) => program.familyId === family.id);
+    const linkedAfterScope = linked.filter((program) =>
+      (!jurisdiction || program.jurisdiction === jurisdiction) &&
+      (!category || program.category === category));
+    const textHit = familyMatchesText(family, query);
+    const listingHit = linked.some((program) => programMatchesText(program, query));
+    const scopeHasListing = linkedAfterScope.length > 0;
+    if (jurisdiction && !scopeHasListing) return false;
+    if (category && !scopeHasListing && family.category !== category) return false;
+    return textHit || listingHit || Boolean(selectedFamily);
+  });
+
+  familyList.replaceChildren(...familyCards.map((family) => createFamilyCard(
+    family, programs.filter((program) => program.familyId === family.id),
+  )));
+  list.replaceChildren(...matches.map(createCard));
+  list.hidden = matches.length === 0;
+  listingHeading.hidden = matches.length === 0;
+  count.textContent = `${familyCards.length} ${familyCards.length === 1 ? 'family' : 'families'} in view · ${matches.length} of ${programs.length} jurisdiction-specific listings shown`;
+
+  if (!matches.length && !familyCards.length) {
+    showEmpty('No programs match those filters', 'Try another search term or remove one of the filters. Program families and local listings are shown separately.', true);
+  } else if (!matches.length) {
+    showEmpty('No jurisdiction-specific listing in this view', 'The family catalog above may still describe broader coverage. A family is not an application pathway; use an actual local listing when available.', false);
+  } else {
+    statePanel.hidden = true;
+  }
+}
+
 function populateFilter(select, values, firstLabel) {
   select.replaceChildren(h('option', { value: '' }, firstLabel));
-  [...new Set(values)].sort((a, b) => a.localeCompare(b)).forEach((value) => {
+  [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b)).forEach((value) => {
     select.append(h('option', { value }, value));
   });
 }
 
+function populateFamilyFilter() {
+  familyFilter.replaceChildren(h('option', { value: '' }, 'All program families'));
+  [...families].sort((a, b) => a.name.localeCompare(b.name)).forEach((family) => {
+    const countLabel = Number.isFinite(family.instanceCount) ? ` · ${family.instanceCount} listings` : '';
+    familyFilter.append(h('option', { value: family.id }, `${family.name}${countLabel}`));
+  });
+}
+
 function populateSimulationPrograms() {
-  const supported = programs.filter((program) => program.workflowStatus !== 'source-review');
-  simulationProgram.replaceChildren(...supported.map((program) => h('option', { value: program.id }, `${program.name} — ${program.authority}`)));
+  const supported = programs.filter((program) => program.workflowStatus !== 'source-review' && program.id);
+  simulationProgram.replaceChildren(...supported.map((program) =>
+    h('option', { value: program.id }, `${program.name} — ${program.authority}`)));
+  simulationButton.disabled = supported.length === 0;
+  if (!supported.length) simulationProgram.append(h('option', { value: '' }, 'No available listing routes'));
 }
 
 async function runSimulation(event) {
   event.preventDefault();
+  const supported = programs.filter((program) => program.workflowStatus !== 'source-review');
+  if (!supported.some((program) => program.id === simulationProgram.value)) {
+    simulationError.replaceChildren(h('strong', {}, 'Choose an available program listing'), h('p', {}, 'Family identifiers and source-review candidates cannot be simulated.'));
+    simulationError.hidden = false;
+    return;
+  }
   simulationButton.disabled = true;
   simulationButton.textContent = 'Checking route…';
   simulationResult.hidden = true;
@@ -161,7 +265,21 @@ async function runSimulation(event) {
   }
 }
 
+function showLoadError(error) {
+  programs = [];
+  families = [];
+  simulationButton.disabled = true;
+  simulationProgram.disabled = true;
+  familyList.replaceChildren();
+  list.hidden = true;
+  list.setAttribute('aria-busy', 'false');
+  count.textContent = 'Directory unavailable';
+  showEmpty('We could not load the program directory', error.message || 'Please check your connection and try again.', false);
+  statePanel.append(h('button', { class: 'clear-button', type: 'button', onclick: loadDirectory }, 'Try again'));
+}
+
 searchInput.addEventListener('input', render);
+familyFilter.addEventListener('change', render);
 jurisdictionFilter.addEventListener('change', render);
 categoryFilter.addEventListener('change', render);
 clearButton.addEventListener('click', resetFilters);
@@ -169,27 +287,35 @@ filtersForm.addEventListener('submit', (event) => event.preventDefault());
 simulationForm.addEventListener('submit', runSimulation);
 
 async function loadDirectory() {
+  directoryLoaded = false;
+  simulationButton.disabled = true;
+  simulationProgram.disabled = true;
+  list.setAttribute('aria-busy', 'true');
+  statePanel.hidden = true;
+  count.textContent = 'Loading directory…';
   try {
     const directory = await api('/api/programs');
-    if (!directory || !Array.isArray(directory.programs)) throw new Error('The directory response was incomplete.');
+    if (!directory || !Array.isArray(directory.programs) || !Array.isArray(directory.families)) {
+      throw new Error('The directory response did not include program listings and family coverage.');
+    }
     programs = directory.programs;
-    document.title = `JAWN · ${directory.title || 'Benefits and assistance'}`;
-    document.getElementById('disclaimer').textContent = directory.disclaimer || 'Use the listed primary source to confirm current program requirements. The responsible authority controls eligibility decisions and final application processing.';
+    families = directory.families;
+    document.title = `JAWN · ${directory.title || 'Nationwide safety-net directory'}`;
+    document.getElementById('disclaimer').textContent = directory.disclaimer || 'Family coverage is informational. Use an actual listing to confirm current requirements and follow the responsible authority’s instructions.';
     const reviewed = formatDate(directory.reviewedOn);
-    document.getElementById('review-meta').textContent = `Directory reviewed ${reviewed}`;
-    document.getElementById('footer-review').textContent = `Directory information last reviewed: ${reviewed}.`;
+    document.getElementById('review-meta').textContent = `Local listings reviewed ${reviewed}`;
+    document.getElementById('footer-review').textContent = `Local-source review date: ${reviewed}. This is not confirmation that all national sources have been reviewed.`;
     document.getElementById('coverage-note').textContent = directory.coverageNote || '';
+    populateFamilyFilter();
     populateFilter(jurisdictionFilter, programs.map((program) => program.jurisdiction), 'All jurisdictions');
-    populateFilter(categoryFilter, programs.map((program) => program.category), 'All categories');
+    populateFilter(categoryFilter, [...programs, ...families].map((entry) => entry.category), 'All categories');
     populateSimulationPrograms();
+    simulationProgram.disabled = false;
     list.setAttribute('aria-busy', 'false');
+    directoryLoaded = true;
     render();
   } catch (error) {
-    list.hidden = true;
-    list.setAttribute('aria-busy', 'false');
-    count.textContent = 'Directory unavailable';
-    showEmpty('We could not load the program directory', error.message || 'Please check your connection and try again.', false);
-    statePanel.append(h('button', { class: 'clear-button', type: 'button', onclick: loadDirectory }, 'Try again'));
+    showLoadError(error);
   }
 }
 

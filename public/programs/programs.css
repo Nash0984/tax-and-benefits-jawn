@@ -150,6 +150,77 @@ body {
 .simulation-facts dt { color: var(--directory-muted); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
 .simulation-facts dd { margin: 2px 0 0; overflow-wrap: anywhere; font-weight: 700; }
 
+/* Family catalog: orientation first, authorized local instances second. */
+.filters {
+  grid-template-columns: minmax(210px, 1.5fr) repeat(3, minmax(145px, 1fr)) auto;
+}
+.family-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+  margin: 2px 0 24px;
+}
+.family-card {
+  min-width: 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  background: var(--directory-paper);
+  border: 1px solid var(--directory-line);
+  border-top: 4px solid var(--directory-teal);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.family-card-config { border-top-color: var(--directory-sun); }
+.family-card-top, .family-card-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.family-category {
+  color: var(--directory-teal-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.family-status {
+  padding: 3px 8px;
+  background: var(--directory-caution);
+  color: var(--directory-caution-ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+.family-status.is-available { background: var(--directory-teal-wash); color: var(--directory-teal-dark); }
+.family-card h3 { font: 500 22px/1.2 var(--font-display); letter-spacing: -.02em; }
+.family-summary, .family-coverage, .family-jurisdictions { color: var(--directory-muted); font-size: 14px; line-height: 1.5; }
+.family-coverage { padding-left: 11px; border-left: 2px solid var(--directory-sun); }
+.family-card-bottom { margin-top: auto; padding-top: 4px; }
+.family-listing-count { font-size: 13px; font-weight: 750; color: var(--directory-ink); }
+.family-view-button {
+  min-height: 40px;
+  padding: 7px 11px;
+  border: 1px solid var(--directory-teal);
+  border-radius: var(--radius-control);
+  background: var(--directory-teal-wash);
+  color: var(--directory-teal-dark);
+  font-weight: 750;
+  cursor: pointer;
+}
+.family-view-button:hover { background: var(--directory-teal); color: #fff; }
+.family-no-action { color: var(--directory-muted); font-size: 13px; font-weight: 700; }
+.family-jurisdictions { width: 100%; padding-top: 9px; border-top: 1px solid var(--directory-line); font-size: 12px; }
+.listing-heading { margin: 4px 0 11px; font: 500 24px/1.2 var(--font-display); }
+.family-tag { color: var(--directory-teal-dark); border-color: var(--directory-teal); background: var(--directory-teal-wash); }
+.family-card button:focus-visible { outline: 3px solid var(--directory-focus); outline-offset: 3px; }
+.state-panel { margin: 0 0 14px; }
+.directory-banner-inner > span { color: #f2e8cf; font-size: 14px; font-weight: 700; }
+
 @media (max-width: 760px) {
   .directory-shell { padding: 20px 16px 40px; }
   .directory-banner-inner { padding: 13px 16px; }
@@ -159,9 +230,18 @@ body {
   .intro-aside { max-width: none; }
   .filters { grid-template-columns: 1fr; padding: 14px; }
   .clear-button { width: 100%; }
+  .family-list { grid-template-columns: 1fr; }
+  .family-card { padding: 16px; }
+  .family-card-bottom { align-items: flex-start; flex-direction: column; }
+  .family-view-button { width: 100%; }
   .program-card { grid-template-columns: 1fr; gap: 15px; padding: 17px; }
   .card-side { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--directory-line); }
   .simulation-form { grid-template-columns: 1fr; }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters .filter-field:first-child { grid-column: 1 / -1; }
+  .filters .clear-button { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

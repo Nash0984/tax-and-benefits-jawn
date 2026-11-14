@@ -58,7 +58,8 @@ describe('caseworker API', () => {
     for (const path of ['/programs', '/programs/', '/programs/index.html']) {
       const page = await app.call(path, { anonymous: true });
       assert.equal(page.status, 200, path);
-      assert.match(page.text, /One platform/);
+      assert.match(page.text, /id="page-title"/);
+      assert.match(page.text, /family-filter/);
       assert.match(page.text, /simulation-form/);
       assert.match(page.text, /SNAP income review/);
       assert.match(page.text, /Technical route check/);

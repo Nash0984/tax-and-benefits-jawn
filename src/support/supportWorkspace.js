@@ -1145,9 +1145,52 @@ export function createSupportWorkspace({
     });
     return overview(user);
   }
+  function liveContactApprovalHistory(user) {
+    permitted(user);
+    admin(user);
+    const channels = new Map(LIVE_APPROVAL_CHANNELS.map((item) => [item.id, item.label]));
+    const purposes = new Map(LIVE_APPROVAL_PURPOSES.map((item) => [item.id, item.label]));
+    const gates = new Map(LIVE_APPROVAL_GATES.map((item) => [item, item === 'identity' ? 'Sender/caller identity' : item[0].toUpperCase() + item.slice(1)]));
+    const entries = db.prepare(`SELECT at, actor, event, details_json
+      FROM audit_log
+      WHERE event IN ('support.live_contact_gate_approved', 'support.live_contact_gate_disabled')
+      ORDER BY seq`).all();
+    return entries.flatMap((entry) => {
+      let details;
+      try {
+        details = JSON.parse(entry.details_json);
+      } catch {
+        return [];
+      }
+      if (details.agencyId !== agencyId
+        || !channels.has(details.channel)
+        || !purposes.has(details.purpose)
+        || !gates.has(details.gate)) return [];
+      const status = entry.event === 'support.live_contact_gate_approved' ? 'approved' : 'disabled';
+      const actorId = /^staff:([1-9]\d*)$/.exec(entry.actor)?.[1];
+      const actorName = actorId
+        ? db.prepare('SELECT display_name FROM staff_users WHERE id = ?').get(Number(actorId))?.display_name
+        : null;
+      return [{
+        at: entry.at,
+        actor: actorName || 'Legacy operator (account unavailable)',
+        channel: details.channel,
+        channelLabel: channels.get(details.channel),
+        purpose: details.purpose,
+        purposeLabel: purposes.get(details.purpose),
+        gate: details.gate,
+        gateLabel: gates.get(details.gate),
+        status,
+        policyVersion: status === 'approved' && typeof details.policyVersion === 'string' ? details.policyVersion : null,
+        evidenceReference: status === 'approved' && typeof details.evidenceReference === 'string'
+          ? details.evidenceReference : null,
+      }];
+    });
+  }
   return {
     overview, create, detail, receiveTelnyxInbound, verify, message, update, callControl, appointmentControl, updatePolicy,
-    expire, updateLiveContactApproval, proposeReplyContentPolicy, reviewReplyContentPolicy, disableReplyContentPolicy, reviewInboundReply,
+    expire, updateLiveContactApproval, liveContactApprovalHistory,
+    proposeReplyContentPolicy, reviewReplyContentPolicy, disableReplyContentPolicy, reviewInboundReply,
     listGuidance, createGuidance, reviseGuidance, reviewGuidance, withdrawGuidance,
   };
 }

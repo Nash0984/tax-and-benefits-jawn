@@ -515,6 +515,23 @@ test('authenticated HTTP routes persist support work and keep it on the agency h
   });
   assert.equal(approvalUpdate.status, 200);
   assert.equal(approvalUpdate.json.liveEnabled, false);
+  const historyAsAdmin = await app.call('/api/support/live-contact-approval-history', { as: admin.cookie });
+  assert.equal(historyAsAdmin.status, 200);
+  assert.equal(historyAsAdmin.json.length, 1);
+  assert.deepEqual(historyAsAdmin.json[0], {
+    at: '2026-11-06T15:00:00.000Z',
+    actor: 'Test Caseworker',
+    channel: 'email',
+    channelLabel: 'Email',
+    purpose: 'general_support',
+    purposeLabel: 'General support',
+    gate: 'consent',
+    gateLabel: 'Consent',
+    status: 'approved',
+    policyVersion: 'v1',
+    evidenceReference: 'agency-record-123',
+  });
+  assert.equal((await app.call('/api/support/live-contact-approval-history', { as: worker.cookie })).status, 403);
   assert.equal((await app.call('/api/support', { as: worker.cookie })).json.liveContactApprovals.find((item) =>
     item.channel === 'email' && item.purpose === 'general_support').approvals.consent.status, 'approved');
   assert.deepEqual(overview.json.guidance, []);
@@ -599,6 +616,11 @@ test('authenticated HTTP routes persist support work and keep it on the agency h
   const betaOverview = await app.call('/api/support', {
     as: beta.cookie, headers: { host: 'synthetic-alt.localhost' },
   });
+  const betaApprovalHistory = await app.call('/api/support/live-contact-approval-history', {
+    as: beta.cookie, headers: { host: 'synthetic-alt.localhost' },
+  });
+  assert.equal(betaApprovalHistory.status, 200);
+  assert.deepEqual(betaApprovalHistory.json, [], 'approval history must stay within the selected agency');
   assert.equal(betaOverview.json.liveContactApprovals.find((item) =>
     item.channel === 'email' && item.purpose === 'general_support').approvals.consent.status, 'disabled');
   const hidden = await app.call(`/api/support/interactions/${recordId}`, {
@@ -657,5 +679,16 @@ test('live-contact approvals are disabled by default, agency-scoped, and reviewa
   }, alpha.admin);
   assert.equal(disabled.liveContactApprovals.find((item) =>
     item.channel === 'email' && item.purpose === 'general_support').approvals.consent.status, 'disabled');
+  const auditRowsBeforeHistoryRead = alpha.db.prepare('SELECT * FROM audit_log ORDER BY seq').all();
+  const history = alpha.service.liveContactApprovalHistory(alpha.admin);
+  assert.equal(history.length, 2);
+  assert.deepEqual(history.map((entry) => entry.status), ['approved', 'disabled']);
+  assert.equal(history[0].actor, 'Agency Admin');
+  assert.equal(history[0].evidenceReference, 'agency-record-123');
+  assert.equal(history[1].evidenceReference, null);
+  assert.deepEqual(alpha.db.prepare('SELECT * FROM audit_log ORDER BY seq').all(), auditRowsBeforeHistoryRead,
+    'reading history must not rewrite or append to the audit chain');
+  assert.equal(JSON.stringify(history).includes('case'), false, 'history must not contain case or message data');
+  assert.throws(() => alpha.service.liveContactApprovalHistory(alpha.worker), { status: 403 });
   assert.equal(verifyAuditLog(alpha.db).ok, true);
 });

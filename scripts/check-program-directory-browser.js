@@ -8,7 +8,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
 
 const sourcePack = JSON.parse(await readFile(new URL('../config/jurisdiction-snap-sources.json', import.meta.url), 'utf8'));
-const app = await startTestServer({ signedIn: false, multiAgency: true, jurisdictionIncomeSources: sourcePack });
+const app = await startTestServer({ signedIn: false, multiAgency: true, neutralEntry: true, jurisdictionIncomeSources: sourcePack });
 const profile = await mkdtemp(join(tmpdir(), 'program-directory-browser-'));
 const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
   '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
@@ -78,6 +78,25 @@ try {
   await wait("document.querySelector('#result-count')?.textContent.includes('27 of 27')");
 
   assert.equal(await evaluate("document.querySelectorAll('.program-card').length"), 27);
+  assert.equal(await evaluate("document.querySelectorAll('.family-card').length"), 22);
+  await evaluate("document.querySelector('#program-search').value='CCDF';document.querySelector('#program-search').dispatchEvent(new Event('input',{bubbles:true}))");
+  await wait("document.querySelectorAll('.family-card').length===1");
+  assert.match(await evaluate("document.querySelector('.family-card').textContent"), /Child-care assistance/);
+  assert.equal(await evaluate("document.querySelector('.family-card .action-link')===null && document.querySelector('.family-card button')===null"), true);
+  assert.equal(await evaluate("document.querySelectorAll('.program-card').length"), 0);
+  assert.equal(await evaluate("Array.from(document.querySelector('#simulation-program').options).some(o=>o.value==='CCDF')"), false);
+  await evaluate("document.querySelector('#clear-filters').click();document.querySelector('#category-filter').value='Housing';document.querySelector('#category-filter').dispatchEvent(new Event('change',{bubbles:true}))");
+  await wait("document.querySelectorAll('.family-card').length===1");
+  assert.match(await evaluate("document.querySelector('.family-card').textContent"), /Section 8/);
+  await evaluate("document.querySelector('#clear-filters').click();document.querySelector('#family-filter').value='PROPERTY_TAX_RELIEF';document.querySelector('#family-filter').dispatchEvent(new Event('change',{bubbles:true}))");
+  await wait("document.querySelectorAll('.program-card').length===10");
+  assert.equal(await evaluate("Array.from(document.querySelectorAll('.program-card')).every(e=>e.textContent.includes('Property-tax relief'))"), true);
+  await evaluate("document.querySelector('.family-view-button').focus()");
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  assert.equal(await evaluate("document.activeElement.id==='listing-heading'"), true,
+    await evaluate("JSON.stringify({activeTag:document.activeElement.tagName,activeId:document.activeElement.id,activeClass:document.activeElement.className})"));
+  await evaluate("document.querySelector('#clear-filters').click()");
   await evaluate("document.querySelector('#program-search').value='LOOP';document.querySelector('#program-search').dispatchEvent(new Event('input',{bubbles:true}))");
   await wait("document.querySelectorAll('.program-card').length===1");
   assert.match(await evaluate("document.querySelector('.program-card').textContent"), /Longtime Owner Occupants Program/);
@@ -98,13 +117,23 @@ try {
 
   await evaluate("document.querySelector('#program-search').focus()");
   assert.equal(await evaluate("document.activeElement.id==='program-search'"), true);
+  assert.equal(await evaluate("parseFloat(getComputedStyle(document.activeElement).outlineWidth)>0"), true);
   for (const width of [390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
     await wait('document.documentElement.clientWidth > 0');
     assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `No horizontal overflow at ${width}px`);
   }
+  await send('Network.enable');
+  await send('Network.setBlockedURLs', { urls: [`${app.baseUrl}/api/programs`] });
+  await send('Page.reload');
+  await wait("document.querySelector('#result-count')?.textContent==='Directory unavailable'");
+  assert.equal(await evaluate("document.querySelector('#simulation-button').disabled"), true);
+  await send('Network.setBlockedURLs', { urls: [] });
+  await evaluate("document.querySelector('#directory-state button').click()");
+  await wait("document.querySelectorAll('.program-card').length===27");
+  assert.equal(await evaluate("document.querySelectorAll('.family-card').length"), 22);
   for (const path of ['/apply.html', '/partner.html']) {
-    await send('Page.navigate', { url: `${app.baseUrl}${path}` });
+    await send('Page.navigate', { url: `http://maryland-demo.localhost:${new URL(app.baseUrl).port}${path}` });
     const notice = 'Development environment';
     await wait(`!!document.body && document.body.textContent.includes(${JSON.stringify(notice)})`);
     if (path === '/apply.html') {

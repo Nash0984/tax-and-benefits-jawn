@@ -119,6 +119,8 @@
 .support-channel-summary li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; padding: 8px 10px; border: 1px solid var(--support-line); border-radius: 4px; background: #f2f5f1; }
 .support-channel-summary strong { font-variant-numeric: tabular-nums; }
 .support-table-wrap { max-width: 100%; overflow-x: auto; }
+.support-approval-history summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 750; }
+.support-approval-history-label { display: none; }
 .support-status-table { width: 100%; border-collapse: collapse; }
 .support-status-table th, .support-status-table td { padding: 11px 12px; border-bottom: 1px solid var(--support-line); text-align: left; }
 .support-status-table th { font-size: 13px; color: var(--support-muted); }
@@ -153,6 +155,8 @@
   .support-status-table, .support-status-table tbody, .support-status-table tr, .support-status-table th, .support-status-table td { display: block; width: 100%; }
   .support-status-table tr { padding: 8px 0; border-bottom: 1px solid var(--support-line); }
   .support-status-table th, .support-status-table td { padding: 3px 0; border: 0; }
+  .support-approval-history .support-status-table td { overflow-wrap: anywhere; }
+  .support-approval-history-label { display: block; margin-bottom: 2px; color: var(--support-muted); font-size: 12px; font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) {
   .support-skeleton { animation: none; }

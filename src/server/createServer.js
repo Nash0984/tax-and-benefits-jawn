@@ -29,7 +29,7 @@ import { verifyTelnyxInboundWebhook } from '../messaging/telnyxInboundWebhook.js
 import { createCommunicationProviderStatus } from '../messaging/communicationProviderStatus.js';
 import { contactCenterProviderReport } from '../messaging/contactCenterProviderCatalog.js';
 import { createSupportWorkspace } from '../support/supportWorkspace.js';
-import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../programs/programDirectory.js';
+import { getProgramCatalog } from '../programs/programCatalog.js';
 import { createSyntheticSubmissionSimulator } from '../programs/syntheticSubmissionSimulator.js';
 import { createAiProviderRegistry } from '../ai/providerRegistry.js';
 import { createAiProviderSettings } from '../ai/providerSettings.js';
@@ -528,11 +528,11 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   });
   publicRoute('GET', '/api/programs', async () => ({
     status: 200,
-    body: { ...PROGRAM_DIRECTORY_METADATA, programs: listProgramDirectory() },
+    body: getProgramCatalog(),
   }));
   publicRoute('POST', '/api/programs/simulate', async (_match, request) => ({
     status: 200,
-    body: syntheticSubmissionSimulator.run(await readJson(request), listProgramDirectory()),
+    body: syntheticSubmissionSimulator.run(await readJson(request), getProgramCatalog().programs),
   }));
 
   registerApplicantRoutes({
@@ -1014,7 +1014,11 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         const hostname = normalizeHostHeader(request.headers.host);
         let runtime = hostname ? agencyByHostname.get(hostname) : null;
         const neutralAllowed = pathname === '/api/session' || pathname === '/api/entry'
-          || pathname === '/api/entry/signout' || pathname.startsWith('/api/platform/');
+          || pathname === '/api/entry/signout' || pathname.startsWith('/api/platform/')
+          // Global catalog metadata and a fixed, no-applicant-data local route
+          // check are deliberately public. Never widen this to other APIs.
+          || (request.method === 'GET' && pathname === '/api/programs')
+          || (request.method === 'POST' && pathname === '/api/programs/simulate');
         // Ordinary users remain exact-host scoped. Only a server-verified Clerk
         // platform owner with a host-bound, expiring audited grant may switch scope.
         request.platformAccess = null;
@@ -1067,7 +1071,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       }
       if (request.method !== 'GET' && request.method !== 'HEAD') throw new AppError(405, 'method_not_allowed', 'That method is not allowed.');
       if (neutralHostnames.includes(normalizeHostHeader(request.headers.host))
-        && pathname.endsWith('.html') && !['/staff-auth.html', '/platform-owner.html'].includes(pathname)) {
+        && pathname.endsWith('.html') && !['/staff-auth.html', '/platform-owner.html', '/programs/index.html'].includes(pathname)) {
         response.writeHead(303, { ...SECURITY_HEADERS, location: '/?entry=choose-agency', 'cache-control': 'no-store' });
         response.end();
         return;

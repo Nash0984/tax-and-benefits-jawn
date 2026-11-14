@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#203f37">
-  <title>JAWN · Philadelphia-area benefits and assistance</title>
+  <title>JAWN · Nationwide safety-net directory</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/programs/programs.css">
@@ -22,31 +22,35 @@
   <main class="directory-shell">
     <section class="intro" aria-labelledby="page-title">
       <div>
-        <p class="eyebrow">Philadelphia and nearby communities</p>
-        <h1 id="page-title">One platform.<br>Clear next steps.</h1>
-        <p class="intro-copy">Explore covered programs and move into the right role-based workflow. Each program keeps its own jurisdiction, rules, decision-maker, and next step.</p>
-        <div class="trust-note"><span class="trust-mark" aria-hidden="true">i</span><span>SNAP, Medicaid, and local programs remain distinct. Each listing shows its authority, source, and current pathway.</span></div>
+        <p class="eyebrow">Program families and local pathways</p>
+        <h1 id="page-title">Find the right<br>pathway forward.</h1>
+        <p class="intro-copy">Explore broader program families and their jurisdiction-specific listings in one directory. Applicants, partners, and staff can see each available pathway—and where local setup is still needed.</p>
+        <div class="trust-note"><span class="trust-mark" aria-hidden="true">i</span><span>A program family is a directory category, not an eligibility engine or official filing endpoint. Each authority keeps its own rules and decisions.</span></div>
       </div>
       <aside class="intro-aside" aria-label="How to use this directory">
-        <strong>Shared workspace. Clear accountability.</strong>
-        <p>Applicants, staff, and partners work through connected steps while each authority retains its rules and final decisions.</p>
+          <strong>One directory. Many authorities.</strong>
+          <p>Use the family map to orient. Use an actual listing to confirm its jurisdiction, authority, source, and next step.</p>
       </aside>
     </section>
 
     <section class="notice" aria-labelledby="directory-notice-heading">
-      <strong id="directory-notice-heading">Program and pathway details</strong>
+      <strong id="directory-notice-heading">Coverage, authority, and next steps</strong>
       <p id="disclaimer">Loading directory details…</p>
     </section>
 
     <section aria-labelledby="directory-heading">
       <div class="directory-heading">
-        <h2 id="directory-heading">Browse programs</h2>
+        <h2 id="directory-heading">Explore the program landscape</h2>
         <p class="directory-meta" id="review-meta">Review date: loading</p>
       </div>
       <form class="filters" id="filters" role="search">
         <div class="filter-field">
-          <label for="program-search">Search programs</label>
-          <input class="filter-input" id="program-search" type="search" autocomplete="off" placeholder="Try “food” or “water”">
+          <label for="program-search">Search families and listings</label>
+          <input class="filter-input" id="program-search" type="search" autocomplete="off" placeholder="Try “food”, “housing”, or “child care”">
+        </div>
+        <div class="filter-field">
+          <label for="family-filter">Program family</label>
+          <select class="filter-input" id="family-filter"><option value="">All program families</option></select>
         </div>
         <div class="filter-field">
           <label for="jurisdiction-filter">Jurisdiction</label>
@@ -58,7 +62,9 @@
         </div>
         <button class="clear-button" type="button" id="clear-filters">Clear filters</button>
       </form>
-      <div class="result-line"><span id="result-count" aria-live="polite">Loading programs…</span><span>Open the listed workflow or continue through the responsible agency or partner.</span></div>
+      <div class="result-line"><span id="result-count" aria-live="polite">Loading directory…</span><span>Family coverage is not the same as an active local listing.</span></div>
+      <div class="family-list" id="family-list" aria-live="polite" aria-label="Program family catalog"></div>
+       <h3 class="listing-heading" id="listing-heading">Jurisdiction-specific listings</h3>
       <div class="program-list" id="program-list" aria-live="polite" aria-busy="true">
         <div class="skeleton-row" aria-hidden="true"></div>
         <div class="skeleton-row" aria-hidden="true"></div>
@@ -88,7 +94,7 @@
 
     <footer class="footer-note">
       <p id="footer-review"></p>
-      <p>For current rules, deadlines, and application instructions, use the official source linked with each program.</p>
+      <p>Review dates describe local directory sources only; they do not mean every national source has been reviewed. For current rules, deadlines, and filing instructions, use the official source linked with an actual listing.</p>
       <p id="coverage-note"></p>
     </footer>
   </main>

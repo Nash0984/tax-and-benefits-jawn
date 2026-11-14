@@ -40,6 +40,9 @@ export function registerSupportRoutes({
   adminRoute('POST', '/api/support/reply-content-policy/disable', async (_match, _request, user) => ({
     status: 200, body: support.disableReplyContentPolicy(user),
   }));
+  adminRoute('GET', '/api/support/live-contact-approval-history', async (_match, _request, user) => ({
+    status: 200, body: support.liveContactApprovalHistory(user),
+  }));
   adminRoute('GET', '/api/admin/ai-provider-settings', async () => ({
     status: 200, body: aiProviderSettings.read(),
   }));

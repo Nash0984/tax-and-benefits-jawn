@@ -1,3 +1,5 @@
+import { familyForLocalProgram } from './programFamilies.js';
+
 const reviewedOn = '2026-11-11';
 
 const programs = [
@@ -463,10 +465,10 @@ const programs = [
 ];
 
 export const PROGRAM_DIRECTORY_METADATA = Object.freeze({
-  title: 'Philadelphia-area benefits and assistance',
+  title: 'Benefits and services directory',
   reviewedOn,
   coverageNote:
-    'Current coverage includes selected programs documented in Pennsylvania and Philadelphia primary sources. Each listing shows its authority and available next step; additional jurisdictions require separate source and rule configuration.',
+    'The broader program catalog includes selected programs documented in Pennsylvania and Philadelphia primary sources as jurisdiction-specific listings. Program families without a local listing require separate authority, source, rule and pathway configuration; family counts are not nationwide executable coverage.',
   disclaimer:
     'Use the listed primary source to confirm program requirements and deadlines. The responsible authority controls eligibility decisions and final application processing; available platform workflows vary by program and jurisdiction.',
 });
@@ -474,6 +476,7 @@ export const PROGRAM_DIRECTORY_METADATA = Object.freeze({
 export function listProgramDirectory() {
   return programs.map((program) => ({
     ...program,
+    ...familyForLocalProgram(program.id),
     sourceCodes: [...program.sourceCodes],
     reviewedOn,
   }));
