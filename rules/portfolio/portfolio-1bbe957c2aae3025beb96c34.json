@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-1bbe957c2aae3025beb96c34",
+  "programCode": "wy_tanf",
+  "jurisdictionCode": "wy",
+  "rules": [
+    {
+      "id": "fr_wy_tanf_60_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "wy",
+      "programCode": "wy_tanf",
+      "ruleName": "Wyoming TANF — Federal 60-Month Lifetime Limit (W.S. § 42-2-103)",
+      "description": "Wyoming TANF conforms to the federal 60-month lifetime limit. W.S. § 42-2-103 applies the federal ceiling (42 USC 608(a)(7)); Wyoming does not impose a shorter state time limit. Countable months tracked via Wyoming DFS case management system.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= wyTanfCountableMonths 60))",
+      "statutoryCitation": "W.S. § 42-2-103; 42 USC 608(a)(7); 45 CFR 264.0",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "0c9f7e99a1633b7348c03f4e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "01076f6d4bf7d0eee2eeb73203ab6faff0a48f4bc28a1b73620739acc790a659"
+      }
+    },
+    {
+      "id": "fr_wy_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "wy",
+      "programCode": "wy_tanf",
+      "ruleName": "Wyoming TANF — Gross Income Test Against Payment Standard (Wyoming DFS Policy)",
+      "description": "Wyoming TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=WY). Source: Wyoming DFS TANF Policy Manual. Income limit ≈ 36% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "W.S. § 42-2-103; Wyoming DFS TANF Policy Manual; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "b8a095bda183816c2d5c180c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "01076f6d4bf7d0eee2eeb73203ab6faff0a48f4bc28a1b73620739acc790a659"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

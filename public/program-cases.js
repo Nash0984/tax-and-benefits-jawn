@@ -2,6 +2,8 @@ import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared
 import { renderCase } from './program-case-detail.js';
 import { createCaseActions } from './program-case-actions.js';
 const applicantMode = new URLSearchParams(location.search).get('applicant') === '1';
+const packageSelectionKey = 'jawn:program-package';
+const validPackageId = (value) => typeof value === 'string' && /^portfolio-[a-f0-9]{24}$/.test(value);
 const rail = document.getElementById('case-rail');
 const content = document.getElementById('case-content');
 const pageStatus = document.getElementById('page-status');
@@ -12,6 +14,7 @@ let selectedId = new URLSearchParams(location.search).get('case') || '';
 let currentCase = null;
 let applicantPerson = null;
 let staffSignoutWired = false;
+let preselectedPackageId = '';
 const dateToday = () => new Date().toISOString().slice(0, 10);
 const dateTime = (value) => value ? new Date(value).toLocaleString() : 'Not updated';
 const pretty = (value) => String(value || 'in progress').replaceAll('_', ' ');
@@ -126,10 +129,12 @@ function renderStartPanel() {
     content.replaceChildren(notice('info', 'Your program information', 'Select a case to review or update its facts. Cases remain separate by program; staff make any final decision.'));
     return;
   }
-  const packages = catalog.packages || [];
+  const allPackages = catalog.packages || [];
+  const packages = allPackages.filter((pkg) => pkg.current === true);
   const choices = h('select', { class: 'input input-wide', id: 'package-choice', required: true },
     h('option', { value: '' }, 'Choose a source package'),
-    packages.map((pkg) => h('option', { value: pkg.id }, `${pkg.programCode} · ${pkg.jurisdictionCode} · ${pkg.ruleCount} named rules · ${pkg.sourceRevision?.slice(0, 8) || 'source version unavailable'}`)));
+    packages.map((pkg) => h('option', { value: pkg.id }, `${pkg.programCode} · ${pkg.jurisdictionCode} · ${pkg.ruleCount} named rules${pkg.scopeIssue ? ' · scope review needed' : ''}${pkg.executionIssue ? ' · execution review needed' : ''} · ${pkg.sourceRevision?.slice(0, 8) || 'source version unavailable'}`)));
+  if (packages.some((pkg) => pkg.id === preselectedPackageId)) choices.value = preselectedPackageId;
   const policyDate = h('input', { class: 'input input-wide', id: 'policy-date', type: 'date', value: dateToday(), required: true });
   const form = h('form', { class: 'pc-form' },
     h('h2', {}, 'Start a program case'),
@@ -153,13 +158,14 @@ function renderStartPanel() {
       return null;
     }, 'Creating a program case…');
   });
-  const packageInfo = packages.map((pkg) => h('details', { class: 'pc-package-row' },
-    h('summary', {}, `${pkg.programCode} · ${pkg.jurisdictionCode}`),
+  const packageInfo = allPackages.map((pkg) => h('details', { class: 'pc-package-row' },
+    h('summary', {}, `${pkg.programCode} · ${pkg.jurisdictionCode}${pkg.current === false ? ' · historical source' : ''}`),
     h('p', {}, `${pkg.ruleCount} named rules · ${pkg.requiredFacts?.length || 0} required facts`),
+    pkg.scopeIssue ? h('p', { class: 'message message-warning' }, `Scope review needed: ${pkg.scopeIssue}`) : null,
     pkg.executionIssue ? h('p', { class: 'message message-warning' }, `Execution issue: ${pkg.executionIssue}`) : null));
   content.replaceChildren(h('section', { class: 'pc-panel' }, form),
     h('section', { class: 'pc-panel' }, h('h3', {}, 'Available source packages'),
-      h('p', { class: 'pc-muted' }, 'Citations may be inherited; their presence does not certify current legal coverage.'),
+      h('p', { class: 'pc-muted' }, 'Only current packages can start a new case. Historical and scope-review sources remain visible for transparency; citations do not certify current legal coverage.'),
       h('details', { class: 'pc-package-row' }, h('summary', {}, 'Catalog repository, revision, and scope'),
         h('p', {}, `Repository: ${catalog.repository || 'Not supplied'}`),
         h('p', {}, `Revision: ${catalog.revision || 'Not supplied'}`),
@@ -173,12 +179,23 @@ async function loadCatalog() {
 }
 
 async function staffStart() {
+  const queryPackageId = new URLSearchParams(location.search).get('package');
+  if (validPackageId(queryPackageId)) {
+    preselectedPackageId = queryPackageId;
+    try { sessionStorage.setItem(packageSelectionKey, queryPackageId); } catch { /* Continue with the in-page selection when storage is unavailable. */ }
+  }
   try {
     const session = await requireStaff();
+    try {
+      const storedPackageId = sessionStorage.getItem(packageSelectionKey);
+      if (!preselectedPackageId && validPackageId(storedPackageId)) preselectedPackageId = storedPackageId;
+      sessionStorage.removeItem(packageSelectionKey);
+    } catch { /* Selection is optional after successful staff authentication. */ }
     applyAgencyBranding(session);
     const agency = session.agencyName || session.agency?.name;
     if (agency) document.getElementById('agency-title').textContent = `${agency} · Program cases`;
     document.getElementById('caseworker-name').textContent = session.user?.name || session.user?.email || '';
+    document.getElementById('policy-link').hidden = false;
     if (!staffSignoutWired) {
       wireSignOut(signOut);
       staffSignoutWired = true;

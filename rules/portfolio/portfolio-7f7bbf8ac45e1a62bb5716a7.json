@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-7f7bbf8ac45e1a62bb5716a7",
+  "programCode": "vt_snap",
+  "jurisdictionCode": "vt",
+  "rules": [
+    {
+      "id": "fr_vt_snap_bbce_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "vt",
+      "programCode": "vt_snap",
+      "ruleName": "Vermont SNAP — BBCE Gross Income Test (185% FPL; 3 V.S.A. § 3091)",
+      "description": "Vermont SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 185% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "3 V.S.A. § 3091; 7 CFR 273.2(j)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "37af477f8fb15bd820ffc7d0",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "01076f6d4bf7d0eee2eeb73203ab6faff0a48f4bc28a1b73620739acc790a659"
+      }
+    },
+    {
+      "id": "fr_vt_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "vt",
+      "programCode": "vt_snap",
+      "ruleName": "Vermont SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "Vermont SNAP net monthly income must not exceed 100% FPL even under BBCE. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); 3 V.S.A. § 3091",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "fb24c42d3195f9035e5e3350",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "01076f6d4bf7d0eee2eeb73203ab6faff0a48f4bc28a1b73620739acc790a659"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

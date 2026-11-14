@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-629f93d80e83f0c409cfdf8c",
+  "programCode": "nc_tanf",
+  "jurisdictionCode": "nc",
+  "rules": [
+    {
+      "id": "fr_nc_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "nc",
+      "programCode": "nc_tanf",
+      "ruleName": "North Carolina Work First — 60-Month Federal Lifetime Limit (NCGS § 108A-27)",
+      "description": "North Carolina Work First (TANF) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). NC also operates a 24-month state-funded time limit after which federal TANF-funded assistance may continue to the 60-month ceiling.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "NCGS § 108A-27; 10A NCAC 71A; 45 CFR 264.0(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NC_AXIOMS"
+      ],
+      "key": "24291a229eafd0ab382383ca",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/nc.rules.ts",
+        "sha256": "c57e30a8ee7d11a7b08c6fd39e9ce0fdfe5a35fe3e9caa668bc4c2fa41097100"
+      }
+    },
+    {
+      "id": "fr_nc_tanf_income_49fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nc",
+      "programCode": "nc_tanf",
+      "ruleName": "North Carolina Work First — Income Screen (~49% FPL; 10A NCAC 71A)",
+      "description": "North Carolina Work First payment standard income ceiling: gross monthly income must not exceed approximately 49% of the Federal Poverty Level (based on the Work First payment standard table per 10A NCAC 71A). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 49 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 49 federalPovertyLevel)))",
+      "statutoryCitation": "NCGS § 108A-27; 10A NCAC 71A; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NC_AXIOMS"
+      ],
+      "key": "3180e7f97f97f184abbcc029",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/nc.rules.ts",
+        "sha256": "c57e30a8ee7d11a7b08c6fd39e9ce0fdfe5a35fe3e9caa668bc4c2fa41097100"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

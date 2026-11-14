@@ -8,10 +8,26 @@ export async function extractStaticRules(source, filename, inheritedConstants = 
   const constants = { ...inheritedConstants };
   const unresolved = [];
   const rules = [];
+  for (const statement of ast.body) {
+    if (statement.type !== 'ImportDeclaration') continue;
+    for (const binding of statement.specifiers) {
+      if (binding.type === 'ImportSpecifier' && Object.hasOwn(inheritedConstants, binding.imported.name)) {
+        constants[binding.local.name] = inheritedConstants[binding.imported.name];
+      }
+    }
+  }
   const value = (node) => {
     if (node.type === 'Literal') return node.value;
     if (node.type === 'Identifier' && Object.hasOwn(constants, node.name)) return constants[node.name];
-    if (node.type === 'TemplateLiteral' && node.expressions.length === 0) return node.quasis[0].value.cooked;
+    if (node.type === 'TemplateLiteral') {
+      let text = node.quasis[0].value.cooked;
+      node.expressions.forEach((expression, index) => {
+        const part = value(expression);
+        if (!['string', 'number', 'boolean'].includes(typeof part)) throw new Error('Non-primitive template value');
+        text += String(part) + node.quasis[index + 1].value.cooked;
+      });
+      return text;
+    }
     if (node.type === 'UnaryExpression' && node.operator === '-' && node.argument.type === 'Literal'
       && typeof node.argument.value === 'number') return -node.argument.value;
     if (node.type === 'BinaryExpression' && node.operator === '+') {
@@ -33,7 +49,14 @@ export async function extractStaticRules(source, filename, inheritedConstants = 
       const raw = value(node.arguments[0]);
       if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw) && Number.isFinite(Date.parse(raw))) return raw;
     }
-    throw new Error(`Non-static ${node.type}`);
+    if (node.type === 'CallExpression' && node.callee.type === 'MemberExpression'
+      && !node.callee.computed && node.callee.property.name === 'join' && node.arguments.length <= 1) {
+      const items = value(node.callee.object);
+      const separator = node.arguments.length ? value(node.arguments[0]) : ',';
+      if (Array.isArray(items) && items.every((item) => ['string', 'number', 'boolean'].includes(typeof item))
+        && typeof separator === 'string' && separator.length <= 100) return items.join(separator);
+    }
+    throw new Error(`Non-static ${node.type}${node.type === 'Identifier' ? ` ${node.name}` : ''}`);
   };
   for (const statement of ast.body) {
     const declaration = statement.type === 'ExportNamedDeclaration' ? statement.declaration : statement;

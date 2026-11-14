@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-47a722aafeb3b7ad8fe5ee52",
+  "programCode": "ms_tanf",
+  "jurisdictionCode": "ms",
+  "rules": [
+    {
+      "id": "fr_ms_tanf_state_24month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ms",
+      "programCode": "ms_tanf",
+      "ruleName": "Mississippi TANF — 24-Month State Time Limit (Miss. Code Ann. § 43-17-1)",
+      "description": "Mississippi TANF imposes a 24-month cumulative state time limit on TANF cash assistance (Miss. Code Ann. § 43-17-1). This state limit is more restrictive than the federal 60-month ceiling (45 CFR 264.0(b)(1)). After 24 months, assistance terminates under the state limit; Mississippi does not provide a state-funded extension. MDHS policy implements this limit per Miss. Admin. Code § 23-101.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 24))",
+      "statutoryCitation": "Miss. Code Ann. § 43-17-1; Miss. Admin. Code § 23-101; 45 CFR 264.0(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MS_AXIOMS"
+      ],
+      "key": "585d286f7b058bf347581f27",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ms.rules.ts",
+        "sha256": "070535f54d407feae350628bf06bedc6edd832cdc5dd9e817a1135f99f353fac"
+      }
+    },
+    {
+      "id": "fr_ms_tanf_income_22fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ms",
+      "programCode": "ms_tanf",
+      "ruleName": "Mississippi TANF — Gross Income Screen (~22% FPL; MDHS TANF Payment Standard; Miss. Code Ann. § 43-17-1)",
+      "description": "Mississippi TANF gross income ceiling: gross monthly income must not exceed the MDHS TANF payment standard, which for a family of three corresponds to approximately 22% of the Federal Poverty Level ($2,072/month at 100% FPL for a 3-person household in 2025) — one of the most restrictive TANF income limits nationally. TANF grants are differential payments: benefit = standard − income. Income at or above the standard produces zero benefit and categorical ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 22 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 22 federalPovertyLevel)))",
+      "statutoryCitation": "Miss. Code Ann. § 43-17-1; Miss. Admin. Code § 23-101; Mississippi MDHS TANF Manual; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MS_AXIOMS"
+      ],
+      "key": "63823f718efc275b65f3f729",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ms.rules.ts",
+        "sha256": "070535f54d407feae350628bf06bedc6edd832cdc5dd9e817a1135f99f353fac"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

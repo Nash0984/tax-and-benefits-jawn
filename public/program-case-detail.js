@@ -1,4 +1,6 @@
 import { h } from './shared.js';
+import { policyBindingPanel } from './program-case-policy.js';
+import { decisionHistoryPanel } from './program-case-decisions.js';
 import { hasPendingPartnerEvidence, renderProgramPartnerEvidence } from './program-case-partners.js';
 
 const field = (id, title, control, hint) => h('div', { class: 'field' },
@@ -14,9 +16,9 @@ function factLabel(name) {
   return words ? words.charAt(0).toUpperCase() + words.slice(1) : name;
 }
 
-function factControl(fact, value, applicant) {
+function factControl(fact, value, applicant, policyParameter = false) {
   const id = `fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
-  const editable = !applicant || fact.editableByApplicant === true;
+  const editable = !policyParameter && (!applicant || fact.editableByApplicant === true);
   if (fact.type === 'Bool' && !editable) {
     return h('input', { class: 'input input-wide', id, name: fact.name, type: 'text', readonly: true,
       'aria-readonly': 'true', value: value === true ? 'True' : value === false ? 'False' : '' });
@@ -74,12 +76,17 @@ function packagePanel(pkg) {
 function factsPanel(view, applicant, actions, status) {
   const definitions = view.package?.requiredFacts || [];
   const controls = definitions.map((fact) => {
-    const value = view.facts?.[fact.name];
-    const editable = !applicant || fact.editableByApplicant === true;
-    const originLabel = applicant && !editable ? ' — staff-supplied policy/verified input (read-only)' : '';
-    const roleHint = fact.role === 'staff_verified_input' ? 'Staff-verified input.' : 'Reported case fact.';
+    const parameters = view.policyBinding?.snapshot?.parameters || {};
+    const policyParameter = fact.role === 'policy_parameter' && Object.hasOwn(parameters, fact.name);
+    const value = policyParameter && Object.hasOwn(parameters, fact.name) ? parameters[fact.name] : view.facts?.[fact.name];
+    const editable = !policyParameter && (!applicant || fact.editableByApplicant === true);
+    const originLabel = policyParameter ? ' — bound policy parameter (read-only)'
+      : applicant && !editable ? ' — staff-supplied policy/verified input (read-only)' : '';
+    const roleHint = policyParameter ? 'Value comes only from the bound, dated policy version.'
+      : fact.role === 'policy_parameter' ? 'Staff must verify this source-typed policy input; a dated version can bind maintained parameter values.'
+      : fact.role === 'staff_verified_input' ? 'Staff-verified input.' : 'Reported case fact.';
     const missingOrigin = applicant && !editable && (value === undefined || value === null || value === '');
-    const control = factControl(fact, value, applicant);
+    const control = factControl(fact, value, applicant, policyParameter);
     return h('div', { class: 'pc-fact' }, field(`fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`,
       `${factLabel(fact.name)}${originLabel}`, control,
       `Source symbol: ${fact.name} · Type: ${fact.type} · ${roleHint}${missingOrigin ? ' Staff must provide this value before facts can be saved.' : ''} Use the source's stated unit and meaning; do not infer a unit.`));
@@ -93,6 +100,14 @@ function factsPanel(view, applicant, actions, status) {
     event.preventDefault();
     const facts = {};
     for (const fact of definitions) {
+      const policyParameter = fact.role === 'policy_parameter'
+        && Object.hasOwn(view.policyBinding?.snapshot?.parameters || {}, fact.name);
+      if (policyParameter) {
+        const parameters = view.policyBinding?.snapshot?.parameters || {};
+        if (Object.hasOwn(parameters, fact.name)) facts[fact.name] = parameters[fact.name];
+        else if (Object.hasOwn(view.facts || {}, fact.name)) facts[fact.name] = view.facts[fact.name];
+        continue;
+      }
       const original = view.facts?.[fact.name];
       if (applicant && fact.editableByApplicant !== true) {
         if (original === undefined || original === null || original === '') {
@@ -132,7 +147,7 @@ function staffActions(view, actions, status) {
     h('option', { value: 'request_information' }, 'Request information'));
   const note = h('textarea', { class: 'input input-wide', id: 'decision-note', minlength: '10', maxlength: '1500', required: true });
   const reviewed = h('input', { type: 'checkbox', id: 'manual-reviewed' });
-  const hasManual = (view.package?.manualRules || []).length > 0;
+  const hasManual = (view.package?.manualRules || []).length > 0 || Boolean(view.package?.scopeIssue);
   const submitDecision = h('button', { class: 'button', type: 'button' }, 'Record staff decision');
   submitDecision.addEventListener('click', () => actions.decide({
     version: view.version, decision: decision.value, note: note.value.trim(), manualRulesReviewed: reviewed.checked,
@@ -221,7 +236,10 @@ function closingSections(view, applicant, actions, status) {
   const sections = [];
   if (view.decision) sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Recorded staff decision'),
     h('p', {}, `${view.decision.decision || 'Decision'} · ${view.decision.note || 'No note supplied'}`),
-    h('p', { class: 'pc-muted' }, `Recorded by ${view.decision.actor || 'staff'} · ${time(view.decision.at)} · Manual rules reviewed: ${view.decision.manualRulesReviewed ? 'Yes' : 'No'}`)));
+    h('p', { class: 'pc-muted' }, applicant ? `Recorded ${time(view.decision.at)}`
+      : `Recorded by ${view.decision.actor || 'staff'} · ${time(view.decision.at)} · Manual rules reviewed: ${view.decision.manualRulesReviewed ? 'Yes' : 'No'}`)));
+  const decisionHistory = decisionHistoryPanel(view, applicant);
+  if (decisionHistory) sections.push(decisionHistory);
   if (applicant && !view.decision && ['draft', 'provided'].includes(view.state)) {
     const attest = h('button', { class: 'button', type: 'button' }, 'Attest these facts');
     attest.addEventListener('click', () => actions.attest({ version: view.version }, attest));
@@ -253,7 +271,7 @@ function closingSections(view, applicant, actions, status) {
 }
 
 export function renderCase(view, { applicant = false, actions, status } = {}) {
-  const children = [caseHeader(view), factsPanel(view, applicant, actions, status),
+  const children = [caseHeader(view), policyBindingPanel(view, applicant, actions, status), factsPanel(view, applicant, actions, status),
     renderProgramPartnerEvidence(view, { applicant, actions })];
   if (!applicant) children.push(staffActions(view, actions, status));
   children.push(...closingSections(view, applicant, actions, status), packagePanel(view.package));

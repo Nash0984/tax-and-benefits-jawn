@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-45ab1377dfcca2cb5a33291c",
+  "programCode": "az_snap",
+  "jurisdictionCode": "az",
+  "rules": [
+    {
+      "id": "fr_az_snap_gross_income_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "az_snap",
+      "ruleName": "Arizona SNAP — Gross Income Test (185% FPL BBCE; A.R.S. § 46-292)",
+      "description": "Arizona SNAP gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 185% of the Federal Poverty Level. Arizona expanded the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "A.R.S. § 46-292; AZ DES SNAP Policy Manual; 7 CFR 273.10(e)(1)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AZ_AXIOMS"
+      ],
+      "key": "893b1394b70c4f6650acea4d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+        "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3"
+      }
+    },
+    {
+      "id": "fr_az_snap_resource_waived_bbce",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "az_snap",
+      "ruleName": "Arizona SNAP — Resource Test Waived under BBCE",
+      "description": "Arizona SNAP BBCE policy waives the standard resource test for households with income at or below 185% FPL. Encoded as a formal axiom for audit completeness.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert true)",
+      "statutoryCitation": "A.R.S. § 46-292; 7 CFR 273.2(j)(2)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AZ_AXIOMS"
+      ],
+      "key": "6fea5e7eceb43a6044cd359e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+        "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

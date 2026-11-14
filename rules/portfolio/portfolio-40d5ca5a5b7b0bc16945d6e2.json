@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-40d5ca5a5b7b0bc16945d6e2",
+  "programCode": "CROSS_ENROLLMENT_CHIP",
+  "jurisdictionCode": "UNMAPPED",
+  "rules": [
+    {
+      "id": "fr_fed_cross_chip_percent_of_fpl",
+      "ruleName": "CROSS_ENROLLMENT_CHIP: PercentOfFpl — MAGI Income as % of FPL",
+      "description": "CHIP boundary: MAGI household income expressed as a percentage of FPL. The routing decision gates on percentOfFpl <= 200 (CHIP income ceiling). Statutory anchor: 42 U.S.C. § 1397bb(b)(1)(B)(i).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "bounds_check",
+      "z3Logic": "(assert (>= percentOfFpl 0))",
+      "statutoryCitation": "42 U.S.C. § 1397bb(b)(1)(B)(i); 42 CFR § 435.1200",
+      "cfrCitation": "42 CFR § 435.1200",
+      "programCode": "CROSS_ENROLLMENT_CHIP",
+      "sourceExports": [
+        "CHIP_AXIOMS"
+      ],
+      "key": "cc08698eccd6b2c3f6fb305b",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    },
+    {
+      "id": "fr_fed_cross_chip_children_under_19",
+      "ruleName": "CROSS_ENROLLMENT_CHIP: ChildrenUnder19 — CHIP-Eligible Household Members",
+      "description": "CHIP boundary: count of household members who are children under age 19 and therefore potentially CHIP-eligible. A non-zero count is a necessary condition for CHIP referral. Statutory anchor: 42 U.S.C. § 1397bb(b)(1)(A) (Title XXI eligibility — children <19).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "bounds_check",
+      "z3Logic": "(assert (>= childrenUnder19 0))",
+      "statutoryCitation": "42 U.S.C. § 1397bb(b)(1)(A)",
+      "cfrCitation": "42 CFR § 457.310",
+      "programCode": "CROSS_ENROLLMENT_CHIP",
+      "sourceExports": [
+        "CHIP_AXIOMS"
+      ],
+      "key": "70db57d7535c84a8b4e31670",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

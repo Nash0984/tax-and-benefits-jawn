@@ -14,3 +14,9 @@ Keep isolated UI-fixture results separate from identity-provider verification. A
 **Why:** The browser-testing callback is not always available, so local fixture coverage may be the only safe automated option without changing existing accounts.
 
 **How to apply:** Keep fixture authentication inside optional test scripts and isolated stores, never in production routes. State explicitly which identity-provider behavior was not verified; do not treat synthetic fixture success as a live sign-in check.
+
+Verify continuous role-to-role journeys, not only individually rendered screens or catalog counts.
+
+**Why:** Correct API inventories and isolated page checks can coexist with broken source selection or transitions between editable staff inputs and bound policy values.
+
+**How to apply:** Exercise actual source selection, sign-in handoff, editing, binding and review in the browser when changing these contracts. Preserve the working unbound workflow while testing the governed one.

@@ -19,6 +19,13 @@ const simulationError = document.getElementById('simulation-error');
 let programs = [];
 let families = [];
 let directoryLoaded = false;
+const packageSelectionKey = 'jawn:program-package';
+const validPackageId = (value) => typeof value === 'string' && /^portfolio-[a-f0-9]{24}$/.test(value);
+
+function rememberPackageSelection(id) {
+  if (!validPackageId(id)) return;
+  try { sessionStorage.setItem(packageSelectionKey, id); } catch { /* The query parameter remains available for an authenticated visit. */ }
+}
 
 function approvedSourceUrl(value) {
   try {
@@ -106,15 +113,18 @@ function filteredPrograms() {
 
 function familyMatchesText(family, query) {
   const searchable = [family.id, family.name, family.category, family.summary, family.coverageNote,
-    ...(family.jurisdictions || [])].filter(Boolean).join(' ');
+    ...(family.jurisdictions || []),
+    ...(family.sourceWorkflows || []).flatMap((workflow) => [workflow.id, workflow.programCode, workflow.jurisdictionCode])].filter(Boolean).join(' ');
   return !query || normalized(searchable).includes(query);
 }
 
 function createFamilyCard(family, familyPrograms) {
   const available = family.status === 'listings-available' && family.instanceCount > 0;
+  const workflows = Array.isArray(family.sourceWorkflows) ? family.sourceWorkflows : [];
+  const hasWorkflows = workflows.length > 0;
   const actualCount = Number.isFinite(family.instanceCount) ? family.instanceCount : familyPrograms.length;
   const card = h('article', { class: `family-card${available ? '' : ' family-card-config'}` });
-  const status = available ? 'Local listings available' : 'Jurisdiction setup needed';
+  const status = available ? 'Local listings available' : hasWorkflows ? 'Source workflows available' : 'Jurisdiction setup needed';
   const action = available
     ? h('button', {
       class: 'family-view-button',
@@ -135,19 +145,68 @@ function createFamilyCard(family, familyPrograms) {
   card.append(
     h('div', { class: 'family-card-top' },
       h('span', { class: 'family-category' }, family.category),
-      h('span', { class: `family-status${available ? ' is-available' : ''}` }, status)),
+      h('span', { class: `family-status${available || hasWorkflows ? ' is-available' : ''}` }, status)),
     h('h3', {}, family.name),
     h('p', { class: 'family-summary' }, family.summary),
     h('p', { class: 'family-coverage' }, family.coverageNote),
     h('div', { class: 'family-card-bottom' },
       h('span', { class: 'family-listing-count' },
-        available ? `${actualCount} directory ${actualCount === 1 ? 'listing' : 'listings'}` : 'Directory coverage only'),
+        available ? `${actualCount} directory ${actualCount === 1 ? 'listing' : 'listings'}`
+          : hasWorkflows ? `${workflows.length} current source ${workflows.length === 1 ? 'workflow' : 'workflows'}` : 'Directory coverage only'),
       action),
   );
   if (family.jurisdictions?.length) {
-    card.append(h('p', { class: 'family-jurisdictions' }, `Listed jurisdictions: ${family.jurisdictions.join(', ')}`));
+    card.append(h('details', { class: 'family-jurisdictions' },
+      h('summary', {}, `${family.jurisdictions.length} jurisdictions represented`),
+      h('p', {}, family.jurisdictions.join(', '))));
   }
+  if (hasWorkflows) card.append(sourceWorkflowPicker(family, workflows));
   return card;
+}
+
+function sourceWorkflowPicker(family, workflows) {
+  const jurisdictions = [...new Set(workflows.map((item) => item.jurisdictionCode).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b));
+  const scopeId = `workflow-scope-${family.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+  const sourceId = `workflow-source-${family.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+  const scope = h('select', { class: 'filter-input', id: scopeId, required: true },
+    h('option', { value: '' }, 'Choose a jurisdiction'), jurisdictions.map((value) => h('option', { value }, value.toUpperCase())));
+  const source = h('select', { class: 'filter-input', id: sourceId, required: true, disabled: true },
+    h('option', { value: '' }, 'Choose a jurisdiction first'));
+  const launch = h('a', { class: 'family-view-button family-source-link', href: '/program-cases.html', 'aria-disabled': 'true',
+    onclick: (event) => {
+      if (!source.value || !validPackageId(source.value)) {
+        event.preventDefault();
+        source.focus();
+        return;
+      }
+      rememberPackageSelection(source.value);
+      launch.href = `/program-cases.html?package=${encodeURIComponent(source.value)}`;
+    } }, 'Open staff case workflow');
+  const updateSource = () => {
+    const matches = workflows.filter((item) => item.jurisdictionCode === scope.value);
+    source.replaceChildren(h('option', { value: '' }, matches.length ? 'Choose a source workflow' : 'No workflow for this jurisdiction'),
+      ...matches.map((item) => h('option', { value: item.id },
+        `${item.programCode} · ${item.jurisdictionCode.toUpperCase()}${item.effectiveFrom ? ` · source date ${item.effectiveFrom}` : ''}${item.manualReviewRequired ? ' · manual review' : ''} · …${item.id.slice(-8)}`)));
+    source.disabled = matches.length === 0;
+    source.value = '';
+    launch.setAttribute('aria-disabled', 'true');
+    launch.href = '/program-cases.html';
+  };
+  scope.addEventListener('change', updateSource);
+  source.addEventListener('change', () => {
+    launch.setAttribute('aria-disabled', validPackageId(source.value) ? 'false' : 'true');
+    if (validPackageId(source.value)) launch.href = `/program-cases.html?package=${encodeURIComponent(source.value)}`;
+  });
+  return h('section', { class: 'family-source-workflow', 'aria-label': `${family.name} staff source workflows` },
+    h('strong', {}, 'Agency staff · source-bound case workflow'),
+    h('p', {}, family.category === 'Tax credits'
+      ? 'Tax-credit review uses source-bound staff cases and synthetic development receipts. Keep the credit’s evidence and decision distinct from the tax return and its filing receipt.'
+      : 'Choose an exact source jurisdiction and package. A case is created only after staff submit the separate case form.'),
+    h('div', { class: 'family-workflow-controls' },
+      h('div', { class: 'filter-field' }, h('label', { for: scopeId }, 'Source jurisdiction'), scope),
+      h('div', { class: 'filter-field' }, h('label', { for: sourceId }, 'Source package'), source)),
+    launch);
 }
 
 function resetFilters() {
@@ -178,11 +237,12 @@ function render() {
     const linkedAfterScope = linked.filter((program) =>
       (!jurisdiction || program.jurisdiction === jurisdiction) &&
       (!category || program.category === category));
+    const sourceAfterScope = (family.sourceWorkflows || []).some((workflow) =>
+      !jurisdiction || String(workflow.jurisdictionCode || '').toUpperCase() === jurisdiction.toUpperCase());
     const textHit = familyMatchesText(family, query);
     const listingHit = linked.some((program) => programMatchesText(program, query));
-    const scopeHasListing = linkedAfterScope.length > 0;
-    if (jurisdiction && !scopeHasListing) return false;
-    if (category && !scopeHasListing && family.category !== category) return false;
+    if (jurisdiction && linkedAfterScope.length === 0 && !sourceAfterScope) return false;
+    if (category && linkedAfterScope.length === 0 && family.category !== category) return false;
     return textHit || listingHit || Boolean(selectedFamily);
   });
 
@@ -307,7 +367,10 @@ async function loadDirectory() {
     document.getElementById('footer-review').textContent = `Local-source review date: ${reviewed}. This is not confirmation that all national sources have been reviewed.`;
     document.getElementById('coverage-note').textContent = directory.coverageNote || '';
     populateFamilyFilter();
-    populateFilter(jurisdictionFilter, programs.map((program) => program.jurisdiction), 'All jurisdictions');
+    populateFilter(jurisdictionFilter, [
+      ...programs.map((program) => program.jurisdiction),
+      ...families.flatMap((family) => family.jurisdictions || []),
+    ], 'All jurisdictions');
     populateFilter(categoryFilter, [...programs, ...families].map((entry) => entry.category), 'All categories');
     populateSimulationPrograms();
     simulationProgram.disabled = false;

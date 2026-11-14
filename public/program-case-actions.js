@@ -9,6 +9,8 @@ export function createCaseActions({ getCase, applicant, withButton, setStatus, s
   return {
     saveFacts: (body, form) => withButton(form.querySelector('button[type="submit"]'),
       () => api(`${currentPath()}/facts`, { method: 'PUT', body }), 'Saving program facts…'),
+    bindPolicy: (body, button) => withButton(button,
+      () => api(`${currentPath()}/policy`, { method: 'POST', body }), 'Binding the active dated policy and resetting review state…'),
     evaluate: (body, button) => withButton(button,
       () => api(`${currentPath()}/evaluate`, { method: 'POST', body }), 'Checking named rules. This may take up to 30 seconds…'),
     decide: (body, button) => {

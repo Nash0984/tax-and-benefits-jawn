@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2e694f42d5eb6e8e71de30e0",
+  "programCode": "ms_snap",
+  "jurisdictionCode": "ms",
+  "rules": [
+    {
+      "id": "fr_ms_snap_gross_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ms",
+      "programCode": "ms_snap",
+      "ruleName": "Mississippi SNAP — Gross Income Test (130% FPL; Miss. Admin. Code Pt. 1, Ch. 8; No BBCE)",
+      "description": "Mississippi SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Mississippi conforms to the federal gross income standard (7 CFR 273.10(e)(1)(i)) without Broad-Based Categorical Eligibility. The resource test applies ($2,750 standard / $4,250 elderly-or-disabled; see fr_ms_snap_resource_limit). Authority: Miss. Admin. Code Pt. 1, Ch. 8; Miss. Admin. Code § 23-001. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "Miss. Admin. Code Pt. 1, Ch. 8; 7 CFR 273.10(e)(1)(i); 7 CFR 273.9",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MS_AXIOMS"
+      ],
+      "key": "8cd11e81f75eaface2836de6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ms.rules.ts",
+        "sha256": "070535f54d407feae350628bf06bedc6edd832cdc5dd9e817a1135f99f353fac"
+      }
+    },
+    {
+      "id": "fr_ms_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ms",
+      "programCode": "ms_snap",
+      "ruleName": "Mississippi SNAP — Resource Limit ($2,750; Miss. Admin. Code Pt. 1, Ch. 8; 7 CFR 273.8(b)(1))",
+      "description": "Mississippi SNAP countable liquid and non-liquid resources must not exceed $2,750 for standard households (integer cents: 275000). Households with an elderly (≥60) or disabled member qualify for the $4,250 limit (425000 cents) per 7 CFR 273.8(b)(2). Mississippi does not operate BBCE, so the federal resource test applies. Value encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "Miss. Admin. Code Pt. 1, Ch. 8; 7 CFR 273.8(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MS_AXIOMS"
+      ],
+      "key": "11c43c6821639ed3465cff1d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ms.rules.ts",
+        "sha256": "070535f54d407feae350628bf06bedc6edd832cdc5dd9e817a1135f99f353fac"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

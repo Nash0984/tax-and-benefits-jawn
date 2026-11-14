@@ -12,7 +12,7 @@ export function exactProgramInput(body, keys) {
     throw new AppError(400, 'invalid_program_case', 'Use only the named fields for this action.');
   }
 }
-export function createProgramCaseStore({ db, agencyId, catalog, clock, providerRevision }) {
+export function createProgramCaseStore({ db, agencyId, catalog, clock, providerRevision, policies }) {
   const now = () => clock().toISOString();
   const find = (id) => {
     const row = db.prepare('SELECT * FROM program_cases WHERE id=? AND agency_id=?').get(id, agencyId);
@@ -22,6 +22,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
   const currentPackage = (row) => {
     const packageValue = catalog.get(row.package_id);
     if (!packageValue || packageValue.hash !== row.package_hash) throw new AppError(409, 'program_policy_changed', 'The source package changed. Create a case against the current source version; the prior evidence remains retained.');
+    policies.requireBinding(row);
     return packageValue;
   };
   const checkVersion = (row, version) => {
@@ -38,7 +39,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         consentActive: Boolean(db.prepare(`SELECT 1 FROM partner_consents WHERE person_id=? AND partner_id=? AND revoked_at IS NULL
           AND (expires_at IS NULL OR expires_at>?)`).get(row.person_id, item.partner_id, now())) }));
   }
-  const input = (row) => ({ ...inputForProgramCase(row), partnerEvidence: evidenceFor(row) });
+  const input = (row) => ({ ...inputForProgramCase(row), policyBinding: policies.binding(row), partnerEvidence: evidenceFor(row) });
   function list(personId) {
     const where = personId === undefined ? 'agency_id=?' : 'agency_id=? AND person_id=?';
     const params = personId === undefined ? [agencyId] : [agencyId, personId];
@@ -57,9 +58,15 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         ...(run.result_json ? JSON.parse(run.result_json) : {}), errorCode: run.error_code, createdAt: run.created_at, completedAt: run.completed_at }));
     const submissions = db.prepare('SELECT id,packet_hash AS packetHash,receipt_id AS receiptId,submitted_at AS submittedAt FROM program_case_submissions WHERE case_id=? AND agency_id=? ORDER BY rowid DESC')
       .all(id, agencyId).map((submission) => ({ ...submission, status: 'accepted-synthetic', environment: 'synthetic', authorityReceipt: false }));
+    const decisions = db.prepare('SELECT decision_json FROM program_case_decisions WHERE case_id=? AND agency_id=? ORDER BY rowid DESC')
+      .all(id, agencyId).map((item) => {
+        const value = JSON.parse(item.decision_json);
+        return applicant ? { decision: value.decision, note: value.note, at: value.at } : value;
+      });
     return { id, reference: row.reference, personId: row.person_id, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
-      state: row.state, version: row.version, policyDate: row.policy_date, facts: JSON.parse(row.facts_json), package: packageSummary,
-      history, submissions, partnerEvidence: evidenceFor(row), attestation: row.attestation_json ? JSON.parse(row.attestation_json) : null,
+      state: row.state, version: row.version, policyDate: row.policy_date, policyBinding: policies.binding(row),
+      facts: JSON.parse(row.facts_json), package: packageSummary,
+      history, decisions, submissions, partnerEvidence: evidenceFor(row), attestation: row.attestation_json ? JSON.parse(row.attestation_json) : null,
       decision: row.decision_json ? JSON.parse(row.decision_json) : null, updatedAt: row.updated_at, environment: 'synthetic' };
   }
   function create(body, actor) {
@@ -78,6 +85,11 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         VALUES(?,?,?,?,?,?,?,?,?,?,?)`).run(id, agencyId, reference, `pc-${id}`, packageValue.id, packageValue.hash,
         packageValue.programCode, packageValue.jurisdictionCode, body.policyDate, now(), now());
       audit(actor, 'program.case_created', find(id), { packageId: packageValue.id, packageHash: packageValue.hash, environment: 'synthetic' });
+      const policy = policies.select(packageValue.id, body.policyDate);
+      if (policy) {
+        policies.bind(find(id), policy.id, actor);
+        db.prepare('UPDATE program_cases SET facts_json=? WHERE id=? AND agency_id=?').run(JSON.stringify(policy.parameters), id, agencyId);
+      }
     });
     return view(id);
   }
@@ -85,6 +97,10 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     exactProgramInput(body, ['version', 'facts']);
     const row = find(id); checkVersion(row, body.version);
     const packageValue = currentPackage(row);
+    const bound = policies.binding(row).snapshot;
+    if (bound && Object.entries(bound.parameters).some(([name, value]) => body.facts?.[name] !== value)) {
+      throw new AppError(409, 'program_bound_parameter_changed', 'Policy parameters come from the bound, tested version. Stage and activate a new version rather than changing them as case facts.');
+    }
     try { portfolioFactDeclarations(packageValue.encodings, body.facts); } catch {
       throw new AppError(400, 'invalid_program_facts', 'Provide exactly the required fields, using their stated types and source units.');
     }

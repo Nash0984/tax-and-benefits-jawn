@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-233989993d41e3a17c655603",
+  "programCode": "la_tanf",
+  "jurisdictionCode": "la",
+  "rules": [
+    {
+      "id": "fr_la_tanf_state_time_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "la",
+      "programCode": "la_tanf",
+      "ruleName": "Louisiana FITAP — 24-Month State Time Limit (La. R.S. § 46:231)",
+      "description": "Louisiana FITAP (TANF) state-funded time limit is 24 months within a 60-month period. La. R.S. § 46:231 and La. Admin. Code tit. 67 § 3365 set the 24-month state limit for FITAP benefits (within the federal 60-month ceiling at 45 CFR 264.0(b)(1)).",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 24))",
+      "statutoryCitation": "La. R.S. § 46:231; La. Admin. Code tit. 67 § 3365; 45 CFR 264.0(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LA_AXIOMS"
+      ],
+      "key": "bd8f9279807123b91fc3faef",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/la.rules.ts",
+        "sha256": "7b0f986634aad18fc8ff39dd57667e938c496d86f2a166607496a8f900c9110b"
+      }
+    },
+    {
+      "id": "fr_la_tanf_income_15fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "la",
+      "programCode": "la_tanf",
+      "ruleName": "Louisiana FITAP — Income Screen (~15% FPL; La. Admin. Code tit. 67 § 3365)",
+      "description": "Louisiana FITAP income ceiling: gross monthly income must not exceed approximately 15% of the Federal Poverty Level — among the most restrictive TANF income limits nationally. Payment amounts have been frozen near FY1996 levels. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 15 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 15 federalPovertyLevel)))",
+      "statutoryCitation": "La. R.S. § 46:231; La. Admin. Code tit. 67 § 3365; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LA_AXIOMS"
+      ],
+      "key": "383ad62ab84146be2c1cde9c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/la.rules.ts",
+        "sha256": "7b0f986634aad18fc8ff39dd57667e938c496d86f2a166607496a8f900c9110b"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

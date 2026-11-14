@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-1826a2b922980ca9abc5cbc1",
+  "programCode": "in_tanf",
+  "jurisdictionCode": "in",
+  "rules": [
+    {
+      "id": "fr_in_tanf_60_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "in",
+      "programCode": "in_tanf",
+      "ruleName": "Indiana TANF — Federal 60-Month Lifetime Limit (IC 12-14-28-7; 42 USC 608(a)(7))",
+      "description": "Indiana Transitional Assistance conforms to the federal 60-month lifetime limit for TANF-funded cash assistance. Indiana does not impose a shorter state time limit. IC 12-14-28-7 mirrors the federal ceiling at 42 USC 608(a)(7). Countable TANF months are tracked in FSSA Indiana Client Eligibility System (ICES).",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "IC 12-14-28-7; 42 USC 608(a)(7); 45 CFR 264.0",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "IN_AXIOMS"
+      ],
+      "key": "374632df08ec0a2873d01e7b",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/in.rules.ts",
+        "sha256": "d667f4190e95a23e6d70a6fb91759d1b4a2de2cf28e7174077270cdc1cd98c49"
+      }
+    },
+    {
+      "id": "fr_in_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "in",
+      "programCode": "in_tanf",
+      "ruleName": "Indiana TANF — Gross Income Test Against Payment Standard (470 IAC 9.1-3-4)",
+      "description": "Indiana TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=IN). Source: 470 IAC 9.1-3-4 (FSSA Division of Family Resources). Income limit ≈ 28% FPL — Indiana payment standard is relatively restrictive. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "470 IAC 9.1-3-4; IC 12-14-28-1; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "IN_AXIOMS"
+      ],
+      "key": "1f9ef8382adc2a0360227460",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/in.rules.ts",
+        "sha256": "d667f4190e95a23e6d70a6fb91759d1b4a2de2cf28e7174077270cdc1cd98c49"
+      }
+    },
+    {
+      "id": "fr_in_tanf_asset_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "in",
+      "programCode": "in_tanf",
+      "ruleName": "Indiana TANF — Countable Asset Limit $1,500 (IC 12-14-28-6; 470 IAC 9.1-3-5)",
+      "description": "Indiana TANF limits countable resources (liquid assets: cash, bank accounts, non-exempt vehicles above the first vehicle) to $1,500 (150,000 cents) per assistance unit. One vehicle is excluded per IC 12-14-28-6. Primary residence is excluded. ADR-006 integer mandate: 150,000 cents = $1,500.",
+      "eligibilityDomain": "assets",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= countableAssets 150000))",
+      "statutoryCitation": "IC 12-14-28-6; 470 IAC 9.1-3-5; 42 USC 608(a)(2)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "IN_AXIOMS"
+      ],
+      "key": "4f0a96d31cc9274a77799556",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/in.rules.ts",
+        "sha256": "d667f4190e95a23e6d70a6fb91759d1b4a2de2cf28e7174077270cdc1cd98c49"
+      }
+    },
+    {
+      "id": "fr_in_tanf_work_exempt_disability",
+      "tenantId": "us",
+      "jurisdictionCode": "in",
+      "programCode": "in_tanf",
+      "ruleName": "Indiana TANF — Work Exemption: Certified Disability (470 IAC 6-6-3(a); 42 USC 607(b)(5)(A))",
+      "description": "Indiana TANF exempts an adult recipient from work-participation requirements when the participant has a certified physical or mental disability documented and verified by FSSA. Z3 encodes: hasCertifiedDisability = 1 → workParticipationExempt must be 1. When hasCertifiedDisability = 0, the first disjunct is satisfied and no exemption is required.",
+      "eligibilityDomain": "work_requirements",
+      "ruleType": "exemption",
+      "z3Logic": "(assert (or (= hasCertifiedDisability 0) (= workParticipationExempt 1)))",
+      "statutoryCitation": "470 IAC 6-6-3(a); IC 12-14-28-5; 42 USC 607(b)(5)(A)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "IN_AXIOMS"
+      ],
+      "key": "c39ca7208c7d362438ee068f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/in.rules.ts",
+        "sha256": "d667f4190e95a23e6d70a6fb91759d1b4a2de2cf28e7174077270cdc1cd98c49"
+      }
+    },
+    {
+      "id": "fr_in_tanf_work_exempt_infant",
+      "tenantId": "us",
+      "jurisdictionCode": "in",
+      "programCode": "in_tanf",
+      "ruleName": "Indiana TANF — Work Exemption: Caretaker of Child Under 12 Months (470 IAC 6-6-3(b); 42 USC 607(b)(5)(B))",
+      "description": "Indiana TANF exempts a single caretaker from work-participation requirements when the youngest child in the household is under 12 months of age (infantAgeMonths ≤ 11). Z3 encodes: (infantAgeMonths ≤ 11) → workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)).",
+      "eligibilityDomain": "work_requirements",
+      "ruleType": "exemption",
+      "z3Logic": "(assert (or (> infantAgeMonths 11) (= workParticipationExempt 1)))",
+      "statutoryCitation": "470 IAC 6-6-3(b); IC 12-14-28-5; 42 USC 607(b)(5)(B)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "IN_AXIOMS"
+      ],
+      "key": "123e5d8be936bd2977df4f84",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/in.rules.ts",
+        "sha256": "d667f4190e95a23e6d70a6fb91759d1b4a2de2cf28e7174077270cdc1cd98c49"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

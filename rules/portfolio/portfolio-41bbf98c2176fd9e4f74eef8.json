@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-41bbf98c2176fd9e4f74eef8",
+  "programCode": "nyc_sna",
+  "jurisdictionCode": "nyc",
+  "rules": [
+    {
+      "id": "fr_nyc_sna_cash_24month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "nyc",
+      "programCode": "nyc_sna",
+      "ruleName": "NYC Safety Net Assistance — 24-Month Cash Benefit Limit (NY SSL §§ 157–165; 18 NYCRR § 352.2)",
+      "description": "NYC Safety Net Assistance (SNA) cash benefits are limited to 24 countable months over a lifetime, per 18 NYCRR § 352.2. After exhausting the 24-month cash SNA limit, households transition to non-cash SNA — direct vendor payments for rent and utilities administered by NYC HRA — with no further time limit. SNA is 100% state-funded (NY SSL § 157) and is NOT subject to the 60-month federal TANF lifetime limit (42 U.S.C. § 608(a)(7)), which applies only to federally- funded assistance. NYC SNA replaces the TANF Family Assistance category for adults without dependent children and for families who have exhausted their 60-month Family Assistance (FA) entitlement. NYC HRA is the administering district; OTDA sets statewide SNA policy and hears fair hearings (OTDA 09-ADM-14). The Z3 assertion: snaCountableMonths ≤ 24 (integer comparison; dimensionless).",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= snaCountableMonths 24))",
+      "statutoryCitation": "NY SSL §§ 157–165; NY SSL § 62; 18 NYCRR § 352.2; 18 NYCRR Part 352; OTDA 09-ADM-14",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NYC_AXIOMS"
+      ],
+      "key": "71ab36e2be1dd1f07627499f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/nyc.rules.ts",
+        "sha256": "bf55c988862bcb9fca1c07cd7be9a883829ed5dbe1138aca62a32f3a6e152855"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

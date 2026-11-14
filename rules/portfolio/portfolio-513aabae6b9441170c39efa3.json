@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-513aabae6b9441170c39efa3",
+  "programCode": "ks_snap",
+  "jurisdictionCode": "ks",
+  "rules": [
+    {
+      "id": "fr_ks_snap_gross_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ks",
+      "programCode": "ks_snap",
+      "ruleName": "Kansas SNAP — Gross Income Test (130% FPL; K.A.R. 30-4-44; No BBCE)",
+      "description": "Kansas SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Kansas conforms to the federal gross income standard (7 CFR 273.10(e)(1)(i)) without Broad-Based Categorical Eligibility. The resource test applies ($2,750 standard / $4,250 elderly-or-disabled; see fr_ks_snap_resource_limit). Authority: K.A.R. 30-4-44 (Kansas Economic and Employment Services Manual, KEESM). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "K.A.R. 30-4-44; 7 CFR 273.10(e)(1)(i); 7 CFR 273.9",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "KS_AXIOMS"
+      ],
+      "key": "49aeaae34e4674bc09c4a426",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ks.rules.ts",
+        "sha256": "fff87de3ecac6667838db84f12d29781a816d676aa2234deb4bac24e243cb054"
+      }
+    },
+    {
+      "id": "fr_ks_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ks",
+      "programCode": "ks_snap",
+      "ruleName": "Kansas SNAP — Resource Limit ($2,750; K.A.R. 30-4-44; 7 CFR 273.8(b)(1))",
+      "description": "Kansas SNAP countable liquid and non-liquid resources must not exceed $2,750 for standard households (integer cents: 275000). Households with an elderly (≥60) or disabled member qualify for the $4,250 limit (425000 cents) per 7 CFR 273.8(b)(2). Kansas does not operate BBCE, so the federal resource test applies. Value encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "K.A.R. 30-4-44; 7 CFR 273.8(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "KS_AXIOMS"
+      ],
+      "key": "218808b3e8213497c3634973",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ks.rules.ts",
+        "sha256": "fff87de3ecac6667838db84f12d29781a816d676aa2234deb4bac24e243cb054"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

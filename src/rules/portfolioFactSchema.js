@@ -13,7 +13,8 @@ export function portfolioFactMetadata(name) {
   const count = /CountableMonths$|Count$/.test(name) || name === 'totalTanfMonthsReceived';
   return {
     editableByApplicant: REPORTED_INCOME.has(name),
-    role: REPORTED_INCOME.has(name) ? 'reported_case_fact' : 'staff_verified_input',
+    role: REPORTED_INCOME.has(name) ? 'reported_case_fact' : POSITIVE_PARAMETERS.has(name) || name === 'tanfPaymentStandard'
+      ? 'policy_parameter' : 'staff_verified_input',
     partnerAssertable: PARTNER_CASE_FACTS.has(name),
     // A zero poverty/median-income input is unresolved, not a usable policy
     // parameter. Counts cannot be negative; no benefit amount is invented here.

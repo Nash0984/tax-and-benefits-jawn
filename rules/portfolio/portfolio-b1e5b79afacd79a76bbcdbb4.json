@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-b1e5b79afacd79a76bbcdbb4",
+  "programCode": "COOK_SENIOR_EXEMPTION",
+  "jurisdictionCode": "cook",
+  "rules": [
+    {
+      "id": "fr_chi_cook_senior_exemption_age",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_EXEMPTION",
+      "ruleName": "Cook County Senior Exemption — Age Test (35 ILCS 200/15-170(a))",
+      "description": "Cook County Senior Exemption: the applicant must be age 65 or older as of January 1 of the assessment year (age ≥ 65). This exemption reduces the EAV by $8,000. Surviving spouses under 65 are not eligible for the Senior Exemption; they may qualify for the Surviving Spouse Exemption (35 ILCS 200/15-175). 35 ILCS 200/15-170(a).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= age 65))",
+      "statutoryCitation": "35 ILCS 200/15-170(a)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "f953eb0d6d2143864ebea626",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_cook_senior_exemption_primary_residence",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_EXEMPTION",
+      "ruleName": "Cook County Senior Exemption — Primary Residence Test (35 ILCS 200/15-170(b))",
+      "description": "Cook County Senior Exemption: the property must be the applicant's primary residence in Cook County as of January 1 of the assessment year (isPrimaryResidence = true). A senior who owns multiple properties may claim the exemption only on the property that is their primary domicile. 35 ILCS 200/15-170(b).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isPrimaryResidence true))",
+      "statutoryCitation": "35 ILCS 200/15-170(b)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "8b409fe4574c500d88630d01",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_cook_senior_exemption_income",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_EXEMPTION",
+      "ruleName": "Cook County Senior Exemption — Income Limit $65,000 (35 ILCS 200/15-170(c))",
+      "description": "Cook County Senior Exemption: total gross annual household income must not exceed $65,000 (grossAnnualIncomeCents ≤ 6500000). This is the same statutory dollar threshold as the Senior Freeze (35 ILCS 200/15-172(d)) but encoded as a separate axiom (fr_chi_cook_senior_exemption_income) with its own solver_runs entry so that income violations are attributed to the correct program in the audit trail. Integer-cent convention per ADR-006. 35 ILCS 200/15-170(c).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= grossAnnualIncomeCents 6500000))",
+      "statutoryCitation": "35 ILCS 200/15-170(c)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "fbe64ac9a9715d6792c749a7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

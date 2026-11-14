@@ -1,7 +1,15 @@
-export function registerProgramCaseRoutes({ route, publicRoute, personRoute, cases, readJson }) {
+export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases, readJson }) {
   const base = '/api/program-cases';
   const item = `${base}/([a-f0-9-]{36})`;
   route('GET', `${base}/catalog`, async () => ({ status: 200, body: cases.catalog() }));
+  route('GET', `${base}/policies`, async () => ({ status: 200, body: cases.policyList() }));
+  const policies = '/api/admin/program-policies';
+  adminRoute('POST', policies, async (_match, request, user) => ({ status: 201, body: cases.policyStage(await readJson(request), user) }));
+  for (const action of ['test', 'activate']) {
+    adminRoute('POST', `${policies}/([a-f0-9-]{36})/${action}`, async (match, request, user) => ({
+      status: 200, body: await cases[action === 'test' ? 'policyTest' : 'policyActivate'](match[1], await readJson(request), user),
+    }));
+  }
   route('GET', base, async () => ({ status: 200, body: cases.list() }));
   route('POST', base, async (_match, request, user) => ({ status: 201, body: cases.create(await readJson(request), user) }));
   route('GET', item, async (match) => ({ status: 200, body: cases.read(match[1]) }));
@@ -12,6 +20,7 @@ export function registerProgramCaseRoutes({ route, publicRoute, personRoute, cas
     }));
   }
   route('POST', `${item}/access-code`, async (match, _request, user) => ({ status: 201, body: cases.issueCode(match[1], user) }));
+  route('POST', `${item}/policy`, async (match, request, user) => ({ status: 200, body: cases.bindPolicy(match[1], await readJson(request), user) }));
   publicRoute('POST', '/api/partner/program-evidence', async (_match, request) => ({ status: 201, body: cases.submitPartnerEvidence(await readJson(request)) }));
   route('POST', `${item}/partner-evidence/([a-f0-9-]{36})/review`, async (match, request, user) => ({
     status: 200, body: cases.reviewPartnerEvidence(match[1], match[2], await readJson(request), user),

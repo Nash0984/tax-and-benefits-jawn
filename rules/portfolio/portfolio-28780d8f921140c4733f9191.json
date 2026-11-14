@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-28780d8f921140c4733f9191",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_doc_utility_bill_60d",
+      "jurisdictionCode": "pa",
+      "programCode": "LIHEAP",
+      "ruleName": "PA/PHL LIHEAP Utility Bill Recency — 60-Day Window",
+      "description": "Pennsylvania and Philadelphia LIHEAP program requires utility bills to be no more than 60 calendar days old at time of application. This stricter window overrides the 90-day federal fallback (fr_fed_doc_utility_bill_90d) for PA/PHL jurisdictions.",
+      "eligibilityDomain": "document_validation",
+      "ruleType": "recency_check",
+      "z3Logic": "(assert (<= documentAgeDays 60))",
+      "statutoryCitation": "55 Pa. Code § 601.31; PA DHS LIHEAP Manual",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "946771955fae8865c8df99f3",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

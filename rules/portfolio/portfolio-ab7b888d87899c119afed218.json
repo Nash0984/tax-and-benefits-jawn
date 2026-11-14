@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-ab7b888d87899c119afed218",
+  "programCode": "CHI_EMERGENCY_AID",
+  "jurisdictionCode": "chi",
+  "rules": [
+    {
+      "id": "fr_chi_emergency_aid_income_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "chi",
+      "programCode": "CHI_EMERGENCY_AID",
+      "ruleName": "CHI DFSS Emergency Aid — Gross Income Test (200% FPL; MCC § 2-200-010)",
+      "description": "Chicago DFSS Emergency Assistance one-time payment: household gross monthly income must not exceed 200% of the Federal Poverty Level. Program covers rent arrears, utility shutoff prevention, and basic needs for households facing an acute crisis. Administered by the Chicago Department of Family and Support Services (DFSS). Both the income test (this axiom) and the documented-emergency flag (fr_chi_emergency_aid_documented_emergency) must be satisfied for eligibility. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "MCC § 2-200-010 (DFSS enabling ordinance)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CHI_AXIOMS"
+      ],
+      "key": "35f93b4a347ad96cce432b4b",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi.rules.ts",
+        "sha256": "4067499b62cf3d8057cffb68c57769507952830aa55c862a15278ee9db88aa28"
+      }
+    },
+    {
+      "id": "fr_chi_emergency_aid_documented_emergency",
+      "tenantId": "us",
+      "jurisdictionCode": "chi",
+      "programCode": "CHI_EMERGENCY_AID",
+      "ruleName": "CHI DFSS Emergency Aid — Documented Emergency Required (MCC § 2-200-010)",
+      "description": "Chicago DFSS Emergency Assistance requires documentation of an acute emergency condition (risk of eviction, imminent utility shutoff, or inability to meet basic needs). The boolean flag documentedEmergency must be true. Screener collects emergency type and supporting documentation before the Z3 solver is invoked. This axiom enforces the documented-emergency precondition as a formal boolean constraint alongside the income test (fr_chi_emergency_aid_income_200fpl). Both axioms must be simultaneously satisfied (SAT) for eligibility.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert documentedEmergency)",
+      "statutoryCitation": "MCC § 2-200-010 (DFSS enabling ordinance)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CHI_AXIOMS"
+      ],
+      "key": "8c484ce45366ca141e9585dc",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi.rules.ts",
+        "sha256": "4067499b62cf3d8057cffb68c57769507952830aa55c862a15278ee9db88aa28"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

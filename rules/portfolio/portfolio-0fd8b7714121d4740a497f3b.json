@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0fd8b7714121d4740a497f3b",
+  "programCode": "COOK_HOMEOWNER_EXEMPTION",
+  "jurisdictionCode": "cook",
+  "rules": [
+    {
+      "id": "fr_chi_cook_homeowner_exemption_owner_occupied",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_HOMEOWNER_EXEMPTION",
+      "ruleName": "Cook County Homeowner Exemption — Owner-Occupancy Test (35 ILCS 200/15-175(a))",
+      "description": "Cook County Homeowner Exemption: the property must be owner-occupied by the applicant (isOwnerOccupied = true). This exemption reduces the Equalized Assessed Value (EAV) by $10,000. Rental properties, commercial properties, and properties not occupied by the owner are ineligible. 35 ILCS 200/15-175(a).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isOwnerOccupied true))",
+      "statutoryCitation": "35 ILCS 200/15-175(a)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "f1e27057776bc20e1ca63110",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_cook_homeowner_exemption_primary_residence",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_HOMEOWNER_EXEMPTION",
+      "ruleName": "Cook County Homeowner Exemption — Primary Residence Test (35 ILCS 200/15-175(b))",
+      "description": "Cook County Homeowner Exemption: the property must be the applicant's primary residence as of January 1 of the assessment tax year (isPrimaryResidence = true). The January 1 ownership and occupancy snapshot date is statutory under 35 ILCS 200/9-175. 35 ILCS 200/15-175(b).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isPrimaryResidence true))",
+      "statutoryCitation": "35 ILCS 200/15-175(b)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "717d878717a289ccb30f38d8",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

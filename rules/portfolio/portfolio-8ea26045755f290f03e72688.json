@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-8ea26045755f290f03e72688",
+  "programCode": "nd_tanf",
+  "jurisdictionCode": "nd",
+  "rules": [
+    {
+      "id": "fr_nd_tanf_60_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "nd",
+      "programCode": "nd_tanf",
+      "ruleName": "North Dakota TANF — Federal 60-Month Lifetime Limit (N.D. Admin. Code 75-02-01.2)",
+      "description": "North Dakota TANF conforms to the federal 60-month lifetime limit. N.D. Admin. Code ch. 75-02-01.2 applies the federal ceiling (42 USC 608(a)(7)). North Dakota does not impose a shorter state time limit. Countable TANF months tracked in TEEM.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= ndTanfCountableMonths 60))",
+      "statutoryCitation": "N.D. Admin. Code ch. 75-02-01.2; 42 USC 608(a)(7); 45 CFR 264.0",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "084643e7719292f05c43aea8",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "01076f6d4bf7d0eee2eeb73203ab6faff0a48f4bc28a1b73620739acc790a659"
+      }
+    },
+    {
+      "id": "fr_nd_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "nd",
+      "programCode": "nd_tanf",
+      "ruleName": "North Dakota TANF — Gross Income Test Against Payment Standard (N.D. Admin. Code 75-02-01.2-65)",
+      "description": "North Dakota TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=ND). Source: N.D. Admin. Code 75-02-01.2-65 (NDDHS). Income limit ≈ 40% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "N.D. Admin. Code 75-02-01.2-65; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "cc28746d2673b1643d45846a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "01076f6d4bf7d0eee2eeb73203ab6faff0a48f4bc28a1b73620739acc790a659"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-91f24c818dc96139ed1142e4",
+  "programCode": "PA_TANF",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_tanf_income_185fpl",
+      "jurisdictionCode": "pa",
+      "programCode": "PA_TANF",
+      "ruleName": "PA TANF Income Test — 185% FPL (55 Pa. Code § 141.21)",
+      "description": "Pennsylvania TANF (TANF Cash): gross monthly income must not exceed 185% of the Federal Poverty Level for the household size. Pennsylvania sets a gross income test at 185% FPL before applying the net income test and payment standard. Cross-multiplication: 100 * monthlyGrossIncome ≤ 185 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Policy authority: 55 Pa. Code § 141.21; PA DHS TANF State Plan FY2026.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "55 Pa. Code § 141.21; 45 CFR § 261.2; 42 U.S.C. § 601",
+      "sourceExports": [
+        "PA_STATE_PROGRAM_AXIOMS"
+      ],
+      "key": "b28ca1b311c87f254982820d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/pa-programs.rules.ts",
+        "sha256": "186bbdcebdd435c9c19225a460596076dfdfd0a089b38d8c74151528612d359b"
+      }
+    },
+    {
+      "id": "fr_pa_tanf_lifetime_limit",
+      "jurisdictionCode": "pa",
+      "programCode": "PA_TANF",
+      "ruleName": "PA TANF Federal Lifetime Limit — 60 Months (42 U.S.C. § 608(a)(7))",
+      "description": "Pennsylvania TANF: no adult may receive federally funded TANF assistance for more than 60 cumulative months. Pennsylvania does not operate a state-funded extension beyond the federal 60-month limit. Variable: tanfCountableMonths (dimensionless integer counting months of federal TANF receipt across all states). Authority: 42 U.S.C. § 608(a)(7); 45 CFR § 264.1; 55 Pa. Code § 141.71.",
+      "eligibilityDomain": "temporal",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "42 U.S.C. § 608(a)(7); 45 CFR § 264.1; 55 Pa. Code § 141.71",
+      "sourceExports": [
+        "PA_STATE_PROGRAM_AXIOMS"
+      ],
+      "key": "8586ac0ec46ed423a3484ff1",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/pa-programs.rules.ts",
+        "sha256": "186bbdcebdd435c9c19225a460596076dfdfd0a089b38d8c74151528612d359b"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

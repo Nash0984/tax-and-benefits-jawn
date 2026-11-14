@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-5e743641b1f7c1d4011f697b",
+  "programCode": "TAX_LLC",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_tax_llc_magi_ceiling",
+      "jurisdictionCode": "us",
+      "programCode": "TAX_LLC",
+      "ruleName": "Lifetime Learning Credit MAGI Ceiling (IRC § 25A(d)(2)) — MFJ $180,000",
+      "description": "Lifetime Learning Credit: the credit phases out for single filers with MAGI above $80,000 and is fully phased out at $90,000. For married filing jointly the phase-out range is $160,000–$180,000. This rule encodes the MFJ complete phase-out ceiling. Credit: 20% of up to $10,000 in qualified expenses (max $2,000/return, no year limit). Threshold is in integer cents (18,000,000). Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= adjustedGrossIncome 18000000))",
+      "statutoryCitation": "IRC § 25A(d)(2); Rev. Proc. 2024-40",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "88bb251428e0bc150a7dfbe1",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    },
+    {
+      "id": "fr_tax_llc_education_expenses",
+      "jurisdictionCode": "us",
+      "programCode": "TAX_LLC",
+      "ruleName": "Lifetime Learning Credit Qualified Education Expenses > 0 (IRC § 25A(c)(1))",
+      "description": "Lifetime Learning Credit: the filer must have paid at least $1 in qualified tuition and related expenses at an eligible educational institution during the tax year. Unlike the AOC, the LLC applies to any year of post-secondary education and to courses taken to acquire or improve job skills (IRC § 25A(c)(1)). Variable: qualifiedEducationExpenses (cents integer, lowercased from QualifiedEducationExpenses predicate asserted by createTaxAssertions).",
+      "eligibilityDomain": "eligibility",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (> qualifiedEducationExpenses 0))",
+      "statutoryCitation": "IRC § 25A(c)(1)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "6d5ad54dffd24efabb88e284",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

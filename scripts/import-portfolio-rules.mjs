@@ -9,9 +9,22 @@ if (!repositoryDirectory) throw new Error('Pass the checked-out jawnarch reposit
 const root = resolve(repositoryDirectory);
 const revision = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error('An exact Git revision is required.');
-const family = join(root, 'artifacts/jawn-iee/source/engine/policy/governedRules');
+const families = {
+  governed: ['artifacts/jawn-iee/source/engine/policy/governedRules', 'ruleTypes.ts'],
+  axioms: ['artifacts/jawn-iee/source/api/db/authority/sources/axiomData', 'ga.rules.ts'],
+};
+const familyName = process.argv[3] ?? 'governed';
+if (!Object.hasOwn(families, familyName)) throw new Error('Choose governed or axioms as the source family.');
+const [familyPath, constantsFile] = families[familyName];
+const family = join(root, familyPath);
 const digest = (text) => createHash('sha256').update(text).digest('hex');
-const types = await extractStaticRules(await readFile(join(family, 'ruleTypes.ts'), 'utf8'), 'ruleTypes.ts');
+const types = await extractStaticRules(await readFile(join(family, constantsFile), 'utf8'), constantsFile);
+if (familyName === 'axioms') {
+  const governed = join(root, families.governed[0]);
+  const bindings = await extractStaticRules(await readFile(join(governed, 'ruleTypes.ts'), 'utf8'), 'ruleTypes.ts');
+  const wic = await extractStaticRules(await readFile(join(governed, 'wicRules.ts'), 'utf8'), 'wicRules.ts', bindings.constants);
+  Object.assign(types.constants, wic.constants);
+}
 const output = resolve('rules/portfolio');
 await mkdir(output, { recursive: true });
 let priorManifest = null;
@@ -36,7 +49,7 @@ async function inspect(directory) {
       }
       const program = String(rule.programCode ?? 'UNMAPPED');
       const jurisdiction = String(rule.jurisdictionCode ?? 'UNMAPPED');
-      const key = `${program}:${jurisdiction}`;
+      const key = familyName === 'axioms' ? `${program}:${jurisdiction}:${rule.effectiveDate ?? 'unspecified'}` : `${program}:${jurisdiction}`;
       if (!groups.has(key)) groups.set(key, { programCode: program, jurisdictionCode: jurisdiction, rules: [] });
       const { sourceExport, ...definition } = rule;
       const ruleKey = digest(`${sourcePath}\n${JSON.stringify(definition)}`).slice(0, 24);
@@ -55,7 +68,8 @@ async function inspect(directory) {
 await inspect(family);
 const packages = [];
 for (const [key, group] of [...groups.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-  const id = `portfolio-${digest(`${revision}:${key}`).slice(0, 24)}`;
+  const identity = familyName === 'governed' ? `${revision}:${key}` : `${revision}:${familyName}:${key}:${digest(JSON.stringify(group))}`;
+  const id = `portfolio-${digest(identity).slice(0, 24)}`;
   const body = { schemaVersion: 'portfolio-rules-v1', id, ...group, provenanceStatus: 'inherited-source',
     legalCoverage: 'Imported encodings and citations are preserved; execution does not establish complete or current legal coverage.' };
   const text = `${JSON.stringify(body, null, 2)}\n`;
@@ -68,14 +82,21 @@ for (const [key, group] of [...groups.entries()].sort(([a], [b]) => a.localeComp
   packages.push({ id, file: filename, programCode: group.programCode, jurisdictionCode: group.jurisdictionCode,
     ruleCount: group.rules.length, sha256: digest(text) });
 }
+const otherCurrent = [];
+const priorCurrent = new Set(priorManifest?.currentPackageIds ?? priorManifest?.packages.map((item) => item.id) ?? []);
+for (const entry of priorManifest?.packages ?? []) {
+  if (!priorCurrent.has(entry.id)) continue;
+  const value = JSON.parse(await readFile(join(output, entry.file), 'utf8'));
+  if (!value.rules.every((rule) => rule.source.path.startsWith(`${relative(root, family)}/`))) otherCurrent.push(entry.id);
+}
 const manifest = { schemaVersion: 'portfolio-manifest-v1', repository: 'Nash0984/jawnarch', revision,
   sourceFamily: relative(root, family), inspectionScope: 'Every nested TypeScript file in this specific source family; not the entire portfolio.',
-  currentPackageIds: packages.map((item) => item.id),
+  currentPackageIds: [...new Set([...packages.map((item) => item.id), ...otherCurrent])],
   packages: [...packages, ...(priorManifest?.packages ?? []).filter((old) => !packages.some((item) => item.id === old.id))],
   inspected,
   inspectionHistory: [...(priorManifest?.inspectionHistory ?? []),
-    ...(priorManifest && priorManifest.revision !== revision
-      && !(priorManifest.inspectionHistory ?? []).some((item) => item.revision === priorManifest.revision)
+    ...(priorManifest && (priorManifest.revision !== revision || priorManifest.sourceFamily !== relative(root, family))
+      && !(priorManifest.inspectionHistory ?? []).some((item) => item.revision === priorManifest.revision && item.sourceFamily === priorManifest.sourceFamily)
       ? [{ revision: priorManifest.revision, sourceFamily: priorManifest.sourceFamily, inspected: priorManifest.inspected }] : [])],
 };
 await writeFile(join(output, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);

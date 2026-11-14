@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-31d4f7a3b3b4b506605a8b3f",
+  "programCode": "co_tanf",
+  "jurisdictionCode": "co",
+  "rules": [
+    {
+      "id": "fr_co_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "co",
+      "programCode": "co_tanf",
+      "ruleName": "Colorado Works — 48-Month State Lifetime Limit (CRS § 26-2-714(4))",
+      "description": "Colorado Works (TANF) state lifetime limit is 48 months — more restrictive than the federal 60-month ceiling. CRS § 26-2-714(4) sets the Colorado limit at 48 countable months.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 48))",
+      "statutoryCitation": "CRS § 26-2-714(4); 9 CCR 2503-6 § 3.400; 45 CFR 264.0(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CO_AXIOMS"
+      ],
+      "key": "a5294012f0e69d859f1e0c71",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/co.rules.ts",
+        "sha256": "3c30d9024f945c4b66147e56c71f183ea676db9298ae008e65dd69e2173630a2"
+      }
+    },
+    {
+      "id": "fr_co_tanf_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "co",
+      "programCode": "co_tanf",
+      "ruleName": "Colorado Works — Income Screen (130% FPL; 9 CCR 2503-6 § 3.400)",
+      "description": "Colorado Works (TANF) categorical income ceiling: gross monthly income must not exceed 130% of the Federal Poverty Level — among the most generous TANF income limits nationally. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "CRS § 26-2-714; 9 CCR 2503-6 § 3.400; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CO_AXIOMS"
+      ],
+      "key": "98212b246565a54f434e64f2",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/co.rules.ts",
+        "sha256": "3c30d9024f945c4b66147e56c71f183ea676db9298ae008e65dd69e2173630a2"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

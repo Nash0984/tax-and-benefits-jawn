@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-179e8cf13594f9d47b1a3558",
+  "programCode": "ca_snap",
+  "jurisdictionCode": "ca",
+  "rules": [
+    {
+      "id": "fr_ca_snap_bbce_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ca",
+      "programCode": "ca_snap",
+      "ruleName": "California CalFresh — BBCE Gross Income Test (200% FPL; MPP § 63-402.212)",
+      "description": "California CalFresh (SNAP) uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level — higher than the federal 130% FPL standard. BBCE eliminates the asset test for qualifying households (7 CFR 273.2(j); CDSS ACL 20-119). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "MPP § 63-402.212; 7 CFR 273.2(j); CDSS ACL 20-119",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CA_AXIOMS"
+      ],
+      "key": "2b5ba4f1131d6d9a1bda27a6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ca.rules.ts",
+        "sha256": "02acdda02536519e8daa3484357fbdcdcfa1733922e17060ce71b648270efeb1"
+      }
+    },
+    {
+      "id": "fr_ca_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ca",
+      "programCode": "ca_snap",
+      "ruleName": "California CalFresh — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "California CalFresh (SNAP) net monthly income (after all allowable deductions) must not exceed 100% of the Federal Poverty Level. California applies the standard federal net income test even under BBCE — BBCE eliminates the resource test but not the net income floor. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); MPP § 63-402.212; CDSS ACL 20-119",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CA_AXIOMS"
+      ],
+      "key": "422ae4a66778982f78f403a5",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ca.rules.ts",
+        "sha256": "02acdda02536519e8daa3484357fbdcdcfa1733922e17060ce71b648270efeb1"
+      }
+    },
+    {
+      "id": "fr_ca_snap_resource_waived_bbce",
+      "tenantId": "us",
+      "jurisdictionCode": "ca",
+      "programCode": "ca_snap",
+      "ruleName": "California CalFresh — Resource Test Waived Under BBCE (7 CFR 273.2(j); MPP § 63-402.212)",
+      "description": "California CalFresh (SNAP) BBCE eliminates the standard SNAP resource test ($2,750 / $4,250 elderly-or-disabled per 7 CFR 273.8(b)) for qualifying households. Authority: CDSS ACL 20-119; 7 CFR 273.2(j). Z3 encodes the waiver directly, without a numeric sentinel, so no resource-denial constraint is evaluated for BBCE-eligible households.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert true)",
+      "statutoryCitation": "7 CFR 273.2(j); 7 CFR 273.8(b); MPP § 63-402.212; CDSS ACL 20-119",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CA_AXIOMS"
+      ],
+      "key": "e6e9d714980846b09d85ca6e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ca.rules.ts",
+        "sha256": "02acdda02536519e8daa3484357fbdcdcfa1733922e17060ce71b648270efeb1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

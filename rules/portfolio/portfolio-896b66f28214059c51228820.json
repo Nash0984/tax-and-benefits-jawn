@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-896b66f28214059c51228820",
+  "programCode": "TANF",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_tanf_lifetime_limit",
+      "jurisdictionCode": "us",
+      "programCode": "TANF",
+      "ruleName": "TANF 60-Month Federal Lifetime Limit",
+      "description": "Federal funds may not be used to provide TANF assistance to a family that includes an adult who has received TANF assistance for 60 or more countable months. States may impose shorter limits. Hardship exemptions may extend assistance for up to 20% of caseload.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "45 CFR 264.0; 42 U.S.C. § 608(a)(7)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "71768a9f1aa07e4e82323394",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    },
+    {
+      "id": "fr_fed_tanf_fvo_exemption",
+      "jurisdictionCode": "us",
+      "programCode": "TANF",
+      "ruleName": "TANF Family Violence Option (FVO) — Work, Child Support, and Time Limit Exemptions",
+      "description": "When a Family Violence Option waiver is active, three TANF requirements are waived: (1) work participation hours requirement is set to zero (adult is exempt); (2) child support cooperation requirement is suppressed; (3) the current month is excluded from the federal 60-month lifetime clock (tolled). States must screen TANF applicants for domestic violence and grant waivers when compliance would make it more difficult for victims to escape violence or would unfairly penalize them. Formal axiom: Implies(fvo_waiver_active, And(work_exempt, child_support_cooperation_exempt, time_limit_tolled)).",
+      "eligibilityDomain": "exemptions",
+      "ruleType": "exemption",
+      "z3Logic": "(assert (=> fvoWaiverActive (and workExempt childSupportCooperationExempt timeLimitTolled)))",
+      "statutoryCitation": "42 U.S.C. § 608(a)(7)(C); 45 CFR § 260.52",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "c523fd7df276e69d6ce13957",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    },
+    {
+      "id": "fr_fed_tanf_hardship_nested_tolling",
+      "jurisdictionCode": "us",
+      "programCode": "TANF",
+      "ruleName": "TANF Hardship Exemption — Nested Time-Limit Tolling Chain (42 U.S.C. § 608(a)(7)(C))",
+      "description": "The TANF hardship exemption creates a two-level implication chain: when a hardship exemption is active (hardshipExemptionActive), any month in which the 60-month limit is reached (timeLimitReached) must have that month excluded from the federal clock (timeLimitTolled). States may exempt up to 20% of their caseload from the federal time limit via hardship provisions per 42 U.S.C. § 608(a)(7)(C). Exercises nested implication: (=> condA (=> condB consequent)).",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "exemption",
+      "z3Logic": "(assert (=> hardshipExemptionActive (=> timeLimitReached timeLimitTolled)))",
+      "statutoryCitation": "42 U.S.C. § 608(a)(7)(C); 45 CFR § 264.0; 45 CFR § 261.52",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "bd4fa72b588a1da76534c651",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

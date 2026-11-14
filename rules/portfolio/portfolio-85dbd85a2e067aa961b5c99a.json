@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-85dbd85a2e067aa961b5c99a",
+  "programCode": "MD_SNAP",
+  "jurisdictionCode": "md",
+  "rules": [
+    {
+      "id": "fr_md_snap_gross_income_200fpl",
+      "jurisdictionCode": "md",
+      "programCode": "MD_SNAP",
+      "ruleName": "MD SNAP Gross Income Test — 200% FPL (BBCE, COMAR 07.03.17.04)",
+      "description": "Maryland SNAP: under Broad-Based Categorical Eligibility (BBCE), gross monthly income must not exceed 200% of the Federal Poverty Level for the household size. Maryland has elected BBCE per 7 CFR 273.2(j), raising the federal 130% FPL gross income limit to 200% FPL. Cross-multiplication: 100 * monthlyGrossIncome ≤ 200 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Resource test is waived for all BBCE-eligible households — no unconditional asset cap is encoded. Authority: COMAR 07.03.17.04; 7 CFR 273.2(j); 7 U.S.C. § 2014(c).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "COMAR 07.03.17.04; 7 CFR 273.2(j); 7 U.S.C. § 2014(c)",
+      "sourceExports": [
+        "MD_STATE_PROGRAM_AXIOMS"
+      ],
+      "key": "fcd5cba125f66c4024a5949d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/md-programs.rules.ts",
+        "sha256": "fe5bc80baa0e14734347b846ffcffe4002e0315e036180c48fc5a40aaaf02644"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

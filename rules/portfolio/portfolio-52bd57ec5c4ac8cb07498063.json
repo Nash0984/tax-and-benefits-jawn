@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-52bd57ec5c4ac8cb07498063",
+  "programCode": "ks_medicaid",
+  "jurisdictionCode": "ks",
+  "rules": [
+    {
+      "id": "fr_ks_medicaid_non_expansion_parents_33fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ks",
+      "programCode": "ks_medicaid",
+      "ruleName": "Kansas KanCare Medicaid — Non-Expansion; Parents Income Test (33% FPL; K.S.A. § 39-709; 42 CFR 435.110)",
+      "description": "Kansas has NOT adopted ACA Medicaid expansion (42 U.S.C. § 1396a(a)(10)(A)(i)(VIII)). KanCare (managed care Medicaid) covers parents with dependent children at approximately 33% of the Federal Poverty Level MAGI — one of the lowest parent thresholds nationally. Childless adults are generally ineligible for full Medicaid benefits absent a disability. Children are covered at higher thresholds via KanCare CHIP (≤206% FPL under K.S.A. § 38-2001 and 42 U.S.C. § 1397bb(b)(1)). This axiom encodes the binding adult-parent income ceiling; confirmed by seedProgramParameters Medicaid state parameters (KS: 33% FPL). Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 33 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 33 federalPovertyLevel)))",
+      "statutoryCitation": "K.S.A. § 39-709; K.A.R. 30-6-27; 42 CFR 435.110; 42 U.S.C. § 1396a",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "KS_AXIOMS"
+      ],
+      "key": "eb81c59a34ab9bfee9d86176",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ks.rules.ts",
+        "sha256": "fff87de3ecac6667838db84f12d29781a816d676aa2234deb4bac24e243cb054"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

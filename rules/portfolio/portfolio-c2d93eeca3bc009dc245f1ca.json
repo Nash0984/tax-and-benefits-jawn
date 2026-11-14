@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-c2d93eeca3bc009dc245f1ca",
+  "programCode": "ca_medicaid",
+  "jurisdictionCode": "ca",
+  "rules": [
+    {
+      "id": "fr_ca_medicaid_magi_138fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ca",
+      "programCode": "ca_medicaid",
+      "ruleName": "California Medi-Cal — MAGI Income Test (138% FPL; Welf. & Inst. Code § 14005.60)",
+      "description": "California Medi-Cal (Medicaid) ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults aged 19–64. California adopted full ACA Medicaid expansion in 2014 under the California Healthcare, Research and Prevention Tobacco Tax Act of 2016 and prior waiver authority (Welf. & Inst. Code § 14005.60). The 5% income disregard is folded into the 138% threshold per CMS guidance (42 CFR 435.603(d)(3)). CalAIM managed care plans administer Medi-Cal for most enrollees. Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 138 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "Welf. & Inst. Code § 14005.60; 22 CCR § 50301; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CA_AXIOMS"
+      ],
+      "key": "4256c2d45fa4d7dfad3d2657",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ca.rules.ts",
+        "sha256": "02acdda02536519e8daa3484357fbdcdcfa1733922e17060ce71b648270efeb1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

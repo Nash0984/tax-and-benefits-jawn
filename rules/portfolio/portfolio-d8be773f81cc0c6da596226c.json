@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-d8be773f81cc0c6da596226c",
+  "programCode": "mo_tanf",
+  "jurisdictionCode": "mo",
+  "rules": [
+    {
+      "id": "fr_mo_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "mo",
+      "programCode": "mo_tanf",
+      "ruleName": "Missouri MWA — 60-Month Federal Lifetime Limit (Mo. Rev. Stat. § 208.040)",
+      "description": "Missouri Work Assistance (TANF) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). Missouri does not impose a shorter state-funded time limit beyond the 60-month ceiling.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "Mo. Rev. Stat. § 208.040; 13 CSR 40-26.010; 45 CFR 264.0(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MO_AXIOMS"
+      ],
+      "key": "03971fbf8832b876c179f516",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mo.rules.ts",
+        "sha256": "d7b5ca503899969a34e0e0d2650399d08881b4883818010c3c26c3ca2b717d7c"
+      }
+    },
+    {
+      "id": "fr_mo_tanf_income_45fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "mo",
+      "programCode": "mo_tanf",
+      "ruleName": "Missouri MWA — Income Screen (~45% FPL; 13 CSR 40-26.010)",
+      "description": "Missouri Work Assistance (TANF) income ceiling: gross monthly income must not exceed approximately 45% of the Federal Poverty Level per the Missouri benefit need standard (13 CSR 40-26.010). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 45 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 45 federalPovertyLevel)))",
+      "statutoryCitation": "Mo. Rev. Stat. § 208.040; 13 CSR 40-26.010; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MO_AXIOMS"
+      ],
+      "key": "dfe7beb3199b34e32607e540",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mo.rules.ts",
+        "sha256": "d7b5ca503899969a34e0e0d2650399d08881b4883818010c3c26c3ca2b717d7c"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

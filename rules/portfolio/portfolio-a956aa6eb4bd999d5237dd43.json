@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-a956aa6eb4bd999d5237dd43",
+  "programCode": "PHL_SPLASH",
+  "jurisdictionCode": "phl",
+  "rules": [
+    {
+      "id": "fr_phl_splash_income_150fpl",
+      "jurisdictionCode": "phl",
+      "programCode": "PHL_SPLASH",
+      "ruleName": "PHL SPLASH — 150% FPL Income Test (Philadelphia Code § 14-306)",
+      "description": "SPLASH (Stormwater, Property, Lateral, And Sewer Household) low-income assistance: gross household monthly income must not exceed 150% of the federal poverty level. Cross-multiplication form (ADR-006): 100 * grossMonthlyIncomeCents ≤ 150 * fplMonthlyCents. Both values are integer cents. Philadelphia Water Department (PWD) administers SPLASH; maximum discount is 25% on the fixed charge. Philadelphia Code § 14-306.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 grossMonthlyIncomeCents) (* 150 fplMonthlyCents)))",
+      "statutoryCitation": "Philadelphia Code § 14-306; Philadelphia Water Revenue Code § 19-1602",
+      "sourceExports": [
+        "PHL_CITY_AXIOMS"
+      ],
+      "key": "f65cf75c800b758a0989c97c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/phl.rules.ts",
+        "sha256": "2185eeecee578f2192dbc4173defc2d556b0c6c613037b450eaf588e55d98018"
+      }
+    },
+    {
+      "id": "fr_phl_splash_pwd_account",
+      "jurisdictionCode": "phl",
+      "programCode": "PHL_SPLASH",
+      "ruleName": "PHL SPLASH — PWD Account Holder Requirement (Philadelphia Water Revenue Code § 19-1602)",
+      "description": "SPLASH: the applicant must be the Philadelphia Water Department (PWD) account holder for the service address (isPwdAccountHolder = true). Assistance is applied as a credit to the PWD bill; applicants who are not the account holder cannot receive the credit. Philadelphia Water Revenue Code § 19-1602.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isPwdAccountHolder true))",
+      "statutoryCitation": "Philadelphia Water Revenue Code § 19-1602",
+      "sourceExports": [
+        "PHL_CITY_AXIOMS"
+      ],
+      "key": "f1ec02802aa2004b72fa2565",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/phl.rules.ts",
+        "sha256": "2185eeecee578f2192dbc4173defc2d556b0c6c613037b450eaf588e55d98018"
+      }
+    },
+    {
+      "id": "fr_phl_splash_residency",
+      "jurisdictionCode": "phl",
+      "programCode": "PHL_SPLASH",
+      "ruleName": "PHL SPLASH — Philadelphia Residency Requirement (Philadelphia Code § 14-306)",
+      "description": "SPLASH: the applicant must be a Philadelphia resident (isPhiladelphiaResident = true). The program is limited to residents served by the Philadelphia Water Department. Philadelphia Code § 14-306.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isPhiladelphiaResident true))",
+      "statutoryCitation": "Philadelphia Code § 14-306",
+      "sourceExports": [
+        "PHL_CITY_AXIOMS"
+      ],
+      "key": "1114ce2839a3b60f5ddce9a6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/phl.rules.ts",
+        "sha256": "2185eeecee578f2192dbc4173defc2d556b0c6c613037b450eaf588e55d98018"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

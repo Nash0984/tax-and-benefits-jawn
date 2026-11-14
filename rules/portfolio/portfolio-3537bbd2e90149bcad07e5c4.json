@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-3537bbd2e90149bcad07e5c4",
+  "programCode": "ny_medicaid",
+  "jurisdictionCode": "ny",
+  "rules": [
+    {
+      "id": "fr_ny_medicaid_magi_138fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ny",
+      "programCode": "ny_medicaid",
+      "ruleName": "New York Medicaid — MAGI Income Test (138% FPL; ACA Expansion; 42 CFR § 435.119)",
+      "description": "New York Medicaid adult ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults aged 19–64. New York adopted full ACA Medicaid expansion in 2014 (42 U.S.C. § 1396a). NY DOH administers the NY state Medicaid plan. The 5% income disregard is folded into the 138% threshold per CMS guidance (42 CFR 435.603(d)(4)). Higher thresholds apply for children (154% FPL) and pregnant women (223% FPL) under the NY state plan (NYS DOH GIS 24 MA/01) — those categories are handled by separate program rules. NYC HRA Medicaid is administered under NycRulesEngine using the same ACA threshold. Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 138 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "42 CFR § 435.119; 42 CFR 435.603(d)(3); 42 U.S.C. § 1396a; NY SSL § 366; NYS DOH GIS 24 MA/01",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NY_AXIOMS"
+      ],
+      "key": "fc0ff744f9237bd2c73f61c9",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ny.rules.ts",
+        "sha256": "0e953095b8f69d0fb3825264f2974fe6b85e10da8be7fab711b1b4c463824174"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

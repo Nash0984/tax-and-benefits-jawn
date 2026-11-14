@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0b4e8c5694f76892ce3b8ba0",
+  "programCode": "ne_snap",
+  "jurisdictionCode": "ne",
+  "rules": [
+    {
+      "id": "fr_ne_snap_gross_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ne",
+      "programCode": "ne_snap",
+      "ruleName": "Nebraska SNAP — Gross Income Test (130% FPL; Neb. Admin. Code Title 477; No BBCE)",
+      "description": "Nebraska SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Nebraska conforms to the federal gross income standard (7 CFR 273.10(e)(1)(i)) without Broad-Based Categorical Eligibility. The resource test applies ($2,750 standard / $4,250 elderly-or-disabled; see fr_ne_snap_resource_limit). Authority: Neb. Admin. Code Title 477 (Nebraska DHHS SNAP eligibility rules). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "Neb. Admin. Code Title 477; 7 CFR 273.10(e)(1)(i); 7 CFR 273.9",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NE_AXIOMS"
+      ],
+      "key": "5eb68d3e74e943ae00575833",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ne.rules.ts",
+        "sha256": "79a737e337d1a78930a8e37258280d4285d6c1244ff970a6f95e884355363ec9"
+      }
+    },
+    {
+      "id": "fr_ne_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ne",
+      "programCode": "ne_snap",
+      "ruleName": "Nebraska SNAP — Resource Limit ($2,750; Neb. Admin. Code Title 477; 7 CFR 273.8(b)(1))",
+      "description": "Nebraska SNAP countable liquid and non-liquid resources must not exceed $2,750 for standard households (integer cents: 275000). Households with an elderly (≥60) or disabled member qualify for the $4,250 limit (425000 cents) per 7 CFR 273.8(b)(2). Nebraska does not operate BBCE, so the federal resource test applies. Value encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "Neb. Admin. Code Title 477; 7 CFR 273.8(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NE_AXIOMS"
+      ],
+      "key": "2bf9be0d491126c3928092bd",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ne.rules.ts",
+        "sha256": "79a737e337d1a78930a8e37258280d4285d6c1244ff970a6f95e884355363ec9"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

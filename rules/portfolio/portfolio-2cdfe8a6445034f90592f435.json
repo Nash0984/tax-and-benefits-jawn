@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2cdfe8a6445034f90592f435",
+  "programCode": "tx_snap",
+  "jurisdictionCode": "tx",
+  "rules": [
+    {
+      "id": "fr_tx_snap_gross_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "tx",
+      "programCode": "tx_snap",
+      "ruleName": "Texas SNAP — Standard 130% FPL Gross Income Test (7 CFR 273.9)",
+      "description": "Texas SNAP uses the standard federal 130% FPL gross income test — no BBCE waiver. Texas has not elected Broad-Based Categorical Eligibility. The standard resource test applies ($2,750 standard; $4,250 elderly-or-disabled per 7 CFR 273.8(b)). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.9(a); 7 U.S.C. § 2014(c)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "TX_AXIOMS"
+      ],
+      "key": "8ee3631d427fbd3483aad55f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/tx.rules.ts",
+        "sha256": "ee6d3353a213ec63d64ea00cf5be2859b2f19eb7cc668c4d679381e384c4f9d1"
+      }
+    },
+    {
+      "id": "fr_tx_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "tx",
+      "programCode": "tx_snap",
+      "ruleName": "Texas SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "Texas SNAP net monthly income (after all allowable deductions) must not exceed 100% of the Federal Poverty Level. Texas applies the standard federal net income test. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); 7 U.S.C. § 2014(e)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "TX_AXIOMS"
+      ],
+      "key": "3805d91f3e98ec939564d238",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/tx.rules.ts",
+        "sha256": "ee6d3353a213ec63d64ea00cf5be2859b2f19eb7cc668c4d679381e384c4f9d1"
+      }
+    },
+    {
+      "id": "fr_tx_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "tx",
+      "programCode": "tx_snap",
+      "ruleName": "Texas SNAP — Standard Resource Test ($2,750 / $4,250; 7 CFR 273.8(b))",
+      "description": "Texas SNAP does not operate BBCE; the federal resource test applies. Countable liquid and non-liquid resources must not exceed $2,750 for standard households or $4,250 for households with an elderly (60+) or disabled member (7 CFR 273.8(b); 7 U.S.C. § 2014(g)). Z3 encodes the standard limit in cents per ADR-006: resourceCents ≤ 275000 (the $4,250 elderly/disabled threshold is handled via a separate conditional axiom if needed).",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "7 CFR 273.8(b); 7 U.S.C. § 2014(g)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "TX_AXIOMS"
+      ],
+      "key": "9e8246fedbdc5f33e4ae6fa7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/tx.rules.ts",
+        "sha256": "ee6d3353a213ec63d64ea00cf5be2859b2f19eb7cc668c4d679381e384c4f9d1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

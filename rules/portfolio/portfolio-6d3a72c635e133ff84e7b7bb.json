@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-6d3a72c635e133ff84e7b7bb",
+  "programCode": "nyc_snap",
+  "jurisdictionCode": "nyc",
+  "rules": [
+    {
+      "id": "fr_nyc_snap_bbce_flat_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nyc",
+      "programCode": "nyc_snap",
+      "ruleName": "NYC SNAP — BBCE Gross Income Test",
+      "description": "Compares household gross monthly income with the effective NYC SNAP parameter selected for the household category and case date.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= GrossMonthlyIncome snapGrossIncomeLimitCents))",
+      "statutoryCitation": "7 CFR 273.2(j); 7 CFR 273.9; NY SSL § 95; 18 NYCRR § 387.14; OTDA 16-ADM-06",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NYC_AXIOMS"
+      ],
+      "key": "2c28bc405477865dedbd8316",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/nyc.rules.ts",
+        "sha256": "bf55c988862bcb9fca1c07cd7be9a883829ed5dbe1138aca62a32f3a6e152855"
+      }
+    },
+    {
+      "id": "fr_nyc_snap_resource_waived_bbce",
+      "tenantId": "us",
+      "jurisdictionCode": "nyc",
+      "programCode": "nyc_snap",
+      "ruleName": "NYC SNAP — Resource Test Waived under BBCE (NY SSL § 95; 18 NYCRR § 387.14; OTDA 16-ADM-06)",
+      "description": "NYC SNAP BBCE policy waives the standard SNAP resource test for all NYC households. NYC HRA applies the NY statewide BBCE waiver (OTDA 16-ADM-06) at 200% FPL universally. No liquid resource or asset test applies to any NYC SNAP household covered by the BBCE waiver. The Z3 axiom records this resource waiver without a numeric bound. Encoded as a formal axiom for audit completeness and due-process-trace generation per FNS 310 requirements.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert true)",
+      "statutoryCitation": "7 CFR 273.2(j)(2)(i); NY SSL § 95; 18 NYCRR § 387.14; OTDA 16-ADM-06",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NYC_AXIOMS"
+      ],
+      "key": "a364939408d21d38244694ed",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/nyc.rules.ts",
+        "sha256": "bf55c988862bcb9fca1c07cd7be9a883829ed5dbe1138aca62a32f3a6e152855"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

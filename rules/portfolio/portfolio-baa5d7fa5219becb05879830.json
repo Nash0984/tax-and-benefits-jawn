@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-baa5d7fa5219becb05879830",
+  "programCode": "fl_medicaid",
+  "jurisdictionCode": "fl",
+  "rules": [
+    {
+      "id": "fr_fl_medicaid_non_expansion_parents_26fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "fl",
+      "programCode": "fl_medicaid",
+      "ruleName": "Florida Medicaid — Non-Expansion; Parents Income Test (~26% FPL; Fla. Stat. § 409.906)",
+      "description": "Florida has NOT adopted ACA Medicaid expansion (42 U.S.C. § 1396a(a)(10)(A)(i)(VIII)). Florida Medicaid covers parents and caretaker relatives with dependent children at approximately 26% of the Federal Poverty Level MAGI — set by the Florida Legislature under Fla. Stat. § 409.906 and administered by the Agency for Health Care Administration (AHCA). Pregnant women are covered at 191% FPL (Fla. Admin. Code § 65A-1.714(2)); children are covered at higher thresholds via Florida KidCare CHIP (≤200% FPL; 42 U.S.C. § 1397bb). Childless adults are generally ineligible for full Medicaid benefits absent disability, aged, or blind status (42 CFR 435.110). This axiom encodes the binding adult-parent income ceiling. Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 26 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 26 federalPovertyLevel)))",
+      "statutoryCitation": "Fla. Stat. § 409.906; Fla. Admin. Code § 65A-1.714; 42 CFR 435.110; 42 U.S.C. § 1396a",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "FL_AXIOMS"
+      ],
+      "key": "bcba3b1ce9dee567e4663891",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/fl.rules.ts",
+        "sha256": "6c020d8d7428093ee267a67b2421b4f0fe5b805fccbda4a869b90dade8669191"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

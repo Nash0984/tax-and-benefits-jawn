@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-07c8f5845c2fdfdd9480bfeb",
+  "programCode": "az_medicaid",
+  "jurisdictionCode": "az",
+  "rules": [
+    {
+      "id": "fr_az_medicaid_magi_138fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "az_medicaid",
+      "ruleName": "Arizona AHCCCS — MAGI Income Test (138% FPL; A.A.C. R9-22-1401)",
+      "description": "Arizona AHCCCS (Medicaid) ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level. Arizona adopted full ACA Medicaid expansion in 2014. The 5% income disregard is folded into the 138% threshold per CMS guidance. Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 138 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "A.R.S. § 36-2901; A.A.C. R9-22-1401; 42 CFR 435.603(d)(3)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AZ_AXIOMS"
+      ],
+      "key": "94b3217a930245e19810b9d0",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+        "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

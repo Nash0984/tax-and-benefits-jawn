@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-c90a45354f545397fffe9174",
+  "programCode": "ky_tanf",
+  "jurisdictionCode": "ky",
+  "rules": [
+    {
+      "id": "fr_ky_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ky",
+      "programCode": "ky_tanf",
+      "ruleName": "Kentucky KTAP — 60-Month Federal Lifetime Limit (KRS § 205.2005)",
+      "description": "Kentucky KTAP (Transitional Assistance Program) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). Kentucky does not impose a shorter state-funded time limit.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "KRS § 205.2005; 921 KAR 2:016; 45 CFR 264.0(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "KY_AXIOMS"
+      ],
+      "key": "9539a267004390b8564bb020",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ky.rules.ts",
+        "sha256": "7f6ef53eda9c7129fd3b4134b24446221b3316168bfa8ca4a64a47974d693ff4"
+      }
+    },
+    {
+      "id": "fr_ky_tanf_income_56fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ky",
+      "programCode": "ky_tanf",
+      "ruleName": "Kentucky KTAP — Income Screen (~56% FPL; 921 KAR 2:016)",
+      "description": "Kentucky KTAP income ceiling: gross monthly income must not exceed approximately 56% of the Federal Poverty Level per the KTAP benefit standard (921 KAR 2:016). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 56 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 56 federalPovertyLevel)))",
+      "statutoryCitation": "KRS § 205.2005; 921 KAR 2:016; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "KY_AXIOMS"
+      ],
+      "key": "68e09fdf71cf2af25f352265",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ky.rules.ts",
+        "sha256": "7f6ef53eda9c7129fd3b4134b24446221b3316168bfa8ca4a64a47974d693ff4"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

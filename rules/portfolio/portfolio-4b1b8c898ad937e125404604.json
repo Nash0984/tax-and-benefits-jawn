@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-4b1b8c898ad937e125404604",
+  "programCode": "sc_snap",
+  "jurisdictionCode": "sc",
+  "rules": [
+    {
+      "id": "fr_sc_snap_gross_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "sc",
+      "programCode": "sc_snap",
+      "ruleName": "South Carolina SNAP — Gross Income Test (130% FPL; S.C. Code § 43-5-70)",
+      "description": "South Carolina SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. South Carolina conforms to the federal gross income standard (7 CFR 273.10(e)(1)(i)) without broad-based categorical eligibility. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "S.C. Code § 43-5-70; 7 CFR 273.10(e)(1)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "SC_AXIOMS"
+      ],
+      "key": "14268beb6d292286bcd13cd0",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/sc.rules.ts",
+        "sha256": "202ee5f897b6909c70ffb204947d90ae417530c1060e01153ee154be296a14a2"
+      }
+    },
+    {
+      "id": "fr_sc_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "sc",
+      "programCode": "sc_snap",
+      "ruleName": "South Carolina SNAP — Resource Limit ($2,750)",
+      "description": "South Carolina SNAP liquid and countable resources must not exceed $2,750 for standard households (integer cents: 275000). Households with an elderly (≥60) or disabled member qualify for the $4,250 limit. SC does not operate BBCE, so the resource test applies. Value encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "S.C. Code § 43-5-70; 7 CFR 273.8(b)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "SC_AXIOMS"
+      ],
+      "key": "1b211b18e1542e940a284c32",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/sc.rules.ts",
+        "sha256": "202ee5f897b6909c70ffb204947d90ae417530c1060e01153ee154be296a14a2"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

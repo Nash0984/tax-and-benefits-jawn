@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-1316357afb8c0aa454464ba6",
+  "programCode": "SNAP",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_abawd_3month_limit",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "ABAWD 3-Month Time Limit in 36-Month Period",
+      "description": "Able-bodied adults without dependents (ABAWDs) aged 18–64 who do not meet a work requirement (80 hours/month, workfare, or E&T participation) are limited to 3 countable months of SNAP benefits in any 36-month period. Age ceiling extended from 54 to 64 by H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 § 10102), effective July 4, 2025. Exempt populations and areas with ABAWD waivers are not subject to this limit.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "time_limit",
+      "z3Logic": "(assert (<= abawdCountableMonths 3))",
+      "statutoryCitation": "7 CFR 273.24(a); 7 U.S.C. § 2015(o); P.L. 119-21 § 10102",
+      "effectiveDate": "2025-07-04",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "f884d7e27c55819d2f3bd338",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    },
+    {
+      "id": "fr_fed_snap_sua_internet_exclusion_10104",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP SUA Internet-Cost Exclusion — H.R. 1 (P.L. 119-21 § 10104, eff. July 4, 2025)",
+      "description": "P.L. 119-21 § 10104 (One Big Beautiful Bill Act, enacted July 4, 2025) amends 7 U.S.C. § 2014(e)(6) to prohibit internet connection fees from the excess shelter expense deduction. Because the Standard Utility Allowance (SUA) is a standardised method for computing the utility component of that same shelter deduction under 7 CFR 273.9(d)(6), the § 10104 prohibition applies to SUA amounts and SUA-triggering criteria by statutory construction. The Nov 2024 FNS Final Rule (89 FR 90812) had briefly designated internet as an allowable SUA component; § 10104 reversed this before the Oct 1, 2025 compliance date. FNS FY2026 SUA guidance (Aug 2025) omits the internet allowance entirely. Z3 formal invariant: suaInternetFeeIncluded must equal false. Note: Prior JAWN docs incorrectly attributed this to § 10106; the correct section is § 10104. Citation: 7 U.S.C. § 2014(e)(6) as amended; P.L. 119-21 § 10104; 7 CFR 273.9(d)(6); FNS OBBBA Memo https://www.fns.usda.gov/snap/obbb-implementation (Sep 4, 2025, updated Feb 25, 2026); FNS FY2026 SUA guidance https://www.fns.usda.gov/snap/admin/sua-fy26.",
+      "eligibilityDomain": "utility_deductions",
+      "ruleType": "statutory_exclusion",
+      "z3Logic": "(assert (= suaInternetFeeIncluded false))",
+      "statutoryCitation": "7 U.S.C. § 2014(e)(6) as amended; P.L. 119-21 § 10104; 7 CFR 273.9(d)(6); FNS FY2026 SUA Guidance (Aug 2025, updated Feb 20, 2026)",
+      "effectiveDate": "2025-07-04",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "b00a34882c9a2994ee2fdcc3",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

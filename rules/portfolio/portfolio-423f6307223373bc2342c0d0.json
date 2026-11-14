@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-423f6307223373bc2342c0d0",
+  "programCode": "ri_snap",
+  "jurisdictionCode": "ri",
+  "rules": [
+    {
+      "id": "fr_ri_snap_bbce_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ri",
+      "programCode": "ri_snap",
+      "ruleName": "Rhode Island SNAP — BBCE Gross Income Test (185% FPL; R.I. Gen. Laws § 40-6-8)",
+      "description": "Rhode Island SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 185% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "R.I. Gen. Laws § 40-6-8; 7 CFR 273.2(j)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "f04d294e984ab5f24175799c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "01076f6d4bf7d0eee2eeb73203ab6faff0a48f4bc28a1b73620739acc790a659"
+      }
+    },
+    {
+      "id": "fr_ri_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ri",
+      "programCode": "ri_snap",
+      "ruleName": "Rhode Island SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "Rhode Island SNAP net monthly income must not exceed 100% FPL even under BBCE. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); R.I. Gen. Laws § 40-6-8",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "c845e725dd777ebeb8ed461c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "01076f6d4bf7d0eee2eeb73203ab6faff0a48f4bc28a1b73620739acc790a659"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

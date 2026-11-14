@@ -78,11 +78,13 @@ try {
   await wait("document.querySelector('#result-count')?.textContent.includes('27 of 27')");
 
   assert.equal(await evaluate("document.querySelectorAll('.program-card').length"), 27);
-  assert.equal(await evaluate("document.querySelectorAll('.family-card').length"), 22);
+  assert.equal(await evaluate("document.querySelectorAll('.family-card').length"), 28);
   await evaluate("document.querySelector('#program-search').value='CCDF';document.querySelector('#program-search').dispatchEvent(new Event('input',{bubbles:true}))");
   await wait("document.querySelectorAll('.family-card').length===1");
   assert.match(await evaluate("document.querySelector('.family-card').textContent"), /Child-care assistance/);
-  assert.equal(await evaluate("document.querySelector('.family-card .action-link')===null && document.querySelector('.family-card button')===null"), true);
+  assert.equal(await evaluate("document.querySelector('.family-card .action-link')===null"), true, 'A source workflow is not an official authority filing endpoint');
+  assert.equal(await evaluate("document.querySelector('#workflow-scope-CCDF').value"), '', 'No default state is silently selected');
+  assert.equal(await evaluate("document.querySelector('.family-source-link').getAttribute('aria-disabled')"), 'true');
   assert.equal(await evaluate("document.querySelectorAll('.program-card').length"), 0);
   assert.equal(await evaluate("Array.from(document.querySelector('#simulation-program').options).some(o=>o.value==='CCDF')"), false);
   await evaluate("document.querySelector('#clear-filters').click();document.querySelector('#category-filter').value='Housing';document.querySelector('#category-filter').dispatchEvent(new Event('change',{bubbles:true}))");
@@ -131,7 +133,7 @@ try {
   await send('Network.setBlockedURLs', { urls: [] });
   await evaluate("document.querySelector('#directory-state button').click()");
   await wait("document.querySelectorAll('.program-card').length===27");
-  assert.equal(await evaluate("document.querySelectorAll('.family-card').length"), 22);
+  assert.equal(await evaluate("document.querySelectorAll('.family-card').length"), 28);
   for (const path of ['/apply.html', '/partner.html']) {
     await send('Page.navigate', { url: `http://maryland-demo.localhost:${new URL(app.baseUrl).port}${path}` });
     const notice = 'Development environment';

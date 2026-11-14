@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2dda2f4a80a1e736d8324517",
+  "programCode": "COOK_DISABILITY_EXEMPTION",
+  "jurisdictionCode": "cook",
+  "rules": [
+    {
+      "id": "fr_cook_disability_exemption_eligibility",
+      "tenantId": "us",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_DISABILITY_EXEMPTION",
+      "ruleName": "Cook County Person with Disabilities Exemption — Qualifying Disability and Primary-Residence Test (35 ILCS 200/15-168)",
+      "description": "Cook County Person with Disabilities Exemption reduces the EAV of a primary residence by $2,000 for homeowners with a qualifying disability as defined under 35 ILCS 200/15-168. Eligibility requires both: (1) applicant has a qualifying disability (documented via SSA disability award letter, VA disability rating, or physician certification per 35 ILCS 200/15-168), and (2) the property is the applicant's primary residence. Administered by the Cook County Assessor's Office. No income test applies. Documentation-upload flow is handled at the application layer (out of Z3 scope). The Z3 conjunction: hasQualifyingDisability AND isPrimaryResidence.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (and hasQualifyingDisability isPrimaryResidence))",
+      "statutoryCitation": "35 ILCS 200/15-168",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CHI_AXIOMS"
+      ],
+      "key": "79900d88f9c093d0064289bc",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi.rules.ts",
+        "sha256": "4067499b62cf3d8057cffb68c57769507952830aa55c862a15278ee9db88aa28"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

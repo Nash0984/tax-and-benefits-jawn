@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-40e8b6627320ebde29695b72",
+  "programCode": "nyc_medicaid",
+  "jurisdictionCode": "nyc",
+  "rules": [
+    {
+      "id": "fr_nyc_medicaid_magi_138fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nyc",
+      "programCode": "nyc_medicaid",
+      "ruleName": "NYC Medicaid — MAGI Income Test (138% FPL; ACA Expansion; HRA-administered; 42 CFR § 435.119)",
+      "description": "NYC Medicaid adult ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults aged 19–64. NYC HRA administers Medicaid enrollment, renewals, and case management for NYC residents under the NY state Medicaid plan (42 U.S.C. § 1396a). New York adopted full ACA Medicaid expansion in 2014. The MAGI income thresholds are identical to NY state: 138% FPL for adults (the 5% income disregard is folded into the 138% threshold per 42 CFR 435.603(d)(4)). Higher thresholds apply for children (154% FPL) and pregnant women (223% FPL) under the NY state plan (NYS DOH GIS 24 MA/01) — those categories are handled by separate program rules. NYC HRA processes approximately 3.2 million Medicaid cases (approximately 40% of total NY state Medicaid enrollment). Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 138 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "42 CFR § 435.119; 42 CFR 435.603(d)(3); 42 U.S.C. § 1396a; NY SSL § 366; NYS DOH GIS 24 MA/01",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NYC_AXIOMS"
+      ],
+      "key": "7177764ae1ca55f8426565c0",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/nyc.rules.ts",
+        "sha256": "bf55c988862bcb9fca1c07cd7be9a883829ed5dbe1138aca62a32f3a6e152855"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

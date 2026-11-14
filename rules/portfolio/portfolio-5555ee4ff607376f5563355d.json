@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-5555ee4ff607376f5563355d",
+  "programCode": "SSI",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_us_ssi_resource_asset_eligible_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Resource Asset Eligible Limit Test (20 CFR § 416.1205)",
+      "description": "Federal SSI resource/asset limit test: countable resources must not exceed $2,000 for an individual or $3,000 for a couple (20 CFR § 416.1205). Excluded resources include the home used as the principal residence, one automobile, and household goods up to defined limits (20 CFR § 416.1210–416.1230). Integer cents encoding per ADR-006: resourceCents ≤ 200000 (individual) or ≤ 300000 (couple).",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(declare-const resourceCents Int)\n(declare-const isCouple Bool)\n; SSI individual resource limit: $2,000 (200000 cents)\n(declare-const ssi_individual_limit Int)\n(assert (= ssi_individual_limit 200000))\n; SSI couple resource limit: $3,000 (300000 cents)\n(declare-const ssi_couple_limit Int)\n(assert (= ssi_couple_limit 300000))\n(assert (ite isCouple (<= resourceCents ssi_couple_limit) (<= resourceCents ssi_individual_limit)))",
+      "statutoryCitation": "20 CFR § 416.1205; 42 U.S.C. § 1382b",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "HIGH_GAP_AXIOMS"
+      ],
+      "key": "0d4736f5111705e0b728bffa",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/high-gap-candidates.rules.ts",
+        "sha256": "267cdfdfd8c634db3e30ebd4060ded083f580c74c247ab90eb356ae631c7f961"
+      }
+    },
+    {
+      "id": "fr_us_ssi_disability_disabled_criterion",
+      "tenantId": "us",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Disability Disabled Determination Criterion (20 CFR § 416.906)",
+      "description": "Federal SSI disability criterion: an individual is disabled if they have a medically determinable physical or mental impairment that results in the inability to do any substantial gainful activity (SGA) and the impairment has lasted or is expected to last for a continuous period of at least 12 months or is expected to result in death (20 CFR § 416.906; 42 U.S.C. § 1382c(a)(3)(A)). SSA five-step sequential evaluation applies (20 CFR § 416.920).",
+      "eligibilityDomain": "disability",
+      "ruleType": "categorical_test",
+      "z3Logic": "(declare-const has_medically_determinable_impairment Bool)\n(declare-const impairment_duration_months Int)\n(declare-const results_in_death Bool)\n(declare-const ssi_disabled Bool)\n; SSI disability: medically determinable impairment lasting ≥ 12 months or terminal\n(assert (= ssi_disabled (and has_medically_determinable_impairment (or results_in_death (>= impairment_duration_months 12)))))",
+      "statutoryCitation": "20 CFR § 416.906; 42 U.S.C. § 1382c(a)(3)(A)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "HIGH_GAP_AXIOMS"
+      ],
+      "key": "21e2bab9bf355ead8783e58c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/high-gap-candidates.rules.ts",
+        "sha256": "267cdfdfd8c634db3e30ebd4060ded083f580c74c247ab90eb356ae631c7f961"
+      }
+    },
+    {
+      "id": "fr_us_ssi_statutory_blind_eligibility",
+      "tenantId": "us",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Statutory Blind Eligibility (20 CFR § 416.981)",
+      "description": "Federal SSI statutory blindness criterion: an individual is blind if they have central visual acuity of 20/200 or less in the better eye with the use of a correcting lens, or a visual field limitation such that the widest diameter of the visual field subtends an angle of no greater than 20 degrees (20 CFR § 416.981; 42 U.S.C. § 1382c(a)(2)). Statutory blindness is a categorical basis for SSI eligibility independent of the SGA work disability test.",
+      "eligibilityDomain": "disability",
+      "ruleType": "categorical_test",
+      "z3Logic": "(declare-const central_visual_acuity Int)\n(declare-const visual_field_degrees Int)\n(declare-const ssi_blind Bool)\n; SSI blind: visual acuity ≤ 20/200 (encoded as 20) or field ≤ 20 degrees\n; central_visual_acuity encoded as denominator of 20/x; blind if denominator ≥ 200\n(assert (= ssi_blind (or (>= central_visual_acuity 200) (<= visual_field_degrees 20))))",
+      "statutoryCitation": "20 CFR § 416.981; 42 U.S.C. § 1382c(a)(2)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "HIGH_GAP_AXIOMS"
+      ],
+      "key": "4e6ebfe2bb72ceeaa234aaf5",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/high-gap-candidates.rules.ts",
+        "sha256": "267cdfdfd8c634db3e30ebd4060ded083f580c74c247ab90eb356ae631c7f961"
+      }
+    },
+    {
+      "id": "fr_us_ssi_age_aged_eligibility_gate",
+      "tenantId": "us",
+      "jurisdictionCode": "us",
+      "programCode": "SSI",
+      "ruleName": "SSI Age Aged Eligibility Gate (42 U.S.C. § 1382c(a)(1))",
+      "description": "Federal SSI age-based categorical eligibility: an individual aged 65 or older is categorically eligible for SSI on the aged basis without requiring a disability or blindness determination (42 U.S.C. § 1382c(a)(1); 20 CFR § 416.202(a)). The individual must still satisfy the resource and income tests. Age is verified via SSA records or birth certificate.",
+      "eligibilityDomain": "age",
+      "ruleType": "categorical_test",
+      "z3Logic": "(declare-const applicant_age_years Int)\n(declare-const ssi_aged Bool)\n; SSI aged criterion: age ≥ 65\n(assert (= ssi_aged (>= applicant_age_years 65)))",
+      "statutoryCitation": "42 U.S.C. § 1382c(a)(1); 20 CFR § 416.202(a)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "HIGH_GAP_AXIOMS"
+      ],
+      "key": "26be4629b0b5511677e44cf2",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/high-gap-candidates.rules.ts",
+        "sha256": "267cdfdfd8c634db3e30ebd4060ded083f580c74c247ab90eb356ae631c7f961"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

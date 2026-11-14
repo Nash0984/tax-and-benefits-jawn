@@ -23,8 +23,15 @@ export function inspectPortfolioExpression(logic) {
     return children;
   };
   const assertions = [];
+  const declared = new Map();
   while (position < tokens.length) {
     const command = read();
+    if (Array.isArray(command) && command[0] === 'declare-const' && command.length === 3
+      && SYMBOL.test(command[1]) && !command[1].startsWith('portfolio_check_')
+      && !['constructor', 'prototype', 'outcome_code'].includes(command[1])
+      && ['Int', 'Bool', 'String'].includes(command[2]) && !declared.has(command[1])) {
+      declared.set(command[1], command[2]); continue;
+    }
     if (!Array.isArray(command) || command.length !== 2 || command[0] !== 'assert') throw new Error('Only complete assert expressions are supported.');
     assertions.push(command[1]);
   }
@@ -34,7 +41,7 @@ export function inspectPortfolioExpression(logic) {
     if (!Array.isArray(expression)) {
       if (['true', 'false'].includes(expression) || numeric(expression) || /^"(?:[^"]|"")*"$/.test(expression)) return;
       if (!SYMBOL.test(expression) || ['constructor', 'prototype', 'outcome_code'].includes(expression) || expression.startsWith('portfolio_check_')) throw new Error('Unsupported symbol.');
-      const prior = symbols.get(expression);
+      const prior = symbols.get(expression) ?? declared.get(expression);
       if (prior && prior !== expected) throw new Error('Ambiguous symbol type requires an explicit adapter.');
       symbols.set(expression, expected);
       return;
@@ -46,8 +53,9 @@ export function inspectPortfolioExpression(logic) {
       if (args.length !== 3) throw new Error('Invalid conditional.');
       visit(args[0], 'Bool'); visit(args[1], expected); visit(args[2], expected); return;
     }
-    const equalityType = args.some((arg) => typeof arg === 'string' && arg.startsWith('"')) ? 'String'
-      : args.some((arg) => arg === 'true' || arg === 'false' || Array.isArray(arg) && ['and', 'or', 'not', '=>', 'xor'].includes(arg[0])) ? 'Bool' : 'Int';
+    const equalityType = args.some((arg) => typeof arg === 'string' && (arg.startsWith('"') || declared.get(arg) === 'String')) ? 'String'
+      : args.some((arg) => arg === 'true' || arg === 'false' || declared.get(arg) === 'Bool'
+        || symbols.get(arg) === 'Bool' || Array.isArray(arg) && ['and', 'or', 'not', '=>', 'xor'].includes(arg[0])) ? 'Bool' : 'Int';
     const type = logical ? 'Bool' : ['=', 'distinct'].includes(operator) ? equalityType : 'Int';
     args.forEach((argument) => visit(argument, type));
   }

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2a089018913c89de0bd7c4ae",
+  "programCode": "ok_tanf",
+  "jurisdictionCode": "ok",
+  "rules": [
+    {
+      "id": "fr_ok_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ok",
+      "programCode": "ok_tanf",
+      "ruleName": "Oklahoma TANF — 60-Month Federal Lifetime Limit (63 O.S. § 5006; OAC 340:10-3-1; 45 CFR 264.0(b)(1))",
+      "description": "Oklahoma TANF countable months of TANF-funded assistance must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1); 42 U.S.C. § 608(a)(7)). 63 O.S. § 5006 and OAC 340:10-3-1 govern TANF eligibility in Oklahoma. Oklahoma DHS administers TANF benefits. Oklahoma does not provide a state-funded extension beyond the federal 60-month limit.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "63 O.S. § 5006; OAC 340:10-3-1; 45 CFR 264.0(b)(1); 42 U.S.C. § 608(a)(7)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "OK_AXIOMS"
+      ],
+      "key": "53b64ea4681ac5b01978688e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ok.rules.ts",
+        "sha256": "bef2333d5d509bae6dff9cbd2f4b9599ab29a0fe85404204cfae165e3605d283"
+      }
+    },
+    {
+      "id": "fr_ok_tanf_income_17fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ok",
+      "programCode": "ok_tanf",
+      "ruleName": "Oklahoma TANF — Gross Income Screen (~17% FPL; Oklahoma DHS Payment Standard; OAC 340:10-3-1)",
+      "description": "Oklahoma TANF gross income ceiling: gross monthly income must not exceed the Oklahoma DHS TANF payment standard, which for a family of three corresponds to approximately 17% of the Federal Poverty Level ($2,072/month at 100% FPL for a 3-person household in 2025) — one of the most restrictive TANF income limits nationally. TANF grants are differential payments: benefit = standard − income. Income at or above the standard produces zero benefit and categorical ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 17 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 17 federalPovertyLevel)))",
+      "statutoryCitation": "63 O.S. § 5006; OAC 340:10-3-1; Oklahoma DHS TANF Policy Manual; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "OK_AXIOMS"
+      ],
+      "key": "d86ccf59ee512cb33e3878bd",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ok.rules.ts",
+        "sha256": "bef2333d5d509bae6dff9cbd2f4b9599ab29a0fe85404204cfae165e3605d283"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

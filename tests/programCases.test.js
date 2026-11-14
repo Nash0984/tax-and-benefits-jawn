@@ -42,7 +42,8 @@ test('imported encoding boundary checks produce actual Z3 proof and preserve non
     assert.ok(result.proof);
     assert.equal(result.model.outcome_code, income === 138000 ? 0 : 1);
   }
-  const wic = loadPortfolioCatalog().list().find((item) => item.programCode === 'WIC' && item.jurisdictionCode === 'US');
+  const wic = loadPortfolioCatalog().list().find((item) => item.programCode === 'WIC' && item.jurisdictionCode === 'US'
+    && item.rules.some((rule) => rule.source.path.includes('/engine/policy/governedRules/')));
   assert.ok(wic.manualRules.length > 0);
   assert.ok(wic.rules.length > wic.manualRules.length);
 });

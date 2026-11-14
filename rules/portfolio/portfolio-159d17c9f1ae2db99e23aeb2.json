@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-159d17c9f1ae2db99e23aeb2",
+  "programCode": "ar_tanf",
+  "jurisdictionCode": "ar",
+  "rules": [
+    {
+      "id": "fr_ar_tanf_state_time_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ar",
+      "programCode": "ar_tanf",
+      "ruleName": "Arkansas TEA — 24-Month State Time Limit (Ark. Code Ann. § 20-76-401)",
+      "description": "Arkansas TEA (Transitional Employment Assistance / TANF) state-funded time limit is 24 months within any 5-year period. Ark. Code Ann. § 20-76-401 sets the 24-month state limit for TEA benefits (within the federal 60-month ceiling at 45 CFR 264.0(b)(1)).",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 24))",
+      "statutoryCitation": "Ark. Code Ann. § 20-76-401; Ark. Admin. Code 016.06.4-3400; 45 CFR 264.0(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AR_AXIOMS"
+      ],
+      "key": "083c99b8551a9a730af4c6ab",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ar.rules.ts",
+        "sha256": "8edf089c20be0f655d938c9ab809e7f3cc9a1cb7a4a19130779810c3c3072905"
+      }
+    },
+    {
+      "id": "fr_ar_tanf_income_17fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ar",
+      "programCode": "ar_tanf",
+      "ruleName": "Arkansas TEA — Income Screen (~17% FPL; Ark. Admin. Code 016.06.4-3400)",
+      "description": "Arkansas TEA (TANF) income ceiling: gross monthly income must not exceed approximately 17% of the Federal Poverty Level — one of the most restrictive nationally. Payment amounts have been frozen near FY1996 levels. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 17 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 17 federalPovertyLevel)))",
+      "statutoryCitation": "Ark. Code Ann. § 20-76-401; Ark. Admin. Code 016.06.4-3400; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AR_AXIOMS"
+      ],
+      "key": "c1f60ead474851a3cda3759f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ar.rules.ts",
+        "sha256": "8edf089c20be0f655d938c9ab809e7f3cc9a1cb7a4a19130779810c3c3072905"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

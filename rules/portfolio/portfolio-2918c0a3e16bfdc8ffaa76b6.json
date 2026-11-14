@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2918c0a3e16bfdc8ffaa76b6",
+  "programCode": "MEDICAID",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_medicaid_work_req_4001",
+      "jurisdictionCode": "us",
+      "programCode": "MEDICAID",
+      "ruleName": "Medicaid Community Engagement / Work Requirement — 80 Hours/Month (H.R. 1 §4001, eff. 2027-01-01)",
+      "description": "H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 §4001, eff. January 1, 2027) enacts the first federal Medicaid work requirement. Non-exempt adults aged 19–64 must complete 80 hours per month of qualifying community engagement activities (employment, job training, education, or volunteer service) to remain eligible. The 55–64 age cohort is explicitly within scope — they were previously exempt from the SNAP ABAWD ceiling of 54 (pre-P.L. 119-21 §10102) but carry no age-based exemption under §4001. Z3 encoding: the 80-hour floor is asserted only when medicaidWorkRequirementEnabled is true (state-level activation flag — default false until CMS approves state plan amendment). This gates the formal rule on actual state activation, preventing false non-compliance outcomes in states that have not yet implemented §4001. Governing statute: 42 U.S.C. §1396o-1 as amended by §4001.",
+      "eligibilityDomain": "work_requirements",
+      "ruleType": "work_requirement",
+      "z3Logic": "(assert (=> medicaidWorkRequirementEnabled (>= medicaidWorkHoursCurrentMonth 80)))",
+      "statutoryCitation": "42 U.S.C. §1396o-1 as amended; P.L. 119-21 §4001; 42 CFR 435.603; CMS CMCS Informational Bulletin Jan 2027",
+      "effectiveDate": "2027-01-01",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "b8951d3126dbf18eb83db6a4",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    },
+    {
+      "id": "fr_fed_medicaid_work_req_exemption_4001",
+      "jurisdictionCode": "us",
+      "programCode": "MEDICAID",
+      "ruleName": "Medicaid Work Requirement — Five Categorical Exemptions (H.R. 1 §4001, 42 U.S.C. §1396o-1(b))",
+      "description": "An individual is exempt from the §4001 Medicaid 80-hour/month community engagement requirement when ANY one of five federally-defined conditions holds: (1) isPregnant — pregnancy (any trimester, including 60-day postpartum window); (2) disabilityVerified — certified physical or mental disability (SSI/SSDI-linked or      state-certified via qualifying medical documentation); (3) fullTimeStudent — enrolled full-time in an accredited educational institution; (4) caretakerChildUnder6 — primary caretaker of a dependent child under age 6; (5) medicallyFrail — certified medically frail by a qualified clinician per 42 CFR 440.315. When any exemption applies, medicaidWorkRequirementExempt is asserted true and the 80-hour floor (fr_fed_medicaid_work_req_4001) is not applied. Z3 pattern: compound-antecedent disjunction (=> (or isPregnant disabilityVerified fullTimeStudent caretakerChildUnder6 medicallyFrail)     medicaidWorkRequirementExempt).",
+      "eligibilityDomain": "exemptions",
+      "ruleType": "exemption",
+      "z3Logic": "(assert (=> (or isPregnant disabilityVerified fullTimeStudent caretakerChildUnder6 medicallyFrail) medicaidWorkRequirementExempt))",
+      "statutoryCitation": "42 U.S.C. §1396o-1(b) as amended; P.L. 119-21 §4001; 42 CFR 435.603; 42 CFR 440.315",
+      "effectiveDate": "2027-01-01",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "045b8e25172038073b58b3aa",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

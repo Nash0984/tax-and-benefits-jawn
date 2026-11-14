@@ -14,6 +14,7 @@ import { createPartnerEvaluationService } from '../rules/partnerEvaluationServic
 import { registerPartnerEvaluationRoutes } from './routes/partnerEvaluationRoutes.js';
 import { createProgramCaseService } from '../programs/programCaseService.js';
 import { registerProgramCaseRoutes } from './routes/programCaseRoutes.js';
+import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
 import { createPersonAuth } from '../auth/personAuth.js';
@@ -483,7 +484,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
-  registerProgramCaseRoutes({ route, publicRoute, personRoute, cases: programCases, readJson });
+  registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases: programCases, readJson });
+  registerPlatformMcpRoutes({ route, cases: programCases, readJson });
   registerPersonSessionRoutes({
     publicRoute, personRoute, personAuth, readCookie, readJson, cookieName: PERSON_COOKIE, sessionCookie,
     limitSignIn: (request) => limitRequest(signIns, request),

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-7fd15fe8c5f95d1667659e6d",
+  "programCode": "az_tanf",
+  "jurisdictionCode": "az",
+  "rules": [
+    {
+      "id": "fr_az_tanf_state_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "az_tanf",
+      "ruleName": "Arizona EMPOWER — 12-Month State Lifetime Limit (A.R.S. § 46-292(C))",
+      "description": "Arizona EMPOWER (TANF) state lifetime limit is 12 months — the most restrictive in the 24-jurisdiction set. A.R.S. § 46-292(C) sets the state-funded TANF limit at 12 countable months. Federally-funded months may continue to the 60-month federal ceiling (45 CFR 264.0(b)(1)) under the federal TANF program. This axiom encodes the state-funded limit applicable to EMPOWER benefits.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 12))",
+      "statutoryCitation": "A.R.S. § 46-292(C); AZ DES TANF State Plan; 45 CFR 264.0(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AZ_AXIOMS"
+      ],
+      "key": "f71520266e020ff3dbef4bda",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+        "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3"
+      }
+    },
+    {
+      "id": "fr_az_tanf_income_46fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "az_tanf",
+      "ruleName": "Arizona EMPOWER — Income Screen (~46% FPL; A.R.S. § 46-292)",
+      "description": "Arizona EMPOWER (TANF) payment standard income ceiling: gross monthly income must not exceed approximately 46% of the Federal Poverty Level (based on the EMPOWER payment standard table per A.R.S. § 46-292 and AZ DES TANF State Plan). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 46 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 46 federalPovertyLevel)))",
+      "statutoryCitation": "A.R.S. § 46-292; AZ DES TANF State Plan; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AZ_AXIOMS"
+      ],
+      "key": "acf7028122cd593363de39ac",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/az.rules.ts",
+        "sha256": "637f2d6ee2f23ebc4ba33f896a081633a07d34156ab9737f6298b42a297499f3"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -34,7 +34,11 @@ export function loadPortfolioCatalog() {
     }
     if (!encodings.length) executionIssue = 'This package has no directly executable assertions; source requirements remain available for staff review.';
     if (encodings.length > 30) executionIssue = 'This package needs an explicit bounded execution adapter.';
-    return Object.freeze({ ...value, hash, sourceRevision: value.rules[0]?.source.revision ?? null,
+    const scopeIssue = value.programCode === 'UNMAPPED' || value.jurisdictionCode === 'UNMAPPED'
+      ? 'Source scope needs an explicit program/jurisdiction mapping; retained for review, not a jurisdiction-specific determination.' : null;
+    return Object.freeze({ ...value, hash, scopeIssue,
+      current: !manifest.currentPackageIds || manifest.currentPackageIds.includes(value.id),
+      sourceRevision: value.rules[0]?.source.revision ?? null,
       requiredFacts: [...fields.values()].map((field) => ({ ...field, ...portfolioFactMetadata(field.name) }))
       .sort((a, b) => a.name.localeCompare(b.name)),
       encodings, manualRules, executionIssue });

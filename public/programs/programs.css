@@ -213,8 +213,17 @@ body {
   cursor: pointer;
 }
 .family-view-button:hover { background: var(--directory-teal); color: #fff; }
+.family-source-workflow { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 10px; border-top: 1px solid var(--directory-line); }
+.family-source-workflow p { color: var(--directory-muted); font-size: 13px; line-height: 1.45; }
+.family-workflow-controls { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.family-workflow-controls .filter-input { max-width: none; }
+.family-source-link { display: inline-flex; align-items: center; text-decoration: none; }
+.family-source-link[aria-disabled="true"] { opacity: .62; }
+.family-card a:focus-visible { outline: 3px solid var(--directory-focus); outline-offset: 3px; }
 .family-no-action { color: var(--directory-muted); font-size: 13px; font-weight: 700; }
 .family-jurisdictions { width: 100%; padding-top: 9px; border-top: 1px solid var(--directory-line); font-size: 12px; }
+.family-jurisdictions summary { color: var(--directory-teal-dark); cursor: pointer; font-weight: 700; }
+.family-jurisdictions p { margin-top: 7px; overflow-wrap: anywhere; }
 .listing-heading { margin: 4px 0 11px; font: 500 24px/1.2 var(--font-display); }
 .family-tag { color: var(--directory-teal-dark); border-color: var(--directory-teal); background: var(--directory-teal-wash); }
 .family-card button:focus-visible { outline: 3px solid var(--directory-focus); outline-offset: 3px; }
@@ -234,6 +243,7 @@ body {
   .family-card { padding: 16px; }
   .family-card-bottom { align-items: flex-start; flex-direction: column; }
   .family-view-button { width: 100%; }
+  .family-workflow-controls { grid-template-columns: 1fr; }
   .program-card { grid-template-columns: 1fr; gap: 15px; padding: 17px; }
   .card-side { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--directory-line); }
   .simulation-form { grid-template-columns: 1fr; }

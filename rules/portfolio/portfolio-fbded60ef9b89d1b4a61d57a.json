@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-fbded60ef9b89d1b4a61d57a",
+  "programCode": "COOK_SENIOR_EXEMPTION",
+  "jurisdictionCode": "cook",
+  "rules": [
+    {
+      "id": "fr_cook_senior_exemption_eligibility",
+      "tenantId": "us",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_EXEMPTION",
+      "ruleName": "Cook County Senior Exemption — Age 65+ and Primary-Residence Test (35 ILCS 200/15-170)",
+      "description": "Cook County Senior Exemption reduces the EAV of a primary residence by $8,000 for qualifying residents age 65 or older. Eligibility requires: (1) applicant age is at least 65 years as of January 1 of the tax year, and (2) the property is the applicant's primary residence. An income cap applies: annual household income must not exceed $65,000 (grossAnnualIncomeCents ≤ 6,500,000; 35 ILCS 200/15-170(c)), encoded in CHI_CITY_AXIOMS as fr_chi_cook_senior_exemption_income. Both this categorical axiom (fr_cook_senior_exemption_eligibility) and the income-cap axiom (fr_cook_senior_exemption_income_cap) must be simultaneously satisfied (SAT). Administered by the Cook County Assessor's Office. The Z3 conjunction: (>= applicantAge 65) AND isPrimaryResidence.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (and (>= applicantAge 65) isPrimaryResidence))",
+      "statutoryCitation": "35 ILCS 200/15-170",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CHI_AXIOMS"
+      ],
+      "key": "326bee77babf8670d1187a87",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi.rules.ts",
+        "sha256": "4067499b62cf3d8057cffb68c57769507952830aa55c862a15278ee9db88aa28"
+      }
+    },
+    {
+      "id": "fr_cook_senior_exemption_income_cap",
+      "tenantId": "us",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_EXEMPTION",
+      "ruleName": "Cook County Senior Exemption — Annual Household Income Cap ($65,000; 35 ILCS 200/15-170(c))",
+      "description": "Cook County Senior Exemption income test: annual household income must not exceed $65,000. This is a flat dollar cap per 35 ILCS 200/15-170(c) — NOT an FPL percentage. Encoded in cents per ADR-006 integer-math mandate (6,500,000 cents = $65,000.00). Both this income-cap axiom (fr_cook_senior_exemption_income_cap) and the categorical axiom (fr_cook_senior_exemption_eligibility) must be simultaneously satisfied (SAT). Z3 assertion: annualHouseholdIncomeCents ≤ 6,500,000 (integer comparison; cents).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= annualHouseholdIncomeCents 6500000))",
+      "statutoryCitation": "35 ILCS 200/15-170(c)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CHI_AXIOMS"
+      ],
+      "key": "10c78747ebff3358602d850d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi.rules.ts",
+        "sha256": "4067499b62cf3d8057cffb68c57769507952830aa55c862a15278ee9db88aa28"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

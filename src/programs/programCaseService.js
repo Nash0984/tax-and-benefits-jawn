@@ -7,10 +7,13 @@ import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
 import { createProgramCaseStore, exactProgramInput } from './programCaseStore.js';
 import { createProgramCaseEvaluation } from './programCaseEvaluation.js';
 import { createProgramPartnerEvidence } from './programPartnerEvidence.js';
+import { createPortfolioPolicyService } from '../rules/portfolioPolicyService.js';
+import { appendAudit } from '../audit/auditLog.js';
 
 export function createProgramCaseService({ db, agencyId, environment, providerRegistry, providerSettings, personAuth, clock = () => new Date(), solver }) {
   const catalog = loadPortfolioCatalog();
-  const store = createProgramCaseStore({ db, agencyId, catalog, clock, providerRevision: () => providerSettings.read().revision });
+  const policies = createPortfolioPolicyService({ db, agencyId, catalog, clock, solver, providerSettings, providerRegistry, environment });
+  const store = createProgramCaseStore({ db, agencyId, catalog, clock, policies, providerRevision: () => providerSettings.read().revision });
   const evaluations = createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver });
   const partnerEvidence = createProgramPartnerEvidence({ db, agencyId, store, environment, clock });
   const staffActor = (user) => `staff:${user.id}`;
@@ -28,7 +31,7 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     if (!['approve', 'deny', 'request_information'].includes(body.decision) || typeof body.note !== 'string'
       || body.note.trim().length < 10 || body.note.length > 1500 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(body.note)
       || typeof body.manualRulesReviewed !== 'boolean') throw new AppError(400, 'invalid_program_decision', 'Choose a decision and record a reason of 10–1500 characters.');
-    if (body.decision !== 'request_information' && packageValue.manualRules.length && !body.manualRulesReviewed) {
+    if (body.decision !== 'request_information' && (packageValue.manualRules.length || packageValue.scopeIssue) && !body.manualRulesReviewed) {
       throw new AppError(409, 'program_manual_review_required', 'Review and acknowledge the source requirements that do not have executable assertions.');
     }
     const decision = { decision: body.decision, note: body.note.trim(), manualRulesReviewed: body.manualRulesReviewed,
@@ -36,6 +39,8 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     withTransaction(db, () => {
       store.checkVersion(store.find(id), body.version);
       evaluations.requireCurrent(store.find(id));
+      db.prepare('INSERT INTO program_case_decisions(id,case_id,agency_id,decision_json,created_at) VALUES(?,?,?,?,?)')
+        .run(randomUUID(), id, agencyId, JSON.stringify(decision), store.now());
       db.prepare("UPDATE program_cases SET state='decided',decision_json=?,version=version+1,updated_at=? WHERE id=? AND agency_id=?")
         .run(JSON.stringify(decision), store.now(), id, agencyId);
       store.audit(staffActor(user), 'program.human_decision_recorded', row, { ...decision, note: undefined, noteHash: evidenceHash(decision.note) });
@@ -96,6 +101,21 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     return store.view(id, { applicant: true });
   }
   return {
+    recordMcpAction: (tool, args, user, status, code = null) => appendAudit(db, { actor: staffActor(user),
+      event: `mcp.operation_${status}`, at: store.now(), details: { tool, argumentsHash: evidenceHash(args), code } }),
+    policyList: policies.list, policyStage: policies.stage, policyTest: policies.test, policyActivate: policies.activate,
+    bindPolicy: (id, body, user) => {
+      syntheticOnly(); exactProgramInput(body, ['version', 'policyId']);
+      const row = store.find(id); store.checkVersion(row, body.version);
+      withTransaction(db, () => {
+        store.checkVersion(store.find(id), body.version);
+        const policy = policies.bind(row, body.policyId, staffActor(user));
+        const facts = { ...JSON.parse(row.facts_json), ...policy.parameters };
+        db.prepare("UPDATE program_cases SET facts_json=?,version=version+1,state='draft',decision_json=NULL,attestation_json=NULL,updated_at=? WHERE id=? AND agency_id=?")
+          .run(JSON.stringify(facts), store.now(), id, agencyId);
+      });
+      return store.view(id);
+    },
     catalog: () => ({ packages: catalog.list(), repository: catalog.manifest.repository, revision: catalog.manifest.revision, scope: catalog.manifest.inspectionScope }),
     list: () => store.list(), read: (id) => store.view(id),
     create: (body, user) => { syntheticOnly(); return store.create(body, staffActor(user)); },

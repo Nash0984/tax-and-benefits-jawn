@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-d6117596f200989f146b31ee",
+  "programCode": "TAX_CTC",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_tax_ctc_qualifying_child_count",
+      "jurisdictionCode": "us",
+      "programCode": "TAX_CTC",
+      "ruleName": "CTC Qualifying Child Count (IRC § 24(c))",
+      "description": "Child Tax Credit: the filer must have at least one qualifying child under age 17 at the end of the tax year who is a U.S. citizen, national, or resident and is claimed as a dependent. Credit amount is $2,000 per qualifying child (TY2025), up to $1,700 refundable as Additional CTC. Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate).",
+      "eligibilityDomain": "eligibility",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (> numberOfQualifyingChildren 0))",
+      "statutoryCitation": "IRC § 24(c); Rev. Proc. 2024-40, § 3.08",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "4ff2fd261de107c8bf7b8afe",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    },
+    {
+      "id": "fr_tax_ctc_agi_phase_out_ceiling",
+      "jurisdictionCode": "us",
+      "programCode": "TAX_CTC",
+      "ruleName": "CTC AGI Phase-Out Ceiling (IRC § 24(b)(1)) — MFJ $400,000",
+      "description": "Child Tax Credit: the credit phases out by $50 for each $1,000 of AGI above $200,000 (single) or $400,000 (married filing jointly). At the MFJ ceiling of $400,000 the credit is fully phased out. This rule encodes the widest federal ceiling (MFJ); per-filing-status sub-limits are applied in the calculator layer. Threshold is in integer cents (40,000,000). Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= adjustedGrossIncome 40000000))",
+      "statutoryCitation": "IRC § 24(b)(1); Rev. Proc. 2024-40, § 3.08",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "45fb0e0f5032a26ec5e5918d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

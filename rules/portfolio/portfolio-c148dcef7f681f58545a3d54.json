@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-c148dcef7f681f58545a3d54",
+  "programCode": "ks_tanf",
+  "jurisdictionCode": "ks",
+  "rules": [
+    {
+      "id": "fr_ks_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ks",
+      "programCode": "ks_tanf",
+      "ruleName": "Kansas HOPE — 60-Month Federal Lifetime Limit (K.S.A. § 39-709; 45 CFR 264.0(b)(1))",
+      "description": "Kansas HOPE (Helping Opportunities for Parents to Excel) countable months of TANF-funded assistance must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1); 42 U.S.C. § 608(a)(7)). K.S.A. § 39-709 governs HOPE eligibility. Kansas also imposes a 36-month state limit on adults without minor children (K.S.A. § 39-709c); the more restrictive limit applies to that subgroup. The 60-month axiom encodes the federal ceiling applicable to families with dependent children.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "K.S.A. § 39-709; K.S.A. § 39-709c; K.A.R. 30-4-101; 45 CFR 264.0(b)(1); 42 U.S.C. § 608(a)(7)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "KS_AXIOMS"
+      ],
+      "key": "0fa86ffc3245436bdb95b098",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ks.rules.ts",
+        "sha256": "fff87de3ecac6667838db84f12d29781a816d676aa2234deb4bac24e243cb054"
+      }
+    },
+    {
+      "id": "fr_ks_tanf_income_38fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ks",
+      "programCode": "ks_tanf",
+      "ruleName": "Kansas HOPE — Gross Income Screen (~38% FPL; Kansas DCF HOPE Payment Standard; K.S.A. § 39-709)",
+      "description": "Kansas HOPE gross income ceiling: gross monthly income must not exceed the Kansas DCF HOPE payment standard, which for a family of three corresponds to approximately 38% of the Federal Poverty Level ($2,072/month at 100% FPL for a 3-person household in 2025). HOPE grants are differential payments: benefit = standard − income. Income at or above the standard produces zero benefit and categorical ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 38 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 38 federalPovertyLevel)))",
+      "statutoryCitation": "K.S.A. § 39-709; K.A.R. 30-4-101; Kansas DCF HOPE Policy Manual; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "KS_AXIOMS"
+      ],
+      "key": "a1833c31b2a6777ea0c88c7d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ks.rules.ts",
+        "sha256": "fff87de3ecac6667838db84f12d29781a816d676aa2234deb4bac24e243cb054"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

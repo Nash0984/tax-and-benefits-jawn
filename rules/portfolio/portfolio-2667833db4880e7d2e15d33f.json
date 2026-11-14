@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2667833db4880e7d2e15d33f",
+  "programCode": "MEDICAID",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_medicaid_magi_138",
+      "jurisdictionCode": "us",
+      "programCode": "MEDICAID",
+      "ruleName": "Medicaid MAGI Income Test — 138% FPL (ACA Expansion)",
+      "description": "Modified Adjusted Gross Income (MAGI) must not exceed 138% of the federal poverty level (133% statutory threshold + 5% income disregard per 42 CFR 435.603(d)(4)) for adults aged 19–64 in ACA expansion states. Non-MAGI pathways (SSI, ABD, medically needy) are governed by separate rules.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "45 CFR 155.305(b); 42 CFR 435.603; 26 U.S.C. § 36B(d)(2)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "d2b8236f5262631e929af11d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    },
+    {
+      "id": "fr_fed_medicaid_ex_parte_dual_condition",
+      "jurisdictionCode": "us",
+      "programCode": "MEDICAID",
+      "ruleName": "Medicaid Ex Parte Renewal — Income Verification + Stable Household → Auto-Renewal (42 CFR 435.916(a))",
+      "description": "Medicaid ex parte renewal must be attempted before soliciting information from the beneficiary (42 CFR 435.916(a)). The automatic renewal path (exParteRenewalApproved) requires BOTH conditions to hold: (1) income verification via electronic data sources passes without discrepancy (incomeVerificationPassed — MAGI income within the applicable FPL threshold confirmed by IRS/SSA/state wage data); and (2) household composition is unchanged from the prior renewal period (householdCompositionUnchanged). If either condition fails the case must enter the standard renewal workflow with beneficiary contact. Exercises compound-antecedent implication: (=> (and condA condB) consequent).",
+      "eligibilityDomain": "renewals",
+      "ruleType": "renewal_condition",
+      "z3Logic": "(assert (=> (and incomeVerificationPassed householdCompositionUnchanged) exParteRenewalApproved))",
+      "statutoryCitation": "42 CFR 435.916(a); 42 CFR 435.916(b); 42 U.S.C. § 1396a(e)(13)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "af6328e1e27a64d3fa89b19f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    },
+    {
+      "id": "fr_fed_medicaid_reasonable_compat",
+      "jurisdictionCode": "us",
+      "programCode": "MEDICAID",
+      "ruleName": "Medicaid MAGI Reasonable Compatibility — 10% Federal Floor (42 CFR 435.952)",
+      "description": "When self-attested income and electronically-verified income differ by at most 10%, the agency MUST accept the self-attested income without requiring further verification documentation (42 CFR 435.952 \"reasonably compatible\" standard). This is the federal floor; states may set a higher (more lenient) threshold via jurisdiction configuration. When the discrepancy exceeds the threshold the agency must issue a Request for Information (RFI) eligibility worker task rather than auto-denying — the applicant must have an opportunity to explain or provide documentation (42 CFR 435.945(a); APA § 554 due-process notice). Applies only to MAGI Medicaid pathways; non-MAGI (ABD, medically needy) use separate rules.",
+      "eligibilityDomain": "income",
+      "ruleType": "verification_rule",
+      "z3Logic": "(assert (<= incomeDiscrepancyPercent compatThresholdPercent))",
+      "statutoryCitation": "42 CFR 435.952; 42 CFR 435.945(a)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "64d264bba7984aa10dad4b4a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "a41fac8d462f78be79f79f334cf06929d1774eccca00dc02c05030bb26f9cbc7"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

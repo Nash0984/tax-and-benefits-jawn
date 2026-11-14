@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203f37">
+  <title>JAWN · Program policy versions</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/program-policy.css">
+</head>
+<body>
+  <a class="pp-skip" href="#policy-main">Skip to policy controls</a>
+  <header class="banner">
+    <div class="banner-inner">
+      <div class="banner-title" id="agency-title">Program policy control</div>
+      <nav class="banner-tools" aria-label="Staff navigation">
+        <span id="staff-name"></span>
+        <a class="banner-link" href="/program-cases.html">Program cases</a>
+        <a class="banner-link" href="/policy-admin.html">SNAP and income controls</a>
+        <a class="banner-link" href="/caseworker.html">Case Manager</a>
+        <button type="button" class="banner-button" id="sign-out">Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="policy-main" class="policy-control-page" tabindex="-1">
+    <section class="pp-intro">
+      <div>
+        <p class="pp-kicker">AGENCY POLICY WORKSPACE · SOURCE → TEST → HUMAN ACTIVATION</p>
+        <h1>Program policy versions</h1>
+        <p>Stage only source-declared policy parameters. Test synthetic boundary cases against the exact package, inspect solver evidence, then explicitly activate a dated version.</p>
+      </div>
+      <aside class="pp-callout"><strong>Human review remains required.</strong> A successful Z3 test verifies the encoded boundary cases, not legal accuracy, full coverage, or eligibility. Keep source disclosures and manual review requirements in view.</aside>
+    </section>
+    <p class="pp-status" id="page-status" role="status" aria-live="polite"></p>
+    <div class="pp-grid">
+      <section class="pp-column" aria-label="Stage policy">
+        <div class="pp-panel">
+          <h2>1 · Stage a version</h2>
+          <p class="pp-muted">Choose a current, mapped, executable source. Older source packages remain visible in history but cannot start new policy versions.</p>
+          <form id="stage-form" class="pp-form">
+            <div class="field">
+              <label for="package-select">Current source package</label>
+              <select class="input input-wide" id="package-select" required></select>
+            </div>
+            <div id="selected-source" class="pp-package-note" aria-live="polite">Select a source package to inspect its declared inputs.</div>
+            <div class="pp-field-grid">
+              <div class="field"><label for="policy-label">Version label</label><input class="input input-wide" id="policy-label" required minlength="3" maxlength="120"></div>
+              <div class="field"><label for="effective-from">Effective from</label><input class="input input-wide" id="effective-from" type="date" required></div>
+              <div class="field"><label for="effective-to">Effective through (optional)</label><input class="input input-wide" id="effective-to" type="date"></div>
+            </div>
+            <div id="parameter-fields" class="pp-field-grid"></div>
+            <div class="field"><label for="citation">Source citation</label><textarea class="input input-wide" id="citation" minlength="10" maxlength="1500" required aria-describedby="citation-hint"></textarea><span class="hint" id="citation-hint">Identify the primary source and relevant provision. Do not treat the citation as independently verified.</span></div>
+            <div class="field"><label for="stage-reason">Reason for this version</label><textarea class="input input-wide" id="stage-reason" minlength="10" maxlength="1500" required></textarea><span class="hint">Describe why the policy basis is being staged. This reason is retained with the version.</span></div>
+            <button class="button" id="stage-button" type="submit">Stage policy version</button>
+          </form>
+          <div id="stage-feedback" aria-live="polite"></div>
+        </div>
+        <section class="pp-panel pp-inspect" aria-labelledby="catalog-heading">
+          <h2 id="catalog-heading">Source catalog</h2>
+          <p class="pp-muted">Packages are shown as returned, including sources that need scope or execution review.</p>
+          <div id="catalog-list" class="pp-inspect-list" aria-live="polite"></div>
+        </section>
+      </section>
+      <section class="pp-column" aria-labelledby="history-heading">
+        <div class="pp-panel">
+          <h2 id="history-heading">2 · Test and activate</h2>
+          <p class="pp-muted">Each test must include 2–20 named synthetic scenarios, at least one expected outcome of 0 and one of 1. Facts contain only source-declared non-parameter fields; policy parameters are merged by the service.</p>
+          <div id="policy-list" aria-live="polite" aria-busy="true"><div class="pp-empty">Loading policy versions…</div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/program-policy.js"></script>
+</body>
+</html>

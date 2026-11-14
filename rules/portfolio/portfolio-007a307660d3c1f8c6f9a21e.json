@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-007a307660d3c1f8c6f9a21e",
+  "programCode": "ct_snap",
+  "jurisdictionCode": "ct",
+  "rules": [
+    {
+      "id": "fr_ct_snap_bbce_gross_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ct",
+      "programCode": "ct_snap",
+      "ruleName": "Connecticut SNAP — BBCE Gross Income Test (185% FPL; CGS § 17b-751b; 7 CFR 273.2(j))",
+      "description": "Connecticut SNAP Broad-Based Categorical Eligibility: households must not exceed 185% of the Federal Poverty Level in gross monthly income. Connecticut holds a statewide USDA FNS BBCE waiver (7 CFR 273.2(j); CGS § 17b-751b) covering all state districts. The asset test is eliminated for all BBCE-eligible households (see fr_ct_snap_resource_waived_bbce). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.2(j); CGS § 17b-751b; 7 CFR 273.9; CT DSS SNAP Manual",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CT_AXIOMS"
+      ],
+      "key": "949ac9a22ba8a93bebc945ac",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ct.rules.ts",
+        "sha256": "a305714c5b868af5858ed5d7fc9804a0a1a6d3c342e97127d5cfd3eacd693b79"
+      }
+    },
+    {
+      "id": "fr_ct_snap_resource_waived_bbce",
+      "tenantId": "us",
+      "jurisdictionCode": "ct",
+      "programCode": "ct_snap",
+      "ruleName": "Connecticut SNAP — Resource Test Waived under BBCE (CGS § 17b-751b; 7 CFR 273.2(j)(2)(i))",
+      "description": "Connecticut SNAP BBCE policy eliminates the standard SNAP asset test for all households covered by the statewide BBCE waiver (CGS § 17b-751b). No liquid resource or asset limit applies. The Z3 axiom records the resource waiver without a numeric sentinel. Encoded as a formal axiom for audit completeness and due-process-trace generation.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert true)",
+      "statutoryCitation": "7 CFR 273.2(j)(2)(i); CGS § 17b-751b; CT DSS SNAP Manual",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CT_AXIOMS"
+      ],
+      "key": "b686e702fd77aa4808411fd3",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ct.rules.ts",
+        "sha256": "a305714c5b868af5858ed5d7fc9804a0a1a6d3c342e97127d5cfd3eacd693b79"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}
