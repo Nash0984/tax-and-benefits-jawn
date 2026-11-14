@@ -58,7 +58,7 @@ export async function browserDriver() {
     async responsive(label) {
       for (const width of [390, 768, 1280]) {
         await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
-        assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${label} overflow at ${width}`);
+        assert.equal(await evaluate(`document.documentElement.scrollWidth <= ${width + 1} && innerWidth <= ${width + 1}`), true, `${label} overflow or auto-scaling at ${width}`);
       }
       assert.equal(await evaluate("[...document.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(el=>!el.labels?.length&&!el.getAttribute('aria-label')).length"), 0, `${label} missing labels`);
       await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });

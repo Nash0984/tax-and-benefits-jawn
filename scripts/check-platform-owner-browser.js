@@ -90,13 +90,31 @@ try {
   await evaluate(`document.querySelector('#owner-setup-code').value=${JSON.stringify(setup.code)};document.querySelector('#owner-setup-code').closest('form').requestSubmit()`);
   await wait("document.querySelector('#owner-agency')!==null");
   await wait("document.querySelector('#provider-default-voice')!==null");
-  assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('Preferences are not operational readiness')"), true);
+  assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('Saving a default does not connect a provider')"), true);
   assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('Not connected to this application')"), true);
   assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('Live delivery')"), true);
   assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('platform_default_selection_only')"), false);
   assert.equal(platform.hasOwner(), true);
   assert.equal(await evaluate("document.querySelector('#owner-setup-code')===null"), true);
   await wait("document.querySelector('#owner-history')?.getAttribute('aria-busy')==='false'");
+  const selectView = async (id) => {
+    await evaluate(`document.querySelector('[data-owner-view-link="${id}"]').click()`);
+    await wait(`document.querySelector('[data-owner-view="${id}"]').hidden===false`);
+    assert.equal(await evaluate("[...document.querySelectorAll('[data-owner-view]')].filter(panel=>getComputedStyle(panel).display!=='none').length"), 1, 'Only the selected owner task is visible');
+  };
+  assert.equal(await evaluate("document.querySelector('#owner-agency').value"), '', 'No agency is selected for the owner');
+  assert.equal(await evaluate("document.querySelector('#owner-access-form').getBoundingClientRect().top < document.querySelector('.owner-agencies-card').getBoundingClientRect().top"), true, 'Workspace entry comes before the directory');
+  await evaluate("document.querySelector('#owner-agency-search').value='nothing-matches';document.querySelector('#owner-agency-search').dispatchEvent(new Event('input'))");
+  assert.equal(await evaluate("document.querySelectorAll('.owner-agency-row:not([hidden])').length"), 0);
+  assert.match(await evaluate("document.querySelector('.owner-directory-result-count').textContent"), /No agencies match/);
+  await evaluate("document.querySelector('#owner-agency-search').value='synthetic-alt';document.querySelector('#owner-agency-search').dispatchEvent(new Event('input'))");
+  assert.equal(await evaluate("document.querySelectorAll('.owner-agency-row:not([hidden])').length"), 1);
+  await evaluate("document.querySelector('.owner-agency-row:not([hidden]) .owner-agency-choose').click()");
+  assert.equal(await evaluate("document.querySelector('#owner-agency').value"), 'synthetic-alt');
+  assert.equal(await evaluate("document.activeElement.id"), 'owner-reason', 'Choose moves focus to the next required field');
+  assert.equal(await evaluate("(async()=> (await (await fetch('/api/platform/session')).json()).activeAccess)()"), null, 'Choosing a directory row does not grant access');
+  await evaluate("document.querySelector('#owner-agency-search').value='';document.querySelector('#owner-agency-search').dispatchEvent(new Event('input'));document.querySelector('#owner-agency').value=''");
+  await selectView('rules-sources');
   await wait("document.querySelector('#owner-source-title')?.textContent==='Rules and provenance registry'");
   await wait("document.querySelector('#owner-authority-title')?.textContent==='Existing SNAP and Medicaid authority register'");
   await wait("[...document.querySelectorAll('.owner-source-results')].length===2&&[...document.querySelectorAll('.owner-source-results')].every((element)=>element.getAttribute('aria-busy')==='false')");
@@ -106,6 +124,7 @@ try {
   await wait("document.querySelector('.owner-source-title')?.textContent.includes('Existing portfolio capability atlas and evidence ledger')");
   await evaluate(`(() => { const search=document.querySelector('#source-search'); const repository=document.querySelector('#source-repository'); search.value=''; repository.value='qc_platform_ag'; repository.closest('form').requestSubmit(); })()`);
   await wait("document.querySelector('.owner-source-title')?.textContent.includes('qc_platform_ag repository inventory')");
+  await selectView('workspaces');
   // Compare actual page markup and styles, not duplicated expected CSS values.
   // The reference contains only the public HTML shell; scripts cannot run.
   await evaluate(`(async () => {
@@ -149,8 +168,19 @@ try {
     await mkdir('generated-artifacts', { recursive: true });
     const shellShot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80 });
     await writeFile(`generated-artifacts/platform-owner-shell-${width}.jpg`, Buffer.from(shellShot.data, 'base64'));
+    for (const view of ['communications', 'rules-sources', 'access-history', 'workspaces']) {
+      await selectView(view);
+      assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${view} does not overflow at ${width}px`);
+      if (width === 390) assert.equal(await evaluate("[...document.querySelectorAll('.owner-task-link')].every(link=>{const rect=link.getBoundingClientRect();return rect.left>=0&&rect.right<=innerWidth})"), true, 'All owner tasks are visible on a phone');
+      const image = await send('Page.captureScreenshot', { format: 'jpeg', quality: 75 });
+      await writeFile(`generated-artifacts/regression-owner-${view}-${width}.jpg`, Buffer.from(image.data, 'base64'));
+    }
   }
   await evaluate("document.querySelector('#design-reference').remove()");
+  await selectView('communications');
+  assert.equal(await evaluate("document.querySelector('.owner-provider-disclosure').open"), false, 'Provider options are collapsed initially');
+  await evaluate("document.querySelector('.owner-provider-disclosure summary').click()");
+  assert.equal(await evaluate("document.querySelector('.owner-provider-disclosure').open"), true, 'All provider option details remain available');
   await evaluate("document.querySelector('#provider-default-voice').value='bandwidth';document.querySelector('#provider-default-voice').closest('.owner-provider-channel').querySelector('.owner-provider-save').click()");
   await wait("document.querySelector('#provider-default-voice').closest('.owner-provider-channel').querySelector('.owner-provider-save-status')?.textContent.includes('Platform default saved')");
   assert.equal(await evaluate("(async()=> (await (await fetch('/api/platform/contact-center-providers')).json()).channels.find(c=>c.id==='voice').selectedProviderId)()"), 'bandwidth');
@@ -165,6 +195,7 @@ try {
   await mkdir('generated-artifacts', { recursive: true });
   const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 75 });
   await writeFile('generated-artifacts/platform-owner-console.jpg', Buffer.from(shot.data, 'base64'));
+  await selectView('access-history');
   historyMode = 'error';
   await evaluate("document.querySelector('#owner-refresh-history').click()");
   await wait("document.querySelector('#owner-history')?.textContent.includes('Synthetic history failure')");
@@ -173,6 +204,7 @@ try {
   await wait("document.querySelector('#owner-history')?.getAttribute('aria-busy')==='false'");
   assert.match(await evaluate("document.querySelector('#owner-history').textContent"), /No .*events/i);
   historyMode = 'normal';
+  await selectView('workspaces');
   await evaluate("document.querySelector('#owner-agency').value='synthetic-alt';document.querySelector('#owner-reason').value='staff_support';document.querySelector('#owner-agency').closest('form').requestSubmit()");
   await wait("document.querySelector('#platform-access-banner')!==null");
   assert.match(await evaluate("document.querySelector('#platform-access-banner').textContent"), /synthetic-alt/);
@@ -180,6 +212,12 @@ try {
   await evaluate("document.querySelector('#platform-access-banner button').click()");
   await wait("document.querySelector('#owner-agency')!==null");
   assert.equal(await evaluate("(async()=> (await (await fetch('/api/platform/session')).json()).activeAccess)()"), null);
+  await navigate('/platform-owner.html#communications');
+  await wait("document.querySelector('[data-owner-view=\"communications\"]')?.hidden===false");
+  await evaluate("document.querySelector('[data-owner-view-link=\"access-history\"]').click()");
+  await wait("document.querySelector('[data-owner-view=\"access-history\"]')?.hidden===false");
+  await evaluate('history.back()');
+  await wait("document.querySelector('[data-owner-view=\"communications\"]')?.hidden===false");
   identity = 'user_OtherStaff';
   await navigate('/platform-owner.html');
   await wait("document.querySelector('h1')?.textContent==='Platform owner access required'");

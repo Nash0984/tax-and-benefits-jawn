@@ -127,8 +127,8 @@ function banner() {
   const mode = state.data?.mode === 'synthetic';
   const providers = state.data?.communications?.providers || {};
   const providerStatus = (status) => ({
-    connected: 'API access verified',
-    configured_unverified: 'Key configured; API not verified',
+    connected: 'Connection verified',
+    configured_unverified: 'Key saved; connection not verified',
     not_configured: 'Not connected',
     not_connected: 'Not connected',
     not_applicable: 'Not applicable',
@@ -139,7 +139,7 @@ function banner() {
       h('section', { class: 'support-brand-card' },
         h('span', { class: 'eyebrow' }, 'Agency workspace'),
         h('h2', {}, state.data?.agencyName || state.session?.agencyName || 'Support'),
-        h('p', {}, 'Shared queue for safe, staff-led support practice.')),
+        h('p', {}, 'Shared queue for staff-led support practice.')),
       h('nav', { class: 'support-nav', 'aria-label': 'Support workspace' },
         navButton('Overview & queue', 'overview'),
         navButton('Contact center', 'contact-center'),
@@ -149,12 +149,14 @@ function banner() {
         navButton('Performance', 'performance'),
         ...(state.data?.canConfigure && isAdmin() ? [navButton('Workspace settings', 'policy')] : [])),
       h('section', { class: 'support-safety', 'aria-label': 'Simulation disclosure' },
-        h('strong', {}, mode ? 'Simulation only' : 'Not live contact'),
-        h('p', {}, `Email (Resend): ${providerStatus(providers.email?.status)}; staff invitations only.`),
-        h('p', {}, `SMS: ${providerStatus(providers.sms?.status)}. Voice: ${providerStatus(providers.voice?.status)}.`),
-        h('p', {}, 'Email, SMS, chat, voice, and postal-mail queue items are synthetic; no applicant contact is made.'),
-        h('p', {}, 'Live delivery and calls are disabled. Recording and transcription are off; notices are not mailed.'),
-        policy ? h('p', { class: 'support-hours' }, `Hours shown in ${policy.timeZone}: ${shortDays(policy.days)} · ${policy.opens}–${policy.closes}`) : null)));
+        h('strong', {}, mode ? 'Simulation only' : 'No live contact'),
+        h('p', {}, 'Queue records are practice examples. No applicant contact is made.'),
+        h('details', { class: 'support-safety-details' },
+          h('summary', {}, 'Provider and delivery details'),
+          h('p', {}, `Email provider: ${providerStatus(providers.email?.status)}; staff invitations only.`),
+          h('p', {}, `SMS: ${providerStatus(providers.sms?.status)}. Voice: ${providerStatus(providers.voice?.status)}.`),
+          h('p', {}, 'Email, SMS, chat, voice, and postal-mail queue items are synthetic. Live delivery and calls are disabled. Audio and transcripts are not captured; notices are not mailed.'),
+          policy ? h('p', { class: 'support-hours' }, `Hours shown in ${policy.timeZone}: ${shortDays(policy.days)} · ${policy.opens}–${policy.closes}`) : null))));
 }
 function navButton(title, view) {
   return h('button', { type: 'button', 'aria-current': state.view === view ? 'page' : null, onclick: () => { state.view = view; state.detail = null; render(); } }, title);

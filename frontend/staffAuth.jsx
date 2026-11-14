@@ -103,8 +103,15 @@ function Access({ setup = false }) {
   }, [isLoaded, isSignedIn]);
   if (!isLoaded) return <p className="message message-info auth-state" role="status">Loading secure staff access…</p>;
   if (!isSignedIn) return <><h1>{setup ? 'Set up the agency owner' : 'Staff access'}</h1>
-    <p>First sign in or create your Clerk account. Signing up alone does not grant staff or owner permissions.</p>
-    <a className="button" href="/sign-in">Sign in with Clerk</a><p><a href="/sign-up">Create a Clerk account</a></p></>;
+    <p>Sign in to use your agency invitation. Creating an account does not grant staff or owner access.</p>
+    <a className="button" href="/sign-in">Sign in</a><p><a href="/sign-up">Create an account</a></p></>;
+  if (session?.isPlatformOwner) return <section className="workspace-entry box">
+    <p className="workspace-entry-label">Platform owner</p>
+    <h1>Your owner console is ready</h1>
+    <p>Manage agencies, communication defaults, policy sources and access history. You do not need an agency staff invitation.</p>
+    <a className="button" href="/platform-owner.html">Open owner console</a>
+    <p className="footnote">To work inside an agency, choose it in the console and record a reason for access.</p>
+  </section>;
   if (session && !session.agencyId) return <><h1>Choose your agency first</h1>
     <p>Agency owners and staff belong to a specific agency. No agency has been selected on this site.</p>
     <a className="button" href="/">Choose an agency</a>
@@ -125,7 +132,7 @@ function Access({ setup = false }) {
   }
   return <>
     <h1>{setup ? 'Establish the agency owner' : 'Connect your staff account'}</h1>
-    <p>You are signed in with Clerk. Workspace: <strong>{session?.agencyName || 'Checking agency…'}</strong>. Access to this agency still requires approval; public signup never grants ownership.</p>
+    <p>Agency: <strong>{session?.agencyName || 'Checking agency…'}</strong>. Your agency administrator manages staff access.</p>
     <p><a href="/">Choose a different agency or account</a></p>
     <p>Setting up or operating the whole platform? <a href="/platform-owner.html">Open platform-owner setup and console</a>.</p>
     {error && <div className="message message-error" role="alert">{error} <button type="button" className="button button-secondary" onClick={() => { setError(''); api('/api/session').then(setSession).catch((e) => setError(e.message)); }}>Retry access check</button></div>}
@@ -140,7 +147,7 @@ function Access({ setup = false }) {
     {session && !session.user && <>
       <section className="section">
         <h2>Already have an agency staff account?</h2>
-         <p>A trusted administrator sends a one-time code to your verified work email. Sign in with the Clerk account that uses that same verified email; your agency role, ownership, and case history stay with the account.</p>
+         <p>Enter the one-time invitation code sent to your work email. Sign in using that same verified email address to connect your existing agency role and case history.</p>
         <form onSubmit={(event) => submit(event, false)}>
           <div className="field"><label htmlFor="staff-link-code">Staff account link code</label><input className="input input-wide" id="staff-link-code" name="code" type="password" autoComplete="off" required maxLength={43} /></div>
           <button className="button" disabled={busy}>Connect staff account</button>
@@ -158,7 +165,7 @@ function Access({ setup = false }) {
         </form>
        </section> : <p>Owner setup is closed. Ask an agency administrator to send a new invitation to your verified work email.</p>}
     </>}
-    <p><button className="button button-secondary" onClick={() => signOutStaff().catch((e) => setError(e.message))}>Sign out of Clerk</button></p>
+    <p><button className="button button-secondary" onClick={() => signOutStaff().catch((e) => setError(e.message))}>Sign out</button></p>
   </>;
 }
 function ClerkProviderWithRoutes({ renderPages }) {
@@ -214,8 +221,8 @@ function ClerkProviderWithRoutes({ renderPages }) {
     signInFallbackRedirectUrl={`${basePath}/staff-access`}
     signUpFallbackRedirectUrl={`${basePath}/staff-access`}
     localization={{
-      signIn: { start: { title: 'Agency staff sign-in', subtitle: 'Sign in securely to request agency access' } },
-      signUp: { start: { title: 'Create your staff identity', subtitle: 'Agency approval is required before case access' } },
+      signIn: { start: { title: 'Sign in to your workspace', subtitle: 'For agency staff and platform administrators' } },
+      signUp: { start: { title: 'Create your account', subtitle: 'Your agency invitation connects your staff access' } },
     }}
     routerPush={(to) => setLocation(stripBase(to))}
     routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
@@ -223,7 +230,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
     <SessionBridge />
     {renderPages && <div className="applicant-shell" style={agencyTheme(agency)}>
       <header className="banner"><div className="banner-inner"><div className="banner-title">{agency?.agencyName || 'JAWN'} · Benefits workspace</div></div></header>
-      {agencyDemoNotice(agency) && <p className="agency-demo-notice" role="note">{agencyDemoNotice(agency)} {agency?.jurisdictionIncomeRulesAvailable && <a href="/jurisdiction-rules.html">Inspect jurisdiction rules and the ten-agency demo network.</a>}</p>}
+      {agencyDemoNotice(agency) && <p className="agency-demo-notice" role="note">{agencyDemoNotice(agency)} {agency?.jurisdictionIncomeRulesAvailable && <a href="/jurisdiction-rules.html">View jurisdiction rules.</a>}</p>}
       <main className="applicant auth-main content-shell">
         <Switch>
           <Route path="/sign-in/*?"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /></Route>
@@ -234,7 +241,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
           <Route><h1>Page not found</h1><a href="/">Return home</a></Route>
         </Switch>
       </main>
-      <footer className="footer"><div className="footer-inner">Staff identity is managed by Clerk. Agency authorization is enforced separately. Synthetic records only.</div></footer>
+      <footer className="footer"><div className="footer-inner">Secure account access · Agency-managed permissions · Development environment: use fictional information only.</div></footer>
     </div>}
   </ClerkProvider>;
 }

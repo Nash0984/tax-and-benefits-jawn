@@ -1,7 +1,9 @@
 import { api, h, wireSignOut } from '/shared.js';
 import { authorityRegistrySection } from './platformOwner/authorityRegistry.js';
 import { dateTime, notice, text } from './platformOwner/ui.js';
+import { contactCenterProviderSection } from './platformOwner/providerSettings.js';
 import { ruleSourceRegistrySection } from './platformOwner/ruleSourceRegistry.js';
+import { createOwnerTaskNavigation } from './platformOwner/viewNavigation.js';
 
 const app = document.querySelector('#platform-owner-app');
 const headerTools = document.querySelector('#owner-header-tools');
@@ -33,18 +35,18 @@ function showFatal(message) {
 function renderSignedOut() {
   setHeader();
   app.replaceChildren(
-    pageIntro('Private operations', 'Platform owner access', 'This console is reserved for the designated platform owner. Sign in to continue.'),
+    pageIntro('Platform administration', 'Platform owner access', 'Sign in to manage agency workspaces, communication settings and policy sources.'),
     h('section', { class: 'owner-card owner-gate-card' },
-      h('div', { class: 'owner-card-index' }, 'IDENTITY FIRST'),
+      h('div', { class: 'owner-card-index' }, 'OWNER SIGN-IN'),
       h('div', { class: 'owner-card-content' },
-        h('h2', {}, 'Sign in to the platform identity provider'),
-        h('p', {}, 'Platform ownership is checked separately from agency staff access. A staff account is not required to establish or use the owner role.'),
+        h('h2', {}, 'Use your owner account'),
+        h('p', {}, 'Your platform owner account works across agencies. You do not need a separate agency staff invitation.'),
         h('a', { class: 'button owner-link-button', href: '/sign-in' }, 'Continue to sign in'))),
   );
 }
 
 function renderSetup() {
-  setHeader({ signOut: true, signedInLabel: 'Signed in with Clerk' });
+  setHeader({ signOut: true, signedInLabel: 'Signed in' });
   const code = h('input', {
     class: 'input input-wide',
     id: 'owner-setup-code',
@@ -119,20 +121,25 @@ function renderDenied() {
   );
 }
 
-function agencyRecord(agency) {
+function agencyRecord(agency, onChoose) {
   const configured = Boolean(agency.ownerConfigured);
   const id = text(agency.agencyId);
-  return h('li', { class: 'owner-agency-row' },
+  const row = h('li', { class: 'owner-agency-row' },
     h('div', { class: 'owner-agency-name' },
       h('span', { class: 'owner-agency-display' }, text(agency.displayName, id)),
       h('span', { class: 'owner-agency-id' }, id)),
-    h('span', { class: `owner-owner-state ${configured ? 'is-configured' : 'is-missing'}` },
-      h('span', { class: 'owner-state-dot', 'aria-hidden': 'true' }),
-      configured ? 'Agency owner configured' : 'No agency owner configured'));
+    h('div', { class: 'owner-agency-actions' },
+      h('span', { class: `owner-owner-state ${configured ? 'is-configured' : 'is-missing'}` },
+        h('span', { class: 'owner-state-dot', 'aria-hidden': 'true' }),
+        configured ? 'Agency owner configured' : 'No agency owner configured'),
+      h('button', { type: 'button', class: 'button button-secondary owner-agency-choose', onclick: () => onChoose(agency) }, 'Choose')));
+  row.dataset.search = `${text(agency.displayName, id)} ${id}`.toLocaleLowerCase();
+  return row;
 }
 
-function renderActiveAccess(active) {
-  const agency = active.agencyId;
+function renderActiveAccess(active, agencies, reasons) {
+  const agency = agencies.find((item) => item.agencyId === active.agencyId)?.displayName || active.agencyId;
+  const reason = reasons.find((item) => item.value === active.reasonCode)?.label || active.reasonCode;
   return h('section', { class: 'owner-active-access', 'aria-labelledby': 'active-access-title' },
     h('div', { class: 'owner-active-indicator' }, h('span', { 'aria-hidden': 'true' }), 'AUDITED ACCESS ACTIVE'),
     h('div', { class: 'owner-active-body' },
@@ -140,7 +147,7 @@ function renderActiveAccess(active) {
         h('span', { class: 'owner-kicker' }, 'Current workspace'),
         h('h2', { id: 'active-access-title' }, text(agency, 'Agency workspace'))),
       h('dl', { class: 'owner-active-meta' },
-        h('div', {}, h('dt', {}, 'Reason'), h('dd', {}, text(active.reasonCode))),
+        h('div', {}, h('dt', {}, 'Reason'), h('dd', {}, text(reason))),
         h('div', {}, h('dt', {}, 'Expires'), h('dd', {}, dateTime(active.expiresAt)))),
       h('p', { class: 'owner-active-note' }, 'This temporary grant expires after 15 minutes. Application consent and program rules remain in force.')),
     h('div', { class: 'owner-active-actions' },
@@ -157,6 +164,17 @@ function historyField(label, value, className = '') {
 
 function renderHistoryEvents(events) {
   const list = h('ol', { class: 'owner-history-list' });
+  const labels = {
+    'platform.setup_issued': 'Owner setup code issued',
+    'platform.owner_established': 'Platform owner established',
+    'platform.agency_access.started': 'Agency access started',
+    'platform.agency_access.ended': 'Agency access ended',
+    'platform.agency_access.request': 'Agency action recorded',
+    'platform.rule_source.updated': 'Policy source reviewed',
+    'platform.contact_provider.selected': 'Communication default updated',
+    'platform.authority_register.imported': 'Legal authorities imported',
+    'platform.recovery.restored': 'Platform backup restored',
+  };
   events.slice(0, 50).forEach((event) => {
     const target = Number.isSafeInteger(event.caseId) ? ` · Case ${event.caseId}`
       : Number.isSafeInteger(event.documentId) ? ` · Document ${event.documentId}` : '';
@@ -165,194 +183,14 @@ function renderHistoryEvents(events) {
       h('span', { class: 'owner-history-label' }, 'When'),
       time);
     list.append(h('li', { class: 'owner-history-entry' },
-      historyField('Event', text(event.event), 'owner-history-event'),
+      historyField('Event', h('span', { title: text(event.event) }, labels[event.event] || text(event.event).replaceAll(/[._]/g, ' ')), 'owner-history-event'),
       timeField,
-      historyField('Agency', text(event.agencyId)),
-      historyField('Reason', text(event.reasonCode)),
-      historyField('Request', `${text(event.method)} ${text(event.route)}${target}`, 'owner-history-route'),
+      historyField('Agency', text(event.agencyId, 'Platform')),
+      historyField('Reason', text(event.reasonCode, 'Not required for this event').replaceAll('_', ' ')),
+      historyField('Request', event.route ? `${text(event.method)} ${text(event.route)}${target}` : 'Not applicable', 'owner-history-route'),
       historyField('Status', event.status === undefined || event.status === null ? '—' : String(event.status))));
   });
   return list;
-}
-
-const PROVIDER_CHANNEL_LABELS = {
-  email: 'Email',
-  sms: 'Text messaging',
-  voice: 'Phone calls',
-  chat: 'Web or app chat',
-  mail: 'Postal mail',
-  push: 'Push notifications',
-  inApp: 'Applicant in-app inbox',
-};
-
-function providerStatusLabel(value) {
-  const labels = {
-    connected: 'Connected to this application',
-    configured: 'Configured for this application',
-    not_configured: 'Not configured in this application',
-    not_connected: 'Not connected to this application',
-    not_applicable: 'No external provider connection required',
-    configured_unverified: 'Key configured; API not verified',
-    unavailable: 'Application status unavailable',
-    error: 'Application connection error',
-  };
-  return labels[value] || (value ? String(value).replaceAll('_', ' ') : 'Status not reported');
-}
-
-function providerRecord(provider) {
-  const coveredChannels = Array.isArray(provider.channels)
-    ? provider.channels.map((id) => PROVIDER_CHANNEL_LABELS[id] || id).join(', ')
-    : 'Coverage not reported';
-  const appAdapter = text(provider.appAdapter, 'Adapter status not reported');
-  const status = text(provider.appConnectionStatus, 'unknown');
-  const details = h('div', { class: 'owner-provider-option-details' },
-    h('span', { class: 'owner-provider-category' }, text(provider.category, 'Provider category not reported')),
-    h('p', { class: 'owner-provider-fit' }, text(provider.fit, 'Provider fit not reported.')),
-    h('dl', { class: 'owner-provider-facts' },
-      h('div', {}, h('dt', {}, 'Candidate channel coverage'), h('dd', {}, coveredChannels)),
-      h('div', {}, h('dt', {}, 'App adapter readiness'), h('dd', {}, appAdapter)),
-      h('div', {}, h('dt', {}, 'Application connection'), h('dd', { class: `owner-provider-connection is-${status}` }, providerStatusLabel(provider.appConnectionStatus)),
-        h('span', { class: 'owner-provider-connection-note' }, text(provider.appConnectionLabel, 'Application status only; an assistant-only MCP does not connect this application.'))),
-      h('div', {}, h('dt', {}, 'Contact-center enablement'), h('dd', {}, provider.enablesContactCenter === true
-        ? 'Enabled'
-        : provider.enablesContactCenter === false ? 'Not enabled' : 'Not reported'))));
-  return h('li', { class: 'owner-provider-option' },
-    h('div', { class: 'owner-provider-option-heading' },
-      h('strong', {}, text(provider.name, provider.id)),
-      h('span', { class: 'owner-provider-id' }, text(provider.id))),
-    details);
-}
-
-function providerChannelRecord(channel, onSave) {
-  const options = Array.isArray(channel.options) ? channel.options : [];
-  const selectId = `provider-default-${channel.id}`;
-  const status = h('div', { class: 'owner-provider-save-status', role: 'status', 'aria-live': 'polite' });
-  const select = h('select', {
-    class: 'input input-wide',
-    id: selectId,
-    'aria-describedby': `${selectId}-hint`,
-  }, ...options.map((option) => h('option', {
-    value: option.id,
-    selected: option.id === channel.selectedProviderId,
-  }, text(option.name, option.id))));
-  const save = h('button', {
-    type: 'button',
-    class: 'button button-secondary owner-provider-save',
-    onclick: async () => {
-      save.disabled = true;
-      status.replaceChildren();
-      status.textContent = 'Saving platform default…';
-      try {
-        await onSave(channel.id, select.value, status);
-      } finally {
-        save.disabled = false;
-      }
-    },
-  }, 'Save default');
-  return h('article', { class: 'owner-provider-channel', 'aria-labelledby': `${selectId}-title` },
-    h('div', { class: 'owner-provider-channel-top' },
-      h('div', {}, h('span', { class: 'owner-provider-channel-index' }, 'DEFAULT PROVIDER'),
-        h('h3', { id: `${selectId}-title` }, text(channel.label, channel.id))),
-      h('span', { class: 'owner-provider-scope-tag' }, 'Platform scope')),
-    h('div', { class: 'owner-provider-controls' },
-      h('div', { class: 'field' },
-        h('label', { for: selectId }, `Default for ${text(channel.label, channel.id)}`),
-        select,
-        h('span', { class: 'hint', id: `${selectId}-hint` }, 'This reusable platform preference does not authorize an agency to contact anyone.')),
-      save),
-    status,
-    options.length
-      ? h('ul', { class: 'owner-provider-options', 'aria-label': `Provider readiness for ${text(channel.label, channel.id)}` },
-        ...options.map(providerRecord))
-      : h('p', { class: 'owner-provider-empty' }, 'No provider options were reported for this channel.'));
-}
-
-function contactCenterProviderSection() {
-  const section = h('section', {
-    class: 'owner-card owner-provider-settings',
-    'aria-labelledby': 'owner-provider-title',
-    'aria-busy': 'true',
-  },
-  h('div', { class: 'owner-section-heading owner-provider-heading' },
-    h('div', {}, h('span', { class: 'owner-kicker' }, 'REUSABLE PLATFORM DEFAULTS'),
-      h('h2', { id: 'owner-provider-title' }, 'Provider preferences'),
-      h('p', { class: 'owner-section-copy' }, 'Choose default provider options by channel. These settings record preference only; they do not configure delivery or give agencies permission to contact people.')),
-    h('span', { class: 'owner-count' }, 'OWNER ONLY')));
-  const content = h('div', { class: 'owner-provider-content', role: 'region', 'aria-label': 'Provider preference settings' });
-
-  async function loadProviders() {
-    section.setAttribute('aria-busy', 'true');
-    content.replaceChildren(h('div', { class: 'owner-provider-loading', role: 'status', 'aria-live': 'polite' },
-      h('span', { class: 'owner-skeleton owner-skeleton-wide', 'aria-hidden': 'true' }),
-      h('span', { class: 'owner-skeleton', 'aria-hidden': 'true' }),
-      h('span', { class: 'visually-hidden' }, 'Loading platform provider defaults…')));
-    try {
-      const report = await api('/api/platform/contact-center-providers');
-      const channels = Array.isArray(report?.channels) ? report.channels : [];
-      const readiness = h('div', { class: 'owner-provider-readiness', 'aria-label': 'Contact-center readiness' },
-        h('div', { class: 'owner-provider-readiness-title' },
-          h('span', { class: 'owner-provider-readiness-mark', 'aria-hidden': 'true' }, 'i'),
-          h('div', {}, h('strong', {}, 'Preferences are not operational readiness'),
-            h('p', {}, 'Provider defaults are informational. They do not enable delivery, calling, or recording, and do not grant agency contact authority.'))),
-        h('dl', { class: 'owner-provider-flags' },
-          ...[
-            ['Live delivery', report?.liveDeliveryEnabled],
-            ['Live calling', report?.liveCallingEnabled],
-            ['Recording', report?.recordingEnabled],
-          ].map(([label, enabled]) => h('div', {},
-            h('dt', {}, label),
-            h('dd', {
-              class: enabled === true ? 'is-enabled' : enabled === false ? 'is-disabled' : 'is-unreported',
-            }, enabled === true ? 'Enabled' : enabled === false ? 'Disabled' : 'Not reported')))));
-      const source = h('p', { class: 'owner-provider-source' },
-        h('strong', {}, 'Connection status source: '),
-        text(report?.connectionSource, 'Application connection status was not provided.'));
-      const scope = h('p', { class: 'owner-provider-scope' },
-        h('strong', {}, 'Scope: '),
-        text(report?.scopeLabel, 'Scope not reported'));
-      const coverageNote = h('p', { class: 'owner-provider-scope' },
-        h('strong', {}, 'Coverage note: '),
-        text(report?.coverageNote, 'Provider coverage was not verified.'));
-
-      async function saveSelection(channel, providerId, status) {
-        try {
-          const result = await api('/api/platform/contact-center-providers', {
-            method: 'PUT',
-            body: { channel, providerId },
-          });
-          const selected = result?.selections?.[channel];
-          if (typeof selected === 'string') {
-            const option = [...content.querySelectorAll(`#provider-default-${CSS.escape(channel)} option`)]
-              .find((entry) => entry.value === selected);
-            if (option) [...content.querySelectorAll(`#provider-default-${CSS.escape(channel)} option`)]
-              .forEach((entry) => { entry.selected = entry.value === selected; });
-          }
-          status.replaceChildren(notice('Platform default saved. No contact or call capability was enabled.', 'success'));
-        } catch (error) {
-          status.replaceChildren(notice(error.message || 'The platform default could not be saved.'));
-        }
-      }
-
-      content.replaceChildren(readiness, source, scope, coverageNote,
-        channels.length
-          ? h('div', { class: 'owner-provider-channel-list' },
-            ...channels.map((channel) => providerChannelRecord(channel, saveSelection)))
-          : h('div', { class: 'owner-provider-empty' },
-            h('strong', {}, 'No channels are available'),
-            h('span', {}, 'The platform did not return any provider preference channels.')));
-    } catch (error) {
-      content.replaceChildren(h('div', { class: 'owner-provider-error' },
-        h('strong', {}, 'Provider preferences could not be loaded'),
-        h('p', {}, error.message || 'Retry to request the current platform provider report.'),
-        h('button', { type: 'button', class: 'button button-secondary', onclick: loadProviders }, 'Retry provider settings')));
-    } finally {
-      section.setAttribute('aria-busy', 'false');
-    }
-  }
-
-  section.append(content);
-  loadProviders();
-  return section;
 }
 
 async function loadHistory(container, button) {
@@ -390,14 +228,9 @@ async function loadHistory(container, button) {
 
 function renderOwner(session) {
   setHeader({ signOut: true, signedInLabel: 'Platform owner' });
-  const agencies = Array.isArray(session.agencies) ? session.agencies : [];
+  const agencies = Array.isArray(session.agencies)
+    ? [...session.agencies].sort((a, b) => String(a.displayName).localeCompare(String(b.displayName))) : [];
   const reasons = Array.isArray(session.reasons) ? session.reasons : [];
-
-  const agencyList = h('ul', { class: 'owner-agency-list', 'aria-label': 'Agencies and owner status' });
-  if (agencies.length) agencies.forEach((agency) => agencyList.append(agencyRecord(agency)));
-  else agencyList.append(h('li', { class: 'owner-empty-agencies' },
-    h('strong', {}, 'No agency workspaces are available'),
-    h('span', {}, 'There are currently no agencies to enter.')));
 
   const agencySelect = h('select', {
     class: 'input input-wide',
@@ -419,7 +252,7 @@ function renderOwner(session) {
   ...reasons.map((reason) => h('option', { value: text(reason.value, '') }, text(reason.label, text(reason.value)))));
   const accessStatus = h('div', { class: 'owner-form-status', id: 'owner-access-status', role: 'status', 'aria-live': 'polite' });
   const enterButton = h('button', { type: 'submit', class: 'button', disabled: !agencies.length || !reasons.length }, 'Enter with audited access');
-  const accessForm = h('form', { class: 'owner-form', onsubmit: async (event) => {
+  const accessForm = h('form', { class: 'owner-form', id: 'owner-access-form', onsubmit: async (event) => {
     event.preventDefault();
     accessStatus.replaceChildren();
     if (!agencySelect.value || !reasonSelect.value) {
@@ -448,13 +281,49 @@ function renderOwner(session) {
     h('div', { class: 'field' },
       h('label', { for: 'owner-agency' }, 'Agency workspace'),
       agencySelect,
-      h('span', { class: 'hint', id: 'owner-agency-hint' }, 'Agency records remain isolated. Agency administrators cannot change platform ownership.')),
+      h('span', { class: 'hint', id: 'owner-agency-hint' }, 'Open this agency with administrator permissions. Records stay within its workspace.')),
     h('div', { class: 'field' },
       h('label', { for: 'owner-reason' }, 'Reason for access'),
       reasonSelect,
-      h('span', { class: 'hint', id: 'owner-reason-hint' }, 'Select the operational reason that will be recorded with this access.')),
+      h('span', { class: 'hint', id: 'owner-reason-hint' }, 'This reason is saved in the access history.')),
     h('div', { class: 'owner-form-actions' }, enterButton),
     accessStatus);
+
+  const agencyList = h('ul', { class: 'owner-agency-list', 'aria-label': 'Agencies and owner status' });
+  if (agencies.length) agencies.forEach((agency) => agencyList.append(agencyRecord(agency, (chosen) => {
+    agencySelect.value = text(chosen.agencyId, '');
+    accessStatus.replaceChildren();
+    document.querySelector('#owner-access-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    reasonSelect.focus();
+  })));
+  else agencyList.append(h('li', { class: 'owner-empty-agencies' },
+    h('strong', {}, 'No agency workspaces are available'),
+    h('span', {}, 'There are currently no agencies to enter.')));
+
+  const agencySearch = h('input', {
+    class: 'input input-wide',
+    id: 'owner-agency-search',
+    type: 'search',
+    autocomplete: 'off',
+    placeholder: 'Search by agency name or ID',
+    'aria-describedby': 'owner-agency-search-hint',
+  });
+  const agencySearchStatus = h('p', { class: 'owner-directory-result-count', role: 'status', 'aria-live': 'polite' });
+  agencySearchStatus.textContent = agencies.length
+    ? `${agencies.length} ${agencies.length === 1 ? 'agency' : 'agencies'} available`
+    : '0 agencies available. No agencies available.';
+  agencySearch.addEventListener('input', () => {
+    const query = agencySearch.value.trim().toLocaleLowerCase();
+    let shown = 0;
+    agencyList.querySelectorAll('.owner-agency-row').forEach((row) => {
+      const matches = row.dataset.search.includes(query);
+      row.hidden = !matches;
+      if (matches) shown += 1;
+    });
+    agencySearchStatus.textContent = shown
+      ? `${shown} ${shown === 1 ? 'agency' : 'agencies'} shown`
+      : '0 agencies shown. No agencies match this search.';
+  });
 
   const historyContainer = h('div', {
     class: 'owner-history',
@@ -465,36 +334,70 @@ function renderOwner(session) {
   const historyButton = h('button', { type: 'button', class: 'button button-secondary', id: 'owner-refresh-history' }, 'Refresh history');
   historyButton.addEventListener('click', () => loadHistory(historyContainer, historyButton));
 
-  const consoleContent = [
-    pageIntro('Owner console', 'Access with a reason.', 'Govern each agency workspace through visible, time-limited access. Every entry is accountable; no invisible superuser bypass.'),
-    h('div', { class: 'owner-console-grid' },
-      h('section', { class: 'owner-card owner-agencies-card', 'aria-labelledby': 'owner-agencies-title' },
-        h('div', { class: 'owner-section-heading' },
-          h('div', {}, h('span', { class: 'owner-kicker' }, 'ISOLATED WORKSPACES'), h('h2', { id: 'owner-agencies-title' }, 'Agency directory')),
-          h('span', { class: 'owner-count' }, `${agencies.length} ${agencies.length === 1 ? 'agency' : 'agencies'}`)),
-        h('p', { class: 'owner-section-copy' }, 'See whether each agency has its own owner before starting an audited access session.'),
-        agencyList),
-      h('section', { class: 'owner-card owner-access-card', 'aria-labelledby': 'owner-access-title' },
-        h('div', { class: 'owner-section-heading' },
-          h('div', {}, h('span', { class: 'owner-kicker' }, 'TEMPORARY GRANT'), h('h2', { id: 'owner-access-title' }, 'Enter a workspace')),
-          h('span', { class: 'owner-duration' }, '15 MIN')),
-        h('p', { class: 'owner-section-copy' }, 'Full agency administrator capabilities are available during audited access, while application consent and eligibility rules continue to apply.'),
-        h('div', { class: 'owner-rule-note' },
-          h('strong', {}, 'Explicit, temporary administrator access'),
-          h('span', {}, 'This does not change any existing staff account or grant permanent agency access. The grant expires in 15 minutes.')),
-        accessForm)),
-    session.activeAccess ? renderActiveAccess(session.activeAccess) : null,
-    contactCenterProviderSection(),
-    ruleSourceRegistrySection(),
-    authorityRegistrySection(),
+  const workspaceView = h('section', {
+    class: 'owner-task-view owner-workspaces-view',
+    id: 'owner-view-workspaces',
+    'aria-labelledby': 'owner-workspaces-title',
+    'data-owner-view': 'workspaces',
+  },
+    h('h2', { class: 'visually-hidden', id: 'owner-workspaces-title' }, 'Workspaces'),
+    session.activeAccess ? renderActiveAccess(session.activeAccess, agencies, reasons) : null,
+    h('section', { class: 'owner-card owner-access-card', 'aria-labelledby': 'owner-access-title' },
+      h('div', { class: 'owner-section-heading' },
+        h('div', {}, h('span', { class: 'owner-kicker' }, 'AGENCY ACCESS'), h('h2', { id: 'owner-access-title' }, 'Enter an agency workspace')),
+        h('span', { class: 'owner-duration' }, '15 MIN')),
+      h('p', { class: 'owner-section-copy' }, 'Choose an agency and record why you need access.'),
+      accessForm,
+      h('p', { class: 'owner-access-note' }, 'Access lasts 15 minutes and is recorded. Agency policies and staff accounts stay unchanged.')),
+    h('section', { class: 'owner-card owner-agencies-card', 'aria-labelledby': 'owner-agencies-title' },
+      h('div', { class: 'owner-section-heading' },
+        h('div', {}, h('span', { class: 'owner-kicker' }, 'DIRECTORY'), h('h2', { id: 'owner-agencies-title' }, 'Agency workspaces')),
+        h('span', { class: 'owner-count' }, `${agencies.length} ${agencies.length === 1 ? 'agency' : 'agencies'}`)),
+      h('p', { class: 'owner-section-copy' }, 'Review agency ownership status or choose a workspace to fill the access form. Choosing a row does not start access.'),
+      h('div', { class: 'field owner-agency-search-field' },
+        h('label', { for: 'owner-agency-search' }, 'Search agencies'),
+        agencySearch,
+        h('span', { class: 'hint', id: 'owner-agency-search-hint' }, 'Search by name or agency ID.')),
+      agencySearchStatus,
+      agencyList));
+  const communicationsView = h('section', {
+    class: 'owner-task-view',
+    id: 'owner-view-communications',
+    'aria-label': 'Communications defaults',
+    'data-owner-view': 'communications',
+    hidden: true,
+  }, contactCenterProviderSection());
+  const sourcesView = h('section', {
+    class: 'owner-task-view owner-source-view',
+    id: 'owner-view-rules-sources',
+    'aria-label': 'Rules and source evidence',
+    'data-owner-view': 'rules-sources',
+    hidden: true,
+  }, ruleSourceRegistrySection(), authorityRegistrySection());
+  const historyView = h('section', {
+    class: 'owner-task-view',
+    id: 'owner-view-access-history',
+    'aria-label': 'Access history',
+    'data-owner-view': 'access-history',
+    hidden: true,
+  },
     h('section', { class: 'owner-card owner-history-card', 'aria-labelledby': 'owner-history-title' },
       h('div', { class: 'owner-section-heading owner-history-heading' },
         h('div', {}, h('span', { class: 'owner-kicker' }, 'ACCOUNTABILITY RECORD'), h('h2', { id: 'owner-history-title' }, 'Platform access history'),
-          h('p', { class: 'owner-section-copy' }, 'Latest 50 events. Review the agency, reason, request route, and response status for each record.')),
+          h('p', { class: 'owner-section-copy' }, 'Review the latest 50 events, including agency, reason, request route, and response status.')),
         historyButton),
-      historyContainer),
-  ];
-  app.replaceChildren(...consoleContent.filter(Boolean));
+      historyContainer));
+
+  const { navigation, syncOwnerTaskView } = createOwnerTaskNavigation(h, app);
+  app.replaceChildren(
+    pageIntro('Platform owner', 'Platform administration', 'Manage agency workspaces, communication defaults and policy sources.'),
+    navigation,
+    workspaceView,
+    communicationsView,
+    sourcesView,
+    historyView,
+  );
+  syncOwnerTaskView();
 
   if (session.activeAccess) {
     const exitButton = document.querySelector('#owner-exit-access');

@@ -53,7 +53,11 @@ function sheet(items, name, phone = false) {
     '-geometry', '+8+8', '-background', '#edf2ee', `${folder}/${name}.jpg`]);
   if (montage.status !== 0) throw new Error(montage.stderr.toString());
 }
-for (let index = 0; index < 4; index++) sheet(entries.slice(index * 6, index * 6 + 6), `design-comparison-${index + 1}`);
+for (let index = 0; index < 4; index++) {
+  const group = entries.slice(index * 6, index * 6 + 6);
+  sheet(group, `design-comparison-${index + 1}`);
+  sheet(group, `design-phone-review-${index + 1}`, true);
+}
 sheet(['program-directory', 'applicant', 'partner', 'caseworker', 'staff-management', 'owner-console']
   .map((id) => entries.find((entry) => entry.id === id)), 'design-mobile-comparison', true);
-console.log(`Created a self-contained ${entries.length}-screen gallery, four desktop comparison sheets, and one phone comparison sheet.`);
+console.log(`Created a self-contained ${entries.length}-screen gallery, four desktop sheets, four full-coverage phone sheets, and one phone summary.`);

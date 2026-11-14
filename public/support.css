@@ -18,7 +18,7 @@
 .support-notice { margin: 0 0 20px; }
 .support-notice:focus { outline: none; }
 .support-layout { display: grid; grid-template-columns: minmax(220px, 285px) minmax(0, 1fr); gap: 26px; align-items: start; }
-.support-rail { position: sticky; top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.support-rail { position: sticky; top: 18px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .support-brand-card, .support-card, .support-workspace-head, .support-policy-card {
   background: var(--support-paper); border: 1px solid var(--support-line); border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
@@ -33,6 +33,9 @@
 .support-safety { padding: 16px; background: var(--warning-tint); border: 1px solid var(--warning-line); border-left: 5px solid var(--support-accent); border-radius: var(--radius-control); }
 .support-safety strong { display: block; margin-bottom: 5px; }
 .support-safety p { color: var(--warning-ink); font-size: 14px; }
+.support-safety-details { margin-top: 7px; }
+.support-safety-details summary { min-height: 32px; cursor: pointer; color: var(--warning-ink); font-size: 14px; font-weight: 700; }
+.support-safety-details p { margin-top: 6px; }
 .support-main { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 .support-workspace-head { padding: 24px 26px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; background: linear-gradient(110deg, var(--support-paper), var(--surface-soft)); }
 .support-workspace-head h1 { margin-top: 5px; }
@@ -133,12 +136,24 @@
 .support-status { min-height: 20px; color: var(--support-muted); font-size: 14px; }
 @keyframes support-pulse { from { opacity: .55; } to { opacity: 1; } }
 @media (max-width: 850px) {
-  .support-layout { grid-template-columns: 1fr; }
+  .support-layout { grid-template-columns: minmax(0, 1fr); }
   .support-rail { position: static; }
   .support-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .support-page { padding: 18px 14px 40px; }
+  .support-layout { gap: 10px; }
+  .support-rail { gap: 8px; }
+  .support-brand-card { padding: 10px 12px; border-top-width: 3px; }
+  .support-brand-card .eyebrow, .support-brand-card p { display: none; }
+  .support-brand-card h2 { margin: 0; font-size: 17px; }
+  .support-nav { display: flex; max-width: 100%; min-width: 0; gap: 4px; overflow-x: auto; padding: 5px; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  .support-nav button { flex: 0 0 auto; min-height: 40px; padding: 7px 10px; white-space: nowrap; }
+  .support-safety { padding: 10px 12px; border-left-width: 3px; }
+  .support-safety > p { margin: 0; }
+  .support-safety-details { margin-top: 3px; }
+  .support-safety-details summary { min-height: 44px; padding-block: 10px; }
+  .support-safety-details:not([open]) > p { display: none; }
   .support-workspace-head, .support-card { padding: 16px; }
   .support-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .support-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }

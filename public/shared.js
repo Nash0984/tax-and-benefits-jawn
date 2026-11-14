@@ -1,5 +1,6 @@
 // Small helpers shared by both pages. Text is always added as text, never as HTML.
 import { agencyDemoNotice } from './agencyDemo.js';
+import { installHeaderNavigation, installQueueNavigation } from './workspaceNavigation.js';
 
 export function helpContactText(phone) {
   const value = typeof phone === 'string' ? phone.trim() : '';
@@ -85,6 +86,8 @@ export function applyAgencyBranding(session) {
   if (header && !document.getElementById('choose-workspace-link')) {
     header.append(h('a', { id: 'choose-workspace-link', class: 'banner-link', href: '/' }, 'Workspace home'));
   }
+  installHeaderNavigation(header);
+  installQueueNavigation();
   const demoText = agencyDemoNotice(session);
   let demoNotice = document.getElementById('agency-demo-notice');
   if (demoText) {
@@ -93,7 +96,7 @@ export function applyAgencyBranding(session) {
       document.querySelector('header.banner')?.after(demoNotice);
     }
     demoNotice.textContent = demoText;
-    if (session.jurisdictionIncomeRulesAvailable) demoNotice.append(' ', h('a', { href: '/jurisdiction-rules.html' }, 'Inspect jurisdiction rules and the ten-agency demo network.'));
+    if (session.jurisdictionIncomeRulesAvailable) demoNotice.append(' ', h('a', { href: '/jurisdiction-rules.html' }, 'View jurisdiction rules.'));
   } else {
     demoNotice?.remove();
   }

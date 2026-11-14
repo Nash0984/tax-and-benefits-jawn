@@ -20,3 +20,9 @@ Verify continuous role-to-role journeys, not only individually rendered screens 
 **Why:** Correct API inventories and isolated page checks can coexist with broken source selection or transitions between editable staff inputs and bound policy values.
 
 **How to apply:** Exercise actual source selection, sign-in handoff, editing, binding and review in the browser when changing these contracts. Preserve the working unbound workflow while testing the governed one.
+
+Mobile overflow checks must compare against the requested device width, not only the browser's reported inner width. Wait for asynchronous content before capturing evidence.
+
+**Why:** Mobile Chromium can expand its layout viewport and shrink the whole page to fit an oversized child. Comparing document width to that expanded inner width falsely passes unreadable layouts. Capturing the first heading can likewise capture a loading screen rather than the requested workflow.
+
+**How to apply:** Assert the configured width and rendered content width agree, inspect the actual captures, and wait for meaningful ready-state controls. Keep horizontal scrolling local to intentional navigation or table containers.

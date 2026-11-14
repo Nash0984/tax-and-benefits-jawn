@@ -2,5 +2,5 @@
 export function agencyDemoNotice(session) {
   if (session?.environment !== 'synthetic') return '';
   const jurisdiction = /^[A-Z]{2}$/.test(session.stateCode ?? '') ? session.stateCode : 'US';
-  return `White-label network demonstration · ${jurisdiction} jurisdiction · Synthetic records only. Sample records are loaded into this agency’s isolated database. Fictional agency branding; no official government affiliation or live government-system connection.`;
+  return `${jurisdiction} jurisdiction · Synthetic records only in an isolated database. Development environment with fictional agency branding; not an official government website.`;
 }

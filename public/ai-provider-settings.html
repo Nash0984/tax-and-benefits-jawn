@@ -26,21 +26,21 @@
       <div>
         <span class="staff-kicker">Agency-controlled AI routing</span>
         <h1 id="page-title">Provider settings</h1>
-          <p>Configure provider profiles for this agency and assign them to specific tasks. Providers are available only when a compatible server-side integration is enabled. SNAP document extraction remains a separate, consent-gated task; each agency's settings stay in its isolated store.</p>
+          <p>Choose which available provider, if any, serves each agency task. A provider appears only after its server connection is enabled. SNAP document review is separate and requires applicant notice and staff verification.</p>
       </div>
       <a class="staff-top-link" href="/caseworker.html">Return to workspace</a>
     </section>
     <div id="settings-notice" class="staff-notice" role="status" aria-live="polite" tabindex="-1"></div>
-    <section class="staff-card ai-owner-boundary" aria-labelledby="owner-boundary-title">
-      <h2 id="owner-boundary-title">This cannot lock the owner out</h2>
-      <p>Provider settings do not change staff sign-in, owner status, agency roles, benefit rules, or application submission. The owner can return here and disable routing even if a provider is unavailable.</p>
+    <section class="staff-card" aria-labelledby="owner-boundary-title">
+      <h2 id="owner-boundary-title">What these settings control</h2>
+      <p>These settings control AI task routing for this agency. They do not change sign-in, staff roles, benefit rules, or application submission.</p>
       <p id="execution-notice"></p>
     </section>
     <form id="provider-settings-form" class="staff-card ai-provider-form">
       <div class="staff-card-head">
         <div>
           <h2>Agency configuration</h2>
-          <p>Provider credentials are never entered or stored here. For Replit-managed development access, approve the provider integration in the Project Editor; available providers then appear from server-side adapters. Model requests use fixed provider endpoints; the browser cannot supply credentials or URLs.</p>
+          <p>Credentials are managed on the server, not entered here. Only providers with an enabled server connection appear. The browser cannot supply credentials or a custom service address.</p>
         </div>
         <span id="agency-role" class="staff-pill staff-pill-owner"></span>
       </div>
@@ -91,7 +91,7 @@
     </form>
     <section class="staff-card ai-boundary-note" aria-labelledby="decision-boundary-title">
       <h2 id="decision-boundary-title">Decision boundary</h2>
-      <p>SNAP document extraction can return only schema-checked candidate income facts after the applicant notice names the selected provider. A caseworker must verify the source and monthly amount. Model output cannot determine eligibility, calculate benefits, or submit an application. Cited, versioned SNAP rules remain the decision authority; provider failures must never block owner sign-in or program access.</p>
+      <p>Document review can suggest income facts only after the applicant notice identifies the selected provider. A caseworker checks the source and monthly amount. AI output cannot decide eligibility, calculate benefits, or submit an application. Cited, versioned SNAP rules and human review guide decisions.</p>
     </section>
   </main>
   <script type="module" src="/aiProviderSettings.js"></script>

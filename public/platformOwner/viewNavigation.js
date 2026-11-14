@@ -1,0 +1,41 @@
+export const OWNER_TASKS = [
+  ['workspaces', 'Workspaces'],
+  ['communications', 'Communications'],
+  ['rules-sources', 'Rules & sources'],
+  ['access-history', 'Access history'],
+];
+
+export function createOwnerTaskNavigation(h, root) {
+  const navigation = h('nav', { class: 'owner-task-nav', 'aria-label': 'Platform owner tasks' },
+    ...OWNER_TASKS.map(([id, label]) => h('a', {
+      href: `#${id}`,
+      class: 'owner-task-link',
+      'data-owner-view-link': id,
+    }, label)));
+
+  function syncOwnerTaskView(moveFocus = false) {
+    const requested = window.location.hash.slice(1);
+    const active = OWNER_TASKS.some(([id]) => id === requested) ? requested : 'workspaces';
+    const views = [...root.querySelectorAll('[data-owner-view]')];
+    views.forEach((view) => {
+      view.hidden = view.dataset.ownerView !== active;
+    });
+    navigation.querySelectorAll('[data-owner-view-link]').forEach((link) => {
+      if (link.dataset.ownerViewLink === active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (!requested) history.replaceState(null, '', `${window.location.pathname}${window.location.search}#workspaces`);
+    if (moveFocus) {
+      const activeView = views.find((view) => view.dataset.ownerView === active);
+      const heading = activeView?.querySelector('h1, h2, h3');
+      if (heading) {
+        if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  window.addEventListener('hashchange', () => syncOwnerTaskView(true));
+  return { navigation, syncOwnerTaskView };
+}

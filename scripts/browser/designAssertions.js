@@ -1,5 +1,5 @@
 // Runs inside Chromium. Keep this serializable: no closure over Node state.
-export function inspectDesign() {
+export function inspectDesign(expectedWidth) {
   const visible = (element) => Boolean(element.getClientRects().length)
     && getComputedStyle(element).visibility !== 'hidden';
   const text = (value) => value.trim().replace(/\s+/g, ' ');
@@ -12,7 +12,9 @@ export function inspectDesign() {
   if (!title || !visible(title)) errors.push('Missing visible shared banner title');
   if (!main || !visible(main)) errors.push('Missing visible main landmark');
   if (headings.length !== 1) errors.push(`Expected one visible h1, found ${headings.length}`);
-  if (document.documentElement.scrollWidth > innerWidth) errors.push('Page overflows horizontally');
+  if (document.documentElement.scrollWidth > (expectedWidth || innerWidth) + 1) errors.push('Page overflows the configured viewport');
+  if (expectedWidth && innerWidth > expectedWidth + 1) errors.push('Mobile viewport auto-scaled to fit overflowing content');
+  if (document.querySelector('.workspace-home[aria-busy="true"]')) errors.push('Workspace entry has not finished loading');
   if (main && [main, ...main.querySelectorAll('*')].filter(visible).some((element) =>
     !element.closest('pre,code') && [...element.childNodes].some((node) =>
       node.nodeType === Node.TEXT_NODE && /^(null|undefined)$/.test(node.textContent.trim())))) {

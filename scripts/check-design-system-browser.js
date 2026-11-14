@@ -31,6 +31,9 @@ try {
     try {
       await browser.navigate(origin + screen.path);
       await browser.wait("document.querySelector('main') && document.querySelector('h1')");
+      if (screen.id === 'agency-entry') {
+        await browser.wait("document.querySelector('#workspace-agency') || document.querySelector('[role=alert]')");
+      }
       await delay(500);
       await browser.evaluate(`(async () => {
         const frame = document.createElement('iframe');
@@ -53,7 +56,7 @@ try {
           width, height: 900, deviceScaleFactor: 1, mobile: width < 500,
         });
         await delay(80);
-        const result = await browser.evaluate(`(${inspectDesign.toString()})()`);
+        const result = await browser.evaluate(`(${inspectDesign.toString()})(${width})`);
         results.push({ screen: screen.id, path: screen.path, width, ...result });
         if (result.errors.length) failures.push(`${screen.id} ${width}px: ${result.errors.join('; ')}`);
         await browser.evaluate('window.scrollTo(0, 0)');

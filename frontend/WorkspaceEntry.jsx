@@ -5,7 +5,7 @@ const ROLE_LINKS = [
   {
     label: 'Support staff',
     title: 'Open agency support',
-    description: 'Track requests, contact practice, appointments and human handoffs under agency contact rules.',
+    description: 'Manage support requests, appointments and referrals.',
     href: '/support.html',
   },
   {
@@ -29,7 +29,7 @@ const ROLE_LINKS = [
   {
     label: 'Agency team',
     title: 'Request or open staff access',
-    description: 'Staff permissions are granted separately from signing in. If access is not linked, staff access explains how to request an invitation.',
+    description: 'Open your staff workspace or accept an invitation from your agency.',
     href: '/staff-access',
     staff: true,
   },
@@ -42,13 +42,13 @@ const ROLE_LINKS = [
   {
     label: 'Agency administrator',
     title: 'Manage agency staff',
-    description: 'Administrators manage agency membership and access; this does not grant platform-wide authority.',
+    description: 'Invite staff and manage their roles within this agency.',
     href: '/staff-management.html',
   },
   {
     label: 'Agency owner',
     title: 'Set up agency ownership',
-    description: 'Agency ownership is limited to one agency and requires its separate setup authorization.',
+    description: 'Use an authorized setup code to establish this agency’s first administrator.',
     href: '/setup.html',
   },
 ];
@@ -136,7 +136,8 @@ export default function WorkspaceEntry() {
     return () => controller.abort();
   }, [isLoaded, isSignedIn, userId, retry]);
 
-  const agencies = Array.isArray(entry?.agencies) ? entry.agencies : [];
+  const agencies = Array.isArray(entry?.agencies)
+    ? [...entry.agencies].sort((a, b) => String(a.displayName).localeCompare(String(b.displayName))) : [];
   const selectedAgency = agencies.find((agency) => String(agency.agencyId) === agencyChoice);
 
   async function switchAccount() {
@@ -183,8 +184,8 @@ export default function WorkspaceEntry() {
       <div className="workspace-home" aria-busy="true">
         <div className="workspace-intro">
           <p className="workspace-eyebrow">Benefits and services</p>
-          <h1>Finding your next step</h1>
-          <p className="workspace-lead">Checking the workspaces available to this identity.</p>
+          <h1>Loading your workspace</h1>
+          <p className="workspace-lead">Checking your account and available agencies.</p>
         </div>
         <p className="message message-info" role="status">Loading workspace options…</p>
       </div>
@@ -194,21 +195,27 @@ export default function WorkspaceEntry() {
   return (
     <div className="workspace-home">
       <header className="workspace-intro">
-        <p className="workspace-eyebrow">Benefits and services</p>
-        <h1>Your identity, your next step.</h1>
+        <p className="workspace-eyebrow">{entry?.isPlatformOwner ? 'Platform administration' : 'Benefits and services'}</p>
+        <h1>{entry?.isPlatformOwner ? 'Welcome back' : 'Choose your workspace'}</h1>
         <p className="workspace-lead">
-          Choose a destination deliberately. Signing in identifies you; it does not choose an agency or grant a staff role.
+          {entry?.isPlatformOwner
+            ? 'Manage agencies, communication settings and policy sources from your owner console.'
+            : 'Choose an agency to apply for services, submit evidence or open your staff workspace.'}
         </p>
       </header>
 
-      <section className="workspace-entry box" aria-labelledby="identity-heading">
-        <p className="workspace-entry-label">Active identity</p>
-        <h2 id="identity-heading">{isSignedIn ? displayIdentity(user) : 'Signed out'}</h2>
-        <p>
-          {isSignedIn
-            ? 'This is the Clerk identity currently active in this browser.'
-            : 'No Clerk identity is currently signed in. You can still use public applicant and partner routes.'}
-        </p>
+      {entry?.isPlatformOwner && (
+        <section className="workspace-entry workspace-owner-start box" aria-labelledby="owner-start-heading">
+          <p className="workspace-entry-label">Platform owner</p>
+          <h2 id="owner-start-heading">Manage the platform</h2>
+          <p>Open an agency with recorded, time-limited access, manage communication defaults or review policy sources and access history.</p>
+          <a className="button" href="/platform-owner.html">Open owner console</a>
+        </section>
+      )}
+
+      {isSignedIn ? <section className="workspace-entry workspace-account box" aria-labelledby="identity-heading">
+        <p className="workspace-entry-label">Signed in as</p>
+        <h2 id="identity-heading">{displayIdentity(user)}</h2>
         {isSignedIn && (
           <div className="button-row">
             <button className="button button-secondary" type="button" onClick={switchAccount} disabled={busy === 'signout'}>
@@ -216,11 +223,12 @@ export default function WorkspaceEntry() {
             </button>
           </div>
         )}
-        <p className="footnote">
-          Shared browser? Confirm the identity above before continuing. Sign out before handing this device to someone else.
-        </p>
+        {isSignedIn && <p className="footnote">On a shared device, sign out when you finish.</p>}
         {actionMessage && <p className="message message-warning" role="status">{actionMessage}</p>}
-      </section>
+      </section> : <p className="workspace-setup-links">
+        <strong id="identity-heading">Signed out</strong>
+        <span>Agency staff or platform administrator? <a href="/sign-in">Sign in</a>.</span>
+      </p>}
 
       {error ? (
         <section className="message message-error" role="alert" aria-live="assertive">
@@ -238,7 +246,7 @@ export default function WorkspaceEntry() {
             <section className="workspace-entry box" aria-labelledby="resume-heading">
               <p className="workspace-entry-label">Returning staff</p>
               <h2 id="resume-heading">Resume {entry.resume.displayName}</h2>
-              <p>This destination is offered for your deliberate choice and will be checked again by the server.</p>
+              <p>Return to your last workspace. Your agency access is checked when you open it.</p>
               {supportedUrl(entry.resume.url) ? (
                 <button className="button" type="button" onClick={openResume}>Resume this workspace</button>
               ) : (
@@ -249,11 +257,13 @@ export default function WorkspaceEntry() {
 
           {agencies.length > 0 && (
             <section className="workspace-entry box" aria-labelledby="agency-heading">
-              <p className="workspace-entry-label">Choose an agency</p>
-              <h2 id="agency-heading">Select a destination</h2>
+              <p className="workspace-entry-label">{entry?.isPlatformOwner ? 'Public services' : 'Choose an agency'}</p>
+              <h2 id="agency-heading">{entry?.isPlatformOwner ? 'Browse agency services' : 'Find your agency'}</h2>
               {new URLSearchParams(window.location.search).get('entry') === 'choose-agency' &&
-                <p className="message message-info" role="status">Choose an agency first to open that service. No agency was selected for you.</p>}
-              <p>Choosing an agency only opens its validated destination. It does not set your active agency or grant access.</p>
+                <p className="message message-info" role="status">Select the agency that provides the service you need.</p>}
+              <p>{entry?.isPlatformOwner
+                ? 'Open an agency’s public website. For administrator access, use your owner console.'
+                : 'Agency staff access requires an invitation. Applicants and community partners can use the agency’s public services.'}</p>
               <div className="field">
                 <label htmlFor="workspace-agency">Agency workspace</label>
                 <select
@@ -274,9 +284,8 @@ export default function WorkspaceEntry() {
                 <button className="button" type="button" onClick={openSelectedAgency}>Open selected agency</button>
               ) : (
                 <p className="message message-warning" role="status">
-                  {selectedAgency.displayName} does not have a public preview destination yet.
-                  {' '}The platform owner must verify an agency-specific hostname and configure ingress before publishing its link.
-                  {' '}For local development, use its configured .localhost hostname. Do not treat the neutral preview as an agency workspace.
+                  The public website for {selectedAgency.displayName} is not available at this address yet.
+                  {' '}{entry?.isPlatformOwner ? 'You can still open its administrative workspace from the owner console.' : 'Contact the agency for its current website.'}
                 </p>
               ))}
             </section>
@@ -288,7 +297,7 @@ export default function WorkspaceEntry() {
                 <p className="workspace-entry-label">Current agency</p>
                 <h2 id="roles-heading">What do you need to do?</h2>
                 <p className="section-note">
-                  Each route serves a distinct responsibility. Agency staff roles are enforced separately; applicants, partners, reviewers, administrators, and owners do not inherit one another’s permissions.
+                  Choose the service you need. Staff tools require the appropriate agency role.
                 </p>
                 <div className="workspace-entry-grid" aria-label="Agency role actions">
                   {ROLE_LINKS.map((link) => (
@@ -310,22 +319,15 @@ export default function WorkspaceEntry() {
             </section>
           )}
 
-          <section className="workspace-setup-links" aria-label="Platform administration">
-            <p>
-              Platform-wide authority is separate from agency roles.{' '}
-              <a href="/platform-owner.html">Open the platform-owner console</a>.
-              {entry?.isPlatformOwner && ' Only that console can elevate platform-owner access.'}
-            </p>
-          </section>
+          {!entry?.isPlatformOwner && <section className="workspace-setup-links" aria-label="Platform administration">
+            <p>Platform administrator? <a href="/platform-owner.html">Open the owner console</a>.</p>
+          </section>}
 
-          {entry?.preferenceStatus && (
+          {entry?.preferenceStatus === 'unavailable' && (
             <section className="message message-info" aria-labelledby="preference-heading">
               <strong id="preference-heading">Workspace preference</strong>
               <p>
-                {entry.preferenceStatus === 'available' && 'A saved workspace preference is available, but no destination is selected automatically.'}
-                {entry.preferenceStatus === 'none' && 'No workspace preference is saved. Choose a destination when you are ready.'}
-                {entry.preferenceStatus === 'unavailable' && 'A saved workspace preference is unavailable. Confirm your agency access; for the hosted preview, the platform owner must verify the agency hostname and configure ingress.'}
-                {entry.preferenceStatus === 'owner_requires_elevation' && 'This identity requires platform-owner elevation before its workspace preference can be used. Only the platform-owner console can elevate access.'}
+                A saved workspace preference is unavailable. Ask your agency administrator to confirm your access and workspace address.
               </p>
             </section>
           )}

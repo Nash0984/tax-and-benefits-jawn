@@ -107,6 +107,8 @@
 .owner-form .hint { color: var(--ink-soft); font-size: 13px; }
 .owner-form-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .owner-form-status:empty { display: none; }
+.owner-access-card > .owner-section-copy { margin-bottom: 16px; }
+.owner-access-note { margin-top: 16px; font-size: 13px; }
 .owner-notice {
   padding: 12px 15px;
   border: 1px solid var(--error);
@@ -139,6 +141,70 @@
   gap: 20px;
   align-items: stretch;
 }
+.owner-task-nav {
+  display: flex;
+  gap: 5px;
+  margin: 0 0 18px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+.owner-task-link {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px;
+  border-radius: 5px;
+  color: var(--ink-mid);
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.owner-task-link:hover { background: var(--surface-soft); color: var(--primary-dark); }
+.owner-task-link[aria-current="page"] {
+  background: var(--primary-dark);
+  color: var(--text-inverse);
+  font-weight: 850;
+  text-decoration: underline;
+  text-decoration-color: var(--agency-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.owner-task-view { min-width: 0; }
+.owner-task-view[hidden] { display: none !important; }
+.owner-workspaces-view { display: flex; flex-direction: column; gap: 18px; }
+.owner-workspaces-view > .owner-active-access { margin-top: 0; }
+.owner-access-card, .owner-agencies-card { padding: 20px; }
+.owner-agency-search-field { margin-top: 17px; }
+.owner-directory-result-count { min-height: 20px; margin-top: 6px; color: var(--ink-soft); font-size: 13px; }
+.owner-agency-actions { display: flex; align-items: center; justify-content: flex-end; gap: 13px; }
+.owner-agency-choose { min-height: 40px; padding: 7px 14px; }
+.owner-provider-disclosure, .owner-provider-technical {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--ground);
+}
+.owner-provider-disclosure summary, .owner-provider-technical summary {
+  min-height: 44px;
+  padding: 11px 13px;
+  color: var(--primary-dark);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 750;
+}
+.owner-provider-disclosure[open] { padding: 0 13px 10px; }
+.owner-provider-disclosure[open] summary { margin-inline: -13px; border-bottom: 1px solid var(--line); }
+.owner-provider-disclosure .owner-provider-options { margin-top: 0; }
+.owner-provider-technical { margin: 0 0 13px; }
+.owner-provider-technical p { padding: 0 13px 12px; color: var(--ink-soft); font-size: 13px; }
+.owner-source-view { display: flex; flex-direction: column; gap: 18px; }
+.owner-source-view > .owner-source-registry { margin-top: 0; }
+.owner-source-view > .owner-source-registry { margin-top: 0; }
 .owner-agencies-card, .owner-access-card { padding: 20px; }
 .owner-section-heading {
   display: flex;
@@ -423,6 +489,15 @@
 }
 
 @media (max-width: 600px) {
+  .owner-task-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-inline: 0;
+    padding: 5px;
+  }
+  .owner-task-link { min-height: 46px; padding-inline: 12px; }
+  .owner-workspaces-view { gap: 13px; }
   .owner-intro { align-items: flex-start; padding-bottom: 18px; margin-bottom: 18px; }
   .owner-intro p { font-size: 15px; }
   .owner-gate-card { grid-template-columns: 1fr; gap: 11px; padding: 21px; }
@@ -433,6 +508,9 @@
   .owner-section-heading { gap: 10px; }
   .owner-section-heading h2 { font-size: 21px; }
   .owner-agency-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .owner-agency-actions { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+  .owner-agency-choose { min-width: 88px; }
+  .owner-agency-search-field .input { min-height: 48px; }
   .owner-owner-state { white-space: normal; }
   .owner-form-actions, .owner-form-actions .button { width: 100%; }
   .owner-active-access { padding: 19px; }
