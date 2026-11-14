@@ -2,13 +2,15 @@
 
 ## Current boundary
 
-This is configuration infrastructure only. The production app registers no AI provider adapters, has no model invocation route, and makes no external model calls. The configured task names are future extension points, not enabled product features. The existing deterministic, source-linked SNAP calculation remains separate and authoritative.
+Server-side adapters exist for OpenAI, Anthropic, Google Gemini, xAI and OpenRouter in `src/ai/providerAdapters.js` and `src/ai/adapters/`. Registration requires a configured server credential and makes no model call itself. Agency settings and workflow controls determine whether a task may execute. Adapter code and fixture tests do not establish a successful live provider connection.
+
+Task-specific callers include consent-bound SNAP income document extraction (`src/ai/incomeExtraction.js`) and bounded assistance for program-case evaluation and policy testing (`src/programs/`). The registry's task declarations are capabilities, not proof that every declaration has an end-to-end caller. Inspect the caller and its tests before extending or advertising a task. Models do not make final eligibility decisions or submit applications; deterministic checks and authorized human decisions remain authoritative.
 
 ## Adding a provider
 
 Implement a server-side adapter and pass it to `createServer` as `aiProviderAdapters`. An adapter declares a stable provider ID, display name, capabilities, supported task IDs, a model-ID validator, and a server-only `generate` function. The registry rejects duplicate IDs, unknown capabilities/tasks, and adapters that cannot meet a task's required capabilities.
 
-Do not accept provider URLs, API keys, or adapter code from a browser or client reference. A future adapter must obtain credentials from Replit Secrets or the approved managed integration at runtime. The current settings API intentionally stores no credentials and does not call an adapter.
+Do not accept provider URLs, API keys, or adapter code from a browser or client reference. Adapters obtain credentials from server-side environment configuration or an approved managed integration at runtime. The settings API stores no credentials and saving settings does not itself call an adapter.
 
 ## Agency configuration
 
@@ -16,6 +18,7 @@ Each tenant database stores its own provider profiles, optional non-personal cli
 
 - `explanation`
 - `document_assistance`
+- `income_extraction`
 - `translation`
 
 The owner and agency administrators can manage only the agency selected by the existing exact-host router. Client references are bounded metadata, are not included in the audit event, and are never sent to a model. Provider/profile/model identifiers are validated against registered server adapters; task routes are checked against declared capabilities. Updates use a revision number to reject stale writes.
@@ -26,4 +29,4 @@ AI settings use the existing administrator authorization and do not participate 
 
 ## Requirements before invoking a model
 
-Before implementing a task caller, add a task-specific, least-privilege request contract; explicitly restrict data classification; separate official policy text and user data as untrusted; validate and encode model output; give the model no eligibility or submission tools; log only safe identifiers and model/configuration provenance; and keep real applicant data disabled until privacy, consent, vendor terms, jurisdictional requirements, and security review are complete. Model failure must not block staff sign-in or alter a symbolic determination.
+When adding or changing a task caller, preserve a task-specific, least-privilege request contract; explicitly restrict data classification; separate official policy text and user data as untrusted; validate and encode model output; give the model no eligibility or submission tools; retain the workflow's protected, auditable model provenance without leaking payloads to general logs; and keep real applicant data disabled until privacy, consent, vendor terms, jurisdictional requirements, and security review are complete. Model failure must not block staff sign-in or silently alter a symbolic determination.

@@ -1,3 +1,9 @@
+# Historical security notes
+
+The date and findings below are preserved from an earlier note, not evidence of
+the current security posture. Verify current headers, cookies and tests before
+repeating a fix or claiming a vulnerability.
+
 ## 2024-11-09 - Ensure Security Headers and Secure Cookies
 
 **Vulnerability:** Found that Strict-Transport-Security (HSTS) was missing from the security headers, and the session cookies were missing the Secure flag, despite HttpOnly and SameSite=Strict being properly configured.

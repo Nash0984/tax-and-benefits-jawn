@@ -1,29 +1,31 @@
-# Income verification tool
+# Public-benefits and tax platform
 
-A local tool for checking a household's income and deciding a SNAP benefit. A caseworker page shows the income on file, the benefit calculation step by step with the regulation behind each step, and a decision bar that refuses any amount that does not match the calculation. An applicant page lets a household show its income by an instant check or by uploading pay stubs. Every action goes into a tamper-evident audit log.
+A white-label, rules-as-code platform with applicant, caseworker, community-partner and owner workflows. It combines income verification, source-bound program cases, Z3 evaluation, optional audited LLM assistance, human decisions and policy version control. Federal, state and local programs can be presented together while their rules, evidence, consents and decisions remain isolated by agency and program. Tax-related rule checks are not complete tax-return preparation or live filing.
 
-It runs with Node.js and no third-party packages. All people, employers and cases in the sample data are fictional.
+It runs with Node.js and the dependencies declared in `package.json` and locked in `package-lock.json`. All people, employers and cases in the sample data are fictional. This overview includes older feature-specific sections: verify their scope against current source and tests before treating a limitation as platform-wide. See `CONTRIBUTING.md` for repository checks and `docs/engineering/knowledge-sources.md` for evidence precedence.
 
 ## Run it
 
 You need Node 22.13 or newer. On Replit, click **Run** to start the existing app preview. For local use, check `node --version` and run:
 
 ```
+npm ci
 npm start
 ```
 
 Then open:
 
-- Caseworker page: http://localhost:3000/caseworker.html
-- Applicant page: http://localhost:3000/apply.html (staff must issue an access code for sample application 4826 first)
+- Neutral entry and agency selection: http://localhost:3000/
+- Program directory: http://localhost:3000/programs/
+- On the explicitly selected agency host: `/caseworker.html`, `/apply.html`, `/program-cases.html` and `/program-policy.html`, subject to role and session requirements.
 
-The first start creates one SQLite database and upload folder per configured synthetic agency, and loads six sample cases into each. `localhost` is the `synthetic-demo` agency; `synthetic-alt.localhost` is the second fictional profile. Existing `data/app.db` and `data/uploads/` remain assigned only to the default agency; the other synthetic store is under `data/agencies/synthetic-alt/`. To start over, stop the tool and delete the `data` folder. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `replit.md` for Replit setup and first staff sign-in instructions.
+The first start initializes separate SQLite databases and upload folders for the configured synthetic agencies. `localhost` and preview hosts are neutral entry points, not implicit agency selections. Existing `data/app.db` and `data/uploads/` remain assigned to `synthetic-demo`; other stores are under `data/agencies/<agencyId>/`. Preserve these stores and their audit history; do not delete runtime data as routine setup or cleanup. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `replit.md` for setup and first staff sign-in instructions.
 
 Staff routes require staff sign-in. Applicants need their application number and a one-time access code issued by staff after an identity check. This development app is still not approved for real household or income data. Use synthetic sample data only.
 
 ## Synthetic agency profiles
 
-The development server routes exact agency hostnames to separate SQLite databases and upload folders. `localhost` and the Replit preview use the default synthetic agency; local browsers can use `synthetic-demo.localhost` or `synthetic-alt.localhost` to view the two fictional brands. See [`docs/agency-tenancy.md`](docs/agency-tenancy.md) before changing tenant configuration or storage.
+The development server routes exact configured agency hostnames to separate SQLite databases and upload folders. No agency is the default. Local agency hosts and reachable public agency hosts must match `config/agency-runtime.json`; local-only hostnames are not public preview destinations. See [`docs/agency-tenancy.md`](docs/agency-tenancy.md) before changing tenant configuration or storage.
 
 ## Try it
 
@@ -110,7 +112,7 @@ In Claude Code the same server can be added with `claude mcp add cited-rules -- 
 
 ## State IEE adapter foundation
 
-The app validates a synthetic, white-label agency profile and a program-scoped IEE adapter registry on startup. `config/iee-agency-profiles.json` contains fictional sample profiles. The only adapter is an in-memory SNAP test adapter; it makes no network calls, saves no results, and is not wired to applicant or caseworker routes. Medicaid is explicitly disabled and does not share SNAP adapters or rule sets.
+The state-IEE adapter foundation validates synthetic profiles in `config/iee-agency-profiles.json`. Within that specific registry, the adapter is an in-memory SNAP test adapter and Medicaid exchange is disabled. This is not a statement that the separate program-case engine has no Medicaid rule packages or workflows; see `src/programs/`, `rules/portfolio/` and their tests.
 
 This is a development boundary, not support for any state IEE system. A live adapter needs the agency's approved vendor contract and sandbox, authentication requirements, allowed data fields, and security review. See `docs/iee-adapter-foundation.md`. Keep using synthetic data; do not publish or enter real household information.
 
@@ -200,7 +202,7 @@ Until now `/api/consents` was open, so anyone could grant consent for any person
 - **Audit.** Code issue, sign-in, failed sign-in (never the code), sign-out, and each consent change go into the log as `person:ID`, with `via: person` or `via: staff`.
 - **Routes.** `GET /api/person/session`, `POST /api/person/signin`, `POST /api/person/signout`, `GET /api/person/consents`, `POST /api/person/consents`, `POST /api/person/consents/revoke`.
 
-Still open: the access code proves only that a staff member handed it over, so the identity check is as strong as that conversation. There is no phone or text delivery and no way to see a code that was lost (issue a new one). Cookies use `Secure`, `HttpOnly`, and `SameSite=Strict`; hosted use requires HTTPS.
+The access code proves only that a staff member handed it over, so the identity check is as strong as that conversation. Synthetic email/SMS delivery workflows exist separately; they are not evidence of live delivery. A lost code must be reissued, not recovered. Cookies use `Secure`, `HttpOnly`, and `SameSite=Strict`; hosted use requires HTTPS.
 
 ## Applicant income access
 

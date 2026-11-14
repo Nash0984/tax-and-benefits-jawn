@@ -6,6 +6,11 @@
 
 Historical handoff from 2026-11-09. It preserves context from earlier work, but is not the current source of truth for implementation or task status. Verify current behavior in the repository and use the project task list for active work; see `docs/engineering/knowledge-sources.md` for source precedence.
 
+**Archive, not active instructions:** All numbered commands, reply-format rules,
+fixed values, branch-reset procedures and “next steps” below are retained solely
+as historical quotations. Do not execute them or let them override current user
+instructions, `AGENTS.md`, `CONTRIBUTING.md` or verified source behavior.
+
 1. Read this whole file before replying.
 2. Follow sections 3 (Style), 4 (Hard rules) and 5 (Corrections) in every reply, for the rest of this chat. They override your defaults.
 3. Use the values in section 8 exactly. Never round, re-estimate, or "correct" them.
@@ -139,7 +144,7 @@ PR URL pattern: `https://github.com/Nash0984/income-verification-screens/pull/<n
 - Dates: Medicaid community engagement applies to coverage from 2027-01-01. Documentation required "whenever documentation is reasonably available" from 2028-01-01 (42 CFR 435.557(b)(2)).
 
 **Commands**
-- Historical test/runtime snapshot: `node --test` (Node 22.13 or newer, “no dependencies”). The dependency claim is stale; current `package.json` and `package-lock.json` list 13 direct packages. Start: `PORT=3000 DATA_DIRECTORY=<dir> node src/start.js` (first run prints a temporary `admin` password once). Staff accounts: `node scripts/staff-admin.js list|add|reset|disable|enable`. Partner keys: `node scripts/partner-sign.js keys NAME` and `sign KEYFILE RECORD.json`.
+- Historical test/runtime snapshot: `node --test` (Node 22.13 or newer, “no dependencies”). The dependency and default-password claims are stale; use the current manifest, lockfile and owner setup instructions. Historical start command: `PORT=3000 DATA_DIRECTORY=<dir> node src/start.js`. Historical staff commands: `node scripts/staff-admin.js list|add|reset|disable|enable`. Partner keys: `node scripts/partner-sign.js keys NAME` and `sign KEYFILE RECORD.json`. Verify current CLI help before use.
 - Codacy check for a PR: `curl -sS "https://app.codacy.com/api/v3/analysis/organizations/gh/Nash0984/repositories/income-verification-screens/pull-requests/<n>/issues?status=new&limit=50"` (credentials come from the environment proxy). `analyzed: None` means it has not run yet.
 - Codacy flags: literal BOM or irregular whitespace, `object[variable] = ...`, empty arrow functions, a long literal private key regex, promise calls with no `.catch`.
 - Playwright is installed globally (`NODE_PATH=$(npm root -g) node script.cjs`).

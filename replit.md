@@ -14,7 +14,7 @@ Keep app runtime dependencies portable; do not add Replit-only packages to appli
 - For uploads, account data, consent, logs, or other personal information, follow `handle-personal-and-sensitive-data` and `validate-and-encode-untrusted-input`. Keep all test fixtures synthetic.
 - For server/API changes, follow `instrument-observability-and-graceful-errors`; use safe errors and avoid logging payloads, credentials, or personal data.
 - For Clerk changes, follow `clerk-auth`. For a third-party service, read `integrations` and that provider's integration skill before use. Agent-side MCP tools are not application runtime dependencies; connect an integration to the product only when a defined user workflow needs it.
-- Before implementing LLM behavior, follow `secure-ai-features-against-prompt-injection`; validate and audit model inputs, outputs, and their effect on decisions. This build currently has no model execution.
+- For LLM behavior, follow `secure-ai-features-against-prompt-injection`; validate and audit model inputs, outputs, and their effect on decisions. Provider adapters and task-specific execution paths exist; actual calls depend on credentials, enabled agency routing and workflow controls. Z3 evaluation and authorized human final decisions remain separate from model suggestions.
 - Keep program rules and application records separate by jurisdiction and program. SNAP and Medicaid must never share a decision adapter or determination path. A shared participant experience must not combine their rules, evidence, or legal outcomes.
 - Keep synthetic handoffs and adapter tests clearly distinct from live authority integrations. Do not describe a directory link or local simulation as an official application submission.
 - Run `npm test` and `npm run build` after code changes. Run the relevant browser checks for UI or auth work. For release work, follow `review-before-shipping`, `security-scan`, and `check-dependency-licenses`; if a review subagent is unavailable, perform the review directly.
@@ -36,6 +36,8 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/programs/index.html`: unified public directory of broader program families and their jurisdiction-specific listings, including existing Pennsylvania/Philadelphia entries. Families without local setup have no application action. Its development-only route test sends no application data and cannot determine eligibility or contact an authority.
 - `/partner.html`: partner portal.
 - `/rules.html`: cited rules.
+- `/program-cases.html`: source-bound program intake, evidence, evaluation, human decisions and synthetic submission history.
+- `/program-policy.html`: administrator policy parameters, boundary tests, optional model review and explicit activation/correction.
 
 ## First owner account
 

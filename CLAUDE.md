@@ -2,6 +2,12 @@
 
 Read this before changing the partner portal, the rules tools or the partner API. It holds the purpose, the standards, the research findings and the working agreements, so a new session does not have to rediscover them.
 
+**Historical strategy context:** The purpose, research dates and implementation
+snapshots below describe the earlier partner-portal track, not the full current
+platform. They are not instructions to narrow scope, redo completed work or
+disable existing rules. For current setup use `replit.md`; for implementation
+inspect live source and tests through the knowledge map.
+
 **This file records decisions and their reasons. It does not limit scope or capabilities.** Anything the user asks for is in scope: new features, routes, pages, tools, connectors, other repositories, the other tracks in `docs/research/`, or changing a decision below. When a request conflicts with a default here, say what the default protects and what the change would cost, then follow the user's call and update this file.
 
 Use [the project knowledge map](docs/engineering/knowledge-sources.md) to distinguish these durable decisions and research pointers from current implementation facts, agent memory, and temporary task history.
@@ -37,7 +43,7 @@ These come from the research and the legal basis. They are the starting position
 
 ## Best practices this repo follows
 
-- Node 22.13 or newer. The earlier “no dependencies” statement is stale: `package.json` and `package-lock.json` currently declare and lock 13 direct packages. Tests: `node --test`. Money is whole dollars.
+- Node's supported version and dependencies are declared in `package.json` and locked in `package-lock.json`; do not rely on a copied package count. Tests: `node --test`. Monetary units depend on the service contract: SNAP calculations use whole dollars while income extraction represents gross pay in cents.
 - Closed by default: a route needs staff sign-in unless it is marked public. Public POSTs and sign-ins are rate limited.
 - Secrets are never stored: passwords are scrypt hashes, session tokens and access codes are stored as SHA-256 only.
 - Same answer for every sign-in failure. Lockouts are saved before the error is thrown (an error inside a transaction undoes the count).

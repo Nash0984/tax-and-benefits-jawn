@@ -2,6 +2,10 @@
 
 This is a development-only adapter boundary, not an integration with any state eligibility system.
 
+**Scope:** This page describes only `src/iee/` and its synthetic exchange registry.
+It does not inventory the separate rules-as-code program-case engine, Medicaid
+packages, policy controls or submission workflows under `src/programs/`.
+
 ## What it establishes
 
 - Agency profiles carry separate branding, state, environment, and per-program adapter/rule-set bindings.
@@ -22,7 +26,7 @@ This is a development-only adapter boundary, not an integration with any state e
 ## What it does not establish
 
 - No state IEE API, vendor protocol, identity provider, or case-management system is connected.
-- No Medicaid rules, determination, or data exchange is implemented.
+- This adapter registry implements no Medicaid determination or external data exchange; do not extend that limitation to other services.
 - No Medicaid health facts, SNAP exemption facts, or ABAWD partner records are routed through this income-verification adapter.
 - The current applicant and caseworker flows do not call this adapter registry yet. It is a tested integration boundary, not a feature exposed in the UI.
 - The configured profiles are synthetic demonstrations, not valid agency configurations. Use only sample data in development.

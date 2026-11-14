@@ -1,3 +1,9 @@
+# Historical performance notes
+
+These entries are prior observations, not current implementation facts or active
+tasks. Verify the present query and tests before repeating a fix; the entries
+below include both an issue and its subsequent resolution.
+
 ## YYYY-MM-DD - [N+1 Problem in listConsents]
 **Learning:** In `listConsents` in `partnerService.js`, there's an N+1 query issue. It queries `SELECT DISTINCT person_id FROM partner_consents` and then calls `consentsFor(person_id)` for each person, running `SELECT c.*, p.name AS partner_name FROM partner_consents c JOIN partners p ON p.id = c.partner_id WHERE c.person_id = ? ORDER BY c.id ASC` for each person. This causes N+1 queries.
 **Action:** The `listConsents` method can be optimized by fetching all necessary data in a single query or rewriting how `consentsFor` works.
