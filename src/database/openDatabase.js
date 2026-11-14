@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { SUPPORT_SCHEMA } from '../support/supportWorkspace.js';
+import { PARTNER_EVALUATION_SCHEMA } from '../rules/partnerEvaluationSchema.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS cases (
@@ -530,6 +531,7 @@ export function openDatabase(path) {
   if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
   db.exec(SCHEMA);
   db.exec(SUPPORT_SCHEMA);
+  db.exec(PARTNER_EVALUATION_SCHEMA);
   addReviewColumns(db);
   addConsentExpiry(db);
   addIncomeConsentProviderColumns(db);

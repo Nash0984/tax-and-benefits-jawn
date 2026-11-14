@@ -7,6 +7,8 @@ The owner requires no “God files” in application code or project knowledge. 
 
 For general engineering methods, prefer independently maintained third-party standards, skills, and current official guidance over bespoke project conventions. Treat repository-created audits as project history and discovery evidence; check them against the live code, and document why when a project-specific constraint requires a different approach.
 
+Do not use this repository or sibling implementations as independent proof of engineering correctness. Use external standards and real-world case studies as reference points; existing code establishes what is implemented and what must remain compatible.
+
 The owner describes this as code professionalization: the code was written during the preceding year and has not had outside review. Do not frame the work as converting a legacy system or assume a replacement architecture is needed.
 
 **Why:** The owner wants inconsistent, newly authored code brought to professional standards without treating it as old software or reducing its capabilities.

@@ -2,8 +2,9 @@
 // The queue is oldest first. No score orders it, so a claim is never ranked by a guess about the person.
 import { h, api, applyAgencyBranding, formatDateTime, requireStaff, wireSignOut } from './shared.js';
 import { consentAccessEntry, partnerAdministration } from './partnerAccess.js';
+import { partnerEvaluationsPanel } from './partnerEvaluations.js';
 
-const state = { filter: 'pending', records: [], selected: null, ledger: null, busy: false };
+const state = { filter: 'pending', records: [], selected: null, ledger: null, evaluationPanel: null, busy: false };
 const endingSoon = h('section', { class: 'section' });
 const queueList = document.getElementById('queue-list');
 const queueSummary = document.getElementById('queue-summary');
@@ -117,12 +118,14 @@ function decisionForm(record) {
 async function select(record) {
   state.selected = record;
   state.ledger = null;
+  state.evaluationPanel = null;
   renderQueue();
   render();
   try {
     const ledger = await api(`/api/admin/people/${record.personId}/ledger`);
     if (keyOf(state.selected ?? {}) !== keyOf(record)) return;
     state.ledger = ledger;
+    state.evaluationPanel = partnerEvaluationsPanel(record.personId, ledger);
   } catch (error) {
     if (keyOf(state.selected ?? {}) !== keyOf(record)) return;
     detail.append(messageBox('error', 'Could not load the ledger', error.message),
@@ -153,6 +156,7 @@ function render() {
     h('section', { class: 'section' }, h('h2', {}, 'Case ledger'),
       h('p', { class: 'section-note' }, 'Every record for this person, with its source and who reviewed it. Approved records are checked again if the partner is suspended or the person revokes consent.'),
       state.ledger ? ledgerSection(state.ledger) : h('p', { class: 'section-note', role: 'status' }, 'Loading...'),
+      state.evaluationPanel,
       accessCodeBox(record.personId)),
   ].filter(Boolean));
 }

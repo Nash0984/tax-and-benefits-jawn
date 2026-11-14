@@ -4,6 +4,7 @@ import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { resolveAiProviderRoute } from '../ai/providerSettings.js';
 import { AppError } from '../errors.js';
+import { validateRulesAssistance as validateAssistance } from '../ai/validateRulesAssistance.js';
 import {
   DEFAULT_SNAP_INCOME_EVIDENCE_POLICY,
   evaluateIncomeEvidence,
@@ -24,17 +25,6 @@ const INSTRUCTIONS = 'Review the supplied synthetic financial facts and cited ru
 const hash = (value) => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
 export const rulesInputHash = (kind, facts, rules) => hash({ kind, facts, rules });
 const RECORD = (v) => v && typeof v === 'object' && !Array.isArray(v);
-
-function validateAssistance(value, ruleIds) {
-  if (!RECORD(value) || Object.keys(value).sort().join(',') !== 'flags,schemaVersion,summary'
-    || value.schemaVersion !== PROMPT_VERSION || typeof value.summary !== 'string' || value.summary.length > 5000
-    || !Array.isArray(value.flags) || value.flags.length > 20
-    || value.flags.some((flag) => !RECORD(flag) || Object.keys(flag).sort().join(',') !== 'reasonCode,ruleId'
-      || !ruleIds.has(flag.ruleId) || !['missing_fact', 'conflicting_evidence', 'policy_review'].includes(flag.reasonCode))) {
-    throw Object.assign(new Error('Invalid rules assistance output.'), { code: 'invalid_rules_assistance' });
-  }
-  return value;
-}
 
 function validatePolicyImpactAssistance(value, scenarioIds) {
   if (!RECORD(value) || Object.keys(value).sort().join(',') !== 'flags,schemaVersion,summary'

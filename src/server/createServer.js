@@ -10,6 +10,8 @@ import { createSyntheticPayrollAdapter } from '../income/employerRecordSource.js
 import { createCaseService } from '../cases/caseService.js';
 import { AppError } from '../errors.js';
 import { createPartnerService } from '../partners/partnerService.js';
+import { createPartnerEvaluationService } from '../rules/partnerEvaluationService.js';
+import { registerPartnerEvaluationRoutes } from './routes/partnerEvaluationRoutes.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
 import { PERSON_ABSOLUTE_TIMEOUT_MS, createPersonAuth } from '../auth/personAuth.js';
 import { createApplicantAuth } from '../auth/applicantAuth.js';
@@ -260,6 +262,11 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     const jurisdictionIncomeRules = jurisdictionIncomeSources && profile.stateCode
       ? createJurisdictionIncomeRules({ db: input.db, agencyId: profile.agencyId, stateCode: profile.stateCode, sourcePack: jurisdictionIncomeSources, clock })
       : null;
+    const partnerService = partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, clock, limits: partnerLimits }) : null;
+    const partnerEvaluations = partnerService ? createPartnerEvaluationService({
+      db: input.db, agencyId: profile.agencyId, partners: partnerService, rules: partnerRules,
+      providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, environment: profile.environment, clock,
+    }) : null;
     const runtime = {
       agencyId: profile.agencyId,
       profile,
@@ -273,7 +280,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       rulesContext: { clock, snapRuleSets: selectedRuleSets, abawdRules: partnerRules },
       jurisdictionIncomeRules,
       cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, jurisdictionIncomeRules, clock }),
-      partners: partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, clock, limits: partnerLimits }) : null,
+      partners: partnerService,
+      partnerEvaluations,
       applications: createApplicationService({
         db: input.db,
         agencyId: profile.agencyId,
@@ -419,6 +427,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const optionsForRequest = proxyObject('options');
   const cases = proxyService('cases');
   const partners = proxyService('partners');
+  const partnerEvaluations = proxyService('partnerEvaluations');
   const applications = proxyService('applications');
   const staffAuth = proxyService('staffAuth');
   const personAuth = proxyService('personAuth');
@@ -886,6 +895,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       status: 200,
       body: partners.setPartnerStatus(match[1], (await readJson(request)).status, user.displayName),
     }));
+    registerPartnerEvaluationRoutes({ route, evaluations: partnerEvaluations, readJson });
     route('GET', '/api/admin/partner-records', async (_match, request) => {
       const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
       return { status: 200, body: partners.listRecords(query.get('status') ?? 'pending') };

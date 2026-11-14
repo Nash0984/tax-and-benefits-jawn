@@ -45,6 +45,8 @@ The owner says that project content they asked to include in the repository is a
 
 The intended product is the United States social safety net OS MCP: it should ultimately expose rules gathered across jurisdictions in this project and the related project, rather than remain limited to the current small SNAP-only tool set.
 
+“Workbench” can describe a staff interface, not the scope or positioning of the whole product. The owner explicitly rejects reducing the platform to a dashboard or workbench.
+
 **Why:** The owner explicitly named the product as the United States social safety net OS MCP and stated that it should make the broader rule collection available across jurisdictions.
 
 **How to apply:** Treat the current SNAP MCP as one starting slice, not the product boundary. Treat repository and Drive inventories as candidate source material, not live coverage. Reconcile versions and provenance, preserve program/jurisdiction/effective-date boundaries, and require source verification and appropriate independent review before exposing imported rules as answers. Describe current support separately from this intended end state.
