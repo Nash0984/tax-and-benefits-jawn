@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "layout": "single-package-node-esm",
+  "entryPoints": {
+    "contributors": "CONTRIBUTING.md",
+    "agents": "AGENTS.md",
+    "knowledgeMap": "docs/engineering/knowledge-sources.md",
+    "structureReview": "docs/engineering/code-professionalization-inventory.md",
+    "runtime": "src/start.js"
+  },
+  "directories": {
+    "src": "Backend modules organized by domain",
+    "public": "Served web pages and page-specific modules",
+    "frontend": "Bundled staff authentication interface",
+    "rules": "Versioned policy packages and source provenance",
+    "spec": "Public API contracts",
+    "tests": "Automated behavior and isolation tests",
+    "scripts": "Build, import, maintenance and browser verification tools",
+    "config": "Non-secret configuration and repository metadata",
+    "docs": "Focused engineering, operations and research references",
+    "sample": "Synthetic examples",
+    "project": "Design project assets",
+    ".agents/memory": "Durable project lessons, not live status"
+  },
+  "localOnlyDirectories": {
+    "data": "Ignored local runtime state; never commit",
+    "generated-artifacts": "Ignored generated verification output"
+  },
+  "commands": {
+    "install": "npm ci",
+    "start": "npm start",
+    "build": "npm run build",
+    "test": "npm test",
+    "repositoryStatus": "npm run repo:status",
+    "repositoryStatusJson": "npm run --silent repo:status -- --json",
+    "repositoryCheck": "npm run repo:check"
+  }
+}

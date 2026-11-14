@@ -11,6 +11,12 @@ Do not use this repository or sibling implementations as independent proof of en
 
 The owner describes this as code professionalization: the code was written during the preceding year and has not had outside review. Do not frame the work as converting a legacy system or assume a replacement architecture is needed.
 
+Repository handoffs must be useful to both humans and agents. Prefer linked, focused Markdown guidance and versioned machine-readable metadata, with current Git state generated on demand rather than duplicated into dated status documents.
+
+**Why:** The owner explicitly requires professionally maintained Git and repository state that future agents can reliably understand and use.
+
+**How to apply:** Inspect current status before editing, distinguish a clean working tree from remote synchronization, preserve recoverable history, and keep machine-readable checks read-only and free of credentials.
+
 **Why:** The owner wants inconsistent, newly authored code brought to professional standards without treating it as old software or reducing its capabilities.
 
 **How to apply:** Prefer focused files and existing modules over central files that accumulate unrelated behavior. Keep instructions, durable decisions, source evidence, and temporary work status separate. Follow recognized, behavior-preserving refactoring and review practices; map responsibilities and callers first, preserve capabilities and interfaces, and validate behavior with tests. Modularity is not permission to reduce product scope.

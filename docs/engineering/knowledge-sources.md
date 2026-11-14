@@ -4,6 +4,7 @@ Last checked: 2026-11-12. This page is a navigation map, not a replacement for t
 
 ## Canonical homes
 
+- `CONTRIBUTING.md` covers contributor workflow and safe Git handoffs. `config/repository.json` describes the layout; `npm run --silent repo:status -- --json` reports live local Git state rather than a committed status snapshot.
 - `replit.md` contains Replit setup, current operating instructions, and engineering requirements.
 - `AGENTS.md` is the concise entry point for Codex-compatible agents; it points to the shared guidance instead of copying it.
 - `CLAUDE.md` contains product purpose, owner decisions and defaults with their reasons, plus the research map. Its implementation-status text is historical unless checked against current source.
