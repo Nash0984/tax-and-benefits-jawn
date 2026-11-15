@@ -70,6 +70,6 @@ export async function browserDriver() {
       const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 });
       await writeFile(`generated-artifacts/${name}.jpg`, Buffer.from(shot.data, 'base64'));
     },
-    async close() { socket.close(); browser.kill('SIGTERM'); await delay(150); await rm(profile, { recursive: true, force: true }); },
+    async close() { socket.close(); browser.kill('SIGTERM'); await delay(150); await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); },
   };
 }

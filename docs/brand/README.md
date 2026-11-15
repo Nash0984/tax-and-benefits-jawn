@@ -21,7 +21,10 @@ present their own identity without acquiring cross-agency access.
 
 These are choices for one shared identity, **not three parallel styles to
 deploy**. The existing Neighbor and Operator directions remain in the evidence
-record; nothing has been removed.
+record; nothing has been removed. They are not rejected alternatives. See
+[history.md](history.md) for the 12 earlier Miro systems, three historical logo
+concepts and how each informs the proposal. A recommendation does not close
+exploration or authorize application rollout.
 
 ## What USWDS 3 allows
 
@@ -48,10 +51,14 @@ Do not downgrade to the original 3.0.0 merely to satisfy “3.0.”
 | `marketing.md` | Positioning, audiences, message architecture and channel templates |
 | `assets.md` | Marks, typography, imagery, icons, motion and asset-delivery rules |
 | `civic-references.md` | Civic institutions' values and distinctive, non-copying implications for JAWN |
+| `history.md` | Earlier design directions, traceable influences and trade-offs |
+| `records.md` | Versioned package and connected-service distribution contract |
 | `review.template.html` | Visual review source; never served as an application route |
 | `../../scripts/brand/build-kit.mjs` | Builds portable review HTML, token files and contrast evidence |
 
-Run `node scripts/brand/build-kit.mjs`. The generated review package is under
+After retrieving the identified owner-design source exports, run
+`node scripts/brand/build-history.mjs` then `node scripts/brand/build-kit.mjs`.
+The generated review package is under
 `generated-artifacts/jawn-brand-kit/`: self-contained HTML, DTCG-format token
 JSON, scoped CSS, Tailwind-compatible token exports and computed contrast
 results. Git tracks the small source files and generator, not bulky rendered
@@ -63,6 +70,15 @@ Run `node scripts/brand/check-kit.mjs` after building to exercise all three
 directions and all three presentation modes in Chromium at 320, 390, 768 and
 1280px, plus text enlargement, keyboard focus, labels and offline operation.
 This checks the review package, not the authenticated application's workflows.
+
+The historical source exports are not fetched from the network during a build.
+A missing export must fail explicitly, not silently remove an earlier design.
+The complete delivered ZIP contains the exports needed to rebuild this review;
+the source ledger and history records identify their connected-service origins.
+After both browser checks pass, `node scripts/brand/package-kit.mjs` writes the
+dated, hash-indexed manifest and complete ZIP without stale screenshots or
+external organizations' images. Keep the resulting package receipt outside
+the archive and record verified destination IDs in the distribution record.
 
 ## Scope and evidence
 

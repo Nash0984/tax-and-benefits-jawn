@@ -10,6 +10,7 @@ if (upstreamVersion !== kit.uswdsVersion) throw new Error('Review the kit when t
 const components = JSON.parse(read('docs/brand/components.json'));
 const out = resolve(root, 'generated-artifacts/jawn-brand-kit');
 mkdirSync(out, { recursive: true });
+const historicalGallery = read('generated-artifacts/jawn-brand-kit/history.html');
 
 function rgb(hex) {
   if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error(`Invalid color: ${hex}`);
@@ -100,11 +101,12 @@ for (const direction of kit.directions) {
   writeFileSync(resolve(out,`${direction.id}.tailwind.mjs`),`// Portable color bridge; proposal only. No Tailwind dependency required.\nexport default ${json({theme:{extend:{colors:{jawn:tw}}}})};\n`);
 }
 writeFileSync(resolve(out,'contrast.json'),json({method:'WCAG relative luminance; raw ratios used before rounding',reports}));
-const sourceFiles = ['identity.json','sources.json','components.json','README.md','guidelines.md','architecture.md','story.md','marketing.md','assets.md','civic-references.md'];
+const sourceFiles = ['identity.json','sources.json','components.json','README.md','guidelines.md','architecture.md','story.md','marketing.md','assets.md','civic-references.md','history.md','records.md'];
 for (const file of sourceFiles) {
   writeFileSync(resolve(out,file),read(`docs/brand/${file}`));
 }
 let template = read('docs/brand/review.template.html');
+template = template.replace('href="history.html"', `download="JAWN-Historical-Designs.html" href="data:text/html;base64,${Buffer.from(historicalGallery).toString('base64')}"`);
 let uswds = read('node_modules/@uswds/uswds/dist/css/uswds.min.css')
   .replace(/@font-face\s*\{[^}]*\}/g,'')
   .replace(/\/\*# sourceMappingURL=.*?\*\//g,'');

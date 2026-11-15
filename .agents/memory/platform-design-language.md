@@ -5,6 +5,29 @@ description: One design language, a multi-product JAWN family, and optional whit
 
 ## JAWN family and optional product branding
 
+Keep commercially plausible brand alternatives visible even when they differ
+from the recommendation. Historical work informs but does not automatically
+supersede the current proposal. Maintain complete, dated, version-identifiable
+review packages across the destinations used for this work.
+
+**Why:** The owner explicitly wants to see alternative directions and avoid
+disconnected, undated snapshots across connected design services.
+
+**How to apply:** Label source, release, approval state and rendering limits;
+link tool-specific summaries to the same complete portable package. Do not
+silently discard a direction, change the approved name or claim unverified sync.
+
+For Miro evidence, verify actual HTML body counts, not merely returned widget
+counts: parent/frame reads can provide text-only stubs, and larger explicit
+reads can include bodies for only part of the request.
+
+**Why:** Historical-design retrieval returned successful responses with missing
+embedded source bodies; those are not complete design reads.
+
+**How to apply:** Request named widget IDs in bounded batches, count nonempty
+bodies, preserve source identities and distinguish a rendered specimen from
+an exhaustive historical component audit.
+
 Geographic specificity is a product strength. Do not describe JAWN as operating
 “without geographic limits” in a way that erases jurisdiction rules, agency
 boundaries or local workflows. Reuse existing domain knowledge and development
