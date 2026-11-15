@@ -19,7 +19,15 @@ patterns; their proprietary brand assets and trademarks are not imported.
 maintain through connected services and accountable, explainable work.
 
 **Positioning:** A configurable, white-label family of benefits, tax and quality
-review products for organizations helping people navigate the safety net.
+review products for organizations helping people navigate the safety net,
+with jurisdiction-specific rules, agency workflows and service boundaries.
+
+**Commercial rationale:** Reuse the owner's existing domain knowledge and
+development investment across prospective agency buyers without treating their
+needs as interchangeable. Supporting a specific jurisdiction correctly should
+not require rebuilding the platform before knowing whether that agency will
+purchase it. This is the owner's product rationale, not a measured sales or
+cost-reduction claim.
 
 **Promise:** A clearer next step for people; a traceable basis for staff action.
 

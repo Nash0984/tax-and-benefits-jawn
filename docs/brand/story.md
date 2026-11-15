@@ -48,8 +48,15 @@ vision materials; discovery is not the same as reading all their contents.
   matter as much as engine sophistication.
 - **Accountable:** Explain what the system evaluated, what remains uncertain
   and who makes the authorized decision.
-- **National and adaptable:** The cultural origin does not restrict geography.
-  Philadelphia is not the default account or the national product scope.
+- **Jurisdiction-specific by design:** Geographic boundaries, applicable rules,
+  administering agencies and local operations are essential—not obstacles to
+  remove. A nationally adaptable platform must represent these differences
+  precisely, rather than promise a geography-free service. Philadelphia is not
+  an assumed default.
+- **Reusable without flattening differences:** The owner describes substantial
+  existing domain knowledge and a year of development. Reuse that work rather
+  than assume a blank slate or rebuild a separate platform for each prospective
+  agency buyer before knowing whether it will purchase.
 - **White-label:** The underlying family can remain JAWN while the visible
   umbrella AND product names belong to the customer.
 
@@ -60,6 +67,15 @@ statements. Located public project copy provides mission and career context,
 but it is not a substitute for the owner's exact account of why they chose the
 name. This kit does not invent that account, repeat personal details from hidden
 notes, or turn employment history into a public endorsement.
+
+Google Drive is the owner's preferred source for this part of the history.
+Selected passages of **JAWN FOUNDATIONAL CONTEXT DOCUMENT — VERSION 2** and
+**JAWN_FOUNDATIONAL_CONTEXT_V3.md** were read through the connected Drive account.
+They connect the mission to lived and professional experience, distinguish
+jurisdiction from state, and discuss the procurement incentives behind fragmented
+systems. This is brand-history evidence, not verification of their historical
+technical, legal, biographical or numerical claims. Private personal details
+are not reproduced here.
 
 An approved founder-origin paragraph can be added after the owner confirms its
 wording and intended audience. Until then, use the traceable brand meaning above.

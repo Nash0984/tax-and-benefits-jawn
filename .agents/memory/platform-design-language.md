@@ -5,6 +5,19 @@ description: One design language, a multi-product JAWN family, and optional whit
 
 ## JAWN family and optional product branding
 
+Geographic specificity is a product strength. Do not describe JAWN as operating
+“without geographic limits” in a way that erases jurisdiction rules, agency
+boundaries or local workflows. Reuse existing domain knowledge and development
+across prospective buyers rather than assuming each deployment starts over.
+
+**Why:** The owner corrected this framing in the kit and explained the risk of
+building highly specific software before knowing whether an agency will buy it.
+
+**How to apply:** Pair national adaptability with explicit local scope in brand
+copy and architecture. Consult Google Drive's foundational-context materials for
+name-origin research, as the owner directed; do not invent or publish private
+personal motivation without approved wording.
+
 JAWN is the Joint Access Welfare Network umbrella for multiple named products,
 not a single product name or a closed list of two products. Full white-label
 presentation may replace both the umbrella and displayed product names; JAWN
