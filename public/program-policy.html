@@ -19,7 +19,7 @@
         <a class="banner-link" href="/program-cases.html">Program cases</a>
         <a class="banner-link" href="/policy-admin.html">SNAP and income controls</a>
         <a class="banner-link" href="/caseworker.html">Case Manager</a>
-        <button type="button" class="banner-button" id="sign-out">Sign out</button>
+        <button type="button" class="usa-button usa-button--outline usa-button--inverse banner-button" id="sign-out">Sign out</button>
       </nav>
     </div>
   </header>
@@ -40,19 +40,19 @@
           <p class="pp-muted">Choose a current, mapped, executable source. Older source packages remain visible in history but cannot start new policy versions.</p>
           <form id="stage-form" class="pp-form">
             <div class="field">
-              <label for="package-select">Current source package</label>
-              <select class="input input-wide" id="package-select" required></select>
+              <label class="usa-label" for="package-select">Current source package</label>
+              <select class="usa-select input input-wide" id="package-select" required></select>
             </div>
             <div id="selected-source" class="pp-package-note" aria-live="polite">Select a source package to inspect its declared inputs.</div>
             <div class="pp-field-grid">
-              <div class="field"><label for="policy-label">Version label</label><input class="input input-wide" id="policy-label" required minlength="3" maxlength="120"></div>
-              <div class="field"><label for="effective-from">Effective from</label><input class="input input-wide" id="effective-from" type="date" required></div>
-              <div class="field"><label for="effective-to">Effective through (optional)</label><input class="input input-wide" id="effective-to" type="date"></div>
+              <div class="field"><label class="usa-label" for="policy-label">Version label</label><input class="usa-input input input-wide" id="policy-label" required minlength="3" maxlength="120"></div>
+              <div class="field"><label class="usa-label" for="effective-from">Effective from</label><input class="usa-input input input-wide" id="effective-from" type="date" required></div>
+              <div class="field"><label class="usa-label" for="effective-to">Effective through (optional)</label><input class="usa-input input input-wide" id="effective-to" type="date"></div>
             </div>
             <div id="parameter-fields" class="pp-field-grid"></div>
-            <div class="field"><label for="citation">Source citation</label><textarea class="input input-wide" id="citation" minlength="10" maxlength="1500" required aria-describedby="citation-hint"></textarea><span class="hint" id="citation-hint">Identify the primary source and relevant provision. Do not treat the citation as independently verified.</span></div>
-            <div class="field"><label for="stage-reason">Reason for this version</label><textarea class="input input-wide" id="stage-reason" minlength="10" maxlength="1500" required></textarea><span class="hint">Describe why the policy basis is being staged. This reason is retained with the version.</span></div>
-            <button class="button" id="stage-button" type="submit">Stage policy version</button>
+            <div class="field"><label class="usa-label" for="citation">Source citation</label><textarea class="usa-textarea input input-wide" id="citation" minlength="10" maxlength="1500" required aria-describedby="citation-hint"></textarea><span class="usa-hint hint" id="citation-hint">Identify the primary source and relevant provision. Do not treat the citation as independently verified.</span></div>
+            <div class="field"><label class="usa-label" for="stage-reason">Reason for this version</label><textarea class="usa-textarea input input-wide" id="stage-reason" minlength="10" maxlength="1500" required></textarea><span class="usa-hint hint">Describe why the policy basis is being staged. This reason is retained with the version.</span></div>
+            <button class="usa-button button" id="stage-button" type="submit">Stage policy version</button>
           </form>
           <div id="stage-feedback" aria-live="polite"></div>
         </div>

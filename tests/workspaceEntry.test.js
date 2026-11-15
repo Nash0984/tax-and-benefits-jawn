@@ -125,9 +125,11 @@ test('neutral owner entry requires explicit audited elevation; expired preferenc
   assert.equal(access.status, 201, access.text);
   const cookie = access.headers.get('set-cookie').split(';')[0];
   assert.equal((await f.call('/api/cases', { as: cookie })).status, 200);
+  assert.equal((await f.call('/caseworker.html', { as: cookie })).status, 200, 'A valid owner grant must also open the real workspace page');
   assert.equal((await f.call('/api/session', { as: cookie })).json.agencyId, 'synthetic-alt');
   assert.equal((await f.select()).status, 403);
   f.advance(PLATFORM_ACCESS_MS + 1);
+  assert.equal((await f.call('/caseworker.html', { as: cookie })).status, 303, 'Expired access cannot open an agency shell on the neutral host');
   assert.equal((await f.call('/api/cases', { as: cookie })).status, 403);
   assert.equal((await f.call('/api/entry', { as: cookie })).json.resume, null);
   assert.equal((await f.call('/api/session', { as: cookie })).json.agencyId, null);

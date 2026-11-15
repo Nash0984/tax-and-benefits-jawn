@@ -6,7 +6,7 @@ const queues = new WeakSet();
 function disclosureButton(label, controls) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'button button-secondary';
+  button.className = 'usa-button usa-button--outline button button-secondary';
   button.textContent = label;
   button.setAttribute('aria-controls', controls);
   button.setAttribute('aria-expanded', 'false');
@@ -19,7 +19,7 @@ export function installHeaderNavigation(tools) {
   const mobile = window.matchMedia('(max-width: 760px)');
   if (!tools.id) tools.id = 'workspace-header-actions';
   const toggle = disclosureButton('Menu', tools.id);
-  toggle.className = 'banner-button banner-menu-toggle';
+  toggle.className = 'usa-button usa-button--outline usa-button--inverse banner-button banner-menu-toggle';
   tools.before(toggle);
   tools.classList.add('workspace-header-actions');
   const sync = (open = false) => {

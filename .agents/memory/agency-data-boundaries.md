@@ -50,3 +50,9 @@ For document retention, a primary citation must govern the specific record categ
 **Why:** The federal sources surfaced during retention work govern different record owners and triggers; applying their periods to the platform without establishing applicability would create a false compliance claim.
 
 **How to apply:** Keep unconfirmed policies inactive, describe exactly which records each source covers, require explicit state/local sources for state-scoped schedules, and refuse real uploads until a reviewed policy matches the actual workflow. Do not turn a live-data authorization requirement into a blocker on isolated synthetic fixtures and development tests.
+
+**Rule:** Synthetic development accounts must exercise persistent database-backed workflows through normal authentication, not just role descriptors or screenshot fixtures.
+
+**Why:** The owner wants realistic, populated work for every role so development can reveal actual handoff, access and usability problems. Only platform owners may work across agency boundaries.
+
+**How to apply:** Reuse existing datasets and domain services, preserve existing accounts and records, and distinguish generated scenario descriptions from provisioned identities and executable workflows. Explain the shared development address without implying shared permissions; never publish test credentials or enable synthetic access in production.

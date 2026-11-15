@@ -28,15 +28,15 @@
       <p>Policy values stay in this agency’s versioned policy records, not hard-coded UI rules. Start from a loaded SNAP package, give this version a new ID, and edit its values, dates, jurisdictions, and source citations.</p>
       <form id="stage-form">
         <div class="field">
-          <label for="base-package">Policy package template</label>
-          <select id="base-package" class="input" required></select>
+          <label class="usa-label" for="base-package">Policy package template</label>
+          <select id="base-package" class="usa-select input" required></select>
         </div>
         <div class="field">
-          <label for="policy-json">SNAP policy package (JSON)</label>
-          <textarea id="policy-json" class="input policy-editor" spellcheck="false" required aria-describedby="policy-format-hint"></textarea>
-          <span id="policy-format-hint" class="hint">Only SNAP is executable by this engine today. Medicaid, other programs, and ABAWD partner rules remain separate rule systems and cannot be changed here.</span>
+          <label class="usa-label" for="policy-json">SNAP policy package (JSON)</label>
+          <textarea id="policy-json" class="usa-textarea input policy-editor" spellcheck="false" required aria-describedby="policy-format-hint"></textarea>
+          <span id="policy-format-hint" class="usa-hint hint">Only SNAP is executable by this engine today. Medicaid, other programs, and ABAWD partner rules remain separate rule systems and cannot be changed here.</span>
         </div>
-        <button class="button" type="submit">Stage policy version</button>
+        <button class="usa-button button" type="submit">Stage policy version</button>
       </form>
       <div id="stage-message" aria-live="polite"></div>
     </section>
@@ -60,11 +60,11 @@
       <p>Use a new version ID, the exact jurisdiction code for this agency, effective dates, a monthly amount limit, and source citations. To enable uploads, set <code>documentRetention</code> to an object containing <code>retentionMonths</code> (at least 36), <code>afterConsentWithdrawal: "restrict_staff_access_until_expiry"</code>, and titled HTTPS sources with a <code>level</code> of <code>federal</code>, <code>state</code>, or <code>local</code>. State-scoped agencies must include both a federal source and an applicable state or local source. Use <code>null</code> only when no retention rule has been approved; uploads will remain blocked. Income test records contain synthetic scenarios only and no case identifiers.</p>
       <form id="income-policy-stage-form">
         <div class="field">
-          <label for="income-policy-json">SNAP income evidence policy (JSON)</label>
-          <textarea id="income-policy-json" class="input policy-editor" spellcheck="false" required aria-describedby="income-policy-format-hint"></textarea>
-          <span id="income-policy-format-hint" class="hint">Only the evidence comparison threshold is editable; source verification, exact matching, and staff authority remain mandatory.</span>
+          <label class="usa-label" for="income-policy-json">SNAP income evidence policy (JSON)</label>
+          <textarea id="income-policy-json" class="usa-textarea input policy-editor" spellcheck="false" required aria-describedby="income-policy-format-hint"></textarea>
+          <span id="income-policy-format-hint" class="usa-hint hint">Only the evidence comparison threshold is editable; source verification, exact matching, and staff authority remain mandatory.</span>
         </div>
-        <button class="button" type="submit">Stage income-policy version</button>
+        <button class="usa-button button" type="submit">Stage income-policy version</button>
       </form>
       <div id="income-policy-stage-message" aria-live="polite"></div>
       <h3>Income-policy history</h3>

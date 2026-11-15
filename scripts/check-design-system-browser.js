@@ -35,6 +35,7 @@ try {
         await browser.wait("document.querySelector('#workspace-agency') || document.querySelector('[role=alert]')");
       }
       await delay(500);
+      await browser.evaluate('document.fonts.ready.then(() => true)');
       await browser.evaluate(`(async () => {
         const frame = document.createElement('iframe');
         frame.id = 'design-reference';

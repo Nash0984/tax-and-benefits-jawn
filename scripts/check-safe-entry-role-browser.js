@@ -14,10 +14,11 @@ const control = openPlatformDatabase(':memory:');
 const preferences = createWorkspacePreferences({ db: control });
 const platform = createPlatformOwner({ db: control });
 const app = await startTestServer({ signedIn: false, multiAgency: true, neutralEntry: true,
+  neutralHostnames: ['127.0.0.2'],
   workspacePreferences: preferences, platformOwner: platform, staffAuthMode: 'clerk', clock: () => new Date() });
 const agencyRouter = createAgencyRouter({
   tenants: app.tenants.map((tenant) => ({ ...tenant, server: app.server })),
-  neutralHostnames: ['localhost', '127.0.0.1', '[::1]'],
+  neutralHostnames: ['localhost', '127.0.0.1', '127.0.0.2', '[::1]'],
   entryServer: app.server,
 });
 app.staff.linkClerkAccount({ code: app.staff.issueClerkLink('tester', 'fixture').code }, 'user_First');
@@ -27,6 +28,9 @@ let entryError = false;
 let ledgerError = false;
 let caseError = false;
 let rulesError = false;
+let ownerOptionsError = false;
+let ownerGrantError = false;
+let ownerGrantAttempts = 0;
 const bundle = await build({
   stdin: { contents: `
     import React from 'react'; import { createRoot } from 'react-dom/client';
@@ -48,6 +52,12 @@ const bundle = await build({
 });
 const fixture = createServer((request, response) => {
   request.staffClerkId = identity;
+  if (request.url === '/api/platform/access' && request.method === 'POST') ownerGrantAttempts++;
+  if ((ownerOptionsError && request.url === '/api/platform/session')
+    || (ownerGrantError && request.url === '/api/platform/access')) {
+    response.writeHead(503, { 'content-type': 'application/json' });
+    response.end(JSON.stringify({ message: 'Synthetic retryable owner-access failure' })); return;
+  }
   if (request.url === '/fixture/identity') {
     response.writeHead(200, { 'content-type': 'application/json' }); response.end(JSON.stringify(identity)); return;
   }
@@ -61,7 +71,7 @@ const fixture = createServer((request, response) => {
   }
   agencyRouter.emit('request', request, response);
 });
-await new Promise((resolve) => fixture.listen(0, '127.0.0.1', resolve));
+await new Promise((resolve) => fixture.listen(0, '0.0.0.0', resolve));
 const port = fixture.address().port;
 const base = `http://127.0.0.1:${port}`;
 const agency = `http://maryland-demo.localhost:${port}`;
@@ -220,6 +230,7 @@ try {
   assert.equal(await evaluate("document.activeElement.classList.contains('banner-menu-toggle')"), true, 'Escape returns focus to the menu');
   await wait("document.querySelector('#queue-list').hidden===true");
   assert.equal(await evaluate("getComputedStyle(document.querySelector('.decision')).position"), 'static', 'Mobile decision controls do not cover the evidence');
+  assert.equal(await evaluate("document.querySelector('.queue-toggle').getBoundingClientRect().right<=document.querySelector('.queue').getBoundingClientRect().right"), true, 'The queue action fits inside its card');
   await click('Show review queue');
   assert.equal(await evaluate("document.querySelector('#queue-list').hidden"), false);
   await evaluate("document.querySelector('.queue-row').click()");
@@ -234,6 +245,54 @@ try {
   await navigate(base + '/');
   await wait("document.querySelector('#owner-start-heading')");
   await browser.responsive('Owner neutral entry');
+  // A different loopback address exercises the hosted-link branch without DNS,
+  // creating accounts in the running app, or weakening its authentication.
+  const hostedPreview = `http://127.0.0.2:${port}`;
+  ownerOptionsError = true;
+  await navigate(hostedPreview + '/');
+  await wait("document.body.textContent.includes('Agency access options unavailable')");
+  ownerOptionsError = false;
+  await click('Retry access options');
+  await wait("document.querySelector('#owner-entry-reason option[value=\"case_review\"]')");
+  assert.equal(await evaluate("document.querySelector('#workspace-agency').value"), '');
+  assert.equal(await evaluate("document.querySelector('#owner-entry-reason').value"), '');
+  assert.equal(await evaluate("fetch('/api/entry').then(r=>r.json()).then(e=>e.agencies.every(a=>a.url===null))"), true, 'No public domains configured on hosted entry');
+  const beforeEntry = ownerGrantAttempts;
+  await evaluate("document.querySelector('#workspace-agency').value='california-demo';document.querySelector('#workspace-agency').dispatchEvent(new Event('change',{bubbles:true}))");
+  assert.equal(ownerGrantAttempts, beforeEntry, 'Choosing an agency never creates access automatically');
+  assert.equal(await evaluate("document.body.textContent.includes('not available at this address')"), false, 'Missing public domains do not block the owner');
+  await evaluate("document.querySelector('.owner-entry-form').requestSubmit()");
+  await wait("document.activeElement.id==='owner-entry-reason'&&document.querySelector('#owner-entry-reason-error')");
+  assert.equal(ownerGrantAttempts, beforeEntry, 'A reason is required before requesting owner access');
+  await evaluate("document.querySelector('#owner-entry-reason').value='case_review';document.querySelector('#owner-entry-reason').dispatchEvent(new Event('change',{bubbles:true}))");
+  for (const width of [390, 768, 1280]) {
+    await browser.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
+    await browser.screenshot(`regression-hosted-owner-entry-${width}`);
+  }
+  ownerGrantError = true;
+  await click('Open agency workspace');
+  await wait("document.body.textContent.includes('Synthetic retryable owner-access failure')");
+  assert.equal(await evaluate("document.querySelector('#workspace-agency').value"), 'california-demo', 'Retry keeps the chosen agency');
+  assert.equal(await evaluate("document.querySelector('#owner-entry-reason').value"), 'case_review', 'Retry keeps the chosen reason');
+  await browser.responsive('Hosted owner entry and retry');
+  ownerGrantError = false;
+  const beforeSuccessfulGrant = ownerGrantAttempts;
+  await evaluate("const form=document.querySelector('.owner-entry-form');form.requestSubmit();form.requestSubmit()");
+  await wait("location.pathname==='/caseworker.html'&&document.querySelector('.queue-row')");
+  assert.equal(ownerGrantAttempts, beforeSuccessfulGrant + 1, 'Double submission creates one audited access grant');
+  const ownerSession = await evaluate("fetch('/api/session').then(r=>r.json())");
+  assert.equal(ownerSession.agencyId, 'california-demo');
+  assert.equal(ownerSession.user.role, 'admin');
+  await navigate(hostedPreview + '/');
+  await wait("document.body.textContent.includes('Continue in this workspace')");
+  await click('Continue in this workspace');
+  await wait("location.pathname==='/caseworker.html'&&document.querySelector('.queue-row')");
+  assert.equal(ownerGrantAttempts, beforeSuccessfulGrant + 1, 'Continuing active access does not request another grant');
+  const endedAccess = await evaluate("fetch('/api/platform/exit',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(r=>r.status)");
+  assert.equal(endedAccess, 200);
+  assert.equal(await evaluate("fetch('/api/cases').then(r=>r.status)"), 403, 'Ending access restores the agency boundary');
+  await navigate(base + '/');
+  await wait("document.querySelector('#workspace-agency')");
   identity = null;
   const destinations = await evaluate("fetch('/api/entry').then(response=>response.json()).then(result=>result.agencies)");
   assert.equal(destinations.length, 10, 'All configured agencies are listed');
@@ -254,7 +313,7 @@ try {
   await navigate(`http://unconfigured.localhost:${port}/healthz`);
   await wait("document.body.textContent.includes('No agency workspace is mapped to this hostname.')");
   assert.equal(browser.exceptions.length, 0, browser.exceptions.join('\n'));
-  console.log('PASS: neutral entry/retry/explicit agency navigation, ten exact local agency hosts, unknown-host denial, identity-specific restore/revocation/account switch, partner registration/suspension, private consent-code handoff, grant/revoke consent, signed evidence and human review, reviewer denial, case error recovery, owner non-elevation, labels/focus and 390/768/1280px.');
+  console.log('PASS: neutral entry/retry/explicit agency navigation, ten exact local agency hosts, unknown-host denial, identity-specific restore/revocation/account switch, partner registration/suspension, private consent-code handoff, grant/revoke consent, signed evidence and human review, reviewer denial, case error recovery, owner non-elevation, hosted owner entry/retry/continue without public domains, labels/focus and 390/768/1280px.');
 } finally {
   await browser.close();
   await new Promise((resolve) => fixture.close(resolve));

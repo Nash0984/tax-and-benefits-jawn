@@ -52,8 +52,8 @@ test('provider settings page is a gated agency admin screen with no browser cred
   t.after(() => app.close());
   const page = await app.call('/ai-provider-settings.html', { anonymous: true });
   assert.equal(page.status, 200);
-  assert.match(page.text, /This cannot lock the owner out/);
-  assert.match(page.text, /SNAP document extraction can return only schema-checked candidate income facts/i);
+  assert.match(page.text, /What these settings control/);
+  assert.match(page.text, /SNAP document review is separate and requires applicant notice and staff verification/i);
   assert.match(page.text, /Never enter applicant data or credentials/);
   assert.doesNotMatch(page.text, /type="password"|api[_-]?key/i);
   assert.match((await app.call('/caseworker.html', { anonymous: true })).text, /ai-provider-settings-link/);
@@ -73,6 +73,8 @@ test('owner can configure agency task routes and still sign in if provider setti
   assert.equal(before.status, 200);
   assert.equal(before.json.agencyId, 'synthetic-demo');
   assert.equal(before.json.executionAvailable, false);
+  assert.match(before.json.notice, /Z3 rules execution remains required/);
+  assert.match(before.json.notice, /Final eligibility decisions remain with authorized staff/);
   assert.equal(before.json.providers[0].id, 'synthetic-text');
 
   const saved = await app.call('/api/admin/ai-provider-settings', {

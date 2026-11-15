@@ -52,19 +52,16 @@
   gap: 12px; align-items: end;
 }
 .filter-field { display: flex; flex-direction: column; gap: 5px; }
-.filter-field label { color: var(--directory-ink); font-weight: 700; font-size: 14px; }
+.filter-field label { color: var(--directory-ink); }
 .filter-input {
-  width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid var(--line-strong);
-  background: var(--directory-paper); border-radius: var(--radius-control);
+  width: 100%;
 }
 .filter-input:focus-visible, .clear-button:focus-visible, a:focus-visible {
   outline: 3px solid var(--directory-focus); outline-offset: 3px;
 }
 .clear-button {
-  min-height: 46px; padding: 8px 16px; color: var(--directory-teal-dark); border: 1px solid var(--directory-teal);
-  background: transparent; border-radius: var(--radius-control); font-weight: 750; cursor: pointer;
+  cursor: pointer;
 }
-.clear-button:hover { background: var(--directory-teal-wash); }
 .result-line { min-height: 47px; padding: 13px 1px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; color: var(--directory-muted); font-size: 14px; }
 .program-list { display: flex; flex-direction: column; gap: 12px; }
 .program-card {

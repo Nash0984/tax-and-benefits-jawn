@@ -46,22 +46,22 @@
       </div>
       <form class="filters" id="filters" role="search">
         <div class="filter-field">
-          <label for="program-search">Search families and listings</label>
-          <input class="filter-input" id="program-search" type="search" autocomplete="off" placeholder="Try “food”, “housing”, or “child care”">
+          <label class="usa-label" for="program-search">Search families and listings</label>
+          <input class="usa-input filter-input" id="program-search" type="search" autocomplete="off" placeholder="Try “food”, “housing”, or “child care”">
         </div>
         <div class="filter-field">
-          <label for="family-filter">Program family</label>
-          <select class="filter-input" id="family-filter"><option value="">All program families</option></select>
+          <label class="usa-label" for="family-filter">Program family</label>
+          <select class="usa-select filter-input" id="family-filter"><option value="">All program families</option></select>
         </div>
         <div class="filter-field">
-          <label for="jurisdiction-filter">Jurisdiction</label>
-          <select class="filter-input" id="jurisdiction-filter"><option value="">All jurisdictions</option></select>
+          <label class="usa-label" for="jurisdiction-filter">Jurisdiction</label>
+          <select class="usa-select filter-input" id="jurisdiction-filter"><option value="">All jurisdictions</option></select>
         </div>
         <div class="filter-field">
-          <label for="category-filter">Type of assistance</label>
-          <select class="filter-input" id="category-filter"><option value="">All categories</option></select>
+          <label class="usa-label" for="category-filter">Type of assistance</label>
+          <select class="usa-select filter-input" id="category-filter"><option value="">All categories</option></select>
         </div>
-        <button class="clear-button" type="button" id="clear-filters">Clear filters</button>
+        <button class="usa-button usa-button--outline clear-button" type="button" id="clear-filters">Clear filters</button>
       </form>
       <div class="result-line"><span id="result-count" aria-live="polite">Loading directory…</span><span>Family coverage is not the same as an active local listing.</span></div>
       <div class="family-list" id="family-list" aria-live="polite" aria-label="Program family catalog"></div>
@@ -82,10 +82,10 @@
           <p>This quality check uses a fixed synthetic reference. It records no application data, makes no eligibility decision, and contacts no agency.</p>
           <form id="simulation-form" class="simulation-form">
             <div class="filter-field">
-              <label for="simulation-program">Program route</label>
-              <select class="filter-input" id="simulation-program" required></select>
+              <label class="usa-label" for="simulation-program">Program route</label>
+              <select class="usa-select filter-input" id="simulation-program" required></select>
             </div>
-            <button class="clear-button" type="submit" id="simulation-button">Run route check</button>
+            <button class="usa-button clear-button" type="submit" id="simulation-button">Run route check</button>
           </form>
           <div class="simulation-result" id="simulation-result" role="status" aria-live="polite" hidden></div>
           <div class="simulation-result simulation-error" id="simulation-error" role="alert" hidden></div>

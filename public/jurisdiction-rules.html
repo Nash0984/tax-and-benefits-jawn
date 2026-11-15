@@ -20,8 +20,8 @@
       <section class="section" aria-labelledby="date-heading">
         <h2 id="date-heading">Use the application’s date</h2>
         <form id="date-form" class="jurisdiction-form">
-          <div class="field"><label for="application-date">Application date</label><input class="input" id="application-date" type="date" required></div>
-          <button class="button" type="submit">Find dated sources</button>
+          <div class="field"><label class="usa-label" for="application-date">Application date</label><input class="usa-input input" id="application-date" type="date" required></div>
+          <button class="usa-button button" type="submit">Find dated sources</button>
         </form>
         <div id="rule-context" aria-live="polite"></div>
       </section>
@@ -29,11 +29,11 @@
         <h2 id="screen-heading">Try a synthetic income screen</h2>
         <p>Do not enter real household information. Values are used for this request only, not saved as an application or approval.</p>
         <form id="screen-form" class="jurisdiction-form">
-          <div class="field"><label for="household-size">Household size</label><input class="input" id="household-size" type="number" min="1" max="8" step="1" value="2" required></div>
-          <div class="field"><label for="gross-income">Gross monthly income in dollars</label><input class="input" id="gross-income" type="number" min="0" max="1000000" step="1" value="3608" required></div>
+          <div class="field"><label class="usa-label" for="household-size">Household size</label><input class="usa-input input" id="household-size" type="number" min="1" max="8" step="1" value="2" required></div>
+          <div class="field"><label class="usa-label" for="gross-income">Gross monthly income in dollars</label><input class="usa-input input" id="gross-income" type="number" min="0" max="1000000" step="1" value="3608" required></div>
           <label class="jurisdiction-check"><input id="service-authorized" type="checkbox"> Fictional scenario has authorized TANF-funded benefits or services</label>
           <label class="jurisdiction-check"><input id="exceptions-cleared" type="checkbox"> Fictional scenario has no disqualifying circumstances</label>
-          <button class="button" type="submit">Run income screen</button>
+          <button class="usa-button button" type="submit">Run income screen</button>
         </form>
         <div id="screen-result" aria-live="polite"></div>
       </section>

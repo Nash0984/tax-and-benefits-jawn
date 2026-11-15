@@ -15,7 +15,7 @@
       <div class="banner-tools">
         <span id="staff-actor"></span>
         <a class="banner-link" href="/caseworker.html">Case Manager</a>
-        <button type="button" class="banner-button" id="sign-out">Sign out</button>
+        <button type="button" class="usa-button usa-button--outline usa-button--inverse banner-button" id="sign-out">Sign out</button>
       </div>
     </div>
   </header>
@@ -39,23 +39,23 @@
       </div>
       <form id="create-form" class="staff-form" novalidate>
         <div class="field">
-          <label for="username">Username</label>
-          <input class="input input-wide" id="username" name="username" autocomplete="off" required minlength="3" maxlength="32" pattern="[a-z0-9][a-z0-9._-]{2,31}" aria-describedby="username-hint username-error">
-          <span class="hint" id="username-hint">3–32 characters; lowercase letters, numbers, dots, underscores, or hyphens.</span>
-          <span class="hint" id="username-error"></span>
+          <label class="usa-label" for="username">Username</label>
+          <input class="usa-input input input-wide" id="username" name="username" autocomplete="off" required minlength="3" maxlength="32" pattern="[a-z0-9][a-z0-9._-]{2,31}" aria-describedby="username-hint username-error">
+          <span class="usa-hint hint" id="username-hint">3–32 characters; lowercase letters, numbers, dots, underscores, or hyphens.</span>
+          <span class="usa-hint hint" id="username-error"></span>
         </div>
         <div class="field">
-          <label for="displayName">Display name</label>
-          <input class="input input-wide" id="displayName" name="displayName" autocomplete="name" required maxlength="100">
+          <label class="usa-label" for="displayName">Display name</label>
+          <input class="usa-input input input-wide" id="displayName" name="displayName" autocomplete="name" required maxlength="100">
         </div>
         <div class="field">
-          <label for="inviteEmail">Staff work email</label>
-          <input class="input input-wide" id="inviteEmail" name="inviteEmail" type="email" autocomplete="email" required maxlength="254" aria-describedby="invite-email-hint">
-          <span class="hint" id="invite-email-hint">Used once to deliver the invitation; it is not saved in the agency database.</span>
+          <label class="usa-label" for="inviteEmail">Staff work email</label>
+          <input class="usa-input input input-wide" id="inviteEmail" name="inviteEmail" type="email" autocomplete="email" required maxlength="254" aria-describedby="invite-email-hint">
+          <span class="usa-hint hint" id="invite-email-hint">Used once to deliver the invitation; it is not saved in the agency database.</span>
         </div>
         <div class="field">
-          <label for="role">Agency role</label>
-          <select class="input input-wide" id="role" name="role" required>
+          <label class="usa-label" for="role">Agency role</label>
+          <select class="usa-select input input-wide" id="role" name="role" required>
             <option value="caseworker">Caseworker</option>
             <option value="admin">Administrator</option>
           </select>
@@ -65,9 +65,9 @@
           <input id="identityVerified" name="identityVerified" type="checkbox" required>
           <span>I verified this address belongs to the intended staff member.</span>
         </label>
-        <p class="hint">Each staff member signs in with their own account. The one-time access code expires after 30 minutes and can be used once; do not forward it.</p>
+        <p class="usa-hint hint">Each staff member signs in with their own account. The one-time access code expires after 30 minutes and can be used once; do not forward it.</p>
         <div class="staff-actions">
-          <button class="button" id="create-submit" type="submit">Add staff and send invitation</button>
+          <button class="usa-button button" id="create-submit" type="submit">Add staff and send invitation</button>
         </div>
       </form>
       <div class="staff-inline-status" id="create-status" role="status" aria-live="polite"></div>
@@ -79,7 +79,7 @@
             <h2 id="list-heading">Agency staff</h2>
             <p id="staff-list-summary">Loading staff records…</p>
           </div>
-          <button type="button" class="button button-secondary" id="refresh-staff">Refresh</button>
+          <button type="button" class="usa-button usa-button--outline button button-secondary" id="refresh-staff">Refresh</button>
         </div>
       </div>
       <div id="staff-list" class="staff-list" aria-live="polite" aria-busy="true">
@@ -96,7 +96,7 @@
           <h2 id="history-heading">Staff access history</h2>
           <p>Review recent changes to staff access in this agency. Only administrators can view this history.</p>
         </div>
-        <button type="button" class="button button-secondary" id="refresh-staff-history">Refresh history</button>
+        <button type="button" class="usa-button usa-button--outline button button-secondary" id="refresh-staff-history">Refresh history</button>
       </div>
       <div id="staff-history" class="staff-history" aria-live="polite" aria-busy="true"></div>
     </section>

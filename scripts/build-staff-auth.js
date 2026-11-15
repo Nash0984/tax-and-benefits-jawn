@@ -1,7 +1,9 @@
 import { build } from 'esbuild';
 import { mkdirSync, rmSync } from 'node:fs';
+import { buildUswdsAssets } from './build-uswds.js';
 
 if (!process.env.VITE_CLERK_PUBLISHABLE_KEY) throw new Error('Provision Clerk before building the staff sign-in UI.');
+console.log(`Built official USWDS ${buildUswdsAssets()} assets.`);
 const output = new URL('../public/auth-build/', import.meta.url);
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });

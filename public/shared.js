@@ -12,13 +12,32 @@ export function helpContactText(phone) {
 
 export function h(tag, props = {}, ...children) {
   const element = document.createElement(tag);
+  const classes = String(props.class ?? '').split(/\s+/);
+  const standardAction = !props.class || classes.some((name) =>
+    ['button', 'support-button', 'support-button-secondary', 'support-link-button', 'banner-button'].includes(name));
+  const uswdsClasses = {
+    button: standardAction ? ['usa-button'] : [],
+    input: /^(checkbox|radio|file|hidden|range|color|submit|button|reset)$/.test(props.type ?? '') ? [] : ['usa-input'],
+    select: ['usa-select'],
+    textarea: ['usa-textarea'],
+    label: ['usa-label'],
+  };
+  const semanticClasses = uswdsClasses[tag] ?? [];
+  if (classes.includes('button')) semanticClasses.push('usa-button');
+  if (props.class?.split(/\s+/).includes('button-secondary')) semanticClasses.push('usa-button--outline');
+  if (props.class?.split(/\s+/).includes('button-link')) semanticClasses.push('usa-button--unstyled');
+  if (props.class?.split(/\s+/).includes('support-button-secondary')) semanticClasses.push('usa-button--outline');
+  if (props.class?.split(/\s+/).includes('support-link-button')) semanticClasses.push('usa-button--unstyled');
+  if (props.class?.split(/\s+/).includes('banner-button')) semanticClasses.push('usa-button--outline', 'usa-button--inverse');
+  if (props.class?.split(/\s+/).includes('hint')) semanticClasses.push('usa-hint');
   for (const [name, value] of Object.entries(props)) {
     if (value === undefined || value === null || value === false) continue;
-    if (name === 'class') element.className = value;
+    if (name === 'class') element.className = [...new Set([...String(value).split(/\s+/), ...semanticClasses])].filter(Boolean).join(' ');
     else if (name.startsWith('on') && typeof value === 'function') element.addEventListener(name.slice(2).toLowerCase(), value);
     else if (value === true) element.setAttribute(name, '');
     else element.setAttribute(name, String(value));
   }
+  if (!Object.hasOwn(props, 'class') && semanticClasses.length) element.className = [...new Set(semanticClasses)].join(' ');
   for (const child of children.flat(Infinity)) {
     if (child === null || child === undefined || child === false) continue;
     element.append(child instanceof Node ? child : document.createTextNode(String(child)));

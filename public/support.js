@@ -159,7 +159,7 @@ function banner() {
           policy ? h('p', { class: 'support-hours' }, `Hours shown in ${policy.timeZone}: ${shortDays(policy.days)} · ${policy.opens}–${policy.closes}`) : null))));
 }
 function navButton(title, view) {
-  return h('button', { type: 'button', 'aria-current': state.view === view ? 'page' : null, onclick: () => { state.view = view; state.detail = null; render(); } }, title);
+  return h('button', { type: 'button', class: 'support-nav-link', 'aria-current': state.view === view ? 'page' : null, onclick: () => { state.view = view; state.detail = null; render(); } }, title);
 }
 function shortDays(days = []) { return weekdayNames.filter((day) => days.includes(day.value)).map((day) => day.label.slice(0, 3)).join(', ') || 'No days set'; }
 function topHead(title, subtitle, actions = []) {

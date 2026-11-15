@@ -9,6 +9,12 @@ One visual design language must apply to all screens: public entry, directory, a
 
 **How to apply:** Reuse shared visual primitives and theme tokens, check rendered screens at multiple widths, and test computed styles where consistency is contractual. Inspect the captures yourself and show comparisons when reporting consistency. Neither a single screenshot nor automated file checks prove a coherent design.
 
+Use official USWDS components and tokens as the shared foundation across the application, while preserving agency branding and specialized workflows.
+
+**Why:** The owner explicitly approved official USWDS adoption rather than a custom visual approximation. Familiar styling or passing responsive tests alone did not establish the requested alignment.
+
+**How to apply:** Follow current official component guidance and retain upstream notices. Preserve accessible native or third-party controls when a direct replacement would break their behavior, and identify those exceptions. USWDS adoption is not certification of accessibility, usability, or regulatory compliance.
+
 User-facing proof of signed-in screens must come from the running application with actual authentication and assigned roles, not authenticated fixture servers.
 
 **Why:** The owner explicitly rejected synthetic authenticated captures as evidence of how the application appears after real sign-in.

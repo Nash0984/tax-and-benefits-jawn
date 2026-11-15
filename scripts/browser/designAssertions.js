@@ -8,6 +8,14 @@ export function inspectDesign(expectedWidth) {
   const main = document.querySelector('main');
   const headings = [...document.querySelectorAll('h1')].filter(visible);
   const errors = [];
+  const officialStyles = [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules])
+    .find((rule) => rule.href?.includes('/uswds-build/css/uswds.min.css'))?.styleSheet;
+  if (!officialStyles || ![...officialStyles.cssRules].some((rule) => rule.cssText.includes('.usa-button'))) {
+    errors.push('Official USWDS stylesheet is not loaded');
+  }
+  if ([...document.querySelectorAll('.button:not(.usa-button)')].some(visible)) {
+    errors.push('A shared action is missing its official USWDS button component class');
+  }
   if (!banner || !visible(banner)) errors.push('Missing visible shared banner');
   if (!title || !visible(title)) errors.push('Missing visible shared banner title');
   if (!main || !visible(main)) errors.push('Missing visible main landmark');

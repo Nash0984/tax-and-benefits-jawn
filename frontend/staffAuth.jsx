@@ -104,17 +104,17 @@ function Access({ setup = false }) {
   if (!isLoaded) return <p className="message message-info auth-state" role="status">Loading secure staff access…</p>;
   if (!isSignedIn) return <><h1>{setup ? 'Set up the agency owner' : 'Staff access'}</h1>
     <p>Sign in to use your agency invitation. Creating an account does not grant staff or owner access.</p>
-    <a className="button" href="/sign-in">Sign in</a><p><a href="/sign-up">Create an account</a></p></>;
+     <a className="usa-button button" href="/sign-in">Sign in</a><p><a href="/sign-up">Create an account</a></p></>;
   if (session?.isPlatformOwner) return <section className="workspace-entry box">
     <p className="workspace-entry-label">Platform owner</p>
     <h1>Your owner console is ready</h1>
     <p>Manage agencies, communication defaults, policy sources and access history. You do not need an agency staff invitation.</p>
-    <a className="button" href="/platform-owner.html">Open owner console</a>
+    <a className="usa-button button" href="/platform-owner.html">Open owner console</a>
     <p className="footnote">To work inside an agency, choose it in the console and record a reason for access.</p>
   </section>;
   if (session && !session.agencyId) return <><h1>Choose your agency first</h1>
     <p>Agency owners and staff belong to a specific agency. No agency has been selected on this site.</p>
-    <a className="button" href="/">Choose an agency</a>
+     <a className="usa-button button" href="/">Choose an agency</a>
     <p><a href="/platform-owner.html">Open the independent platform-owner console</a></p></>;
   async function submit(event, owner) {
     event.preventDefault();
@@ -135,11 +135,11 @@ function Access({ setup = false }) {
     <p>Agency: <strong>{session?.agencyName || 'Checking agency…'}</strong>. Your agency administrator manages staff access.</p>
     <p><a href="/">Choose a different agency or account</a></p>
     <p>Setting up or operating the whole platform? <a href="/platform-owner.html">Open platform-owner setup and console</a>.</p>
-    {error && <div className="message message-error" role="alert">{error} <button type="button" className="button button-secondary" onClick={() => { setError(''); api('/api/session').then(setSession).catch((e) => setError(e.message)); }}>Retry access check</button></div>}
+    {error && <div className="message message-error" role="alert">{error} <button type="button" className="usa-button usa-button--outline button button-secondary" onClick={() => { setError(''); api('/api/session').then(setSession).catch((e) => setError(e.message)); }}>Retry access check</button></div>}
     {!session && !error && <p className="message message-info auth-state" role="status">Checking agency access…</p>}
-    {session?.isPlatformOwner && <p><a className="button" href="/platform-owner.html">Continue to platform console</a>. Agency access requires an explicit reason and expires after 15 minutes.</p>}
+    {session?.isPlatformOwner && <p><a className="usa-button button" href="/platform-owner.html">Continue to platform console</a>. Agency access requires an explicit reason and expires after 15 minutes.</p>}
     {session?.user && <div><p>Your agency account is connected{session.user.isOwner ? ' as owner' : ''}.</p>
-      <button className="button" disabled={busy} onClick={async () => {
+      <button className="usa-button button" disabled={busy} onClick={async () => {
         setBusy(true); setError('');
         try { await api('/api/workspace/selection', { agencyId: session.agencyId }); window.location.assign('/caseworker.html'); }
         catch (e) { setError(e.message); setBusy(false); }
@@ -149,8 +149,8 @@ function Access({ setup = false }) {
         <h2>Already have an agency staff account?</h2>
          <p>Enter the one-time invitation code sent to your work email. Sign in using that same verified email address to connect your existing agency role and case history.</p>
         <form onSubmit={(event) => submit(event, false)}>
-          <div className="field"><label htmlFor="staff-link-code">Staff account link code</label><input className="input input-wide" id="staff-link-code" name="code" type="password" autoComplete="off" required maxLength={43} /></div>
-          <button className="button" disabled={busy}>Connect staff account</button>
+          <div className="field"><label className="usa-label" htmlFor="staff-link-code">Staff account link code</label><input className="usa-input input input-wide" id="staff-link-code" name="code" type="password" autoComplete="off" required maxLength={43} /></div>
+          <button className="usa-button" disabled={busy}>Connect staff account</button>
         </form>
       </section>
        {session.ownerSetupRequired ? <section className="section">
@@ -158,14 +158,14 @@ function Access({ setup = false }) {
         <p>Use a private Shell code to authorize this account. The owner is an administrator of this agency only.</p>
         <details><summary>Get the private setup code</summary><p>In your private project Shell, run:</p><p><code>node scripts/staff-admin.js setup-owner --agency {session.agencyId}</code></p><p>Codes work once, expire after 30 minutes, and are never placed in a URL.</p></details>
         <form onSubmit={(event) => submit(event, true)}>
-          <div className="field"><label htmlFor="owner-code">Owner setup code</label><input className="input input-wide" id="owner-code" name="code" type="password" autoComplete="off" required maxLength={43} /></div>
-          <div className="field"><label htmlFor="owner-username">Agency username</label><input className="input input-wide" id="owner-username" name="username" required pattern="[a-z0-9][a-z0-9._-]{2,31}" maxLength={32} autoCapitalize="none" aria-describedby="username-hint" /><span className="hint" id="username-hint">3–32 lowercase letters, numbers, dots, dashes, or underscores.</span></div>
-          <div className="field"><label htmlFor="owner-display-name">Agency display name</label><input className="input input-wide" id="owner-display-name" name="displayName" required maxLength={100} /></div>
-          <button className="button" disabled={busy}>Establish owner access</button>
+          <div className="field"><label className="usa-label" htmlFor="owner-code">Owner setup code</label><input className="usa-input input input-wide" id="owner-code" name="code" type="password" autoComplete="off" required maxLength={43} /></div>
+          <div className="field"><label className="usa-label" htmlFor="owner-username">Agency username</label><input className="usa-input input input-wide" id="owner-username" name="username" required pattern="[a-z0-9][a-z0-9._-]{2,31}" maxLength={32} autoCapitalize="none" aria-describedby="username-hint" /><span className="usa-hint hint" id="username-hint">3–32 lowercase letters, numbers, dots, dashes, or underscores.</span></div>
+          <div className="field"><label className="usa-label" htmlFor="owner-display-name">Agency display name</label><input className="usa-input input input-wide" id="owner-display-name" name="displayName" required maxLength={100} /></div>
+          <button className="usa-button" disabled={busy}>Establish owner access</button>
         </form>
        </section> : <p>Owner setup is closed. Ask an agency administrator to send a new invitation to your verified work email.</p>}
     </>}
-    <p><button className="button button-secondary" onClick={() => signOutStaff().catch((e) => setError(e.message))}>Sign out</button></p>
+    <p><button className="usa-button usa-button--outline button button-secondary" onClick={() => signOutStaff().catch((e) => setError(e.message))}>Sign out</button></p>
   </>;
 }
 function ClerkProviderWithRoutes({ renderPages }) {

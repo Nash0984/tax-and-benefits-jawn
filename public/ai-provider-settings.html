@@ -16,7 +16,7 @@
       <div class="banner-tools">
         <span id="settings-actor"></span>
         <a class="banner-link" href="/caseworker.html">Case Manager</a>
-        <button type="button" class="banner-button" id="sign-out">Sign out</button>
+        <button type="button" class="usa-button usa-button--outline usa-button--inverse banner-button" id="sign-out">Sign out</button>
       </div>
     </div>
   </header>
@@ -45,9 +45,9 @@
         <span id="agency-role" class="staff-pill staff-pill-owner"></span>
       </div>
       <div class="field">
-        <label for="client-reference">Client or contract reference (optional)</label>
-        <input class="input input-wide" id="client-reference" name="clientReference" maxlength="120" autocomplete="off" aria-describedby="client-reference-hint">
-        <span class="hint" id="client-reference-hint">Use a non-personal client or contract code only. Never enter applicant data or credentials; this reference is not sent to a model.</span>
+        <label class="usa-label" for="client-reference">Client or contract reference (optional)</label>
+        <input class="usa-input input input-wide" id="client-reference" name="clientReference" maxlength="120" autocomplete="off" aria-describedby="client-reference-hint">
+        <span class="usa-hint hint" id="client-reference-hint">Use a non-personal client or contract code only. Never enter applicant data or credentials; this reference is not sent to a model.</span>
       </div>
       <label class="check" for="routing-enabled">
         <input id="routing-enabled" name="enabled" type="checkbox">
@@ -64,28 +64,28 @@
           <legend>Add a provider profile</legend>
           <div class="ai-profile-fields">
             <div class="field">
-              <label for="profile-id">Profile ID</label>
-              <input class="input" id="profile-id" maxlength="64" pattern="[a-z0-9][a-z0-9-]{0,62}[a-z0-9]?" autocomplete="off">
+              <label class="usa-label" for="profile-id">Profile ID</label>
+              <input class="usa-input input" id="profile-id" maxlength="64" pattern="[a-z0-9][a-z0-9-]{0,62}[a-z0-9]?" autocomplete="off">
             </div>
             <div class="field">
-              <label for="provider-id">Installed provider adapter</label>
-              <select class="input" id="provider-id"></select>
+              <label class="usa-label" for="provider-id">Installed provider adapter</label>
+              <select class="usa-select input" id="provider-id"></select>
             </div>
             <div class="field">
-              <label for="model-id">Model ID</label>
-              <input class="input" id="model-id" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}" autocomplete="off">
+              <label class="usa-label" for="model-id">Model ID</label>
+              <input class="usa-input input" id="model-id" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}" autocomplete="off">
             </div>
             <label class="check" for="profile-enabled">
               <input id="profile-enabled" type="checkbox">
               <span>Enable this profile</span>
             </label>
           </div>
-          <button class="button button-secondary" id="add-profile" type="button">Add profile</button>
+          <button class="usa-button usa-button--outline button button-secondary" id="add-profile" type="button">Add profile</button>
         </fieldset>
         <div id="provider-profiles" class="ai-provider-profiles"></div>
       </section>
       <div class="ai-save-row">
-        <button class="button" id="save-settings" type="submit">Save agency settings</button>
+        <button class="usa-button button" id="save-settings" type="submit">Save agency settings</button>
         <span id="settings-revision" class="hint"></span>
       </div>
     </form>

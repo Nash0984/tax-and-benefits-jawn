@@ -56,6 +56,13 @@ const CONTENT_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.ttf': 'font/ttf',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 const SECURITY_HEADERS = {
@@ -1072,8 +1079,12 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         return;
       }
       if (request.method !== 'GET' && request.method !== 'HEAD') throw new AppError(405, 'method_not_allowed', 'That method is not allowed.');
+      const ownerPageAccess = staffAuthMode === 'clerk' && platformOwner
+        ? platformOwner.accessFor(request.staffClerkId, readCookie(request, PLATFORM_COOKIE), normalizeHostHeader(request.headers.host))
+        : null;
       if (neutralHostnames.includes(normalizeHostHeader(request.headers.host))
-        && pathname.endsWith('.html') && !['/staff-auth.html', '/platform-owner.html', '/programs/index.html'].includes(pathname)) {
+        && pathname.endsWith('.html') && !['/staff-auth.html', '/platform-owner.html', '/programs/index.html'].includes(pathname)
+        && !ownerPageAccess) {
         response.writeHead(303, { ...SECURITY_HEADERS, location: '/?entry=choose-agency', 'cache-control': 'no-store' });
         response.end();
         return;

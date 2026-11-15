@@ -62,13 +62,10 @@
 .support-chip-warn { background: var(--warning-tint); color: var(--warning-ink); }
 .support-chip-good { background: var(--success-tint); color: var(--success); }
 .support-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.support-button { min-height: 44px; padding: 9px 15px; border-radius: var(--radius-control); border: 1px solid var(--primary); background: var(--primary); color: #fff; font-weight: 750; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease; }
-.support-button:hover:not(:disabled) { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-1px); }
-.support-button:disabled { opacity: .55; cursor: not-allowed; }
-.support-button-secondary { background: transparent; color: var(--primary-dark); border-color: var(--primary-dark); }
-.support-button-secondary:hover:not(:disabled) { background: var(--primary-tint); color: var(--primary-dark); }
-.support-button-danger { background: var(--error); border-color: var(--error); }
-.support-link-button { border: 0; background: transparent; color: var(--primary-dark); text-decoration: underline; font: inherit; font-weight: 750; cursor: pointer; padding: 8px; }
+.support-button { min-height: 44px; }
+.usa-button:not(.usa-button--outline).support-button-danger { background: var(--error); color: #fff; }
+.usa-button:not(.usa-button--outline).support-button-danger:hover:not(:disabled) { background: #7a3029; }
+.support-link-button { font-weight: 700; }
 .support-empty { padding: 28px 20px; text-align: center; border: 1px dashed var(--line-strong); background: var(--surface-soft); border-radius: var(--radius-card); }
 .support-empty strong { display: block; font-size: 18px; }
 .support-empty p { color: var(--support-muted); margin: 6px auto 14px; max-width: 470px; }
@@ -79,8 +76,7 @@
 .support-fact strong { display: block; margin-top: 2px; overflow-wrap: anywhere; }
 .support-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; align-items: start; }
 .support-form-grid .field { min-width: 0; }
-.support-form-grid .input, .support-card .input { max-width: none; width: 100%; border-radius: 4px; }
-.support-card select.input { background-color: #fff; }
+.support-form-grid .input, .support-card .input { max-width: none; width: 100%; }
 .support-card fieldset { margin: 0; padding: 0; }
 .support-checkbox-row { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 .support-checkbox-row .check { min-height: 36px; }

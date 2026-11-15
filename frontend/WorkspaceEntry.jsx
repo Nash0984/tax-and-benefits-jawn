@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth, useClerk, useUser } from '@clerk/react';
+import OwnerAgencyAccess from './OwnerAgencyAccess.jsx';
 
 const ROLE_LINKS = [
   {
@@ -199,17 +200,19 @@ export default function WorkspaceEntry() {
         <h1>{entry?.isPlatformOwner ? 'Welcome back' : 'Choose your workspace'}</h1>
         <p className="workspace-lead">
           {entry?.isPlatformOwner
-            ? 'Manage agencies, communication settings and policy sources from your owner console.'
+            ? 'Open an agency workspace or manage platform settings in your owner console.'
             : 'Choose an agency to apply for services, submit evidence or open your staff workspace.'}
         </p>
       </header>
+
+      {entry?.isPlatformOwner && <OwnerAgencyAccess publicAgencies={agencies} />}
 
       {entry?.isPlatformOwner && (
         <section className="workspace-entry workspace-owner-start box" aria-labelledby="owner-start-heading">
           <p className="workspace-entry-label">Platform owner</p>
           <h2 id="owner-start-heading">Manage the platform</h2>
           <p>Open an agency with recorded, time-limited access, manage communication defaults or review policy sources and access history.</p>
-          <a className="button" href="/platform-owner.html">Open owner console</a>
+          <a className="usa-button button" href="/platform-owner.html">Open owner console</a>
         </section>
       )}
 
@@ -218,7 +221,7 @@ export default function WorkspaceEntry() {
         <h2 id="identity-heading">{displayIdentity(user)}</h2>
         {isSignedIn && (
           <div className="button-row">
-            <button className="button button-secondary" type="button" onClick={switchAccount} disabled={busy === 'signout'}>
+            <button className="usa-button usa-button--outline button button-secondary" type="button" onClick={switchAccount} disabled={busy === 'signout'}>
               {busy === 'signout' ? 'Signing out…' : 'Switch account'}
             </button>
           </div>
@@ -235,7 +238,7 @@ export default function WorkspaceEntry() {
           <strong>Workspace options unavailable</strong>
           <p>{error}</p>
           <div className="button-row">
-            <button className="button button-secondary" type="button" onClick={() => setRetry((value) => value + 1)}>
+            <button className="usa-button usa-button--outline button button-secondary" type="button" onClick={() => setRetry((value) => value + 1)}>
               Try again
             </button>
           </div>
@@ -248,26 +251,24 @@ export default function WorkspaceEntry() {
               <h2 id="resume-heading">Resume {entry.resume.displayName}</h2>
               <p>Return to your last workspace. Your agency access is checked when you open it.</p>
               {supportedUrl(entry.resume.url) ? (
-                <button className="button" type="button" onClick={openResume}>Resume this workspace</button>
+                <button className="usa-button button" type="button" onClick={openResume}>Resume this workspace</button>
               ) : (
                 <p className="message message-warning" role="note">This workspace has no supported destination right now. Contact the agency for another route.</p>
               )}
             </section>
           )}
 
-          {agencies.length > 0 && (
+          {!entry?.isPlatformOwner && agencies.length > 0 && (
             <section className="workspace-entry box" aria-labelledby="agency-heading">
-              <p className="workspace-entry-label">{entry?.isPlatformOwner ? 'Public services' : 'Choose an agency'}</p>
-              <h2 id="agency-heading">{entry?.isPlatformOwner ? 'Browse agency services' : 'Find your agency'}</h2>
+              <p className="workspace-entry-label">Choose an agency</p>
+              <h2 id="agency-heading">Find your agency</h2>
               {new URLSearchParams(window.location.search).get('entry') === 'choose-agency' &&
                 <p className="message message-info" role="status">Select the agency that provides the service you need.</p>}
-              <p>{entry?.isPlatformOwner
-                ? 'Open an agency’s public website. For administrator access, use your owner console.'
-                : 'Agency staff access requires an invitation. Applicants and community partners can use the agency’s public services.'}</p>
+              <p>Agency staff access requires an invitation. Applicants and community partners can use the agency’s public services.</p>
               <div className="field">
-                <label htmlFor="workspace-agency">Agency workspace</label>
+                <label className="usa-label" htmlFor="workspace-agency">Agency workspace</label>
                 <select
-                  className="input input-wide"
+                  className="usa-select input input-wide"
                   id="workspace-agency"
                   value={agencyChoice}
                   onChange={(event) => setAgencyChoice(event.target.value)}
@@ -281,11 +282,11 @@ export default function WorkspaceEntry() {
                 </select>
               </div>
               {selectedAgency && (supportedUrl(selectedAgency.url) ? (
-                <button className="button" type="button" onClick={openSelectedAgency}>Open selected agency</button>
+                <button className="usa-button button" type="button" onClick={openSelectedAgency}>Open selected agency</button>
               ) : (
                 <p className="message message-warning" role="status">
                   The public website for {selectedAgency.displayName} is not available at this address yet.
-                  {' '}{entry?.isPlatformOwner ? 'You can still open its administrative workspace from the owner console.' : 'Contact the agency for its current website.'}
+                  {' '}Contact the agency for its current website.
                 </p>
               ))}
             </section>
@@ -306,11 +307,11 @@ export default function WorkspaceEntry() {
                       <h2>{link.title}</h2>
                       <p>{link.description}</p>
                       {link.staff ? (
-                        <button className="button button-secondary" type="button" onClick={openStaffWorkspace} disabled={busy === 'staff'}>
+                        <button className="usa-button usa-button--outline button button-secondary" type="button" onClick={openStaffWorkspace} disabled={busy === 'staff'}>
                           {busy === 'staff' ? 'Opening staff access…' : 'Open staff access'}
                         </button>
                       ) : (
-                        <a className="button button-secondary" href={link.href}>{link.title}</a>
+                        <a className="usa-button usa-button--outline button button-secondary" href={link.href}>{link.title}</a>
                       )}
                     </article>
                   ))}
