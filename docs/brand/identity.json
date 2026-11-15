@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed",
+  "applicationChangesAuthorized": false,
+  "name": "JAWN",
+  "expansion": "Joint Access Welfare Network",
+  "expansionNote": "Uses the owner's current wording. Historical Miro and Drive titles use Joint Access Welfare Net; preserve those source titles rather than silently renaming them.",
+  "productNames": ["Tax & Benefits JAWN", "QC JAWN"],
+  "productNamePolicy": "Examples, not a closed product list. Additional products may have their own approved names within the JAWN family, and each customer may replace the displayed product name under full white-label presentation.",
+  "brandModes": [
+    {"id":"jawn","label":"JAWN family","umbrella":"JAWN","product":"Tax & Benefits JAWN","qcProduct":"QC JAWN","attribution":""},
+    {"id":"cobrand","label":"Co-branded","umbrella":"Example County Services","product":"Tax & Benefits JAWN","qcProduct":"QC JAWN","attribution":"Powered by JAWN"},
+    {"id":"white","label":"Fully white-label","umbrella":"Example County Services","product":"Benefits & Tax Services","qcProduct":"Quality Review","attribution":""}
+  ],
+  "brandOrigin": {
+    "source": "mono-master-reference",
+    "meaning": "The existing platform reference explicitly connects JAWN to Philadelphia slang and to a whole-service platform: not a module, not a slice.",
+    "implication": "The brand expresses connected, comprehensive services, without claiming that every capability is implemented or treating Philadelphia as the product's geographic limit.",
+    "personalStory": "Do not invent or publish the founder's private motivation. Preserve traceable brand meaning; obtain approval for any personal narrative intended for public use."
+  },
+  "mission": "Help people access and keep public benefits and tax assistance, while giving authorized staff clear, accountable tools to do the work.",
+  "voice": ["clear", "respectful", "direct", "reassuring", "precise"],
+  "recommendedDirection": "jawn-common",
+  "uswdsVersion": "3.14.0",
+  "tokenFormat": "Design Tokens Community Group 2025.10",
+  "directions": [
+    {
+      "id": "uswds-reference",
+      "name": "USWDS 3 Reference",
+      "rationale": "An explicit official USWDS 3.x option, retaining familiar federal component structure and default blue. This is a design option, not a claim of government affiliation.",
+      "sources": ["local-runtime", "uswds-customization"],
+      "primary": "#005ea2",
+      "hover": "#1a4480",
+      "accent": "#ffbe2e",
+      "text": "#1b1b1b",
+      "muted": "#454545",
+      "background": "#f0f0f0",
+      "surface": "#ffffff",
+      "headingFont": "Merriweather",
+      "bodyFont": "Source Sans Pro",
+      "uswdsSettings": {
+        "$theme-color-primary": "blue-60v",
+        "$theme-color-primary-dark": "blue-70v",
+        "$theme-font-type-sans": "source-sans-pro",
+        "$theme-font-type-serif": "merriweather",
+        "$theme-font-role-heading": "serif",
+        "$theme-font-role-body": "sans",
+        "$theme-respect-user-font-size": true
+      }
+    },
+    {
+      "id": "jawn-common",
+      "name": "JAWN Common",
+      "rationale": "Recommended synthesis: the mint-cool action color and accessible semantic hierarchy in existing JAWN reference work, Public Sans from QC, and restrained warm accents. A shared family, not a different identity for every role.",
+      "sources": ["miro-design-systems", "drive-layers", "qc-tokens", "aps-theme"],
+      "primary": "#0f6460",
+      "hover": "#0b4b3f",
+      "accent": "#ffbe2e",
+      "text": "#1b1b1b",
+      "muted": "#454545",
+      "background": "#f0f0f0",
+      "surface": "#ffffff",
+      "headingFont": "Public Sans",
+      "bodyFont": "Public Sans",
+      "uswdsSettings": {
+        "$theme-color-primary": "mint-cool-60v",
+        "$theme-color-primary-dark": "mint-cool-70v",
+        "$theme-font-type-sans": "public-sans",
+        "$theme-font-role-heading": "sans",
+        "$theme-font-role-body": "sans",
+        "$theme-font-role-ui": "sans",
+        "$theme-respect-user-font-size": true
+      }
+    },
+    {
+      "id": "civic-infrastructure",
+      "name": "Civic Infrastructure",
+      "rationale": "Recover the existing JAWN navy-and-amber direction and its QC sibling, while correcting contrast and keeping the same USWDS interaction structure. More visually formal; custom font assets require a separate approval before runtime adoption.",
+      "sources": ["jawn-brand-tokens", "qc-meridian"],
+      "primary": "#1a3666",
+      "hover": "#0f2044",
+      "accent": "#c8861a",
+      "text": "#0f2044",
+      "muted": "#4a6480",
+      "background": "#f2f4f8",
+      "surface": "#ffffff",
+      "headingFont": "Libre Franklin",
+      "bodyFont": "DM Sans",
+      "previewHeadingFont": "Public Sans",
+      "previewBodyFont": "Public Sans",
+      "fontNote": "This review uses the locally available Public Sans fallback. It does not pretend to render Libre Franklin or DM Sans.",
+      "uswdsSettings": {
+        "$theme-color-primary": "#1a3666",
+        "$theme-color-primary-dark": "#0f2044",
+        "$theme-respect-user-font-size": true
+      }
+    }
+  ],
+  "shared": {
+    "focus": "#2672de",
+    "border": "#565c65",
+    "success": "#216e4e",
+    "successBackground": "#ecf3ec",
+    "warning": "#5c410a",
+    "warningBackground": "#fff3cd",
+    "error": "#b50909",
+    "errorBackground": "#f4e3db",
+    "info": "#005ea2",
+    "infoBackground": "#e7f6f8",
+    "fontSizeBodyRem": 1,
+    "fontSizeSupportingRem": 0.875,
+    "fontSizeHeadingRem": 2,
+    "lineHeightBody": 1.6,
+    "lineHeightHeading": 1.25,
+    "touchTargetRem": 2.75,
+    "focusWidthRem": 0.25,
+    "radiusControlRem": 0.25,
+    "radiusSurfaceRem": 0.5,
+    "spacingRem": [0.25, 0.5, 1, 1.5, 2, 3],
+    "measureCharacters": 68
+  },
+  "retainedAlternatives": [
+    {
+      "name": "The Neighbor",
+      "source": "jawn-brand-tokens",
+      "primary": "#9b3a2a",
+      "reason": "Existing terracotta direction retained as evidence, not deleted or silently overwritten. Not a finalist in this consolidation."
+    },
+    {
+      "name": "The Operator",
+      "source": "jawn-brand-tokens",
+      "primary": "#2d1e6e",
+      "reason": "Existing indigo direction retained as evidence. Bright lime must not imply a legal proof or approved decision."
+    }
+  ]
+}

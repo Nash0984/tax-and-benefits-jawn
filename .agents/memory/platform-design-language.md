@@ -1,7 +1,24 @@
 ---
 name: Platform design language
-description: One verified design language across public and protected screens, with jurisdiction-aware white-label discovery.
+description: One design language, a multi-product JAWN family, and optional white-label identity across public and protected screens.
 ---
+
+## JAWN family and optional product branding
+
+JAWN is the Joint Access Welfare Network umbrella for multiple named products,
+not a single product name or a closed list of two products. Full white-label
+presentation may replace both the umbrella and displayed product names; JAWN
+attribution is optional, alongside family-branded and co-branded modes.
+
+**Why:** The owner explicitly clarified the product-family architecture and
+rejected white-label treatment limited to colors or an agency logo. They also
+want the brand's origin and meaning, not merely its appearance, considered.
+
+**How to apply:** Preserve stable product, program and permission identities
+under display-name changes. Include when-to-use guidance for each identity and
+customer mode. Study civic institutions for the values their choices express,
+without copying identities or claiming unverified partnerships. Personal origin
+narratives require approval before becoming shareable brand copy.
 
 One visual design language must apply to all screens: public entry, directory, applicants, partners, sign-in/setup/recovery, staff, agency administration and platform ownership. An owner/staff comparison alone does not satisfy this requirement.
 

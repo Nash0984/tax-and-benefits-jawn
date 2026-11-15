@@ -1,0 +1,20 @@
+{
+  "status": "proposed",
+  "foundation": "Official USWDS 3.x; preserve its component guidance and contextual tests.",
+  "components": [
+    {"name":"Application header","upstream":"usa-header, usa-nav","requirements":["agency/product and current scope","working mobile navigation","current-page state","consistent account actions"]},
+    {"name":"Action","upstream":"usa-button, usa-button-group","requirements":["verb label","single task-region primary","pending and retry state","44px target"]},
+    {"name":"Input","upstream":"usa-form-group, usa-label, usa-hint, usa-input","requirements":["visible label","associated help/error","autocomplete","preserved input on failure"]},
+    {"name":"Selection","upstream":"usa-select, usa-checkbox, usa-radio","requirements":["native keyboard operation","fieldsets for groups","no color-only selection","explicit scope"]},
+    {"name":"Task progress","upstream":"usa-step-indicator, usa-process-list","requirements":["visible current/completed words","saved-state feedback","does not imply official submission"]},
+    {"name":"Notification","upstream":"usa-alert, usa-summary-box","requirements":["one message per event","type in words","appropriate live-region behavior","specific recovery"]},
+    {"name":"Disclosure","upstream":"usa-accordion or native details","requirements":["keyboard operation","announced expansion","essential action remains visible"]},
+    {"name":"Case/evidence list","upstream":"usa-collection, usa-table","requirements":["task-oriented ordering","program/jurisdiction labels","mobile reading order","real status and timestamps"]},
+    {"name":"Status","upstream":"usa-tag","requirements":["text and optional icon","stable meaning across roles","no decorative legal verification"]},
+    {"name":"Dialog","upstream":"usa-modal or existing accessible authentication component","requirements":["focus trap/return","Escape/cancel","destructive-action consequence","no auth regression"]},
+    {"name":"Evidence and proof","upstream":"JAWN extension using USWDS tokens","requirements":["AI draft vs solver result vs human decision","versioned citations","unknown/error state","audit access permissions"]},
+    {"name":"Agency entry","upstream":"JAWN composition of standard form components","requirements":["neutral entry by default","validated remembered context","agency-scoped accounts","owner-only cross-agency access"]},
+    {"name":"Consent and receipt","upstream":"JAWN composition of usa-form and usa-summary-box","requirements":["program-specific scope","plain-language purpose","revocation/expiry as applicable","real server acknowledgement"]},
+    {"name":"Authentication","upstream":"Existing Clerk accessible controls, themed through supported API","requirements":["normal live authentication","same semantic tokens","no CSS that breaks device checks","owner recovery preserved"]}
+  ]
+}
