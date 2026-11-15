@@ -28,6 +28,18 @@ embedded source bodies; those are not complete design reads.
 bodies, preserve source identities and distinguish a rendered specimen from
 an exhaustive historical component audit.
 
+Miro's native documents reject GFM pipe tables and Markdown images. Use nested
+native tables for table data and board images for artwork; fenced code maps to
+native code widgets. Read back successful and security-blocked writes before
+retrying, because a blocked response does not mean that creation failed.
+
+**Why:** A short native release index was created despite its blocked response;
+the larger unchanged Markdown documents were rejected due to their tables.
+
+**How to apply:** Load the document and table dialect instructions, preserve all
+cells/source identities while adapting formats, and update returned IDs rather
+than repeatedly creating copies.
+
 Geographic specificity is a product strength. Do not describe JAWN as operating
 “without geographic limits” in a way that erases jurisdiction rules, agency
 boundaries or local workflows. Reuse existing domain knowledge and development
