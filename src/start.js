@@ -23,13 +23,14 @@ import { createResendStaffInviteSender } from './messaging/resendStaffInvite.js'
 import { clerkClient } from '@clerk/express';
 import { createWorkspacePreferences } from './auth/workspacePreferences.js';
 import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
+import { createDevelopmentPreviewStorage } from './server/developmentPreview.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
 
 const port = Number(process.env.PORT ?? 3000);
 const host = process.env.HOST ?? '127.0.0.1';
-const previewHostname = process.env.REPLIT_DEV_DOMAIN;
+const previewHostname = process.env.DEVELOPMENT_PREVIEW_HOST ?? process.env.REPLIT_DEV_DOMAIN;
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   console.error('PORT must be a number from 1 to 65535.');
   process.exit(1);
@@ -113,7 +114,14 @@ const tenants = agencyRuntime.agencies.map((agency) => {
 // selection remain separate. Only audited platform grants can select another store.
 const application = createServer({
   jurisdictionIncomeSources,
-  tenants, defaultAgencyId, neutralHostnames, workspacePreferences, ruleSets, abawdRules: partnerRuleSet,
+  tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
+  developmentPreviewStorage: createDevelopmentPreviewStorage({ db: platformDb }),
+  developmentSignInIssuer: process.env.NODE_ENV !== 'production' && process.env.CLERK_SECRET_KEY?.startsWith('sk_test_')
+    ? { getUser: (id) => clerkClient.users.getUser(id),
+      issue: (input) => clerkClient.signInTokens.createSignInToken(input),
+      revoke: (id) => clerkClient.signInTokens.revokeSignInToken(id) }
+    : null,
+  ruleSets, abawdRules: partnerRuleSet,
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,

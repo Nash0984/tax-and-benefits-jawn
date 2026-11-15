@@ -2,6 +2,12 @@ import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { detectDocumentType, MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { AppError } from '../errors.js';
+import {
+  isRegisteredSyntheticApplicantCase,
+  syntheticFixtureCleanupAllowed,
+  syntheticFixtureExpiry,
+  validateSyntheticUploadCleanupLifetime,
+} from './syntheticUploadCleanup.js';
 
 const MAXIMUM_DOCUMENTS = 10;
 const SNAP = 'SNAP';
@@ -23,22 +29,52 @@ function cleanFileName(name) {
 
 export function createApplicationDocumentService({
   db, loadApplication, requireAwaiting, requireConsent, extractionDisclosure, documentStore, now,
-  incomePolicyForDate, documentRetentionPolicyForDate, jurisdictionCode,
+  incomePolicyForDate, documentRetentionPolicyForDate, jurisdictionCode, agencyId,
+  environment = null, syntheticUploadCleanupMs,
 }) {
-  function policyForRetention(at = now(), program = SNAP) {
+  function policyForRetention(at = now(), program = SNAP, caseRow = null) {
     const date = at.slice(0, 10);
-    const policy = documentRetentionPolicyForDate?.(program, date, jurisdictionCode)
-      ?? (program === SNAP ? incomePolicyForDate(date) : null);
-    const retention = policy?.documentRetention;
-    if (!retention || policy.program !== program || policy.jurisdictionCode !== jurisdictionCode) {
-      throw new AppError(409, 'document_retention_policy_required',
-        `The agency must activate a reviewed ${program} retention rule for this jurisdiction before documents can be uploaded.`);
+    const explicitPolicy = documentRetentionPolicyForDate?.(program, date, jurisdictionCode) ?? null;
+    let policy = explicitPolicy?.documentRetention ? explicitPolicy : null;
+    if (policy === null && program === SNAP) {
+      const incomePolicy = incomePolicyForDate(date);
+      policy = incomePolicy?.documentRetention ? incomePolicy : null;
     }
-    if (retention.retentionStart && retention.retentionStart !== 'upload_month') {
-      throw new AppError(409, 'document_retention_trigger_unsupported',
-        `This upload flow cannot apply the ${program} retention rule’s start event. Uploads remain disabled.`);
+    if (policy !== null) {
+      const retention = policy.documentRetention;
+      if (!retention || policy.program !== program || policy.jurisdictionCode !== jurisdictionCode) {
+        throw new AppError(409, 'document_retention_policy_required',
+          `The agency must activate a reviewed ${program} retention rule for this jurisdiction before documents can be uploaded.`);
+      }
+      if (retention.retentionStart && retention.retentionStart !== 'upload_month') {
+        throw new AppError(409, 'document_retention_trigger_unsupported',
+          `This upload flow cannot apply the ${program} retention rule’s start event. Uploads remain disabled.`);
+      }
+      return { policy, retention, kind: 'legal_policy' };
     }
-    return { policy, retention };
+    const fixtureAllowed = program === SNAP && syntheticUploadCleanupMs !== undefined
+      && syntheticFixtureCleanupAllowed({ db, agencyId, caseRow, environment });
+    if (fixtureAllowed) {
+      return { policy: null, retention: null, kind: 'synthetic_fixture_cleanup',
+        lifetimeMs: validateSyntheticUploadCleanupLifetime(syntheticUploadCleanupMs) };
+    }
+    throw new AppError(409, 'document_retention_policy_required',
+      `The agency must activate a reviewed ${program} retention rule for this jurisdiction before documents can be uploaded.`);
+  }
+
+  function retentionDescription(caseRow, at = now()) {
+    try {
+      const resolved = policyForRetention(at, SNAP, caseRow);
+      return resolved.kind === 'synthetic_fixture_cleanup'
+        ? { kind: resolved.kind, lifetimeMs: resolved.lifetimeMs }
+        : { kind: resolved.kind, policyId: resolved.policy.id, jurisdictionCode: resolved.policy.jurisdictionCode,
+          retentionMonths: resolved.retention.retentionMonths, retentionStart: resolved.retention.retentionStart ?? 'upload_month' };
+    } catch (error) {
+      if (['document_retention_policy_required', 'document_retention_trigger_unsupported'].includes(error.code)) {
+        return { kind: 'unavailable' };
+      }
+      throw error;
+    }
   }
 
   function backfillUnscheduledDocuments() {
@@ -96,20 +132,24 @@ export function createApplicationDocumentService({
     restrictPreviouslyRevokedDocuments();
     backfillUnscheduledDocuments();
     const at = now();
-    const expired = db.prepare(`SELECT id, case_id, stored_name, retention_policy_id
+    const expired = db.prepare(`SELECT id, case_id, stored_name, retention_policy_id, retention_expires_at
       FROM documents WHERE retention_expires_at IS NOT NULL AND retention_expires_at <= ? ORDER BY id`).all(at);
     let deleted = 0;
     for (const row of expired) {
       try {
         documentStore.delete(row.stored_name);
       } catch {
+        const fixtureCleanup = row.retention_policy_id === null
+          && isRegisteredSyntheticApplicantCase(db, agencyId, db.prepare('SELECT * FROM cases WHERE id=?').get(row.case_id));
         withTransaction(db, () => {
           appendAudit(db, {
             actor: 'document-retention-service',
-            event: 'document.retention_deletion_failed',
+            event: fixtureCleanup ? 'document.synthetic_fixture_cleanup_failed' : 'document.retention_deletion_failed',
             caseId: row.case_id,
             at,
-            details: { documentId: row.id, policyId: row.retention_policy_id, reason: 'file_storage_unavailable' },
+            details: { documentId: row.id, policyId: row.retention_policy_id,
+              ...(fixtureCleanup ? { cleanupType: 'synthetic_fixture_operational', cleanupExpiresAt: row.retention_expires_at } : {}),
+              reason: 'file_storage_unavailable' },
           });
         });
         continue;
@@ -118,12 +158,16 @@ export function createApplicationDocumentService({
         const result = db.prepare(`DELETE FROM documents
           WHERE id=? AND retention_expires_at IS NOT NULL AND retention_expires_at <= ?`).run(row.id, at);
         if (result.changes > 0) {
+          const fixtureCleanup = row.retention_policy_id === null
+            && isRegisteredSyntheticApplicantCase(db, agencyId, db.prepare('SELECT * FROM cases WHERE id=?').get(row.case_id));
           appendAudit(db, {
             actor: 'document-retention-service',
-            event: 'document.retention_deleted',
+            event: fixtureCleanup ? 'document.synthetic_fixture_cleanup_completed' : 'document.retention_deleted',
             caseId: row.case_id,
             at,
-            details: { documentId: row.id, policyId: row.retention_policy_id, reason: 'retention_expired' },
+            details: { documentId: row.id, policyId: row.retention_policy_id,
+              ...(fixtureCleanup ? { cleanupType: 'synthetic_fixture_operational', cleanupExpiresAt: row.retention_expires_at } : {}),
+              reason: fixtureCleanup ? 'synthetic_fixture_cleanup_expired' : 'retention_expired' },
           });
           deleted += 1;
         }
@@ -155,7 +199,7 @@ export function createApplicationDocumentService({
     requireAwaiting(row);
     const disclosure = extractionDisclosure();
     requireConsent(row.id, consentId, 'uploaded_document', disclosure.providerId, disclosure.modelId);
-    const { policy, retention } = policyForRetention();
+    const retentionPlan = policyForRetention(now(), SNAP, row);
     if (buffer.length === 0) throw new AppError(400, 'empty_file', 'That file is empty.');
     if (buffer.length > MAXIMUM_DOCUMENT_BYTES) throw new AppError(413, 'file_too_large', 'Files can be up to 10 MB.');
     const type = detectDocumentType(buffer);
@@ -167,30 +211,39 @@ export function createApplicationDocumentService({
     return withTransaction(db, () => {
       const name = cleanFileName(originalName);
       const uploadedAt = now();
+      const retentionExpiresAt = retentionPlan.kind === 'synthetic_fixture_cleanup'
+        ? syntheticFixtureExpiry(uploadedAt, retentionPlan.lifetimeMs)
+        : documentExpiry(uploadedAt, retentionPlan.retention.retentionMonths);
       db.prepare(
         `INSERT INTO documents
           (case_id, original_name, content_type, size_bytes, sha256, stored_name, uploaded_at,
            program, jurisdiction_code, consent_id, retention_policy_id, retention_expires_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(row.id, name, type.contentType, buffer.length, stored.sha256, stored.storedName, uploadedAt,
-        SNAP, jurisdictionCode, consentId, policy.id, documentExpiry(uploadedAt, retention.retentionMonths));
+        SNAP, jurisdictionCode, consentId, retentionPlan.policy?.id ?? null, retentionExpiresAt);
       appendAudit(db, {
         actor: 'applicant',
-        event: 'document.added',
+        event: retentionPlan.kind === 'synthetic_fixture_cleanup' ? 'document.synthetic_fixture_cleanup_scheduled' : 'document.added',
         caseId: row.id,
         at: uploadedAt,
         details: {
-          summary: 'Applicant uploaded a SNAP income document.',
+          summary: retentionPlan.kind === 'synthetic_fixture_cleanup'
+            ? 'Applicant uploaded a SNAP document for a registered synthetic development case; operational fixture cleanup is scheduled, not legal retention.'
+            : 'Applicant uploaded a SNAP income document.',
           documentId: db.prepare('SELECT last_insert_rowid() AS id').get().id,
-          retentionPolicyId: policy.id,
-          retentionExpiresAt: documentExpiry(uploadedAt, retention.retentionMonths),
+          retentionPolicyId: retentionPlan.policy?.id ?? null,
+          retentionExpiresAt,
+          ...(retentionPlan.kind === 'synthetic_fixture_cleanup'
+            ? { cleanupType: 'synthetic_fixture_operational', cleanupLifetimeMs: retentionPlan.lifetimeMs, legalRetentionPolicy: false }
+            : {}),
         },
       });
       return {
         name,
         contentType: type.contentType,
         sizeBytes: buffer.length,
-        retentionExpiresAt: documentExpiry(uploadedAt, retention.retentionMonths),
+        retentionExpiresAt,
+        retentionKind: retentionPlan.kind,
       };
     });
   }
@@ -230,5 +283,5 @@ export function createApplicationDocumentService({
     return { ...document, raw };
   }
 
-  return { saveDocument, listDocuments, expireDocuments, restrictDocumentsOnWithdrawal, readDocument };
+  return { saveDocument, listDocuments, expireDocuments, restrictDocumentsOnWithdrawal, readDocument, retentionDescription };
 }

@@ -228,6 +228,9 @@ async function loadHistory(container, button) {
 
 function renderOwner(session) {
   setHeader({ signOut: true, signedInLabel: 'Platform owner' });
+  if (session.developmentAccountsAvailable) {
+    headerTools.append(h('a', { class: 'banner-link', href: '/#development-accounts' }, 'Development accounts'));
+  }
   const agencies = Array.isArray(session.agencies)
     ? [...session.agencies].sort((a, b) => String(a.displayName).localeCompare(String(b.displayName))) : [];
   const reasons = Array.isArray(session.reasons) ? session.reasons : [];

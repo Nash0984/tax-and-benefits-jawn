@@ -7,6 +7,7 @@ import { Switch, Route, useLocation, Router as WouterRouter } from 'wouter';
 import './staffAuth.css';
 import { agencyDemoNotice } from '../public/agencyDemo.js';
 import WorkspaceEntry from './WorkspaceEntry.jsx';
+import DevelopmentSignIn from './DevelopmentSignIn.jsx';
 
 const clerkPubKey = publishableKeyFromHost(
   window.location.hostname,
@@ -64,6 +65,7 @@ function SessionBridge() {
       clerkClient = clerk;
       resolveReady();
       if (previous.current !== undefined && previous.current !== userId) {
+        const destination = userId ? '/' : '/sign-in';
         // Do not leave the previous person's case data on a mounted staff page.
         const header = Object.assign(document.createElement('header'), { className: 'banner' });
         const headerInner = Object.assign(document.createElement('div'), { className: 'banner-inner' });
@@ -72,12 +74,14 @@ function SessionBridge() {
         const main = Object.assign(document.createElement('main'), { className: 'applicant' });
         main.append(
           Object.assign(document.createElement('h1'), { textContent: 'Account changed' }),
-          Object.assign(document.createElement('p'), { className: 'message message-info', textContent: 'Returning to workspace selection…' }),
-          Object.assign(document.createElement('a'), { className: 'button', href: '/', textContent: 'Continue to workspace selection' }),
+          Object.assign(document.createElement('p'), { className: 'message message-info',
+            textContent: userId ? 'Returning to workspace selection…' : 'Returning to secure sign-in…' }),
+          Object.assign(document.createElement('a'), { className: 'button', href: destination,
+            textContent: userId ? 'Continue to workspace selection' : 'Continue to sign in' }),
         );
         main.setAttribute('aria-live', 'polite');
         document.body.replaceChildren(header, main);
-        api('/api/entry/signout', {}).finally(() => window.location.replace('/'));
+        api('/api/entry/signout', {}).finally(() => window.location.replace(destination));
       }
       previous.current = userId;
     }
@@ -233,7 +237,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
       {agencyDemoNotice(agency) && <p className="agency-demo-notice" role="note">{agencyDemoNotice(agency)} {agency?.jurisdictionIncomeRulesAvailable && <a href="/jurisdiction-rules.html">View jurisdiction rules.</a>}</p>}
       <main className="applicant auth-main content-shell">
         <Switch>
-          <Route path="/sign-in/*?"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /></Route>
+          <Route path="/sign-in/*?"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /><DevelopmentSignIn /></Route>
           <Route path="/sign-up/*?"><SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} /></Route>
           <Route path="/setup.html"><Access setup /></Route>
           <Route path="/staff-access"><Access /></Route>

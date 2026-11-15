@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth, useClerk, useUser } from '@clerk/react';
 import OwnerAgencyAccess from './OwnerAgencyAccess.jsx';
+import OwnerDevelopmentAccounts from './OwnerDevelopmentAccounts.jsx';
 
 const ROLE_LINKS = [
   {
@@ -153,7 +154,19 @@ export default function WorkspaceEntry() {
     }
   }
 
-  function openSelectedAgency() {
+  async function openSelectedAgency() {
+    if (selectedAgency?.previewEntry) {
+      setBusy('agency');
+      setActionMessage('');
+      try {
+        await entryRequest('/api/development/agency', { agencyId: selectedAgency.agencyId });
+        window.location.assign('/');
+      } catch (error) {
+        setActionMessage(error.message || 'The agency could not be opened. Try again.');
+        setBusy('');
+      }
+      return;
+    }
     const target = supportedUrl(selectedAgency?.url);
     if (target) window.location.assign(target);
   }
@@ -203,6 +216,10 @@ export default function WorkspaceEntry() {
             ? 'Open an agency workspace or manage platform settings in your owner console.'
             : 'Choose an agency to apply for services, submit evidence or open your staff workspace.'}
         </p>
+        {entry?.sharedPreview && !entry?.currentAgencyId && <p className="section-note">
+          Shared development preview: agencies use this address with separate accounts and records.
+          Your agency role does not give access to other agencies. Only platform owners can request cross-agency access.
+        </p>}
       </header>
 
       {entry?.isPlatformOwner && <OwnerAgencyAccess publicAgencies={agencies} />}
@@ -215,6 +232,8 @@ export default function WorkspaceEntry() {
           <a className="usa-button button" href="/platform-owner.html">Open owner console</a>
         </section>
       )}
+
+      {entry?.isPlatformOwner && entry?.sharedPreview && <OwnerDevelopmentAccounts />}
 
       {isSignedIn ? <section className="workspace-entry workspace-account box" aria-labelledby="identity-heading">
         <p className="workspace-entry-label">Signed in as</p>
@@ -281,8 +300,10 @@ export default function WorkspaceEntry() {
                   ))}
                 </select>
               </div>
-              {selectedAgency && (supportedUrl(selectedAgency.url) ? (
-                <button className="usa-button button" type="button" onClick={openSelectedAgency}>Open selected agency</button>
+              {selectedAgency && (selectedAgency.previewEntry || supportedUrl(selectedAgency.url) ? (
+                <button className="usa-button button" type="button" onClick={openSelectedAgency} disabled={busy === 'agency'}>
+                  {busy === 'agency' ? 'Opening agency…' : 'Open selected agency'}
+                </button>
               ) : (
                 <p className="message message-warning" role="status">
                   The public website for {selectedAgency.displayName} is not available at this address yet.

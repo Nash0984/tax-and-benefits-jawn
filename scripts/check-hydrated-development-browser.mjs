@@ -1,0 +1,134 @@
+// Uses real, provisioned Clerk development accounts and the running database.
+// No request identity injection, test server, fake session or alternate view.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { resolve, join } from 'node:path';
+import { browserDriver } from './browser/driver.js';
+import { clerkClient } from '@clerk/express';
+import {
+  assertDevelopmentProvisioning, developmentAccount,
+} from '../src/seed/developmentAccounts.js';
+
+assertDevelopmentProvisioning();
+const hostname = process.env.DEVELOPMENT_PREVIEW_HOST ?? process.env.REPLIT_DEV_DOMAIN;
+assert.match(hostname ?? '', /^[a-z0-9.-]+$/);
+const origin = `https://${hostname}`;
+const browser = await browserDriver();
+const { evaluate, navigate, wait, responsive, screenshot, send } = browser;
+let applicantCodeUsed = false;
+const api = (path, body) => evaluate(`(async () => {
+  const response=await fetch(${JSON.stringify(path)}, {credentials:'include',cache:'no-store',
+    ${body === undefined ? '' : `method:'POST',headers:{'content-type':'application/json'},body:${JSON.stringify(JSON.stringify(body))},`}
+  }); let value;try{value=await response.json();}catch{}return {status:response.status,value};
+})()`);
+
+async function signIn(kind) {
+  await navigate(`${origin}/sign-in`);
+  await wait('window.Clerk?.loaded && document.querySelector("#development-code")');
+  const account = developmentAccount('california-demo', kind);
+  const identities = await clerkClient.users.getUserList({ externalId: [account.externalId], limit: 1 });
+  assert.equal(identities.data[0]?.privateMetadata?.jawnDevelopment?.agencyId, 'california-demo');
+  const ticket = await clerkClient.signInTokens.createSignInToken({
+    userId: identities.data[0].id, expiresInSeconds: 300,
+  });
+  await evaluate(`(() => {
+    document.querySelector('#development-sign-in').open=true;
+    const input=document.querySelector('#development-code');
+    input.value=${JSON.stringify(ticket.token)};input.closest('form').requestSubmit();
+  })()`);
+  await wait('location.pathname === "/" && window.Clerk?.user');
+  await wait('document.querySelector("#identity-heading")');
+  const session = await api('/api/session');
+  assert.equal(session.value.agencyId, 'california-demo');
+  assert.equal(session.value.user.role, kind === 'caseworker' ? 'caseworker' : 'admin');
+  assert.equal(session.value.isPlatformOwner, false);
+  return session.value;
+}
+
+async function signOut() {
+  await navigate(`${origin}/`);
+  await wait('window.Clerk?.loaded');
+  await api('/api/entry/signout', {});
+  await evaluate('window.Clerk.signOut()');
+  await wait('location.pathname === "/sign-in" && window.Clerk?.loaded && !window.Clerk.user');
+}
+
+async function assertPlatformAccessDenied() {
+  const summary = await api('/api/platform/session');
+  assert.equal(summary.value.isPlatformOwner, false);
+  assert.deepEqual(summary.value.agencies, []);
+  assert.equal((await api('/api/platform/access', {
+    agencyId: 'oregon-demo', reasonCode: 'case_review',
+  })).status, 403);
+  assert.equal((await api('/api/platform/development/accounts')).status, 403);
+  assert.equal((await api('/api/platform/development/sign-in', {
+    agencyId: 'california-demo', kind: 'administrator',
+  })).status, 403);
+}
+
+try {
+  await navigate(`${origin}/`);
+  await wait('document.querySelector("#workspace-agency")');
+  assert.equal((await api('/api/entry')).value.sharedPreview, true);
+  const session = await signIn('caseworker');
+  assert.equal(session.user.isOwner, false);
+  assert.equal((await api('/api/development/agency', { agencyId: 'oregon-demo' })).status, 403);
+  assert.equal((await api('/api/admin/staff')).status, 403);
+  await assertPlatformAccessDenied();
+  await navigate(`${origin}/caseworker.html`);
+  await wait('document.querySelector(".queue-row")');
+  assert.ok((await api('/api/cases')).status === 200);
+  await responsive('Real hydrated caseworker');
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await screenshot('live-development-caseworker-390');
+  await signOut();
+
+  for (const kind of ['administrator', 'agency-owner']) {
+    const current = await signIn(kind);
+    assert.equal(current.user.isOwner, kind === 'agency-owner');
+    assert.equal((await api('/api/admin/staff')).status, 200);
+    await assertPlatformAccessDenied();
+    await navigate(`${origin}/staff-management.html`);
+    await wait('document.querySelector("#create-form") && document.querySelector("#staff-page")?.hidden === false');
+    await responsive(`Real hydrated ${kind}`);
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    await screenshot(`live-development-${kind}-390`);
+    await signOut();
+  }
+
+  await navigate(`${origin}/`);
+  await wait('document.querySelector("#workspace-agency")');
+  await evaluate(`(() => {
+    const select=document.querySelector('#workspace-agency');
+    select.value='california-demo';select.dispatchEvent(new Event('change',{bubbles:true}));
+  })()`);
+  await evaluate("[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Open selected agency').click()");
+  await wait('document.querySelector("[aria-labelledby=roles-heading]")');
+  assert.equal((await api('/api/session')).value.agencyId, 'california-demo');
+  const credentials = JSON.parse(readFileSync(join(resolve(process.env.DATA_DIRECTORY ?? 'data'),
+    'development/california-demo/synthetic-access-codes.json'), 'utf8'));
+  const applicant = credentials.applicants.find((item) => item.workflow === 'applicant-awaiting') ?? credentials.applicants[0];
+  await navigate(`${origin}/apply.html`);
+  await wait('document.querySelector("#application-number")');
+  await evaluate(`(() => {
+    document.querySelector('#application-number').value=${JSON.stringify(applicant.applicationNumber)};
+    document.querySelector('#applicant-code').value=${JSON.stringify(applicant.code)};
+    document.querySelector('#application-number').closest('form').requestSubmit();
+  })()`);
+  await wait('!document.querySelector("#applicant-code") && document.querySelector("main")');
+  applicantCodeUsed = true;
+  await responsive('Real hydrated applicant');
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await screenshot('live-development-applicant-390');
+  assert.equal(browser.exceptions.length, 0, 'No browser runtime exceptions');
+  console.log('PASS: real Clerk caseworker/admin/agency-owner sign-in, database-backed screens, owner protection, cross-agency denial, public preview selection and actual applicant code sign-in; 390/768/1280px.');
+} finally {
+  try { await evaluate('window.Clerk?.user ? window.Clerk.signOut() : null'); } catch { /* browser may have navigated */ }
+  await browser.close();
+  if (applicantCodeUsed) {
+    // Leave a usable one-time code for the operator after the test consumes one.
+    execFileSync(process.execPath, ['scripts/hydrate-development.mjs', 'hydrate', '--agency', 'california-demo'],
+      { stdio: 'ignore', timeout: 60_000 });
+  }
+}

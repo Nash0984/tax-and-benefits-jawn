@@ -193,8 +193,15 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
         documentId: Number.isSafeInteger(details.documentId) ? details.documentId : null };
     }) };
   }
+  function recordDevelopmentSignIn(clerkId, tenantDb, details) {
+    const owner = requireOwner(clerkId);
+    return withTransaction(db, () => withTransaction(tenantDb, () => {
+      pairedAudit(tenantDb, owner.id, `development.account_sign_in.${details.state}`, details);
+    }));
+  }
   return {
     hasOwner, ownerForClerk, requireOwner, issueSetup, claim, accessFor, begin, end, member, recordRequest, history,
+    recordDevelopmentSignIn,
     listRuleSources: ruleSourceRegistry.list,
     updateRuleSource: ruleSourceRegistry.update,
     ruleSourceHistory: ruleSourceRegistry.history,

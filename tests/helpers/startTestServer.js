@@ -24,6 +24,7 @@ export async function startTestServer({
   staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail,
   seedDocumentRetentionPolicy = true, telnyxWebhookPublicKey, inboundPhoneNumbersByAgency, inboundSmsEnabledByAgency,
   jurisdictionIncomeSources = null, neutralEntry = false, neutralHostnames: extraNeutralHostnames = [], workspacePreferences,
+  developmentPreviewStorage, developmentSignInIssuer,
   supportContentEncryptionKey = 'test-only-inbound-reply-key-material-0123456789',
 } = {}) {
   const db = openDatabase(':memory:');
@@ -99,6 +100,8 @@ export async function startTestServer({
     partnerLimits,
     allowedHostnames,
     preview,
+    developmentPreviewStorage,
+    developmentSignInIssuer,
     aiProviderAdapters,
     telnyxWebhookPublicKey,
     supportContentEncryptionKey,

@@ -2,5 +2,8 @@
 export function agencyDemoNotice(session) {
   if (session?.environment !== 'synthetic') return '';
   const jurisdiction = /^[A-Z]{2}$/.test(session.stateCode ?? '') ? session.stateCode : 'US';
-  return `${jurisdiction} jurisdiction · Synthetic records only in an isolated database. Development environment with fictional agency branding; not an official government website.`;
+  const shared = session.sharedPreview
+    ? ' Shared preview address; accounts and records remain agency-specific.'
+    : '';
+  return `${jurisdiction} jurisdiction · Synthetic records only in an isolated database. Development environment with fictional agency branding; not an official government website.${shared}`;
 }

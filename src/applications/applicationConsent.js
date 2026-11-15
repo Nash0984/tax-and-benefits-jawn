@@ -17,11 +17,12 @@ export function createApplicationConsentService({
       `SELECT id, source_mode, consent_version, consent_text, provider_id, provider_name, provider_model_id, accepted_at, revoked_at
        FROM income_consents WHERE id = ? AND case_id = ? AND program = 'SNAP'`,
     ).get(consentId, caseId);
+    const caseRow = db.prepare('SELECT * FROM cases WHERE id=?').get(caseId);
     if (!consent || consent.revoked_at || consent.source_mode !== sourceMode
       || consent.consent_version !== SNAP_INCOME_CONSENT_VERSION
       || consent.provider_id !== expectedProviderId
       || consent.provider_model_id !== expectedModelId
-      || consent.consent_text !== currentNotice(sourceMode).text) {
+      || !caseRow || consent.consent_text !== currentNotice(sourceMode, caseRow).text) {
       throw new AppError(409, 'income_consent_required', 'The SNAP income data notice is missing or no longer active. Review it again to continue.');
     }
     return consent;
@@ -42,7 +43,7 @@ export function createApplicationConsentService({
       }
       const acceptedAt = now();
       const consentId = randomUUID();
-      const current = currentNotice(body.sourceMode);
+      const current = currentNotice(body.sourceMode, row);
       if (body.noticeId !== current.noticeId) {
         throw new AppError(409, 'income_notice_changed', 'The income processing notice changed. Review the updated provider notice before accepting.');
       }

@@ -1,4 +1,5 @@
 import { createServer as createHttpServer } from 'node:http';
+import { registerDevelopmentAccountAccess } from '../platform/developmentAccountAccess.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { readFile, stat } from 'node:fs/promises';
@@ -47,6 +48,7 @@ import { registerSupportRoutes } from './routes/supportRoutes.js';
 import { registerCaseRoutes } from './routes/caseRoutes.js';
 import { createJurisdictionIncomeRules } from '../rules/jurisdictionIncomeRules.js';
 import { registerEntryRoutes } from './routes/entryRoutes.js';
+import { registerDevelopmentPreview } from './developmentPreview.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -152,7 +154,7 @@ function checkRequestOrigin(request, allowedHostnames) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null, telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY, supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET, inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null }) {
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null, developmentPreviewStorage = null, developmentSignInIssuer = null, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null, telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY, supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET, inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -503,10 +505,20 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
     }),
   });
+  const developmentPreview = registerDevelopmentPreview({
+    storage: developmentPreviewStorage, preview, agencies, neutralHostnames, publicRoute,
+    readJson, readCookie, sessionCookie, platformIdentity, platformOwner, platformCookie: PLATFORM_COOKIE,
+    sessionCookies: [SESSION_COOKIE, PERSON_COOKIE, APPLICANT_COOKIE, PLATFORM_COOKIE],
+  });
+  registerDevelopmentAccountAccess({
+    publicRoute, readJson, agencies, platformOwner, platformIdentity,
+    isShared: developmentPreview.isShared, issuer: developmentSignInIssuer, clock,
+  });
   registerEntryRoutes({
     publicRoute, agencies, runtimeForRequest: () => requestScope.getStore(), workspacePreferences, platformIdentity,
     readJson, readCookie, sessionCookie, staffAuthMode, platformOwner, platformCookie: PLATFORM_COOKIE,
     personCookie: PERSON_COOKIE, applicantCookie: APPLICANT_COOKIE, staffCookie: SESSION_COOKIE,
+    sharedPreview: developmentPreview.isShared,
   });
   registerSupportRoutes({
     route,
@@ -579,6 +591,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     status: 200, body: {
       agencyId: null, agencyName: 'JAWN', user: null, ownerSetupRequired: false,
       isPlatformOwner: Boolean(platformIdentity(request)), platformAccess: null,
+      sharedPreview: developmentPreview.isShared(request),
       staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
     },
   }) : ({
@@ -588,6 +601,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       agencyName: optionsForRequest.agencyName,
       stateCode: currentRuntime().profile.stateCode,
       environment: currentRuntime().profile.environment,
+      sharedPreview: developmentPreview.isShared(request),
       jurisdictionIncomeRulesAvailable: Boolean(currentRuntime().jurisdictionIncomeRules),
       helpPhone: optionsForRequest.helpPhone ?? '',
       branding: currentRuntime().profile.branding,
@@ -629,6 +643,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
       ownerSetupRequired: Boolean(platformOwner && !platformOwner.hasOwner()),
       isPlatformOwner: Boolean(owner),
+      developmentAccountsAvailable: Boolean(owner && developmentSignInIssuer && developmentPreview.isShared(request)),
       activeAccess: access ? { agencyId: access.agencyId, reasonCode: access.reasonCode, expiresAt: access.expiresAt } : null,
       reasons: PLATFORM_REASONS,
       agencies: owner ? [...agencies.values()].map((agency) => ({
@@ -1021,9 +1036,10 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       const { pathname } = new URL(request.url ?? '/', 'http://localhost');
       if (pathname.startsWith('/api/')) {
         const hostname = normalizeHostHeader(request.headers.host);
-        let runtime = hostname ? agencyByHostname.get(hostname) : null;
+        let runtime = (hostname ? agencyByHostname.get(hostname) : null) ?? developmentPreview.runtimeFor(request);
         const neutralAllowed = pathname === '/api/session' || pathname === '/api/entry'
           || pathname === '/api/entry/signout' || pathname.startsWith('/api/platform/')
+          || developmentPreview.isSelection(request, pathname)
           // Global catalog metadata and a fixed, no-applicant-data local route
           // check are deliberately public. Never widen this to other APIs.
           || (request.method === 'GET' && pathname === '/api/programs')
@@ -1084,7 +1100,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         : null;
       if (neutralHostnames.includes(normalizeHostHeader(request.headers.host))
         && pathname.endsWith('.html') && !['/staff-auth.html', '/platform-owner.html', '/programs/index.html'].includes(pathname)
-        && !ownerPageAccess) {
+        && !ownerPageAccess && !developmentPreview.runtimeFor(request)) {
         response.writeHead(303, { ...SECURITY_HEADERS, location: '/?entry=choose-agency', 'cache-control': 'no-store' });
         response.end();
         return;

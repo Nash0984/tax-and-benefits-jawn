@@ -1,5 +1,6 @@
 import { AppError } from '../../errors.js';
 import { normalizeHostHeader } from '../agencyRouter.js';
+import { DEVELOPMENT_SCOPE_COOKIE } from '../developmentPreview.js';
 
 // Destinations come exclusively from exact configured hosts, never a returnTo,
 // forwarded host, or agency identifier supplied by the caller.
@@ -15,7 +16,8 @@ export function agencyEntryUrl(agency, request) {
 }
 
 export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, workspacePreferences, platformIdentity,
-  readJson, readCookie, sessionCookie, staffAuthMode, platformOwner, platformCookie, personCookie, applicantCookie, staffCookie }) {
+  readJson, readCookie, sessionCookie, staffAuthMode, platformOwner, platformCookie, personCookie, applicantCookie, staffCookie,
+  sharedPreview = () => false }) {
   publicRoute('GET', '/api/entry', async (_match, request) => {
     const identity = staffAuthMode === 'clerk' ? request.staffClerkId : null;
     const owner = Boolean(platformIdentity(request));
@@ -28,12 +30,14 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     if (saved && !valid && !owner) workspacePreferences.forget(identity);
     return { status: 200, body: {
       staffAuthProvider: staffAuthMode, clerkSignedIn: Boolean(identity), isPlatformOwner: owner,
+      sharedPreview: sharedPreview(request),
       currentAgencyId: runtimeForRequest()?.agencyId ?? null,
       preferenceStatus: owner ? 'owner_requires_elevation' : saved ? (url ? 'available' : 'unavailable') : 'none',
       resume: url ? { agencyId: agency.agencyId, displayName: agency.profile.displayName, url } : null,
       agencies: [...agencies.values()].map((item) => ({
         agencyId: item.agencyId, displayName: item.profile.displayName, stateCode: item.profile.stateCode,
         url: agencyEntryUrl(item, request),
+        previewEntry: sharedPreview(request) && item.profile.environment === 'synthetic',
       })),
     } };
   });
@@ -63,6 +67,7 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     if (platformIdentity(request)) platformOwner.end(request.staffClerkId, readCookie(request, platformCookie),
       normalizeHostHeader(request.headers.host), agencies);
     return { status: 200, body: { signedOut: true }, headers: { 'set-cookie':
-      [staffCookie, personCookie, applicantCookie, platformCookie].map((name) => sessionCookie('', 0, name)) } };
+      [staffCookie, personCookie, applicantCookie, platformCookie,
+        ...(sharedPreview(request) ? [DEVELOPMENT_SCOPE_COOKIE] : [])].map((name) => sessionCookie('', 0, name)) } };
   });
 }
