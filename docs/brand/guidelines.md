@@ -133,3 +133,37 @@ Generated packages are reproducible and ignored. No Replit-only runtime SDK,
 hardcoded preview address, remote font dependency or external design-service
 availability is required by the kit. Service mirrors reference the same version
 and status. Approval, retirement and migration must be explicit and reversible.
+
+## Design-system governance and release gates
+
+Keep one source of truth for each kind of decision:
+
+1. **USWDS upstream settings and components** define the documented foundation.
+2. **JAWN semantic tokens** define stable meanings such as action, focus, error,
+   success and surface; raw palette values do not define those meanings.
+3. **Product patterns** arrange the shared components for benefits, tax and QC.
+4. **Agency overrides** change only allowlisted identity values and are resolved
+   for the authorized scope. A brand change never changes a role, program rule,
+   consent boundary, data owner or jurisdiction.
+
+Review the same representative task in each proposed direction. Keep its
+information, hierarchy, component behavior and task context fixed so the owner
+can compare identity choices rather than unrelated layouts. A recommendation is
+not approval; retain other credible directions until the owner decides.
+
+| Gate | Applies when | Minimum evidence |
+| --- | --- | --- |
+| Proposal integrity | Preparing a review kit | Distinct options when requested; real token values; honest font and asset availability; no external or government endorsement implied |
+| Responsive layout | Changing any user-facing screen | Real-browser review at 320, 390, 768 and 1280 CSS pixels; check navigation, reading order, clipping and touch targets |
+| Accessibility and content | Changing interactive components or copy | Keyboard path and visible focus; semantic labels; contrast; text enlargement; reduced-motion and forced-color behavior; clear task, empty and error states |
+| Theme safety | Adding or activating an agency theme | Validate every permitted foreground/background and focus pairing; reject unsafe overrides without replacing the last valid theme |
+| Licensing and provenance | Adding or redistributing fonts, icons, imagery or code | Record source, version, license, notice and allowed use; do not ship an asset with unknown rights |
+| Operational safety | Changing backend or production behavior | Apply safe structured diagnostics, correlation identifiers, health checks and non-leaking user errors; never log PII or secrets |
+| Application rollout | Applying a design to the product | Exercise real public and authenticated role flows; compare multiple screens and widths; preserve authorization, agency isolation and existing capabilities; run applicable repository release checks |
+
+The responsive and accessibility skills guide implementation and checks; they
+do not certify conformance by themselves. The shipping review is a release gate
+for an application change, not a declaration that this unapproved proposal is
+ready to launch. Operational observability belongs to backend changes, not to a
+color palette. A visual review artifact's browser checks are evidence about
+that artifact only, not about the authenticated application.
