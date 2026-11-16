@@ -18,4 +18,4 @@ Task record state, product direction, and current implementation are separate fa
 
 **Why:** A broad integration can be merged as a milestone while the owner continues the product, and archived suggestions can mislead later work.
 
-**How to apply:** For status questions, verify the live task state first, distinguish it from ongoing product scope, then confirm candidate gaps in current code and evidence before implementing.
+**How to apply:** Start implementation audits with Git history and current source/tests. Treat project-task records as a separate lifecycle index, not evidence of which files or features landed. Map tasks to commits only when explicit metadata proves the link; otherwise report that the mapping is unknown. A merged task may be one milestone within continuing product work, and archived suggestions do not establish rejection or completion.
