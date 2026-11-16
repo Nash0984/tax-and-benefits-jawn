@@ -25,3 +25,9 @@ Git branch cleanup must distinguish platform-managed refs from repository work b
 **Why:** Replit-managed refs support platform workflows and recovery, while stale merged GitHub branches create clutter without advancing the product.
 
 **How to apply:** Inspect hook configuration, local and remote refs, open and merged pull requests, and the repository's delete-on-merge setting before removing branches. Never use branch cleanup as a substitute for checking main's synchronization and working-tree state.
+
+Do not request a Replit Admin API key for this Pro account. Replit documents the Admin API as Enterprise-only; use the mounted project and authenticated GitHub repositories instead, and identify any Replit-only source that is not accessible without repeatedly requesting credentials.
+
+**Why:** An unavailable account feature cannot be enabled by asking for its key, and repeating that request wastes the owner's time.
+
+**How to apply:** Recheck the official account-plan documentation only if the plan changes or the owner explicitly revisits API access. Otherwise continue with accessible sources and state the exact coverage limit.
