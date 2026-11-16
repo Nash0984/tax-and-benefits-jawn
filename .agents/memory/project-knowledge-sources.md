@@ -19,3 +19,9 @@ Task record state, product direction, and current implementation are separate fa
 **Why:** A broad integration can be merged as a milestone while the owner continues the product, and archived suggestions can mislead later work.
 
 **How to apply:** Start implementation audits with Git history and current source/tests. Treat project-task records as a separate lifecycle index, not evidence of which files or features landed. Map tasks to commits only when explicit metadata proves the link; otherwise report that the mapping is unknown. A merged task may be one milestone within continuing product work, and archived suggestions do not establish rejection or completion.
+
+Git branch cleanup must distinguish platform-managed refs from repository work branches. Preserve Replit-managed `replit-agent` and `gitsafe-backup` refs. For GitHub branches, verify there is no open pull request and that the work is merged before deletion; keep delete-on-merge enabled for routine cleanup.
+
+**Why:** Replit-managed refs support platform workflows and recovery, while stale merged GitHub branches create clutter without advancing the product.
+
+**How to apply:** Inspect hook configuration, local and remote refs, open and merged pull requests, and the repository's delete-on-merge setting before removing branches. Never use branch cleanup as a substitute for checking main's synchronization and working-tree state.
