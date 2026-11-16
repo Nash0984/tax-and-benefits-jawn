@@ -14,3 +14,8 @@ Memory is context, not a second task queue or an independent completion gate. Pr
 **Why:** Broad discovery and safety reminders can otherwise be misread as instructions to restart research or wait for live approvals even when the current work is authorized synthetic development.
 
 **How to apply:** Check relevant memory once, reconcile conflicts with current instructions and evidence, then continue from recorded progress. Reopen a verified result only when its inputs changed or a concrete defect emerged. Track progress and unresolved task criteria in the task's existing work records, not memory; an unrelated blocked capability does not block all other work.
+Task record state, product direction, and current implementation are separate facts. A task marked Merged means that task's work reached the main project; it does not prove every broader product goal or acceptance criterion is complete. Archived follow-up suggestions are not evidence of user rejection or feature completion. Compare the live task record, its acceptance criteria, current source/tests, and current portfolio evidence before selecting a continuation; never treat an old handoff as current status.
+
+**Why:** A broad integration can be merged as a milestone while the owner continues the product, and archived suggestions can mislead later work.
+
+**How to apply:** For status questions, verify the live task state first, distinguish it from ongoing product scope, then confirm candidate gaps in current code and evidence before implementing.
