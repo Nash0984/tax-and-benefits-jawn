@@ -65,6 +65,17 @@ try {
 
   await send('Page.enable');
   await send('Runtime.enable');
+  await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `(() => {
+      const RealDate = Date;
+      const testNow = RealDate.parse('2026-11-10T12:00:00.000Z');
+      class TestDate extends RealDate {
+        constructor(...args) { super(...(args.length ? args : [testNow])); }
+        static now() { return testNow; }
+      }
+      globalThis.Date = TestDate;
+    })();`,
+  });
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
   await send('Page.navigate', { url: `${app.baseUrl}/signin.html` });
   await wait("!!document.querySelector('#username')");

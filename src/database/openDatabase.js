@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { SUPPORT_SCHEMA } from '../support/supportWorkspace.js';
+import { SUPPORT_SCHEMA } from '../support/supportSchema.js';
 import { PARTNER_EVALUATION_SCHEMA } from '../rules/partnerEvaluationSchema.js';
 import { migrateProgramCaseSchema } from '../programs/programCaseSchema.js';
 
