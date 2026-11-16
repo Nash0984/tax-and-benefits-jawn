@@ -2,7 +2,7 @@
 
 This is a development-only adapter boundary, not an integration with any state eligibility system.
 
-**Scope:** This page describes only `src/iee/` and its synthetic exchange registry.
+**Scope:** This page describes only `src/eligibility/` and its synthetic exchange registry.
 It does not inventory the separate rules-as-code program-case engine, Medicaid
 packages, policy controls or submission workflows under `src/programs/`.
 

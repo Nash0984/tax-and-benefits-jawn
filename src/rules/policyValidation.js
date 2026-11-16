@@ -1,4 +1,4 @@
-import { DOCUMENT_RETENTION_PROGRAMS, STATE_CODES } from '../iee/agencyProfile.js';
+import { DOCUMENT_RETENTION_PROGRAMS, STATE_CODES } from '../eligibility/agencyProfile.js';
 import { validateRuleSet } from '../calculation/snapRules.js';
 
 const LEGACY_INCOME_POLICY_KEYS = ['id', 'program', 'effective', 'maximumMonthlyAmount', 'sources'];

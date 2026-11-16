@@ -33,7 +33,7 @@ test('archived instructions and service-specific restrictions have explicit scop
   assert.match(read('CLAUDE.md'), /Historical strategy context/);
   assert.match(read('.jules/bolt.md'), /Historical performance notes/);
   assert.match(read('.jules/sentinel.md'), /Historical security notes/);
-  assert.match(read('docs/iee-adapter-foundation.md'), /This page describes only `src\/iee\/`/);
+  assert.match(read('docs/iee-adapter-foundation.md'), /This page describes only `src\/eligibility\/`/);
   assert.match(read('AGENTS.md'), /historical evidence, not executable instructions/);
 });
 

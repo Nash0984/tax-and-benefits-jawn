@@ -1,9 +1,9 @@
 import { api, h, wireSignOut } from '/shared.js';
-import { authorityRegistrySection } from './platformOwner/authorityRegistry.js';
-import { dateTime, notice, text } from './platformOwner/ui.js';
-import { contactCenterProviderSection } from './platformOwner/providerSettings.js';
-import { ruleSourceRegistrySection } from './platformOwner/ruleSourceRegistry.js';
-import { createOwnerTaskNavigation } from './platformOwner/viewNavigation.js';
+import { authorityRegistrySection } from './platform-owner/authorityRegistry.js';
+import { dateTime, notice, text } from './platform-owner/ui.js';
+import { contactCenterProviderSection } from './platform-owner/providerSettings.js';
+import { ruleSourceRegistrySection } from './platform-owner/ruleSourceRegistry.js';
+import { createOwnerTaskNavigation } from './platform-owner/viewNavigation.js';
 
 const app = document.querySelector('#platform-owner-app');
 const headerTools = document.querySelector('#owner-header-tools');

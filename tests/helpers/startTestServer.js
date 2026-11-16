@@ -11,7 +11,7 @@ import { createEmployerRecordSource } from '../../src/income/employerRecordSourc
 import { seedSampleCases } from '../../src/seed/seedSampleCases.js';
 import { createServer } from '../../src/server/createServer.js';
 import { createStaffAuth } from '../../src/auth/staffAuth.js';
-import { createAgencyRuntime } from '../../src/iee/agencyRuntime.js';
+import { createAgencyRuntime } from '../../src/eligibility/agencyRuntime.js';
 import { seedSyntheticRetentionPolicy } from './syntheticRetentionPolicy.js';
 
 export const TEST_PASSWORD = 'correct-horse-battery';

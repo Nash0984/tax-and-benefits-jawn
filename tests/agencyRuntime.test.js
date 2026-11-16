@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { createAgencyRuntime } from '../src/iee/agencyRuntime.js';
+import { createAgencyRuntime } from '../src/eligibility/agencyRuntime.js';
 import { agencyDemoNotice } from '../public/agencyDemo.js';
 import { startTestServer } from './helpers/startTestServer.js';
 

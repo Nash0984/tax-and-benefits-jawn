@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { appendAudit } from '../audit/auditLog.js';
 import { AppError } from '../errors.js';
-import { STATE_CODES } from '../iee/agencyProfile.js';
+import { STATE_CODES } from '../eligibility/agencyProfile.js';
 import { isValidIncomeDate } from '../income/incomeEvidence.js';
 import { canonicalJson } from '../partners/canonicalJson.js';
 import { withTransaction } from '../database/openDatabase.js';

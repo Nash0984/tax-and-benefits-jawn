@@ -13,7 +13,7 @@ The owner describes this as code professionalization: the code was written durin
 
 **Why:** The owner wants inconsistent, newly authored code brought to professional standards without treating it as old software or reducing its capabilities.
 
-**How to apply:** Prefer focused files and existing modules over central files that accumulate unrelated behavior. Keep instructions, durable decisions, source evidence, and temporary work status separate. Follow recognized, behavior-preserving refactoring and review practices; map responsibilities and callers first, preserve capabilities and interfaces, and validate behavior with tests. Modularity is not permission to reduce product scope.
+**How to apply:** Prefer focused files and existing modules over central files that accumulate unrelated behavior. Keep instructions, durable decisions, source evidence, and temporary work status separate. Use plain-language lowercase kebab-case for project-owned directory names, while preserving conventional framework roots and established protocol terms. Follow recognized, behavior-preserving refactoring and review practices; map responsibilities and callers first, preserve capabilities and interfaces, and validate behavior with tests. Modularity is not permission to reduce product scope.
 
 Repository handoffs must be useful to both humans and agents. Prefer linked, focused Markdown guidance and versioned machine-readable metadata, with current Git state generated on demand rather than duplicated into dated status documents.
 

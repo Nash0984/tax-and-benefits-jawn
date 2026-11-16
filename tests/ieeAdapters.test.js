@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { createAgencyProfile, listAgencyProfiles, validateAgencyRuleSetBindings } from '../src/iee/agencyProfile.js';
-import { createIeeAdapterRegistry } from '../src/iee/adapterRegistry.js';
-import { createSyntheticSnapAdapter } from '../src/iee/syntheticSnapAdapter.js';
+import { createAgencyProfile, listAgencyProfiles, validateAgencyRuleSetBindings } from '../src/eligibility/agencyProfile.js';
+import { createIeeAdapterRegistry } from '../src/eligibility/adapterRegistry.js';
+import { createSyntheticSnapAdapter } from '../src/eligibility/syntheticSnapAdapter.js';
 
 const config = JSON.parse(readFileSync(new URL('../config/iee-agency-profiles.json', import.meta.url), 'utf8'));
 const [profile, alternateProfile] = config.profiles;

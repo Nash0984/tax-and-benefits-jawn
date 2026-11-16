@@ -26,6 +26,10 @@ export function inspectRepository(cwd) {
   const root = git(cwd, 'rev-parse', '--show-toplevel');
   const gitDir = git(root, 'rev-parse', '--absolute-git-dir');
   const changes = parseStatus(git(root, 'status', '--porcelain=v1', '-z', '--untracked-files=all'));
+  const trackedPaths = git(root, 'ls-files', '-z').split('\0').filter(Boolean);
+  const directoryNames = [...new Set(trackedPaths.flatMap(path => path.split('/').slice(0, -1)))]
+    .filter(name => !name.startsWith('.') && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name))
+    .sort();
   let upstream = null;
   let ahead = null;
   let behind = null;
@@ -52,7 +56,7 @@ export function inspectRepository(cwd) {
     branch: git(root, 'branch', '--show-current') || null,
     upstream: { name: upstream, ahead, behind, freshness: 'local-tracking-ref-only' },
     workingTree: { clean: changes.length === 0, changes },
-    checks: { operations, ignoredTracked, whitespaceClean, missingPaths },
+    checks: { operations, ignoredTracked, whitespaceClean, missingPaths, directoryNames },
     limitations: [
       'Read-only local snapshot; does not fetch, push, change files or inspect secret values.',
       'Repository hygiene does not establish application correctness, security or release readiness.',
@@ -63,5 +67,5 @@ export function inspectRepository(cwd) {
 export function hasHygieneFailures(report) {
   return !report.workingTree.clean || !report.checks.whitespaceClean
     || report.checks.operations.length > 0 || report.checks.ignoredTracked.length > 0
-    || report.checks.missingPaths.length > 0;
+    || report.checks.missingPaths.length > 0 || report.checks.directoryNames.length > 0;
 }

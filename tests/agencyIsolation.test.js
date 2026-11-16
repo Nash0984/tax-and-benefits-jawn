@@ -9,7 +9,7 @@ import { loadRuleSets } from '../src/calculation/snapRules.js';
 import { createApplicantAuth } from '../src/auth/applicantAuth.js';
 import { createStaffAuth } from '../src/auth/staffAuth.js';
 import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
-import { createAgencyProfile } from '../src/iee/agencyProfile.js';
+import { createAgencyProfile } from '../src/eligibility/agencyProfile.js';
 import { checkAbawdRules } from '../src/partners/abawdRules.js';
 import { canonicalJson } from '../src/partners/canonicalJson.js';
 import { openDatabase } from '../src/database/openDatabase.js';

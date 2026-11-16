@@ -44,7 +44,7 @@ This verifies no repository-managed GitBook/GitHub synchronization was found in 
 ## Representative handoff checks
 
 - Dependency facts: inspect `package.json`, `package-lock.json` and `npm ls --depth=0 --omit=optional`; avoid copying counts into instructions.
-- Program boundaries: `src/iee/agencyProfile.js` and `tests/ieeAdapters.test.js` establish the synthetic exchange adapter's limits, not platform-wide program coverage. Check `src/programs/`, `rules/portfolio/` and their tests separately; no Medicaid path may fall back to SNAP rules.
+- Program boundaries: `src/eligibility/agencyProfile.js` and `tests/ieeAdapters.test.js` establish the synthetic exchange adapter's limits, not platform-wide program coverage. Check `src/programs/`, `rules/portfolio/` and their tests separately; no Medicaid path may fall back to SNAP rules.
 - Repository boundaries: `.agents/memory/live-code-project-boundaries.md` and `src/platform/ruleSourceCatalog.js` identify sibling code as separate candidates, not integrated features.
 - Prior research: consult `docs/research/`, the existing code-structure inventory, and the cataloged Drive/source-register variants before repeating discovery. Preserve unresolved version differences.
 - Integrations: follow `.local/skills/integrations/SKILL.md` and the relevant provider skill. An agent-side connection is not an application runtime dependency.

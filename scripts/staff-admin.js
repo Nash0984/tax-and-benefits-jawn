@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createStaffAuth } from '../src/auth/staffAuth.js';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { AppError } from '../src/errors.js';
-import { listAgencyProfiles } from '../src/iee/agencyProfile.js';
+import { listAgencyProfiles } from '../src/eligibility/agencyProfile.js';
 import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');

@@ -11,7 +11,7 @@
     "runtime": "src/start.js"
   },
   "directories": {
-    "src": "Backend modules organized by domain",
+    "src": "Backend modules organized by domain; eligibility profiles, agency runtime bindings, and program adapters live under eligibility/",
     "public": "Served web pages and page-specific modules",
     "frontend": "Bundled staff authentication interface",
     "rules": "Versioned policy packages and source provenance",
@@ -23,6 +23,11 @@
     "sample": "Synthetic examples",
     "project": "Design project assets",
     ".agents/memory": "Durable project lessons, not live status"
+  },
+  "directoryNaming": {
+    "style": "lowercase-kebab-case",
+    "policy": "Use plain-language responsibility names for project-owned directories. Keep conventional framework roots and established technical terms where they improve discoverability.",
+    "hiddenDirectories": "Preserve platform and tooling directory names that begin with a dot."
   },
   "localOnlyDirectories": {
     "data": "Ignored local runtime state; never commit",

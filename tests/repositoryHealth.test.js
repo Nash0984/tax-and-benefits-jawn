@@ -59,6 +59,17 @@ test('tracked ignored files and missing entry points are visible', t => {
   assert.deepEqual(inspectRepository(cwd).checks.missingPaths, ['CONTRIBUTING.md']);
 });
 
+test('non-hidden directory names use lowercase kebab-case', t => {
+  const { cwd, git } = fixture(t);
+  mkdirSync(join(cwd, 'BadName'));
+  writeFileSync(join(cwd, 'BadName/file.txt'), 'synthetic\n');
+  git('add', '.');
+  git('commit', '-m', 'Add nonstandard directory');
+  const report = inspectRepository(cwd);
+  assert.deepEqual(report.checks.directoryNames, ['BadName']);
+  assert.equal(hasHygieneFailures(report), true);
+});
+
 test('detached HEAD and pending operations are explicit', t => {
   const { cwd, git } = fixture(t);
   git('checkout', '--detach');

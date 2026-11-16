@@ -41,6 +41,11 @@ The inventory contains paths and declared responsibilities, never file contents.
   root files fail closed. Known extensions under declared domains inherit those standards.
 - Keep modules responsibility-focused. Line counts do not establish modularity; consult the
   linked professionalization inventory and preserve behavior when refactoring.
+- Project-owned directory names use lowercase kebab-case and describe their responsibility in
+  plain language. Conventional roots (`src`, `public`, `tests`, `docs`, `scripts`, and `config`)
+  and established protocol names remain recognizable; dot-prefixed platform directories follow
+  their platform conventions. `npm run repo:check` flags non-hidden directory names that break
+  the casing pattern.
 
 ## Repeatable verification
 

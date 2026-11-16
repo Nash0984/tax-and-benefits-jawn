@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { createJurisdictionIncomeRules, validateJurisdictionIncomeSources } from '../src/rules/jurisdictionIncomeRules.js';
-import { createSyntheticSnapAdapter } from '../src/iee/syntheticSnapAdapter.js';
+import { createSyntheticSnapAdapter } from '../src/eligibility/syntheticSnapAdapter.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
 const pack = JSON.parse(readFileSync(new URL('../config/jurisdiction-snap-sources.json', import.meta.url)));

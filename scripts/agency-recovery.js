@@ -4,7 +4,7 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { listAgencyProfiles } from '../src/iee/agencyProfile.js';
+import { listAgencyProfiles } from '../src/eligibility/agencyProfile.js';
 import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
 import { createAgencyBackup, restoreAgencyBackup } from '../src/tenancy/agencyRecovery.js';
 
