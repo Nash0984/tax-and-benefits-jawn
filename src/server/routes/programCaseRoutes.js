@@ -59,6 +59,9 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
   route('POST', `${item}/notices/([a-f0-9-]{36})/review`, async (match, request, user) => ({
     status: 200, body: cases.reviewNotice(match[2], await readJson(request), user),
   }));
+  route('POST', `${item}/notices/([a-f0-9-]{36})/deliver`, async (match, request, user) => ({
+    status: 200, body: cases.makeNoticeAvailable(match[2], await readJson(request), user),
+  }));
   route('GET', item, async (match, _request, user) => ({ status: 200, body: cases.read(match[1], user) }));
   route('PUT', `${item}/facts`, async (match, request, user) => ({ status: 200, body: cases.saveFacts(match[1], await readJson(request), user) }));
   for (const [path, method] of [['evaluate', 'evaluate'], ['decision', 'decide'], ['submit', 'submit']]) {
@@ -86,7 +89,9 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
       return {
         id: view.id, reference: view.reference, programCode: view.programCode,
         jurisdictionCode: view.jurisdictionCode, state: view.state, version: view.version,
-        updatedAt: view.updatedAt, workflowState: view.workflowState, nextStep: view.nextStep,
+        updatedAt: view.updatedAt, workflowState: view.workflowState,
+        nextStep: view.noticeSummary?.unreadCount ? 'Review the new notice in this program case.' : view.nextStep,
+        noticeSummary: view.noticeSummary,
       };
     });
     return { status: 200, body: { cases: linked } };

@@ -67,9 +67,11 @@ workspace selection, separate from the platform-owner console.
 - Approved packet forwarding remains separate from filing. Development adapter
   receipts explicitly are not an external authority's acceptance.
 - Program decision notices use immutable drafts, submission, and a different
-  agency staff member's approval. Only approved versions appear in the linked
-  resident case history. Marking a notice viewed is a local workspace receipt,
-  not proof of delivery; the app does not send notices or calculate appeal dates.
+  agency staff member's approval. Staff explicitly make an approved revision
+  available in the linked resident account. This in-app delivery is separate
+  from approval and from the resident's viewed receipt. It does not send email,
+  text, paper mail, or an authority filing, and it does not establish legally
+  effective service or calculate appeal dates.
 - A resident review request snapshots the linked notice revision, program case
   facts, policy scope, and decision evidence. Staff can request information and
   prepare a local authority handoff; neither action files with an authority,
@@ -173,8 +175,10 @@ claims; this app requires admins to record sourced, program-package-specific
 due dates instead.
 
 This app provides support follow-up and a reviewable, database-backed notice and
-appeal-request workflow. It is not a legally delivered notice, a complete
-hearings subsystem, or compliance certification. No real legal notice is sent.
+appeal-request workflow, including explicit in-app publication to the linked
+resident account. In-app availability is not a legally delivered notice, an
+external communication, a complete hearings subsystem, or compliance
+certification. No email, text, postal notice, or authority filing is sent.
 Agency and legal review is required before real use.
 
 ## External references consulted for this feature

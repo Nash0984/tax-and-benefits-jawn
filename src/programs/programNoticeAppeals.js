@@ -3,6 +3,7 @@ import { AppError } from '../errors.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { exactProgramInput } from './programCaseStore.js';
+import { createProgramNoticeDeliveryService } from './programNoticeDelivery.js';
 
 const invalid = (message) => { throw new AppError(400, 'invalid_notice_or_appeal', message); };
 const controlChars = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
@@ -124,6 +125,9 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
     }
     return { row, snapshot };
   }
+  const noticeDelivery = createProgramNoticeDeliveryService({
+    db, agencyId, store, now, staff, requireCurrentSnapshot, noticeEvent, audit,
+  });
   function createRevision(noticeId, payload, actor, row, decisionRecord, revisionNumber) {
     const noticeRevisionId = randomUUID();
     const snapshot = caseSnapshot(row, decisionRecord);
@@ -142,16 +146,22 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
     audit(row, actor, 'program.notice_draft_created', { noticeId, noticeRevisionId, revision: revisionNumber, snapshotHash });
     return noticeRevisionId;
   }
-  function noticeView(noticeId, applicant = false, staffUser = null) {
+  function noticeView(noticeId, applicant = false, staffUser = null, personId = null) {
     const revisions = db.prepare(`SELECT r.* FROM program_case_notice_revisions r
-      WHERE r.agency_id=? AND r.notice_id=? ${applicant ? "AND r.status='approved'" : ''}
-      ORDER BY r.revision DESC`).all(agencyId, noticeId);
+      WHERE r.agency_id=? AND r.notice_id=? ${applicant
+    ? `AND r.status='approved' AND EXISTS (
+        SELECT 1 FROM program_case_notice_deliveries d
+        WHERE d.agency_id=r.agency_id AND d.notice_revision_id=r.id
+          AND d.person_id=? AND d.channel='resident_account')`
+    : ''}
+      ORDER BY r.revision DESC`).all(...(applicant ? [agencyId, noticeId, personId] : [agencyId, noticeId]));
     if (!revisions.length) return null;
     const viewRevision = (r) => ({
       revisionId: r.id, revision: r.revision, schemaVersion: r.schema_version,
       status: r.status, kind: r.kind,
       title: r.title, body: r.body, appealDeadlineOn: r.appeal_deadline_on,
       deadlineSource: r.deadline_source_json ? parseJson(r.deadline_source_json) : null,
+       delivery: personId ? noticeDelivery.delivery(r.id, personId) : null,
       decisionId: r.decision_id, snapshotHash: r.snapshot_hash,
       snapshotReproducible: evidenceHash(parseJson(r.case_snapshot_json)) === r.snapshot_hash,
       createdAt: r.created_at, ...(applicant ? { approvedAt: r.reviewed_at } : {
@@ -202,7 +212,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
     const row = person ? ownCase(id, person) : store.find(id);
     const notices = db.prepare(`SELECT id FROM program_case_notices
       WHERE agency_id=? AND case_id=? ORDER BY created_at DESC,rowid DESC`).all(agencyId, id)
-      .map((item) => noticeView(item.id, Boolean(person), staffUser)).filter(Boolean);
+      .map((item) => noticeView(item.id, Boolean(person), staffUser, person ? person.personId : row.person_id)).filter(Boolean);
     if (person) {
       for (const notice of notices) {
         const revisionId = notice.revisions[0].revisionId;
@@ -214,7 +224,21 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
     const appealRows = db.prepare(`SELECT id FROM program_case_appeals
       WHERE agency_id=? AND case_id=? ${person ? 'AND person_id=?' : ''}
       ORDER BY created_at DESC,rowid DESC`).all(...(person ? [agencyId, id, person.personId] : [agencyId, id]));
-    return { notices, appeals: appealRows.map((item) => appealView(item.id, Boolean(person))) };
+    const noticeSummary = person ? db.prepare(`SELECT
+      COUNT(*) AS availableCount,
+      SUM(CASE WHEN receipt.id IS NULL THEN 1 ELSE 0 END) AS unreadCount
+      FROM program_case_notice_deliveries delivery
+      LEFT JOIN program_case_notice_receipts receipt
+        ON receipt.agency_id=delivery.agency_id
+        AND receipt.person_id=delivery.person_id
+        AND receipt.notice_revision_id=delivery.notice_revision_id
+      WHERE delivery.agency_id=? AND delivery.case_id=? AND delivery.person_id=?
+        AND delivery.channel='resident_account'`).get(agencyId, id, person.personId) : null;
+    return {
+      notices, appeals: appealRows.map((item) => appealView(item.id, Boolean(person))),
+      ...(person ? { noticeSummary: { availableCount: noticeSummary.availableCount,
+        unreadCount: noticeSummary.unreadCount ?? 0 } } : {}),
+    };
   }
   function createNotice(id, body, user) {
     const actor = staff(user);
@@ -323,6 +347,9 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
       WHERE r.agency_id=? AND r.case_id=? AND n.id=? AND r.id=? AND r.status='approved'`)
       .get(agencyId, caseId, noticeId, body.revisionId);
     if (!revision) throw new AppError(404, 'program_notice_not_found', 'That approved notice is unavailable.');
+    if (!noticeDelivery.delivery(revision.id, person.personId)) {
+      throw new AppError(404, 'program_notice_not_found', 'That notice is unavailable in this resident account.');
+    }
     const at = now();
     withTransaction(db, () => {
       const inserted = db.prepare(`INSERT OR IGNORE INTO program_case_notice_receipts
@@ -454,6 +481,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
   }
   return {
     caseView, queue, createNotice, reviseNotice, submitNotice, reviewNotice,
+    makeNoticeAvailable: noticeDelivery.makeAvailable,
     recordLocalReceipt, createAppeal, reviewAppeal, respondToAppeal,
   };
 }

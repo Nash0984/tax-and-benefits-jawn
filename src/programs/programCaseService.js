@@ -128,8 +128,13 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
       syntheticOnly(); return lifecycle.respond(id, requestId, body, staffActor(user));
     },
     issueCode: (id, user) => { const row = store.find(id); return personAuth.issueCode(row.person_id, staffActor(user)); },
-    applicantList: (person) => ({ cases: store.list(person.personId).cases.map((item) => ({ ...item,
-      lifecycleEvents: renewals.caseEvents(item.id, person).events.map(({ id, eventType, status, dueOn, updatedAt }) => ({ id, eventType, status, dueOn, updatedAt })) })) }),
+    applicantList: (person) => ({ cases: store.list(person.personId).cases.map((item) => {
+      const noticeSummary = noticeAppeals.caseView(item.id, person).noticeSummary;
+      return { ...item, noticeSummary,
+        ...(noticeSummary.unreadCount ? { nextStep: 'Review the new notice in this program case.' } : {}),
+        lifecycleEvents: renewals.caseEvents(item.id, person).events
+          .map(({ id, eventType, status, dueOn, updatedAt }) => ({ id, eventType, status, dueOn, updatedAt })) };
+    }) }),
     applicantRead: (id, person) => {
       own(id, person);
       return { ...store.view(id, { applicant: true }), lifecycleEvents: renewals.caseEvents(id, person).events,
@@ -167,6 +172,7 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     reviseNotice: noticeAppeals.reviseNotice,
     submitNotice: noticeAppeals.submitNotice,
     reviewNotice: noticeAppeals.reviewNotice,
+    makeNoticeAvailable: noticeAppeals.makeNoticeAvailable,
     recordNoticeLocalReceipt: noticeAppeals.recordLocalReceipt,
     createAppeal: noticeAppeals.createAppeal,
     reviewAppeal: noticeAppeals.reviewAppeal,

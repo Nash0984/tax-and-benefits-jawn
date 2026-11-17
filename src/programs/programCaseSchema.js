@@ -238,6 +238,20 @@ CREATE TABLE IF NOT EXISTS program_case_notice_receipts (
   person_id TEXT NOT NULL, viewed_at TEXT NOT NULL,
   UNIQUE(agency_id,person_id,notice_revision_id)
 );
+CREATE TABLE IF NOT EXISTS program_case_notice_deliveries (
+  id TEXT PRIMARY KEY,
+  agency_id TEXT NOT NULL,
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  notice_id TEXT NOT NULL REFERENCES program_case_notices(id),
+  notice_revision_id TEXT NOT NULL REFERENCES program_case_notice_revisions(id),
+  person_id TEXT NOT NULL,
+  channel TEXT NOT NULL CHECK(channel='resident_account'),
+  available_at TEXT NOT NULL,
+  available_by TEXT NOT NULL,
+  UNIQUE(agency_id,person_id,notice_revision_id,channel)
+);
+CREATE INDEX IF NOT EXISTS program_notice_delivery_case
+  ON program_case_notice_deliveries(agency_id,case_id,available_at);
 CREATE TABLE IF NOT EXISTS program_case_appeals (
   id TEXT PRIMARY KEY, agency_id TEXT NOT NULL,
   case_id TEXT NOT NULL REFERENCES program_cases(id),

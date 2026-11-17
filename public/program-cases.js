@@ -85,6 +85,9 @@ function renderRail() {
   }, h('strong', {}, item.reference || `${item.programCode} case`),
   h('span', {}, `${item.programCode} · ${item.jurisdictionCode}`),
   h('span', {}, `${pretty(item.workflowState || item.state)} · Updated ${dateTime(item.updatedAt)}`),
+  applicantMode && item.noticeSummary?.unreadCount
+    ? h('span', { class: 'pc-appeal-status' }, `${item.noticeSummary.unreadCount} new notice${item.noticeSummary.unreadCount === 1 ? '' : 's'} to read`)
+    : null,
   item.appealStatus ? h('span', { class: 'pc-appeal-status' },
     `Review request: ${pretty(item.appealStatus)} (${item.appealRequestCount || 0} total)`) : null,
   item.nextStep ? h('span', { class: 'pc-muted' }, item.nextStep) : null));

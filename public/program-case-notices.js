@@ -70,13 +70,14 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
       `Deadline source: ${revision.deadlineSource.title} · ${revision.deadlineSource.url} · checked ${formatDate(revision.deadlineSource.checkedOn)}`) : null);
   if (!applicant && revision.reviewNote) card.append(h('p', {}, `Staff review note: ${revision.reviewNote}`));
   if (applicant) {
-    card.append(h('p', { class: 'pc-muted' }, `Approved for this case history ${revision.approvedAt || 'at an unrecorded time'}. Approval is not proof of delivery.`));
+    card.append(h('p', { class: 'pc-muted' },
+      `Made available in your account ${revision.delivery?.availableAt || 'at an unrecorded time'}. This is in-app access only, not proof of external legal service.`));
     if (!notice.localReceiptAt && notice.revisions[0]?.revisionId === revision.revisionId) {
       const viewed = h('button', { class: 'button button-secondary', type: 'button' }, 'Mark this notice as viewed');
       viewed.addEventListener('click', () => actions.recordNoticeViewed(notice.id, revision.revisionId, viewed));
       card.append(viewed);
     } else if (notice.localReceiptAt && notice.revisions[0]?.revisionId === revision.revisionId) {
-      card.append(h('p', { class: 'pc-source' }, `You marked this notice viewed here on ${new Date(notice.localReceiptAt).toLocaleString()}. This is local receipt only, not delivery evidence.`));
+      card.append(h('p', { class: 'pc-source' }, `You marked this notice viewed in your account on ${new Date(notice.localReceiptAt).toLocaleString()}. This does not confirm external legal service.`));
     }
     const existingAppeal = (actions.view().appeals || []).find((appeal) => appeal.noticeId === notice.id);
     if (!existingAppeal && notice.revisions[0]?.revisionId === revision.revisionId) {
@@ -97,6 +98,14 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
       });
       card.append(form);
     }
+  } else if (revision.status === 'approved' && !revision.delivery) {
+    const deliver = h('button', { class: 'button', type: 'button' }, 'Make available in resident account');
+    deliver.addEventListener('click', () => actions.deliverNotice(notice.id, revision.revisionId, deliver));
+    card.append(deliver,
+      h('p', { class: 'pc-muted' }, 'In-app delivery only. This does not email, text, mail, or file a notice with an outside authority.'));
+  } else if (revision.status === 'approved' && revision.delivery) {
+    card.append(h('p', { class: 'pc-source' },
+      `Available in the resident account since ${revision.delivery.availableAt}. In-app availability does not prove external legal service.`));
   } else if (revision.status === 'draft') {
     const submit = h('button', { class: 'button button-secondary', type: 'button' }, 'Submit for independent review');
     submit.addEventListener('click', () => actions.submitNotice(notice.id, revision.revision, submit));
@@ -190,7 +199,7 @@ export function noticeAppealPanels(view, applicant, actions) {
   const appeals = view.appeals || [];
   const noticePanel = h('section', { class: 'pc-panel pc-notices' },
     h('h3', {}, applicant ? 'Notices for this case' : 'Notice drafts and review'),
-    h('p', { class: 'message message-warning' }, 'This workflow stores reviewable drafts and local history only. It does not deliver legal notices, prove delivery, calculate legally valid deadlines, or complete a hearing process. Agency and legal review is required before real use.'));
+    h('p', { class: 'message message-warning' }, 'Approved notices can be made available in the linked resident account now. This in-app workflow does not send email, text, paper mail, or filings to outside authorities, and it does not establish legal service or calculate legally valid deadlines.'));
   if (!applicant && ['approve', 'deny'].includes(view.decision?.decision)) {
     noticePanel.append(h('details', { class: 'disclosure' },
       h('summary', {}, 'Draft a versioned notice'),

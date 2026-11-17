@@ -57,6 +57,10 @@ test('versioned notice review, resident history, local receipt and appeal handof
   assert.equal(revision.status, 'draft');
   assert.equal(revision.snapshotReproducible, true);
   assert.equal(noticeResponse.json.revisions[0].appealDeadlineOn, '2026-12-06');
+  const prematureDelivery = await app.call(`${casePath}/notices/${notice.id}/deliver`, {
+    method: 'POST', body: { revisionId: revision.revisionId },
+  });
+  assert.equal(prematureDelivery.status, 409, 'draft notices cannot be delivered');
 
   const submit = await app.call(`${casePath}/notices/${notice.id}/submit`, {
     method: 'POST', body: { revision: 1 },
@@ -105,13 +109,37 @@ test('versioned notice review, resident history, local receipt and appeal handof
   assert.equal(issue.status, 201, issue.text);
   const resident = await app.personSignIn(issue.json.personId, issue.json.code);
   const residentCasePath = `/api/person/program-cases/${view.id}`;
-  const residentCase = await app.call(residentCasePath, { as: resident.cookie });
+  let residentCase = await app.call(residentCasePath, { as: resident.cookie });
   assert.equal(residentCase.status, 200, residentCase.text);
+  assert.equal(residentCase.json.notices.length, 0, 'approved notices are not visible until made available in the account');
+
+  const delivered = await app.call(`${casePath}/notices/${notice.id}/deliver`, {
+    method: 'POST', as: reviewer.cookie, body: { revisionId: approvedRevision.revisionId },
+  });
+  assert.equal(delivered.status, 200, delivered.text);
+  assert.equal(delivered.json.status, 'available_in_resident_account');
+  assert.equal(delivered.json.channel, 'resident_account');
+  assert.equal(delivered.json.alreadyAvailable, false);
+  const replayedDelivery = await app.call(`${casePath}/notices/${notice.id}/deliver`, {
+    method: 'POST', as: reviewer.cookie, body: { revisionId: approvedRevision.revisionId },
+  });
+  assert.equal(replayedDelivery.status, 200, replayedDelivery.text);
+  assert.equal(replayedDelivery.json.alreadyAvailable, true, 'a retry does not create another delivery');
+  assert.equal(replayedDelivery.json.availableAt, delivered.json.availableAt);
+  assert.equal(app.db.prepare(`SELECT COUNT(*) AS count FROM program_case_notice_deliveries
+    WHERE agency_id='synthetic-demo' AND notice_revision_id=?`).get(approvedRevision.revisionId).count, 1);
+  const noticeList = await app.call('/api/person/program-cases', { as: resident.cookie });
+  const listedCase = noticeList.json.cases.find((item) => item.id === view.id);
+  assert.equal(listedCase.noticeSummary.unreadCount, 1);
+  assert.equal(listedCase.nextStep, 'Review the new notice in this program case.');
+
+  residentCase = await app.call(residentCasePath, { as: resident.cookie });
   assert.equal(residentCase.json.notices.length, 1);
-  assert.equal(residentCase.json.notices[0].revisions.length, 1, 'unapproved notice history is not resident-visible');
+  assert.equal(residentCase.json.notices[0].revisions.length, 1, 'only the delivered approved revision is resident-visible');
   assert.equal(residentCase.json.notices[0].revisions[0].body,
     'This revised draft explains a synthetic case decision for testing only. Español — <script>text</script>');
   assert.equal(residentCase.json.notices[0].revisions[0].snapshotReproducible, true);
+  assert.equal(residentCase.json.notices[0].revisions[0].delivery.availableAt, delivered.json.availableAt);
   assert.equal(residentCase.json.notices[0].localReceiptAt, null);
 
   const viewed = await app.call(`${residentCasePath}/notices/${notice.id}/receipt`, {
@@ -120,6 +148,8 @@ test('versioned notice review, resident history, local receipt and appeal handof
   assert.equal(viewed.status, 200, viewed.text);
   assert.equal(viewed.json.localReceipt, true);
   assert.equal(viewed.json.externalDeliveryEvidence, false);
+  const readList = await app.call('/api/person/program-cases', { as: resident.cookie });
+  assert.equal(readList.json.cases.find((item) => item.id === view.id).noticeSummary.unreadCount, 0);
 
   const appeal = await app.call(`${residentCasePath}/notices/${notice.id}/appeal`, {
     method: 'POST', as: resident.cookie,
@@ -200,6 +230,8 @@ test('versioned notice review, resident history, local receipt and appeal handof
   assert.equal(residentList.json.cases.find((item) => item.id === view.id).appealStatus, 'local_handoff_prepared');
   assert.equal(verifyAuditLog(app.db).ok, true);
   assert.equal(app.db.prepare('SELECT COUNT(*) AS count FROM program_case_notice_revisions').get().count, 2);
+  assert.equal(app.db.prepare(`SELECT COUNT(*) AS count FROM program_case_notice_events
+    WHERE event='made_available_in_resident_account'`).get().count, 1);
   assert.equal(app.db.prepare('SELECT COUNT(*) AS count FROM program_case_notice_receipts').get().count, 1);
 });
 
@@ -252,6 +284,11 @@ test('retained approval supports notice review before or after local packet forw
       assert.equal(approved.status, 200, approved.text);
       assert.equal(approved.json.revisions[0].snapshotHash, hash);
       assert.equal(approved.json.revisions[0].snapshotReproducible, true);
+      const available = await app.call(`${path}/notices/${draft.id}/deliver`, {
+        method: 'POST', as: reviewer.cookie, body: { revisionId: approved.json.revisions[0].revisionId },
+      });
+      assert.equal(available.status, 200, available.text);
+      assert.equal(available.json.channel, 'resident_account');
       const code = await app.call(`${path}/access-code`, { method: 'POST', body: {} });
       const resident = await app.personSignIn(code.json.personId, code.json.code);
       const visible = await app.call(`/api/person/program-cases/${view.id}`, { as: resident.cookie });
@@ -321,6 +358,11 @@ test('notice IDs cannot cross agency databases even for staff signed into anothe
     method: 'POST', body: { revision: 1, decision: 'approve', note: 'Cross-agency review must remain unavailable.' },
   });
   assert.equal(crossAgencyNotice.status, 404);
+  const crossAgencyDelivery = await app.call(`/api/program-cases/${view.id}/notices/${response.json.id}/deliver`, {
+    headers: { host: otherHost }, as: otherStaff.cookie,
+    method: 'POST', body: { revisionId: response.json.revisions[0].revisionId },
+  });
+  assert.equal(crossAgencyDelivery.status, 404);
 });
 
 test('a notice cannot be approved after its supporting case decision changes', async (t) => {
