@@ -32,3 +32,17 @@ test('directory query round trip preserves agency defaults, explicit scope and u
   assert.deepEqual(readDirectoryFilters(new URL(url, 'https://example.org').search, 'CA'), state);
   assert.equal(readDirectoryFilters(`?q=${'a'.repeat(1000)}`).q.length, 200);
 });
+
+test('every staff and administrator destination has exactly one matching current link', () => {
+  const staffPaths = ['/caseworker.html', '/program-cases.html', '/review.html', '/support.html'];
+  const adminPaths = ['/staff-management.html', '/policy-admin.html', '/program-policy.html', '/ai-provider-settings.html'];
+  for (const role of ['caseworker', 'admin']) {
+    for (const path of [...staffPaths, ...(role === 'admin' ? adminPaths : [])]) {
+      const links = navigationDestinations({ user: { role } }, path);
+      assert.deepEqual(links.filter((item) => isCurrentDestination(item, path)).map((item) => item.href), [path],
+        `${role} current destination for ${path}`);
+      assert.ok(links.every((item) => item.title.trim()), 'Destinations have human-readable titles');
+      assert.equal(links.some((item) => item.audience === 'admin'), role === 'admin');
+    }
+  }
+});

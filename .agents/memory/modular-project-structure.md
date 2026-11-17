@@ -15,6 +15,20 @@ The owner describes this as code professionalization: the code was written durin
 
 **How to apply:** Prefer focused files and existing modules over central files that accumulate unrelated behavior. Keep instructions, durable decisions, source evidence, and temporary work status separate. Use plain-language lowercase kebab-case for project-owned directory names, while preserving conventional framework roots and established protocol terms. Follow recognized, behavior-preserving refactoring and review practices; map responsibilities and callers first, preserve capabilities and interfaces, and validate behavior with tests. Modularity is not permission to reduce product scope.
 
+Treat the project as greenfield: replace substandard approaches with the correct,
+industry-standard design rather than preserving them solely for compatibility.
+Keep URLs, page titles, file names and naming conventions aligned with the
+responsibilities they represent.
+
+**Why:** The owner explicitly requires consistent technical best practices and
+“screaming architecture,” and authorizes replacing bad approaches rather than
+retaining them as legacy code.
+
+**How to apply:** Apply this standard within the accepted work, preserve product
+capabilities and data boundaries, and verify all affected references and journeys
+when changing names or replacing an approach. Do not treat this direction as
+authorization for unrelated rewrites.
+
 Repository handoffs must be useful to both humans and agents. Prefer linked, focused Markdown guidance and versioned machine-readable metadata, with current Git state generated on demand rather than duplicated into dated status documents.
 
 **Why:** The owner explicitly requires professionally maintained Git and repository state that future agents can reliably understand and use.

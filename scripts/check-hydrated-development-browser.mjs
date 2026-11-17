@@ -26,9 +26,26 @@ const api = (path, body) => evaluate(`(async () => {
   }); let value;try{value=await response.json();}catch{}return {status:response.status,value};
 })()`);
 
-async function signIn(kind) {
-  await navigate(`${origin}/sign-in`);
+async function openSignIn() {
+  if (await evaluate('location.pathname !== "/sign-in"')) await navigate(`${origin}/sign-in`);
   await wait('window.Clerk?.loaded && document.querySelector("#development-code")');
+}
+
+async function selectAgency() {
+  await navigate(`${origin}/staff-auth.html?entry=choose-agency`);
+  await wait('document.querySelector("#workspace-agency")');
+  await evaluate(`(() => {
+    const select=document.querySelector('#workspace-agency');
+    select.value='california-demo';select.dispatchEvent(new Event('change',{bubbles:true}));
+  })()`);
+  await wait(`[...document.querySelectorAll('button')].some(button => button.textContent.trim() === 'Open selected agency')`);
+  await evaluate("[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Open selected agency').click()");
+  await wait('location.pathname === "/staff-auth.html" && document.querySelector("[aria-labelledby=roles-heading]")');
+  assert.equal((await api('/api/session')).value.agencyId, 'california-demo');
+}
+
+async function signIn(kind) {
+  await openSignIn();
   const account = developmentAccount('california-demo', kind);
   const identities = await clerkClient.users.getUserList({ externalId: [account.externalId], limit: 1 });
   assert.equal(identities.data[0]?.privateMetadata?.jawnDevelopment?.agencyId, 'california-demo');
@@ -52,16 +69,21 @@ async function signIn(kind) {
 }
 
 async function signOut() {
-  await navigate(`${origin}/`);
+  // The public home page deliberately does not load the account workspace.
+  await navigate(`${origin}/staff-auth.html`);
   await wait('window.Clerk?.loaded');
-  await api('/api/entry/signout', {});
-  await evaluate('window.Clerk.signOut()');
-  await wait('location.pathname === "/sign-in" && window.Clerk?.loaded && !window.Clerk.user');
+  assert.equal((await api('/api/entry/signout', {})).status, 200);
+  if (await evaluate('Boolean(window.Clerk.user)')) {
+    await evaluate('window.Clerk.signOut({ redirectUrl: "/sign-in" })');
+  } else {
+    // Access-code applicants have a local session, not a Clerk session to end.
+    await navigate(`${origin}/sign-in`);
+  }
+  await wait('location.pathname === "/sign-in" && window.Clerk?.loaded && !window.Clerk.user && document.querySelector("#development-code")');
 }
 
 async function signInResident(kind) {
-  await navigate(`${origin}/sign-in`);
-  await wait('window.Clerk?.loaded && document.querySelector("#development-code")');
+  await openSignIn();
   const account = developmentResidentAccount('california-demo', kind);
   const identities = await clerkClient.users.getUserList({ externalId: [account.externalId], limit: 1 });
   const identity = identities.data[0];
@@ -76,7 +98,15 @@ async function signInResident(kind) {
     input.value=${JSON.stringify(ticket.token)};input.closest('form').requestSubmit();
   })()`);
   await wait('location.pathname === "/" && window.Clerk?.user');
-  assert.equal((await api('/api/session')).status, 401, 'resident identity has no staff grant');
+  // Preview selection is subject-bound; the preceding anonymous applicant's
+  // agency selection must not carry over to this newly signed-in identity.
+  await selectAgency();
+  const session = await api('/api/session');
+  assert.equal(session.status, 200);
+  assert.equal(session.value.user, null, 'resident identity has no staff grant');
+  assert.equal(session.value.isPlatformOwner, false, 'resident identity has no platform-owner grant');
+  assert.equal((await api('/api/cases')).status, 403, 'resident cannot read the staff queue');
+  assert.equal((await api('/api/admin/staff')).status, 403, 'resident cannot manage staff');
   await navigate(`${origin}/resident`);
   await wait('document.querySelector(".resident-workspace h1")?.textContent === "Your applications"');
   const workspace = await api('/api/resident/workspace');
@@ -96,7 +126,7 @@ async function signInResident(kind) {
   await wait('document.querySelector("#resident-identity-heading")');
   assert.equal(await evaluate('document.body.textContent.includes("Manage profile and security")'), true);
   await evaluate(`[...document.querySelectorAll('button')].find(button=>button.textContent.includes('Sign out of this session')).click()`);
-  await wait('location.pathname === "/sign-in" && window.Clerk?.loaded && !window.Clerk.user');
+  await wait('location.pathname === "/sign-in" && window.Clerk?.loaded && !window.Clerk.user && document.querySelector("#development-code")');
 }
 
 async function assertPlatformAccessDenied() {
@@ -116,7 +146,7 @@ try {
   await navigate(`${origin}/sign-up`);
   await wait('window.Clerk?.loaded && document.body.textContent.includes("Create your account")');
   assert.equal(await evaluate('Boolean(document.querySelector("input"))'), true, 'actual Clerk sign-up form is available');
-  await navigate(`${origin}/`);
+  await navigate(`${origin}/staff-auth.html?entry=choose-agency`);
   await wait('document.querySelector("#workspace-agency")');
   assert.equal((await api('/api/entry')).value.sharedPreview, true);
   const session = await signIn('caseworker');
@@ -150,15 +180,7 @@ try {
     await signOut();
   }
 
-  await navigate(`${origin}/`);
-  await wait('document.querySelector("#workspace-agency")');
-  await evaluate(`(() => {
-    const select=document.querySelector('#workspace-agency');
-    select.value='california-demo';select.dispatchEvent(new Event('change',{bubbles:true}));
-  })()`);
-  await evaluate("[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Open selected agency').click()");
-  await wait('document.querySelector("[aria-labelledby=roles-heading]")');
-  assert.equal((await api('/api/session')).value.agencyId, 'california-demo');
+  await selectAgency();
   await checkDirectoryWayfinding(browser, origin);
   for (const path of ['/partner.html', '/consent.html']) {
     await navigate(`${origin}${path}`);

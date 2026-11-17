@@ -8,13 +8,20 @@ export async function checkStaffDestinations(browser, origin, admin = false) {
   for (const path of paths) {
     await browser.navigate(`${origin}${path}`);
     await browser.wait('document.querySelector(".workspace-destinations") && document.querySelector("main")');
-    await browser.wait(`document.querySelector('.workspace-destinations a[aria-current="page"]')`);
-    assert.equal(await browser.evaluate(`Boolean(document.querySelector('.workspace-destinations a[aria-current="page"]'))`), true, path);
+    // Wait for this destination's hydrated navigation, not a previous page's
+    // marker or the public navigation installed before the staff session loads.
+    const currentLink = `.workspace-destinations a[href="${path}"][aria-current="page"]`;
+    await browser.wait(`location.pathname === ${JSON.stringify(path)} && document.querySelector(${JSON.stringify(currentLink)})`);
+    assert.deepEqual(await browser.evaluate(`Array.from(document.querySelectorAll('.workspace-destinations a[aria-current="page"]'), link => link.getAttribute('href'))`),
+      [path], `Exactly one current navigation destination for ${path}`);
     await browser.responsive(`Live ${admin ? 'administrator' : 'caseworker'} ${path}`);
     await browser.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    await browser.wait('matchMedia("(max-width: 760px)").matches && document.querySelector(".banner-menu-toggle")?.hidden === false');
     await browser.evaluate(`(() => { const menu=document.querySelector('.banner-menu-toggle');menu?.focus();menu?.click(); })()`);
     assert.equal(await browser.evaluate(`document.querySelector('.banner-menu-toggle')?.getAttribute('aria-expanded')`), 'true', path);
     await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });
+    await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape' });
+    await browser.wait(`document.querySelector('.banner-menu-toggle')?.getAttribute('aria-expanded') === 'false'`);
     assert.equal(await browser.evaluate(`document.querySelector('.banner-menu-toggle')?.getAttribute('aria-expanded')`), 'false', path);
     await browser.evaluate(`document.querySelector('.banner-menu-toggle').click()`);
     await browser.evaluate(`(() => { const link=document.querySelector('.workspace-destinations a');link.focus();

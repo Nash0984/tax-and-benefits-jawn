@@ -26,3 +26,16 @@ Mobile overflow checks must compare against the requested device width, not only
 **Why:** Mobile Chromium can expand its layout viewport and shrink the whole page to fit an oversized child. Comparing document width to that expanded inner width falsely passes unreadable layouts. Capturing the first heading can likewise capture a loading screen rather than the requested workflow.
 
 **How to apply:** Assert the configured width and rendered content width agree, inspect the actual captures, and wait for meaningful ready-state controls. Keep horizontal scrolling local to intentional navigation or table containers.
+
+Treat browser navigation and account changes as asynchronous transitions. A changed
+URL or a loaded identity SDK alone does not establish that the destination view
+has mounted or that responsive listeners have finished updating.
+
+**Why:** Real-account checks exposed transient failures when the next action
+started while account-change navigation or a viewport transition was still
+settling. Arbitrary delays conceal these races rather than defining readiness.
+
+**How to apply:** Wait for the destination's meaningful controls and identity
+state together, and assert the exact active navigation URL. Distinguish
+access-code sessions from identity-provider sessions when ending a journey;
+signing out an already signed-out identity need not trigger a redirect.
