@@ -113,6 +113,25 @@
 .pc-lifecycle-queue-row:hover, .pc-lifecycle-queue-row:focus-visible { background: var(--primary-tint); }
 .pc-lifecycle-queue-row > span { display: block; margin-top: 4px; overflow-wrap: anywhere; }
 .pc-lifecycle-queue-meta { color: var(--ink-soft); font-size: 13px; }
+.pc-notices, .pc-appeals, .pc-appeal-queue { display: flex; flex-direction: column; gap: 12px; }
+.pc-notice-form { margin-top: 13px; }
+.pc-source-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; min-width: 0; padding: 14px; border: 1px solid var(--line); }
+.pc-source-fields legend { padding: 0 6px; font-weight: 700; color: var(--primary-dark); }
+.pc-notice-card, .pc-appeal-card { min-width: 0; border-top: 1px solid var(--line); padding-top: 14px; }
+.pc-notice-revision { min-width: 0; border-left: 3px solid var(--agency-accent); padding: 5px 0 13px 13px; margin-top: 10px; }
+.pc-notice-revision h4, .pc-appeal-card h4 { margin: 0; font-size: 16px; }
+.pc-notice-copy { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: var(--ground); border: 1px solid var(--line); }
+.pc-review-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 12px; }
+.pc-review-actions .field { flex: 1 1 100%; }
+.pc-review-actions .input { max-width: none; }
+.pc-review-actions p { flex: 1 1 100%; }
+.pc-appeal-form { margin-top: 12px; }
+.pc-appeal-history { margin: 12px 0; border-left: 2px solid var(--line-strong); padding-left: 12px; }
+.pc-appeal-event { padding: 8px 0; overflow-wrap: anywhere; }
+.pc-appeal-event p { margin-top: 4px; white-space: pre-wrap; }
+.pc-appeal-queue-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.pc-appeal-queue-item { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; }
+.pc-appeal-queue-item p { margin-top: 4px; overflow-wrap: anywhere; }
 @keyframes pc-pulse { from { opacity: .5; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pc-skeleton { animation: none; } }
 @media (max-width: 760px) {
@@ -128,4 +147,6 @@
   .pc-actions .button { flex: 1 1 100%; }
   .pc-evidence { grid-template-columns: 1fr; gap: 0; }
   .pc-evidence dt { margin-top: 7px; font-weight: 600; }
+  .pc-appeal-queue-item { align-items: stretch; flex-direction: column; }
+  .pc-review-actions .button { flex: 1 1 100%; }
 }

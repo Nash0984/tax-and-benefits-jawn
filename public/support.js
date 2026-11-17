@@ -19,15 +19,15 @@ const labels = {
 const weekdayNames = [{ value: 1, label: 'Monday' }, { value: 2, label: 'Tuesday' }, { value: 3, label: 'Wednesday' }, { value: 4, label: 'Thursday' }, { value: 5, label: 'Friday' }, { value: 6, label: 'Saturday' }, { value: 0, label: 'Sunday' }];
 const CALL_SCRIPTS = [
   { title: 'Opening and scope', steps: ['Introduce yourself and your role.', 'Ask how you can help with general information.', 'Do not promise a case action or result.'] },
-  { title: 'Privacy check', steps: ['Use the agency-approved identity and authority process before discussing private case details.', 'If verification is unavailable or incomplete, pause case-specific discussion.', 'Do not ask callers to disclose credentials or full sensitive identifiers in this workspace.'] },
+  { title: 'Privacy check', steps: ['Use the agency-approved identity and authority process before discussing private case details.', 'If verification is unavailable or incomplete, pause case-specific discussion.', 'Do not ask callers to disclose credentials or full sensitive identifiers in these support tools.'] },
   { title: 'Human handoff', steps: ['Explain that another staff member is needed.', 'Confirm the receiving staff member before transferring ownership.', 'Do not place or transfer a real call from this practice screen.'] },
   { title: 'Closing', steps: ['Summarize the next responsible staff action without repeating private details.', 'Confirm the caller knows the agency-approved way to follow up.', 'Record only an approved, minimal outcome.'] },
 ];
 const SUPPORT_FAQ = [
-  { question: 'Can this workspace change a case or make an eligibility decision?', answer: 'No. This workspace supports staff routing and practice only; it does not make or change case decisions.' },
+  { question: 'Can these support tools change a case or make an eligibility decision?', answer: 'No. These tools support staff routing and practice only; they do not make or change case decisions.' },
   { question: 'Are these phone controls live or recorded?', answer: 'No. They update synthetic practice state only. No phone provider is connected, and audio and transcripts are not captured.' },
   { question: 'Where are approved benefit answers?', answer: 'Use the approved, source-linked agency guidance above when it covers the question. Otherwise consult current jurisdiction-specific references; generic examples are not policy.' },
-  { question: 'Can I enter a caller number or case details?', answer: 'No. This workspace rejects destinations and free-text case details. Use only the fictional fixtures and approved fields.' },
+  { question: 'Can I enter a caller number or case details?', answer: 'No. These tools reject destinations and free-text case details. Use only the fictional fixtures and approved fields.' },
 ];
 const option = (value, text, selected = false, disabled = false) => h('option', { value, selected, disabled }, text);
 const field = (label, control, hint) => h('div', { class: 'field' }, h('label', { for: control.id }, label), control, hint ? h('span', { class: 'hint' }, hint) : null);
@@ -88,10 +88,10 @@ async function loadWorkspace() {
   } catch (error) {
     state.loading = false;
     root.replaceChildren(h('section', { class: 'support-card support-error-page', role: 'alert' },
-      h('span', { class: 'support-eyebrow' }, 'Workspace unavailable'),
-      h('h1', {}, 'Support workspace could not be opened'),
+      h('span', { class: 'support-eyebrow' }, 'Support tools unavailable'),
+      h('h1', {}, 'Support tools could not be opened'),
       h('p', { class: 'support-muted' }, error.message || 'Try again in a moment.'),
-      button('Retry loading workspace', loadWorkspace, 'support-button support-button-secondary')));
+      button('Retry loading support tools', loadWorkspace, 'support-button support-button-secondary')));
     showNotice('error', 'Access or connection issue', error.message || 'The support service did not respond.');
   }
 }
@@ -135,22 +135,22 @@ function banner() {
     unavailable: 'Status unavailable',
   })[status] || 'Status unavailable';
   return h('div', { class: 'support-layout' },
-    h('aside', { class: 'support-rail', 'aria-label': 'Workspace navigation and safety' },
+    h('aside', { class: 'support-rail', 'aria-label': 'Support navigation and safety' },
       h('section', { class: 'support-brand-card' },
-        h('span', { class: 'eyebrow' }, 'Agency workspace'),
+        h('span', { class: 'eyebrow' }, 'Agency support tools'),
         h('h2', {}, state.data?.agencyName || state.session?.agencyName || 'Support'),
         h('p', {}, 'Shared queue for agency support and follow-up.')),
-      h('nav', { class: 'support-nav', 'aria-label': 'Support workspace' },
+      h('nav', { class: 'support-nav', 'aria-label': 'Support tools' },
         navButton('Overview & queue', 'overview'),
         navButton('Contact center', 'contact-center'),
         navButton('Appointments', 'appointments'),
         navButton('Scripts & FAQ', 'guidance'),
         navButton('Compliance', 'compliance'),
         navButton('Performance', 'performance'),
-        ...(state.data?.canConfigure && isAdmin() ? [navButton('Workspace settings', 'policy')] : [])),
+        ...(state.data?.canConfigure && isAdmin() ? [navButton('Support settings', 'policy')] : [])),
       h('section', { class: 'support-safety', 'aria-label': 'Development environment' },
         h('strong', {}, mode ? 'Development environment' : 'No live contact'),
-        h('p', {}, 'Records contain fictional information. Live contact is not enabled in this workspace.'),
+        h('p', {}, 'Records contain fictional information. Live contact is not enabled in these support tools.'),
         h('details', { class: 'support-safety-details' },
           h('summary', {}, 'Provider and delivery details'),
           h('p', {}, `Email provider: ${providerStatus(providers.email?.status)}; staff invitations only.`),
@@ -246,7 +246,7 @@ function recordRow(item) {
 function overview() {
   const actions = [button(state.createOpen ? 'Close form' : 'New interaction', () => { state.createOpen = !state.createOpen; render(); })];
   return h('div', { class: 'support-main' },
-    topHead('Support workspace', 'Manage requests, coordinate appointments and referrals, and follow up with clear ownership.', actions),
+    topHead('Support tools', 'Manage requests, coordinate appointments and referrals, and follow up with clear ownership.', actions),
     counts(),
     state.createOpen ? createForm() : null,
     queuePanel(),
@@ -434,12 +434,12 @@ function guidanceView() {
         h('summary', {}, script.title),
         h('ol', {}, ...script.steps.map((step) => h('li', {}, step)))))),
     h('section', { class: 'support-card' },
-      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Frequently asked questions'), h('p', {}, 'Answers describe this synthetic workspace, not program eligibility.'))),
+      h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Frequently asked questions'), h('p', {}, 'Answers describe these demonstration tools, not program eligibility.'))),
       ...SUPPORT_FAQ.map((entry) => h('details', { class: 'support-reference' },
         h('summary', {}, entry.question), h('p', {}, entry.answer)))),
     h('section', { class: 'support-card' },
       h('h2', {}, 'Knowledge base'),
-      h('p', { class: 'support-muted', style: 'margin-top:8px' }, 'Generic FAQs describe this synthetic workspace only. Do not use them to answer program eligibility or legal-rights questions.')));
+      h('p', { class: 'support-muted', style: 'margin-top:8px' }, 'Generic FAQs describe these demonstration tools only. Do not use them to answer program eligibility or legal-rights questions.')));
 }
 function guidanceEditor(edit) {
   const values = edit.values || {};
@@ -647,7 +647,7 @@ function complianceView() {
     inbound_sms_adapter: 'Inbound SMS (agency-gated)',
     practice_only: 'Practice controls only',
     not_implemented: 'Not implemented here',
-    staff_workspace_only: 'Staff workspace only',
+    staff_workspace_only: 'Staff tools only',
   })[value] || 'Unavailable';
   const channels = [
     { key: 'email', label: 'Email' },
@@ -730,7 +730,7 @@ function complianceView() {
       ...(comms.liveCallingBlockedBy || []).map((item) => h('li', {}, item))));
 
   return h('div', { class: 'support-main' },
-    topHead('Compliance & safety', 'Current connection state and controls for the synthetic workspace.'),
+    topHead('Compliance & safety', 'Current connection state and controls for the demonstration tools.'),
     liveContactApprovalRegister(),
     channelStatusCard,
     deliveryGateCard,
@@ -918,7 +918,7 @@ function detailView(item) {
         fact('Status', textVal(item, 'status')), fact('Channel', textVal(item, 'channel')), fact('Category', textVal(item, 'category')),
         fact('Queue', textVal(item, 'queue')), fact('Assigned to', safeName(item.assignedTo)), fact('Language', textVal(item, 'language')),
         fact('Accessibility', textVal(item, 'accessibility')), fact('Created', dateTime(item.createdAt)), fact('Updated', dateTime(item.updatedAt))),
-      h('div', { class: 'support-panel-warning', style: 'margin-top:14px' }, 'Simulation only. This workspace does not send messages or place calls. Calls are not recorded. No legal notice is actually delivered.')),
+      h('div', { class: 'support-panel-warning', style: 'margin-top:14px' }, 'Simulation only. These tools do not send messages or place calls. Calls are not recorded. No legal notice is actually delivered.')),
     verify,
     item.source === 'provider_inbound' ? inboundReplyPanel(item) : null,
     item.channel === 'phone' ? phoneCallPanel(item) : null,
@@ -1051,6 +1051,9 @@ function messagePanel(item) {
   return h('section', { class: 'support-card' },
     h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Template interaction'), h('p', {}, 'Choose an approved template and record only a truthful simulation outcome.'))),
     disabledReason ? h('p', { class: 'support-panel-warning' }, disabledReason) : null,
+    item.category === 'legal_notice' ? h('p', { class: 'support-panel-warning' },
+      'This simulated support interaction is not a case notice. For a program-case notice draft and independent staff review, use ',
+      h('a', { href: '/program-cases.html' }, 'Program cases'), '. No notice is delivered there either.') : null,
     h('p', { class: 'support-muted' }, 'Never enter real contact information, credentials, codes, or message text.'),
     form);
 }
@@ -1196,9 +1199,9 @@ function policyView() {
     try {
       await api('/api/support/policy', { method: 'PUT', body });
       state.data = await loadSupportData();
-      showNotice('success', 'Workspace settings saved', 'Response hours and guidance review interval have been updated.');
+      showNotice('success', 'Support settings saved', 'Response hours and guidance review interval have been updated.');
       state.view = 'policy'; render();
-    } catch (error) { showNotice('error', 'Could not save workspace settings', error.message || 'Check the values and try again.'); submit.disabled = false; }
+    } catch (error) { showNotice('error', 'Could not save support settings', error.message || 'Check the values and try again.'); submit.disabled = false; }
   } },
     h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Response hours'), h('p', {}, 'These are staff response windows only; they do not activate a live contact center.'))),
     h('div', { class: 'support-form-grid' }, field('Time zone', tz, 'Use a valid IANA time-zone name, such as America/Chicago.'), field('Opens', opens), field('Closes', closes)),
@@ -1206,9 +1209,9 @@ function policyView() {
     h('div', { class: 'support-card-head' }, h('div', {}, h('h2', {}, 'Agency guidance review'), h('p', {}, 'Approved guidance is flagged overdue after this many days from its source review date.'))),
     field('Review interval (days)', reviewInterval, 'Choose a whole number from 1 to 3650 days. A newly approved revision starts a new interval.'),
     h('hr', { class: 'support-section-divider' }), days, roles,
-    h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button' }, 'Save workspace settings')));
+    h('div', { class: 'support-actions' }, h('button', { type: 'submit', class: 'support-button' }, 'Save support settings')));
   return h('div', { class: 'support-main' },
-    topHead('Workspace settings', 'Administrator controls for response hours and agency guidance review.'),
+    topHead('Support settings', 'Administrator controls for response hours and agency guidance review.'),
     h('div', { class: 'support-panel-warning' }, 'Synthetic mode is fixed. This setting does not enable external contact, recording, or actual legal notice delivery.'),
     form,
     replyContentPolicyPanel());
@@ -1300,7 +1303,7 @@ function render() {
     state.view === 'performance' ? performanceView() :
     state.view === 'detail' ? detailView(state.detail) : overview();
   root.replaceChildren(h('div', { class: 'support-layout' },
-    h('aside', { class: 'support-rail', 'aria-label': 'Workspace navigation and safety' }, ...Array.from(banner().children[0].children)),
+    h('aside', { class: 'support-rail', 'aria-label': 'Support navigation and safety' }, ...Array.from(banner().children[0].children)),
     body));
   // The rail is rebuilt independently above so that the primary content remains a single-column flow.
 }
@@ -1321,7 +1324,7 @@ async function start() {
   wireSignOut(document.getElementById('sign-out'));
   document.getElementById('agency-title').textContent = `${state.session.agencyName} Support`;
   document.getElementById('support-actor').textContent = `${state.session.user.displayName}${state.session.user.isOwner ? ' · Agency owner' : ''}`;
-  document.title = `${state.session.agencyName} support workspace`;
+  document.title = `${state.session.agencyName} support tools`;
   loading.hidden = true;
   page.hidden = false;
   await loadWorkspace();

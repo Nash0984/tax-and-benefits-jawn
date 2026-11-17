@@ -3,6 +3,7 @@ import { policyBindingPanel } from './program-case-policy.js';
 import { decisionHistoryPanel } from './program-case-decisions.js';
 import { hasPendingPartnerEvidence, renderProgramPartnerEvidence } from './program-case-partners.js';
 import { caseLifecyclePanel } from './program-case-lifecycle.js';
+import { noticeAppealPanels } from './program-case-notices.js';
 
 const field = (id, title, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, title), control, hint ? h('span', { class: 'hint' }, hint) : null);
@@ -266,6 +267,7 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyBindingPanel(view, applicant, actions, status), factsPanel(view, applicant, actions, status),
     renderProgramPartnerEvidence(view, { applicant, actions })];
   if (!applicant) children.push(staffActions(view, actions, status));
+  children.push(...noticeAppealPanels(view, applicant, actions));
   children.push(...closingSections(view, applicant, actions, status), packagePanel(view.package));
   if (!applicant) children.push(historyPanel(view.history));
   else if (Array.isArray(view.history)) children.push(historyPanel(view.history));

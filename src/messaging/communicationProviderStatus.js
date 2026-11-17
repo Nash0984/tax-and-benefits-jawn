@@ -61,18 +61,18 @@ function publicStatus(status, telnyxStatus) {
         providerName: 'No push provider',
         providerStatus: 'not_connected',
         authorization: pendingAuthorization(),
-        detail: 'This workspace has no applicant push-notification delivery path.',
+        detail: 'This system has no applicant push-notification delivery path.',
       },
       inApp: {
         capability: 'staff_workspace_only',
-        providerName: 'Built-in staff workspace',
+        providerName: 'Built-in staff tools',
         providerStatus: 'not_applicable',
         authorization: pendingAuthorization(),
-        detail: 'The workspace is for staff; it is not an applicant in-app messaging inbox.',
+        detail: 'These tools are for staff; they are not an applicant message inbox.',
       },
     },
     contactCenter: {
-      source: 'JAWN-inspired controls and local support workspace',
+      source: 'JAWN-inspired controls and local support tools',
       status: 'adapted',
       mode: 'synthetic',
       capabilities: [

@@ -21,6 +21,12 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Keep platform ownership separate from agency membership and preserve audited, time-limited agency entry. Do not interpret an agency-owner title as platform-wide authorization.
 
+**Rule:** Platform administrator and platform owner are distinct access levels; agency administrator is also a separate, agency-scoped role.
+
+**Why:** The user explicitly clarified that platform administrator and platform owner are not interchangeable and have very different permissions.
+
+**How to apply:** Keep role names, sign-in destinations, and permission checks separate. Never use owner grants as platform-administrator grants; where the permission model lacks a distinct check, preserve the label but do not imply enforcement or invent scope.
+
 **Rule:** Maryland must never be the default loaded account or agency. Every product role must have explicit frontend and backend workflows, checked for technical correctness, domain logic, visual consistency, accessibility, and human-centered usability.
 
 **Why:** The owner explicitly required a non-Maryland default and end-to-end role-specific workflows, not merely different role labels or hidden buttons. They reiterated that usability matters alongside safety for all of these workflows.

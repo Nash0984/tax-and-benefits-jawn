@@ -27,8 +27,11 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
     }));
   }
   route('GET', base, async () => ({ status: 200, body: cases.list() }));
+  route('GET', '/api/program-case-appeals', async () => ({ status: 200, body: cases.appealQueue() }));
+  route('POST', '/api/program-case-appeals/([a-f0-9-]{36})/review', async (match, request, user) => ({
+    status: 200, body: cases.reviewAppeal(match[1], await readJson(request), user),
+  }));
   route('POST', base, async (_match, request, user) => ({ status: 201, body: cases.create(await readJson(request), user) }));
-  route('GET', item, async (match) => ({ status: 200, body: cases.read(match[1]) }));
   route('POST', `${event}/status`, async (match, request, user) => ({
     status: 200, body: cases.updateLifecycleStatus(match[1], match[2], await readJson(request), user),
   }));
@@ -44,6 +47,19 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
     return { status: 200, raw: file.raw, headers: { 'content-type': file.contentType,
       'content-disposition': `attachment; filename="${fileName}"`, 'cache-control': 'no-store' } };
   });
+  route('POST', `${item}/notices`, async (match, request, user) => ({
+    status: 201, body: cases.createNotice(match[1], await readJson(request), user),
+  }));
+  route('POST', `${item}/notices/([a-f0-9-]{36})/revisions`, async (match, request, user) => ({
+    status: 201, body: cases.reviseNotice(match[2], await readJson(request), user),
+  }));
+  route('POST', `${item}/notices/([a-f0-9-]{36})/submit`, async (match, request, user) => ({
+    status: 200, body: cases.submitNotice(match[2], await readJson(request), user),
+  }));
+  route('POST', `${item}/notices/([a-f0-9-]{36})/review`, async (match, request, user) => ({
+    status: 200, body: cases.reviewNotice(match[2], await readJson(request), user),
+  }));
+  route('GET', item, async (match, _request, user) => ({ status: 200, body: cases.read(match[1], user) }));
   route('PUT', `${item}/facts`, async (match, request, user) => ({ status: 200, body: cases.saveFacts(match[1], await readJson(request), user) }));
   for (const [path, method] of [['evaluate', 'evaluate'], ['decision', 'decide'], ['submit', 'submit']]) {
     route('POST', `${item}/${path}`, async (match, request, user) => ({
@@ -75,6 +91,18 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
     });
     return { status: 200, body: { cases: linked } };
   });
+  personRoute('POST', `${own}/notices/([a-f0-9-]{36})/receipt`, async (match, request, person) => ({
+    status: 200, body: cases.recordNoticeLocalReceipt(match[1], match[2], await readJson(request), person),
+  }));
+  personRoute('POST', `${own}/notices/([a-f0-9-]{36})/appeal`, async (match, request, person) => ({
+    status: 201, body: cases.createAppeal(match[1], match[2], await readJson(request), person),
+  }));
+  personRoute('POST', `${own}/appeals/([a-f0-9-]{36})/response`, async (match, request, person) => ({
+    status: 200, body: cases.respondToAppeal(match[2], await readJson(request), person, match[1]),
+  }));
+  personRoute('POST', '/api/person/program-case-appeals/([a-f0-9-]{36})/response', async (match, request, person) => ({
+    status: 200, body: cases.respondToAppeal(match[1], await readJson(request), person),
+  }));
   personRoute('GET', own, async (match, _request, person) => ({ status: 200, body: cases.applicantRead(match[1], person) }));
   personRoute('POST', `${own}/lifecycle-events`, async (match, request, person) => ({
     status: 201, body: cases.createLifecycleEvent(match[1], await readJson(request), person),

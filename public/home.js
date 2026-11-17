@@ -1,0 +1,193 @@
+const form = document.getElementById('agency-route-form');
+const agencyChoice = document.getElementById('agency-choice');
+const destinationChoice = document.getElementById('agency-destination');
+const continueButton = document.getElementById('agency-continue');
+const routeStatus = document.getElementById('agency-route-status');
+const previewNote = document.getElementById('agency-preview-note');
+const jurisdictionContext = document.getElementById('jurisdiction-context');
+const brandName = document.getElementById('home-brand-name');
+const routeOptions = new Set([
+  '/', '/program-cases.html?applicant=1', '/apply.html', '/partner.html',
+  '/signin.html', '/staff-auth.html', '/resident', '/resident/account',
+]);
+let entryData = null;
+
+async function getJson(path, options = {}) {
+  const response = await fetch(path, {
+    credentials: 'same-origin',
+    cache: 'no-store',
+    headers: { accept: 'application/json', ...(options.body ? { 'content-type': 'application/json' } : {}) },
+    ...options,
+  });
+  let data = {};
+  try { data = await response.json(); } catch { /* Show the public, non-sensitive fallback below. */ }
+  if (!response.ok) throw new Error('Agency options are temporarily unavailable.');
+  return data;
+}
+
+function setAgencyTheme(session) {
+  const agencyName = typeof session?.agencyName === 'string' ? session.agencyName.trim().slice(0, 100) : '';
+  if (agencyName) {
+    brandName.textContent = `${agencyName} · Benefits and Services`;
+    document.title = `${agencyName} · Benefits and Services`;
+  }
+
+  const primary = session?.branding?.primaryColor;
+  const accent = session?.branding?.accentColor;
+  if (!/^#[\da-f]{6}$/i.test(primary ?? '') || !/^#[\da-f]{6}$/i.test(accent ?? '')) return;
+  const channels = primary.slice(1).match(/../g).map((part) => Number.parseInt(part, 16));
+  const hex = (values) => `#${values.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('')}`;
+  const dark = hex(channels.map((value) => value * 0.78));
+  const tint = hex(channels.map((value) => value * 0.08 + 255 * 0.92));
+  const root = document.documentElement.style;
+  root.setProperty('--agency-primary', primary);
+  root.setProperty('--agency-primary-dark', dark);
+  root.setProperty('--agency-primary-tint', tint);
+  root.setProperty('--agency-accent', accent);
+  root.setProperty('--primary', primary);
+  root.setProperty('--primary-dark', dark);
+  root.setProperty('--primary-tint', tint);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = primary;
+}
+
+function option(label, value, disabled = false) {
+  const item = document.createElement('option');
+  item.value = value;
+  item.textContent = label;
+  item.disabled = disabled;
+  return item;
+}
+
+function supportedAgencyUrl(value) {
+  if (typeof value !== 'string' || !value.endsWith('/')) return null;
+  try {
+    const parsed = new URL(value);
+    if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password
+      || parsed.pathname !== '/' || parsed.search || parsed.hash) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function selectedAgency() {
+  return entryData?.agencies?.find((agency) => agency.agencyId === agencyChoice.value) ?? null;
+}
+
+function canOpen(agency) {
+  return Boolean(agency && (
+    (entryData?.sharedPreview === true && agency.previewEntry === true)
+    || supportedAgencyUrl(agency.url)
+  ));
+}
+
+function updateAgencyControls() {
+  const agency = selectedAgency();
+  continueButton.disabled = !canOpen(agency);
+}
+
+function renderAgencies(entry) {
+  entryData = entry;
+  const agencies = Array.isArray(entry.agencies) ? entry.agencies : [];
+  const available = agencies.filter((agency) =>
+    typeof agency.agencyId === 'string' && /^[a-z0-9][a-z0-9-]{1,62}$/.test(agency.agencyId)
+    && canOpenForEntry(agency, entry));
+  agencyChoice.replaceChildren(option('Select an agency or service area', ''));
+  for (const agency of agencies) {
+    const availableAgency = available.includes(agency);
+    const displayName = typeof agency.displayName === 'string' ? agency.displayName.trim().slice(0, 100) : '';
+    const stateCode = typeof agency.stateCode === 'string' && /^[A-Z]{2}$/.test(agency.stateCode) ? agency.stateCode : '';
+    const label = [displayName || 'Agency', stateCode, availableAgency ? '' : 'website not available'].filter(Boolean).join(' · ');
+    agencyChoice.append(option(label, agency.agencyId, !availableAgency));
+  }
+  if (typeof entry.currentAgencyId === 'string') agencyChoice.value = entry.currentAgencyId;
+  updateAgencyControls();
+  if (!available.length) {
+    routeStatus.textContent = 'No agency website is configured here yet. You can still browse the public program directory.';
+  } else if (entry.sharedPreview) {
+    routeStatus.textContent = 'Select the agency that issued your access details. Opening a demo agency uses fictional records only.';
+    previewNote.hidden = false;
+  } else {
+    routeStatus.textContent = 'Choose the agency that provided your access details. Its website opens in this tab.';
+  }
+}
+
+function canOpenForEntry(agency, entry) {
+  return (entry.sharedPreview === true && agency.previewEntry === true) || Boolean(supportedAgencyUrl(agency.url));
+}
+
+function safeNextPath(value) {
+  return routeOptions.has(value) ? value : null;
+}
+
+async function openAgency(event) {
+  event.preventDefault();
+  const agency = selectedAgency();
+  const destination = safeNextPath(destinationChoice.value);
+  if (!canOpen(agency) || !destination) {
+    routeStatus.textContent = 'Choose an available agency and a destination to continue.';
+    return;
+  }
+
+  continueButton.disabled = true;
+  routeStatus.textContent = 'Opening the selected agency…';
+  try {
+    if (entryData.sharedPreview === true && agency.previewEntry === true) {
+      await getJson('/api/development/agency', {
+        method: 'POST',
+        body: JSON.stringify({ agencyId: agency.agencyId }),
+      });
+      window.location.assign(destination);
+      return;
+    }
+    const base = supportedAgencyUrl(agency.url);
+    if (!base) throw new Error('That agency website is not available.');
+    const target = new URL(destination, base.origin);
+    window.location.assign(target.href);
+  } catch {
+    routeStatus.textContent = 'The agency could not be opened. Try again, or browse the public program directory.';
+    updateAgencyControls();
+  }
+}
+
+async function initialize() {
+  try {
+    const [entry, session] = await Promise.all([
+      getJson('/api/entry'),
+      getJson('/api/session'),
+    ]);
+    setAgencyTheme(session);
+    const staffRoute = session.staffAuthProvider === 'local' ? '/signin.html' : '/staff-auth.html';
+    document.querySelectorAll('[data-staff-sign-in]').forEach((link) => { link.href = staffRoute; });
+    destinationChoice.querySelectorAll('[data-auth-provider]').forEach((item) => {
+      item.disabled = item.value !== staffRoute;
+      item.hidden = item.disabled;
+    });
+    const current = Array.isArray(entry.agencies)
+      ? entry.agencies.find((agency) => agency.agencyId === entry.currentAgencyId) : null;
+    if (current?.stateCode && /^[A-Z]{2}$/.test(current.stateCode)) {
+      jurisdictionContext.textContent = `Agency context: ${current.stateCode}. Browse all jurisdictions or select a location in the public directory.`;
+    }
+    renderAgencies(entry);
+  } catch {
+    agencyChoice.replaceChildren(option('Agency options unavailable', '', true));
+    continueButton.disabled = true;
+    routeStatus.textContent = 'Agency options could not be loaded. The public program directory remains available.';
+  }
+
+  const requestedNext = safeNextPath(new URLSearchParams(location.search).get('next'));
+  if (requestedNext) {
+    const staffRoute = document.querySelector('[data-auth-provider]:not([disabled])')?.value;
+    destinationChoice.value = ['/signin.html', '/staff-auth.html'].includes(requestedNext)
+      ? (staffRoute || requestedNext) : requestedNext;
+  }
+  agencyChoice.addEventListener('change', updateAgencyControls);
+  form.addEventListener('submit', openAgency);
+
+  if (new URLSearchParams(location.search).get('entry') === 'choose-agency') {
+    requestAnimationFrame(() => agencyChoice.focus());
+  }
+}
+
+initialize();

@@ -43,7 +43,7 @@ export default function DevelopmentSignIn() {
   return <details className="box section" id="development-sign-in">
     <summary>Use a development account</summary>
     <p>For the populated synthetic accounts only. The platform owner generates a Clerk sign-in code
-      from Development accounts in their workspace. It works once and expires after five minutes.
+      from Development accounts in the owner console. It works once and expires after five minutes.
       Your agency permissions still apply.</p>
     <form onSubmit={submit}>
       <div className="field">

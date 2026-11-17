@@ -17,7 +17,7 @@ test('provider status fails closed without a Resend key and keeps live features 
   assert.equal(result.providers.sms.name, 'Telnyx');
   assert.equal(result.providers.voice.name, 'Telnyx');
   assert.equal(result.providers.email.scope, 'staff_invitations_only');
-  assert.equal(result.contactCenter.source, 'JAWN-inspired controls and local support workspace');
+  assert.equal(result.contactCenter.source, 'JAWN-inspired controls and local support tools');
   assert.equal(result.contactCenter.status, 'adapted');
   assert.equal(result.contactCenter.mode, 'synthetic');
   assert.equal(result.contactCenter.liveCallsEnabled, false);

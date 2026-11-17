@@ -31,6 +31,48 @@ async function fixture(t) {
   };
 }
 
+test('neutral entry is public, routes residents safely, and separates platform administrator from owner access', async (t) => {
+  const f = await fixture(t);
+  const home = await f.call('/');
+  assert.equal(home.status, 200);
+  assert.match(home.text, /id="hero-title"/);
+  assert.match(home.text, /href="\/programs\/"/);
+  assert.match(home.text, /href="\/program-cases\.html\?applicant=1"/);
+  assert.match(home.text, /href="\/apply\.html"/);
+  assert.match(home.text, /href="\/partner\.html"/);
+  assert.match(home.text, /Agency staff &amp; platform administrators/);
+  assert.match(home.text, /platform-administrator access is separate from the platform-owner console/i);
+  assert.match(home.text, /Platform owner/);
+  assert.match(home.text, /distinct grant/);
+  assert.equal((await f.call('/home.html')).status, 200);
+  const agencyHome = await f.call('/', { headers: { host: f.host } });
+  assert.equal(agencyHome.status, 200);
+  assert.match(agencyHome.text, /id="hero-title"/);
+  assert.equal((await f.call('/programs/')).status, 200);
+  assert.equal((await f.call('/staff-auth.html')).status, 200);
+  assert.equal((await f.call('/platform-owner.html')).status, 200);
+  assert.equal((await f.call('/caseworker.html')).status, 303);
+
+  const apply = await f.call('/apply.html?application=4826');
+  const applyLocation = new URL(apply.headers.get('location'), 'http://preview.test');
+  assert.equal(apply.status, 303);
+  assert.equal(applyLocation.searchParams.get('entry'), 'choose-agency');
+  assert.equal(applyLocation.searchParams.get('next'), '/apply.html');
+  assert.equal(apply.headers.get('location').includes('4826'), false);
+
+  const resident = await f.call('/program-cases.html?applicant=1');
+  const residentLocation = new URL(resident.headers.get('location'), 'http://preview.test');
+  assert.equal(resident.status, 303);
+  assert.equal(residentLocation.searchParams.get('next'), '/program-cases.html?applicant=1');
+  const partner = await f.call('/partner.html?discard=this');
+  const partnerLocation = new URL(partner.headers.get('location'), 'http://preview.test');
+  assert.equal(partner.status, 303);
+  assert.equal(partnerLocation.searchParams.get('next'), '/partner.html');
+
+  f.identify('user_First');
+  assert.match((await f.call('/')).text, /staff-auth-root/);
+});
+
 test('fresh entry is neutral; query, cookies and forwarded hosts cannot select Maryland', async (t) => {
   const f = await fixture(t);
   for (const headers of [{}, { 'x-forwarded-host': f.host, cookie: 'agencyId=synthetic-demo; ivs_session=old-browser-person' }]) {
@@ -118,6 +160,7 @@ test('neutral owner entry requires explicit audited elevation; expired preferenc
   const setup = f.platform.issueSetup();
   f.platform.claim({ code: setup.code }, 'user_Owner');
   f.identify('user_Owner');
+  assert.match((await f.call('/')).text, /staff-auth-root/);
   f.preferences.set('user_Owner', 'synthetic-alt');
   assert.equal((await f.call('/api/entry')).json.resume, null);
   assert.equal((await f.call('/api/platform/session')).json.isPlatformOwner, true);

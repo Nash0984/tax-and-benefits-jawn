@@ -5,7 +5,7 @@ import { installHeaderNavigation, installQueueNavigation, installWorkspaceDestin
 export function helpContactText(phone) {
   const value = typeof phone === 'string' ? phone.trim() : '';
   if ((value.match(/\d/g) ?? []).length < 7) {
-    return 'No agency support phone is configured for this workspace. Ask the person who gave you your access code for assistance.';
+    return 'No agency support phone is configured. Ask the person who gave you your access code for assistance.';
   }
   return `Need help? Call ${value}.`;
 }

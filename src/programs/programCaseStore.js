@@ -55,6 +55,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         const lifecycle = programLifecycle(db, agencyId, row, personId !== undefined);
         return { id: row.id, reference: row.reference, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
           state: row.state, version: row.version, updatedAt: row.updated_at,
+          appealStatus: lifecycle.appealStatus, appealRequestCount: lifecycle.appealRequestCount,
           workflowState: lifecycle.workflowState, nextStep: lifecycle.nextStep };
       }) };
   }

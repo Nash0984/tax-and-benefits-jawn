@@ -13,6 +13,7 @@ const signOut = document.getElementById('sign-out');
 const lifecycleQueueToggle = document.getElementById('lifecycle-queue-toggle');
 let catalog = { packages: [] };
 let cases = [];
+let appealQueue = [];
 let selectedId = new URLSearchParams(location.search).get('case') || '';
 let currentCase = null;
 let applicantPerson = null;
@@ -84,6 +85,8 @@ function renderRail() {
   }, h('strong', {}, item.reference || `${item.programCode} case`),
   h('span', {}, `${item.programCode} · ${item.jurisdictionCode}`),
   h('span', {}, `${pretty(item.workflowState || item.state)} · Updated ${dateTime(item.updatedAt)}`),
+  item.appealStatus ? h('span', { class: 'pc-appeal-status' },
+    `Review request: ${pretty(item.appealStatus)} (${item.appealRequestCount || 0} total)`) : null,
   item.nextStep ? h('span', { class: 'pc-muted' }, item.nextStep) : null));
   rail.replaceChildren(h('div', { class: 'pc-rail-head' }, h('h2', {}, heading), h('p', {}, description)),
     h('div', { class: 'pc-case-list' }, rows.length ? rows :
@@ -124,7 +127,7 @@ async function openQueueCase(id, eventId) {
 }
 
 function updateLifecycleQueueToggle() {
-  lifecycleQueueToggle.textContent = showLifecycleQueue ? 'Back to case workspace' : 'Renewal and change queue';
+  lifecycleQueueToggle.textContent = showLifecycleQueue ? 'Back to program cases' : 'Renewal and change queue';
 }
 
 function showAccessCode(result, id) {
@@ -228,6 +231,31 @@ function renderStartPanel() {
       packageInfo.length ? packageInfo : h('p', { class: 'pc-empty' }, 'No source packages were returned. Retry to check the catalog.'))];
   if (activeStaffRole === 'admin') panels.push(renderLifecycleDeadlineSettings(catalog));
   content.replaceChildren(...panels);
+  const refreshQueue = h('button', { type: 'button', class: 'button button-secondary' }, 'Refresh requests');
+  const queueContent = h('div', { class: 'pc-appeal-queue-list' });
+  const drawQueue = () => {
+    queueContent.replaceChildren(appealQueue.length
+      ? appealQueue.map((appeal) => h('article', { class: 'pc-appeal-queue-item' },
+        h('div', {}, h('strong', {}, `${appeal.caseReference} · ${appeal.programCode} · ${appeal.jurisdictionCode}`),
+          h('p', {}, `${appeal.status === 'filed_in_workspace' ? 'Recorded for agency review' : String(appeal.status).replaceAll('_', ' ')} · ${appeal.noticeTitle}`),
+          h('p', { class: 'pc-source' }, `Received ${dateTime(appeal.createdAt)}`)),
+        h('button', { type: 'button', class: 'button button-secondary', onclick: () => openCase(appeal.caseId) }, 'Open linked case')))
+      : h('p', { class: 'pc-muted' }, 'No resident review requests are waiting in this agency.'));
+  };
+  refreshQueue.addEventListener('click', async () => {
+    refreshQueue.disabled = true;
+    try {
+      appealQueue = (await api('/api/program-case-appeals')).appeals || [];
+      drawQueue();
+    } catch (error) {
+      queueContent.replaceChildren(notice('error', 'Requests could not be refreshed', error.message || 'Try again.'));
+    } finally { refreshQueue.disabled = false; }
+  });
+  drawQueue();
+  content.append(h('section', { class: 'pc-panel pc-appeal-queue' },
+    h('h3', {}, 'Requests for staff review'),
+    h('p', { class: 'pc-muted' }, 'Each request opens its linked case and preserved decision evidence. A prepared handoff is not sent to an authority.'),
+    refreshQueue, queueContent));
 }
 
 async function loadCatalog() {
@@ -266,13 +294,14 @@ async function staffStart() {
       wireSignOut(signOut);
       staffSignoutWired = true;
     }
-    document.getElementById('mode-kicker').textContent = 'STAFF WORKSPACE · SOURCE-BOUND RULE CHECKS';
+    document.getElementById('mode-kicker').textContent = 'STAFF TOOLS · SOURCE-BOUND RULE CHECKS';
     document.getElementById('page-description').textContent = 'Create a separate program record, review its named sources, and record an explicit staff decision.';
     await loadCatalog();
     await refreshCases();
+    appealQueue = (await api('/api/program-case-appeals')).appeals || [];
     if (!selectedId) renderStartPanel();
   } catch (error) {
-    errorScreen('Program case workspace unavailable', error, staffStart);
+    errorScreen('Program cases unavailable', error, staffStart);
   }
 }
 
@@ -336,7 +365,7 @@ async function applicantStart() {
   document.getElementById('consent-link').href = '/consent.html';
   document.getElementById('agency-title').textContent = 'Your program cases';
   signOut.hidden = !residentMode;
-  if (residentMode) signOut.textContent = 'Return to resident workspace';
+  if (residentMode) signOut.textContent = 'Return to your applications';
   signOut.addEventListener('click', applicantSignOut);
   try {
     const session = await api('/api/person/session');

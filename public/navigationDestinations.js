@@ -1,7 +1,7 @@
 // Navigation describes destinations, not authorization. Every service retains
 // its own agency/person/role checks; displaying a link never grants access.
 export const DESTINATIONS = [
-  { id: 'home', href: '/', title: 'Workspace home', audience: 'all' },
+  { id: 'home', href: '/', title: 'Home', audience: 'all' },
   { id: 'directory', href: '/programs/', title: 'Find benefits and services', audience: 'all',
     description: 'Explore programs and official next steps for your jurisdiction.' },
   { id: 'income', href: '/apply.html', title: 'Your income application', audience: 'resident',

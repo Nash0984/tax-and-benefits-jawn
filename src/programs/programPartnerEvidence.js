@@ -17,7 +17,7 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
       AND (expires_at IS NULL OR expires_at>?)`).get(row.person_id, partnerId, store.now());
   }
   function authorize(row, partner) {
-    if (!partner || partner.status !== 'approved') throw reject(403, 'program_partner_unavailable', 'The partner is not approved for this workspace.');
+    if (!partner || partner.status !== 'approved') throw reject(403, 'program_partner_unavailable', 'The partner is not approved for this agency.');
     if (!consentActive(row, partner.id)) throw reject(403, 'program_partner_consent_required', 'Current program-case consent for this partner is required.');
   }
   function submit(body) {

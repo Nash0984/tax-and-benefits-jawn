@@ -10,12 +10,25 @@ authority connectivity, legal approval or accessibility certification.
 entries. `public/navigationDestinations.js` governs shared navigation and entry
 actions. Backend authorization remains authoritative.
 
+### Common interface names
+
+Use plain, task-specific labels consistently across pages, menus, buttons,
+accessibility names, invitations, and error messages. Do not call user-facing
+areas “workspaces.” Residents see **Your applications** and **Your account**;
+public agency entry is **Agency services**; caseworkers use **Case queue** or
+**Program cases**; support staff use **Support tools** and **Support settings**;
+platform owners manage **Agency access** and **Platform owner controls**.
+Keep agency administrators, platform administrators, and platform owners distinct.
+Internal routes, CSS identifiers, audit event codes, and stored status values may
+retain legacy names for compatibility, but must be translated into clear labels
+when displayed. Historical records must not be rewritten just to change wording.
+
 | Audience | Entry and work | Prerequisite and completion path |
 | --- | --- | --- |
 | Neutral visitor | `/`, `/programs/` | No agency chosen by default. Discovery filters change only the displayed catalog, never record access. Public sources: `/rules.html`, `/jurisdiction-rules.html`. |
 | Agency customer | `/sign-in`, `/sign-up`, `/staff-access` | Clerk establishes identity; an active agency grant establishes staff access. `/setup.html` is the guarded first-agency-owner route, not a general role. |
 | Applicant | `/apply.html` | Application number and access code; income-source consent, evidence, review and status remain program-specific. |
-| Program applicant | `/program-cases.html?applicant=1` | Existing person sign-in; save and resume program-specific renewal/change drafts, attach evidence, submit for staff review, respond to requests and inspect retained history. |
+| Program applicant | `/program-cases.html?applicant=1` | Existing person sign-in; save and resume program-specific renewal/change drafts, attach evidence, file for staff review, respond to requests, inspect reviewed notices and retained history, and request agency review. |
 | Consenting person | `/consent.html` | Person-specific access; grant/revoke partner consent. No automatic cross-program reuse. |
 | Partner | `/partner.html` | Registered partner identity, signed evidence and applicable consent; receipt means evidence received for staff review, not accepted eligibility or authority filing. |
 | Caseworker/reviewer | `/caseworker.html`, `/program-cases.html`, `/review.html` | Agency staff grant; income review, source-bound program checks, renewal/change queues, evidence review, information requests, signed partner review and explicit human determinations. |
@@ -28,12 +41,12 @@ restricted staff destinations are not the resident's primary actions. The select
 agency is shown before tasks instead of repeating the chooser. Explicit agency
 change remains available for public discovery, not as a permission grant.
 
-These are **not one universal resident account**: the existing application and
-person access mechanisms remain separate. A permanent resident identity and secure
-case-linking process have not been invented by this repair. The owner explicitly
-requires a persistent resident account comparable to IEE/Direct File/TurboTax
-account experiences. That is a required next build, not a capability already
-delivered by these access-code paths.
+Residents can use the existing Clerk account at `/resident` and explicitly link
+individual cases using one-time proof. A resident account does not grant staff
+access, link every record belonging to a person, or merge evidence across programs.
+Legacy application-number and person-code entry remains available. The public
+landing page offers discovery before sign-in; `/staff-auth.html` retains explicit
+workspace selection, separate from the platform-owner console.
 
 ## Case lifecycle contract
 
@@ -53,6 +66,15 @@ delivered by these access-code paths.
   evidence, and retain manual-review and pending-partner-evidence gates.
 - Approved packet forwarding remains separate from filing. Development adapter
   receipts explicitly are not an external authority's acceptance.
+- Program decision notices use immutable drafts, submission, and a different
+  agency staff member's approval. Only approved versions appear in the linked
+  resident case history. Marking a notice viewed is a local workspace receipt,
+  not proof of delivery; the app does not send notices or calculate appeal dates.
+- A resident review request snapshots the linked notice revision, program case
+  facts, policy scope, and decision evidence. Staff can request information and
+  prepare a local authority handoff; neither action files with an authority,
+  schedules a hearing, or records a hearing outcome. Human agency/legal review
+  remains necessary before real use.
 - Existing decisions, proofs, source/input hashes, filings and forwarding receipts
   remain retained after corrections. Applicant responses cannot change staff
   policy parameters or access another person's case.
@@ -149,6 +171,11 @@ this SQLite/person-session model. The adaptation reuses the useful
 applicant/staff steps but does not copy ex-parte automation or sibling deadline
 claims; this app requires admins to record sourced, program-package-specific
 due dates instead.
+
+This app provides support follow-up and a reviewable, database-backed notice and
+appeal-request workflow. It is not a legally delivered notice, a complete
+hearings subsystem, or compliance certification. No real legal notice is sent.
+Agency and legal review is required before real use.
 
 ## External references consulted for this feature
 

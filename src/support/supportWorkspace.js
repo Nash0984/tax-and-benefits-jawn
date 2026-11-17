@@ -74,7 +74,7 @@ export function createSupportWorkspace({
   function permitted(user) {
     const active = user && db.prepare('SELECT id, role FROM staff_users WHERE id = ? AND disabled_at IS NULL').get(user.id);
     if (!active || active.role !== user.role || !policy().allowedRoles.includes(active.role)) {
-      fail(403, 'support_not_authorized', 'Your agency role cannot use this support workspace.');
+      fail(403, 'support_not_authorized', 'Your agency role cannot use these support tools.');
     }
   }
   function admin(user) {

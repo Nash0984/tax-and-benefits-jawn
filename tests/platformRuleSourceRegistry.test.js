@@ -48,7 +48,7 @@ test('source registry retains separate repository variants and cannot activate c
       && source.paths[0].url.startsWith('https://')
       && source.paths[0].fileId
       && source.paths[0].modifiedAt));
-    assert.ok(driveSources.some((source) => source.title === 'JAWN workspace intake archive and file registry'
+    assert.ok(driveSources.some((source) => source.title === 'JAWN project intake archive and file registry'
       && source.notes.includes('134 files in 8 batches')
       && source.notes.includes('not code already in this app')));
     assert.ok(driveSources.some((source) => source.title === 'Portfolio software design and verification — 2026-11-12'

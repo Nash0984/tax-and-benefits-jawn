@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203f37">
+  <meta name="description" content="Find public benefits and services, continue a case, or connect with a community partner.">
+  <title>Benefits and Services</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/home.css">
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="home-header">
+    <div class="home-header-inner">
+      <a class="brand" href="/" aria-label="Benefits and Services home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+         <span id="home-brand-name">Benefits <i>&amp;</i> Services</span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="/programs/">Explore programs</a>
+        <a href="#for-partners">For community partners</a>
+          <a class="header-staff-link" href="/staff-auth.html" data-staff-sign-in>Agency staff <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> A clearer way to find support</p>
+          <h1 id="hero-title">Good help starts<br>with a <em>next step.</em></h1>
+          <p class="hero-lede">Explore benefits and local services, find the right place to begin, and understand what happens next.</p>
+          <div class="hero-actions">
+            <a class="action-primary" href="/programs/">Explore programs <span aria-hidden="true">→</span></a>
+            <a class="action-secondary" href="/program-cases.html?applicant=1">Continue with a case access code <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-note"><span class="note-symbol" aria-hidden="true">i</span> You can look around before choosing an agency or signing in.</p>
+          <p class="jurisdiction-context" id="jurisdiction-context" role="status" aria-live="polite">
+            No jurisdiction is selected. Browse directory listings across jurisdictions, or filter by location.
+          </p>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a path connecting people with local services" role="img">
+          <div class="art-sun"></div>
+          <div class="art-line art-line-one"></div>
+          <div class="art-line art-line-two"></div>
+          <div class="art-hill hill-back"></div>
+          <div class="art-hill hill-front"></div>
+          <div class="art-path"></div>
+          <div class="art-marker marker-one"><span></span></div>
+          <div class="art-marker marker-two"><span></span></div>
+          <div class="art-marker marker-three"><span></span></div>
+          <div class="art-label label-one">A place to start</div>
+          <div class="art-label label-two">Support, closer</div>
+          <span class="art-caption">Your route is your own.</span>
+        </div>
+      </div>
+      <div class="hero-bottom" aria-hidden="true"><span>Public access</span><span class="bottom-line"></span><span>Made for real life</span></div>
+    </section>
+
+    <section class="start-section" aria-labelledby="start-title">
+      <div class="section-heading">
+        <p class="eyebrow">Choose your next step</p>
+        <h2 id="start-title">Start where you are.</h2>
+        <p>Different people come here for different reasons. Pick the route that fits today.</p>
+      </div>
+      <div class="path-list">
+        <article class="path-item path-featured">
+          <span class="path-number">01</span>
+          <div class="path-content">
+            <p class="path-audience">For residents and families</p>
+            <h3>Find benefits and local services</h3>
+            <p>Browse the public directory to see programs, local listings, and official next steps.</p>
+            <a href="/programs/" class="text-link">Open the program directory <span aria-hidden="true">→</span></a>
+          </div>
+          <span class="path-stamp" aria-hidden="true">Explore<br>at your pace</span>
+        </article>
+        <article class="path-item">
+          <span class="path-number">02</span>
+          <div class="path-content">
+            <p class="path-audience">Already connected to a program?</p>
+            <h3>Return to your applications</h3>
+            <p>Sign in to manage cases you have explicitly linked, or use the case access code provided by your agency.</p>
+            <a href="/resident" class="text-link">View your applications <span aria-hidden="true">→</span></a>
+            <a href="/program-cases.html?applicant=1" class="text-link">Continue with a case code <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="path-item">
+          <span class="path-number">03</span>
+          <div class="path-content">
+            <p class="path-audience">For a specific income review</p>
+            <h3>Share information for SNAP review</h3>
+            <p>Use the existing income-review workflow to provide details for agency review.</p>
+            <a href="/apply.html" class="text-link">Go to SNAP income review <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+      <aside class="jurisdiction-note">
+        <span class="note-index">A note about local programs</span>
+        <p>Directory listings vary by jurisdiction. The responsible agency for each program decides eligibility and next steps.</p>
+      </aside>
+    </section>
+
+    <section class="agency-route" aria-labelledby="agency-route-title">
+      <div class="agency-route-copy">
+        <p class="eyebrow">Continuing with an agency</p>
+        <h2 id="agency-route-title">Choose the agency that gave you access.</h2>
+        <p>Use the agency named in your access message. Resident case codes and partner access work only with the issuing agency.</p>
+      </div>
+      <form id="agency-route-form" class="agency-route-form">
+        <div class="filter-field">
+          <label for="agency-choice">Agency or service area</label>
+          <select class="usa-select" id="agency-choice" required>
+            <option value="">Loading available agencies…</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="agency-destination">What would you like to do?</label>
+          <select class="usa-select" id="agency-destination">
+            <option value="/">Open the agency website</option>
+            <option value="/resident">View your applications</option>
+            <option value="/resident/account">Open your resident account settings</option>
+            <option value="/program-cases.html?applicant=1">Continue with a program case code</option>
+            <option value="/apply.html">Continue to SNAP income review</option>
+            <option value="/partner.html">Open the community partner portal</option>
+            <option value="/signin.html" data-auth-provider="local" disabled hidden>Agency staff sign in</option>
+            <option value="/staff-auth.html" data-auth-provider="clerk" disabled hidden>Agency staff sign in</option>
+          </select>
+        </div>
+        <button class="action-primary" id="agency-continue" type="submit" disabled>Continue to agency</button>
+        <p class="agency-route-status" id="agency-route-status" role="status" aria-live="polite">
+          Public program listings are available without choosing an agency.
+        </p>
+        <p class="agency-preview-note" id="agency-preview-note" hidden>
+          Shared preview only: agency services contain fictional records. Do not enter real information.
+        </p>
+      </form>
+    </section>
+
+    <section class="partner-section" id="for-partners" aria-labelledby="partner-title">
+      <div class="partner-inner">
+        <div class="partner-ornament" aria-hidden="true">
+          <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span>
+          <span class="orbit-core"><span></span></span>
+          <span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span>
+          <span class="partner-word">Together,<br>with consent.</span>
+        </div>
+        <div class="partner-copy">
+          <p class="eyebrow">For community partners</p>
+          <h2 id="partner-title">Support the work<br>people are already doing.</h2>
+          <p>Registered community partners can securely contribute supporting information when a resident has authorized it.</p>
+          <a href="/partner.html" class="action-light">Partner sign in <span aria-hidden="true">→</span></a>
+          <p class="small-print">Partner access is for registered organizations. This link does not grant access.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="access-section" aria-labelledby="access-title">
+      <div class="access-intro">
+        <p class="eyebrow">For the people who run the service</p>
+        <h2 id="access-title">The right access,<br>for the right role.</h2>
+        <p>Staff and administrators sign in through their designated access point. Access is granted separately and only to authorized people.</p>
+      </div>
+      <div class="access-options">
+        <article class="access-option">
+          <div class="access-icon agency-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <p class="access-label">Agency staff tools</p>
+            <h3>Agency staff &amp; platform administrators</h3>
+            <p>Agency administrators manage access only within their own agency. Platform-administrator access is separate from the platform-owner console and must be assigned.</p>
+            <a href="/staff-auth.html" class="text-link" data-staff-sign-in>Staff and platform administrator sign in <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="access-option access-option-owner">
+          <div class="access-icon owner-icon" aria-hidden="true"><span></span><span></span></div>
+          <div>
+            <p class="access-label">Separate platform access</p>
+            <h3>Platform owner</h3>
+            <p>Platform owner access is platform-wide, separate from platform-administrator access, and requires a distinct grant.</p>
+            <a href="/platform-owner.html" class="text-link">Platform owner sign in <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing-strip" aria-label="A useful reminder">
+      <span class="closing-mark" aria-hidden="true">✳</span>
+      <p>Not sure which route fits? <a href="/programs/">Start with the directory.</a> It is open to everyone.</p>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <div class="footer-inner">
+      <a class="brand footer-brand" href="/" aria-label="Benefits and Services home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Benefits <i>&amp;</i> Services</span>
+      </a>
+      <p>Public information and pathways to local support.</p>
+      <nav aria-label="Footer navigation">
+        <a href="/programs/">Program directory</a>
+        <a href="/partner.html">Community partners</a>
+        <a href="/staff-auth.html" data-staff-sign-in>Agency staff</a>
+      </nav>
+      <span class="footer-note">A shared front door. Local decisions stay local.</span>
+    </div>
+  </footer>
+  <script type="module" src="/home.js"></script>
+</body>
+</html>

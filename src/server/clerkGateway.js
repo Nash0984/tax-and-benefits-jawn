@@ -41,7 +41,9 @@ export function createClerkGateway({ router, tenants, neutralHostnames = [], pub
       res.redirect(302, '/sign-in');
       return;
     }
-    const authPage = path === '/' || path === '/setup.html' || path === '/staff-access'
+    // Anonymous visitors get the public landing page from the application
+    // router. Authentication must not replace the public front door.
+    const authPage = (path === '/' && Boolean(req.staffClerkId)) || path === '/setup.html' || path === '/staff-access'
       || path === '/resident' || path === '/resident/' || path === '/resident/account'
       || /^\/sign-(?:in|up)(?:\/|$)/.test(path);
     if (authPage && (req.method === 'GET' || req.method === 'HEAD')) {

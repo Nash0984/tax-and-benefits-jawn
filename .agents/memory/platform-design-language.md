@@ -74,6 +74,18 @@ One visual design language must apply to all screens: public entry, directory, a
 
 **How to apply:** Reuse shared visual primitives and theme tokens, check rendered screens at multiple widths, and test computed styles where consistency is contractual. Inspect the captures yourself and show comparisons when reporting consistency. Neither a single screenshot nor automated file checks prove a coherent design.
 
+Use common, task-specific names consistently across the entire platform. Do not
+call user-facing areas “workspaces.”
+
+**Why:** The user repeatedly rejected “workspace” as vague marketing jargon and
+explicitly required common, understandable naming across the whole platform.
+
+**How to apply:** Name resident pages “Your applications” or “Your account,”
+agency entry “Agency services,” staff functionality “Staff tools,” support
+“Support tools,” and owner agency management “Agency access.” Use the specific
+task name where possible. Keep technical identifiers stable; do not leak them
+back into visible labels or accessibility names.
+
 Use official USWDS components and tokens as the shared foundation across the application, while preserving agency branding and specialized workflows.
 
 **Why:** The owner explicitly approved official USWDS adoption rather than a custom visual approximation. Familiar styling or passing responsive tests alone did not establish the requested alignment.
@@ -97,3 +109,12 @@ Deliberate cross-jurisdiction discovery is allowed for helpers and border-area u
 **Why:** The owner clarified this after initially preferring fixed-jurisdiction discovery; browsing another area must not change record access or share data.
 
 **How to apply:** Start with available validated context, allow an explicit discovery change, and leave protected applications, permissions and agency isolation unchanged.
+
+Verify public entry through the running authentication gateway, not only the
+underlying application router.
+
+**Why:** An anonymous homepage passed isolated route tests while the outer
+authentication gateway still replaced it with the workspace selector.
+
+**How to apply:** Exercise the actual preview URL anonymously, then check agency
+selection and sign-in destinations in a real browser without weakening auth.

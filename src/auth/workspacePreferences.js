@@ -9,7 +9,7 @@ export function createWorkspacePreferences({ db }) {
   )`);
   const subject = (clerkId) => {
     if (typeof clerkId !== 'string' || !/^user_[A-Za-z0-9]{1,100}$/.test(clerkId)) {
-      throw new AppError(401, 'sign_in_required', 'Sign in to remember your own agency workspace.');
+      throw new AppError(401, 'sign_in_required', 'Sign in to save your own agency selection.');
     }
     return createHash('sha256').update(`workspace-preference:${clerkId}`).digest('hex');
   };

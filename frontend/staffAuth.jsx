@@ -70,15 +70,15 @@ function SessionBridge() {
         // Do not leave the previous person's case data on a mounted staff page.
         const header = Object.assign(document.createElement('header'), { className: 'banner' });
         const headerInner = Object.assign(document.createElement('div'), { className: 'banner-inner' });
-        headerInner.append(Object.assign(document.createElement('div'), { className: 'banner-title', textContent: 'Benefits workspace' }));
+        headerInner.append(Object.assign(document.createElement('div'), { className: 'banner-title', textContent: 'Benefits and services' }));
         header.append(headerInner);
         const main = Object.assign(document.createElement('main'), { className: 'applicant' });
         main.append(
           Object.assign(document.createElement('h1'), { textContent: 'Account changed' }),
           Object.assign(document.createElement('p'), { className: 'message message-info',
-            textContent: userId ? 'Returning to workspace selection…' : 'Returning to secure sign-in…' }),
+            textContent: userId ? 'Returning to agency selection…' : 'Returning to secure sign-in…' }),
           Object.assign(document.createElement('a'), { className: 'button', href: destination,
-            textContent: userId ? 'Continue to workspace selection' : 'Continue to sign in' }),
+            textContent: userId ? 'Continue to agency selection' : 'Continue to sign in' }),
         );
         main.setAttribute('aria-live', 'polite');
         document.body.replaceChildren(header, main);
@@ -148,7 +148,7 @@ function Access({ setup = false }) {
         setBusy(true); setError('');
         try { await api('/api/workspace/selection', { agencyId: session.agencyId }); window.location.assign('/caseworker.html'); }
         catch (e) { setError(e.message); setBusy(false); }
-      }}>Open my agency workspace</button></div>}
+      }}>Open agency staff tools</button></div>}
     {session && !session.user && <>
       <section className="section">
         <h2>Already have an agency staff account?</h2>
@@ -179,8 +179,8 @@ function ClerkProviderWithRoutes({ renderPages }) {
   useEffect(() => { api('/api/session').then(setAgency).catch(() => {}); }, []);
   useEffect(() => {
     const purpose = authPath.startsWith('/sign-up') ? 'Create identity'
-      : authPath.startsWith('/sign-in') ? 'Sign in' : 'Benefits workspace';
-    document.title = `${agency?.agencyName || 'Benefits workspace'} · ${purpose}`;
+      : authPath.startsWith('/sign-in') ? 'Sign in' : 'Benefits and services';
+    document.title = `${agency?.agencyName || 'Benefits and services'} · ${purpose}`;
   }, [agency?.agencyName, authPath]);
   const sharedTheme = getComputedStyle(document.documentElement);
   const token = (name, fallback) => sharedTheme.getPropertyValue(name).trim() || fallback;
@@ -226,15 +226,15 @@ function ClerkProviderWithRoutes({ renderPages }) {
       signInFallbackRedirectUrl={`${basePath}/`}
     signUpFallbackRedirectUrl={`${basePath}/`}
     localization={{
-      signIn: { start: { title: 'Sign in to your workspace', subtitle: 'For residents, agency staff and platform administrators' } },
-      signUp: { start: { title: 'Create your account', subtitle: 'Create a secure account for your resident workspace or agency invitation' } },
+      signIn: { start: { title: 'Sign in to your account', subtitle: 'For residents, agency staff and platform administrators' } },
+      signUp: { start: { title: 'Create your account', subtitle: 'View your applications or accept an agency invitation' } },
     }}
     routerPush={(to) => setLocation(stripBase(to))}
     routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
   >
     <SessionBridge />
     {renderPages && <div className="applicant-shell" style={agencyTheme(agency)}>
-      <header className="banner"><div className="banner-inner"><div className="banner-title">{agency?.agencyName || 'JAWN'} · Benefits workspace</div></div></header>
+      <header className="banner"><div className="banner-inner"><div className="banner-title">{agency?.agencyName || 'JAWN'} · Benefits and services</div></div></header>
       {agencyDemoNotice(agency) && <p className="agency-demo-notice" role="note">{agencyDemoNotice(agency)} {agency?.jurisdictionIncomeRulesAvailable && <a href="/jurisdiction-rules.html">View jurisdiction rules.</a>}</p>}
       <main className="applicant auth-main content-shell">
         <Switch>
@@ -244,11 +244,12 @@ function ClerkProviderWithRoutes({ renderPages }) {
           <Route path="/resident" component={ResidentWorkspace} />
           <Route path="/setup.html"><Access setup /></Route>
           <Route path="/staff-access"><Access /></Route>
+          <Route path="/staff-auth.html" component={WorkspaceEntry} />
           <Route path="/" component={WorkspaceEntry} />
           <Route><h1>Page not found</h1><a href="/">Return home</a></Route>
         </Switch>
       </main>
-      <footer className="footer"><div className="footer-inner">Secure account access · Agency-managed permissions · Development environment: use fictional information only.</div></footer>
+      <footer className="footer"><div className="footer-inner">Secure account access · Role-based permissions · Development environment: use fictional information only.</div></footer>
     </div>}
   </ClerkProvider>;
 }

@@ -113,7 +113,7 @@ function evidencePanel(report, applicant, context) {
       required: true, 'aria-label': 'Choose a PDF or image' });
     const button = h('button', { class: 'button button-secondary', type: 'submit' }, 'Add evidence file');
     const form = h('form', { class: 'pc-form pc-renewal-upload' },
-      h('p', { class: 'pc-muted' }, 'Fields marked required must be completed. Files are limited to PDF, PNG or JPEG and are automatically removed after seven days in this synthetic development workspace.'),
+      h('p', { class: 'pc-muted' }, 'Fields marked required must be completed. Files are limited to PDF, PNG or JPEG and are automatically removed after seven days in this synthetic development environment.'),
       h('div', { class: 'pc-field-grid' }, field(kind.id, 'Evidence category', kind), field(file.id, 'Choose a PDF or image', file)), button);
     form.addEventListener('submit', async (event) => {
       event.preventDefault();

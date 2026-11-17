@@ -10,6 +10,7 @@ import { createPortfolioPolicyService } from '../rules/portfolioPolicyService.js
 import { appendAudit } from '../audit/auditLog.js';
 import { createProgramCaseLifecycle, programRequests } from './programCaseLifecycle.js';
 import { createProgramCaseRenewals } from './programCaseRenewals.js';
+import { createProgramNoticeAppealService } from './programNoticeAppeals.js';
 
 export function createProgramCaseService({ db, agencyId, environment, providerRegistry, providerSettings, personAuth, documentStore, clock = () => new Date(), solver }) {
   const catalog = loadPortfolioCatalog();
@@ -18,6 +19,7 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
   const evaluations = createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver });
   const partnerEvidence = createProgramPartnerEvidence({ db, agencyId, store, environment, clock });
   const lifecycle = createProgramCaseLifecycle({ db, agencyId, store });
+  const noticeAppeals = createProgramNoticeAppealService({ db, agencyId, store });
   const renewals = createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, solver });
   const staffActor = (user) => `staff:${user.id}`;
   const syntheticOnly = () => {
@@ -115,7 +117,8 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     catalog: () => ({ packages: catalog.list(), repository: catalog.manifest.repository, revision: catalog.manifest.revision, scope: catalog.manifest.inspectionScope }),
     list: () => ({ cases: store.list().cases.map((item) => ({ ...item,
       lifecycleEvents: renewals.caseEvents(item.id).events.map(({ id, eventType, status, dueOn, updatedAt }) => ({ id, eventType, status, dueOn, updatedAt })) })) }),
-    read: (id) => ({ ...store.view(id), lifecycleEvents: renewals.caseEvents(id).events }),
+    read: (id, user) => ({ ...store.view(id), lifecycleEvents: renewals.caseEvents(id).events,
+      ...noticeAppeals.caseView(id, null, user) }),
     create: (body, user) => { syntheticOnly(); return store.create(body, staffActor(user)); },
     saveFacts: (id, body, user) => { syntheticOnly(); return store.saveFacts(id, body, staffActor(user)); },
     evaluate: (id, body, user) => { syntheticOnly(); return evaluations.evaluate(id, body, staffActor(user)); },
@@ -127,7 +130,11 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     issueCode: (id, user) => { const row = store.find(id); return personAuth.issueCode(row.person_id, staffActor(user)); },
     applicantList: (person) => ({ cases: store.list(person.personId).cases.map((item) => ({ ...item,
       lifecycleEvents: renewals.caseEvents(item.id, person).events.map(({ id, eventType, status, dueOn, updatedAt }) => ({ id, eventType, status, dueOn, updatedAt })) })) }),
-    applicantRead: (id, person) => { own(id, person); return { ...store.view(id, { applicant: true }), lifecycleEvents: renewals.caseEvents(id, person).events }; },
+    applicantRead: (id, person) => {
+      own(id, person);
+      return { ...store.view(id, { applicant: true }), lifecycleEvents: renewals.caseEvents(id, person).events,
+        ...noticeAppeals.caseView(id, person) };
+    },
     applicantFacts: (id, body, person) => {
       syntheticOnly(); const row = own(id, person);
       const current = JSON.parse(row.facts_json);
@@ -155,5 +162,14 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     updateLifecycleStatus: (id, eventId, body, user) => { syntheticOnly(); return renewals.updateStatus(id, eventId, body, user); },
     readLifecycleEvidence: (id, eventId, evidenceId, person, user) => renewals.fileFor(id, eventId, evidenceId, person, user),
     expireLifecycleEvidence: renewals.expire,
+    appealQueue: noticeAppeals.queue,
+    createNotice: noticeAppeals.createNotice,
+    reviseNotice: noticeAppeals.reviseNotice,
+    submitNotice: noticeAppeals.submitNotice,
+    reviewNotice: noticeAppeals.reviewNotice,
+    recordNoticeLocalReceipt: noticeAppeals.recordLocalReceipt,
+    createAppeal: noticeAppeals.createAppeal,
+    reviewAppeal: noticeAppeals.reviewAppeal,
+    respondToAppeal: noticeAppeals.respondToAppeal,
   };
 }

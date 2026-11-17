@@ -4,7 +4,7 @@ import { h, api, applyAgencyBranding } from './shared.js';
 const app = document.getElementById('app');
 const params = new URLSearchParams(window.location.search);
 // Only a plain page on this site is allowed as the place to go next.
-const next = /^\/[A-Za-z0-9._-]*$/.test(params.get('next') ?? '') && params.get('next') !== '/signin.html' ? params.get('next') : '/';
+const next = /^\/[A-Za-z0-9._-]*$/.test(params.get('next') ?? '') && params.get('next') !== '/signin.html' ? params.get('next') : '/caseworker.html';
 
 const field = (id, label, input, hint) => h('div', { class: 'field' }, h('label', { for: id }, label), input, hint ? h('span', { class: 'hint' }, hint) : null);
 const message = (title, text) => h('div', { class: 'message message-error', role: 'alert' }, h('strong', {}, title), h('p', {}, text));

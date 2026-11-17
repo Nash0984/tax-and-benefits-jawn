@@ -197,6 +197,64 @@ CREATE TABLE IF NOT EXISTS program_case_lifecycle_evaluations (
 );
 CREATE INDEX IF NOT EXISTS program_lifecycle_evaluation_history
   ON program_case_lifecycle_evaluations(agency_id,case_id,event_id,created_at);
+CREATE TABLE IF NOT EXISTS program_case_notices (
+  id TEXT PRIMARY KEY, case_id TEXT NOT NULL REFERENCES program_cases(id),
+  agency_id TEXT NOT NULL, current_revision INTEGER NOT NULL DEFAULT 1,
+  created_by TEXT NOT NULL, created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS program_notice_case
+  ON program_case_notices(agency_id,case_id,created_at);
+CREATE TABLE IF NOT EXISTS program_case_notice_revisions (
+  id TEXT PRIMARY KEY, notice_id TEXT NOT NULL REFERENCES program_case_notices(id),
+  case_id TEXT NOT NULL REFERENCES program_cases(id), agency_id TEXT NOT NULL,
+  revision INTEGER NOT NULL, schema_version TEXT NOT NULL DEFAULT 'program-notice-v1',
+  status TEXT NOT NULL
+    CHECK(status IN ('draft','in_review','approved','rejected')),
+  kind TEXT NOT NULL CHECK(kind IN ('approval','denial')),
+  title TEXT NOT NULL, body TEXT NOT NULL,
+  appeal_deadline_on TEXT, deadline_source_json TEXT,
+  decision_id TEXT NOT NULL, case_snapshot_json TEXT NOT NULL,
+  snapshot_hash TEXT NOT NULL, created_by TEXT NOT NULL, created_at TEXT NOT NULL,
+  reviewed_by TEXT, reviewed_at TEXT, review_note TEXT,
+  UNIQUE(notice_id,revision)
+);
+CREATE INDEX IF NOT EXISTS program_notice_revision_case
+  ON program_case_notice_revisions(agency_id,case_id,notice_id,revision);
+CREATE TABLE IF NOT EXISTS program_case_notice_events (
+  id TEXT PRIMARY KEY, notice_id TEXT NOT NULL REFERENCES program_case_notices(id),
+  revision_id TEXT NOT NULL REFERENCES program_case_notice_revisions(id),
+  agency_id TEXT NOT NULL, actor TEXT NOT NULL, event TEXT NOT NULL,
+  details_json TEXT NOT NULL, created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS program_case_notice_receipts (
+  id TEXT PRIMARY KEY, notice_revision_id TEXT NOT NULL REFERENCES program_case_notice_revisions(id),
+  notice_id TEXT NOT NULL REFERENCES program_case_notices(id),
+  case_id TEXT NOT NULL REFERENCES program_cases(id), agency_id TEXT NOT NULL,
+  person_id TEXT NOT NULL, viewed_at TEXT NOT NULL,
+  UNIQUE(agency_id,person_id,notice_revision_id)
+);
+CREATE TABLE IF NOT EXISTS program_case_appeals (
+  id TEXT PRIMARY KEY, agency_id TEXT NOT NULL,
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  notice_id TEXT NOT NULL REFERENCES program_case_notices(id),
+  notice_revision_id TEXT NOT NULL REFERENCES program_case_notice_revisions(id),
+  person_id TEXT NOT NULL, statement TEXT NOT NULL, access_needs TEXT,
+  status TEXT NOT NULL CHECK(status IN
+    ('filed_in_workspace','staff_review','information_requested','information_received','handoff_prepared')),
+  evidence_snapshot_json TEXT NOT NULL, evidence_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+  UNIQUE(agency_id,person_id,notice_id)
+);
+CREATE INDEX IF NOT EXISTS program_appeal_queue
+  ON program_case_appeals(agency_id,status,created_at);
+CREATE TABLE IF NOT EXISTS program_case_appeal_events (
+  id TEXT PRIMARY KEY, appeal_id TEXT NOT NULL REFERENCES program_case_appeals(id),
+  agency_id TEXT NOT NULL, actor TEXT NOT NULL, event TEXT NOT NULL,
+  resident_visible INTEGER NOT NULL CHECK(resident_visible IN (0,1)),
+  note TEXT, created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS program_appeal_history
+  ON program_case_appeal_events(agency_id,appeal_id,created_at);
 INSERT INTO program_case_decisions(id,case_id,agency_id,decision_json,created_at)
   SELECT 'retained-' || id,id,agency_id,decision_json,updated_at FROM program_cases c
   WHERE decision_json IS NOT NULL AND NOT EXISTS(SELECT 1 FROM program_case_decisions d WHERE d.case_id=c.id AND d.agency_id=c.agency_id);
@@ -211,6 +269,9 @@ export function migrateProgramCaseSchema(db) {
     }
     if (!db.prepare('PRAGMA table_info(program_case_lifecycle_events)').all().some((column) => column.name === 'change_category')) {
       db.exec('ALTER TABLE program_case_lifecycle_events ADD COLUMN change_category TEXT');
+    }
+    if (!db.prepare('PRAGMA table_info(program_case_notice_revisions)').all().some((column) => column.name === 'schema_version')) {
+      db.exec("ALTER TABLE program_case_notice_revisions ADD COLUMN schema_version TEXT NOT NULL DEFAULT 'program-notice-v1'");
     }
     // Preserve previous information requests without rewriting immutable decisions.
     db.exec(`INSERT OR IGNORE INTO program_case_information_requests

@@ -165,12 +165,12 @@ try {
   await evaluate(`(() => { const search=document.querySelector('#contact-center-search'); search.value=''; search.dispatchEvent(new Event('input',{bubbles:true})); })()`);
   await wait("!!document.querySelector('#contact-center-search')");
 
-  await clickText('Workspace settings');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Workspace settings'");
+  await clickText('Support settings');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Support settings'");
   assert.equal(await evaluate("document.querySelector('#policy-guidance-review-interval')?.value"), '365');
   assert.equal(await evaluate("document.querySelector('label[for=\"policy-guidance-review-interval\"]')?.textContent"), 'Review interval (days)');
   await evaluate("document.querySelector('#policy-guidance-review-interval').value='3';document.querySelector('#policy-guidance-review-interval').closest('form').requestSubmit()");
-  await wait("document.querySelector('#support-notice')?.textContent.includes('Workspace settings saved')");
+  await wait("document.querySelector('#support-notice')?.textContent.includes('Support settings saved')");
   assert.equal(JSON.parse(app.db.prepare('SELECT policy_json FROM support_policy WHERE id=1').get().policy_json).guidanceReviewIntervalDays, 3);
   await clickText('Scripts & FAQ');
   await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
@@ -183,9 +183,9 @@ try {
   for (const width of [390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
     assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Guidance view overflows at ${width}px`);
-    await clickText('Workspace settings');
-    await wait("document.querySelector('.support-main h1')?.textContent === 'Workspace settings'");
-    assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Workspace settings overflow at ${width}px`);
+    await clickText('Support settings');
+    await wait("document.querySelector('.support-main h1')?.textContent === 'Support settings'");
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Support settings overflow at ${width}px`);
     await clickText('Scripts & FAQ');
     await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
   }

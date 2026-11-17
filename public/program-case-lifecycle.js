@@ -10,6 +10,10 @@ export function caseLifecyclePanel(view, applicant, actions) {
   const panel = h('section', { class: 'pc-panel', 'aria-label': 'Case progress' },
     h('h3', {}, 'What happens next'),
     h('p', { class: pending ? 'message message-warning' : 'pc-muted' }, view.nextStep || 'Review this case’s current facts and status.'));
+  if (view.appealStatus) {
+    panel.append(h('p', { class: 'message message-info' },
+      `Request for review: ${String(view.appealStatus).replaceAll('_', ' ')}. This is a status recorded for this case, not an outside filing, scheduled hearing, or final outcome.`));
+  }
   for (const request of requests) {
     const entry = h('article', { class: 'pc-rule' },
       h('h4', {}, request.status === 'open' ? 'Information needed' : 'Information response received'),
@@ -55,6 +59,6 @@ export function caseLifecyclePanel(view, applicant, actions) {
     panel.append(h('p', {}, 'I confirm the information saved in this program case is what I want the agency to review. You can file before staff complete policy inputs. Filing does not establish eligibility.'), button);
   }
   if (view.filings?.length) panel.append(h('details', { class: 'disclosure' }, h('summary', {}, 'Filing receipts'),
-    view.filings.map((item) => h('p', { class: 'pc-source' }, `${item.receiptId} · ${date(item.filedAt)} · Received by this workspace, not an external authority.`))));
+    view.filings.map((item) => h('p', { class: 'pc-source' }, `${item.receiptId} · ${date(item.filedAt)} · Recorded for agency review, not received by an external authority.`))));
   return panel;
 }

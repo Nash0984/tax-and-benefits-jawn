@@ -185,7 +185,7 @@ async function loadRules() {
 try {
   const session = await api('/api/session');
   applyAgencyBranding(session);
-  document.getElementById('agency-title').textContent = `${session.agencyName} Partner workspace`;
+  document.getElementById('agency-title').textContent = `${session.agencyName} Partner evidence`;
   document.title = `${session.agencyName} · Partner evidence`;
   state.rules = await api('/api/partner/rules');
   const activity = document.getElementById('h-activity');

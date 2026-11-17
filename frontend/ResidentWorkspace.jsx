@@ -177,7 +177,7 @@ function ApplicationCard({ application, onUnlink, busy }) {
           <p className="resident-quiet">No receipts are listed.</p>
         )}
         <p className="resident-receipt-note">
-          A receipt shown here is a record in this workspace; it does not by itself confirm
+          A receipt shown here is a record in your account; it does not by itself confirm
           acceptance by an authority.
         </p>
       </section>
@@ -194,7 +194,7 @@ function ApplicationCard({ application, onUnlink, busy }) {
           onClick={() => onUnlink(application)}
           disabled={busy}
         >
-          {busy ? 'Removing link…' : 'Remove workspace link'}
+          {busy ? 'Removing link…' : 'Remove application link'}
         </button>
       </div>
     </article>
@@ -229,7 +229,7 @@ function LinkForm({ onLinked, busy, setBusy, setError, setNotice }) {
     try {
       await residentRequest('/api/resident/links', 'POST', body);
       form.reset();
-      setNotice('Your application link was added to this workspace.');
+      setNotice('Your application link was added to your account.');
       await onLinked();
     } catch (error) {
       setError(safeLinkError(error));
@@ -314,7 +314,7 @@ function LinkForm({ onLinked, busy, setBusy, setError, setNotice }) {
             maxLength={200}
           />
           <span className="resident-field-hint">
-            The code is sent securely for linking only and is not saved in your workspace.
+            The code is sent securely for linking only and is not saved in your account.
           </span>
         </div>
         <button className="usa-button button" type="submit" disabled={Boolean(busy)}>
@@ -363,7 +363,7 @@ function ResidentAccountPage({ account, loading, error, onRetry }) {
   return (
     <div className="resident-workspace">
       <header className="resident-intro">
-        <p className="resident-kicker">Resident workspace · Account</p>
+        <p className="resident-kicker">Your applications · Account</p>
         <h1>Your account</h1>
         <p className="resident-lead">
           Manage your sign-in identity and current session. Your benefits applications remain in
@@ -403,7 +403,7 @@ function ResidentAccountPage({ account, loading, error, onRetry }) {
                 <dd>{email}</dd>
               </div>
               <div>
-                <dt>Workspace</dt>
+                <dt>Agency</dt>
                 <dd>{account?.agencyName || 'Resident account'}</dd>
               </div>
               {account?.jurisdictionCode && (
@@ -469,7 +469,7 @@ function ResidentSkeleton() {
   return (
     <div
       className="resident-skeleton-card"
-      aria-label="Loading resident workspace"
+      aria-label="Loading your applications"
       aria-busy="true"
     >
       <span className="resident-skeleton-line resident-skeleton-title" />
@@ -479,7 +479,33 @@ function ResidentSkeleton() {
   );
 }
 
-export default function ResidentWorkspace() {
+export default function ScopedResidentWorkspace() {
+  const [scopeState, setScopeState] = useState('loading');
+  useEffect(() => {
+    let active = true;
+    residentRequest('/api/entry').then((entry) => {
+      if (!active) return;
+      if (!entry.currentAgencyId) {
+        const next = location.pathname === '/resident/account' ? '/resident/account' : '/resident';
+        location.replace(`/home.html?entry=choose-agency&next=${encodeURIComponent(next)}`);
+        return;
+      }
+      setScopeState('ready');
+    }).catch(() => { if (active) setScopeState('error'); });
+    return () => { active = false; };
+  }, []);
+  if (scopeState === 'loading') return <section role="status" aria-live="polite">
+    <h1>Opening your applications</h1><p>Checking your agency context…</p>
+  </section>;
+  if (scopeState === 'error') return <section role="alert">
+    <h1>Agency options could not be loaded</h1>
+    <p>Choose your agency before opening your applications.</p>
+    <a className="usa-button button" href="/home.html?entry=choose-agency&next=%2Fresident">Choose an agency</a>
+  </section>;
+  return <ResidentWorkspace />;
+}
+
+function ResidentWorkspace() {
   const { isLoaded, isSignedIn, userId } = useAuth();
   const [account, setAccount] = useState(null);
   const [applications, setApplications] = useState([]);
@@ -527,7 +553,7 @@ export default function ResidentWorkspace() {
       })
       .catch(() => {
         if (active && !controller.signal.aborted)
-          setError('Your resident workspace could not be loaded. Please try again.');
+          setError('Your applications could not be loaded. Please try again.');
       })
       .finally(() => {
         if (active && !controller.signal.aborted) setLoading(false);
@@ -543,7 +569,7 @@ export default function ResidentWorkspace() {
       await loadWorkspace();
       setError('');
     } catch {
-      setError('Your resident workspace could not be refreshed. Please try again.');
+      setError('Your applications could not be refreshed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -555,10 +581,10 @@ export default function ResidentWorkspace() {
     setNotice('');
     try {
       await residentRequest('/api/resident/account', 'POST', {});
-      setNotice('Your resident workspace is ready.');
+      setNotice('Your account is ready. You can now link your applications.');
       await refresh();
     } catch {
-      setError('Your resident workspace could not be created. Please try again.');
+      setError('Your account could not be created. Please try again.');
     } finally {
       setBusy('');
     }
@@ -568,7 +594,7 @@ export default function ResidentWorkspace() {
     const applicationName = application.label || application.program || 'this application';
     if (
       !window.confirm(
-        `Remove the link to ${applicationName} from this workspace? The application itself is not deleted.`,
+        `Remove the link to ${applicationName} from your account? The application itself is not deleted.`,
       )
     )
       return;
@@ -581,11 +607,11 @@ export default function ResidentWorkspace() {
         `/api/resident/links/${encodeURIComponent(application.kind)}/${id}`,
         'DELETE',
       );
-      setNotice('The workspace link was removed.');
+      setNotice('The application link was removed.');
       await refresh();
     } catch {
       setError(
-        'The workspace link could not be removed. Your application has not been deleted. Please try again.',
+        'The application link could not be removed. Your application has not been deleted. Please try again.',
       );
     } finally {
       setBusy('');
@@ -606,7 +632,7 @@ export default function ResidentWorkspace() {
     return (
       <div className="resident-workspace" aria-busy="true">
         <header className="resident-intro">
-          <p className="resident-kicker">Resident workspace</p>
+          <p className="resident-kicker">Your applications</p>
           <h1>Welcome back</h1>
           <p className="resident-lead">Checking your applications and secure account.</p>
         </header>
@@ -619,7 +645,7 @@ export default function ResidentWorkspace() {
     return (
       <div className="resident-workspace">
         <header className="resident-intro">
-          <p className="resident-kicker">Private resident workspace</p>
+          <p className="resident-kicker">Your applications</p>
           <h1>Your applications, in one place</h1>
           <p className="resident-lead">
             Sign in to securely link and resume your applications. Each program and jurisdiction
@@ -628,7 +654,7 @@ export default function ResidentWorkspace() {
         </header>
         <section className="resident-state-panel">
           <h2>Sign in to continue</h2>
-          <p>Your workspace is private and available only to your signed-in account.</p>
+          <p>Your application links are private and available only to your signed-in account.</p>
           <a className="usa-button button" href="/sign-in">
             Sign in to your account
           </a>
@@ -644,7 +670,7 @@ export default function ResidentWorkspace() {
     <div className="resident-workspace">
       <header className="resident-intro resident-home-intro">
         <div>
-          <p className="resident-kicker">Private resident workspace</p>
+          <p className="resident-kicker">Your applications</p>
           <h1>Your applications</h1>
           <p className="resident-lead">
             Pick up where you left off. Your application information stays organized by program and
@@ -659,7 +685,7 @@ export default function ResidentWorkspace() {
       {error && (
         <section className="resident-alert resident-alert-error" role="alert">
           <div>
-            <strong>Workspace unavailable</strong>
+            <strong>Applications unavailable</strong>
             <p>{error}</p>
           </div>
           <button
@@ -680,9 +706,9 @@ export default function ResidentWorkspace() {
       {!account ? (
         <section className="resident-state-panel resident-setup-panel">
           <p className="resident-kicker">Private account</p>
-          <h2>Set up your resident workspace</h2>
+          <h2>Set up your account</h2>
           <p>
-            This creates a personal workspace connected to your signed-in account. It does not
+            This creates an account with this agency so you can link your applications. It does not
             create or submit a benefits application.
           </p>
           <button
@@ -691,7 +717,7 @@ export default function ResidentWorkspace() {
             onClick={createAccount}
             disabled={Boolean(busy)}
           >
-            {busy === 'account' ? 'Setting up…' : 'Create my workspace'}
+            {busy === 'account' ? 'Setting up…' : 'Set up my account'}
           </button>
         </section>
       ) : (
@@ -701,7 +727,7 @@ export default function ResidentWorkspace() {
               R
             </span>
             <div>
-              <strong>{account.agencyName || 'Resident workspace'}</strong>
+              <strong>{account.agencyName || 'Your agency'}</strong>
               <span>
                 {account.jurisdictionCode
                   ? `Jurisdiction ${account.jurisdictionCode}`
@@ -761,7 +787,7 @@ export default function ResidentWorkspace() {
                 <h2>No linked applications yet</h2>
                 <p>
                   Use the secure link details from a program to add an existing application. This
-                  workspace will show its returned requests and progress.
+                  account will show its returned requests and progress.
                 </p>
               </div>
             </section>
@@ -780,7 +806,7 @@ export default function ResidentWorkspace() {
       <footer className="resident-privacy-note">
         <strong>Private and program-separated</strong>
         <span>
-          Only information returned for your linked application is shown here. This workspace does
+          Only information returned for your linked application is shown here. Your account does
           not create notices or file requests.
         </span>
       </footer>

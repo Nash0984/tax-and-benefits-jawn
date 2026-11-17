@@ -664,7 +664,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }));
   publicRoute('GET', '/api/agency/jurisdiction-income-rules', async (_match, request) => {
     const service = currentRuntime().jurisdictionIncomeRules;
-    if (!service) throw new AppError(404, 'jurisdiction_sources_not_configured', 'No dated jurisdiction income sources are configured for this workspace.');
+    if (!service) throw new AppError(404, 'jurisdiction_sources_not_configured', 'No dated jurisdiction income sources are configured for this agency.');
     const params = new URL(request.url, 'http://localhost').searchParams;
     if ([...params.keys()].some((key) => key !== 'date') || params.getAll('date').length > 1) {
       throw new AppError(400, 'invalid_query', 'Only one application date is accepted; the hostname selects the jurisdiction.');
@@ -673,7 +673,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   });
   publicRoute('POST', '/api/agency/jurisdiction-income-screen', async (_match, request) => {
     const service = currentRuntime().jurisdictionIncomeRules;
-    if (!service) throw new AppError(404, 'jurisdiction_sources_not_configured', 'No dated jurisdiction income sources are configured for this workspace.');
+    if (!service) throw new AppError(404, 'jurisdiction_sources_not_configured', 'No dated jurisdiction income sources are configured for this agency.');
     return { status: 200, body: service.screen(await readJson(request)) };
   });
   publicRoute('GET', '/api/platform/session', async (_match, request) => {
@@ -1061,7 +1061,15 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }
 
   async function serveStatic(request, response, pathname) {
-    const requested = pathname === '/' ? (staffAuthMode === 'clerk' ? '/staff-auth.html' : '/caseworker.html')
+    const hostname = normalizeHostHeader(request.headers.host);
+    const staticRuntime = (hostname ? agencyByHostname.get(hostname) : null) ?? developmentPreview.runtimeFor(request);
+    const staffMembership = staticRuntime && (staffAuthMode === 'clerk'
+      ? staticRuntime.staffAuth.userForClerkId(request.staffClerkId)
+      : staticRuntime.staffAuth.userForToken(readCookie(request, SESSION_COOKIE)));
+    const authenticatedStaff = Boolean(request.staffClerkId || staffMembership || platformIdentity(request));
+    const requested = pathname === '/' && !authenticatedStaff ? '/home.html'
+      : pathname === '/' ? (staffAuthMode === 'clerk' ? '/staff-auth.html' : '/caseworker.html')
+      : pathname === '/staff-auth.html' || pathname.startsWith('/staff-auth.html/') ? '/staff-auth.html'
       : pathname === '/programs' || pathname === '/programs/' ? '/programs/index.html'
         : pathname;
     const decoded = decodeURIComponent(requested);
@@ -1085,7 +1093,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     response.setHeader('x-request-id', requestId);
     try {
       checkRequestOrigin(request, trustedHostnames);
-      const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+      const incomingUrl = new URL(request.url ?? '/', 'http://localhost');
+      const { pathname, search } = incomingUrl;
       if (pathname.startsWith('/api/')) {
         const hostname = normalizeHostHeader(request.headers.host);
         let runtime = (hostname ? agencyByHostname.get(hostname) : null) ?? developmentPreview.runtimeFor(request);
@@ -1151,9 +1160,16 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         ? platformOwner.accessFor(request.staffClerkId, readCookie(request, PLATFORM_COOKIE), normalizeHostHeader(request.headers.host))
         : null;
       if (neutralHostnames.includes(normalizeHostHeader(request.headers.host))
-        && pathname.endsWith('.html') && !['/staff-auth.html', '/platform-owner.html', '/programs/index.html'].includes(pathname)
+        && pathname.endsWith('.html') && !['/home.html', '/staff-auth.html', '/platform-owner.html', '/programs/index.html'].includes(pathname)
         && !ownerPageAccess && !developmentPreview.runtimeFor(request)) {
-        response.writeHead(303, { ...SECURITY_HEADERS, location: '/?entry=choose-agency', 'cache-control': 'no-store' });
+        const query = new URLSearchParams({ entry: 'choose-agency' });
+        const safeResumePath = pathname === '/apply.html' ? '/apply.html'
+          : pathname === '/partner.html' ? '/partner.html'
+            : pathname === '/signin.html' ? '/signin.html'
+            : pathname === '/program-cases.html' && new URLSearchParams(search).get('applicant') === '1'
+              ? '/program-cases.html?applicant=1' : null;
+        if (safeResumePath) query.set('next', safeResumePath);
+        response.writeHead(303, { ...SECURITY_HEADERS, location: `/?${query}`, 'cache-control': 'no-store' });
         response.end();
         return;
       }

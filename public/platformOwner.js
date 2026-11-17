@@ -35,7 +35,7 @@ function showFatal(message) {
 function renderSignedOut() {
   setHeader();
   app.replaceChildren(
-    pageIntro('Platform administration', 'Platform owner access', 'Sign in to manage agency workspaces, communication settings and policy sources.'),
+    pageIntro('Platform owner', 'Platform owner access', 'Sign in to manage agency access, communication settings and policy sources.'),
     h('section', { class: 'owner-card owner-gate-card' },
       h('div', { class: 'owner-card-index' }, 'OWNER SIGN-IN'),
       h('div', { class: 'owner-card-content' },
@@ -144,14 +144,14 @@ function renderActiveAccess(active, agencies, reasons) {
     h('div', { class: 'owner-active-indicator' }, h('span', { 'aria-hidden': 'true' }), 'AUDITED ACCESS ACTIVE'),
     h('div', { class: 'owner-active-body' },
       h('div', {},
-        h('span', { class: 'owner-kicker' }, 'Current workspace'),
-        h('h2', { id: 'active-access-title' }, text(agency, 'Agency workspace'))),
+        h('span', { class: 'owner-kicker' }, 'Current agency access'),
+        h('h2', { id: 'active-access-title' }, text(agency, 'Agency staff tools'))),
       h('dl', { class: 'owner-active-meta' },
         h('div', {}, h('dt', {}, 'Reason'), h('dd', {}, text(reason))),
         h('div', {}, h('dt', {}, 'Expires'), h('dd', {}, dateTime(active.expiresAt)))),
       h('p', { class: 'owner-active-note' }, 'This temporary grant expires after 15 minutes. Application consent and program rules remain in force.')),
     h('div', { class: 'owner-active-actions' },
-      h('a', { class: 'button', href: '/caseworker.html' }, 'Open agency workspace'),
+      h('a', { class: 'button', href: '/caseworker.html' }, 'Open agency staff tools'),
       h('button', { class: 'button button-secondary', type: 'button', id: 'owner-exit-access' }, 'Exit audited access')),
   );
 }
@@ -210,7 +210,7 @@ async function loadHistory(container, button) {
       ? renderHistoryEvents(events)
       : h('div', { class: 'owner-history-empty' },
         h('strong', {}, 'No platform access events yet'),
-        h('span', {}, 'Owner access and workspace entry events will appear here when recorded.')));
+        h('span', {}, 'Owner sign-in and agency access events will appear here when recorded.')));
     container.dataset.loadState = 'loaded';
   } catch (error) {
     container.replaceChildren(
@@ -272,19 +272,19 @@ function renderOwner(session) {
       });
       if (result?.workspaceUrl) window.location.assign(result.workspaceUrl);
       else {
-        accessStatus.append(notice('Access was granted, but the workspace destination was not returned. Refresh and review active access.'));
+        accessStatus.append(notice('Access was granted, but the agency destination was not returned. Refresh and review active access.'));
         await load();
       }
     } catch (error) {
-      accessStatus.append(notice(error.message || 'Audited workspace access could not be started.'));
+      accessStatus.append(notice(error.message || 'Audited agency access could not be started.'));
       enterButton.disabled = false;
       enterButton.textContent = 'Enter with audited access';
     }
   } },
     h('div', { class: 'field' },
-      h('label', { for: 'owner-agency' }, 'Agency workspace'),
+      h('label', { for: 'owner-agency' }, 'Agency'),
       agencySelect,
-      h('span', { class: 'hint', id: 'owner-agency-hint' }, 'Open this agency with administrator permissions. Records stay within its workspace.')),
+      h('span', { class: 'hint', id: 'owner-agency-hint' }, 'Open this agency with administrator permissions. Its records stay separate from other agencies.')),
     h('div', { class: 'field' },
       h('label', { for: 'owner-reason' }, 'Reason for access'),
       reasonSelect,
@@ -300,7 +300,7 @@ function renderOwner(session) {
     reasonSelect.focus();
   })));
   else agencyList.append(h('li', { class: 'owner-empty-agencies' },
-    h('strong', {}, 'No agency workspaces are available'),
+    h('strong', {}, 'No agencies are available'),
     h('span', {}, 'There are currently no agencies to enter.')));
 
   const agencySearch = h('input', {
@@ -343,20 +343,20 @@ function renderOwner(session) {
     'aria-labelledby': 'owner-workspaces-title',
     'data-owner-view': 'workspaces',
   },
-    h('h2', { class: 'visually-hidden', id: 'owner-workspaces-title' }, 'Workspaces'),
+    h('h2', { class: 'visually-hidden', id: 'owner-workspaces-title' }, 'Agency access'),
     session.activeAccess ? renderActiveAccess(session.activeAccess, agencies, reasons) : null,
     h('section', { class: 'owner-card owner-access-card', 'aria-labelledby': 'owner-access-title' },
       h('div', { class: 'owner-section-heading' },
-        h('div', {}, h('span', { class: 'owner-kicker' }, 'AGENCY ACCESS'), h('h2', { id: 'owner-access-title' }, 'Enter an agency workspace')),
+        h('div', {}, h('span', { class: 'owner-kicker' }, 'AGENCY ACCESS'), h('h2', { id: 'owner-access-title' }, 'Open agency staff tools')),
         h('span', { class: 'owner-duration' }, '15 MIN')),
       h('p', { class: 'owner-section-copy' }, 'Choose an agency and record why you need access.'),
       accessForm,
       h('p', { class: 'owner-access-note' }, 'Access lasts 15 minutes and is recorded. Agency policies and staff accounts stay unchanged.')),
     h('section', { class: 'owner-card owner-agencies-card', 'aria-labelledby': 'owner-agencies-title' },
       h('div', { class: 'owner-section-heading' },
-        h('div', {}, h('span', { class: 'owner-kicker' }, 'DIRECTORY'), h('h2', { id: 'owner-agencies-title' }, 'Agency workspaces')),
+        h('div', {}, h('span', { class: 'owner-kicker' }, 'DIRECTORY'), h('h2', { id: 'owner-agencies-title' }, 'Agencies')),
         h('span', { class: 'owner-count' }, `${agencies.length} ${agencies.length === 1 ? 'agency' : 'agencies'}`)),
-      h('p', { class: 'owner-section-copy' }, 'Review agency ownership status or choose a workspace to fill the access form. Choosing a row does not start access.'),
+      h('p', { class: 'owner-section-copy' }, 'Review agency ownership status or choose an agency to fill the access form. Choosing a row does not start access.'),
       h('div', { class: 'field owner-agency-search-field' },
         h('label', { for: 'owner-agency-search' }, 'Search agencies'),
         agencySearch,
@@ -393,7 +393,7 @@ function renderOwner(session) {
 
   const { navigation, syncOwnerTaskView } = createOwnerTaskNavigation(h, app);
   app.replaceChildren(
-    pageIntro('Platform owner', 'Platform administration', 'Manage agency workspaces, communication defaults and policy sources.'),
+    pageIntro('Platform owner', 'Platform owner controls', 'Manage agency access, communication defaults and policy sources.'),
     navigation,
     workspaceView,
     communicationsView,
@@ -424,7 +424,7 @@ function renderOwner(session) {
 async function load() {
   app.replaceChildren(h('section', { class: 'owner-loading', role: 'status', 'aria-live': 'polite' },
     h('span', { class: 'owner-loading-mark', 'aria-hidden': 'true' }),
-    h('div', {}, h('strong', {}, 'Checking platform access'), h('p', {}, 'Loading the accountable workspace console…'))));
+    h('div', {}, h('strong', {}, 'Checking platform access'), h('p', {}, 'Loading platform owner controls…'))));
   setHeader();
   try {
     let session = await api('/api/platform/session');

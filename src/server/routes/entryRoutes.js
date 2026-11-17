@@ -49,14 +49,14 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     const input = await readJson(request);
     const runtime = runtimeForRequest();
     if (!runtime || Object.keys(input).join(',') !== 'agencyId' || input.agencyId !== runtime.agencyId) {
-      throw new AppError(400, 'agency_navigation_required', 'Open the configured agency site before remembering its workspace.');
+      throw new AppError(400, 'agency_navigation_required', 'Open the configured agency site before saving your agency selection.');
     }
     if (platformIdentity(request)) throw new AppError(403, 'platform_access_required', 'Use the platform console to request explicit, time-limited agency access.');
-    if (staffAuthMode !== 'clerk' || !request.staffClerkId) throw new AppError(401, 'sign_in_required', 'Sign in before remembering your workspace.');
+    if (staffAuthMode !== 'clerk' || !request.staffClerkId) throw new AppError(401, 'sign_in_required', 'Sign in before saving your agency selection.');
     if (!runtime.staffAuth.userForClerkId(request.staffClerkId)) {
       throw new AppError(403, 'staff_access_required', 'This account has no active access here. Ask an agency administrator for an invitation.');
     }
-    if (!workspacePreferences) throw new AppError(503, 'preferences_unavailable', 'Workspace preferences are unavailable. You can still use your agency site.');
+    if (!workspacePreferences) throw new AppError(503, 'preferences_unavailable', 'Saved agency selections are unavailable. You can still use your agency site.');
     workspacePreferences.set(request.staffClerkId, runtime.agencyId);
     return { status: 200, body: { saved: true } };
   });

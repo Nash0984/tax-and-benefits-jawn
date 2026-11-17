@@ -19,18 +19,25 @@ test('every maintained HTML screen is included in the visual review matrix', () 
   assert.equal(new Set(manifest.screens.map((screen) => screen.id)).size, manifest.screens.length);
   assert.deepEqual(manifest.widths, [390, 768, 1280]);
 });
-test('public, applicant, partner, staff, owner and auth routes remain in scope', () => {
-  for (const role of ['public', 'applicant', 'partner', 'staff', 'owner']) {
+test('public, applicant, partner, staff, platform administrator, owner and auth routes remain in scope', () => {
+  for (const role of ['public', 'applicant', 'partner', 'staff', 'platform-admin', 'owner']) {
     assert.ok(manifest.screens.some((screen) => screen.audience === role), role);
   }
   for (const path of ['/', '/sign-in', '/sign-up', '/staff-access', '/setup.html']) {
-    assert.ok(manifest.screens.some((screen) => screen.server === 'auth' && screen.path === path), path);
+    const covered = path === '/'
+      ? manifest.screens.some((screen) => screen.server === 'auth' && screen.path === '/staff-auth.html')
+        && manifest.screens.some((screen) => screen.server === 'synthetic' && screen.path === '/')
+      : manifest.screens.some((screen) => screen.server === 'auth' && screen.path === path);
+    assert.ok(covered, path);
   }
 });
 test('every explicitly mounted React auth route is represented', () => {
   const source = readFileSync(join(root, 'frontend/staffAuth.jsx'), 'utf8');
   for (const match of source.matchAll(/<Route path="([^"]+)"/g)) {
     const path = match[1].replace(/\/\*\?$/, '') || '/';
-    assert.ok(manifest.screens.some((screen) => screen.server === 'auth' && screen.path === path), path);
+    const covered = path === '/'
+      ? manifest.screens.some((screen) => screen.server === 'auth' && screen.path === '/staff-auth.html')
+      : manifest.screens.some((screen) => screen.server === 'auth' && screen.path === path);
+    assert.ok(covered, path);
   }
 });

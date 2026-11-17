@@ -103,7 +103,7 @@ try {
   await browser.screenshot('safe-neutral-entry');
   entryError = true;
   await navigate(base + '/');
-  await wait("document.body.textContent.includes('Workspace options unavailable')");
+  await wait("document.body.textContent.includes('Agency options unavailable')");
   await browser.responsive('Entry failure');
   entryError = false;
   await click('Try again');
@@ -133,7 +133,7 @@ try {
   identity = 'user_First';
   app.db.prepare("UPDATE staff_users SET disabled_at='2026-11-01' WHERE username='tester'").run();
   await navigate(base + '/');
-  await wait("document.body.textContent.includes('A saved workspace preference is unavailable')");
+  await wait("document.body.textContent.includes('Your remembered agency is unavailable')");
   app.db.prepare("UPDATE staff_users SET disabled_at=NULL WHERE username='tester'").run();
   await navigate(agency + '/review.html');
   await wait("document.querySelector('#partner-administration')");
@@ -270,7 +270,7 @@ try {
     await browser.screenshot(`regression-hosted-owner-entry-${width}`);
   }
   ownerGrantError = true;
-  await click('Open agency workspace');
+  await click('Open agency staff tools');
   await wait("document.body.textContent.includes('Synthetic retryable owner-access failure')");
   assert.equal(await evaluate("document.querySelector('#workspace-agency').value"), 'california-demo', 'Retry keeps the chosen agency');
   assert.equal(await evaluate("document.querySelector('#owner-entry-reason').value"), 'case_review', 'Retry keeps the chosen reason');
@@ -284,8 +284,8 @@ try {
   assert.equal(ownerSession.agencyId, 'california-demo');
   assert.equal(ownerSession.user.role, 'admin');
   await navigate(hostedPreview + '/');
-  await wait("document.body.textContent.includes('Continue in this workspace')");
-  await click('Continue in this workspace');
+  await wait("document.body.textContent.includes('Continue to agency staff tools')");
+  await click('Continue to agency staff tools');
   await wait("location.pathname==='/caseworker.html'&&document.querySelector('.queue-row')");
   assert.equal(ownerGrantAttempts, beforeSuccessfulGrant + 1, 'Continuing active access does not request another grant');
   const endedAccess = await evaluate("fetch('/api/platform/exit',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(r=>r.status)");
@@ -311,7 +311,7 @@ try {
     assert.equal(await evaluate("document.body.textContent.includes('A public visitor cannot register without a private setup code.')"), true);
   }
   await navigate(`http://unconfigured.localhost:${port}/healthz`);
-  await wait("document.body.textContent.includes('No agency workspace is mapped to this hostname.')");
+  await wait("document.body.textContent.includes('No agency is assigned to this website address.')");
   assert.equal(browser.exceptions.length, 0, browser.exceptions.join('\n'));
   console.log('PASS: neutral entry/retry/explicit agency navigation, ten exact local agency hosts, unknown-host denial, identity-specific restore/revocation/account switch, partner registration/suspension, private consent-code handoff, grant/revoke consent, signed evidence and human review, reviewer denial, case error recovery, owner non-elevation, hosted owner entry/retry/continue without public domains, labels/focus and 390/768/1280px.');
 } finally {

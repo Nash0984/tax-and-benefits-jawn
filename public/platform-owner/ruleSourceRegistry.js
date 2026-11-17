@@ -160,7 +160,7 @@ function sourceRecord(source, onSaved) {
       h('dl', { class: 'owner-source-meta' },
         h('div', {}, h('dt', {}, source.sourceKind === 'google_drive' ? 'Source collection' : 'Repository'), h('dd', {}, source.repositoryUrl
           ? h('a', { href: source.repositoryUrl, target: '_blank', rel: 'noopener noreferrer' }, source.repository)
-          : source.sourceKind === 'google_drive' ? 'Google Drive · linked artifact' : `${source.repository} · current workspace`)),
+          : source.sourceKind === 'google_drive' ? 'Google Drive · linked artifact' : `${source.repository} · current project`)),
         h('div', {}, h('dt', {}, source.sourceKind === 'google_drive' ? 'Drive file modified' : 'Pinned commit'), h('dd', {}, h('code', {}, source.sourceKind === 'google_drive'
           ? dateTime(source.paths[0]?.modifiedAt || source.commit)
           : source.commit))),

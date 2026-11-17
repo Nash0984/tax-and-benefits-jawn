@@ -26,6 +26,15 @@ export function programLifecycle(db, agencyId, row, applicant = false) {
   const filings = db.prepare(`SELECT id,filed_at AS filedAt,input_hash AS inputHash FROM program_case_filings
     WHERE agency_id=? AND case_id=? ORDER BY rowid DESC`).all(agencyId, row.id)
     .map((item) => ({ ...item, receiptId: `FILED-${item.id}`, authorityReceipt: false }));
+  const reviewRequests = db.prepare(`SELECT id,status,created_at AS createdAt,updated_at AS updatedAt
+    FROM program_case_appeals WHERE agency_id=? AND case_id=? ORDER BY created_at DESC,rowid DESC`)
+    .all(agencyId, row.id);
+  const appealStatus = reviewRequests.length
+    ? reviewRequests[0].status === 'filed_in_workspace' ? 'review_requested'
+      : reviewRequests[0].status === 'information_requested' ? 'applicant_response_requested'
+        : reviewRequests[0].status === 'handoff_prepared' ? 'local_handoff_prepared'
+          : 'staff_review'
+    : null;
   const workflowState = pending.length ? 'awaiting_information'
     : row.state === 'submitted' ? 'forwarded'
     : row.state === 'decided' ? 'determined'
@@ -40,7 +49,8 @@ export function programLifecycle(db, agencyId, row, applicant = false) {
     : workflowState === 'determined' ? 'Review the staff determination and any forwarding receipt.'
     : workflowState === 'forwarded' ? 'The development adapter has received the packet. This is not authority acceptance.'
     : 'Save this program’s facts, then file them for staff review. Filing does not require an eligibility approval.';
-  return { workflowState, nextStep, informationRequests, filings };
+  return { workflowState, nextStep, informationRequests, filings, appealStatus,
+    appealRequestCount: reviewRequests.length };
 }
 
 export function createProgramCaseLifecycle({ db, agencyId, store }) {

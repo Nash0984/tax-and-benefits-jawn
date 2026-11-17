@@ -363,7 +363,7 @@ function docsStep() {
     h('p', {}, 'Add a fabricated test pay statement only, never real household data. A configured AI extractor can suggest facts; a caseworker must review the evidence and confirm the monthly amount.'),
     picker,
     h('label', { class: 'button button-secondary', for: 'pay-stub-files', role: 'button' }, state.uploading ? 'Adding...' : 'Add a pay stub'),
-    h('p', { class: 'section-note' }, 'Photos (JPG or PNG) or PDF files, up to 10 MB each. The file is stored in this agency’s separate test workspace.'),
+    h('p', { class: 'section-note' }, 'Photos (JPG or PNG) or PDF files, up to 10 MB each. The file is stored in this agency’s separate test environment.'),
     state.documents.length
       ? h('ul', { class: 'file-list' }, ...state.documents.map((document) => h('li', {}, h('span', {}, document.name), h('span', { class: 'ok' }, 'Added'))))
       : null,
@@ -444,14 +444,14 @@ function ongoingConsentPanel() {
 
 function doneStep() {
   const nextStep = state.residentMode
-    ? h('p', {}, 'Return to your resident workspace to review other linked applications.')
+    ? h('p', {}, 'Return to your applications to review other linked records.')
     : h('p', {}, 'To correct the synthetic review record, ask the person who supplied your access code and provide its number.');
   return h(
     'div',
     { class: 'applicant-block' },
     h('div', { class: 'message message-success' }, h('h1', {}, 'Income evidence received'), h('p', {}, `Synthetic SNAP review record ${state.applicationNumber}`)),
     h('h2', {}, 'What happens next'),
-    h('p', {}, 'Your income evidence is saved in this workspace for staff review. To complete the official SNAP filing, continue through Pennsylvania’s application route. This workflow does not send a decision letter or text message.'),
+    h('p', {}, 'Your income evidence is saved with this application for staff review. To complete the official SNAP filing, continue through Pennsylvania’s application route. This workflow does not send a decision letter or text message.'),
     nextStep,
     ongoingConsentPanel(),
     h('a', { href: '/programs/' }, 'View SNAP and other program pathways'),
@@ -473,7 +473,7 @@ function render() {
 const session = await api('/api/session');
 applyAgencyBranding(session);
 state.agencyName = session.agencyName;
-document.getElementById('agency-title').textContent = `${session.agencyName} Benefits workspace`;
+document.getElementById('agency-title').textContent = `${session.agencyName} Income review`;
 document.getElementById('help-line').textContent = helpContactText(session.helpPhone);
 document.title = `${session.agencyName} · SNAP income review`;
 
@@ -491,7 +491,7 @@ try {
     signOutButton.hidden = false;
     if (linkedNumber) {
       state.residentMode = true;
-      signOutButton.textContent = 'Return to resident workspace';
+      signOutButton.textContent = 'Return to your applications';
     }
     const application = await api(`/api/applications/${state.applicationNumber}`);
     state.consentNotices = application.incomeConsentNotices ?? {};
