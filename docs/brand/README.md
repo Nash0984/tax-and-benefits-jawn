@@ -40,6 +40,10 @@ Do not downgrade to the original 3.0.0 merely to satisfy “3.0.”
 
 ## Durable, portable storage
 
+For the current application-wide review direction, storage locations, and incoming
+inspiration, see [Application design review](application-design-review.md).
+That record does not change this historical kit's approval state.
+
 | File | Responsibility |
 | --- | --- |
 | `identity.json` | Proposed identity, source links, three options and shared values |
