@@ -235,10 +235,10 @@ function staffActions(report, context) {
 }
 
 function reportCard(view, report, applicant, context) {
-  const card = h('article', { class: 'pc-panel pc-renewal-card' },
+  const card = h('article', { class: 'pc-panel pc-renewal-card', 'data-lifecycle-event': report.id },
     h('div', { class: 'pc-panel-head' },
       h('div', {}, h('p', { class: 'pc-kicker' }, report.eventType === 'renewal' ? 'PROGRAM RENEWAL' : 'PROGRAM CHANGE REPORT'),
-        h('h3', {}, `${pretty(report.eventType)} · ${dateTime(report.createdAt)}`)),
+        h('h3', { tabindex: '-1' }, `${pretty(report.eventType)} · ${dateTime(report.createdAt)}`)),
       statusPill(report.status)),
     h('p', { class: 'pc-muted' }, `Report version ${report.version} · Updated ${dateTime(report.updatedAt)}`),
     deadlinePanel(report.deadline),
@@ -366,5 +366,87 @@ export function renderLifecycleDeadlineSettings(catalog) {
   });
   panel.append(form);
   refresh().catch((error) => { panel.querySelector('[role="status"]').textContent = error.message; });
+  return panel;
+}
+
+export function renderProgramLifecycleQueue({ openCase, setStatus }) {
+  const statusFilter = h('select', { id: 'lifecycle-queue-status', class: 'input',
+    'aria-label': 'Filter renewal and change reports by status' },
+  [['all', 'All statuses'], ['draft', 'Draft'], ['submitted', 'Submitted'], ['in_review', 'In review'],
+    ['needs_information', 'Needs information'], ['processed', 'Processed'], ['closed', 'Closed']]
+    .map(([value, label]) => h('option', { value }, label)));
+  const sort = h('select', { id: 'lifecycle-queue-sort', class: 'input',
+    'aria-label': 'Sort renewal and change reports' },
+  [['due_asc', 'Captured due date · soonest first'], ['due_desc', 'Captured due date · latest first'],
+    ['status', 'Status, then due date']]
+    .map(([value, label]) => h('option', { value }, label)));
+  const due = h('select', { id: 'lifecycle-queue-due', class: 'input' },
+    [['all', 'All captured dates'], ['missing', 'No captured due date'], ['past', 'Past captured due date'],
+      ['current', 'Due today or later']].map(([value, label]) => h('option', { value }, label)));
+  const dueFrom = h('input', { id: 'lifecycle-queue-from', class: 'input', type: 'date' });
+  const dueTo = h('input', { id: 'lifecycle-queue-to', class: 'input', type: 'date' });
+  const status = h('p', { role: 'status', class: 'pc-muted', 'aria-live': 'polite' }, 'Loading renewal and change reports…');
+  const list = h('div', { class: 'pc-lifecycle-queue-list' });
+  const panel = h('section', { class: 'pc-panel pc-lifecycle-queue' },
+    h('div', {}, h('h2', {}, 'Renewal and change queue'),
+      h('p', { class: 'pc-muted' }, 'Reports stay attached to their original agency, case, person, and program source. Missing dates are not estimated; past captured dates remain unchanged.')),
+    h('div', { class: 'pc-lifecycle-queue-controls' },
+      field('lifecycle-queue-status', 'Filter by status', statusFilter),
+      field('lifecycle-queue-due', 'Captured due date', due),
+      field('lifecycle-queue-from', 'Due on or after (optional)', dueFrom),
+      field('lifecycle-queue-to', 'Due on or before (optional)', dueTo),
+      field('lifecycle-queue-sort', 'Sort queue', sort)),
+    status, list);
+  let requestVersion = 0;
+  const load = async () => {
+    const version = ++requestVersion;
+    list.replaceChildren();
+    status.textContent = 'Loading renewal and change reports…';
+    try {
+      const query = new URLSearchParams({ status: statusFilter.value, sort: sort.value,
+        due: due.value, dueFrom: dueFrom.value, dueTo: dueTo.value });
+      const result = await api(`/api/program-cases/lifecycle-queue?${query}`);
+      if (version !== requestVersion) return;
+      const events = result.events || [];
+      status.textContent = `${events.length} ${events.length === 1 ? 'report' : 'reports'} in this view.`;
+      list.replaceChildren(...(events.length ? events.map((item) => {
+        const pastDue = item.dueOn && item.dueOn < result.asOf;
+        const dueText = !item.dueOn ? 'No captured due date'
+          : `${pastDue ? 'Past captured due date' : 'Captured due date'} · ${dateLabel(item.dueOn)}`;
+        const button = h('button', { type: 'button', class: 'pc-lifecycle-queue-row',
+          'data-case-id': item.case.id, 'data-event-id': item.id,
+          'aria-label': `Open ${pretty(item.eventType)} for case ${item.case.reference}, ${pretty(item.status)}` },
+        h('strong', {}, `${pretty(item.eventType)} · ${pretty(item.status)}`),
+        h('span', {}, `${item.case.reference} · ${item.case.programCode} · ${item.case.jurisdictionCode}`),
+        h('span', { class: 'pc-lifecycle-queue-meta' }, `Person ${item.case.personId} · Program package ${item.case.packageId}`),
+        h('span', { class: 'pc-lifecycle-queue-meta' }, `Case ${item.case.id} · Agency ${item.agencyId}`),
+        h('span', { class: 'pc-lifecycle-queue-meta' }, dueText),
+        item.deadline ? h('span', { class: 'pc-lifecycle-queue-meta' },
+          `Source: ${item.deadline.citation} · Revision ${item.deadline.revision}`) : null);
+        button.addEventListener('click', () => openCase(item.case.id, item.id));
+        return button;
+      }) : [h('div', { class: 'pc-empty' }, h('strong', {}, 'No renewal or change reports match'),
+        h('p', {}, 'Try another status or refresh this queue later.'))]));
+    } catch (error) {
+      if (version !== requestVersion) return;
+      status.textContent = error.message || 'The renewal and change queue could not be loaded.';
+      list.replaceChildren(h('button', { type: 'button', class: 'button button-secondary',
+        onclick: () => load() }, 'Retry queue'));
+      setStatus(status.textContent, true);
+    }
+  };
+  statusFilter.addEventListener('change', load);
+  sort.addEventListener('change', load);
+  due.addEventListener('change', () => {
+    const missing = due.value === 'missing';
+    dueFrom.disabled = missing;
+    dueTo.disabled = missing;
+    if (missing) { dueFrom.value = ''; dueTo.value = ''; }
+    load();
+  });
+  dueFrom.addEventListener('change', load);
+  dueTo.addEventListener('change', load);
+  panel.append(h('button', { type: 'button', class: 'button button-secondary', onclick: load }, 'Refresh reports'));
+  load();
   return panel;
 }

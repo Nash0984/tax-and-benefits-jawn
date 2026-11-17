@@ -11,7 +11,7 @@ const post = (app, path, body, options = {}) => app.call(path, { method: 'POST',
 
 async function createCase(app, options = {}) {
   const created = await post(app, '/api/program-cases', {
-    packageId: packageValue.id, policyDate: options.policyDate || '2026-11-10',
+    packageId: options.packageId || packageValue.id, policyDate: options.policyDate || '2026-11-10',
   }, options);
   assert.equal(created.status, 201, created.text);
   const saved = await app.call(`/api/program-cases/${created.json.id}/facts`, {
@@ -240,4 +240,101 @@ test('program, agency and person boundaries keep renewals and evidence separate'
   assert.equal((await app.call(`/api/program-cases/${alphaView.id}`, { as: alphaAdmin.cookie })).json.lifecycleEvents.length, 1);
   assert.equal(verifyAuditLog(app.agencyDbs.get('synthetic-demo')).ok, true);
   assert.equal(verifyAuditLog(beta.db).ok, true);
+});
+
+test('staff renewal queue filters by status and keeps captured due dates and exact case bindings', async (t) => {
+  const app = await startTestServer({ multiAgency: true, clock: () => new Date('2026-11-17T12:00:00Z') }); t.after(() => app.close());
+  const staff = await app.signIn('worker');
+  const admin = await app.signIn('tester');
+  const alphaOptions = { as: staff.cookie };
+  const secondPackage = loadPortfolioCatalog().list().find((item) => item.programCode === 'pa_medicaid'
+    && item.id !== packageValue.id && item.current === true);
+  const earliest = await createCase(app, { ...alphaOptions, packageId: secondPackage.id });
+  const middle = await createCase(app, alphaOptions);
+  const withoutDeadline = await createCase(app, { ...alphaOptions, policyDate: '2027-01-01' });
+  assert.equal((await post(app, '/api/admin/program-lifecycle-deadlines',
+    deadline(secondPackage.id, { dueOn: '2026-11-01' }), { as: admin.cookie })).status, 201);
+  assert.equal((await post(app, '/api/admin/program-lifecycle-deadlines',
+    deadline(packageValue.id, { dueOn: '2026-12-15' }), { as: admin.cookie })).status, 201);
+
+  const addRenewal = async (caseView, submit) => {
+    const person = await personFor(app, caseView);
+    const own = `/api/person/program-cases/${caseView.id}`;
+    let event = await post(app, `${own}/lifecycle-events`, { eventType: 'renewal' }, { as: person.cookie });
+    assert.equal(event.status, 201, event.text);
+    if (!submit) return event.json;
+    const path = `${own}/lifecycle-events/${event.json.id}`;
+    event = await app.call(path, { method: 'PUT', as: person.cookie, body: {
+      version: event.json.version, effectiveOn: null, changeCategory: null,
+      summary: 'Synthetic renewal submitted for staff queue review.', facts: { magiIncome: 51000 },
+    } });
+    assert.equal(event.status, 200, event.text);
+    const result = await post(app, `${path}/submit`, { version: event.json.version }, { as: person.cookie });
+    assert.equal(result.status, 200, result.text);
+    return result.json;
+  };
+  const earliestEvent = await addRenewal(earliest, true);
+  const middleEvent = await addRenewal(middle, true);
+  const missingDateEvent = await addRenewal(withoutDeadline, false);
+
+  assert.equal((await app.call('/api/program-cases/lifecycle-queue', { anonymous: true })).status, 401,
+    'applicants and anonymous visitors cannot access the staff queue');
+  const queue = await app.call('/api/program-cases/lifecycle-queue?sort=due_asc', alphaOptions);
+  assert.equal(queue.status, 200, queue.text);
+  assert.deepEqual(queue.json.events.map((item) => item.id), [earliestEvent.id, middleEvent.id, missingDateEvent.id],
+    'missing due dates sort last and dates come from the event snapshots');
+  assert.equal(queue.json.events[0].dueOn, '2026-11-01');
+  assert.equal(queue.json.events[0].deadline.dueOn, '2026-11-01');
+  assert.equal(queue.json.events[2].dueOn, null);
+  assert.equal(queue.json.events[2].deadline, null);
+  assert.deepEqual(queue.json.events.map((item) => item.case.id),
+    [earliest.id, middle.id, withoutDeadline.id]);
+  assert.equal(queue.json.events[0].agencyId, 'synthetic-demo');
+  assert.equal(queue.json.events[0].case.personId, earliest.personId);
+  assert.equal(queue.json.events[0].case.packageId, secondPackage.id);
+  assert.equal(queue.json.events[0].case.packageHash, earliest.package.hash);
+
+  const submitted = await app.call('/api/program-cases/lifecycle-queue?status=submitted&sort=due_desc', alphaOptions);
+  assert.deepEqual(submitted.json.events.map((item) => item.id), [middleEvent.id, earliestEvent.id]);
+  assert.deepEqual((await app.call('/api/program-cases/lifecycle-queue?sort=due_desc', alphaOptions))
+    .json.events.map((item) => item.id), [middleEvent.id, earliestEvent.id, missingDateEvent.id]);
+  const drafts = await app.call('/api/program-cases/lifecycle-queue?status=draft', alphaOptions);
+  assert.deepEqual(drafts.json.events.map((item) => item.id), [missingDateEvent.id]);
+  assert.equal((await app.call('/api/program-cases/lifecycle-queue?status=unknown', alphaOptions)).status, 400);
+  for (const [query, ids] of [
+    ['due=missing', [missingDateEvent.id]], ['due=past', [earliestEvent.id]],
+    ['due=current', [middleEvent.id]],
+    ['dueFrom=2026-11-01&dueTo=2026-11-01', [earliestEvent.id]],
+    ['dueFrom=2026-12-15&dueTo=2026-12-15&status=submitted', [middleEvent.id]],
+  ]) {
+    const filtered = await app.call(`/api/program-cases/lifecycle-queue?${query}`, alphaOptions);
+    assert.equal(filtered.status, 200, filtered.text);
+    assert.deepEqual(filtered.json.events.map((item) => item.id), ids, query);
+  }
+  for (const query of ['sort=invalid', 'due=tomorrow', 'dueFrom=2026-02-30', 'dueTo=invalid',
+    'dueFrom=2026-12-20&dueTo=2026-01-01', "status=submitted%27%20OR%201%3D1"]) {
+    assert.equal((await app.call(`/api/program-cases/lifecycle-queue?${query}`, alphaOptions)).status, 400, query);
+  }
+  const applicant = await personFor(app, earliest);
+  assert.equal((await app.call('/api/program-cases/lifecycle-queue', { as: applicant.cookie })).status, 401);
+  assert.equal((await post(app, '/api/admin/program-lifecycle-deadlines',
+    deadline(secondPackage.id, { dueOn: '2027-01-10', expectedRevision: 1 }), { as: admin.cookie })).status, 201);
+  const retained = (await app.call('/api/program-cases/lifecycle-queue', alphaOptions)).json.events[0];
+  assert.equal(retained.dueOn, '2026-11-01', 'a newer source does not replace an event’s captured due date');
+  assert.equal(retained.deadline.revision, 1);
+  const inReview = await post(app, `/api/program-cases/${earliest.id}/lifecycle-events/${earliestEvent.id}/status`, {
+    version: earliestEvent.version, status: 'in_review', note: 'Begin review from the queue through the existing case workflow.',
+  }, alphaOptions);
+  assert.equal(inReview.status, 200, inReview.text);
+  const byStatus = (await app.call('/api/program-cases/lifecycle-queue?sort=status', alphaOptions)).json.events;
+  assert.deepEqual(byStatus.map((item) => item.status), ['draft', 'in_review', 'submitted']);
+
+  const beta = app.tenants.find((tenant) => tenant.agencyId !== 'synthetic-demo');
+  const betaHost = beta.hostnames[0];
+  const betaStaff = await app.signIn('worker', undefined, betaHost);
+  const betaQueue = await app.call('/api/program-cases/lifecycle-queue', {
+    as: betaStaff.cookie, headers: { host: betaHost },
+  });
+  assert.equal(betaQueue.status, 200, betaQueue.text);
+  assert.deepEqual(betaQueue.json.events, [], 'queue results are isolated to the agency selected for this request');
 });

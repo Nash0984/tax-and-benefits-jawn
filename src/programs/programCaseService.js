@@ -144,6 +144,7 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     },
     attest: (id, body, person) => { syntheticOnly(); return lifecycle.file(id, body, person); },
     listLifecycleDeadlines: renewals.listDeadlines,
+    listLifecycleQueue: renewals.listQueue,
     configureLifecycleDeadline: (body, user) => renewals.configureDeadline(body, user),
     createLifecycleEvent: (id, body, person) => { syntheticOnly(); return renewals.createEvent(id, body, person); },
     saveLifecycleEvent: (id, eventId, body, person) => { syntheticOnly(); return renewals.saveEvent(id, eventId, body, person); },

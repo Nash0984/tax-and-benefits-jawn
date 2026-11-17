@@ -4,6 +4,8 @@
 .pc-layout { max-width: 1320px; margin: 0 auto; padding: 30px 28px 56px; }
 .pc-intro { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding: 3px 0 25px; border-bottom: 1px solid var(--line-strong); }
 .pc-intro > div { max-width: 720px; }
+.pc-intro-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.pc-intro-actions .pc-scope-note { flex: initial; }
 .pc-kicker { color: var(--primary-dark); font-size: 12px; font-weight: 800; letter-spacing: .11em; margin-bottom: 8px; }
 .pc-lede { color: var(--ink-soft); margin-top: 9px; max-width: 60ch; }
 .pc-scope-note { flex: 0 1 350px; padding: 12px 15px; background: var(--warning-tint); border-left: 4px solid var(--warning-line); color: var(--warning-ink); font-size: 13px; line-height: 1.45; }
@@ -104,6 +106,13 @@
 .pc-deadline-source a { display: inline-block; margin-top: 7px; }
 .pc-deadline-admin .pc-form { margin-top: 14px; }
 .pc-deadline-history { border-top: 1px solid var(--line); }
+.pc-lifecycle-queue { display: flex; flex-direction: column; gap: 13px; }
+.pc-lifecycle-queue-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.pc-lifecycle-queue-list { display: flex; flex-direction: column; gap: 8px; }
+.pc-lifecycle-queue-row { width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); text-align: left; cursor: pointer; }
+.pc-lifecycle-queue-row:hover, .pc-lifecycle-queue-row:focus-visible { background: var(--primary-tint); }
+.pc-lifecycle-queue-row > span { display: block; margin-top: 4px; overflow-wrap: anywhere; }
+.pc-lifecycle-queue-meta { color: var(--ink-soft); font-size: 13px; }
 @keyframes pc-pulse { from { opacity: .5; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pc-skeleton { animation: none; } }
 @media (max-width: 760px) {

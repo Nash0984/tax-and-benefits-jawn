@@ -1,7 +1,7 @@
 import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
 import { renderCase } from './program-case-detail.js';
 import { createCaseActions } from './program-case-actions.js';
-import { renderLifecycleDeadlineSettings, renderProgramCaseRenewals } from './program-case-renewals.js';
+import { renderLifecycleDeadlineSettings, renderProgramCaseRenewals, renderProgramLifecycleQueue } from './program-case-renewals.js';
 const applicantMode = new URLSearchParams(location.search).get('applicant') === '1';
 const residentMode = applicantMode && new URLSearchParams(location.search).get('resident') === '1';
 const packageSelectionKey = 'jawn:program-package';
@@ -10,6 +10,7 @@ const rail = document.getElementById('case-rail');
 const content = document.getElementById('case-content');
 const pageStatus = document.getElementById('page-status');
 const signOut = document.getElementById('sign-out');
+const lifecycleQueueToggle = document.getElementById('lifecycle-queue-toggle');
 let catalog = { packages: [] };
 let cases = [];
 let selectedId = new URLSearchParams(location.search).get('case') || '';
@@ -18,6 +19,7 @@ let applicantPerson = null;
 let staffSignoutWired = false;
 let preselectedPackageId = '';
 let activeStaffRole = null;
+let showLifecycleQueue = false;
 const dateToday = () => new Date().toISOString().slice(0, 10);
 const dateTime = (value) => value ? new Date(value).toLocaleString() : 'Not updated';
 const pretty = (value) => String(value || 'in progress').replaceAll('_', ' ');
@@ -90,6 +92,8 @@ function renderRail() {
 }
 
 async function openCase(id) {
+  showLifecycleQueue = false;
+  updateLifecycleQueueToggle();
   selectedId = id;
   renderRail();
   content.replaceChildren(h('section', { class: 'pc-panel pc-loading', 'aria-live': 'polite' },
@@ -107,6 +111,22 @@ async function openCase(id) {
   }
 }
 
+async function openQueueCase(id, eventId) {
+  showLifecycleQueue = false;
+  updateLifecycleQueueToggle();
+  await openCase(id);
+  const report = content.querySelector(`[data-lifecycle-event="${CSS.escape(eventId)}"]`);
+  const heading = report?.querySelector('h3');
+  if (report) {
+    report.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    heading?.focus({ preventScroll: true });
+  }
+}
+
+function updateLifecycleQueueToggle() {
+  lifecycleQueueToggle.textContent = showLifecycleQueue ? 'Back to case workspace' : 'Renewal and change queue';
+}
+
 function showAccessCode(result, id) {
   const applicantUrl = `/program-cases.html?applicant=1&case=${encodeURIComponent(id)}`;
   const panel = h('section', { class: 'pc-panel', role: 'status' },
@@ -120,6 +140,10 @@ function showAccessCode(result, id) {
 }
 
 function renderSelected() {
+  if (showLifecycleQueue && !applicantMode) {
+    content.replaceChildren(renderProgramLifecycleQueue({ openCase: openQueueCase, setStatus }));
+    return;
+  }
   if (!currentCase) {
     renderStartPanel();
     return;
@@ -138,6 +162,10 @@ async function reloadSelectedCase() {
 }
 
 function renderStartPanel() {
+  if (showLifecycleQueue && !applicantMode) {
+    content.replaceChildren(renderProgramLifecycleQueue({ openCase: openQueueCase, setStatus }));
+    return;
+  }
   if (applicantMode) {
     content.replaceChildren(notice('info', 'Your program information', 'Select a case to review or update its facts. Cases remain separate by program; staff make any final decision.'));
     return;
@@ -216,6 +244,14 @@ async function staffStart() {
   try {
     const session = await requireStaff();
     activeStaffRole = session.user?.role || null;
+    lifecycleQueueToggle.hidden = false;
+    lifecycleQueueToggle.onclick = () => {
+      showLifecycleQueue = !showLifecycleQueue;
+      updateLifecycleQueueToggle();
+      if (currentCase) renderSelected();
+      else renderStartPanel();
+    };
+    updateLifecycleQueueToggle();
     try {
       const storedPackageId = sessionStorage.getItem(packageSelectionKey);
       if (!preselectedPackageId && validPackageId(storedPackageId)) preselectedPackageId = storedPackageId;

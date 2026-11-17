@@ -14,6 +14,7 @@ const FILE_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const EVENT_TYPES = new Set(['renewal', 'change_report']);
 const EVENT_STATUSES = new Set(['draft', 'submitted', 'in_review', 'needs_information', 'processed', 'closed']);
+const QUEUE_SORTS = new Set(['due_asc', 'due_desc', 'status']);
 const EVIDENCE_TYPES = new Set(['income', 'household', 'residency', 'identity', 'expense', 'other']);
 const CHANGE_CATEGORIES = new Set(['address', 'income', 'household_composition', 'employment', 'assets', 'other']);
 
@@ -172,6 +173,49 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const rows = db.prepare(`SELECT * FROM program_case_lifecycle_events
       WHERE case_id=? AND agency_id=? ORDER BY created_at DESC,id DESC`).all(caseId, agencyId);
     return rows.map((row) => eventView(row, applicant));
+  }
+
+  function listQueue({ status = 'all', sort = 'due_asc', due = 'all', dueFrom = '', dueTo = '' } = {}) {
+    if (status !== 'all' && !EVENT_STATUSES.has(status)) {
+      fail(400, 'invalid_program_lifecycle_queue_status', 'Choose a supported report status.');
+    }
+    if (!QUEUE_SORTS.has(sort)) fail(400, 'invalid_program_lifecycle_queue_sort', 'Choose a supported queue sort order.');
+    if (!['all', 'missing', 'past', 'current'].includes(due)
+      || (dueFrom !== '' && !validDate(dueFrom)) || (dueTo !== '' && !validDate(dueTo))
+      || (dueFrom && dueTo && dueFrom > dueTo)) {
+      fail(400, 'invalid_program_lifecycle_queue_date', 'Choose valid captured due-date filters and an ordered date range.');
+    }
+    const conditions = ['e.agency_id=?', 'c.agency_id=?'];
+    const params = [agencyId, agencyId];
+    if (status !== 'all') { conditions.push('e.status=?'); params.push(status); }
+    if (due === 'missing') conditions.push('e.due_on IS NULL');
+    if (due === 'past' || due === 'current') {
+      conditions.push(`e.due_on ${due === 'past' ? '<' : '>='} ?`);
+      params.push(now().slice(0, 10));
+    }
+    if (dueFrom) { conditions.push('e.due_on>=?'); params.push(dueFrom); }
+    if (dueTo) { conditions.push('e.due_on<=?'); params.push(dueTo); }
+    const orderBy = sort === 'status'
+      ? 'e.status ASC, (e.due_on IS NULL) ASC, e.due_on ASC, e.updated_at DESC, e.id ASC'
+      : `(e.due_on IS NULL) ASC,
+        e.due_on ${sort === 'due_asc' ? 'ASC' : 'DESC'}, e.updated_at DESC, e.id ASC`;
+    const rows = db.prepare(`SELECT e.id AS event_id,e.case_id,e.agency_id,e.event_type,e.status,e.version,e.effective_on,
+        e.change_category,e.due_on,e.deadline_snapshot_json,e.created_at,e.updated_at,
+        c.reference,c.person_id,c.package_id,c.package_hash,c.program_code,c.jurisdiction_code,c.policy_date
+      FROM program_case_lifecycle_events e
+      JOIN program_cases c ON c.id=e.case_id AND c.agency_id=e.agency_id
+      WHERE ${conditions.join(' AND ')}
+      ORDER BY ${orderBy}`).all(...params);
+    return { asOf: now().slice(0, 10), events: rows.map((row) => ({
+      id: row.event_id, caseId: row.case_id, agencyId: row.agency_id,
+      eventType: row.event_type, status: row.status, version: row.version,
+      effectiveOn: row.effective_on, changeCategory: row.change_category, dueOn: row.due_on,
+      deadline: row.deadline_snapshot_json ? JSON.parse(row.deadline_snapshot_json) : null,
+      createdAt: row.created_at, updatedAt: row.updated_at,
+      case: { id: row.case_id, reference: row.reference, personId: row.person_id, packageId: row.package_id,
+        packageHash: row.package_hash, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
+        policyDate: row.policy_date },
+    })) };
   }
 
   function evaluationFor(row, applicant = false) {
@@ -522,7 +566,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
   }
 
   return {
-    listDeadlines, configureDeadline, caseEvents, createEvent, saveEvent, saveEvidence, submitEvent,
+    listDeadlines, listQueue, configureDeadline, caseEvents, createEvent, saveEvent, saveEvidence, submitEvent,
     reviewEvidence, evaluateEvent, updateStatus, fileFor, expire,
   };
 }

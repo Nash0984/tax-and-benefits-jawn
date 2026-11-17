@@ -9,6 +9,13 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
   route('GET', `${base}/catalog`, async () => ({ status: 200, body: cases.catalog() }));
   route('GET', `${base}/policies`, async () => ({ status: 200, body: cases.policyList() }));
   route('GET', `${base}/deadlines`, async () => ({ status: 200, body: cases.listLifecycleDeadlines() }));
+  route('GET', `${base}/lifecycle-queue`, async (_match, request) => {
+    const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+    return { status: 200, body: cases.listLifecycleQueue({
+      status: query.get('status') ?? 'all', sort: query.get('sort') ?? 'due_asc',
+      due: query.get('due') ?? 'all', dueFrom: query.get('dueFrom') ?? '', dueTo: query.get('dueTo') ?? '',
+    }) };
+  });
   const policies = '/api/admin/program-policies';
   adminRoute('POST', policies, async (_match, request, user) => ({ status: 201, body: cases.policyStage(await readJson(request), user) }));
   adminRoute('POST', '/api/admin/program-lifecycle-deadlines', async (_match, request, user) => ({

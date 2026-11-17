@@ -26,3 +26,9 @@ Mobile overflow checks must compare against the requested device width, not only
 **Why:** Mobile Chromium can expand its layout viewport and shrink the whole page to fit an oversized child. Comparing document width to that expanded inner width falsely passes unreadable layouts. Capturing the first heading can likewise capture a loading screen rather than the requested workflow.
 
 **How to apply:** Assert the configured width and rendered content width agree, inspect the actual captures, and wait for meaningful ready-state controls. Keep horizontal scrolling local to intentional navigation or table containers.
+
+When driving Chromium through DevTools, an Enter key-down needs carriage-return text as well as the Enter key/code to activate a native button reliably.
+
+**Why:** A key-only synthetic event can leave the button focused without activating it, falsely reporting broken application navigation.
+
+**How to apply:** Include `text: '\r'` in Enter key-down events and send key-up separately; verify the resulting page state rather than interpreting focus alone.
