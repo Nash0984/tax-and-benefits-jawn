@@ -21,6 +21,16 @@ let staffSignoutWired = false;
 let preselectedPackageId = '';
 let activeStaffRole = null;
 let showLifecycleQueue = false;
+// Controls only: never retain queue rows or case/person data in this selection.
+let lifecycleQueueSelection = {};
+window.addEventListener('pagehide', () => { lifecycleQueueSelection = {}; });
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted && showLifecycleQueue && !applicantMode) renderSelected();
+});
+const renderLifecycleQueue = () => renderProgramLifecycleQueue({
+  openCase: openQueueCase, setStatus, selection: lifecycleQueueSelection,
+  onSelectionChange: (selection) => { lifecycleQueueSelection = selection; },
+});
 const dateToday = () => new Date().toISOString().slice(0, 10);
 const dateTime = (value) => value ? new Date(value).toLocaleString() : 'Not updated';
 const pretty = (value) => String(value || 'in progress').replaceAll('_', ' ');
@@ -147,7 +157,7 @@ function showAccessCode(result, id) {
 
 function renderSelected() {
   if (showLifecycleQueue && !applicantMode) {
-    content.replaceChildren(renderProgramLifecycleQueue({ openCase: openQueueCase, setStatus }));
+    content.replaceChildren(renderLifecycleQueue());
     return;
   }
   if (!currentCase) {
@@ -169,7 +179,7 @@ async function reloadSelectedCase() {
 
 function renderStartPanel() {
   if (showLifecycleQueue && !applicantMode) {
-    content.replaceChildren(renderProgramLifecycleQueue({ openCase: openQueueCase, setStatus }));
+    content.replaceChildren(renderLifecycleQueue());
     return;
   }
   if (applicantMode) {
@@ -294,6 +304,7 @@ async function staffStart() {
     document.getElementById('caseworker-name').textContent = session.user?.name || session.user?.email || '';
     document.getElementById('policy-link').hidden = false;
     if (!staffSignoutWired) {
+      signOut.addEventListener('click', () => { lifecycleQueueSelection = {}; });
       wireSignOut(signOut);
       staffSignoutWired = true;
     }

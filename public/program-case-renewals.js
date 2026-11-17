@@ -369,7 +369,7 @@ export function renderLifecycleDeadlineSettings(catalog) {
   return panel;
 }
 
-export function renderProgramLifecycleQueue({ openCase, setStatus }) {
+export function renderProgramLifecycleQueue({ openCase, setStatus, selection = {}, onSelectionChange = () => {} }) {
   const statusFilter = h('select', { id: 'lifecycle-queue-status', class: 'input',
     'aria-label': 'Filter renewal and change reports by status' },
   [['all', 'All statuses'], ['draft', 'Draft'], ['submitted', 'Submitted'], ['in_review', 'In review'],
@@ -385,6 +385,14 @@ export function renderProgramLifecycleQueue({ openCase, setStatus }) {
       ['current', 'Due today or later']].map(([value, label]) => h('option', { value }, label)));
   const dueFrom = h('input', { id: 'lifecycle-queue-from', class: 'input', type: 'date' });
   const dueTo = h('input', { id: 'lifecycle-queue-to', class: 'input', type: 'date' });
+  statusFilter.value = selection.status || 'all';
+  sort.value = selection.sort || 'due_asc';
+  due.value = selection.due || 'all';
+  const missingDue = due.value === 'missing';
+  dueFrom.value = missingDue ? '' : selection.dueFrom || '';
+  dueTo.value = missingDue ? '' : selection.dueTo || '';
+  dueFrom.disabled = missingDue;
+  dueTo.disabled = missingDue;
   const status = h('p', { role: 'status', class: 'pc-muted', 'aria-live': 'polite' }, 'Loading renewal and change reports…');
   const list = h('div', { class: 'pc-lifecycle-queue-list' });
   const panel = h('section', { class: 'pc-panel pc-lifecycle-queue' },
@@ -403,8 +411,10 @@ export function renderProgramLifecycleQueue({ openCase, setStatus }) {
     list.replaceChildren();
     status.textContent = 'Loading renewal and change reports…';
     try {
-      const query = new URLSearchParams({ status: statusFilter.value, sort: sort.value,
-        due: due.value, dueFrom: dueFrom.value, dueTo: dueTo.value });
+      const selected = { status: statusFilter.value, sort: sort.value,
+        due: due.value, dueFrom: dueFrom.value, dueTo: dueTo.value };
+      onSelectionChange(selected);
+      const query = new URLSearchParams(selected);
       const result = await api(`/api/program-cases/lifecycle-queue?${query}`);
       if (version !== requestVersion) return;
       const events = result.events || [];
