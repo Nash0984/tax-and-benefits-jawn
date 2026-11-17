@@ -21,14 +21,15 @@ const api = (path) =>
 })()`);
 
 async function selectAgency() {
-  await navigate(`${origin}/`);
+  await navigate(`${origin}/staff-auth.html?entry=choose-agency`);
   await wait('window.Clerk?.loaded && document.querySelector("#workspace-agency")');
   await evaluate(`(() => {
     const select=document.querySelector('#workspace-agency');
     select.value='california-demo';select.dispatchEvent(new Event('change',{bubbles:true}));
-    [...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Open selected agency').click();
   })()`);
-  await wait('document.querySelector("[aria-labelledby=roles-heading]")');
+  await wait(`[...document.querySelectorAll('button')].some(button => button.textContent.trim() === 'Open selected agency')`);
+  await evaluate("[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Open selected agency').click()");
+  await wait('location.pathname === "/staff-auth.html" && document.querySelector("[aria-labelledby=roles-heading]")');
   assert.equal((await api('/api/entry')).value.currentAgencyId, 'california-demo');
 }
 
@@ -53,8 +54,8 @@ async function signInResident(kind) {
     input.value=${JSON.stringify(ticket.token)};input.closest('form').requestSubmit();
   })()`);
   await wait('location.pathname === "/" && window.Clerk?.user');
-  const entry = await api('/api/entry');
-  if (entry.value.currentAgencyId !== 'california-demo') await selectAgency();
+  // Preview agency selection belongs to the current signed-in subject.
+  await selectAgency();
   const staffSession = await api('/api/session');
   assert.equal(staffSession.status, 200);
   assert.equal(staffSession.value.user, null, 'resident identity has no staff grant');
@@ -110,11 +111,11 @@ async function signInResident(kind) {
     assert.ok(['active', 'not_recorded', 'withdrawn'].includes(consentStatus));
     await navigate(`${origin}${application.continueUrl}`);
     await wait(
-      'document.querySelector("#applicant-sign-out")?.textContent === "Return to resident workspace" && !document.querySelector("#applicant-code")',
+      'document.querySelector("#applicant-sign-out")?.textContent === "Return to your applications" && !document.querySelector("#applicant-code")',
     );
     assert.equal(
       await evaluate('document.querySelector("#applicant-sign-out").textContent'),
-      'Return to resident workspace',
+      'Return to your applications',
     );
     await evaluate('document.querySelector("#applicant-sign-out").click()');
     await wait('location.pathname === "/resident"');
@@ -126,7 +127,7 @@ async function signInResident(kind) {
     );
     assert.equal(
       await evaluate('document.querySelector("#sign-out").textContent'),
-      'Return to resident workspace',
+      'Return to your applications',
     );
     assert.equal(
       await api(`/api/person/program-cases/${encodeURIComponent(application.id)}`).then(
