@@ -74,6 +74,19 @@ test('repeated acquisition is bounded, agency-scoped and retains evidence and th
   assert.equal(verifyAuditLog(db).ok, true);
 });
 
+test('notice and information browser journeys keep separate, stable synthetic cases', (t) => {
+  const db = setup(t);
+  const information = acquire(db);
+  const notice = acquireDevelopmentBrowserCase({ db, agencyId: 'california-demo', purpose: 'notice' });
+  assert.notEqual(notice.id, information.id);
+  assert.equal(acquireDevelopmentBrowserCase({ db, agencyId: 'california-demo', purpose: 'notice' }).id, notice.id);
+  assert.equal(count(db), 2);
+  assert.throws(() => acquireDevelopmentBrowserCase({ db, agencyId: 'california-demo', purpose: 'unknown' }),
+    /registered synthetic browser journey/);
+  assert.equal(count(db), 2);
+  assert.equal(verifyAuditLog(db).ok, true);
+});
+
 test('unregistered cases cannot be adopted and mismatched ownership cannot create replacements', (t) => {
   const db = setup(t);
   const first = acquire(db);

@@ -8,6 +8,7 @@ import { browserDriver } from './browser/driver.js';
 import { developmentBrowserCase } from './browser/developmentCase.js';
 import { checkStaffDestinations, openInformationJourney, respondToInformationJourney,
   verifyRenewalChangeJourney, checkDirectoryWayfinding } from './browser/workflowJourneys.js';
+import { approveNoticeJourney, prepareNoticeJourney, readNoticeAsResident } from './browser/noticeJourney.js';
 import { clerkClient } from '@clerk/express';
 import {
   assertDevelopmentProvisioning, developmentAccount, developmentResidentAccount,
@@ -21,9 +22,9 @@ const browser = await browserDriver();
 const { evaluate, navigate, wait, responsive, screenshot, send } = browser;
 let applicantCodeUsed = false;
 let programAccess;
-const api = (path, body) => evaluate(`(async () => {
+const api = (path, body, method = 'POST') => evaluate(`(async () => {
   const response=await fetch(${JSON.stringify(path)}, {credentials:'include',cache:'no-store',
-    ${body === undefined ? '' : `method:'POST',headers:{'content-type':'application/json'},body:${JSON.stringify(JSON.stringify(body))},`}
+    ${body === undefined ? '' : `method:${JSON.stringify(method)},headers:{'content-type':'application/json'},body:${JSON.stringify(JSON.stringify(body))},`}
   }); let value;try{value=await response.json();}catch{}return {status:response.status,value};
 })()`);
 
@@ -162,6 +163,9 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await screenshot('live-development-caseworker-390');
   await checkStaffDestinations(browser, origin);
+  const noticeJourney = await prepareNoticeJourney(
+    browser, origin, api, developmentBrowserCase('california-demo', 'notice'),
+  );
   const browserCase = developmentBrowserCase('california-demo');
   programAccess = await openInformationJourney(browser, origin, api, browserCase);
   // Simulate a browser run stopping immediately after request creation. Resume
@@ -179,6 +183,7 @@ try {
   console.log('PASS: registered development program case reused; interrupted information request resumed without duplication; information response, renewal draft and change-report staff review verified.');
   await signOut();
 
+  let noticeAccess;
   for (const kind of ['administrator', 'agency-owner']) {
     const current = await signIn(kind);
     assert.equal(current.user.isOwner, kind === 'agency-owner');
@@ -190,6 +195,9 @@ try {
     await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await screenshot(`live-development-${kind}-390`);
     if (kind === 'administrator') await checkStaffDestinations(browser, origin, true);
+    if (kind === 'administrator') {
+      noticeAccess = await approveNoticeJourney(browser, origin, api, noticeJourney);
+    }
     await signOut();
   }
 
@@ -220,8 +228,11 @@ try {
   await signOut();
   await signInResident('resident-income');
   await signInResident('resident-program-case');
+  // A prior signed-in identity's agency selection is not reused for this person-code journey.
+  await selectAgency();
+  await readNoticeAsResident(browser, origin, api, noticeAccess);
   assert.equal(browser.exceptions.length, 0, 'No browser runtime exceptions');
-  console.log('PASS: real Clerk sign-up form and resident/staff sign-in; resident income/program workspaces and account controls; caseworker/admin/agency-owner screens; role navigation, keyboard menu, directory reload/back/forward; program information request/response; applicant renewal draft/resume and change-report submission; staff review and agency isolation; 390/768/1280px. Owner-console authentication and partner signed submission are not covered by this browser run.');
+  console.log('PASS: real Clerk sign-up form and resident/staff sign-in; resident income/program workspaces and account controls; caseworker/admin/agency-owner screens; role navigation, keyboard menu, directory reload/back/forward; program information request/response; applicant renewal draft/resume and change-report submission; staff review and agency isolation; staff-authored, independently approved notice publication and resident view receipt; 390/768/1280px. Owner-console authentication and partner signed submission are not covered by this browser run.');
 } finally {
   try { await evaluate('window.Clerk?.user ? window.Clerk.signOut() : null'); } catch { /* browser may have navigated */ }
   await browser.close();
