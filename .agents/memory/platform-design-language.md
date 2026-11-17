@@ -164,3 +164,13 @@ successful focused checks as a sufficient industry-standard bar.
 role transition in the running application, and report feature-level completion
 separately from whole-product and release readiness. Respect an explicit no-go
 decision; do not make a major runtime-library change without approval.
+
+Keep the current redesign as a starting point, subject to government-service
+usability scrutiny rather than treating visual approval as product acceptance.
+
+**Why:** The owner said the redesign is acceptable but needs scrutiny for govtech.
+
+**How to apply:** Evaluate task completion, administrative burden, accessibility,
+plain language, jurisdiction clarity, and role-specific navigation against
+official USWDS guidance and comparable public-service journeys. Preserve
+capabilities and distinguish visual preference from verified usability.
