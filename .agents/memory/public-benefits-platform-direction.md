@@ -126,3 +126,23 @@ an earlier code-only selection.
 it as an optional secure case-linking/access mechanism rather than account
 equivalence. Keep resident accounts agency-scoped and case permissions explicit;
 do not infer access to a household or another program from authentication alone.
+
+The owner describes this as a modular public-benefits platform: AI assistance,
+plain-language guidance, language access, administrative-burden reduction,
+rule-linked training, and QC should connect through the case lifecycle as
+independent capabilities rather than compete with or replace it. Ground policy
+and workflow behavior in cited authoritative sources and real program
+applications; do not invent deadlines, required actions, or legal standards.
+The owner also mentioned gamification for “PR reduction” and referred to an
+end-to-end “Chorus and Butler core”; clarify those terms before implementing a
+specific metric or module contract.
+
+**Why:** The owner clarified that the operational casework is a shared foundation
+for multiple independently integrated modules, and that prescribed government
+actions must be based on researched standards rather than agent inference.
+
+**How to apply:** Build reusable, scoped interfaces around the case lifecycle,
+keep modules auditable and optional where appropriate, and verify policy claims
+against the correct program/jurisdiction sources before encoding them. Surface
+unresolved requirements for owner input instead of guessing, especially the
+meaning of PR reduction and the Chorus/Butler integration boundary.

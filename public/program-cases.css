@@ -90,6 +90,20 @@
 .pc-package-row { border-top: 1px solid var(--line); padding: 12px 0; }
 .pc-package-row summary { cursor: pointer; color: var(--primary-dark); font-weight: 700; }
 .pc-package-row p { margin-top: 7px; }
+.pc-renewals { display: flex; flex-direction: column; gap: 15px; min-width: 0; }
+.pc-renewal-card { display: flex; flex-direction: column; gap: 14px; }
+.pc-renewal-start { padding: 0 2px; }
+.pc-renewal-form, .pc-renewal-upload { padding: 14px; border: 1px solid var(--line); background: var(--ground); border-radius: 6px; }
+.pc-renewal-form textarea { min-height: 5rem; }
+.pc-renewal-evidence { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pc-renewal-evidence-row { display: flex; flex-direction: column; gap: 8px; padding: 13px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.pc-renewal-evidence-row a { align-self: flex-start; }
+.pc-renewal-staff-actions { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pc-renewal-evaluation, .pc-deadline-source { padding: 13px 15px; border-left: 4px solid var(--agency-accent); background: var(--surface-soft); overflow-wrap: anywhere; }
+.pc-renewal-evaluation > p, .pc-deadline-source > p { margin-top: 6px; }
+.pc-deadline-source a { display: inline-block; margin-top: 7px; }
+.pc-deadline-admin .pc-form { margin-top: 14px; }
+.pc-deadline-history { border-top: 1px solid var(--line); }
 @keyframes pc-pulse { from { opacity: .5; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pc-skeleton { animation: none; } }
 @media (max-width: 760px) {

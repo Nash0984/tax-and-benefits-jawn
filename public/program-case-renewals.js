@@ -1,0 +1,370 @@
+import { api, h } from './shared.js';
+
+const dateLabel = (value) => value
+  ? new Date(`${value.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })
+  : 'No sourced due date';
+const dateTime = (value) => value ? new Date(value).toLocaleString() : 'Not recorded';
+const pretty = (value) => String(value || 'in progress').replaceAll('_', ' ');
+const field = (id, label, control, hint) => h('div', { class: 'field' },
+  h('label', { for: id }, label, control?.required ? h('span', {}, ' (required)') : null),
+  control, hint ? h('span', { class: 'hint' }, hint) : null);
+
+function requestPath(caseId, applicant, eventId = '') {
+  return `/api/${applicant ? 'person/' : ''}program-cases/${encodeURIComponent(caseId)}${eventId
+    ? `/lifecycle-events/${encodeURIComponent(eventId)}` : '/lifecycle-events'}`;
+}
+
+function factControl(definition, value, caseId, eventId) {
+  const id = `renewal-${caseId}-${eventId}-${definition.name}`.replace(/[^a-zA-Z0-9_-]/g, '-');
+  if (definition.type === 'Bool') {
+    return { id, control: h('select', { class: 'input input-wide', id, name: definition.name },
+      h('option', { value: '' }, 'No change reported'),
+      h('option', { value: 'true', selected: value === true }, 'Yes'),
+      h('option', { value: 'false', selected: value === false }, 'No')) };
+  }
+  const control = h('input', { class: 'input input-wide', id, name: definition.name,
+    type: definition.type === 'Int' ? 'number' : 'text',
+    ...(definition.type === 'Int' ? { step: '1', min: String(definition.minimum ?? 0), inputmode: 'numeric' } : {}),
+    ...(value !== undefined && value !== null && value !== '' ? { value: String(value) } : {}),
+    maxlength: definition.type === 'String' ? '120' : undefined });
+  return { id, control };
+}
+
+function editableFacts(view, report, caseId) {
+  const renewal = report.eventType === 'renewal';
+  return (view.package?.requiredFacts || []).filter((definition) => definition.editableByApplicant === true)
+    .map((definition) => {
+      const value = Object.hasOwn(report.facts || {}, definition.name)
+        ? report.facts[definition.name]
+        : renewal ? view.facts?.[definition.name] : undefined;
+      const { id, control } = factControl(definition, value, caseId, report.id);
+      return { definition, id, control };
+    });
+}
+
+function statusPill(status) {
+  return h('span', { class: 'pc-pill' }, pretty(status));
+}
+
+function deadlinePanel(deadline) {
+  if (!deadline) return h('p', { class: 'message message-warning' },
+    'No due date is configured for this program and event. Staff should confirm the applicable deadline from an approved source; none is inferred.');
+  const overdue = deadline.dueOn < new Date().toISOString().slice(0, 10);
+  return h('div', { class: 'pc-deadline-source' },
+    h('strong', {}, `Configured due date: ${dateLabel(deadline.dueOn)}`),
+    overdue ? h('p', { class: 'message message-warning' }, 'This configured date has passed. Confirm the current program instructions with staff; this app does not infer an extension or benefit outcome.') : null,
+    h('p', {}, `${deadline.citation} · Source revision ${deadline.revision}`),
+    h('p', {}, deadline.sourceExcerpt),
+    h('a', { href: deadline.sourceUrl, target: '_blank', rel: 'noreferrer' }, 'Open cited source'));
+}
+
+function priorHistory(report) {
+  const decisions = report.prior?.decisions || [];
+  const evaluations = report.prior?.evaluations || [];
+  return h('details', { class: 'pc-package-row' },
+    h('summary', {}, `Prior program history · ${decisions.length} determinations · ${evaluations.length} evaluation records`),
+    decisions.length ? h('ol', {}, decisions.map((item) => h('li', {},
+      `${item.decision.decision || 'Recorded'} · ${dateTime(item.createdAt)} · ${item.decision.note || 'No note retained.'}`)))
+      : h('p', { class: 'pc-muted' }, 'No prior staff determinations are recorded for this program case.'),
+    evaluations.map((item) => h('details', { class: 'pc-history' },
+      h('summary', {}, `Retained source proof · ${item.status} · ${dateTime(item.createdAt)}`),
+      h('p', { class: 'pc-source' }, `Input ${item.inputHash} · rules ${item.ruleHash}`),
+      item.result ? h('pre', { class: 'pc-pre' }, JSON.stringify(item.result, null, 2)) : null)));
+}
+
+function evidencePanel(report, applicant, context) {
+  const { caseId, refresh, setStatus } = context;
+  const rows = (report.evidence || []).map((file) => {
+    const link = h('a', { href: requestPath(caseId, applicant, report.id) + `/evidence/${encodeURIComponent(file.id)}/file` },
+      `${file.name} · ${Math.ceil(file.sizeBytes / 1024)} KB`);
+    const evidenceRow = h('article', { class: 'pc-renewal-evidence-row' },
+      h('strong', {}, `${pretty(file.type)} · ${pretty(file.status)}`), link,
+      h('p', { class: 'pc-source' }, `Expires ${dateTime(file.expiresAt)} · SHA-256 ${file.sha256}`));
+    if (!applicant) {
+      const noteId = `evidence-note-${file.id}`;
+      const statusId = `evidence-status-${file.id}`;
+      const note = h('textarea', { id: noteId, class: 'input input-wide', minlength: '5', maxlength: '1000', required: true,
+        'aria-label': `Review note for ${file.name}` });
+      const disposition = h('select', { id: statusId, class: 'input', 'aria-label': `Evidence status for ${file.name}` },
+        h('option', { value: 'accepted' }, 'Evidence is reviewable'),
+        h('option', { value: 'needs_correction' }, 'Ask for a clearer copy'));
+      const button = h('button', { class: 'button button-secondary', type: 'button' }, 'Save evidence review');
+      button.addEventListener('click', () => context.perform(button, async () => {
+        await api(requestPath(caseId, false, report.id) + `/evidence/${encodeURIComponent(file.id)}/review`, {
+          method: 'POST', body: { version: report.version, evidenceStatus: disposition.value, note: note.value.trim() },
+        });
+      }));
+      evidenceRow.append(h('div', { class: 'pc-field-grid' }, field(statusId, 'Review status', disposition),
+        field(noteId, 'Staff review note', note)), button);
+      if (file.review) evidenceRow.append(h('p', { class: 'pc-muted' }, `Staff note: ${file.review.note}`));
+    } else if (file.review?.note) evidenceRow.append(h('p', { class: 'pc-muted' }, file.review.note));
+    return evidenceRow;
+  });
+  const section = h('div', { class: 'pc-renewal-evidence' },
+    h('h4', {}, `Evidence files (${rows.length})`),
+    rows.length ? rows : h('p', { class: 'pc-empty' }, 'No files were attached. Evidence is optional unless the agency asks for it.'));
+  if (applicant && ['draft', 'needs_information'].includes(report.status)) {
+    const kind = h('select', { class: 'input', required: true, 'aria-label': 'Evidence category' },
+      h('option', { value: '' }, 'Choose evidence category'),
+      ...['income', 'household', 'residency', 'identity', 'expense', 'other']
+        .map((type) => h('option', { value: type }, pretty(type))));
+    kind.id = 'renewal-evidence-type';
+    const file = h('input', { id: 'renewal-evidence-file', type: 'file', accept: '.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg',
+      required: true, 'aria-label': 'Choose a PDF or image' });
+    const button = h('button', { class: 'button button-secondary', type: 'submit' }, 'Add evidence file');
+    const form = h('form', { class: 'pc-form pc-renewal-upload' },
+      h('p', { class: 'pc-muted' }, 'Fields marked required must be completed. Files are limited to PDF, PNG or JPEG and are automatically removed after seven days in this synthetic development workspace.'),
+      h('div', { class: 'pc-field-grid' }, field(kind.id, 'Evidence category', kind), field(file.id, 'Choose a PDF or image', file)), button);
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const upload = file.files?.[0];
+      if (!upload) return;
+      await context.perform(button, async () => {
+        await api(requestPath(caseId, true, report.id) + '/evidence', {
+          method: 'POST', rawBody: upload,
+          headers: { 'content-type': upload.type || 'application/octet-stream',
+            'x-file-name': encodeURIComponent(upload.name), 'x-evidence-type': kind.value },
+        });
+        await refresh();
+      });
+    });
+    section.append(form);
+  }
+  return section;
+}
+
+function applicantForm(view, report, context) {
+  const { caseId } = context;
+  const facts = editableFacts(view, report, caseId);
+  const category = report.eventType === 'change_report'
+    ? h('select', { id: `renewal-category-${report.id}`, class: 'input' },
+      h('option', { value: '' }, 'Choose a change type'),
+      ...[['address', 'Address or residence'], ['income', 'Income'], ['household_composition', 'Household members'],
+        ['employment', 'Employment'], ['assets', 'Assets or resources'], ['other', 'Other']]
+        .map(([value, label]) => h('option', { value, selected: report.changeCategory === value }, label)))
+    : null;
+  const summary = h('textarea', { id: `renewal-summary-${report.id}`, class: 'input input-wide', maxlength: '2000',
+    placeholder: report.eventType === 'renewal' ? 'Add context for your renewal, if needed' : 'Describe what changed' },
+  report.summary || '');
+  const effective = h('input', { id: `renewal-effective-${report.id}`, class: 'input', type: 'date',
+    value: report.effectiveOn || '' });
+  const form = h('form', { class: 'pc-form pc-renewal-form' },
+    h('h4', {}, report.eventType === 'renewal' ? 'Review this program’s reported information' : 'Report information that changed'),
+    h('p', { class: 'pc-muted' }, 'Only this program case is used. Other program records and documents are not copied.'),
+    h('p', { class: 'pc-muted' }, 'Fields marked required must be completed. You can save a draft and return later.'),
+    report.eventType === 'change_report' ? field(`renewal-effective-${report.id}`, 'Date the change took effect (required to submit)', effective, 'Use the actual date the change began; an uncertain date can be left for staff to clarify.') : null,
+    category ? field(`renewal-category-${report.id}`, 'Type of change (required to submit)', category) : null,
+    field(`renewal-summary-${report.id}`, 'Description (optional)', summary),
+    facts.length ? h('div', { class: 'pc-field-grid' }, facts.map(({ definition, id, control }) =>
+      field(id, definition.name.replace(/([a-z])([A-Z])/g, '$1 $2'), control,
+        report.eventType === 'renewal' ? 'Confirm or update this reported fact for this program.' : 'Leave blank if this fact did not change.')))
+      : h('p', { class: 'message message-warning' }, 'This source package has no applicant-editable fact fields. Staff will review any written report.'),
+    h('div', { class: 'pc-actions' },
+      h('button', { type: 'submit', class: 'button button-secondary' }, 'Save and continue'),
+      ['draft', 'needs_information'].includes(report.status)
+        ? h('button', { type: 'button', class: 'button', onclick: () => context.perform(form.querySelector('[type=button]'), async () => {
+          await saveAndSubmit();
+        }) }, 'Submit for staff review') : null));
+  const collectFacts = () => Object.fromEntries(facts.flatMap(({ definition, control }) => {
+    const value = control.value;
+    if (value === '') return [];
+    if (definition.type === 'Bool') return [[definition.name, value === 'true']];
+    if (definition.type === 'Int') {
+      if (!Number.isSafeInteger(Number(value))) return [];
+      return [[definition.name, Number(value)]];
+    }
+    return [[definition.name, value]];
+  }));
+  const save = async () => api(requestPath(caseId, true, report.id), {
+    method: 'PUT', body: { version: report.version, effectiveOn: effective.value || null,
+      changeCategory: category?.value || null,
+      summary: summary.value.trim(), facts: collectFacts() },
+  });
+  const saveAndSubmit = async () => {
+    if (report.eventType === 'change_report') {
+      effective.required = true;
+      category.required = true;
+      const valid = form.reportValidity();
+      effective.required = false;
+      category.required = false;
+      if (!valid) return;
+    }
+    const updated = await save();
+    await api(requestPath(caseId, true, report.id) + '/submit', { method: 'POST', body: { version: updated.version } });
+    await context.refresh();
+  };
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    await context.perform(button, save);
+  });
+  return form;
+}
+
+function staffActions(report, context) {
+  const { caseId } = context;
+  const panel = h('div', { class: 'pc-renewal-staff-actions' });
+  const button = (label, status, noteText) => {
+    const noteId = `lifecycle-note-${report.id}-${status}`;
+    const note = h('textarea', { id: noteId, class: 'input input-wide', minlength: '10', maxlength: '1500',
+      required: true, placeholder: 'Record what was reviewed and what happens next.' });
+    const submit = h('button', { type: 'button', class: 'button button-secondary' }, label);
+    submit.addEventListener('click', () => context.perform(submit, async () => {
+      await api(requestPath(caseId, false, report.id) + '/status', { method: 'POST',
+        body: { version: report.version, status, note: note.value.trim() } });
+    }));
+    panel.append(h('div', { class: 'pc-field-grid' }, field(noteId, noteText, note)), submit);
+  };
+  if (report.status === 'submitted') button('Start staff review', 'in_review', 'Staff review note');
+  if (report.status === 'submitted' || report.status === 'in_review') {
+    const evaluate = h('button', { class: 'button button-secondary', type: 'button' }, 'Refresh program rule check');
+    evaluate.addEventListener('click', () => context.perform(evaluate, async () => {
+      await api(requestPath(caseId, false, report.id) + '/evaluate', { method: 'POST', body: { version: report.version } });
+    }));
+    panel.append(evaluate);
+  }
+  if (['submitted', 'in_review', 'processed'].includes(report.status)) button('Request more information', 'needs_information', 'What is needed?');
+  const allEvidenceReviewed = (report.evidence || []).every((item) => ['accepted', 'expired'].includes(item.status));
+  if (report.status === 'in_review' && report.evaluation?.current && allEvidenceReviewed) {
+    button('Mark staff processing complete', 'processed', 'Staff processing note');
+  }
+  if (['submitted', 'in_review', 'needs_information', 'processed'].includes(report.status)) {
+    button('Close this follow-up', 'closed', 'Closure note');
+  }
+  return panel;
+}
+
+function reportCard(view, report, applicant, context) {
+  const card = h('article', { class: 'pc-panel pc-renewal-card' },
+    h('div', { class: 'pc-panel-head' },
+      h('div', {}, h('p', { class: 'pc-kicker' }, report.eventType === 'renewal' ? 'PROGRAM RENEWAL' : 'PROGRAM CHANGE REPORT'),
+        h('h3', {}, `${pretty(report.eventType)} · ${dateTime(report.createdAt)}`)),
+      statusPill(report.status)),
+    h('p', { class: 'pc-muted' }, `Report version ${report.version} · Updated ${dateTime(report.updatedAt)}`),
+    deadlinePanel(report.deadline),
+    report.effectiveOn ? h('p', {}, `Effective date reported: ${dateLabel(report.effectiveOn)}`) : null,
+    report.changeCategory ? h('p', {}, `Change type: ${pretty(report.changeCategory)}`) : null,
+    report.summary ? h('p', {}, report.summary) : null,
+    applicant && report.status === 'needs_information'
+      ? h('div', { class: 'message message-warning' }, 'Staff asked for more information. Update this draft and submit it again for review.') : null,
+    !applicant && report.staffNote ? h('div', { class: 'message message-info' }, h('strong', {}, 'Staff review note'), h('p', {}, report.staffNote)) : null,
+    report.evaluation ? h('div', { class: 'pc-renewal-evaluation' },
+      h('strong', {}, `Program rule check · ${report.evaluation.current ? 'current' : 'out of date'} · ${report.evaluation.status}`),
+      h('p', { class: 'pc-muted' }, 'This check is not an eligibility determination. Authorized staff must make any benefits decision.'),
+      report.evaluation.result?.ruleChecks?.map((check) => h('p', {}, `${check.met ? 'Met' : 'Not met'} · ${check.ruleName}`)),
+      report.evaluation.errorCode ? h('p', { class: 'message message-warning' }, `Last check could not finish (${report.evaluation.errorCode}).`) : null) : null);
+  if (applicant && ['draft', 'needs_information'].includes(report.status)) card.append(applicantForm(view, report, context));
+  card.append(evidencePanel(report, applicant, context));
+  if (applicant && report.submittedSnapshot) card.append(h('details', { class: 'pc-package-row' },
+    h('summary', {}, 'Submitted version'),
+    h('p', {}, `Submitted ${dateTime(report.submittedSnapshot.updatedAt)}. The original report remains in the history.`),
+    report.submittedSnapshot.summary ? h('p', {}, report.submittedSnapshot.summary) : null));
+  if (report.prior) card.append(priorHistory(report));
+  if (!applicant && report.status !== 'closed') card.append(staffActions(report, context));
+  if (report.revisions?.length) card.append(h('details', { class: 'pc-package-row' },
+    h('summary', {}, `Retained report history (${report.revisions.length} revisions)`),
+    report.revisions.map((revision) => h('p', { class: 'pc-source' },
+      `Version ${revision.version} · ${pretty(revision.action)} · ${dateTime(revision.createdAt)}`))));
+  return card;
+}
+
+export function renderProgramCaseRenewals(view, { applicant, refresh, setStatus }) {
+  const caseId = view.id;
+  const context = {
+    caseId, refresh, setStatus,
+    async perform(button, task) {
+      if (!button || button.disabled) return;
+      button.disabled = true;
+      setStatus('Saving renewal or change-report work…');
+      try {
+        await task();
+        await refresh();
+        setStatus('Renewal or change-report work saved.');
+      } catch (error) {
+        setStatus(error.message || 'The action did not finish. Your saved report remains available.', true);
+      } finally {
+        button.disabled = false;
+      }
+    },
+  };
+  const events = view.lifecycleEvents || [];
+  const section = h('section', { class: 'pc-renewals' },
+    h('div', { class: 'pc-panel' }, h('h3', {}, applicant ? 'Renewals and changes for this program' : 'Renewal and change-report work'),
+      h('p', { class: 'pc-muted' }, 'Each report belongs to this program case only. Filing records information for review; it does not change benefits or send information to an authority.')),
+    applicant ? h('div', { class: 'pc-actions pc-renewal-start' },
+      h('button', { type: 'button', class: 'button button-secondary', onclick: (event) => context.perform(event.target, async () => {
+        await api(requestPath(caseId, true), { method: 'POST', body: { eventType: 'renewal' } });
+      }) }, 'Start a renewal'),
+      h('button', { type: 'button', class: 'button button-secondary', onclick: (event) => context.perform(event.target, async () => {
+        await api(requestPath(caseId, true), { method: 'POST', body: { eventType: 'change_report' } });
+      }) }, 'Report a change'))
+      : null,
+    events.length ? events.map((report) => reportCard(view, report, applicant, context))
+      : h('div', { class: 'pc-panel pc-empty' }, h('strong', {}, applicant ? 'No renewal or change reports yet' : 'No renewal or change reports in this case'),
+        h('p', {}, applicant ? 'Start a renewal or report a change for this program. Drafts can be resumed later.' : 'Applicant-submitted program reports will appear here for staff review.')));
+  return section;
+}
+
+export function renderLifecycleDeadlineSettings(catalog) {
+  const panel = h('section', { class: 'pc-panel pc-deadline-admin' }, h('h3', {}, 'Sourced renewal and change due dates'),
+    h('p', { class: 'pc-muted' }, 'Add an effective-dated due date for one source package. The source link and excerpt are retained with every report; no deadline is inferred.'),
+    h('p', { role: 'status', class: 'pc-muted' }, 'Loading configured deadlines…'));
+  const packages = (catalog.packages || []).filter((item) => item.current === true);
+  const packageSelect = h('select', { class: 'input input-wide', required: true, id: 'lifecycle-deadline-package' },
+    h('option', { value: '' }, 'Choose source package'),
+    packages.map((item) => h('option', { value: item.id }, `${item.programCode} · ${item.jurisdictionCode}`)));
+  const eventSelect = h('select', { class: 'input', required: true, id: 'lifecycle-deadline-event' },
+    h('option', { value: 'renewal' }, 'Renewal'),
+    h('option', { value: 'change_report' }, 'Change report'));
+  const effectiveFrom = h('input', { id: 'deadline-effective-from', class: 'input', type: 'date', required: true });
+  const effectiveTo = h('input', { id: 'deadline-effective-to', class: 'input', type: 'date' });
+  const dueOn = h('input', { id: 'deadline-due-on', class: 'input', type: 'date', required: true });
+  const citation = h('input', { id: 'deadline-citation', class: 'input input-wide', maxlength: '500', required: true });
+  const sourceUrl = h('input', { id: 'deadline-source-url', class: 'input input-wide', type: 'url', placeholder: 'https://…', required: true });
+  const sourceExcerpt = h('textarea', { id: 'deadline-source-excerpt', class: 'input input-wide', minlength: '10', maxlength: '1200', required: true });
+  const revisions = h('div', { class: 'pc-deadline-history' });
+  const form = h('form', { class: 'pc-form' },
+    h('div', { class: 'pc-field-grid' },
+      field('lifecycle-deadline-package', 'Program source package', packageSelect),
+      field('lifecycle-deadline-event', 'Report type', eventSelect),
+      field('deadline-effective-from', 'Applies to case policy dates from', effectiveFrom),
+      field('deadline-effective-to', 'Through date (optional)', effectiveTo),
+      field('deadline-due-on', 'Due date shown to the applicant', dueOn),
+      field('deadline-citation', 'Citation or policy title', citation),
+      field('deadline-source-url', 'Official source URL', sourceUrl),
+      field('deadline-source-excerpt', 'Relevant source excerpt', sourceExcerpt)),
+    h('button', { class: 'button', type: 'submit' }, 'Add sourced due date version'),
+    revisions);
+  let deadlines = [];
+  const refresh = async () => {
+    const result = await api('/api/program-cases/deadlines');
+    deadlines = result.deadlines || [];
+    panel.querySelector('[role="status"]').textContent = `${deadlines.length} sourced due-date versions configured.`;
+    revisions.replaceChildren(...deadlines.map((item) => h('details', { class: 'pc-package-row' },
+      h('summary', {}, `${item.eventType.replaceAll('_', ' ')} · ${item.packageId} · revision ${item.revision} · due ${dateLabel(item.dueOn)}`),
+      h('p', {}, `Applies to case dates ${dateLabel(item.effectiveFrom)} through ${item.effectiveTo ? dateLabel(item.effectiveTo) : 'no end date'}`),
+      h('p', {}, item.citation), h('p', {}, item.sourceExcerpt),
+      h('a', { href: item.sourceUrl, target: '_blank', rel: 'noreferrer' }, 'Open cited source'))));
+  };
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+      const currentRevision = deadlines.filter((item) => item.packageId === packageSelect.value && item.eventType === eventSelect.value)
+        .reduce((highest, item) => Math.max(highest, item.revision), 0);
+      await api('/api/admin/program-lifecycle-deadlines', { method: 'POST', body: {
+        packageId: packageSelect.value, eventType: eventSelect.value, expectedRevision: currentRevision,
+        effectiveFrom: effectiveFrom.value, effectiveTo: effectiveTo.value || null, dueOn: dueOn.value,
+        citation: citation.value.trim(), sourceUrl: sourceUrl.value.trim(), sourceExcerpt: sourceExcerpt.value.trim(),
+      } });
+      form.reset();
+      await refresh();
+    } catch (error) {
+      panel.querySelector('[role="status"]').textContent = error.message;
+    } finally { button.disabled = false; }
+  });
+  panel.append(form);
+  refresh().catch((error) => { panel.querySelector('[role="status"]').textContent = error.message; });
+  return panel;
+}

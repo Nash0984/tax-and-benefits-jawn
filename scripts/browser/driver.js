@@ -22,6 +22,7 @@ export async function browserDriver() {
   let sequence = 0;
   const pending = new Map();
   const exceptions = [];
+  const navigationWaiters = [];
   socket.onmessage = ({ data }) => {
     const value = JSON.parse(data);
     if (value.id) {
@@ -31,6 +32,11 @@ export async function browserDriver() {
       if (value.error) entry.reject(new Error(value.error.message)); else entry.resolve(value.result);
     } else if (value.method === 'Runtime.exceptionThrown') {
       exceptions.push(value.params.exceptionDetails.exception?.description || value.params.exceptionDetails.text);
+    } else if (value.method === 'Page.loadEventFired') {
+      for (const waiter of navigationWaiters.splice(0)) {
+        clearTimeout(waiter.timer);
+        waiter.resolve();
+      }
     }
   };
   const send = (method, params = {}) => new Promise((resolve, reject) => {
@@ -44,6 +50,26 @@ export async function browserDriver() {
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
     return result.result?.value;
   };
+  const navigate = async (url) => {
+    let waiter;
+    const loaded = new Promise((resolve, reject) => {
+      waiter = { resolve, reject, timer: setTimeout(() => {
+        navigationWaiters.splice(navigationWaiters.indexOf(waiter), 1);
+        reject(new Error(`Page navigation timed out: ${url}`));
+      }, 20000) };
+      navigationWaiters.push(waiter);
+    });
+    try {
+      const result = await send('Page.navigate', { url });
+      if (result.errorText) throw new Error(result.errorText);
+      await loaded;
+    } catch (error) {
+      const index = navigationWaiters.indexOf(waiter);
+      if (index >= 0) navigationWaiters.splice(index, 1);
+      clearTimeout(waiter.timer);
+      throw error;
+    }
+  };
   const wait = async (expression) => {
     for (let i = 0; i < 150; i++) {
       try { if (await evaluate(`Boolean(document.body && (${expression}))`)) return; }
@@ -53,8 +79,7 @@ export async function browserDriver() {
     throw new Error(`UI state timed out: ${expression}`);
   };
   await send('Page.enable'); await send('Runtime.enable');
-  return { send, evaluate, wait, exceptions,
-    navigate: (url) => send('Page.navigate', { url }),
+  return { send, evaluate, wait, exceptions, navigate,
     async responsive(label) {
       for (const width of [390, 768, 1280]) {
         await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });

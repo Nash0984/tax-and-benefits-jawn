@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { resolve, join } from 'node:path';
 import { browserDriver } from './browser/driver.js';
 import { checkStaffDestinations, openInformationJourney, respondToInformationJourney,
-  checkDirectoryWayfinding } from './browser/workflowJourneys.js';
+  verifyRenewalChangeJourney, checkDirectoryWayfinding } from './browser/workflowJourneys.js';
 import { clerkClient } from '@clerk/express';
 import {
   assertDevelopmentProvisioning, developmentAccount,
@@ -87,6 +87,8 @@ try {
   await screenshot('live-development-caseworker-390');
   await checkStaffDestinations(browser, origin);
   programAccess = await openInformationJourney(browser, origin, api);
+  await respondToInformationJourney(browser, origin, programAccess);
+  await verifyRenewalChangeJourney(browser, origin, programAccess);
   await signOut();
 
   for (const kind of ['administrator', 'agency-owner']) {
@@ -113,7 +115,6 @@ try {
   await wait('document.querySelector("[aria-labelledby=roles-heading]")');
   assert.equal((await api('/api/session')).value.agencyId, 'california-demo');
   await checkDirectoryWayfinding(browser, origin);
-  await respondToInformationJourney(browser, origin, programAccess);
   for (const path of ['/partner.html', '/consent.html']) {
     await navigate(`${origin}${path}`);
     await wait('document.querySelector(".workspace-destinations")');
@@ -137,7 +138,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await screenshot('live-development-applicant-390');
   assert.equal(browser.exceptions.length, 0, 'No browser runtime exceptions');
-  console.log('PASS: real Clerk caseworker/admin/agency-owner screens, role navigation, keyboard menu, directory reload/back/forward, actual program information request/response, applicant sign-in and agency isolation; 390/768/1280px. Owner-console authentication and partner signed submission are not covered by this browser run.');
+  console.log('PASS: real Clerk caseworker/admin/agency-owner screens, role navigation, keyboard menu, directory reload/back/forward, actual program information request/response, applicant renewal draft/resume, change-report submission, staff review, applicant sign-in and agency isolation; 390/768/1280px. Owner-console authentication and partner signed submission are not covered by this browser run.');
 } finally {
   try { await evaluate('window.Clerk?.user ? window.Clerk.signOut() : null'); } catch { /* browser may have navigated */ }
   await browser.close();

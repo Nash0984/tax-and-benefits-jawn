@@ -8,6 +8,7 @@ export async function checkStaffDestinations(browser, origin, admin = false) {
   for (const path of paths) {
     await browser.navigate(`${origin}${path}`);
     await browser.wait('document.querySelector(".workspace-destinations") && document.querySelector("main")');
+    await browser.wait(`document.querySelector('.workspace-destinations a[aria-current="page"]')`);
     assert.equal(await browser.evaluate(`Boolean(document.querySelector('.workspace-destinations a[aria-current="page"]'))`), true, path);
     await browser.responsive(`Live ${admin ? 'administrator' : 'caseworker'} ${path}`);
     await browser.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
@@ -68,6 +69,65 @@ export async function respondToInformationJourney(browser, origin, access) {
   await browser.responsive('Live applicant information response');
   await browser.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await browser.screenshot('live-program-applicant-response');
+}
+
+export async function verifyRenewalChangeJourney(browser, origin, access) {
+  await browser.navigate(`${origin}/program-cases.html?applicant=1&case=${encodeURIComponent(access.id)}`);
+  await browser.wait('document.querySelector(".pc-renewal-start button")');
+  await browser.responsive('Live applicant renewal and change entry');
+
+  await browser.evaluate(`[...document.querySelectorAll('.pc-renewal-start button')].find(button=>button.textContent.trim()==='Start a renewal').click()`);
+  await browser.wait('document.querySelector(".pc-renewal-card .pc-renewal-form")');
+  await browser.responsive('Live renewal draft editor');
+  await browser.evaluate(`(() => {
+    const card=document.querySelector('.pc-renewal-card');
+    card.querySelector('textarea').value='Synthetic renewal details saved from the resident workspace.';
+    card.querySelector('button[type=submit]').click();
+  })()`);
+  await browser.wait(`document.querySelector('.pc-renewal-card textarea')?.value.includes('Synthetic renewal details saved')`);
+  await browser.navigate(`${origin}/program-cases.html?applicant=1&case=${encodeURIComponent(access.id)}`);
+  await browser.wait(`document.querySelector('.pc-renewal-card textarea')?.value.includes('Synthetic renewal details saved')`);
+
+  await browser.evaluate(`[...document.querySelectorAll('.pc-renewal-start button')].find(button=>button.textContent.trim()==='Report a change').click()`);
+  await browser.wait(`document.querySelectorAll('.pc-renewal-card').length===2`);
+  await browser.evaluate(`(() => {
+    const card=[...document.querySelectorAll('.pc-renewal-card')].find(item=>item.textContent.includes('PROGRAM CHANGE REPORT'));
+    card.querySelector('input[type=date]').value='2026-11-01';
+    card.querySelector('select').value='income';
+    card.querySelector('textarea').value='Reported income changed on the date shown.';
+  })()`);
+  await browser.responsive('Live change report draft editor');
+  await captureRenewalViewports(browser, 'live-program-renewal-change-draft');
+  await browser.evaluate(`(() => {
+    const card=[...document.querySelectorAll('.pc-renewal-card')].find(item=>item.textContent.includes('PROGRAM CHANGE REPORT'));
+    [...card.querySelectorAll('button')].find(button=>button.textContent.trim()==='Submit for staff review').click();
+  })()`);
+  await browser.wait(`([...document.querySelectorAll('.pc-renewal-card')].find(item=>item.textContent.includes('PROGRAM CHANGE REPORT'))?.textContent.includes('submitted'))`);
+  await browser.responsive('Live submitted change report');
+  await browser.screenshot('live-program-renewal-change-applicant');
+
+  await browser.navigate(`${origin}/program-cases.html?case=${encodeURIComponent(access.id)}`);
+  await browser.wait(`([...document.querySelectorAll('.pc-renewal-card')].find(item=>item.textContent.includes('PROGRAM CHANGE REPORT'))?.querySelector('button')?.textContent.trim()==='Start staff review')`);
+  await browser.responsive('Live staff renewal and change review');
+  await browser.evaluate(`(() => {
+    const card=[...document.querySelectorAll('.pc-renewal-card')].find(item=>item.textContent.includes('PROGRAM CHANGE REPORT'));
+    const note=card.querySelector('textarea');
+    note.value='Staff confirmed the reported change and opened review.';
+    [...card.querySelectorAll('button')].find(button=>button.textContent.trim()==='Start staff review').click();
+  })()`);
+  await browser.wait(`([...document.querySelectorAll('.pc-renewal-card')].find(item=>item.textContent.includes('PROGRAM CHANGE REPORT'))?.textContent.includes('in review'))`);
+  await browser.responsive('Live staff change report in review');
+  await captureRenewalViewports(browser, 'live-program-renewal-change-staff');
+}
+
+async function captureRenewalViewports(browser, prefix) {
+  for (const width of [390, 768, 1280]) {
+    await browser.send('Emulation.setDeviceMetricsOverride', {
+      width, height: 900, deviceScaleFactor: 1, mobile: width < 500,
+    });
+    await browser.evaluate(`document.querySelector('.pc-renewals')?.scrollIntoView({block:'start'})`);
+    await browser.screenshot(`${prefix}-${width}`);
+  }
 }
 
 export async function checkDirectoryWayfinding(browser, origin) {

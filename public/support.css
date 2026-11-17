@@ -8,6 +8,18 @@
   color: var(--ink);
   background: var(--ground);
 }
+.support-skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10;
+  padding: 10px 14px;
+  background: var(--paper);
+  color: var(--primary-dark);
+  border: 2px solid var(--focus);
+}
+.support-skip:focus { top: 10px; }
+.support-page:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .support-banner { max-width: 1320px; }
 .support-page { max-width: 1320px; margin: 0 auto; padding: 30px 28px 64px; }
 .support-loading { max-width: 1320px; margin: 32px auto; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
@@ -16,7 +28,7 @@
 .support-skeleton-short { width: min(68%, 520px); }
 .support-notice:empty { display: none; }
 .support-notice { margin: 0 0 20px; }
-.support-notice:focus { outline: none; }
+.support-notice:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .support-layout { display: grid; grid-template-columns: minmax(220px, 285px) minmax(0, 1fr); gap: 26px; align-items: start; }
 .support-rail { position: sticky; top: 18px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .support-brand-card, .support-card, .support-workspace-head, .support-policy-card {

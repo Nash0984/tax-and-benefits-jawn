@@ -15,11 +15,11 @@ actions. Backend authorization remains authoritative.
 | Neutral visitor | `/`, `/programs/` | No agency chosen by default. Discovery filters change only the displayed catalog, never record access. Public sources: `/rules.html`, `/jurisdiction-rules.html`. |
 | Agency customer | `/sign-in`, `/sign-up`, `/staff-access` | Clerk establishes identity; an active agency grant establishes staff access. `/setup.html` is the guarded first-agency-owner route, not a general role. |
 | Applicant | `/apply.html` | Application number and access code; income-source consent, evidence, review and status remain program-specific. |
-| Program applicant | `/program-cases.html?applicant=1` | Person ID and one-time code; save reported facts, file for review, respond to information requests, inspect outcomes and receipts. |
+| Program applicant | `/program-cases.html?applicant=1` | Existing person sign-in; save and resume program-specific renewal/change drafts, attach evidence, submit for staff review, respond to requests and inspect retained history. |
 | Consenting person | `/consent.html` | Person-specific access; grant/revoke partner consent. No automatic cross-program reuse. |
 | Partner | `/partner.html` | Registered partner identity, signed evidence and applicable consent; receipt means evidence received for staff review, not accepted eligibility or authority filing. |
-| Caseworker/reviewer | `/caseworker.html`, `/program-cases.html`, `/review.html` | Agency staff grant; income review, source-bound program checks, information requests, signed partner review and explicit human determinations. |
-| Support staff | `/support.html` | Agency staff grant; existing queues, contacts, appointments, referrals, handoffs and follow-up. Administrative controls remain guarded. |
+| Caseworker/reviewer | `/caseworker.html`, `/program-cases.html`, `/review.html` | Agency staff grant; income review, source-bound program checks, renewal/change queues, evidence review, information requests, signed partner review and explicit human determinations. |
+| Support staff | `/support.html` | Agency staff grant; existing queues, contacts, appointments, referrals and follow-up, with a direct path to program renewal/change casework. Administrative controls remain guarded. |
 | Agency administrator | `/staff-management.html`, `/policy-admin.html`, `/program-policy.html`, `/ai-provider-settings.html` | Admin grant; staff invitations, tested/versioned policy and model routing. Agency ownership is not platform ownership. |
 | Platform owner | `/platform-owner.html` | Separate platform grant; workspace access, communications, rule/source registries and access history. Agency entry remains explicitly audited and time-limited. |
 
@@ -56,11 +56,28 @@ delivered by these access-code paths.
 - Existing decisions, proofs, source/input hashes, filings and forwarding receipts
   remain retained after corrections. Applicant responses cannot change staff
   policy parameters or access another person's case.
+- Renewal and change reports are separate, versioned events under one existing
+  program case and person identity. They do not copy facts or evidence between
+  programs, overwrite prior determinations, create eligibility decisions, or
+  transmit anything to an authority.
+- Applicants may resume drafts, report effective dates and editable facts, and
+  attach PDF/JPEG/PNG evidence. Development evidence files are synthetic-only
+  and operationally deleted after seven days; this is not a legal retention
+  schedule or approval to accept real records.
+- Staff can review evidence, request corrections, run a fresh source-encoded
+  check over this program's current facts plus the report, and mark
+  administrative processing complete. The check is explicitly not a final
+  eligibility determination.
+- Administrators configure effective-dated due dates for one exact source
+  package, with a required HTTPS source, citation, and excerpt. New reports
+  retain that exact source snapshot; absent or expired settings are not
+  replaced by guessed deadlines.
 
 New request text, dates, facts, versions and identifiers are untrusted. They are
 allow-list/type/length validated, stored with parameterized queries and rendered
-with DOM text nodes. Audit events retain identifiers and content hashes, not note
-bodies. No new sensitive identifiers, model calls, secrets or dependencies were added.
+with DOM text nodes. Audit events retain identifiers and content hashes, not
+report narratives, staff notes or file bodies. File reads require the existing
+staff or person session and remain within the current agency store.
 
 ## Checks and evidence
 
@@ -119,10 +136,45 @@ candidates, not drop-in routes for this application's SQLite/authorization model
 Commentary and generated API annotations can conflict with actual guards; source
 must be verified independently before transfer.
 
-This app already provides support follow-up and a guarded notice placeholder,
-not a complete recertification, legally delivered notice or hearings subsystem.
-Those portfolio capabilities have not been described as absent everywhere or
-silently claimed integrated here. Their deliberate adaptation is separate scope.
+For this feature, the applicant renewal page was checked for its case-selection,
+reported-facts, document-upload and review steps; it uses a sibling-specific
+client API and program-deadline helper. The change-report page captures a typed
+category, effective date, description and documents. The IEE change-report
+router uses its actual `eligibility_worker` guard and delegates to its own case
+service. The ex-parte router applies authentication, staff, execution-context
+and eligibility-worker middleware despite contradictory generated `@apiDoc`
+annotations, and its service exposes automatic renewal outcomes. Those service,
+role, database, deadline and execution-context contracts are not portable to
+this SQLite/person-session model. The adaptation reuses the useful
+applicant/staff steps but does not copy ex-parte automation or sibling deadline
+claims; this app requires admins to record sourced, program-package-specific
+due dates instead.
+
+## External references consulted for this feature
+
+Checked 2026-11-17:
+
+- [42 CFR § 435.916](https://www.ecfr.gov/current/title-42/section-435.916)
+  covers periodic Medicaid eligibility renewal.
+- [7 CFR § 273.12](https://www.ecfr.gov/current/title-7/section-273.12) and
+  [§ 273.14](https://www.ecfr.gov/current/title-7/section-273.14) cover SNAP
+  reporting requirements and recertification.
+- USWDS [form-control accessibility guidance](https://designsystem.digital.gov/components/form-controls/)
+  and [progressing through complex forms](https://designsystem.digital.gov/patterns/complete-a-complex-form/progress-easily)
+  inform labeled fields, visible requirements, save/resume and narrow-screen
+  form behavior.
+
+These are reference points, not a complete legal analysis or a claim that one
+deadline applies across programs. The app records the exact chosen authority
+citation, excerpt, URL, and effective range with the package-specific setting;
+an authorized operator must verify the correct program/jurisdiction source
+before using a value. No deadline, ex-parte process, notice, hearing, or final
+eligibility outcome was inferred from these general references.
+
+The app now has a working synthetic renewal/change lifecycle, but it does not
+claim legally delivered notices, hearings, or an external authority submission.
+Those distinct capabilities require their own verified policy and authorized
+integration work.
 
 The historical design review likewise remains bounded: the local archive has 25
 actual HTML bodies and additional named component sheets without their bodies.

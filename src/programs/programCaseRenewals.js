@@ -1,0 +1,528 @@
+import { randomUUID } from 'node:crypto';
+import { basename } from 'node:path';
+import { AppError } from '../errors.js';
+import { appendAudit } from '../audit/auditLog.js';
+import { withTransaction } from '../database/openDatabase.js';
+import { detectDocumentType, MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
+import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
+import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
+import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
+import { runZ3 } from '../rules/z3Engine.js';
+import { exactProgramInput } from './programCaseStore.js';
+
+const FILE_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const EVENT_TYPES = new Set(['renewal', 'change_report']);
+const EVENT_STATUSES = new Set(['draft', 'submitted', 'in_review', 'needs_information', 'processed', 'closed']);
+const EVIDENCE_TYPES = new Set(['income', 'household', 'residency', 'identity', 'expense', 'other']);
+const CHANGE_CATEGORIES = new Set(['address', 'income', 'household_composition', 'employment', 'assets', 'other']);
+
+function validDate(value) {
+  return typeof value === 'string' && DATE_PATTERN.test(value) && Number.isFinite(Date.parse(value))
+    && new Date(value).toISOString().slice(0, 10) === value;
+}
+
+function validText(value, min, max) {
+  return typeof value === 'string' && value.trim().length >= min && value.length <= max
+    && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value);
+}
+
+function fail(status, code, message) {
+  throw new AppError(status, code, message);
+}
+
+function cleanFileName(value) {
+  const fileName = basename(String(value ?? '').replaceAll('\\', '/')).replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  return fileName.slice(0, 120) || 'evidence';
+}
+
+function deadlineView(row) {
+  return {
+    id: row.id,
+    packageId: row.package_id,
+    eventType: row.event_type,
+    revision: row.revision,
+    effectiveFrom: row.effective_from,
+    effectiveTo: row.effective_to,
+    dueOn: row.due_on,
+    citation: row.citation,
+    sourceUrl: row.source_url,
+    sourceExcerpt: row.source_excerpt,
+    createdAt: row.created_at,
+  };
+}
+
+export function createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, solver = runZ3 }) {
+  const now = () => clock().toISOString();
+  const actorFor = (user) => `staff:${user.id}`;
+  const findEvent = (caseId, eventId) => {
+    const row = db.prepare(`SELECT * FROM program_case_lifecycle_events
+      WHERE id=? AND case_id=? AND agency_id=?`).get(eventId, caseId, agencyId);
+    if (!row) fail(404, 'program_lifecycle_event_not_found', 'That renewal or change report is unavailable.');
+    return row;
+  };
+  const assertEventVersion = (row, version) => {
+    if (!Number.isSafeInteger(version) || row.version !== version) {
+      fail(409, 'program_lifecycle_event_changed', 'This report changed. Reload it before saving.');
+    }
+  };
+  const ownCase = (caseId, person) => {
+    const row = store.find(caseId);
+    if (row.person_id !== person.personId) fail(404, 'program_case_not_found', 'That program case is unavailable.');
+    return row;
+  };
+  const audit = (actor, event, caseRow, extra = {}) => store.audit(actor, event, caseRow, extra);
+  const applicableDeadline = (caseRow, eventType) => {
+    const row = db.prepare(`SELECT * FROM program_lifecycle_deadlines
+      WHERE agency_id=? AND package_id=? AND event_type=? AND effective_from<=?
+        AND (effective_to IS NULL OR effective_to>=?)
+      ORDER BY revision DESC,rowid DESC LIMIT 1`)
+      .get(agencyId, caseRow.package_id, eventType, caseRow.policy_date, caseRow.policy_date);
+    return row ? deadlineView(row) : null;
+  };
+
+  function listDeadlines() {
+    return { deadlines: db.prepare(`SELECT * FROM program_lifecycle_deadlines WHERE agency_id=?
+      ORDER BY package_id,event_type,revision DESC`).all(agencyId).map(deadlineView) };
+  }
+
+  function configureDeadline(body, user) {
+    exactProgramInput(body, ['packageId', 'eventType', 'expectedRevision', 'effectiveFrom', 'effectiveTo',
+      'dueOn', 'citation', 'sourceUrl', 'sourceExcerpt']);
+    const pkg = catalog.get(body.packageId);
+    if (!pkg || !EVENT_TYPES.has(body.eventType)) fail(400, 'invalid_program_deadline', 'Choose a program source package and a supported event type.');
+    if (!Number.isSafeInteger(body.expectedRevision) || body.expectedRevision < 0
+      || !validDate(body.effectiveFrom) || (body.effectiveTo !== null && body.effectiveTo !== undefined
+        && (!validDate(body.effectiveTo) || body.effectiveTo < body.effectiveFrom))
+      || !validDate(body.dueOn)
+      || !validText(body.citation, 5, 500)
+      || typeof body.sourceUrl !== 'string' || body.sourceUrl.length > 1000
+      || !validText(body.sourceExcerpt, 10, 1200)) {
+      fail(400, 'invalid_program_deadline', 'Provide a real due date, effective period, citation, HTTPS source and short source excerpt.');
+    }
+    let source;
+    try { source = new URL(body.sourceUrl); } catch { fail(400, 'invalid_program_deadline', 'The source link must be a valid HTTPS address.'); }
+    if (source.protocol !== 'https:' || source.username || source.password) {
+      fail(400, 'invalid_program_deadline', 'The source link must be a valid HTTPS address.');
+    }
+    const id = randomUUID();
+    const actor = actorFor(user);
+    const createdAt = now();
+    let revision;
+    withTransaction(db, () => {
+      const current = db.prepare(`SELECT MAX(revision) AS revision FROM program_lifecycle_deadlines
+        WHERE agency_id=? AND package_id=? AND event_type=?`).get(agencyId, pkg.id, body.eventType).revision ?? 0;
+      if (body.expectedRevision !== current) fail(409, 'program_deadline_changed', 'The due-date settings changed. Reload them before adding another version.');
+      revision = current + 1;
+      db.prepare(`INSERT INTO program_lifecycle_deadlines(id,agency_id,package_id,event_type,revision,effective_from,
+        effective_to,due_on,citation,source_url,source_excerpt,actor,created_at)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+        .run(id, agencyId, pkg.id, body.eventType, revision, body.effectiveFrom, body.effectiveTo ?? null,
+          body.dueOn, body.citation.trim(), source.toString(), body.sourceExcerpt.trim(), actor, createdAt);
+      appendAudit(db, { actor, event: 'program.lifecycle_deadline_configured', at: createdAt,
+        details: { deadlineId: id, packageId: pkg.id, eventType: body.eventType,
+          revision, dueOn: body.dueOn, sourceUrl: source.toString(), sourceCitationHash: evidenceHash(body.citation.trim()) } });
+    });
+    return { deadline: deadlineView(db.prepare('SELECT * FROM program_lifecycle_deadlines WHERE id=? AND agency_id=?').get(id, agencyId)) };
+  }
+
+  function priorSnapshot(caseRow) {
+    const decisions = db.prepare(`SELECT id,decision_json,created_at FROM program_case_decisions
+      WHERE case_id=? AND agency_id=? ORDER BY rowid`).all(caseRow.id, agencyId)
+      .map((row) => ({ id: row.id, decision: JSON.parse(row.decision_json), createdAt: row.created_at }));
+    const evaluations = db.prepare(`SELECT id,input_hash,rule_hash,input_json,result_json,status,created_at,completed_at
+      FROM program_case_evaluations WHERE case_id=? AND agency_id=? ORDER BY created_at,rowid`).all(caseRow.id, agencyId)
+      .map((row) => ({ id: row.id, inputHash: row.input_hash, ruleHash: row.rule_hash,
+        input: JSON.parse(row.input_json), result: row.result_json ? JSON.parse(row.result_json) : null,
+        status: row.status, createdAt: row.created_at, completedAt: row.completed_at }));
+    const filings = db.prepare(`SELECT id,input_hash,snapshot_json,filed_at FROM program_case_filings
+      WHERE case_id=? AND agency_id=? ORDER BY rowid`).all(caseRow.id, agencyId)
+      .map((row) => ({ id: row.id, inputHash: row.input_hash, snapshot: JSON.parse(row.snapshot_json), filedAt: row.filed_at }));
+    return { programCode: caseRow.program_code, jurisdictionCode: caseRow.jurisdiction_code,
+      packageId: caseRow.package_id, packageHash: caseRow.package_hash, policyDate: caseRow.policy_date,
+      facts: JSON.parse(caseRow.facts_json), decisions, evaluations, filings };
+  }
+
+  function evidenceRows(eventId, applicant = false) {
+    return db.prepare(`SELECT * FROM program_case_lifecycle_evidence
+      WHERE event_id=? AND agency_id=? ORDER BY created_at,id`).all(eventId, agencyId).map((row) => ({
+      id: row.id, type: row.evidence_type, name: row.original_name, contentType: row.content_type,
+      sizeBytes: row.size_bytes, sha256: row.sha256, status: row.status, createdAt: row.created_at,
+      expiresAt: row.expires_at,
+      ...(row.review_json && !applicant ? { review: JSON.parse(row.review_json) } : {}),
+    }));
+  }
+
+  function eventSnapshot(row) {
+    return { id: row.id, eventType: row.event_type, status: row.status, version: row.version,
+      effectiveOn: row.effective_on, changeCategory: row.change_category, summary: row.summary, facts: JSON.parse(row.facts_json),
+      dueOn: row.due_on, deadline: row.deadline_snapshot_json ? JSON.parse(row.deadline_snapshot_json) : null,
+      prior: JSON.parse(row.prior_snapshot_json), submittedSnapshot: row.submitted_snapshot_json ? JSON.parse(row.submitted_snapshot_json) : null,
+      staffNote: row.staff_note, createdAt: row.created_at, updatedAt: row.updated_at };
+  }
+
+  function appendRevision(row, action, actor) {
+    const snapshot = { ...eventSnapshot(row), evidence: evidenceRows(row.id), action };
+    db.prepare(`INSERT INTO program_case_lifecycle_revisions(id,event_id,case_id,agency_id,event_version,action,
+      snapshot_json,actor,created_at) VALUES(?,?,?,?,?,?,?,?,?)`)
+      .run(randomUUID(), row.id, row.case_id, agencyId, row.version, action, JSON.stringify(snapshot), actor, now());
+  }
+
+  function listEvents(caseId, applicant = false) {
+    const rows = db.prepare(`SELECT * FROM program_case_lifecycle_events
+      WHERE case_id=? AND agency_id=? ORDER BY created_at DESC,id DESC`).all(caseId, agencyId);
+    return rows.map((row) => eventView(row, applicant));
+  }
+
+  function evaluationFor(row, applicant = false) {
+    const record = db.prepare(`SELECT * FROM program_case_lifecycle_evaluations
+      WHERE event_id=? AND agency_id=? ORDER BY created_at DESC,rowid DESC LIMIT 1`).get(row.id, agencyId);
+    if (!record) return null;
+    const caseRow = store.find(row.case_id);
+    let packageCurrent = false;
+    try { store.currentPackage(caseRow); packageCurrent = true; } catch { /* display the old proof, but never call it current */ }
+    return { id: record.id, status: record.status, inputHash: record.input_hash, ruleHash: record.rule_hash,
+      input: JSON.parse(record.input_json), result: record.result_json ? JSON.parse(record.result_json) : null,
+      errorCode: record.error_code, createdAt: record.created_at, completedAt: record.completed_at,
+      current: record.status === 'completed'
+        && packageCurrent
+        && record.input_hash === evidenceHash(evaluationInput(row))
+        && record.rule_hash === caseRow.package_hash };
+  }
+
+  function evaluationInput(row) {
+    const caseRow = store.find(row.case_id);
+    const baseFacts = JSON.parse(caseRow.facts_json);
+    const proposedFacts = JSON.parse(row.facts_json);
+    const facts = { ...baseFacts, ...proposedFacts };
+    const evidence = evidenceRows(row.id).map(({ id, status, sha256, type }) => ({ id, status, sha256, type }));
+    return { eventId: row.id, eventType: row.event_type,
+      programCode: caseRow.program_code, jurisdictionCode: caseRow.jurisdiction_code, policyDate: caseRow.policy_date,
+      effectiveOn: row.effective_on, packageId: caseRow.package_id, packageHash: caseRow.package_hash,
+      changeCategory: row.change_category, baseFactsHash: evidenceHash(baseFacts), facts, reportedChanges: proposedFacts, evidence };
+  }
+
+  function eventView(row, applicant = false) {
+    const revisions = db.prepare(`SELECT id,event_version,action,snapshot_json,actor,created_at
+      FROM program_case_lifecycle_revisions WHERE event_id=? AND agency_id=? ORDER BY created_at,rowid`).all(row.id, agencyId)
+      .map((revision) => ({ id: revision.id, version: revision.event_version, action: revision.action,
+        snapshot: JSON.parse(revision.snapshot_json), createdAt: revision.created_at,
+        ...(!applicant ? { actor: revision.actor } : {}) }));
+    const current = eventSnapshot(row);
+    if (applicant) delete current.staffNote;
+    return { ...current, evidence: evidenceRows(row.id, applicant), revisions: applicant
+      ? revisions.map(({ snapshot, ...revision }) => {
+        const safeSnapshot = { ...snapshot };
+        delete safeSnapshot.staffNote;
+        return { ...revision, snapshot: safeSnapshot };
+      }) : revisions,
+      evaluation: evaluationFor(row, applicant),
+      ...(applicant ? {} : { createdBy: row.created_by }) };
+  }
+
+  function caseEvents(caseId, applicant = false) {
+    const caseRow = store.find(caseId);
+    if (applicant) ownCase(caseId, applicant);
+    return { events: listEvents(caseRow.id, applicant) };
+  }
+
+  function createEvent(caseId, body, person) {
+    exactProgramInput(body, ['eventType']);
+    if (!EVENT_TYPES.has(body.eventType)) fail(400, 'invalid_program_lifecycle_event', 'Choose a renewal or change report for this program case.');
+    const caseRow = ownCase(caseId, person);
+    if (environment !== 'synthetic') fail(409, 'program_processing_authority_required', 'This development workflow accepts synthetic records only.');
+    store.currentPackage(caseRow);
+    const id = randomUUID();
+    const at = now();
+    const deadline = applicableDeadline(caseRow, body.eventType);
+    withTransaction(db, () => {
+      db.prepare(`INSERT INTO program_case_lifecycle_events(id,case_id,agency_id,event_type,status,version,effective_on,
+        change_category,summary,facts_json,due_on,deadline_snapshot_json,prior_snapshot_json,created_by,created_at,updated_at)
+        VALUES(?,?,?,?,'draft',1,NULL,NULL,'','{}',?,?,?,?,?,?)`)
+        .run(id, caseRow.id, agencyId, body.eventType, deadline?.dueOn ?? null,
+          deadline ? JSON.stringify(deadline) : null, JSON.stringify(priorSnapshot(caseRow)),
+          `person:${person.personId}`, at, at);
+      const row = findEvent(caseRow.id, id);
+      appendRevision(row, 'draft_created', `person:${person.personId}`);
+      audit(`person:${person.personId}`, 'program.lifecycle_event_created', caseRow,
+        { eventId: id, eventType: body.eventType, dueOn: deadline?.dueOn ?? null, deadlineRevision: deadline?.revision ?? null });
+    });
+    return eventView(findEvent(caseId, id), true);
+  }
+
+  function saveEvent(caseId, eventId, body, person) {
+    exactProgramInput(body, ['version', 'effectiveOn', 'changeCategory', 'summary', 'facts']);
+    const caseRow = ownCase(caseId, person);
+    const row = findEvent(caseRow.id, eventId);
+    assertEventVersion(row, body.version);
+    if (!['draft', 'needs_information'].includes(row.status)) {
+      fail(409, 'program_lifecycle_event_locked', 'Only a draft or a report returned for more information can be changed.');
+    }
+    const effectiveOn = body.effectiveOn ?? null;
+    const changeCategory = body.changeCategory ?? null;
+    if (effectiveOn !== null && !validDate(effectiveOn)) fail(400, 'invalid_program_lifecycle_event', 'Choose a valid date for the reported change.');
+    if (row.event_type === 'change_report' && changeCategory !== null && !CHANGE_CATEGORIES.has(changeCategory)) {
+      fail(400, 'invalid_program_lifecycle_event', 'Choose a supported kind of change or leave the draft unclassified.');
+    }
+    if (row.event_type === 'renewal' && changeCategory !== null) fail(400, 'invalid_program_lifecycle_event', 'Renewals do not use a change category.');
+    if (typeof body.summary !== 'string' || body.summary.length > 2000
+      || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(body.summary)
+      || !body.facts || typeof body.facts !== 'object' || Array.isArray(body.facts)) {
+      fail(400, 'invalid_program_lifecycle_event', 'Provide a short description and program-specific reported facts.');
+    }
+    const pkg = store.currentPackage(caseRow);
+    const priorFacts = JSON.parse(row.facts_json);
+    const facts = { ...priorFacts };
+    const definitions = new Map(pkg.requiredFacts.map((field) => [field.name, field]));
+    for (const [name, value] of Object.entries(body.facts)) {
+      const definition = definitions.get(name);
+      if (!definition || definition.editableByApplicant !== true || !validPortfolioFact(name, definition.type, value)) {
+        fail(403, 'program_lifecycle_fact_not_applicant_editable', 'Applicants may report only fields marked editable for this program; staff must verify other inputs.');
+      }
+      facts[name] = value;
+    }
+    const actor = `person:${person.personId}`;
+    withTransaction(db, () => {
+      assertEventVersion(findEvent(caseId, eventId), body.version);
+      db.prepare(`UPDATE program_case_lifecycle_events SET version=version+1,effective_on=?,change_category=?,summary=?,facts_json=?,updated_at=?
+        WHERE id=? AND case_id=? AND agency_id=?`)
+        .run(effectiveOn, changeCategory, body.summary.trim(), JSON.stringify(facts), now(), eventId, caseRow.id, agencyId);
+      const updated = findEvent(caseRow.id, eventId);
+      appendRevision(updated, 'applicant_draft_saved', actor);
+      audit(actor, 'program.lifecycle_event_updated', caseRow, { eventId, eventType: row.event_type,
+        version: updated.version, summaryHash: evidenceHash(body.summary), factsHash: evidenceHash(facts) });
+    });
+    return eventView(findEvent(caseId, eventId), true);
+  }
+
+  function saveEvidence(caseId, eventId, file, originalName, evidenceType, person) {
+    const caseRow = ownCase(caseId, person);
+    const row = findEvent(caseRow.id, eventId);
+    if (!['draft', 'needs_information'].includes(row.status)) fail(409, 'program_lifecycle_event_locked', 'Evidence can be added to a draft or a report returned for more information.');
+    if (!EVIDENCE_TYPES.has(evidenceType)) fail(400, 'invalid_program_lifecycle_evidence', 'Choose a supported evidence category.');
+    if (!Buffer.isBuffer(file) || file.length === 0) fail(400, 'empty_file', 'Choose a non-empty evidence file.');
+    if (file.length > MAXIMUM_DOCUMENT_BYTES) fail(413, 'file_too_large', 'Files can be up to 10 MB.');
+    const type = detectDocumentType(file);
+    if (!type) fail(415, 'file_type_not_allowed', 'Add a photo (JPG or PNG) or a PDF.');
+    const count = db.prepare(`SELECT COUNT(*) AS n FROM program_case_lifecycle_evidence
+      WHERE event_id=? AND agency_id=? AND status!='expired'`).get(eventId, agencyId).n;
+    if (count >= 10) fail(409, 'too_many_files', 'You can add up to 10 evidence files to this report.');
+    const stored = documentStore.save(file, type.extension);
+    const id = randomUUID();
+    const at = now();
+    const expiresAt = new Date(clock().getTime() + FILE_RETENTION_MS).toISOString();
+    const name = cleanFileName(originalName);
+    const actor = `person:${person.personId}`;
+    try {
+      withTransaction(db, () => {
+        assertEventVersion(findEvent(caseId, eventId), row.version);
+        db.prepare(`INSERT INTO program_case_lifecycle_evidence(id,event_id,case_id,agency_id,evidence_type,original_name,
+          content_type,size_bytes,sha256,stored_name,status,created_by,created_at,expires_at)
+          VALUES(?,?,?,?,?,?,?,?,?,?,'pending',?,?,?)`)
+          .run(id, eventId, caseRow.id, agencyId, evidenceType, name, type.contentType, file.length,
+            stored.sha256, stored.storedName, actor, at, expiresAt);
+        db.prepare(`UPDATE program_case_lifecycle_events SET version=version+1,updated_at=?
+          WHERE id=? AND case_id=? AND agency_id=?`).run(at, eventId, caseRow.id, agencyId);
+        const updated = findEvent(caseRow.id, eventId);
+        appendRevision(updated, 'evidence_added', actor);
+        audit(actor, 'program.lifecycle_evidence_added', caseRow, { eventId, evidenceId: id, evidenceType,
+          sha256: stored.sha256, sizeBytes: file.length, syntheticCleanupAt: expiresAt });
+      });
+    } catch (error) {
+      documentStore.delete(stored.storedName);
+      throw error;
+    }
+    return eventView(findEvent(caseId, eventId), true);
+  }
+
+  function submitEvent(caseId, eventId, body, person) {
+    exactProgramInput(body, ['version']);
+    const caseRow = ownCase(caseId, person);
+    const row = findEvent(caseRow.id, eventId);
+    assertEventVersion(row, body.version);
+    if (!['draft', 'needs_information'].includes(row.status)) fail(409, 'program_lifecycle_event_locked', 'Only a draft or a report returned for more information can be submitted.');
+    if (row.event_type === 'change_report' && !row.effective_on) fail(400, 'invalid_program_lifecycle_event', 'Add the date the reported change took effect before submitting.');
+    if (row.event_type === 'change_report' && !CHANGE_CATEGORIES.has(row.change_category)) {
+      fail(400, 'invalid_program_lifecycle_event', 'Choose the kind of change before submitting.');
+    }
+    const evidence = evidenceRows(row.id);
+    const actor = `person:${person.personId}`;
+    withTransaction(db, () => {
+      assertEventVersion(findEvent(caseId, eventId), body.version);
+      const snapshot = { ...eventSnapshot(row), evidence: evidence.map(({ id, type, name, contentType, sizeBytes, sha256, createdAt }) =>
+        ({ id, type, name, contentType, sizeBytes, sha256, createdAt })) };
+      db.prepare(`UPDATE program_case_lifecycle_events SET status='submitted',version=version+1,
+        submitted_snapshot_json=?,updated_at=? WHERE id=? AND case_id=? AND agency_id=?`)
+        .run(JSON.stringify(snapshot), now(), eventId, caseRow.id, agencyId);
+      const updated = findEvent(caseRow.id, eventId);
+      appendRevision(updated, 'submitted_for_staff_review', actor);
+      audit(actor, 'program.lifecycle_event_submitted', caseRow, { eventId, eventType: row.event_type,
+        version: updated.version, evidenceCount: evidence.length, snapshotHash: evidenceHash(snapshot), authorityTransmission: false });
+    });
+    return eventView(findEvent(caseId, eventId), true);
+  }
+
+  function reviewEvidence(caseId, eventId, evidenceId, body, user) {
+    exactProgramInput(body, ['version', 'evidenceStatus', 'note']);
+    const caseRow = store.find(caseId);
+    const row = findEvent(caseRow.id, eventId);
+    assertEventVersion(row, body.version);
+    if (!['submitted', 'in_review', 'needs_information'].includes(row.status)) fail(409, 'program_lifecycle_event_not_reviewable', 'Submit the report before reviewing its evidence.');
+    if (!['accepted', 'needs_correction'].includes(body.evidenceStatus) || !validText(body.note, 5, 1000)) {
+      fail(400, 'invalid_program_lifecycle_evidence_review', 'Choose an evidence status and record a short review note.');
+    }
+    const evidence = db.prepare(`SELECT * FROM program_case_lifecycle_evidence
+      WHERE id=? AND event_id=? AND case_id=? AND agency_id=?`).get(evidenceId, eventId, caseId, agencyId);
+    if (!evidence || evidence.status === 'expired') fail(404, 'program_lifecycle_evidence_not_found', 'That evidence file is unavailable.');
+    const actor = actorFor(user);
+    const review = { status: body.evidenceStatus, note: body.note.trim(), actor, at: now() };
+    withTransaction(db, () => {
+      assertEventVersion(findEvent(caseId, eventId), body.version);
+      db.prepare(`UPDATE program_case_lifecycle_evidence SET status=?,review_json=?
+        WHERE id=? AND event_id=? AND case_id=? AND agency_id=?`)
+        .run(body.evidenceStatus, JSON.stringify(review), evidenceId, eventId, caseId, agencyId);
+      db.prepare(`UPDATE program_case_lifecycle_events SET version=version+1,updated_at=?
+        WHERE id=? AND case_id=? AND agency_id=?`).run(now(), eventId, caseId, agencyId);
+      const updated = findEvent(caseId, eventId);
+      appendRevision(updated, `evidence_${body.evidenceStatus}`, actor);
+      audit(actor, 'program.lifecycle_evidence_reviewed', caseRow, { eventId, evidenceId,
+        evidenceStatus: body.evidenceStatus, noteHash: evidenceHash(review.note) });
+    });
+    return eventView(findEvent(caseId, eventId));
+  }
+
+  async function evaluateEvent(caseId, eventId, body, user) {
+    exactProgramInput(body, ['version']);
+    const caseRow = store.find(caseId);
+    const row = findEvent(caseRow.id, eventId);
+    assertEventVersion(row, body.version);
+    if (!['submitted', 'in_review'].includes(row.status)) fail(409, 'program_lifecycle_event_not_evaluable', 'Staff can evaluate a submitted report during review.');
+    const pkg = store.currentPackage(caseRow);
+    if (pkg.executionIssue) fail(409, 'program_execution_mapping_required', pkg.executionIssue);
+    const input = evaluationInput(row);
+    try {
+      portfolioFactDeclarations(pkg.encodings, input.facts);
+    } catch {
+      fail(400, 'invalid_program_facts', 'The current program record and reported changes do not yet contain all source-typed facts needed for a rule check.');
+    }
+    const id = randomUUID();
+    const actor = actorFor(user);
+    const createdAt = now();
+    const inputHash = evidenceHash(input);
+    withTransaction(db, () => {
+      assertEventVersion(findEvent(caseId, eventId), body.version);
+      db.prepare(`INSERT INTO program_case_lifecycle_evaluations(id,event_id,case_id,agency_id,event_version,input_hash,
+        input_json,rule_hash,rule_json,status,actor,created_at)
+        VALUES(?,?,?,?,?,?,?,?,?,'started',?,?)`)
+        .run(id, eventId, caseId, agencyId, row.version, inputHash, JSON.stringify(input), pkg.hash, JSON.stringify(pkg), actor, createdAt);
+      audit(actor, 'program.lifecycle_evaluation_started', caseRow, { eventId, evaluationId: id, inputHash, ruleHash: pkg.hash });
+    });
+    try {
+      const solved = await solver({ kind: 'portfolio', facts: { values: input.facts }, rules: { encodings: pkg.encodings } });
+      if (solved.status !== 'sat' || solved.uniqueness !== 'unsat' || !solved.proof
+        || !pkg.encodings.every((_rule, index) => [0, 1].includes(solved.model?.[`portfolio_check_${index}`]))) {
+        fail(503, 'program_solver_inconclusive', 'The source-encoded check could not prove a unique result. No decision was made.');
+      }
+      const result = { compilerVersion: 'portfolio-smtlib-v1', solver: solved,
+        ruleChecks: pkg.encodings.map((rule, index) => ({ key: rule.key, ruleId: rule.id, ruleName: rule.ruleName,
+          met: solved.model[`portfolio_check_${index}`] === 1, citation: rule.statutoryCitation })),
+        completeEligibilityDetermination: false, staffDeterminationRequired: true,
+        explanation: 'This is a source-encoded review aid for the reported event, not a benefit eligibility decision.' };
+      const current = findEvent(caseId, eventId);
+      assertEventVersion(current, row.version);
+      if (evidenceHash(evaluationInput(current)) !== inputHash) fail(409, 'program_lifecycle_evidence_changed', 'The report or its evidence changed during review. Run the check again.');
+      store.currentPackage(caseRow);
+      withTransaction(db, () => {
+        db.prepare(`UPDATE program_case_lifecycle_evaluations SET status='completed',result_json=?,completed_at=?
+          WHERE id=? AND agency_id=?`).run(JSON.stringify(result), now(), id, agencyId);
+        audit(actor, 'program.lifecycle_evaluation_completed', caseRow, { eventId, evaluationId: id,
+          inputHash, ruleHash: pkg.hash, resultHash: evidenceHash(result), finalDecision: 'human-required' });
+      });
+    } catch (error) {
+      const safeCodes = new Set(['program_solver_inconclusive', 'solver_timeout', 'solver_busy', 'solver_unavailable',
+        'program_lifecycle_event_changed', 'program_lifecycle_evidence_changed', 'program_policy_changed']);
+      const code = safeCodes.has(error.code) ? error.code : 'program_lifecycle_evaluation_failed';
+      withTransaction(db, () => {
+        db.prepare(`UPDATE program_case_lifecycle_evaluations SET status='failed',error_code=?,completed_at=?
+          WHERE id=? AND agency_id=?`).run(code, now(), id, agencyId);
+        audit(actor, 'program.lifecycle_evaluation_failed', caseRow, { eventId, evaluationId: id, inputHash, errorCode: code });
+      });
+      if (error instanceof AppError) throw error;
+      throw new AppError(503, code, 'The program-specific check could not finish. Its failed attempt was retained; no decision was made.');
+    }
+    return eventView(findEvent(caseId, eventId));
+  }
+
+  function updateStatus(caseId, eventId, body, user) {
+    exactProgramInput(body, ['version', 'status', 'note']);
+    if (!EVENT_STATUSES.has(body.status) || body.status === 'draft' || body.status === 'submitted'
+      || !validText(body.note, 10, 1500)) fail(400, 'invalid_program_lifecycle_status', 'Choose a staff review status and record a short note.');
+    const caseRow = store.find(caseId);
+    const row = findEvent(caseId, eventId);
+    assertEventVersion(row, body.version);
+    const allowed = {
+      submitted: new Set(['in_review', 'needs_information', 'closed']),
+      in_review: new Set(['needs_information', 'processed', 'closed']),
+      needs_information: new Set(['in_review', 'closed']),
+      processed: new Set(['needs_information', 'closed']),
+      closed: new Set(),
+      draft: new Set(),
+    };
+    if (!allowed[row.status]?.has(body.status)) fail(409, 'invalid_program_lifecycle_transition', 'That status change is not available from the report’s current status.');
+    if (body.status === 'processed') {
+      const evaluation = evaluationFor(row);
+      if (!evaluation?.current) fail(409, 'program_lifecycle_evaluation_required', 'Run a fresh check on the current reported facts before marking staff processing complete.');
+      if (evidenceRows(row.id).some((evidence) => evidence.status === 'pending' || evidence.status === 'needs_correction')) {
+        fail(409, 'program_lifecycle_evidence_pending', 'Review every submitted evidence file before marking staff processing complete.');
+      }
+    }
+    const actor = actorFor(user);
+    const at = now();
+    withTransaction(db, () => {
+      assertEventVersion(findEvent(caseId, eventId), body.version);
+      db.prepare(`UPDATE program_case_lifecycle_events SET status=?,staff_note=?,version=version+1,updated_at=?
+        WHERE id=? AND case_id=? AND agency_id=?`).run(body.status, body.note.trim(), at, eventId, caseId, agencyId);
+      const updated = findEvent(caseId, eventId);
+      appendRevision(updated, `staff_status_${body.status}`, actor);
+      audit(actor, 'program.lifecycle_status_changed', caseRow, { eventId, from: row.status, to: body.status,
+        noteHash: evidenceHash(body.note), isEligibilityDecision: false });
+    });
+    return eventView(findEvent(caseId, eventId));
+  }
+
+  function fileFor(caseId, eventId, evidenceId, person = null, user = null) {
+    const caseRow = store.find(caseId);
+    if (person) ownCase(caseId, person);
+    findEvent(caseId, eventId);
+    const row = db.prepare(`SELECT * FROM program_case_lifecycle_evidence
+      WHERE id=? AND event_id=? AND case_id=? AND agency_id=? AND status!='expired' AND expires_at>?`)
+      .get(evidenceId, eventId, caseId, agencyId, now());
+    if (!row?.stored_name) fail(404, 'program_lifecycle_evidence_not_found', 'That evidence file is unavailable.');
+    const bytes = documentStore.read(row.stored_name);
+    appendAudit(db, { actor: person ? `person:${person.personId}` : `staff:${user?.id ?? 'unknown'}`,
+      event: 'program.lifecycle_evidence_read', at: now(),
+      details: { caseId, eventId, evidenceId, sha256: row.sha256, programCode: caseRow.program_code } });
+    return { raw: bytes, contentType: row.content_type, name: row.original_name };
+  }
+
+  function expire() {
+    const expired = db.prepare(`SELECT id,case_id,event_id,stored_name FROM program_case_lifecycle_evidence
+      WHERE agency_id=? AND status!='expired' AND expires_at<=?`).all(agencyId, now());
+    for (const row of expired) {
+      if (row.stored_name) documentStore.delete(row.stored_name);
+      withTransaction(db, () => {
+        db.prepare(`UPDATE program_case_lifecycle_evidence SET stored_name=NULL,status='expired'
+          WHERE id=? AND agency_id=? AND status!='expired'`).run(row.id, agencyId);
+        const caseRow = store.find(row.case_id);
+        audit('document-retention-service', 'program.lifecycle_evidence_expired', caseRow,
+          { eventId: row.event_id, evidenceId: row.id, cleanup: 'synthetic-development-file-expired' });
+      });
+    }
+    return expired.length;
+  }
+
+  return {
+    listDeadlines, configureDeadline, caseEvents, createEvent, saveEvent, saveEvidence, submitEvent,
+    reviewEvidence, evaluateEvent, updateStatus, fileFor, expire,
+  };
+}

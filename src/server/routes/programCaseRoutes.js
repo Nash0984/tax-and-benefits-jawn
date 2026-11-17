@@ -1,10 +1,19 @@
-export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases, readJson }) {
+export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases, readJson, readBody, maximumDocumentBytes }) {
   const base = '/api/program-cases';
   const item = `${base}/([a-f0-9-]{36})`;
+  const event = `${item}/lifecycle-events/([a-f0-9-]{36})`;
+  const evidence = `${event}/evidence/([a-f0-9-]{36})`;
+  const own = `/api/person/program-cases/([a-f0-9-]{36})`;
+  const ownEvent = `${own}/lifecycle-events/([a-f0-9-]{36})`;
+  const ownEvidence = `${ownEvent}/evidence/([a-f0-9-]{36})`;
   route('GET', `${base}/catalog`, async () => ({ status: 200, body: cases.catalog() }));
   route('GET', `${base}/policies`, async () => ({ status: 200, body: cases.policyList() }));
+  route('GET', `${base}/deadlines`, async () => ({ status: 200, body: cases.listLifecycleDeadlines() }));
   const policies = '/api/admin/program-policies';
   adminRoute('POST', policies, async (_match, request, user) => ({ status: 201, body: cases.policyStage(await readJson(request), user) }));
+  adminRoute('POST', '/api/admin/program-lifecycle-deadlines', async (_match, request, user) => ({
+    status: 201, body: cases.configureLifecycleDeadline(await readJson(request), user),
+  }));
   for (const action of ['test', 'activate']) {
     adminRoute('POST', `${policies}/([a-f0-9-]{36})/${action}`, async (match, request, user) => ({
       status: 200, body: await cases[action === 'test' ? 'policyTest' : 'policyActivate'](match[1], await readJson(request), user),
@@ -13,6 +22,21 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
   route('GET', base, async () => ({ status: 200, body: cases.list() }));
   route('POST', base, async (_match, request, user) => ({ status: 201, body: cases.create(await readJson(request), user) }));
   route('GET', item, async (match) => ({ status: 200, body: cases.read(match[1]) }));
+  route('POST', `${event}/status`, async (match, request, user) => ({
+    status: 200, body: cases.updateLifecycleStatus(match[1], match[2], await readJson(request), user),
+  }));
+  route('POST', `${event}/evaluate`, async (match, request, user) => ({
+    status: 200, body: await cases.evaluateLifecycleEvent(match[1], match[2], await readJson(request), user),
+  }));
+  route('POST', `${event}/evidence/([a-f0-9-]{36})/review`, async (match, request, user) => ({
+    status: 200, body: cases.reviewLifecycleEvidence(match[1], match[2], match[3], await readJson(request), user),
+  }));
+  route('GET', `${evidence}/file`, async (match, _request, user) => {
+    const file = cases.readLifecycleEvidence(match[1], match[2], match[3], null, user);
+    const fileName = file.name.replace(/[^A-Za-z0-9._ -]/g, '_').slice(0, 120) || 'evidence';
+    return { status: 200, raw: file.raw, headers: { 'content-type': file.contentType,
+      'content-disposition': `attachment; filename="${fileName}"`, 'cache-control': 'no-store' } };
+  });
   route('PUT', `${item}/facts`, async (match, request, user) => ({ status: 200, body: cases.saveFacts(match[1], await readJson(request), user) }));
   for (const [path, method] of [['evaluate', 'evaluate'], ['decision', 'decide'], ['submit', 'submit']]) {
     route('POST', `${item}/${path}`, async (match, request, user) => ({
@@ -32,9 +56,30 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
     status: 200, body: cases.reviewPartnerEvidence(match[1], match[2], await readJson(request), user),
   }));
   const applicant = '/api/person/program-cases';
-  const own = `${applicant}/([a-f0-9-]{36})`;
   personRoute('GET', applicant, async (_match, _request, person) => ({ status: 200, body: cases.applicantList(person) }));
   personRoute('GET', own, async (match, _request, person) => ({ status: 200, body: cases.applicantRead(match[1], person) }));
+  personRoute('POST', `${own}/lifecycle-events`, async (match, request, person) => ({
+    status: 201, body: cases.createLifecycleEvent(match[1], await readJson(request), person),
+  }));
+  personRoute('PUT', ownEvent, async (match, request, person) => ({
+    status: 200, body: cases.saveLifecycleEvent(match[1], match[2], await readJson(request), person),
+  }));
+  personRoute('POST', `${ownEvent}/submit`, async (match, request, person) => ({
+    status: 200, body: cases.submitLifecycleEvent(match[1], match[2], await readJson(request), person),
+  }));
+  personRoute('POST', `${ownEvent}/evidence`, async (match, request, person) => {
+    const buffer = await readBody(request, maximumDocumentBytes + 1024);
+    let name = 'evidence';
+    try { name = decodeURIComponent(request.headers['x-file-name'] ?? name); } catch { /* Use a safe default. */ }
+    return { status: 201, body: cases.addLifecycleEvidence(match[1], match[2], buffer, name,
+      request.headers['x-evidence-type'], person) };
+  });
+  personRoute('GET', `${ownEvidence}/file`, async (match, _request, person) => {
+    const file = cases.readLifecycleEvidence(match[1], match[2], match[3], person);
+    const fileName = file.name.replace(/[^A-Za-z0-9._ -]/g, '_').slice(0, 120) || 'evidence';
+    return { status: 200, raw: file.raw, headers: { 'content-type': file.contentType,
+      'content-disposition': `attachment; filename="${fileName}"`, 'cache-control': 'no-store' } };
+  });
   personRoute('PUT', `${own}/facts`, async (match, request, person) => ({ status: 200, body: cases.applicantFacts(match[1], await readJson(request), person) }));
   personRoute('POST', `${own}/attest`, async (match, request, person) => ({ status: 200, body: cases.attest(match[1], await readJson(request), person) }));
   personRoute('POST', `${own}/file`, async (match, request, person) => ({ status: 200, body: cases.attest(match[1], await readJson(request), person) }));

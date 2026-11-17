@@ -1,0 +1,243 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { startTestServer } from './helpers/startTestServer.js';
+import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
+import { verifyAuditLog } from '../src/audit/auditLog.js';
+
+const packageValue = loadPortfolioCatalog().list().find((item) => item.programCode === 'nm_medicaid'
+  && item.rules.some((rule) => rule.source.path.includes('/engine/policy/governedRules/')));
+const baseFacts = { federalPovertyLevel: 100000, magiIncome: 50000 };
+const post = (app, path, body, options = {}) => app.call(path, { method: 'POST', body, ...options });
+
+async function createCase(app, options = {}) {
+  const created = await post(app, '/api/program-cases', {
+    packageId: packageValue.id, policyDate: options.policyDate || '2026-11-10',
+  }, options);
+  assert.equal(created.status, 201, created.text);
+  const saved = await app.call(`/api/program-cases/${created.json.id}/facts`, {
+    method: 'PUT', body: { version: created.json.version, facts: baseFacts }, ...options,
+  });
+  assert.equal(saved.status, 200, saved.text);
+  return saved.json;
+}
+
+async function personFor(app, view) {
+  const issued = await post(app, `/api/program-cases/${view.id}/access-code`, {}, { as: (await app.signIn('tester')).cookie });
+  assert.equal(issued.status, 201, issued.text);
+  return app.personSignIn(issued.json.personId, issued.json.code);
+}
+
+const deadline = (packageId, overrides = {}) => ({
+  packageId, eventType: 'renewal', expectedRevision: 0,
+  effectiveFrom: '2026-01-01', effectiveTo: '2026-12-31', dueOn: '2026-12-15',
+  citation: 'Synthetic renewal deadline source for workflow testing',
+  sourceUrl: 'https://example.gov/renewals',
+  sourceExcerpt: 'This synthetic test citation supplies a configurable date only.',
+  ...overrides,
+});
+
+test('applicant renewal drafts resume, upload evidence, receive staff review and retain proofs', async (t) => {
+  const app = await startTestServer(); t.after(() => app.close());
+  let view = await createCase(app);
+  const casePath = `/api/program-cases/${view.id}`;
+  view = (await post(app, `${casePath}/evaluate`, { version: view.version })).json;
+  view = (await post(app, `${casePath}/decision`, { version: view.version, decision: 'approve',
+    note: 'Prior synthetic staff determination retained for this program.', manualRulesReviewed: true })).json;
+  assert.equal(view.decisions.length, 1);
+  assert.equal(view.history.length, 1);
+
+  const configured = await post(app, '/api/admin/program-lifecycle-deadlines', deadline(packageValue.id));
+  assert.equal(configured.status, 201, configured.text);
+  const person = await personFor(app, view);
+  const own = `/api/person/program-cases/${view.id}`;
+  let event = (await post(app, `${own}/lifecycle-events`, { eventType: 'renewal' }, { as: person.cookie })).json;
+  assert.equal(event.deadline.dueOn, '2026-12-15');
+  assert.equal(event.status, 'draft');
+  assert.equal(event.prior.decisions.length, 1);
+  assert.equal(event.prior.evaluations.length, 1);
+  const eventPath = `${own}/lifecycle-events/${event.id}`;
+  assert.equal((await app.call(`${eventPath}`, { method: 'PUT', as: person.cookie,
+    body: { version: event.version, effectiveOn: null, summary: 'Annual renewal confirmation.', facts: { magiIncome: 52000 } } })).status, 200);
+  event = (await app.call(casePath)).json.lifecycleEvents[0];
+  assert.equal(event.facts.magiIncome, 52000, 'the saved draft can be resumed from the case view');
+
+  const pdf = Buffer.from('%PDF-1.4 synthetic renewal evidence');
+  const evidenceAdded = await app.call(`${eventPath}/evidence`, {
+    method: 'POST', as: person.cookie, rawBody: pdf,
+    headers: { 'content-type': 'application/pdf', 'x-file-name': 'renewal-proof.pdf', 'x-evidence-type': 'income' },
+  });
+  assert.equal(evidenceAdded.status, 201, evidenceAdded.text);
+  event = evidenceAdded.json;
+  assert.equal(event.evidence.length, 1);
+  assert.equal(event.evidence[0].status, 'pending');
+  const submitted = await post(app, `${eventPath}/submit`, { version: event.version }, { as: person.cookie });
+  assert.equal(submitted.status, 200, submitted.text);
+  event = submitted.json;
+  assert.equal(event.status, 'submitted');
+  assert.equal(event.submittedSnapshot.facts.magiIncome, 52000);
+
+  const staffView = (await app.call(casePath)).json;
+  event = staffView.lifecycleEvents[0];
+  const evidencePath = `${casePath}/lifecycle-events/${event.id}/evidence/${event.evidence[0].id}/file`;
+  const file = await app.call(evidencePath);
+  assert.equal(file.status, 200);
+  assert.equal(file.text, pdf.toString());
+
+  const inReview = await post(app, `${casePath}/lifecycle-events/${event.id}/status`, {
+    version: event.version, status: 'in_review', note: 'Staff began a synthetic review of the renewal.',
+  });
+  assert.equal(inReview.status, 200, inReview.text);
+  event = inReview.json;
+  const accepted = await post(app, `${casePath}/lifecycle-events/${event.id}/evidence/${event.evidence[0].id}/review`, {
+    version: event.version, evidenceStatus: 'accepted', note: 'The synthetic image is readable for review.',
+  });
+  assert.equal(accepted.status, 200, accepted.text);
+  event = accepted.json;
+  const firstCheck = await post(app, `${casePath}/lifecycle-events/${event.id}/evaluate`, { version: event.version });
+  assert.equal(firstCheck.status, 200, firstCheck.text);
+  event = firstCheck.json;
+  assert.equal(event.evaluation.current, true);
+
+  const returned = await post(app, `${casePath}/lifecycle-events/${event.id}/status`, {
+    version: event.version, status: 'needs_information', note: 'Please correct the reported income amount.',
+  });
+  assert.equal(returned.json.status, 'needs_information');
+  event = returned.json;
+  const corrected = await app.call(eventPath, { method: 'PUT', as: person.cookie,
+    body: { version: event.version, effectiveOn: null, changeCategory: null, summary: 'Corrected renewal income amount.', facts: { magiIncome: 53000 } } });
+  assert.equal(corrected.status, 200, corrected.text);
+  event = corrected.json;
+  assert.equal(event.evaluation.current, false, 'a correction invalidates the previous proof');
+  const resubmitted = await post(app, `${eventPath}/submit`, { version: event.version }, { as: person.cookie });
+  assert.equal(resubmitted.status, 200, resubmitted.text);
+  event = resubmitted.json;
+  assert.equal(event.status, 'submitted');
+  assert.ok(event.revisions.some((revision) => revision.action === 'submitted_for_staff_review'));
+  assert.equal(event.submittedSnapshot.facts.magiIncome, 53000);
+
+  event = (await post(app, `${casePath}/lifecycle-events/${event.id}/status`, {
+    version: event.version, status: 'in_review', note: 'Staff resumed review after the correction.',
+  })).json;
+  const evaluation = await post(app, `${casePath}/lifecycle-events/${event.id}/evaluate`, { version: event.version });
+  assert.equal(evaluation.status, 200, evaluation.text);
+  event = evaluation.json;
+  assert.equal(event.evaluation.current, true);
+  assert.equal(event.evaluation.result.completeEligibilityDetermination, false);
+  const processed = await post(app, `${casePath}/lifecycle-events/${event.id}/status`, {
+    version: event.version, status: 'processed', note: 'Administrative processing is complete; eligibility remains a separate decision.',
+  });
+  assert.equal(processed.status, 200, processed.text);
+  event = processed.json;
+  assert.equal(event.status, 'processed');
+  assert.equal(event.evaluation.current, true);
+  assert.equal(event.prior.decisions[0].decision.decision, 'approve');
+  assert.ok(event.prior.evaluations[0].result.solver.proof);
+  assert.equal((await app.call('/api/program-cases')).json.cases.find((item) => item.id === view.id).lifecycleEvents[0].status, 'processed');
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM program_case_decisions WHERE case_id=?').get(view.id).n, 1,
+    'renewal processing does not create or overwrite an eligibility decision');
+  assert.equal(verifyAuditLog(app.db).ok, true);
+});
+
+test('change reports enforce program-scoped facts, current versions, sourced deadlines and date edges', async (t) => {
+  const app = await startTestServer(); t.after(() => app.close());
+  let view = await createCase(app);
+  const person = await personFor(app, view);
+  const own = `/api/person/program-cases/${view.id}`;
+  assert.equal((await post(app, '/api/admin/program-lifecycle-deadlines', deadline(packageValue.id, {
+    dueOn: '2026-02-30',
+  }))).status, 400);
+  assert.equal((await post(app, '/api/admin/program-lifecycle-deadlines', deadline(packageValue.id, {
+    sourceUrl: 'http://example.gov/renewals',
+  }))).status, 400);
+  const configured = await post(app, '/api/admin/program-lifecycle-deadlines', deadline(packageValue.id, {
+    eventType: 'change_report', dueOn: '2026-10-01', effectiveTo: null,
+  }));
+  assert.equal(configured.status, 201, configured.text);
+  assert.equal((await post(app, '/api/admin/program-lifecycle-deadlines', deadline(packageValue.id, {
+    eventType: 'change_report',
+  }))).status, 409, 'stale deadline revision is rejected');
+  let event = (await post(app, `${own}/lifecycle-events`, { eventType: 'change_report' }, { as: person.cookie })).json;
+  assert.equal(event.dueOn, '2026-10-01', 'overdue configured dates are preserved, not silently changed');
+  assert.equal(event.deadline.sourceUrl, 'https://example.gov/renewals');
+  const eventPath = `${own}/lifecycle-events/${event.id}`;
+  const incomplete = await app.call(eventPath, { method: 'PUT', as: person.cookie,
+    body: { version: event.version, effectiveOn: null, changeCategory: null, summary: 'Draft to finish later.', facts: {} } });
+  assert.equal(incomplete.status, 200, 'an unfinished change report can be saved as a draft');
+  assert.equal((await post(app, `${eventPath}/submit`, { version: incomplete.json.version }, { as: person.cookie })).status, 400,
+    'the effective date and category are checked before submission');
+  event = incomplete.json;
+  assert.equal((await app.call(eventPath, { method: 'PUT', as: person.cookie,
+    body: { version: event.version, effectiveOn: '2026-02-30', changeCategory: 'income', summary: 'Change took effect.', facts: { magiIncome: 60000 } } })).status, 400);
+  assert.equal((await app.call(eventPath, { method: 'PUT', as: person.cookie,
+    body: { version: event.version, effectiveOn: '2026-10-04', changeCategory: 'income', summary: 'Change took effect.', facts: { federalPovertyLevel: 120000 } } })).status, 403,
+  'applicants cannot change staff-verified or policy inputs');
+  const saved = await app.call(eventPath, { method: 'PUT', as: person.cookie,
+    body: { version: event.version, effectiveOn: '2026-10-04', changeCategory: 'income', summary: 'A reported income change began.', facts: { magiIncome: 60000 } } });
+  assert.equal(saved.status, 200, saved.text);
+  assert.equal((await post(app, `${eventPath}/submit`, { version: saved.json.version }, { as: person.cookie })).status, 200);
+  assert.equal((await app.call(eventPath, { method: 'PUT', as: person.cookie,
+    body: { version: saved.json.version, effectiveOn: '2026-10-04', changeCategory: 'income', summary: 'Stale update must fail.', facts: {} } })).status, 409);
+  assert.equal((await app.call('/api/program-cases', { as: person.cookie })).status, 401);
+  assert.equal((await post(app, `${eventPath}/submit`, { version: saved.json.version }, { anonymous: true })).status, 401);
+  assert.equal(verifyAuditLog(app.db).ok, true);
+});
+
+test('sourced deadline windows include exact boundaries and have no fallback outside the configured period', async (t) => {
+  const app = await startTestServer(); t.after(() => app.close());
+  const staff = await app.signIn('tester');
+  const saved = await post(app, '/api/admin/program-lifecycle-deadlines',
+    deadline(packageValue.id, { effectiveFrom: '2026-01-01', effectiveTo: '2026-12-31' }), { as: staff.cookie });
+  assert.equal(saved.status, 201, saved.text);
+  for (const [policyDate, expected] of [
+    ['2026-01-01', '2026-12-15'],
+    ['2026-12-31', '2026-12-15'],
+    ['2027-01-01', null],
+  ]) {
+    const view = await createCase(app, { policyDate, as: staff.cookie });
+    const person = await personFor(app, view);
+    const own = `/api/person/program-cases/${view.id}`;
+    const event = await post(app, `${own}/lifecycle-events`, { eventType: 'renewal' }, { as: person.cookie });
+    assert.equal(event.status, 201, event.text);
+    assert.equal(event.json.deadline?.dueOn ?? null, expected, `policy date ${policyDate}`);
+  }
+  assert.equal(verifyAuditLog(app.db).ok, true);
+});
+
+test('program, agency and person boundaries keep renewals and evidence separate', async (t) => {
+  const app = await startTestServer({ multiAgency: true }); t.after(() => app.close());
+  const alphaAdmin = await app.signIn('tester');
+  const alphaView = await createCase(app, { as: alphaAdmin.cookie });
+  const alphaPerson = await personFor(app, alphaView);
+  const alphaOwn = `/api/person/program-cases/${alphaView.id}`;
+  const alphaEventResponse = await post(app, `${alphaOwn}/lifecycle-events`, { eventType: 'change_report' }, { as: alphaPerson.cookie });
+  assert.equal(alphaEventResponse.status, 201, alphaEventResponse.text);
+  const alphaEvent = alphaEventResponse.json;
+  const alphaEvidence = await app.call(`${alphaOwn}/lifecycle-events/${alphaEvent.id}/evidence`, {
+    method: 'POST', as: alphaPerson.cookie, rawBody: Buffer.from('%PDF-1.4 isolated synthetic evidence'),
+    headers: { 'content-type': 'application/pdf', 'x-file-name': 'private-proof.pdf', 'x-evidence-type': 'income' },
+  });
+  assert.equal(alphaEvidence.status, 201, alphaEvidence.text);
+
+  const secondPackage = loadPortfolioCatalog().list().find((item) => item.programCode === 'pa_medicaid'
+    && item.id !== packageValue.id && item.current === true);
+  const secondCase = await post(app, '/api/program-cases', {
+    packageId: secondPackage.id, policyDate: '2026-11-10',
+  }, { as: alphaAdmin.cookie });
+  assert.equal(secondCase.status, 201, secondCase.text);
+  assert.deepEqual((await app.call(`/api/program-cases/${secondCase.json.id}`, { as: alphaAdmin.cookie })).json.lifecycleEvents, []);
+  assert.equal((await app.call(`/api/person/program-cases/${secondCase.json.id}`, { as: alphaPerson.cookie })).status, 404);
+  const secondAccess = await post(app, `/api/program-cases/${secondCase.json.id}/access-code`, {}, { as: alphaAdmin.cookie });
+  const secondPerson = await app.personSignIn(secondAccess.json.personId, secondAccess.json.code);
+  assert.equal((await app.call(`${alphaOwn}/lifecycle-events/${alphaEvent.id}/evidence/${alphaEvidence.json.evidence[0].id}/file`,
+    { as: secondPerson.cookie })).status, 404, 'another person cannot read an evidence file');
+
+  const beta = app.tenants.find((tenant) => tenant.agencyId !== 'synthetic-demo');
+  const betaHost = beta.hostnames[0];
+  const betaAdmin = await app.signIn('tester', undefined, betaHost);
+  const betaOptions = { as: betaAdmin.cookie, headers: { host: betaHost } };
+  assert.equal((await app.call(`/api/program-cases/${alphaView.id}`, betaOptions)).status, 404);
+  assert.deepEqual((await app.call('/api/program-cases/deadlines', betaOptions)).json.deadlines, []);
+  assert.equal((await app.call(`/api/program-cases/${alphaView.id}`, { as: alphaAdmin.cookie })).json.lifecycleEvents.length, 1);
+  assert.equal(verifyAuditLog(app.agencyDbs.get('synthetic-demo')).ok, true);
+  assert.equal(verifyAuditLog(beta.db).ok, true);
+});

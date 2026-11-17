@@ -106,6 +106,97 @@ CREATE TABLE IF NOT EXISTS program_case_information_requests (
   response_json TEXT, responded_at TEXT
 );
 CREATE INDEX IF NOT EXISTS program_information_case ON program_case_information_requests(agency_id,case_id);
+CREATE TABLE IF NOT EXISTS program_lifecycle_deadlines (
+  id TEXT PRIMARY KEY,
+  agency_id TEXT NOT NULL,
+  package_id TEXT NOT NULL,
+  event_type TEXT NOT NULL CHECK(event_type IN ('renewal','change_report')),
+  revision INTEGER NOT NULL,
+  effective_from TEXT NOT NULL,
+  effective_to TEXT,
+  due_on TEXT NOT NULL,
+  citation TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  source_excerpt TEXT NOT NULL,
+  actor TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  UNIQUE(agency_id,package_id,event_type,revision)
+);
+CREATE INDEX IF NOT EXISTS program_lifecycle_deadline_lookup
+  ON program_lifecycle_deadlines(agency_id,package_id,event_type,effective_from,effective_to,revision);
+CREATE TABLE IF NOT EXISTS program_case_lifecycle_events (
+  id TEXT PRIMARY KEY,
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  agency_id TEXT NOT NULL,
+  event_type TEXT NOT NULL CHECK(event_type IN ('renewal','change_report')),
+  status TEXT NOT NULL CHECK(status IN ('draft','submitted','in_review','needs_information','processed','closed')),
+  version INTEGER NOT NULL DEFAULT 1,
+  effective_on TEXT,
+  change_category TEXT,
+  summary TEXT NOT NULL DEFAULT '',
+  facts_json TEXT NOT NULL DEFAULT '{}',
+  due_on TEXT,
+  deadline_snapshot_json TEXT,
+  prior_snapshot_json TEXT NOT NULL,
+  submitted_snapshot_json TEXT,
+  staff_note TEXT,
+  created_by TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS program_lifecycle_case_events
+  ON program_case_lifecycle_events(agency_id,case_id,created_at DESC);
+CREATE TABLE IF NOT EXISTS program_case_lifecycle_revisions (
+  id TEXT PRIMARY KEY,
+  event_id TEXT NOT NULL REFERENCES program_case_lifecycle_events(id),
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  agency_id TEXT NOT NULL,
+  event_version INTEGER NOT NULL,
+  action TEXT NOT NULL,
+  snapshot_json TEXT NOT NULL,
+  actor TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS program_lifecycle_revision_history
+  ON program_case_lifecycle_revisions(agency_id,case_id,event_id,created_at);
+CREATE TABLE IF NOT EXISTS program_case_lifecycle_evidence (
+  id TEXT PRIMARY KEY,
+  event_id TEXT NOT NULL REFERENCES program_case_lifecycle_events(id),
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  agency_id TEXT NOT NULL,
+  evidence_type TEXT NOT NULL,
+  original_name TEXT NOT NULL,
+  content_type TEXT NOT NULL,
+  size_bytes INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  stored_name TEXT,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','accepted','needs_correction','expired')),
+  review_json TEXT,
+  created_by TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS program_lifecycle_evidence_event
+  ON program_case_lifecycle_evidence(agency_id,case_id,event_id,created_at);
+CREATE TABLE IF NOT EXISTS program_case_lifecycle_evaluations (
+  id TEXT PRIMARY KEY,
+  event_id TEXT NOT NULL REFERENCES program_case_lifecycle_events(id),
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  agency_id TEXT NOT NULL,
+  event_version INTEGER NOT NULL,
+  input_hash TEXT NOT NULL,
+  input_json TEXT NOT NULL,
+  rule_hash TEXT NOT NULL,
+  rule_json TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('started','completed','failed')),
+  result_json TEXT,
+  error_code TEXT,
+  actor TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  completed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS program_lifecycle_evaluation_history
+  ON program_case_lifecycle_evaluations(agency_id,case_id,event_id,created_at);
 INSERT INTO program_case_decisions(id,case_id,agency_id,decision_json,created_at)
   SELECT 'retained-' || id,id,agency_id,decision_json,updated_at FROM program_cases c
   WHERE decision_json IS NOT NULL AND NOT EXISTS(SELECT 1 FROM program_case_decisions d WHERE d.case_id=c.id AND d.agency_id=c.agency_id);
@@ -117,6 +208,9 @@ export function migrateProgramCaseSchema(db) {
     db.exec(PROGRAM_CASE_SCHEMA);
     if (!db.prepare('PRAGMA table_info(program_policy_tests)').all().some((column) => column.name === 'evidence_json')) {
       db.exec("ALTER TABLE program_policy_tests ADD COLUMN evidence_json TEXT NOT NULL DEFAULT '{}'");
+    }
+    if (!db.prepare('PRAGMA table_info(program_case_lifecycle_events)').all().some((column) => column.name === 'change_category')) {
+      db.exec('ALTER TABLE program_case_lifecycle_events ADD COLUMN change_category TEXT');
     }
     // Preserve previous information requests without rewriting immutable decisions.
     db.exec(`INSERT OR IGNORE INTO program_case_information_requests

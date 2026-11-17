@@ -15,6 +15,7 @@ import { createPartnerEvaluationService } from '../rules/partnerEvaluationServic
 import { registerPartnerEvaluationRoutes } from './routes/partnerEvaluationRoutes.js';
 import { createProgramCaseService } from '../programs/programCaseService.js';
 import { registerProgramCaseRoutes } from './routes/programCaseRoutes.js';
+import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
@@ -283,7 +284,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     const agencyPersonAuth = createPersonAuth({ db: input.db, clock });
     const programCases = createProgramCaseService({
       db: input.db, agencyId: profile.agencyId, environment: profile.environment,
-      providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth, clock,
+      providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth,
+      documentStore: input.documentStore, clock,
     });
     const runtime = {
       agencyId: profile.agencyId,
@@ -358,6 +360,16 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       }));
     }
     try {
+      runtime.programCases.expireLifecycleEvidence();
+    } catch (error) {
+      console.error(JSON.stringify({
+        level: 'error',
+        event: 'program.lifecycle_evidence_sweep_failed',
+        agencyId: runtime.agencyId,
+        errorName: error instanceof Error ? error.name : 'UnknownError',
+      }));
+    }
+    try {
       runtime.support.expire();
     } catch (error) {
       console.error(JSON.stringify({
@@ -376,6 +388,16 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         console.error(JSON.stringify({
           level: 'error',
           event: 'document.retention_sweep_failed',
+          agencyId: runtime.agencyId,
+          errorName: error instanceof Error ? error.name : 'UnknownError',
+        }));
+      }
+      try {
+        runtime.programCases.expireLifecycleEvidence();
+      } catch (error) {
+        console.error(JSON.stringify({
+          level: 'error',
+          event: 'program.lifecycle_evidence_sweep_failed',
           agencyId: runtime.agencyId,
           errorName: error instanceof Error ? error.name : 'UnknownError',
         }));
@@ -493,7 +515,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
-  registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases: programCases, readJson });
+  registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases: programCases, readJson,
+    readBody, maximumDocumentBytes: MAXIMUM_DOCUMENT_BYTES });
   registerPlatformMcpRoutes({ route, cases: programCases, readJson });
   registerPersonSessionRoutes({
     publicRoute, personRoute, personAuth, readCookie, readJson, cookieName: PERSON_COOKIE, sessionCookie,

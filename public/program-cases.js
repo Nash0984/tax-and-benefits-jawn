@@ -1,6 +1,7 @@
 import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
 import { renderCase } from './program-case-detail.js';
 import { createCaseActions } from './program-case-actions.js';
+import { renderLifecycleDeadlineSettings, renderProgramCaseRenewals } from './program-case-renewals.js';
 const applicantMode = new URLSearchParams(location.search).get('applicant') === '1';
 const packageSelectionKey = 'jawn:program-package';
 const validPackageId = (value) => typeof value === 'string' && /^portfolio-[a-f0-9]{24}$/.test(value);
@@ -15,6 +16,7 @@ let currentCase = null;
 let applicantPerson = null;
 let staffSignoutWired = false;
 let preselectedPackageId = '';
+let activeStaffRole = null;
 const dateToday = () => new Date().toISOString().slice(0, 10);
 const dateTime = (value) => value ? new Date(value).toLocaleString() : 'Not updated';
 const pretty = (value) => String(value || 'in progress').replaceAll('_', ' ');
@@ -122,7 +124,16 @@ function renderSelected() {
     return;
   }
   content.replaceChildren(...renderCase(currentCase, { applicant: applicantMode,
-    actions: createCaseActions({ getCase: () => currentCase, applicant: applicantMode, withButton, setStatus, showAccessCode }) }));
+    actions: createCaseActions({ getCase: () => currentCase, applicant: applicantMode, withButton, setStatus, showAccessCode }) }),
+  renderProgramCaseRenewals(currentCase, { applicant: applicantMode, refresh: reloadSelectedCase, setStatus }));
+}
+
+async function reloadSelectedCase() {
+  if (!selectedId) return;
+  const result = await api(casePath(selectedId));
+  currentCase = unpackCase(result);
+  renderSelected();
+  await refreshCases(false);
 }
 
 function renderStartPanel() {
@@ -178,14 +189,16 @@ function renderStartPanel() {
     h('p', {}, `${pkg.ruleCount} named rules · ${pkg.requiredFacts?.length || 0} required facts`),
     pkg.scopeIssue ? h('p', { class: 'message message-warning' }, `Scope review needed: ${pkg.scopeIssue}`) : null,
     pkg.executionIssue ? h('p', { class: 'message message-warning' }, `Execution issue: ${pkg.executionIssue}`) : null));
-  content.replaceChildren(h('section', { class: 'pc-panel' }, form),
+  const panels = [h('section', { class: 'pc-panel' }, form),
     h('section', { class: 'pc-panel' }, h('h3', {}, 'Available source packages'),
       h('p', { class: 'pc-muted' }, 'Only current packages can start a new case. Historical and scope-review sources remain visible for transparency; citations do not certify current legal coverage.'),
       h('details', { class: 'pc-package-row' }, h('summary', {}, 'Catalog repository, revision, and scope'),
         h('p', {}, `Repository: ${catalog.repository || 'Not supplied'}`),
         h('p', {}, `Revision: ${catalog.revision || 'Not supplied'}`),
         h('p', {}, `Scope: ${catalog.scope || 'Not supplied'}`)),
-      packageInfo.length ? packageInfo : h('p', { class: 'pc-empty' }, 'No source packages were returned. Retry to check the catalog.')));
+      packageInfo.length ? packageInfo : h('p', { class: 'pc-empty' }, 'No source packages were returned. Retry to check the catalog.'))];
+  if (activeStaffRole === 'admin') panels.push(renderLifecycleDeadlineSettings(catalog));
+  content.replaceChildren(...panels);
 }
 
 async function loadCatalog() {
@@ -201,6 +214,7 @@ async function staffStart() {
   }
   try {
     const session = await requireStaff();
+    activeStaffRole = session.user?.role || null;
     try {
       const storedPackageId = sessionStorage.getItem(packageSelectionKey);
       if (!preselectedPackageId && validPackageId(storedPackageId)) preselectedPackageId = storedPackageId;

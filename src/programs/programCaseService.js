@@ -9,14 +9,16 @@ import { createProgramPartnerEvidence } from './programPartnerEvidence.js';
 import { createPortfolioPolicyService } from '../rules/portfolioPolicyService.js';
 import { appendAudit } from '../audit/auditLog.js';
 import { createProgramCaseLifecycle, programRequests } from './programCaseLifecycle.js';
+import { createProgramCaseRenewals } from './programCaseRenewals.js';
 
-export function createProgramCaseService({ db, agencyId, environment, providerRegistry, providerSettings, personAuth, clock = () => new Date(), solver }) {
+export function createProgramCaseService({ db, agencyId, environment, providerRegistry, providerSettings, personAuth, documentStore, clock = () => new Date(), solver }) {
   const catalog = loadPortfolioCatalog();
   const policies = createPortfolioPolicyService({ db, agencyId, catalog, clock, solver, providerSettings, providerRegistry, environment });
   const store = createProgramCaseStore({ db, agencyId, catalog, clock, policies, providerRevision: () => providerSettings.read().revision });
   const evaluations = createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver });
   const partnerEvidence = createProgramPartnerEvidence({ db, agencyId, store, environment, clock });
   const lifecycle = createProgramCaseLifecycle({ db, agencyId, store });
+  const renewals = createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, solver });
   const staffActor = (user) => `staff:${user.id}`;
   const syntheticOnly = () => {
     if (environment !== 'synthetic') throw new AppError(409, 'program_processing_authority_required', 'Configure the agency processing authority before using this development submission adapter with real records.');
@@ -111,7 +113,9 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
       return store.view(id);
     },
     catalog: () => ({ packages: catalog.list(), repository: catalog.manifest.repository, revision: catalog.manifest.revision, scope: catalog.manifest.inspectionScope }),
-    list: () => store.list(), read: (id) => store.view(id),
+    list: () => ({ cases: store.list().cases.map((item) => ({ ...item,
+      lifecycleEvents: renewals.caseEvents(item.id).events.map(({ id, eventType, status, dueOn, updatedAt }) => ({ id, eventType, status, dueOn, updatedAt })) })) }),
+    read: (id) => ({ ...store.view(id), lifecycleEvents: renewals.caseEvents(id).events }),
     create: (body, user) => { syntheticOnly(); return store.create(body, staffActor(user)); },
     saveFacts: (id, body, user) => { syntheticOnly(); return store.saveFacts(id, body, staffActor(user)); },
     evaluate: (id, body, user) => { syntheticOnly(); return evaluations.evaluate(id, body, staffActor(user)); },
@@ -121,8 +125,9 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
       syntheticOnly(); return lifecycle.respond(id, requestId, body, staffActor(user));
     },
     issueCode: (id, user) => { const row = store.find(id); return personAuth.issueCode(row.person_id, staffActor(user)); },
-    applicantList: (person) => store.list(person.personId),
-    applicantRead: (id, person) => { own(id, person); return store.view(id, { applicant: true }); },
+    applicantList: (person) => ({ cases: store.list(person.personId).cases.map((item) => ({ ...item,
+      lifecycleEvents: renewals.caseEvents(item.id, person).events.map(({ id, eventType, status, dueOn, updatedAt }) => ({ id, eventType, status, dueOn, updatedAt })) })) }),
+    applicantRead: (id, person) => { own(id, person); return { ...store.view(id, { applicant: true }), lifecycleEvents: renewals.caseEvents(id, person).events }; },
     applicantFacts: (id, body, person) => {
       syntheticOnly(); const row = own(id, person);
       const current = JSON.parse(row.facts_json);
@@ -138,5 +143,16 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
       syntheticOnly(); return lifecycle.respond(id, requestId, body, `person:${person.personId}`, person);
     },
     attest: (id, body, person) => { syntheticOnly(); return lifecycle.file(id, body, person); },
+    listLifecycleDeadlines: renewals.listDeadlines,
+    configureLifecycleDeadline: (body, user) => renewals.configureDeadline(body, user),
+    createLifecycleEvent: (id, body, person) => { syntheticOnly(); return renewals.createEvent(id, body, person); },
+    saveLifecycleEvent: (id, eventId, body, person) => { syntheticOnly(); return renewals.saveEvent(id, eventId, body, person); },
+    addLifecycleEvidence: (id, eventId, file, originalName, type, person) => { syntheticOnly(); return renewals.saveEvidence(id, eventId, file, originalName, type, person); },
+    submitLifecycleEvent: (id, eventId, body, person) => { syntheticOnly(); return renewals.submitEvent(id, eventId, body, person); },
+    reviewLifecycleEvidence: (id, eventId, evidenceId, body, user) => { syntheticOnly(); return renewals.reviewEvidence(id, eventId, evidenceId, body, user); },
+    evaluateLifecycleEvent: (id, eventId, body, user) => { syntheticOnly(); return renewals.evaluateEvent(id, eventId, body, user); },
+    updateLifecycleStatus: (id, eventId, body, user) => { syntheticOnly(); return renewals.updateStatus(id, eventId, body, user); },
+    readLifecycleEvidence: (id, eventId, evidenceId, person, user) => renewals.fileFor(id, eventId, evidenceId, person, user),
+    expireLifecycleEvidence: renewals.expire,
   };
 }
