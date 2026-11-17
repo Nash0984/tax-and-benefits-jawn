@@ -56,7 +56,18 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
     status: 200, body: cases.reviewPartnerEvidence(match[1], match[2], await readJson(request), user),
   }));
   const applicant = '/api/person/program-cases';
-  personRoute('GET', applicant, async (_match, _request, person) => ({ status: 200, body: cases.applicantList(person) }));
+  personRoute('GET', applicant, async (_match, _request, person) => {
+    if (!Array.isArray(person.residentCaseLinks)) return { status: 200, body: cases.applicantList(person) };
+    const linked = person.residentCaseLinks.map(({ caseId, personId }) => {
+      const view = cases.applicantRead(caseId, { personId });
+      return {
+        id: view.id, reference: view.reference, programCode: view.programCode,
+        jurisdictionCode: view.jurisdictionCode, state: view.state, version: view.version,
+        updatedAt: view.updatedAt, workflowState: view.workflowState, nextStep: view.nextStep,
+      };
+    });
+    return { status: 200, body: { cases: linked } };
+  });
   personRoute('GET', own, async (match, _request, person) => ({ status: 200, body: cases.applicantRead(match[1], person) }));
   personRoute('POST', `${own}/lifecycle-events`, async (match, request, person) => ({
     status: 201, body: cases.createLifecycleEvent(match[1], await readJson(request), person),

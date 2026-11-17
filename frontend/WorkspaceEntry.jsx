@@ -198,7 +198,8 @@ export default function WorkspaceEntry() {
         {isSignedIn && <p className="footnote">On a shared device, sign out when you finish.</p>}
       </section> : <p className="workspace-setup-links">
         <strong id="identity-heading">Signed out</strong>
-        <span>Agency staff or platform administrator? <a href="/sign-in">Sign in</a>.</span>
+        <span>Resident? <a href="/sign-up">Create a secure account</a> or <a href="/sign-in">sign in</a>.</span>
+        <span>Agency staff or platform administrator? <a href="/sign-in">Sign in</a>. Staff access still requires an agency invitation.</span>
       </p>}
       {actionMessage && <p className="message message-warning" role="status">{actionMessage}</p>}
 
@@ -274,6 +275,13 @@ export default function WorkspaceEntry() {
                   {!entry.membership && <> <a href="/staff-access">Agency staff sign-in and invitations</a>.</>}
                   {!entry.membership && !entry.isPlatformOwner && <> <a href="/?entry=choose-agency">Change agency</a>.</>}
                 </p>
+                <article className="workspace-entry box" aria-labelledby="resident-entry-heading">
+                  <p className="workspace-entry-label">For residents</p>
+                  <h2 id="resident-entry-heading">Your personal workspace</h2>
+                  <p>Link an existing application with its current one-time code, then return to it from this agency-bound account.</p>
+                  {isSignedIn ? <a className="usa-button button" href="/resident">Open resident workspace</a>
+                    : <a className="usa-button button" href="/sign-up">Create a resident account</a>}
+                </article>
                 <div className="workspace-entry-grid" aria-label="Agency role actions">
                   {entryDestinations(entry.membership).map((link) => (
                     <article className="workspace-entry box" key={link.href}>

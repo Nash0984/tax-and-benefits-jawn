@@ -42,6 +42,7 @@ export function createClerkGateway({ router, tenants, neutralHostnames = [], pub
       return;
     }
     const authPage = path === '/' || path === '/setup.html' || path === '/staff-access'
+      || path === '/resident' || path === '/resident/' || path === '/resident/account'
       || /^\/sign-(?:in|up)(?:\/|$)/.test(path);
     if (authPage && (req.method === 'GET' || req.method === 'HEAD')) {
       res.set({

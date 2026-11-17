@@ -9,7 +9,7 @@ import { checkStaffDestinations, openInformationJourney, respondToInformationJou
   verifyRenewalChangeJourney, checkDirectoryWayfinding } from './browser/workflowJourneys.js';
 import { clerkClient } from '@clerk/express';
 import {
-  assertDevelopmentProvisioning, developmentAccount,
+  assertDevelopmentProvisioning, developmentAccount, developmentResidentAccount,
 } from '../src/seed/developmentAccounts.js';
 
 assertDevelopmentProvisioning();
@@ -46,6 +46,8 @@ async function signIn(kind) {
   assert.equal(session.value.agencyId, 'california-demo');
   assert.equal(session.value.user.role, kind === 'caseworker' ? 'caseworker' : 'admin');
   assert.equal(session.value.isPlatformOwner, false);
+  assert.equal((await api('/api/resident/account')).value.account, null,
+    'staff access does not silently create a resident membership');
   return session.value;
 }
 
@@ -54,6 +56,46 @@ async function signOut() {
   await wait('window.Clerk?.loaded');
   await api('/api/entry/signout', {});
   await evaluate('window.Clerk.signOut()');
+  await wait('location.pathname === "/sign-in" && window.Clerk?.loaded && !window.Clerk.user');
+}
+
+async function signInResident(kind) {
+  await navigate(`${origin}/sign-in`);
+  await wait('window.Clerk?.loaded && document.querySelector("#development-code")');
+  const account = developmentResidentAccount('california-demo', kind);
+  const identities = await clerkClient.users.getUserList({ externalId: [account.externalId], limit: 1 });
+  const identity = identities.data[0];
+  assert.equal(identity?.privateMetadata?.jawnDevelopmentResident?.agencyId, 'california-demo');
+  assert.equal(identity?.privateMetadata?.jawnDevelopmentResident?.kind, kind);
+  const ticket = await clerkClient.signInTokens.createSignInToken({
+    userId: identity.id, expiresInSeconds: 300,
+  });
+  await evaluate(`(() => {
+    document.querySelector('#development-sign-in').open=true;
+    const input=document.querySelector('#development-code');
+    input.value=${JSON.stringify(ticket.token)};input.closest('form').requestSubmit();
+  })()`);
+  await wait('location.pathname === "/" && window.Clerk?.user');
+  assert.equal((await api('/api/session')).status, 401, 'resident identity has no staff grant');
+  await navigate(`${origin}/resident`);
+  await wait('document.querySelector(".resident-workspace h1")?.textContent === "Your applications"');
+  const workspace = await api('/api/resident/workspace');
+  assert.equal(workspace.status, 200);
+  assert.ok(workspace.value.applications.length > 0);
+  assert.equal(workspace.value.applications[0].kind, kind === 'resident-income' ? 'income' : 'program-case');
+  const applicationId = workspace.value.applications[0].id;
+  await responsive(`Real Clerk ${kind} workspace`);
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await screenshot(`live-development-${kind}-390`);
+
+  await navigate(`${origin}/resident`);
+  await wait('document.querySelector(".resident-app-card")');
+  const resumed = await api('/api/resident/workspace');
+  assert.equal(resumed.value.applications[0].id, applicationId, 'linked application resumes after a page reload');
+  await navigate(`${origin}/resident/account`);
+  await wait('document.querySelector("#resident-identity-heading")');
+  assert.equal(await evaluate('document.body.textContent.includes("Manage profile and security")'), true);
+  await evaluate(`[...document.querySelectorAll('button')].find(button=>button.textContent.includes('Sign out of this session')).click()`);
   await wait('location.pathname === "/sign-in" && window.Clerk?.loaded && !window.Clerk.user');
 }
 
@@ -71,6 +113,9 @@ async function assertPlatformAccessDenied() {
 }
 
 try {
+  await navigate(`${origin}/sign-up`);
+  await wait('window.Clerk?.loaded && document.body.textContent.includes("Create your account")');
+  assert.equal(await evaluate('Boolean(document.querySelector("input"))'), true, 'actual Clerk sign-up form is available');
   await navigate(`${origin}/`);
   await wait('document.querySelector("#workspace-agency")');
   assert.equal((await api('/api/entry')).value.sharedPreview, true);
@@ -137,8 +182,11 @@ try {
   await responsive('Real hydrated applicant');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await screenshot('live-development-applicant-390');
+  await signOut();
+  await signInResident('resident-income');
+  await signInResident('resident-program-case');
   assert.equal(browser.exceptions.length, 0, 'No browser runtime exceptions');
-  console.log('PASS: real Clerk caseworker/admin/agency-owner screens, role navigation, keyboard menu, directory reload/back/forward, actual program information request/response, applicant renewal draft/resume, change-report submission, staff review, applicant sign-in and agency isolation; 390/768/1280px. Owner-console authentication and partner signed submission are not covered by this browser run.');
+  console.log('PASS: real Clerk sign-up form and resident/staff sign-in; resident income/program workspaces and account controls; caseworker/admin/agency-owner screens; role navigation, keyboard menu, directory reload/back/forward; program information request/response; applicant renewal draft/resume and change-report submission; staff review and agency isolation; 390/768/1280px. Owner-console authentication and partner signed submission are not covered by this browser run.');
 } finally {
   try { await evaluate('window.Clerk?.user ? window.Clerk.signOut() : null'); } catch { /* browser may have navigated */ }
   await browser.close();

@@ -18,9 +18,11 @@ import { registerProgramCaseRoutes } from './routes/programCaseRoutes.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
+import { registerResidentRoutes } from './routes/residentRoutes.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
 import { createPersonAuth } from '../auth/personAuth.js';
 import { createApplicantAuth } from '../auth/applicantAuth.js';
+import { createResidentAccounts } from '../resident/residentAccounts.js';
 import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
 import { createAgencyProfile } from '../eligibility/agencyProfile.js';
@@ -334,6 +336,11 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     runtime.codeDelivery = createCodeDelivery({
       db: input.db, applicantAuth: runtime.applicantAuth, agencyId: profile.agencyId, displayName: profile.displayName, clock,
     });
+    runtime.residentAccounts = createResidentAccounts({
+      db: input.db, agencyId: profile.agencyId, agencyName: profile.displayName, jurisdictionCode,
+      applicantAuth: runtime.applicantAuth, personAuth: agencyPersonAuth, applications: runtime.applications,
+      programCases, clock,
+    });
     runtime.support = createSupportWorkspace({
       db: input.db, agencyId: profile.agencyId, agencyName: profile.displayName, clock,
       contentEncryptionKey: supportContentEncryptionKey,
@@ -474,6 +481,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   const staffAuth = proxyService('staffAuth');
   const personAuth = proxyService('personAuth');
   const applicantAuth = proxyService('applicantAuth');
+  const residentAccounts = proxyService('residentAccounts');
   const aiProviderSettings = proxyService('aiProviderSettings');
   const rulesEngine = proxyService('rulesEngine');
   const codeDelivery = proxyService('codeDelivery');
@@ -512,6 +520,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   // 'passwordChange' (a staff member who must still choose a new password).
   const route = (method, pattern, handler, access = 'staff') => routes.push({ method, pattern: new RegExp(`^${pattern}$`), handler, access });
   const publicRoute = (method, pattern, handler) => route(method, pattern, handler, 'public');
+  const clerkRoute = (method, pattern, handler) => route(method, pattern, handler, 'clerk');
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
@@ -519,7 +528,8 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     readBody, maximumDocumentBytes: MAXIMUM_DOCUMENT_BYTES });
   registerPlatformMcpRoutes({ route, cases: programCases, readJson });
   registerPersonSessionRoutes({
-    publicRoute, personRoute, personAuth, readCookie, readJson, cookieName: PERSON_COOKIE, sessionCookie,
+    publicRoute, personRoute, personAuth, residentAccounts, readCookie, readJson, cookieName: PERSON_COOKIE, sessionCookie,
+    identityForRequest: (request) => request.staffClerkId,
     limitSignIn: (request) => limitRequest(signIns, request),
     sessionInfo: () => ({
       agencyId: currentRuntime().agencyId, agencyName: optionsForRequest.agencyName,
@@ -527,6 +537,13 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       helpPhone: optionsForRequest.helpPhone ?? '', branding: currentRuntime().profile.branding,
       programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
     }),
+  });
+  registerResidentRoutes({
+    clerkRoute,
+    residentAccounts,
+    readJson,
+    limitLink: (request) => limitRequest(signIns, request),
+    identityForRequest: (request) => request.staffClerkId,
   });
   const developmentPreview = registerDevelopmentPreview({
     storage: developmentPreviewStorage, preview, agencies, neutralHostnames, publicRoute,
@@ -1001,9 +1018,12 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }
 
   // Every route outside 'public' needs a signed-in staff member. A person who must still choose a new password can do nothing else.
-  function authorize(access, request, match) {
+  function authorize(access, request, match, pathname) {
     if (access === 'applicant') {
       if (request.method === 'POST') limitRequest(publicPosts, request);
+      if (request.staffClerkId && residentAccounts.incomeLink(request.staffClerkId, match[1])) {
+        return { applicationNumber: match[1], residentAccount: true };
+      }
       const application = applicantAuth.applicationForToken(readCookie(request, APPLICANT_COOKIE));
       if (!application) throw new AppError(401, 'applicant_sign_in_required', 'Sign in with your application number and a new access code to continue.');
       if (application.applicationNumber !== match[1]) throw new AppError(403, 'application_not_available', 'You can only access the application you signed in to.');
@@ -1015,9 +1035,18 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     }
     if (access === 'person') {
       if (request.method === 'POST') limitRequest(publicPosts, request);
+      if (request.staffClerkId && pathname.startsWith('/api/person/program-cases')) {
+        const caseId = pathname === '/api/person/program-cases' ? null : match[1];
+        const residentPerson = residentAccounts.personForClerk(request.staffClerkId, caseId);
+        if (residentPerson) return residentPerson;
+      }
       const person = personAuth.personForToken(readCookie(request, PERSON_COOKIE));
       if (!person) throw new AppError(401, 'person_sign_in_required', 'Sign in with your access code to continue.');
       return person;
+    }
+    if (access === 'clerk') {
+      if (!request.staffClerkId) throw new AppError(401, 'resident_sign_in_required', 'Sign in to your resident account to continue.');
+      return { clerkUserId: request.staffClerkId };
     }
     const user = sessionUser(request);
     if (!user) {
@@ -1087,7 +1116,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
             if (candidate.method !== request.method) continue;
             const match = candidate.pattern.exec(pathname);
             if (!match) continue;
-            const user = authorize(candidate.access, request, match);
+            const user = authorize(candidate.access, request, match, pathname);
             const elevated = request.platformAccess && candidate.access !== 'public';
             const auditDetails = { requestId, method: request.method, route: candidate.pattern.source };
             // Keep record reads traceable without storing raw paths, queries,

@@ -411,6 +411,35 @@ CREATE TABLE IF NOT EXISTS applicant_sessions (
 );
 CREATE INDEX IF NOT EXISTS applicant_sessions_case ON applicant_sessions (case_id);
 
+-- Resident membership is separate from staff grants and platform ownership.
+-- Case access is explicit and may be linked only after the resident proves
+-- control with the existing agency-issued, expiring, single-use code.
+CREATE TABLE IF NOT EXISTS resident_memberships (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  clerk_user_id TEXT NOT NULL,
+  agency_id TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  disabled_at TEXT,
+  UNIQUE (clerk_user_id, agency_id)
+);
+CREATE INDEX IF NOT EXISTS resident_memberships_agency ON resident_memberships (agency_id, created_at);
+
+CREATE TABLE IF NOT EXISTS resident_case_links (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  membership_id INTEGER NOT NULL REFERENCES resident_memberships(id),
+  case_kind TEXT NOT NULL CHECK (case_kind IN ('income', 'program-case')),
+  case_key TEXT NOT NULL,
+  proofed_at TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  disabled_at TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS resident_case_links_active_case
+  ON resident_case_links (case_kind, case_key) WHERE disabled_at IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS resident_case_links_active_member
+  ON resident_case_links (membership_id, case_kind, case_key) WHERE disabled_at IS NULL;
+CREATE INDEX IF NOT EXISTS resident_case_links_membership
+  ON resident_case_links (membership_id, case_kind, disabled_at);
+
 -- Synthetic-only messaging configuration and operation metadata. No message bodies or codes.
 CREATE TABLE IF NOT EXISTS code_delivery_policy (
   id INTEGER PRIMARY KEY CHECK (id = 1),

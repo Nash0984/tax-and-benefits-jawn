@@ -3,6 +3,7 @@ import { renderCase } from './program-case-detail.js';
 import { createCaseActions } from './program-case-actions.js';
 import { renderLifecycleDeadlineSettings, renderProgramCaseRenewals } from './program-case-renewals.js';
 const applicantMode = new URLSearchParams(location.search).get('applicant') === '1';
+const residentMode = applicantMode && new URLSearchParams(location.search).get('resident') === '1';
 const packageSelectionKey = 'jawn:program-package';
 const validPackageId = (value) => typeof value === 'string' && /^portfolio-[a-f0-9]{24}$/.test(value);
 const rail = document.getElementById('case-rail');
@@ -274,6 +275,10 @@ function applicantSignIn() {
 }
 
 async function applicantSignOut() {
+  if (residentMode) {
+    location.assign('/resident');
+    return;
+  }
   signOut.disabled = true;
   try {
     await api('/api/person/signout', { method: 'POST', body: {} });
@@ -294,7 +299,8 @@ async function applicantStart() {
   document.getElementById('consent-link').hidden = false;
   document.getElementById('consent-link').href = '/consent.html';
   document.getElementById('agency-title').textContent = 'Your program cases';
-  signOut.hidden = true;
+  signOut.hidden = !residentMode;
+  if (residentMode) signOut.textContent = 'Return to resident workspace';
   signOut.addEventListener('click', applicantSignOut);
   try {
     const session = await api('/api/person/session');

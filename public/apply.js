@@ -18,6 +18,7 @@ const state = {
   uploading: false,
   error: '',
   signedIn: false,
+  residentMode: false,
 };
 const signOutButton = document.getElementById('applicant-sign-out');
 
@@ -42,6 +43,10 @@ function clearApplicant(message = '') {
 }
 
 signOutButton.addEventListener('click', async () => {
+  if (state.residentMode) {
+    window.location.assign('/resident');
+    return;
+  }
   try {
     await api('/api/applicant/signout', { method: 'POST', body: {} });
     clearApplicant();
@@ -438,13 +443,16 @@ function ongoingConsentPanel() {
 }
 
 function doneStep() {
+  const nextStep = state.residentMode
+    ? h('p', {}, 'Return to your resident workspace to review other linked applications.')
+    : h('p', {}, 'To correct the synthetic review record, ask the person who supplied your access code and provide its number.');
   return h(
     'div',
     { class: 'applicant-block' },
     h('div', { class: 'message message-success' }, h('h1', {}, 'Income evidence received'), h('p', {}, `Synthetic SNAP review record ${state.applicationNumber}`)),
     h('h2', {}, 'What happens next'),
     h('p', {}, 'Your income evidence is saved in this workspace for staff review. To complete the official SNAP filing, continue through Pennsylvania’s application route. This workflow does not send a decision letter or text message.'),
-    h('p', {}, 'To correct the synthetic review record, ask the person who supplied your access code and provide its number.'),
+    nextStep,
     ongoingConsentPanel(),
     h('a', { href: '/programs/' }, 'View SNAP and other program pathways'),
   );
@@ -469,17 +477,25 @@ document.getElementById('agency-title').textContent = `${session.agencyName} Ben
 document.getElementById('help-line').textContent = helpContactText(session.helpPhone);
 document.title = `${session.agencyName} · SNAP income review`;
 
-const fromAddress = new URLSearchParams(location.search).get('application');
+const query = new URLSearchParams(location.search);
+const residentApplication = query.get('residentApplication');
+const fromAddress = query.get('application');
 if (fromAddress && /^[0-9]{3,12}$/.test(fromAddress)) state.applicationNumber = fromAddress;
 try {
-  const existing = await api('/api/applicant/session');
+  const linkedNumber = residentApplication && /^[0-9]{3,12}$/.test(residentApplication)
+    ? residentApplication : null;
+  const existing = linkedNumber ? { application: { applicationNumber: linkedNumber } } : await api('/api/applicant/session');
   if (existing.application) {
     state.applicationNumber = existing.application.applicationNumber;
     state.signedIn = true;
     signOutButton.hidden = false;
+    if (linkedNumber) {
+      state.residentMode = true;
+      signOutButton.textContent = 'Return to resident workspace';
+    }
     const application = await api(`/api/applications/${state.applicationNumber}`);
-      state.consentNotices = application.incomeConsentNotices ?? {};
-      state.consentNoticeIds = application.incomeConsentNoticeIds ?? {};
+    state.consentNotices = application.incomeConsentNotices ?? {};
+    state.consentNoticeIds = application.incomeConsentNoticeIds ?? {};
     readConsentState(application);
     state.documents = (await api(`/api/applications/${state.applicationNumber}/documents`)).documents;
     state.step = application.awaitingIncome ? 'choose' : 'done';

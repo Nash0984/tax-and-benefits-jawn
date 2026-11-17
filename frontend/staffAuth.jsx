@@ -8,6 +8,7 @@ import './staffAuth.css';
 import { agencyDemoNotice } from '../public/agencyDemo.js';
 import WorkspaceEntry from './WorkspaceEntry.jsx';
 import DevelopmentSignIn from './DevelopmentSignIn.jsx';
+import ResidentWorkspace from './ResidentWorkspace.jsx';
 
 const clerkPubKey = publishableKeyFromHost(
   window.location.hostname,
@@ -222,11 +223,11 @@ function ClerkProviderWithRoutes({ renderPages }) {
     telemetry={{ disabled: true }}
     signInUrl={`${basePath}/sign-in`}
     signUpUrl={`${basePath}/sign-up`}
-    signInFallbackRedirectUrl={`${basePath}/staff-access`}
-    signUpFallbackRedirectUrl={`${basePath}/staff-access`}
+      signInFallbackRedirectUrl={`${basePath}/`}
+    signUpFallbackRedirectUrl={`${basePath}/`}
     localization={{
-      signIn: { start: { title: 'Sign in to your workspace', subtitle: 'For agency staff and platform administrators' } },
-      signUp: { start: { title: 'Create your account', subtitle: 'Your agency invitation connects your staff access' } },
+      signIn: { start: { title: 'Sign in to your workspace', subtitle: 'For residents, agency staff and platform administrators' } },
+      signUp: { start: { title: 'Create your account', subtitle: 'Create a secure account for your resident workspace or agency invitation' } },
     }}
     routerPush={(to) => setLocation(stripBase(to))}
     routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
@@ -239,6 +240,8 @@ function ClerkProviderWithRoutes({ renderPages }) {
         <Switch>
           <Route path="/sign-in/*?"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /><DevelopmentSignIn /></Route>
           <Route path="/sign-up/*?"><SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} /></Route>
+          <Route path="/resident/account" component={ResidentWorkspace} />
+          <Route path="/resident" component={ResidentWorkspace} />
           <Route path="/setup.html"><Access setup /></Route>
           <Route path="/staff-access"><Access /></Route>
           <Route path="/" component={WorkspaceEntry} />

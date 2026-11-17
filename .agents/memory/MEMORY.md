@@ -16,6 +16,6 @@
 - [Platform design language](platform-design-language.md) — Verify and show all-screen consistency; keep white-label discovery separate from agency access.
 - [Follow-up task threshold](follow-up-task-threshold.md) — Finish in-scope work; suggest only critical, actionable work that cannot fit in the current task.
 - [AI provider routing](ai-provider-routing.md) — Keep model choice task-scoped and tenant-isolated, with owner controls and development-only shared billing.
-- [Development account access](development-account-access.md) — Use owner-issued Clerk codes for fictional identities without weakening real-user sign-in.
+- [Development account access](development-account-access.md) — Use real Clerk identities and select shared-preview agencies after sign-in.
 - [Miro table updates](miro-native-document-sync.md) — Preserve existing widget, field, and row IDs when editing native tables; verify rendered document bounds after writes.
 - [Case lifecycle boundaries](case-lifecycle-boundaries.md) — Filing, requests, human determinations and authority acceptance are distinct; preserve their administrative meaning.

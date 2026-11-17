@@ -6,8 +6,9 @@ import { openDatabase } from '../src/database/openDatabase.js';
 import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
 import { checkAbawdRules } from '../src/partners/abawdRules.js';
 import {
-  assertDevelopmentProvisioning, DEVELOPMENT_ACCOUNT_ROLES, developmentAccount,
-  provisionDevelopmentAccounts,
+  assertDevelopmentProvisioning, DEVELOPMENT_ACCOUNT_ROLES, DEVELOPMENT_RESIDENTS,
+  developmentAccount, developmentResidentAccount, linkDevelopmentResidents,
+  provisionDevelopmentAccounts, provisionDevelopmentResidents,
 } from '../src/seed/developmentAccounts.js';
 import { hydrateSyntheticWorkflows } from '../src/seed/hydrateSyntheticWorkflows.js';
 
@@ -53,6 +54,19 @@ try {
         });
         console.log(`${role.kind}\n  Email: ${account.email}\n  One-time Clerk sign-in code (5 minutes): ${code.token}`);
       }
+      for (const role of DEVELOPMENT_RESIDENTS) {
+        const account = developmentResidentAccount(agency.agencyId, role.kind);
+        const identities = await clerkClient.users.getUserList({ externalId: [account.externalId], limit: 1 });
+        if (!identities.data[0]) throw new Error('Run development:hydrate before requesting resident sign-in codes.');
+        const marker = identities.data[0].privateMetadata?.jawnDevelopmentResident;
+        if (marker?.agencyId !== agency.agencyId || marker?.kind !== role.kind) {
+          throw new Error('Only a verified synthetic resident identity can receive a sign-in code.');
+        }
+        const code = await clerkClient.signInTokens.createSignInToken({
+          userId: identities.data[0].id, expiresInSeconds: 300,
+        });
+        console.log(`${role.kind}\n  Email: ${account.email}\n  One-time Clerk sign-in code (5 minutes): ${code.token}`);
+      }
       console.log(`Applicant/person access and partner key files: ${directory}`);
       continue;
     }
@@ -63,9 +77,17 @@ try {
       const accounts = await provisionDevelopmentAccounts({
         db, agencyId: agency.agencyId, clerk: clerkClient, secret: process.env.SESSION_SECRET,
       });
+      const residentIdentities = await provisionDevelopmentResidents({
+        clerk: clerkClient, secret: process.env.SESSION_SECRET, agencyId: agency.agencyId,
+      });
       const workflows = await hydrateSyntheticWorkflows({ db, agencyId: agency.agencyId, rules, directory });
+      const credentials = JSON.parse(readFileSync(workflows.operatorCredentialPaths.applicantAndPersonCodes, 'utf8'));
+      const residents = linkDevelopmentResidents({
+        db, agency, residents: residentIdentities, credentials,
+        credentialsPath: workflows.operatorCredentialPaths.applicantAndPersonCodes,
+      });
       console.log(JSON.stringify({
-        agencyId: agency.agencyId, staffAccounts: accounts.length,
+        agencyId: agency.agencyId, staffAccounts: accounts.length, residentAccounts: residents.length,
         workflows, platformOwner: 'existing owner preserved',
       }));
     } finally { db.close(); }

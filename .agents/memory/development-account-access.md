@@ -17,3 +17,14 @@ including after expiry, with a manual-copy fallback. Codes must stay out of URLs
 storage and audit payloads. Development account activity still uses the normal
 isolated stores, permissions and workflows. Do not assume an account descriptor
 or generated dataset constitutes a usable provisioned identity.
+
+In the shared preview, agency selection is bound to the current Clerk subject.
+After signing in or switching identities, select the agency again if the workspace
+shows the agency chooser. That routing context never grants agency permissions.
+
+**Why:** A selection made while signed out is stored for the anonymous subject and
+is intentionally rejected after a Clerk identity change.
+
+**How to apply:** Resident and staff browser checks should sign in first, then
+select the agency. Keep subject binding strict; do not treat the preview cookie as
+an authorization grant.
