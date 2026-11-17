@@ -21,6 +21,9 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
   publicRoute('GET', '/api/entry', async (_match, request) => {
     const identity = staffAuthMode === 'clerk' ? request.staffClerkId : null;
     const owner = Boolean(platformIdentity(request));
+    const runtime = runtimeForRequest();
+    const membership = !owner && runtime ? (identity ? runtime.staffAuth.userForClerkId(identity)
+      : staffAuthMode === 'local' ? runtime.staffAuth.userForToken(readCookie(request, staffCookie)) : null) : null;
     const saved = identity && workspacePreferences ? workspacePreferences.get(identity) : null;
     const agency = saved ? agencies.get(saved) : null;
     // Current membership and reachability are rechecked on every read. An owner
@@ -32,6 +35,7 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
       staffAuthProvider: staffAuthMode, clerkSignedIn: Boolean(identity), isPlatformOwner: owner,
       sharedPreview: sharedPreview(request),
       currentAgencyId: runtimeForRequest()?.agencyId ?? null,
+      membership: membership ? { role: membership.role, isOwner: Boolean(membership.isOwner) } : null,
       preferenceStatus: owner ? 'owner_requires_elevation' : saved ? (url ? 'available' : 'unavailable') : 'none',
       resume: url ? { agencyId: agency.agencyId, displayName: agency.profile.displayName, url } : null,
       agencies: [...agencies.values()].map((item) => ({

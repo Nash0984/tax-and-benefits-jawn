@@ -114,3 +114,15 @@ Before researching or implementing a capability, consult the relevant existing i
 **Why:** The user explicitly said the platform should cover all City programs, combine federal/state/local programs in one experience, use neuro-symbolic methods with LLMs, make income verification a competitive strength, meet jurisdictional legal auditability requirements, submit completed applications to governing authorities, support many model providers, and preserve owner access. They also clarified there is no actual client/agency data and configured jurisdictions are not evidence of direct state-government sourcing. They later corrected the data-sharing assumption: separate programs must not share applicant data, and the separate QC platform is intended as a sidecar on state enterprise systems.
 
 **How to apply:** Map and verify authoritative program sources before implementation; do not infer government endorsement from a configured jurisdiction. Present related programs together without merging their applicant data, evidence, rules, or decisions. Keep synthetic fixtures program-scoped too. For income verification, preserve source, period, consent, provenance, and corrections; use validated model extraction only as an assistive input to program-specific symbolic checks, and route missing, conflicting, or uncertain evidence to a human. Do not copy a sibling project's thresholds or claim external feeds are live without primary-source policy approval, provider access, and an integration agreement. Before integrating `qc_platform`, inspect its live interfaces and keep it a separately authorized, least-privilege sidecar for a state enterprise system; do not assume it receives or writes data across program stores. Keep outcomes reproducible and show applicable policy source/version, calculation facts, and review history. Verify jurisdictional legal requirements before enabling a tax or benefit determination, and define the LLM's role so its inputs, outputs, and influence can be audited. Keep provider choices configurable and auditable, with owner sign-in and settings recovery independent of provider health; build and test with synthetic fixtures, label external links as handoffs, and never represent a simulation as an official submission.
+
+Residents require a persistent personal account and usable workspace comparable
+to an IEE, Direct File or TurboTax account experience; access codes alone are not
+the intended finished account model.
+
+**Why:** The owner explicitly clarified this requirement on 2026-11-17, overriding
+an earlier code-only selection.
+
+**How to apply:** Preserve working code-based access during transition, but treat
+it as an optional secure case-linking/access mechanism rather than account
+equivalence. Keep resident accounts agency-scoped and case permissions explicit;
+do not infer access to a household or another program from authentication alone.

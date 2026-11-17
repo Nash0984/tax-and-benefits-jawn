@@ -554,3 +554,45 @@
 @media (prefers-reduced-motion: reduce) {
   .owner-loading-mark, .owner-skeleton { animation: none; }
 }
+
+/* Preserve the full owner console while giving operational metadata room to scan. */
+.platform-owner-body { line-height: 1.55; }
+.owner-card p, .owner-denied-card p, .owner-aside p { line-height: 1.55; }
+.owner-card-topline, .owner-card-index, .owner-command-label,
+.owner-active-indicator, .owner-active-meta dt, .owner-history-label,
+.owner-source-meta dt, .owner-provider-flags dt, .owner-provider-facts dt {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.owner-active-meta { gap: 14px 30px; }
+.owner-active-meta dd, .owner-source-meta dd { font-size: 15px; line-height: 1.5; }
+.owner-history-entry { gap: 16px; }
+.owner-history-value { font-size: 15px; line-height: 1.45; }
+.owner-history-route, .owner-agency-id, .owner-provider-id,
+.owner-source-meta code, .owner-source-paths code {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.owner-source-meta { gap: 15px 22px; padding: 18px; }
+.owner-source-copy, .owner-authority-notes p { font-size: 15px; line-height: 1.6; }
+.owner-source-history li, .owner-provider-facts dd { font-size: 14px; line-height: 1.5; }
+.owner-section-copy, .owner-directory-result-count, .owner-provider-source,
+.owner-provider-scope, .owner-authority-lineage, .owner-authority-source {
+  line-height: 1.5;
+}
+.platform-owner-body :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.owner-provider-disclosure summary, .owner-provider-technical summary,
+.owner-source-summary, .owner-agency-choose, .owner-provider-save {
+  min-height: 46px;
+}
+
+@media (max-width: 600px) {
+  .owner-history-value, .owner-source-meta dd { font-size: 14px; }
+  .owner-history-route, .owner-agency-id, .owner-provider-id,
+  .owner-source-meta code, .owner-source-paths code { font-size: 12px; }
+  .owner-source-meta { gap: 12px; padding: 14px; }
+  .owner-source-summary { min-height: 54px; }
+}

@@ -91,6 +91,21 @@ CREATE TABLE IF NOT EXISTS program_case_decisions (
   id TEXT PRIMARY KEY, case_id TEXT NOT NULL REFERENCES program_cases(id),
   agency_id TEXT NOT NULL, decision_json TEXT NOT NULL, created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS program_case_filings (
+  id TEXT PRIMARY KEY, case_id TEXT NOT NULL REFERENCES program_cases(id),
+  agency_id TEXT NOT NULL, input_hash TEXT NOT NULL, snapshot_json TEXT NOT NULL,
+  actor TEXT NOT NULL, filed_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS program_filing_case ON program_case_filings(agency_id,case_id);
+CREATE TABLE IF NOT EXISTS program_case_information_requests (
+  id TEXT PRIMARY KEY, case_id TEXT NOT NULL REFERENCES program_cases(id),
+  agency_id TEXT NOT NULL, items_json TEXT NOT NULL, due_on TEXT,
+  responsible_party TEXT NOT NULL DEFAULT 'applicant' CHECK(responsible_party IN ('applicant','staff')),
+  status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','responded')),
+  actor TEXT NOT NULL, requested_at TEXT NOT NULL,
+  response_json TEXT, responded_at TEXT
+);
+CREATE INDEX IF NOT EXISTS program_information_case ON program_case_information_requests(agency_id,case_id);
 INSERT INTO program_case_decisions(id,case_id,agency_id,decision_json,created_at)
   SELECT 'retained-' || id,id,agency_id,decision_json,updated_at FROM program_cases c
   WHERE decision_json IS NOT NULL AND NOT EXISTS(SELECT 1 FROM program_case_decisions d WHERE d.case_id=c.id AND d.agency_id=c.agency_id);
@@ -103,6 +118,12 @@ export function migrateProgramCaseSchema(db) {
     if (!db.prepare('PRAGMA table_info(program_policy_tests)').all().some((column) => column.name === 'evidence_json')) {
       db.exec("ALTER TABLE program_policy_tests ADD COLUMN evidence_json TEXT NOT NULL DEFAULT '{}'");
     }
+    // Preserve previous information requests without rewriting immutable decisions.
+    db.exec(`INSERT OR IGNORE INTO program_case_information_requests
+      (id,case_id,agency_id,items_json,actor,requested_at)
+      SELECT 'retained-' || id,id,agency_id,json_array(json_extract(decision_json,'$.note')),
+        json_extract(decision_json,'$.actor'),COALESCE(json_extract(decision_json,'$.at'),updated_at)
+      FROM program_cases WHERE json_extract(decision_json,'$.decision')='request_information'`);
     // Corrections retain both immutable versions for the same effective date.
     // Activation sequence, not an obsolete uniqueness restriction, selects one.
     db.exec('DROP INDEX IF EXISTS program_policy_active_start');

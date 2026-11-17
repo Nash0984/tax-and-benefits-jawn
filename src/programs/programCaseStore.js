@@ -4,6 +4,8 @@ import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
+import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
+import { programLifecycle, programRequests } from './programCaseLifecycle.js';
 
 export const inputForProgramCase = (row) => ({ programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
   policyDate: row.policy_date, facts: JSON.parse(row.facts_json), packageHash: row.package_hash });
@@ -39,12 +41,22 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         consentActive: Boolean(db.prepare(`SELECT 1 FROM partner_consents WHERE person_id=? AND partner_id=? AND revoked_at IS NULL
           AND (expires_at IS NULL OR expires_at>?)`).get(row.person_id, item.partner_id, now())) }));
   }
-  const input = (row) => ({ ...inputForProgramCase(row), policyBinding: policies.binding(row), partnerEvidence: evidenceFor(row) });
+  const input = (row) => {
+    const responses = programRequests(db, agencyId, row.id).filter((item) => item.response)
+      .map((item) => ({ requestId: item.id, responseHash: evidenceHash(item.response) }));
+    return { ...inputForProgramCase(row), policyBinding: policies.binding(row), partnerEvidence: evidenceFor(row),
+      ...(responses.length ? { informationResponses: responses } : {}) };
+  };
   function list(personId) {
     const where = personId === undefined ? 'agency_id=?' : 'agency_id=? AND person_id=?';
     const params = personId === undefined ? [agencyId] : [agencyId, personId];
-    return { cases: db.prepare(`SELECT id,reference,program_code AS programCode,jurisdiction_code AS jurisdictionCode,state,version,updated_at AS updatedAt
-      FROM program_cases WHERE ${where} ORDER BY updated_at DESC,id LIMIT 100`).all(...params) };
+    return { cases: db.prepare(`SELECT * FROM program_cases WHERE ${where} ORDER BY updated_at DESC,id LIMIT 100`).all(...params)
+      .map((row) => {
+        const lifecycle = programLifecycle(db, agencyId, row, personId !== undefined);
+        return { id: row.id, reference: row.reference, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
+          state: row.state, version: row.version, updatedAt: row.updated_at,
+          workflowState: lifecycle.workflowState, nextStep: lifecycle.nextStep };
+      }) };
   }
   function view(id, { applicant = false } = {}) {
     const row = find(id);
@@ -67,7 +79,8 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       state: row.state, version: row.version, policyDate: row.policy_date, policyBinding: policies.binding(row),
       facts: JSON.parse(row.facts_json), package: packageSummary,
       history, decisions, submissions, partnerEvidence: evidenceFor(row), attestation: row.attestation_json ? JSON.parse(row.attestation_json) : null,
-      decision: row.decision_json ? JSON.parse(row.decision_json) : null, updatedAt: row.updated_at, environment: 'synthetic' };
+      decision: row.decision_json ? JSON.parse(row.decision_json) : null, updatedAt: row.updated_at, environment: 'synthetic',
+      ...programLifecycle(db, agencyId, row, applicant) };
   }
   function create(body, actor) {
     exactProgramInput(body, ['packageId', 'policyDate']);
@@ -93,7 +106,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     });
     return view(id);
   }
-  function saveFacts(id, body, actor) {
+  function saveFacts(id, body, actor, { reportedOnly = false } = {}) {
     exactProgramInput(body, ['version', 'facts']);
     const row = find(id); checkVersion(row, body.version);
     const packageValue = currentPackage(row);
@@ -101,7 +114,16 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     if (bound && Object.entries(bound.parameters).some(([name, value]) => body.facts?.[name] !== value)) {
       throw new AppError(409, 'program_bound_parameter_changed', 'Policy parameters come from the bound, tested version. Stage and activate a new version rather than changing them as case facts.');
     }
-    try { portfolioFactDeclarations(packageValue.encodings, body.facts); } catch {
+    try {
+      if (!reportedOnly) portfolioFactDeclarations(packageValue.encodings, body.facts);
+      else {
+        if (!body.facts || typeof body.facts !== 'object' || Array.isArray(body.facts)) throw new Error('Invalid facts.');
+        for (const [name, value] of Object.entries(body.facts)) {
+          const field = packageValue.requiredFacts.find((item) => item.name === name);
+          if (!field || !validPortfolioFact(name, field.type, value)) throw new Error('Invalid reported fact.');
+        }
+      }
+    } catch {
       throw new AppError(400, 'invalid_program_facts', 'Provide exactly the required fields, using their stated types and source units.');
     }
     withTransaction(db, () => {

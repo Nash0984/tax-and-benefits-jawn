@@ -92,6 +92,9 @@ a:hover { color: var(--primary); }
 .banner-link:hover { color: #fff; }
 .banner-tools a:not(.banner-link) { color: var(--banner-link); }
 .banner-tools a:hover { color: #fff; }
+.workspace-destinations { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.workspace-destinations a { display: inline-flex; align-items: center; min-height: 44px; }
+.workspace-destinations [aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
 .banner :focus-visible { outline-color: var(--text-inverse); }
 .banner .usa-button--outline.usa-button--inverse { box-shadow: inset 0 0 0 1px var(--banner-border); color: var(--text-inverse); }
 .banner .usa-button--outline.usa-button--inverse:hover { box-shadow: inset 0 0 0 1px #fff; color: #fff; }
@@ -102,10 +105,11 @@ a:hover { color: var(--primary); }
 .banner-button:hover { background: rgba(255, 255, 255, .12); }
 .banner-menu-toggle { min-height: 44px; width: auto; margin-left: auto; }
 .queue-toggle { margin: 12px; min-height: 44px; width: calc(100% - 24px); }
+.pc-workspace > .queue-toggle { grid-column: 1 / -1; margin: 0; width: 100%; }
 @media (max-width: 760px) {
   .workspace-header-actions { flex-basis: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px 14px; padding-top: 8px; }
   .workspace-header-actions a, .workspace-header-actions button { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
-  .workspace-header-actions span:not(:empty) { grid-column: 1 / -1; }
+  .workspace-header-actions span:not(:empty), .workspace-destinations { grid-column: 1 / -1; }
   .workspace-header-actions .banner-button { justify-content: center; }
 }
 

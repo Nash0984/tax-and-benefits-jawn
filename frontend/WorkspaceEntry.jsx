@@ -2,58 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useAuth, useClerk, useUser } from '@clerk/react';
 import OwnerAgencyAccess from './OwnerAgencyAccess.jsx';
 import OwnerDevelopmentAccounts from './OwnerDevelopmentAccounts.jsx';
-
-const ROLE_LINKS = [
-  {
-    label: 'Support staff',
-    title: 'Open agency support',
-    description: 'Manage support requests, appointments and referrals.',
-    href: '/support.html',
-  },
-  {
-    label: 'Applicant income',
-    title: 'Submit income information',
-    description: 'Provide income details and follow the agency’s review.',
-    href: '/apply.html',
-  },
-  {
-    label: 'Applicant consent',
-    title: 'Review or update consent',
-    description: 'Manage consent for sharing eligible evidence with a partner.',
-    href: '/consent.html',
-  },
-  {
-    label: 'Community partner',
-    title: 'Submit partner evidence',
-    description: 'Send consented work or exemption evidence for agency review.',
-    href: '/partner.html',
-  },
-  {
-    label: 'Agency team',
-    title: 'Request or open staff access',
-    description: 'Open your staff workspace or accept an invitation from your agency.',
-    href: '/staff-access',
-    staff: true,
-  },
-  {
-    label: 'Reviewer',
-    title: 'Review program evidence',
-    description: 'Review evidence and record decisions under the agency’s program rules.',
-    href: '/review.html',
-  },
-  {
-    label: 'Agency administrator',
-    title: 'Manage agency staff',
-    description: 'Invite staff and manage their roles within this agency.',
-    href: '/staff-management.html',
-  },
-  {
-    label: 'Agency owner',
-    title: 'Set up agency ownership',
-    description: 'Use an authorized setup code to establish this agency’s first administrator.',
-    href: '/setup.html',
-  },
-];
+import { entryDestinations } from '../public/navigationDestinations.js';
 
 function displayIdentity(user) {
   return user?.fullName
@@ -210,10 +159,11 @@ export default function WorkspaceEntry() {
     <div className="workspace-home">
       <header className="workspace-intro">
         <p className="workspace-eyebrow">{entry?.isPlatformOwner ? 'Platform administration' : 'Benefits and services'}</p>
-        <h1>{entry?.isPlatformOwner ? 'Welcome back' : 'Choose your workspace'}</h1>
+        <h1>{entry?.isPlatformOwner ? 'Welcome back' : entry?.currentAgencyId ? 'Your agency workspace' : 'Choose your workspace'}</h1>
         <p className="workspace-lead">
           {entry?.isPlatformOwner
             ? 'Open an agency workspace or manage platform settings in your owner console.'
+            : entry?.currentAgencyId ? 'Your agency is selected. Choose the task you want to complete.'
             : 'Choose an agency to apply for services, submit evidence or open your staff workspace.'}
         </p>
         {entry?.sharedPreview && !entry?.currentAgencyId && <p className="section-note">
@@ -246,11 +196,11 @@ export default function WorkspaceEntry() {
           </div>
         )}
         {isSignedIn && <p className="footnote">On a shared device, sign out when you finish.</p>}
-        {actionMessage && <p className="message message-warning" role="status">{actionMessage}</p>}
       </section> : <p className="workspace-setup-links">
         <strong id="identity-heading">Signed out</strong>
         <span>Agency staff or platform administrator? <a href="/sign-in">Sign in</a>.</span>
       </p>}
+      {actionMessage && <p className="message message-warning" role="status">{actionMessage}</p>}
 
       {error ? (
         <section className="message message-error" role="alert" aria-live="assertive">
@@ -277,7 +227,8 @@ export default function WorkspaceEntry() {
             </section>
           )}
 
-          {!entry?.isPlatformOwner && agencies.length > 0 && (
+          {!entry?.isPlatformOwner && agencies.length > 0 && (!entry?.currentAgencyId
+            || new URLSearchParams(window.location.search).get('entry') === 'choose-agency') && (
             <section className="workspace-entry box" aria-labelledby="agency-heading">
               <p className="workspace-entry-label">Choose an agency</p>
               <h2 id="agency-heading">Find your agency</h2>
@@ -317,14 +268,16 @@ export default function WorkspaceEntry() {
             <section aria-labelledby="roles-heading">
               <div className="section">
                 <p className="workspace-entry-label">Current agency</p>
-                <h2 id="roles-heading">What do you need to do?</h2>
+                <h2 id="roles-heading">{agencies.find((agency) => agency.agencyId === entry.currentAgencyId)?.displayName || 'Agency services'}</h2>
                 <p className="section-note">
-                  Choose the service you need. Staff tools require the appropriate agency role.
+                  {entry.membership ? 'Your authorized agency tools are listed below.' : 'Use the access details provided by your agency for your application, consent or partner work.'}
+                  {!entry.membership && <> <a href="/staff-access">Agency staff sign-in and invitations</a>.</>}
+                  {!entry.membership && !entry.isPlatformOwner && <> <a href="/?entry=choose-agency">Change agency</a>.</>}
                 </p>
                 <div className="workspace-entry-grid" aria-label="Agency role actions">
-                  {ROLE_LINKS.map((link) => (
+                  {entryDestinations(entry.membership).map((link) => (
                     <article className="workspace-entry box" key={link.href}>
-                      <p className="workspace-entry-label">{link.label}</p>
+                      <p className="workspace-entry-label">{link.audience === 'admin' ? 'Administration' : link.audience === 'staff' ? 'Agency team' : 'Agency services'}</p>
                       <h2>{link.title}</h2>
                       <p>{link.description}</p>
                       {link.staff ? (

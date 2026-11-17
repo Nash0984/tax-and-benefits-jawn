@@ -1,5 +1,6 @@
 import { api, h, applyAgencyBranding } from '/shared.js';
 import { matchesProgramJurisdiction, matchesSourceJurisdiction } from './jurisdiction.js';
+import { readDirectoryFilters, directoryFilterUrl } from './filterState.js';
 
 const list = document.getElementById('program-list');
 const familyList = document.getElementById('family-list');
@@ -20,6 +21,25 @@ const simulationError = document.getElementById('simulation-error');
 let programs = [];
 let families = [];
 let directoryLoaded = false;
+let staffDirectory = false;
+let agencyJurisdiction = '';
+const filterControls = { q: searchInput, family: familyFilter, jurisdiction: jurisdictionFilter, category: categoryFilter };
+
+function restoreFilters() {
+  const state = readDirectoryFilters(location.search, agencyJurisdiction);
+  for (const [key, control] of Object.entries(filterControls)) {
+    control.value = key === 'q' || [...control.options].some((option) => option.value === state[key]) ? state[key] : '';
+  }
+}
+
+function changeFilters(replace = false) {
+  const state = Object.fromEntries(Object.entries(filterControls).map(([key, control]) => [key, control.value]));
+  const url = directoryFilterUrl(location.href, state);
+  if (url !== `${location.pathname}${location.search}${location.hash}`) {
+    history[replace ? 'replaceState' : 'pushState'](null, '', url);
+  }
+  render();
+}
 const packageSelectionKey = 'jawn:program-package';
 const validPackageId = (value) => typeof value === 'string' && /^portfolio-[a-f0-9]{24}$/.test(value);
 
@@ -135,7 +155,7 @@ function createFamilyCard(family, familyPrograms) {
         familyFilter.value = family.id;
         searchInput.value = '';
         categoryFilter.value = '';
-        render();
+        changeFilters();
         listingHeading.tabIndex = -1;
         listingHeading.focus({ preventScroll: true });
         listingHeading.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -160,7 +180,7 @@ function createFamilyCard(family, familyPrograms) {
       h('summary', {}, `${family.jurisdictions.length} jurisdictions represented`),
       h('p', {}, family.jurisdictions.join(', '))));
   }
-  if (hasWorkflows) card.append(sourceWorkflowPicker(family, workflows));
+  if (hasWorkflows && staffDirectory) card.append(sourceWorkflowPicker(family, workflows));
   return card;
 }
 
@@ -213,7 +233,7 @@ function resetFilters() {
   searchInput.value = '';
   familyFilter.value = '';
   categoryFilter.value = '';
-  render();
+  changeFilters();
   searchInput.focus();
 }
 
@@ -354,10 +374,12 @@ function showLoadError(error) {
   statePanel.append(h('button', { class: 'clear-button', type: 'button', onclick: loadDirectory }, 'Try again'));
 }
 
-searchInput.addEventListener('input', render);
-familyFilter.addEventListener('change', render);
-jurisdictionFilter.addEventListener('change', render);
-categoryFilter.addEventListener('change', render);
+searchInput.addEventListener('input', () => changeFilters(true));
+searchInput.addEventListener('change', () => changeFilters());
+familyFilter.addEventListener('change', () => changeFilters());
+jurisdictionFilter.addEventListener('change', () => changeFilters());
+categoryFilter.addEventListener('change', () => changeFilters());
+window.addEventListener('popstate', () => { if (directoryLoaded) { restoreFilters(); render(); } });
 clearButton.addEventListener('click', resetFilters);
 filtersForm.addEventListener('submit', (event) => event.preventDefault());
 simulationForm.addEventListener('submit', runSimulation);
@@ -376,9 +398,11 @@ async function loadDirectory() {
     }
     programs = directory.programs;
     families = directory.families;
+    staffDirectory = Boolean(session?.user);
     applyAgencyBranding(session);
     const agencyName = session?.agencyId && session.agencyName ? session.agencyName : '';
     const jurisdiction = /^[A-Z]{2}$/.test(session?.stateCode ?? '') ? session.stateCode : '';
+    agencyJurisdiction = jurisdiction;
     document.getElementById('agency-title').textContent = agencyName ? `${agencyName} · Benefits directory` : 'Benefits directory';
     document.title = `${agencyName || 'Benefits'} · Program directory`;
     document.getElementById('directory-context').dataset.agencyJurisdiction = jurisdiction;
@@ -401,7 +425,8 @@ async function loadDirectory() {
     simulationProgram.disabled = false;
     list.setAttribute('aria-busy', 'false');
     directoryLoaded = true;
-    render();
+    restoreFilters();
+    changeFilters(true);
   } catch (error) {
     showLoadError(error);
   }

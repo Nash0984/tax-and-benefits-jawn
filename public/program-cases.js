@@ -78,7 +78,8 @@ function renderRail() {
     onclick: () => openCase(item.id),
   }, h('strong', {}, item.reference || `${item.programCode} case`),
   h('span', {}, `${item.programCode} · ${item.jurisdictionCode}`),
-  h('span', {}, `${pretty(item.state)} · Updated ${dateTime(item.updatedAt)}`)));
+  h('span', {}, `${pretty(item.workflowState || item.state)} · Updated ${dateTime(item.updatedAt)}`),
+  item.nextStep ? h('span', { class: 'pc-muted' }, item.nextStep) : null));
   rail.replaceChildren(h('div', { class: 'pc-rail-head' }, h('h2', {}, heading), h('p', {}, description)),
     h('div', { class: 'pc-case-list' }, rows.length ? rows :
       h('div', { class: 'pc-empty' }, h('strong', {}, applicantMode ? 'No cases are linked to this sign-in' : 'No program cases yet'),
@@ -112,7 +113,7 @@ function showAccessCode(result, id) {
     h('p', { class: 'pc-muted' }, `Expires ${dateTime(result.expiresAt)}. Give the code and person ID directly to the intended applicant.`),
     h('a', { class: 'button button-secondary', href: applicantUrl }, 'Open applicant sign-in'));
   content.prepend(panel);
-  panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  panel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
 }
 
 function renderSelected() {
@@ -135,11 +136,25 @@ function renderStartPanel() {
     h('option', { value: '' }, 'Choose a source package'),
     packages.map((pkg) => h('option', { value: pkg.id }, `${pkg.programCode} · ${pkg.jurisdictionCode} · ${pkg.ruleCount} named rules${pkg.scopeIssue ? ' · scope review needed' : ''}${pkg.executionIssue ? ' · execution review needed' : ''} · ${pkg.sourceRevision?.slice(0, 8) || 'source version unavailable'}`)));
   if (packages.some((pkg) => pkg.id === preselectedPackageId)) choices.value = preselectedPackageId;
+  const packageSearch = h('input', { class: 'input input-wide', id: 'package-search', type: 'search', maxlength: '100',
+    placeholder: 'Filter by program or jurisdiction' });
+  const packageCount = h('p', { class: 'hint', role: 'status' }, `${packages.length} current rule sources available`);
+  packageSearch.addEventListener('input', () => {
+    const selected = choices.value;
+    const query = packageSearch.value.trim().toLocaleLowerCase();
+    const matching = packages.filter((pkg) => `${pkg.programCode} ${pkg.jurisdictionCode}`.toLocaleLowerCase().includes(query));
+    choices.replaceChildren(h('option', { value: '' }, 'Choose a source package'),
+      matching.map((pkg) => h('option', { value: pkg.id },
+        `${pkg.programCode} · ${pkg.jurisdictionCode} · ${pkg.ruleCount} named rules${pkg.scopeIssue ? ' · scope review needed' : ''}${pkg.executionIssue ? ' · execution review needed' : ''} · ${pkg.id.slice(-6)}`)));
+    if (matching.some((pkg) => pkg.id === selected)) choices.value = selected;
+    packageCount.textContent = `${matching.length} matching rule sources`;
+  });
   const policyDate = h('input', { class: 'input input-wide', id: 'policy-date', type: 'date', value: dateToday(), required: true });
   const form = h('form', { class: 'pc-form' },
     h('h2', {}, 'Start a program case'),
     h('p', { class: 'pc-muted' }, 'A new record receives synthetic, program-specific identifiers. No person details are needed to create it. Facts are never copied from another program.'),
     h('div', { class: 'pc-field-grid' },
+      field('package-search', 'Find a program rule source', packageSearch), packageCount,
       field('package-choice', 'Source package', choices),
       field('policy-date', 'Policy date', policyDate, 'Select the date used for this case’s named-rule check.')),
     h('button', { type: 'submit', class: 'button', disabled: packages.length === 0 }, 'Create separate case'));

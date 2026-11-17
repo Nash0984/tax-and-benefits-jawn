@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve, join } from 'node:path';
 import { browserDriver } from './browser/driver.js';
+import { checkStaffDestinations, openInformationJourney, respondToInformationJourney,
+  checkDirectoryWayfinding } from './browser/workflowJourneys.js';
 import { clerkClient } from '@clerk/express';
 import {
   assertDevelopmentProvisioning, developmentAccount,
@@ -17,6 +19,7 @@ const origin = `https://${hostname}`;
 const browser = await browserDriver();
 const { evaluate, navigate, wait, responsive, screenshot, send } = browser;
 let applicantCodeUsed = false;
+let programAccess;
 const api = (path, body) => evaluate(`(async () => {
   const response=await fetch(${JSON.stringify(path)}, {credentials:'include',cache:'no-store',
     ${body === undefined ? '' : `method:'POST',headers:{'content-type':'application/json'},body:${JSON.stringify(JSON.stringify(body))},`}
@@ -82,6 +85,8 @@ try {
   await responsive('Real hydrated caseworker');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await screenshot('live-development-caseworker-390');
+  await checkStaffDestinations(browser, origin);
+  programAccess = await openInformationJourney(browser, origin, api);
   await signOut();
 
   for (const kind of ['administrator', 'agency-owner']) {
@@ -94,6 +99,7 @@ try {
     await responsive(`Real hydrated ${kind}`);
     await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await screenshot(`live-development-${kind}-390`);
+    if (kind === 'administrator') await checkStaffDestinations(browser, origin, true);
     await signOut();
   }
 
@@ -106,11 +112,20 @@ try {
   await evaluate("[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Open selected agency').click()");
   await wait('document.querySelector("[aria-labelledby=roles-heading]")');
   assert.equal((await api('/api/session')).value.agencyId, 'california-demo');
+  await checkDirectoryWayfinding(browser, origin);
+  await respondToInformationJourney(browser, origin, programAccess);
+  for (const path of ['/partner.html', '/consent.html']) {
+    await navigate(`${origin}${path}`);
+    await wait('document.querySelector(".workspace-destinations")');
+    await responsive(`Live public service ${path}`);
+    await screenshot(`live-service-${path.slice(1, -5)}`);
+  }
   const credentials = JSON.parse(readFileSync(join(resolve(process.env.DATA_DIRECTORY ?? 'data'),
     'development/california-demo/synthetic-access-codes.json'), 'utf8'));
   const applicant = credentials.applicants.find((item) => item.workflow === 'applicant-awaiting') ?? credentials.applicants[0];
   await navigate(`${origin}/apply.html`);
   await wait('document.querySelector("#application-number")');
+  applicantCodeUsed = true;
   await evaluate(`(() => {
     document.querySelector('#application-number').value=${JSON.stringify(applicant.applicationNumber)};
     document.querySelector('#applicant-code').value=${JSON.stringify(applicant.code)};
@@ -122,7 +137,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await screenshot('live-development-applicant-390');
   assert.equal(browser.exceptions.length, 0, 'No browser runtime exceptions');
-  console.log('PASS: real Clerk caseworker/admin/agency-owner sign-in, database-backed screens, owner protection, cross-agency denial, public preview selection and actual applicant code sign-in; 390/768/1280px.');
+  console.log('PASS: real Clerk caseworker/admin/agency-owner screens, role navigation, keyboard menu, directory reload/back/forward, actual program information request/response, applicant sign-in and agency isolation; 390/768/1280px. Owner-console authentication and partner signed submission are not covered by this browser run.');
 } finally {
   try { await evaluate('window.Clerk?.user ? window.Clerk.signOut() : null'); } catch { /* browser may have navigated */ }
   await browser.close();

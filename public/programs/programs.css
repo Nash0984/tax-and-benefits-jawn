@@ -195,13 +195,49 @@
 .family-card button:focus-visible { outline: 3px solid var(--directory-focus); outline-offset: 3px; }
 .state-panel { margin: 0 0 14px; }
 
+.directory-context {
+  margin: 0;
+  padding: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.intro {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+  padding: 10px 0 16px;
+}
+.intro h1 { margin: 5px 0 7px; }
+.intro-copy { max-width: 740px; font-size: 16px; line-height: 1.45; }
+.directory-heading { margin-bottom: 10px; }
+.directory-heading h2 { font-size: 24px; }
+.filters { padding: 15px; gap: 11px; }
+.filter-field { gap: 6px; }
+.filter-field label { font-size: 15px; font-weight: 700; }
+.result-line { min-height: 40px; padding-block: 10px; }
+.directory-guidance { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); gap: 14px 22px; margin-top: 28px; }
+.directory-guidance .intro-aside { grid-row: span 2; align-self: start; }
+.directory-guidance .trust-note { margin: 0; }
+.directory-guidance .notice { margin: 0; align-self: start; }
+.directory-guidance .notice p { line-height: 1.5; }
+.filters :is(input, select), .filters .clear-button { min-height: 46px; }
+.family-view-button, .action-link, .source-link { min-height: 44px; }
+
 @media (max-width: 760px) {
-  .directory-shell { padding-top: 20px; padding-bottom: 40px; }
-  .intro { grid-template-columns: 1fr; gap: 18px; padding-top: 16px; }
-  .intro-copy { font-size: 16px; }
-  .intro-aside { max-width: none; }
-  .filters { grid-template-columns: 1fr; padding: 14px; }
+  .directory-shell { padding-top: 12px; padding-bottom: 36px; }
+  .directory-context { padding-top: 3px; font-size: 13px; }
+  .intro { grid-template-columns: 1fr; gap: 0; padding: 10px 0 15px; }
+  .intro .eyebrow { margin-bottom: 3px; font-size: 11px; }
+  .intro h1 { max-width: 19ch; margin: 0 0 7px; font-size: clamp(29px, 8vw, 36px); line-height: 1.08; }
+  .intro-copy { max-width: 48ch; font-size: 15px; line-height: 1.4; }
+  .directory-heading { align-items: flex-start; gap: 4px; margin-bottom: 9px; }
+  .directory-heading h2 { font-size: 22px; }
+  .directory-meta { font-size: 12px; }
+  .filters { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
+  .filters .filter-field:first-child { margin-bottom: 2px; }
   .clear-button { width: 100%; }
+  .result-line { min-height: 0; padding: 10px 1px 12px; font-size: 13px; }
+  .family-list { margin-bottom: 19px; }
   .family-list { grid-template-columns: 1fr; }
   .family-card { padding: 16px; }
   .family-card-bottom { align-items: flex-start; flex-direction: column; }
@@ -210,6 +246,10 @@
   .program-card { grid-template-columns: 1fr; gap: 15px; padding: 17px; }
   .card-side { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--directory-line); }
   .simulation-form { grid-template-columns: 1fr; }
+  .directory-guidance { grid-template-columns: 1fr; gap: 13px; margin-top: 22px; }
+  .directory-guidance .intro-aside { grid-row: auto; padding: 15px; }
+  .directory-guidance .notice { padding: 13px 14px; }
+  .family-jurisdictions summary, .simulation-panel details > summary { min-height: 44px; display: flex; align-items: center; }
 }
 @media (min-width: 761px) and (max-width: 1020px) {
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }

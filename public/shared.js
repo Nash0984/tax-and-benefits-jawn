@@ -1,6 +1,6 @@
 // Small helpers shared by both pages. Text is always added as text, never as HTML.
 import { agencyDemoNotice } from './agencyDemo.js';
-import { installHeaderNavigation, installQueueNavigation } from './workspaceNavigation.js';
+import { installHeaderNavigation, installQueueNavigation, installWorkspaceDestinations } from './workspaceNavigation.js';
 
 export function helpContactText(phone) {
   const value = typeof phone === 'string' ? phone.trim() : '';
@@ -88,7 +88,7 @@ export async function api(path, { method = 'GET', body, headers = {}, rawBody } 
 }
 
 export function redirectToSignIn() {
-  window.location.href = `/signin.html?next=${encodeURIComponent(window.location.pathname)}`;
+  window.location.href = `/signin.html?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
 }
 
 function darkenHex(color, factor = 0.78) {
@@ -102,11 +102,10 @@ export function applyAgencyBranding(session) {
     document.title = `${session.agencyName} · ${document.title.replace(/^JAWN · /, '')}`;
   }
   const header = document.querySelector('.banner-tools, #owner-header-tools');
-  if (header && !document.getElementById('choose-workspace-link')) {
-    header.append(h('a', { id: 'choose-workspace-link', class: 'banner-link', href: '/' }, 'Workspace home'));
-  }
+  installWorkspaceDestinations(header, session);
   installHeaderNavigation(header);
   installQueueNavigation();
+  installQueueNavigation({ listId: 'case-rail', detailId: 'case-content', rowSelector: '.pc-case-item', label: 'program case queue' });
   const demoText = agencyDemoNotice(session);
   let demoNotice = document.getElementById('agency-demo-notice');
   if (demoText) {

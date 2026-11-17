@@ -3,12 +3,12 @@ import { AppError } from '../errors.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { loadPortfolioCatalog } from '../rules/portfolioCatalog.js';
-import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
 import { createProgramCaseStore, exactProgramInput } from './programCaseStore.js';
 import { createProgramCaseEvaluation } from './programCaseEvaluation.js';
 import { createProgramPartnerEvidence } from './programPartnerEvidence.js';
 import { createPortfolioPolicyService } from '../rules/portfolioPolicyService.js';
 import { appendAudit } from '../audit/auditLog.js';
+import { createProgramCaseLifecycle, programRequests } from './programCaseLifecycle.js';
 
 export function createProgramCaseService({ db, agencyId, environment, providerRegistry, providerSettings, personAuth, clock = () => new Date(), solver }) {
   const catalog = loadPortfolioCatalog();
@@ -16,13 +16,21 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
   const store = createProgramCaseStore({ db, agencyId, catalog, clock, policies, providerRevision: () => providerSettings.read().revision });
   const evaluations = createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver });
   const partnerEvidence = createProgramPartnerEvidence({ db, agencyId, store, environment, clock });
+  const lifecycle = createProgramCaseLifecycle({ db, agencyId, store });
   const staffActor = (user) => `staff:${user.id}`;
   const syntheticOnly = () => {
     if (environment !== 'synthetic') throw new AppError(409, 'program_processing_authority_required', 'Configure the agency processing authority before using this development submission adapter with real records.');
   };
   function decide(id, body, user) {
     exactProgramInput(body, ['version', 'decision', 'note', 'manualRulesReviewed']);
+    // Retain the previous API action without treating a request as a decision.
+    if (body.decision === 'request_information') return lifecycle.request(id, {
+      version: body.version, items: [body.note], dueOn: null, responsibleParty: 'applicant',
+    }, user);
     const row = store.find(id); store.checkVersion(row, body.version);
+    if (programRequests(db, agencyId, id).some((item) => item.status === 'open')) {
+      throw new AppError(409, 'program_information_pending', 'Review the response to the outstanding information request before making a determination.');
+    }
     const packageValue = store.currentPackage(row);
     const run = evaluations.requireCurrent(row);
     if (body.decision !== 'request_information' && store.evidenceFor(row).some((item) => item.status === 'pending')) {
@@ -86,20 +94,6 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     if (row.person_id !== person.personId) throw new AppError(404, 'program_case_not_found', 'That program case is unavailable.');
     return row;
   }
-  function attest(id, body, person) {
-    exactProgramInput(body, ['version']); const row = own(id, person); store.checkVersion(row, body.version);
-    if (!['draft', 'provided'].includes(row.state)) throw new AppError(409, 'program_case_already_reviewed', 'This information is already in staff review. Save changed facts before providing a new revision.');
-    try { portfolioFactDeclarations(store.currentPackage(row).encodings, JSON.parse(row.facts_json)); } catch {
-      throw new AppError(400, 'invalid_program_facts', 'Complete the required facts first.');
-    }
-    withTransaction(db, () => {
-      db.prepare("UPDATE program_cases SET state='provided',attestation_json=?,version=version+1,updated_at=? WHERE id=? AND agency_id=?")
-        .run(JSON.stringify({ actor: `person:${person.personId}`, at: store.now(), inputHash: evidenceHash(store.input(row)),
-          consentBasis: 'owner-authorized-synthetic-development', programCode: row.program_code }), store.now(), id, agencyId);
-      store.audit(`person:${person.personId}`, 'program.applicant_information_provided', row, { inputHash: evidenceHash(store.input(row)) });
-    });
-    return store.view(id, { applicant: true });
-  }
   return {
     recordMcpAction: (tool, args, user, status, code = null) => appendAudit(db, { actor: staffActor(user),
       event: `mcp.operation_${status}`, at: store.now(), details: { tool, argumentsHash: evidenceHash(args), code } }),
@@ -122,6 +116,10 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     saveFacts: (id, body, user) => { syntheticOnly(); return store.saveFacts(id, body, staffActor(user)); },
     evaluate: (id, body, user) => { syntheticOnly(); return evaluations.evaluate(id, body, staffActor(user)); },
     decide, submit, submitPartnerEvidence: partnerEvidence.submit, reviewPartnerEvidence: partnerEvidence.review,
+    requestInformation: (id, body, user) => { syntheticOnly(); return lifecycle.request(id, body, user); },
+    respondInformation: (id, requestId, body, user) => {
+      syntheticOnly(); return lifecycle.respond(id, requestId, body, staffActor(user));
+    },
     issueCode: (id, user) => { const row = store.find(id); return personAuth.issueCode(row.person_id, staffActor(user)); },
     applicantList: (person) => store.list(person.personId),
     applicantRead: (id, person) => { own(id, person); return store.view(id, { applicant: true }); },
@@ -130,11 +128,15 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
       const current = JSON.parse(row.facts_json);
       const fields = store.currentPackage(row).requiredFacts;
       if (!body?.facts || fields.some((field) => !field.editableByApplicant
-        && (!Object.hasOwn(current, field.name) || current[field.name] !== body.facts[field.name]))) {
+        && (Object.hasOwn(current, field.name) ? current[field.name] !== body.facts[field.name]
+          : Object.hasOwn(body.facts, field.name)))) {
         throw new AppError(403, 'program_staff_input_required', 'Staff must provide policy parameters and verified inputs. Applicants can change only their reported program facts.');
       }
-      store.saveFacts(id, body, `person:${person.personId}`); return store.view(id, { applicant: true });
+      store.saveFacts(id, body, `person:${person.personId}`, { reportedOnly: true }); return store.view(id, { applicant: true });
     },
-    attest,
+    applicantRespondInformation: (id, requestId, body, person) => {
+      syntheticOnly(); return lifecycle.respond(id, requestId, body, `person:${person.personId}`, person);
+    },
+    attest: (id, body, person) => { syntheticOnly(); return lifecycle.file(id, body, person); },
   };
 }

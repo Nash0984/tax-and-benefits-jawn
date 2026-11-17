@@ -2,6 +2,7 @@ import { h } from './shared.js';
 import { policyBindingPanel } from './program-case-policy.js';
 import { decisionHistoryPanel } from './program-case-decisions.js';
 import { hasPendingPartnerEvidence, renderProgramPartnerEvidence } from './program-case-partners.js';
+import { caseLifecyclePanel } from './program-case-lifecycle.js';
 
 const field = (id, title, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, title), control, hint ? h('span', { class: 'hint' }, hint) : null);
@@ -49,7 +50,7 @@ function caseHeader(view) {
     h('div', { class: 'pc-panel-head' },
       h('div', {}, h('p', { class: 'pc-kicker' }, `${view.programCode} · ${view.jurisdictionCode}`),
         h('h2', {}, view.reference || 'Program case')),
-      h('span', { class: 'pc-pill' }, String(view.state || 'in progress').replaceAll('_', ' '))),
+      h('span', { class: 'pc-pill' }, String(view.workflowState || view.state || 'in progress').replaceAll('_', ' '))),
     h('div', { class: 'pc-meta' }, h('span', {}, `Case ${view.id}`), h('span', {}, `Version ${view.version}`),
       h('span', {}, `Updated ${time(view.updatedAt)}`), h('span', {}, `Policy date ${day(view.policyDate)}`)));
 }
@@ -89,7 +90,8 @@ function factsPanel(view, applicant, actions, status) {
     const control = factControl(fact, value, applicant, policyParameter);
     return h('div', { class: 'pc-fact' }, field(`fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`,
       `${factLabel(fact.name)}${originLabel}`, control,
-      `Source symbol: ${fact.name} · Type: ${fact.type} · ${roleHint}${missingOrigin ? ' Staff must provide this value before facts can be saved.' : ''} Use the source's stated unit and meaning; do not infer a unit.`));
+      applicant ? `${roleHint}${missingOrigin ? ' Staff will complete this value. You can still save and file your information.' : ''} Use the stated source units.`
+        : `Source symbol: ${fact.name} · Type: ${fact.type} · ${roleHint} Use the source's stated unit and meaning; do not infer a unit.`));
   });
   const formStatus = h('div', { class: 'pc-fact-status', 'aria-live': 'polite' });
   const form = h('form', { class: 'pc-form' },
@@ -111,11 +113,7 @@ function factsPanel(view, applicant, actions, status) {
       const original = view.facts?.[fact.name];
       if (applicant && fact.editableByApplicant !== true) {
         if (original === undefined || original === null || original === '') {
-          const fieldControl = form.elements.namedItem(fact.name);
-          fieldControl?.focus();
-          formStatus.replaceChildren(h('strong', {}, 'Staff input needed'), h('p', {},
-            'A staff member must supply this policy or verified value before you can save program facts.'));
-          return;
+          continue;
         }
         facts[fact.name] = original;
         continue;
@@ -138,22 +136,23 @@ function factsPanel(view, applicant, actions, status) {
 
 function staffActions(view, actions, status) {
   const pendingEvidence = hasPendingPartnerEvidence(view);
+  const pendingInformation = (view.informationRequests || []).some((item) => item.status === 'open');
   const evaluate = h('button', { class: 'button button-secondary', type: 'button' }, 'Run named-rule check');
   evaluate.addEventListener('click', () => actions.evaluate({ version: view.version }, evaluate));
   const decision = h('select', { class: 'input', id: 'decision-choice', required: true },
     h('option', { value: '' }, 'Choose a staff decision'),
     h('option', { value: 'approve', disabled: pendingEvidence }, 'Approve'),
-    h('option', { value: 'deny', disabled: pendingEvidence }, 'Deny'),
-    h('option', { value: 'request_information' }, 'Request information'));
+    h('option', { value: 'deny', disabled: pendingEvidence }, 'Deny'));
   const note = h('textarea', { class: 'input input-wide', id: 'decision-note', minlength: '10', maxlength: '1500', required: true });
   const reviewed = h('input', { type: 'checkbox', id: 'manual-reviewed' });
   const hasManual = (view.package?.manualRules || []).length > 0 || Boolean(view.package?.scopeIssue);
-  const submitDecision = h('button', { class: 'button', type: 'button' }, 'Record staff decision');
+  const submitDecision = h('button', { class: 'button', type: 'button', disabled: pendingInformation }, 'Record staff decision');
   submitDecision.addEventListener('click', () => actions.decide({
     version: view.version, decision: decision.value, note: note.value.trim(), manualRulesReviewed: reviewed.checked,
   }, submitDecision));
   const decisionBox = h('div', { class: 'pc-panel' }, h('h3', {}, 'Staff decision'),
     h('p', { class: 'pc-muted' }, 'A named-rule check never makes this decision. A staff member must explicitly record the outcome and a reason.'),
+    pendingInformation ? h('p', { class: 'message message-warning' }, 'Information is still outstanding. Receive and review the response before recording a determination.') : null,
     pendingEvidence ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Pending partner evidence'),
       h('p', {}, 'Review every pending signed partner claim before recording a final approve or deny decision. Requesting information remains available.')) : null,
     h('div', { class: 'pc-field-grid' }, field('decision-choice', 'Decision', decision),
@@ -234,26 +233,19 @@ function historyPanel(history = []) {
 
 function closingSections(view, applicant, actions, status) {
   const sections = [];
-  if (view.decision) sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Recorded staff decision'),
+  if (view.decision && view.decision.decision !== 'request_information') sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Recorded staff decision'),
     h('p', {}, `${view.decision.decision || 'Decision'} · ${view.decision.note || 'No note supplied'}`),
     h('p', { class: 'pc-muted' }, applicant ? `Recorded ${time(view.decision.at)}`
       : `Recorded by ${view.decision.actor || 'staff'} · ${time(view.decision.at)} · Manual rules reviewed: ${view.decision.manualRulesReviewed ? 'Yes' : 'No'}`)));
   const decisionHistory = decisionHistoryPanel(view, applicant);
   if (decisionHistory) sections.push(decisionHistory);
-  if (applicant && !view.decision && ['draft', 'provided'].includes(view.state)) {
-    const attest = h('button', { class: 'button', type: 'button' }, 'Attest these facts');
-    attest.addEventListener('click', () => actions.attest({ version: view.version }, attest));
-    sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Applicant attestation'),
-      h('p', { class: 'pc-muted' }, 'Attestation records that you submitted these facts. It is not an eligibility decision.'),
-      attest, status));
-  }
   if (!applicant && view.id) {
     const issue = h('button', { class: 'button button-secondary', type: 'button' }, 'Issue applicant access code');
     issue.addEventListener('click', () => actions.issueCode(issue));
     const canSubmit = view.state === 'decided' && view.decision?.decision === 'approve';
-    const submit = h('button', { class: 'button', type: 'button', disabled: !canSubmit }, 'Send development submission');
+    const submit = h('button', { class: 'button', type: 'button', disabled: !canSubmit }, 'Forward approved packet');
     submit.addEventListener('click', () => actions.submit({ version: view.version, idempotencyKey: crypto.randomUUID() }, submit));
-    sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Applicant access and submission'),
+    sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Applicant access and packet forwarding'),
       h('p', { class: 'pc-muted' }, 'The access code is displayed once. Applicant access is limited to this person’s bound program cases.'),
       !canSubmit ? h('p', { class: 'pc-muted' }, 'A development submission is available only after the case is decided and staff explicitly approves it.') : null,
       h('div', { class: 'pc-actions' }, issue, h('a', { class: 'button button-secondary', href: `/consent.html` }, 'Optional partner-specific consent'), submit),
@@ -271,7 +263,7 @@ function closingSections(view, applicant, actions, status) {
 }
 
 export function renderCase(view, { applicant = false, actions, status } = {}) {
-  const children = [caseHeader(view), policyBindingPanel(view, applicant, actions, status), factsPanel(view, applicant, actions, status),
+  const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyBindingPanel(view, applicant, actions, status), factsPanel(view, applicant, actions, status),
     renderProgramPartnerEvidence(view, { applicant, actions })];
   if (!applicant) children.push(staffActions(view, actions, status));
   children.push(...closingSections(view, applicant, actions, status), packagePanel(view.package));

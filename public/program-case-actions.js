@@ -28,9 +28,13 @@ export function createCaseActions({ getCase, applicant, withButton, setStatus, s
       return withButton(button, () => api(`${currentPath()}/decision`, { method: 'POST', body }), 'Recording staff decision…');
     },
     submit: (body, button) => withButton(button,
-      () => api(`${currentPath()}/submit`, { method: 'POST', body }), 'Sending development submission…'),
+      () => api(`${currentPath()}/submit`, { method: 'POST', body }), 'Forwarding the approved packet to the development adapter…'),
     attest: (body, button) => withButton(button,
-      () => api(`${currentPath()}/attest`, { method: 'POST', body }), 'Recording your attestation…'),
+      () => api(`${currentPath()}/file`, { method: 'POST', body }), 'Filing your information for staff review…'),
+    requestInformation: (body, button) => withButton(button,
+      () => api(`${currentPath()}/information-requests`, { method: 'POST', body }), 'Recording the information request…'),
+    respondInformation: (requestId, body, button) => withButton(button,
+      () => api(`${currentPath()}/information-requests/${encodeURIComponent(requestId)}/response`, { method: 'POST', body }), 'Sending the response for staff review…'),
     issueCode: (button) => withButton(button, async () => {
       const result = await api(`${currentPath()}/access-code`, { method: 'POST', body: {} });
       showAccessCode(result, getCase().id);
