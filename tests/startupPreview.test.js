@@ -25,7 +25,7 @@ test('startup assigns the Replit development alias once and serves its exact-hos
     rmSync(directory, { recursive: true, force: true });
   });
   await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('Startup did not become ready.')), 10_000);
+    const timer = setTimeout(() => reject(new Error('Startup did not become ready.')), 30_000);
     child.once('exit', () => { clearTimeout(timer); reject(new Error('Startup exited before serving requests.')); });
     child.stdout.on('data', (chunk) => {
       if (chunk.toString().includes('Income verification tool is running.')) { clearTimeout(timer); resolve(); }

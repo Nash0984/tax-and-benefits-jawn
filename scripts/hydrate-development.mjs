@@ -86,9 +86,12 @@ try {
         db, agency, residents: residentIdentities, credentials,
         credentialsPath: workflows.operatorCredentialPaths.applicantAndPersonCodes,
       });
+      const workflowSummary = Object.fromEntries(
+        Object.entries(workflows).filter(([key]) => key !== 'operatorCredentialPaths'),
+      );
       console.log(JSON.stringify({
         agencyId: agency.agencyId, staffAccounts: accounts.length, residentAccounts: residents.length,
-        workflows, platformOwner: 'existing owner preserved',
+        workflows: workflowSummary, platformOwner: 'existing owner preserved',
       }));
     } finally { db.close(); }
   }

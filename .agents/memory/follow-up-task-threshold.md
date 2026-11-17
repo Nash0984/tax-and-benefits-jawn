@@ -8,3 +8,14 @@ description: Project-specific guidance for deciding whether work belongs in a se
 **Why:** The project owner considers every suggested task needed rather than optional and wants assigned tasks completed fully rather than split across follow-ups without a clear reason.
 
 **How to apply:** Before proposing any follow-up, check whether the work is required by the current task and can be completed now. Finish it inline when it is; otherwise propose only the critical, out-of-scope blocker or requirement.
+
+In Build mode, a scan is not complete when it only reports findings. Fix safe,
+in-scope issues and add regression coverage; distinguish exploitable defects
+from scanner false positives or intentionally guarded behavior. An explicit
+no-go blocks only the declined high-risk action, not unrelated safe fixes.
+
+**Why:** The owner corrected a report-only response and expected actionable
+engineering findings to be handled in the active build task.
+
+**How to apply:** Implement and verify the safe findings inline, preserve
+user-approved capabilities, and clearly retain only the decision-gated blocker.

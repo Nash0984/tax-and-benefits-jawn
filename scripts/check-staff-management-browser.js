@@ -132,6 +132,7 @@ try {
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode });
   };
   const rowFor = `Array.from(document.querySelectorAll('.staff-row')).find(row=>row.textContent.includes('@browserworker'))`;
+  const expectedOrigin = JSON.stringify(new URL(baseUrl).origin);
   await send('Page.enable');
   await send('Runtime.enable');
   // The SAST analyzer flags the final navigation sink; verify an external URL is
@@ -139,7 +140,8 @@ try {
   await send('Page.navigate', { url: `${baseUrl}/signin.html?next=%2F%2Fevil.example` });
   await wait("!!document.querySelector('#username')");
   await evaluate(`document.querySelector('#username').value='tester';document.querySelector('#password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('form').requestSubmit();`);
-  await wait("window.location.pathname==='/' && document.querySelector('#username')===null");
+  await wait(`window.location.origin===${expectedOrigin} && document.querySelector('#username')===null`);
+  assert.equal(await evaluate(`window.location.origin===${expectedOrigin}`), true);
   // The Clerk-mode test fixture cannot mirror local password auth into its
   // separate identity provider. After the explicit fixture sign-in, exercise
   // the real agency screen with its authenticated local session cookie.
