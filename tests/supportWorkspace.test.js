@@ -283,6 +283,15 @@ test('support work is synthetic, persists history and gates sensitive details on
   assert.equal(result.history.at(-1).outcome, 'simulated_delivered');
   assert.equal(result.history.at(-1).templateId, 'documents');
   assert.equal(f.service.detail(item.id, f.admin).contentLocked, true, 'verification must not transfer between staff');
+  const databaseSnapshot = () => Object.fromEntries(
+    f.db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all()
+      .map(({ name }) => [
+        name,
+        f.db.prepare(`SELECT * FROM "${name.replaceAll('"', '""')}"`).all(),
+      ]),
+  );
+  const beforeRejectedInput = databaseSnapshot();
+  assert.ok(!JSON.stringify(beforeRejectedInput).includes(rejectedCode));
   assert.throws(() => f.service.create({
     channel: 'sms', category: 'general', language: 'en', accessibility: 'standard', contactFixture: 'none', body: 'case details',
   }, f.worker), { status: 400 });
@@ -292,10 +301,7 @@ test('support work is synthetic, persists history and gates sensitive details on
   assert.throws(() => f.service.create({
     channel: 'email', category: 'security_credential', language: 'en', accessibility: 'standard', contactFixture: 'none',
   }, f.worker), { status: 400 });
-  const stored = JSON.stringify(f.db.prepare('SELECT * FROM support_history').all())
-    + JSON.stringify(f.db.prepare('SELECT * FROM audit_log WHERE event LIKE \'support.%\'').all());
-  assert.ok(!stored.includes('case details'));
-  assert.ok(!stored.includes(rejectedCode), 'rejected credentials must not appear in support history or audits');
+  assert.deepEqual(databaseSnapshot(), beforeRejectedInput, 'rejected private input must not write to any database table');
   assert.equal(verifyAuditLog(f.db).ok, true);
 });
 
