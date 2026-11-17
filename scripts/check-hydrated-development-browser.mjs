@@ -145,6 +145,20 @@ async function assertPlatformAccessDenied() {
 }
 
 try {
+  await navigate(`${origin}/platform-owner.html`);
+  await wait('window.Clerk?.loaded');
+  assert.ok(['/platform-owner.html', '/sign-in'].includes(await evaluate('location.pathname')),
+    'platform-owner route remains on the same application origin while auth loads');
+  const guestPlatform = await api('/api/platform/session');
+  assert.equal(guestPlatform.status, 200);
+  assert.equal(guestPlatform.value.isPlatformOwner, false);
+  assert.equal(guestPlatform.value.developmentAccountsAvailable, false);
+  assert.deepEqual(guestPlatform.value.agencies, [],
+    'the public platform session reveals no owner directory or agency details');
+  assert.equal((await api('/api/platform/access', {
+    agencyId: 'california-demo', reasonCode: 'case_review',
+  })).status, 401, 'an unauthenticated browser cannot start platform-owner agency access');
+
   await navigate(`${origin}/sign-up`);
   await wait('window.Clerk?.loaded && document.body.textContent.includes("Create your account")');
   assert.equal(await evaluate('Boolean(document.querySelector("input"))'), true, 'actual Clerk sign-up form is available');
@@ -232,7 +246,7 @@ try {
   await selectAgency();
   await readNoticeAsResident(browser, origin, api, noticeAccess);
   assert.equal(browser.exceptions.length, 0, 'No browser runtime exceptions');
-  console.log('PASS: real Clerk sign-up form and resident/staff sign-in; resident income/program workspaces and account controls; caseworker/admin/agency-owner screens; role navigation, keyboard menu, directory reload/back/forward; program information request/response; applicant renewal draft/resume and change-report submission; staff review and agency isolation; staff-authored, independently approved notice publication and resident view receipt; 390/768/1280px. Owner-console authentication and partner signed submission are not covered by this browser run.');
+  console.log('PASS: live Clerk workflows cover staff/resident authentication and reject unauthenticated platform-owner access. Successful owner-console actions have a separate isolated browser regression; signed partner submissions have partner API integration tests. No real platform-owner identity was impersonated.');
 } finally {
   try { await evaluate('window.Clerk?.user ? window.Clerk.signOut() : null'); } catch { /* browser may have navigated */ }
   await browser.close();

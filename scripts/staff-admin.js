@@ -1,8 +1,8 @@
 // Manage staff accounts from this computer. It opens the same data folder the server uses, so run it on the machine that holds it.
 //   node scripts/staff-admin.js list
-//   node scripts/staff-admin.js add USERNAME "Display Name" caseworker|admin   makes a temporary password and prints it once
-//   node scripts/staff-admin.js reset USERNAME                                 makes a new temporary password and ends that person's sessions
-//   node scripts/staff-admin.js disable USERNAME | enable USERNAME
+//   node scripts/staff-admin.js add USERNAME "Display Name" caseworker|admin   privately prompts for a temporary password
+//   node scripts/staff-admin.js reset USERNAME_OR_ID                           privately prompts for a new temporary password
+//   node scripts/staff-admin.js disable USERNAME_OR_ID | enable USERNAME_OR_ID
 import { readFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,7 @@ import { openDatabase } from '../src/database/openDatabase.js';
 import { AppError } from '../src/errors.js';
 import { listAgencyProfiles } from '../src/eligibility/agencyProfile.js';
 import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
+import { PrivateTerminalPromptError, readHiddenLine } from './privateTerminalPrompt.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const baseDataDirectory = resolve(process.env.DATA_DIRECTORY ?? join(root, 'data'));
@@ -49,13 +50,31 @@ const staff = createStaffAuth({ db });
 function requirePrivateTerminal() {
   if (!process.stdin.isTTY || !process.stdout.isTTY) {
     throw new AppError(409, 'interactive_terminal_required',
-      'This command displays staff identifiers or one-time credentials. Run it directly in a private interactive Shell, not from a pipe, redirect, or automation log.');
+      'Run this command directly in a private interactive Shell; piped, redirected, and automated access is refused.');
   }
+}
+function usernameFor(identifier) {
+  const value = String(identifier ?? '').trim();
+  const idMatch = /^id:([1-9]\d{0,9})$/.exec(value);
+  if (!idMatch) return value;
+  const user = staff.listUsers().find((item) => String(item.id) === idMatch[1]);
+  if (!user) throw new AppError(404, 'user_not_found', 'No such staff account.');
+  return user.username;
+}
+async function temporaryPassword(username) {
+  const password = await readHiddenLine('Temporary password (input is hidden): ');
+  const confirmation = await readHiddenLine('Confirm temporary password: ');
+  if (password !== confirmation) {
+    throw new AppError(400, 'password_mismatch', 'The passwords do not match. No account changes were made.');
+  }
+  return password;
 }
 try {
   if (command === 'list') {
     requirePrivateTerminal();
-    for (const user of staff.listUsers()) console.log(`${user.username}\t${user.isOwner ? 'owner' : user.role}\t${user.displayName}${user.disabled ? '\t(disabled)' : ''}${user.mustChangePassword ? '\t(must change password)' : ''}`);
+    for (const user of staff.listUsers()) {
+      console.log(`Account id:${user.id}\t${user.isOwner ? 'owner' : user.role}${user.disabled ? '\t(disabled)' : ''}${user.mustChangePassword ? '\t(must change password)' : ''}`);
+    }
   } else if (command === 'setup-owner' && args.length === 1) {
     requirePrivateTerminal();
     const result = staff.issueOwnerSetup(actor);
@@ -64,8 +83,8 @@ try {
     console.log(`Expires: ${result.expiresAt}. A new code replaces the previous one. Do not share it or put it in a URL.`);
   } else if (command === 'assign-owner' && username && args.length === 2) {
     requirePrivateTerminal();
-    const { user } = staff.assignOwner(username, actor);
-    console.log(`Existing administrator ${user.username} is now the owner for agency ${agencyId}. Its password and records were not changed.`);
+    staff.assignOwner(usernameFor(username), actor);
+    console.log(`Existing administrator account is now the owner for agency ${agencyId}. Its password and records were not changed.`);
   } else if (command === 'issue-staff-link' && username && args.length === 2) {
     throw new AppError(409, 'use_staff_management', 'Staff identity links are delivered through Agency staff invitations. Use the staff-management screen and the recipient’s verified work email.');
   } else if (command === 'add' && username && displayName && role) {
@@ -73,23 +92,26 @@ try {
       throw new AppError(409, 'use_staff_management', 'Clerk-managed staff accounts must be created from Agency staff so the one-time invitation can be emailed securely.');
     }
     requirePrivateTerminal();
-    const { user, temporaryPassword } = staff.createUser({ username, displayName, role }, actor);
-    console.log(`Made ${user.username} (${user.role}). Temporary password, shown once: ${temporaryPassword}`);
+    const password = await temporaryPassword(username);
+    staff.createUser({ username, displayName, role, password }, actor, { requirePasswordChange: true });
+    console.log('Account created. Share the temporary password through a separate secure channel; it must be changed at first sign-in.');
   } else if (command === 'reset' && username) {
     if (process.env.CLERK_SECRET_KEY) throw new AppError(409, 'use_clerk', 'Clerk manages staff passwords. Use Clerk password recovery; invite staff from the Agency staff screen.');
     requirePrivateTerminal();
-    const result = staff.resetPassword(username, actor);
-    console.log(`New temporary password for ${result.username}, shown once: ${result.temporaryPassword}`);
+    const target = usernameFor(username);
+    const password = await temporaryPassword(target);
+    staff.resetPassword(target, actor, password);
+    console.log('Temporary password updated. It must be changed at the next sign-in.');
   } else if ((command === 'disable' || command === 'enable') && username) {
     requirePrivateTerminal();
-    staff.setDisabled(username, command === 'disable', actor);
-    console.log(`${username} is ${command}d.`);
+    staff.setDisabled(usernameFor(username), command === 'disable', actor);
+    console.log(`Account access ${command === 'disable' ? 'disabled' : 'enabled'}.`);
   } else {
-    console.error('Use: setup-owner | assign-owner USERNAME | list | add USERNAME "Display Name" caseworker|admin | disable USERNAME | enable USERNAME [--agency AGENCY_ID]');
+    console.error('Use: setup-owner | assign-owner USERNAME_OR_ID | list | add USERNAME "Display Name" caseworker|admin | reset USERNAME_OR_ID | disable USERNAME_OR_ID | enable USERNAME_OR_ID [--agency AGENCY_ID]');
     process.exitCode = 1;
   }
 } catch (error) {
-  if (!(error instanceof AppError)) throw error;
+  if (!(error instanceof AppError) && !(error instanceof PrivateTerminalPromptError)) throw error;
   console.error(error.message);
   process.exitCode = 1;
 } finally {

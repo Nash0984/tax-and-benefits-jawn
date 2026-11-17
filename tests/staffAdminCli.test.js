@@ -24,7 +24,7 @@ test('staff admin CLI refuses to print identifiers or create one-time credential
     const result = spawnSync(process.execPath, [script, ...command], { env, encoding: 'utf8' });
     assert.equal(result.status, 1);
     assert.match(result.stderr, /private interactive Shell/);
-    assert.doesNotMatch(result.stdout, /Setup code|Temporary password|synthetic_user/);
+    assert.doesNotMatch(result.stdout, /Setup code|Temporary password|synthetic_user|synthetic\.owner/);
   }
 
   const agencyDirectory = agencyDataDirectory(dataDirectory, 'synthetic-demo', 'synthetic-demo');

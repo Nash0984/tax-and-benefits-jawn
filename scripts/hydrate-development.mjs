@@ -52,7 +52,7 @@ try {
         const code = await clerkClient.signInTokens.createSignInToken({
           userId: identities.data[0].id, expiresInSeconds: 300,
         });
-        console.log(`${role.kind}\n  Email: ${account.email}\n  One-time Clerk sign-in code (5 minutes): ${code.token}`);
+        console.log(`${role.kind}\n  One-time Clerk sign-in code (5 minutes): ${code.token}`);
       }
       for (const role of DEVELOPMENT_RESIDENTS) {
         const account = developmentResidentAccount(agency.agencyId, role.kind);
@@ -65,7 +65,7 @@ try {
         const code = await clerkClient.signInTokens.createSignInToken({
           userId: identities.data[0].id, expiresInSeconds: 300,
         });
-        console.log(`${role.kind}\n  Email: ${account.email}\n  One-time Clerk sign-in code (5 minutes): ${code.token}`);
+        console.log(`${role.kind}\n  One-time Clerk sign-in code (5 minutes): ${code.token}`);
       }
       console.log(`Applicant/person access and partner key files: ${directory}`);
       continue;

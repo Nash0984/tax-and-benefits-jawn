@@ -185,9 +185,29 @@ describe('accounts, temporary passwords and disabling', () => {
     assert.throws(() => app.staff.setDisabled('tester', true, 'test'), /only active admin/);
   });
 
+  test('a privately supplied one-time password is returned nowhere and still requires replacement', () => {
+    const password = 'Local-Temporary-Password-27!';
+    const created = app.staff.createUser({
+      username: 'prompted.worker',
+      displayName: 'Prompted Worker',
+      role: 'caseworker',
+      password,
+    }, 'test', { requirePasswordChange: true });
+    assert.equal(created.temporaryPassword, undefined);
+    assert.equal(created.user.mustChangePassword, true);
+    assert.equal(app.staff.signIn('prompted.worker', password).user.mustChangePassword, true);
+  });
+
   test('a reset gives a new temporary password and ends the sessions', () => {
     const result = app.staff.resetPassword('worker', 'test');
     assert.match(result.temporaryPassword, /^[A-Za-z2-9]{16}$/);
     assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM staff_sessions WHERE user_id = (SELECT id FROM staff_users WHERE username = ?)').get('worker').n, 0);
+  });
+
+  test('a supplied reset password is not returned and remains temporary', () => {
+    const password = 'Local-Temporary-Password-27!';
+    const result = app.staff.resetPassword('worker', 'test', password);
+    assert.equal(result.temporaryPassword, undefined);
+    assert.equal(app.staff.signIn('worker', password).user.mustChangePassword, true);
   });
 });

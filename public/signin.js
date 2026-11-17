@@ -9,6 +9,14 @@ const next = safeReturnPath(params.get('next'));
 const field = (id, label, input, hint) => h('div', { class: 'field' }, h('label', { for: id }, label), input, hint ? h('span', { class: 'hint' }, hint) : null);
 const message = (title, text) => h('div', { class: 'message message-error', role: 'alert' }, h('strong', {}, title), h('p', {}, text));
 
+function navigateToReturnPage() {
+  const origin = window.location.origin;
+  const destination = new URL(next, origin);
+  const path = destination.origin === origin ? destination.pathname : '/caseworker.html';
+  window.history.replaceState(null, '', path);
+  window.location.reload();
+}
+
 function signInForm() {
   const out = h('div', { 'aria-live': 'polite' });
   const username = h('input', { class: 'input input-wide', id: 'username', name: 'username', type: 'text', autocomplete: 'username', required: true });
@@ -19,7 +27,7 @@ function signInForm() {
     try {
       const { user } = await api('/api/auth/signin', { method: 'POST', body: { username: username.value, password: password.value } });
       if (user.mustChangePassword) showChange(password.value);
-      else window.location.href = next;
+      else navigateToReturnPage();
     } catch (error) {
       password.value = '';
       out.replaceChildren(message('Could not sign in', error.message));
@@ -44,7 +52,7 @@ function showChange(knownPassword) {
     if (fresh.value !== again.value) { out.replaceChildren(message('Not saved', 'The two passwords differ.')); return; }
     try {
       await api('/api/auth/password', { method: 'POST', body: { currentPassword: current ? current.value : knownPassword, newPassword: fresh.value } });
-      window.location.href = next;
+      navigateToReturnPage();
     } catch (error) {
       out.replaceChildren(message('Not saved', error.message));
     }
@@ -57,7 +65,7 @@ const session = await api('/api/session');
 applyAgencyBranding(session);
 document.getElementById('agency-title').textContent = `${session.agencyName} staff sign in`;
 document.title = `${session.agencyName} staff sign in`;
-if (session.user && !session.user.mustChangePassword) window.location.href = next;
+if (session.user && !session.user.mustChangePassword) navigateToReturnPage();
 else if (session.user) showChange(undefined);
 else app.replaceChildren(h('h1', {}, 'Staff sign in'), signInForm(), ...(session.ownerSetupRequired ? [
   h('section', { class: 'section' }, h('h2', {}, 'First-time owner setup'),

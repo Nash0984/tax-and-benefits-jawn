@@ -60,7 +60,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
   const countUsers = () => db.prepare('SELECT COUNT(*) AS n FROM staff_users WHERE platform_owner_id IS NULL').get().n;
 
   // Makes an account. Without a password it makes a temporary one, returns it once, and forces a change at first sign-in.
-  function insertUser({ username, displayName, role, password }, actor) {
+  function insertUser({ username, displayName, role, password }, actor, { requirePasswordChange = false } = {}) {
     const name = typeof username === 'string' ? username.trim().toLowerCase() : '';
     if (!USERNAME_PATTERN.test(name)) throw reject(400, 'invalid_value', 'The username is 3 to 32 lowercase letters, digits, dots, dashes or underscores.');
     if (name.startsWith('platform.')) throw reject(400, 'invalid_value', 'That username prefix is reserved for audited platform access.');
@@ -69,17 +69,18 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     if (db.prepare('SELECT 1 FROM staff_users WHERE username = ?').get(name)) throw reject(409, 'user_exists', 'That username is taken.');
     const temporary = password === undefined;
     const chosen = temporary ? generatePassword() : password;
+    const mustChangePassword = temporary || requirePasswordChange;
     if (!temporary) checkNewPassword(chosen, name);
     const at = now();
     const result = db
       .prepare('INSERT INTO staff_users (username, display_name, role, password_hash, must_change_password, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-      .run(name, displayName.trim(), role, hashPassword(chosen), temporary ? 1 : 0, at);
+      .run(name, displayName.trim(), role, hashPassword(chosen), mustChangePassword ? 1 : 0, at);
     appendAudit(db, { actor, event: 'staff.created', details: { username: name, role }, at });
     return { user: publicUser(db.prepare('SELECT * FROM staff_users WHERE id = ?').get(Number(result.lastInsertRowid))), temporaryPassword: temporary ? chosen : undefined };
   }
 
-  function createUser(input, actor) {
-    return withTransaction(db, () => insertUser(input, actor));
+  function createUser(input, actor, options) {
+    return withTransaction(db, () => insertUser(input, actor, options));
   }
 
   const hasOwner = () => Boolean(db.prepare('SELECT 1 FROM staff_users WHERE is_owner = 1').get());
@@ -315,17 +316,18 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     });
   }
 
-  function resetPassword(username, actor) {
+  function resetPassword(username, actor, suppliedPassword) {
     const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(String(username).toLowerCase());
     if (!row) throw reject(404, 'user_not_found', 'No such staff account.');
     protectPlatformAccount(row);
-    const temporary = generatePassword();
+    const temporary = suppliedPassword === undefined ? generatePassword() : suppliedPassword;
+    if (suppliedPassword !== undefined) checkNewPassword(temporary, row.username);
     return withTransaction(db, () => {
       const at = now();
       db.prepare('UPDATE staff_users SET password_hash = ?, must_change_password = 1, failed_attempts = 0, locked_until = NULL WHERE id = ?').run(hashPassword(temporary), row.id);
       db.prepare('DELETE FROM staff_sessions WHERE user_id = ?').run(row.id);
       appendAudit(db, { actor, event: 'staff.password_reset', details: { username: row.username }, at });
-      return { username: row.username, temporaryPassword: temporary };
+      return { username: row.username, temporaryPassword: suppliedPassword === undefined ? temporary : undefined };
     });
   }
 
