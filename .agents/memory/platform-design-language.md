@@ -150,3 +150,17 @@ authentication gateway still replaced it with the workspace selector.
 
 **How to apply:** Exercise the actual preview URL anonymously, then check agency
 selection and sign-in destinations in a real browser without weakening auth.
+
+Do not infer whole-product or production readiness from a passing test slice,
+standards scan or a single screenshot. Verify critical user journeys with real
+authentication and the intended role boundaries, inspect the resulting screens,
+and state exactly what remains unverified. Unresolved high-severity dependency
+findings block a positive production-readiness judgment.
+
+**Why:** The owner explicitly corrected a readiness assessment that treated
+successful focused checks as a sufficient industry-standard bar.
+
+**How to apply:** Use the review-before-shipping gate, exercise each critical
+role transition in the running application, and report feature-level completion
+separately from whole-product and release readiness. Respect an explicit no-go
+decision; do not make a major runtime-library change without approval.
