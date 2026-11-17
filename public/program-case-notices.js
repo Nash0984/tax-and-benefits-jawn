@@ -99,13 +99,11 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
       card.append(form);
     }
   } else if (revision.status === 'approved' && !revision.delivery) {
-    const deliver = h('button', { class: 'button', type: 'button' }, 'Make available in resident account');
-    deliver.addEventListener('click', () => actions.deliverNotice(notice.id, revision.revisionId, deliver));
-    card.append(deliver,
-      h('p', { class: 'pc-muted' }, 'In-app delivery only. This does not email, text, mail, or file a notice with an outside authority.'));
+    card.append(h('p', { class: 'message message-warning' },
+      'Account publication could not be confirmed. Reload this case; if the problem persists, report it to support. No additional approval is required.'));
   } else if (revision.status === 'approved' && revision.delivery) {
     card.append(h('p', { class: 'pc-source' },
-      `Available in the resident account since ${revision.delivery.availableAt}. In-app availability does not prove external legal service.`));
+      `Automatically available in the resident account since ${revision.delivery.availableAt}. In-app availability does not prove external legal service.`));
   } else if (revision.status === 'draft') {
     const submit = h('button', { class: 'button button-secondary', type: 'button' }, 'Submit for independent review');
     submit.addEventListener('click', () => actions.submitNotice(notice.id, revision.revision, submit));
@@ -199,7 +197,7 @@ export function noticeAppealPanels(view, applicant, actions) {
   const appeals = view.appeals || [];
   const noticePanel = h('section', { class: 'pc-panel pc-notices' },
     h('h3', {}, applicant ? 'Notices for this case' : 'Notice drafts and review'),
-    h('p', { class: 'message message-warning' }, 'Approved notices can be made available in the linked resident account now. This in-app workflow does not send email, text, paper mail, or filings to outside authorities, and it does not establish legal service or calculate legally valid deadlines.'));
+    h('p', { class: 'pc-muted' }, 'Approved notices appear automatically in the linked resident account. In-app availability, resident viewing, and external delivery are recorded separately.'));
   if (!applicant && ['approve', 'deny'].includes(view.decision?.decision)) {
     noticePanel.append(h('details', { class: 'disclosure' },
       h('summary', {}, 'Draft a versioned notice'),

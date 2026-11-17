@@ -59,9 +59,6 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
   route('POST', `${item}/notices/([a-f0-9-]{36})/review`, async (match, request, user) => ({
     status: 200, body: cases.reviewNotice(match[2], await readJson(request), user),
   }));
-  route('POST', `${item}/notices/([a-f0-9-]{36})/deliver`, async (match, request, user) => ({
-    status: 200, body: cases.makeNoticeAvailable(match[2], await readJson(request), user),
-  }));
   route('GET', item, async (match, _request, user) => ({ status: 200, body: cases.read(match[1], user) }));
   route('PUT', `${item}/facts`, async (match, request, user) => ({ status: 200, body: cases.saveFacts(match[1], await readJson(request), user) }));
   for (const [path, method] of [['evaluate', 'evaluate'], ['decision', 'decide'], ['submit', 'submit']]) {

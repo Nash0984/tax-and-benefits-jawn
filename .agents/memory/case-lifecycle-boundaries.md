@@ -28,3 +28,15 @@ copy sibling lifecycle names or deadlines without checking their administrative
 meaning, program scope and jurisdiction. Keep external delivery and hearing
 authority actions separate from account publication and require the relevant
 operational approvals before activating those external pathways.
+
+**Rule:** Automate downstream in-app work from the existing authorized case
+transition instead of adding independent release steps or hidden readiness flags.
+Notice approval should publish atomically to the case owner's account; approval,
+publication and viewing remain distinct evidence even when publication is automatic.
+
+**Why:** The owner explicitly rejected agent-invented manual release steps:
+they accumulate unnoticed blockers and administrative burden in development.
+
+**How to apply:** Preserve necessary identity/agency authorization and human
+determinations. Make failures visible and retry safely; do not add another staff
+approval unless required by an identified policy or requested by the owner.

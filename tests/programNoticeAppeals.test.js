@@ -57,10 +57,8 @@ test('versioned notice review, resident history, local receipt and appeal handof
   assert.equal(revision.status, 'draft');
   assert.equal(revision.snapshotReproducible, true);
   assert.equal(noticeResponse.json.revisions[0].appealDeadlineOn, '2026-12-06');
-  const prematureDelivery = await app.call(`${casePath}/notices/${notice.id}/deliver`, {
-    method: 'POST', body: { revisionId: revision.revisionId },
-  });
-  assert.equal(prematureDelivery.status, 409, 'draft notices cannot be delivered');
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS count FROM program_case_notice_deliveries').get().count, 0,
+    'draft notices are not published');
 
   const submit = await app.call(`${casePath}/notices/${notice.id}/submit`, {
     method: 'POST', body: { revision: 1 },
@@ -95,6 +93,18 @@ test('versioned notice review, resident history, local receipt and appeal handof
   });
   assert.equal(selfReview.status, 403);
   assert.equal(selfReview.json.error, 'program_notice_independent_review_required');
+  app.db.exec(`CREATE TRIGGER fail_notice_publication BEFORE INSERT ON program_case_notice_deliveries
+    BEGIN SELECT RAISE(ABORT, 'test publication storage failure'); END`);
+  const failedPublication = await app.call(`${casePath}/notices/${notice.id}/review`, {
+    method: 'POST', as: reviewer.cookie,
+    body: { revision: 2, decision: 'approve', note: 'Check atomic approval and account publication.' },
+  });
+  assert.equal(failedPublication.status, 500);
+  assert.equal(app.db.prepare('SELECT status FROM program_case_notice_revisions WHERE id=?')
+    .get(revised.json.revisions[0].revisionId).status, 'in_review',
+  'publication storage failure must roll back approval rather than strand an approved notice');
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS count FROM program_case_notice_deliveries').get().count, 0);
+  app.db.exec('DROP TRIGGER fail_notice_publication');
   const approved = await app.call(`${casePath}/notices/${notice.id}/review`, {
     method: 'POST', as: reviewer.cookie,
     body: { revision: 2, decision: 'approve', note: 'The revision matches the synthetic case record.' },
@@ -111,21 +121,13 @@ test('versioned notice review, resident history, local receipt and appeal handof
   const residentCasePath = `/api/person/program-cases/${view.id}`;
   let residentCase = await app.call(residentCasePath, { as: resident.cookie });
   assert.equal(residentCase.status, 200, residentCase.text);
-  assert.equal(residentCase.json.notices.length, 0, 'approved notices are not visible until made available in the account');
-
-  const delivered = await app.call(`${casePath}/notices/${notice.id}/deliver`, {
-    method: 'POST', as: reviewer.cookie, body: { revisionId: approvedRevision.revisionId },
+  assert.equal(residentCase.json.notices.length, 1, 'approval automatically publishes the notice without another staff action');
+  assert.equal(approvedRevision.delivery.channel, 'resident_account');
+  const repeatedApproval = await app.call(`${casePath}/notices/${notice.id}/review`, {
+    method: 'POST', as: reviewer.cookie,
+    body: { revision: 2, decision: 'approve', note: 'Retry after the approval response was received.' },
   });
-  assert.equal(delivered.status, 200, delivered.text);
-  assert.equal(delivered.json.status, 'available_in_resident_account');
-  assert.equal(delivered.json.channel, 'resident_account');
-  assert.equal(delivered.json.alreadyAvailable, false);
-  const replayedDelivery = await app.call(`${casePath}/notices/${notice.id}/deliver`, {
-    method: 'POST', as: reviewer.cookie, body: { revisionId: approvedRevision.revisionId },
-  });
-  assert.equal(replayedDelivery.status, 200, replayedDelivery.text);
-  assert.equal(replayedDelivery.json.alreadyAvailable, true, 'a retry does not create another delivery');
-  assert.equal(replayedDelivery.json.availableAt, delivered.json.availableAt);
+  assert.equal(repeatedApproval.status, 409, 'approval cannot be performed a second time');
   assert.equal(app.db.prepare(`SELECT COUNT(*) AS count FROM program_case_notice_deliveries
     WHERE agency_id='synthetic-demo' AND notice_revision_id=?`).get(approvedRevision.revisionId).count, 1);
   const noticeList = await app.call('/api/person/program-cases', { as: resident.cookie });
@@ -139,7 +141,7 @@ test('versioned notice review, resident history, local receipt and appeal handof
   assert.equal(residentCase.json.notices[0].revisions[0].body,
     'This revised draft explains a synthetic case decision for testing only. Español — <script>text</script>');
   assert.equal(residentCase.json.notices[0].revisions[0].snapshotReproducible, true);
-  assert.equal(residentCase.json.notices[0].revisions[0].delivery.availableAt, delivered.json.availableAt);
+  assert.equal(residentCase.json.notices[0].revisions[0].delivery.availableAt, approvedRevision.delivery.availableAt);
   assert.equal(residentCase.json.notices[0].localReceiptAt, null);
 
   const viewed = await app.call(`${residentCasePath}/notices/${notice.id}/receipt`, {
@@ -284,11 +286,7 @@ test('retained approval supports notice review before or after local packet forw
       assert.equal(approved.status, 200, approved.text);
       assert.equal(approved.json.revisions[0].snapshotHash, hash);
       assert.equal(approved.json.revisions[0].snapshotReproducible, true);
-      const available = await app.call(`${path}/notices/${draft.id}/deliver`, {
-        method: 'POST', as: reviewer.cookie, body: { revisionId: approved.json.revisions[0].revisionId },
-      });
-      assert.equal(available.status, 200, available.text);
-      assert.equal(available.json.channel, 'resident_account');
+      assert.equal(approved.json.revisions[0].delivery.channel, 'resident_account');
       const code = await app.call(`${path}/access-code`, { method: 'POST', body: {} });
       const resident = await app.personSignIn(code.json.personId, code.json.code);
       const visible = await app.call(`/api/person/program-cases/${view.id}`, { as: resident.cookie });
@@ -358,11 +356,8 @@ test('notice IDs cannot cross agency databases even for staff signed into anothe
     method: 'POST', body: { revision: 1, decision: 'approve', note: 'Cross-agency review must remain unavailable.' },
   });
   assert.equal(crossAgencyNotice.status, 404);
-  const crossAgencyDelivery = await app.call(`/api/program-cases/${view.id}/notices/${response.json.id}/deliver`, {
-    headers: { host: otherHost }, as: otherStaff.cookie,
-    method: 'POST', body: { revisionId: response.json.revisions[0].revisionId },
-  });
-  assert.equal(crossAgencyDelivery.status, 404);
+  assert.equal(app.agencyDbs.get(otherTenant.agencyId)
+    .prepare('SELECT COUNT(*) AS count FROM program_case_notice_deliveries').get().count, 0);
 });
 
 test('a notice cannot be approved after its supporting case decision changes', async (t) => {

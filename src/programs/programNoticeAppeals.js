@@ -126,8 +126,9 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
     return { row, snapshot };
   }
   const noticeDelivery = createProgramNoticeDeliveryService({
-    db, agencyId, store, now, staff, requireCurrentSnapshot, noticeEvent, audit,
+    db, agencyId, now, noticeEvent, audit, store,
   });
+  withTransaction(db, () => noticeDelivery.reconcileApprovedRevisions());
   function createRevision(noticeId, payload, actor, row, decisionRecord, revisionNumber) {
     const noticeRevisionId = randomUUID();
     const snapshot = caseSnapshot(row, decisionRecord);
@@ -147,7 +148,9 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
     return noticeRevisionId;
   }
   function noticeView(noticeId, applicant = false, staffUser = null, personId = null) {
-    const revisions = db.prepare(`SELECT r.* FROM program_case_notice_revisions r
+    const revisions = db.prepare(`SELECT r.*,c.person_id AS casePersonId
+      FROM program_case_notice_revisions r
+      JOIN program_cases c ON c.id=r.case_id AND c.agency_id=r.agency_id
       WHERE r.agency_id=? AND r.notice_id=? ${applicant
     ? `AND r.status='approved' AND EXISTS (
         SELECT 1 FROM program_case_notice_deliveries d
@@ -161,7 +164,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
       status: r.status, kind: r.kind,
       title: r.title, body: r.body, appealDeadlineOn: r.appeal_deadline_on,
       deadlineSource: r.deadline_source_json ? parseJson(r.deadline_source_json) : null,
-       delivery: personId ? noticeDelivery.delivery(r.id, personId) : null,
+       delivery: noticeDelivery.delivery(r.id, personId ?? r.casePersonId),
       decisionId: r.decision_id, snapshotHash: r.snapshot_hash,
       snapshotReproducible: evidenceHash(parseJson(r.case_snapshot_json)) === r.snapshot_hash,
       createdAt: r.created_at, ...(applicant ? { approvedAt: r.reviewed_at } : {
@@ -336,6 +339,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
       audit(row, actor, body.decision === 'approve' ? 'program.notice_approved' : 'program.notice_rejected',
         { noticeId, noticeRevisionId: current.id, revision: current.revision, snapshotHash: current.snapshot_hash,
           noteHash: evidenceHash(body.note.trim()) });
+      if (body.decision === 'approve') noticeDelivery.publishApprovedRevision(current, actor, row);
     });
     return noticeView(noticeId);
   }
@@ -481,7 +485,6 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
   }
   return {
     caseView, queue, createNotice, reviseNotice, submitNotice, reviewNotice,
-    makeNoticeAvailable: noticeDelivery.makeAvailable,
     recordLocalReceipt, createAppeal, reviewAppeal, respondToAppeal,
   };
 }

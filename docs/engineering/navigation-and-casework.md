@@ -67,9 +67,10 @@ workspace selection, separate from the platform-owner console.
 - Approved packet forwarding remains separate from filing. Development adapter
   receipts explicitly are not an external authority's acceptance.
 - Program decision notices use immutable drafts, submission, and a different
-  agency staff member's approval. Staff explicitly make an approved revision
-  available in the linked resident account. This in-app delivery is separate
-  from approval and from the resident's viewed receipt. It does not send email,
+  agency staff member's approval. Approval automatically publishes the revision
+  to the linked resident account in the same database transaction; there is no
+  second release button or legal-paperwork flag for account publication.
+  Publication evidence is distinct from approval and the resident's viewed receipt. It does not send email,
   text, paper mail, or an authority filing, and it does not establish legally
   effective service or calculate appeal dates.
 - A resident review request snapshots the linked notice revision, program case
@@ -175,10 +176,17 @@ claims; this app requires admins to record sourced, program-package-specific
 due dates instead.
 
 This app provides support follow-up and a reviewable, database-backed notice and
-appeal-request workflow, including explicit in-app publication to the linked
+appeal-request workflow, including automatic in-app publication to the linked
 resident account. In-app availability is not a legally delivered notice, an
 external communication, a complete hearings subsystem, or compliance
 certification. No email, text, postal notice, or authority filing is sent.
+
+Real-product reference points: [BenefitsCal](https://benefitscal.com/) advertises
+electronic notices within its benefits account. [ACCESS HRA's official FAQ](https://www.nyc.gov/site/hra/help/access-hra-frequently-asked-questions.page)
+describes linked cases, case-home summaries, next actions and an E-notices area.
+It also distinguishes online notices from notices sent only by mail. These are
+resident-experience anchors, not evidence about those products' private backend
+approval rules or a reason to copy a jurisdiction-specific legal deadline.
 Agency and legal review is required before real use.
 
 ## External references consulted for this feature

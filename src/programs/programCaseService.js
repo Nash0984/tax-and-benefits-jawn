@@ -172,7 +172,6 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     reviseNotice: noticeAppeals.reviseNotice,
     submitNotice: noticeAppeals.submitNotice,
     reviewNotice: noticeAppeals.reviewNotice,
-    makeNoticeAvailable: noticeAppeals.makeNoticeAvailable,
     recordNoticeLocalReceipt: noticeAppeals.recordLocalReceipt,
     createAppeal: noticeAppeals.createAppeal,
     reviewAppeal: noticeAppeals.reviewAppeal,

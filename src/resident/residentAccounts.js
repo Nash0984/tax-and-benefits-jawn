@@ -390,7 +390,10 @@ export function createResidentAccounts({
             kind: 'synthetic-submission',
           })),
         ],
-        nextAction: detail.nextStep,
+        nextAction: detail.noticeSummary?.unreadCount
+          ? `You have ${detail.noticeSummary.unreadCount} new notice${detail.noticeSummary.unreadCount === 1 ? '' : 's'} to read.`
+          : detail.nextStep,
+        noticeSummary: detail.noticeSummary,
         continueUrl: `/program-cases.html?applicant=1&resident=1&case=${encodeURIComponent(detail.id)}`,
         partnerEvidenceStatus: detail.partnerEvidence.map((evidence) => ({
           status: evidence.status,
