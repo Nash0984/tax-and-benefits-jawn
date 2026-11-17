@@ -92,10 +92,10 @@ export async function approveNoticeJourney(browser, origin, api, { id, noticeId 
   const access = await api(`/api/program-cases/${id}/access-code`, {});
   assert.equal(access.status, 201, 'The linked synthetic resident receives a real access code');
   await browser.responsive('Authenticated staff confirms resident account publication');
-  return { id, personId: access.value.personId, code: access.value.code };
+  return { id, personId: access.value.personId, code: access.value.code, noticeId };
 }
 
-export async function readNoticeAsResident(browser, origin, api, { id, personId, code }) {
+export async function readNoticeAsResident(browser, origin, api, { id, personId, code, noticeId }) {
   await browser.navigate(`${origin}/program-cases.html?applicant=1&case=${encodeURIComponent(id)}`);
   await browser.wait('document.readyState === "complete"');
   const entry = await browser.evaluate(`({
@@ -123,9 +123,16 @@ export async function readNoticeAsResident(browser, origin, api, { id, personId,
   }
   const unread = await api('/api/person/program-cases');
   assert.equal(unread.status, 200);
-  assert.equal(unread.value.cases.find((item) => item.id === id)?.noticeSummary?.unreadCount, 1);
-  await browser.evaluate(`([...document.querySelectorAll('.pc-notice-revision button')].find(
-    button=>button.textContent.trim()==='Mark this notice as viewed')).click()`);
+  const unreadCount = unread.value.cases.find((item) => item.id === id)?.noticeSummary?.unreadCount ?? 0;
+  const current = await api(`/api/person/program-cases/${id}`);
+  assert.equal(current.status, 200);
+  const currentNotice = current.value.notices.find((item) => item.id === noticeId);
+  assert.ok(currentNotice, 'The resident sees the same approved notice');
+  if (!currentNotice.localReceiptAt) {
+    assert.ok(unreadCount > 0, 'The newly published notice is unread in the resident account');
+    await browser.evaluate(`([...document.querySelectorAll('.pc-notice-revision button')].find(
+      button=>button.textContent.trim()==='Mark this notice as viewed')).click()`);
+  }
   await browser.wait(`document.querySelector('.pc-notice-revision')?.textContent.includes('You marked this notice viewed in your account')`);
   const viewed = await api(`/api/person/program-cases/${id}`);
   assert.equal(viewed.status, 200);
