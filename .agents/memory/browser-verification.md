@@ -39,3 +39,17 @@ settling. Arbitrary delays conceal these races rather than defining readiness.
 state together, and assert the exact active navigation URL. Distinguish
 access-code sessions from identity-provider sessions when ending a journey;
 signing out an already signed-out identity need not trigger a redirect.
+
+Prefer bounded reuse to deleting browser-created program cases.
+
+**Why:** The real-development check runs against persistent agency stores with
+retained evidence and a hash-chained audit log. Synthetic test ownership is not
+permission to weaken those retention rules, and older generated records lack
+enough provenance for automatic adoption or deletion.
+
+**How to apply:** Establish ownership atomically at creation, verify it before
+reuse, and resume interrupted work without resetting history. Leave older
+unregistered records to normal agency retention procedures. Choose readiness
+controls from the retained workflow state: creation forms can be absent after
+an interrupted run has already created an outstanding request. Exercise that
+interruption explicitly, not just two successful complete runs.

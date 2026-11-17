@@ -14,7 +14,7 @@ export function exactProgramInput(body, keys) {
     throw new AppError(400, 'invalid_program_case', 'Use only the named fields for this action.');
   }
 }
-export function createProgramCaseStore({ db, agencyId, catalog, clock, providerRevision, policies }) {
+export function createProgramCaseStore({ db, agencyId, catalog, clock, providerRevision, policies, onCreated = () => {} }) {
   const now = () => clock().toISOString();
   const find = (id) => {
     const row = db.prepare('SELECT * FROM program_cases WHERE id=? AND agency_id=?').get(id, agencyId);
@@ -104,6 +104,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         policies.bind(find(id), policy.id, actor);
         db.prepare('UPDATE program_cases SET facts_json=? WHERE id=? AND agency_id=?').run(JSON.stringify(policy.parameters), id, agencyId);
       }
+      onCreated(find(id));
     });
     return view(id);
   }

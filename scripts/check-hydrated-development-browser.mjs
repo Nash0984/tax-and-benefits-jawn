@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve, join } from 'node:path';
 import { browserDriver } from './browser/driver.js';
+import { developmentBrowserCase } from './browser/developmentCase.js';
 import { checkStaffDestinations, openInformationJourney, respondToInformationJourney,
   verifyRenewalChangeJourney, checkDirectoryWayfinding } from './browser/workflowJourneys.js';
 import { clerkClient } from '@clerk/express';
@@ -161,9 +162,21 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await screenshot('live-development-caseworker-390');
   await checkStaffDestinations(browser, origin);
-  programAccess = await openInformationJourney(browser, origin, api);
+  const browserCase = developmentBrowserCase('california-demo');
+  programAccess = await openInformationJourney(browser, origin, api, browserCase);
+  // Simulate a browser run stopping immediately after request creation. Resume
+  // through navigation and normal APIs, without clearing the pending request.
+  const pendingRequests = (await api(`/api/program-cases/${browserCase.id}`)).value.informationRequests;
+  assert.equal(pendingRequests.filter((item) => item.status === 'open').length, 1);
+  assert.equal(developmentBrowserCase('california-demo').id, browserCase.id);
+  programAccess = await openInformationJourney(browser, origin, api, browserCase);
+  assert.deepEqual((await api(`/api/program-cases/${browserCase.id}`)).value.informationRequests, pendingRequests,
+    'Resuming an interrupted browser run preserves its request without creating another');
   await respondToInformationJourney(browser, origin, programAccess);
   await verifyRenewalChangeJourney(browser, origin, programAccess);
+  assert.equal(developmentBrowserCase('california-demo').id, browserCase.id,
+    'Completed browser journey retains its registered case for the next run');
+  console.log('PASS: registered development program case reused; interrupted information request resumed without duplication; information response, renewal draft and change-report staff review verified.');
   await signOut();
 
   for (const kind of ['administrator', 'agency-owner']) {
