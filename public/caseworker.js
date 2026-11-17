@@ -133,7 +133,7 @@ function incomeVerificationPanel(detail) {
       ? 'Evidence conflicts with the report'
       : 'Evidence needs staff review';
   const message = verification.reasonCode === 'document_extraction_not_configured'
-    ? 'No document-extraction provider is connected in this environment. Read the synthetic file and record the monthly amount and period below.'
+    ? 'No document-extraction provider is connected in this environment. Read the test file and record the monthly amount and period below.'
     : verification.extractionStatus === 'candidate'
       ? 'The configured provider returned suggested facts only. Check each suggestion against the source file, apply the agency’s SNAP budgeting rules, and confirm the amount yourself.'
     : verification.status === 'verified'
@@ -238,11 +238,11 @@ function incomeSection(detail) {
     return section;
   }
 
-  const sourceName = income.source === 'employer_record' ? 'Synthetic payroll source' : 'Applicant-provided document';
+  const sourceName = income.source === 'employer_record' ? 'Test payroll source' : 'Applicant-provided document';
   const sourceText =
     income.source === 'employer_record'
       ? `Local test fixture${income.employerName ? `: ${income.employerName}` : ''}. No employer or payroll provider was contacted.`
-      : 'Uploaded by the applicant. Read the synthetic file and enter the monthly amount and period established under the agency’s SNAP rules.';
+      : 'Uploaded by the applicant. Read the test file and enter the monthly amount and period established under the agency’s SNAP rules.';
   section.append(h('div', { class: 'box' }, h('div', { class: 'box-title' }, h('strong', {}, sourceName), h('span', {}, sourceText))));
   if (detail.incomeVerification) section.append(incomeVerificationPanel(detail));
 

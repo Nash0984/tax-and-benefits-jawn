@@ -57,7 +57,7 @@ export function registerDevelopmentAccountAccess({
       || account.external_id !== expected.externalId || marker?.version !== 1
       || marker.agencyId !== agency.agencyId || marker.kind !== account.kind || identity.banned || identity.locked
       || !identity.emailAddresses?.some((email) => email.emailAddress === expected.email && email.verification?.status === 'verified')) {
-      fail(409, 'development_identity_mismatch', 'The account no longer matches its synthetic identity. No code was issued.');
+      fail(409, 'development_identity_mismatch', 'The account no longer matches its development identity. No code was issued.');
     }
     const details = { agencyId: agency.agencyId, kind: account.kind,
       expiresAt: new Date(clock().getTime() + LIFETIME_SECONDS * 1000).toISOString() };

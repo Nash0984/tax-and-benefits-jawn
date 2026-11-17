@@ -145,7 +145,7 @@ export async function provisionDevelopmentAccounts({ db, agencyId, clerk, secret
         : staff.createClerkGrant(
             {
               username: account.username,
-              displayName: `${account.name} (Synthetic)`,
+              displayName: account.name,
               role: account.role,
               inviteEmail: account.email,
             },

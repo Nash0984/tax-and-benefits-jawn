@@ -104,6 +104,38 @@ Public experiences must use configured white-label branding and an explicit juri
 
 **How to apply:** Distinguish the branding/security tenant from the jurisdiction being explored. Preserve federal, state and local program distinctions.
 
+Do not call records, accounts, workspaces or interactions “synthetic” in user-facing copy.
+Use ordinary workflow labels and concise test notices only where they explain a real limitation.
+Internal provenance markers, stable identifiers and safety gates must remain intact.
+
+**Why:** The owner explicitly rejected this terminology in the visible experience.
+
+**How to apply:** Check headings, banners, accessible labels, agency display names, consent text
+and service-returned messages. Keep truthful notices about disabled live delivery and unapproved
+real-document retention; a wording change is not permission to enable live processing.
+
+Do not use “workspace” or “development workspace” as a user-facing product concept.
+Name the real task or service: agency, application, case management, staff portal,
+partner portal, contact center, or policy administration, as appropriate.
+
+**Why:** The owner said “workspace” is unfamiliar and asked for real-world terminology used by benefits software.
+
+**How to apply:** Apply this to navigation, headings, loading/error messages, sign-in, invitations and notices.
+Describe limits directly (for example “Use test documents only” or “No messages will be sent”).
+Existing internal identifiers and route names need not be renamed.
+
+Treat experience modernization as an end-to-end task-flow requirement, not a
+terminology pass or a set of role/agency dropdowns. Cover residents, helpers and
+partners, operational staff and supervisors, agency policy/administration, and
+platform operations without reducing the product family to a handful of labels.
+
+**Why:** The owner repeated the request for a fresh look across the product and
+explicitly said renamed portals and dropdowns do not meet modern expectations.
+
+**How to apply:** Map actual jobs, next actions, status, handoffs and return paths.
+Verify the connected workflows and all-screen presentation, not only entry-page
+copy. Reuse existing portfolio evidence before claiming a capability is absent.
+
 Deliberate cross-jurisdiction discovery is allowed for helpers and border-area users, using the existing catalog and filters rather than adding new user/program/tenant types.
 
 **Why:** The owner clarified this after initially preferring fixed-jurisdiction discovery; browsing another area must not change record access or share data.

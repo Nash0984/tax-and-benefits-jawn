@@ -53,7 +53,7 @@ function identitySection() {
   });
   return h('section', { class: 'section' }, h('h2', {}, '1. Your organization'),
     h('div', { class: 'form-grid' },
-      field('partner-id', 'Partner ID', partnerId, 'The ID registered for your synthetic test organization.'),
+      field('partner-id', 'Partner ID', partnerId, 'The ID registered for your test organization.'),
       field('key-file', 'Private key file', keyFile, 'The test .key file from partner-sign.js. This app holds the matching public key.')),
     status, h('button', { type: 'button', class: 'button button-secondary', onclick: () => {
       state.key = null; state.keyNotice = ''; state.partnerId = ''; state.rows = []; state.confirmed = false;
@@ -185,7 +185,7 @@ async function loadRules() {
 try {
   const session = await api('/api/session');
   applyAgencyBranding(session);
-  document.getElementById('agency-title').textContent = `${session.agencyName} Partner evidence`;
+  document.getElementById('agency-title').textContent = `${session.agencyName} · Partner portal`;
   document.title = `${session.agencyName} · Partner evidence`;
   state.rules = await api('/api/partner/rules');
   const activity = document.getElementById('h-activity');

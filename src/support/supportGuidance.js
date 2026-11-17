@@ -22,7 +22,7 @@ const fail = (status, code, message) => { throw new AppError(status, code, messa
 function fields(input, allowed) {
   if (!input || typeof input !== 'object' || Array.isArray(input)
     || Object.keys(input).some((key) => !allowed.includes(key))) {
-    fail(400, 'invalid_support_input', 'Use only supported synthetic fields. Never enter contact details, case information, or credentials.');
+    fail(400, 'invalid_support_input', 'Use only supported practice fields. Never enter contact details, case information, or credentials.');
   }
 }
 

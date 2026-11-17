@@ -294,7 +294,7 @@ async function staffStart() {
       wireSignOut(signOut);
       staffSignoutWired = true;
     }
-    document.getElementById('mode-kicker').textContent = 'STAFF TOOLS · SOURCE-BOUND RULE CHECKS';
+    document.getElementById('mode-kicker').textContent = 'CASE MANAGEMENT · SOURCE-BOUND RULE CHECKS';
     document.getElementById('page-description').textContent = 'Create a separate program record, review its named sources, and record an explicit staff decision.';
     await loadCatalog();
     await refreshCases();

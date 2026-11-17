@@ -57,7 +57,7 @@ function renderSelectedSource() {
   $('selected-source').replaceChildren(
     h('strong', {}, `${item.programCode} · ${item.jurisdictionCode}`),
     h('span', {}, `${item.ruleCount ?? item.rules?.length ?? 0} named rules · Source ${item.hash || item.sourceRevision || 'hash not supplied'}`),
-    h('span', {}, `${scenarioDefinitions(item).length} non-parameter inputs for synthetic scenarios`),
+    h('span', {}, `${scenarioDefinitions(item).length} non-parameter inputs for test scenarios`),
   );
   parameterFields.replaceChildren(...(parameterDefs.length ? parameterDefs.map((definition) => {
     const { inputId, control } = fieldControl(definition, 'parameter');
@@ -108,7 +108,7 @@ function scenarioRow(index, definitions) {
     h('option', { value: '1' }, '1 · One or more checks not met'));
   const remove = h('button', { type: 'button', class: 'button button-secondary' }, 'Remove scenario');
   return { name, expected, factsControls, node: h('div', { class: 'pp-scenario' },
-    h('div', {}, h('label', { class: 'pp-row-label' }, `Scenario ${index + 1}`, h('span', { class: 'hint' }, 'Synthetic boundary case')),
+    h('div', {}, h('label', { class: 'pp-row-label' }, `Scenario ${index + 1}`, h('span', { class: 'hint' }, 'Boundary test case')),
       name, remove),
     h('div', {}, h('span', { class: 'pp-row-label' }, 'Non-parameter source facts'), facts),
     h('div', {}, h('label', { class: 'pp-row-label' }, 'Expected outcome'), expected)) };
@@ -175,7 +175,7 @@ function renderTest(test) {
     (test.results || []).map((result) => h('details', { class: 'pp-evidence' },
       h('summary', {}, `${result.name} · ${result.passed ? 'Expected outcome matched' : 'Outcome did not match'}`),
       h('p', {}, `Expected outcome ${result.expectedOutcome} · Z3 solver status ${result.solver?.status || 'not supplied'} · Uniqueness ${result.solver?.uniqueness || 'not supplied'}`),
-      h('details', {}, h('summary', {}, 'Synthetic facts and source parameters'), h('pre', {}, JSON.stringify(result.facts, null, 2))),
+      h('details', {}, h('summary', {}, 'Test facts and source parameters'), h('pre', {}, JSON.stringify(result.facts, null, 2))),
       h('details', {}, h('summary', {}, 'Z3 proof, model, and full solver evidence'),
         h('pre', {}, JSON.stringify({ proof: result.solver?.proof, model: result.solver?.model }, null, 2)),
         h('pre', {}, JSON.stringify(result.solver, null, 2))))));
@@ -205,7 +205,7 @@ function renderPolicy(item) {
         if (scenarios.length >= 20) return;
         scenarios.push({});
         drawScenarios();
-      } }, 'Add synthetic scenario');
+      } }, 'Add test scenario');
     function drawScenarios() {
       rows.length = 0;
       rows.push(...scenarios.map((_, index) => scenarioRow(index, scenarioDefinitions(pkg))));
@@ -221,7 +221,7 @@ function renderPolicy(item) {
       });
     }
     drawScenarios();
-    testForm.append(h('h3', {}, 'Synthetic boundary scenarios'), scenarioContainer, addScenario,
+    testForm.append(h('h3', {}, 'Boundary test scenarios'), scenarioContainer, addScenario,
       h('button', { class: 'button button-secondary', type: 'submit' }, 'Run Z3 boundary test'));
     testForm.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -234,7 +234,7 @@ function renderPolicy(item) {
       }
       const button = testForm.querySelector('button[type="submit"]');
       button.disabled = true;
-      setStatus('Running exact-package synthetic tests. No policy is activated by this step.');
+      setStatus('Running exact-package tests. No policy is activated by this step.');
       try {
         await api(`/api/admin/program-policies/${encodeURIComponent(item.id)}/test`, { method: 'POST', body: { scenarios: payload } });
         await loadPolicies();
@@ -278,7 +278,7 @@ function renderPolicy(item) {
           setStatus(error.message, true);
         }
       } }, correctionReview,
-      h('label', { class: 'check', for: review.id }, review, h('span', {}, 'I reviewed the primary citation, source scope, effective dates, synthetic results, proof, and manual requirements. This is human review, not legal approval.')),
+      h('label', { class: 'check', for: review.id }, review, h('span', {}, 'I reviewed the primary citation, source scope, effective dates, test results, proof, and manual requirements. This is human review, not legal approval.')),
       activate);
       controls.push(form);
     }
@@ -370,7 +370,7 @@ $('stage-form').addEventListener('submit', async (event) => {
       packageId: pkg.id, label: $('policy-label').value.trim(), effectiveFrom: from, effectiveTo: to,
       parameters, citation: $('citation').value.trim(), note: $('stage-reason').value.trim(),
     } });
-    report($('stage-feedback'), 'success', 'Policy version staged', `${item.label} is saved as ${item.status}. A passing synthetic test and explicit human activation are still required.`);
+    report($('stage-feedback'), 'success', 'Policy version staged', `${item.label} is saved as ${item.status}. A passing test and explicit human activation are still required.`);
     $('stage-form').reset();
     renderSelectedSource();
     await loadPolicies();

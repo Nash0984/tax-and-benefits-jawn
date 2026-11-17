@@ -27,13 +27,13 @@ const REASONS = {
   delivery_failed: 'The simulated dispatch failed. No message was sent.',
   timeout: 'The simulated result timed out. Its status is unknown; it was not retried.',
   withdrawn: 'The contact was withdrawn.',
-  simulation_complete: 'The synthetic provider completed the simulation. No real message was sent.',
-  simulated_rejection: 'The synthetic provider rejected this attempt. The code was revoked.',
-  simulated_timeout: 'The synthetic provider timed out. The result is unknown; no automatic retry occurred.',
+  simulation_complete: 'The test provider completed the simulation. No real message was sent.',
+  simulated_rejection: 'The test provider rejected this attempt. The code was revoked.',
+  simulated_timeout: 'The test provider timed out. The result is unknown; no automatic retry occurred.',
   provider_outcome_unknown: 'The result could not be confirmed. No automatic retry occurred.',
   access_revoked: 'Applicant access was revoked.',
   access_or_destination_changed: 'Access, consent, destination, expiry, or policy changed during this operation.',
-  destination_expired: 'The synthetic contact expired.',
+  destination_expired: 'The test contact expired.',
 };
 
 const safeDate = (value) => {
@@ -61,19 +61,19 @@ function buildSectionContents(section, caseId, data, load) {
   const liveNotice = h(
     'div',
     { class: 'cd-banner', role: 'status' },
-    h('strong', {}, 'Synthetic only — no messages leave this app'),
+    h('strong', {}, 'Practice mode — no messages leave this app'),
     h('span', {}, 'Live messaging is disabled. This increment does not include broader email, chat, voice, mail, or contact-center functionality.'),
   );
   const header = h(
     'div',
     { class: 'cd-heading-row' },
-    h('div', {}, h('h2', { id: `code-delivery-${caseId}-heading` }, 'Applicant code delivery'), h('p', { class: 'section-note' }, 'Manage synthetic contacts and simulate a code dispatch. No plaintext code is returned by this feature.')),
+    h('div', {}, h('h2', { id: `code-delivery-${caseId}-heading` }, 'Applicant code delivery'), h('p', { class: 'section-note' }, 'Manage test contacts and simulate a code dispatch. No plaintext code is returned by this feature.')),
     refreshButton,
   );
   const sectionBody = [header, liveNotice];
 
   if (data.mode !== 'synthetic' || data.liveEnabled !== false) {
-    sectionBody.push(h('div', { class: 'message message-warning', role: 'alert' }, h('strong', {}, 'Delivery is unavailable'), h('p', {}, 'The service did not confirm synthetic-only mode. No delivery controls are available.')));
+    sectionBody.push(h('div', { class: 'message message-warning', role: 'alert' }, h('strong', {}, 'Delivery is unavailable'), h('p', {}, 'The service did not confirm practice mode. No delivery controls are available.')));
     section.replaceChildren(...sectionBody);
     return;
   }
@@ -82,7 +82,7 @@ function buildSectionContents(section, caseId, data, load) {
     h('span', {}, `Policy revision ${policy.revision ?? 'unavailable'}`),
     h('span', {}, `Agency sender label: ${policy.senderLabel ?? 'not set'}`),
     h('span', {}, `Code lifetime ${policy.codeLifetimeMinutes ?? '—'} minutes`),
-    h('span', {}, `Synthetic contact lifetime ${policy.retentionDays ?? '—'} days`),
+    h('span', {}, `Test contact lifetime ${policy.retentionDays ?? '—'} days`),
     h('span', {}, `Cooldown ${policy.cooldownSeconds ?? '—'} seconds`),
     h('span', {}, `Limits per 15 minutes: ${policy.caseLimit ?? '—'} per case · ${policy.staffLimit ?? '—'} per staff · ${policy.agencyLimit ?? '—'} per agency`),
   );
@@ -94,14 +94,14 @@ function buildSectionContents(section, caseId, data, load) {
     h('option', { value: 'sms' }, 'SMS'),
   );
   const destination = h('input', { class: 'input input-wide', id: `cd-destination-${caseId}`, name: 'destination', required: true, autocomplete: 'off', maxlength: '64', 'aria-describedby': `cd-destination-help-${caseId}` });
-  const destinationHint = h('span', { class: 'hint', id: `cd-destination-help-${caseId}` }, 'Synthetic addresses only: email synthetic-[a-z0-9-]{1,32}@example.invalid or SMS +15005550001 through +15005550009.');
+  const destinationHint = h('span', { class: 'hint', id: `cd-destination-help-${caseId}` }, 'Test addresses only: email test-name@example.invalid or SMS +15005550001 through +15005550009.');
   const addError = h('p', { class: 'cd-inline-error', role: 'alert', hidden: true });
   const addStatus = h('p', { class: 'cd-inline-status', role: 'status', 'aria-live': 'polite' });
   addForm.append(
-    h('h3', {}, 'Add a synthetic contact'),
+    h('h3', {}, 'Add a test contact'),
     h('div', { class: 'cd-form-grid' },
       h('div', { class: 'field' }, h('label', { for: channel.id }, 'Contact method'), channel),
-      h('div', { class: 'field' }, h('label', { for: destination.id }, 'Synthetic destination'), destination, destinationHint),
+      h('div', { class: 'field' }, h('label', { for: destination.id }, 'Test destination'), destination, destinationHint),
     ),
     h('p', { class: 'section-note' }, 'A newly added contact is pending. Verify identity, the destination, and consent before it can be used. Replacing a contact means withdrawing it, then adding a new one; destinations cannot be edited.'),
     addError,
@@ -114,12 +114,12 @@ function buildSectionContents(section, caseId, data, load) {
     const chosenChannel = channel.value;
     const rawDestination = destination.value.trim();
     const valid = chosenChannel === 'email'
-      ? /^synthetic-[a-z0-9-]{1,32}@example\.invalid$/.test(rawDestination)
+      ? /^(?:test|synthetic)-[a-z0-9-]{1,32}@example\.invalid$/.test(rawDestination)
       : /^\+1500555000[1-9]$/.test(rawDestination);
     if (!valid) {
       addError.textContent = chosenChannel === 'email'
-        ? 'Use exactly this synthetic email format: synthetic-[a-z0-9-]{1,32}@example.invalid.'
-        : 'Use one of the synthetic SMS numbers +15005550001 through +15005550009.';
+        ? 'Use test- followed by 1–32 lowercase letters, digits or dashes, then @example.invalid.'
+        : 'Use one of the test SMS numbers +15005550001 through +15005550009.';
       addError.hidden = false;
       destination.focus();
       return;
@@ -129,7 +129,7 @@ function buildSectionContents(section, caseId, data, load) {
     try {
       await api(pathFor(caseId, '/destinations'), { method: 'POST', body: { channel: chosenChannel, destination: rawDestination, syntheticConfirmed: true } });
       destination.value = '';
-      addStatus.textContent = 'Synthetic contact added as pending. No message was sent.';
+      addStatus.textContent = 'Test contact added as pending. No message was sent.';
       await load();
     } catch (error) {
       addError.textContent = apiMessage(error);
@@ -140,9 +140,9 @@ function buildSectionContents(section, caseId, data, load) {
   sectionBody.push(addForm);
 
   const destinationsHeading = h('h3', {}, 'Saved contacts');
-  const destinationList = h('div', { class: 'cd-record-list', 'aria-label': 'Saved synthetic contacts' });
+  const destinationList = h('div', { class: 'cd-record-list', 'aria-label': 'Saved test contacts' });
   if (!Array.isArray(data.destinations) || data.destinations.length === 0) {
-    destinationList.append(h('div', { class: 'cd-empty' }, h('strong', {}, 'No synthetic contacts yet'), h('span', {}, 'Add a constrained synthetic email or SMS destination above.')));
+    destinationList.append(h('div', { class: 'cd-empty' }, h('strong', {}, 'No test contacts yet'), h('span', {}, 'Add a test email or SMS destination above.')));
   } else {
     for (const item of data.destinations) destinationList.append(destinationCard(item));
   }
@@ -152,7 +152,7 @@ function buildSectionContents(section, caseId, data, load) {
   sectionBody.push(sendCard);
 
   const historyHeading = h('h3', {}, 'Delivery history');
-  const history = h('div', { class: 'cd-history', 'aria-label': 'Synthetic delivery history' });
+  const history = h('div', { class: 'cd-history', 'aria-label': 'Practice delivery history' });
   if (!Array.isArray(data.deliveries) || data.deliveries.length === 0) {
     history.append(h('div', { class: 'cd-empty' }, h('strong', {}, 'No simulated sends'), h('span', {}, 'Confirmed simulations will appear here with masked destinations and credential status.')));
   } else {
@@ -247,7 +247,7 @@ function buildSendCard(data, caseId, load) {
   const verified = (data.destinations ?? []).filter((item) => item.status === 'verified');
   const card = h('section', { class: 'cd-card cd-send', 'aria-labelledby': `cd-send-title-${caseId}` },
     h('h3', { id: `cd-send-title-${caseId}` }, 'Simulate code delivery'),
-    h('p', { class: 'section-note' }, `A send issues a new ${data.policy?.codeLifetimeMinutes ?? '—'}-minute code and records a synthetic dispatch result. Earlier codes and applicant sessions are cancelled. The response never contains the plaintext code; no message is sent.`),
+    h('p', { class: 'section-note' }, `A send issues a new ${data.policy?.codeLifetimeMinutes ?? '—'}-minute code and records a practice dispatch result. Earlier codes and applicant sessions are cancelled. The response never contains the plaintext code; no message is sent.`),
   );
   const unresolved = pendingSends.get(String(caseId));
   if (!data.canSend && unresolved) {
@@ -276,7 +276,7 @@ function buildSendCard(data, caseId, load) {
     return card;
   }
   if (verified.length === 0) {
-    card.append(h('div', { class: 'cd-empty' }, h('strong', {}, 'Verify a contact first'), h('span', {}, 'Only verified, consented synthetic contacts can be selected.')));
+    card.append(h('div', { class: 'cd-empty' }, h('strong', {}, 'Verify a contact first'), h('span', {}, 'Only verified, consented test contacts can be selected.')));
     return card;
   }
   const select = h('select', { class: 'input input-wide', id: `cd-send-destination-${caseId}`, required: true },
@@ -292,13 +292,13 @@ function buildSendCard(data, caseId, load) {
   const sendError = h('p', { class: 'cd-inline-error', role: 'alert', hidden: true });
   const sendStatus = h('p', { class: 'cd-inline-status', role: 'status', 'aria-live': 'polite' });
   const retryButton = h('button', { type: 'button', class: 'button button-secondary', hidden: true });
-  const sendButton = h('button', { type: 'submit', class: 'button' }, 'Send synthetic code');
+  const sendButton = h('button', { type: 'submit', class: 'button' }, 'Simulate code delivery');
   const form = h('form', { class: 'cd-form' },
     h('div', { class: 'cd-form-grid' },
       h('div', { class: 'field' }, h('label', { for: select.id }, 'Verified destination'), select),
       h('div', { class: 'field' }, h('label', { for: scenario.id }, 'Simulation result'), scenario),
     ),
-    h('label', { class: 'check', for: confirmId }, confirm, 'I verified the synthetic applicant’s identity and confirm the selected verified destination and code-delivery consent. No real message will be sent.'),
+    h('label', { class: 'check', for: confirmId }, confirm, 'I verified the test applicant’s identity and confirm the selected verified destination and code-delivery consent. No real message will be sent.'),
     h('p', { class: 'cd-policy-note' }, `Current revision: ${data.policy?.revision ?? 'unavailable'}. Confirm a fresh send after any policy change or refresh.`),
     sendError,
     h('div', { class: 'button-row' }, sendButton, retryButton),
@@ -315,7 +315,7 @@ function buildSendCard(data, caseId, load) {
     if (busy) return;
     setBusy(true);
     sendError.hidden = true;
-    sendStatus.textContent = isRetry ? 'Checking the original operation using the same request key…' : 'Submitting the synthetic simulation…';
+    sendStatus.textContent = isRetry ? 'Checking the original operation using the same request key…' : 'Submitting the delivery simulation…';
     try {
       const result = await api(pathFor(caseId, '/send'), { method: 'POST', body: payload });
       pendingSends.delete(String(caseId));
@@ -403,7 +403,7 @@ function deliveryCard(item) {
 function policyEditor(policy, load, caseId) {
   const allowedChannels = (policy.channels ?? []).filter((item) => CHANNELS.includes(item));
   const allowedRoles = (policy.allowedRoles ?? []).filter((item) => ROLES.includes(item));
-  const form = h('form', { class: 'cd-card cd-policy-form' }, h('h3', {}, 'Synthetic delivery policy'), h('p', { class: 'section-note' }, 'Administrator settings affect future actions. After saving, refresh statuses and review the new policy revision before confirming another send.'));
+  const form = h('form', { class: 'cd-card cd-policy-form' }, h('h3', {}, 'Practice delivery policy'), h('p', { class: 'section-note' }, 'Administrator settings affect future actions. After saving, refresh statuses and review the new policy revision before confirming another send.'));
   const inputField = (key, label, min, max, type = 'number') => {
     const input = h('input', { class: 'input', type, id: `cd-policy-${key}-${caseId}`, name: key, value: policy[key] ?? '', min: type === 'number' ? min : undefined, max: type === 'number' ? max : undefined, required: true, ...(type === 'number' ? { step: '1' } : { maxlength: '80' }) });
     return h('div', { class: 'field' }, h('label', { for: input.id }, label), input);
@@ -420,7 +420,7 @@ function policyEditor(policy, load, caseId) {
   const error = h('p', { class: 'cd-inline-error', role: 'alert', hidden: true });
   const status = h('p', { class: 'cd-inline-status', role: 'status', 'aria-live': 'polite' });
   form.append(
-    h('label', { class: 'check', for: enabled.id }, enabled, 'Enable synthetic delivery'),
+    h('label', { class: 'check', for: enabled.id }, enabled, 'Enable practice delivery'),
     inputField('senderLabel', 'Sender label', null, null, 'text'),
     h('fieldset', { class: 'cd-option-set' }, h('legend', {}, 'Allowed channels'), ...channelChecks),
     h('fieldset', { class: 'cd-option-set' }, h('legend', {}, 'Allowed roles'), ...roleChecks),
@@ -429,7 +429,7 @@ function policyEditor(policy, load, caseId) {
       inputField('caseLimit', 'Case limit (1–10 per 15 minutes)', 1, 10),
       inputField('staffLimit', 'Staff limit (1–100 per 15 minutes)', 1, 100),
       inputField('agencyLimit', 'Agency limit (1–500 per 15 minutes)', 1, 500),
-      inputField('retentionDays', 'Synthetic contact lifetime (1–30 days)', 1, 30),
+      inputField('retentionDays', 'Test contact lifetime (1–30 days)', 1, 30),
       inputField('codeLifetimeMinutes', 'Code lifetime (1–10 minutes)', 1, 10),
     ),
     error,
@@ -487,7 +487,7 @@ export function codeDeliverySection(caseId) {
     h('span', { class: 'cd-skeleton cd-skeleton-heading', 'aria-hidden': 'true' }),
     h('span', { class: 'cd-skeleton', 'aria-hidden': 'true' }),
     h('span', { class: 'cd-skeleton cd-skeleton-short', 'aria-hidden': 'true' }),
-    h('span', {}, 'Loading synthetic delivery settings…'),
+    h('span', {}, 'Loading practice delivery settings…'),
   );
   section.append(loading);
   load();

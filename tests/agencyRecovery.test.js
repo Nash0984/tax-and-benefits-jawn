@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { seedSampleCases } from '../src/seed/seedSampleCases.js';
+import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
 import { createAgencyBackup, restoreAgencyBackup } from '../src/tenancy/agencyRecovery.js';
 
@@ -123,4 +124,53 @@ test('agency recovery rejects another agency backup and detects tampering before
   assert.equal(sha256(join(alphaDirectory, 'app.db')), before);
   assert.equal(caseNames(join(alphaDirectory, 'app.db'))[0], 'Fictional Alpha Household');
   assert.equal(caseNames(join(betaDirectory, 'app.db'))[0], 'Fictional Beta Household');
+});
+
+test('agency backups remove and audit expired synthetic renewal evidence before publishing the snapshot', (t) => {
+  const workspace = mkdtempSync(join(tmpdir(), 'agency-recovery-renewal-retention-'));
+  const dataDirectory = join(workspace, 'data');
+  const backupDirectory = join(workspace, 'alpha-backup');
+  mkdirSync(dataDirectory);
+  const alphaDirectory = createAgency(dataDirectory, alphaId, 'Fictional Alpha Household', alphaUpload, 'Alpha fictional upload');
+  const expiredRenewalUpload = 'abcdef0123456789-abcdef012345.pdf';
+  writeFileSync(join(alphaDirectory, 'uploads', expiredRenewalUpload), 'expired synthetic renewal evidence');
+  const db = openDatabase(join(alphaDirectory, 'app.db'));
+  const expiredAt = '2020-01-01T00:00:00.000Z';
+  db.prepare(`INSERT INTO program_cases
+    (id,agency_id,reference,person_id,package_id,package_hash,program_code,jurisdiction_code,policy_date,created_at,updated_at)
+    VALUES('synthetic-renewal-case',?,'SYNTHETIC-RENEWAL-1','synthetic-renewal-person','demo-package','hash',
+      'nm_medicaid','NM','2026-01-01',?,?)`)
+    .run(alphaId, expiredAt, expiredAt);
+  db.prepare(`INSERT INTO program_case_lifecycle_events
+    (id,case_id,agency_id,event_type,status,prior_snapshot_json,created_by,created_at,updated_at)
+    VALUES('synthetic-renewal-event','synthetic-renewal-case',?,'renewal','draft','{}','test',?,?)`)
+    .run(alphaId, expiredAt, expiredAt);
+  db.prepare(`INSERT INTO program_case_lifecycle_evidence
+    (id,event_id,case_id,agency_id,evidence_type,original_name,content_type,size_bytes,sha256,stored_name,
+      status,created_by,created_at,expires_at,cleanup_type,retention_policy_id)
+    VALUES('synthetic-renewal-evidence','synthetic-renewal-event','synthetic-renewal-case',?,
+      'income','income.pdf','application/pdf',1,?,'abcdef0123456789-abcdef012345.pdf',
+      'pending','test',?,?,'synthetic_fixture_operational',NULL)`)
+    .run(alphaId, 'a'.repeat(64), expiredAt, expiredAt);
+  db.close();
+
+  t.after(() => rmSync(workspace, { recursive: true, force: true }));
+  createAgencyBackup({ dataDirectory, agencyId: alphaId, legacyDataAgencyId, backupDirectory });
+  assert.deepEqual(readdirSync(join(backupDirectory, 'uploads')).sort(), [alphaUpload]);
+  const backupDb = openDatabase(join(backupDirectory, 'app.db'));
+  try {
+    const evidence = backupDb.prepare(`SELECT status,stored_name,cleanup_type,retention_policy_id
+      FROM program_case_lifecycle_evidence WHERE id='synthetic-renewal-evidence'`).get();
+    assert.deepEqual({ ...evidence }, {
+      status: 'expired', stored_name: null, cleanup_type: 'synthetic_fixture_operational', retention_policy_id: null,
+    });
+    const audit = JSON.parse(backupDb.prepare(`SELECT details_json FROM audit_log
+      WHERE event='program.lifecycle_evidence_expired' ORDER BY seq DESC LIMIT 1`).get().details_json);
+    assert.equal(audit.storageTarget, 'backup_snapshot');
+    assert.equal(audit.backupStorageVerified, true);
+    assert.equal(audit.legalRetentionPolicy, false);
+    assert.equal(verifyAuditLog(backupDb).ok, true);
+  } finally {
+    backupDb.close();
+  }
 });

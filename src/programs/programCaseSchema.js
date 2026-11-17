@@ -174,7 +174,12 @@ CREATE TABLE IF NOT EXISTS program_case_lifecycle_evidence (
   review_json TEXT,
   created_by TEXT NOT NULL,
   created_at TEXT NOT NULL,
-  expires_at TEXT NOT NULL
+  expires_at TEXT NOT NULL,
+  cleanup_type TEXT NOT NULL DEFAULT 'synthetic_fixture_operational'
+    CHECK(cleanup_type IN ('synthetic_fixture_operational','approved_policy')),
+  retention_policy_id TEXT,
+  CHECK((cleanup_type='synthetic_fixture_operational' AND retention_policy_id IS NULL)
+    OR (cleanup_type='approved_policy' AND retention_policy_id IS NOT NULL))
 );
 CREATE INDEX IF NOT EXISTS program_lifecycle_evidence_event
   ON program_case_lifecycle_evidence(agency_id,case_id,event_id,created_at);
@@ -272,6 +277,14 @@ export function migrateProgramCaseSchema(db) {
     }
     if (!db.prepare('PRAGMA table_info(program_case_notice_revisions)').all().some((column) => column.name === 'schema_version')) {
       db.exec("ALTER TABLE program_case_notice_revisions ADD COLUMN schema_version TEXT NOT NULL DEFAULT 'program-notice-v1'");
+    }
+    const lifecycleEvidenceColumns = new Set(db.prepare('PRAGMA table_info(program_case_lifecycle_evidence)').all()
+      .map((column) => column.name));
+    if (!lifecycleEvidenceColumns.has('cleanup_type')) {
+      db.exec("ALTER TABLE program_case_lifecycle_evidence ADD COLUMN cleanup_type TEXT NOT NULL DEFAULT 'synthetic_fixture_operational'");
+    }
+    if (!lifecycleEvidenceColumns.has('retention_policy_id')) {
+      db.exec('ALTER TABLE program_case_lifecycle_evidence ADD COLUMN retention_policy_id TEXT');
     }
     // Preserve previous information requests without rewriting immutable decisions.
     db.exec(`INSERT OR IGNORE INTO program_case_information_requests

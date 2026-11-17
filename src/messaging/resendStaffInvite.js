@@ -61,7 +61,7 @@ export function createResendStaffInviteSender({
     }
 
     const text = [
-      'You have been invited to use an agency’s staff tools.',
+      'You have been invited to an agency staff portal.',
       '',
       `Sign in with your own Clerk account, then open ${accessUrl}.`,
       'Enter this one-time staff access code:',

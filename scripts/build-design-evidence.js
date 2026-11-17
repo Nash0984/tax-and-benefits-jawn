@@ -10,7 +10,7 @@ const labels = ['Public benefits home', 'Agency selection', 'Platform administra
   'Public directory', 'Applicant access', 'Resident consent', 'Partner evidence',
   'Cited rules', 'Jurisdiction rules', 'Local staff sign-in', 'Local owner setup', 'Caseworker review',
   'Partner review', 'Staff management', 'Agency AI settings', 'SNAP policy control', 'Program policy',
-  'Program cases', 'Support tools', 'Owner access / restricted state'];
+  'Program cases', 'Contact center', 'Owner access / restricted state'];
 const entries = manifest.screens.map((screen, index) => ({
   ...screen, label: labels[index],
   desktop: `${folder}/design-${screen.id}-1280.jpg`,

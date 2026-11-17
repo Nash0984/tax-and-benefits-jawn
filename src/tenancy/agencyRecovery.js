@@ -13,6 +13,7 @@ import {
 } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { basename, dirname, join, resolve } from 'node:path';
+import { appendAudit } from '../audit/auditLog.js';
 import { agencyDataDirectory } from './agencyStorage.js';
 
 const BACKUP_FORMAT_VERSION = 1;
@@ -68,6 +69,57 @@ function checkDatabase(path) {
 function copyUploads(source, destination) {
   mkdirSync(destination, { recursive: true });
   for (const name of listUploadFiles(source)) copyFileSync(join(source, name), join(destination, name));
+}
+
+function expireSyntheticRenewalEvidence(databasePath, uploadsPath, at = new Date().toISOString()) {
+  const db = new DatabaseSync(databasePath);
+  try {
+    const tables = db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='program_case_lifecycle_evidence'").get();
+    if (!tables) return 0;
+    const columns = new Set(db.prepare('PRAGMA table_info(program_case_lifecycle_evidence)').all().map((column) => column.name));
+    if (!columns.has('cleanup_type') || !columns.has('retention_policy_id')) return 0;
+    const expired = db.prepare(`SELECT id,case_id,event_id,stored_name,expires_at
+      FROM program_case_lifecycle_evidence
+      WHERE cleanup_type='synthetic_fixture_operational' AND retention_policy_id IS NULL
+        AND status!='expired' AND expires_at<=? ORDER BY id`).all(at);
+    for (const row of expired) {
+      if (row.stored_name) {
+        if (!UPLOAD_NAME.test(row.stored_name)) throw new Error('Expired renewal evidence has an invalid stored file name.');
+        rmSync(join(uploadsPath, row.stored_name), { force: true });
+      }
+      db.exec('BEGIN IMMEDIATE');
+      try {
+        const updated = db.prepare(`UPDATE program_case_lifecycle_evidence SET stored_name=NULL,status='expired'
+          WHERE id=? AND cleanup_type='synthetic_fixture_operational' AND retention_policy_id IS NULL
+            AND status!='expired' AND expires_at<=?`).run(row.id, at);
+        if (updated.changes) {
+          appendAudit(db, {
+            actor: 'document-retention-service',
+            event: 'program.lifecycle_evidence_expired',
+            caseId: row.case_id,
+            at,
+            details: {
+              eventId: row.event_id,
+              evidenceId: row.id,
+              cleanupType: 'synthetic_fixture_operational',
+              cleanupExpiresAt: row.expires_at,
+              retentionPolicyId: null,
+              legalRetentionPolicy: false,
+              storageTarget: 'backup_snapshot',
+              backupStorageVerified: true,
+            },
+          });
+        }
+        db.exec('COMMIT');
+      } catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+      }
+    }
+    return expired.length;
+  } finally {
+    db.close();
+  }
 }
 
 function verifyBackup(backupDirectory, expectedAgencyId) {
@@ -147,6 +199,8 @@ export function createAgencyBackup({ dataDirectory, agencyId, legacyDataAgencyId
     copyFileSync(databasePath, join(staging, 'app.db'));
     checkDatabase(join(staging, 'app.db'));
     copyUploads(uploadSource, join(staging, 'uploads'));
+    expireSyntheticRenewalEvidence(join(staging, 'app.db'), join(staging, 'uploads'));
+    checkDatabase(join(staging, 'app.db'));
     const uploadNames = listUploadFiles(join(staging, 'uploads'));
     const files = ['app.db', ...uploadNames.map((name) => `uploads/${name}`)]
       .map((path) => ({ path, sha256: fileHash(join(staging, path)) }));
@@ -184,6 +238,8 @@ export function restoreAgencyBackup({ dataDirectory, agencyId, legacyDataAgencyI
   try {
     copyFileSync(join(backup, 'app.db'), join(stage, 'app.db'));
     copyUploads(join(backup, 'uploads'), join(stage, 'uploads'));
+    expireSyntheticRenewalEvidence(join(stage, 'app.db'), join(stage, 'uploads'));
+    checkDatabase(join(stage, 'app.db'));
     for (const name of replaceNames) {
       const livePath = join(agencyDirectory, name);
       if (!existsSync(livePath)) continue;

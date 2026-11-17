@@ -231,13 +231,13 @@ function chooseStep() {
       },
     },
     h('h1', {}, 'How do you want to show your income?'),
-    h('p', {}, 'Choose the synthetic SNAP income source you want to use. This build uses test records and test files; it is designed for agency-configured sources, but no real provider is connected here.'),
+    h('p', {}, 'Choose the SNAP income source you want to use. This build uses test records and test files; it is designed for agency-configured sources, but no real provider is connected here.'),
     h(
       'fieldset',
       {},
       h('legend', { class: 'visually-hidden' }, 'Choose how to show your income'),
-      choice('auto', 'Use a synthetic payroll record', 'This reads a local test fixture, not an employer or payroll company. You can review what it found before sending it to staff.'),
-      choice('docs', 'Upload a synthetic test file', 'Use a fabricated pay statement only. Any agency-configured AI provider is named in the consent notice; staff must review the evidence.'),
+      choice('auto', 'Use a test payroll record', 'This reads a local test record, not an employer or payroll company. You can review what it found before sending it to staff.'),
+      choice('docs', 'Upload a test file', 'Use a fabricated pay statement only. Any agency-configured AI provider is named in the consent notice; staff must review the evidence.'),
     ),
     h(
       'div',
@@ -248,7 +248,7 @@ function chooseStep() {
     errorBox(),
     h('p', { class: 'section-note' }, `Authorized staff at ${state.agencyName} can review this SNAP information. An evidence match is not an eligibility decision or a benefit award.`),
     h('div', { class: 'button-row' },
-      button(state.method === 'auto' ? 'Check synthetic source' : state.method === 'docs' ? 'Add synthetic file' : 'Continue to the next step', { type: 'submit' }),
+      button(state.method === 'auto' ? 'Check test source' : state.method === 'docs' ? 'Add test file' : 'Continue to the next step', { type: 'submit' }),
       state.consentId
         ? button('Withdraw consent', {
           secondary: true,
@@ -278,8 +278,8 @@ function reviewAutoStep() {
       'div',
       { class: 'applicant-block' },
       h('h1', {}, 'We could not find your pay'),
-      h('div', { class: 'message message-warning' }, h('strong', {}, 'No synthetic source record matched this application.'), h('p', {}, 'You can use a synthetic test file instead.')),
-      h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), button('Use a synthetic test file', { onclick: () => { state.method = 'docs'; go('choose'); } })),
+      h('div', { class: 'message message-warning' }, h('strong', {}, 'No test source record matched this application.'), h('p', {}, 'You can use a test file instead.')),
+      h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), button('Use a test file', { onclick: () => { state.method = 'docs'; go('choose'); } })),
     );
   }
   const radio = (value, label) =>
@@ -293,17 +293,17 @@ function reviewAutoStep() {
       },
     },
     h('h1', {}, 'Is this your pay?'),
-    h('p', {}, 'This local synthetic SNAP source returned one test record. It is not a real employer or payroll verification.'),
+    h('p', {}, 'This local SNAP test source returned one test record. It is not a real employer or payroll verification.'),
     h('dl', { class: 'pay-card' },
       h('dt', {}, 'Source record'), h('dd', {}, state.found.source.recordId),
-      h('dt', {}, 'Synthetic employer label'), h('dd', {}, state.found.employerName),
+      h('dt', {}, 'Employer label'), h('dd', {}, state.found.employerName),
       h('dt', {}, 'Monthly gross income'), h('dd', { class: 'pay-figure' }, `${dollars(state.found.monthlyPay)} per month`),
       h('dt', {}, 'Income period'), h('dd', {}, `${state.found.source.periodStart} to ${state.found.source.periodEnd}`),
-      h('dt', {}, 'Consistency check'), h('dd', {}, state.verification.status === 'verified' ? 'Synthetic source matches the applicant report' : state.verification.status === 'conflict' ? 'Amounts differ; staff review required' : 'Needs staff review'),
+      h('dt', {}, 'Consistency check'), h('dd', {}, state.verification.status === 'verified' ? 'Test source matches the applicant report' : state.verification.status === 'conflict' ? 'Amounts differ; staff review required' : 'Needs staff review'),
     ),
     h('fieldset', {}, h('legend', {}, 'Is this right?'), radio('yes', 'Yes, this is my pay'), radio('no', 'No, this is not right')),
     state.right === 'no'
-      ? h('div', { class: 'message message-warning' }, h('p', {}, 'No problem. You can use a synthetic test file instead.'), button('Use a synthetic test file', { onclick: () => { state.method = 'docs'; go('choose'); } }))
+      ? h('div', { class: 'message message-warning' }, h('p', {}, 'No problem. You can use a test file instead.'), button('Use a test file', { onclick: () => { state.method = 'docs'; go('choose'); } }))
       : null,
     h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), state.right === 'yes' ? button('Continue to review', { type: 'submit' }) : null),
   );
@@ -375,8 +375,8 @@ function docsStep() {
 function sendStep() {
   const summary =
     state.method === 'auto' && state.found
-      ? `${dollars(state.found.monthlyPay)} per month from synthetic source ${state.found.source.recordId}`
-      : `${state.documents.length} synthetic test file${state.documents.length === 1 ? '' : 's'} for caseworker review`;
+      ? `${dollars(state.found.monthlyPay)} per month from test source ${state.found.source.recordId}`
+      : `${state.documents.length} test file${state.documents.length === 1 ? '' : 's'} for caseworker review`;
   return h(
     'form',
     {
@@ -399,7 +399,7 @@ function sendStep() {
     },
     h('h1', {}, 'Review income information'),
     h('div', { class: 'pay-card' }, h('dl', {}, h('dt', {}, 'Income evidence for staff review'), h('dd', {}, summary))),
-    h('p', { class: 'section-note' }, 'By sending, you confirm this is synthetic test information. A staff member reviews conflicts and makes any eligibility decision; this step does not approve benefits.'),
+    h('p', { class: 'section-note' }, 'By sending, you confirm this is test information. A staff member reviews conflicts and makes any eligibility decision; this step does not approve benefits.'),
     errorBox(),
     h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go(state.method === 'auto' ? 'review-auto' : 'docs') }), button('Send to my caseworker', { type: 'submit' })),
   );
@@ -445,11 +445,11 @@ function ongoingConsentPanel() {
 function doneStep() {
   const nextStep = state.residentMode
     ? h('p', {}, 'Return to your applications to review other linked records.')
-    : h('p', {}, 'To correct the synthetic review record, ask the person who supplied your access code and provide its number.');
+    : h('p', {}, 'To correct the review record, ask the person who supplied your access code and provide its number.');
   return h(
     'div',
     { class: 'applicant-block' },
-    h('div', { class: 'message message-success' }, h('h1', {}, 'Income evidence received'), h('p', {}, `Synthetic SNAP review record ${state.applicationNumber}`)),
+    h('div', { class: 'message message-success' }, h('h1', {}, 'Income evidence received'), h('p', {}, `SNAP review record ${state.applicationNumber}`)),
     h('h2', {}, 'What happens next'),
     h('p', {}, 'Your income evidence is saved with this application for staff review. To complete the official SNAP filing, continue through Pennsylvania’s application route. This workflow does not send a decision letter or text message.'),
     nextStep,
@@ -462,7 +462,7 @@ function render() {
   const steps = { find: findStep, choose: chooseStep, 'review-auto': reviewAutoStep, docs: docsStep, send: sendStep, done: doneStep };
   app.replaceChildren(
     h('div', { class: 'message message-warning', id: 'development-notice', role: 'note' },
-      h('strong', {}, 'Development environment — synthetic data only'),
+      h('strong', {}, 'Use test records only'),
       h('p', {}, 'Use fabricated test records only; do not enter real household or medical information or upload real pay stubs. Employer verification and official filing use agency-approved connections.')),
     ...[progress(), steps[state.step]()].filter(Boolean),
   );
@@ -473,7 +473,7 @@ function render() {
 const session = await api('/api/session');
 applyAgencyBranding(session);
 state.agencyName = session.agencyName;
-document.getElementById('agency-title').textContent = `${session.agencyName} Income review`;
+document.getElementById('agency-title').textContent = `${session.agencyName} · Benefits application`;
 document.getElementById('help-line').textContent = helpContactText(session.helpPhone);
 document.title = `${session.agencyName} · SNAP income review`;
 

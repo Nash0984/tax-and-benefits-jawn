@@ -56,7 +56,7 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     if (!runtime.staffAuth.userForClerkId(request.staffClerkId)) {
       throw new AppError(403, 'staff_access_required', 'This account has no active access here. Ask an agency administrator for an invitation.');
     }
-    if (!workspacePreferences) throw new AppError(503, 'preferences_unavailable', 'Saved agency selections are unavailable. You can still use your agency site.');
+    if (!workspacePreferences) throw new AppError(503, 'preferences_unavailable', 'Your agency selection cannot be saved right now. You can still use your agency site.');
     workspacePreferences.set(request.staffClerkId, runtime.agencyId);
     return { status: 200, body: { saved: true } };
   });

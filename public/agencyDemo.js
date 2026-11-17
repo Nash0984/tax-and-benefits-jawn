@@ -5,5 +5,5 @@ export function agencyDemoNotice(session) {
   const shared = session.sharedPreview
     ? ' Shared preview address; accounts and records remain agency-specific.'
     : '';
-  return `${jurisdiction} jurisdiction · Synthetic records only in an isolated database. Development environment with fictional agency branding; not an official government website.${shared}`;
+  return `${jurisdiction} jurisdiction · Test records only, kept separate for each agency. This is not an official government website.${shared}`;
 }

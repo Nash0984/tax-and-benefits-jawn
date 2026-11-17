@@ -28,7 +28,7 @@ function publicStatus(status, telnyxStatus) {
         capability: 'synthetic_only',
         providerKey: 'email',
         authorization: pendingAuthorization(),
-        detail: 'Support interactions are synthetic; Resend is used only for staff invitations.',
+        detail: 'Support interactions are for practice; Resend is used only for staff invitations.',
       },
       sms: {
         capability: 'inbound_sms_adapter',
@@ -41,7 +41,7 @@ function publicStatus(status, telnyxStatus) {
         providerName: 'No live chat provider',
         providerStatus: 'not_connected',
         authorization: pendingAuthorization(),
-        detail: 'The queue accepts synthetic chat records; no applicant-facing conversation inbox is connected.',
+        detail: 'The queue accepts practice chat records; no applicant-facing conversation inbox is connected.',
       },
       phone: {
         capability: 'practice_only',
@@ -54,25 +54,25 @@ function publicStatus(status, telnyxStatus) {
         providerName: 'No postal provider',
         providerStatus: 'not_connected',
         authorization: pendingAuthorization(),
-        detail: 'The queue accepts synthetic postal-mail records; no mail is printed or dispatched.',
+        detail: 'The queue accepts practice postal-mail records; no mail is printed or dispatched.',
       },
       push: {
         capability: 'not_implemented',
         providerName: 'No push provider',
         providerStatus: 'not_connected',
         authorization: pendingAuthorization(),
-        detail: 'This system has no applicant push-notification delivery path.',
+        detail: 'Applicant push notifications are not available.',
       },
       inApp: {
         capability: 'staff_workspace_only',
-        providerName: 'Built-in staff tools',
+        providerName: 'Built-in staff portal',
         providerStatus: 'not_applicable',
         authorization: pendingAuthorization(),
-        detail: 'These tools are for staff; they are not an applicant message inbox.',
+        detail: 'The staff portal does not provide an applicant messaging inbox.',
       },
     },
     contactCenter: {
-      source: 'JAWN-inspired controls and local support tools',
+      source: 'JAWN-inspired controls and built-in contact center',
       status: 'adapted',
       mode: 'synthetic',
       capabilities: [

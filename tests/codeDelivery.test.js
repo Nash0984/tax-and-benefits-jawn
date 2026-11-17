@@ -162,7 +162,7 @@ test('code expiry and synthetic contact retention are enforced; configuration ca
   f.advance(86_400_000);
   const state = f.service.view(f.caseId, admin);
   assert.equal(state.destinations[0].status, 'expired');
-  assert.equal(state.destinations[0].maskedDestination, 'Expired synthetic destination');
+  assert.equal(state.destinations[0].maskedDestination, 'Expired test destination');
   assert.equal(f.db.prepare('SELECT destination FROM code_delivery_destinations WHERE id = ?').get(c.id).destination, null);
   assert.equal(state.liveEnabled, false);
   assert.equal(state.deliveries[0].id, delivery.id);

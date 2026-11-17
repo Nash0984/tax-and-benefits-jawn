@@ -318,7 +318,7 @@ export default function WorkspaceEntry() {
       )}
 
       <p className="workspace-notice message message-warning" role="note">
-        <strong>Test environment · synthetic records only</strong>
+        <strong>Use test records only</strong>
         <span>Use fictional information. SNAP and Medicaid workflows remain separate.</span>
       </p>
     </div>

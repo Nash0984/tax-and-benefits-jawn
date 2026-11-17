@@ -96,7 +96,7 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
     if (pkg?.hash !== row.package_hash) fail(409, 'program_policy_changed', 'The exact source package must be available.');
     if (!Array.isArray(body.scenarios) || body.scenarios.length < 2 || body.scenarios.length > 20
       || !body.scenarios.some((item) => item?.expectedOutcome === 0) || !body.scenarios.some((item) => item?.expectedOutcome === 1)) {
-      fail(400, 'invalid_program_scenarios', 'Supply 2–20 named synthetic boundary scenarios, including both passing and failing checks.');
+      fail(400, 'invalid_program_scenarios', 'Supply 2–20 named boundary test scenarios, including both passing and failing checks.');
     }
     const parameters = JSON.parse(row.parameters_json);
     const scenarios = body.scenarios.map((item) => {
@@ -104,7 +104,7 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
       if (!text(item.name, 1, 120) || ![0, 1].includes(item.expectedOutcome)
         || !item.facts || typeof item.facts !== 'object' || Array.isArray(item.facts)
         || Object.entries(parameters).some(([key, value]) => Object.hasOwn(item.facts, key) && item.facts[key] !== value)) {
-        fail(400, 'invalid_program_scenarios', 'Use named synthetic facts without changing the proposed policy parameters.');
+        fail(400, 'invalid_program_scenarios', 'Use named test facts without changing the proposed policy parameters.');
       }
       const facts = { ...item.facts, ...parameters };
       try { portfolioFactDeclarations(pkg.encodings, facts); } catch { fail(400, 'invalid_program_scenarios', 'Supply all and only the source-typed scenario facts.'); }
@@ -134,7 +134,7 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
       Object.assign(evidence, await assistProgramCase({ snapshot: provider, registry: providerRegistry, input: explanationInput,
         ruleIds: new Set(pkg.rules.map((rule) => rule.id)),
         onStart: (input) => {
-          if (Buffer.byteLength(JSON.stringify(input)) > 65536) fail(400, 'program_policy_explanation_size', 'Use fewer synthetic scenarios for this model-assisted review.');
+          if (Buffer.byteLength(JSON.stringify(input)) > 65536) fail(400, 'program_policy_explanation_size', 'Use fewer test scenarios for this model-assisted review.');
           evidence.llmStatus = 'started'; evidence.llmInput = input;
           audit(actorFor(user), 'ai.program_policy_assistance_started', { policyId: id, inputHash: evidenceHash(input),
             promptHash: provider.promptHash, providerId: provider.providerId, modelId: provider.modelId });

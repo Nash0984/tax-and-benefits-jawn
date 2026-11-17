@@ -1,5 +1,5 @@
 export const OWNER_TASKS = [
-  ['workspaces', 'Agency access'],
+  ['workspaces', 'Agencies'],
   ['communications', 'Communications'],
   ['rules-sources', 'Rules & sources'],
   ['access-history', 'Access history'],

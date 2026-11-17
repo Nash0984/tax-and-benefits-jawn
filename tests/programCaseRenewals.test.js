@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startTestServer } from './helpers/startTestServer.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
-import { verifyAuditLog } from '../src/audit/auditLog.js';
+import { appendAudit, verifyAuditLog } from '../src/audit/auditLog.js';
+import { createDocumentStore } from '../src/documents/documentStore.js';
+import { createProgramCaseRenewals } from '../src/programs/programCaseRenewals.js';
 
 const packageValue = loadPortfolioCatalog().list().find((item) => item.programCode === 'nm_medicaid'
   && item.rules.some((rule) => rule.source.path.includes('/engine/policy/governedRules/')));
@@ -70,6 +72,12 @@ test('applicant renewal drafts resume, upload evidence, receive staff review and
   event = evidenceAdded.json;
   assert.equal(event.evidence.length, 1);
   assert.equal(event.evidence[0].status, 'pending');
+  assert.deepEqual(event.evidence[0].retention, {
+    kind: 'synthetic_fixture_operational', policyId: null, legalRetentionPolicy: false,
+  });
+  const evidencePolicy = app.db.prepare(`SELECT cleanup_type,retention_policy_id FROM program_case_lifecycle_evidence
+    WHERE id=?`).get(event.evidence[0].id);
+  assert.deepEqual({ ...evidencePolicy }, { cleanup_type: 'synthetic_fixture_operational', retention_policy_id: null });
   const submitted = await post(app, `${eventPath}/submit`, { version: event.version }, { as: person.cookie });
   assert.equal(submitted.status, 200, submitted.text);
   event = submitted.json;
@@ -136,6 +144,98 @@ test('applicant renewal drafts resume, upload evidence, receive staff review and
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM program_case_decisions WHERE case_id=?').get(view.id).n, 1,
     'renewal processing does not create or overwrite an eligibility decision');
   assert.equal(verifyAuditLog(app.db).ok, true);
+});
+
+test('renewal evidence expiry verifies primary deletion and audits failures for retry', async (t) => {
+  const app = await startTestServer();
+  t.after(() => app.close());
+  const view = await createCase(app);
+  const person = await personFor(app, view);
+  const own = `/api/person/program-cases/${view.id}`;
+  const event = await post(app, `${own}/lifecycle-events`, { eventType: 'renewal' }, { as: person.cookie });
+  assert.equal(event.status, 201, event.text);
+  const store = createDocumentStore(app.agencyUploads.get('synthetic-demo'));
+  const file = Buffer.from('%PDF-1.4 synthetic renewal evidence');
+  const saved = store.save(file, 'pdf');
+  const expiredAt = '2026-11-05T15:00:00.000Z';
+  app.db.prepare(`INSERT INTO program_case_lifecycle_evidence
+    (id,event_id,case_id,agency_id,evidence_type,original_name,content_type,size_bytes,sha256,stored_name,
+      status,created_by,created_at,expires_at,cleanup_type,retention_policy_id)
+    VALUES(?,?,?,?,?,?,?,?,?,?,'pending',?,?,?,'synthetic_fixture_operational',NULL)`)
+    .run('expired-renewal-proof', event.json.id, view.id, 'synthetic-demo', 'income', 'income.pdf',
+      'application/pdf', file.length, saved.sha256, saved.storedName, 'person:test', expiredAt, expiredAt);
+  const renewals = createProgramCaseRenewals({
+    db: app.db, agencyId: 'synthetic-demo', environment: 'synthetic', documentStore: store,
+    clock: () => new Date('2026-11-06T15:00:00.000Z'),
+    store: {
+      find(id) { return app.db.prepare('SELECT * FROM program_cases WHERE id=?').get(id); },
+      audit(actor, eventName, caseRow, details) {
+        appendAudit(app.db, { actor, event: eventName, caseId: caseRow.id, details,
+          at: '2026-11-06T15:00:00.000Z' });
+      },
+    },
+    catalog: { get() { return packageValue; } },
+  });
+  assert.equal(renewals.expire(), 1);
+  assert.equal(store.exists(saved.storedName), false, 'the primary upload has been removed');
+  const cleaned = app.db.prepare(`SELECT status,stored_name,cleanup_type,retention_policy_id
+    FROM program_case_lifecycle_evidence WHERE id='expired-renewal-proof'`).get();
+  assert.deepEqual({ ...cleaned }, {
+    status: 'expired', stored_name: null, cleanup_type: 'synthetic_fixture_operational', retention_policy_id: null,
+  });
+  const success = JSON.parse(app.db.prepare(`SELECT details_json FROM audit_log
+    WHERE event='program.lifecycle_evidence_expired' AND case_id=? ORDER BY seq DESC LIMIT 1`).get(view.id).details_json);
+  assert.equal(success.primaryStorageVerified, true);
+  assert.equal(success.primaryStorageDeleted, true);
+  assert.equal(success.legalRetentionPolicy, false);
+
+  const retryFile = store.save(file, 'pdf');
+  app.db.prepare(`UPDATE program_case_lifecycle_evidence
+    SET status='pending',stored_name=?,expires_at=? WHERE id='expired-renewal-proof'`)
+    .run(retryFile.storedName, expiredAt);
+  const failingStore = {
+    delete() { throw new Error('storage unavailable'); },
+    exists() { return true; },
+  };
+  const retry = createProgramCaseRenewals({
+    db: app.db, agencyId: 'synthetic-demo', environment: 'synthetic', documentStore: failingStore,
+    clock: () => new Date('2026-11-06T15:00:00.000Z'),
+    store: {
+      find(id) { return app.db.prepare('SELECT * FROM program_cases WHERE id=?').get(id); },
+      audit(actor, eventName, caseRow, details) {
+        appendAudit(app.db, { actor, event: eventName, caseId: caseRow.id, details,
+          at: '2026-11-06T15:00:00.000Z' });
+      },
+    },
+    catalog: { get() { return packageValue; } },
+  });
+  retry.expire();
+  assert.equal(app.db.prepare(`SELECT status FROM program_case_lifecycle_evidence
+    WHERE id='expired-renewal-proof'`).get().status, 'pending', 'failed deletion stays eligible for retry');
+  const failure = JSON.parse(app.db.prepare(`SELECT details_json FROM audit_log
+    WHERE event='program.lifecycle_evidence_cleanup_failed' AND case_id=? ORDER BY seq DESC LIMIT 1`).get(view.id).details_json);
+  assert.equal(failure.storageTarget, 'primary');
+  assert.equal(verifyAuditLog(app.db).ok, true);
+});
+
+test('real renewal uploads remain blocked in production without approved retention and cleanup controls', async (t) => {
+  const app = await startTestServer();
+  t.after(() => app.close());
+  const previous = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'production';
+  t.after(() => {
+    if (previous === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = previous;
+  });
+  const renewals = createProgramCaseRenewals({
+    db: app.db, agencyId: 'synthetic-demo', environment: 'synthetic',
+    documentStore: createDocumentStore(app.agencyUploads.get('synthetic-demo')),
+    clock: () => new Date('2026-11-06T15:00:00.000Z'),
+    store: {}, catalog: {},
+  });
+  assert.throws(() => renewals.saveEvidence('case', 'event', Buffer.from('%PDF-1.4'), 'proof.pdf', 'income', {}),
+    { code: 'program_evidence_retention_policy_required' });
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM program_case_lifecycle_evidence').get().n, 0);
 });
 
 test('change reports enforce program-scoped facts, current versions, sourced deadlines and date edges', async (t) => {

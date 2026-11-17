@@ -148,7 +148,7 @@ export default function OwnerDevelopmentAccounts() {
   return <section className="workspace-entry box" id="development-accounts" aria-labelledby="development-accounts-heading">
     <p className="workspace-entry-label">Shared development preview</p>
     <h2 id="development-accounts-heading">Development accounts</h2>
-    <p>Generate a single-use sign-in code for a provisioned synthetic staff account. Codes expire after {Math.round(lifetime / 60)} minutes.</p>
+    <p>Generate a single-use sign-in code for a provisioned development staff account. Codes expire after {Math.round(lifetime / 60)} minutes.</p>
     {loading ? <div className="cd-loading" aria-busy="true" role="status">
       <span className="cd-skeleton cd-skeleton-heading" /><span className="cd-skeleton" />
       <span className="cd-skeleton cd-skeleton-short" /><span>Loading provisioned accounts…</span>

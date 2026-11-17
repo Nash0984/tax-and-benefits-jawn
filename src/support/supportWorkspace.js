@@ -31,10 +31,10 @@ const FIXTURES = {
   phone_fixture: 'Fictional phone fixture', mail_fixture: 'Fictional postal fixture',
 };
 const TEMPLATES = [
-  { id: 'hours', label: 'Synthetic request for response hours' },
-  { id: 'documents', label: 'Synthetic document guidance (no case details)' },
-  { id: 'callback', label: 'Synthetic request for human callback' },
-  { id: 'notice', label: 'Synthetic notice placeholder — not a legal notice' },
+  { id: 'hours', label: 'Practice request for response hours' },
+  { id: 'documents', label: 'Practice document guidance (no case details)' },
+  { id: 'callback', label: 'Practice request for human callback' },
+  { id: 'notice', label: 'Practice notice placeholder — not a legal notice' },
 ];
 const DEFAULT_POLICY = {
   timeZone: 'UTC', days: [1, 2, 3, 4, 5], opens: '09:00', closes: '17:00',
@@ -43,7 +43,7 @@ const DEFAULT_POLICY = {
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
 function fields(input, allowed) {
   if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some((key) => !allowed.includes(key))) {
-    fail(400, 'invalid_support_input', 'Use only supported synthetic fields. Never enter contact details, case information, or credentials.');
+    fail(400, 'invalid_support_input', 'Use only supported practice fields. Never enter contact details, case information, or credentials.');
   }
 }
 function choice(value, values) {
@@ -74,7 +74,7 @@ export function createSupportWorkspace({
   function permitted(user) {
     const active = user && db.prepare('SELECT id, role FROM staff_users WHERE id = ? AND disabled_at IS NULL').get(user.id);
     if (!active || active.role !== user.role || !policy().allowedRoles.includes(active.role)) {
-      fail(403, 'support_not_authorized', 'Your agency role cannot use these support tools.');
+      fail(403, 'support_not_authorized', 'Your agency role cannot use the contact center.');
     }
   }
   function admin(user) {
@@ -399,7 +399,7 @@ export function createSupportWorkspace({
     const item = row(id);
     if (item.category === 'legal_notice') admin(user);
     if (input.identityVerified !== true || input.authorityVerified !== true) {
-      fail(400, 'support_verification_required', 'Confirm synthetic identity and authority to discuss this interaction.');
+      fail(400, 'support_verification_required', 'Confirm test identity and authority to discuss this interaction.');
     }
     withTransaction(db, () => {
       db.prepare('INSERT OR REPLACE INTO support_verifications VALUES (?, ?, ?)')
@@ -418,7 +418,7 @@ export function createSupportWorkspace({
     if (item.status === 'resolved') fail(409, 'support_resolved', 'Reopen this interaction first.');
     if (item.category === 'legal_notice') admin(user);
     if (item.category !== 'general' && !verification(item, user)) {
-      fail(403, 'support_verification_required', 'Verify synthetic identity and authority before viewing or discussing private information.');
+      fail(403, 'support_verification_required', 'Verify test identity and authority before viewing or discussing private information.');
     }
     const templateId = choice(input.templateId, TEMPLATES.map((entry) => entry.id));
     if ((item.category === 'legal_notice') !== (templateId === 'notice')) {
@@ -427,7 +427,7 @@ export function createSupportWorkspace({
     const direction = choice(input.direction, ['inbound', 'outbound']);
     const outcome = choice(input.outcome, direction === 'inbound' ? ['simulated_received'] : ['simulated_delivered', 'failed', 'unknown']);
     if (item.category === 'legal_notice' && direction === 'outbound' && input.noticeApproved !== true) {
-      fail(400, 'support_notice_approval_required', 'Confirm synthetic notice review. This does not deliver a legally valid notice.');
+      fail(400, 'support_notice_approval_required', 'Confirm practice notice review. This does not deliver a legally valid notice.');
     }
     withTransaction(db, () => event(item, user, direction, templateId, outcome));
     return detail(id, user);

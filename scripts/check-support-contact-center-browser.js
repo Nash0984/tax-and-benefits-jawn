@@ -165,12 +165,12 @@ try {
   await evaluate(`(() => { const search=document.querySelector('#contact-center-search'); search.value=''; search.dispatchEvent(new Event('input',{bubbles:true})); })()`);
   await wait("!!document.querySelector('#contact-center-search')");
 
-  await clickText('Support settings');
-  await wait("document.querySelector('.support-main h1')?.textContent === 'Support settings'");
+  await clickText('Contact center settings');
+  await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center settings'");
   assert.equal(await evaluate("document.querySelector('#policy-guidance-review-interval')?.value"), '365');
   assert.equal(await evaluate("document.querySelector('label[for=\"policy-guidance-review-interval\"]')?.textContent"), 'Review interval (days)');
   await evaluate("document.querySelector('#policy-guidance-review-interval').value='3';document.querySelector('#policy-guidance-review-interval').closest('form').requestSubmit()");
-  await wait("document.querySelector('#support-notice')?.textContent.includes('Support settings saved')");
+  await wait("document.querySelector('#support-notice')?.textContent.includes('Contact center settings saved')");
   assert.equal(JSON.parse(app.db.prepare('SELECT policy_json FROM support_policy WHERE id=1').get().policy_json).guidanceReviewIntervalDays, 3);
   await clickText('Scripts & FAQ');
   await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
@@ -183,15 +183,16 @@ try {
   for (const width of [390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
     assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Guidance view overflows at ${width}px`);
-    await clickText('Support settings');
-    await wait("document.querySelector('.support-main h1')?.textContent === 'Support settings'");
-    assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Support settings overflow at ${width}px`);
+    await clickText('Contact center settings');
+    await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center settings'");
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `Contact center settings overflow at ${width}px`);
     await clickText('Scripts & FAQ');
     await wait("document.querySelector('.support-main h1')?.textContent === 'Scripts & FAQ'");
   }
 
   await clickText('Sign out');
-  await wait("location.pathname === '/signin.html'");
+  await wait("location.pathname === '/'");
+  await send('Page.navigate', { url: `${app.baseUrl}/signin.html` });
   await wait("!!document.querySelector('#username') && !!document.querySelector('#password')");
   await evaluate(`document.querySelector('#username').value='worker';document.querySelector('#password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('form').requestSubmit();`);
   await wait("!!document.querySelector('.queue-row')");

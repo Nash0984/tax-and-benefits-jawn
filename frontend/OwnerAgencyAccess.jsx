@@ -113,7 +113,7 @@ export default function OwnerAgencyAccess({ publicAgencies = [] }) {
         window.location.assign('/caseworker.html');
         return;
       }
-      setAccessError('Access could not be opened because the agency destination was not recognized. Refresh access status and try again.');
+      setAccessError('Agency access could not be opened because the staff portal address was not recognized. Refresh access status and try again.');
       setRetry((value) => value + 1);
     } catch (error) {
       if ([401, 403].includes(error.status)) {
@@ -130,8 +130,8 @@ export default function OwnerAgencyAccess({ publicAgencies = [] }) {
 
   return (
     <section className="workspace-entry workspace-owner-agency box" aria-labelledby="agency-heading">
-      <p className="workspace-entry-label">Agency staff tools</p>
-      <h2 id="agency-heading">Open agency staff tools</h2>
+      <p className="workspace-entry-label">Agency access</p>
+      <h2 id="agency-heading">Access an agency</h2>
       <p>Choose an agency and state why you need access. Each entry is explicitly requested and audited.</p>
 
       {sessionLoading && (
@@ -150,7 +150,7 @@ export default function OwnerAgencyAccess({ publicAgencies = [] }) {
       {activeAgency && (
         <p className="message message-info owner-access-status" role="status">
           Your access to {activeAgency.displayName} is active.{' '}
-          <a href="/caseworker.html">Continue to agency staff tools</a>.
+          <a href="/caseworker.html">Continue to agency cases</a>.
         </p>
       )}
 
@@ -215,7 +215,7 @@ export default function OwnerAgencyAccess({ publicAgencies = [] }) {
             disabled={sessionLoading || Boolean(sessionError) || busy || !ownerAgencies.length || !reasons.length}
             aria-busy={busy}
           >
-            {busy ? 'Opening agency staff tools…' : 'Open agency staff tools'}
+            {busy ? 'Opening agency cases…' : 'Open agency cases'}
           </button>
           {selectedAgency && publicUrl && (
             <a className="owner-public-link" href={publicUrl}>Open public services for {selectedAgency.displayName}</a>

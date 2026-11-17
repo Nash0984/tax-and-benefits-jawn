@@ -24,7 +24,7 @@ export function createEmployerRecordSource(recordsByApplicationNumber) {
 export function createSyntheticPayrollAdapter(employerRecords) {
   return {
     id: 'synthetic-employer-record',
-    displayName: 'Synthetic payroll fixture',
+    displayName: 'Test payroll source',
     program: 'SNAP',
     environment: 'synthetic',
     lookup({ applicationNumber }) {

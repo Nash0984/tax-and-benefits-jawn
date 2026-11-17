@@ -50,12 +50,12 @@ export function createApplicationService({
     const retentionNotice = sourceMode !== 'uploaded_document'
       ? ''
       : retentionContext.kind === 'synthetic_fixture_cleanup'
-        ? `This explicitly seeded synthetic development case schedules each uploaded file for operational fixture cleanup ${fixtureCleanupDuration} after upload. This is not a legal retention policy or compliance determination. Staff access is blocked immediately if consent is withdrawn.`
+        ? `This development test case schedules each uploaded file for operational fixture cleanup ${fixtureCleanupDuration} after upload. This is not a legal retention policy or compliance determination. Staff access is blocked immediately if consent is withdrawn.`
         : retention && (!retention.retentionStart || retention.retentionStart === 'upload_month')
           ? `The active ${activeIncomePolicy.jurisdictionCode} SNAP rule ${activeIncomePolicy.id} retains uploaded files for ${retention.retentionMonths} calendar months from the month of upload. If consent is withdrawn, staff access is blocked immediately; the file remains stored until its scheduled deletion date.`
           : 'This agency has no active approved document-retention rule supported by this SNAP upload flow. Uploads are unavailable until one is activated.';
     const text = `${snapIncomeConsentText(sourceMode, providerName)} ${rulesDisclosure.enabled
-      ? `Rules assistance uses ${rulesDisclosure.providerName ?? rulesDisclosure.providerId} (model ${rulesDisclosure.modelId}) to review minimized synthetic financial facts and rule traces. AI cannot change rules or make final decisions.`
+      ? `Rules assistance uses ${rulesDisclosure.providerName ?? rulesDisclosure.providerId} (model ${rulesDisclosure.modelId}) to review minimized test financial facts and rule traces. AI cannot change rules or make final decisions.`
       : 'LLM rules assistance is off for this agency. Z3 rules checks still run.'} ${retentionNotice}`;
     const noticeId = createHash('sha256').update(JSON.stringify({
       version: SNAP_INCOME_CONSENT_VERSION, sourceMode, providerId, modelId, text,
@@ -191,7 +191,7 @@ export function createApplicationService({
     let extraction = { status: 'not_configured', providerId: null, modelId: null, candidate: null };
     let aiActionId = null;
     if (body.method === 'pay_statement' && disclosure?.active) {
-      if (initial.is_synthetic !== 1) throw new AppError(409, 'real_data_ai_not_authorized', 'Model extraction is restricted to explicitly marked synthetic development records.');
+      if (initial.is_synthetic !== 1) throw new AppError(409, 'real_data_ai_not_authorized', 'Model extraction is restricted to explicitly marked development test records.');
       documentService.expireDocuments();
       const documents = db.prepare(
         `SELECT id, content_type, size_bytes, sha256, stored_name FROM documents
@@ -296,7 +296,7 @@ export function createApplicationService({
       const consent = consentService.requireConsent(row.id, body.consentId, sourceMode, activeProviderId, activeDisclosure?.modelId ?? null);
       const submittedAt = now();
       if (body.method === 'employer_record') {
-        if (!sourceEvidence) throw new AppError(409, 'no_employer_record', 'We could not find a synthetic source record. Upload a synthetic test file instead.');
+        if (!sourceEvidence) throw new AppError(409, 'no_employer_record', 'We could not find a test source record. Upload a test file instead.');
         const verification = evaluation;
         const evidenceJson = JSON.stringify({ ...sourceEvidence, rulesEvaluation: evaluation.rulesEvaluation });
         const verificationId = randomUUID();

@@ -69,7 +69,7 @@ try {
   document.getElementById('agency-title').textContent = `${session.agencyName} · Dated rules`;
   const network = await api('/api/demo/network');
   document.getElementById('network-list').replaceChildren(
-    h('p', { id: 'jurisdiction-count' }, `${network.agencies.length} synthetic jurisdictions configured.`),
+    h('p', { id: 'jurisdiction-count' }, `${network.agencies.length} development jurisdictions configured.`),
     h('table', { class: 'jurisdiction-table' },
       h('caption', {}, 'White-label network demo agencies'),
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Agency'), h('th', { scope: 'col' }, 'Jurisdiction'))),

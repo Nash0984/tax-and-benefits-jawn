@@ -165,7 +165,7 @@ try {
     assert.match(await evaluate("document.querySelector('#agency-title').textContent"), new RegExp(name.replace(/[()]/g, '\\$&')));
     const disclaimer = await evaluate("document.querySelector('#agency-demo-notice').textContent");
     assert.ok(disclaimer.includes(`${jurisdiction} jurisdiction`));
-    assert.match(disclaimer, /Synthetic records only.*isolated database.*not an official government website/);
+    assert.match(disclaimer, /Test records only.*kept separate for each agency.*not an official government website/);
     assert.equal(await evaluate("getComputedStyle(document.documentElement).getPropertyValue('--agency-primary').trim().toLowerCase()"), primary);
     await evaluate("document.querySelector('#application-number').focus()");
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });

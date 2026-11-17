@@ -9,8 +9,8 @@ import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { runZ3 } from '../rules/z3Engine.js';
 import { exactProgramInput } from './programCaseStore.js';
+import { DEFAULT_SYNTHETIC_UPLOAD_CLEANUP_MS } from '../applications/syntheticUploadCleanup.js';
 
-const FILE_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const EVENT_TYPES = new Set(['renewal', 'change_report']);
 const EVENT_STATUSES = new Set(['draft', 'submitted', 'in_review', 'needs_information', 'processed', 'closed']);
@@ -150,6 +150,11 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
       id: row.id, type: row.evidence_type, name: row.original_name, contentType: row.content_type,
       sizeBytes: row.size_bytes, sha256: row.sha256, status: row.status, createdAt: row.created_at,
       expiresAt: row.expires_at,
+      retention: {
+        kind: row.cleanup_type,
+        policyId: row.retention_policy_id,
+        legalRetentionPolicy: row.cleanup_type === 'approved_policy',
+      },
       ...(row.review_json && !applicant ? { review: JSON.parse(row.review_json) } : {}),
     }));
   }
@@ -340,6 +345,10 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
   }
 
   function saveEvidence(caseId, eventId, file, originalName, evidenceType, person) {
+    if (environment !== 'synthetic' || process.env.NODE_ENV === 'production') {
+      fail(409, 'program_evidence_retention_policy_required',
+        'Real renewal evidence uploads are disabled until every evidence type has an approved effective retention policy, cited authority, applicant consent, and verified primary-storage and backup cleanup.');
+    }
     const caseRow = ownCase(caseId, person);
     const row = findEvent(caseRow.id, eventId);
     if (!['draft', 'needs_information'].includes(row.status)) fail(409, 'program_lifecycle_event_locked', 'Evidence can be added to a draft or a report returned for more information.');
@@ -354,23 +363,26 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const stored = documentStore.save(file, type.extension);
     const id = randomUUID();
     const at = now();
-    const expiresAt = new Date(clock().getTime() + FILE_RETENTION_MS).toISOString();
+    const expiresAt = new Date(clock().getTime() + DEFAULT_SYNTHETIC_UPLOAD_CLEANUP_MS).toISOString();
     const name = cleanFileName(originalName);
     const actor = `person:${person.personId}`;
     try {
       withTransaction(db, () => {
         assertEventVersion(findEvent(caseId, eventId), row.version);
         db.prepare(`INSERT INTO program_case_lifecycle_evidence(id,event_id,case_id,agency_id,evidence_type,original_name,
-          content_type,size_bytes,sha256,stored_name,status,created_by,created_at,expires_at)
-          VALUES(?,?,?,?,?,?,?,?,?,?,'pending',?,?,?)`)
+          content_type,size_bytes,sha256,stored_name,status,created_by,created_at,expires_at,cleanup_type,retention_policy_id)
+          VALUES(?,?,?,?,?,?,?,?,?,?,'pending',?,?,?,'synthetic_fixture_operational',NULL)`)
           .run(id, eventId, caseRow.id, agencyId, evidenceType, name, type.contentType, file.length,
             stored.sha256, stored.storedName, actor, at, expiresAt);
         db.prepare(`UPDATE program_case_lifecycle_events SET version=version+1,updated_at=?
           WHERE id=? AND case_id=? AND agency_id=?`).run(at, eventId, caseRow.id, agencyId);
         const updated = findEvent(caseRow.id, eventId);
         appendRevision(updated, 'evidence_added', actor);
-        audit(actor, 'program.lifecycle_evidence_added', caseRow, { eventId, evidenceId: id, evidenceType,
-          sha256: stored.sha256, sizeBytes: file.length, syntheticCleanupAt: expiresAt });
+        audit(actor, 'program.synthetic_fixture_evidence_added', caseRow, {
+          eventId, evidenceId: id, evidenceType, sha256: stored.sha256, sizeBytes: file.length,
+          cleanupType: 'synthetic_fixture_operational', cleanupLifetimeMs: DEFAULT_SYNTHETIC_UPLOAD_CLEANUP_MS,
+          cleanupExpiresAt: expiresAt, retentionPolicyId: null, legalRetentionPolicy: false,
+        });
       });
     } catch (error) {
       documentStore.delete(stored.storedName);
@@ -550,17 +562,40 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
   }
 
   function expire() {
-    const expired = db.prepare(`SELECT id,case_id,event_id,stored_name FROM program_case_lifecycle_evidence
-      WHERE agency_id=? AND status!='expired' AND expires_at<=?`).all(agencyId, now());
+    const at = now();
+    const expired = db.prepare(`SELECT id,case_id,event_id,stored_name,cleanup_type,retention_policy_id,expires_at
+      FROM program_case_lifecycle_evidence
+      WHERE agency_id=? AND status!='expired' AND expires_at<=?`).all(agencyId, at);
     for (const row of expired) {
-      if (row.stored_name) documentStore.delete(row.stored_name);
-      withTransaction(db, () => {
-        db.prepare(`UPDATE program_case_lifecycle_evidence SET stored_name=NULL,status='expired'
-          WHERE id=? AND agency_id=? AND status!='expired'`).run(row.id, agencyId);
-        const caseRow = store.find(row.case_id);
-        audit('document-retention-service', 'program.lifecycle_evidence_expired', caseRow,
-          { eventId: row.event_id, evidenceId: row.id, cleanup: 'synthetic-development-file-expired' });
-      });
+      try {
+        if (row.cleanup_type !== 'synthetic_fixture_operational' || row.retention_policy_id !== null) {
+          throw new Error('Lifecycle evidence has no supported retention deletion procedure.');
+        }
+        const storageDeleted = row.stored_name ? documentStore.delete(row.stored_name) : false;
+        if (row.stored_name && documentStore.exists(row.stored_name)) {
+          throw new Error('Primary document storage still contains the expired file.');
+        }
+        withTransaction(db, () => {
+          const result = db.prepare(`UPDATE program_case_lifecycle_evidence SET stored_name=NULL,status='expired'
+            WHERE id=? AND agency_id=? AND status!='expired' AND expires_at<=?
+              AND cleanup_type='synthetic_fixture_operational' AND retention_policy_id IS NULL`)
+            .run(row.id, agencyId, at);
+          if (!result.changes) return;
+          audit('document-retention-service', 'program.lifecycle_evidence_expired', store.find(row.case_id), {
+            eventId: row.event_id, evidenceId: row.id, cleanupType: row.cleanup_type,
+            cleanupExpiresAt: row.expires_at, retentionPolicyId: row.retention_policy_id,
+            legalRetentionPolicy: false, storageTarget: 'primary', primaryStorageVerified: true,
+            primaryStorageDeleted: storageDeleted,
+          });
+        });
+      } catch {
+        withTransaction(db, () => audit('document-retention-service', 'program.lifecycle_evidence_cleanup_failed',
+          store.find(row.case_id), {
+            eventId: row.event_id, evidenceId: row.id, cleanupType: row.cleanup_type,
+            cleanupExpiresAt: row.expires_at, retentionPolicyId: row.retention_policy_id,
+            storageTarget: 'primary', reason: 'primary_storage_deletion_unverified',
+          }));
+      }
     }
     return expired.length;
   }

@@ -102,7 +102,7 @@ export function createJurisdictionIncomeRules({ db, agencyId, stateCode, sourceP
     return { ...context, incomeLimit, incomeWithinPublishedLimit: input.grossMonthlyIncome <= incomeLimit,
       reviewFlagsSatisfied: input.serviceAuthorized && input.exceptionsCleared,
       categoricalEligibilityEstablished: false,
-      nextStep: 'This is a synthetic financial screen. An authorized reviewer must establish categorical eligibility and all other eligibility factors; an over-limit result is not a SNAP denial.' };
+      nextStep: 'This is a development financial screen. An authorized reviewer must establish categorical eligibility and all other eligibility factors; an over-limit result is not a SNAP denial.' };
   }
   return Object.freeze({ forDate, describe, screen });
 }

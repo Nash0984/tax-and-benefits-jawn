@@ -254,7 +254,7 @@ function closingSections(view, applicant, actions, status) {
   }
   const submissions = view.submissions || [];
   sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Submissions'),
-    h('p', { class: 'pc-muted' }, 'Development submissions produce explicitly synthetic receipts, never an authority receipt.'),
+    h('p', { class: 'pc-muted' }, 'Development submissions produce test receipts, never an authority receipt.'),
     submissions.length ? submissions.map((item) => h('article', { class: 'pc-rule' },
       h('strong', {}, `${item.status || 'Submission'} · ${item.environment || 'Environment not supplied'}`),
       h('p', {}, `Receipt ${item.receiptId || 'not supplied'} · ${time(item.submittedAt)}`),

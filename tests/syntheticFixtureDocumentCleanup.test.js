@@ -29,7 +29,7 @@ test('registered synthetic applicant uploads under operational cleanup with trut
   const applicationNumber = hydrated.identifiers.cases['applicant-awaiting'].applicationNumber;
   const applicant = await app.applicantSession(applicationNumber);
   const page = await app.call(`/api/applications/${applicationNumber}`, { as: applicant.cookie });
-  assert.match(page.json.incomeConsentNotices.uploaded_document, /synthetic development case/i);
+  assert.match(page.json.incomeConsentNotices.uploaded_document, /development test case/i);
   assert.match(page.json.incomeConsentNotices.uploaded_document, /operational fixture cleanup/i);
   assert.match(page.json.incomeConsentNotices.uploaded_document, /7 day\(s\) after upload/i);
   assert.match(page.json.incomeConsentNotices.uploaded_document, /not a legal retention policy/i);

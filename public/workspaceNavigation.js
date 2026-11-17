@@ -19,7 +19,7 @@ export function installWorkspaceDestinations(tools, session) {
   }
   const nav = document.createElement(tools.tagName === 'NAV' ? 'div' : 'nav');
   nav.className = 'workspace-destinations';
-  nav.setAttribute('aria-label', 'Agency services');
+  nav.setAttribute('aria-label', 'Services and administration');
   for (const item of navigationDestinations(session, location.pathname, location.search)) {
     const link = document.createElement('a');
     link.className = 'banner-link';

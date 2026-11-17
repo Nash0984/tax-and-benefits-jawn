@@ -85,7 +85,7 @@ try {
   await navigate(base + '/');
   await wait("document.querySelector('#workspace-agency')");
   assert.equal(await evaluate("document.querySelector('#workspace-agency').value"), '');
-  assert.equal(await evaluate("document.body.textContent.includes('What do you need to do?')"), false);
+  assert.equal(await evaluate("Boolean(document.querySelector('#roles-heading'))"), false);
   assert.equal(await evaluate('location.hostname'), '127.0.0.1');
   await browser.responsive('Neutral fresh entry');
   const ownerSetup = platform.issueSetup();
@@ -111,7 +111,7 @@ try {
   await evaluate("document.querySelector('#workspace-agency').value='synthetic-demo';document.querySelector('#workspace-agency').dispatchEvent(new Event('change',{bubbles:true}))");
   await wait("[...document.querySelectorAll('button')].some(b=>b.textContent==='Open selected agency')");
   await click('Open selected agency');
-  await wait("location.hostname==='maryland-demo.localhost'&&document.body.textContent.includes('What do you need to do?')");
+  await wait("location.hostname==='maryland-demo.localhost'&&document.querySelector('#roles-heading')");
   await browser.responsive('Agency role chooser');
   assert.equal(await evaluate("document.querySelectorAll('[aria-label=\"Agency role actions\"] article').length"), 8);
   identity = 'user_First';
@@ -270,7 +270,7 @@ try {
     await browser.screenshot(`regression-hosted-owner-entry-${width}`);
   }
   ownerGrantError = true;
-  await click('Open agency staff tools');
+  await click('Open agency cases');
   await wait("document.body.textContent.includes('Synthetic retryable owner-access failure')");
   assert.equal(await evaluate("document.querySelector('#workspace-agency').value"), 'california-demo', 'Retry keeps the chosen agency');
   assert.equal(await evaluate("document.querySelector('#owner-entry-reason').value"), 'case_review', 'Retry keeps the chosen reason');
@@ -284,8 +284,8 @@ try {
   assert.equal(ownerSession.agencyId, 'california-demo');
   assert.equal(ownerSession.user.role, 'admin');
   await navigate(hostedPreview + '/');
-  await wait("document.body.textContent.includes('Continue to agency staff tools')");
-  await click('Continue to agency staff tools');
+  await wait("document.body.textContent.includes('Continue to agency cases')");
+  await click('Continue to agency cases');
   await wait("location.pathname==='/caseworker.html'&&document.querySelector('.queue-row')");
   assert.equal(ownerGrantAttempts, beforeSuccessfulGrant + 1, 'Continuing active access does not request another grant');
   const endedAccess = await evaluate("fetch('/api/platform/exit',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(r=>r.status)");
@@ -311,7 +311,7 @@ try {
     assert.equal(await evaluate("document.body.textContent.includes('A public visitor cannot register without a private setup code.')"), true);
   }
   await navigate(`http://unconfigured.localhost:${port}/healthz`);
-  await wait("document.body.textContent.includes('No agency is assigned to this website address.')");
+  await wait("document.body.textContent.includes('No agency site is mapped to this hostname.')");
   assert.equal(browser.exceptions.length, 0, browser.exceptions.join('\n'));
   console.log('PASS: neutral entry/retry/explicit agency navigation, ten exact local agency hosts, unknown-host denial, identity-specific restore/revocation/account switch, partner registration/suspension, private consent-code handoff, grant/revoke consent, signed evidence and human review, reviewer denial, case error recovery, owner non-elevation, hosted owner entry/retry/continue without public domains, labels/focus and 390/768/1280px.');
 } finally {

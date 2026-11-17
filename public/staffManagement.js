@@ -162,7 +162,7 @@ function showRestrictedAccess(message) {
       h('span', { class: 'staff-kicker' }, 'Restricted access'),
       h('h1', {}, 'Staff management is for agency admins'),
       h('p', {}, message),
-      h('p', {}, h('a', { href: '/caseworker.html' }, 'Return to the case queue')),
+      h('p', {}, h('a', { href: '/caseworker.html' }, 'Return to cases')),
     ),
   );
   document.getElementById('staff-restricted').focus();

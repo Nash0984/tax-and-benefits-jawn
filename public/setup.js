@@ -42,7 +42,7 @@ try {
         code.value = password.value = confirm.value = '';
         app.replaceChildren(h('h1', { tabindex: '-1' }, 'Your owner account is ready'),
           h('p', {}, 'You are signed in as this agency’s owner, with administrator access. Owner registration is now closed.'),
-          h('a', { class: 'button', href: '/caseworker.html' }, 'Open the case queue'));
+          h('a', { class: 'button', href: '/caseworker.html' }, 'Open case management'));
         app.querySelector('h1').focus();
       } catch (error) {
         password.value = confirm.value = '';

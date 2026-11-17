@@ -115,7 +115,7 @@ export function createAgencyRuntime({ profiles, runtime }) {
 export function createLegacyAgencyProfile(displayName) {
   return createAgencyProfile({
     agencyId: 'synthetic-demo',
-    displayName: typeof displayName === 'string' && displayName.trim() ? displayName : 'Synthetic Benefits Agency',
+    displayName: typeof displayName === 'string' && displayName.trim() ? displayName : 'Development Benefits Agency',
     stateCode: null,
     environment: 'synthetic',
     hostnames: ['localhost'],

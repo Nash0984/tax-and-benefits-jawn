@@ -54,8 +54,8 @@ test('only explicitly verified public hostnames are eligible for agency preview 
 test('jurisdiction demos have distinct state scopes and keep all provider receipt disabled', () => {
   const configured = createAgencyRuntime({ profiles, runtime });
   assert.deepEqual(configured.agencies.slice(0, 2).map(({ profile }) => [profile.displayName, profile.stateCode]), [
-    ['Maryland Benefits Network (Synthetic Demo)', 'MD'],
-    ['Pennsylvania Benefits Network (Synthetic Demo)', 'PA'],
+    ['Maryland Benefits Network (Development)', 'MD'],
+    ['Pennsylvania Benefits Network (Development)', 'PA'],
   ]);
   for (const agency of configured.agencies) {
     assert.equal(agency.profile.environment, 'synthetic');
@@ -72,10 +72,10 @@ test('named demo hosts and legacy aliases return the correct public agency metad
   const app = await startTestServer({ multiAgency: true, signedIn: false });
   t.after(() => app.close());
   for (const [host, agencyId, stateCode, agencyName] of [
-    ['maryland-demo.localhost', 'synthetic-demo', 'MD', 'Maryland Benefits Network (Synthetic Demo)'],
-    ['synthetic-demo.localhost', 'synthetic-demo', 'MD', 'Maryland Benefits Network (Synthetic Demo)'],
-    ['pennsylvania-demo.localhost', 'synthetic-alt', 'PA', 'Pennsylvania Benefits Network (Synthetic Demo)'],
-    ['synthetic-alt.localhost', 'synthetic-alt', 'PA', 'Pennsylvania Benefits Network (Synthetic Demo)'],
+    ['maryland-demo.localhost', 'synthetic-demo', 'MD', 'Maryland Benefits Network (Development)'],
+    ['synthetic-demo.localhost', 'synthetic-demo', 'MD', 'Maryland Benefits Network (Development)'],
+    ['pennsylvania-demo.localhost', 'synthetic-alt', 'PA', 'Pennsylvania Benefits Network (Development)'],
+    ['synthetic-alt.localhost', 'synthetic-alt', 'PA', 'Pennsylvania Benefits Network (Development)'],
   ]) {
     for (const path of ['/api/session?agencyId=untrusted', '/api/person/session']) {
       const response = await app.call(path, { headers: { host } });
@@ -84,13 +84,13 @@ test('named demo hosts and legacy aliases return the correct public agency metad
       assert.equal(response.json.agencyName, agencyName);
       assert.equal(response.json.stateCode, stateCode);
       assert.equal(response.json.environment, 'synthetic');
-      assert.match(agencyDemoNotice(response.json), /isolated database/);
+      assert.match(agencyDemoNotice(response.json), /kept separate for each agency/);
     }
   }
 });
 
 test('network disclaimer identifies synthetic jurisdiction context without trusting arbitrary state markup', () => {
-  assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: 'MD' }), /MD jurisdiction.*Synthetic records only/);
+  assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: 'MD' }), /MD jurisdiction.*Test records only/);
   assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: 'PA' }), /PA jurisdiction/);
   assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: '<img>' }), /US jurisdiction/);
   assert.equal(agencyDemoNotice({ environment: 'live', stateCode: 'MD' }), '');

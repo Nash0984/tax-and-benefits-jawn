@@ -15,7 +15,7 @@ export function createSupportPhoneWorkflows({
     if (item.status === 'escalated') admin(user);
     if (item.category === 'legal_notice') admin(user);
     if (item.category !== 'general' && !verification(item, user)) {
-      fail(403, 'support_verification_required', 'Verify synthetic identity and authority before using private interaction controls.');
+      fail(403, 'support_verification_required', 'Verify test identity and authority before using private interaction controls.');
     }
     if (action === 'start' && user.role !== 'admin' && item.assigned_to !== user.id) {
       fail(403, 'support_assignment_required', 'Assign this phone interaction to yourself before starting its practice call.');
@@ -81,7 +81,7 @@ export function createSupportPhoneWorkflows({
     if (item.status === 'resolved') fail(409, 'support_resolved', 'Reopen this interaction first.');
     if (item.status === 'escalated' || item.category === 'legal_notice') admin(user);
     if (item.category !== 'general' && !verification(item, user)) {
-      fail(403, 'support_verification_required', 'Verify synthetic identity and authority before scheduling a private callback.');
+      fail(403, 'support_verification_required', 'Verify test identity and authority before scheduling a private callback.');
     }
     if (user.role !== 'admin' && item.assigned_to !== user.id) {
       fail(403, 'support_assignment_required', 'Assign this phone interaction to yourself before managing its callback reminder.');

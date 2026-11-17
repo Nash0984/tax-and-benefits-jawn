@@ -71,7 +71,7 @@ try {
       document.querySelector('form').requestSubmit();`);
     await wait("!!document.querySelector('.queue-row')");
     await send('Page.navigate', { url: `${app.baseUrl}/support.html` });
-    await wait("document.querySelector('.support-main h1')?.textContent === 'Support tools'");
+    await wait("document.querySelector('.support-main h1')?.textContent === 'Contact center'");
   };
 
   await send('Page.enable');

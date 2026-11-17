@@ -34,8 +34,8 @@ async function showTest(target, runId) {
   if (!artifact) return message(target, 'error', 'Test evidence unavailable', 'The test did not retain a completed artifact.');
   const table = h('div', { class: 'policy-comparison' },
     h('table', {},
-      h('caption', {}, `${artifact.scenarioCount} synthetic scenarios. Identical results show implementation parity, not legal validity.`),
-      h('thead', {}, h('tr', {}, ...['Synthetic scenario', 'Baseline result', 'Candidate result', 'Changed'].map((label) => h('th', { scope: 'col' }, label)))),
+      h('caption', {}, `${artifact.scenarioCount} test scenarios. Identical results show implementation parity, not legal validity.`),
+      h('thead', {}, h('tr', {}, ...['Test scenario', 'Baseline result', 'Candidate result', 'Changed'].map((label) => h('th', { scope: 'col' }, label)))),
       h('tbody', {}, artifact.comparisons.map((item) => h('tr', {},
         h('th', { scope: 'row' }, item.scenarioId),
         h('td', {}, factsSummary({ candidate: item.baseline })),
@@ -43,14 +43,14 @@ async function showTest(target, runId) {
         h('td', {}, item.changed ? 'Yes' : 'No'))))));
   const formal = artifact.comparisons.map((item) => h('details', {},
     h('summary', {}, `${item.scenarioId}: stored Z3 inputs and proof artifacts`),
-    h('h4', {}, 'Synthetic facts'), h('pre', { class: 'policy-editor-output' }, JSON.stringify(item.syntheticFacts, null, 2)),
+    h('h4', {}, 'Test facts'), h('pre', { class: 'policy-editor-output' }, JSON.stringify(item.syntheticFacts, null, 2)),
     h('h4', {}, 'Baseline SMT-LIB and proof'), h('pre', { class: 'policy-editor-output' }, item.baseline.solver.smtlib),
     h('pre', { class: 'policy-editor-output' }, item.baseline.solver.proof),
     h('h4', {}, 'Candidate SMT-LIB and proof'), h('pre', { class: 'policy-editor-output' }, item.candidate.solver.smtlib),
     h('pre', { class: 'policy-editor-output' }, item.candidate.solver.proof)));
   target.replaceChildren(
     h('div', { class: 'message message-info' }, h('strong', {}, `Impact test ${run.status}`),
-      h('p', {}, `Candidate ${artifact.candidate.id} compared with ${artifact.baseline.id}; ${artifact.changedScenarioIds.length} synthetic scenario results changed.`),
+      h('p', {}, `Candidate ${artifact.candidate.id} compared with ${artifact.baseline.id}; ${artifact.changedScenarioIds.length} test scenario results changed.`),
       h('p', {}, `SHA-256: ${run.artifactHash}. Optional LLM status: ${run.llmStatus}.`),
       run.llmOutput ? h('p', {}, `LLM assistance (advisory): ${run.llmOutput.summary}`) : null),
     table, ...formal);
@@ -61,8 +61,8 @@ function showIncomeTest(target, run) {
   if (!artifact) return message(target, 'error', 'Test evidence unavailable', 'The test did not retain a completed artifact.');
   const summary = h('div', { class: 'policy-comparison' },
     h('table', {},
-      h('caption', {}, `${artifact.scenarioCount} synthetic scenarios. Matching reference and solver results show implementation parity, not legal approval.`),
-      h('thead', {}, h('tr', {}, ...['Synthetic scenario', 'Baseline', 'Candidate', 'Changed'].map((label) => h('th', { scope: 'col' }, label)))),
+      h('caption', {}, `${artifact.scenarioCount} test scenarios. Matching reference and solver results show implementation parity, not legal approval.`),
+      h('thead', {}, h('tr', {}, ...['Test scenario', 'Baseline', 'Candidate', 'Changed'].map((label) => h('th', { scope: 'col' }, label)))),
       h('tbody', {}, artifact.comparisons.map((item) => h('tr', {},
         h('th', { scope: 'row' }, item.scenarioId),
         h('td', {}, `${item.baseline.reference.status} (${item.baseline.reference.reasonCode})`),
@@ -77,7 +77,7 @@ function showIncomeTest(target, run) {
         h('h4', {}, `${side} policy ${result.policyVersion}`),
         h('p', {}, `Policy SHA-256: ${result.policyHash}; input SHA-256: ${result.inputHash}; solver SHA-256: ${result.solverHash}`),
         h('p', {}, `Solver ${result.solver.solver}; status ${result.solver.status}; uniqueness ${result.solver.uniqueness}; outcome ${result.solver.model.outcome_code}`),
-        h('details', {}, h('summary', {}, 'Synthetic facts, SMT-LIB, and proof'),
+        h('details', {}, h('summary', {}, 'Test facts, SMT-LIB, and proof'),
           h('pre', { class: 'policy-editor-output' }, JSON.stringify(item.syntheticFacts, null, 2)),
           h('pre', { class: 'policy-editor-output' }, result.solver.smtlib),
           h('pre', { class: 'policy-editor-output' }, result.solver.proof)));
@@ -113,7 +113,7 @@ function renderIncomePolicies() {
       onclick: async () => {
         testButton.disabled = true;
         const target = document.getElementById(testTargetId);
-        message(target, 'info', 'Testing synthetic income cases', 'Comparing the reference calculation and Z3 with synthetic edge cases.');
+        message(target, 'info', 'Testing income cases', 'Comparing the reference calculation and Z3 with boundary test cases.');
         try {
           const result = await api(`/api/admin/income-policies/${revision.id}/test`, { method: 'POST', body: {} });
           await refresh();
@@ -122,7 +122,7 @@ function renderIncomePolicies() {
           testButton.disabled = false;
           message(document.getElementById(testTargetId), 'error', 'Income policy test failed', error.message);
         }
-      } }, 'Run synthetic income tests');
+      } }, 'Run income tests');
     const sourceReview = h('input', { type: 'checkbox', required: true, id: `income-review-${revision.id}` });
     const reason = h('textarea', { class: 'input', minlength: '20', maxlength: '500', required: true });
     const activateButton = h('button', { class: 'button', type: 'submit', disabled: revision.status !== 'tested' }, 'Activate income rules');
@@ -180,7 +180,7 @@ function renderPolicies() {
     const testButton = h('button', { class: 'button button-secondary', type: 'button', disabled: !['staged', 'tested'].includes(revision.status),
       onclick: async () => {
         testButton.disabled = true;
-        message(testBox, 'info', 'Running synthetic impact tests', 'Comparing the prior version and this candidate with the independent calculation and Z3.');
+        message(testBox, 'info', 'Running impact tests', 'Comparing the prior version and this candidate with the independent calculation and Z3.');
         try {
           const result = await api(`/api/admin/policies/${revision.id}/test`, { method: 'POST', body: {} });
           await refresh();
@@ -189,7 +189,7 @@ function renderPolicies() {
           testButton.disabled = false;
           message(testBox, 'error', 'Impact test failed; policy not activated', error.message);
         }
-      } }, 'Run synthetic impact test');
+      } }, 'Run impact test');
     const sourceReview = h('input', { type: 'checkbox', required: true, id: `policy-source-review-${revision.id}` });
     const reason = h('textarea', { class: 'input', minlength: '20', maxlength: '500', required: true, id: `policy-activation-reason-${revision.id}` });
     const activateButton = h('button', { class: 'button', type: 'submit', disabled: revision.status !== 'tested' }, 'Activate this version');

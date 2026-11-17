@@ -15,13 +15,13 @@ export const DEFAULT_SNAP_INCOME_EVIDENCE_POLICY = Object.freeze({
 
 export function snapIncomeConsentText(sourceMode, extractionProviderName = null) {
   if (sourceMode === 'synthetic_payroll') {
-    return 'I agree to use the synthetic SNAP payroll source for this application. This is a test record only; it does not access a real employer, payroll, tax, or government system, share information with another program, or decide eligibility.';
+    return 'I agree to use the test SNAP payroll source for this application. This is a test record only; it does not access a real employer, payroll, tax, or government system, share information with another program, or decide eligibility.';
   }
   if (sourceMode !== 'uploaded_document') return null;
   const extractionDisclosure = extractionProviderName
-    ? ` The agency-selected document extraction provider is ${extractionProviderName}; it will receive this synthetic test file to suggest income facts for staff review only.`
+    ? ` The agency-selected document extraction provider is ${extractionProviderName}; it will receive this test file to suggest income facts for staff review only.`
     : ' No document extraction provider is connected in this environment; staff will review the file.';
-  return `I confirm that any file I upload contains synthetic test information only, and I authorize staff to review it for this SNAP application.${extractionDisclosure} This does not authorize access to a real payroll, tax, or government system, share information with another program, or decide eligibility.`;
+  return `I confirm that any file I upload contains fabricated test information only, and I authorize staff to review it for this SNAP application.${extractionDisclosure} This does not authorize access to a real payroll, tax, or government system, share information with another program, or decide eligibility.`;
 }
 
 const RECORD = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);

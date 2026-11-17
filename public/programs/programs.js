@@ -221,7 +221,7 @@ function sourceWorkflowPicker(family, workflows) {
   return h('section', { class: 'family-source-workflow', 'aria-label': `${family.name} staff source workflows` },
     h('strong', {}, 'Agency staff · source-bound case workflow'),
     h('p', {}, family.category === 'Tax credits'
-      ? 'Tax-credit review uses source-bound staff cases and synthetic development receipts. Keep the credit’s evidence and decision distinct from the tax return and its filing receipt.'
+      ? 'Tax-credit review uses source-bound staff cases and development receipts. Keep the credit’s evidence and decision distinct from the tax return and its filing receipt.'
       : 'Choose an exact source jurisdiction and package. A case is created only after staff submit the separate case form.'),
     h('div', { class: 'family-workflow-controls' },
       h('div', { class: 'filter-field' }, h('label', { for: scopeId }, 'Source jurisdiction'), scope),
@@ -340,7 +340,7 @@ async function runSimulation(event) {
       body: { programId: simulationProgram.value, fixtureId: 'synthetic-route-test-v1' },
     });
     simulationResult.replaceChildren(
-      h('strong', {}, 'Route check passed — synthetic test only'),
+      h('strong', {}, 'Route check passed — development test only'),
       h('p', {}, result.message),
       h('dl', { class: 'simulation-facts' },
         h('div', {}, h('dt', {}, 'Program'), h('dd', {}, result.programName)),

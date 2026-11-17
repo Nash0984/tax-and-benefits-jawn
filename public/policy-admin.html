@@ -22,7 +22,7 @@
   <main class="tool-page policy-page" id="app">
     <h1>SNAP policy versions</h1>
     <p class="policy-warning"><strong>Development controls; not legal approval.</strong>
-      This agency uses synthetic data and is not connected to a live state system. The editor validates structure and HTTPS citations, not the accuracy of a source, legal interpretation, or federal/state approval. Review primary sources and effective dates before activating.</p>
+      This agency site uses test records and is not connected to a live state system. The editor validates structure and HTTPS citations, not the accuracy of a source, legal interpretation, or federal/state approval. Review primary sources and effective dates before activating.</p>
     <section aria-labelledby="stage-heading" class="section">
       <h2 id="stage-heading">Stage a new policy version</h2>
       <p>Policy values stay in this agency’s versioned policy records, not hard-coded UI rules. Start from a loaded SNAP package, give this version a new ID, and edit its values, dates, jurisdictions, and source citations.</p>
@@ -57,7 +57,7 @@
       <h3>Policy currently selected for today</h3>
       <div id="income-active-policy" class="policy-list"></div>
       <h3>Stage an income-policy version</h3>
-      <p>Use a new version ID, the exact jurisdiction code for this agency, effective dates, a monthly amount limit, and source citations. To enable uploads, set <code>documentRetention</code> to an object containing <code>retentionMonths</code> (at least 36), <code>afterConsentWithdrawal: "restrict_staff_access_until_expiry"</code>, and titled HTTPS sources with a <code>level</code> of <code>federal</code>, <code>state</code>, or <code>local</code>. State-scoped agencies must include both a federal source and an applicable state or local source. Use <code>null</code> only when no retention rule has been approved; uploads will remain blocked. Income test records contain synthetic scenarios only and no case identifiers.</p>
+      <p>Use a new version ID, the exact jurisdiction code for this agency, effective dates, a monthly amount limit, and source citations. To enable uploads, set <code>documentRetention</code> to an object containing <code>retentionMonths</code> (at least 36), <code>afterConsentWithdrawal: "restrict_staff_access_until_expiry"</code>, and titled HTTPS sources with a <code>level</code> of <code>federal</code>, <code>state</code>, or <code>local</code>. State-scoped agencies must include both a federal source and an applicable state or local source. Use <code>null</code> only when no retention rule has been approved; uploads will remain blocked. Income tests use fabricated examples only and no case identifiers.</p>
       <form id="income-policy-stage-form">
         <div class="field">
           <label class="usa-label" for="income-policy-json">SNAP income evidence policy (JSON)</label>

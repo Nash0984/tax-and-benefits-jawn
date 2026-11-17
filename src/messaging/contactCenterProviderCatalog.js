@@ -53,7 +53,7 @@ export const CONTACT_CENTER_PROVIDERS = Object.freeze([
   provider('pylon', 'Pylon', ['email', 'chat'], 'Support inbox API', 'No app adapter', 'Support issue and message API; not connected or mapped to the app queue.'),
   provider('whatsapp-business', 'WhatsApp Business', ['chat'], 'Messaging API', 'No app adapter', 'Channel-specific messaging API; requires its own app integration and agency approvals.'),
   provider('onesignal', 'OneSignal', ['email', 'sms', 'push'], 'Notification API', 'No app adapter', 'Notification delivery can support push or campaigns; it is not a human-agent inbox.'),
-  provider('local-synthetic', 'Built-in demonstration tools', ['email', 'sms', 'voice', 'chat', 'mail'], 'Existing app code', 'Synthetic queue and practice controls', 'Enables demonstrations with fictional interactions only; no external delivery or applicant inbox.'),
+  provider('local-synthetic', 'Built-in contact center', ['email', 'sms', 'voice', 'chat', 'mail'], 'Existing app code', 'Practice queue and call controls', 'Enables demonstrations with fictional interactions only; no external delivery or applicant inbox.'),
 ]);
 
 export const CONTACT_CENTER_CHANNEL_IDS = Object.freeze(CONTACT_CENTER_CHANNELS.map(({ id }) => id));

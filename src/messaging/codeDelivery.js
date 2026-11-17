@@ -11,7 +11,7 @@ const fail = (status, code, message) => { throw new AppError(status, code, messa
 const DEFAULT_POLICY = {
   enabled: true,
   revision: 1,
-  senderLabel: 'Synthetic agency',
+  senderLabel: 'Development agency',
   channels: ['email', 'sms'],
   allowedRoles: ['caseworker', 'admin'],
   cooldownSeconds: 60,
@@ -34,15 +34,15 @@ function exactFields(value, fields) {
 }
 
 function safeDestination(channel, value) {
-  if (typeof value !== 'string') fail(400, 'synthetic_destination_required', 'Use a supported synthetic destination.');
+  if (typeof value !== 'string') fail(400, 'synthetic_destination_required', 'Use a supported test destination.');
   const destination = value.trim().toLowerCase();
-  if (channel === 'email' && /^synthetic-[a-z0-9-]{1,32}@example\.invalid$/.test(destination)) return destination;
+  if (channel === 'email' && /^(?:test|synthetic)-[a-z0-9-]{1,32}@example\.invalid$/.test(destination)) return destination;
   // Twilio's documented magic test-number range. Never dispatched to a network here.
   if (channel === 'sms' && /^\+1500555000[1-9]$/.test(destination)) return destination;
-  fail(400, 'synthetic_destination_required', 'Use synthetic-[letters, digits or dashes]@example.invalid or +15005550001 through +15005550009. Real contacts are not accepted.');
+  fail(400, 'synthetic_destination_required', 'Use test-[letters, digits or dashes]@example.invalid or +15005550001 through +15005550009. Real contacts are not accepted.');
 }
 
-const mask = (row) => !row.destination ? 'Expired synthetic destination'
+const mask = (row) => !row.destination ? 'Expired test destination'
   : row.channel === 'email' ? `s•••@example.invalid · ${row.id.slice(0, 8)}` : `+1 ••• ••• ${row.destination.slice(-4)}`;
 
 export function createCodeDelivery({ db, applicantAuth, agencyId, displayName, clock = () => new Date(), provider = createSyntheticProvider() }) {
@@ -62,7 +62,7 @@ export function createCodeDelivery({ db, applicantAuth, agencyId, displayName, c
   }
 
   function permitted(user, settings = policy()) {
-    if (!settings.enabled) fail(403, 'delivery_disabled', 'Synthetic code delivery is disabled for this agency.');
+    if (!settings.enabled) fail(403, 'delivery_disabled', 'Practice code delivery is disabled for this agency.');
     if (!user || !settings.allowedRoles.includes(user.role)) fail(403, 'delivery_not_authorized', 'Your role cannot manage code delivery for this agency.');
   }
 
@@ -116,7 +116,7 @@ export function createCodeDelivery({ db, applicantAuth, agencyId, displayName, c
     if (user.role !== 'admin') fail(403, 'admin_required', 'Only an agency administrator may change delivery settings.');
     exactFields(input, ['enabled', 'senderLabel', 'channels', 'allowedRoles', ...Object.keys(POLICY_BOUNDS)]);
     const settings = { ...policy(), ...input, revision: policy().revision + 1 };
-    if (typeof settings.enabled !== 'boolean') fail(400, 'invalid_policy', 'Choose whether synthetic delivery is enabled.');
+    if (typeof settings.enabled !== 'boolean') fail(400, 'invalid_policy', 'Choose whether practice delivery is enabled.');
     if (typeof settings.senderLabel !== 'string' || !/^[^\u0000-\u001f\u007f]{1,80}$/u.test(settings.senderLabel) || !settings.senderLabel.trim()) {
       fail(400, 'invalid_policy', 'Use a sender label of 1 to 80 characters without control characters.');
     }
@@ -149,7 +149,7 @@ export function createCodeDelivery({ db, applicantAuth, agencyId, displayName, c
       fail(429, 'destination_limit', 'Withdraw an existing destination before adding another.');
     }
     if (db.prepare("SELECT 1 FROM code_delivery_destinations WHERE case_id = ? AND destination = ? AND status IN ('pending','verified')").get(caseId, value)) {
-      fail(409, 'destination_exists', 'That synthetic destination already exists for this case.');
+      fail(409, 'destination_exists', 'That test destination already exists for this case.');
     }
     const id = randomUUID();
     withTransaction(db, () => {
@@ -165,7 +165,7 @@ export function createCodeDelivery({ db, applicantAuth, agencyId, displayName, c
     permitted(user);
     exactFields(input, ['identityVerified', 'destinationVerified', 'consentGranted', 'consentVersion']);
     if (input.identityVerified !== true || input.destinationVerified !== true || input.consentGranted !== true || input.consentVersion !== policy().consentVersion) {
-      fail(400, 'verification_required', 'Confirm synthetic identity, destination verification, and the current consent wording.');
+      fail(400, 'verification_required', 'Confirm test identity, destination verification, and the current consent wording.');
     }
     expireContacts();
     const contact = destination(caseId, id);
@@ -199,7 +199,7 @@ export function createCodeDelivery({ db, applicantAuth, agencyId, displayName, c
     if (db.prepare('SELECT 1 FROM code_deliveries WHERE case_id = ? AND created_at > ?').get(caseId, cooldown)
       || recent.filter((r) => r.case_id === caseId || r.destination_hash === destinationHash).length >= settings.caseLimit
       || recent.filter((r) => r.actor_id === user.id).length >= settings.staffLimit || recent.length >= settings.agencyLimit) {
-      fail(429, 'delivery_rate_limited', 'The synthetic delivery limit was reached. Wait before issuing another code.');
+      fail(429, 'delivery_rate_limited', 'The practice delivery limit was reached. Wait before issuing another code.');
     }
     return destinationHash;
   }
@@ -209,7 +209,7 @@ export function createCodeDelivery({ db, applicantAuth, agencyId, displayName, c
     exactFields(input, ['destinationId', 'idempotencyKey', 'confirmed', 'scenario', 'policyRevision']);
     if (typeof input.idempotencyKey !== 'string' || !UUID.test(input.idempotencyKey)) fail(400, 'invalid_operation_key', 'Use a new delivery operation key.');
     if (input.confirmed !== true || !['delivered', 'failure', 'timeout'].includes(input.scenario) || !Number.isSafeInteger(input.policyRevision)) {
-      fail(400, 'delivery_confirmation_required', 'Confirm this synthetic send and choose a supported simulation outcome.');
+      fail(400, 'delivery_confirmation_required', 'Confirm this practice send and choose a supported simulation outcome.');
     }
     const operationKey = hash(`${agencyId}:${input.idempotencyKey}`);
     const requestHash = hash(JSON.stringify([caseId, input.destinationId, input.scenario, input.policyRevision, user.id]));
