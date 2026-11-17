@@ -259,6 +259,8 @@ test('a new guidance item can replace withdrawn guidance after its own independe
 
 test('support work is synthetic, persists history and gates sensitive details on staff-specific verification', (t) => {
   const f = fixture('agency-one');
+  // Short digit sequences can legitimately occur in UUIDs and audit hashes.
+  const rejectedCode = 'rejected-support-code-must-not-reach-storage';
   t.after(() => f.db.close());
   const item = f.service.create({
     channel: 'email', category: 'private_case', language: 'es', accessibility: 'large_print', contactFixture: 'email_fixture',
@@ -285,7 +287,7 @@ test('support work is synthetic, persists history and gates sensitive details on
     channel: 'sms', category: 'general', language: 'en', accessibility: 'standard', contactFixture: 'none', body: 'case details',
   }, f.worker), { status: 400 });
   assert.throws(() => f.service.create({
-    channel: 'chat', category: 'general', language: 'en', accessibility: 'standard', contactFixture: 'none', code: '1234',
+    channel: 'chat', category: 'general', language: 'en', accessibility: 'standard', contactFixture: 'none', code: rejectedCode,
   }, f.worker), { status: 400 });
   assert.throws(() => f.service.create({
     channel: 'email', category: 'security_credential', language: 'en', accessibility: 'standard', contactFixture: 'none',
@@ -293,7 +295,7 @@ test('support work is synthetic, persists history and gates sensitive details on
   const stored = JSON.stringify(f.db.prepare('SELECT * FROM support_history').all())
     + JSON.stringify(f.db.prepare('SELECT * FROM audit_log WHERE event LIKE \'support.%\'').all());
   assert.ok(!stored.includes('case details'));
-  assert.ok(!stored.includes('1234'));
+  assert.ok(!stored.includes(rejectedCode), 'rejected credentials must not appear in support history or audits');
   assert.equal(verifyAuditLog(f.db).ok, true);
 });
 
