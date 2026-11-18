@@ -19,3 +19,16 @@ engineering findings to be handled in the active build task.
 
 **How to apply:** Implement and verify the safe findings inline, preserve
 user-approved capabilities, and clearly retain only the decision-gated blocker.
+
+For older suggested task drafts:
+
+**Rule:** The agent's follow-up-retraction action applies only to proposals
+created from the currently assigned task. Do not treat it as a general archive
+operation for drafts created by other tasks.
+
+**Why:** A scope mismatch is rejected without changing those draft records, so
+claiming they were cleared would leave the task board misleading.
+
+**How to apply:** Verify the exact task refs and states before and after an
+archive attempt. If the supported action rejects unrelated drafts, stop and
+direct the owner to archive them in the task board.
