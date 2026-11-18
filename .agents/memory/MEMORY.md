@@ -19,3 +19,4 @@
 - [Development account access](development-account-access.md) — Use real Clerk identities and select shared-preview agencies after sign-in.
 - [Miro table updates](miro-native-document-sync.md) — Preserve existing widget, field, and row IDs when editing native tables; verify rendered document bounds after writes.
 - [Case lifecycle boundaries](case-lifecycle-boundaries.md) — Filing, requests, human determinations and authority acceptance are distinct; preserve their administrative meaning.
+- [Contributor and authorship boundaries](contributor-authorship.md) — This project has one human maintainer and Replit Agent; Git attribution doesn't identify who produced or reviewed code.
