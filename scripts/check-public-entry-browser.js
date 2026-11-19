@@ -32,6 +32,7 @@ try {
   assert.ok(entry.agencies.some((agency) => agency.agencyId === 'synthetic-demo' && agency.previewEntry === true));
   await browser.evaluate("document.querySelector('a[href=\"/resident\"]').click()");
   await browser.wait("location.pathname === '/home.html' && document.querySelector('#agency-destination')?.value === '/resident'");
+  await browser.wait("document.activeElement.id === 'agency-choice'");
   assert.equal(await browser.evaluate('document.activeElement.id'), 'agency-choice');
   await browser.evaluate(`(() => {
     const agency = document.querySelector('#agency-choice');
@@ -175,6 +176,72 @@ try {
   assert.equal(await residentBrowser.evaluate('location.pathname'), '/',
     'The resident WorkspaceEntry must remain available at the root after agency selection');
   const scopedResidentEntry = await residentBrowser.evaluate("fetch('/api/entry').then(r=>r.json())");
+  const selectedEntry = await browser.evaluate(`fetch('/api/entry').then(r=>r.json()).then(entry=>({
+    currentAgencyId: entry.currentAgencyId, membership: entry.membership
+  }))`);
+  assert.equal(selectedEntry.currentAgencyId, account.agencyId,
+    'The authenticated WorkspaceEntry must have the expected agency context before switching accounts');
+  assert.ok(selectedEntry.membership, 'The signed-in test identity must have an agency membership');
+
+  await browser.evaluate(`[...document.querySelectorAll('button')]
+    .find((button) => button.textContent.trim() === 'Switch account').click()`);
+  await browser.wait(`(location.pathname === '/sign-in' && window.Clerk?.loaded && !window.Clerk.user)
+    || document.querySelector('#identity-heading')?.textContent.trim() === 'Signed out'
+    || document.querySelector('.workspace-account ~ [role="status"]')`);
+  const switchedState = await browser.evaluate(`({
+    pathname: location.pathname,
+    clerkLoaded: Boolean(window.Clerk?.loaded),
+    clerkSignedIn: Boolean(window.Clerk?.user),
+    identity: document.querySelector('#identity-heading')?.textContent.trim() ?? null,
+    status: document.querySelector('.workspace-account ~ [role="status"]')?.textContent.trim() ?? null
+  })`);
+  assert.equal(switchedState.clerkSignedIn, false,
+    `Switch account did not clear the Clerk identity: ${JSON.stringify(switchedState)}`);
+  assert.ok(['/','/sign-in'].includes(switchedState.pathname),
+    `Switch account navigated to an unexpected page: ${JSON.stringify(switchedState)}`);
+  assert.equal(await browser.evaluate("fetch('/api/entry').then(r=>r.json()).then(entry=>entry.clerkSignedIn)"),
+    false, 'Switch account must end the Clerk identity');
+
+  if (switchedState.pathname !== '/sign-in') await browser.navigate(`${origin}/sign-in`);
+  await browser.wait(`window.Clerk?.loaded
+    && !window.Clerk.user
+    && document.querySelector('input[type="email"], input[name*="identifier"]')
+    && document.querySelector('#development-code')
+    && /sign in/i.test(document.body.innerText)`);
+  assert.equal(await browser.evaluate('location.pathname'), '/sign-in');
+  assert.equal(await browser.evaluate(`Boolean(document.querySelector('input[type="email"], input[name*="identifier"]')
+    ?.closest('form'))`), true, 'Switch account must leave the secure Clerk sign-in page available');
+
+  await browser.navigate(`${origin}/`);
+  await browser.wait(`location.pathname === '/'
+    && document.querySelector('#hero-title')
+    && document.querySelector('#agency-choice')`);
+  const returnedRoot = await browser.evaluate(`(async () => {
+    const entry = await fetch('/api/entry').then((response) => response.json());
+    return {
+      clerkSignedIn: Boolean(window.Clerk?.user),
+      clerkEntrySignedIn: entry.clerkSignedIn,
+      currentAgencyId: entry.currentAgencyId,
+      publicAgencyChoice: document.querySelector('#agency-choice')?.value ?? null,
+      workspaceAgencyChoice: document.querySelector('#workspace-agency')?.value ?? null,
+      identity: document.querySelector('#identity-heading')?.textContent.trim() ?? null
+    };
+  })()`);
+  assert.deepEqual({
+    clerkSignedIn: returnedRoot.clerkSignedIn,
+    clerkEntrySignedIn: returnedRoot.clerkEntrySignedIn,
+    currentAgencyId: returnedRoot.currentAgencyId,
+  }, { clerkSignedIn: false, clerkEntrySignedIn: false, currentAgencyId: null },
+    'Returning to / must not restore the previous identity or agency selection');
+  for (const selectedAgency of [returnedRoot.publicAgencyChoice, returnedRoot.workspaceAgencyChoice]) {
+    if (selectedAgency !== null) assert.equal(selectedAgency, '',
+      'A root agency chooser must not restore the prior selection after switching accounts');
+  }
+  assert.equal(returnedRoot.identity?.includes(expectedIdentity) ?? false, false,
+    'The previous identity must not appear in the signed-out root view');
+  assert.equal(await browser.evaluate(`document.body.innerText.includes(${JSON.stringify(expectedIdentity)})`),
+    false, 'The previous identity must not remain visible after returning to /');
+
   assert.equal(scopedResidentEntry.currentAgencyId, 'california-demo');
   assert.equal(scopedResidentEntry.membership, null);
   assert.equal(scopedResidentEntry.isPlatformOwner, false);
@@ -198,7 +265,7 @@ try {
 
   assert.equal(browser.exceptions.length, 0, browser.exceptions.join('\n'));
   assert.equal(residentBrowser.exceptions.length, 0, residentBrowser.exceptions.join('\n'));
-  console.log('Public handoffs, authenticated staff and resident WorkspaceEntry at /, resident-safe agency actions, and staff API denials passed.');
+  console.log('Public handoffs, authenticated staff and resident roots, account switching, and resident-safe staff access checks passed.');
 } finally {
   try {
     if (await browser.evaluate('Boolean(window.Clerk?.user)')) {
