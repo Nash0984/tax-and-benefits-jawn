@@ -50,12 +50,18 @@ viewports, the page's heading and control semantics, keyboard focus, and the
 browser accessibility tree. This is a focused usability review, not an
 accessibility certification.
 
-### Confirmed barriers
+### Contrast findings and remediation
 
-- The small “Agency staff tools” role label uses `#7a897e` on `#fbfcf8`
-  (3.57:1 contrast). The numbered route markers use `#8b9b8e` on `#f5f6ef`
-  (2.69:1). Both are normal-size text below the 4.5:1 WCAG AA text-contrast
-  threshold. The route numbers are faint and the role label is harder to read.
+- The initial “Agency staff tools” role label (`#7a897e` on `#fbfcf8`,
+  3.57:1) and numbered route markers (`#8b9b8e` on `#f5f6ef`, 2.69:1) were
+  below the 4.5:1 WCAG AA threshold for normal-size text.
+- Both treatments now use the existing `--home-ink` token (`#253630`). The
+  role label reaches 12.36:1 on the regular `#fbfcf8` surface. Route numbers
+  reach 11.71:1 on the featured `#f5f6ef` surface and 12.36:1 on regular
+  `#fbfcf8` route rows.
+- These results are the same in shared and agency-branded landing-page themes:
+  the landing page can change agency primary/accent colors, but these text and
+  surface tokens remain unchanged. No unrelated branding colors were changed.
 
 ### Checked successfully in the browser
 
