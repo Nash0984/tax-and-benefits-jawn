@@ -29,7 +29,6 @@ test('current entry points do not repeat known obsolete platform assertions', ()
 });
 
 test('archived instructions and service-specific restrictions have explicit scope', () => {
-  assert.match(read('handoff-income-verification-screens.md'), /Archive, not active instructions/);
   assert.match(read('CLAUDE.md'), /Historical strategy context/);
   assert.match(read('.jules/bolt.md'), /Historical performance notes/);
   assert.match(read('.jules/sentinel.md'), /Historical security notes/);

@@ -16,7 +16,7 @@ not persistent claims about present access or configuration.
 - `src/platform/ruleSourceCatalog.js` and its tests preserve prior portfolio and Google Drive inventories. Treat each repository, file version, verification tier, and transfer status separately; catalog presence does not mean code was copied or a rule was approved.
 - `docs/research/portfolio-evidence-ledger.md` records the current GitHub CLI and Drive evidence snapshot and links to the existing `apsllccode` capability atlas, source map, and manifests. `docs/research/portfolio-capability-map.md` is a short navigation layer over that work, not a duplicate master inventory. Both explicitly preserve the prior review's unassessed entries and incomplete account-wide coverage.
 - `.agents/memory/MEMORY.md` indexes durable agent lessons in focused topic files. It is not a substitute for current code or project instructions.
-- The project task list is the current task-status record. `handoff-income-verification-screens.md` is a historical handoff from 2026-11-09, not the current source of truth.
+- The project task list is the current task-status record. Git history preserves older handoff notes as historical context; they are not the current source of truth.
 - `docs/engineering/code-professionalization-inventory.md` is the existing focused code-structure inventory. Reuse it for prior file-boundary review rather than repeating that inventory.
 
 ## Which source answers which question
