@@ -42,6 +42,44 @@ records. Do not create a database schema for static design documents.
 - Inspect multiple real public and authenticated screens; label isolated test
   fixtures separately and state any unverified role.
 
+## Focused public landing-page accessibility review
+
+Reviewed 2026-11-19 on the running anonymous shared preview at `/home.html`.
+The review covered 390 × 844, 768 × 1024, and 1440 × 1000 CSS-pixel
+viewports, the page's heading and control semantics, keyboard focus, and the
+browser accessibility tree. This is a focused usability review, not an
+accessibility certification.
+
+### Confirmed barriers
+
+- The small “Agency staff tools” role label uses `#7a897e` on `#fbfcf8`
+  (3.57:1 contrast). The numbered route markers use `#8b9b8e` on `#f5f6ef`
+  (2.69:1). Both are normal-size text below the 4.5:1 WCAG AA text-contrast
+  threshold. The route numbers are faint and the role label is harder to read.
+
+### Checked successfully in the browser
+
+- The page had no horizontal overflow at the three tested viewport widths.
+- Tab reaches a visible “Skip to main content” link first; activating it moves
+  to the main content, and the next Tab reaches the first main action.
+- The agency and destination controls have visible associated labels. Their
+  native selects can be changed by keyboard, and selecting an available agency
+  enables the continue button.
+- The heading sequence starts with one level-one heading and uses level-two
+  section headings and level-three item headings. Dynamic agency and route
+  messages appear in polite status live regions in the accessibility tree.
+
+### Needs assistive-technology user review
+
+- The browser exposed the status regions and their updated text, but no screen
+  reader was used. Whether agency loading, route errors, or handoff status
+  changes are announced at a useful time and in a useful order remains
+  unverified. Have screen-reader users test these updates and the complete
+  heading, landmark, link, and select experience on desktop and mobile.
+- Text resizing/zoom, forced-colors mode, and touch-screen-reader operation were
+  not tested. The sampled contrast values do not represent an exhaustive audit
+  of every text/background pairing.
+
 ## Efficient continuation
 
 Start with the existing brand index and targeted path searches. Reuse prior
