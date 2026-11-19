@@ -109,9 +109,7 @@ signOutButton.addEventListener('click', async () => {
 async function start() {
 try {
 const session = await api('/api/person/session');
-applyAgencyBranding(session);
-document.getElementById('agency-title').textContent = `${session.agencyName} consent`;
-document.title = `${session.agencyName} consent`;
+applyAgencyBranding(session, { pageLabel: 'Consent' });
 document.getElementById('help-line').textContent = helpContactText(session.helpPhone);
 if (session.person) await showConsents().catch(() => signInView());
 else signInView();

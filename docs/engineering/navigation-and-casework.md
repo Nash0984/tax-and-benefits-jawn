@@ -36,7 +36,7 @@ when displayed. Historical records must not be rewritten just to change wording.
 | Partner | `/partner.html` | Registered partner identity, signed evidence and applicable consent; receipt means evidence received for staff review, not accepted eligibility or authority filing. |
 | Caseworker/reviewer | `/caseworker.html`, `/program-cases.html`, `/review.html` | Agency staff grant; income review, source-bound program checks, renewal/change queues, evidence review, information requests, signed partner review and explicit human determinations. |
 | Support staff | `/support.html` | Agency staff grant; existing queues, contacts, appointments, referrals and follow-up, with a direct path to program renewal/change casework. Administrative controls remain guarded. |
-| Agency administrator | `/staff-management.html`, `/policy-admin.html`, `/program-policy.html`, `/ai-provider-settings.html` | Admin grant; staff invitations, tested/versioned policy and model routing. Agency ownership is not platform ownership. |
+| Agency administrator | `/staff-management.html`, `/agency-branding.html`, `/policy-admin.html`, `/program-policy.html`, `/ai-provider-settings.html` | Admin grant; staff invitations, versioned agency identity, tested/versioned policy and model routing. Agency ownership is not platform ownership. |
 | Platform owner | `/platform-owner.html` | Separate platform grant; workspace access, communications, rule/source registries and access history. Agency entry remains explicitly audited and time-limited. |
 
 The public directory and shared navigation retain paths to specialist work;

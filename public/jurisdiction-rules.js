@@ -65,8 +65,7 @@ document.getElementById('screen-form').addEventListener('submit', async (event) 
 
 try {
   const session = await api('/api/session');
-  applyAgencyBranding(session);
-  document.getElementById('agency-title').textContent = `${session.agencyName} · Dated rules`;
+  applyAgencyBranding(session, { pageLabel: 'Dated rules' });
   const network = await api('/api/demo/network');
   document.getElementById('network-list').replaceChildren(
     h('p', { id: 'jurisdiction-count' }, `${network.agencies.length} development jurisdictions configured.`),

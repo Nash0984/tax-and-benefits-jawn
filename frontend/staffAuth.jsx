@@ -176,12 +176,32 @@ function Access({ setup = false }) {
 function ClerkProviderWithRoutes({ renderPages }) {
   const [authPath, setLocation] = useLocation();
   const [agency, setAgency] = useState(null);
-  useEffect(() => { api('/api/session').then(setAgency).catch(() => {}); }, []);
+  const brandTitle = agency?.branding?.brandTitle || agency?.agencyName || 'Benefits and services';
+  const rawLogo = agency?.branding?.logoUrl;
+  const logoImageUrl = rawLogo === '/logo.svg' ? `${window.location.origin}/logo.svg`
+    : typeof rawLogo === 'string' && /^data:image\/png;base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(rawLogo)
+      ? rawLogo : null;
+  useEffect(() => {
+    let active = true;
+    api('/api/session').then((current) => {
+      if (!active) return;
+      setAgency(current);
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon) {
+        const logo = current?.branding?.logoUrl;
+        const safeLogo = logo === '/logo.svg'
+          || (typeof logo === 'string' && /^data:image\/png;base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(logo))
+          ? logo : 'data:,';
+        favicon.setAttribute('href', safeLogo);
+      }
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     const purpose = authPath.startsWith('/sign-up') ? 'Create identity'
       : authPath.startsWith('/sign-in') ? 'Sign in' : 'Benefits and services';
-    document.title = `${agency?.agencyName || 'Benefits and services'} · ${purpose}`;
-  }, [agency?.agencyName, authPath]);
+    document.title = `${brandTitle} · ${purpose}`;
+  }, [brandTitle, authPath]);
   const sharedTheme = getComputedStyle(document.documentElement);
   const token = (name, fallback) => sharedTheme.getPropertyValue(name).trim() || fallback;
   const ink = token('--ink', '#253630');
@@ -189,7 +209,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
   const authPrimary = agency?.branding?.primaryColor || token('--primary', '#276253');
   const appearance = {
     theme: shadcn,
-    options: { logoPlacement: 'inside', logoLinkUrl: basePath || '/', logoImageUrl: `${window.location.origin}${basePath}/logo.svg` },
+    options: { logoPlacement: 'inside', logoLinkUrl: basePath || '/', ...(logoImageUrl ? { logoImageUrl } : {}) },
     variables: {
       colorPrimary: authPrimary, colorForeground: ink, colorMutedForeground: muted,
       colorDanger: token('--error', '#963f36'), colorBackground: token('--paper', '#fbfcf8'),
@@ -212,7 +232,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
         border: `1px solid ${token('--line-strong', '#758a7e')}` },
       socialButtonsBlockButton: { minHeight: '44px' },
       formButtonPrimary: { minHeight: '44px', color: '#FFFFFF' },
-      logoBox: { height: '48px', ...(agency?.agencyId ? { display: 'none' } : {}) },
+      logoBox: { height: '48px', ...(!logoImageUrl ? { display: 'none' } : {}) },
       logoImage: { height: '48px', width: '160px', maxHeight: '48px', objectFit: 'contain' },
     },
   };
@@ -234,7 +254,11 @@ function ClerkProviderWithRoutes({ renderPages }) {
   >
     <SessionBridge />
     {renderPages && <div className="applicant-shell" style={agencyTheme(agency)}>
-      <header className="banner"><div className="banner-inner"><div className="banner-title">{agency?.agencyName || 'JAWN'} · Benefits and services</div></div></header>
+      <header className="banner"><div className="banner-inner"><div className="banner-title">
+        {logoImageUrl && <img className="agency-brand-logo" src={logoImageUrl} alt="" aria-hidden="true" />}
+        <span className="agency-brand-title">{brandTitle}</span>
+        {agency?.branding?.attributionText && <span className="agency-brand-attribution">{agency.branding.attributionText}</span>}
+      </div></div></header>
       {agencyDemoNotice(agency) && <p className="agency-demo-notice" role="note">{agencyDemoNotice(agency)} {agency?.jurisdictionIncomeRulesAvailable && <a href="/jurisdiction-rules.html">View jurisdiction rules.</a>}</p>}
       <main className="applicant auth-main content-shell">
         <Switch>

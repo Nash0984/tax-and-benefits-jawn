@@ -26,14 +26,54 @@ async function getJson(path, options = {}) {
 }
 
 function setAgencyTheme(session) {
-  const agencyName = typeof session?.agencyName === 'string' ? session.agencyName.trim().slice(0, 100) : '';
-  if (agencyName) {
-    brandName.textContent = `${agencyName} · Benefits and Services`;
-    document.title = `${agencyName} · Benefits and Services`;
+  const branding = session?.branding;
+  const agencyName = typeof branding?.agencyDisplayName === 'string' ? branding.agencyDisplayName.trim().slice(0, 100)
+    : typeof session?.agencyName === 'string' ? session.agencyName.trim().slice(0, 100) : '';
+  const brandTitle = typeof branding?.brandTitle === 'string' ? branding.brandTitle
+    : agencyName ? `${agencyName} · Benefits and Services` : 'Benefits and Services';
+  if (brandTitle) {
+    brandName.textContent = brandTitle;
+    document.title = `${brandTitle} · Public information and services`;
+    const favicon = document.querySelector('link[rel="icon"]');
+    const logoUrl = branding?.logoUrl;
+    favicon?.setAttribute('href', session?.agencyId && typeof logoUrl === 'string'
+      && (logoUrl === '/logo.svg' || /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(logoUrl)) ? logoUrl : 'data:,');
+    document.querySelectorAll('.home-page .brand').forEach((link) => {
+      const existingMark = link.querySelector('.brand-mark');
+      if (session?.agencyId && !logoUrl) existingMark?.remove();
+      let image = link.querySelector('.agency-brand-logo');
+      if (session?.agencyId && typeof logoUrl === 'string'
+        && (logoUrl === '/logo.svg' || /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(logoUrl))) {
+        if (!image) {
+          image = document.createElement('img');
+          image.className = 'agency-brand-logo';
+          image.alt = '';
+          image.setAttribute('aria-hidden', 'true');
+          link.prepend(image);
+        }
+        image.src = logoUrl;
+      } else {
+        image?.remove();
+      }
+      const label = link.querySelector('#home-brand-name') || link.querySelector('span:not(.brand-mark)');
+      if (label) label.textContent = brandTitle;
+      link.setAttribute('aria-label', `${brandTitle} home`);
+      let attribution = link.querySelector('.home-brand-attribution');
+      if (branding?.attributionText) {
+        if (!attribution) {
+          attribution = document.createElement('span');
+          attribution.className = 'home-brand-attribution';
+          link.append(attribution);
+        }
+        attribution.textContent = branding.attributionText;
+      } else {
+        attribution?.remove();
+      }
+    });
   }
 
-  const primary = session?.branding?.primaryColor;
-  const accent = session?.branding?.accentColor;
+  const primary = branding?.primaryColor;
+  const accent = branding?.accentColor;
   if (!/^#[\da-f]{6}$/i.test(primary ?? '') || !/^#[\da-f]{6}$/i.test(accent ?? '')) return;
   const channels = primary.slice(1).match(/../g).map((part) => Number.parseInt(part, 16));
   const hex = (values) => `#${values.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('')}`;

@@ -58,7 +58,7 @@ export function createResidentAccounts({
     return row
       ? {
           agencyId,
-          agencyName,
+          agencyName: typeof agencyName === 'function' ? agencyName() : agencyName,
           jurisdictionCode,
           createdAt: row.created_at,
         }

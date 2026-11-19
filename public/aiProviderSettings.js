@@ -144,7 +144,6 @@ async function loadSettings() {
     state.tasks = result.tasks;
     state.profiles = result.policy.profiles;
     state.taskRoutes = { ...result.policy.taskRoutes };
-    document.getElementById('agency-title').textContent = `${result.agencyId} provider settings`;
     document.getElementById('execution-notice').textContent = result.notice;
     render();
   } catch (error) {
@@ -204,11 +203,10 @@ form.addEventListener('submit', async (event) => {
 
 wireSignOut(document.getElementById('sign-out'));
 const session = await requireStaff();
-applyAgencyBranding(session);
+applyAgencyBranding(session, { pageLabel: 'Provider settings' });
 document.getElementById('settings-actor').textContent = session.user.isOwner
   ? `${session.user.displayName} · Agency owner`
   : `${session.user.displayName} · Agency administrator`;
-document.title = `${session.agencyName} provider settings`;
 loading.hidden = true;
 page.hidden = false;
 if (session.user.role !== 'admin') {

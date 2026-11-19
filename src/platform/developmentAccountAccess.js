@@ -34,7 +34,7 @@ export function registerDevelopmentAccountAccess({
     return { status: 200, body: {
       codeLifetimeSeconds: LIFETIME_SECONDS,
       agencies: [...agencies.values()].filter((agency) => agency.profile.environment === 'synthetic')
-        .map((agency) => ({ agencyId: agency.agencyId, displayName: agency.profile.displayName,
+        .map((agency) => ({ agencyId: agency.agencyId, displayName: agency.agencyBranding?.get().agencyDisplayName ?? agency.profile.displayName,
           accounts: accounts(agency).map(({ kind, label, username, disabled }) => ({ kind, label, username, disabled })) })),
     } };
   });
@@ -81,7 +81,9 @@ export function registerDevelopmentAccountAccess({
       throw error;
     }
     return { status: 200, headers: { 'Cache-Control': 'no-store', Pragma: 'no-cache' }, body: {
-      code: issued.token, expiresAt: details.expiresAt, agencyName: agency.profile.displayName, roleLabel: account.label,
+      code: issued.token, expiresAt: details.expiresAt,
+      agencyName: agency.agencyBranding?.get().agencyDisplayName ?? agency.profile.displayName,
+      roleLabel: account.label,
     } };
   });
 }

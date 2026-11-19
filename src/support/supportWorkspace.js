@@ -314,7 +314,8 @@ export function createSupportWorkspace({
     permitted(user);
     expire();
     return {
-      agencyName, mode: 'synthetic', liveEnabled: false, recordingEnabled: false,
+      agencyName: typeof agencyName === 'function' ? agencyName() : agencyName,
+      mode: 'synthetic', liveEnabled: false, recordingEnabled: false,
       policy: policy(), canConfigure: user.role === 'admin', channels: CHANNELS, templates: TEMPLATES,
       replyContentPolicy: replyContentPolicy(user),
       liveContactApprovals: liveContactApprovals(),

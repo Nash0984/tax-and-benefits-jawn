@@ -298,9 +298,7 @@ async function staffStart() {
       if (!preselectedPackageId && validPackageId(storedPackageId)) preselectedPackageId = storedPackageId;
       sessionStorage.removeItem(packageSelectionKey);
     } catch { /* Selection is optional after successful staff authentication. */ }
-    applyAgencyBranding(session);
-    const agency = session.agencyName || session.agency?.name;
-    if (agency) document.getElementById('agency-title').textContent = `${agency} · Program cases`;
+    applyAgencyBranding(session, { pageLabel: 'Program cases' });
     document.getElementById('caseworker-name').textContent = session.user?.name || session.user?.email || '';
     document.getElementById('policy-link').hidden = false;
     if (!staffSignoutWired) {
@@ -383,8 +381,7 @@ async function applicantStart() {
   signOut.addEventListener('click', applicantSignOut);
   try {
     const session = await api('/api/person/session');
-    applyAgencyBranding(session);
-    if (session?.agencyName) document.getElementById('agency-title').textContent = `${session.agencyName} · Your cases`;
+    applyAgencyBranding(session, { pageLabel: 'Your cases' });
     applicantPerson = session?.person || null;
     if (!applicantPerson) {
       renderRail();

@@ -234,8 +234,7 @@ async function refresh() {
 }
 
 const session = await api('/api/session');
-applyAgencyBranding(session);
-$('agency-title').textContent = `${session.agencyName} Policy control`;
+applyAgencyBranding(session, { pageLabel: 'Policy control' });
 $('stage-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   try {

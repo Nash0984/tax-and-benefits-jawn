@@ -7,8 +7,7 @@ const input = (id, props) => h('input', { class: 'input input-wide', id, name: i
 
 try {
   const session = await api('/api/session');
-  applyAgencyBranding(session);
-  document.getElementById('agency-title').textContent = `${session.agencyName} owner setup`;
+  applyAgencyBranding(session, { pageLabel: 'Owner setup' });
   if (!session.ownerSetupRequired) {
     app.replaceChildren(h('h1', {}, 'Owner setup is complete'), h('p', {}, 'This agency already has an owner. No additional owner can be registered.'),
       h('a', { href: '/signin.html' }, 'Go to staff sign-in'));

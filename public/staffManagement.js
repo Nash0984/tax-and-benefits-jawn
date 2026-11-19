@@ -211,14 +211,12 @@ async function start() {
     return;
   }
 
-  applyAgencyBranding(session);
+  applyAgencyBranding(session, { pageLabel: 'Staff management' });
   state.actor = session.user;
   document.getElementById('staff-loading').hidden = true;
   document.getElementById('staff-page').hidden = false;
   wireSignOut(document.getElementById('sign-out'));
-  document.getElementById('agency-title').textContent = `${session.agencyName} Staff`;
   document.getElementById('staff-actor').textContent = `${session.user.displayName}${session.user.isOwner ? ' · Agency owner' : ''}`;
-  document.title = `${session.agencyName} staff management`;
 
   const isOwner = session.user.isOwner === true;
   const isAdmin = session.user.role === 'admin';

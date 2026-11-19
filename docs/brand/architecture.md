@@ -1,6 +1,8 @@
 # Brand architecture and white-label presentation
 
-**Proposed; no runtime settings have changed.**
+**Runtime mode decision:** The owner approved fully white-label presentation as the
+starting mode for agency branding controls. This does not approve a shared visual
+direction from `identity.json`; the existing per-agency palette remains the default.
 
 ## Family, products and customer identity are separate
 
@@ -37,22 +39,23 @@ identifiers compatible; no bulk renaming of tables or repositories for cosmetics
 | Permissions and data | Unchanged | Unchanged | Unchanged |
 
 “Example County Services” is fictional. The visual kit's switch changes only
-illustrative presentation. It does not configure a real agency or demonstrate
-an existing runtime toggle.
+illustrative presentation. The application has a separate, administrator-only
+runtime control that resolves branding from the selected agency's isolated store.
 
 ## Resolve identity coherently
 
-Proposed resolution order: versioned system defaults → approved product
-definition → authorized agency/customer overrides → language-specific labels.
+Resolution order: agency-scoped versioned defaults → authorized agency/customer
+overrides → language-specific labels.
 Use the authenticated scope, or an explicitly validated public jurisdiction/
 agency route, to resolve branding. A browser URL parameter or a display name
 must never grant access.
 
-Persist approved theme references and the limited override fields in the
-existing agency configuration, rather than inventing a second branding database.
-Permitted fields include display names, approved logo asset references, theme
-identifier, contrast-safe brand colors and optional endorsement text. Status
-semantics, focus accessibility and legal authority are not free-form branding.
+Each agency's existing isolated database holds the versioned identity and audit
+history. Supported settings are the agency and product display names, optional
+PNG logo, fixed theme identifier, contrast-checked primary color, accent color,
+mode, and optional JAWN attribution. White-label mode rejects JAWN attribution.
+Status semantics, focus accessibility and legal authority are not free-form
+branding.
 
 Show a draft preview before activation. Save the previous valid version for
 rollback. Switching presentation mode back restores the approved family/product

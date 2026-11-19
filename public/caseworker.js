@@ -690,14 +690,12 @@ document.getElementById('verify-audit').addEventListener('click', async () => {
 
 const session = await requireStaff();
 state.canReviewDocumentAccess = session.user.role === 'admin';
-applyAgencyBranding(session);
+applyAgencyBranding(session, { pageLabel: 'Case manager' });
 wireSignOut(document.getElementById('sign-out'));
-document.getElementById('agency-title').textContent = `${session.agencyName} Case Manager`;
 document.getElementById('caseworker-name').textContent = `${session.user.displayName}${session.user.isOwner ? ' · Agency owner' : ''}`;
 document.getElementById('staff-management-link').hidden = !(session.user.isOwner || session.user.role === 'admin');
 document.getElementById('ai-provider-settings-link').hidden = session.user.role !== 'admin';
 document.getElementById('policy-control-link').hidden = session.user.role !== 'admin';
-document.title = `${session.agencyName} Case Manager`;
 queueSummary.after(h('button', { type: 'button', class: 'button button-secondary',
   onclick: () => run(async () => { await refresh(); }) }, 'Refresh queue'));
 

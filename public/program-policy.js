@@ -326,9 +326,8 @@ async function loadPolicies() {
 async function load() {
   try {
     session = await requireStaff();
-    applyAgencyBranding(session);
+    applyAgencyBranding(session, { pageLabel: 'Program policy' });
     const agency = session.agencyName || session.agency?.name;
-    if (agency) $('agency-title').textContent = `${agency} · Program policy`;
     $('staff-name').textContent = session.user?.name || session.user?.email || '';
     wireSignOut($('sign-out'));
     if (!isAdmin()) {

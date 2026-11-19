@@ -117,7 +117,7 @@ export async function startTestServer({
             voice: { name: 'Phone/SMS provider', status: 'not_connected' },
           },
           contactCenter: {
-            source: 'JAWN', status: 'adapted', mode: 'synthetic',
+            source: 'Built-in contact-center controls', status: 'adapted', mode: 'synthetic',
             capabilities: [
               'practice_queue', 'hold_resume', 'warm_transfer', 'call_end',
               'callback_reminders', 'draft_guidance', 'compliance_status', 'synthetic_performance',

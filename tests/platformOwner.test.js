@@ -186,8 +186,29 @@ test('audited owner access selects only its approved agency; ordinary users and 
     ...settings.policy, revision: settings.revision, clientReference: 'synthetic-owner-change',
   } });
   assert.equal(updated.status, 200);
+  const initialBranding = (await app.call('/api/admin/agency-branding', { as: access.cookie })).json;
+  const branded = await app.call('/api/admin/agency-branding', {
+    as: access.cookie,
+    method: 'PUT',
+    body: {
+      version: initialBranding.version,
+      mode: 'white',
+      agencyDisplayName: 'Pennsylvania Public Services',
+      productName: 'Local Benefits',
+      themeId: 'agency-colors-v1',
+      primaryColor: '#005EA8',
+      accentColor: '#FFBE2E',
+      jawnAttribution: false,
+      logoDataUrl: '',
+    },
+  });
+  assert.equal(branded.status, 200, branded.text);
+  assert.equal((await app.call('/api/session', { as: access.cookie })).json.branding.brandTitle,
+    'Pennsylvania Public Services · Local Benefits');
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM ai_provider_policy').get().n, 0);
   assert.equal(app.agencyDbs.get('synthetic-alt').prepare('SELECT COUNT(*) AS n FROM ai_provider_policy').get().n, 1);
+  assert.equal(app.agencyDbs.get('synthetic-alt')
+    .prepare('SELECT COUNT(*) AS n FROM agency_branding_versions').get().n, 2);
   assert.equal((await app.call('/api/cases', { as: access.cookie, headers: { host: 'synthetic-alt.localhost' } })).status, 403);
   app.staff.linkClerkAccount({ code: app.staff.issueClerkLink('tester', 'fixture').code }, 'user_LocalAdmin');
   app.identity('user_LocalAdmin');

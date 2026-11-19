@@ -501,7 +501,7 @@ test('authenticated HTTP routes persist support work and keep it on the agency h
   assert.equal(overview.json.communications.providers.sms.status, 'not_connected');
   assert.equal(overview.json.communications.liveDeliveryEnabled, false);
   assert.equal(overview.json.communications.callRecordingEnabled, false);
-  assert.equal(overview.json.communications.contactCenter.source, 'JAWN');
+  assert.equal(overview.json.communications.contactCenter.source, 'Built-in contact-center controls');
   assert.equal(overview.json.communications.contactCenter.mode, 'synthetic');
   assert.equal(overview.json.liveContactApprovals.length, 21);
   assert.equal(overview.json.liveContactApprovals.every((record) =>

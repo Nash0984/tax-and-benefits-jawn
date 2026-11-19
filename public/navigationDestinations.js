@@ -22,6 +22,8 @@ export const DESTINATIONS = [
     description: 'Manage contacts, appointments, referrals and follow-up work.' },
   { id: 'staff', href: '/staff-management.html', title: 'Staff and access', audience: 'admin',
     description: 'Invite staff and maintain agency roles.' },
+  { id: 'branding', href: '/agency-branding.html', title: 'Agency branding', audience: 'admin',
+    description: 'Set the public agency and service identity.' },
   { id: 'policy', href: '/policy-admin.html', title: 'Income policy', audience: 'admin',
     description: 'Test and activate dated income-policy changes.' },
   { id: 'program-policy', href: '/program-policy.html', title: 'Program policy', audience: 'admin',

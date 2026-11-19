@@ -27,6 +27,7 @@ import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
 import { createAgencyProfile } from '../eligibility/agencyProfile.js';
 import { createLegacyAgencyProfile } from '../eligibility/agencyRuntime.js';
+import { createAgencyBranding } from '../branding/agencyBranding.js';
 import { normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
 import { createCodeDelivery } from '../messaging/codeDelivery.js';
@@ -289,9 +290,17 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth,
       documentStore: input.documentStore, clock,
     });
+    const agencyBranding = createAgencyBranding({
+      db: input.db,
+      agencyId: profile.agencyId,
+      agencyDisplayName: profile.displayName,
+      branding: profile.branding,
+      clock,
+    });
     const runtime = {
       agencyId: profile.agencyId,
       profile,
+      agencyBranding,
       hostnames: Object.freeze([...input.hostnames]),
       inboundPhoneNumbers: Object.freeze([...inboundPhoneNumbers]),
       inboundSmsEnabled,
@@ -337,12 +346,12 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       db: input.db, applicantAuth: runtime.applicantAuth, agencyId: profile.agencyId, displayName: profile.displayName, clock,
     });
     runtime.residentAccounts = createResidentAccounts({
-      db: input.db, agencyId: profile.agencyId, agencyName: profile.displayName, jurisdictionCode,
+      db: input.db, agencyId: profile.agencyId, agencyName: () => agencyBranding.get().agencyDisplayName, jurisdictionCode,
       applicantAuth: runtime.applicantAuth, personAuth: agencyPersonAuth, applications: runtime.applications,
       programCases, clock,
     });
     runtime.support = createSupportWorkspace({
-      db: input.db, agencyId: profile.agencyId, agencyName: profile.displayName, clock,
+      db: input.db, agencyId: profile.agencyId, agencyName: () => agencyBranding.get().agencyDisplayName, clock,
       contentEncryptionKey: supportContentEncryptionKey,
     });
     agencies.set(profile.agencyId, runtime);
@@ -532,9 +541,9 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     identityForRequest: (request) => request.staffClerkId,
     limitSignIn: (request) => limitRequest(signIns, request),
     sessionInfo: () => ({
-      agencyId: currentRuntime().agencyId, agencyName: optionsForRequest.agencyName,
+      agencyId: currentRuntime().agencyId, agencyName: currentRuntime().agencyBranding.get().agencyDisplayName,
       stateCode: currentRuntime().profile.stateCode, environment: currentRuntime().profile.environment,
-      helpPhone: optionsForRequest.helpPhone ?? '', branding: currentRuntime().profile.branding,
+      helpPhone: optionsForRequest.helpPhone ?? '', branding: currentRuntime().agencyBranding.get(),
       programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
     }),
   });
@@ -629,7 +638,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   });
   publicRoute('GET', '/api/session', async (_match, request) => !requestScope.getStore() ? ({
     status: 200, body: {
-      agencyId: null, agencyName: 'JAWN', user: null, ownerSetupRequired: false,
+      agencyId: null, agencyName: 'Benefits and Services', user: null, ownerSetupRequired: false,
       isPlatformOwner: Boolean(platformIdentity(request)), platformAccess: null,
       sharedPreview: developmentPreview.isShared(request),
       staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
@@ -638,13 +647,13 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     status: 200,
     body: {
       agencyId: currentRuntime().agencyId,
-      agencyName: optionsForRequest.agencyName,
+      agencyName: currentRuntime().agencyBranding.get().agencyDisplayName,
       stateCode: currentRuntime().profile.stateCode,
       environment: currentRuntime().profile.environment,
       sharedPreview: developmentPreview.isShared(request),
       jurisdictionIncomeRulesAvailable: Boolean(currentRuntime().jurisdictionIncomeRules),
       helpPhone: optionsForRequest.helpPhone ?? '',
-      branding: currentRuntime().profile.branding,
+      branding: currentRuntime().agencyBranding.get(),
       programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
       user: sessionUser(request),
       isPlatformOwner: Boolean(platformIdentity(request)),
@@ -659,7 +668,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   publicRoute('GET', '/api/demo/network', async () => ({
     status: 200, body: { syntheticOnly: true, agencies: [...agencies.values()]
       .filter((agency) => agency.profile.environment === 'synthetic')
-      .map((agency) => ({ agencyName: agency.profile.displayName, stateCode: agency.profile.stateCode,
+      .map((agency) => ({ agencyName: agency.agencyBranding.get().agencyDisplayName, stateCode: agency.profile.stateCode,
         jurisdictionIncomeRulesAvailable: Boolean(agency.jurisdictionIncomeRules) })) },
   }));
   publicRoute('GET', '/api/agency/jurisdiction-income-rules', async (_match, request) => {
@@ -832,6 +841,22 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }, 'passwordChange');
   route('POST', '/api/auth/password', async (_match, request, user) => ({ status: 200, body: staffAuth.changePassword(user, await readJson(request)) }), 'passwordChange');
   adminRoute('GET', '/api/admin/staff', async () => ({ status: 200, body: { staff: staffAuth.listUsers() } }));
+  adminRoute('GET', '/api/admin/agency-branding', async () => ({
+    status: 200, body: currentRuntime().agencyBranding.get(),
+  }));
+  adminRoute('GET', '/api/admin/agency-branding/history', async () => ({
+    status: 200, body: { versions: currentRuntime().agencyBranding.history() },
+  }));
+  adminRoute('PUT', '/api/admin/agency-branding', async (_match, request) => {
+    const input = await readJson(request);
+    const user = authorize('admin', request, null, '/api/admin/agency-branding');
+    return { status: 200, body: currentRuntime().agencyBranding.update(input, `staff:${user.id}`) };
+  });
+  adminRoute('POST', '/api/admin/agency-branding/restore', async (_match, request) => {
+    const input = await readJson(request);
+    const user = authorize('admin', request, null, '/api/admin/agency-branding/restore');
+    return { status: 200, body: currentRuntime().agencyBranding.restore(input, `staff:${user.id}`) };
+  });
   adminRoute('GET', '/api/admin/staff/history', async (_match, request) => {
     const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
     if (query.getAll('before').length > 1) throw new AppError(400, 'invalid_value', 'Choose a valid history page.');

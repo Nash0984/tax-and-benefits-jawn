@@ -152,6 +152,7 @@ function renderActiveAccess(active, agencies, reasons) {
       h('p', { class: 'owner-active-note' }, 'This temporary grant expires after 15 minutes. Application consent and program rules remain in force.')),
     h('div', { class: 'owner-active-actions' },
       h('a', { class: 'button', href: '/caseworker.html' }, 'Open agency cases'),
+      h('a', { class: 'button button-secondary', href: '/agency-branding.html' }, 'Manage agency branding'),
       h('button', { class: 'button button-secondary', type: 'button', id: 'owner-exit-access' }, 'Exit audited access')),
   );
 }

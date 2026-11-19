@@ -46,9 +46,7 @@ const optionalWhole = (data, name) => (data.get(name) === '' || data.get(name) =
 const compact = (object) => Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined));
 
 const session = await api('/api/session');
-applyAgencyBranding(session);
-document.getElementById('agency-title').textContent = `${session.agencyName} Cited Rules`;
-document.title = `${session.agencyName} Cited Rules`;
+applyAgencyBranding(session, { pageLabel: 'Cited rules' });
 
 function limitsPanel() {
   const box = h('div', { 'aria-live': 'polite' });
@@ -179,7 +177,5 @@ function rulesInForcePanel() {
 }
 
 const agencySession = await api('/api/session');
-applyAgencyBranding(agencySession);
-document.getElementById('agency-title').textContent = `${agencySession.agencyName} Cited Rules`;
-document.title = `${agencySession.agencyName} Cited Rules`;
+applyAgencyBranding(agencySession, { pageLabel: 'Cited rules' });
 document.getElementById('panels').append(limitsPanel(), benefitPanel(), abawdStatusPanel(), rulesInForcePanel());

@@ -62,9 +62,7 @@ function showChange(knownPassword) {
 }
 
 const session = await api('/api/session');
-applyAgencyBranding(session);
-document.getElementById('agency-title').textContent = `${session.agencyName} staff sign in`;
-document.title = `${session.agencyName} staff sign in`;
+applyAgencyBranding(session, { pageLabel: 'Staff sign in' });
 if (session.user && !session.user.mustChangePassword) navigateToReturnPage();
 else if (session.user) showChange(undefined);
 else app.replaceChildren(h('h1', {}, 'Staff sign in'), signInForm(), ...(session.ownerSetupRequired ? [

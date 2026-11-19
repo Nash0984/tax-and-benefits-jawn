@@ -399,12 +399,10 @@ async function loadDirectory() {
     programs = directory.programs;
     families = directory.families;
     staffDirectory = Boolean(session?.user);
-    applyAgencyBranding(session);
+    applyAgencyBranding(session, { pageLabel: 'Benefits directory' });
     const agencyName = session?.agencyId && session.agencyName ? session.agencyName : '';
     const jurisdiction = /^[A-Z]{2}$/.test(session?.stateCode ?? '') ? session.stateCode : '';
     agencyJurisdiction = jurisdiction;
-    document.getElementById('agency-title').textContent = agencyName ? `${agencyName} · Benefits directory` : 'Benefits directory';
-    document.title = `${agencyName || 'Benefits'} · Program directory`;
     document.getElementById('directory-context').dataset.agencyJurisdiction = jurisdiction;
     document.getElementById('disclaimer').textContent = directory.disclaimer || 'Family coverage is informational. Use an actual listing to confirm current requirements and follow the responsible authority’s instructions.';
     const reviewed = formatDate(directory.reviewedOn);

@@ -184,9 +184,7 @@ function render() {
 async function loadRules() {
 try {
   const session = await api('/api/session');
-  applyAgencyBranding(session);
-  document.getElementById('agency-title').textContent = `${session.agencyName} · Partner portal`;
-  document.title = `${session.agencyName} · Partner evidence`;
+  applyAgencyBranding(session, { pageLabel: 'Partner portal' });
   state.rules = await api('/api/partner/rules');
   const activity = document.getElementById('h-activity');
   if (activity) activity.replaceChildren(...state.rules.activities.map((a) => h('option', { value: a.code }, `${a.label} (${a.code})`)));

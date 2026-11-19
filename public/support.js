@@ -1088,7 +1088,7 @@ function phoneCallPanel(item) {
       : assignmentBlocked ? 'Assign this phone interaction to yourself before starting or controlling its practice call.' : null;
   return h('section', { class: 'support-card', 'aria-labelledby': 'practice-call-heading' },
     h('div', { class: 'support-card-head' },
-      h('div', {}, h('h2', { id: 'practice-call-heading' }, 'Phone controls'), h('p', {}, 'Adapted from JAWN’s call-control workflow; simulation only.')),
+      h('div', {}, h('h2', { id: 'practice-call-heading' }, 'Phone controls'), h('p', {}, 'Practice-only call controls; no live calls are placed.')),
       chip(stateText, active ? 'support-chip-warn' : '')),
     reason ? h('p', { class: 'support-panel-warning' }, reason) : null,
     active && call?.state === 'practice_connected'
@@ -1320,11 +1320,9 @@ async function start() {
       h('p', {}, error.message || 'Refresh the page or sign in again.')));
     return;
   }
-  applyAgencyBranding(state.session);
+  applyAgencyBranding(state.session, { pageLabel: 'Support' });
   wireSignOut(document.getElementById('sign-out'));
-  document.getElementById('agency-title').textContent = `${state.session.agencyName} Support`;
   document.getElementById('support-actor').textContent = `${state.session.user.displayName}${state.session.user.isOwner ? ' · Agency owner' : ''}`;
-  document.title = `${state.session.agencyName} contact center`;
   loading.hidden = true;
   page.hidden = false;
   await loadWorkspace();

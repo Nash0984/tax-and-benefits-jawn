@@ -200,9 +200,7 @@ async function loadEndingSoon() {
 }
 
 const session = await requireStaff();
-applyAgencyBranding(session);
-document.getElementById('agency-title').textContent = `${session.agencyName} Partner Review`;
-document.title = `${session.agencyName} Partner Review`;
+applyAgencyBranding(session, { pageLabel: 'Partner review' });
 document.getElementById('reviewer-name').textContent = session.user.displayName;
 wireSignOut(document.getElementById('sign-out'));
 document.getElementById('page').before(h('section', { class: 'applicant', 'aria-label': 'Partner and person access' },

@@ -2,6 +2,8 @@
 import { agencyDemoNotice } from './agencyDemo.js';
 import { installHeaderNavigation, installQueueNavigation, installWorkspaceDestinations } from './workspaceNavigation.js';
 
+const BRAND_MODE = /^(jawn|cobrand|white)$/;
+
 export function helpContactText(phone) {
   const value = typeof phone === 'string' ? phone.trim() : '';
   if ((value.match(/\d/g) ?? []).length < 7) {
@@ -97,10 +99,51 @@ function darkenHex(color, factor = 0.78) {
   return `#${channels.map((channel) => Math.round(channel * factor).toString(16).padStart(2, '0')).join('')}`;
 }
 
-export function applyAgencyBranding(session) {
-  if (session?.agencyName && !document.title.startsWith(session.agencyName)) {
-    document.title = `${session.agencyName} · ${document.title.replace(/^JAWN · /, '')}`;
+function safeAgencyLogo(value) {
+  if (value === '/logo.svg') return value;
+  if (typeof value !== 'string' || value.length > 44000
+    || !/^data:image\/png;base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value)) return null;
+  return value;
+}
+
+export function agencyBrandTitle(session) {
+  return typeof session?.branding?.brandTitle === 'string' && session.branding.brandTitle.trim()
+    ? session.branding.brandTitle
+    : typeof session?.agencyName === 'string' && session.agencyName.trim()
+      ? session.agencyName
+      : 'Benefits and Services';
+}
+
+export function applyAgencyBranding(session, { pageLabel: requestedPageLabel } = {}) {
+  const branding = session?.branding;
+  const brandTitle = agencyBrandTitle(session);
+  if (brandTitle) {
+    const currentTitle = document.title;
+    const pageTitle = (requestedPageLabel ?? currentTitle)
+      .replace(/^JAWN\s*·\s*/, '')
+      .replace(new RegExp(`^${String(session.agencyName ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*·\\s*`), '')
+      .trim();
+    document.title = `${brandTitle}${pageTitle && pageTitle !== brandTitle ? ` · ${pageTitle}` : ''}`;
+    const title = document.querySelector('.banner-title:not(.owner-brand)');
+    if (title) {
+      const rawPageLabel = requestedPageLabel ?? title.dataset.brandPageLabel ?? title.textContent.trim();
+      const pageLabel = rawPageLabel
+        .replace(/^JAWN\s*·\s*/, '')
+        .replace(new RegExp(`^${String(session.agencyName ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*·\\s*`), '')
+        .trim();
+      title.dataset.brandPageLabel = pageLabel;
+      const logoUrl = safeAgencyLogo(branding?.logoUrl);
+      const logo = logoUrl ? h('img', { class: 'agency-brand-logo', src: logoUrl, alt: '', 'aria-hidden': 'true' }) : null;
+      title.replaceChildren(...[
+        logo,
+        h('span', { class: 'agency-brand-title' }, brandTitle),
+        pageLabel && pageLabel !== brandTitle ? h('span', { class: 'agency-brand-page-label' }, ` · ${pageLabel}`) : null,
+        branding?.attributionText ? h('span', { class: 'agency-brand-attribution' }, branding.attributionText) : null,
+      ].filter(Boolean));
+    }
   }
+  const favicon = document.querySelector('link[rel="icon"]');
+  if (favicon) favicon.href = safeAgencyLogo(branding?.logoUrl) ?? 'data:,';
   const header = document.querySelector('.banner-tools, #owner-header-tools');
   installWorkspaceDestinations(header, session);
   installHeaderNavigation(header);
@@ -118,8 +161,8 @@ export function applyAgencyBranding(session) {
   } else {
     demoNotice?.remove();
   }
-  const primary = session?.branding?.primaryColor;
-  const accent = session?.branding?.accentColor;
+  const primary = branding?.primaryColor;
+  const accent = branding?.accentColor;
   const colorPattern = /^#[0-9a-fA-F]{6}$/;
   if (!colorPattern.test(primary ?? '') || !colorPattern.test(accent ?? '')) return;
   let theme = document.querySelector('meta[name="theme-color"]');
@@ -142,6 +185,7 @@ export function applyAgencyBranding(session) {
   if (/^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/.test(session.agencyId ?? '')) {
     root.dataset.agencyId = session.agencyId;
   }
+  if (BRAND_MODE.test(branding?.mode ?? '')) root.dataset.brandMode = branding.mode;
 }
 
 // Staff pages call this first. A visitor who is not signed in, or who must still pick a new password, goes to the sign-in page.

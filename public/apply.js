@@ -471,11 +471,9 @@ function render() {
 }
 
 const session = await api('/api/session');
-applyAgencyBranding(session);
+applyAgencyBranding(session, { pageLabel: 'Benefits application' });
 state.agencyName = session.agencyName;
-document.getElementById('agency-title').textContent = `${session.agencyName} · Benefits application`;
 document.getElementById('help-line').textContent = helpContactText(session.helpPhone);
-document.title = `${session.agencyName} · SNAP income review`;
 
 const query = new URLSearchParams(location.search);
 const residentApplication = query.get('residentApplication');

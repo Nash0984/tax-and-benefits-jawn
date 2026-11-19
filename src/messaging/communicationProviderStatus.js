@@ -72,7 +72,7 @@ function publicStatus(status, telnyxStatus) {
       },
     },
     contactCenter: {
-      source: 'JAWN-inspired controls and built-in contact center',
+      source: 'Built-in contact-center controls',
       status: 'adapted',
       mode: 'synthetic',
       capabilities: [
