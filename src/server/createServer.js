@@ -883,6 +883,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
           code: created.link.code,
           expiresAt: created.link.expiresAt,
           accessUrl: staffAccessUrlForRequest(request, trustedHostnames, sendStaffInvite?.testOnlyAllowLocalHosts === true),
+          branding: currentRuntime().agencyBranding.get(),
         });
         logStaffInvite('staff.invitation.send_accepted', request, created.user.id);
       } catch (error) {
@@ -918,6 +919,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
         code: link.code,
         expiresAt: link.expiresAt,
         accessUrl: staffAccessUrlForRequest(request, trustedHostnames, sendStaffInvite?.testOnlyAllowLocalHosts === true),
+        branding: currentRuntime().agencyBranding.get(),
       });
       logStaffInvite('staff.invitation.send_accepted', request, target.staffUserId);
       return { status: 201, body: { sent: true, expiresAt: link.expiresAt } };

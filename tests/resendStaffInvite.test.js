@@ -9,6 +9,12 @@ const invite = {
   code,
   expiresAt: '2026-11-11T16:00:00.000Z',
   accessUrl: 'https://agency.example/staff-access',
+  branding: {
+    mode: 'white',
+    agencyDisplayName: 'Example Public Services',
+    productName: 'Benefits and Services',
+    jawnAttribution: false,
+  },
 };
 
 test('staff invite validation normalizes addresses and rejects malformed recipients', () => {
@@ -38,10 +44,76 @@ test('Resend invitations send only a one-time code and never log or return provi
   const body = JSON.parse(call[1].body);
   assert.equal(body.to, 'staff.member@example.invalid');
   assert.equal(body.from, 'no-reply@example.invalid');
-  assert.equal(body.subject, 'Set up your agency staff access');
+  assert.equal(body.subject, 'Example Public Services · Benefits and Services staff access invitation');
+  assert.match(body.text, /Example Public Services staff tools for Benefits and Services/);
+  assert.doesNotMatch(body.text, /JAWN/);
   assert.match(body.text, new RegExp(code));
   assert.match(body.text, /https:\/\/agency\.example\/staff-access/);
   assert.equal(body.html, undefined);
+});
+
+test('staff invite branding follows JAWN, co-brand, and white-label settings', async () => {
+  const sent = [];
+  const sender = createResendStaffInviteSender({
+    apiKey: 'synthetic-test-key',
+    from: 'no-reply@example.invalid',
+    fetchImpl: async (_url, options) => {
+      sent.push(JSON.parse(options.body));
+      return { ok: true };
+    },
+  });
+  const base = { ...invite, branding: undefined };
+  const modes = [
+    {
+      mode: 'jawn',
+      agencyDisplayName: 'Alpha Public Services',
+      productName: 'Food and Family Support',
+      jawnAttribution: false,
+      includes: ['JAWN', 'Alpha Public Services', 'Food and Family Support'],
+      excludes: ['Beta Public Services'],
+    },
+    {
+      mode: 'cobrand',
+      agencyDisplayName: 'Alpha Public Services',
+      productName: 'Food and Family Support',
+      jawnAttribution: true,
+      includes: ['Alpha Public Services', 'Food and Family Support', 'Powered by JAWN'],
+      excludes: ['Beta Public Services'],
+    },
+    {
+      mode: 'white',
+      agencyDisplayName: 'Beta Public Services',
+      productName: 'Local Benefits',
+      jawnAttribution: false,
+      includes: ['Beta Public Services', 'Local Benefits'],
+      excludes: ['Alpha Public Services', 'JAWN'],
+    },
+  ];
+
+  for (const branding of modes) await sender({ ...base, branding });
+  assert.equal(sent.length, modes.length);
+  for (const [index, branding] of modes.entries()) {
+    const payload = sent[index];
+    for (const phrase of branding.includes) {
+      assert.ok(`${payload.subject}\n${payload.text}`.includes(phrase), `${branding.mode} includes ${phrase}`);
+    }
+    for (const phrase of branding.excludes) {
+      assert.ok(!`${payload.subject}\n${payload.text}`.includes(phrase), `${branding.mode} excludes ${phrase}`);
+    }
+  }
+});
+
+test('staff invitations reject missing or invalid white-label branding', async () => {
+  const sender = createResendStaffInviteSender({
+    apiKey: 'synthetic-test-key',
+    from: 'no-reply@example.invalid',
+    fetchImpl: async () => ({ ok: true }),
+  });
+  await assert.rejects(sender({ ...invite, branding: undefined }), { code: 'invalid_invitation' });
+  await assert.rejects(sender({
+    ...invite,
+    branding: { ...invite.branding, mode: 'white', jawnAttribution: true },
+  }), { code: 'invalid_invitation' });
 });
 
 test('email delivery errors stay generic and missing sender configuration fails closed', async () => {

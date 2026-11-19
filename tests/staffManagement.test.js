@@ -116,6 +116,77 @@ test('administrators email one-time, email-bound staff invitations without expos
   assert.equal(verifyAuditLog(app.db).ok, true);
 });
 
+test('staff invitations use the exact agency branding selected by each request host', async (t) => {
+  const app = await clerkApp(t, { multiAgency: true });
+  const betaStaff = createStaffAuth({ db: app.agencyDbs.get('synthetic-alt') });
+  betaStaff.linkClerkAccount({
+    code: betaStaff.issueClerkLink('tester', 'test setup').code,
+  }, 'user_Admin');
+  app.identity('user_Admin');
+
+  const brand = async (host, overrides) => {
+    const current = await app.call('/api/admin/agency-branding', {
+      headers: { host }, anonymous: true,
+    });
+    assert.equal(current.status, 200, current.text);
+    const result = await app.call('/api/admin/agency-branding', {
+      method: 'PUT',
+      headers: { host },
+      anonymous: true,
+      body: {
+        version: current.json.version,
+        mode: current.json.mode,
+        agencyDisplayName: current.json.agencyDisplayName,
+        productName: current.json.productName,
+        themeId: current.json.themeId,
+        primaryColor: current.json.primaryColor,
+        accentColor: current.json.accentColor,
+        jawnAttribution: current.json.jawnAttribution,
+        logoDataUrl: current.json.logoDataUrl,
+        ...overrides,
+      },
+    });
+    assert.equal(result.status, 200, result.text);
+  };
+  await brand('synthetic-demo.localhost', {
+    mode: 'cobrand',
+    agencyDisplayName: 'Alpha Public Services',
+    productName: 'Food and Family Support',
+    jawnAttribution: true,
+  });
+  await brand('synthetic-alt.localhost', {
+    mode: 'white',
+    agencyDisplayName: 'Beta Public Services',
+    productName: 'Local Benefits',
+    jawnAttribution: false,
+  });
+
+  const inviteFor = (username, host) => app.call('/api/admin/staff', {
+    method: 'POST',
+    headers: { host },
+    anonymous: true,
+    body: grant(username),
+  });
+  const alpha = await inviteFor('alphaworker', 'synthetic-demo.localhost');
+  const beta = await inviteFor('betaworker', 'synthetic-alt.localhost');
+  assert.equal(alpha.status, 201, alpha.text);
+  assert.equal(beta.status, 201, beta.text);
+  assert.equal(app.sentStaffInvites.length, 2);
+  const [alphaInvite, betaInvite] = app.sentStaffInvites;
+  assert.equal(alphaInvite.branding.agencyDisplayName, 'Alpha Public Services');
+  assert.equal(alphaInvite.branding.productName, 'Food and Family Support');
+  assert.equal(alphaInvite.branding.mode, 'cobrand');
+  assert.equal(betaInvite.branding.agencyDisplayName, 'Beta Public Services');
+  assert.equal(betaInvite.branding.productName, 'Local Benefits');
+  assert.equal(betaInvite.branding.mode, 'white');
+  assert.equal(alphaInvite.email, 'alphaworker@example.invalid');
+  assert.equal(betaInvite.email, 'betaworker@example.invalid');
+  assert.equal(alphaInvite.code.length, 43);
+  assert.equal(betaInvite.code.length, 43);
+  assert.equal(alphaInvite.accessUrl, 'https://synthetic-demo.localhost/staff-access');
+  assert.equal(betaInvite.accessUrl, 'https://synthetic-alt.localhost/staff-access');
+});
+
 test('owner protection, exact status validation, immediate revocation and pending-code invalidation are server enforced', async (t) => {
   const app = await clerkApp(t);
   app.staff.assignOwner('tester', 'test');

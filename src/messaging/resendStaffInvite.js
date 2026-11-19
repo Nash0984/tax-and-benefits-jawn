@@ -2,6 +2,34 @@ import { createHash } from 'node:crypto';
 import { AppError } from '../errors.js';
 
 const RESEND_EMAILS_URL = 'https://api.resend.com/emails';
+const BRAND_MODES = new Set(['jawn', 'cobrand', 'white']);
+
+function staffInvitePresentation(branding) {
+  if (!branding || typeof branding !== 'object' || !BRAND_MODES.has(branding.mode)
+    || typeof branding.jawnAttribution !== 'boolean'
+    || (branding.mode === 'white' && branding.jawnAttribution)) {
+    throw new AppError(400, 'invalid_invitation', 'The staff invitation branding is unavailable.');
+  }
+  const cleanName = (value) => {
+    if (typeof value !== 'string' || !value.trim() || value.trim().length > 100) {
+      throw new AppError(400, 'invalid_invitation', 'The staff invitation branding is unavailable.');
+    }
+    return value.trim().replace(/\s+/g, ' ');
+  };
+  const agencyName = cleanName(branding.agencyDisplayName);
+  const productName = cleanName(branding.productName);
+  const brandName = branding.mode === 'jawn' ? 'JAWN' : agencyName;
+  const attribution = branding.jawnAttribution ? 'Powered by JAWN' : '';
+  const subject = branding.mode === 'jawn'
+    ? `${brandName} · ${productName} staff access invitation for ${agencyName}${attribution ? ` · ${attribution}` : ''}`
+    : `${agencyName} · ${productName} staff access invitation${attribution ? ` · ${attribution}` : ''}`;
+  const text = [
+    `You have been invited to ${agencyName} staff tools for ${productName}.`,
+    ...(branding.mode === 'jawn' ? [`${brandName} · ${productName}`] : []),
+    ...(attribution ? [attribution] : []),
+  ];
+  return { subject, text };
+}
 
 export function normalizeStaffInviteEmail(value) {
   if (typeof value !== 'string') throw new AppError(400, 'invalid_email', 'Enter a valid staff work email address.');
@@ -49,7 +77,7 @@ export function createResendStaffInviteSender({
   from = process.env.STAFF_INVITE_FROM,
   fetchImpl = globalThis.fetch,
 } = {}) {
-  const sender = async ({ email, code, expiresAt, accessUrl }) => {
+  const sender = async ({ email, code, expiresAt, accessUrl, branding }) => {
     const recipient = normalizeStaffInviteEmail(email);
     if (!sender.configured) {
       throw new AppError(503, 'staff_invites_unavailable', 'Staff invitations are unavailable until the Resend key and verified sender address are configured.');
@@ -60,8 +88,9 @@ export function createResendStaffInviteSender({
       throw new AppError(400, 'invalid_invitation', 'The staff invitation could not be prepared.');
     }
 
+    const presentation = staffInvitePresentation(branding);
     const text = [
-      'You have been invited to an agency staff portal.',
+      ...presentation.text,
       '',
       `Sign in with your own Clerk account, then open ${accessUrl}.`,
       'Enter this one-time staff access code:',
@@ -82,7 +111,7 @@ export function createResendStaffInviteSender({
         body: JSON.stringify({
           from,
           to: recipient,
-          subject: 'Set up your agency staff access',
+          subject: presentation.subject,
           text,
         }),
       });
