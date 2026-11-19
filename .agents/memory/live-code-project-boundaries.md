@@ -9,6 +9,12 @@ For portfolio-wide assessments, cover every accessible repository and nested pro
 
 Keep this imported app distinct from sibling repositories and from the individual app projects inside a monorepo. Never imply another project's feature is integrated here merely because its code is accessible.
 
+Treat the current Replit project and its corresponding GitHub repository as the same app's working sources; do not imply there is another app or a separate production deployment unless verified. Related repositories may contain similar work, but keep implementation focused on the current project unless the task calls for cross-repository comparison or reuse.
+
+**Why:** The owner clarified that Replit and GitHub refer to this project, not separate apps, and that accessible sibling repositories are context rather than a reason to broaden the current task.
+
+**How to apply:** Describe the current development runtime as this project's app. Distinguish repository copies from separate deployments only when verified, and inspect sibling repositories only when needed for the requested task.
+
 The owner authorizes inspection and reuse of their repository code. An account listing or earlier accessible-repository count is a dated access snapshot, never a ceiling on the portfolio. Verify the source relevant to a transfer and preserve third-party dependency/provider terms.
 
 The GitHub source-control connector may return no usable connection even when authenticated `gh` CLI access works. Check both on a fresh portfolio review; treat a CLI owner-repository listing as a limited access snapshot, not a census of Replit projects, organizations, or all shared repositories.

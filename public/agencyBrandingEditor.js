@@ -18,6 +18,17 @@ const DEFAULTS = {
 };
 const MAX_LOGO_BYTES = 32 * 1024;
 const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
+const PREVIEW_SURFACES = [
+  { id: 'public', label: 'Public page' },
+  { id: 'resident', label: 'Resident page' },
+  { id: 'partner', label: 'Partner page' },
+  { id: 'staff', label: 'Staff page' },
+];
+const PREVIEW_SIZES = [
+  { id: 'phone', label: 'Phone · 360 px', width: 360 },
+  { id: 'tablet', label: 'Tablet · 768 px', width: 768 },
+  { id: 'desktop', label: 'Desktop · 1024 px', width: 1024 },
+];
 
 function cloneSettings(value = {}) {
   const result = { ...DEFAULTS, ...value, themeId: 'agency-colors-v1' };
@@ -105,6 +116,10 @@ export function mountAgencyBrandingEditor(root) {
   let loadFailure = false;
   let historyLoading = true;
   let historyError = '';
+  let previewSurface = 'public';
+  let previewSize = window.matchMedia('(max-width: 560px)').matches
+    ? 'phone'
+    : window.matchMedia('(max-width: 820px)').matches ? 'tablet' : 'desktop';
   let notice = { kind: '', title: '', message: '' };
   let restoreConfirm = null;
   const controller = { destroy() { disposed = true; root.replaceChildren(); root.classList.remove('ab-editor'); } };
@@ -375,8 +390,8 @@ export function mountAgencyBrandingEditor(root) {
       h('div', { class: 'ab-action-buttons' }, discardButton, saveButton));
 
     const formColumn = h('div', { class: 'ab-main-column' }, fields, colorCard, logoCard, attributionCard, actions);
-    const sideColumn = h('aside', { class: 'ab-side-column', 'aria-label': 'Preview and saved versions' }, previewCard, historyCard);
-    root.replaceChildren(h('div', { class: 'ab-frame' }, intro, noticeNode,
+    const sideColumn = h('aside', { class: 'ab-side-column', 'aria-label': 'Saved versions' }, historyCard);
+    root.replaceChildren(h('div', { class: 'ab-frame' }, intro, noticeNode, previewCard,
       h('div', { class: 'ab-layout' }, formColumn, sideColumn)));
   }
 
@@ -461,31 +476,125 @@ export function mountAgencyBrandingEditor(root) {
   }
 
   function makePreview(dirty) {
-    const titleText = settings.mode === 'jawn'
-      ? `JAWN · ${settings.productName || 'Your agency service'}`
-      : `${settings.agencyDisplayName || 'Your agency'} · ${settings.productName || 'Your agency service'}`;
-    const previewPrimary = settings.primaryColor;
-    const previewAccent = settings.accentColor;
-    const mode = settings.mode;
-    const showAttribution = mode !== 'white' && settings.jawnAttribution;
+    const titleText = `${settings.mode === 'jawn' ? 'JAWN' : settings.agencyDisplayName || 'Your agency'} · ${settings.productName || 'Benefits and services'}`;
     const image = validPngDataUrl(settings.logoDataUrl)
-      ? h('img', { class: 'ab-preview-logo', src: settings.logoDataUrl, alt: 'Agency logo preview' })
+      ? h('img', { class: 'ab-preview-logo', src: settings.logoDataUrl, alt: '' })
       : null;
-    const header = h('div', { class: 'ab-preview-header', style: `--ab-preview-primary:${previewPrimary};--ab-preview-accent:${previewAccent}` },
+    const previewStyle = `--ab-preview-primary:${settings.primaryColor};--ab-preview-accent:${settings.accentColor}`;
+    const header = h('header', { class: 'ab-preview-header' },
       h('div', { class: 'ab-preview-identity' }, image, h('span', { class: 'ab-preview-title' }, titleText)),
-      showAttribution ? h('span', { class: 'ab-preview-attribution' }, 'Powered by JAWN') : null);
-    const agency = settings.agencyDisplayName || 'Your agency';
-    const preview = h('section', { class: 'ab-card ab-preview-card', style: `--ab-preview-primary:${previewPrimary};--ab-preview-accent:${previewAccent}`, 'aria-label': 'Draft public identity preview' },
-      h('div', { class: 'ab-preview-topline' }, h('span', {}, 'Resident experience preview'),
-        h('span', { class: 'ab-preview-unsaved' }, dirty ? 'Draft · not active' : 'Saved identity')),
-      h('div', { class: 'ab-preview-surface' }, header,
-        h('div', { class: 'ab-preview-content' },
-          h('p', { class: 'ab-preview-eyebrow' }, agency),
-          h('h3', {}, 'Your benefits, in one place'),
-          h('p', {}, 'Review program information and take the next step with your local agency.'),
-          h('span', { class: 'ab-preview-button' }, 'Get started'))),
-      h('p', { class: 'ab-preview-footnote' }, `${modeLabel(mode)} · This isolated preview does not activate changes.`));
+      settings.mode !== 'white' && settings.jawnAttribution
+        ? h('span', { class: 'ab-preview-attribution' }, 'Powered by JAWN')
+        : null);
+    const surface = buildPreviewSurface(previewSurface);
+    const surfaceControls = h('fieldset', { class: 'ab-preview-surface-controls' },
+      h('legend', {}, 'Screen to preview'),
+      h('div', { class: 'ab-preview-surface-options' }, ...PREVIEW_SURFACES.map(({ id, label }) =>
+        h('button', {
+          id: `ab-preview-surface-${id}`,
+          type: 'button',
+          class: 'usa-button usa-button--outline ab-preview-choice',
+          'aria-pressed': String(previewSurface === id),
+          onclick: () => changePreview({ surface: id }),
+        }, label))));
+    const sizeSelect = h('select', {
+      id: 'ab-preview-size',
+      class: 'ab-preview-size',
+      value: previewSize,
+      onchange: (event) => changePreview({ size: event.currentTarget.value }),
+      'aria-describedby': 'ab-preview-size-help',
+    }, PREVIEW_SIZES.map(({ id, label }) => h('option', { value: id, selected: previewSize === id }, label)));
+    const sizeControl = h('div', { class: 'ab-preview-size-control' },
+      h('label', { for: 'ab-preview-size' }, 'Preview width'),
+      sizeSelect,
+      h('span', { class: 'ab-hint', id: 'ab-preview-size-help' }, 'The example uses this exact width. Scroll inside the frame if it extends beyond your screen.'));
+    const currentSurface = PREVIEW_SURFACES.find(({ id }) => id === previewSurface);
+    const currentSize = PREVIEW_SIZES.find(({ id }) => id === previewSize);
+    const status = h('p', { class: 'ab-preview-status', role: 'status', 'aria-live': 'polite' },
+      `Showing ${currentSurface.label.toLowerCase()} at ${currentSize.label.toLowerCase()}.`);
+    const viewport = h('div', {
+      class: 'ab-preview-viewport',
+      role: 'region',
+      tabindex: '0',
+      'aria-label': `${currentSurface.label} preview at ${currentSize.width} pixels wide. Scroll horizontally to inspect the full page.`,
+    }, h('div', {
+      class: 'ab-preview-page',
+      'data-preview-surface': previewSurface,
+      'data-preview-size': previewSize,
+      style: `width:${currentSize.width}px;${previewStyle}`,
+    }, header, surface));
+    const preview = h('section', {
+      class: 'ab-card ab-preview-card',
+      'aria-labelledby': 'ab-preview-heading',
+    },
+    h('div', { class: 'ab-preview-heading-row' },
+      h('div', {}, h('h2', { id: 'ab-preview-heading' }, 'Preview across pages'),
+        h('p', {}, 'Review the draft identity on public, resident, partner, and staff screens.')),
+      h('span', { class: 'ab-preview-unsaved' }, dirty ? 'Draft · not active' : 'Saved identity')),
+    surfaceControls,
+    sizeControl,
+    status,
+    viewport,
+    h('p', { class: 'ab-preview-footnote' },
+      `${modeLabel(settings.mode)} · Example content only. This preview does not submit, save, or change agency data, permissions, program identifiers, or rules.`));
     return preview;
+
+    function changePreview({ surface, size } = {}) {
+      if (surface && PREVIEW_SURFACES.some((item) => item.id === surface)) previewSurface = surface;
+      if (size && PREVIEW_SIZES.some((item) => item.id === size)) previewSize = size;
+      const activeId = document.activeElement?.id;
+      render();
+      if (activeId) root.querySelector(`#${CSS.escape(activeId)}`)?.focus({ preventScroll: true });
+    }
+
+    function buildPreviewSurface(surfaceType) {
+      const eyebrow = (text) => h('p', { class: 'ab-preview-eyebrow' }, text);
+      const action = (text) => h('span', { class: 'ab-preview-button' }, text);
+      const content = (...children) => h('div', { class: 'ab-preview-content' }, ...children);
+      const sample = (title, detail, statusText) => h('article', { class: 'ab-preview-sample' },
+        h('div', {}, h('strong', {}, title), h('p', {}, detail)),
+        h('span', { class: 'ab-preview-sample-status' }, statusText));
+
+      if (surfaceType === 'resident') {
+        return h('main', { class: 'ab-preview-body ab-preview-resident' },
+          h('nav', { class: 'ab-preview-nav', 'aria-label': 'Example resident navigation' },
+            h('span', {}, 'Your applications'), h('span', {}, 'Your account')),
+          content(eyebrow('Resident services'),
+            h('h3', {}, 'Your applications'),
+            h('p', {}, 'Check updates and next steps from your local agency.'),
+            sample('Example application', 'Status information appears here when you sign in.', 'In review'),
+            action('View updates')));
+      }
+      if (surfaceType === 'partner') {
+        return h('main', { class: 'ab-preview-body ab-preview-partner' },
+          content(eyebrow('Partner portal'),
+            h('h3', {}, 'Send information to the agency'),
+            h('p', {}, 'Review an example submission before it is sent by an authorized partner.'),
+            h('div', { class: 'ab-preview-steps', 'aria-label': 'Example submission steps' },
+              h('span', { class: 'is-current' }, 'Review'), h('span', {}, 'Confirm'), h('span', {}, 'Submit')),
+            sample('Example entry', 'No person or program identifiers are shown.', 'Not submitted'),
+            action('Review example')));
+      }
+      if (surfaceType === 'staff') {
+        return h('main', { class: 'ab-preview-body ab-preview-staff' },
+          h('div', { class: 'ab-preview-staff-heading' },
+            h('div', {}, eyebrow('Staff tools'), h('h3', {}, 'Agency case list')),
+            h('span', { class: 'ab-preview-staff-badge' }, 'Example')),
+          h('div', { class: 'ab-preview-staff-layout' },
+            h('nav', { class: 'ab-preview-nav ab-preview-staff-nav', 'aria-label': 'Example staff navigation' },
+              h('span', { class: 'is-current' }, 'Cases'), h('span', {}, 'Agency settings')),
+            h('div', { class: 'ab-preview-staff-list' },
+              sample('Example case', 'A fictional service request for review.', 'Needs review'),
+              sample('Example case', 'An update from a resident.', 'Recently updated'))));
+      }
+      return h('main', { class: 'ab-preview-body ab-preview-public' },
+        content(eyebrow('Public information'),
+          h('h3', {}, 'Services for your community'),
+          h('p', {}, 'Find program information and learn how to take the next step with your local agency.'),
+          action('Explore services'),
+          h('div', { class: 'ab-preview-public-links' },
+            h('span', {}, 'Programs and services'), h('span', {}, 'Contact the agency'))));
+    }
   }
 
   function makeHistory() {

@@ -36,6 +36,42 @@ try {
   await browser.navigate(`${app.baseUrl}/agency-branding.html`);
   await browser.wait("document.querySelector('#ab-mode-white') && document.querySelector('.ab-preview-title') && !document.querySelector('#agency-branding-page').hidden");
   assert.equal(await browser.evaluate("document.querySelector('#ab-mode-white').checked"), true);
+  assert.equal(await browser.evaluate("[...document.querySelectorAll('.ab-preview-surface-controls button')].map(button=>button.textContent.trim()).join('|')"), 'Public page|Resident page|Partner page|Staff page');
+  const startingBrandTitle = await browser.evaluate("fetch('/api/session').then(response=>response.json()).then(session=>session.branding.brandTitle)");
+  await browser.evaluate(`
+    window.__previewRequests = [];
+    window.__previewOriginalFetch = window.fetch;
+    window.fetch = (...args) => {
+      window.__previewRequests.push(args[0]);
+      return window.__previewOriginalFetch(...args);
+    };
+  `);
+  await browser.evaluate("document.querySelector('#ab-preview-surface-resident').focus()");
+  await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+  await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+  await browser.wait("document.querySelector('.ab-preview-page')?.dataset.previewSurface==='resident'");
+  assert.equal(await browser.evaluate("document.querySelector('#ab-preview-surface-resident').getAttribute('aria-pressed')"), 'true');
+  for (const size of ['phone', 'tablet', 'desktop']) {
+    await browser.evaluate(`(() => { const select=document.querySelector('#ab-preview-size'); select.value='${size}'; select.dispatchEvent(new Event('change',{bubbles:true})); })()`);
+    await browser.wait(`document.querySelector('.ab-preview-page')?.dataset.previewSize==='${size}'`);
+  }
+  for (const surface of ['public', 'resident', 'partner', 'staff']) {
+    await browser.evaluate(`document.querySelector('#ab-preview-surface-${surface}').click()`);
+    await browser.wait(`document.querySelector('.ab-preview-page')?.dataset.previewSurface==='${surface}'`);
+  }
+  for (const [size, expectedWidth, expectedColumns] of [
+    ['phone', 360, 1], ['tablet', 768, 2], ['desktop', 1024, 2],
+  ]) {
+    await browser.evaluate(`(() => { const select=document.querySelector('#ab-preview-size'); select.value='${size}'; select.dispatchEvent(new Event('change',{bubbles:true})); })()`);
+    await browser.wait(`document.querySelector('.ab-preview-page')?.dataset.previewSize==='${size}'`);
+    assert.equal(await browser.evaluate(`document.querySelector('.ab-preview-page').getAttribute('style').startsWith('width:${expectedWidth}px;')`), true);
+    const columns = await browser.evaluate("getComputedStyle(document.querySelector('.ab-preview-staff-layout')).gridTemplateColumns.split(' ').length");
+    assert.equal(columns, expectedColumns, `${size} staff preview layout`);
+  }
+  assert.deepEqual(await browser.evaluate('window.__previewRequests'), []);
+  await browser.evaluate('window.fetch = window.__previewOriginalFetch');
+  assert.equal(await browser.evaluate("fetch('/api/session').then(response=>response.json()).then(session=>session.branding.brandTitle)"), startingBrandTitle);
+  assert.equal(await browser.evaluate("document.querySelector('.ab-preview-footnote').textContent.includes('does not submit, save, or change agency data, permissions, program identifiers, or rules')"), true);
 
   await browser.responsive('Agency branding editor');
   await browser.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
@@ -58,7 +94,14 @@ try {
     const product = document.querySelector('#ab-product-name');
     product.value = 'Local Benefits';
     product.dispatchEvent(new Event('input', { bubbles: true }));
+    const primary = document.querySelector('#ab-primary-color');
+    primary.value = '#123456';
+    primary.dispatchEvent(new Event('input', { bubbles: true }));
   `);
+  await browser.wait("document.querySelector('.ab-preview-title')?.textContent==='Browser Test Agency · Local Benefits'");
+  assert.equal(await browser.evaluate("document.querySelector('.ab-preview-unsaved')?.textContent"), 'Draft · not active');
+  assert.equal(await browser.evaluate("document.querySelector('.ab-preview-page').getAttribute('style').includes('--ab-preview-primary:#123456')"), true);
+  assert.equal(await browser.evaluate("document.querySelector('.ab-preview-logo')?.src.startsWith('data:image/png;base64,')"), true);
   const save = "Array.from(document.querySelectorAll('button')).find(button=>button.textContent.trim()==='Save public identity')";
   await browser.evaluate(`${save}.click()`);
   await browser.wait("document.querySelector('.message-success')?.textContent.includes('Public identity saved')");
