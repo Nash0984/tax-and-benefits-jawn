@@ -4,6 +4,9 @@ Verified against the running development app on 2026-11-17. This is an
 implementation and verification map, not a claim of national policy completeness,
 authority connectivity, legal approval or accessibility certification.
 
+The current public entry behavior and the inventory of local design references
+are recorded in [Public entry and existing design audit](design-and-entry-audit.md).
+
 ## Maintained destinations
 
 `config/ui-screens.json` inventories the public, guarded and authentication
