@@ -31,3 +31,9 @@ Do not request a Replit Admin API key for this Pro account. Replit documents the
 **Why:** An unavailable account feature cannot be enabled by asking for its key, and repeating that request wastes the owner's time.
 
 **How to apply:** Recheck the official account-plan documentation only if the plan changes or the owner explicitly revisits API access. Otherwise continue with accessible sources and state the exact coverage limit.
+
+Do not start or propose another broad portfolio/evidence inventory when existing reports, code indexes, or completed work already cover the question. Reuse those findings; recheck only a specific claim whose source changed, has a concrete contradiction, or is explicitly requested by the owner. Do not turn uncertainty into a new evidence-gathering task by default.
+
+**Why:** Repeated portfolio scans consume effort without advancing implementation and create avoidable review loops.
+
+**How to apply:** Locate the existing answer once, state what it already establishes, and move to the requested decision or build. If a targeted current-source check is genuinely necessary, name the exact claim and reason before doing it.
