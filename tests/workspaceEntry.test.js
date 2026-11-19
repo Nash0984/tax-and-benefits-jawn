@@ -178,6 +178,35 @@ test('neutral owner entry requires explicit audited elevation; expired preferenc
   assert.equal((await f.call('/api/session', { as: cookie })).json.agencyId, null);
 });
 
+test('resident Clerk identity remains on the public root without staff or owner access', async (t) => {
+  const f = await fixture(t);
+  f.identify('user_Resident');
+
+  const root = await f.call('/');
+  assert.equal(root.status, 200);
+  assert.equal(root.headers.get('location'), null, 'authenticated root must not redirect away');
+  assert.match(root.text, /staff-auth-root/);
+
+  const entry = await f.call('/api/entry');
+  assert.equal(entry.status, 200);
+  assert.equal(entry.json.clerkSignedIn, true);
+  assert.equal(entry.json.membership, null);
+  assert.equal(entry.json.isPlatformOwner, false);
+  assert.equal(entry.json.resume, null);
+
+  const ownerSession = await f.call('/api/platform/session');
+  assert.equal(ownerSession.json.isPlatformOwner, false);
+  assert.equal((await f.call('/api/platform/access', {
+    method: 'POST',
+    body: { agencyId: 'synthetic-demo', reasonCode: 'case_review' },
+  })).status, 403);
+
+  const scopedStaffApi = await f.call('/api/cases', { headers: { host: f.host } });
+  assert.equal(scopedStaffApi.status, 403, 'a resident cannot read staff case APIs on an agency host');
+  assert.equal(scopedStaffApi.json.error, 'staff_access_required');
+  assert.equal((await f.call('/api/admin/staff', { headers: { host: f.host } })).status, 403);
+});
+
 test('switch account revokes local applicant/person sessions and clears every context cookie', async (t) => {
   const f = await fixture(t);
   const issued = f.staff.signIn('tester', 'correct-horse-battery');

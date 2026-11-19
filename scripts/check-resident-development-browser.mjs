@@ -34,7 +34,7 @@ async function selectAgency() {
 }
 
 async function signInResident(kind) {
-  await navigate(`${origin}/sign-in`);
+  if (await evaluate('location.pathname !== "/sign-in"')) await navigate(`${origin}/sign-in`);
   await wait('window.Clerk?.loaded && document.querySelector("#development-code")');
   const account = developmentResidentAccount('california-demo', kind);
   const identities = await clerkClient.users.getUserList({
@@ -53,9 +53,43 @@ async function signInResident(kind) {
     const input=document.querySelector('#development-code');
     input.value=${JSON.stringify(ticket.token)};input.closest('form').requestSubmit();
   })()`);
-  await wait('location.pathname === "/" && window.Clerk?.user');
+  await wait(`location.pathname === "/" && window.Clerk?.user
+    && document.querySelector("#identity-heading")?.textContent.trim() !== "Signed out"
+    && ["Choose your agency", "Your agency services"].includes(
+      document.querySelector(".workspace-intro h1")?.textContent.trim()
+    )`);
+  assert.equal(await evaluate('location.pathname'), '/', 'resident sign-in must stay at root');
+  const rootEntry = await api('/api/entry');
+  assert.equal(rootEntry.status, 200);
+  assert.equal(rootEntry.value.clerkSignedIn, true);
+  assert.equal(rootEntry.value.membership, null);
+  assert.equal(rootEntry.value.isPlatformOwner, false);
+  assert.equal(await evaluate('document.querySelector("#owner-start-heading") === null'), true);
+  assert.equal(await evaluate("document.querySelector('a[href=\"/caseworker.html\"]') === null"), true);
   // Preview agency selection belongs to the current signed-in subject.
   await selectAgency();
+  await navigate(`${origin}/`);
+  await wait(`location.pathname === "/" && document.querySelector("#roles-heading")
+    && document.querySelector("#resident-entry-heading")?.textContent.trim() === "Your applications"`);
+  const scopedEntry = await api('/api/entry');
+  assert.equal(scopedEntry.value.currentAgencyId, 'california-demo');
+  assert.equal(scopedEntry.value.membership, null);
+  assert.equal(scopedEntry.value.isPlatformOwner, false);
+  assert.equal(await evaluate("document.querySelector('a[href=\"/resident\"]') !== null"), true);
+  for (const href of ['/caseworker.html', '/program-cases.html', '/support.html', '/staff-management.html']) {
+    assert.equal(
+      await evaluate(`document.querySelector('a[href=${JSON.stringify(href)}]') === null`),
+      true,
+      `resident root must not offer ${href}`,
+    );
+  }
+  assert.equal(await evaluate("fetch('/api/cases').then(r=>r.status)"), 403);
+  assert.equal(await evaluate("fetch('/api/admin/staff').then(r=>r.status)"), 403);
+  assert.equal(await evaluate(`fetch('/api/platform/access', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ agencyId: 'california-demo', reasonCode: 'case_review' }),
+  }).then(r=>r.status)`), 403);
   const staffSession = await api('/api/session');
   assert.equal(staffSession.status, 200);
   assert.equal(staffSession.value.user, null, 'resident identity has no staff grant');

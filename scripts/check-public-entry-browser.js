@@ -3,7 +3,11 @@
 import assert from 'node:assert/strict';
 import { clerkClient } from '@clerk/express';
 import { browserDriver } from './browser/driver.js';
-import { assertDevelopmentProvisioning, developmentAccount } from '../src/seed/developmentAccounts.js';
+import {
+  assertDevelopmentProvisioning,
+  developmentAccount,
+  developmentResidentAccount,
+} from '../src/seed/developmentAccounts.js';
 
 assertDevelopmentProvisioning();
 
@@ -13,7 +17,10 @@ const origin = new URL(process.argv[originArg + 1]).origin;
 assert.match(origin, /^https?:\/\//);
 const browser = await browserDriver();
 let signInTicket;
+let residentBrowser;
+let residentSignInTicket;
 let authenticatedRootVerified = false;
+let residentRootVerified = false;
 try {
   await browser.navigate(`${origin}/`);
   await browser.wait("document.querySelector('#hero-title') && document.querySelector('#agency-choice')?.options.length > 1");
@@ -102,8 +109,96 @@ try {
     true, 'The root view must be backed by the authenticated Clerk session');
   authenticatedRootVerified = true;
 
+  // Residents use a separate temporary profile so staff cookies and page state
+  // cannot make the resident root check pass accidentally.
+  residentBrowser = await browserDriver();
+  await residentBrowser.navigate(`${origin}/sign-in`);
+  await residentBrowser.wait(`window.Clerk?.loaded
+    && document.querySelector('#development-code')
+    && document.querySelector('input[type="email"], input[name*="identifier"]')`);
+  const residentAccount = developmentResidentAccount('california-demo', 'resident-income');
+  const residentIdentities = await clerkClient.users.getUserList({
+    externalId: [residentAccount.externalId],
+    limit: 2,
+  });
+  assert.equal(residentIdentities.data.length, 1, 'Use the existing provisioned synthetic resident identity');
+  const residentIdentity = residentIdentities.data[0];
+  assert.equal(residentIdentity.externalId, residentAccount.externalId);
+  assert.deepEqual(residentIdentity.privateMetadata?.jawnDevelopmentResident, {
+    version: 1, agencyId: residentAccount.agencyId, kind: residentAccount.kind,
+  }, 'The identity must be marked as the provisioned synthetic resident');
+  residentSignInTicket = await clerkClient.signInTokens.createSignInToken({
+    userId: residentIdentity.id,
+    expiresInSeconds: 300,
+  });
+  await residentBrowser.evaluate(`(() => {
+    const details = document.querySelector('#development-sign-in');
+    details.open = true;
+    const input = document.querySelector('#development-code');
+    input.value = ${JSON.stringify(residentSignInTicket.token)};
+    input.closest('form').requestSubmit();
+  })()`);
+  await residentBrowser.wait(`location.pathname === '/'
+    && window.Clerk?.user
+    && document.querySelector('#identity-heading')?.textContent.trim() !== 'Signed out'
+    && ['Your agency services', 'Choose your agency'].includes(
+      document.querySelector('.workspace-intro h1')?.textContent.trim()
+    )`);
+  assert.equal(await residentBrowser.evaluate('location.pathname'), '/',
+    'An authenticated resident must remain at the root URL');
+  const expectedResident = [residentIdentity.firstName, residentIdentity.lastName].filter(Boolean).join(' ')
+    || residentAccount.email;
+  assert.equal(await residentBrowser.evaluate("document.querySelector('#identity-heading')?.textContent.trim()"),
+    expectedResident, 'The root must show the signed-in resident identity');
+  const residentRootEntry = await residentBrowser.evaluate("fetch('/api/entry').then(r=>r.json())");
+  assert.equal(residentRootEntry.clerkSignedIn, true);
+  assert.equal(residentRootEntry.membership, null, 'The resident identity must not have staff membership');
+  assert.equal(residentRootEntry.isPlatformOwner, false, 'The resident identity must not have owner access');
+  assert.equal(await residentBrowser.evaluate("document.querySelector('#owner-start-heading') === null"), true);
+  assert.equal(await residentBrowser.evaluate("document.querySelector('a[href=\"/caseworker.html\"]') === null"), true);
+
+  // Select the synthetic agency through the preview UI, then revisit the root.
+  // This ensures staff APIs are tested with an agency scope, not just blocked
+  // because the shared preview has no agency selected.
+  await residentBrowser.evaluate(`(() => {
+    const agency = document.querySelector('#workspace-agency');
+    agency.value = 'california-demo';
+    agency.dispatchEvent(new Event('change', { bubbles: true }));
+    [...document.querySelectorAll('button')]
+      .find((button) => button.textContent.trim() === 'Open selected agency').click();
+  })()`);
+  await residentBrowser.wait('location.pathname === "/staff-auth.html" && document.querySelector("#roles-heading")');
+  await residentBrowser.navigate(`${origin}/`);
+  await residentBrowser.wait(`location.pathname === '/'
+    && document.querySelector('#roles-heading')
+    && document.querySelector('#resident-entry-heading')?.textContent.trim() === 'Your applications'`);
+  assert.equal(await residentBrowser.evaluate('location.pathname'), '/',
+    'The resident WorkspaceEntry must remain available at the root after agency selection');
+  const scopedResidentEntry = await residentBrowser.evaluate("fetch('/api/entry').then(r=>r.json())");
+  assert.equal(scopedResidentEntry.currentAgencyId, 'california-demo');
+  assert.equal(scopedResidentEntry.membership, null);
+  assert.equal(scopedResidentEntry.isPlatformOwner, false);
+  assert.equal(await residentBrowser.evaluate("document.querySelector('a[href=\"/resident\"]') !== null"), true,
+    'The root must offer the resident applications workspace');
+  for (const href of ['/caseworker.html', '/program-cases.html', '/support.html', '/staff-management.html']) {
+    assert.equal(await residentBrowser.evaluate(
+      `document.querySelector('a[href=${JSON.stringify(href)}]') === null`,
+    ), true, `The resident root must not offer the staff-only destination ${href}`);
+  }
+  assert.equal(await residentBrowser.evaluate("fetch('/api/cases').then(r=>r.status)"), 403,
+    'A resident identity must not read staff case APIs');
+  assert.equal(await residentBrowser.evaluate("fetch('/api/admin/staff').then(r=>r.status)"), 403,
+    'A resident identity must not read staff administration APIs');
+  assert.equal(await residentBrowser.evaluate(`fetch('/api/platform/access', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ agencyId: 'california-demo', reasonCode: 'case_review' }),
+  }).then(r=>r.status)`), 403, 'A resident identity must not request platform-owner access');
+  residentRootVerified = true;
+
   assert.equal(browser.exceptions.length, 0, browser.exceptions.join('\n'));
-  console.log('Public root, loaded Clerk sign-in, authenticated WorkspaceEntry at /, responsive controls, and public handoffs passed.');
+  assert.equal(residentBrowser.exceptions.length, 0, residentBrowser.exceptions.join('\n'));
+  console.log('Public handoffs, authenticated staff and resident WorkspaceEntry at /, resident-safe agency actions, and staff API denials passed.');
 } finally {
   try {
     if (await browser.evaluate('Boolean(window.Clerk?.user)')) {
@@ -112,6 +207,17 @@ try {
   } catch { /* the browser may already be closing or navigating */ }
   if (signInTicket && !authenticatedRootVerified) {
     try { await clerkClient.signInTokens.revokeSignInToken(signInTicket.id); } catch { /* never expose ticket details */ }
+  }
+  if (residentBrowser) {
+    try {
+      if (await residentBrowser.evaluate('Boolean(window.Clerk?.user)')) {
+        await residentBrowser.evaluate('window.Clerk.signOut({ redirectUrl: "/sign-in" })');
+      }
+    } catch { /* the browser may already be closing or navigating */ }
+    await residentBrowser.close();
+  }
+  if (residentSignInTicket && !residentRootVerified) {
+    try { await clerkClient.signInTokens.revokeSignInToken(residentSignInTicket.id); } catch { /* never expose ticket details */ }
   }
   await browser.close();
 }
