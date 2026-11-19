@@ -1,5 +1,6 @@
 import { api, h, applyAgencyBranding } from '/shared.js';
-import { matchesProgramJurisdiction, matchesSourceJurisdiction } from './jurisdiction.js';
+import { getResidentNextStep, matchesProgramJurisdiction, matchesSourceJurisdiction } from './jurisdiction.js';
+import { filterSourceCoverage, listSourceCoverage, sourceJurisdictionLabel } from './sourceCoverage.js';
 import { readDirectoryFilters, directoryFilterUrl } from './filterState.js';
 
 const list = document.getElementById('program-list');
@@ -12,6 +13,11 @@ const familyFilter = document.getElementById('family-filter');
 const jurisdictionFilter = document.getElementById('jurisdiction-filter');
 const categoryFilter = document.getElementById('category-filter');
 const count = document.getElementById('result-count');
+const sourceCoverageDetails = document.getElementById('source-coverage-details');
+const sourceCoverageSummary = document.getElementById('source-coverage-summary');
+const sourceCoverageNote = document.getElementById('source-coverage-note');
+const sourceCoverageCount = document.getElementById('source-coverage-count');
+const sourceCoverageList = document.getElementById('source-coverage-list');
 const clearButton = document.getElementById('clear-filters');
 const simulationForm = document.getElementById('simulation-form');
 const simulationProgram = document.getElementById('simulation-program');
@@ -20,6 +26,7 @@ const simulationResult = document.getElementById('simulation-result');
 const simulationError = document.getElementById('simulation-error');
 let programs = [];
 let families = [];
+let sourceCoverage = [];
 let directoryLoaded = false;
 let staffDirectory = false;
 let agencyJurisdiction = '';
@@ -90,20 +97,34 @@ function createCard(program) {
   const authority = h('p', { class: 'authority' },
     h('strong', {}, isSourceReview ? 'Responsible authority' : 'Decision-maker'), program.authority);
   const side = h('div', { class: 'card-side' }, status, authority);
-
-  if (isSourceReview) {
-    side.append(h('p', { class: 'authority' }, 'No application action is offered while this source is being verified.'));
-  } else if (program.actionUrl && program.actionLabel) {
-    const applicationLink = safeExternalLink(program.actionUrl, `${program.actionLabel} (opens in a new tab)`, 'action-link');
-    if (applicationLink) side.append(applicationLink);
+  const nextStep = getResidentNextStep(program);
+  const nextStepLink = nextStep && safeExternalLink(
+    nextStep.url,
+    `${nextStep.label} (opens in a new tab)`,
+    'action-link',
+  );
+  if (nextStepLink) {
+    nextStepLink.setAttribute('aria-label',
+      `Next step for ${nextStep.programName} in ${nextStep.jurisdiction}: ${nextStep.label} (opens in a new tab)`);
+    side.append(h('section', {
+      class: 'resident-next-step',
+      'aria-label': `Next step for ${nextStep.programName} in ${nextStep.jurisdiction}`,
+    },
+    h('strong', {}, `Next step for ${program.shortName || program.name}`),
+    h('p', {}, 'Continue on the linked site. This directory listing does not submit an application or decide eligibility.'),
+    nextStepLink));
     if (program.id === 'snap-pa') {
       side.append(h('p', { class: 'snap-note' },
         'Use the ', h('a', { href: '/apply.html' }, 'SNAP income review'),
         ' to prepare evidence for staff review. For official program filing, continue through the Pennsylvania application link above.'));
     }
+  } else {
+    side.append(h('section', { class: 'resident-next-step is-unavailable', 'aria-label': 'Next step unavailable' },
+      h('strong', {}, 'No verified next step available'),
+      h('p', {}, `A verified destination is not available for ${program.name} in ${program.jurisdiction}. Check the listed source before acting.`)));
   }
   if (program.sourceUrl && program.sourceLabel) {
-    const sourceLink = safeExternalLink(program.sourceUrl, `Verify details: ${program.sourceLabel} (opens in a new tab)`);
+    const sourceLink = safeExternalLink(program.sourceUrl, `Review source: ${program.sourceLabel} (opens in a new tab)`);
     if (sourceLink) side.append(sourceLink);
   }
   card.append(left, side);
@@ -237,6 +258,43 @@ function resetFilters() {
   searchInput.focus();
 }
 
+function renderSourceCoverage() {
+  const mappedFamilies = new Set(sourceCoverage.map((entry) => entry.familyId));
+  const familiesWithoutSources = families.filter((family) => !mappedFamilies.has(family.id));
+  const jurisdictions = new Set(sourceCoverage.map((entry) => entry.jurisdictionCode));
+  const allStatesAndDc = 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'
+    .split(' ');
+  const hasEveryState = allStatesAndDc.every((code) => jurisdictions.has(code));
+  sourceCoverageSummary.textContent = `${sourceCoverage.length} current mapped rule-source packages · ${mappedFamilies.size} of ${families.length} program families`;
+  sourceCoverageNote.textContent = [
+    hasEveryState ? 'The mapped set includes all 50 states and D.C.' : 'The mapped set does not yet include every state and D.C.',
+    `${jurisdictions.size} jurisdiction codes appear, including federal or local scopes where mapped.`,
+    'A package is not a complete eligibility workflow or an application pathway.',
+  ].join(' ');
+  if (familiesWithoutSources.length) {
+    sourceCoverageNote.textContent += ` No current mapped source package is listed for: ${familiesWithoutSources.map((family) => family.name).join(', ')}. This is a gap in this catalog, not evidence those programs do not exist.`;
+  }
+  const matches = filterSourceCoverage(sourceCoverage, families, {
+    query: searchInput.value,
+    familyId: familyFilter.value,
+    jurisdiction: jurisdictionFilter.value,
+    category: categoryFilter.value,
+  });
+  sourceCoverageCount.textContent = `${matches.length} of ${sourceCoverage.length} mapped source packages match the current filters.`;
+  if (!sourceCoverageDetails.open) {
+    sourceCoverageList.replaceChildren();
+    return;
+  }
+  sourceCoverageList.replaceChildren(...matches.map((entry) => h('li', { class: 'source-coverage-item' },
+    h('div', { class: 'source-coverage-item-heading' },
+      h('strong', {}, entry.familyName),
+      h('span', { class: 'source-coverage-code' }, entry.programCode)),
+    h('p', {}, sourceJurisdictionLabel(entry.jurisdictionCode)),
+    h('p', { class: 'source-coverage-meta' },
+      `Latest rule date: ${entry.effectiveFrom || 'not recorded'} · ${
+        entry.manualReviewRequired ? 'some rules need staff review' : 'no additional manual-review flag recorded'}`))));
+}
+
 function showEmpty(title, message, withReset) {
   statePanel.replaceChildren(h('h3', {}, title), h('p', {}, message));
   if (withReset) statePanel.append(h('button', { class: 'clear-button', type: 'button', onclick: resetFilters }, 'Clear filters'));
@@ -264,6 +322,7 @@ function render() {
     if (category && linkedAfterScope.length === 0 && family.category !== category) return false;
     return textHit || listingHit || Boolean(selectedFamily);
   });
+  renderSourceCoverage();
 
   familyList.replaceChildren(...familyCards.map((family) => {
     const scopedPrograms = programs.filter((program) => program.familyId === family.id
@@ -379,6 +438,7 @@ searchInput.addEventListener('change', () => changeFilters());
 familyFilter.addEventListener('change', () => changeFilters());
 jurisdictionFilter.addEventListener('change', () => changeFilters());
 categoryFilter.addEventListener('change', () => changeFilters());
+  sourceCoverageDetails.addEventListener('toggle', renderSourceCoverage);
 window.addEventListener('popstate', () => { if (directoryLoaded) { restoreFilters(); render(); } });
 clearButton.addEventListener('click', resetFilters);
 filtersForm.addEventListener('submit', (event) => event.preventDefault());
@@ -398,6 +458,7 @@ async function loadDirectory() {
     }
     programs = directory.programs;
     families = directory.families;
+    sourceCoverage = listSourceCoverage(families);
     staffDirectory = Boolean(session?.user);
     applyAgencyBranding(session, { pageLabel: 'Benefits directory' });
     const agencyName = session?.agencyId && session.agencyName ? session.agencyName : '';

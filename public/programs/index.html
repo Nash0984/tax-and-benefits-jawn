@@ -54,6 +54,12 @@
         <button class="usa-button usa-button--outline clear-button" type="button" id="clear-filters">Clear filters</button>
       </form>
       <div class="result-line"><span id="result-count" aria-live="polite">Loading directory…</span><span>Family coverage is not the same as an active local listing.</span></div>
+      <details class="source-coverage" id="source-coverage-details">
+        <summary id="source-coverage-summary">Explore current program and jurisdiction rule-source coverage</summary>
+        <p class="source-coverage-note" id="source-coverage-note">Rule-source packages show where this project has mapped policy sources. They are not a complete program inventory, eligibility result, or application pathway.</p>
+        <p class="source-coverage-count" id="source-coverage-count" role="status" aria-live="polite"></p>
+        <ul class="source-coverage-list" id="source-coverage-list" tabindex="0" aria-label="Mapped current program and jurisdiction source packages"></ul>
+      </details>
       <div class="family-list" id="family-list" aria-live="polite" aria-label="Program family catalog"></div>
        <h3 class="listing-heading" id="listing-heading">Jurisdiction-specific listings</h3>
       <div class="program-list" id="program-list" aria-live="polite" aria-busy="true">

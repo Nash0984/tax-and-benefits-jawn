@@ -11,6 +11,8 @@ Keep this imported app distinct from sibling repositories and from the individua
 
 The owner authorizes inspection and reuse of their repository code. An account listing or earlier accessible-repository count is a dated access snapshot, never a ceiling on the portfolio. Verify the source relevant to a transfer and preserve third-party dependency/provider terms.
 
+The GitHub source-control connector may return no usable connection even when authenticated `gh` CLI access works. Check both on a fresh portfolio review; treat a CLI owner-repository listing as a limited access snapshot, not a census of Replit projects, organizations, or all shared repositories.
+
 The owner identifies `jawnarch` as the most capable sibling implementation and wants it treated as the primary reuse reference, while comparing `JAWNmono1` for complementary strengths to combine where useful.
 
 **Why:** The owner authorized inspection and reuse across their Replit and GitHub portfolio, said the repositories they own are solely theirs, and wants live code—not names, reports, or assumptions—to establish what works. They want reusable work found before considering new providers. Philadelphia property-tax relief is an intended expansion.

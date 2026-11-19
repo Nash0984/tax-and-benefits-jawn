@@ -1,6 +1,6 @@
 # Portfolio evidence ledger
 
-**Checked:** 2026-11-13  
+**Historical source table checked:** 2026-11-13; **live access refresh:** 2026-11-19
 **Purpose:** Track which portfolio sources were checked, at what revision, and what remains unknown. This points to existing inventories instead of copying their contents into another master file.
 
 ## Source boundary
@@ -9,7 +9,40 @@ This application is `income-verification-screens`. The sibling repositories belo
 
 GitHub CLI currently exposes the eight repositories listed below. That is an access snapshot, not an account-wide Replit/GitHub/project census. Google Drive and earlier portfolio reports contain additional inventories. The existing capability atlas itself says its project coverage is incomplete.
 
-## Current repository evidence
+## Live source refresh — 2026-11-19
+
+### GitHub and workspace reachability
+
+The GitHub source-control connector returned no usable connection. The authenticated GitHub CLI did return the eight repositories visible in the owner’s repository listing. That listing does not establish access to every organization, collaborator repository, Replit project, or Drive/shared-drive item.
+
+| Repository | Current GitHub `main` |
+| --- | --- |
+| `apsllccode` | `23c14e4bf47783c40e2fb75f0c289f8001f4ca01` |
+| `income-verification-screens` | `5f2275ecff3d55be2b81cfc69288e9c2b4d5a1af` |
+| `qc_platform` | `566b53072caaa6a16d504d02cb0762db6253bcdf` |
+| `qc_platform_ag` | `d0a01ca6428f3ca7a58c10522eaadb9bafc7e336` |
+| `jawnarch` | `a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89` |
+| `JAWNmono1` | `09aaa591140bddbbc02ff50018860e80388f34c4` |
+| `og2` (archived) | `584310cb36bb774e987e2658d8c7f95f871de42f` |
+| `ogqc1` (archived) | `a34c03c635994bfea9819d8865ae0508f0827074` |
+
+At review start, the workspace was clean at local `HEAD` `b6371133f758ce0a963b2759f16a0ba5840e67fb`, six commits ahead of the GitHub `income-verification-screens` `main` above, with no remote-only commits. These local changes have not been published. This is the live branch relationship; the earlier `repo:status` comparison against its older tracking ref is not current.
+
+Since the November 13 review pins, `apsllccode`, `qc_platform`, and `income-verification-screens` have advanced substantially. GitHub compare responses cap the returned changed-file list, so their current changed paths and capabilities have not been exhaustively reconciled here. The November 13 source counts and assessment states must not be presented as current. `jawnarch`, `JAWNmono1`, `qc_platform_ag`, `og2`, and `ogqc1` remain at the revisions in the historical table.
+
+### Research and external evidence
+
+The read-only Drive review sampled the November consolidated baselines for `income-verification-screens`, JAWN, IEE, QC, VITA, and their service-design/accessibility/AI-governance materials, plus the workspace-wide neuro-symbolic audit. These are product-authored plans and status snapshots, not independent certification. Some are stale or conflict with current application scope; statements in them about accessibility conformance, architecture, rules coverage, or release status need direct source and test evidence before reuse. The review did not read every Drive file or archive body.
+
+Relevant Notion searches returned no product research; a Miro content search returned no matching boards. This is only a search of the connected Notion and Miro spaces, not proof that no related material exists elsewhere.
+
+The latest GitHub `standards` check on `income-verification-screens` `main` did not start because GitHub reported an account billing/spending restriction. This is not a code-test result. The local task workspace separately passed `npm test` (507 tests), `npm run build`, and the configured standards checks (18 tests; 923 tracked files had no standards failures). Local dependency, SAST, and sensitive-data scans returned no findings for this workspace; they did not scan the sibling repositories. A lockfile inventory found 154 packages and no missing license declarations, while preserving third-party license notices and reviewing the USWDS assets and dual-license dependencies remain release obligations. An ad-hoc public-directory browser smoke checked listing counts, filters/search, JavaScript errors, and overflow at 390/768/1280px; it did not exercise authenticated screens. The older standalone `check-program-directory-browser.js` still fails an obsolete anonymous-view assertion and is not a passing verification gate.
+
+The current public directory contains 28 program families and 27 jurisdiction-specific listings. Its source explorer maps 291 packages across 21 families; seven families are explicitly reported as unmapped in that source index. This is a useful catalog-coverage view, not proof of all programs, current law, eligibility, an application path, or a live government connection.
+
+No whole-source audit of the three advanced repositories was completed in this refresh. In particular, their newer code and documentation remain unreviewed at source level; do not infer portfolio-wide product readiness from this listing or from the sampled Drive plans.
+
+## Historical repository evidence (2026-11-13 snapshot)
 
 | Project or source | Version checked | What the source contains | Evidence state and limitation |
 | --- | --- | --- | --- |

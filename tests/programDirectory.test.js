@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../src/programs/programDirectory.js';
+import { listProgramFamilies } from '../src/programs/programFamilies.js';
+import { getResidentNextStep } from '../public/programs/jurisdiction.js';
 import { createSyntheticSubmissionSimulator, SYNTHETIC_ROUTE_FIXTURE_ID } from '../src/programs/syntheticSubmissionSimulator.js';
 
 test('program directory has unique records, safe links, and a reviewed source date', () => {
@@ -29,6 +31,41 @@ test('program directory has unique records, safe links, and a reviewed source da
       assert.equal(program.actionLabel, null);
     }
   }
+});
+
+test('resident next steps are scoped to a jurisdiction listing and unavailable routes stay unavailable', () => {
+  const programs = listProgramDirectory();
+  const available = programs.filter((program) => program.workflowStatus !== 'source-review');
+  const unavailable = programs.filter((program) => program.workflowStatus === 'source-review');
+
+  assert.ok(available.length > 0);
+  for (const program of available) {
+    const nextStep = getResidentNextStep(program);
+    assert.ok(nextStep, `${program.id} should have a verified next step`);
+    assert.equal(nextStep.programId, program.id);
+    assert.equal(nextStep.programName, program.name);
+    assert.equal(nextStep.jurisdiction, program.jurisdiction);
+    assert.equal(nextStep.authority, program.authority);
+    assert.equal(nextStep.label, program.actionLabel);
+    assert.equal(nextStep.url, program.actionUrl);
+  }
+
+  assert.ok(unavailable.length > 0);
+  for (const program of unavailable) {
+    assert.equal(program.actionUrl, null, `${program.id} must not advertise an unverified destination`);
+    assert.equal(program.actionLabel, null, `${program.id} must not advertise an unverified action`);
+    assert.equal(getResidentNextStep(program), null);
+  }
+
+  for (const family of listProgramFamilies()) {
+    assert.equal(getResidentNextStep(family), null, `${family.id} is a catalog family, not a local pathway`);
+  }
+  assert.equal(getResidentNextStep({
+    id: 'family-with-invented-fields',
+    workflowStatus: 'official-handoff',
+    actionLabel: 'Apply now',
+    actionUrl: 'https://www.pa.gov/',
+  }), null, 'an action without its actual jurisdiction and authority is not a resident pathway');
 });
 
 test('the 13 Philadelphia codes found in JAWN remain explicitly inventoried', () => {
