@@ -51,6 +51,14 @@ Legacy application-number and person-code entry remains available. The public
 landing page offers discovery before sign-in; `/staff-auth.html` retains explicit
 workspace selection, separate from the platform-owner console.
 
+The public return-to-case choice distinguishes the resident-account route from
+direct agency-issued program-case sign-in. Account linking requires one-time
+proof for each record: an application number and code for an income application,
+or a case ID, person ID, and code for a program case. Direct program-case sign-in
+uses the person ID and one-time code; residents must select the issuing agency
+when agency context has not already been selected. These are explanations of
+existing entry requirements, not broader account access.
+
 ## Case lifecycle contract
 
 - `state` retains the existing storage/API contract. `workflowState` supplies the

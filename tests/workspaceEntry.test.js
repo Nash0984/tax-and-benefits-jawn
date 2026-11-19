@@ -39,6 +39,13 @@ test('neutral entry is public, routes residents safely, and separates platform a
   assert.match(home.text, /href="\/programs\/"/);
   assert.match(home.text, /href="\/program-cases\.html\?applicant=1"/);
   assert.match(home.text, /href="\/apply\.html"/);
+  assert.match(home.text, /Sign in with a resident account/);
+  assert.match(home.text, /Signing in alone does not link every case/);
+  assert.match(home.text, /application number and code for an income application/);
+  assert.match(home.text, /case ID, person ID, and code for a program case/);
+  assert.match(home.text, /agency named in your access message/);
+  assert.match(home.text, /person ID and one-time access code/);
+  assert.match(home.text, /href="\/resident"/);
   assert.match(home.text, /href="\/partner\.html"/);
   assert.match(home.text, /Agency staff &amp; platform administrators/);
   assert.match(home.text, /platform-administrator access is separate from the platform-owner console/i);
