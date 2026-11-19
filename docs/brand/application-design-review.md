@@ -57,6 +57,7 @@ distinguishable without repeated discovery.
 | --- | --- | --- | --- |
 | 2026-11-17 | Owner direction in chat | Current redesign is acceptable as a starting point but requires govtech scrutiny. | Direction recorded; implementation not started by this record. |
 | 2026-11-19 | Owner decision in chat | The current public landing page needs a separately scoped revision; it is not an accepted baseline. | Decision recorded; no page changes or brand application authorized by this decision. |
+| 2026-11-19 | [Resident revision brief](public-page-resident-revision-brief.md) | Resident tasks, decision points, revision priorities, and unresolved owner choices are documented separately from approved design choices. | Recommendations only; no page changes, brand approval, or implementation authorization. |
 
 For new inspiration, record its exact path or URL, what is useful, which roles
 or tasks it concerns, and whether it is a reference, proposal, or approved choice.
