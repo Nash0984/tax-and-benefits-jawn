@@ -56,6 +56,7 @@ distinguishable without repeated discovery.
 | Recorded | Source | Meaning | State |
 | --- | --- | --- | --- |
 | 2026-11-17 | Owner direction in chat | Current redesign is acceptable as a starting point but requires govtech scrutiny. | Direction recorded; implementation not started by this record. |
+| 2026-11-19 | Owner decision in chat | The current public landing page needs a separately scoped revision; it is not an accepted baseline. | Decision recorded; no page changes or brand application authorized by this decision. |
 
 For new inspiration, record its exact path or URL, what is useful, which roles
 or tasks it concerns, and whether it is a reference, proposal, or approved choice.

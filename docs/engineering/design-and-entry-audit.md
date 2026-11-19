@@ -76,6 +76,12 @@ Git history shows the current home page source arriving on 2026-11-17 in the
 plain-language navigation change. Its presence and Git author metadata do not
 establish owner approval.
 
+After this audit, on 2026-11-19, the owner decided that the current public home
+page needs a separately scoped revision and is not an accepted baseline. This
+records the need to scope future work; it does not authorize page changes or
+brand application. The decision is recorded in
+[`application-design-review.md`](../brand/application-design-review.md).
+
 ## Reuse-first next steps
 
 1. Keep the current public home page as the working entry point; the current-host
