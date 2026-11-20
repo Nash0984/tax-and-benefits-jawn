@@ -12,7 +12,7 @@ or authorize implementation.
 Recommendations below are proposals for review, not approved design choices.
 The current public page remains the working entry point while this scope is
 considered. The recorded government-service criteria in
-[Application design review](application-design-review.md) remain the review
+[Application design review](application-design-review-2026-11-20.md) remain the review
 standard; the current routes and workflows are described in
 [Navigation and casework](../engineering/navigation-and-casework.md).
 
@@ -116,5 +116,5 @@ applicable program and jurisdiction sources rather than decided by design copy.
   — resident account, case-code, application, and case lifecycle contracts.
 - [`docs/engineering/design-and-entry-audit.md`](../engineering/design-and-entry-audit.md)
   — current entry observations and limits of the existing verification.
-- [`docs/brand/application-design-review.md`](application-design-review.md) —
+- [`docs/brand/application-design-review-2026-11-20.md`](application-design-review-2026-11-20.md) —
   recorded review criteria and owner decision that revision is needed.

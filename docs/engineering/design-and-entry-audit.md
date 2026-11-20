@@ -69,7 +69,7 @@ Do not use the older gallery as proof of current all-screen or tablet coverage.
 
 ## Approval and history
 
-The 2026-11-17 entry in `docs/brand/application-design-review.md` records the
+The 2026-11-17 entry in `docs/brand/application-design-review-2026-11-20.md` records the
 owner's direction that the current redesign is an acceptable starting point,
 subject to government-service usability scrutiny; it also says implementation
 is paused while inspiration is gathered. This is a direction, not approval of
@@ -86,7 +86,7 @@ After this audit, on 2026-11-19, the owner decided that the current public home
 page needs a separately scoped revision and is not an accepted baseline. This
 records the need to scope future work; it does not authorize page changes or
 brand application. The decision is recorded in
-[`application-design-review.md`](../brand/application-design-review.md).
+[`application-design-review-2026-11-20.md`](../brand/application-design-review-2026-11-20.md).
 
 ## Reuse-first next steps
 

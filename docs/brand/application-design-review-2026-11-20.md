@@ -42,6 +42,65 @@ records. Do not create a database schema for static design documents.
 - Inspect multiple real public and authenticated screens; label isolated test
   fixtures separately and state any unverified role.
 
+## Review readiness check (2026-11-20)
+
+The shared visual direction remains proposed and unselected. `identity.json`
+records `jawn_common` as a recommendation, not an owner decision. The approved
+fully white-label starting mode is a separate runtime choice; it does not
+approve shared colors, typography, or application-wide rollout.
+
+The separate static comparison contains 17 specimens, five of which are
+treatment references rather than identity options. Its browser checks exercise
+the review artifact, not signed-in product routes. The maintained route manifest
+contains 28 audience/route variants; the existing generated screen review has
+23 IDs and is dated 2026-11-15. Its five uncovered IDs are `public-home`,
+`platform-admin-entry`, `resident-workspace`, `resident-account`, and
+`agency-branding`.
+
+Accordingly, no resident or staff route has been checked against an
+owner-approved direction in this task. Focus visibility, text and control
+contrast, 320px reflow, browser zoom, forced-colors behavior, and a white-label
+agency view remain unverified on the actual authenticated journeys. The
+2026-11-19 landing-page review is limited to its stated routes, sizes, and
+checks; it is not a substitute for this work or an accessibility certification.
+
+### Recovered design sources (2026-11-20)
+
+The [historical token source](https://drive.google.com/file/d/1dGNIidcQoviVVupYvc0rHo5l2IroPKfV/view)
+and [direction selector](https://drive.google.com/file/d/1JdLjXrHoR4VsSkmfKIXacequirCCQ0s8/view)
+each define seven directions. The current comparison includes Civic
+Infrastructure, The Neighbor, and The Operator from that set. It does not
+include **The Advocate**, **Trusted Neighbor**, **Precision Tool**, or **The
+Spring**. These are named historical concepts, not four newly approved or
+necessarily distinct options. Compare their visual and interaction choices
+against the existing specimens before treating the comparison as exhaustive.
+
+The [jawn_qc Figma file](https://www.figma.com/design/cYnF4g9NTcl8LJ4NWTzVC0)
+is linked from the [historical design inventory](https://drive.google.com/file/d/1BjXXtWigessLRsd3IxYCjjUf9jYownat/view)
+and the [jawn_qc screen map](https://miro.com/app/board/uXjVEUytc1k=/).
+The file returned Foundations, Parts, and Screens; the first two page trees
+and 12 targeted design nodes were read as structure, not rendered screens.
+The full Screens tree exceeded the response limit, and four targeted reads,
+including two palette cards, hit Figma's plan limit. The earlier inventory's
+screen and palette counts were not independently verified.
+
+All 195 embedded HTML bodies on the [main Miro board](https://miro.com/app/board/uXjVERXoLV0=/)
+were retrieved and parsed: 108 historical design sheets including the
+comparison table, and 87 source-scope, route, or asset-index records. This is
+source coverage, not visual inspection of every sheet. The refreshed Drive
+query returned 3,721 indexed matches and 97 filename candidates across
+formats. The review retrieved 52 text or code bodies (49 unique), verified
+eight archive records against four distinct archives, and classified 28
+distinct standalone images at thumbnail scale. One image returned metadata
+but not its contents. Only representative archived screenshots were visually
+compared; two filenames for staff dashboards showed an error or access denial,
+not the dashboards. The previously excluded private export was not opened.
+
+These findings are a supplement to the dated [source map](sources.json).
+Neither the shared draft nor the application was changed. The source
+reconciliation can be retained on its own; the original live review still
+requires a separately approved design and verification on authenticated routes.
+
 ## Focused public landing-page accessibility review
 
 Reviewed 2026-11-19 on the running anonymous shared preview at `/home.html`.

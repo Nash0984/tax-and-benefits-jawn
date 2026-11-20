@@ -26,6 +26,11 @@ record; nothing has been removed. They are not rejected alternatives. See
 concepts and how each informs the proposal. A recommendation does not close
 exploration or authorize application rollout.
 
+A separate comparison records 17 visual specimens in
+[`expanded-directions.json`](expanded-directions.json); five are treatment
+references, not identity options. Its generated browser review is a separate
+research artifact, not an application route or part of the three-option kit.
+
 ## What USWDS 3 allows
 
 Official guidance explicitly supports project-specific theme and component
@@ -41,7 +46,7 @@ Do not downgrade to the original 3.0.0 merely to satisfy “3.0.”
 ## Durable, portable storage
 
 For the current application-wide review direction, storage locations, and incoming
-inspiration, see [Application design review](application-design-review.md).
+inspiration, see [Application design review](application-design-review-2026-11-20.md).
 That record does not change this historical kit's approval state.
 
 | File | Responsibility |
@@ -96,7 +101,8 @@ visually reviewed.
 Miro's existing reference board, Google Drive's existing design reviews and
 current repository source contribute different kinds of evidence. Historical
 reviews identify issues to check, not facts to assume about today's application.
-Notion is excluded from the synthesis at the owner's direction.
+The 2026-11-20 Notion search found generic startup-template pages and no
+JAWN-specific design source. The fetched pages were excluded from the synthesis.
 
 ## Approval and implementation boundary
 

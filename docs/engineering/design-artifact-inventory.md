@@ -1,8 +1,29 @@
 # In-repository design and report inventory
 
-Checked 2026-11-19. This is an inventory of project paths, source lineage, and
-grouped visual evidence. It does **not** mean that every file body or every
-individual screenshot in the repository was opened.
+Original inventory checked 2026-11-19; evidence counts refreshed 2026-11-20.
+This is an inventory of project paths, source lineage, and grouped visual
+evidence. It does **not** mean that every file body or every individual
+screenshot in the repository was opened.
+
+## Latest evidence-count refresh (2026-11-20)
+
+| Measure | Current observation |
+| --- | --- |
+| Workspace files | 3,206 files excluding `.git` and `node_modules`; 928 tracked files. These are path counts, not a claim that every file body was reviewed. |
+| HTML paths | 32 total: 20 in `public/`, 5 in `generated-artifacts/`, 3 in `docs/`, 2 in `project/`, and 2 in `.local/skills/`. The `docs/brand/expanded-picker.html` file is a template with placeholders, not a rendered review. |
+| Generated evidence | 333 files, about 34 MiB: 265 JPEGs, 20 SVGs, 17 JSON files, 9 Markdown files, 8 PNGs, 5 HTML files, 3 CSS files, 3 MJS files, and one each of ZIP, TXT, and PDF. The output remains ignored by Git; that does not make it irrelevant evidence. |
+| Owner-supplied assets | `attached_assets/` contains 30 files; those are distinct from generated evidence. |
+| Current route manifest | 28 audience/route variants. |
+| Existing screen review | 23 route IDs, 69 captures at 390, 768, and 1280 CSS pixels; dated 2026-11-15. It does not cover `public-home`, `platform-admin-entry`, `resident-workspace`, `resident-account`, or `agency-branding`. |
+| Expanded brand comparison | 17 visual specimens, including five treatment references. Its generated output is separate from the three-option brand ZIP and does not test authenticated application routes. |
+| Approval state | No shared direction is approved. White-label runtime mode approval is separate and does not approve a shared visual direction. |
+| Connected evidence checked | The current JAWN Design Drive folder has eight direct items; its JAWN text search returned 3,717 indexed results over nine pages with no incomplete-search flag. Miro now reports 416 items and 121 frames. This does not establish that every remote item or every indexed file body was examined. |
+
+The route and approval findings above are why Task 157's authenticated
+resident/staff comparison has not been represented as complete. See the
+[source map](../brand/sources.json) and
+[application design review](../brand/application-design-review-2026-11-20.md) for the
+coverage limits and exact evidence state.
 
 ## Product and wayfinding source of truth
 
