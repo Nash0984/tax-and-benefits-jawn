@@ -18,3 +18,6 @@ jobs:
       - run: npm run standards:check
       - run: node --test tests/fileStandards.test.js tests/documentationConsistency.test.js tests/repositoryHealth.test.js tests/uiScreenCoverage.test.js tests/publicJurisdictionDiscovery.test.js
       - run: npm run build
+        env:
+          # Synthetic fixture, the same value .circleci/config.yml uses. It is a public test key, not a credential.
+          VITE_CLERK_PUBLISHABLE_KEY: pk_test_c3ludGhldGljLmNsZXJrLmFjY291bnRzLmRldiQ=
