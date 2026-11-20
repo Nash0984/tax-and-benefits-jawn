@@ -12,6 +12,7 @@ import { seedSampleCases } from '../../src/seed/seedSampleCases.js';
 import { createServer } from '../../src/server/createServer.js';
 import { createStaffAuth } from '../../src/auth/staffAuth.js';
 import { createAgencyRuntime } from '../../src/eligibility/agencyRuntime.js';
+import { createAgencyInvitationSender } from '../../src/messaging/agencyInvitationSender.js';
 import { seedSyntheticRetentionPolicy } from './syntheticRetentionPolicy.js';
 
 export const TEST_PASSWORD = 'correct-horse-battery';
@@ -25,6 +26,7 @@ export async function startTestServer({
   seedDocumentRetentionPolicy = true, telnyxWebhookPublicKey, inboundPhoneNumbersByAgency, inboundSmsEnabledByAgency,
   jurisdictionIncomeSources = null, neutralEntry = false, neutralHostnames: extraNeutralHostnames = [], workspacePreferences,
   developmentPreviewStorage, developmentSignInIssuer,
+  seedInvitationSender = true, canApproveInvitationSender = (user) => user.isOwner === true,
   supportContentEncryptionKey = 'test-only-inbound-reply-key-material-0123456789',
 } = {}) {
   const db = openDatabase(':memory:');
@@ -39,7 +41,7 @@ export async function startTestServer({
   const sentStaffInvites = [];
   const sendTestStaffInvite = sendStaffInvite ?? Object.assign(
     async (invitation) => { sentStaffInvites.push(invitation); },
-    { testOnlyAllowLocalHosts: true },
+    { testOnlyAllowLocalHosts: true, configuredFor: () => true, verifyDomain: async () => true },
   );
   const getTestClerkEmail = getVerifiedClerkEmail ?? (async (clerkId) => `${String(clerkId).replace(/^user_/i, '').toLowerCase()}@example.invalid`);
   seedSampleCases(db, sampleCases, { clock: fixedClock });
@@ -133,8 +135,21 @@ export async function startTestServer({
     },
     platformOwner,
     sendStaffInvite: sendTestStaffInvite,
+    canApproveInvitationSender,
     getVerifiedClerkEmail: getTestClerkEmail,
   });
+  if (staffAuthMode === 'clerk' && seedInvitationSender) {
+    for (const [agencyId, tenantDb] of agencyDbs) {
+      const service = createAgencyInvitationSender({ db: tenantDb, agencyId, clock: fixedClock });
+      const actor = { id: tenantDb.prepare('SELECT id FROM staff_users WHERE username = ?').get('tester').id };
+      const { version } = service.save(0, actor, {
+        displayName: 'Synthetic Invitation Team',
+        fromEmail: `invitations@${agencyId}.example.invalid`,
+        replyTo: `staff-support@${agencyId}.example.invalid`,
+      });
+      service.decide(version, actor, true);
+    }
+  }
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address();
   const baseUrl = `http://127.0.0.1:${port}`;

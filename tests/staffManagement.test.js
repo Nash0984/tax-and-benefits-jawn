@@ -240,7 +240,7 @@ test('a failed email delivery never exposes or leaves a usable staff link code',
   const sender = Object.assign(async (invitation) => {
     if (failDelivery) throw new Error('synthetic provider failure');
     sent.push(invitation);
-  }, { testOnlyAllowLocalHosts: true });
+  }, { testOnlyAllowLocalHosts: true, configuredFor: () => true, verifyDomain: async () => true });
   const app = await clerkApp(t, { sendStaffInvite: sender });
   app.identity('user_Admin');
   const response = await app.call('/api/admin/staff', post(grant('deliveryfailure')));
@@ -261,7 +261,7 @@ test('a failed email delivery never exposes or leaves a usable staff link code',
 
 test('staff invitations fail closed when the email sender is not configured', async (t) => {
   const sender = Object.assign(async () => { throw new Error('must not send'); }, {
-    configured: false, testOnlyAllowLocalHosts: true,
+    configuredFor: () => false, verifyDomain: async () => false, testOnlyAllowLocalHosts: true,
   });
   const app = await clerkApp(t, { sendStaffInvite: sender });
   app.identity('user_Admin');
@@ -269,6 +269,86 @@ test('staff invitations fail closed when the email sender is not configured', as
   assert.equal(response.status, 503);
   assert.equal(app.staff.countUsers(), 2);
   assert.equal(app.sentStaffInvites.length, 0);
+});
+
+test('saving, verifying, approving, editing, and revoking a sender controls both invitation paths within its agency', async (t) => {
+  const sent = [];
+  let sendingVerified = false;
+  const sender = Object.assign(async (invitation) => sent.push(invitation), {
+    testOnlyAllowLocalHosts: true,
+    configuredFor: (agencyId, identity) => agencyId === 'synthetic-demo' && identity.fromEmail.endsWith('@alpha.example'),
+    verifyDomain: async () => sendingVerified,
+  });
+  const app = await clerkApp(t, { multiAgency: true, sendStaffInvite: sender, seedInvitationSender: false });
+  const beta = createStaffAuth({ db: app.agencyDbs.get('synthetic-alt') });
+  app.link(beta, 'tester', 'user_Beta');
+  app.staff.assignOwner('tester', 'synthetic operator');
+  app.staff.createUser({ username: 'otheradmin', role: 'admin', displayName: 'Other Admin', password: TEST_PASSWORD }, 'synthetic operator');
+  app.link(app.staff, 'otheradmin', 'user_OtherAdmin');
+  const path = '/api/admin/staff-invitation-sender';
+  const alphaHost = 'synthetic-demo.localhost';
+  const call = (url, request = {}, host = alphaHost) => app.call(url, { anonymous: true, ...request, headers: { host } });
+  const save = (body) => call(path, { method: 'PUT', body });
+  const approve = (version) => call(`${path}/approval`, post({ version, approve: true, mailboxConfirmed: true }));
+  const identity = { displayName: 'Alpha Agency Staff', fromEmail: 'invitations@alpha.example', replyTo: 'StaffTeam@alpha.gov' };
+  const create = (username) => call('/api/admin/staff', post(grant(username)));
+  const resend = () => call('/api/admin/staff/senderworkflow/invite', post({ email: 'senderworkflow@example.invalid', identityVerified: true }));
+  const countLinks = () => app.db.prepare('SELECT COUNT(*) AS n FROM staff_clerk_links').get().n;
+
+  assert.equal((await call(path)).status, 401);
+  app.identity('user_Worker');
+  assert.equal((await save({ version: 0, ...identity })).status, 403);
+  app.identity('user_OtherAdmin');
+  assert.equal((await create('unconfigured')).status, 503);
+  assert.equal((await save({ version: 0, ...identity, replyTo: 'help@appliedpolicysystems.com' })).status, 400);
+  assert.equal((await save({ version: 0, ...identity, approved: true })).status, 400);
+  const draft = await save({ version: 0, ...identity });
+  assert.equal(draft.status, 200, draft.text);
+  assert.equal(draft.json.configuration, 'awaiting_approval');
+  assert.equal(draft.json.canApprove, false);
+  assert.equal((await approve(draft.json.version)).status, 403);
+  assert.equal((await call(path, {}, 'synthetic-alt.localhost')).status, 403);
+  app.identity('user_Beta');
+  assert.equal((await call(path, {}, 'synthetic-alt.localhost')).json.identity, null);
+  app.identity('user_Admin');
+  assert.equal((await approve(draft.json.version)).json.error, 'invitation_sender_domain_unverified');
+  assert.equal((await create('unapproved')).status, 503);
+  assert.equal(countLinks(), 0);
+  assert.equal(app.staff.countUsers(), 3);
+
+  sendingVerified = true;
+  assert.equal((await call(`${path}/approval`, post({ version: draft.json.version, approve: true }))).status, 400);
+  const approved = await approve(draft.json.version);
+  assert.equal(approved.json.approved, true, approved.text);
+  assert.equal((await approve(draft.json.version)).status, 409);
+  app.identity('user_OtherAdmin');
+  const created = await create('senderworkflow');
+  assert.equal(created.status, 201, created.text);
+  assert.equal(sent[0].agencyId, 'synthetic-demo');
+  assert.deepEqual(sent[0].identity, identity);
+  const activeCode = app.db.prepare('SELECT code_hash FROM staff_clerk_links').get().code_hash;
+  sendingVerified = false;
+  assert.equal((await resend()).json.error, 'invitation_sender_domain_unverified');
+  assert.equal((await create('domainunverified')).json.error, 'invitation_sender_domain_unverified');
+  assert.equal(app.db.prepare('SELECT code_hash FROM staff_clerk_links').get().code_hash, activeCode);
+  assert.equal(sent.length, 1);
+  sendingVerified = true;
+  assert.equal((await resend()).status, 201);
+  assert.deepEqual(sent[1].identity, identity);
+
+  const edited = await save({ version: approved.json.version, ...identity, replyTo: 'new-team@alpha.gov' });
+  assert.equal(edited.json.approved, false);
+  assert.equal((await resend()).status, 503);
+  app.identity('user_Admin');
+  const reapproved = await approve(edited.json.version);
+  assert.equal(reapproved.json.approved, true);
+  assert.equal((await call(`${path}/approval`, post({ version: reapproved.json.version, approve: false }))).json.approved, false);
+  assert.equal((await resend()).status, 503);
+  assert.equal(sent.length, 2);
+  assert.equal(verifyAuditLog(app.db).ok, true);
+  const audit = JSON.stringify(app.db.prepare("SELECT * FROM audit_log WHERE event LIKE 'agency.invitation_sender.%'").all());
+  assert.match(audit, /agency\.invitation_sender\.revoked/);
+  assert.doesNotMatch(audit, /@alpha/);
 });
 
 test('rate limits block repeat invitation attempts without invalidating the existing invitation', async (t) => {

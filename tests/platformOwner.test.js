@@ -342,6 +342,31 @@ test('absolute access expiry, agency switching, and explicit exit revoke elevati
   assert.equal((await app.call('/api/cases', { as: third.cookie })).status, 403);
 });
 
+test('elevated invitation delivery uses the selected agency sender without granting sender approval', async (t) => {
+  const app = await fixture(t);
+  app.claim();
+  const access = await app.enter('synthetic-alt');
+  const settingsPath = '/api/admin/staff-invitation-sender';
+  const settings = (await app.call(settingsPath, { as: access.cookie })).json;
+  assert.equal(settings.identity.fromEmail, 'invitations@synthetic-alt.example.invalid');
+  assert.equal(settings.canEdit, false);
+  assert.equal(settings.canApprove, false);
+  assert.equal((await app.call(`${settingsPath}/approval`, {
+    as: access.cookie, method: 'POST', body: { version: settings.version, approve: false },
+  })).status, 403);
+  const response = await app.call('/api/admin/staff', {
+    as: access.cookie,
+    method: 'POST',
+    body: { username: 'alternateinvite', displayName: 'Other Agency Staff', role: 'caseworker',
+      inviteEmail: 'alternateinvite@example.invalid', identityVerified: true },
+  });
+  assert.equal(response.status, 201, response.text);
+  assert.equal(app.sentStaffInvites.length, 1);
+  assert.equal(app.sentStaffInvites[0].agencyId, 'synthetic-alt');
+  assert.deepEqual(app.sentStaffInvites[0].identity, settings.identity);
+  assert.equal(app.db.prepare("SELECT id FROM staff_users WHERE username = 'alternateinvite'").get(), undefined);
+});
+
 test('agency administrators cannot disable, demote, relink, reset, or claim the internal platform membership', async (t) => {
   const app = await fixture(t);
   app.claim();

@@ -30,6 +30,10 @@
       <a class="staff-top-link" href="/caseworker.html">Return to cases</a>
     </section>
     <div id="page-notice" class="staff-notice" aria-live="polite" tabindex="-1"></div>
+    <section class="staff-card" id="staff-invitation-sender" aria-labelledby="invitation-sender-heading" hidden>
+      <h2 id="invitation-sender-heading">Invitation sender</h2>
+      <p>Set what recipients see as the sender and where their replies should go. Use a monitored agency mailbox for replies.</p>
+    </section>
     <section class="staff-card" aria-labelledby="create-heading">
       <div class="staff-card-head">
         <div>
@@ -67,7 +71,7 @@
         </label>
         <p class="usa-hint hint">Each staff member signs in with their own account. The one-time access code expires after 30 minutes and can be used once; do not forward it.</p>
         <div class="staff-actions">
-          <button class="usa-button button" id="create-submit" type="submit">Add staff and send invitation</button>
+          <button class="usa-button button" id="create-submit" type="submit" aria-describedby="invitation-sender-status" disabled>Add staff and send invitation</button>
         </div>
       </form>
       <div class="staff-inline-status" id="create-status" role="status" aria-live="polite"></div>

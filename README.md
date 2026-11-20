@@ -29,7 +29,7 @@ The development server routes exact configured agency hostnames to separate SQLi
 
 ## Try it
 
-First create or sign in to your Clerk identity. For a new agency owner, run `node scripts/staff-admin.js setup-owner --agency synthetic-demo` in the private Shell, then enter the code and choose your agency username at `/setup.html`. To preserve an existing administrator/owner, use `assign-owner USERNAME` if needed, then send a one-time invitation from the **Staff management** screen to that person's verified work email. Set `STAFF_INVITE_FROM` to a verified sender address and keep the Resend send-only key in Replit Secrets. See `replit.md` for the full transition instructions.
+First create or sign in to your Clerk identity. For a new agency owner, run `node scripts/staff-admin.js setup-owner --agency synthetic-demo` in the private Shell, then enter the code and choose your agency username at `/setup.html`. Staff invitations use each agency’s verified sending domain and approved sender name, From address, and Reply-to mailbox. See `replit.md` for setup and transition instructions.
 
 1. Sign in as staff, select sample application 4826, and use **Applicant access** to issue a code after checking the identity-confirmation box. On the applicant page, enter 4826 and that code, choose "Check my income for me", and send.
 2. On the caseworker page, open the Ford household. The calculation appears, and each step opens to show its rule and citation.

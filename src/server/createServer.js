@@ -47,6 +47,8 @@ import { createDocumentRetentionPolicyService } from '../rules/documentRetention
 import { createAiCallScope } from '../ai/callScope.js';
 import { PLATFORM_ACCESS_MS, PLATFORM_REASONS } from '../platform/platformOwner.js';
 import { normalizeStaffInviteEmail, staffAccessUrlForRequest } from '../messaging/resendStaffInvite.js';
+import { createAgencyInvitationSender } from '../messaging/agencyInvitationSender.js';
+import { invitationSenderStatus, registerStaffInvitationSenderRoutes, verifyInvitationSenderDomain } from './routes/staffInvitationSenderRoutes.js';
 import { registerApplicantRoutes } from './routes/applicantRoutes.js';
 import { registerSupportRoutes } from './routes/supportRoutes.js';
 import { registerCaseRoutes } from './routes/caseRoutes.js';
@@ -158,7 +160,7 @@ function checkRequestOrigin(request, allowedHostnames) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null, developmentPreviewStorage = null, developmentSignInIssuer = null, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, getVerifiedClerkEmail = null, telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY, supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET, inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null }) {
+export function createServer({ db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null, developmentPreviewStorage = null, developmentSignInIssuer = null, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, canApproveInvitationSender = () => false, getVerifiedClerkEmail = null, telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY, supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET, inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -301,6 +303,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       agencyId: profile.agencyId,
       profile,
       agencyBranding,
+      invitationSender: createAgencyInvitationSender({ db: input.db, agencyId: profile.agencyId, clock }),
       hostnames: Object.freeze([...input.hostnames]),
       inboundPhoneNumbers: Object.freeze([...inboundPhoneNumbers]),
       inboundSmsEnabled,
@@ -841,6 +844,31 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   }, 'passwordChange');
   route('POST', '/api/auth/password', async (_match, request, user) => ({ status: 200, body: staffAuth.changePassword(user, await readJson(request)) }), 'passwordChange');
   adminRoute('GET', '/api/admin/staff', async () => ({ status: 200, body: { staff: staffAuth.listUsers() } }));
+  registerStaffInvitationSenderRoutes({
+    adminRoute, authorize, readJson, currentRuntime, sendStaffInvite, canApproveInvitationSender, staffAuthMode,
+  });
+  function staffInvitationContext(request) {
+    const runtime = currentRuntime();
+    const { identity, branding, configuration, version } = invitationSenderStatus(runtime, sendStaffInvite);
+    if (typeof sendStaffInvite !== 'function' || configuration !== 'ready') {
+      throw new AppError(503, 'staff_invites_unavailable', 'Staff invitations are paused until this agency has a configured and approved invitation sender.');
+    }
+    return {
+      agencyId: runtime.agencyId, identity, branding, version,
+      accessUrl: staffAccessUrlForRequest(request, trustedHostnames, sendStaffInvite.testOnlyAllowLocalHosts === true),
+    };
+  }
+  async function verifiedStaffInvitationContext(request) {
+    const before = staffInvitationContext(request);
+    await verifyInvitationSenderDomain(sendStaffInvite, before.agencyId, before.identity);
+    authorize('admin', request);
+    const after = staffInvitationContext(request);
+    if (after.version !== before.version || after.branding.version !== before.branding.version) {
+      throw new AppError(409, 'invitation_sender_changed', 'The agency sender or branding changed. Retry the invitation.');
+    }
+    const { version, ...invitation } = after;
+    return invitation;
+  }
   adminRoute('GET', '/api/admin/agency-branding', async () => ({
     status: 200, body: currentRuntime().agencyBranding.get(),
   }));
@@ -862,28 +890,26 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     if (query.getAll('before').length > 1) throw new AppError(400, 'invalid_value', 'Choose a valid history page.');
     return { status: 200, body: readStaffAccessHistory(dbForRequest, query.get('before')) };
   });
-  adminRoute('POST', '/api/admin/staff', async (_match, request, user) => {
+  adminRoute('POST', '/api/admin/staff', async (_match, request) => {
     const input = await readJson(request);
+    const user = authorize('admin', request);
     if (staffAuthMode === 'clerk') {
       if (Object.keys(input).sort().join(',') !== 'displayName,identityVerified,inviteEmail,role,username' || input.identityVerified !== true) {
         throw new AppError(400, 'invalid_value', 'Provide username, display name, role, staff email, and confirmation that you verified the intended recipient.');
-      }
-      if (typeof sendStaffInvite !== 'function' || sendStaffInvite.configured === false) {
-        throw new AppError(503, 'staff_invites_unavailable', 'Staff invitations are unavailable until the Resend sender address is configured.');
       }
       const email = normalizeStaffInviteEmail(input.inviteEmail);
       const recipientKey = createHash('sha256').update(email).digest('hex');
       limitRequest(staffInvitations, request, String(user.id));
       limitRequest(staffInvitationRecipients, request, recipientKey);
+      const invitation = await verifiedStaffInvitationContext(request);
       const actor = `staff:${user.id}`;
       const created = staffAuth.createClerkGrant(input, actor);
       try {
         await sendStaffInvite({
+          ...invitation,
           email,
           code: created.link.code,
           expiresAt: created.link.expiresAt,
-          accessUrl: staffAccessUrlForRequest(request, trustedHostnames, sendStaffInvite?.testOnlyAllowLocalHosts === true),
-          branding: currentRuntime().agencyBranding.get(),
         });
         logStaffInvite('staff.invitation.send_accepted', request, created.user.id);
       } catch (error) {
@@ -896,30 +922,28 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     }
     return { status: 201, body: staffAuth.createUser(input, user.displayName) };
   });
-  adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/invite', async (match, request, user) => {
+  adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/invite', async (match, request) => {
     if (staffAuthMode !== 'clerk') throw new AppError(409, 'clerk_required', 'Clerk account linking is not enabled.');
     const input = await readJson(request);
+    const user = authorize('admin', request);
     if (Object.keys(input).sort().join(',') !== 'email,identityVerified' || input.identityVerified !== true) {
       throw new AppError(400, 'invalid_value', 'Provide the staff email and confirm that you verified the intended recipient.');
-    }
-    if (typeof sendStaffInvite !== 'function' || sendStaffInvite.configured === false) {
-      throw new AppError(503, 'staff_invites_unavailable', 'Staff invitations are unavailable until the Resend sender address is configured.');
     }
     const email = normalizeStaffInviteEmail(input.email);
     const recipientKey = createHash('sha256').update(email).digest('hex');
     const actor = `staff:${user.id}`;
     const target = staffAuth.assertClerkLinkTarget(match[1]);
+    limitRequest(staffInvitations, request, String(user.id));
+    limitRequest(staffInvitationRecipients, request, recipientKey);
+    const invitation = await verifiedStaffInvitationContext(request);
     let link = null;
     try {
-      limitRequest(staffInvitations, request, String(user.id));
-      limitRequest(staffInvitationRecipients, request, recipientKey);
       link = staffAuth.issueClerkLink(match[1], actor, email);
       await sendStaffInvite({
+        ...invitation,
         email,
         code: link.code,
         expiresAt: link.expiresAt,
-        accessUrl: staffAccessUrlForRequest(request, trustedHostnames, sendStaffInvite?.testOnlyAllowLocalHosts === true),
-        branding: currentRuntime().agencyBranding.get(),
       });
       logStaffInvite('staff.invitation.send_accepted', request, target.staffUserId);
       return { status: 201, body: { sent: true, expiresAt: link.expiresAt } };

@@ -1,7 +1,10 @@
 import { createHash } from 'node:crypto';
 import { AppError } from '../errors.js';
+import { MAIL_DOMAIN, mailDomain, normalizeInvitationSender, senderMatchesBrand } from './agencyInvitationSender.js';
 
 const RESEND_EMAILS_URL = 'https://api.resend.com/emails';
+const RESEND_DOMAINS_URL = 'https://api.resend.com/domains';
+const DOMAIN_ID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const BRAND_MODES = new Set(['jawn', 'cobrand', 'white']);
 
 function staffInvitePresentation(branding) {
@@ -42,16 +45,6 @@ export function normalizeStaffInviteEmail(value) {
   return email;
 }
 
-function validSender(value) {
-  if (typeof value !== 'string' || value.length > 254) return false;
-  try {
-    normalizeStaffInviteEmail(value);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 export function staffAccessUrlForRequest(request, trustedHostnames, allowLocalForTests = false) {
   const host = String(request?.headers?.host ?? '').toLowerCase();
   let url;
@@ -72,23 +65,81 @@ export function staffAccessUrlForRequest(request, trustedHostnames, allowLocalFo
   return url.toString();
 }
 
+export function parseResendInvitationBindings(value) {
+  if (value === undefined || value === '') return new Map();
+  try {
+    const input = JSON.parse(value);
+    if (!input || typeof input !== 'object' || Array.isArray(input)) throw new TypeError();
+    const bindings = new Map();
+    const domains = new Set();
+    const domainIds = new Set();
+    const keys = new Set();
+    for (const [agencyId, binding] of Object.entries(input)) {
+      if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(agencyId)
+        || !binding || Object.keys(binding).sort().join(',') !== 'apiKey,domain,domainId'
+        || typeof binding.domainId !== 'string' || !DOMAIN_ID.test(binding.domainId)
+        || typeof binding.domain !== 'string' || !MAIL_DOMAIN.test(binding.domain) || binding.domain.length > 253
+        || typeof binding.apiKey !== 'string' || !/^re_[A-Za-z0-9_-]{1,200}$/.test(binding.apiKey)) throw new TypeError();
+      const domain = binding.domain.toLowerCase();
+      const domainId = binding.domainId.toLowerCase();
+      if (domains.has(domain) || domainIds.has(domainId) || keys.has(binding.apiKey)) throw new TypeError();
+      domains.add(domain);
+      domainIds.add(domainId);
+      keys.add(binding.apiKey);
+      bindings.set(agencyId, Object.freeze({ domain, domainId, apiKey: binding.apiKey }));
+    }
+    return bindings;
+  } catch {
+    throw new Error('RESEND_STAFF_INVITE_SENDERS must bind each agency to a distinct verified domain and domain-restricted sending key.');
+  }
+}
+
 export function createResendStaffInviteSender({
-  apiKey = process.env.RESEND_API_KEY,
-  from = process.env.STAFF_INVITE_FROM,
+  bindings = parseResendInvitationBindings(process.env.RESEND_STAFF_INVITE_SENDERS),
+  domainReadKey = process.env.RESEND_API_KEY,
   fetchImpl = globalThis.fetch,
 } = {}) {
-  const sender = async ({ email, code, expiresAt, accessUrl, branding }) => {
-    const recipient = normalizeStaffInviteEmail(email);
-    if (!sender.configured) {
-      throw new AppError(503, 'staff_invites_unavailable', 'Staff invitations are unavailable until the Resend key and verified sender address are configured.');
+  const getBinding = (agencyId, identity) => {
+    const binding = bindings.get(agencyId);
+    return binding?.domain === mailDomain(identity.fromEmail) ? binding : null;
+  };
+  const configured = (agencyId, identity) => typeof fetchImpl === 'function' && Boolean(domainReadKey)
+    && Boolean(getBinding(agencyId, identity));
+  async function verify(agencyId, identity) {
+    if (!configured(agencyId, identity)) return false;
+    const { domain, domainId } = getBinding(agencyId, identity);
+    try {
+      const response = await fetchImpl(`${RESEND_DOMAINS_URL}/${domainId}`, {
+        headers: { authorization: `Bearer ${domainReadKey}`, accept: 'application/json' },
+        signal: AbortSignal.timeout(3_000),
+        redirect: 'error',
+      });
+      if (!response.ok) {
+        await response.body?.cancel();
+        return false;
+      }
+      const checked = await response.json();
+      return checked.id === domainId && checked.name === domain && checked.status === 'verified'
+        && checked.capabilities?.sending === 'enabled';
+    } catch {
+      return false;
     }
+  }
+  const sender = async ({ agencyId, identity, email, code, expiresAt, accessUrl, branding }) => {
+    const recipient = normalizeStaffInviteEmail(email);
+    const presentation = staffInvitePresentation(branding);
+    const fromIdentity = normalizeInvitationSender(identity);
+    if (!configured(agencyId, fromIdentity) || !senderMatchesBrand(fromIdentity, branding)) {
+      throw new AppError(503, 'staff_invites_unavailable', 'The agency’s invitation sender is not available.');
+    }
+    const { apiKey } = bindings.get(agencyId);
     if (typeof code !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(code)
       || typeof expiresAt !== 'string' || !Number.isFinite(Date.parse(expiresAt))
       || typeof accessUrl !== 'string' || !/^https:\/\/[a-z0-9.-]+(?::\d{1,5})?\/staff-access$/.test(accessUrl)) {
       throw new AppError(400, 'invalid_invitation', 'The staff invitation could not be prepared.');
     }
 
-    const presentation = staffInvitePresentation(branding);
+    const displayName = fromIdentity.displayName.replace(/["\\]/g, '\\$&');
     const text = [
       ...presentation.text,
       '',
@@ -108,13 +159,17 @@ export function createResendStaffInviteSender({
           'content-type': 'application/json',
           'idempotency-key': idempotencyKey,
         },
+        signal: AbortSignal.timeout(10_000),
+        redirect: 'error',
         body: JSON.stringify({
-          from,
+          from: `"${displayName}" <${fromIdentity.fromEmail}>`,
+          reply_to: fromIdentity.replyTo,
           to: recipient,
           subject: presentation.subject,
           text,
         }),
       });
+      void response?.body?.cancel().catch(() => {});
       if (!response?.ok) {
         throw new AppError(502, 'staff_invite_delivery_failed', 'Resend did not accept the staff invitation.');
       }
@@ -124,6 +179,7 @@ export function createResendStaffInviteSender({
     }
   };
 
-  sender.configured = Boolean(apiKey && validSender(from) && typeof fetchImpl === 'function');
+  sender.configuredFor = configured;
+  sender.verifyDomain = verify;
   return sender;
 }

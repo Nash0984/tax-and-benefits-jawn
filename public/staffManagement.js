@@ -2,6 +2,7 @@ import { api, applyAgencyBranding, h, requireStaff, wireSignOut } from './shared
 import { createStaffAccessHistory } from './staffAccessHistory.js';
 import { bindStaffCreationForm } from './staffManagementCreateForm.js';
 import { createStaffManagementDirectory } from './staffManagementDirectory.js';
+import { mountStaffInvitationSender } from './staffInvitationSender.js';
 
 const listRoot = document.getElementById('staff-list');
 const listSummary = document.getElementById('staff-list-summary');
@@ -11,7 +12,8 @@ const createButton = document.getElementById('create-submit');
 const refreshButton = document.getElementById('refresh-staff');
 let accessHistory = null;
 
-const state = { staff: [], busy: false, pendingDisable: null, loading: true, editing: null, inviting: null, actor: null };
+const state = { staff: [], busy: false, pendingDisable: null, loading: true, editing: null, inviting: null, actor: null,
+  invitationSendingEnabled: false };
 const createFormView = bindStaffCreationForm({
   form: createForm,
   status: document.getElementById('create-status'),
@@ -49,7 +51,7 @@ function renderList() {
 
 function setBusy(busy) {
   state.busy = busy;
-  createButton.disabled = busy;
+  createButton.disabled = busy || !state.invitationSendingEnabled;
   refreshButton.disabled = busy;
   renderList();
 }
@@ -80,6 +82,7 @@ async function refreshHistorySafely() {
 }
 
 async function issueStaffInvite(username, email) {
+  if (!state.invitationSendingEnabled) return;
   clearNotice();
   setBusy(true);
   try {
@@ -169,6 +172,7 @@ function showRestrictedAccess(message) {
 }
 
 async function createStaffAccount(details) {
+  if (!state.invitationSendingEnabled) return;
   setBusy(true);
   try {
     const result = await api('/api/admin/staff', {
@@ -225,6 +229,11 @@ async function start() {
     return;
   }
   accessHistory = createStaffAccessHistory(document.getElementById('staff-history'));
+  void mountStaffInvitationSender(document.getElementById('staff-invitation-sender'), (ready) => {
+    state.invitationSendingEnabled = ready;
+    if (!ready) state.inviting = null;
+    setBusy(state.busy);
+  });
   await loadStaff();
   await accessHistory.load();
 }

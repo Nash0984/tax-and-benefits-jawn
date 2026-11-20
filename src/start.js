@@ -47,6 +47,10 @@ const ieeProfileConfig = readJsonFile('config', 'iee-agency-profiles.json');
 const agencyProfiles = listAgencyProfiles(ieeProfileConfig.profiles);
 const profilesById = new Map(agencyProfiles.map((profile) => [profile.agencyId, profile]));
 const runtimeConfig = readJsonFile('config', 'agency-runtime.json');
+const invitationApproverAgencies = new Set((process.env.STAFF_INVITE_AGENCY_OWNER_APPROVAL ?? '').split(',').map((id) => id.trim()).filter(Boolean));
+if ([...invitationApproverAgencies].some((id) => !runtimeConfig.agencies.some((agency) => agency.agencyId === id))) {
+  throw new Error('STAFF_INVITE_AGENCY_OWNER_APPROVAL must list only configured agency IDs.');
+}
 const jurisdictionIncomeSources = readJsonFile('config', 'jurisdiction-snap-sources.json');
 const defaultAgencyId = runtimeConfig.defaultAgencyId;
 const legacyDataAgencyId = ieeProfileConfig.legacyDataAgencyId;
@@ -126,6 +130,7 @@ const application = createServer({
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,
   sendStaffInvite: createResendStaffInviteSender(),
+  canApproveInvitationSender: (user, agencyId) => user.isOwner === true && invitationApproverAgencies.has(agencyId),
   aiProviderAdapters: createConfiguredAiProviderAdapters(),
   telnyxWebhookPublicKey: process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
   getVerifiedClerkEmail: async (clerkId) => {

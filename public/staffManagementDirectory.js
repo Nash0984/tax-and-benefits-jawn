@@ -136,7 +136,7 @@ export function createStaffManagementDirectory({ root, summary, refreshButton, s
     h('label', { class: 'check', for: confirmId }, verification,
       h('span', {}, 'I confirmed this address belongs to the intended staff member.')),
     h('div', { class: 'button-row' },
-      h('button', { type: 'submit', class: 'button', disabled: state.busy }, 'Send one-time invite'),
+      h('button', { type: 'submit', class: 'button', disabled: state.busy || !state.invitationSendingEnabled }, 'Send one-time invite'),
       h('button', {
         type: 'button', class: 'button button-secondary', disabled: state.busy,
         onclick: () => {
@@ -176,7 +176,8 @@ export function createStaffManagementDirectory({ root, summary, refreshButton, s
           id: `invite-staff-${staff.username}`,
           type: 'button',
           class: 'button button-secondary',
-          disabled: state.busy,
+          disabled: state.busy || !state.invitationSendingEnabled,
+          'aria-describedby': 'invitation-sender-status',
           onclick: () => {
             state.inviting = { username: staff.username, email: '' };
             render();
