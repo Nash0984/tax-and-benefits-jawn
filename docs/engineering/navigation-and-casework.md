@@ -6,6 +6,8 @@ authority connectivity, legal approval or accessibility certification.
 
 The current public entry behavior and the inventory of local design references
 are recorded in [Public entry and existing design audit](design-and-entry-audit.md).
+See [State service navigation and competitive evidence](../research/state-service-wayfinding.md)
+for the consolidated resident, partner, staff, referral, and tax/VITA findings.
 
 ## Maintained destinations
 

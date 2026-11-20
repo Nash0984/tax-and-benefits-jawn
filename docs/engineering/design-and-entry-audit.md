@@ -61,6 +61,12 @@ These observations agree with the implementation:
 | `generated-artifacts/design-*` captures and `design-browser-gallery.html` | Review evidence; generated, not source screens | The local folder contained 164 matching design JPEGs at audit time, alongside generated comparisons and a gallery. These captures do not establish route coverage or approval. |
 | The two supplied screenshots | Owner-provided visual evidence; not source code or approval records | They show the public page content noted above, but their cropped address bar does not identify a path. |
 
+The repository-wide report and design-output lineage is now recorded in the
+[design artifact inventory](design-artifact-inventory.md). The retained gallery
+is stale relative to the current 28-route manifest: five current route captures
+are absent, and the gallery does not include its existing 768-pixel evidence.
+Do not use the older gallery as proof of current all-screen or tablet coverage.
+
 ## Approval and history
 
 The 2026-11-17 entry in `docs/brand/application-design-review.md` records the

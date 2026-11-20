@@ -11,6 +11,23 @@ Do not narrow the product or its testing to taxes, SNAP, or a workbench. It is a
 
 **How to apply:** Reconcile existing program and portfolio inventories before describing scope or producing fixtures. Cover broader service delivery, applications, evidence, review, submissions, renewal, notices, appeals, partners, and operational controls. Keep actual executable coverage and live authority connections distinct from target workflows, and do not claim that this repository's partial catalogs exhaust the national product.
 
+Treat state agency procurement and real service operations as the product goal.
+Do not benchmark only traditional benefits portals: include the services that
+feed the journeys, income tax filing, Volunteer Income Tax Assistance (VITA),
+and the staff and volunteer roles that perform the work. Compare JAWN directly
+with previously identified alternatives for the same state job. The intended
+distinction is white-label operation, transparency, maintainability, inspectable
+rules and role permissions, and benefits/tax/administration subject-matter expertise.
+
+**Why:** The owner explicitly said the goal is to sell a system that does the
+state's job and competes with the researched products, not to present a big idea
+or limit the product to traditional public benefits.
+
+**How to apply:** Find and consolidate prior agents' evidence before starting
+another scan. Include staff-facing workflows and distinguish implemented and
+tested jobs, sibling capability, and goals; do not claim competitive or
+procurement readiness without buyer-specific acceptance evidence.
+
 The existing local program directory must be integrated into the broader program catalog, not maintained as an isolated product directory or discarded.
 
 **Why:** The owner explicitly directed that the local directory be integrated with the broader one.

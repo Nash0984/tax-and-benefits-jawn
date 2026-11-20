@@ -174,3 +174,24 @@ usability scrutiny rather than treating visual approval as product acceptance.
 plain language, jurisdiction clarity, and role-specific navigation against
 official USWDS guidance and comparable public-service journeys. Preserve
 capabilities and distinguish visual preference from verified usability.
+
+Before describing, redesigning, or consolidating report and design artifacts,
+inventory the whole repository by path, trace generated files to their sources,
+and compare screenshot coverage with the current route manifest. Distinguish a
+complete path inventory from a complete content or visual review; preserve the
+separation between live screens, prototypes, historical references, generated
+outputs, owner-provided assets, installed tools, and data/cache folders. This
+project intentionally excludes `generated-artifacts/` from Git and deployment
+while using it for review captures and reports; ignored status is not evidence
+that an output is irrelevant or outside the task.
+
+**Why:** A repository-wide review found stale generated galleries, missing
+current-route captures, and multiple report generators alongside one-off HTML.
+Filename searches alone had obscured both the existing product research and the
+limits of its visual evidence. The repository policy explicitly reserves the
+generated-artifacts folder for reproducible captures and reports.
+
+**How to apply:** Reuse existing research and provenance records first. Inspect
+grouped visual evidence, identify routes and widths it does not cover, and state
+what was not opened. Do not infer product-brand approval from a report mockup
+or generated output, or dismiss an output because Git ignores it.
