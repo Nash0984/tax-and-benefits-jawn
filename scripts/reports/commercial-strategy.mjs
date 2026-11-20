@@ -30,7 +30,7 @@ export const strategySections = [
   {
     id: 'portfolio', title: 'Sibling products and prior research: assets, not automatic feature credit',
     paragraphs: [
-      'Assessment target: Nash0984/income-verification-screens in this workspace. The owner’s national scope and substantial prior development are accepted as product direction and research leads. This focused update did not repeat a portfolio-wide GitHub/Drive inventory and does not claim that uninspected functionality is absent.',
+      'Assessment target: Nash0984/jawn_the_younger in this workspace. The owner’s national scope and substantial prior development are accepted as product direction and research leads. This focused update did not repeat a portfolio-wide GitHub/Drive inventory and does not claim that uninspected functionality is absent.',
       'The earlier report source retains repository-specific findings and transfer candidates for jawnarch, JAWNmono1 and qc_platform. Those findings are historical evidence leads, not freshly executed sibling applications. Some portfolio material has since been integrated here; only current code/tests establish which parts. Do not repeat the earlier blanket claim that nothing has transferred.',
       'Use the existing provenance/source registries and prior inventories before building anything again. Owner-authorized reuse still requires matching interfaces, policy dates, dependencies, rights, authentication, tenant/program boundaries and tests. Source ownership does not confer a third-party provider contract or government submission authorization.',
     ],
