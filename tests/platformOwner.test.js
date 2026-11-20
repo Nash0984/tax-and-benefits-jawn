@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { createHash, createHmac } from 'node:crypto';
 import { mkdtempSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -220,6 +221,108 @@ test('audited owner access selects only its approved agency; ordinary users and 
   assert.equal((await app.call('/api/cases', { as: access.cookie, headers: { 'x-platform-owner': 'true', 'x-agency-id': 'synthetic-alt' } })).status, 403);
   app.identity(OWNER);
   assert.equal((await app.call('/api/session', { headers: { 'x-agency-id': 'synthetic-alt' } })).json.agencyId, 'synthetic-demo');
+});
+
+test('owner invitations use the selected agency branding and keep grants in that agency store', async (t) => {
+  const app = await fixture(t);
+  app.claim();
+
+  async function setBranding(access, branding) {
+    const current = await app.call('/api/admin/agency-branding', { as: access.cookie });
+    assert.equal(current.status, 200, current.text);
+    const updated = await app.call('/api/admin/agency-branding', {
+      as: access.cookie,
+      method: 'PUT',
+      body: {
+        version: current.json.version,
+        mode: branding.mode,
+        agencyDisplayName: branding.agencyDisplayName,
+        productName: branding.productName,
+        themeId: 'agency-colors-v1',
+        primaryColor: '#005EA8',
+        accentColor: '#FFBE2E',
+        jawnAttribution: branding.jawnAttribution,
+        logoDataUrl: '',
+      },
+    });
+    assert.equal(updated.status, 200, updated.text);
+  }
+
+  async function invite(access, username, email) {
+    const response = await app.call('/api/admin/staff', {
+      as: access.cookie,
+      method: 'POST',
+      body: {
+        username,
+        displayName: `${username} Staff`,
+        role: 'caseworker',
+        inviteEmail: email,
+        identityVerified: true,
+      },
+    });
+    assert.equal(response.status, 201, response.text);
+    assert.equal(response.json.invitation.sent, true);
+    return app.sentStaffInvites.at(-1);
+  }
+
+  function assertGrantScoped(invitation, agencyId, otherAgencyId, username, email) {
+    const agencyDb = app.agencyDbs.get(agencyId);
+    const otherAgencyDb = app.agencyDbs.get(otherAgencyId);
+    const user = agencyDb.prepare('SELECT id, role FROM staff_users WHERE username = ?').get(username);
+    assert.ok(user, `${username} should be created in ${agencyId}`);
+    assert.equal(user.role, 'caseworker');
+    assert.equal(otherAgencyDb.prepare('SELECT 1 FROM staff_users WHERE username = ?').get(username), undefined);
+
+    const codeHash = createHash('sha256').update(invitation.code).digest('hex');
+    const link = agencyDb.prepare('SELECT user_id, code_hash, email_hash FROM staff_clerk_links WHERE user_id = ?').get(user.id);
+    assert.equal(link?.code_hash, codeHash);
+    assert.equal(link?.email_hash, createHmac('sha256', invitation.code).update(email).digest('hex'));
+    assert.equal(otherAgencyDb.prepare('SELECT 1 FROM staff_clerk_links WHERE code_hash = ?').get(codeHash), undefined);
+  }
+
+  const pennsylvania = await app.enter('synthetic-alt', 'configuration');
+  const pennsylvaniaBrand = {
+    mode: 'white',
+    agencyDisplayName: 'Pennsylvania Public Services',
+    productName: 'Local Benefits',
+    jawnAttribution: false,
+  };
+  await setBranding(pennsylvania, pennsylvaniaBrand);
+  const pennsylvaniaInvite = await invite(
+    pennsylvania, 'paownerinvite', 'paownerinvite@example.invalid',
+  );
+  assert.equal(pennsylvaniaInvite.email, 'paownerinvite@example.invalid');
+  assert.equal(pennsylvaniaInvite.branding.agencyDisplayName, pennsylvaniaBrand.agencyDisplayName);
+  assert.equal(pennsylvaniaInvite.branding.productName, pennsylvaniaBrand.productName);
+  assert.equal(pennsylvaniaInvite.branding.mode, pennsylvaniaBrand.mode);
+  assert.equal(pennsylvaniaInvite.branding.jawnAttribution, pennsylvaniaBrand.jawnAttribution);
+  assertGrantScoped(
+    pennsylvaniaInvite, 'synthetic-alt', 'synthetic-demo',
+    'paownerinvite', 'paownerinvite@example.invalid',
+  );
+
+  const maryland = await app.enter('synthetic-demo', 'configuration', pennsylvania.cookie);
+  const marylandBrand = {
+    mode: 'cobrand',
+    agencyDisplayName: 'Maryland Family Support',
+    productName: 'Food and Family Support',
+    jawnAttribution: true,
+  };
+  await setBranding(maryland, marylandBrand);
+  const marylandInvite = await invite(
+    maryland, 'mdownerinvite', 'mdownerinvite@example.invalid',
+  );
+  assert.equal(marylandInvite.email, 'mdownerinvite@example.invalid');
+  assert.equal(marylandInvite.branding.agencyDisplayName, marylandBrand.agencyDisplayName);
+  assert.equal(marylandInvite.branding.productName, marylandBrand.productName);
+  assert.equal(marylandInvite.branding.mode, marylandBrand.mode);
+  assert.equal(marylandInvite.branding.jawnAttribution, marylandBrand.jawnAttribution);
+  assert.notEqual(marylandInvite.branding.agencyDisplayName, pennsylvaniaBrand.agencyDisplayName);
+  assert.notEqual(marylandInvite.branding.productName, pennsylvaniaBrand.productName);
+  assertGrantScoped(
+    marylandInvite, 'synthetic-demo', 'synthetic-alt',
+    'mdownerinvite', 'mdownerinvite@example.invalid',
+  );
 });
 
 test('absolute access expiry, agency switching, and explicit exit revoke elevation but preserve platform ownership', async (t) => {
