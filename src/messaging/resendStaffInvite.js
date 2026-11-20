@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto';
 import { AppError } from '../errors.js';
-import { MAIL_DOMAIN, mailDomain, normalizeInvitationSender, senderMatchesBrand } from './agencyInvitationSender.js';
+import { mailDomain, normalizeInvitationSender, senderMatchesBrand } from './agencyInvitationSender.js';
+import { parseInvitationDomainBindings } from './invitationDomainBindings.js';
+import { createInvitationDomainVerifierClient } from './invitationDomainVerifierClient.js';
 
 const RESEND_EMAILS_URL = 'https://api.resend.com/emails';
-const RESEND_DOMAINS_URL = 'https://api.resend.com/domains';
-const DOMAIN_ID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const BRAND_MODES = new Set(['jawn', 'cobrand', 'white']);
 
 function staffInvitePresentation(branding) {
@@ -68,27 +68,7 @@ export function staffAccessUrlForRequest(request, trustedHostnames, allowLocalFo
 export function parseResendInvitationBindings(value) {
   if (value === undefined || value === '') return new Map();
   try {
-    const input = JSON.parse(value);
-    if (!input || typeof input !== 'object' || Array.isArray(input)) throw new TypeError();
-    const bindings = new Map();
-    const domains = new Set();
-    const domainIds = new Set();
-    const keys = new Set();
-    for (const [agencyId, binding] of Object.entries(input)) {
-      if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(agencyId)
-        || !binding || Object.keys(binding).sort().join(',') !== 'apiKey,domain,domainId'
-        || typeof binding.domainId !== 'string' || !DOMAIN_ID.test(binding.domainId)
-        || typeof binding.domain !== 'string' || !MAIL_DOMAIN.test(binding.domain) || binding.domain.length > 253
-        || typeof binding.apiKey !== 'string' || !/^re_[A-Za-z0-9_-]{1,200}$/.test(binding.apiKey)) throw new TypeError();
-      const domain = binding.domain.toLowerCase();
-      const domainId = binding.domainId.toLowerCase();
-      if (domains.has(domain) || domainIds.has(domainId) || keys.has(binding.apiKey)) throw new TypeError();
-      domains.add(domain);
-      domainIds.add(domainId);
-      keys.add(binding.apiKey);
-      bindings.set(agencyId, Object.freeze({ domain, domainId, apiKey: binding.apiKey }));
-    }
-    return bindings;
+    return parseInvitationDomainBindings(value, { delivery: true });
   } catch {
     throw new Error('RESEND_STAFF_INVITE_SENDERS must bind each agency to a distinct verified domain and domain-restricted sending key.');
   }
@@ -96,34 +76,20 @@ export function parseResendInvitationBindings(value) {
 
 export function createResendStaffInviteSender({
   bindings = parseResendInvitationBindings(process.env.RESEND_STAFF_INVITE_SENDERS),
-  domainReadKey = process.env.RESEND_API_KEY,
+  verifyDomain = createInvitationDomainVerifierClient(),
   fetchImpl = globalThis.fetch,
 } = {}) {
   const getBinding = (agencyId, identity) => {
     const binding = bindings.get(agencyId);
     return binding?.domain === mailDomain(identity.fromEmail) ? binding : null;
   };
-  const configured = (agencyId, identity) => typeof fetchImpl === 'function' && Boolean(domainReadKey)
+  const hasConfiguredDomains = typeof fetchImpl === 'function' && typeof verifyDomain === 'function' && bindings.size > 0;
+  const configured = (agencyId, identity) => hasConfiguredDomains
     && Boolean(getBinding(agencyId, identity));
   async function verify(agencyId, identity) {
     if (!configured(agencyId, identity)) return false;
     const { domain, domainId } = getBinding(agencyId, identity);
-    try {
-      const response = await fetchImpl(`${RESEND_DOMAINS_URL}/${domainId}`, {
-        headers: { authorization: `Bearer ${domainReadKey}`, accept: 'application/json' },
-        signal: AbortSignal.timeout(3_000),
-        redirect: 'error',
-      });
-      if (!response.ok) {
-        await response.body?.cancel();
-        return false;
-      }
-      const checked = await response.json();
-      return checked.id === domainId && checked.name === domain && checked.status === 'verified'
-        && checked.capabilities?.sending === 'enabled';
-    } catch {
-      return false;
-    }
+    return verifyDomain(agencyId, { domain, domainId });
   }
   const sender = async ({ agencyId, identity, email, code, expiresAt, accessUrl, branding }) => {
     const recipient = normalizeStaffInviteEmail(email);
@@ -181,5 +147,6 @@ export function createResendStaffInviteSender({
 
   sender.configuredFor = configured;
   sender.verifyDomain = verify;
+  sender.hasConfiguredDomains = hasConfiguredDomains;
   return sender;
 }

@@ -125,10 +125,11 @@ repositories: `income-verification-screens`, `jawnarch`, `JAWNmono1`,
   agent, webhook, call, or message was created.
 - **Resend:** the API route is `ready`; a read-only domain query succeeded but
   returned no domains for that connector account. The MCP route is still
-  `connect`. The app separately reads `RESEND_API_KEY` and
-  `STAFF_INVITE_FROM` for staff invitations. This does not provide a support
-  inbox, and the Replit connector's domain result does not establish whether
-  the app's separate secret has a verified sender domain.
+  `connect` at the time of this inventory. These historical connector results
+  do not establish the status of an agency’s invitation domain. See
+  [current staff invitation domain verification](invitation-domain-verification.md)
+  for the app's separate verification and delivery paths. Neither provides a
+  support inbox.
 - **GitHub:** the API route still reports `connect` even though the source
   control connection is shown as connected in Replit. The authenticated GitHub
   command-line access works and listed eight owner repositories; repository code

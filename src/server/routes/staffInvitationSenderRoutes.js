@@ -15,7 +15,7 @@ export function invitationSenderStatus(runtime, sendStaffInvite) {
 
 export async function verifyInvitationSenderDomain(sendStaffInvite, agencyId, identity) {
   if (await sendStaffInvite?.verifyDomain?.(agencyId, identity) !== true) {
-    throw new AppError(503, 'invitation_sender_domain_unverified', 'Resend did not confirm that this agency’s sending domain is verified and enabled. Check with email operations before retrying.');
+    throw new AppError(503, 'invitation_sender_domain_unverified', 'Could not confirm that this agency’s sending domain is verified and enabled. Check with email operations before retrying.');
   }
 }
 

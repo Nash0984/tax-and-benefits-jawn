@@ -20,6 +20,7 @@ import { createAgencyRuntime } from './eligibility/agencyRuntime.js';
 import { createClerkGateway } from './server/clerkGateway.js';
 import { createPlatformOwner, openPlatformDatabase } from './platform/platformOwner.js';
 import { createResendStaffInviteSender } from './messaging/resendStaffInvite.js';
+import { createCommunicationProviderStatus } from './messaging/communicationProviderStatus.js';
 import { clerkClient } from '@clerk/express';
 import { createWorkspacePreferences } from './auth/workspacePreferences.js';
 import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
@@ -116,6 +117,7 @@ const tenants = agencyRuntime.agencies.map((agency) => {
 });
 // Shared request dispatcher; tenant databases/uploads and ordinary exact-host
 // selection remain separate. Only audited platform grants can select another store.
+const sendStaffInvite = createResendStaffInviteSender();
 const application = createServer({
   jurisdictionIncomeSources,
   tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
@@ -129,7 +131,10 @@ const application = createServer({
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,
-  sendStaffInvite: createResendStaffInviteSender(),
+  sendStaffInvite,
+  communicationProviderStatus: createCommunicationProviderStatus({
+    staffInvitationDomainsConfigured: sendStaffInvite.hasConfiguredDomains,
+  }),
   canApproveInvitationSender: (user, agencyId) => user.isOwner === true && invitationApproverAgencies.has(agencyId),
   aiProviderAdapters: createConfiguredAiProviderAdapters(),
   telnyxWebhookPublicKey: process.env.TELNYX_WEBHOOK_PUBLIC_KEY,

@@ -7,7 +7,7 @@ const code = 'A'.repeat(43);
 const domainId = 'f36010a8-c16f-4adb-925f-5fac83f371b1';
 const binding = { domain: 'example.invalid', domainId, apiKey: 're_synthetic-test-key' };
 const bindings = parseResendInvitationBindings(JSON.stringify({ 'sample-agency': binding }));
-const provider = { bindings, domainReadKey: 'synthetic-domain-reader' };
+const provider = { bindings, verifyDomain: async () => true };
 const invite = {
   agencyId: 'sample-agency',
   identity: {
@@ -136,42 +136,23 @@ test('email delivery errors stay generic and missing sender configuration fails 
     return true;
   });
 
-  const unconfigured = createResendStaffInviteSender({ bindings: new Map() });
+  const unconfigured = createResendStaffInviteSender({ bindings, verifyDomain: null });
   assert.equal(unconfigured.configuredFor(invite.agencyId, invite.identity), false);
   await assert.rejects(unconfigured(invite), { code: 'staff_invites_unavailable' });
 });
 
-test('only an exact, verified, enabled Resend domain passes the provider check', async () => {
-  const verified = { id: domainId, name: 'example.invalid', status: 'verified', capabilities: { sending: 'enabled' } };
-  const records = [
-    verified,
-    { ...verified, status: 'temporary_failure' },
-    { ...verified, name: 'other.example' },
-    { ...verified, id: 'b36010a8-c16f-4adb-925f-5fac83f371b1' },
-    { ...verified, capabilities: { sending: 'disabled' } },
-    null,
-  ];
+test('verification uses the exact From domain and passes no addresses or delivery secret', async () => {
   const requests = [];
   const sender = createResendStaffInviteSender({
-    ...provider,
-    fetchImpl: async (url, options) => {
-      requests.push({ url, options });
-      const record = records.shift();
-      return record ? Response.json(record) : new Response(null, { status: 403 });
-    },
+    bindings,
+    verifyDomain: async (...args) => { requests.push(args); return true; },
+    fetchImpl: async () => assert.fail('Verification must not attempt delivery'),
   });
   assert.equal(await sender.verifyDomain('another-agency', invite.identity), false);
   assert.equal(await sender.verifyDomain(invite.agencyId, { ...invite.identity, fromEmail: 'alerts@child.example.invalid' }), false);
   assert.equal(requests.length, 0);
   assert.equal(await sender.verifyDomain(invite.agencyId, invite.identity), true);
-  for (let check = 0; check < 5; check += 1) {
-    assert.equal(await sender.verifyDomain(invite.agencyId, invite.identity), false);
-  }
-  for (const { url, options } of requests) {
-    assert.equal(url, `https://api.resend.com/domains/${domainId}`);
-    assert.equal(options.headers.authorization, 'Bearer synthetic-domain-reader');
-    assert.equal(options.redirect, 'error');
-  }
+  assert.deepEqual(requests, [[invite.agencyId, { domain: binding.domain, domainId }]]);
   assert.throws(() => parseResendInvitationBindings(JSON.stringify({
     agency: binding, other: { ...binding, domain: 'other.example' },
   })), /distinct verified domain/);

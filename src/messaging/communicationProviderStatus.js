@@ -1,6 +1,5 @@
 import { createTelnyxConnection } from './telnyxConnection.js';
 
-const RESEND_DOMAINS_URL = 'https://api.resend.com/domains?limit=1';
 const STATUS_CACHE_MS = 60_000;
 
 function publicStatus(status, telnyxStatus) {
@@ -114,6 +113,7 @@ function publicStatus(status, telnyxStatus) {
 export function createCommunicationProviderStatus({
   env = process.env,
   fetchImpl = globalThis.fetch,
+  staffInvitationDomainsConfigured = false,
   clock = () => Date.now(),
   cacheMs = STATUS_CACHE_MS,
 } = {}) {
@@ -122,31 +122,12 @@ export function createCommunicationProviderStatus({
   let cacheExpiresAt = 0;
   let inFlight = null;
 
-  async function checkResend() {
-    if (typeof env.RESEND_API_KEY !== 'string' || !env.RESEND_API_KEY) return 'not_configured';
-    try {
-      const response = await fetchImpl(RESEND_DOMAINS_URL, {
-        method: 'GET',
-        headers: {
-          authorization: `Bearer ${env.RESEND_API_KEY}`,
-          accept: 'application/json',
-        },
-        signal: AbortSignal.timeout(3_000),
-      });
-      await response.body?.cancel();
-      if (response.ok) return 'connected';
-      if (response.status === 401 || response.status === 403) return 'configured_unverified';
-      return 'unavailable';
-    } catch {
-      return 'unavailable';
-    }
-  }
-
   async function overview() {
     if (cachedStatus && clock() < cacheExpiresAt) return structuredClone(cachedStatus);
     if (inFlight) return structuredClone(await inFlight);
     inFlight = (async () => {
-      const [resendStatus, telnyxStatus] = await Promise.all([checkResend(), telnyx.check()]);
+      const resendStatus = staffInvitationDomainsConfigured ? 'configured_unverified' : 'not_configured';
+      const telnyxStatus = await telnyx.check();
       cachedStatus = publicStatus(resendStatus, telnyxStatus);
       cacheExpiresAt = clock() + cacheMs;
       return cachedStatus;

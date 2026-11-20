@@ -31,6 +31,12 @@ Resend's `sending_access` permission cannot read domain records, even when the k
 
 **How to apply:** Verify the exact Resend domain and its sending capability through approved domain-read operations. Keep delivery keys domain-restricted, and do not silently upgrade a delivery key to gain access to verification.
 
+When a communications provider requires account-wide access for an otherwise narrow readiness check, isolate that access outside the web app’s secret and runtime boundary.
+
+**Why:** Splitting code into processes in the same workspace does not prevent a web app compromise from reaching workspace-wide credentials. A positive account probe also cannot establish authorization for a particular agency.
+
+**How to apply:** Require agency-scoped verification over a separately authenticated interface. Treat provider revocation and verification outages as hard stops for new invitations, not as conditions for reusing an earlier success.
+
 Inbound provider webhooks are a separate agency-scoped capability, not permission for outbound contact. Require fresh signature verification, exact-host routing plus an agency-owned destination allowlist, and event/message deduplication. Metadata-only receipt is the privacy-preserving default. Do not store raw webhook payloads or unnecessary sender/destination numbers. Any reply-content retention is a separately authorized workflow requiring an approved agency policy, encryption, limited staff access, expiry, and audited review; do not reinterpret the default as a permanent ban on an approved retained-reply capability. A delayed distinct event must not overwrite an earlier interaction.
 
 **Why:** Provider events can contain case details and contact information, and shared provider accounts can serve multiple white-label agencies. Authentication alone does not establish which agency owns a destination or approve collection and retention.

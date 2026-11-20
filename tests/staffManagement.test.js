@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createStaffAuth } from '../src/auth/staffAuth.js';
 import { appendAudit, verifyAuditLog } from '../src/audit/auditLog.js';
+import { createInvitationDomainVerifierClient } from '../src/messaging/invitationDomainVerifierClient.js';
+import { createResendStaffInviteSender, parseResendInvitationBindings } from '../src/messaging/resendStaffInvite.js';
 import { startTestServer, TEST_PASSWORD } from './helpers/startTestServer.js';
 
 const grant = (username, role = 'caseworker') => ({
@@ -273,11 +275,30 @@ test('staff invitations fail closed when the email sender is not configured', as
 
 test('saving, verifying, approving, editing, and revoking a sender controls both invitation paths within its agency', async (t) => {
   const sent = [];
+  const checks = [];
   let sendingVerified = false;
-  const sender = Object.assign(async (invitation) => sent.push(invitation), {
-    testOnlyAllowLocalHosts: true,
-    configuredFor: (agencyId, identity) => agencyId === 'synthetic-demo' && identity.fromEmail.endsWith('@alpha.example'),
-    verifyDomain: async () => sendingVerified,
+  const agencyId = 'synthetic-demo';
+  const domain = 'alpha.example';
+  const domainId = 'f36010a8-c16f-4adb-925f-5fac83f371b1';
+  const sender = createResendStaffInviteSender({
+    bindings: parseResendInvitationBindings(JSON.stringify({ [agencyId]: { domain, domainId, apiKey: 're_synthetic-send-only' } })),
+    verifyDomain: createInvitationDomainVerifierClient({
+      url: 'https://verification.example',
+      token: 'synthetic-verifier-token-for-invitation-workflow',
+      fetchImpl: async (url, init) => {
+        checks.push([url, init.method]);
+        return sendingVerified
+          ? Response.json({ agencyId, domain, domainId, status: 'verified', sending: 'enabled' })
+          : new Response(null, { status: 404 });
+      },
+    }),
+    fetchImpl: async (url, init) => {
+      assert.equal(url, 'https://api.resend.com/emails');
+      assert.equal(init.method, 'POST');
+      assert.equal(init.headers.authorization, 'Bearer re_synthetic-send-only');
+      sent.push(JSON.parse(init.body));
+      return new Response(null, { status: 200 });
+    },
   });
   const app = await clerkApp(t, { multiAgency: true, sendStaffInvite: sender, seedInvitationSender: false });
   const beta = createStaffAuth({ db: app.agencyDbs.get('synthetic-alt') });
@@ -324,8 +345,9 @@ test('saving, verifying, approving, editing, and revoking a sender controls both
   app.identity('user_OtherAdmin');
   const created = await create('senderworkflow');
   assert.equal(created.status, 201, created.text);
-  assert.equal(sent[0].agencyId, 'synthetic-demo');
-  assert.deepEqual(sent[0].identity, identity);
+  assert.equal(sent[0].from, '"Alpha Agency Staff" <invitations@alpha.example>');
+  assert.equal(sent[0].reply_to, identity.replyTo);
+  assert.match(sent[0].text, /https:\/\/synthetic-demo\.localhost\/staff-access/);
   const activeCode = app.db.prepare('SELECT code_hash FROM staff_clerk_links').get().code_hash;
   sendingVerified = false;
   assert.equal((await resend()).json.error, 'invitation_sender_domain_unverified');
@@ -334,7 +356,8 @@ test('saving, verifying, approving, editing, and revoking a sender controls both
   assert.equal(sent.length, 1);
   sendingVerified = true;
   assert.equal((await resend()).status, 201);
-  assert.deepEqual(sent[1].identity, identity);
+  assert.equal(sent[1].from, sent[0].from);
+  assert.equal(sent[1].reply_to, sent[0].reply_to);
 
   const edited = await save({ version: approved.json.version, ...identity, replyTo: 'new-team@alpha.gov' });
   assert.equal(edited.json.approved, false);
@@ -345,6 +368,7 @@ test('saving, verifying, approving, editing, and revoking a sender controls both
   assert.equal((await call(`${path}/approval`, post({ version: reapproved.json.version, approve: false }))).json.approved, false);
   assert.equal((await resend()).status, 503);
   assert.equal(sent.length, 2);
+  assert.deepEqual(checks, Array.from({ length: 7 }, () => ['https://verification.example/v1/invitation-domains/synthetic-demo', 'GET']));
   assert.equal(verifyAuditLog(app.db).ok, true);
   const audit = JSON.stringify(app.db.prepare("SELECT * FROM audit_log WHERE event LIKE 'agency.invitation_sender.%'").all());
   assert.match(audit, /agency\.invitation_sender\.revoked/);

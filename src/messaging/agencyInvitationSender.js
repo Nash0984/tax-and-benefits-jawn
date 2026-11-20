@@ -1,9 +1,8 @@
 import { AppError } from '../errors.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
+import { MAIL_DOMAIN } from './invitationDomainBindings.js';
 
-const DOMAIN_LABEL = '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?';
-export const MAIL_DOMAIN = new RegExp(`^${DOMAIN_LABEL}(?:\\.${DOMAIN_LABEL})+$`, 'i');
 const SENDER_FIELDS = ['displayName', 'fromEmail', 'replyTo'];
 const CONTROL = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u;
 // These are the product and platform identities, not agency sender identities.

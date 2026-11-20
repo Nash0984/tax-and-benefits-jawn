@@ -31,7 +31,7 @@ export const CONTACT_CENTER_PROVIDERS = Object.freeze([
   provider('retell-ai', 'Retell AI', ['voice'], 'AI voice agent API', 'No app adapter', 'AI calling platform; it does not replace the app’s human-agent queue or tenant controls.'),
   provider('bland-ai', 'Bland AI', ['voice'], 'AI voice agent API', 'No app adapter', 'AI calling platform; it does not replace the app’s human-agent queue or tenant controls.'),
   provider('callrail', 'CallRail', ['voice', 'sms'], 'Call tracking API', 'No app adapter', 'Call and message tracking is not itself a delivery adapter for the contact center.'),
-  provider('resend', 'Resend', ['email'], 'Transactional email API', 'Staff invitations only', 'Connected API and staff-invitation sender; no applicant support inbox or contact-center email adapter.'),
+  provider('resend', 'Resend', ['email'], 'Transactional email API', 'Staff invitations only', 'Staff invitation domains are verified per agency before sending; there is no applicant support inbox or contact-center email adapter.'),
   provider('sendgrid', 'SendGrid', ['email'], 'Transactional email API', 'No app adapter', 'Email sending API; no app adapter for applicant support conversations.'),
   provider('mailersend', 'MailerSend', ['email'], 'Transactional email API', 'No app adapter', 'Email sending API; no app adapter for applicant support conversations.'),
   provider('brevo', 'Brevo', ['email', 'sms'], 'Marketing and messaging API', 'No app adapter', 'Messaging and campaign tools; human-agent queue integration remains.'),
