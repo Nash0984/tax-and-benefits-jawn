@@ -102,13 +102,13 @@ Run it by hand with `npm run mcp`. To use it from Claude Desktop or Claude Code,
   "mcpServers": {
     "cited-rules": {
       "command": "node",
-      "args": ["/path/to/income-verification-screens/src/mcp/start.js"]
+      "args": ["/path/to/jawn_the_younger/src/mcp/start.js"]
     }
   }
 }
 ```
 
-In Claude Code the same server can be added with `claude mcp add cited-rules -- node /path/to/income-verification-screens/src/mcp/start.js`.
+In Claude Code the same server can be added with `claude mcp add cited-rules -- node /path/to/jawn_the_younger/src/mcp/start.js`.
 
 ## State IEE adapter foundation
 
