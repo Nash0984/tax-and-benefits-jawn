@@ -167,13 +167,26 @@ decision; do not make a major runtime-library change without approval.
 
 Keep the current redesign as a starting point, subject to government-service
 usability scrutiny rather than treating visual approval as product acceptance.
+Treat the scope as whole human-centered design: workflows and outcomes as well
+as visual identity, not a single screen or design component. Use research and
+references to move toward working product features rather than endless design
+albums and reports.
 
-**Why:** The owner said the redesign is acceptable but needs scrutiny for govtech.
+**Why:** The owner said the redesign is acceptable but needs scrutiny for govtech,
+then clarified that the scope is design, workflow and human-centered design, and
+that work should move toward actual product construction rather than accumulating
+reference albums and reports.
 
 **How to apply:** Evaluate task completion, administrative burden, accessibility,
 plain language, jurisdiction clarity, and role-specific navigation against
 official USWDS guidance and comparable public-service journeys. Preserve
-capabilities and distinguish visual preference from verified usability.
+capabilities and distinguish visual preference from verified usability. When
+design work is requested, search beyond styles and guides: inspect relevant
+components, artifacts, workflows, role handoffs, interaction states, and current
+executable behavior. Suggest concrete product improvements as well as visual
+directions. Use comparisons to unblock buildable app journeys; do not treat
+additional reports as the product outcome. Preserve any explicit owner-approval
+boundary before selecting or applying a visual direction.
 
 Before describing, redesigning, or consolidating report and design artifacts,
 inventory the whole repository by path, trace generated files to their sources,
