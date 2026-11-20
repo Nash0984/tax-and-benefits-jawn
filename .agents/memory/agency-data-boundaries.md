@@ -39,11 +39,11 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Bind remembered selections to the current authenticated identity and recheck authorization. Never carry the previous browser user's account into another person's session, infer authentication from a saved selection, or restore an expired owner elevation grant.
 
-The user wants at least ten realistic jurisdiction-based sample agencies that are still unmistakably synthetic, using the actual rules applicable to their case dates. These development fixtures demonstrate loading records into isolated agency stores; they do not limit the product to a demonstration or imply that government agencies are clients or live systems are connected.
+The user wants at least ten realistic jurisdiction-based sample agencies and cases clearly labeled as test data, using the actual rules applicable to their case dates. These development fixtures demonstrate loading records into isolated agency stores; they do not limit the product to a demonstration or imply that government agencies are clients or live systems are connected.
 
-**Why:** The user explicitly distinguished realistic presentation from real agency participation.
+**Why:** The user explicitly distinguished realistic presentation from real agency participation and clarified that “test data” is the right owner-facing term; “synthetic” caused confusion.
 
-**How to apply:** Use recognizable jurisdictions with fictional agency branding and visible synthetic-data labels. Preserve per-agency database boundaries and do not treat realistic names as policy approval, live credentials, or permission to collect real resident data.
+**How to apply:** Use recognizable jurisdictions with fictional agency branding and visible test-data labels. Keep `is_synthetic` as an internal field name unless a separately approved schema change renames it. Preserve per-agency database boundaries and do not treat realistic names as policy approval, live credentials, or permission to collect real resident data.
 
 Do not derive state categorical-income tables from rounded federal limits or assume state tables follow the October federal fiscal-year clock. Distinguish exact source effective dates from a conservative source-review boundary when an end date is unstated.
 
