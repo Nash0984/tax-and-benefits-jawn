@@ -62,3 +62,9 @@ For document retention, a primary citation must govern the specific record categ
 **Why:** The owner wants realistic, populated work for every role so development can reveal actual handoff, access and usability problems. Only platform owners may work across agency boundaries.
 
 **How to apply:** Reuse existing datasets and domain services, preserve existing accounts and records, and distinguish generated scenario descriptions from provisioned identities and executable workflows. Explain the shared development address without implying shared permissions; never publish test credentials or enable synthetic access in production.
+
+**Rule:** Before changing public catalog, role, or case-data persistence, reconcile the project's existing architecture research with the actual database topology, schemas, migrations, seeds, tenant boundaries, and runtime. Do not infer that a shared database is appropriate from generic practice alone; evaluate multi-tenant scale and the specific government-regulated operating context before recommending a storage boundary.
+
+**Why:** The owner paused catalog implementation until the existing storage research and regulated multi-tenant architecture are reconciled. A premature database choice could put public catalog data, roles, executable rules, and resident case evidence in the wrong trust boundaries.
+
+**How to apply:** Locate and verify the existing research and live data paths before proposing schema or tenancy changes. Keep the catalog, role authority, rules engine, and program/agency case records conceptually distinct; recommend their physical placement only after evidence-based architecture review and owner direction.
