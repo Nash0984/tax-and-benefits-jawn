@@ -46,12 +46,12 @@ function statusPill(status) {
   return h('span', { class: 'pc-pill' }, pretty(status));
 }
 
-function deadlinePanel(deadline) {
+function deadlinePanel(deadline, label = 'Configured due date') {
   if (!deadline) return h('p', { class: 'message message-warning' },
     'No due date is configured for this program and event. Staff should confirm the applicable deadline from an approved source; none is inferred.');
   const overdue = deadline.dueOn < new Date().toISOString().slice(0, 10);
   return h('div', { class: 'pc-deadline-source' },
-    h('strong', {}, `Configured due date: ${dateLabel(deadline.dueOn)}`),
+    h('strong', {}, `${label}: ${dateLabel(deadline.dueOn)}`),
     overdue ? h('p', { class: 'message message-warning' }, 'This configured date has passed. Confirm the current program instructions with staff; this app does not infer an extension or benefit outcome.') : null,
     h('p', {}, `${deadline.citation} · Source revision ${deadline.revision}`),
     h('p', {}, deadline.sourceExcerpt),
@@ -73,7 +73,7 @@ function priorHistory(report) {
 }
 
 function evidencePanel(report, applicant, context) {
-  const { caseId, refresh, setStatus } = context;
+  const { caseId } = context;
   const rows = (report.evidence || []).map((file) => {
     const link = h('a', { href: requestPath(caseId, applicant, report.id) + `/evidence/${encodeURIComponent(file.id)}/file` },
       `${file.name} · ${Math.ceil(file.sizeBytes / 1024)} KB`);
@@ -97,7 +97,7 @@ function evidencePanel(report, applicant, context) {
       evidenceRow.append(h('div', { class: 'pc-field-grid' }, field(statusId, 'Review status', disposition),
         field(noteId, 'Staff review note', note)), button);
       if (file.review) evidenceRow.append(h('p', { class: 'pc-muted' }, `Staff note: ${file.review.note}`));
-    } else if (file.review?.note) evidenceRow.append(h('p', { class: 'pc-muted' }, file.review.note));
+    }
     return evidenceRow;
   });
   const section = h('div', { class: 'pc-renewal-evidence' },
@@ -108,8 +108,8 @@ function evidencePanel(report, applicant, context) {
       h('option', { value: '' }, 'Choose evidence category'),
       ...['income', 'household', 'residency', 'identity', 'expense', 'other']
         .map((type) => h('option', { value: type }, pretty(type))));
-    kind.id = 'renewal-evidence-type';
-    const file = h('input', { id: 'renewal-evidence-file', type: 'file', accept: '.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg',
+    kind.id = `renewal-evidence-type-${report.id}`;
+    const file = h('input', { id: `renewal-evidence-file-${report.id}`, type: 'file', accept: '.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg',
       required: true, 'aria-label': 'Choose a PDF or image' });
     const button = h('button', { class: 'button button-secondary', type: 'submit' }, 'Add evidence file');
     const form = h('form', { class: 'pc-form pc-renewal-upload' },
@@ -125,7 +125,6 @@ function evidencePanel(report, applicant, context) {
           headers: { 'content-type': upload.type || 'application/octet-stream',
             'x-file-name': encodeURIComponent(upload.name), 'x-evidence-type': kind.value },
         });
-        await refresh();
       });
     });
     section.append(form);
@@ -135,6 +134,7 @@ function evidencePanel(report, applicant, context) {
 
 function applicantForm(view, report, context) {
   const { caseId } = context;
+  const returning = report.status === 'needs_information';
   const facts = editableFacts(view, report, caseId);
   const requiresEffectiveDate = report.eventType === 'change_report' || view.package?.usesVerifiedReferences;
   const category = report.eventType === 'change_report'
@@ -150,7 +150,9 @@ function applicantForm(view, report, context) {
   const effective = h('input', { id: `renewal-effective-${report.id}`, class: 'input', type: 'date',
     value: report.effectiveOn || '' });
   const form = h('form', { class: 'pc-form pc-renewal-form' },
-    h('h4', {}, report.eventType === 'renewal' ? 'Review this program’s reported information' : 'Report information that changed'),
+    h('h4', { id: `renewal-draft-${report.id}`, tabindex: '-1' },
+      report.eventType === 'renewal' ? 'Review this program’s reported information' : 'Report information that changed'),
+    returning ? h('a', { href: `#renewal-request-${report.id}` }, 'Back to what you need to fix') : null,
     h('p', { class: 'pc-muted' }, 'Only this program case is used. Other program records and documents are not copied.'),
     h('p', { class: 'pc-muted' }, 'Fields marked required must be completed. You can save a draft and return later.'),
     requiresEffectiveDate ? field(effective.id,
@@ -168,7 +170,7 @@ function applicantForm(view, report, context) {
       ['draft', 'needs_information'].includes(report.status)
         ? h('button', { type: 'button', class: 'button', onclick: () => context.perform(form.querySelector('[type=button]'), async () => {
           await saveAndSubmit();
-        }) }, 'Submit for staff review') : null));
+        }) }, returning ? 'Send back for staff review' : 'Submit for staff review') : null));
   const collectFacts = () => Object.fromEntries(facts.flatMap(({ definition, control }) => {
     const value = control.value;
     if (value === '') return [];
@@ -195,7 +197,6 @@ function applicantForm(view, report, context) {
     }
     const updated = await save();
     await api(requestPath(caseId, true, report.id) + '/submit', { method: 'POST', body: { version: updated.version } });
-    await context.refresh();
   };
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -212,12 +213,30 @@ function staffActions(report, context) {
     const noteId = `lifecycle-note-${report.id}-${status}`;
     const note = h('textarea', { id: noteId, class: 'input input-wide', minlength: '10', maxlength: '1500',
       required: true, placeholder: 'Record what was reviewed and what happens next.' });
-    const submit = h('button', { type: 'button', class: 'button button-secondary' }, label);
-    submit.addEventListener('click', () => context.perform(submit, async () => {
-      await api(requestPath(caseId, false, report.id) + '/status', { method: 'POST',
-        body: { version: report.version, status, note: note.value.trim() } });
-    }));
-    panel.append(h('div', { class: 'pc-field-grid' }, field(noteId, noteText, note)), submit);
+    const instructionsId = `lifecycle-instructions-${report.id}`;
+    const hintId = `${instructionsId}-hint`;
+    const instructions = status === 'needs_information'
+      ? h('textarea', { id: instructionsId, class: 'input input-wide', minlength: '10', maxlength: '1000',
+        required: true, 'aria-describedby': hintId })
+      : null;
+    const submit = h('button', { type: 'submit', class: 'button button-secondary' }, label);
+    const form = h('form', { class: 'pc-form' },
+      field(noteId, noteText, note),
+      instructions ? h('div', { class: 'field' },
+        h('label', { for: instructionsId }, 'Instructions the resident will see (required)'),
+        instructions,
+        h('span', { id: hintId, class: 'hint' },
+          'Name the information to correct or add. Do not include internal notes, personal identifiers, or unrecorded dates. Do not ask for real documents in this test workflow.')) : null,
+      submit);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      return context.perform(submit, async () => {
+        await api(requestPath(caseId, false, report.id) + '/status', { method: 'POST',
+          body: { version: report.version, status, note: note.value.trim(),
+            ...(instructions ? { residentInstructions: instructions.value.trim() } : {}) } });
+      });
+    });
+    panel.append(form);
   };
   if (report.status === 'submitted') button('Start staff review', 'in_review', 'Staff review note');
   if (report.status === 'submitted' || report.status === 'in_review') {
@@ -227,7 +246,9 @@ function staffActions(report, context) {
     }));
     panel.append(evaluate);
   }
-  if (['submitted', 'in_review', 'processed'].includes(report.status)) button('Request more information', 'needs_information', 'What is needed?');
+  if (['submitted', 'in_review', 'processed'].includes(report.status)) {
+    button('Request more information', 'needs_information', 'Internal review note (staff only)');
+  }
   const allEvidenceReviewed = (report.evidence || []).every((item) => ['accepted', 'expired'].includes(item.status));
   if (report.status === 'in_review' && report.evaluation?.current && allEvidenceReviewed) {
     button('Mark staff processing complete', 'processed', 'Staff processing note');
@@ -238,19 +259,33 @@ function staffActions(report, context) {
   return panel;
 }
 
+function correctionPanel(report, applicant) {
+  const kind = report.eventType === 'renewal' ? 'renewal' : 'change report';
+  const titleId = `renewal-request-${report.id}`;
+  const request = report.correctionRequest;
+  return h('section', { class: 'pc-renewal-correction', 'aria-labelledby': titleId },
+    h('h4', { id: titleId, tabindex: '-1' }, applicant ? 'What happens next' : 'Request shown to the resident'),
+    request ? h('p', { class: 'pc-renewal-instructions' }, request.instructions)
+      : h('p', {}, applicant ? 'Staff returned this report without specific instructions. Contact the staff member who gave you access if you are unsure what to change.'
+        : 'This report was returned without instructions the resident can see.'),
+    applicant ? h('p', {}, `Update your ${kind} and send it back. Staff will review what you send.`) : null,
+    applicant && report.deadline ? deadlinePanel(report.deadline, `Recorded ${kind} due date`) : null,
+    applicant ? h('a', { class: 'button button-secondary', href: `#renewal-draft-${report.id}` },
+      `Open your ${kind} draft`) : null);
+}
+
 function reportCard(view, report, applicant, context) {
   const card = h('article', { class: 'pc-panel pc-renewal-card', 'data-lifecycle-event': report.id },
     h('div', { class: 'pc-panel-head' },
       h('div', {}, h('p', { class: 'pc-kicker' }, report.eventType === 'renewal' ? 'PROGRAM RENEWAL' : 'PROGRAM CHANGE REPORT'),
-        h('h3', { tabindex: '-1' }, `${pretty(report.eventType)} · ${dateTime(report.createdAt)}`)),
+      h('h3', { id: `renewal-report-${report.id}`, tabindex: '-1' }, `${pretty(report.eventType)} · ${dateTime(report.createdAt)}`)),
       statusPill(report.status)),
+    report.status === 'needs_information' ? correctionPanel(report, applicant) : null,
     h('p', { class: 'pc-muted' }, `Report version ${report.version} · Updated ${dateTime(report.updatedAt)}`),
-    deadlinePanel(report.deadline),
+    applicant && report.status === 'needs_information' ? null : deadlinePanel(report.deadline),
     report.effectiveOn ? h('p', {}, `Effective date reported: ${dateLabel(report.effectiveOn)}`) : null,
     report.changeCategory ? h('p', {}, `Change type: ${pretty(report.changeCategory)}`) : null,
     report.summary ? h('p', {}, report.summary) : null,
-    applicant && report.status === 'needs_information'
-      ? h('div', { class: 'message message-warning' }, 'Staff asked for more information. Update this draft and submit it again for review.') : null,
     !applicant && report.staffNote ? h('div', { class: 'message message-info' }, h('strong', {}, 'Staff review note'), h('p', {}, report.staffNote)) : null,
     report.evaluation ? h('div', { class: 'pc-renewal-evaluation' },
       h('strong', {}, `Program rule check · ${report.evaluation.current ? 'current' : 'out of date'} · ${report.evaluation.status}`),
@@ -275,14 +310,16 @@ function reportCard(view, report, applicant, context) {
 export function renderProgramCaseRenewals(view, { applicant, refresh, setStatus }) {
   const caseId = view.id;
   const context = {
-    caseId, refresh, setStatus,
+    caseId,
     async perform(button, task) {
       if (!button || button.disabled) return;
+      const eventId = button.closest('[data-lifecycle-event]')?.dataset.lifecycleEvent;
       button.disabled = true;
       setStatus('Saving renewal or change-report work…');
       try {
         await task();
         await refresh();
+        if (eventId) document.getElementById(`renewal-report-${eventId}`)?.focus();
         setStatus('Renewal or change-report work saved.');
       } catch (error) {
         setStatus(error.message || 'The action did not finish. Your saved report remains available.', true);
@@ -292,9 +329,14 @@ export function renderProgramCaseRenewals(view, { applicant, refresh, setStatus 
     },
   };
   const events = view.lifecycleEvents || [];
+  const returned = applicant ? events.filter((event) => event.status === 'needs_information') : [];
   const section = h('section', { class: 'pc-renewals' },
     h('div', { class: 'pc-panel' }, h('h3', {}, applicant ? 'Renewals and changes for this program' : 'Renewal and change-report work'),
       h('p', { class: 'pc-muted' }, 'Each report belongs to this program case only. Filing records information for review; it does not change benefits or send information to an authority.')),
+    returned.length ? h('div', { class: 'pc-panel' }, h('h4', {}, 'Reports that need your attention'),
+      h('ul', {}, returned.map((event) => h('li', {},
+        h('a', { href: `#renewal-request-${event.id}` },
+          `View requested changes to ${pretty(event.eventType)} started ${dateTime(event.createdAt)}`))))) : null,
     applicant ? h('div', { class: 'pc-actions pc-renewal-start' },
       h('button', { type: 'button', class: 'button button-secondary', onclick: (event) => context.perform(event.target, async () => {
         await api(requestPath(caseId, true), { method: 'POST', body: { eventType: 'renewal' } });

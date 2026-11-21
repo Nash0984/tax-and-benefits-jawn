@@ -18,6 +18,7 @@ const EVENT_STATUSES = new Set(['draft', 'submitted', 'in_review', 'needs_inform
 const QUEUE_SORTS = new Set(['due_asc', 'due_desc', 'status']);
 const EVIDENCE_TYPES = new Set(['income', 'household', 'residency', 'identity', 'expense', 'other']);
 const CHANGE_CATEGORIES = new Set(['address', 'income', 'household_composition', 'employment', 'assets', 'other']);
+const RETURN_ACTION = 'staff_status_needs_information';
 
 function validDate(value) {
   return typeof value === 'string' && DATE_PATTERN.test(value) && Number.isFinite(Date.parse(value))
@@ -51,6 +52,17 @@ function deadlineView(row) {
     sourceUrl: row.source_url,
     sourceExcerpt: row.source_excerpt,
     createdAt: row.created_at,
+  };
+}
+
+function applicantSnapshot(snapshot) {
+  const { staffNote, submittedSnapshot, evidence, ...visible } = snapshot;
+  return {
+    ...visible,
+    ...(submittedSnapshot === undefined ? {} : {
+      submittedSnapshot: submittedSnapshot ? applicantSnapshot(submittedSnapshot) : null,
+    }),
+    ...(evidence ? { evidence: evidence.map(({ review, ...file }) => file) } : {}),
   };
 }
 
@@ -168,8 +180,9 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
       staffNote: row.staff_note, createdAt: row.created_at, updatedAt: row.updated_at };
   }
 
-  function appendRevision(row, action, actor) {
-    const snapshot = { ...eventSnapshot(row), evidence: evidenceRows(row.id), action };
+  function appendRevision(row, action, actor, correctionRequest = null) {
+    const snapshot = { ...eventSnapshot(row), evidence: evidenceRows(row.id), action,
+      ...(correctionRequest ? { correctionRequest } : {}) };
     db.prepare(`INSERT INTO program_case_lifecycle_revisions(id,event_id,case_id,agency_id,event_version,action,
       snapshot_json,actor,created_at) VALUES(?,?,?,?,?,?,?,?,?)`)
       .run(randomUUID(), row.id, row.case_id, agencyId, row.version, action, JSON.stringify(snapshot), actor, now());
@@ -256,18 +269,19 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
 
   function eventView(row, applicant = false) {
     const revisions = db.prepare(`SELECT id,event_version,action,snapshot_json,actor,created_at
-      FROM program_case_lifecycle_revisions WHERE event_id=? AND agency_id=? ORDER BY created_at,rowid`).all(row.id, agencyId)
+      FROM program_case_lifecycle_revisions WHERE event_id=? AND case_id=? AND agency_id=? ORDER BY event_version,rowid`)
+      .all(row.id, row.case_id, agencyId)
       .map((revision) => ({ id: revision.id, version: revision.event_version, action: revision.action,
         snapshot: JSON.parse(revision.snapshot_json), createdAt: revision.created_at,
         ...(!applicant ? { actor: revision.actor } : {}) }));
-    const current = eventSnapshot(row);
-    if (applicant) delete current.staffNote;
-    return { ...current, evidence: evidenceRows(row.id, applicant), revisions: applicant
-      ? revisions.map(({ snapshot, ...revision }) => {
-        const safeSnapshot = { ...snapshot };
-        delete safeSnapshot.staffNote;
-        return { ...revision, snapshot: safeSnapshot };
-      }) : revisions,
+    const returned = row.status === 'needs_information'
+      ? revisions.findLast((revision) => revision.action === RETURN_ACTION) : null;
+    const snapshot = eventSnapshot(row);
+    return { ...(applicant ? applicantSnapshot(snapshot) : snapshot),
+      correctionRequest: returned?.snapshot.correctionRequest ?? null,
+      evidence: evidenceRows(row.id, applicant),
+      revisions: applicant ? revisions.map(({ snapshot: saved, ...revision }) =>
+        ({ ...revision, snapshot: applicantSnapshot(saved) })) : revisions,
       evaluation: evaluationFor(row, applicant),
       ...(applicant ? {} : { createdBy: row.created_by }) };
   }
@@ -519,9 +533,14 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
   }
 
   function updateStatus(caseId, eventId, body, user) {
-    exactProgramInput(body, ['version', 'status', 'note']);
+    exactProgramInput(body, ['version', 'status', 'note', 'residentInstructions']);
     if (!EVENT_STATUSES.has(body.status) || body.status === 'draft' || body.status === 'submitted'
       || !validText(body.note, 10, 1500)) fail(400, 'invalid_program_lifecycle_status', 'Choose a staff review status and record a short note.');
+    const isReturn = body.status === 'needs_information';
+    if (isReturn ? !validText(body.residentInstructions, 10, 1000) : Object.hasOwn(body, 'residentInstructions')) {
+      fail(400, 'invalid_program_lifecycle_correction_request',
+        'Give the resident specific instructions when returning a report for more information.');
+    }
     const caseRow = store.find(caseId);
     const row = findEvent(caseId, eventId);
     assertEventVersion(row, body.version);
@@ -543,14 +562,16 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     }
     const actor = actorFor(user);
     const at = now();
+    const correctionRequest = isReturn ? { instructions: body.residentInstructions.trim(), requestedAt: at } : null;
     withTransaction(db, () => {
       assertEventVersion(findEvent(caseId, eventId), body.version);
       db.prepare(`UPDATE program_case_lifecycle_events SET status=?,staff_note=?,version=version+1,updated_at=?
         WHERE id=? AND case_id=? AND agency_id=?`).run(body.status, body.note.trim(), at, eventId, caseId, agencyId);
       const updated = findEvent(caseId, eventId);
-      appendRevision(updated, `staff_status_${body.status}`, actor);
+      appendRevision(updated, `staff_status_${body.status}`, actor, correctionRequest);
       audit(actor, 'program.lifecycle_status_changed', caseRow, { eventId, from: row.status, to: body.status,
-        noteHash: evidenceHash(body.note), isEligibilityDecision: false });
+        noteHash: evidenceHash(body.note), isEligibilityDecision: false,
+        ...(correctionRequest ? { correctionRequestHash: evidenceHash(correctionRequest) } : {}) });
     });
     return eventView(findEvent(caseId, eventId));
   }

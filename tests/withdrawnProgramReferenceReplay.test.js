@@ -198,6 +198,7 @@ async function fileAndCheckLifecycleEvent(cases, caseId, person, eventType, evid
     const firstFiling = event.submittedSnapshot;
     event = cases.updateLifecycleStatus(caseId, id, {
       version: event.version, status: 'needs_information', note: 'Please correct the reported monthly income.',
+      residentInstructions: 'Update the monthly income amount you reported in this draft.',
     }, staff);
     event = cases.saveLifecycleEvent(caseId, id, { version: event.version, effectiveOn, changeCategory,
       summary: 'Correct the reported monthly income.', facts: { grossMonthlyIncomeCents: 265000 } }, person);

@@ -10,3 +10,13 @@ Z3 JavaScript 5.4.1 context options trigger a context-pointer initialization err
 **How to apply:** Preserve worker/module isolation for configuration, exercise real proof generation in regression tests, and reassess the workaround when updating Z3. Do not silently substitute JavaScript results when the formal solver fails.
 
 A task workspace can have an empty solver package directory even when the rest of the Node dependencies load. The worker reports that as `solver_unavailable`, not as a policy or proof failure. Check whether the locked Z3 package imports and initializes before changing the evaluator or interpreting failed replay tests.
+
+If the workspace's Node 24 runner fails before a proof is generated, compare
+with unchanged source and the CI runtime before editing solver code.
+
+**Why:** The default test subprocess mode failed on both unchanged and edited
+source in this workspace, even though the same proofs ran in the main process.
+
+**How to apply:** Prefer the Node 22 runtime used by this repository's CI for
+release checks. On Node 24, `--test-isolation=none` is useful to diagnose the
+workspace discrepancy; it is not a replacement for a normal CI run.

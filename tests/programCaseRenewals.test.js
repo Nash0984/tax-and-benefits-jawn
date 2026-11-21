@@ -106,20 +106,46 @@ test('applicant renewal drafts resume, upload evidence, receive staff review and
   event = firstCheck.json;
   assert.equal(event.evaluation.current, true);
 
-  const returned = await post(app, `${casePath}/lifecycle-events/${event.id}/status`, {
-    version: event.version, status: 'needs_information', note: 'Please correct the reported income amount.',
-  });
+  const statusPath = `${casePath}/lifecycle-events/${event.id}/status`;
+  const returnBody = {
+    version: event.version, status: 'needs_information', note: 'Internal synthetic discrepancy to verify after resubmission.',
+  };
+  const residentInstructions = 'Correct the monthly income amount to match the synthetic pay record.';
+  for (const invalid of [returnBody, { ...returnBody, residentInstructions: '   ' },
+    { ...returnBody, residentInstructions, dueOn: '2099-01-01' }]) {
+    assert.equal((await post(app, statusPath, invalid)).status, 400);
+  }
+  const returned = await post(app, statusPath, { ...returnBody, residentInstructions });
+  assert.equal(returned.status, 200, returned.text);
   assert.equal(returned.json.status, 'needs_information');
   event = returned.json;
+  assert.equal(event.staffNote, returnBody.note);
+  assert.equal(event.correctionRequest.instructions, residentInstructions);
+  assert.equal(event.correctionRequest.requestedAt, event.updatedAt);
+  const applicantView = await app.call(own, { as: person.cookie });
+  assert.equal(applicantView.status, 200, applicantView.text);
+  assert.deepEqual(applicantView.json.lifecycleEvents[0].correctionRequest, event.correctionRequest);
+  assert.equal(applicantView.json.lifecycleEvents[0].deadline.id, configured.json.deadline.id);
+  assert.ok(!applicantView.text.includes(returnBody.note));
+  assert.ok(!applicantView.text.includes('The synthetic image is readable for review.'));
+  assert.ok(!applicantView.text.includes('"staffNote"'));
+  const wrongPerson = await personFor(app, await createCase(app));
+  assert.equal((await app.call(own, { as: wrongPerson.cookie })).status, 404);
+  assert.equal((await post(app, statusPath, { ...returnBody, residentInstructions }, { as: person.cookie })).status, 401);
   const corrected = await app.call(eventPath, { method: 'PUT', as: person.cookie,
     body: { version: event.version, effectiveOn: null, changeCategory: null, summary: 'Corrected renewal income amount.', facts: { magiIncome: 53000 } } });
   assert.equal(corrected.status, 200, corrected.text);
   event = corrected.json;
   assert.equal(event.evaluation.current, false, 'a correction invalidates the previous proof');
+  assert.equal(event.correctionRequest.instructions, residentInstructions);
   const resubmitted = await post(app, `${eventPath}/submit`, { version: event.version }, { as: person.cookie });
   assert.equal(resubmitted.status, 200, resubmitted.text);
   event = resubmitted.json;
   assert.equal(event.status, 'submitted');
+  assert.equal(event.correctionRequest, null);
+  assert.ok(!resubmitted.text.includes(returnBody.note), 'nested submission snapshots must not reveal an internal note');
+  assert.deepEqual(event.revisions.find((revision) => revision.action === 'staff_status_needs_information')
+    .snapshot.correctionRequest, returned.json.correctionRequest);
   assert.ok(event.revisions.some((revision) => revision.action === 'submitted_for_staff_review'));
   assert.equal(event.submittedSnapshot.facts.magiIncome, 53000);
 
