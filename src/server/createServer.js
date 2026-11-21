@@ -23,6 +23,7 @@ import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
 import { createPersonAuth } from '../auth/personAuth.js';
 import { createApplicantAuth } from '../auth/applicantAuth.js';
 import { createResidentAccounts } from '../resident/residentAccounts.js';
+import { createBenefitInterviewService } from '../resident/benefitInterviewService.js';
 import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
 import { createAgencyProfile } from '../eligibility/agencyProfile.js';
@@ -353,6 +354,10 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       applicantAuth: runtime.applicantAuth, personAuth: agencyPersonAuth, applications: runtime.applications,
       programCases, clock,
     });
+    runtime.benefitInterview = createBenefitInterviewService({
+      db: input.db, agencyId: profile.agencyId, stateCode: profile.stateCode,
+      environment: profile.environment, programCases, clock,
+    });
     runtime.support = createSupportWorkspace({
       db: input.db, agencyId: profile.agencyId, agencyName: () => agencyBranding.get().agencyDisplayName, clock,
       contentEncryptionKey: supportContentEncryptionKey,
@@ -553,6 +558,7 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
   registerResidentRoutes({
     clerkRoute,
     residentAccounts,
+    benefitInterview: proxyService('benefitInterview'),
     readJson,
     limitLink: (request) => limitRequest(signIns, request),
     identityForRequest: (request) => request.staffClerkId,

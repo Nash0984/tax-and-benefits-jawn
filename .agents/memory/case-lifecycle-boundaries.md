@@ -40,3 +40,17 @@ they accumulate unnoticed blockers and administrative burden in development.
 **How to apply:** Preserve necessary identity/agency authorization and human
 determinations. Make failures visible and retry safely; do not add another staff
 approval unless required by an identified policy or requested by the owner.
+
+Keep review and draft saving free of filing or delivery side effects. A signed
+multi-program filing should commit all local program records together and return
+the same receipt on retry. External dispatch starts after that commit and has
+its own independently verified outcome.
+
+**Why:** The portfolio interview can start creating cases before the resident
+signs. Copying that behavior risks premature dispatch or a partially filed
+application that the resident retries without knowing what was saved.
+
+**How to apply:** Reuse the interview and existing case workflow, but preserve a
+single explicit filing action. Test abandonment before signature, duplicate
+requests, and a failure after the first case write. Never treat test adapter
+success as an authority receipt.

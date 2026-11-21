@@ -1,0 +1,20 @@
+export function migrateBenefitInterviewSchema(db) {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS resident_benefit_interviews (
+      id TEXT PRIMARY KEY,
+      agency_id TEXT NOT NULL,
+      membership_id INTEGER NOT NULL REFERENCES resident_memberships(id),
+      version INTEGER NOT NULL DEFAULT 1,
+      step INTEGER NOT NULL DEFAULT 0,
+      answers_json TEXT NOT NULL DEFAULT '{}' CHECK (json_valid(answers_json)),
+      programs_json TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(programs_json)),
+      receipt_json TEXT CHECK (receipt_json IS NULL OR json_valid(receipt_json)),
+      submitted_version INTEGER,
+      updated_at TEXT NOT NULL
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS resident_benefit_interviews_active
+      ON resident_benefit_interviews (agency_id, membership_id) WHERE receipt_json IS NULL;
+    CREATE INDEX IF NOT EXISTS resident_benefit_interviews_history
+      ON resident_benefit_interviews (agency_id, membership_id, updated_at);
+  `);
+}

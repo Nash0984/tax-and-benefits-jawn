@@ -54,6 +54,12 @@ Do not present a missing authority interface as an intended product limitation. 
 
 **How to apply:** Keep simulations clearly labeled and never imply an official filing or receipt occurred. Frame absent agency integrations as implementation and authorization work, not as the product's intended boundary.
 
+Hosting an application is a useful service, but it does not fulfill the product's obligation to provide a complete, interactive experience for each service and its users. Tax and benefits cross-movement belongs inside one JAWN resident experience; legal boundaries govern the underlying program records, roles, authorities, and data flows, not whether residents must use separate products. Location must resolve the applicable federal, state, county, and city service scopes without flattening those boundaries or changing the shared design.
+
+**Why:** The owner clarified that keeping program records and legal authorities distinct must not be misread as requiring separate resident experiences or redesigning the shared entry point.
+
+**How to apply:** Preserve the unified resident entry and current design language. Resolve geography and program applicability behind it, while keeping each program's authority, role, consent, records, and status semantics scoped. Connect workflows where the user journey calls for it; do not replace the complete product with a referral, and do not infer national runtime coverage from portfolio source files.
+
 The interface should use one consistent design language across applicant, staff, partner, policy, support, and owner workflows. Agency-specific colors may vary through validated shared theme tokens; typography, layout patterns, controls, status semantics, and accessibility behavior should remain shared.
 
 **Why:** The user requires a coherent platform and explicitly directed that every page share one well-designed visual language, while the project is intended to support white-label agencies.

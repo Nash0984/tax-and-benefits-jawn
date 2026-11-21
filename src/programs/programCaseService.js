@@ -120,6 +120,19 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     read: (id, user) => ({ ...store.view(id), lifecycleEvents: renewals.caseEvents(id).events,
       ...noticeAppeals.caseView(id, null, user) }),
     create: (body, user) => { syntheticOnly(); return store.create(body, staffActor(user)); },
+    fileResidentInterview: ({ program, policyDate, residentInterview, actor }) => {
+      syntheticOnly();
+      const source = catalog.get(program.packageId);
+      const initialReportedFacts = source.requiredFacts.some(({ name, editableByApplicant, type }) =>
+        name === 'monthlyGrossIncome' && editableByApplicant && type === 'Int')
+        ? { monthlyGrossIncome: Number(residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value) } : {};
+      const created = store.create({ packageId: program.packageId, policyDate }, actor, {
+        withinTransaction: true, initialReportedFacts,
+      });
+      return lifecycle.file(created.id, { version: created.version }, { personId: created.personId }, {
+        withinTransaction: true, residentInterview,
+      });
+    },
     saveFacts: (id, body, user) => { syntheticOnly(); return store.saveFacts(id, body, staffActor(user)); },
     evaluate: (id, body, user) => { syntheticOnly(); return evaluations.evaluate(id, body, staffActor(user)); },
     decide, submit, submitPartnerEvidence: partnerEvidence.submit, reviewPartnerEvidence: partnerEvidence.review,

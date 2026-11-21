@@ -56,6 +56,16 @@ function caseHeader(view) {
       h('span', {}, `Updated ${time(view.updatedAt)}`), h('span', {}, `Policy date ${day(view.policyDate)}`)));
 }
 
+function residentInterviewPanel(interview) {
+  return h('section', { class: 'pc-panel' },
+    h('h3', {}, 'Filed resident interview'),
+    h('p', { class: 'pc-muted' }, 'Information reported by the resident in the test application. These answers are not staff-verified facts or a state submission.'),
+    h('p', {}, `Signed by ${interview.signedName} · ${time(interview.signedAt)}`),
+    h('dl', {}, interview.answers.flatMap(({ label, value }) => [
+      h('dt', {}, h('strong', {}, label)), h('dd', {}, String(value)),
+    ])));
+}
+
 function packagePanel(pkg) {
   if (!pkg) return h('section', { class: 'pc-panel' }, h('h3', {}, 'Source package unavailable'),
     h('p', { class: 'pc-muted' }, 'The package attached to this case was not included in the response.'));
@@ -266,6 +276,7 @@ function closingSections(view, applicant, actions, status) {
 export function renderCase(view, { applicant = false, actions, status } = {}) {
   const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyBindingPanel(view, applicant, actions, status), factsPanel(view, applicant, actions, status),
     renderProgramPartnerEvidence(view, { applicant, actions })];
+  if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));
   if (!applicant) children.push(staffActions(view, actions, status));
   children.push(...noticeAppealPanels(view, applicant, actions));
   children.push(...closingSections(view, applicant, actions, status), packagePanel(view.package));

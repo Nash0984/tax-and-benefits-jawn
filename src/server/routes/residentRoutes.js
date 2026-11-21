@@ -3,6 +3,7 @@ import { AppError } from '../../errors.js';
 export function registerResidentRoutes({
   clerkRoute,
   residentAccounts,
+  benefitInterview,
   readJson,
   limitLink,
   identityForRequest,
@@ -29,6 +30,24 @@ export function registerResidentRoutes({
     status: 200,
     body: residentAccounts.workspace(identityForRequest(request)),
   }));
+  const interview = '/api/resident/benefit-interview';
+  const draft = `${interview}/([a-f0-9-]{36})`;
+  clerkRoute('GET', interview, async (_match, request) => ({
+    status: 200,
+    body: benefitInterview.read(identityForRequest(request)),
+  }));
+  clerkRoute('POST', interview, async (_match, request) => {
+    limitLink(request);
+    return { status: 200, body: benefitInterview.begin(identityForRequest(request), await readJson(request)) };
+  });
+  clerkRoute('PUT', draft, async (match, request) => ({
+    status: 200,
+    body: benefitInterview.save(identityForRequest(request), match[1], await readJson(request)),
+  }));
+  clerkRoute('POST', `${draft}/submit`, async (match, request) => {
+    limitLink(request);
+    return { status: 200, body: benefitInterview.submit(identityForRequest(request), match[1], await readJson(request)) };
+  });
   clerkRoute('POST', '/api/resident/links', async (_match, request) => {
     limitLink(request);
     return {

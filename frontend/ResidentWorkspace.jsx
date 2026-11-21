@@ -1,11 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useAuth, useClerk, useUser } from '@clerk/react';
+import { BenefitInterview } from './BenefitInterview.jsx';
+import { ResidentTaxHelp } from './ResidentTaxHelp.jsx';
 import './ResidentWorkspace.css';
 
 class ResidentApiError extends Error {
-  constructor(status) {
-    super('The request could not be completed.');
+  constructor(status, result) {
+    super(typeof result?.message === 'string' ? result.message : 'The request could not be completed.');
     this.status = status;
+    this.code = result?.error;
   }
 }
 
@@ -26,7 +29,7 @@ async function residentRequest(path, method = 'GET', body) {
   } catch {
     // An empty or non-JSON error body is handled with a safe message below.
   }
-  if (!response.ok) throw new ResidentApiError(response.status);
+  if (!response.ok) throw new ResidentApiError(response.status, result);
   return result;
 }
 
@@ -581,7 +584,7 @@ function ResidentWorkspace() {
     setNotice('');
     try {
       await residentRequest('/api/resident/account', 'POST', {});
-      setNotice('Your account is ready. You can now link your applications.');
+      setNotice('Your account is ready.');
       await refresh();
     } catch {
       setError('Your account could not be created. Please try again.');
@@ -737,6 +740,9 @@ function ResidentWorkspace() {
             <a href="/resident/account">Account settings</a>
           </div>
 
+          <BenefitInterview key={`${userId}:${account.agencyId}`} request={residentRequest} onFiled={refresh} />
+          <ResidentTaxHelp key={`${userId}:${account.agencyId}:tax-help`} />
+
           {applications.length ? (
             <section
               className="resident-applications"
@@ -806,8 +812,8 @@ function ResidentWorkspace() {
       <footer className="resident-privacy-note">
         <strong>Private and program-separated</strong>
         <span>
-          Only information returned for your linked application is shown here. Your account does
-          not create notices or file requests.
+          Only information for your own applications is shown here. Test submissions stay with the
+          agency shown above; tax help does not share your benefits answers.
         </span>
       </footer>
     </div>

@@ -61,6 +61,9 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
   }
   function view(id, { applicant = false } = {}) {
     const row = find(id);
+    const interview = db.prepare(`SELECT json_extract(snapshot_json,'$.residentInterview') AS interview
+      FROM program_case_filings WHERE case_id=? AND agency_id=?
+      AND json_type(snapshot_json,'$.residentInterview')='object' ORDER BY rowid DESC LIMIT 1`).get(id, agencyId);
     const currentProviderRevision = providerRevision();
     const packageSummary = catalog.list().find((item) => item.id === row.package_id);
     const history = applicant ? [] : db.prepare('SELECT * FROM program_case_evaluations WHERE case_id=? AND agency_id=? ORDER BY created_at DESC,rowid DESC LIMIT 30')
@@ -81,9 +84,10 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       facts: JSON.parse(row.facts_json), package: packageSummary,
       history, decisions, submissions, partnerEvidence: evidenceFor(row), attestation: row.attestation_json ? JSON.parse(row.attestation_json) : null,
       decision: row.decision_json ? JSON.parse(row.decision_json) : null, updatedAt: row.updated_at, environment: 'synthetic',
+      ...(interview ? { residentInterview: JSON.parse(interview.interview) } : {}),
       ...programLifecycle(db, agencyId, row, applicant) };
   }
-  function create(body, actor) {
+  function create(body, actor, { withinTransaction = false, initialReportedFacts = {} } = {}) {
     exactProgramInput(body, ['packageId', 'policyDate']);
     const packageValue = catalog.get(body.packageId);
     if (!packageValue) throw new AppError(400, 'invalid_program_package', 'Choose an available source package.');
@@ -94,18 +98,27 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     }
     const id = randomUUID();
     const reference = `P-${id.slice(0, 8).toUpperCase()}`;
-    withTransaction(db, () => {
-      db.prepare(`INSERT INTO program_cases(id,agency_id,reference,person_id,package_id,package_hash,program_code,jurisdiction_code,policy_date,created_at,updated_at)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?)`).run(id, agencyId, reference, `pc-${id}`, packageValue.id, packageValue.hash,
-        packageValue.programCode, packageValue.jurisdictionCode, body.policyDate, now(), now());
+    for (const [name, value] of Object.entries(initialReportedFacts)) {
+      const field = packageValue.requiredFacts.find((item) => item.name === name && item.editableByApplicant);
+      if (!field || !validPortfolioFact(name, field.type, value)) {
+        throw new AppError(400, 'invalid_program_facts', 'The reported facts do not match this program’s source fields.');
+      }
+    }
+    const insert = () => {
+      db.prepare(`INSERT INTO program_cases(id,agency_id,reference,person_id,package_id,package_hash,program_code,jurisdiction_code,policy_date,created_at,updated_at,facts_json)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`).run(id, agencyId, reference, `pc-${id}`, packageValue.id, packageValue.hash,
+        packageValue.programCode, packageValue.jurisdictionCode, body.policyDate, now(), now(), JSON.stringify(initialReportedFacts));
       audit(actor, 'program.case_created', find(id), { packageId: packageValue.id, packageHash: packageValue.hash, environment: 'synthetic' });
       const policy = policies.select(packageValue.id, body.policyDate);
       if (policy) {
         policies.bind(find(id), policy.id, actor);
-        db.prepare('UPDATE program_cases SET facts_json=? WHERE id=? AND agency_id=?').run(JSON.stringify(policy.parameters), id, agencyId);
+        db.prepare('UPDATE program_cases SET facts_json=? WHERE id=? AND agency_id=?')
+          .run(JSON.stringify({ ...initialReportedFacts, ...policy.parameters }), id, agencyId);
       }
       onCreated(find(id));
-    });
+    };
+    if (withinTransaction) insert();
+    else withTransaction(db, insert);
     return view(id);
   }
   function saveFacts(id, body, actor, { reportedOnly = false } = {}) {

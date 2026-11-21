@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { SUPPORT_SCHEMA } from '../support/supportSchema.js';
 import { PARTNER_EVALUATION_SCHEMA } from '../rules/partnerEvaluationSchema.js';
 import { migrateProgramCaseSchema } from '../programs/programCaseSchema.js';
+import { migrateBenefitInterviewSchema } from '../resident/benefitInterviewSchema.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS cases (
@@ -563,6 +564,7 @@ export function openDatabase(path) {
   db.exec(SUPPORT_SCHEMA);
   db.exec(PARTNER_EVALUATION_SCHEMA);
   migrateProgramCaseSchema(db);
+  migrateBenefitInterviewSchema(db);
   addReviewColumns(db);
   addConsentExpiry(db);
   addIncomeConsentProviderColumns(db);

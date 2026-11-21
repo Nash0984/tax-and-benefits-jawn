@@ -109,7 +109,7 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
     });
     return store.view(id, { applicant: Boolean(person) });
   }
-  function file(id, body, person) {
+  function file(id, body, person, { withinTransaction = false, residentInterview } = {}) {
     exactProgramInput(body, ['version']);
     const row = own(id, person); store.checkVersion(row, body.version);
     if (!['draft', 'provided'].includes(row.state)) {
@@ -120,9 +120,9 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
     }
     // Filing records what was provided; completeness and eligibility are staff
     // review concerns, not permission to lodge an application.
-    const snapshot = store.input(row);
+    const snapshot = { ...store.input(row), ...(residentInterview ? { residentInterview } : {}) };
     const inputHash = evidenceHash(snapshot);
-    withTransaction(db, () => {
+    const insert = () => {
       store.checkVersion(store.find(id), body.version);
       const filingId = randomUUID();
       const actor = `person:${person.personId}`;
@@ -132,7 +132,9 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
         .run(JSON.stringify({ actor, at: store.now(), inputHash, programCode: row.program_code,
           consentBasis: 'owner-authorized-synthetic-development' }), store.now(), id, agencyId);
       store.audit(actor, 'program.application_filed', row, { filingId, inputHash, authorityReceipt: false });
-    });
+    };
+    if (withinTransaction) insert();
+    else withTransaction(db, insert);
     return store.view(id, { applicant: true });
   }
   return { request, respond, file };

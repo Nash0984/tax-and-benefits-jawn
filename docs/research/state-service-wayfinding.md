@@ -2,6 +2,34 @@
 
 November 19, 2026 · Consolidated brief · Development preview, not a release assessment
 
+## Resident application in the development preview
+
+Choose the Pennsylvania or California test agency after sign-in, open **Your applications**,
+and set up the agency account if needed. **Apply for benefits** reuses the sequence and
+selected answer definitions from `jawnarch`'s `jawn_benefits_portal` multi-benefit interview
+at revision `a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89`. It is an application people can
+fill in, save, resume, review, and sign with fictional information—not a change to the
+public program directory. The receiving agency comes from the existing session, not a
+state or agency supplied by the form. The county and town are reported answers, not an
+address-derived jurisdiction determination.
+
+The existing case workflow receives separate, signed program filings in one local
+transaction. Opening review sends nothing. An interrupted submission can be retried
+without creating duplicate cases. Staff and the linked resident see the filed answers;
+the receipt records local intake only. It is not a state submission, agency acceptance,
+eligibility decision, paid benefit, or tax filing. Government adapters, real client data,
+official form coverage, and initial document upload are not enabled by this port.
+
+**Find free tax preparation** lets the resident choose a federal tax year to confirm
+with a VITA/TCE site and opens the official IRS locator separately for ZIP and site
+search. It sends no answers, tax year, account, or agency data; the resident returns to
+the same app and saved draft. This is a service next step, not a booked appointment or
+an electronic referral. The existing `jawn_vita_efile_diy` and `jawn_iee` code contains
+a consent-bound referral sender and receiver, but the default donor preview refuses
+persistence requests and no running end-to-end exchange was verified. This change does
+not copy the live dispatch path or treat a Pennsylvania COMPASS stub receipt as authority
+acceptance.
+
 ## What a state buys
 
 JAWN is intended to compete for state service delivery and administration
