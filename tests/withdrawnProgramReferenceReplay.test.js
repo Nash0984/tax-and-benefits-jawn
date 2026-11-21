@@ -8,6 +8,7 @@ import { createAiProviderRegistry } from '../src/ai/providerRegistry.js';
 import { createAiProviderSettings } from '../src/ai/providerSettings.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { openDatabase } from '../src/database/openDatabase.js';
+import { createDocumentStore } from '../src/documents/documentStore.js';
 import { createProgramCaseService } from '../src/programs/programCaseService.js';
 import { evidenceHash } from '../src/rules/partnerEvaluationSnapshot.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
@@ -18,7 +19,7 @@ const agencyId = 'test-md';
 const staff = { id: 'reference-test-staff' };
 const policyDate = '2026-11-21';
 const facts = { programHouseholdSize: 1, grossMonthlyIncomeCents: 266000 };
-// Freeze the two reviewed records in this historical release fixture, independent of the live release list.
+// Freeze the reviewed records used by these release fixtures, independent of the live release list.
 const federal = {
   id: 'liheap-federal-income-authority-v1', program: 'LIHEAP', key: 'income-authority', layer: 'federal',
   jurisdiction: 'US', basis: 'state-plan-income-authority', from: '2025-07-01', through: '2027-08-13',
@@ -32,6 +33,28 @@ const state = {
   authority: { authority: 'Maryland Department of Human Services', citation: 'FY27 OHEP income guidelines for MEAP and EUSP',
     url: 'https://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf' },
 };
+const priorState = {
+  ...state, id: 'liheap-md-fy26-v1', from: '2025-07-01', through: '2026-06-30',
+  values: [260800, 352500, 444100, 535800, 627500, 719100, 810800, 902500],
+  authority: { ...state.authority, citation: 'FY26 OHEP income guidelines for MEAP and EUSP',
+    url: 'https://dhs.maryland.gov/documents/OHEP/OHEP_Englishbrochure_2026.pdf' },
+};
+
+function releasePaths(t) {
+  const directory = mkdtempSync(join(tmpdir(), 'withdrawn-program-reference-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  return { agency: join(directory, 'agency.sqlite'), platform: join(directory, 'platform.sqlite'),
+    uploads: join(directory, 'uploads') };
+}
+
+function openCase(cases, date = policyDate) {
+  const { id: packageId } = loadPortfolioCatalog().list().find((item) =>
+    item.usesVerifiedReferences && item.programCode === 'LIHEAP' && item.jurisdictionCode === 'md');
+  const draft = cases.create({ packageId, policyDate: date }, staff);
+  return cases.saveFacts(draft.id, { version: draft.version, facts }, staff);
+}
+
+const evaluate = (cases, view) => cases.evaluate(view.id, { version: view.version }, staff);
 
 async function withRelease(paths, references, verify) {
   const platform = new DatabaseSync(paths.platform);
@@ -41,6 +64,7 @@ async function withRelease(paths, references, verify) {
     try {
       const providerRegistry = createAiProviderRegistry();
       const cases = createProgramCaseService({ db, agencyId, agencyStateCode: 'MD', environment: 'synthetic',
+        documentStore: createDocumentStore(paths.uploads), clock: () => new Date(`${policyDate}T12:00:00.000Z`),
         referenceStore, providerRegistry, providerSettings: createAiProviderSettings({ db, agencyId, providerRegistry }) });
       return await verify({ db, cases, referenceStore });
     } finally { db.close(); }
@@ -95,16 +119,7 @@ function readReplayEvidence(paths, caseId, runId) {
 }
 
 test('a later rule-store release withdraws a source without changing its historical proof', async (t) => {
-  const directory = mkdtempSync(join(tmpdir(), 'withdrawn-program-reference-'));
-  t.after(() => rmSync(directory, { recursive: true, force: true }));
-  const paths = { agency: join(directory, 'agency.sqlite'), platform: join(directory, 'platform.sqlite') };
-  const { id: packageId } = loadPortfolioCatalog().list().find((item) =>
-    item.usesVerifiedReferences && item.programCode === 'LIHEAP' && item.jurisdictionCode === 'md');
-  const openCase = (cases) => {
-    const draft = cases.create({ packageId, policyDate }, staff);
-    return cases.saveFacts(draft.id, { version: draft.version, facts }, staff);
-  };
-  const evaluate = (cases, view) => cases.evaluate(view.id, { version: view.version }, staff);
+  const paths = releasePaths(t);
   const { caseId, runId, original } = await withRelease(paths, [federal, state], async ({ db, cases }) => {
     const evaluated = await evaluate(cases, openCase(cases));
     const [run] = evaluated.history;
@@ -155,5 +170,104 @@ test('a later rule-store release withdraws a source without changing its histori
       assert.deepEqual(cases.read(caseId, staff), historical);
       assert.deepEqual(savedRun(db, caseId, runId), original);
     });
+  });
+});
+
+async function fileAndCheckLifecycleEvent(cases, caseId, person, eventType, evidence) {
+  const isCorrection = eventType === 'change_report';
+  const effectiveOn = isCorrection ? '2026-07-02' : '2026-07-01';
+  const changeCategory = isCorrection ? 'income' : null;
+  let event = cases.createLifecycleEvent(caseId, { eventType }, person);
+  const { id } = event;
+  const file = () => cases.submitLifecycleEvent(caseId, id, { version: event.version }, person);
+  event = cases.saveLifecycleEvent(caseId, id, { version: event.version, effectiveOn, changeCategory,
+    summary: 'Report household income for review.', facts }, person);
+  event = cases.addLifecycleEvidence(caseId, id, evidence, 'income.pdf', 'income', person);
+  event = file();
+  assert.equal(event.status, 'submitted');
+  if (isCorrection) {
+    const firstFiling = event.submittedSnapshot;
+    event = cases.updateLifecycleStatus(caseId, id, {
+      version: event.version, status: 'needs_information', note: 'Please correct the reported monthly income.',
+    }, staff);
+    event = cases.saveLifecycleEvent(caseId, id, { version: event.version, effectiveOn, changeCategory,
+      summary: 'Correct the reported monthly income.', facts: { grossMonthlyIncomeCents: 265000 } }, person);
+    event = file();
+    assert.deepEqual(event.revisions.filter(({ action }) => action === 'submitted_for_staff_review')
+      .map(({ snapshot }) => snapshot.submittedSnapshot), [firstFiling, event.submittedSnapshot]);
+    assert.equal(event.submittedSnapshot.facts.grossMonthlyIncomeCents, 265000);
+  }
+  event = cases.reviewLifecycleEvidence(caseId, id, event.evidence[0].id, {
+    version: event.version, evidenceStatus: 'accepted', note: 'Reviewed the synthetic income evidence.',
+  }, staff);
+  event = cases.updateLifecycleStatus(caseId, id, {
+    version: event.version, status: 'in_review', note: 'Begin review of the filed report.',
+  }, staff);
+  const reviewed = await cases.evaluateLifecycleEvent(caseId, id, { version: event.version }, staff);
+  const { evaluation } = reviewed;
+  assert.equal(evaluation.status, 'completed');
+  assert.equal(evaluation.current, true);
+  assert.equal(evaluation.input.effectiveOn, effectiveOn);
+  assert.equal(evaluation.input.datedReferenceInput.basis.references[1].id, state.id);
+  assert.equal(evaluation.input.datedReferenceInput.facts.referenceIncomeLimitCents, 266000);
+  assert.equal(evaluation.result.ruleChecks[0].met, true);
+  assert.ok(evaluation.result.solver.proof);
+  return reviewed;
+}
+
+const lifecycleRuns = (db, caseId) => db.prepare(`SELECT * FROM program_case_lifecycle_evaluations
+  WHERE agency_id=? AND case_id=? ORDER BY rowid`).all(agencyId, caseId);
+
+test('a later rule-store release blocks checks for a filed renewal and a refiled correction', async (t) => {
+  const paths = releasePaths(t);
+  const evidence = Buffer.from('%PDF-1.4 synthetic lifecycle income evidence');
+  const { original, originalRun, eventRuns } = await withRelease(paths, [federal, priorState, state], async ({ db, cases }) => {
+    const draft = openCase(cases, priorState.through);
+    const person = { personId: draft.personId };
+    const filed = cases.attest(draft.id, { version: draft.version }, person);
+    assert.equal(filed.workflowState, 'filed');
+    assert.equal(filed.filings.length, 1);
+    const checked = await evaluate(cases, filed);
+    const [run] = checked.history;
+    assert.equal(run.current, true);
+    assert.equal(run.inputSnapshot.datedReferenceInput.basis.references[1].id, priorState.id);
+    assert.equal(run.ruleChecks[0].met, false);
+    const decided = cases.decide(filed.id, {
+      version: checked.version, decision: 'deny', note: 'Synthetic determination using the original case date.',
+      manualRulesReviewed: true,
+    }, staff);
+    for (const eventType of ['renewal', 'change_report']) {
+      await fileAndCheckLifecycleEvent(cases, decided.id, person, eventType, evidence);
+    }
+    const original = cases.read(decided.id, staff);
+    return { original, originalRun: savedRun(db, original.id, run.id), eventRuns: lifecycleRuns(db, original.id) };
+  });
+
+  // The base case date is still covered. Only the period used by the two lifecycle events loses its source.
+  await withRelease(paths, [federal, priorState], async ({ db, cases }) => {
+    const caseId = original.id;
+    const reopened = cases.read(caseId, staff);
+    assert.equal(reopened.history[0].current, true, 'the original dated check is still backed by a published source');
+    assert.deepEqual(reopened, {
+      ...original,
+      lifecycleEvents: original.lifecycleEvents.map((event) => ({
+        ...event, evaluation: { ...event.evaluation, current: false },
+      })),
+    }, 'only the currency of the earlier event results changes after withdrawal');
+
+    for (const event of reopened.lifecycleEvents) {
+      await t.test(`staff cannot recheck or finish processing the filed ${event.eventType}`, async () => {
+        await assert.rejects(cases.evaluateLifecycleEvent(caseId, event.id, { version: event.version }, staff),
+          { status: 409, code: 'program_reference_outside_period' });
+        assert.throws(() => cases.updateLifecycleStatus(caseId, event.id, {
+          version: event.version, status: 'processed', note: 'Try to finish processing without a fresh result.',
+        }, staff), { status: 409, code: 'program_lifecycle_evaluation_required' });
+        assert.deepEqual(cases.readLifecycleEvidence(caseId, event.id, event.evidence[0].id, null, staff).raw, evidence);
+      });
+    }
+    assert.deepEqual(cases.read(caseId, staff), reopened, 'rejected actions leave the case and both event histories intact');
+    assert.deepEqual(savedRun(db, caseId, originalRun.id), originalRun);
+    assert.deepEqual(lifecycleRuns(db, caseId), eventRuns, 'no new check was saved and no prior proof was rewritten');
+    assert.equal(verifyAuditLog(db).ok, true);
   });
 });
