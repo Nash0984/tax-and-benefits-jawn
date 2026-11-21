@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS program_reference_coverage_gap_reports (
 ) STRICT;
 CREATE INDEX IF NOT EXISTS program_reference_coverage_gap_reports_queue
   ON program_reference_coverage_gap_reports(agency_id, reviewed_at, submitted_at);
+CREATE INDEX IF NOT EXISTS program_reference_coverage_gap_reports_submitter
+  ON program_reference_coverage_gap_reports(agency_id, staff_id, submitted_at DESC, id);
 `;
 
 export const PROGRAM_CASE_SCHEMA = `

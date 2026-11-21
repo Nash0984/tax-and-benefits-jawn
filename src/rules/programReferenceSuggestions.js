@@ -36,6 +36,15 @@ export function programReferenceSuggestions({ db, agencyId, clock }) {
     });
     return { id, submittedAt };
   }
+  function listCoverageGapsForSubmitter(actor) {
+    return db.prepare(`SELECT id, submitted_at AS submittedAt, reviewed_at AS reviewedAt,
+      program, parameter, layer, jurisdiction, basis, policy_date AS policyDate
+      FROM program_reference_coverage_gap_reports
+      WHERE agency_id=? AND staff_id=?
+      ORDER BY submitted_at DESC, id`).all(agencyId, actor)
+      .map(({ id, submittedAt, reviewedAt, program, parameter, layer, jurisdiction, basis, policyDate }) =>
+        ({ id, submittedAt, reviewedAt, coverageGap: { program, key: parameter, layer, jurisdiction, basis, policyDate } }));
+  }
   function list() {
     return db.prepare(`SELECT id, submitted_at AS submittedAt, reference_id AS referenceId,
       source_citation AS sourceCitation, suggestion, NULL AS program, NULL AS parameter,
@@ -62,5 +71,5 @@ export function programReferenceSuggestions({ db, agencyId, clock }) {
       return { id, reviewedAt };
     });
   }
-  return { submit, reportCoverageGap, list, review };
+  return { submit, reportCoverageGap, listCoverageGapsForSubmitter, list, review };
 }

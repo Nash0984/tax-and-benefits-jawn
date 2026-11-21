@@ -40,6 +40,15 @@ state together, and assert the exact active navigation URL. Distinguish
 access-code sessions from identity-provider sessions when ending a journey;
 signing out an already signed-out identity need not trigger a redirect.
 
+For direct Chromium DevTools keyboard checks, supply `text: '\r'` on Enter
+keydown when testing native button activation.
+
+**Why:** A key and virtual key code alone did not emit the character event
+Chromium used to click the focused button, even in a minimal HTML fixture.
+
+**How to apply:** Reproduce a suspected keyboard failure with a plain native
+button before changing the product's event handling.
+
 Prefer bounded reuse to deleting browser-created program cases.
 
 **Why:** The real-development check runs against persistent agency stores with

@@ -10,6 +10,7 @@ import { startTestServer } from './helpers/startTestServer.js';
 const referencesPath = '/api/program-references';
 const previewPath = '/api/admin/program-reference-coverage/preview';
 const suggestionsPath = '/api/program-reference-suggestions';
+const myGapsPath = `${suggestionsPath}/coverage-gap/mine`;
 
 test('program policy staff see exact agency references and administrators can preview date loss without publishing', async (t) => {
   const platform = new DatabaseSync(':memory:');
@@ -57,6 +58,8 @@ test('caseworkers can report a rule concern, and only their agency administrator
   assert.equal(submitted.status, 201, submitted.text);
   const { id } = submitted.json;
   assert.equal((await app.call(suggestionsPath, { as: worker })).status, 403);
+  assert.deepEqual((await app.call(myGapsPath, { as: worker })).json, { reports: [] },
+    'correction suggestions are not coverage gap reports');
   const queue = await app.call(suggestionsPath);
   assert.equal(queue.status, 200, queue.text);
   assert.deepEqual(queue.json.suggestions.map(({ id: suggestionId }) => suggestionId), [id]);
@@ -82,12 +85,22 @@ test('staff report a fully withdrawn scope without case data or a publication, u
   const store = createProgramReferenceStore(platform, { candidates: [] });
   const app = await startTestServer({ multiAgency: true, programReferenceStore: store, platformReferenceDb: platform });
   t.after(async () => { await app.close(); platform.close(); });
-  const worker = { as: (await app.signIn('worker')).cookie };
+  const workerLogin = await app.signIn('worker');
+  const worker = { as: workerLogin.cookie };
   const paHost = 'pennsylvania-demo.localhost';
   const pa = { as: (await app.signIn('tester', undefined, paHost)).cookie, headers: { host: paHost } };
-  assert.ok(worker.as && pa.as);
+  const paWorkerLogin = await app.signIn('worker', undefined, paHost);
+  const paWorker = { as: paWorkerLogin.cookie, headers: { host: paHost } };
+  assert.ok(worker.as && pa.as && paWorker.as);
+  assert.equal(workerLogin.json.user.id, paWorkerLogin.json.user.id, 'local staff IDs can repeat in different agency stores');
   const post = (path, body, options) => app.call(path, { method: 'POST', body, ...options });
   const report = (body, options = worker) => post(`${suggestionsPath}/coverage-gap`, body, options);
+  const mine = async (options = worker, path = myGapsPath) => {
+    const response = await app.call(path, options);
+    assert.equal(response.status, 200, response.text);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    return response.json;
+  };
   const policyDate = '2026-11-21';
   const missing = { program: 'LIFELINE', key: 'income-authority', layer: 'federal', jurisdiction: 'US', basis: 'federal-poverty-percent' };
   const gap = { ...missing, policyDate };
@@ -124,9 +137,16 @@ test('staff report a fully withdrawn scope without case data or a publication, u
   assert.equal((await report({ ...gap, policyDate: '2026-02-30' })).status, 400);
   assert.equal((await report({ ...gap, basis: 'nonexistent-basis' })).status, 409);
   assert.deepEqual((await app.call(suggestionsPath)).json.suggestions, []);
+  assert.equal((await app.call(myGapsPath, { anonymous: true })).status, 401);
+  assert.deepEqual(await mine(), { reports: [] });
   const submitted = await report(diagnosed);
   assert.equal(submitted.status, 201, submitted.text);
   const { id, submittedAt } = submitted.json;
+  const pending = { id, submittedAt, reviewedAt: null, coverageGap: gap, coverageStatus: 'uncovered' };
+  assert.deepEqual(await mine(), { reports: [pending] });
+  assert.deepEqual(await mine({}, `${myGapsPath}?staffId=${workerLogin.json.user.id}&agencyId=synthetic-demo`), { reports: [] },
+    'even an administrator can only see their own reports here, regardless of query parameters');
+  assert.deepEqual(await mine(paWorker, `${myGapsPath}?agencyId=synthetic-demo&id=${id}`), { reports: [] });
   const review = (options) => post(`${suggestionsPath}/${id}/review`, {}, options);
   assert.equal((await app.call(suggestionsPath, worker)).status, 403);
   assert.equal((await review(worker)).status, 403);
@@ -143,9 +163,13 @@ test('staff report a fully withdrawn scope without case data or a publication, u
   assert.deepEqual((await app.call(suggestionsPath, worker)).json.suggestions, [{ id, submittedAt, coverageGap: gap }]);
   assert.equal((await post(`${publishers}/${grant.json.id}/revoke`, {})).status, 200);
   assert.equal((await review(worker)).status, 403);
-  assert.equal((await review()).status, 200);
+  const acknowledgment = await review();
+  assert.equal(acknowledgment.status, 200, acknowledgment.text);
   assert.equal((await review()).status, 409);
   assert.deepEqual((await app.call(suggestionsPath)).json.suggestions, []);
+  const acknowledged = { ...pending, reviewedAt: acknowledgment.json.reviewedAt };
+  assert.ok(acknowledged.reviewedAt);
+  assert.deepEqual(await mine(), { reports: [acknowledged] }, 'the report survives review without implying any coverage change');
   assert.deepEqual((await app.call(casePath, worker)).json, detail.json);
   assert.equal(app.db.prepare('SELECT count(*) AS count FROM program_reference_releases').get().count, 1);
   assert.equal(platform.prepare('SELECT count(*) AS count FROM program_reference_releases').get().count, 0);
@@ -156,6 +180,24 @@ test('staff report a fully withdrawn scope without case data or a publication, u
   ]);
   assert.equal(verifyAuditLog(app.db).ok, true);
 
+  const adminReport = await report(gap, {});
+  assert.equal(adminReport.status, 201, adminReport.text);
+  assert.deepEqual(await mine(), { reports: [acknowledged] }, 'a second submitter in the same agency has a separate history');
+  localJournal.record({ id: 'later-period-for-test', scope: localScope, records: [
+    { ...initialRows[0], id: 'later-row-for-test', from: '2026-11-22', through: '2027-01-01' },
+  ] });
+  assert.deepEqual(await mine(), { reports: [acknowledged] }, 'publication for a different date does not restore coverage');
+
+  const matchingRow = { ...initialRows[0], id: 'matching-row-for-test', from: policyDate, through: policyDate };
+  localJournal.record({ id: 'ambiguous-for-test', scope: localScope, records: [
+    matchingRow, { ...matchingRow, id: 'overlapping-row-for-test' },
+  ] });
+  assert.deepEqual(await mine(), { reports: [{ ...acknowledged, coverageStatus: 'unverified' }] },
+    'an ambiguous schedule is not restored coverage, and acknowledgment is still visible');
   localJournal.record({ id: 'restored-for-test', scope: localScope, records: initialRows });
   assert.equal((await report(gap)).json.error, 'reference_coverage_gap_unavailable', 'a stale form cannot report a restored scope');
+  assert.deepEqual(await mine(), { reports: [{ ...acknowledged, coverageStatus: 'covered' }] });
+  assert.deepEqual(await mine({}), { reports: [{
+    ...adminReport.json, reviewedAt: null, coverageGap: gap, coverageStatus: 'covered',
+  }] }, 'coverage can be restored before a different report is acknowledged');
 });

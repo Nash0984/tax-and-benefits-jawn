@@ -361,7 +361,7 @@ async function load() {
       }
     }
     mountProgramReferenceSuggestions($('reference-suggestions'), $('reference-suggestions-content'),
-      isAdmin() || referenceAccess?.canPublish ? $('reference-suggestions-queue') : null);
+      isAdmin() || referenceAccess?.canPublish ? $('reference-suggestions-queue') : null, $('my-coverage-gap-reports-content'));
     catalog = catalogResponse || { packages: [] };
     renderCatalog();
     await loadPolicies();

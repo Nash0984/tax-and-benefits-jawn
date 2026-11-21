@@ -18,7 +18,9 @@ async function load() {
     const { canManagePublishers } = await api(`${endpoint}/access`);
     mountReferencePublication(publication, endpoint);
     document.querySelector('#shared-review').hidden = false;
-    mountReferenceSuggestionQueue(document.querySelector('#shared-review-content'), `${endpoint}/suggestions`, 'Corrections awaiting platform review');
+    mountReferenceSuggestionQueue(document.querySelector('#shared-review-content'), {
+      path: `${endpoint}/suggestions`, title: 'Corrections awaiting platform review',
+    });
     if (canManagePublishers) {
       document.querySelector('#shared-publishers').hidden = false;
       mountReferencePublishers(document.querySelector('#shared-publishers-content'), endpoint, true);

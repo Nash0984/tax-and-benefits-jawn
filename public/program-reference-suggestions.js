@@ -11,7 +11,7 @@ export function coverageGapReportUrl(issue) {
   return `/program-policy.html${gapAnchor}?${details}`;
 }
 
-export function mountReferenceSuggestionQueue(queue, path = endpoint, title = 'Reports awaiting agency review') {
+export function mountReferenceSuggestionQueue(queue, { path = endpoint, title = 'Reports awaiting agency review', onReviewed } = {}) {
   const loadQueue = async () => {
     if (!queue) return;
     queue.hidden = false;
@@ -27,6 +27,7 @@ export function mountReferenceSuggestionQueue(queue, path = endpoint, title = 'R
             acknowledge.disabled = true;
             try {
               await api(`${path}/${encodeURIComponent(item.id)}/review`, { method: 'POST', body: {} });
+              if (item.coverageGap) onReviewed?.();
               await loadQueue();
               queue.querySelector('h3').focus();
             } catch (error) {
@@ -52,7 +53,51 @@ export function mountReferenceSuggestionQueue(queue, path = endpoint, title = 'R
   return loadQueue;
 }
 
-function coverageGapForm(missingScopes, loadQueue, prefill) {
+const coverageLabels = {
+  covered: 'Coverage restored for the reported date',
+  uncovered: 'No reviewed reference covers the reported date',
+  unverified: 'Coverage could not be verified for the reported date',
+};
+const timestamp = (value) => h('time', { datetime: value }, new Date(value).toLocaleString());
+
+function mountMyCoverageGapReports(target) {
+  const status = h('p', { role: 'status' });
+  const feedback = h('div');
+  let requestId = 0;
+  const refresh = h('button', { type: 'button', class: 'button button-secondary', onclick: () => {
+    if (refresh.getAttribute('aria-disabled') !== 'true') loadReports();
+  } }, 'Refresh my reports');
+  const loadReports = async () => {
+    const current = ++requestId;
+    refresh.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Loading your coverage gap reports…';
+    feedback.replaceChildren();
+    try {
+      const { reports } = await api(`${endpoint}/coverage-gap/mine`);
+      if (current !== requestId) return;
+      status.textContent = reports.length ? `${reports.length} ${reports.length === 1 ? 'report' : 'reports'}.`
+        : 'You haven’t submitted a coverage gap report to this agency.';
+      if (reports.length) feedback.append(h('ul', { class: 'pp-inspect-list' }, reports.map((report) =>
+        h('li', { class: 'pp-inspect-item' }, h('strong', {}, referenceLabel(report.coverageGap)),
+          h('p', {}, 'Policy date: ', h('time', { datetime: report.coverageGap.policyDate }, report.coverageGap.policyDate)),
+          h('p', {}, 'Submitted: ', timestamp(report.submittedAt)),
+          h('p', {}, h('strong', {}, 'Review: '), report.reviewedAt
+            ? ['Read by a reviewer on ', timestamp(report.reviewedAt)] : 'Awaiting acknowledgment'),
+          h('p', {}, h('strong', {}, 'Coverage: '), coverageLabels[report.coverageStatus] ?? coverageLabels.unverified)))));
+    } catch (error) {
+      if (current !== requestId) return;
+      status.textContent = '';
+      feedback.append(h('p', { role: 'alert' }, 'Your coverage gap reports could not be loaded. ', error.message));
+    } finally {
+      if (current === requestId) refresh.removeAttribute('aria-disabled');
+    }
+  };
+  target.replaceChildren(refresh, status, feedback);
+  loadReports();
+  return loadReports;
+}
+
+function coverageGapForm(missingScopes, onReported, prefill) {
   if (!missingScopes.length) {
     return h('p', { role: 'status' }, 'No applicable reference scope is entirely missing reviewed versions.');
   }
@@ -81,7 +126,7 @@ function coverageGapForm(missingScopes, loadQueue, prefill) {
       await api(`${endpoint}/coverage-gap`, { method: 'POST', body: { ...selected, policyDate: date.value } });
       form.reset();
       status.textContent = 'Coverage gap sent to your agency’s review queue. No rule changed.';
-      loadQueue();
+      onReported();
     } catch (error) {
       status.textContent = error.message;
     } finally {
@@ -92,9 +137,14 @@ function coverageGapForm(missingScopes, loadQueue, prefill) {
   return form;
 }
 
-export function mountProgramReferenceSuggestions(section, target, queue) {
+export function mountProgramReferenceSuggestions(section, target, queue, history) {
   section.hidden = false;
-  const loadQueue = mountReferenceSuggestionQueue(queue);
+  const loadMyReports = mountMyCoverageGapReports(history);
+  const loadQueue = mountReferenceSuggestionQueue(queue, { onReviewed: loadMyReports });
+  const onReported = () => {
+    loadMyReports();
+    loadQueue();
+  };
   const fragment = window.location.hash;
   const prefill = fragment.startsWith(`${gapAnchor}?`) ? new URLSearchParams(fragment.slice(gapAnchor.length + 1)) : null;
   const load = async () => {
@@ -103,7 +153,7 @@ export function mountProgramReferenceSuggestions(section, target, queue) {
       const { references, missingScopes } = await api('/api/program-references');
       const gapHeading = h('h3', { id: gapAnchor.slice(1), tabindex: '-1' }, 'Report a missing reviewed reference');
       const gapPanel = h('section', { 'aria-labelledby': gapHeading.id }, gapHeading,
-        coverageGapForm(missingScopes, loadQueue, prefill));
+        coverageGapForm(missingScopes, onReported, prefill));
       const correctionPanel = h('section', { 'aria-labelledby': 'reference-correction-heading' },
         h('h3', { id: 'reference-correction-heading' }, 'Suggest a correction to a reviewed table'),
         references.length ? correctionForm(references, loadQueue)

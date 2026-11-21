@@ -26,6 +26,14 @@ export function agencyReviewedReferences(runtime, scopes = applicableScopes(runt
   return referenceStore.reviewedReferences().filter((row) => scopes.has(selectorKey(row.program, row)));
 }
 
+function coverageStatus({ program, policyDate, ...selector }, scopes, referenceStore) {
+  if (!scopes.has(selectorKey(program, selector)) || !referenceStore?.resolve) return 'unverified';
+  const { status } = referenceStore.resolve(program, selector, policyDate);
+  if (status === 'available') return 'covered';
+  if (status === 'missing_reference' || status === 'outside_period') return 'uncovered';
+  return 'unverified';
+}
+
 export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agencyRuntime, clock, readJson,
   sharedReferences, platformSuggestionQueue }) {
   const agencyReferences = () => agencyReviewedReferences(agencyRuntime());
@@ -84,6 +92,15 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
     return { status: 201, body: programReferenceSuggestions({ ...runtime, clock }).reportCoverageGap({
       coverageGap: { ...scope, policyDate: body.policyDate }, actor: `staff:${user.id}`,
     }) };
+  });
+
+  route('GET', `${suggestions}/coverage-gap/mine`, async (_match, _request, user) => {
+    const runtime = agencyRuntime();
+    const scopes = applicableScopes(runtime);
+    const reports = programReferenceSuggestions({ ...runtime, clock }).listCoverageGapsForSubmitter(`staff:${user.id}`);
+    return { status: 200, body: { reports: reports.map((report) => ({
+      ...report, coverageStatus: coverageStatus(report.coverageGap, scopes, runtime.referenceStore),
+    })) } };
   });
 
   route('POST', suggestions, async (_match, request, user) => {
