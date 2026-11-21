@@ -62,3 +62,13 @@ unregistered records to normal agency retention procedures. Choose readiness
 controls from the retained workflow state: creation forms can be absent after
 an interrupted run has already created an outstanding request. Exercise that
 interruption explicitly, not just two successful complete runs.
+
+For native disclosures, exercise keyboard activation rather than replacing it
+with a JavaScript click. Chromium DevTools key dispatch may need the Enter
+character on key-down for the native default action.
+
+**Why:** Focus and key delivery alone can succeed without triggering the
+browser's disclosure activation, giving a false keyboard failure.
+
+**How to apply:** Assert focus, send the complete key event, and check that the
+details element actually opens and exposes its controls.

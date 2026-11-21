@@ -1,5 +1,6 @@
 import { h, api } from './shared.js';
 import { referenceLabel } from './program-reference-coverage.js';
+import { groupQueueEntries, openQueueGroups, queueGroup } from './review-queue-groups.js';
 
 const endpoint = '/api/program-reference-suggestions';
 const field = (label, control) => h('div', { class: 'field' }, h('label', { for: control.id }, label), control);
@@ -12,39 +13,61 @@ export function coverageGapReportUrl(issue) {
 }
 
 export function mountReferenceSuggestionQueue(queue, { path = endpoint, title = 'Reports awaiting agency review', onReviewed } = {}) {
+  let loadVersion = 0;
   const loadQueue = async () => {
     if (!queue) return;
+    const version = ++loadVersion;
     queue.hidden = false;
-    const heading = () => h('h3', {}, title);
+    const openGroups = openQueueGroups(queue);
+    const heading = () => h('h3', { tabindex: '-1' }, title);
     queue.replaceChildren(heading(), h('p', { role: 'status' }, 'Loading suggestions…'));
     try {
       const { suggestions } = await api(path);
-      queue.replaceChildren(heading(),
-        h('p', {}, 'Marking a suggestion reviewed records that you read it. It does not update a rule.'),
-        suggestions.length ? h('ul', { class: 'pp-inspect-list' }, suggestions.map((item) => {
+      if (version !== loadVersion) return;
+      const renderItem = (item, showReference = true) => {
+          const gap = item.coverageGap;
+          const grouped = gap && item.reportCount > 1;
           const status = h('p', { 'aria-live': 'polite' });
+          const refreshQueue = async () => {
+            await loadQueue();
+            queue.querySelector('h3').focus();
+          };
+          const refresh = h('button', { type: 'button', class: 'button button-secondary', hidden: true,
+            onclick: refreshQueue }, 'Refresh review queue');
           const acknowledge = h('button', { type: 'button', class: 'button button-secondary', onclick: async () => {
             acknowledge.disabled = true;
             try {
-              await api(`${path}/${encodeURIComponent(item.id)}/review`, { method: 'POST', body: {} });
-              if (item.coverageGap) onReviewed?.();
-              await loadQueue();
-              queue.querySelector('h3').focus();
+              await api(`${path}/${encodeURIComponent(item.id)}/review`, {
+                method: 'POST', body: gap ? { reportCount: item.reportCount } : {},
+              });
+              if (gap) onReviewed?.();
+              await refreshQueue();
             } catch (error) {
               status.textContent = error.message;
-              acknowledge.disabled = false;
+              refresh.hidden = !['reference_coverage_gap_group_changed', 'reference_suggestion_unavailable'].includes(error.code);
+              acknowledge.disabled = !refresh.hidden;
+              if (!refresh.hidden) refresh.focus();
             }
-          } }, 'Mark reviewed');
-          const gap = item.coverageGap;
+          } }, grouped ? `Mark ${item.reportCount} reports reviewed` : 'Mark reviewed');
           return h('li', { class: 'pp-inspect-item' },
             gap ? [h('strong', {}, 'Missing reviewed reference'), h('p', {}, referenceLabel(gap)),
-              h('p', {}, `Policy date: ${gap.policyDate}`)]
-              : [h('strong', {}, item.referenceId), h('p', {}, item.suggestion), h('p', {}, `Source: ${item.sourceCitation}`)],
-            h('p', {}, `Submitted ${new Date(item.submittedAt).toLocaleString()}`),
-            acknowledge, status);
-        })) : h('p', { role: 'status' }, 'No suggestions awaiting review.'));
-      queue.querySelector('h3').tabIndex = -1;
+              h('p', {}, `Policy date: ${gap.policyDate}`),
+              h('p', {}, `${item.reportCount} ${grouped ? 'reports' : 'report'}`)]
+              : [showReference ? h('strong', {}, item.referenceId) : null, h('p', {}, item.suggestion), h('p', {}, `Source: ${item.sourceCitation}`)],
+            h('p', {}, `${grouped ? 'Last submitted' : 'Submitted'} ${new Date(item.submittedAt).toLocaleString()}`),
+            acknowledge, status, refresh);
+      };
+      const groups = groupQueueEntries(suggestions, (item) => item.correctionGroupKey ?? item.id);
+      queue.replaceChildren(heading(),
+        h('p', {}, 'Marking reports reviewed records that you read them. It does not update a rule. Suggestions under the same table version are reviewed individually.'),
+        suggestions.length ? h('ul', { class: 'pp-inspect-list' }, [...groups].map(([key, items]) => items.length === 1
+          ? renderItem(items[0])
+          : h('li', { class: 'pp-inspect-item' }, queueGroup(key, `${items[0].referenceId} · ${items.length} correction suggestions`,
+            h('ul', { class: 'pp-inspect-list' }, items.map((item) => renderItem(item, false))),
+            { open: openGroups.has(key) }))))
+          : h('p', { role: 'status' }, 'No suggestions awaiting review.'));
     } catch (error) {
+      if (version !== loadVersion) return;
       queue.replaceChildren(heading(), h('p', { role: 'alert' }, error.message),
         h('button', { type: 'button', class: 'button button-secondary', onclick: loadQueue }, 'Retry loading suggestions'));
     }
@@ -125,7 +148,7 @@ function coverageGapForm(missingScopes, onReported, prefill) {
     try {
       await api(`${endpoint}/coverage-gap`, { method: 'POST', body: { ...selected, policyDate: date.value } });
       form.reset();
-      status.textContent = 'Coverage gap sent to your agency’s review queue. No rule changed.';
+      status.textContent = 'Report sent to your agency’s review queue. Matching reports are shown together. No rule changed.';
       onReported();
     } catch (error) {
       status.textContent = error.message;

@@ -153,6 +153,11 @@ hr { border: 0; border-top: 1px solid var(--line); }
 .queue-row[aria-current="true"] { background: var(--primary-tint); box-shadow: inset 3px 0 var(--primary); }
 .queue-row-name { font-weight: 700; display: block; }
 .queue-row-meta { font-size: 14px; color: var(--ink-soft); display: block; }
+.review-queue-group { border-block-start: 1px solid var(--line); }
+.review-queue-group > summary {
+  min-height: 44px; padding: 11px 14px; cursor: pointer; font-weight: 700; overflow-wrap: anywhere;
+}
+.review-queue-group > summary:focus-visible { outline-offset: -3px; }
 .detail { flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 24px; }
 .detail-head p { color: var(--ink-soft); }

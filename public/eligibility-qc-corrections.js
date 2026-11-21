@@ -1,5 +1,6 @@
 import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
 import { correctionStates, money, correctionUrl, issuanceSummary } from './qc-correction-evidence.js';
+import { groupQueueEntries, queueGroup } from './review-queue-groups.js';
 
 const base = '/api/eligibility-qc-corrections';
 const content = document.getElementById('qc-workspace');
@@ -110,17 +111,25 @@ function renderDetail(item) {
       entry.action === 'submit-evidence' ? h('p', {}, `${entry.detail.reference}: ${money(entry.detail.originalIssuedCents)} original and ${money(entry.detail.supplementalIssuedCents)} supplemental reported.`) : null)))));
 }
 
+function renderQueue(corrections) {
+  const groups = groupQueueEntries(corrections, (item) => item.status);
+  content.replaceChildren(h('section', { class: 'pc-panel' }, h('h2', {}, 'Your SNAP follow-up'),
+    corrections.length ? [...groups].map(([state, items]) => queueGroup(state,
+      `${correctionStates[state]} · ${items.length} ${items.length === 1 ? 'follow-up' : 'follow-ups'}`,
+      items.map((item) => h('article', { class: 'pc-rule' },
+        h('h3', {}, h('a', { href: correctionUrl(item.id) }, `Review ${item.finding.reviewNo} · ${item.finding.sampleMonth}`)),
+        h('p', {}, item.caseReference))),
+      { open: items.length === 1 && state !== 'confirmed' }))
+      : h('p', {}, 'No SNAP QC corrections are currently assigned to you.')));
+}
+
 async function load() {
   status('Loading SNAP QC follow-up…');
   try {
     if (id) renderDetail(await api(`${base}/${encodeURIComponent(id)}`));
     else {
       const { corrections } = await api(base);
-      content.replaceChildren(h('section', { class: 'pc-panel' }, h('h2', {}, 'Your SNAP follow-up'),
-        corrections.length ? corrections.map((item) => h('article', { class: 'pc-rule' },
-          h('h3', {}, h('a', { href: correctionUrl(item.id) }, `Review ${item.finding.reviewNo} · ${item.finding.sampleMonth}`)),
-          h('p', {}, `${item.caseReference} · ${correctionStates[item.status]}`)))
-          : h('p', {}, 'No SNAP QC corrections are currently assigned to you.')));
+      renderQueue(corrections);
     }
     status('');
   } catch (error) {

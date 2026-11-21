@@ -14,6 +14,7 @@ payment system, and neither application issues benefits through this workflow.
    against the agency's case crosswalk before linking. The software does not
    match on a name, invent a case, or silently remap a linked QC record.
 2. The supervisor opens **SNAP QC follow-up** and assigns an active caseworker.
+   The queue groups follow-ups by their current status; each opens separately.
    An administrator does not get this authority by default. Only the designated
    supervisor and assigned worker can see the finding or correction evidence.
 3. The worker acknowledges the assignment and records the original and

@@ -1,8 +1,9 @@
 // Staff review of partner records. Nothing a partner sends counts until staff approve it here.
-// The queue is oldest first. No score orders it, so a claim is never ranked by a guess about the person.
+// The default queue is oldest first; optional groups use only the existing person ID.
 import { h, api, applyAgencyBranding, formatDateTime, requireStaff, wireSignOut } from './shared.js';
 import { consentAccessEntry, partnerAdministration } from './partnerAccess.js';
 import { partnerEvaluationsPanel } from './partnerEvaluations.js';
+import { groupQueueEntries, openQueueGroups, queueGroup } from './review-queue-groups.js';
 
 const state = { filter: 'pending', records: [], selected: null, ledger: null, evaluationPanel: null, busy: false };
 const endingSoon = h('section', { class: 'section' });
@@ -10,6 +11,7 @@ const queueList = document.getElementById('queue-list');
 const queueSummary = document.getElementById('queue-summary');
 const detail = document.getElementById('detail');
 const filter = document.getElementById('queue-filter');
+const layout = document.getElementById('queue-layout');
 
 const keyOf = (record) => `${record.partnerId}/${record.recordId}`;
 const STATUS_CHIP = new Map([['pending', ['chip-check', 'Waiting']], ['approved', ['chip-done', 'Approved']], ['declined', ['chip-hold', 'Declined']]]);
@@ -24,18 +26,30 @@ const row = (label, value) => h('div', { class: 'box-row' }, h('span', { class: 
 const statusChip = (status) => h('span', { class: `chip ${STATUS_CHIP.get(status)[0]}` }, STATUS_CHIP.get(status)[1]);
 
 function renderQueue() {
-  queueSummary.textContent = state.records.length === 0 ? 'Nothing here.' : `${state.records.length} ${state.records.length === 1 ? 'record' : 'records'}, oldest first.`;
-  queueList.replaceChildren(...(state.records.length ? state.records.map((record) => {
-    const button = h('button', { type: 'button', class: 'queue-row queue-row-stack', 'aria-current': state.selected && keyOf(state.selected) === keyOf(record) ? 'true' : 'false' },
+  const grouped = layout.value === 'person';
+  const count = state.records.length;
+  const groups = grouped ? groupQueueEntries(state.records, (record) => record.personId) : null;
+  queueSummary.textContent = count === 0 ? 'Nothing here.' : `${count} ${count === 1 ? 'record' : 'records'}${grouped
+    ? ` for ${groups.size} ${groups.size === 1 ? 'person' : 'people'}. Groups are ordered by their oldest record in this view.`
+    : ', oldest first.'}`;
+  const recordButton = (record) => {
+    const selected = state.selected && keyOf(state.selected) === keyOf(record);
+    const button = h('button', { type: 'button', class: 'queue-row queue-row-stack', 'aria-current': selected ? 'true' : null },
       h('span', { class: 'queue-row-name' }, record.partnerName),
       h('span', { class: 'queue-row-meta' }, describe(record)),
-      h('span', { class: 'queue-row-meta' }, `Person ${record.personId}, received ${formatDateTime(record.receivedAt)}`),
+      h('span', { class: 'queue-row-meta' }, `${grouped ? 'Received' : `Person ${record.personId}, received`} ${formatDateTime(record.receivedAt)}`),
       statusChip(record.reviewStatus));
-    button.addEventListener('click', () => select(record));
+    button.addEventListener('click', () => select(record, { focusRow: true }));
     return button;
-  }) : [h('p', { class: 'section-note', role: 'status' }, state.filter === 'pending'
+  };
+  const openGroups = openQueueGroups(queueList);
+  const rows = count ? grouped ? [...groups].map(([person, records]) =>
+    queueGroup(person, `Person ${person} · ${records.length} ${records.length === 1 ? 'record' : 'records'}`,
+      records.map(recordButton), { open: openGroups.has(String(person)) || state.selected?.personId === person }))
+    : state.records.map(recordButton) : [h('p', { class: 'section-note', role: 'status' }, state.filter === 'pending'
     ? 'No records are waiting. Partners need the person’s consent before submitting; new records will appear here for human review.'
-    : `No ${state.filter} records are available. Choose another status or check again later.`)]));
+    : `No ${state.filter} records are available. Choose another status or check again later.`)];
+  queueList.replaceChildren(...rows);
 }
 
 function messageBox(kind, title, text) {
@@ -115,11 +129,12 @@ function decisionForm(record) {
     h('div', { class: 'button-row' }, approve, decline), out);
 }
 
-async function select(record) {
+async function select(record, { focusRow = false } = {}) {
   state.selected = record;
   state.ledger = null;
   state.evaluationPanel = null;
   renderQueue();
+  if (focusRow) queueList.querySelector('[aria-current="true"]')?.focus({ preventScroll: true });
   render();
   try {
     const ledger = await api(`/api/admin/people/${record.personId}/ledger`);
@@ -187,6 +202,7 @@ async function load(keepKey) {
 }
 
 filter.addEventListener('change', () => { state.filter = filter.value; state.selected = null; load(); });
+layout.addEventListener('change', renderQueue);
 async function loadEndingSoon() {
   try {
     const { consents } = await api('/api/admin/consents?status=ending_soon');

@@ -147,12 +147,39 @@ test('staff report a fully withdrawn scope without case data or a publication, u
   assert.deepEqual(await mine({}, `${myGapsPath}?staffId=${workerLogin.json.user.id}&agencyId=synthetic-demo`), { reports: [] },
     'even an administrator can only see their own reports here, regardless of query parameters');
   assert.deepEqual(await mine(paWorker, `${myGapsPath}?agencyId=synthetic-demo&id=${id}`), { reports: [] });
-  const review = (options) => post(`${suggestionsPath}/${id}/review`, {}, options);
+  const review = (options, reportCount, reportId = id) => post(`${suggestionsPath}/${reportId}/review`,
+    reportCount === undefined ? {} : { reportCount }, options);
   assert.equal((await app.call(suggestionsPath, worker)).status, 403);
   assert.equal((await review(worker)).status, 403);
   assert.deepEqual((await app.call(suggestionsPath, pa)).json.suggestions, []);
   assert.equal((await review(pa)).status, 409);
-  assert.deepEqual((await app.call(suggestionsPath)).json.suggestions, [{ id, submittedAt, coverageGap: gap }]);
+  assert.deepEqual((await app.call(suggestionsPath)).json.suggestions, [{ id, submittedAt, reportCount: 1, coverageGap: gap }]);
+  const second = await post(`${suggestionsPath}/coverage-gap`, gap);
+  assert.equal(second.status, 201, second.text);
+  assert.notEqual(second.json.id, id);
+  const otherDate = { ...gap, policyDate: '2026-11-22' };
+  const otherDateReport = await report(otherDate);
+  assert.equal(otherDateReport.status, 201, otherDateReport.text);
+  const paDb = app.agencyDbs.get('synthetic-alt');
+  createProgramReferenceReleaseJournal(paDb, 'synthetic-alt').record({ id: 'withdrawn-for-pa-test', scope: localScope, records: [] });
+  const paReport = await report(gap, pa);
+  assert.equal(paReport.status, 201, paReport.text);
+  const grouped = (await app.call(suggestionsPath)).json.suggestions;
+  assert.equal(grouped.length, 2);
+  const group = grouped.find(({ coverageGap }) => coverageGap.policyDate === policyDate);
+  assert.ok([id, second.json.id].includes(group.id));
+  assert.deepEqual(group, { id: group.id, submittedAt, reportCount: 2, coverageGap: gap });
+  assert.deepEqual(grouped.find(({ id }) => id === otherDateReport.json.id),
+    { ...otherDateReport.json, reportCount: 1, coverageGap: otherDate });
+  assert.deepEqual((await app.call(suggestionsPath, pa)).json.suggestions, [{ ...paReport.json, reportCount: 1, coverageGap: gap }]);
+  for (const count of [undefined, 1, 3]) {
+    assert.equal((await review(undefined, count, group.id)).json.error, 'reference_coverage_gap_group_changed');
+  }
+  for (const invalid of [null, '2', 0, -1, 1.5, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.equal((await review(undefined, invalid, group.id)).status, 400);
+  }
+  assert.equal((await post(`${suggestionsPath}/${group.id}/review`, { reportCount: 2, caseId: created.json.id })).status, 400);
+  assert.deepEqual((await app.call(suggestionsPath)).json.suggestions, grouped);
   assert.equal(platform.prepare('SELECT count(*) AS count FROM program_reference_coverage_gap_reports').get().count, 0);
   assert.equal(app.db.prepare('SELECT count(*) AS count FROM program_reference_suggestions').get().count, 0,
     'a gap does not insert a surrogate correction');
@@ -160,44 +187,75 @@ test('staff report a fully withdrawn scope without case data or a publication, u
   const publishers = '/api/program-reference-publication/publishers';
   const grant = await post(publishers, { username: 'worker' });
   assert.equal(grant.status, 201, grant.text);
-  assert.deepEqual((await app.call(suggestionsPath, worker)).json.suggestions, [{ id, submittedAt, coverageGap: gap }]);
+  assert.deepEqual((await app.call(suggestionsPath, worker)).json.suggestions, grouped);
   assert.equal((await post(`${publishers}/${grant.json.id}/revoke`, {})).status, 200);
-  assert.equal((await review(worker)).status, 403);
-  const acknowledgment = await review();
+  assert.equal((await review(worker, 2, group.id)).status, 403);
+  assert.equal((await review(pa, 2, group.id)).status, 409);
+  const acknowledgment = await review(undefined, 2, group.id);
   assert.equal(acknowledgment.status, 200, acknowledgment.text);
-  assert.equal((await review()).status, 409);
+  assert.equal(acknowledgment.json.reportCount, 2);
+  const reviewedAt = acknowledgment.json.reviewedAt;
+  assert.ok(reviewedAt);
+  const personalReport = (report, coverageGap, reviewedAt, coverageStatus = 'uncovered') =>
+    ({ ...report, coverageGap, reviewedAt, coverageStatus });
+  const acknowledged = { ...pending, reviewedAt };
+  assert.deepEqual((await mine()).reports.find((row) => row.id === id), acknowledged);
+  assert.deepEqual(await mine({}), { reports: [personalReport(second.json, gap, reviewedAt)] });
+  assert.deepEqual(await mine(pa), { reports: [personalReport(paReport.json, gap, null)] });
+  assert.equal((await review(undefined, 2, group.id)).status, 409);
+  assert.deepEqual((await app.call(suggestionsPath)).json.suggestions, grouped.filter(({ id }) => id !== group.id));
+  assert.deepEqual((await app.call(suggestionsPath, pa)).json.suggestions, [{ ...paReport.json, reportCount: 1, coverageGap: gap }]);
+  const later = await report(gap);
+  assert.equal(later.status, 201, later.text);
+  assert.deepEqual((await app.call(suggestionsPath)).json.suggestions.find(({ coverageGap }) => coverageGap.policyDate === policyDate),
+    { ...later.json, reportCount: 1, coverageGap: gap });
+  assert.equal((await review(undefined, 2, group.id)).status, 409, 'an old group cannot acknowledge a later report');
+  assert.equal((await review(undefined, undefined, later.json.id)).status, 200, 'existing single-report requests remain supported');
+  assert.equal((await review(undefined, 1, otherDateReport.json.id)).status, 200);
   assert.deepEqual((await app.call(suggestionsPath)).json.suggestions, []);
-  const acknowledged = { ...pending, reviewedAt: acknowledgment.json.reviewedAt };
-  assert.ok(acknowledged.reviewedAt);
-  assert.deepEqual(await mine(), { reports: [acknowledged] }, 'the report survives review without implying any coverage change');
+  const workerReports = [acknowledged, personalReport(later.json, gap, reviewedAt),
+    personalReport(otherDateReport.json, otherDate, reviewedAt)].sort((a, b) => a.id.localeCompare(b.id));
+  assert.deepEqual(await mine(), { reports: workerReports }, 'each report survives review without implying any coverage change');
   assert.deepEqual((await app.call(casePath, worker)).json, detail.json);
   assert.equal(app.db.prepare('SELECT count(*) AS count FROM program_reference_releases').get().count, 1);
   assert.equal(platform.prepare('SELECT count(*) AS count FROM program_reference_releases').get().count, 0);
-  const events = app.db.prepare("SELECT event, details_json FROM audit_log WHERE event LIKE 'program.reference_coverage_gap_%' ORDER BY seq").all();
+  const events = app.db.prepare("SELECT event, actor, case_id, details_json FROM audit_log WHERE event LIKE 'program.reference_coverage_gap_%' ORDER BY seq").all();
+  assert.ok(events.every(({ case_id }) => case_id === null));
+  assert.notEqual(events[0].actor, events[1].actor, 'each staff member remains separately attributable');
   assert.deepEqual(events.map(({ event, details_json }) => [event, JSON.parse(details_json)]), [
     ['program.reference_coverage_gap_reported', { suggestionId: id, coverageGap: gap }],
-    ['program.reference_coverage_gap_reviewed', { suggestionId: id }],
+    ['program.reference_coverage_gap_reported', { suggestionId: second.json.id, coverageGap: gap }],
+    ['program.reference_coverage_gap_reported', { suggestionId: otherDateReport.json.id, coverageGap: otherDate }],
+    ...[id, second.json.id].sort().map((suggestionId) => ['program.reference_coverage_gap_reviewed', { suggestionId }]),
+    ['program.reference_coverage_gap_reported', { suggestionId: later.json.id, coverageGap: gap }],
+    ['program.reference_coverage_gap_reviewed', { suggestionId: later.json.id }],
+    ['program.reference_coverage_gap_reviewed', { suggestionId: otherDateReport.json.id }],
   ]);
   assert.equal(verifyAuditLog(app.db).ok, true);
 
   const adminReport = await report(gap, {});
   assert.equal(adminReport.status, 201, adminReport.text);
-  assert.deepEqual(await mine(), { reports: [acknowledged] }, 'a second submitter in the same agency has a separate history');
+  assert.deepEqual(await mine(), { reports: workerReports }, 'a second submitter in the same agency has a separate history');
   localJournal.record({ id: 'later-period-for-test', scope: localScope, records: [
     { ...initialRows[0], id: 'later-row-for-test', from: '2026-11-22', through: '2027-01-01' },
   ] });
-  assert.deepEqual(await mine(), { reports: [acknowledged] }, 'publication for a different date does not restore coverage');
+  assert.deepEqual(await mine(), { reports: workerReports.map((row) => ({
+    ...row, coverageStatus: row.coverageGap.policyDate === policyDate ? 'uncovered' : 'covered',
+  })) }, 'publication for a different date does not restore coverage');
 
   const matchingRow = { ...initialRows[0], id: 'matching-row-for-test', from: policyDate, through: policyDate };
   localJournal.record({ id: 'ambiguous-for-test', scope: localScope, records: [
     matchingRow, { ...matchingRow, id: 'overlapping-row-for-test' },
   ] });
-  assert.deepEqual(await mine(), { reports: [{ ...acknowledged, coverageStatus: 'unverified' }] },
+  assert.deepEqual(await mine(), { reports: workerReports.map((row) => ({
+    ...row, coverageStatus: row.coverageGap.policyDate === policyDate ? 'unverified' : 'uncovered',
+  })) },
     'an ambiguous schedule is not restored coverage, and acknowledgment is still visible');
+
   localJournal.record({ id: 'restored-for-test', scope: localScope, records: initialRows });
   assert.equal((await report(gap)).json.error, 'reference_coverage_gap_unavailable', 'a stale form cannot report a restored scope');
-  assert.deepEqual(await mine(), { reports: [{ ...acknowledged, coverageStatus: 'covered' }] });
-  assert.deepEqual(await mine({}), { reports: [{
-    ...adminReport.json, reviewedAt: null, coverageGap: gap, coverageStatus: 'covered',
-  }] }, 'coverage can be restored before a different report is acknowledged');
+  assert.deepEqual(await mine(), { reports: workerReports.map((row) => ({ ...row, coverageStatus: 'covered' })) });
+  const adminRows = [personalReport(second.json, gap, reviewedAt, 'covered'), personalReport(adminReport.json, gap, null, 'covered')]
+    .sort((a, b) => a.id.localeCompare(b.id));
+  assert.deepEqual(await mine({}), { reports: adminRows }, 'coverage can be restored before a different report is acknowledged');
 });

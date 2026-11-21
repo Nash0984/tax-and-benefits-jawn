@@ -132,10 +132,12 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
   });
   route('POST', `${suggestions}/([a-f0-9-]{36})/review`, async (match, request, user) => {
     requireReviewer(user);
-    if (Object.keys(await readJson(request)).length) {
-      throw new AppError(400, 'invalid_reference_suggestion_review', 'Do not send additional fields when marking a suggestion reviewed.');
+    const body = await readJson(request);
+    if (Object.keys(body).some((key) => key !== 'reportCount')
+      || (Object.hasOwn(body, 'reportCount') && (!Number.isSafeInteger(body.reportCount) || body.reportCount < 1))) {
+      throw new AppError(400, 'invalid_reference_suggestion_review', 'Send only the number of reports shown in the queue when reviewing a coverage gap.');
     }
-    return { status: 200, body: reviewQueue().review(match[1], `staff:${user.id}`) };
+    return { status: 200, body: reviewQueue().review(match[1], `staff:${user.id}`, body.reportCount) };
   });
 
   adminRoute('POST', `${coverage}/preview`, async (_match, request) => {

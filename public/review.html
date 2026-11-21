@@ -25,7 +25,7 @@
     <nav class="queue" aria-labelledby="queue-heading">
       <div class="queue-head">
         <h2 id="queue-heading">Records to review</h2>
-        <p id="queue-summary"></p>
+        <p id="queue-summary" role="status"></p>
         <div class="field">
           <label class="usa-label" for="queue-filter">Show</label>
           <select class="usa-select input" id="queue-filter">
@@ -33,6 +33,13 @@
             <option value="approved">Approved</option>
             <option value="declined">Declined</option>
             <option value="all">All</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="usa-label" for="queue-layout">Organize records</label>
+          <select class="usa-select input" id="queue-layout">
+            <option value="chronological">Oldest first</option>
+            <option value="person">Group by person</option>
           </select>
         </div>
       </div>

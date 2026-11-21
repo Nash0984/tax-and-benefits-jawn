@@ -211,7 +211,7 @@ export function createServer({
     ? createProgramReferencePublisherGrants(platformReferenceDb, 'shared', clock) : null;
   if (platformReferenceDb) platformReferenceDb.exec(PROGRAM_REFERENCE_SUGGESTION_SCHEMA);
   const platformSuggestionQueue = platformReferenceDb
-    ? programReferenceSuggestions({ db: platformReferenceDb, agencyId: 'shared', clock }) : null;
+    ? programReferenceSuggestions({ db: platformReferenceDb, agencyId: 'shared', clock, shared: true }) : null;
   const sharedReferences = withProgramReferenceReleases(programReferenceStore, platformReferenceJournal);
   for (const input of tenantInputs) {
     if (!input || typeof input !== 'object' || !input.db || !Array.isArray(input.hostnames)) {
