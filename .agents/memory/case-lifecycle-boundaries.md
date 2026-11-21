@@ -76,3 +76,10 @@ inputs appear to have changed.
 
 **How to apply:** Use the same input derivation as the evaluator, but keep preview
 fields outside the fingerprinted case input and label past checks separately.
+
+**Rule:** There is no DAF-facing system in scope for the supervisor workflow.
+
+**Why:** The owner clarified that “DAF” was a typo, not a product or role.
+
+**How to apply:** Do not treat older references to DAF as a requirement or
+spend time trying to identify a system from the typo.

@@ -37,3 +37,9 @@ Do not start or propose another broad portfolio/evidence inventory when existing
 **Why:** Repeated portfolio scans consume effort without advancing implementation and create avoidable review loops.
 
 **How to apply:** Locate the existing answer once, state what it already establishes, and move to the requested decision or build. If a targeted current-source check is genuinely necessary, name the exact claim and reason before doing it.
+
+The separate SNAP QC product has substantial source snapshots and architecture/workflow material in connected Google Drive, including `qc_platform-main.zip`, `current-qc_platform-source.json`, `current-qc_platform-files.jsonl`, and the `SNAP quality control master document`. The source register observed the GitHub `main` branch on 2026-11-13; a Drive archive was modified 2026-11-12, so neither proves live branch currency or runtime behavior.
+
+**Why:** The main eligibility-app checkout does not contain the separate QC product, but asking the owner to provide it again is unnecessary while the connected Drive source mirror is available.
+
+**How to apply:** Before asking for QC source access or proposing to duplicate QC workflows, search the connected Drive and inspect the dated source register/archive and workflow documentation. Verify code behavior against the current branch before making implementation claims. If GitHub access is unavailable in the session, report that limit while using the Drive snapshot with its date clearly labeled.

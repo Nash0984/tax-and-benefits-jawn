@@ -11,6 +11,7 @@
 - [Partner API portal direction](partner-api-portal-direction.md) — The partner API portal should feel genuinely modern; clarify concrete capabilities before broad implementation.
 - [Z3 runtime](z3-runtime.md) — Z3 5.4.1 context-option initialization breaks before solving; proof settings need isolated module configuration.
 - [Ignored validation source data](ignored-validation-source-data.md) — clean task validation can omit ignored source files; verify approved data before interpreting test failures.
+- [QC sidecar validation](qc-sidecar-validation.md) — Test sibling checkouts with their own pinned tools and an isolated synthetic database.
 - [Guidance withdrawal](guidance-withdrawal.md) — withdrawn guidance remains retired; a corrected publication must be separately created and reviewed.
 - [Modular project structure](modular-project-structure.md) — No God files: keep code responsibilities and knowledge topics focused, with short indexes.
 - [Platform design language](platform-design-language.md) — Design whole human-centered workflows and build product features; do not stop at visual comparisons or reports.
@@ -20,3 +21,4 @@
 - [Miro table updates](miro-native-document-sync.md) — Preserve existing widget, field, and row IDs when editing native tables; verify rendered document bounds after writes.
 - [Case lifecycle boundaries](case-lifecycle-boundaries.md) — Filing, requests, human determinations and authority acceptance are distinct; preserve their administrative meaning.
 - [Contributor and authorship boundaries](contributor-authorship.md) — The owner authors code by directing AI agents; Git attribution alone cannot identify which agent produced or reviewed changes.
+- [Drive evidence uploads](drive-evidence-uploads.md) — Verify inheritance and bytes before treating an uploaded task artifact as preserved.
