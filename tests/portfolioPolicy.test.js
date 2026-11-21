@@ -87,6 +87,11 @@ test('dated policy binding invalidates stale decisions while retaining facts, pr
     note: 'Synthetic human review of source-specific checks.', manualRulesReviewed: false })).json;
   assert.equal(view.decisions.length, 1); assert.equal(view.decisions[0].decision, 'approve');
   const second = await activate(app, policyBody({ effectiveFrom: '2026-02-01', label: 'Later synthetic policy' }));
+  const queue = await app.call('/api/program-cases?policyReview=replacement_available');
+  assert.equal(queue.status, 200, queue.text);
+  assert.deepEqual(queue.json.cases.map(({ id, policyReview }) => ({ id, policyReview })), [
+    { id: view.id, policyReview: { status: 'replacement_available', policyDate: '2026-03-01' } },
+  ]);
   view = (await app.call(path)).json;
   assert.equal(view.policyBinding.current, false);
   assert.deepEqual(view.policyComparison.values, [{ name: 'federalPovertyLevel', before: 100000, after: 100000, status: 'unchanged' }]);

@@ -38,7 +38,22 @@
     </section>
     <p class="pc-live" id="page-status" role="status" aria-live="polite"></p>
     <div class="pc-workspace" id="workspace">
-      <aside class="pc-rail" id="case-rail" aria-label="Program cases"></aside>
+      <aside class="pc-rail" id="case-rail" aria-labelledby="case-rail-heading">
+        <div class="pc-rail-head">
+          <h2 id="case-rail-heading">Case queue</h2>
+          <div class="field pc-rail-filter" id="case-policy-review-filter" hidden>
+            <label for="case-policy-review">Rule release review</label>
+            <select class="input" id="case-policy-review">
+              <option value="all">All cases</option>
+              <option value="needs_review">Needs policy review</option>
+              <option value="replacement_available">Replacement available</option>
+              <option value="coverage_lost">Coverage unavailable</option>
+            </select>
+          </div>
+          <p id="case-rail-status" role="status"></p>
+        </div>
+        <div class="pc-case-list" id="case-rail-list"></div>
+      </aside>
       <section class="pc-content" id="case-content" aria-live="polite"></section>
     </div>
   </main>

@@ -60,22 +60,34 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
   function select(packageId, policyDate) { return selection(packageId, policyDate).snapshot ?? null; }
   function binding(row) {
     const bound = db.prepare('SELECT snapshot_json FROM program_case_policy_bindings WHERE case_id=? AND agency_id=?').get(row.id, agencyId);
+    return bindingFor(row, bound ? JSON.parse(bound.snapshot_json) : null);
+  }
+  function bindingFor(row, retained) {
     const { snapshot: selected = null, status } = selection(row.package_id, row.policy_date);
-    const retained = bound ? JSON.parse(bound.snapshot_json) : null;
     return { snapshot: retained, available: selected, current: status
       ? Boolean(selected && retained && evidenceHash(selected) === evidenceHash(retained))
       : (selected?.id ?? null) === (retained?.id ?? null) && (selected?.contentHash ?? null) === (retained?.contentHash ?? null),
     ...(status ? { verifiedReferences: true, referenceStatus: status, referenceMessage: referencePolicy.message(status) } : {}) };
   }
+  function matchesCasePackage(row, ...snapshots) {
+    return catalog.get(row.package_id)?.hash === row.package_hash
+      && snapshots.every((basis) => !basis || basis.packageHash === row.package_hash);
+  }
+  function reviewStatus(row, snapshotJson) {
+    if (!snapshotJson) return null;
+    const { snapshot, available, current } = bindingFor(row, JSON.parse(snapshotJson));
+    if (!available || !matchesCasePackage(row, snapshot, available)) return 'coverage_lost';
+    return current ? null : 'replacement_available';
+  }
   function compare(row, { snapshot: retained, available, current, referenceMessage }) {
     if (current) return null;
-    const pkg = catalog.get(row.package_id);
-    if (!pkg || pkg.hash !== row.package_hash || [retained, available].some((basis) => basis && basis.packageHash !== row.package_hash)) {
+    if (!matchesCasePackage(row, retained, available)) {
       return { status: 'unavailable', message: 'No replacement matches the exact source package recorded for this case.' };
     }
     if (!available) return { status: 'unavailable',
       message: referenceMessage ?? 'No active dated policy covers this case date.' };
 
+    const pkg = catalog.get(row.package_id);
     const facts = JSON.parse(row.facts_json);
     const valuesFor = (basis) => basis.references
       ? referencePolicy.parameters(pkg, basis, facts) : { status: 'available', facts: basis.parameters };
@@ -269,5 +281,5 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
     audit(actor, 'program.case_policy_bound', { caseId: row.id, policyId: selected.id, previousPolicyId: previous?.id ?? null, contentHash: selected.contentHash });
     return selected;
   }
-  return { list, read, stage, test, activate, select, binding, compare, requireBinding, bind, referenceInput };
+  return { list, read, stage, test, activate, select, binding, compare, reviewStatus, requireBinding, bind, referenceInput };
 }

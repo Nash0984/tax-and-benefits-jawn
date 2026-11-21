@@ -70,17 +70,28 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       ...(datedReferenceInput ? { datedReferenceInput } : {}),
       ...(responses.length ? { informationResponses: responses } : {}) };
   };
-  function list(personId) {
-    const where = personId === undefined ? 'agency_id=?' : 'agency_id=? AND person_id=?';
-    const params = personId === undefined ? [agencyId] : [agencyId, personId];
-    return { cases: db.prepare(`SELECT * FROM program_cases WHERE ${where} ORDER BY updated_at DESC,id LIMIT 100`).all(...params)
-      .map((row) => {
-        const lifecycle = programLifecycle(db, agencyId, row, personId !== undefined, catalog.get(row.package_id)?.intakeOnly);
-        return { id: row.id, reference: row.reference, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
-          state: row.state, version: row.version, updatedAt: row.updated_at,
-          appealStatus: lifecycle.appealStatus, appealRequestCount: lifecycle.appealRequestCount,
-          workflowState: lifecycle.workflowState, nextStep: lifecycle.nextStep };
-      }) };
+  function list(personId, { policyReview = 'all' } = {}) {
+    const staff = personId === undefined;
+    const rows = staff
+      ? db.prepare(`SELECT c.*,b.snapshot_json AS policy_snapshot_json FROM program_cases c
+          LEFT JOIN program_case_policy_bindings b ON b.case_id=c.id AND b.agency_id=c.agency_id
+          WHERE c.agency_id=? AND (?='all' OR b.case_id IS NOT NULL) ORDER BY c.updated_at DESC,c.id LIMIT ?`)
+        .iterate(agencyId, policyReview, policyReview === 'all' ? 100 : -1)
+      : db.prepare(`SELECT * FROM program_cases WHERE agency_id=? AND person_id=?
+          ORDER BY updated_at DESC,id LIMIT 100`).iterate(agencyId, personId);
+    const cases = [];
+    for (const row of rows) {
+      const status = staff ? policies.reviewStatus(row, row.policy_snapshot_json) : null;
+      if (policyReview !== 'all' && (!status || (policyReview !== 'needs_review' && status !== policyReview))) continue;
+      const lifecycle = programLifecycle(db, agencyId, row, !staff, catalog.get(row.package_id)?.intakeOnly);
+      cases.push({ id: row.id, reference: row.reference, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
+        state: row.state, version: row.version, updatedAt: row.updated_at,
+        appealStatus: lifecycle.appealStatus, appealRequestCount: lifecycle.appealRequestCount,
+        workflowState: lifecycle.workflowState, nextStep: lifecycle.nextStep,
+        ...(status ? { policyReview: { status, policyDate: row.policy_date } } : {}) });
+      if (cases.length === 100) break;
+    }
+    return { cases };
   }
   function view(id, { applicant = false } = {}) {
     const row = find(id);

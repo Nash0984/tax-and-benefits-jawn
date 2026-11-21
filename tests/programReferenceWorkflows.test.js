@@ -194,6 +194,21 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
   assert.deepEqual(unsupported.json.decision, decision);
 
   release = createProgramReferenceStore(platformDb, { candidates: [], references: [...otherReferences, replacement] });
+  const savedCaseRecords = () => [
+    app.db.prepare('SELECT * FROM program_cases WHERE id=?').get(created.json.id),
+    app.db.prepare('SELECT * FROM program_case_policy_bindings WHERE case_id=?').get(created.json.id),
+    app.db.prepare('SELECT * FROM program_case_evaluations WHERE case_id=? ORDER BY rowid').all(created.json.id),
+    app.db.prepare('SELECT * FROM program_case_decisions WHERE case_id=? ORDER BY rowid').all(created.json.id),
+    app.db.prepare('SELECT count(*) AS count FROM audit_log').get().count,
+  ];
+  const beforeQueueRead = savedCaseRecords();
+  const queue = await app.call('/api/program-cases?policyReview=needs_review');
+  assert.equal(queue.status, 200, queue.text);
+  assert.deepEqual(queue.json.cases.map(({ id, state, version, policyReview }) => ({ id, state, version, policyReview })), [
+    { id: created.json.id, state: 'decided', version, policyReview: { status: 'replacement_available', policyDate: '2026-11-21' } },
+  ]);
+  assert.deepEqual(savedCaseRecords(), beforeQueueRead,
+    'reading the queue does not update the binding, facts, case, proofs, decisions, or audit history');
   const preview = await app.call(path);
   assert.equal(preview.status, 200, preview.text);
   const { policyBinding, policyComparison } = preview.json;
@@ -219,12 +234,82 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
   assert.equal(bound.json.decision, null);
   assert.deepEqual(bound.json.decisions, decisions);
   assert.deepEqual(bound.json.facts, facts);
+  assert.deepEqual((await app.call('/api/program-cases?policyReview=needs_review')).json.cases, []);
   const checked = await post(`${path}/evaluate`, { version: bound.json.version });
   assert.equal(checked.status, 200, checked.text);
   assert.equal(proved(checked.json, [false]).facts.referenceIncomeLimitCents, 260000);
   assert.deepEqual(checked.json.history[1], { ...first.json.history[0], current: false });
   assert.deepEqual(checked.json.decisions, decisions);
   assert.equal(checked.json.decision, null, 'a changed check is not a new human decision');
+});
+
+test('staff queue filters on the saved case date, before the display limit, without exposing flags to other agencies or applicants', async (t) => {
+  const platformDb = new DatabaseSync(':memory:');
+  t.after(() => platformDb.close());
+  const published = (references) => createProgramReferenceStore(platformDb, { candidates: [], references });
+  let release = published(PROGRAM_REFERENCES);
+  const app = await startTestServer({ multiAgency: true,
+    programReferenceStore: { resolve: (...args) => release.resolve(...args) } });
+  t.after(() => app.close());
+  const packageId = packageFor('LIHEAP', 'md').id;
+  const openOn = async (policyDate) => {
+    const response = await app.call('/api/program-cases', { method: 'POST', body: { packageId, policyDate } });
+    assert.equal(response.status, 201, response.text);
+    return response.json;
+  };
+  const unaffected = await openOn('2026-06-30');
+  const losesCoverage = await openOn('2026-10-31');
+  const hasReplacement = await openOn('2026-11-01');
+  const other = app.tenants.find(({ agencyId }) => agencyId !== 'synthetic-demo');
+  const host = other.hostnames[0];
+  const otherWorker = await app.signIn('worker', undefined, host);
+  const worker = await app.signIn('worker');
+  const issue = await app.call(`/api/program-cases/${losesCoverage.id}/access-code`, { method: 'POST' });
+  assert.equal(issue.status, 201, issue.text);
+  const applicant = await app.personSignIn(issue.json.personId, issue.json.code);
+  assert.equal(applicant.status, 200, 'the applicant signed in via a one-time code');
+
+  const original = PROGRAM_REFERENCES.find(({ id }) => id === 'liheap-md-fy27-v1');
+  release = published([...PROGRAM_REFERENCES.filter(({ id }) => id !== original.id),
+    { ...original, id: 'liheap-md-fy27-test-shorter-period', from: '2026-11-01' }]);
+  const neverBound = await openOn('2026-10-31');
+  assert.equal(neverBound.policyBinding.snapshot, null);
+  assert.equal(unaffected.policyBinding.current, true);
+
+  const queuePath = '/api/program-cases';
+  const load = async (policyReview, options = { as: worker.cookie }) => {
+    const response = await app.call(`${queuePath}?policyReview=${policyReview}`, options);
+    assert.equal(response.status, 200, response.text);
+    return response.json.cases;
+  };
+  const statuses = (items) => new Map(items.map(({ id, policyReview }) => [id, policyReview]));
+  const replacementFlag = { status: 'replacement_available', policyDate: '2026-11-01' };
+  const gapFlag = { status: 'coverage_lost', policyDate: '2026-10-31' };
+  assert.deepEqual(statuses(await load('all')), new Map([
+    [unaffected.id, undefined], [neverBound.id, undefined], [hasReplacement.id, replacementFlag], [losesCoverage.id, gapFlag],
+  ]));
+
+  // Fill the ordinary display limit with newer cases that do not need review.
+  app.db.prepare(`WITH RECURSIVE fixtures(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM fixtures WHERE n<100)
+    INSERT INTO program_cases
+      (id,agency_id,reference,person_id,package_id,package_hash,program_code,jurisdiction_code,policy_date,created_at,updated_at)
+    SELECT 'test-queue-'||n,agency_id,'Fixture '||n,'test-person-'||n,package_id,package_hash,program_code,jurisdiction_code,
+      policy_date,created_at,'2026-11-07T15:00:00.000Z' FROM program_cases CROSS JOIN fixtures WHERE id=?`).run(unaffected.id);
+  const all = await load('all');
+  assert.equal(all.length, 100);
+  assert.ok(all.every(({ id }) => id.startsWith('test-queue-')));
+  assert.deepEqual(statuses(await load('needs_review')), new Map([[hasReplacement.id, replacementFlag], [losesCoverage.id, gapFlag]]));
+  assert.deepEqual(statuses(await load('replacement_available')), new Map([[hasReplacement.id, replacementFlag]]));
+  assert.deepEqual(statuses(await load('coverage_lost')), new Map([[losesCoverage.id, gapFlag]]));
+  assert.deepEqual(await load('needs_review', { as: otherWorker.cookie, headers: { host } }), []);
+  assert.equal((await app.call(`${queuePath}?policyReview=needs_review`, { as: applicant.cookie })).status, 401);
+  assert.equal((await app.call(`${queuePath}?policyReview=needs_review`, { anonymous: true })).status, 401);
+  const rejected = await app.call(`${queuePath}?policyReview=invalid`);
+  assert.equal(rejected.status, 400);
+  assert.equal(rejected.json.error, 'invalid_program_policy_review_filter');
+  const residentQueue = await app.call('/api/person/program-cases?policyReview=needs_review', { as: applicant.cookie });
+  assert.equal(residentQueue.status, 200, residentQueue.text);
+  assert.deepEqual(statuses(residentQueue.json.cases), new Map([[losesCoverage.id, undefined]]));
 });
 
 test('a renewal uses its own effective date without changing the prior case proof', async (t) => {

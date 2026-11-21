@@ -6,13 +6,16 @@ const applicantMode = new URLSearchParams(location.search).get('applicant') === 
 const residentMode = applicantMode && new URLSearchParams(location.search).get('resident') === '1';
 const packageSelectionKey = 'jawn:program-package';
 const validPackageId = (value) => typeof value === 'string' && /^portfolio-[a-f0-9]{24}$/.test(value);
-const rail = document.getElementById('case-rail');
+const caseList = document.getElementById('case-rail-list');
+const caseListStatus = document.getElementById('case-rail-status');
+const policyReviewFilter = document.getElementById('case-policy-review');
 const content = document.getElementById('case-content');
 const pageStatus = document.getElementById('page-status');
 const signOut = document.getElementById('sign-out');
 const lifecycleQueueToggle = document.getElementById('lifecycle-queue-toggle');
 let catalog = { packages: [] };
 let cases = [];
+let caseListRequest = 0;
 let appealQueue = [];
 let selectedId = new URLSearchParams(location.search).get('case') || '';
 let currentCase = null;
@@ -74,37 +77,63 @@ async function withButton(button, task, message) {
 }
 
 async function refreshCases(reloadCurrent = true) {
-  const path = applicantMode ? '/api/person/program-cases' : '/api/program-cases';
-  const result = await api(path);
+  const request = ++caseListRequest;
+  const filter = applicantMode ? 'all' : policyReviewFilter.value;
+  const query = filter === 'all' ? '' : `?${new URLSearchParams({ policyReview: filter })}`;
+  const path = applicantMode ? '/api/person/program-cases' : `/api/program-cases${query}`;
+  let result;
+  try {
+    result = await api(path);
+  } catch (error) {
+    if (request === caseListRequest) throw error;
+    return;
+  }
+  if (request !== caseListRequest) return;
   cases = Array.isArray(result?.cases) ? result.cases : [];
   renderRail();
-  if (reloadCurrent && selectedId && cases.some((item) => item.id === selectedId)) await openCase(selectedId);
-  else if (!cases.some((item) => item.id === selectedId)) {
+  if (!reloadCurrent) return;
+  if (selectedId && cases.some((item) => item.id === selectedId)) await openCase(selectedId);
+  else {
     selectedId = '';
     currentCase = null;
     renderSelected();
   }
 }
 
+async function filterCases() {
+  caseList.replaceChildren();
+  caseListStatus.textContent = 'Loading cases…';
+  try {
+    await refreshCases(false);
+  } catch (error) {
+    caseListStatus.textContent = error.message || 'The case queue could not be loaded.';
+    caseList.replaceChildren(h('button', { class: 'pc-case-item', type: 'button', onclick: filterCases }, 'Retry case queue'));
+  }
+}
+
 function renderRail() {
-  const heading = applicantMode ? 'Your cases' : 'Case queue';
-  const description = `${cases.length} separate program ${cases.length === 1 ? 'case' : 'cases'}`;
+  const filtered = !applicantMode && policyReviewFilter.value !== 'all';
+  caseListStatus.textContent = `Showing ${cases.length} program ${cases.length === 1 ? 'case' : 'cases'}.`;
   const rows = cases.map((item) => h('button', {
     type: 'button', class: 'pc-case-item', 'aria-current': item.id === selectedId ? 'true' : null,
     onclick: () => openCase(item.id),
   }, h('strong', {}, item.reference || `${item.programCode} case`),
   h('span', {}, `${item.programCode} · ${item.jurisdictionCode}`),
   h('span', {}, `${pretty(item.workflowState || item.state)} · Updated ${dateTime(item.updatedAt)}`),
+  !applicantMode && item.policyReview ? h('span', { class: 'pc-policy-review-status' },
+    `${item.policyReview.status === 'replacement_available' ? 'Replacement available' : 'Coverage unavailable'} · ${item.policyReview.policyDate}`) : null,
   applicantMode && item.noticeSummary?.unreadCount
     ? h('span', { class: 'pc-appeal-status' }, `${item.noticeSummary.unreadCount} new notice${item.noticeSummary.unreadCount === 1 ? '' : 's'} to read`)
     : null,
   item.appealStatus ? h('span', { class: 'pc-appeal-status' },
     `Review request: ${pretty(item.appealStatus)} (${item.appealRequestCount || 0} total)`) : null,
   item.nextStep ? h('span', { class: 'pc-muted' }, item.nextStep) : null));
-  rail.replaceChildren(h('div', { class: 'pc-rail-head' }, h('h2', {}, heading), h('p', {}, description)),
-    h('div', { class: 'pc-case-list' }, rows.length ? rows :
-      h('div', { class: 'pc-empty' }, h('strong', {}, applicantMode ? 'No cases are linked to this sign-in' : 'No program cases yet'),
-        h('p', {}, applicantMode ? 'If you expected a case, contact the staff member who provided your access code.' : 'Start a separate case for a program from the source catalog.'))));
+  caseList.replaceChildren(...(rows.length ? rows : [
+    h('div', { class: 'pc-empty' }, h('strong', {}, applicantMode ? 'No cases are linked to this sign-in'
+      : filtered ? 'No cases match this filter' : 'No program cases yet'),
+    h('p', {}, applicantMode ? 'If you expected a case, contact the staff member who provided your access code.'
+      : filtered ? 'Choose another rule release review filter.' : 'Start a separate case for a program from the source catalog.')),
+  ]));
 }
 
 async function openCase(id) {
@@ -314,6 +343,8 @@ async function staffStart() {
     document.getElementById('page-description').textContent = 'Create a separate program record, review its named sources, and record an explicit staff decision.';
     await loadCatalog();
     await refreshCases();
+    document.getElementById('case-policy-review-filter').hidden = false;
+    policyReviewFilter.onchange = filterCases;
     appealQueue = (await api('/api/program-case-appeals')).appeals || [];
     if (!selectedId) renderStartPanel();
   } catch (error) {
@@ -374,6 +405,7 @@ async function applicantSignOut() {
 
 async function applicantStart() {
   document.body.classList.add('pc-applicant');
+  document.getElementById('case-rail-heading').textContent = 'Your cases';
   document.getElementById('mode-kicker').textContent = 'APPLICANT VIEW · PRIVATE PROGRAM RECORDS';
   document.getElementById('page-description').textContent = 'Review and update only the facts in your own program cases.';
   document.getElementById('directory-link').hidden = true;

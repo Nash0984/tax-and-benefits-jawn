@@ -26,7 +26,10 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
       status: 200, body: await cases[action === 'test' ? 'policyTest' : 'policyActivate'](match[1], await readJson(request), user),
     }));
   }
-  route('GET', base, async () => ({ status: 200, body: cases.list() }));
+  route('GET', base, async (_match, request) => {
+    const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+    return { status: 200, body: cases.list({ policyReview: query.get('policyReview') ?? 'all' }) };
+  });
   route('GET', '/api/program-case-appeals', async () => ({ status: 200, body: cases.appealQueue() }));
   route('POST', '/api/program-case-appeals/([a-f0-9-]{36})/review', async (match, request, user) => ({
     status: 200, body: cases.reviewAppeal(match[1], await readJson(request), user),

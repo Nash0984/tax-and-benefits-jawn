@@ -128,8 +128,13 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
       return store.view(id);
     },
     catalog: () => ({ packages: catalog.list(), repository: catalog.manifest.repository, revision: catalog.manifest.revision, scope: catalog.manifest.inspectionScope }),
-    list: () => ({ cases: store.list().cases.map((item) => ({ ...item,
-      lifecycleEvents: renewals.caseEvents(item.id).events.map(({ id, eventType, status, dueOn, updatedAt }) => ({ id, eventType, status, dueOn, updatedAt })) })) }),
+    list: ({ policyReview = 'all' } = {}) => {
+      if (!['all', 'needs_review', 'replacement_available', 'coverage_lost'].includes(policyReview)) {
+        throw new AppError(400, 'invalid_program_policy_review_filter', 'Choose a supported policy review filter.');
+      }
+      return { cases: store.list(undefined, { policyReview }).cases.map((item) => ({ ...item,
+        lifecycleEvents: renewals.caseEvents(item.id).events.map(({ id, eventType, status, dueOn, updatedAt }) => ({ id, eventType, status, dueOn, updatedAt })) })) };
+    },
     read: (id, user) => ({ ...store.view(id), lifecycleEvents: renewals.caseEvents(id).events,
       ...noticeAppeals.caseView(id, null, user) }),
     create: (body, user) => { syntheticOnly(); return store.create(body, staffActor(user)); },
