@@ -16,6 +16,8 @@ export const DESTINATIONS = [
     description: 'Review reported income, documents and the rule-based calculation.' },
   { id: 'cases', href: '/program-cases.html', title: 'Program cases', audience: 'staff',
     description: 'Review program facts, renewals, reported changes, evidence and staff determinations.' },
+  { id: 'qc-follow-up', href: '/eligibility-qc-corrections.html', title: 'SNAP QC follow-up', audience: 'qc-follow-up',
+    description: 'Assign or carry out corrections on existing SNAP cases after a released QC finding.' },
   { id: 'evidence', href: '/review.html', title: 'Partner evidence review', audience: 'staff',
     description: 'Review partner submissions and exemptions before applying evidence.' },
   { id: 'support', href: '/support.html', title: 'Support and follow-up', audience: 'staff',
@@ -54,6 +56,7 @@ export function navigationDestinations(session = {}, pathname = '/', search = ''
   else {
     audiences.push('staff');
     if (session.user.role === 'admin') audiences.push('admin');
+    if (session.qcFollowUp === true) audiences.push('qc-follow-up');
   }
   if (screen?.audience === 'sources') audiences.push('sources');
   return DESTINATIONS.filter((item) => audiences.includes(item.audience));

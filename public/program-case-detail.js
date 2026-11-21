@@ -1,4 +1,5 @@
 import { h } from './shared.js';
+import { programCaseQcEvidence } from './qc-correction-evidence.js';
 import { policyBindingPanel } from './program-case-policy.js';
 import { decisionHistoryPanel } from './program-case-decisions.js';
 import { hasPendingPartnerEvidence, renderProgramPartnerEvidence } from './program-case-partners.js';
@@ -298,6 +299,7 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   const policyPanel = view.intakePolicy ? publishedSnapIncomePanel(view, applicant, actions, status)
     : policyBindingPanel(view, applicant, actions, status);
   const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyPanel, factsPanel(view, applicant, actions, status)];
+  if (!applicant && view.qcCorrections?.length) children.splice(1, 0, programCaseQcEvidence(view.qcCorrections));
   if (!view.intakePolicy) children.push(renderProgramPartnerEvidence(view, { applicant, actions }));
   if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));
   if (!applicant && !view.intakePolicy) children.push(staffActions(view, actions, status));

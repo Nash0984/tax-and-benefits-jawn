@@ -21,6 +21,8 @@ import { createProgramReferenceReleaseJournal, withProgramReferenceReleases } fr
 import { createProgramReferencePublisherGrants } from '../rules/programReferencePublisherGrants.js';
 import { programReferenceSuggestions } from '../rules/programReferenceSuggestions.js';
 import { PROGRAM_REFERENCE_SUGGESTION_SCHEMA } from '../programs/programCaseSchema.js';
+import { registerQcCorrectionRoutes } from './routes/qcCorrectionRoutes.js';
+import { createQcCorrectionService } from '../eligibility/qcCorrectionService.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
@@ -336,6 +338,8 @@ export function createServer({
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth,
       documentStore: input.documentStore, clock, snapInterviewPolicy,
     });
+    const qcCorrections = createQcCorrectionService({ db: input.db, agencyId: profile.agencyId,
+      stateCode: profile.stateCode, enabled: profile.programs.SNAP.enabled, clock });
     const agencyBranding = createAgencyBranding({
       db: input.db,
       agencyId: profile.agencyId,
@@ -346,6 +350,7 @@ export function createServer({
     const runtime = {
       agencyId: profile.agencyId,
       profile,
+      qcCorrections,
       agencyBranding,
       invitationSender: createAgencyInvitationSender({ db: input.db, agencyId: profile.agencyId, clock }),
       hostnames: Object.freeze([...input.hostnames]),
@@ -567,6 +572,7 @@ export function createServer({
   const partners = proxyService('partners');
   const partnerEvaluations = proxyService('partnerEvaluations');
   const programCases = proxyService('programCases');
+  const qcCorrections = proxyService('qcCorrections');
   const applications = proxyService('applications');
   const staffAuth = proxyService('staffAuth');
   const personAuth = proxyService('personAuth');
@@ -614,7 +620,7 @@ export function createServer({
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
-  registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases: programCases, readJson,
+  registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases: programCases, qcCorrections, readJson,
     readBody, maximumDocumentBytes: MAXIMUM_DOCUMENT_BYTES });
   registerProgramReferenceCoverageRoutes({ route, adminRoute, readJson, agencyRuntime: currentRuntime, clock,
     sharedReferences, platformSuggestionQueue });
@@ -624,6 +630,7 @@ export function createServer({
     platformJournal: platformReferenceJournal, platformGrants: platformReferenceGrants, findVerifiedClerkAccount, clock, readJson,
     platformSuggestionQueue,
   });
+  registerQcCorrectionRoutes({ route, corrections: qcCorrections, readJson });
   registerPlatformMcpRoutes({ route, cases: programCases, readJson });
   registerPersonSessionRoutes({
     publicRoute, personRoute, personAuth, residentAccounts, readCookie, readJson, cookieName: PERSON_COOKIE, sessionCookie,
@@ -740,9 +747,9 @@ export function createServer({
       sharedPreview: developmentPreview.isShared(request),
       staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
     },
-  }) : ({
-    status: 200,
-    body: {
+  }) : (() => {
+    const user = sessionUser(request);
+    return { status: 200, body: {
       agencyId: currentRuntime().agencyId,
       agencyName: currentRuntime().agencyBranding.get().agencyDisplayName,
       stateCode: currentRuntime().profile.stateCode,
@@ -752,7 +759,8 @@ export function createServer({
       helpPhone: optionsForRequest.helpPhone ?? '',
       branding: currentRuntime().agencyBranding.get(),
       programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
-      user: sessionUser(request),
+      user,
+      qcFollowUp: qcCorrections.canOpen(user),
       isPlatformOwner: Boolean(platformIdentity(request)),
       platformAccess: request.platformAccess ? {
         agencyId: request.platformAccess.agencyId, reasonCode: request.platformAccess.reasonCode, expiresAt: request.platformAccess.expiresAt,
@@ -760,8 +768,8 @@ export function createServer({
       ownerSetupRequired: !staffAuth.hasOwner(),
       staffAuthProvider: staffAuthMode,
       clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
-    },
-  }));
+    } };
+  })());
   publicRoute('GET', '/api/demo/network', async () => ({
     status: 200, body: { syntheticOnly: true, agencies: [...agencies.values()]
       .filter((agency) => agency.profile.environment === 'synthetic')

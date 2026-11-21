@@ -1,4 +1,4 @@
-export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases, readJson, readBody, maximumDocumentBytes }) {
+export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases, qcCorrections, readJson, readBody, maximumDocumentBytes }) {
   const base = '/api/program-cases';
   const item = `${base}/([a-f0-9-]{36})`;
   const event = `${item}/lifecycle-events/([a-f0-9-]{36})`;
@@ -62,7 +62,11 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
   route('POST', `${item}/notices/([a-f0-9-]{36})/review`, async (match, request, user) => ({
     status: 200, body: cases.reviewNotice(match[2], await readJson(request), user),
   }));
-  route('GET', item, async (match, _request, user) => ({ status: 200, body: cases.read(match[1], user) }));
+  route('GET', item, async (match, _request, user) => {
+    const view = cases.read(match[1], user);
+    const corrections = qcCorrections.forCase(match[1], user);
+    return { status: 200, body: corrections.length ? { ...view, qcCorrections: corrections } : view };
+  });
   route('PUT', `${item}/facts`, async (match, request, user) => ({ status: 200, body: cases.saveFacts(match[1], await readJson(request), user) }));
   for (const [path, method] of [['evaluate', 'evaluate'], ['decision', 'decide'], ['submit', 'submit']]) {
     route('POST', `${item}/${path}`, async (match, request, user) => ({

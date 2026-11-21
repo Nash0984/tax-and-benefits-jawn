@@ -37,6 +37,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/partner.html`: partner portal.
 - `/rules.html`: cited rules.
 - `/program-cases.html`: source-bound program intake, evidence, evaluation, human decisions and synthetic submission history. See [dated program references](docs/engineering/dated-program-references.md) for coverage and [rules engine standards](docs/engineering/rules-engine-standards.md) for the architecture and live-use boundaries.
+- `/eligibility-qc-corrections.html`: assigned eligibility staff follow up on released SNAP QC underissuances, reconcile agency issuance evidence, and retain it on the existing case. See the [QC adapter and operating guide](docs/eligibility-qc-corrections.md).
 - `/program-policy.html`: administrator policy parameters, boundary tests, optional model review and explicit activation/correction.
 
 ## First owner account

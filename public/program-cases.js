@@ -62,10 +62,12 @@ async function withButton(button, task, message) {
     const result = await task();
     const view = unpackCase(result);
     if (view?.id) {
+      const refreshQcEvidence = !applicantMode && currentCase?.id === view.id && Boolean(currentCase.qcCorrections);
       currentCase = view;
       selectedId = view.id;
       await refreshCases(false);
-      renderSelected();
+      if (refreshQcEvidence) await openCase(view.id);
+      else renderSelected();
     }
     setStatus('Saved.');
     return result;
@@ -92,7 +94,9 @@ async function refreshCases(reloadCurrent = true) {
   cases = Array.isArray(result?.cases) ? result.cases : [];
   renderRail();
   if (!reloadCurrent) return;
-  if (selectedId && cases.some((item) => item.id === selectedId)) await openCase(selectedId);
+  // An explicit staff link can point past the first page of the unfiltered case list.
+  const selectedAvailable = selectedId && ((!applicantMode && filter === 'all') || cases.some((item) => item.id === selectedId));
+  if (selectedAvailable) await openCase(selectedId);
   else {
     selectedId = '';
     currentCase = null;

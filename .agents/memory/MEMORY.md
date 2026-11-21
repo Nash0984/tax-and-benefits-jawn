@@ -12,6 +12,7 @@
 - [Z3 runtime](z3-runtime.md) — Z3 5.4.1 context-option initialization breaks before solving; proof settings need isolated module configuration.
 - [Ignored validation source data](ignored-validation-source-data.md) — clean task validation can omit ignored source files; verify approved data before interpreting test failures.
 - [QC sidecar validation](qc-sidecar-validation.md) — Test sibling checkouts with their own pinned tools and an isolated synthetic database.
+- [White-label QC handoffs](white-label-qc-handoffs.md) — Name the producing system and keep the same adapter boundary for portfolio systems and client integrations.
 - [Guidance withdrawal](guidance-withdrawal.md) — withdrawn guidance remains retired; a corrected publication must be separately created and reviewed.
 - [Modular project structure](modular-project-structure.md) — No God files: keep code responsibilities and knowledge topics focused, with short indexes.
 - [Platform design language](platform-design-language.md) — Design whole human-centered workflows and build product features; do not stop at visual comparisons or reports.
