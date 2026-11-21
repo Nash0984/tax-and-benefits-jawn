@@ -65,7 +65,7 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
   function stage(body, user) {
     exactProgramInput(body, ['packageId', 'label', 'effectiveFrom', 'effectiveTo', 'parameters', 'citation', 'note']);
     const pkg = catalog.get(body.packageId);
-    if (!pkg || pkg.executionIssue || pkg.scopeIssue) fail(400, 'invalid_program_policy_package', 'Choose a mapped, executable source package. Other source requirements remain retained for review.');
+    if (!pkg || pkg.executionIssue || pkg.scopeIssue || pkg.intakeOnly) fail(400, 'invalid_program_policy_package', 'Choose a mapped, executable source package available for policy staging.');
     if (!text(body.label, 3, 120) || !text(body.citation, 10, 1500) || !text(body.note, 10, 1500)
       || !date(body.effectiveFrom) || (body.effectiveTo != null && (!date(body.effectiveTo) || body.effectiveTo < body.effectiveFrom))
       || pkg.rules.some((rule) => rule.effectiveDate && rule.effectiveDate > body.effectiveFrom)) {

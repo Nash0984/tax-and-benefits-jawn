@@ -9,6 +9,12 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Give each new agency validated configuration, isolated stores, and explicit rule-set IDs; production requires verified exact hostnames. Preserve owner access independently of agency/provider settings. Development context never replaces staff, applicant, person or partner authentication; never carry it across identities or into production. Before live data, verify trusted ingress, audit retention, recovery, and agency-approved legal/security requirements.
 
+**Rule:** Resolve filing-day rules in the responsible jurisdiction's timezone and retain each independently dated government reference with the signed filing. Do not use the federal fiscal-year dates to extend local tables.
+
+**Why:** Reviewed SNAP income tables can differ in both timing and exact whole-dollar rounding, even at the same percentage. An expired table must not erase a saved draft or invalidate a previously filed case.
+
+**How to apply:** Match the local filing day against both periods and retain their version IDs and digests. Check date boundaries and same-income comparisons across jurisdictions; avoid recomputing the published amounts from a percentage.
+
 **Rule:** Start the hosted preview jurisdiction-neutral. External public agency links require verified hostnames; an explicitly labeled shared development workspace is a same-origin synthetic context, not an invented agency domain.
 
 **Why:** The shared Replit preview hostname does not identify an agency, and a configured local alias is not evidence that an agency domain or ingress is ready.

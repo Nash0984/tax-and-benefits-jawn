@@ -12,10 +12,15 @@ import { createProgramCaseLifecycle, programRequests } from './programCaseLifecy
 import { createProgramCaseRenewals } from './programCaseRenewals.js';
 import { createProgramNoticeAppealService } from './programNoticeAppeals.js';
 
-export function createProgramCaseService({ db, agencyId, environment, providerRegistry, providerSettings, personAuth, documentStore, clock = () => new Date(), solver }) {
-  const catalog = loadPortfolioCatalog();
+export function createProgramCaseService({ db, agencyId, environment, providerRegistry, providerSettings, personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy }) {
+  const portfolio = loadPortfolioCatalog();
+  const catalog = {
+    ...portfolio,
+    get: (id) => snapInterviewPolicy && id === snapInterviewPolicy.packageValue.id ? snapInterviewPolicy.packageValue : portfolio.get(id),
+  };
   const policies = createPortfolioPolicyService({ db, agencyId, catalog, clock, solver, providerSettings, providerRegistry, environment });
-  const store = createProgramCaseStore({ db, agencyId, catalog, clock, policies, providerRevision: () => providerSettings.read().revision });
+  const store = createProgramCaseStore({ db, agencyId, catalog, clock, policies,
+    intakePackageSummary: snapInterviewPolicy?.packageSummary, providerRevision: () => providerSettings.read().revision });
   const evaluations = createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver });
   const partnerEvidence = createProgramPartnerEvidence({ db, agencyId, store, environment, clock });
   const lifecycle = createProgramCaseLifecycle({ db, agencyId, store });
@@ -25,6 +30,10 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
   const syntheticOnly = () => {
     if (environment !== 'synthetic') throw new AppError(409, 'program_processing_authority_required', 'Configure the agency processing authority before using this development submission adapter with real records.');
   };
+  const requireDeterminationScope = (row) => {
+    if (catalog.get(row.package_id)?.intakeOnly) throw new AppError(409, 'program_income_review_only',
+      'This test case supports filing, information requests and gross-income review, not a SNAP determination or forwarding.');
+  };
   function decide(id, body, user) {
     exactProgramInput(body, ['version', 'decision', 'note', 'manualRulesReviewed']);
     // Retain the previous API action without treating a request as a decision.
@@ -32,6 +41,7 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
       version: body.version, items: [body.note], dueOn: null, responsibleParty: 'applicant',
     }, user);
     const row = store.find(id); store.checkVersion(row, body.version);
+    requireDeterminationScope(row);
     if (programRequests(db, agencyId, id).some((item) => item.status === 'open')) {
       throw new AppError(409, 'program_information_pending', 'Review the response to the outstanding information request before making a determination.');
     }
@@ -65,6 +75,7 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
       throw new AppError(400, 'invalid_idempotency_key', 'Use a unique submission request identifier.');
     }
     const row = store.find(id);
+    requireDeterminationScope(row);
     const decision = row.decision_json ? JSON.parse(row.decision_json) : null;
     const packet = { schemaVersion: 'program-application-packet-v1', environment: 'synthetic', agencyId, caseId: id,
       input: store.input(row), decision };
@@ -105,6 +116,7 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     bindPolicy: (id, body, user) => {
       syntheticOnly(); exactProgramInput(body, ['version', 'policyId']);
       const row = store.find(id); store.checkVersion(row, body.version);
+      requireDeterminationScope(row);
       withTransaction(db, () => {
         store.checkVersion(store.find(id), body.version);
         const policy = policies.bind(row, body.policyId, staffActor(user));
@@ -123,14 +135,18 @@ export function createProgramCaseService({ db, agencyId, environment, providerRe
     fileResidentInterview: ({ program, policyDate, residentInterview, actor }) => {
       syntheticOnly();
       const source = catalog.get(program.packageId);
+      if (!source || source.programCode !== program.programCode) throw new AppError(409, 'program_intake_policy_invalid',
+        'The selected program is not available for this test filing.');
+      const intakePolicy = source.intakeOnly ? snapInterviewPolicy.forFiling(policyDate,
+        Number(residentInterview.answers.find(({ key }) => key === 'householdSize').value)) : null;
       const initialReportedFacts = source.requiredFacts.some(({ name, editableByApplicant, type }) =>
         name === 'monthlyGrossIncome' && editableByApplicant && type === 'Int')
         ? { monthlyGrossIncome: Number(residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value) } : {};
       const created = store.create({ packageId: program.packageId, policyDate }, actor, {
-        withinTransaction: true, initialReportedFacts,
+        withinTransaction: true, initialReportedFacts, intakePolicy,
       });
       return lifecycle.file(created.id, { version: created.version }, { personId: created.personId }, {
-        withinTransaction: true, residentInterview,
+        withinTransaction: true, residentInterview, intakePolicy,
       });
     },
     saveFacts: (id, body, user) => { syntheticOnly(); return store.saveFacts(id, body, staffActor(user)); },

@@ -2,6 +2,10 @@
 
 **Evidence snapshot: November 12, 2026 — private, source-linked working report**
 
+See the [November 21 implementation findings](portfolio-policy-and-reasoning.md)
+for later source traces, the development and authorship context, and updated
+scope and scale evidence. Keep the counts below historical.
+
 ## Positioning
 
 **Headline:** Public-benefits policy practitioner building cited, auditable software for human review

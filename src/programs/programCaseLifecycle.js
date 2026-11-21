@@ -20,7 +20,7 @@ export function programRequests(db, agencyId, id, applicant = false) {
   });
 }
 
-export function programLifecycle(db, agencyId, row, applicant = false) {
+export function programLifecycle(db, agencyId, row, applicant = false, incomeReviewOnly = false) {
   const informationRequests = programRequests(db, agencyId, row.id, applicant);
   const pending = informationRequests.filter((item) => item.status === 'open');
   const filings = db.prepare(`SELECT id,filed_at AS filedAt,input_hash AS inputHash FROM program_case_filings
@@ -45,7 +45,9 @@ export function programLifecycle(db, agencyId, row, applicant = false) {
     ? `${pending[0].responsibleParty === 'staff' ? 'Agency staff' : 'The applicant'} must respond to the information request.`
     : workflowState === 'ready_for_review' ? 'Agency staff must review the response and run a fresh rule evaluation.'
     : workflowState === 'filed' ? 'Agency staff will review the filed information.'
-    : workflowState === 'under_review' ? 'Authorized staff must review the evidence and record a determination.'
+    : workflowState === 'under_review' ? (incomeReviewOnly
+      ? 'Staff reviewed the published gross-income standards. This test review did not determine eligibility.'
+      : 'Authorized staff must review the evidence and record a determination.')
     : workflowState === 'determined' ? 'Review the staff determination and any forwarding receipt.'
     : workflowState === 'forwarded' ? 'The development adapter has received the packet. This is not authority acceptance.'
     : 'Save this program’s facts, then file them for staff review. Filing does not require an eligibility approval.';
@@ -109,7 +111,7 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
     });
     return store.view(id, { applicant: Boolean(person) });
   }
-  function file(id, body, person, { withinTransaction = false, residentInterview } = {}) {
+  function file(id, body, person, { withinTransaction = false, residentInterview, intakePolicy } = {}) {
     exactProgramInput(body, ['version']);
     const row = own(id, person); store.checkVersion(row, body.version);
     if (!['draft', 'provided'].includes(row.state)) {
@@ -120,7 +122,8 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
     }
     // Filing records what was provided; completeness and eligibility are staff
     // review concerns, not permission to lodge an application.
-    const snapshot = { ...store.input(row), ...(residentInterview ? { residentInterview } : {}) };
+    const snapshot = { ...store.input(row), ...(residentInterview ? { residentInterview } : {}),
+      ...(intakePolicy ? { intakePolicy } : {}) };
     const inputHash = evidenceHash(snapshot);
     const insert = () => {
       store.checkVersion(store.find(id), body.version);

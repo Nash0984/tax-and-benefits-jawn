@@ -19,11 +19,12 @@ function caseAnswers(answers, programCode) {
     .map(({ key, label }) => ({ key, label, value: answers[key] }));
 }
 
-export function createBenefitInterviewService({ db, agencyId, stateCode, environment, programCases, clock }) {
+export function createBenefitInterviewService({ db, agencyId, stateCode, environment, programCases, clock, snapInterviewPolicy }) {
   const catalog = loadPortfolioCatalog();
   const now = () => clock().toISOString();
-  const programs = () => environment === 'synthetic'
-    ? interviewPrograms({ stateCode, catalog, policyDate: now().slice(0, 10) }) : [];
+  const filingDate = (instant) => snapInterviewPolicy?.policyDate(new Date(instant)) ?? instant.slice(0, 10);
+  const programs = (policyDate = filingDate(now())) => environment === 'synthetic'
+    ? interviewPrograms({ stateCode, catalog, policyDate, snapInterviewPolicy }) : [];
   const requireAvailable = () => {
     const result = programs();
     if (!result.length) throw new AppError(409, 'benefit_interview_not_configured',
@@ -50,8 +51,8 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
   function read(identity) {
     const availablePrograms = programs();
     return {
-      stateCode, availablePrograms: availablePrograms.map(({ code, name }) => ({ code, name })),
-      interview: availablePrograms.length ? view(current(member(identity))) : null,
+      stateCode, availablePrograms: availablePrograms.map(({ code, name, authority }) => ({ code, name, authority })),
+      interview: availablePrograms.length || snapInterviewPolicy ? view(current(member(identity))) : null,
     };
   }
   function begin(identity, body) {
@@ -85,7 +86,6 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
     if (body.confirmed !== true || typeof body.typedSignature !== 'string' || body.typedSignature.length > 161) {
       throw invalidInterview('Confirm and sign the test application before filing.');
     }
-    const availablePrograms = requireAvailable();
     const owner = member(identity);
     return withTransaction(db, () => {
       const row = find(id, owner);
@@ -95,12 +95,16 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
       const draft = view(row);
       const signedName = validateFiling(body, draft);
       const submittedAt = now();
+      const policyDate = filingDate(submittedAt);
+      const availablePrograms = programs(policyDate);
+      if (!availablePrograms.length && snapInterviewPolicy) throw new AppError(409, 'benefit_interview_policy_unavailable',
+        'Your draft is still saved. Both dated SNAP income tables are required before this test application can be filed.');
       const actor = `resident:${identity}`;
       const cases = draft.programs.map((code) => {
         const program = availablePrograms.find((option) => option.code === code);
         if (!program) throw conflict();
         const filed = programCases.fileResidentInterview({
-          program, actor, policyDate: submittedAt.slice(0, 10),
+          program, actor, policyDate,
           residentInterview: { answers: caseAnswers(draft.answers, code), signedName, signedAt: submittedAt },
         });
         db.prepare(`INSERT INTO resident_case_links (membership_id,case_kind,case_key,proofed_at,created_at)

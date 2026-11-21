@@ -4,7 +4,7 @@ November 19, 2026 · Consolidated brief · Development preview, not a release as
 
 ## Resident application in the development preview
 
-Choose the Pennsylvania or California test agency after sign-in, open **Your applications**,
+Choose an enabled test agency after sign-in, open **Your applications**,
 and set up the agency account if needed. **Apply for benefits** reuses the sequence and
 selected answer definitions from `jawnarch`'s `jawn_benefits_portal` multi-benefit interview
 at revision `a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89`. It is an application people can
@@ -19,6 +19,17 @@ without creating duplicate cases. Staff and the linked resident see the filed an
 the receipt records local intake only. It is not a state submission, agency acceptance,
 eligibility decision, paid benefit, or tax filing. Government adapters, real client data,
 official form coverage, and initial document upload are not enabled by this port.
+
+Alongside the original Pennsylvania and California interviews, Delaware, the District of
+Columbia, Virginia, Washington, and Oregon support local SNAP test filing and staff review.
+Washington calls the program Basic Food. The form names the responsible public agency and
+links to its official program separately without sharing answers. Staff can review the
+signed filing, request missing information, and compare reported gross income separately
+against the federal regular standard and the jurisdiction's published standard. Each case
+keeps both dated source versions and their content hashes from the filing date. It cannot
+produce an eligibility determination or forward an application. [Published source versions
+and limits](snap-interview-sources.md) distinguish these workflows from directory listings
+and incomplete research leads.
 
 **Find free tax preparation** opens the official IRS locator separately. That link sends
 no answers, tax year, account, or agency data. Provisioned test residents can separately

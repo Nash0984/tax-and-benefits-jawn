@@ -164,9 +164,12 @@ function renderSelected() {
     renderStartPanel();
     return;
   }
-  content.replaceChildren(...renderCase(currentCase, { applicant: applicantMode,
-    actions: createCaseActions({ getCase: () => currentCase, applicant: applicantMode, withButton, setStatus, showAccessCode }) }),
-  renderProgramCaseRenewals(currentCase, { applicant: applicantMode, refresh: reloadSelectedCase, setStatus }));
+  const panels = renderCase(currentCase, { applicant: applicantMode,
+    actions: createCaseActions({ getCase: () => currentCase, applicant: applicantMode, withButton, setStatus, showAccessCode }) });
+  if (!currentCase.intakePolicy) {
+    panels.push(renderProgramCaseRenewals(currentCase, { applicant: applicantMode, refresh: reloadSelectedCase, setStatus }));
+  }
+  content.replaceChildren(...panels);
 }
 
 async function reloadSelectedCase() {

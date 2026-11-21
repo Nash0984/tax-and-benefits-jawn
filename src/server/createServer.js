@@ -24,7 +24,8 @@ import { createResidentVitaScreening } from '../referrals/residentVitaScreening.
 import { createVitaPracticeService } from '../referrals/vitaPracticeService.js';
 import { registerVitaPracticeRoutes } from './routes/vitaPracticeRoutes.js';
 import { createVitaScreeningPolicy } from '../referrals/vitaScreeningPolicy.js';
-import { createJurisdictionSnapScreeningReferenceReader } from '../rules/snapScreeningReferenceStore.js';
+import { createFederalSnapScreeningReferenceStore, createJurisdictionSnapScreeningReferenceReader } from '../rules/snapScreeningReferenceStore.js';
+import { createSnapInterviewPolicy } from '../programs/snapInterviewPolicy.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
 import { createPersonAuth } from '../auth/personAuth.js';
 import { createApplicantAuth } from '../auth/applicantAuth.js';
@@ -305,10 +306,15 @@ export function createServer({
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, environment: profile.environment, clock,
     }) : null;
     const agencyPersonAuth = createPersonAuth({ db: input.db, clock });
+    const snapInterviewPolicy = profile.environment === 'synthetic' && profile.programs.SNAP.enabled
+      && jurisdictionIncomeRules ? createSnapInterviewPolicy({
+        agencyId: profile.agencyId, stateCode: profile.stateCode, readJurisdiction: jurisdictionIncomeRules.forDate,
+        readFederal: createFederalSnapScreeningReferenceStore(input.db, selectedRuleSets),
+      }) : null;
     const programCases = createProgramCaseService({
       db: input.db, agencyId: profile.agencyId, environment: profile.environment,
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth,
-      documentStore: input.documentStore, clock,
+      documentStore: input.documentStore, clock, snapInterviewPolicy,
     });
     const agencyBranding = createAgencyBranding({
       db: input.db,
@@ -373,7 +379,7 @@ export function createServer({
     });
     runtime.benefitInterview = createBenefitInterviewService({
       db: input.db, agencyId: profile.agencyId, stateCode: profile.stateCode,
-      environment: profile.environment, programCases, clock,
+      environment: profile.environment, programCases, clock, snapInterviewPolicy,
     });
     if (vitaScreening && input.vitaSourceDb && profile.stateCode && process.env.NODE_ENV !== 'production') {
       runtime.vitaScreening = createResidentVitaScreening({

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
@@ -21,8 +22,8 @@ function residentRequest(app, identity = owner, host = pa) {
   });
 }
 
-async function start(t) {
-  const app = await startTestServer({ multiAgency: true, signedIn: false, rateLimits: { signInsPerMinute: 100 } });
+async function start(t, options = {}) {
+  const app = await startTestServer({ multiAgency: true, signedIn: false, rateLimits: { signInsPerMinute: 100 }, ...options });
   app.server.prependListener('request', (request) => {
     if (request.headers['x-test-clerk-user']) request.staffClerkId = request.headers['x-test-clerk-user'];
   });
@@ -125,4 +126,116 @@ test('failed second program filing rolls back all California cases and leaves a 
   const { interview } = assertOK(await resident(`${url}/submit`, 'POST', sign(ready.version)));
   assert.deepEqual(interview.receipt.cases.map(({ program }) => program), ['CalFresh food assistance', 'CalWORKs cash assistance']);
   assert.equal(verifyAuditLog(db).ok, true);
+});
+
+test('each new SNAP interview files and reviews against its own exact, immutable dated references', async (t) => {
+  let instant = '2026-11-21T16:00:00Z';
+  const app = await start(t, {
+    clock: () => new Date(instant),
+    jurisdictionIncomeSources: JSON.parse(readFileSync(new URL('../config/jurisdiction-snap-sources.json', import.meta.url))),
+  });
+  const scenarios = [
+    ['delaware-demo', 'DE', 'de-snap-categorical-fy2027', 3608, true, 'Delaware Department'],
+    ['district-of-columbia-demo', 'DC', 'dc-snap-categorical-fy2027', 3608, true, 'DC Department'],
+    ['virginia-demo', 'VA', 'va-snap-categorical-fy2027', 3608, true, 'Virginia Department'],
+    ['washington-demo', 'WA', 'wa-basic-food-categorical-2026-apr', 3607, false, 'Washington State Department'],
+    ['oregon-demo', 'OR', 'or-snap-income-2026-mar', 3607, false, 'Oregon Department'],
+  ];
+  const filedCases = [];
+  for (const [agency, state, policyId, exactLimit, met, authority] of scenarios) {
+    const host = `${agency}.localhost`;
+    const resident = residentRequest(app, owner, host);
+    const secondResident = residentRequest(app, other, host);
+    for (const request of [resident, secondResident]) assertOK(await request('/api/resident/account', 'POST', {}), 201);
+    const config = assertOK(await resident(route));
+    assert.equal(config.stateCode, state);
+    assert.deepEqual(config.availablePrograms.map(({ code }) => code), ['SNAP']);
+    assert.ok(config.availablePrograms[0].authority.name.startsWith(authority));
+    const draft = assertOK(await resident(route, 'POST', {})).interview;
+    const url = `${route}/${draft.id}`;
+    const ready = assertOK(await resident(url, 'PUT', {
+      version: draft.version, step: 8, programs: ['SNAP'], answers: { ...answers, county: 'Test County',
+        city: 'Test Town', householdSize: '2', grossMonthlyIncome: '3608' },
+    })).interview;
+    assert.deepEqual(assertOK(await resident(route)).interview, ready);
+    assert.equal(assertOK(await secondResident(route)).interview, null);
+    const db = app.agencyDbs.get(agency);
+    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM program_case_filings').get().count, 0);
+    const { receipt } = assertOK(await resident(`${url}/submit`, 'POST', sign(ready.version))).interview;
+    assert.equal(receipt.authorityReceipt, false);
+    const [{ id }] = receipt.cases;
+    filedCases.push({ agency, id, receipt, url, version: ready.version });
+    const detail = `/api/person/program-cases/${id}`;
+    const personCase = assertOK(await resident(detail));
+    assert.equal(personCase.intakePolicy.jurisdiction.id, policyId);
+    assert.equal(personCase.intakePolicy.federal.id, 'snap-fy2027-48-states-dc');
+    assert.deepEqual(personCase.intakePolicy.parameters, { federalSnapGrossLimit: 2345, jurisdictionSnapGrossLimit: exactLimit });
+    assert.equal((await secondResident(detail)).status, 401);
+    const otherAgency = scenarios.find(([otherId]) => otherId !== agency)[0];
+    const otherHost = `${otherAgency}.localhost`;
+    const localCookie = (await app.signIn('worker', undefined, host)).cookie;
+    const otherCookie = (await app.signIn('worker', undefined, otherHost)).cookie;
+    const base = `/api/program-cases/${id}`;
+    assert.equal((await app.call(base, { as: otherCookie, headers: { host: otherHost } })).status, 404);
+    assert.equal((await resident(base)).status, 401);
+    const staffCall = (suffix = '', method = 'GET', body) => app.call(base + suffix, {
+      method, body, as: localCookie, headers: { host },
+    });
+    const filed = assertOK(await staffCall());
+    assert.equal(filed.programCode, `${state.toLowerCase()}_snap`);
+    assert.deepEqual(filed.residentInterview, personCase.residentInterview);
+    assert.equal(filed.intakePolicy.packageHash, filed.package.hash);
+    assert.equal(filed.intakePolicy.federal.hash, db.prepare('SELECT reference_hash FROM federal_snap_screening_references WHERE id=?')
+      .get(filed.intakePolicy.federal.id).reference_hash);
+    assert.equal(filed.intakePolicy.jurisdiction.hash, db.prepare('SELECT snapshot_hash FROM jurisdiction_income_sources WHERE agency_id=? AND snapshot_id=?')
+      .get(agency, policyId).snapshot_hash);
+    assert.equal((await staffCall('/facts', 'PUT', {
+      version: filed.version, facts: { ...filed.facts, jurisdictionSnapGrossLimit: 9999 },
+    })).status, 409);
+    const reviewed = assertOK(await staffCall('/evaluate', 'POST', { version: filed.version }));
+    assert.equal(reviewed.workflowState, 'under_review');
+    assert.deepEqual(reviewed.history[0].ruleChecks.map(({ met: match }) => match), [false, met]);
+    assert.equal(reviewed.history[0].solver.uniqueness, 'unsat');
+    assert.deepEqual(reviewed.history[0].inputSnapshot.intakePolicy, filed.intakePolicy);
+    assert.equal(reviewed.history[0].completeEligibilityDetermination, false);
+    assert.equal(reviewed.history[0].llmStatus, 'disabled');
+    assert.equal((await staffCall('/decision', 'POST', {
+      version: reviewed.version, decision: 'approve', note: 'No official determination', manualRulesReviewed: true,
+    })).status, 409);
+    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM program_case_submissions').get().count, 0);
+    if (state === 'WA') {
+      const pending = assertOK(await staffCall('/information-requests', 'POST', {
+        version: reviewed.version, items: ['Confirm gross income before deductions.'], responsibleParty: 'applicant', dueOn: null,
+      }), 201);
+      assert.equal((await staffCall('/evaluate', 'POST', { version: pending.version })).status, 409);
+      const requestId = pending.informationRequests[0].id;
+      const response = assertOK(await resident(`${detail}/information-requests/${requestId}/response`, 'POST', {
+        version: pending.version, note: 'The fictional gross amount was reported before deductions.',
+      }));
+      assert.equal(response.informationRequests[0].status, 'responded');
+      assert.equal(assertOK(await staffCall('/evaluate', 'POST', { version: response.version })).workflowState, 'under_review');
+    }
+    assert.equal(verifyAuditLog(db).ok, true);
+  }
+  const oregon = residentRequest(app, owner, 'oregon-demo.localhost');
+  const { id, url, version, receipt } = filedCases.at(-1);
+  // This is still February 28 in Oregon, though March 1 UTC and in Delaware.
+  instant = '2027-03-01T06:00:00Z';
+  assert.equal(assertOK(await oregon(route)).availablePrograms.length, 1);
+  const otherOregon = residentRequest(app, other, 'oregon-demo.localhost');
+  const orphan = assertOK(await otherOregon(route, 'POST', {})).interview;
+  const saved = assertOK(await otherOregon(`${route}/${orphan.id}`, 'PUT', {
+    version: orphan.version, step: 8, programs: ['SNAP'], answers,
+  })).interview;
+  instant = '2027-03-01T08:00:00Z';
+  const afterExpiry = assertOK(await oregon(route));
+  assert.deepEqual(afterExpiry.availablePrograms, []);
+  assert.deepEqual(afterExpiry.interview.receipt, receipt);
+  assert.deepEqual(assertOK(await oregon(`${url}/submit`, 'POST', sign(version))).interview.receipt, receipt);
+  assert.equal(assertOK(await oregon(`/api/person/program-cases/${id}`)).intakePolicy.jurisdiction.id, 'or-snap-income-2026-mar');
+  assert.equal((await oregon(route, 'POST', {})).status, 409);
+  assert.deepEqual(assertOK(await otherOregon(route)).interview, saved);
+  const expiredSubmit = await otherOregon(`${route}/${orphan.id}/submit`, 'POST', sign(saved.version));
+  assert.equal(expiredSubmit.status, 409);
+  assert.equal(expiredSubmit.json.error, 'benefit_interview_policy_unavailable');
 });

@@ -3,7 +3,10 @@ import { INTERVIEW_FIELDS, INTERVIEW_STEPS, fieldsForPrograms } from '../src/res
 import './BenefitInterview.css';
 
 const endpoint = '/api/resident/benefit-interview';
-const states = { PA: 'Pennsylvania', CA: 'California' };
+const states = {
+  PA: 'Pennsylvania', CA: 'California', DE: 'Delaware', DC: 'District of Columbia',
+  VA: 'Virginia', WA: 'Washington', OR: 'Oregon',
+};
 
 function InterviewField({ field, value, onChange }) {
   const id = `interview-${field.key}`;
@@ -26,11 +29,15 @@ function InterviewField({ field, value, onChange }) {
 }
 
 function Review({ answers, programs, settings, signature, setSignature, confirmed, setConfirmed }) {
+  const selected = settings.availablePrograms.filter(({ code }) => programs.includes(code));
   return (
     <>
       <p>Check the answers being sent for local test review. Use Back to make changes before you sign.</p>
       <dl className="benefit-interview-review">
-        <div><dt>Programs</dt><dd>{settings.availablePrograms.filter(({ code }) => programs.includes(code)).map(({ name }) => name).join(', ')}</dd></div>
+        <div><dt>Programs</dt><dd>{selected.map(({ name }) => name).join(', ')}</dd></div>
+        {selected.filter(({ authority }) => authority).map(({ code, authority }) => (
+          <div key={code}><dt>Responsible public agency</dt><dd>{authority.name}. Nothing is sent there.</dd></div>
+        ))}
         {fieldsForPrograms(programs).filter(({ key, step }) => answers[key] && (step !== 4 || programs.includes('CHIP'))).map(({ key, label }) => (
           <div key={key}><dt>{label}</dt><dd>{answers[key]}</dd></div>
         ))}
@@ -104,6 +111,7 @@ export function BenefitInterview({ request, onFiled }) {
 
   function showError(cause, fallback) {
     setError(cause?.code === 'invalid_benefit_interview' ? cause.message
+      : cause?.code === 'benefit_interview_policy_unavailable' ? cause.message
       : cause?.code === 'benefit_interview_changed' ? 'This draft has changed. Reopen the saved version to continue.'
         : fallback);
   }
@@ -167,7 +175,7 @@ export function BenefitInterview({ request, onFiled }) {
   }
 
   if (!settings && !error) return null;
-  if (settings && !settings.availablePrograms.length) return null;
+  if (settings && !settings.availablePrograms.length && !draft) return null;
   const step = draft?.step ?? 0;
   const finalStep = step === INTERVIEW_STEPS.length - 1;
   const fields = (step === 6 ? fieldsForPrograms(programs) : INTERVIEW_FIELDS).filter((field) => field.step === step);
@@ -194,9 +202,12 @@ export function BenefitInterview({ request, onFiled }) {
         )}
       </div>}
       {!open && draft?.receipt && <InterviewReceipt receipt={draft.receipt} />}
-      {!open && settings && <div><button type="button" className="usa-button button" disabled={saving} onClick={begin}>
+      {!open && settings?.availablePrograms.length > 0 && <div><button type="button" className="usa-button button" disabled={saving} onClick={begin}>
         {saving ? 'Opening…' : draft && !draft.receipt ? 'Continue test application' : draft?.receipt ? 'Start another test application' : 'Start test application'}
       </button></div>}
+      {!open && settings && !settings.availablePrograms.length && draft && !draft.receipt && (
+        <p role="status">Your draft is saved. You can continue when the dated SNAP income standards are available.</p>
+      )}
       {open && (
         <form onSubmit={advance} className="benefit-interview-form">
           <p className="resident-kicker">Step {step + 1} of {INTERVIEW_STEPS.length}</p>
@@ -207,11 +218,16 @@ export function BenefitInterview({ request, onFiled }) {
             {fields.map((field) => <InterviewField key={field.key} field={field} value={answers[field.key]} onChange={setAnswer} />)}
             {step === 5 && <>
               <p>Pick the programs you want to apply for. This list does not screen or determine eligibility.</p>
-              {settings.availablePrograms.map(({ code, name }) => <label key={code} className="benefit-interview-check">
-                <input type="checkbox" checked={programs.includes(code)}
-                  onChange={(event) => setPrograms(event.target.checked ? [...programs, code] : programs.filter((item) => item !== code))} />
-                {name}
-              </label>)}
+              {settings.availablePrograms.map(({ code, name, authority }) => <div key={code}>
+                <label className="benefit-interview-check">
+                  <input type="checkbox" checked={programs.includes(code)} aria-describedby={authority ? `authority-${code}` : undefined}
+                    onChange={(event) => setPrograms(event.target.checked ? [...programs, code] : programs.filter((item) => item !== code))} />
+                  {name}
+                </label>
+                {authority && <p id={`authority-${code}`}>Responsible public agency: {authority.name}. Your test application stays in this workspace.
+                  {' '}<a href={authority.url} referrerPolicy="no-referrer" target="_blank" rel="noopener noreferrer">Visit the official program (opens in a new tab)</a>.
+                </p>}
+              </div>)}
             </>}
             {step === 7 && <p>Do not upload real documents. You can send this test application without attachments; staff can request more information after they review the case.</p>}
             {finalStep && <Review answers={answers} programs={programs} settings={settings}

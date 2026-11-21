@@ -280,7 +280,9 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     if (!EVENT_TYPES.has(body.eventType)) fail(400, 'invalid_program_lifecycle_event', 'Choose a renewal or change report for this program case.');
     const caseRow = ownCase(caseId, person);
     if (environment !== 'synthetic') fail(409, 'program_processing_authority_required', 'This development workflow accepts synthetic records only.');
-    store.currentPackage(caseRow);
+    if (store.currentPackage(caseRow).intakeOnly) {
+      fail(409, 'program_income_review_only', 'This test income review is not an enrollment that can be renewed or changed.');
+    }
     const id = randomUUID();
     const at = now();
     const deadline = applicableDeadline(caseRow, body.eventType);

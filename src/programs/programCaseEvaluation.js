@@ -27,13 +27,19 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
     const packageValue = store.currentPackage(row);
     if (packageValue.executionIssue) throw new AppError(409, 'program_execution_mapping_required', packageValue.executionIssue);
     const input = store.input(row);
+    if (packageValue.intakeOnly && (store.hasPendingInformation(row) || Object.entries(input.intakePolicy.parameters)
+      .some(([name, value]) => input.facts[name] !== value))) {
+      throw new AppError(409, 'program_income_review_not_ready', 'Resolve open information requests and verify the filed income standards before reviewing.');
+    }
     try { portfolioFactDeclarations(packageValue.encodings, input.facts); } catch {
       throw new AppError(400, 'invalid_program_facts', 'Save all required source-typed facts before evaluating.');
     }
     if (inFlight.has(id) || inFlight.size >= 4) throw new AppError(409, 'program_evaluation_in_progress', 'Wait for the active evaluation to finish.');
     if (!limiter.hit(actor).allowed) throw new AppError(429, 'program_evaluation_rate_limited', 'Wait a minute before starting more evaluations.');
     const settings = structuredClone(providerSettings.read());
-    const provider = programCaseProviderSnapshot(settings, agencyId);
+    const provider = packageValue.intakeOnly
+      ? { revision: settings.revision, enabled: false, processingAuthority: 'local-published-income-review' }
+      : programCaseProviderSnapshot(settings, agencyId);
     const runId = randomUUID();
     const inputHash = evidenceHash(input);
     const evidence = { compilerVersion: 'portfolio-smtlib-v1', llmStatus: provider.enabled ? 'not_called' : 'disabled', solver: null,

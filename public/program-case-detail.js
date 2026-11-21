@@ -88,7 +88,7 @@ function packagePanel(pkg) {
 function factsPanel(view, applicant, actions, status) {
   const definitions = view.package?.requiredFacts || [];
   const controls = definitions.map((fact) => {
-    const parameters = view.policyBinding?.snapshot?.parameters || {};
+    const parameters = view.intakePolicy?.parameters || view.policyBinding?.snapshot?.parameters || {};
     const policyParameter = fact.role === 'policy_parameter' && Object.hasOwn(parameters, fact.name);
     const value = policyParameter && Object.hasOwn(parameters, fact.name) ? parameters[fact.name] : view.facts?.[fact.name];
     const editable = !policyParameter && (!applicant || fact.editableByApplicant === true);
@@ -99,8 +99,10 @@ function factsPanel(view, applicant, actions, status) {
       : fact.role === 'staff_verified_input' ? 'Staff-verified input.' : 'Reported case fact.';
     const missingOrigin = applicant && !editable && (value === undefined || value === null || value === '');
     const control = factControl(fact, value, applicant, policyParameter);
+    const label = view.intakePolicy && fact.name === 'monthlyGrossIncome'
+      ? 'Reported gross income per month (whole dollars)' : fact.label || factLabel(fact.name);
     return h('div', { class: 'pc-fact' }, field(`fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`,
-      `${factLabel(fact.name)}${originLabel}`, control,
+      `${label}${originLabel}`, control,
       applicant ? `${roleHint}${missingOrigin ? ' Staff will complete this value. You can still save and file your information.' : ''} Use the stated source units.`
         : `Source symbol: ${fact.name} · Type: ${fact.type} · ${roleHint} Use the source's stated unit and meaning; do not infer a unit.`));
   });
@@ -242,6 +244,25 @@ function historyPanel(history = []) {
       h('p', { class: 'pc-muted' }, 'No evaluation history was supplied for this case.'));
 }
 
+function publishedSnapIncomePanel(view, applicant, actions, status) {
+  const { intakePolicy: policy } = view;
+  const current = view.history?.find((item) => item.current);
+  const check = h('button', { class: 'button button-secondary', type: 'button',
+    disabled: view.informationRequests?.some((item) => item.status === 'open') }, 'Review published income standards');
+  if (!applicant) check.addEventListener('click', () => actions.evaluate({ version: view.version }, check));
+  return h('section', { class: 'pc-panel' },
+    h('h3', {}, 'SNAP filing and income review'),
+    h('p', {}, `Responsible public agency: ${policy.authority.name}. This case was not sent there.`),
+    h('p', {}, `Policy date: ${day(policy.policyDate)} · Reported household size: ${policy.householdSize}`),
+    h('p', { class: 'pc-muted' }, policy.scope),
+    h('ul', {}, [policy.federal, policy.jurisdiction].map((source) => h('li', {},
+      `${source.id} · ${day(source.from)} through ${day(source.to)}`,
+      h('ul', {}, source.sources.map(({ title, url }) => h('li', {}, h('a', { href: url, rel: 'noreferrer' }, title))))))),
+    current ? h('ul', { class: 'pc-list' }, current.ruleChecks.map(({ ruleName, met }) =>
+      h('li', {}, `${ruleName}: ${met ? 'Within the published limit' : 'Above the published limit'}.`))) : null,
+    applicant ? null : h('div', { class: 'pc-actions' }, check, status));
+}
+
 function closingSections(view, applicant, actions, status) {
   const sections = [];
   if (view.decision && view.decision.decision !== 'request_information') sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Recorded staff decision'),
@@ -274,12 +295,14 @@ function closingSections(view, applicant, actions, status) {
 }
 
 export function renderCase(view, { applicant = false, actions, status } = {}) {
-  const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyBindingPanel(view, applicant, actions, status), factsPanel(view, applicant, actions, status),
-    renderProgramPartnerEvidence(view, { applicant, actions })];
+  const policyPanel = view.intakePolicy ? publishedSnapIncomePanel(view, applicant, actions, status)
+    : policyBindingPanel(view, applicant, actions, status);
+  const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyPanel, factsPanel(view, applicant, actions, status)];
+  if (!view.intakePolicy) children.push(renderProgramPartnerEvidence(view, { applicant, actions }));
   if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));
-  if (!applicant) children.push(staffActions(view, actions, status));
-  children.push(...noticeAppealPanels(view, applicant, actions));
-  children.push(...closingSections(view, applicant, actions, status), packagePanel(view.package));
+  if (!applicant && !view.intakePolicy) children.push(staffActions(view, actions, status));
+  if (!view.intakePolicy) children.push(...noticeAppealPanels(view, applicant, actions),
+    ...closingSections(view, applicant, actions, status), packagePanel(view.package));
   if (!applicant) children.push(historyPanel(view.history));
   else if (Array.isArray(view.history)) children.push(historyPanel(view.history));
   return children;

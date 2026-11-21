@@ -3,9 +3,19 @@
 **Historical source table checked:** 2026-11-13; **live access refresh:** 2026-11-19
 **Purpose:** Track which portfolio sources were checked, at what revision, and what remains unknown. This points to existing inventories instead of copying their contents into another master file.
 
+For the November 21 implementation traces, dated policy findings, AI/formal
+reasoning distinctions, and verified development context, see
+[Portfolio implementation findings](portfolio-policy-and-reasoning.md).
+
 ## Source boundary
 
-This application is `income-verification-screens`. The sibling repositories below remain separate products; their code, databases, rules, and user records are not integrated here. The owner authorizes review and deliberate reuse of owned repositories, but authorization does not establish that a source is technically or legally correct.
+The current package is `jawn_the_younger`; this ledger retains
+`income-verification-screens` as the historical source name. Sibling repositories
+can contain related channels, overlapping implementations, or separately bounded
+products in the same portfolio. A source reference does not integrate a sibling's
+code, database, rules, or user records here. The owner authorizes review and
+deliberate reuse of owned repositories, but authorization does not establish that a
+source is technically or legally correct.
 
 GitHub CLI currently exposes the eight repositories listed below. That is an access snapshot, not an account-wide Replit/GitHub/project census. Google Drive and earlier portfolio reports contain additional inventories. The existing capability atlas itself says its project coverage is incomplete.
 

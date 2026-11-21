@@ -13,7 +13,11 @@ const programsByState = {
   ],
 };
 
-export function interviewPrograms({ stateCode, catalog, policyDate }) {
+export function interviewPrograms({ stateCode, catalog, policyDate, snapInterviewPolicy }) {
+  if (snapInterviewPolicy) {
+    const option = snapInterviewPolicy.forDate(policyDate);
+    return option ? [option] : [];
+  }
   return Object.hasOwn(programsByState, stateCode) ? programsByState[stateCode].flatMap(([code, name, programCode, packageId]) => {
     const source = catalog.get(packageId);
     if (!source?.current || source.scopeIssue || source.executionIssue
