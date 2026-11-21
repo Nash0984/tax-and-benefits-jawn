@@ -36,7 +36,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/programs/index.html`: unified public directory of broader program families and their jurisdiction-specific listings, including existing Pennsylvania/Philadelphia entries. Families without local setup have no application action. Its development-only route test sends no application data and cannot determine eligibility or contact an authority.
 - `/partner.html`: partner portal.
 - `/rules.html`: cited rules.
-- `/program-cases.html`: source-bound program intake, evidence, evaluation, human decisions and synthetic submission history.
+- `/program-cases.html`: source-bound program intake, evidence, evaluation, human decisions and synthetic submission history. See [dated program references](docs/engineering/dated-program-references.md) for coverage and [rules engine standards](docs/engineering/rules-engine-standards.md) for the architecture and live-use boundaries.
 - `/program-policy.html`: administrator policy parameters, boundary tests, optional model review and explicit activation/correction.
 
 ## First owner account

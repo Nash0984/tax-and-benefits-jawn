@@ -7,6 +7,7 @@ import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
 import { createRateLimiter } from '../server/rateLimiter.js';
 import { exactProgramInput } from './programCaseStore.js';
 import { assistProgramCase, programCaseProviderSnapshot } from './programCaseAssistance.js';
+import { requireReferenceInputs } from '../rules/portfolioReferencePolicy.js';
 
 export function createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver = runZ3 }) {
   const inFlight = new Set();
@@ -14,8 +15,12 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
   const latest = (row) => db.prepare(`SELECT * FROM program_case_evaluations
     WHERE agency_id=? AND case_id=? AND status='completed' ORDER BY created_at DESC,rowid DESC LIMIT 1`).get(agencyId, row.id);
   function requireCurrent(row) {
+    const packageValue = store.currentPackage(row);
+    if (packageValue.executionIssue) throw new AppError(409, 'program_execution_mapping_required', packageValue.executionIssue);
     const run = latest(row);
-    if (!run || run.input_hash !== evidenceHash(store.input(row)) || run.rule_hash !== row.package_hash
+    const input = store.input(row);
+    requireReferenceInputs(input.datedReferenceInput);
+    if (!run || run.input_hash !== evidenceHash(input) || run.rule_hash !== row.package_hash
       || run.provider_revision !== providerSettings.read().revision) {
       throw new AppError(409, 'program_evaluation_required', 'Evaluate the current facts and settings before making or submitting a decision.');
     }
@@ -31,7 +36,8 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
       .some(([name, value]) => input.facts[name] !== value))) {
       throw new AppError(409, 'program_income_review_not_ready', 'Resolve open information requests and verify the filed income standards before reviewing.');
     }
-    try { portfolioFactDeclarations(packageValue.encodings, input.facts); } catch {
+    const facts = requireReferenceInputs(input.datedReferenceInput) ?? input.facts;
+    try { portfolioFactDeclarations(packageValue.encodings, facts); } catch {
       throw new AppError(400, 'invalid_program_facts', 'Save all required source-typed facts before evaluating.');
     }
     if (inFlight.has(id) || inFlight.size >= 4) throw new AppError(409, 'program_evaluation_in_progress', 'Wait for the active evaluation to finish.');
@@ -63,7 +69,7 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
         store.audit(actor, 'program.evaluation_started', row, { runId, inputHash, ruleHash: packageValue.hash,
           compilerVersion: evidence.compilerVersion, providerRevision: settings.revision, llmEnabled: provider.enabled });
       });
-      const solved = await solver({ kind: 'portfolio', facts: { values: input.facts }, rules: { encodings: packageValue.encodings } });
+      const solved = await solver({ kind: 'portfolio', facts: { values: facts }, rules: { encodings: packageValue.encodings } });
       if (solved.status !== 'sat' || solved.uniqueness !== 'unsat' || !solved.proof
         || !packageValue.encodings.every((_rule, index) => [0, 1].includes(solved.model?.[`portfolio_check_${index}`]))) {
         throw new AppError(503, 'program_solver_inconclusive', 'The solver could not prove a unique result. No decision was made.');
@@ -74,7 +80,7 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
       persistEvidence();
       assertCurrent();
       const explanationInput = { program: row.program_code, jurisdiction: row.jurisdiction_code, policyDate: row.policy_date,
-        facts: input.facts, trace: evidence.ruleChecks, manualRequirements: packageValue.manualRules,
+        facts, trace: evidence.ruleChecks, manualRequirements: packageValue.manualRules,
         scope: packageValue.legalCoverage, completeEligibilityDetermination: false };
       const assistance = await assistProgramCase({ snapshot: provider, registry: providerRegistry, input: explanationInput,
         ruleIds: new Set(packageValue.rules.map((rule) => rule.id)),

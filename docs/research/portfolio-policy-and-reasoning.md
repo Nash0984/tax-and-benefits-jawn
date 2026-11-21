@@ -3,6 +3,8 @@
 **Source snapshot:** November 21, 2026. This is a durable research record, not a
 release assessment or a new inventory. Use the [evidence ledger](portfolio-evidence-ledger.md)
 and [capability map](portfolio-capability-map.md) to locate versions and related work.
+For the running application's implementation and standards claims, start with
+[rules engine standards](../engineering/rules-engine-standards.md).
 
 ## How to assess the work in context
 

@@ -8,24 +8,25 @@ import { validPortfolioFact } from './portfolioFactSchema.js';
 import { runZ3 } from './z3Engine.js';
 import { exactProgramInput } from '../programs/programCaseStore.js';
 import { assistProgramCase, programCaseProviderSnapshot } from '../programs/programCaseAssistance.js';
+import { createPortfolioReferencePolicy } from './portfolioReferencePolicy.js';
+import { validPolicyDate as date } from './programReferenceStore.js';
 
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
 const text = (value, min, max) => typeof value === 'string' && value.trim().length >= min
   && value.length <= max && !/[\u0000-\u001f]/.test(value);
-const date = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
-  && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
-
-export function createPortfolioPolicyService({ db, agencyId, catalog, clock, solver = runZ3, providerSettings, providerRegistry, environment }) {
+export function createPortfolioPolicyService({ db, agencyId, catalog, clock, solver = runZ3, providerSettings, providerRegistry,
+  environment, agencyStateCode, referenceStore }) {
   const now = () => clock().toISOString();
   const audit = (actor, event, details) => appendAudit(db, { actor, event, details, at: now() });
   const actorFor = (user) => `staff:${user.id}`;
   const inFlight = new Set();
+  const referencePolicy = createPortfolioReferencePolicy({ agencyStateCode, referenceStore });
   const find = (id) => {
     const row = db.prepare('SELECT * FROM program_policy_versions WHERE id=? AND agency_id=?').get(id, agencyId);
     if (!row) fail(404, 'program_policy_not_found', 'That policy version is unavailable.');
     return row;
   };
-  const snapshot = (row) => row ? {
+  const snapshot = (row) => row?.reference_json ? JSON.parse(row.reference_json) : row ? {
     id: row.id, packageId: row.package_id, packageHash: row.package_hash, label: row.label,
     effectiveFrom: row.effective_from, effectiveTo: row.effective_to, parameters: JSON.parse(row.parameters_json),
     citation: row.citation, contentHash: row.content_hash,
@@ -40,32 +41,57 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
           results: JSON.parse(results_json), evidence: JSON.parse(evidence_json) })) };
   }
   function list() {
-    return { policies: db.prepare('SELECT id FROM program_policy_versions WHERE agency_id=? ORDER BY created_at DESC,rowid DESC')
+    return { policies: db.prepare('SELECT id FROM program_policy_versions WHERE agency_id=? AND reference_json IS NULL ORDER BY created_at DESC,rowid DESC')
       .all(agencyId).map(({ id }) => read(id)) };
   }
-  function select(packageId, policyDate) {
+  function selection(packageId, policyDate) {
+    const pkg = catalog.get(packageId);
+    if (pkg?.referenceWorkflow) return referencePolicy.resolve(pkg, policyDate);
+    const selected = selectAgencyPolicy(packageId, policyDate);
+    return { snapshot: selected };
+  }
+  function selectAgencyPolicy(packageId, policyDate) {
     return snapshot(db.prepare(`SELECT v.* FROM program_policy_versions v LEFT JOIN program_policy_activations a
       ON a.policy_id=v.id AND a.agency_id=v.agency_id WHERE v.agency_id=? AND v.package_id=? AND v.status='active'
       AND v.effective_from<=? AND (v.effective_to IS NULL OR v.effective_to>=?)
       ORDER BY v.effective_from DESC,COALESCE(a.sequence,0) DESC,v.rowid DESC LIMIT 1`)
       .get(agencyId, packageId, policyDate, policyDate));
   }
+  function select(packageId, policyDate) { return selection(packageId, policyDate).snapshot ?? null; }
   function binding(row) {
     const bound = db.prepare('SELECT snapshot_json FROM program_case_policy_bindings WHERE case_id=? AND agency_id=?').get(row.id, agencyId);
-    const selected = select(row.package_id, row.policy_date);
+    const { snapshot: selected = null, status } = selection(row.package_id, row.policy_date);
     const retained = bound ? JSON.parse(bound.snapshot_json) : null;
-    return { snapshot: retained, available: selected, current: (selected?.id ?? null) === (retained?.id ?? null)
-      && (selected?.contentHash ?? null) === (retained?.contentHash ?? null) };
+    return { snapshot: retained, available: selected, current: status
+      ? Boolean(selected && retained && evidenceHash(selected) === evidenceHash(retained))
+      : (selected?.id ?? null) === (retained?.id ?? null) && (selected?.contentHash ?? null) === (retained?.contentHash ?? null),
+    ...(status ? { verifiedReferences: true, referenceStatus: status, referenceMessage: referencePolicy.message(status) } : {}) };
   }
   function requireBinding(row) {
     const value = binding(row);
-    if (!value.current) fail(409, 'program_policy_binding_required', 'An updated policy applies to this date. Explicitly bind it and review changed facts before evaluating or deciding.');
+    if (!value.verifiedReferences && !value.current) fail(409, 'program_policy_binding_required', 'An updated policy applies to this date. Explicitly bind it and review changed facts before evaluating or deciding.');
     return value;
+  }
+  function referenceInput(row, facts, eventDate, caseBinding) {
+    const pkg = catalog.get(row.package_id);
+    if (!pkg?.referenceWorkflow) return undefined;
+    if (pkg.programCode !== row.program_code || pkg.jurisdictionCode !== row.jurisdiction_code || pkg.hash !== row.package_hash) {
+      return { status: 'invalid_reference' };
+    }
+    if (eventDate !== undefined) {
+      const selected = referencePolicy.resolve(pkg, eventDate);
+      return selected.snapshot ? referencePolicy.input(pkg, selected.snapshot, facts) : { status: selected.status };
+    }
+    const bound = caseBinding ?? binding(row);
+    if (bound.referenceStatus !== 'available') return { status: bound.referenceStatus };
+    if (!bound.current) return { status: 'binding_required' };
+    return referencePolicy.input(pkg, bound.snapshot, facts);
   }
   function stage(body, user) {
     exactProgramInput(body, ['packageId', 'label', 'effectiveFrom', 'effectiveTo', 'parameters', 'citation', 'note']);
     const pkg = catalog.get(body.packageId);
     if (!pkg || pkg.executionIssue || pkg.scopeIssue || pkg.intakeOnly) fail(400, 'invalid_program_policy_package', 'Choose a mapped, executable source package available for policy staging.');
+    if (pkg.referenceWorkflow) fail(409, 'program_verified_reference_managed', 'This workflow uses reviewed authority references. Staff cannot stage a replacement value as a case or agency fact.');
     if (!text(body.label, 3, 120) || !text(body.citation, 10, 1500) || !text(body.note, 10, 1500)
       || !date(body.effectiveFrom) || (body.effectiveTo != null && (!date(body.effectiveTo) || body.effectiveTo < body.effectiveFrom))
       || pkg.rules.some((rule) => rule.effectiveDate && rule.effectiveDate > body.effectiveFrom)) {
@@ -169,6 +195,7 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
   function activate(id, body, user) {
     exactProgramInput(body, ['contentHash', 'supersedesPolicyId']);
     const row = find(id);
+    if (catalog.get(row.package_id)?.referenceWorkflow) fail(409, 'program_verified_reference_managed', 'This workflow uses reviewed authority references.');
     const latest = db.prepare('SELECT * FROM program_policy_tests WHERE policy_id=? AND agency_id=? ORDER BY rowid DESC LIMIT 1').get(id, agencyId);
     if (row.status !== 'tested' || row.content_hash !== body.contentHash || !latest?.passed || latest.content_hash !== row.content_hash) {
       fail(409, 'program_policy_test_required', 'Activate only the exact version whose latest boundary test passed.');
@@ -193,11 +220,26 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
     const selected = select(row.package_id, row.policy_date);
     if (!selected || selected.id !== policyId) fail(409, 'program_policy_not_applicable', 'Bind the active version for this exact source package and case date.');
     const previous = binding(row).snapshot;
+    let retainedPolicyId = selected.id;
+    if (selected.references) {
+      // Preserve the existing agency policy/binding relation. The platform
+      // store decides availability; this agency row retains the exact release.
+      retainedPolicyId = `references-${evidenceHash([agencyId, selected.id])}`;
+      db.prepare(`INSERT INTO program_policy_versions(id,agency_id,package_id,package_hash,label,effective_from,effective_to,
+        parameters_json,citation,note,content_hash,status,actor,created_at,activated_at,reference_json)
+        VALUES(?,?,?,?,?,?,?,'{}',?,?,?,'active',?,?,?,?) ON CONFLICT(id) DO NOTHING`)
+        .run(retainedPolicyId, agencyId, selected.packageId, selected.packageHash, selected.label, selected.effectiveFrom, selected.effectiveTo,
+          selected.citation, 'Verified reference release; selected by program, jurisdiction and date.', selected.contentHash,
+          'verified-reference-release', now(), now(), JSON.stringify(selected));
+      const stored = snapshot(find(retainedPolicyId));
+      if (evidenceHash(stored) !== evidenceHash(selected)) fail(409, 'program_reference_invalid_reference', 'The retained reference version does not match the release.');
+    }
     db.prepare(`INSERT INTO program_case_policy_bindings(case_id,agency_id,policy_id,snapshot_json,actor,bound_at) VALUES(?,?,?,?,?,?)
-      ON CONFLICT(case_id) DO UPDATE SET policy_id=excluded.policy_id,snapshot_json=excluded.snapshot_json,actor=excluded.actor,bound_at=excluded.bound_at`)
-      .run(row.id, agencyId, selected.id, JSON.stringify(selected), actor, now());
+      ON CONFLICT(case_id) DO UPDATE SET policy_id=excluded.policy_id,snapshot_json=excluded.snapshot_json,
+      actor=excluded.actor,bound_at=excluded.bound_at WHERE agency_id=excluded.agency_id`)
+      .run(row.id, agencyId, retainedPolicyId, JSON.stringify(selected), actor, now());
     audit(actor, 'program.case_policy_bound', { caseId: row.id, policyId: selected.id, previousPolicyId: previous?.id ?? null, contentHash: selected.contentHash });
     return selected;
   }
-  return { list, read, stage, test, activate, select, binding, requireBinding, bind };
+  return { list, read, stage, test, activate, select, binding, requireBinding, bind, referenceInput };
 }

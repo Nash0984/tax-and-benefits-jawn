@@ -26,7 +26,7 @@ export async function startTestServer({
   seedDocumentRetentionPolicy = true, telnyxWebhookPublicKey, inboundPhoneNumbersByAgency, inboundSmsEnabledByAgency,
   jurisdictionIncomeSources = null, neutralEntry = false, neutralHostnames: extraNeutralHostnames = [], workspacePreferences,
   developmentPreviewStorage, developmentSignInIssuer,
-  vitaScreening, vitaStoreForAgency,
+  vitaScreening, vitaStoreForAgency, programReferenceStore,
   seedInvitationSender = true, canApproveInvitationSender = (user) => user.isOwner === true,
   supportContentEncryptionKey = 'test-only-inbound-reply-key-material-0123456789',
 } = {}) {
@@ -109,6 +109,7 @@ export async function startTestServer({
     developmentPreviewStorage,
     developmentSignInIssuer,
     vitaScreening,
+    programReferenceStore,
     aiProviderAdapters,
     telnyxWebhookPublicKey,
     supportContentEncryptionKey,

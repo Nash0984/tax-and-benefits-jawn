@@ -12,13 +12,14 @@ import { createProgramCaseLifecycle, programRequests } from './programCaseLifecy
 import { createProgramCaseRenewals } from './programCaseRenewals.js';
 import { createProgramNoticeAppealService } from './programNoticeAppeals.js';
 
-export function createProgramCaseService({ db, agencyId, environment, providerRegistry, providerSettings, personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy }) {
+export function createProgramCaseService({ db, agencyId, agencyStateCode, referenceStore, environment, providerRegistry, providerSettings,
+  personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy }) {
   const portfolio = loadPortfolioCatalog();
   const catalog = {
     ...portfolio,
     get: (id) => snapInterviewPolicy && id === snapInterviewPolicy.packageValue.id ? snapInterviewPolicy.packageValue : portfolio.get(id),
   };
-  const policies = createPortfolioPolicyService({ db, agencyId, catalog, clock, solver, providerSettings, providerRegistry, environment });
+  const policies = createPortfolioPolicyService({ db, agencyId, agencyStateCode, referenceStore, catalog, clock, solver, providerSettings, providerRegistry, environment });
   const store = createProgramCaseStore({ db, agencyId, catalog, clock, policies,
     intakePackageSummary: snapInterviewPolicy?.packageSummary, providerRevision: () => providerSettings.read().revision });
   const evaluations = createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver });

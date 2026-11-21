@@ -191,9 +191,11 @@ function renderStartPanel() {
   }
   const allPackages = catalog.packages || [];
   const packages = allPackages.filter((pkg) => pkg.current === true);
+  const sourceOption = (pkg) => h('option', { value: pkg.id }, pkg.usesVerifiedReferences
+    ? `${pkg.title} · verified references`
+    : `${pkg.programCode} · ${pkg.jurisdictionCode} · ${pkg.ruleCount} named rules${pkg.scopeIssue ? ' · scope review needed' : ''}${pkg.executionIssue ? ' · execution review needed' : ''} · ${pkg.sourceRevision?.slice(0, 8) || 'source version unavailable'}`);
   const choices = h('select', { class: 'input input-wide', id: 'package-choice', required: true },
-    h('option', { value: '' }, 'Choose a source package'),
-    packages.map((pkg) => h('option', { value: pkg.id }, `${pkg.programCode} · ${pkg.jurisdictionCode} · ${pkg.ruleCount} named rules${pkg.scopeIssue ? ' · scope review needed' : ''}${pkg.executionIssue ? ' · execution review needed' : ''} · ${pkg.sourceRevision?.slice(0, 8) || 'source version unavailable'}`)));
+    h('option', { value: '' }, 'Choose a source package'), packages.map(sourceOption));
   if (packages.some((pkg) => pkg.id === preselectedPackageId)) choices.value = preselectedPackageId;
   const packageSearch = h('input', { class: 'input input-wide', id: 'package-search', type: 'search', maxlength: '100',
     placeholder: 'Filter by program or jurisdiction' });
@@ -201,10 +203,8 @@ function renderStartPanel() {
   packageSearch.addEventListener('input', () => {
     const selected = choices.value;
     const query = packageSearch.value.trim().toLocaleLowerCase();
-    const matching = packages.filter((pkg) => `${pkg.programCode} ${pkg.jurisdictionCode}`.toLocaleLowerCase().includes(query));
-    choices.replaceChildren(h('option', { value: '' }, 'Choose a source package'),
-      matching.map((pkg) => h('option', { value: pkg.id },
-        `${pkg.programCode} · ${pkg.jurisdictionCode} · ${pkg.ruleCount} named rules${pkg.scopeIssue ? ' · scope review needed' : ''}${pkg.executionIssue ? ' · execution review needed' : ''} · ${pkg.id.slice(-6)}`)));
+    const matching = packages.filter((pkg) => `${pkg.programCode} ${pkg.jurisdictionCode} ${pkg.title ?? ''}`.toLocaleLowerCase().includes(query));
+    choices.replaceChildren(h('option', { value: '' }, 'Choose a source package'), ...matching.map(sourceOption));
     if (matching.some((pkg) => pkg.id === selected)) choices.value = selected;
     packageCount.textContent = `${matching.length} matching rule sources`;
   });
@@ -215,7 +215,7 @@ function renderStartPanel() {
     h('div', { class: 'pc-field-grid' },
       field('package-search', 'Find a program rule source', packageSearch), packageCount,
       field('package-choice', 'Source package', choices),
-      field('policy-date', 'Policy date', policyDate, 'Select the date used for this case’s named-rule check.')),
+      field('policy-date', 'Policy date', policyDate, 'Use the application date for benefit or service checks. For tax checks, use a date in the tax year being reviewed, not today’s filing date.')),
     h('button', { type: 'submit', class: 'button', disabled: packages.length === 0 }, 'Create separate case'));
   form.addEventListener('submit', async (event) => {
     event.preventDefault();

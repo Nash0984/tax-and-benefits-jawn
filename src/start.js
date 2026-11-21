@@ -28,6 +28,7 @@ import { createWorkspacePreferences } from './auth/workspacePreferences.js';
 import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
 import { createDevelopmentPreviewStorage } from './server/developmentPreview.js';
 import { createFederalSnapScreeningReferenceStore } from './rules/snapScreeningReferenceStore.js';
+import { createProgramReferenceStore } from './rules/programReferenceStore.js';
 import { createVitaTestIdentityCheck, createVitaTestStaffRoleCheck } from './referrals/vitaTestIdentity.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,6 +44,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 const dataDirectory = resolve(process.env.DATA_DIRECTORY ?? join(root, 'data'));
 mkdirSync(dataDirectory, { recursive: true });
 const platformDb = openPlatformDatabase(join(dataDirectory, 'platform.db'));
+const programReferenceStore = createProgramReferenceStore(platformDb);
 const platformOwner = createPlatformOwner({ db: platformDb });
 const workspacePreferences = createWorkspacePreferences({ db: platformDb });
 
@@ -136,6 +138,7 @@ const tenants = agencyRuntime.agencies.map((agency) => {
 const sendStaffInvite = createResendStaffInviteSender();
 const application = createServer({
   jurisdictionIncomeSources,
+  programReferenceStore,
   tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
   developmentPreviewStorage: createDevelopmentPreviewStorage({ db: platformDb }),
   vitaScreening,

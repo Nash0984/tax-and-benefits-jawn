@@ -6,6 +6,7 @@ import { withTransaction } from '../database/openDatabase.js';
 import { detectDocumentType, MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
+import { requireReferenceInputs } from '../rules/portfolioReferencePolicy.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { runZ3 } from '../rules/z3Engine.js';
 import { exactProgramInput } from './programCaseStore.js';
@@ -244,11 +245,13 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const baseFacts = JSON.parse(caseRow.facts_json);
     const proposedFacts = JSON.parse(row.facts_json);
     const facts = { ...baseFacts, ...proposedFacts };
+    const datedReferenceInput = store.referenceInput(caseRow, facts, row.effective_on);
     const evidence = evidenceRows(row.id).map(({ id, status, sha256, type }) => ({ id, status, sha256, type }));
     return { eventId: row.id, eventType: row.event_type,
       programCode: caseRow.program_code, jurisdictionCode: caseRow.jurisdiction_code, policyDate: caseRow.policy_date,
       effectiveOn: row.effective_on, packageId: caseRow.package_id, packageHash: caseRow.package_hash,
-      changeCategory: row.change_category, baseFactsHash: evidenceHash(baseFacts), facts, reportedChanges: proposedFacts, evidence };
+      changeCategory: row.change_category, baseFactsHash: evidenceHash(baseFacts), facts, reportedChanges: proposedFacts, evidence,
+      ...(datedReferenceInput ? { datedReferenceInput } : {}) };
   }
 
   function eventView(row, applicant = false) {
@@ -311,7 +314,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     }
     const effectiveOn = body.effectiveOn ?? null;
     const changeCategory = body.changeCategory ?? null;
-    if (effectiveOn !== null && !validDate(effectiveOn)) fail(400, 'invalid_program_lifecycle_event', 'Choose a valid date for the reported change.');
+    if (effectiveOn !== null && !validDate(effectiveOn)) fail(400, 'invalid_program_lifecycle_event', 'Choose a valid effective date.');
     if (row.event_type === 'change_report' && changeCategory !== null && !CHANGE_CATEGORIES.has(changeCategory)) {
       fail(400, 'invalid_program_lifecycle_event', 'Choose a supported kind of change or leave the draft unclassified.');
     }
@@ -400,6 +403,9 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     assertEventVersion(row, body.version);
     if (!['draft', 'needs_information'].includes(row.status)) fail(409, 'program_lifecycle_event_locked', 'Only a draft or a report returned for more information can be submitted.');
     if (row.event_type === 'change_report' && !row.effective_on) fail(400, 'invalid_program_lifecycle_event', 'Add the date the reported change took effect before submitting.');
+    if (row.event_type === 'renewal' && !row.effective_on && catalog.get(caseRow.package_id)?.referenceWorkflow) {
+      fail(400, 'invalid_program_lifecycle_event', 'Add the date the renewal takes effect so staff can use the right rules.');
+    }
     if (row.event_type === 'change_report' && !CHANGE_CATEGORIES.has(row.change_category)) {
       fail(400, 'invalid_program_lifecycle_event', 'Choose the kind of change before submitting.');
     }
@@ -458,8 +464,9 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const pkg = store.currentPackage(caseRow);
     if (pkg.executionIssue) fail(409, 'program_execution_mapping_required', pkg.executionIssue);
     const input = evaluationInput(row);
+    const facts = requireReferenceInputs(input.datedReferenceInput) ?? input.facts;
     try {
-      portfolioFactDeclarations(pkg.encodings, input.facts);
+      portfolioFactDeclarations(pkg.encodings, facts);
     } catch {
       fail(400, 'invalid_program_facts', 'The current program record and reported changes do not yet contain all source-typed facts needed for a rule check.');
     }
@@ -476,7 +483,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
       audit(actor, 'program.lifecycle_evaluation_started', caseRow, { eventId, evaluationId: id, inputHash, ruleHash: pkg.hash });
     });
     try {
-      const solved = await solver({ kind: 'portfolio', facts: { values: input.facts }, rules: { encodings: pkg.encodings } });
+      const solved = await solver({ kind: 'portfolio', facts: { values: facts }, rules: { encodings: pkg.encodings } });
       if (solved.status !== 'sat' || solved.uniqueness !== 'unsat' || !solved.proof
         || !pkg.encodings.every((_rule, index) => [0, 1].includes(solved.model?.[`portfolio_check_${index}`]))) {
         fail(503, 'program_solver_inconclusive', 'The source-encoded check could not prove a unique result. No decision was made.');

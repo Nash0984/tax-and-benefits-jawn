@@ -68,7 +68,7 @@ function renderSelectedSource() {
 
 function renderCatalog() {
   const all = Array.isArray(catalog.packages) ? catalog.packages : [];
-  const eligible = all.filter(packageCurrent);
+  const eligible = all.filter((item) => packageCurrent(item) && !item.usesVerifiedReferences);
   packageSelect.replaceChildren(h('option', { value: '' }, eligible.length ? 'Choose a current mapped package' : 'No current mapped packages available'),
     ...eligible.map((item) => h('option', { value: item.id }, `${item.programCode} · ${item.jurisdictionCode} · ${item.ruleCount ?? item.rules?.length ?? 0} rules`)));
   const requested = new URLSearchParams(location.search).get('package');

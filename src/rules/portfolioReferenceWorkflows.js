@@ -1,0 +1,142 @@
+import { evidenceHash } from './partnerEvaluationSnapshot.js';
+
+const selector = (key, layer, jurisdiction, basis) => ({ key, layer, jurisdiction, basis });
+const federal = (key, basis) => selector(key, 'federal', 'US', basis);
+const energyAuthority = federal('income-authority', 'state-plan-income-authority');
+const energyLimits = (state, basis) => selector('household-limits', 'state', state, basis);
+const lifelineAuthority = federal('income-authority', 'federal-poverty-percent');
+const ctcThreshold = federal('phaseout-start', 'tax-year-magi-cents');
+const stateApproval = selector('state-approval', 'state', 'PA', 'tax-year-state-tax-forgiveness');
+const cityPetition = selector('city-petition', 'city', 'PHL', 'tax-year-local-wage-tax-withholding-cents');
+const supportedConus = new Set('AL AZ AR CA CO CT DE DC FL GA ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
+const lifelineArea = (state) => state === 'AK' || state === 'HI' ? state : supportedConus.has(state) ? 'US-CONUS-DC' : null;
+
+const energyWorkflow = (state, input, basis, authorityName) => ({
+  program: 'LIHEAP', jurisdiction: state.toLowerCase(), title: `${authorityName} LIHEAP income check`,
+  note: state === 'MD'
+    ? 'Income-only check for Maryland MEAP. Other factors and the agency’s decision are not evaluated.'
+    : 'Income-only check for Illinois LIHEAP. This does not check application priority, available funding, or eligibility.',
+  sources: [energyAuthority, energyLimits(state, basis)],
+  checks: [[`liheap-${state.toLowerCase()}-income`, 'Household income is at or below the published limit',
+    '42 U.S.C. § 8624(b)(2) and the administering state’s dated income table',
+    `(assert (<= ${input} referenceIncomeLimitCents))`]],
+  facts: [['programHouseholdSize', 'Int', 'Number of household members'], [input, 'Int', state === 'MD'
+    ? 'Gross monthly household income (cents)' : 'Gross household income in the last 30 days (cents)']],
+  calculation: 'energy',
+});
+
+const workflows = [
+  energyWorkflow('MD', 'grossMonthlyIncomeCents', 'monthly-gross-cents', 'Maryland'),
+  energyWorkflow('IL', 'grossIncomeLast30DaysCents', 'last-30-days-gross-cents', 'Illinois'),
+  {
+    program: 'LIFELINE', jurisdiction: 'us', title: 'Lifeline income check',
+    note: 'Income route only. Participation in a qualifying program is a separate route; an income check is not a denial or enrollment decision.',
+    sources: [lifelineAuthority, selector('household-limits', 'federal-area', 'AGENCY-AREA', 'annual-household-cents')],
+    checks: [['lifeline-income', 'Annual household income is at or below the published area limit',
+      '47 CFR § 54.409(a)(1) and the USAC dated income table',
+      '(assert (<= grossAnnualHouseholdIncomeCents referenceIncomeLimitCents))']],
+    facts: [['programHouseholdSize', 'Int', 'Number of household members'],
+      ['grossAnnualHouseholdIncomeCents', 'Int', 'Gross annual household income (cents)']],
+    calculation: 'lifeline',
+  },
+  {
+    program: 'LIFELINE', jurisdiction: 'us', title: 'Lifeline federal program-participation check',
+    note: 'Separate from the income route. Verify receipt by the applicant, a dependent, or the household. This does not check Tribal-specific routes or decide enrollment.',
+    sources: [federal('program-participation', 'verified-program-participation')],
+    checks: [['lifeline-program-participation', 'At least one listed federal benefit was verified',
+      '47 CFR § 54.409(a)(2)',
+      '(assert (= (ite (or snapEnrolled medicaidEnrolled ssiEnrolled fphaEnrolled veteransPensionEnrolled) 1 0) referenceApprovalRequired))']],
+    facts: [['snapEnrolled', 'Bool', 'Receives SNAP'], ['medicaidEnrolled', 'Bool', 'Receives Medicaid'],
+      ['ssiEnrolled', 'Bool', 'Receives Supplemental Security Income'], ['fphaEnrolled', 'Bool', 'Receives Federal Public Housing Assistance'],
+      ['veteransPensionEnrolled', 'Bool', 'Receives Veterans and Survivors Pension Benefit']],
+    calculation: 'lifeline-program',
+  },
+  {
+    program: 'TAX_CTC', jurisdiction: 'us', title: 'Federal Child Tax Credit phaseout check',
+    note: 'Checks whether phaseout begins for the tax year and whether there is a verified qualifying child. It does not compute the credit or determine if a child qualifies.',
+    sources: [ctcThreshold],
+    checks: [['ctc-before-phaseout', 'Modified adjusted gross income is at or below the full-credit threshold',
+      '26 U.S.C. § 24(b) and the IRS instructions for the selected tax year',
+      '(assert (<= taxModifiedAgICents referenceIncomeLimitCents))'],
+    ['ctc-verified-child', 'At least one child was verified as qualifying', '26 U.S.C. § 24(c)',
+      '(assert (> numberOfQualifyingChildren 0))']],
+    facts: [['taxFilingJointly', 'Bool', 'Married filing jointly for this tax year'],
+      ['taxModifiedAgICents', 'Int', 'Modified adjusted gross income (cents)'],
+      ['numberOfQualifyingChildren', 'Int', 'Number of verified qualifying children']],
+    calculation: 'ctc',
+  },
+  {
+    program: 'PHL_WAGE_TAX_REFUND', jurisdiction: 'phl', title: 'Philadelphia income-based Wage Tax refund checks',
+    note: 'Checks the Pennsylvania tax forgiveness and Philadelphia withholding prerequisites for the petition year. It does not calculate or request a refund.',
+    sources: [stateApproval, cityPetition],
+    checks: [
+      ['phl-schedule-sp', 'Pennsylvania approved tax forgiveness', 'Philadelphia income-based Wage Tax refund petition; PA Schedule SP',
+        '(assert (= (ite paTaxForgivenessApproved 1 0) referenceApprovalRequired))'],
+      ['phl-tax-withheld', 'Philadelphia Wage Tax was withheld', 'Philadelphia income-based Wage Tax refund petition',
+        '(assert (> philadelphiaWageTaxWithheldCents referenceMinimumWithheldCents))'],
+    ],
+    facts: [['paTaxForgivenessApproved', 'Bool', 'Pennsylvania tax forgiveness approved'],
+      ['philadelphiaWageTaxWithheldCents', 'Int', 'Philadelphia Wage Tax withheld (cents)']],
+    calculation: 'phl',
+  },
+];
+
+export const REVIEWED_PORTFOLIO_WORKFLOWS = workflows.map((workflow) => {
+  const hash = evidenceHash(workflow);
+  const rules = workflow.checks.map(([id, ruleName, statutoryCitation, z3Logic]) => ({
+    id, key: id, ruleName, statutoryCitation, z3Logic, source: { repository: 'jawn_the_younger', revision: hash },
+  }));
+  return {
+    id: `portfolio-${hash.slice(0, 24)}`, hash, programCode: workflow.program, jurisdictionCode: workflow.jurisdiction,
+    title: workflow.title, legalCoverage: workflow.note, sourceRevision: hash, current: true, rules,
+    referenceWorkflow: workflow,
+  };
+});
+
+// Retain the original source and any case history, but do not advertise the
+// replaced checks as alternatives to the reviewed workflow in these scopes.
+export function hasReviewedReplacement(value) {
+  const { programCode, jurisdictionCode } = value;
+  const ids = new Set(replacedRules[`${programCode.toUpperCase()}:${jurisdictionCode}`]);
+  return value.rules.length > 0 && value.rules.every((rule) => ids.has(rule.id));
+}
+
+const replacedRules = {
+  'LIHEAP:il': ['fr_il_liheap_60smi'],
+  'LIHEAP:md': ['fr_md_ohep_60smi'],
+  'MD_OHEP:md': ['fr_md_ohep_income_60smi', 'fr_md_ohep_60smi_md_program'],
+  'PHL_WAGE_TAX_REFUND:phl': ['fr_phl_wage_tax_refund_residency', 'fr_phl_wage_tax_refund_income', 'fr_phl_wage_tax_refund_payment'],
+  'TAX_CTC:us': ['fr_tax_ctc_qualifying_child_count', 'fr_tax_ctc_agi_phase_out_ceiling'],
+  'LIFELINE:us': ['fr_fed_lifeline_income_135', 'fr_fed_lifeline_adjunct'],
+};
+
+export function referenceApplicability(workflow, stateCode) {
+  if ((workflow.calculation === 'energy' && workflow.jurisdiction.toUpperCase() !== stateCode)
+    || (workflow.calculation === 'phl' && stateCode !== 'PA')) return null;
+  if (workflow.calculation !== 'lifeline') return workflow.sources;
+  const area = lifelineArea(stateCode);
+  return area ? [lifelineAuthority, { ...workflow.sources[1], jurisdiction: area }] : null;
+}
+
+export function deriveReferenceInputs(workflow, references, facts) {
+  const size = facts.programHouseholdSize;
+  if (workflow.calculation === 'energy' || workflow.calculation === 'lifeline') {
+    if (!Number.isSafeInteger(size) || size < 1 || size > 100) return { status: 'missing_facts' };
+    const values = references[1].values;
+    const limit = workflow.calculation === 'lifeline' && size > 8
+      ? values[7] + (size - 8) * values[8] : values[size - 1];
+    return Number.isSafeInteger(limit) ? { status: 'available', facts: { referenceIncomeLimitCents: limit } }
+      : { status: 'unsupported_household_size' };
+  }
+  if (workflow.calculation === 'ctc') {
+    if (typeof facts.taxFilingJointly !== 'boolean') return { status: 'missing_facts' };
+    const limit = references[0].values[Number(facts.taxFilingJointly)];
+    return { status: 'available', facts: { referenceIncomeLimitCents: limit } };
+  }
+  if (workflow.calculation === 'lifeline-program') {
+    return { status: 'available', facts: { referenceApprovalRequired: references[0].values[0] } };
+  }
+  return { status: 'available', facts: {
+    referenceApprovalRequired: references[0].values[0], referenceMinimumWithheldCents: references[1].values[0],
+  } };
+}

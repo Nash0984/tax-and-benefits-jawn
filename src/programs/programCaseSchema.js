@@ -286,6 +286,9 @@ export function migrateProgramCaseSchema(db) {
     if (!db.prepare('PRAGMA table_info(program_policy_tests)').all().some((column) => column.name === 'evidence_json')) {
       db.exec("ALTER TABLE program_policy_tests ADD COLUMN evidence_json TEXT NOT NULL DEFAULT '{}'");
     }
+    if (!db.prepare('PRAGMA table_info(program_policy_versions)').all().some((column) => column.name === 'reference_json')) {
+      db.exec('ALTER TABLE program_policy_versions ADD COLUMN reference_json TEXT CHECK (reference_json IS NULL OR json_valid(reference_json))');
+    }
     if (!db.prepare('PRAGMA table_info(program_case_lifecycle_events)').all().some((column) => column.name === 'change_category')) {
       db.exec('ALTER TABLE program_case_lifecycle_events ADD COLUMN change_category TEXT');
     }

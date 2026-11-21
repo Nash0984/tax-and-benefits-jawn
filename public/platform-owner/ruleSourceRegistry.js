@@ -274,6 +274,8 @@ export function ruleSourceRegistrySection() {
     h('div', { class: 'owner-rule-note owner-source-warning' },
       h('strong', {}, 'Source review does not activate policy'),
       h('span', {}, 'This register records evidence and code references, not agency determinations. Review current primary sources and test rule transfers before activating policy through the agency’s policy controls.')),
+    h('p', { class: 'owner-section-copy' }, h('a', { href: '/api/platform/program-parameter-candidates' },
+      'View staged program parameters (JSON)'), ' · Imported values, dates, and source status are retained for review and are not executable.'),
     filterForm,
     status,
     content,

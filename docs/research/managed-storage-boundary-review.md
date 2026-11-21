@@ -1,12 +1,13 @@
 # Managed storage for the platform and agency stores
 
-Reviewed November 20, 2026. **Documentation only; no provider selected.**
+Reviewed November 20, 2026. **Architecture decision; no provider selected.**
 The owner chose one managed system with separate platform and agency stores.
 Use one authoritative destination for each dataset, not one database that
 combines platform and agency records. Cloud SQL for PostgreSQL is the
 recommended baseline; AlloyDB remains an alternative if its additional
 capabilities justify the cost. The owner deferred any cloud trial or migration.
 No provider resources, application bindings, schemas, or records were changed.
+The later [disposable storage rehearsal](#disposable-storage-rehearsal) verifies the database access model locally without configuring an application database or cloud service.
 
 ## What the app uses today
 
@@ -167,3 +168,25 @@ responded; 23 focused agency isolation, recovery, runtime, source registry,
 and platform recovery tests passed. The test harness does not prove real
 Clerk sign-in on a managed database. No Google Cloud runtime connection,
 managed restore, or load benchmark was performed.
+
+## Disposable storage rehearsal
+
+Run `npm run development:rehearse-agency-storage` on a non-root development
+machine with PostgreSQL 16 tools (`initdb`, `pg_ctl`, `psql`, `pg_dump`,
+`pg_restore`) and OpenSSL. It creates an empty, loopback-only cluster in a
+private system temporary directory. It does not read app data, connect to
+existing database servers, use stored secrets, or provision a managed
+service. Its temporary certificates and database are removed on cleanup.
+
+| Boundary | Executable check | What remains |
+| --- | --- | --- |
+| Platform and agency databases | PostgreSQL verifies distinct TLS client certificates and grants each runtime identity access only to its own database. Both directions of cross-agency access fail, a wrong certificate cannot sign in as another agency, switching roles fails, and the platform cannot read either agency's test cases. | Connect the actual application through one scoped identity per agency, restrict runtime and operator credentials, and prove that all connected services honor the boundary in the chosen deployment. |
+| Agency-specific recovery | Dump Alpha, change the original, and restore into a fresh database. Reapply scoped grants and verify that Beta and the platform still cannot connect to the restored store, Beta's record is unchanged, and the original was not overwritten. | Schedule managed backups, confirm keys and retention, and prove database and document recovery together in the selected environment. A logical restore into a clean local database is not managed point-in-time recovery. |
+| Documents and support | Existing app tests independently verify cross-agency document denial, recovery of local uploads, and expiry and revocation of audited platform access. | Verify the actual object-storage credentials and the authorization path for temporary support access in the deployment. The rehearsal does not claim cloud object-storage isolation or real-session browser coverage. |
+
+The rehearsal uses PostgreSQL's documented [database grants](https://www.postgresql.org/docs/16/ddl-priv.html),
+[certificate authentication](https://www.postgresql.org/docs/16/auth-cert.html), and
+[single-database dump and restore](https://www.postgresql.org/docs/16/backup-dump.html).
+It is a test of the proposed storage boundary, not a port of the current
+SQLite-backed app. Do not enable live profiles or accept real records on
+the strength of this rehearsal.

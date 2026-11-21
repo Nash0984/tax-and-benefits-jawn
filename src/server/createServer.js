@@ -178,7 +178,7 @@ export function createServer({
   telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
   supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET,
   inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null,
-  vitaScreening = null,
+  vitaScreening = null, programReferenceStore = null,
 }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
@@ -313,6 +313,7 @@ export function createServer({
       }) : null;
     const programCases = createProgramCaseService({
       db: input.db, agencyId: profile.agencyId, environment: profile.environment,
+      agencyStateCode: profile.stateCode, referenceStore: programReferenceStore,
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth,
       documentStore: input.documentStore, clock, snapInterviewPolicy,
     });
@@ -835,6 +836,11 @@ export function createServer({
   publicRoute('GET', '/api/platform/rule-sources/([a-f0-9]{64})/history', async (match, request) => ({
     status: 200, body: requirePlatformService().ruleSourceHistory(request.staffClerkId, match[1]),
   }));
+  publicRoute('GET', '/api/platform/program-parameter-candidates', async (_match, request) => {
+    requirePlatformService().requireOwner(request.staffClerkId);
+    if (!programReferenceStore) throw new AppError(503, 'program_reference_store_unavailable', 'The staged reference records are unavailable.');
+    return { status: 200, body: programReferenceStore.staged() };
+  });
   publicRoute('POST', '/api/platform/rule-sources/([a-f0-9]{64})', async (match, request) => ({
     status: 200, body: requirePlatformService().updateRuleSource(request.staffClerkId, match[1], await readJson(request)),
   }));

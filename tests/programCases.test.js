@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
 import { startTestServer } from './helpers/startTestServer.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
+import { hasReviewedReplacement } from '../src/rules/portfolioReferenceWorkflows.js';
 import { inspectPortfolioExpression, portfolioFactDeclarations } from '../src/rules/portfolioExpressions.js';
 import { runZ3 } from '../src/rules/z3Engine.js';
 import { extractStaticRules } from '../scripts/portfolio/staticRuleExtraction.js';
@@ -125,7 +126,13 @@ test('program cases are agency- and person-isolated; wrong program facts and cal
 
 test('every imported runnable package type-checks and proves its recorded result in actual Z3', async () => {
   const catalog = loadPortfolioCatalog();
-  const packages = catalog.list().filter((item) => !item.executionIssue);
+  const packages = catalog.list().filter((item) => {
+    const pkg = catalog.get(item.id);
+    // Reviewed workflows use server-derived source values. Their proofs are
+    // exercised through intake, binding and evaluation in the reference tests.
+    return !item.usesVerifiedReferences && (!item.executionIssue
+      || (hasReviewedReplacement(pkg) && pkg.encodings.length > 0 && pkg.encodings.length <= 30));
+  });
   assert.ok(packages.length >= 100);
   for (let start = 0; start < packages.length; start += 6) {
     await Promise.all(packages.slice(start, start + 6).map(async (item) => {

@@ -136,6 +136,7 @@ function evidencePanel(report, applicant, context) {
 function applicantForm(view, report, context) {
   const { caseId } = context;
   const facts = editableFacts(view, report, caseId);
+  const requiresEffectiveDate = report.eventType === 'change_report' || view.package?.usesVerifiedReferences;
   const category = report.eventType === 'change_report'
     ? h('select', { id: `renewal-category-${report.id}`, class: 'input' },
       h('option', { value: '' }, 'Choose a change type'),
@@ -152,11 +153,14 @@ function applicantForm(view, report, context) {
     h('h4', {}, report.eventType === 'renewal' ? 'Review this program’s reported information' : 'Report information that changed'),
     h('p', { class: 'pc-muted' }, 'Only this program case is used. Other program records and documents are not copied.'),
     h('p', { class: 'pc-muted' }, 'Fields marked required must be completed. You can save a draft and return later.'),
-    report.eventType === 'change_report' ? field(`renewal-effective-${report.id}`, 'Date the change took effect (required to submit)', effective, 'Use the actual date the change began; an uncertain date can be left for staff to clarify.') : null,
+    requiresEffectiveDate ? field(effective.id,
+      report.eventType === 'change_report' ? 'Date the change took effect (required to submit)' : 'Renewal effective date (required to submit)',
+      effective, report.eventType === 'change_report' ? 'Use the actual date the change began.'
+        : 'Use the date the renewal applies, not the date you save this draft.') : null,
     category ? field(`renewal-category-${report.id}`, 'Type of change (required to submit)', category) : null,
     field(`renewal-summary-${report.id}`, 'Description (optional)', summary),
     facts.length ? h('div', { class: 'pc-field-grid' }, facts.map(({ definition, id, control }) =>
-      field(id, definition.name.replace(/([a-z])([A-Z])/g, '$1 $2'), control,
+      field(id, definition.label || definition.name.replace(/([a-z])([A-Z])/g, '$1 $2'), control,
         report.eventType === 'renewal' ? 'Confirm or update this reported fact for this program.' : 'Leave blank if this fact did not change.')))
       : h('p', { class: 'message message-warning' }, 'This source package has no applicant-editable fact fields. Staff will review any written report.'),
     h('div', { class: 'pc-actions' },
@@ -181,12 +185,12 @@ function applicantForm(view, report, context) {
       summary: summary.value.trim(), facts: collectFacts() },
   });
   const saveAndSubmit = async () => {
-    if (report.eventType === 'change_report') {
+    if (requiresEffectiveDate) {
       effective.required = true;
-      category.required = true;
+      if (category) category.required = true;
       const valid = form.reportValidity();
       effective.required = false;
-      category.required = false;
+      if (category) category.required = false;
       if (!valid) return;
     }
     const updated = await save();

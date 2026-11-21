@@ -2,7 +2,7 @@ import { parse } from 'acorn';
 import { transform } from 'esbuild';
 
 // Parse source as data. Never import, eval, or run a sibling repository's code.
-export async function extractStaticRules(source, filename, inheritedConstants = {}) {
+export async function extractStaticRules(source, filename, inheritedConstants = {}, projections = {}) {
   const { code } = await transform(source, { loader: 'ts', sourcefile: filename, format: 'esm', target: 'es2022' });
   const ast = parse(code, { ecmaVersion: 'latest', sourceType: 'module' });
   const constants = { ...inheritedConstants };
@@ -34,7 +34,12 @@ export async function extractStaticRules(source, filename, inheritedConstants = 
       const left = value(node.left); const right = value(node.right);
       if (['number', 'string'].includes(typeof left) && ['number', 'string'].includes(typeof right)) return left + right;
     }
-    if (node.type === 'ArrayExpression') return node.elements.map(value);
+    if (node.type === 'ArrayExpression') return node.elements.flatMap((element) => {
+      if (element?.type !== 'SpreadElement') return [value(element)];
+      const items = value(element.argument);
+      if (!Array.isArray(items)) throw new Error('Only static array spreads are supported.');
+      return items;
+    });
     if (node.type === 'ObjectExpression') {
       const object = Object.create(null);
       for (const property of node.properties) {
@@ -55,6 +60,9 @@ export async function extractStaticRules(source, filename, inheritedConstants = 
       const separator = node.arguments.length ? value(node.arguments[0]) : ',';
       if (Array.isArray(items) && items.every((item) => ['string', 'number', 'boolean'].includes(typeof item))
         && typeof separator === 'string' && separator.length <= 100) return items.join(separator);
+    }
+    if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && Object.hasOwn(projections, node.callee.name)) {
+      return projections[node.callee.name](...node.arguments.map(value));
     }
     throw new Error(`Non-static ${node.type}${node.type === 'Identifier' ? ` ${node.name}` : ''}`);
   };

@@ -63,6 +63,12 @@ For document retention, a primary citation must govern the specific record categ
 
 **How to apply:** Keep unconfirmed policies inactive, describe exactly which records each source covers, require explicit state/local sources for state-scoped schedules, and refuse real uploads until a reviewed policy matches the actual workflow. Do not turn a live-data authorization requirement into a blocker on isolated synthetic fixtures and development tests.
 
+Stage relevant donor parameter records, including competing copies, as evidence; release only exact scopes independently verified against primary authority. A donor's approved label is not approval in this app.
+
+**Why:** The owner chose broad staging and narrow release after finding source conflicts. A single disputed table should not block unrelated work, and a workflow must not borrow an unrelated value to proceed.
+
+**How to apply:** Reuse existing version binding and proof paths. Preserve source versions, record units and the applicable period, distinguish actual effective dates from review cutoffs, and make missing or overlapping references visible without substituting a general federal rule.
+
 **Rule:** Synthetic development accounts must exercise persistent database-backed workflows through normal authentication, not just role descriptors or screenshot fixtures.
 
 **Why:** The owner wants realistic, populated work for every role so development can reveal actual handoff, access and usability problems. Only platform owners may work across agency boundaries.

@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { startTestServer } from './helpers/startTestServer.js';
+import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 
 const OWNER = 'user_AuthorityRegistryOwner';
 const AGENCY_ADMIN = 'user_AuthorityRegistryAdmin';
@@ -17,6 +18,7 @@ async function fixture(t) {
     multiAgency: true,
     staffAuthMode: 'clerk',
     platformOwner: platform,
+    programReferenceStore: createProgramReferenceStore(db),
   });
   let identity = null;
   app.server.prependListener('request', (request) => { request.staffClerkId = identity; });
@@ -28,6 +30,24 @@ async function fixture(t) {
     identity: (value) => { identity = value; },
   };
 }
+
+test('only the platform owner may inspect staged program parameters, which do not activate the donor values', async (t) => {
+  const app = await fixture(t);
+  const path = '/api/platform/program-parameter-candidates';
+  assert.equal((await app.call(path)).status, 401);
+  app.identity(AGENCY_ADMIN);
+  assert.equal((await app.call(path)).status, 403);
+  app.identity(OWNER);
+  const result = await app.call(path);
+  assert.equal(result.status, 200, result.text);
+  assert.equal(result.json.status, 'candidate_only');
+  assert.equal(result.json.batches.flatMap((batch) => batch.records).length, 103);
+  const disputed = result.json.batches.flatMap((batch) => batch.records).find(({ record }) =>
+    record.parameterKey === 'md_income_limit_fpl_pct');
+  assert.equal(disputed.record.valuePercent, 175);
+  assert.equal(app.db.prepare(`SELECT count(*) AS total FROM verified_program_references
+    WHERE program='LIHEAP' AND jurisdiction='MD' AND basis='monthly-gross-cents'`).get().total, 2);
+});
 
 test('authority seed preserves every source row, claim, tier, and historical source hash', () => {
   const db = openPlatformDatabase(':memory:');
