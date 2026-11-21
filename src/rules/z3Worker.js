@@ -4,6 +4,7 @@ import { validateFacts, valueForSize, standardDeductionForSize } from '../calcul
 import { isValidIncomeDate } from '../income/incomeEvidence.js';
 import { compilePartnerMonth } from './partnerMonthConstraints.js';
 import { compilePortfolio } from './portfolioExpressions.js';
+import { checkArchivedPortfolioResult } from './archivedPortfolioReplay.js';
 
 const api = await init();
 try {
@@ -13,6 +14,21 @@ try {
   const c = new api.Context('benefits');
   const solver = new c.Solver();
   solver.set('timeout', 5000);
+  if (workerData.kind === 'archived_portfolio_replay') {
+    parentPort.postMessage(await checkArchivedPortfolioResult({
+      c, solver, replaySolverVersion: api.getFullVersion(), evidence: workerData.evidence, ruleCount: workerData.ruleCount,
+    }));
+  } else {
+    await solveEvaluation(c, solver, api.getFullVersion());
+  }
+} catch {
+  parentPort.postMessage({ status: 'failed', reasonCode: 'solver_execution_failed' });
+} finally {
+  await killThreads(api.em);
+  parentPort.close();
+}
+
+async function solveEvaluation(c, solver, solverVersion) {
   const values = {};
   const integer = (name, value) => {
     const v = c.Int.const(name);
@@ -110,7 +126,7 @@ try {
   const smtlib = solver.toString();
   const status = await solver.check();
   if (status !== 'sat') {
-    parentPort.postMessage({ status, solver: api.getFullVersion(), smtlib, model: null });
+    parentPort.postMessage({ status, solver: solverVersion, smtlib, model: null });
   } else {
     const model = solver.model();
     const decoded = Object.fromEntries(Object.entries(values).map(([name, value]) => [name, Number(model.eval(value).toString())]));
@@ -123,13 +139,8 @@ try {
     const proof = uniqueness === 'unsat' ? solver.proof()?.toString() ?? null : null;
     if (proof && Buffer.byteLength(proof) > 1024 * 1024) throw new Error('Proof exceeds the supported evidence limit.');
     parentPort.postMessage({
-      status, solver: api.getFullVersion(), smtlib, uniqueness, uniquenessAssertion: alternate.toString(), proof,
+      status, solver: solverVersion, smtlib, uniqueness, uniquenessAssertion: alternate.toString(), proof,
       model: decoded,
     });
   }
-} catch {
-  parentPort.postMessage({ status: 'failed', reasonCode: 'solver_execution_failed' });
-} finally {
-  await killThreads(api.em);
-  parentPort.close();
 }

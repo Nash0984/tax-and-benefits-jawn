@@ -13,7 +13,7 @@ import { createProgramCaseService } from '../src/programs/programCaseService.js'
 import { evidenceHash } from '../src/rules/partnerEvaluationSnapshot.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
-import { runZ3 } from '../src/rules/z3Engine.js';
+import { replayArchivedPortfolioResult, runZ3 } from '../src/rules/z3Engine.js';
 
 const agencyId = 'test-md';
 const staff = { id: 'reference-test-staff' };
@@ -132,8 +132,15 @@ test('a later rule-store release withdraws a source without changing its histori
 
   // Close and reopen both databases with an independently loaded release that omits the state table.
   await withRelease(paths, [federal], async ({ db, cases, referenceStore }) => {
-    await t.test('read-only replay proves the recorded result from the pinned archived values', async () => {
+    await t.test('read-only replay verifies the recorded result from the pinned archived values', async () => {
       const { values, encodings, result } = readReplayEvidence(paths, caseId, runId);
+      const before = cases.read(caseId, staff);
+      const auditCount = db.prepare('SELECT count(*) AS count FROM audit_log').get().count;
+      const archived = await replayArchivedPortfolioResult(result, encodings.length);
+      assert.equal(archived.status, 'verified');
+      assert.equal(archived.proofStatus, 'proof_format_unavailable');
+      assert.equal(archived.compilerVersion, result.compilerVersion);
+      assert.equal(archived.recordedSolverVersion, result.solver.solver);
       const replay = await runZ3({ kind: 'portfolio', facts: { values }, rules: { encodings } });
       assert.equal(result.solver.status, 'sat');
       assert.equal(result.solver.uniqueness, 'unsat');
@@ -145,6 +152,8 @@ test('a later rule-store release withdraws a source without changing its histori
       assert.equal(replay.uniquenessAssertion, result.solver.uniquenessAssertion);
       assert.deepEqual(replay.model, { portfolio_check_0: 1, outcome_code: 0 });
       assert.deepEqual(replay.model, result.solver.model);
+      assert.deepEqual(cases.read(caseId, staff), before);
+      assert.equal(db.prepare('SELECT count(*) AS count FROM audit_log').get().count, auditCount);
       assert.deepEqual(savedRun(db, caseId, runId), original);
     });
 

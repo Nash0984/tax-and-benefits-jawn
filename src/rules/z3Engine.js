@@ -33,3 +33,8 @@ export function runZ3(job) {
   if (queue.length >= MAX_QUEUE) return Promise.reject(Object.assign(new Error('The rules solver is busy.'), { code: 'solver_busy' }));
   return new Promise((resolve, reject) => { queue.push({ job, resolve, reject }); pump(); });
 }
+
+// Internal, read-only replay. The caller must verify the saved evidence against its audit record first.
+export function replayArchivedPortfolioResult(evidence, ruleCount) {
+  return runZ3({ kind: 'archived_portfolio_replay', evidence, ruleCount });
+}
