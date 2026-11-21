@@ -54,3 +54,16 @@ application that the resident retries without knowing what was saved.
 single explicit filing action. Test abandonment before signature, duplicate
 requests, and a failure after the first case write. Never treat test adapter
 success as an authority receipt.
+
+Keep interactive workflow guidance separate from recorded notices. A design
+specification can describe a transition, but only the authorized transition
+should create its notice.
+
+**Why:** Current guidance can change, while resident and staff history must still
+show the wording and outcome recorded at the time. A local simulation of filing
+or acceptance is not evidence of action by an external authority.
+
+**How to apply:** Save each versioned notice with its triggering state change,
+preserve older wording, and show the actual next responsible role from current
+state. Require separate permission for a post-filing screening even when an
+accepted test return already exists.

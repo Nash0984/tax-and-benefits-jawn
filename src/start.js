@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { randomBytes } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
 import { verifyAuditLog } from './audit/auditLog.js';
 import { loadRuleSets } from './calculation/snapRules.js';
 import { checkAbawdRules } from './partners/abawdRules.js';
@@ -25,6 +27,8 @@ import { clerkClient } from '@clerk/express';
 import { createWorkspacePreferences } from './auth/workspacePreferences.js';
 import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
 import { createDevelopmentPreviewStorage } from './server/developmentPreview.js';
+import { createFederalSnapScreeningReferenceStore } from './rules/snapScreeningReferenceStore.js';
+import { createVitaTestIdentityCheck, createVitaTestStaffRoleCheck } from './referrals/vitaTestIdentity.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -44,6 +48,12 @@ const workspacePreferences = createWorkspacePreferences({ db: platformDb });
 
 const options = { helpPhone: '[PHONE NUMBER]', ...readJsonFile('agency-options.json') };
 const ruleSets = loadRuleSets(join(root, 'rules'));
+const clerkDevelopment = process.env.NODE_ENV !== 'production' && process.env.CLERK_SECRET_KEY?.startsWith('sk_test_');
+const vitaScreening = clerkDevelopment ? {
+  readFederal: createFederalSnapScreeningReferenceStore(platformDb, ruleSets),
+  isTestResident: createVitaTestIdentityCheck((id) => clerkClient.users.getUser(id)),
+  testStaffRole: createVitaTestStaffRoleCheck((id) => clerkClient.users.getUser(id)),
+} : null;
 const ieeProfileConfig = readJsonFile('config', 'iee-agency-profiles.json');
 const agencyProfiles = listAgencyProfiles(ieeProfileConfig.profiles);
 const profilesById = new Map(agencyProfiles.map((profile) => [profile.agencyId, profile]));
@@ -99,12 +109,18 @@ const tenants = agencyRuntime.agencies.map((agency) => {
     ...agency.verifiedHostnames,
   ])];
   const documentStore = createDocumentStore(join(tenantDirectory, 'uploads'));
+  // Separate test product store. The signing key is process-local and never
+  // persisted or used outside this embedded development exchange.
+  const vitaSourceDb = vitaScreening && agency.profile.stateCode
+    ? new DatabaseSync(join(tenantDirectory, 'vita-test-referrals.db')) : null;
   return {
     agencyId: agency.agencyId,
     profile: agency.profile,
     hostnames,
     verifiedHostnames: agency.verifiedHostnames,
     db,
+    vitaSourceDb,
+    vitaBoundaryKey: vitaSourceDb ? randomBytes(32) : null,
     documentStore,
     options: agencyOptions,
     partnerRules,
@@ -122,7 +138,8 @@ const application = createServer({
   jurisdictionIncomeSources,
   tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
   developmentPreviewStorage: createDevelopmentPreviewStorage({ db: platformDb }),
-  developmentSignInIssuer: process.env.NODE_ENV !== 'production' && process.env.CLERK_SECRET_KEY?.startsWith('sk_test_')
+  vitaScreening,
+  developmentSignInIssuer: clerkDevelopment
     ? { getUser: (id) => clerkClient.users.getUser(id),
       issue: (input) => clerkClient.signInTokens.createSignInToken(input),
       revoke: (id) => clerkClient.signInTokens.revokeSignInToken(id) }
@@ -182,7 +199,10 @@ server.listen(port, host, () => {
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {
     server.close(() => {
-      for (const tenant of tenants) tenant.db.close();
+      for (const tenant of tenants) {
+        tenant.vitaSourceDb?.close();
+        tenant.db.close();
+      }
       platformDb.close();
       process.exit(0);
     });

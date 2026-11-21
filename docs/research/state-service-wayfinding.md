@@ -20,15 +20,11 @@ the receipt records local intake only. It is not a state submission, agency acce
 eligibility decision, paid benefit, or tax filing. Government adapters, real client data,
 official form coverage, and initial document upload are not enabled by this port.
 
-**Find free tax preparation** lets the resident choose a federal tax year to confirm
-with a VITA/TCE site and opens the official IRS locator separately for ZIP and site
-search. It sends no answers, tax year, account, or agency data; the resident returns to
-the same app and saved draft. This is a service next step, not a booked appointment or
-an electronic referral. The existing `jawn_vita_efile_diy` and `jawn_iee` code contains
-a consent-bound referral sender and receiver, but the default donor preview refuses
-persistence requests and no running end-to-end exchange was verified. This change does
-not copy the live dispatch path or treat a Pennsylvania COMPASS stub receipt as authority
-acceptance.
+**Find free tax preparation** opens the official IRS locator separately. That link sends
+no answers, tax year, account, or agency data. Provisioned test residents can separately
+give permission to try a benefit screening in this app. The [test referral workflow](../vita-benefit-screening.md)
+adapts the signed `jawn_vita_efile_diy` sender and `jawn_iee` receiver; it does not connect
+to live VITA sites or official filing systems. Neither action books an appointment.
 
 ## What a state buys
 
@@ -104,6 +100,26 @@ do not define “DAF.” This audit therefore treats the requested DAF-facing pa
 as first-party staff-facing caseworker, partner-review, support and
 agency-administrator screens. A dedicated DAF product/role remains unverified;
 identify its full name and system boundary before claiming it is covered.
+
+### Feature-by-feature reuse evidence
+
+Use the named products as a minimum comparison, not as a substitute for the
+program and agency requirements. Scope each comparison by product edition,
+filing year, workflow, and role. A source file, mounted endpoint, and verified
+resident or staff workflow are different kinds of evidence.
+
+| Benchmark and documented jobs | JAWN evidence checked | What is not yet established |
+| --- | --- | --- |
+| [TurboTax](https://turbotax.intuit.com/tax/software/features) and [IRS Direct File's 2025 media guide](https://www.irs.gov/pub/irs-access/p6035_accessible.pdf): guided preparation, input assistance, tax scope, filing and support | `jawn_vita_efile_diy` in `jawnarch` at `a68b9b4f2b2729495d70ad7beb16fdc8c4d61e89` has a resident intake UI calling `/api/intake`, a calculator screen, and a MeF transmission service that requires a configured HTTPS endpoint. | Form-by-form calculation parity, import and autofill parity, complete federal/state filing, amendments, and live transmission or refund status are unresolved here. IRS Direct File is a historical feature reference, not a connection. |
+| [TaxSlayer Pro reporting](https://support.taxslayerpro.com/hc/en-us/articles/360009299233-Web-Reports-Overview) and [GetYourRefund](https://www.getyourrefund.org/en/faq/about_getyourrefund/what_is_getyourrefund): site operations, assisted and self-filing, document exchange, return and acknowledgment tracking | `jawn_vita_efile_diy` site administration calls dashboard and operations endpoints; the donor's normal start uses a persistence-paused server. In `jawn_the_younger`, four real test identities exercised intake, independent review, confirmation, test rejection and retry, and recorded test acceptance. | The practice journey does not establish equivalent site reporting, document exchange, or operations at a participating agency. Verify the donor with its own storage and current authorization before connecting it. |
+| [ACCESS HRA](https://www.nyc.gov/site/hra/help/access-hra-frequently-asked-questions.page): program discovery, application and evidence, interview action, notices, and ongoing benefits | `jawn_the_younger` mounts program-case notice, appeal, and renewal routes; `jawnarch` also has resident recertification, appeal, and notice screens with API calls. In the practice journey an accepted tax test record can produce a separate, consent-based `jawn_iee` screening result. | A screening is not an application or decision. The older `jawn_iee` benefit-opportunities route reads account-scoped recommendations and profiling records; this does not verify consent for their creation or authorize reconnecting that route. End-to-end authority status and every program/jurisdiction combination remain unverified. |
+
+The eight visible GitHub repositories were searched with complete default-branch
+trees; this is a source inventory, not a runtime test of all eight products.
+Connected Drive also returned original documents, slides, spreadsheets and code
+leads. Titles and counts are search evidence only. Use the
+[portfolio evidence ledger](portfolio-evidence-ledger.md) for the underlying
+source history before concluding that a feature is missing or creating it again.
 
 ### Build order for one coherent state offer
 

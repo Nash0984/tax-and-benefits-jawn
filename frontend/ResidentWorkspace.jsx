@@ -741,7 +741,7 @@ function ResidentWorkspace() {
           </div>
 
           <BenefitInterview key={`${userId}:${account.agencyId}`} request={residentRequest} onFiled={refresh} />
-          <ResidentTaxHelp key={`${userId}:${account.agencyId}:tax-help`} />
+          <ResidentTaxHelp key={`${userId}:${account.agencyId}:tax-help`} request={residentRequest} />
 
           {applications.length ? (
             <section

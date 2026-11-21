@@ -26,6 +26,7 @@ export async function startTestServer({
   seedDocumentRetentionPolicy = true, telnyxWebhookPublicKey, inboundPhoneNumbersByAgency, inboundSmsEnabledByAgency,
   jurisdictionIncomeSources = null, neutralEntry = false, neutralHostnames: extraNeutralHostnames = [], workspacePreferences,
   developmentPreviewStorage, developmentSignInIssuer,
+  vitaScreening, vitaStoreForAgency,
   seedInvitationSender = true, canApproveInvitationSender = (user) => user.isOwner === true,
   supportContentEncryptionKey = 'test-only-inbound-reply-key-material-0123456789',
 } = {}) {
@@ -85,6 +86,9 @@ export async function startTestServer({
     });
     defaultAgencyId = runtimeConfig.defaultAgencyId;
   }
+  if (tenants && vitaStoreForAgency) {
+    for (const tenant of tenants) Object.assign(tenant, vitaStoreForAgency(tenant.agencyId));
+  }
   const server = createServer({
     staffAuthMode,
     ...(neutralEntry ? { neutralHostnames } : {}),
@@ -104,6 +108,7 @@ export async function startTestServer({
     preview,
     developmentPreviewStorage,
     developmentSignInIssuer,
+    vitaScreening,
     aiProviderAdapters,
     telnyxWebhookPublicKey,
     supportContentEncryptionKey,

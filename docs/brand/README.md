@@ -48,6 +48,8 @@ Do not downgrade to the original 3.0.0 merely to satisfy “3.0.”
 For the current application-wide review direction, storage locations, and incoming
 inspiration, see [Application design review](application-design-review-2026-11-20.md).
 That record does not change this historical kit's approval state.
+For the `jawn_vita_efile_diy` test journey, see the
+[VITA service design and notice guide](vita-service-design.md).
 
 | File | Responsibility |
 | --- | --- |

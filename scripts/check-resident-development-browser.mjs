@@ -20,6 +20,64 @@ const api = (path) =>
   let value;try{value=await response.json();}catch{}return {status:response.status,value};
 })()`);
 
+async function checkVitaScreening() {
+  const path = '/api/resident/vita-screening';
+  const button = (label) => `[...document.querySelectorAll('.resident-vita-screening button')].find(button=>button.textContent.trim()===${JSON.stringify(label)})`;
+  const panel = '.resident-tax-help';
+  const space = async () => {
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+  };
+  await evaluate(`document.querySelector('${panel} summary').focus()`);
+  await space();
+  await wait(`document.querySelector('${panel}')?.open && ${button('Give screening permission')}`);
+  const before = await api(path);
+  assert.equal(before.status, 200);
+  assert.equal(before.value.available, true);
+  assert.equal(before.value.result, null, 'do not alter a prior active screening result');
+  assert.notEqual(before.value.consent?.status, 'active', 'do not alter a prior active permission');
+  assert.equal(await evaluate(`${button('Give screening permission')}.disabled`), true);
+  await evaluate("document.querySelector('.resident-vita-screening input[type=checkbox]').focus()");
+  await space();
+  await wait(`!${button('Give screening permission')}.disabled`);
+  await evaluate(`${button('Give screening permission')}.click()`);
+  await wait(`${button('Run test screening')} && !${button('Run test screening')}.disabled`);
+  const { consent } = (await api(path)).value;
+  assert.equal(consent.status, 'active');
+  assert.equal((await api(path)).value.result, null);
+  await evaluate(`${button('Run test screening')}.click()`);
+  await wait(`document.querySelector('#vita-result-heading')?.textContent === 'Test benefit screening result'`);
+  const shown = (await api(path)).value.result;
+  assert.equal(shown.kind, 'test-benefit-screening');
+  assert.equal(shown.jurisdictionCode, 'CA');
+  assert.equal(shown.opportunities[0].federalReference.comparison, 'above');
+  assert.equal(shown.opportunities[0].jurisdictionReference.comparison, 'at_or_below');
+  const resultText = await evaluate("document.querySelector('.resident-vita-result').textContent");
+  assert.match(resultText, /No eligibility decision, benefit application, tax filing, or appointment was made/);
+  for (const width of [390, 768, 1280]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
+    await wait(`Math.abs(innerWidth - ${width}) <= 1`);
+    assert.ok(await evaluate(`document.documentElement.scrollWidth <= ${width + 1}`), `test screening overflow at ${width}px`);
+  }
+  await evaluate(`${button('Withdraw permission')}.focus()`);
+  assert.notEqual(await evaluate('getComputedStyle(document.activeElement).outlineStyle'), 'none');
+  await navigate(`${origin}/resident`);
+  await wait(`document.querySelector('${panel} summary')`);
+  await evaluate(`document.querySelector('${panel} summary').click()`);
+  await wait(`document.querySelector('#vita-result-heading')`);
+  assert.deepEqual((await api(path)).value.result, shown, 'the same result survives reload');
+  await evaluate(`${button('Retrieve same test result')}.click()`);
+  await wait(`document.querySelector('.resident-vita-screening [role=status]')?.textContent.includes('result is ready')`);
+  assert.deepEqual((await api(path)).value.result, shown, 'retry returns the same screening');
+  await evaluate(`${button('Withdraw permission')}.click()`);
+  await wait(`${button('Give screening permission')} && !document.querySelector('#vita-result-heading')`);
+  const after = (await api(path)).value;
+  assert.equal(after.result, null);
+  assert.equal(after.consent.id, consent.id);
+  assert.equal(after.consent.status, 'revoked');
+  console.log('PASS: real Clerk resident granted, ran, resumed, retried, and withdrew test VITA screening at 390/768/1280px.');
+}
+
 async function selectAgency() {
   await navigate(`${origin}/staff-auth.html?entry=choose-agency`);
   await wait('window.Clerk?.loaded && document.querySelector("#workspace-agency")');
@@ -141,6 +199,7 @@ async function signInResident(kind) {
   assert.equal(resumed.value.applications[0].kind, application.kind);
 
   if (kind === 'resident-income') {
+    if (process.argv.includes('--vita-screening')) await checkVitaScreening();
     const consentStatus = application.consentStatus;
     assert.ok(['active', 'not_recorded', 'withdrawn'].includes(consentStatus));
     await navigate(`${origin}${application.continueUrl}`);

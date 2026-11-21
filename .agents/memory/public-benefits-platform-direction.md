@@ -48,6 +48,12 @@ The owner explicitly defines the intended scope as a real state integrated eligi
 
 **How to apply:** Design benefit eligibility, tax preparation, tax administration, volunteer/VITA, and filing as explicitly bounded workflows with their own authorities, consent, access, audit, retention, and data-flow requirements. Preserve agency and program isolation; never assume the tax and benefits domains may share records or a database. Verify requirements and agreements for each state program, e-file role, VITA partnership, and FTI flow. Keep development test-data-only, and do not present IRS Direct File as an open third-party interface without evidence.
 
+The owner requires feature-by-feature coverage of TurboTax, TaxSlayer's site administration and tax filing tools, IRS Direct File, GetYourRefund, and real integrated eligibility systems. Benefits discovery and connection are a central part of the product, not a tax add-on. Treat features the owner expects to already exist as leads to verify across the JAWN family; an unlocated feature is not an absence finding.
+
+**Why:** The owner explicitly made full functional coverage mandatory and said substantial capabilities may already exist across the family.
+
+**How to apply:** Compare against documented product editions, filing years, roles, and journeys. Start from existing inventories and check implementation artifacts, routes, stored records and runtime evidence. Separate source found, working in its original service, working in the shared experience, and unresolved. Ask the owner for a specific lead only after looking for it; do not rebuild or announce parity based on labels.
+
 Do not present a missing authority interface as an intended product limitation. State the current test or connection status at the point where it matters, while describing complete official application submission as a core product capability still requiring approved integrations.
 
 **Why:** The user explicitly corrected the wording that the product does not submit applications; that was never the product intent.
@@ -115,6 +121,12 @@ Policy parameters must not be hard-coded in application logic. Maintain regularl
 **Why:** The user explicitly said policy parameters require regular updates and must not be hard-coded. They also require comparison with sibling implementations without assuming those implementations are technically or legally correct.
 
 **How to apply:** Keep policy values separate from engine code; validate new versions and boundary cases before activation, preserve source provenance and old versions, and do not confuse a solver proving consequences of an encoding with proof that the encoding accurately covers the law.
+
+All programs in all jurisdictions need workflows. Federal and jurisdiction rules-as-code must both be used where they apply; do not make policy lookups from static code files.
+
+**Why:** The owner clarified that jurisdiction policy parameters can differ from the federal base and that the existing durable records should be reused.
+
+**How to apply:** Find the dated federal and jurisdiction source records in the durable evidence, distinguish usable values from citations, and resolve versioned parameters from governed data at runtime. An unverified jurisdiction value is not a federal default or proof that the jurisdiction lacks a workflow.
 
 Document retention belongs in the same versioned program- and jurisdiction-scoped rules, not in a global application default. Record the controlling policy on each uploaded document; distinguish applicant consent withdrawal (access restriction) from the legal retention deadline (deletion). Require cited federal and applicable state/local authorities before activating a state-scoped schedule. NIST media-sanitization guidance informs deletion procedures, not retention duration; do not apply IRS tax schedules to benefit records.
 

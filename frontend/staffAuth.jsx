@@ -9,6 +9,7 @@ import { agencyDemoNotice } from '../public/agencyDemo.js';
 import WorkspaceEntry from './WorkspaceEntry.jsx';
 import DevelopmentSignIn from './DevelopmentSignIn.jsx';
 import ResidentWorkspace from './ResidentWorkspace.jsx';
+import VitaPractice from './vita/VitaPractice.jsx';
 
 const clerkPubKey = publishableKeyFromHost(
   window.location.hostname,
@@ -266,6 +267,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
           <Route path="/sign-up/*?"><SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} /></Route>
           <Route path="/resident/account" component={ResidentWorkspace} />
           <Route path="/resident" component={ResidentWorkspace} />
+          <Route path="/vita-practice" component={VitaPractice} />
           <Route path="/setup.html"><Access setup /></Route>
           <Route path="/staff-access"><Access /></Route>
           <Route path="/staff-auth.html" component={WorkspaceEntry} />

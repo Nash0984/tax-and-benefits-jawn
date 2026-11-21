@@ -696,6 +696,13 @@ document.getElementById('caseworker-name').textContent = `${session.user.display
 document.getElementById('staff-management-link').hidden = !(session.user.isOwner || session.user.role === 'admin');
 document.getElementById('ai-provider-settings-link').hidden = session.user.role !== 'admin';
 document.getElementById('policy-control-link').hidden = session.user.role !== 'admin';
+if (session.environment === 'synthetic' && session.staffAuthProvider === 'clerk') {
+  void api('/api/vita/practice/access').then(({ available }) => {
+    document.getElementById('vita-practice-link').hidden = !available;
+  }).catch(() => {
+    // The optional link is not required to load the case manager.
+  });
+}
 queueSummary.after(h('button', { type: 'button', class: 'button button-secondary',
   onclick: () => run(async () => { await refresh(); }) }, 'Refresh queue'));
 

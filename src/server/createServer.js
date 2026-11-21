@@ -19,6 +19,12 @@ import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
 import { registerResidentRoutes } from './routes/residentRoutes.js';
+import { registerResidentVitaScreeningRoutes } from './routes/residentVitaScreeningRoutes.js';
+import { createResidentVitaScreening } from '../referrals/residentVitaScreening.js';
+import { createVitaPracticeService } from '../referrals/vitaPracticeService.js';
+import { registerVitaPracticeRoutes } from './routes/vitaPracticeRoutes.js';
+import { createVitaScreeningPolicy } from '../referrals/vitaScreeningPolicy.js';
+import { createJurisdictionSnapScreeningReferenceReader } from '../rules/snapScreeningReferenceStore.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
 import { createPersonAuth } from '../auth/personAuth.js';
 import { createApplicantAuth } from '../auth/applicantAuth.js';
@@ -161,7 +167,18 @@ function checkRequestOrigin(request, allowedHostnames) {
 
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
-export function createServer({ db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null, developmentPreviewStorage = null, developmentSignInIssuer = null, ruleSets, abawdRules, partnerApiSpec, options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {}, partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local', communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null, sendStaffInvite = null, canApproveInvitationSender = () => false, getVerifiedClerkEmail = null, telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY, supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET, inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null }) {
+export function createServer({
+  db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null,
+  developmentPreviewStorage = null, developmentSignInIssuer = null, ruleSets, abawdRules, partnerApiSpec,
+  options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {},
+  partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local',
+  communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null,
+  sendStaffInvite = null, canApproveInvitationSender = () => false, getVerifiedClerkEmail = null,
+  telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
+  supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET,
+  inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null,
+  vitaScreening = null,
+}) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{
@@ -358,6 +375,35 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
       db: input.db, agencyId: profile.agencyId, stateCode: profile.stateCode,
       environment: profile.environment, programCases, clock,
     });
+    if (vitaScreening && input.vitaSourceDb && profile.stateCode && process.env.NODE_ENV !== 'production') {
+      runtime.vitaScreening = createResidentVitaScreening({
+        db: input.db, sourceDb: input.vitaSourceDb, tenantId: profile.agencyId, jurisdictionCode,
+        secret: input.vitaBoundaryKey, clock, residentAccounts: runtime.residentAccounts,
+        isTestResident: vitaScreening.isTestResident,
+        screen: createVitaScreeningPolicy({
+          readFederal: vitaScreening.readFederal,
+          readJurisdiction: jurisdictionIncomeRules
+            ? createJurisdictionSnapScreeningReferenceReader(input.db, profile.agencyId, jurisdictionCode) : null,
+        }),
+      });
+      runtime.vitaPractice = createVitaPracticeService({
+        sourceDb: input.vitaSourceDb, tenantId: profile.agencyId, jurisdictionCode, clock,
+        agencyName: () => agencyBranding.get().agencyDisplayName,
+        resolveRole: async (clerkId) => {
+          const member = runtime.staffAuth.userForClerkId(clerkId);
+          if (member) {
+            const role = await vitaScreening.testStaffRole?.(clerkId, profile.agencyId, member);
+            const current = runtime.staffAuth.userForClerkId(clerkId);
+            return current?.id === member.id && current.role === member.role && current.isOwner === member.isOwner
+              ? role ?? null : null;
+          }
+          if (runtime.residentAccounts.account(clerkId)
+            && await vitaScreening.isTestResident(clerkId, profile.agencyId)
+            && runtime.residentAccounts.account(clerkId)) return 'resident';
+          return null;
+        },
+      });
+    }
     runtime.support = createSupportWorkspace({
       db: input.db, agencyId: profile.agencyId, agencyName: () => agencyBranding.get().agencyDisplayName, clock,
       contentEncryptionKey: supportContentEncryptionKey,
@@ -562,6 +608,12 @@ export function createServer({ db, tenants: configuredTenants, defaultAgencyId, 
     readJson,
     limitLink: (request) => limitRequest(signIns, request),
     identityForRequest: (request) => request.staffClerkId,
+  });
+  registerResidentVitaScreeningRoutes({
+    clerkRoute, currentRuntime, readJson, limitLink: (request) => limitRequest(signIns, request),
+  });
+  registerVitaPracticeRoutes({
+    clerkRoute, currentRuntime, readJson, limitLink: (request) => limitRequest(publicPosts, request),
   });
   const developmentPreview = registerDevelopmentPreview({
     storage: developmentPreviewStorage, preview, agencies, neutralHostnames, publicRoute,

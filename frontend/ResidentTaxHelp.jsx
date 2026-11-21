@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
+import { ResidentVitaScreening } from './ResidentVitaScreening.jsx';
 
 const locator = 'https://freetaxassistance.for.irs.gov/s/sitelocator';
 
-export function ResidentTaxHelp() {
+export function ResidentTaxHelp({ request }) {
   const [taxYear, setTaxYear] = useState('');
+  const [opened, setOpened] = useState(false);
   const calendarYear = new Date().getFullYear();
   return (
-    <details className="resident-state-panel benefit-interview resident-tax-help">
+    <details className="resident-state-panel benefit-interview resident-tax-help"
+      onToggle={(event) => { if (event.currentTarget.open) setOpened(true); }}>
       <summary>Find free tax preparation</summary>
       <div className="benefit-interview-field">
         <label htmlFor="resident-tax-year">Which federal tax year do you need help with?</label>
@@ -23,7 +26,8 @@ export function ResidentTaxHelp() {
       <a className="usa-button button button-secondary" href={locator} target="_blank" rel="noopener noreferrer">
         Find a VITA or TCE site (opens in a new tab)
       </a>
-      <p>Your application stays here. We do not send your answers, agency, or selected tax year. Opening the locator is not a referral, appointment, or tax filing.</p>
+      <p>Opening the IRS locator does not send your answers, agency, or selected tax year. It is not a referral, appointment, or tax filing.</p>
+      {opened && <ResidentVitaScreening request={request} showPracticeLink />}
     </details>
   );
 }
