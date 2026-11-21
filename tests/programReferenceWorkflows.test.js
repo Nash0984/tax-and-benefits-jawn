@@ -189,6 +189,10 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
   assert.equal(unsupported.json.policyBinding.available, null);
   assert.equal(unsupported.json.policyComparison.status, 'unavailable');
   assert.match(unsupported.json.policyComparison.message, /No verified reference covers the exact/);
+  assert.deepEqual(unsupported.json.policyComparison.referenceCoverage.issues, [
+    { status: 'outside_period', program: 'LIHEAP', key: 'household-limits', layer: 'state', jurisdiction: 'MD',
+      basis: 'monthly-gross-cents', policyDate: '2026-11-21' },
+  ]);
   assert.equal(unsupported.json.policyComparison.values, undefined);
   assert.equal((await post(`${path}/policy`, { version, policyId: originalBasis.id })).status, 409);
   assert.deepEqual(unsupported.json.decision, decision);
@@ -221,6 +225,7 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
   assert.equal(policyBinding.available.effectiveFrom, replacement.from);
   assert.equal(policyBinding.available.effectiveTo, replacement.through);
   assert.deepEqual(policyBinding.available.references[1].authority, replacement.authority);
+  assert.equal(policyComparison.referenceCoverage, undefined);
   assert.deepEqual(policyComparison.values, [{ name: 'referenceIncomeLimitCents',
     before: 266000, after: 260000, status: 'changed' }]);
   assert.equal((await post(`${path}/evaluate`, { version })).status, 409);
@@ -310,6 +315,56 @@ test('staff queue filters on the saved case date, before the display limit, with
   const residentQueue = await app.call('/api/person/program-cases?policyReview=needs_review', { as: applicant.cookie });
   assert.equal(residentQueue.status, 200, residentQueue.text);
   assert.deepEqual(statuses(residentQueue.json.cases), new Map([[losesCoverage.id, undefined]]));
+  const residentCase = await app.call(`/api/person/program-cases/${losesCoverage.id}`, { as: applicant.cookie });
+  assert.equal(residentCase.status, 200, residentCase.text);
+  assert.equal(residentCase.json.policyComparison, undefined);
+  const unbound = await app.call(`/api/program-cases/${neverBound.id}`);
+  assert.equal(unbound.status, 200, unbound.text);
+  assert.equal(unbound.json.policyComparison.referenceCoverage, undefined);
+});
+
+test('bound case detail diagnoses each missing or overlapping reference at the saved date without a fallback or a write', async (t) => {
+  const platformDb = new DatabaseSync(':memory:');
+  t.after(() => platformDb.close());
+  const published = (references) => createProgramReferenceStore(platformDb, { candidates: [], references });
+  let release = published(PROGRAM_REFERENCES);
+  const app = await startTestServer({ multiAgency: true, programReferenceStore: { resolve: (...args) => release.resolve(...args) } });
+  t.after(() => app.close());
+  const policyDate = '2026-11-21';
+  const created = await app.call('/api/program-cases', { method: 'POST', body: {
+    packageId: packageFor('LIFELINE', 'us').id, policyDate,
+  } });
+  assert.equal(created.status, 201, created.text);
+  const { id, version, policyBinding: { snapshot } } = created.json;
+  const [federal, area] = snapshot.references;
+  assert.equal(area.jurisdiction, 'US-CONUS-DC');
+  const records = () => [
+    app.db.prepare('SELECT * FROM program_cases WHERE id=?').get(id),
+    app.db.prepare('SELECT * FROM program_case_policy_bindings WHERE case_id=?').get(id),
+    app.db.prepare('SELECT count(*) AS count FROM audit_log').get(),
+  ];
+  const before = records();
+  release = published([...PROGRAM_REFERENCES.filter((row) => row.id !== federal.id),
+    { ...PROGRAM_REFERENCES.find((row) => row.id === area.id), id: 'synthetic-overlapping-lifeline-area' }]);
+  const detail = await app.call(`/api/program-cases/${id}`);
+  assert.equal(detail.status, 200, detail.text);
+  assert.deepEqual(detail.json.policyComparison.referenceCoverage.issues, [
+    { status: 'missing_reference', program: 'LIFELINE', key: 'income-authority', layer: 'federal', jurisdiction: 'US',
+      basis: 'federal-poverty-percent', policyDate },
+    { status: 'ambiguous', program: 'LIFELINE', key: 'household-limits', layer: 'federal-area', jurisdiction: 'US-CONUS-DC',
+      basis: 'annual-household-cents', policyDate },
+  ]);
+  assert.equal(detail.json.policyBinding.referenceStatus, 'missing_reference', 'evaluation keeps the original first blocking status');
+  assert.equal(detail.json.policyBinding.available, null);
+  assert.deepEqual(detail.json.policyBinding.snapshot, snapshot);
+  assert.equal(detail.json.version, version);
+  assert.deepEqual(records(), before);
+
+  app.db.prepare("UPDATE program_cases SET policy_date='2026-02-30' WHERE id=?").run(id);
+  const invalid = await app.call(`/api/program-cases/${id}`);
+  assert.equal(invalid.status, 200, invalid.text);
+  assert.equal(invalid.json.policyBinding.referenceStatus, 'invalid_date');
+  assert.deepEqual(invalid.json.policyComparison.referenceCoverage.issues, [], 'an invalid date cannot verify a lost scope');
 });
 
 test('a renewal uses its own effective date without changing the prior case proof', async (t) => {

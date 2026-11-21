@@ -620,7 +620,7 @@ export function createServer({
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const idOf = (match) => Number(match[1]);
-  registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases: programCases, qcCorrections, readJson,
+  registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases: programCases, qcCorrections, agencyRuntime: currentRuntime, readJson,
     readBody, maximumDocumentBytes: MAXIMUM_DOCUMENT_BYTES });
   registerProgramReferenceCoverageRoutes({ route, adminRoute, readJson, agencyRuntime: currentRuntime, clock,
     sharedReferences, platformSuggestionQueue });

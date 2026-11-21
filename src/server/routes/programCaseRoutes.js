@@ -1,4 +1,7 @@
-export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases, qcCorrections, readJson, readBody, maximumDocumentBytes }) {
+import { canPublishAgencyReferences } from './programReferencePublicationRoutes.js';
+
+export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases, qcCorrections, agencyRuntime,
+  readJson, readBody, maximumDocumentBytes }) {
   const base = '/api/program-cases';
   const item = `${base}/([a-f0-9-]{36})`;
   const event = `${item}/lifecycle-events/([a-f0-9-]{36})`;
@@ -6,6 +9,12 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
   const own = `/api/person/program-cases/([a-f0-9-]{36})`;
   const ownEvent = `${own}/lifecycle-events/([a-f0-9-]{36})`;
   const ownEvidence = `${ownEvent}/evidence/([a-f0-9-]{36})`;
+  const staffCase = (view, user, status = 200) => {
+    const coverage = view.policyComparison?.referenceCoverage;
+    return { status, body: coverage ? { ...view, policyComparison: { ...view.policyComparison,
+      referenceCoverage: { ...coverage, canPublishAgencyReferences: canPublishAgencyReferences(agencyRuntime(), user) },
+    } } : view };
+  };
   route('GET', `${base}/catalog`, async () => ({ status: 200, body: cases.catalog() }));
   route('GET', `${base}/policies`, async () => ({ status: 200, body: cases.policyList() }));
   route('GET', `${base}/deadlines`, async () => ({ status: 200, body: cases.listLifecycleDeadlines() }));
@@ -65,26 +74,22 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
   route('GET', item, async (match, _request, user) => {
     const view = cases.read(match[1], user);
     const corrections = qcCorrections.forCase(match[1], user);
-    return { status: 200, body: corrections.length ? { ...view, qcCorrections: corrections } : view };
+    return staffCase(corrections.length ? { ...view, qcCorrections: corrections } : view, user);
   });
-  route('PUT', `${item}/facts`, async (match, request, user) => ({ status: 200, body: cases.saveFacts(match[1], await readJson(request), user) }));
+  route('PUT', `${item}/facts`, async (match, request, user) => staffCase(cases.saveFacts(match[1], await readJson(request), user), user));
   for (const [path, method] of [['evaluate', 'evaluate'], ['decision', 'decide'], ['submit', 'submit']]) {
-    route('POST', `${item}/${path}`, async (match, request, user) => ({
-      status: 200, body: await cases[method](match[1], await readJson(request), user),
-    }));
+    route('POST', `${item}/${path}`, async (match, request, user) =>
+      staffCase(await cases[method](match[1], await readJson(request), user), user));
   }
   route('POST', `${item}/access-code`, async (match, _request, user) => ({ status: 201, body: cases.issueCode(match[1], user) }));
   route('POST', `${item}/policy`, async (match, request, user) => ({ status: 200, body: cases.bindPolicy(match[1], await readJson(request), user) }));
-  route('POST', `${item}/information-requests`, async (match, request, user) => ({
-    status: 201, body: cases.requestInformation(match[1], await readJson(request), user),
-  }));
-  route('POST', `${item}/information-requests/([a-f0-9-]{36}|retained-[a-f0-9-]{36})/response`, async (match, request, user) => ({
-    status: 200, body: cases.respondInformation(match[1], match[2], await readJson(request), user),
-  }));
+  route('POST', `${item}/information-requests`, async (match, request, user) =>
+    staffCase(cases.requestInformation(match[1], await readJson(request), user), user, 201));
+  route('POST', `${item}/information-requests/([a-f0-9-]{36}|retained-[a-f0-9-]{36})/response`, async (match, request, user) =>
+    staffCase(cases.respondInformation(match[1], match[2], await readJson(request), user), user));
   publicRoute('POST', '/api/partner/program-evidence', async (_match, request) => ({ status: 201, body: cases.submitPartnerEvidence(await readJson(request)) }));
-  route('POST', `${item}/partner-evidence/([a-f0-9-]{36})/review`, async (match, request, user) => ({
-    status: 200, body: cases.reviewPartnerEvidence(match[1], match[2], await readJson(request), user),
-  }));
+  route('POST', `${item}/partner-evidence/([a-f0-9-]{36})/review`, async (match, request, user) =>
+    staffCase(cases.reviewPartnerEvidence(match[1], match[2], await readJson(request), user), user));
   const applicant = '/api/person/program-cases';
   personRoute('GET', applicant, async (_match, _request, person) => {
     if (!Array.isArray(person.residentCaseLinks)) return { status: 200, body: cases.applicantList(person) };

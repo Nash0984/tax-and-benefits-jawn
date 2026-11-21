@@ -81,13 +81,18 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
   }
   function compare(row, { snapshot: retained, available, current, referenceMessage }) {
     if (current) return null;
-    if (!matchesCasePackage(row, retained, available)) {
-      return { status: 'unavailable', message: 'No replacement matches the exact source package recorded for this case.' };
+    const pkg = catalog.get(row.package_id);
+    const packageMatches = matchesCasePackage(row, retained, available);
+    const referenceCoverage = !available && Array.isArray(retained?.references)
+      ? { referenceCoverage: { issues: packageMatches && pkg?.referenceWorkflow
+        && pkg.programCode === row.program_code && pkg.jurisdictionCode === row.jurisdiction_code
+        ? referencePolicy.coverageIssues(pkg, row.policy_date, retained) : [] } } : {};
+    if (!packageMatches) {
+      return { status: 'unavailable', message: 'No replacement matches the exact source package recorded for this case.', ...referenceCoverage };
     }
     if (!available) return { status: 'unavailable',
-      message: referenceMessage ?? 'No active dated policy covers this case date.' };
+      message: referenceMessage ?? 'No active dated policy covers this case date.', ...referenceCoverage };
 
-    const pkg = catalog.get(row.package_id);
     const facts = JSON.parse(row.facts_json);
     const valuesFor = (basis) => basis.references
       ? referencePolicy.parameters(pkg, basis, facts) : { status: 'available', facts: basis.parameters };

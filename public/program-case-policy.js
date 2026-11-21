@@ -5,6 +5,19 @@ const valueLabels = {
   referenceApprovalRequired: 'Verification value required by the rule',
   referenceMinimumWithheldCents: 'Withholding threshold',
 };
+const referenceTypes = {
+  'income-authority': 'Income rule authority',
+  'household-limits': 'Household income limit table',
+  'program-participation': 'Qualifying program participation rule',
+  'phaseout-start': 'Tax credit phaseout threshold',
+  'state-approval': 'State tax forgiveness approval requirement',
+  'city-petition': 'City wage tax refund petition requirement',
+};
+const coverageReasons = {
+  missing_reference: 'No reviewed version is released for this reference scope.',
+  outside_period: 'No reviewed version covers the saved case date.',
+  ambiguous: 'More than one reviewed version covers the saved case date.',
+};
 const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const integer = new Intl.NumberFormat('en-US');
 const valueText = (name, value) => {
@@ -71,6 +84,37 @@ function policyValues(comparison, snapshot) {
     h('p', { class: 'pc-muted' }, 'This comparison uses saved facts. It does not run the checks or make a decision.'));
 }
 
+function referenceEscalation(issue, canPublish) {
+  if (!issue) return 'Ask your agency’s policy reviewers to verify the scope before requesting a correction.';
+  if (!canPublish) return 'Contact your agency’s policy reviewers with the reference scope above.';
+  if (issue.layer === 'federal' || issue.layer === 'federal-area') {
+    return 'Escalate this shared reference to platform policy reviewers through your agency’s policy process.';
+  }
+  if (issue.status === 'missing_reference') {
+    return 'Ask your agency’s policy reviewers to coordinate restoration of this scope. There is no reviewed version to select in the correction or publication forms.';
+  }
+  return [h('a', { href: '/program-policy.html#reference-publication' }, 'Open agency reference publishing'),
+    ' to review this exact scope.'];
+}
+
+function referenceCoverageDetails({ issues, canPublishAgencyReferences }) {
+  return h('div', {},
+    h('h4', {}, 'Required reference coverage'),
+    issues.length ? h('ul', { class: 'pc-list' }, issues.map((issue) => h('li', {},
+      h('strong', {}, referenceTypes[issue.key] ?? issue.key),
+      h('p', {}, coverageReasons[issue.status]),
+      h('dl', { class: 'pc-evidence' },
+        h('dt', {}, 'Program'), h('dd', {}, issue.program),
+        h('dt', {}, 'Reference jurisdiction'), h('dd', {}, issue.jurisdiction),
+        h('dt', {}, 'Exact scope'), h('dd', {}, `${issue.key} · ${issue.layer} · ${issue.basis}`),
+        h('dt', {}, 'Saved case date'), h('dd', {}, issue.policyDate)),
+      h('p', {}, h('strong', {}, 'Escalation: '), referenceEscalation(issue, canPublishAgencyReferences))))) : [
+      h('p', {}, 'The affected reference scope could not be verified for this case.'),
+      h('p', {}, h('strong', {}, 'Escalation: '), referenceEscalation(null, canPublishAgencyReferences)),
+    ],
+    h('p', { class: 'pc-muted' }, 'The bound version stays on the case for history. Do not substitute another table or date. Share only policy details when escalating.'));
+}
+
 export function policyBindingPanel(view, applicant, actions, status) {
   const { snapshot, available, current, verifiedReferences, referenceMessage } = view.policyBinding || {};
   const comparison = !applicant && view.policyComparison;
@@ -89,6 +133,7 @@ export function policyBindingPanel(view, applicant, actions, status) {
     h('div', { class: 'pc-policy-bases' },
       policyBasis('Bound version', snapshot, 'No dated version is bound to this case.'),
       comparison ? policyBasis('Applicable version', canBind ? available : null, 'No applicable replacement is available to bind.') : null),
+    comparison?.referenceCoverage ? referenceCoverageDetails(comparison.referenceCoverage) : null,
     canBind ? [
       policyValues(comparison, snapshot),
       h('p', {}, 'Binding keeps your saved case facts except for values supplied by the new policy. It resets the current review, attestation, and decision. Prior decisions, checks, and filings stay in the case history.'),

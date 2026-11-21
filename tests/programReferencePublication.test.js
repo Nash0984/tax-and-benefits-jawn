@@ -63,7 +63,7 @@ test('agency publication requires an exact preview and approval for deliberate g
   const { id: packageId } = loadPortfolioCatalog().list().find(({ usesVerifiedReferences, jurisdictionCode, programCode }) =>
     usesVerifiedReferences && jurisdictionCode === 'md' && programCode === 'LIHEAP');
   const open = (policyDate = date) => post('/api/program-cases', { packageId, policyDate });
-  const before = await open();
+  const before = await open('2026-07-01');
   assert.equal(before.status, 201, before.text);
   assert.ok(before.json.policyBinding.snapshot.references.some(({ id }) => id === template.id));
   const published = await publish(bodyFor(gap, gapPreview.json, { confirmGaps: true }));
@@ -72,8 +72,17 @@ test('agency publication requires an exact preview and approval for deliberate g
   const after = await open();
   assert.equal(after.status, 201, after.text);
   assert.ok(after.json.policyBinding.snapshot.references.some(({ id }) => id === published.json.referenceId));
-  const previousCase = await app.call(`/api/program-cases/${before.json.id}`);
+  const casePath = `/api/program-cases/${before.json.id}`;
+  const previousCase = await app.call(casePath);
+  assert.equal(previousCase.status, 200, previousCase.text);
+  assert.equal(previousCase.json.version, before.json.version);
   assert.deepEqual(previousCase.json.policyBinding.snapshot, before.json.policyBinding.snapshot);
+  assert.equal(previousCase.json.policyBinding.available, null);
+  const issues = [{ status: 'outside_period', program: 'LIHEAP', key: 'household-limits', layer: 'state',
+    jurisdiction: 'MD', basis: 'monthly-gross-cents', policyDate: '2026-07-01' }];
+  assert.deepEqual(previousCase.json.policyComparison.referenceCoverage, { issues, canPublishAgencyReferences: true });
+  assert.deepEqual((await app.call(casePath, { as: worker })).json.policyComparison.referenceCoverage,
+    { issues, canPublishAgencyReferences: true }, 'delegated agency publishers have the same reference destination');
   assert.equal((await open('2026-07-01')).json.policyBinding.referenceStatus, 'outside_period', 'excluded dates do not fall back to shared rows');
   assert.equal(store.resolve(template.program, templateSelector(template), '2026-07-01').reference.id, template.id);
   assert.equal((await app.call(active, { as: paAdmin.cookie, headers: { host: pa } })).json.references
@@ -83,6 +92,9 @@ test('agency publication requires an exact preview and approval for deliberate g
   assert.equal(verifyAuditLog(app.db).ok, true);
   assert.equal((await post(`${agency}/publishers/${grant.json.id}/revoke`, {})).status, 200);
   assert.equal((await publish(bodyFor(gap, gapPreview.json, { confirmGaps: true }))).status, 403);
+  assert.deepEqual((await app.call(casePath, { as: worker })).json.policyComparison.referenceCoverage,
+    { issues, canPublishAgencyReferences: false }, 'ordinary staff or a revoked publisher cannot open agency publishing');
+  assert.equal((await app.call(casePath, { as: paAdmin.cookie, headers: { host: pa } })).status, 404);
 });
 
 const templateSelector = ({ key, layer, jurisdiction, basis }) => ({ key, layer, jurisdiction, basis });
