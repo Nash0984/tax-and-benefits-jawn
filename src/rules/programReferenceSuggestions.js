@@ -23,21 +23,44 @@ export function programReferenceSuggestions({ db, agencyId, clock }) {
     });
     return { id, submittedAt };
   }
+  function reportCoverageGap({ coverageGap, actor }) {
+    const id = randomUUID();
+    const submittedAt = clock().toISOString();
+    const { program, key, layer, jurisdiction, basis, policyDate } = coverageGap;
+    withTransaction(db, () => {
+      db.prepare(`INSERT INTO program_reference_coverage_gap_reports
+        (id,agency_id,program,parameter,layer,jurisdiction,basis,policy_date,staff_id,submitted_at)
+        VALUES (?,?,?,?,?,?,?,?,?,?)`).run(id, agencyId, program, key, layer, jurisdiction, basis, policyDate, actor, submittedAt);
+      appendAudit(db, { actor, event: 'program.reference_coverage_gap_reported', at: submittedAt,
+        details: { suggestionId: id, coverageGap } });
+    });
+    return { id, submittedAt };
+  }
   function list() {
-    return db.prepare(`SELECT id, reference_id AS referenceId, source_citation AS sourceCitation,
-      suggestion, submitted_at AS submittedAt FROM program_reference_suggestions
-      WHERE agency_id=? AND reviewed_at IS NULL ORDER BY submitted_at DESC, id LIMIT 50`).all(agencyId);
+    return db.prepare(`SELECT id, submitted_at AS submittedAt, reference_id AS referenceId,
+      source_citation AS sourceCitation, suggestion, NULL AS program, NULL AS parameter,
+      NULL AS layer, NULL AS jurisdiction, NULL AS basis, NULL AS policyDate
+      FROM program_reference_suggestions WHERE agency_id=? AND reviewed_at IS NULL
+      UNION ALL
+      SELECT id, submitted_at, NULL, NULL, NULL, program, parameter, layer, jurisdiction, basis, policy_date
+      FROM program_reference_coverage_gap_reports WHERE agency_id=? AND reviewed_at IS NULL
+      ORDER BY submittedAt DESC, id LIMIT 50`).all(agencyId, agencyId)
+      .map(({ id, submittedAt, referenceId, sourceCitation, suggestion, program, parameter, layer, jurisdiction, basis, policyDate }) =>
+        program === null ? { id, submittedAt, referenceId, sourceCitation, suggestion }
+          : { id, submittedAt, coverageGap: { program, key: parameter, layer, jurisdiction, basis, policyDate } });
   }
   function review(id, actor) {
     const reviewedAt = clock().toISOString();
     return withTransaction(db, () => {
       const updated = db.prepare(`UPDATE program_reference_suggestions SET reviewed_at=?, reviewer_id=?
         WHERE agency_id=? AND id=? AND reviewed_at IS NULL`).run(reviewedAt, actor, agencyId, id);
-      if (!updated.changes) throw new AppError(409, 'reference_suggestion_unavailable', 'That suggestion is no longer awaiting review. Refresh the list.');
-      appendAudit(db, { actor, event: 'program.reference_correction_reviewed', at: reviewedAt,
+      const gap = !updated.changes && db.prepare(`UPDATE program_reference_coverage_gap_reports SET reviewed_at=?, reviewer_id=?
+        WHERE agency_id=? AND id=? AND reviewed_at IS NULL`).run(reviewedAt, actor, agencyId, id).changes;
+      if (!updated.changes && !gap) throw new AppError(409, 'reference_suggestion_unavailable', 'That report is no longer awaiting review. Refresh the list.');
+      appendAudit(db, { actor, event: gap ? 'program.reference_coverage_gap_reviewed' : 'program.reference_correction_reviewed', at: reviewedAt,
         details: { suggestionId: id } });
       return { id, reviewedAt };
     });
   }
-  return { submit, list, review };
+  return { submit, reportCoverageGap, list, review };
 }

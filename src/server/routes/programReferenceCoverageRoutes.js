@@ -9,14 +9,21 @@ import { canPublishAgencyReferences } from './programReferencePublicationRoutes.
 const coverage = '/api/admin/program-reference-coverage';
 const suggestions = '/api/program-reference-suggestions';
 const selectorKey = (program, selector) => JSON.stringify(programReferenceSelector(program, selector));
+const scopeFields = ['program', 'key', 'layer', 'jurisdiction', 'basis'];
+const gapFields = [...scopeFields, 'policyDate'];
 
-export function agencyReviewedReferences({ referenceStore, profile }) {
+function applicableScopes({ profile }) {
+  return new Map(REVIEWED_PORTFOLIO_WORKFLOWS.flatMap(({ referenceWorkflow: workflow }) =>
+    (referenceApplicability(workflow, profile.stateCode) ?? []).map((selector) =>
+      [selectorKey(workflow.program, selector), { program: workflow.program, ...selector }])));
+}
+
+export function agencyReviewedReferences(runtime, scopes = applicableScopes(runtime)) {
+  const { referenceStore } = runtime;
   if (!referenceStore?.reviewedReferences) {
     throw new AppError(503, 'program_reference_store_unavailable', 'Reviewed reference dates are unavailable.');
   }
-  const selectors = new Set(REVIEWED_PORTFOLIO_WORKFLOWS.flatMap(({ referenceWorkflow: workflow }) =>
-    (referenceApplicability(workflow, profile.stateCode) ?? []).map((selector) => selectorKey(workflow.program, selector))));
-  return referenceStore.reviewedReferences().filter((row) => selectors.has(selectorKey(row.program, row)));
+  return referenceStore.reviewedReferences().filter((row) => scopes.has(selectorKey(row.program, row)));
 }
 
 export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agencyRuntime, clock, readJson,
@@ -32,15 +39,51 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
   };
 
   route('GET', '/api/program-references', async (_match, _request, user) => {
+    const runtime = agencyRuntime();
+    const scopes = applicableScopes(runtime);
+    const references = agencyReviewedReferences(runtime, scopes);
+    const reviewedScopes = new Set(references.map((row) => selectorKey(row.program, row)));
     const shared = new Set(platformSuggestionQueue ? sharedReferences.reviewedReferences().map(evidenceHash) : []);
     return {
       status: 200,
-      body: { canPublish: canPublishAgencyReferences(agencyRuntime(), user), references: agencyReferences().map((reference) => {
-        const { values, ...row } = reference;
-        const contentHash = evidenceHash(reference);
-        return { ...row, contentHash, shared: shared.has(contentHash) };
-      }) },
+      body: {
+        canPublish: canPublishAgencyReferences(runtime, user),
+        missingScopes: [...scopes].filter(([key]) => !reviewedScopes.has(key)).map(([, scope]) => scope),
+        references: references.map((reference) => {
+          const { values, ...row } = reference;
+          const contentHash = evidenceHash(reference);
+          return { ...row, contentHash, shared: shared.has(contentHash) };
+        }),
+      },
     };
+  });
+
+  route('POST', `${suggestions}/coverage-gap`, async (_match, request, user) => {
+    const body = await readJson(request);
+    if (Object.keys(body).length !== gapFields.length || !validPolicyDate(body.policyDate)
+      || gapFields.some((field) => !Object.hasOwn(body, field) || typeof body[field] !== 'string')) {
+      throw new AppError(400, 'invalid_reference_coverage_gap', 'Send only the reference scope and a valid policy date.');
+    }
+    const runtime = agencyRuntime();
+    const scope = applicableScopes(runtime).get(selectorKey(body.program, body));
+    if (!scope) {
+      throw new AppError(409, 'reference_coverage_scope_unavailable', 'That reference scope does not apply to this agency.');
+    }
+    if (!runtime.referenceStore?.resolve) {
+      throw new AppError(503, 'program_reference_store_unavailable', 'Reviewed reference dates are unavailable.');
+    }
+    const { program, ...selector } = scope;
+    const { status } = runtime.referenceStore.resolve(program, selector, body.policyDate);
+    if (status === 'invalid_reference') {
+      throw new AppError(503, 'program_reference_coverage_unverified', 'The reference coverage could not be verified. No report was sent.');
+    }
+    if (status !== 'missing_reference') {
+      throw new AppError(409, 'reference_coverage_gap_unavailable',
+        'This report is only for a scope with no reviewed versions. Reload the page and check the current scope.');
+    }
+    return { status: 201, body: programReferenceSuggestions({ ...runtime, clock }).reportCoverageGap({
+      coverageGap: { ...scope, policyDate: body.policyDate }, actor: `staff:${user.id}`,
+    }) };
   });
 
   route('POST', suggestions, async (_match, request, user) => {

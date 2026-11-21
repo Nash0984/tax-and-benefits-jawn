@@ -1,4 +1,5 @@
 import { h } from './shared.js';
+import { coverageGapReportUrl } from './program-reference-suggestions.js';
 
 const valueLabels = {
   referenceIncomeLimitCents: 'Income limit for this case',
@@ -86,12 +87,13 @@ function policyValues(comparison, snapshot) {
 
 function referenceEscalation(issue, canPublish) {
   if (!issue) return 'Ask your agency’s policy reviewers to verify the scope before requesting a correction.';
+  if (issue.status === 'missing_reference') {
+    return [h('a', { href: coverageGapReportUrl(issue) }, 'Report this coverage gap to your agency'),
+      '. The report contains only the reference scope and policy date.'];
+  }
   if (!canPublish) return 'Contact your agency’s policy reviewers with the reference scope above.';
   if (issue.layer === 'federal' || issue.layer === 'federal-area') {
     return 'Escalate this shared reference to platform policy reviewers through your agency’s policy process.';
-  }
-  if (issue.status === 'missing_reference') {
-    return 'Ask your agency’s policy reviewers to coordinate restoration of this scope. There is no reviewed version to select in the correction or publication forms.';
   }
   return [h('a', { href: '/program-policy.html#reference-publication' }, 'Open agency reference publishing'),
     ' to review this exact scope.'];
