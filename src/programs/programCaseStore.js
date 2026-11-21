@@ -108,6 +108,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       });
     return { id, reference: row.reference, personId: row.person_id, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
       state: row.state, version: row.version, policyDate: row.policy_date, policyBinding,
+      ...(!applicant && !intakePolicy && !policyBinding.current ? { policyComparison: policies.compare(row, policyBinding) } : {}),
       facts: JSON.parse(row.facts_json), package: packageSummary,
       history, decisions, submissions, partnerEvidence: evidenceFor(row), attestation: row.attestation_json ? JSON.parse(row.attestation_json) : null,
       decision: row.decision_json ? JSON.parse(row.decision_json) : null, updatedAt: row.updated_at, environment: 'synthetic',

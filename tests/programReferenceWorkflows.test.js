@@ -154,6 +154,79 @@ test('the staff API runs and exposes the pinned reference', async (t) => {
   assert.equal(proved(run.json, [true]).basis.references[1].id, 'liheap-md-fy27-v1');
 });
 
+test('staff can compare a newly applicable release, bind it explicitly, and recheck without rewriting the old decision', async (t) => {
+  const platformDb = new DatabaseSync(':memory:');
+  t.after(() => platformDb.close());
+  const original = PROGRAM_REFERENCES.find(({ id }) => id === 'liheap-md-fy27-v1');
+  const otherReferences = PROGRAM_REFERENCES.filter(({ id }) => id !== original.id);
+  const replacement = { ...original, id: 'liheap-md-fy27-synthetic-correction', from: '2026-11-01',
+    values: [260000, ...original.values.slice(1)], authority: {
+      authority: 'Synthetic test authority', citation: 'Synthetic revised monthly table', url: 'https://example.invalid/revised-table',
+    } };
+  let release = createProgramReferenceStore(platformDb, { candidates: [], references: PROGRAM_REFERENCES });
+  const app = await startTestServer({ multiAgency: true,
+    programReferenceStore: { resolve: (...args) => release.resolve(...args), staged: () => release.staged() } });
+  t.after(() => app.close());
+  const post = (path, body) => app.call(path, { method: 'POST', body });
+  const created = await post('/api/program-cases', { packageId: packageFor('LIHEAP', 'md').id, policyDate: '2026-11-21' });
+  assert.equal(created.status, 201, created.text);
+  const path = `/api/program-cases/${created.json.id}`;
+  const facts = energy('md', 263000);
+  const saved = await app.call(`${path}/facts`, { method: 'PUT', body: { version: created.json.version, facts } });
+  assert.equal(saved.status, 200, saved.text);
+  const first = await post(`${path}/evaluate`, { version: saved.json.version });
+  assert.equal(first.status, 200, first.text);
+  const originalBasis = proved(first.json, [true]).basis;
+  const decided = await post(`${path}/decision`, { version: first.json.version, decision: 'approve',
+    note: 'Synthetic decision using the original published income check.', manualRulesReviewed: true });
+  assert.equal(decided.status, 200, decided.text);
+  const { version, decisions, decision } = decided.json;
+
+  release = createProgramReferenceStore(platformDb, { candidates: [], references: otherReferences });
+  const unsupported = await app.call(path);
+  assert.equal(unsupported.status, 200, unsupported.text);
+  assert.equal(unsupported.json.policyBinding.referenceStatus, 'outside_period');
+  assert.equal(unsupported.json.policyBinding.available, null);
+  assert.equal(unsupported.json.policyComparison.status, 'unavailable');
+  assert.match(unsupported.json.policyComparison.message, /No verified reference covers the exact/);
+  assert.equal(unsupported.json.policyComparison.values, undefined);
+  assert.equal((await post(`${path}/policy`, { version, policyId: originalBasis.id })).status, 409);
+  assert.deepEqual(unsupported.json.decision, decision);
+
+  release = createProgramReferenceStore(platformDb, { candidates: [], references: [...otherReferences, replacement] });
+  const preview = await app.call(path);
+  assert.equal(preview.status, 200, preview.text);
+  const { policyBinding, policyComparison } = preview.json;
+  assert.equal(preview.json.version, version);
+  assert.deepEqual(preview.json.decision, decision);
+  assert.deepEqual(preview.json.decisions, decisions);
+  assert.equal(policyBinding.current, false);
+  assert.deepEqual(policyBinding.snapshot, originalBasis);
+  assert.equal(policyBinding.snapshot.effectiveFrom, original.from);
+  assert.equal(policyBinding.available.effectiveFrom, replacement.from);
+  assert.equal(policyBinding.available.effectiveTo, replacement.through);
+  assert.deepEqual(policyBinding.available.references[1].authority, replacement.authority);
+  assert.deepEqual(policyComparison.values, [{ name: 'referenceIncomeLimitCents',
+    before: 266000, after: 260000, status: 'changed' }]);
+  assert.equal((await post(`${path}/evaluate`, { version })).status, 409);
+  assert.equal((await post(`${path}/policy`, { version, policyId: originalBasis.id })).status, 409);
+
+  const bound = await post(`${path}/policy`, { version, policyId: policyBinding.available.id });
+  assert.equal(bound.status, 200, bound.text);
+  assert.equal(bound.json.policyBinding.current, true);
+  assert.equal(bound.json.policyComparison, undefined);
+  assert.equal(bound.json.state, 'draft');
+  assert.equal(bound.json.decision, null);
+  assert.deepEqual(bound.json.decisions, decisions);
+  assert.deepEqual(bound.json.facts, facts);
+  const checked = await post(`${path}/evaluate`, { version: bound.json.version });
+  assert.equal(checked.status, 200, checked.text);
+  assert.equal(proved(checked.json, [false]).facts.referenceIncomeLimitCents, 260000);
+  assert.deepEqual(checked.json.history[1], { ...first.json.history[0], current: false });
+  assert.deepEqual(checked.json.decisions, decisions);
+  assert.equal(checked.json.decision, null, 'a changed check is not a new human decision');
+});
+
 test('a renewal uses its own effective date without changing the prior case proof', async (t) => {
   const { agency } = setup(t);
   const { cases, db } = agency('MD');

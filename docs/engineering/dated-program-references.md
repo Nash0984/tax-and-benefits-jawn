@@ -10,6 +10,7 @@ See [rules engine standards](rules-engine-standards.md) for the technical archit
 - The platform owner can open **Rules and provenance registry → View staged program parameters**. The candidate store is separate from the verified release store. No case, staff policy authoring action, or solver reads candidate data for execution. The Drive reference archive contains a separate comparison service, not another approved parameter table; it was not run or deployed.
 - A release is reviewed in code against primary sources. A release defines each parameter's exact scope, units and covered dates. Same-date matches from more than one released version are reported as ambiguous, never ordered by most recently added. Coverage dates used for a finite implementation are not claims that the underlying legislation or policy expired.
 - Cases retain the exact release IDs and hashes in the existing policy binding and proof records. A new case binds the matching set, when available. After a release change an operator must bind the currently applicable version before a new review; prior proofs and decisions stay retained. Changes or renewals use their own effective date. No missing table is replaced by another jurisdiction, an older year, or a federal number.
+- Before binding a replacement, staff can compare its covered dates, primary sources, and the rule values selected by the saved case facts against the bound version. A date without released coverage has no replacement to bind. Missing inputs are not changes, and a comparison is not an evaluation or decision. Binding reopens the review without changing the historical record.
 
 ## Verified checks and limits
 
@@ -26,4 +27,4 @@ Federal CTC uses a federal-only release. Philadelphia uses independent Pennsylva
 
 ## Verification
 
-Run `node --test tests/programReferenceWorkflows.test.js tests/platformAuthorityRegistry.test.js`. These tests execute the same existing solver and binding paths as program cases, including the date cutover, the same income above one state limit and below another, distinct tax and service results, restricted owner access, and rejection of ambiguous or expired values.
+Run `node --test tests/programReferenceWorkflows.test.js tests/platformAuthorityRegistry.test.js`. These tests exercise the case solver and binding paths, including a release replacement that changes a check for unchanged case facts, the date cutover, the same income above one state limit and below another, distinct tax and service results, restricted owner access, and rejection of ambiguous or expired values.

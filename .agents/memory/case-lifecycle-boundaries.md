@@ -67,3 +67,12 @@ or acceptance is not evidence of action by an external authority.
 preserve older wording, and show the actual next responsible role from current
 state. Require separate permission for a post-filing screening even when an
 accepted test return already exists.
+
+Keep a proposed rule replacement comparison separate from recorded check evidence.
+
+**Why:** A preview is a projection of saved facts under two rule versions, not a
+recorded result. Changing how it is displayed must not make previously evaluated
+inputs appear to have changed.
+
+**How to apply:** Use the same input derivation as the evaluator, but keep preview
+fields outside the fingerprinted case input and label past checks separately.

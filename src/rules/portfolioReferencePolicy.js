@@ -43,12 +43,14 @@ export function createPortfolioReferencePolicy({ agencyStateCode, referenceStore
     } };
   }
 
+  const parameters = (pkg, basis, facts) => deriveReferenceInputs(pkg.referenceWorkflow, basis.references, facts);
+
   function input(pkg, basis, facts) {
-    const derived = deriveReferenceInputs(pkg.referenceWorkflow, basis.references, facts);
+    const derived = parameters(pkg, basis, facts);
     if (derived.status !== 'available') return { status: derived.status, basis };
     const solverFacts = Object.fromEntries(pkg.solverFactNames.filter((key) => Object.hasOwn(facts, key)).map((key) => [key, facts[key]]));
     return { status: 'available', basis, facts: { ...solverFacts, ...derived.facts } };
   }
 
-  return { resolve, input, message: (status) => errors[status] ?? null };
+  return { resolve, input, parameters, message: (status) => errors[status] ?? null };
 }

@@ -67,6 +67,31 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
       : (selected?.id ?? null) === (retained?.id ?? null) && (selected?.contentHash ?? null) === (retained?.contentHash ?? null),
     ...(status ? { verifiedReferences: true, referenceStatus: status, referenceMessage: referencePolicy.message(status) } : {}) };
   }
+  function compare(row, { snapshot: retained, available, current, referenceMessage }) {
+    if (current) return null;
+    const pkg = catalog.get(row.package_id);
+    if (!pkg || pkg.hash !== row.package_hash || [retained, available].some((basis) => basis && basis.packageHash !== row.package_hash)) {
+      return { status: 'unavailable', message: 'No replacement matches the exact source package recorded for this case.' };
+    }
+    if (!available) return { status: 'unavailable',
+      message: referenceMessage ?? 'No active dated policy covers this case date.' };
+
+    const facts = JSON.parse(row.facts_json);
+    const valuesFor = (basis) => basis.references
+      ? referencePolicy.parameters(pkg, basis, facts) : { status: 'available', facts: basis.parameters };
+    const next = valuesFor(available);
+    const prior = retained ? valuesFor(retained) : { facts: available.references ? {} : Object.fromEntries(
+      Object.keys(available.parameters).filter((key) => Object.hasOwn(facts, key)).map((key) => [key, facts[key]])) };
+    const before = prior.facts ?? {};
+    const after = next.facts ?? {};
+    return { status: 'available', beforeMessage: referencePolicy.message(prior.status), afterMessage: referencePolicy.message(next.status),
+      values: [...new Set([...Object.keys(before), ...Object.keys(after)])].sort().map((name) => {
+        const previousValue = before[name] ?? null;
+        const nextValue = after[name] ?? null;
+        return { name, before: previousValue, after: nextValue,
+          status: previousValue === null || nextValue === null ? 'not_comparable' : previousValue === nextValue ? 'unchanged' : 'changed' };
+      }) };
+  }
   function requireBinding(row) {
     const value = binding(row);
     if (!value.verifiedReferences && !value.current) fail(409, 'program_policy_binding_required', 'An updated policy applies to this date. Explicitly bind it and review changed facts before evaluating or deciding.');
@@ -218,7 +243,10 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
   }
   function bind(row, policyId, actor) {
     const selected = select(row.package_id, row.policy_date);
-    if (!selected || selected.id !== policyId) fail(409, 'program_policy_not_applicable', 'Bind the active version for this exact source package and case date.');
+    if (!selected || selected.id !== policyId || selected.packageHash !== row.package_hash
+      || catalog.get(row.package_id)?.hash !== row.package_hash) {
+      fail(409, 'program_policy_not_applicable', 'The case or applicable release has changed. Reload and review the policy for this exact source package and date.');
+    }
     const previous = binding(row).snapshot;
     let retainedPolicyId = selected.id;
     if (selected.references) {
@@ -241,5 +269,5 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
     audit(actor, 'program.case_policy_bound', { caseId: row.id, policyId: selected.id, previousPolicyId: previous?.id ?? null, contentHash: selected.contentHash });
     return selected;
   }
-  return { list, read, stage, test, activate, select, binding, requireBinding, bind, referenceInput };
+  return { list, read, stage, test, activate, select, binding, compare, requireBinding, bind, referenceInput };
 }

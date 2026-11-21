@@ -25,8 +25,11 @@
 .pc-case-item span { color: var(--ink-soft); font-size: 13px; }
 .pc-content { display: flex; flex-direction: column; gap: 15px; min-width: 0; }
 .pc-panel { padding: 18px; }
-.pc-policy-binding { border-left: 4px solid var(--agency-accent); }
-.pc-policy-binding .button { margin-top: 10px; }
+.pc-policy-binding { border-left: 4px solid var(--agency-accent); display: grid; justify-items: start; gap: 10px; }
+.pc-policy-bases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; width: 100%; }
+.pc-policy-basis { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere; }
+.pc-policy-basis > * + *, .pc-policy-binding li + li { margin-top: 5px; }
+.pc-policy-binding .button { max-width: 100%; white-space: normal; }
 .pc-decision-history { gap: 12px; }
 .pc-decision-entry { padding: 13px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .pc-decision-entry:first-of-type { border-top: 0; }

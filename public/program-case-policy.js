@@ -1,38 +1,100 @@
 import { h } from './shared.js';
 
+const valueLabels = {
+  referenceIncomeLimitCents: 'Income limit for this case',
+  referenceApprovalRequired: 'Verification value required by the rule',
+  referenceMinimumWithheldCents: 'Withholding threshold',
+};
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const integer = new Intl.NumberFormat('en-US');
+const valueText = (name, value) => {
+  if (value == null) return 'Not available';
+  if (typeof value === 'number') return name.endsWith('Cents') ? currency.format(value / 100) : integer.format(value);
+  if (typeof value === 'boolean') return value ? 'True' : 'False';
+  return value;
+};
+const dateRange = (from, through) => `${from || 'Start date not supplied'} through ${through || 'no recorded end date'}`;
+
+function citationLink(citation, url) {
+  if (url) {
+    try {
+      const source = new URL(url);
+      if (source.protocol === 'https:' && !source.username && !source.password) {
+        return h('a', { href: source.href }, citation);
+      }
+    } catch { /* Display the citation as text when it isn't a valid link. */ }
+  }
+  return citation;
+}
+
+function policyBasis(title, policy, emptyMessage) {
+  return h('div', { class: 'pc-policy-basis' },
+    h('h4', {}, title),
+    policy ? [
+      h('p', {}, policy.label || 'Dated policy version'),
+      h('p', {}, `Covered dates: ${dateRange(policy.effectiveFrom, policy.effectiveTo)}`),
+      policy.references?.length ? [
+        h('p', {}, h('strong', {}, 'Primary sources')),
+        h('ul', { class: 'pc-list' }, policy.references.map(({ authority, jurisdiction, from, through }) =>
+          h('li', {}, `${authority.authority} (${jurisdiction}): `,
+            citationLink(authority.citation, authority.url),
+            ` · ${dateRange(from, through)}`))),
+      ] : h('p', {}, h('strong', {}, 'Recorded source citation: '),
+        citationLink(policy.citation || 'Not supplied', policy.citation)),
+      h('details', {},
+        h('summary', {}, 'Version identifiers'),
+        h('p', { class: 'pc-source' }, `Policy version ${policy.id} · Content hash ${policy.contentHash}`)),
+    ] : h('p', {}, emptyMessage));
+}
+
+function policyValues(comparison, snapshot) {
+  const beforeLabel = snapshot ? 'Bound version' : 'Before binding';
+  const changes = comparison.values.filter(({ status }) => status !== 'unchanged');
+  const changed = changes.some(({ status }) => status === 'changed');
+  const incomplete = comparison.beforeMessage || comparison.afterMessage
+    || changes.some(({ status }) => status === 'not_comparable');
+  return h('div', {},
+    h('h4', {}, 'Rule values for this case'),
+    comparison.beforeMessage ? h('p', {}, `${beforeLabel}: ${comparison.beforeMessage}`) : null,
+    comparison.afterMessage ? h('p', {}, `Applicable version: ${comparison.afterMessage}`) : null,
+    !snapshot && comparison.values.some(({ before }) => before != null)
+      ? h('p', {}, 'Before-binding values come from saved case inputs, not a dated policy version.') : null,
+    changes.length ? h('ul', { class: 'pc-list' }, changes.map(({ name, before, after, status }) =>
+      h('li', {},
+        h('strong', {}, `${valueLabels[name] ?? name.replace(/([a-z])([A-Z])/g, '$1 $2')}: `),
+        status === 'changed' ? 'Changed' : 'No comparable value',
+        h('dl', { class: 'pc-evidence' },
+          h('dt', {}, beforeLabel), h('dd', {}, valueText(name, before)),
+          h('dt', {}, 'Applicable version'), h('dd', {}, valueText(name, after)))))) : null,
+    !changed && !incomplete ? h('p', {}, 'No rule values differ for this case’s saved facts.') : null,
+    incomplete ? h('p', { class: 'pc-muted' }, 'A missing value is not a change. Use the saved facts and the cited sources to review it.') : null,
+    h('p', { class: 'pc-muted' }, 'This comparison uses saved facts. It does not run the checks or make a decision.'));
+}
+
 export function policyBindingPanel(view, applicant, actions, status) {
-  const binding = view.policyBinding || {};
-  const snapshot = binding.snapshot;
-  const available = binding.available;
-  const hasCurrentBinding = Boolean(snapshot && binding.current);
-  const usesSourcePackage = !snapshot && !available && !binding.verifiedReferences;
-  const label = (policy) => policy ? `${policy.label || 'Policy version'} · ${policy.effectiveFrom || 'date unavailable'} through ${policy.effectiveTo || 'no end date'}` : 'No active dated policy is available for this case.';
+  const { snapshot, available, current, verifiedReferences, referenceMessage } = view.policyBinding || {};
+  const comparison = !applicant && view.policyComparison;
+  const canBind = comparison?.status === 'available';
+  const usesSourcePackage = !snapshot && !available && !verifiedReferences && !comparison;
+  const heading = comparison ? 'Compare dated policies' : 'Dated policy basis';
+
   return h('section', { class: 'pc-panel pc-policy-binding' },
-    h('h3', {}, 'Dated policy basis'),
-    h('p', { class: 'pc-muted' }, snapshot
-      ? `${snapshot.label || 'Policy version'} · effective ${snapshot.effectiveFrom || 'date unavailable'} through ${snapshot.effectiveTo || 'no end date'}`
-      : 'No policy version is currently bound to this case.'),
-    snapshot ? h('p', { class: 'pc-source' }, `Policy version ${snapshot.id || 'not supplied'} · Source ${snapshot.citation || 'citation not supplied'} · Content hash ${snapshot.contentHash || 'not supplied'}`) : null,
-    snapshot?.references?.length ? h('ul', { class: 'pc-list' }, snapshot.references.map((reference) =>
-      h('li', {}, `${reference.authority.authority} (${reference.jurisdiction}): `,
-        reference.authority.url.startsWith('https://') ? h('a', { href: reference.authority.url }, reference.authority.citation)
-          : reference.authority.citation,
-        ` · ${reference.from} through ${reference.through}`))) : null,
-    h('p', { class: hasCurrentBinding || usesSourcePackage ? 'message message-success' : 'message message-warning' },
-      binding.referenceMessage ? binding.referenceMessage :
-      usesSourcePackage ? 'This case uses its pinned source package and staff-verified policy inputs. A dated parameter version can be staged and tested in policy controls.' :
-      hasCurrentBinding ? 'This case is bound to the currently applicable dated policy.' :
-        `Policy basis needs staff review. Available for this case date: ${label(available)} ${snapshot ? 'The recorded binding is stale; facts, attestation, and prior decision must be reviewed after binding.' : 'Bind the available active version before evaluation or a staff decision.'}`),
-    !applicant && available && available.id !== snapshot?.id
-      ? h('button', { class: 'button button-secondary', type: 'button',
+    h('h3', {}, heading),
+    comparison ? h('p', {}, `Case policy date: ${view.policyDate}`) : null,
+    h('p', { class: current || usesSourcePackage ? 'message message-success' : 'message message-warning' },
+      canBind ? 'An applicable version is available but is not bound to this case. Review both versions before binding.'
+        : comparison?.message || referenceMessage
+          || (usesSourcePackage ? 'This case uses its source package and staff-verified inputs.'
+            : current ? 'This case is bound to the currently applicable dated policy.' : 'The dated policy basis needs staff review.')),
+    h('div', { class: 'pc-policy-bases' },
+      policyBasis('Bound version', snapshot, 'No dated version is bound to this case.'),
+      comparison ? policyBasis('Applicable version', canBind ? available : null, 'No applicable replacement is available to bind.') : null),
+    canBind ? [
+      policyValues(comparison, snapshot),
+      h('p', {}, 'Binding keeps your saved case facts except for values supplied by the new policy. It resets the current review, attestation, and decision. Prior decisions, checks, and filings stay in the case history.'),
+      h('button', { class: 'button button-secondary', type: 'button',
         onclick: (event) => actions.bindPolicy({ version: view.version, policyId: available.id }, event.currentTarget) },
-      `Bind available version · ${available.label || available.id}`)
-      : null,
-    !applicant && available && available.id === snapshot?.id && !binding.current
-      ? h('button', { class: 'button button-secondary', type: 'button',
-        onclick: (event) => actions.bindPolicy({ version: view.version, policyId: available.id }, event.currentTarget) },
-      'Rebind current version and reset review')
-      : null,
-    h('p', { class: 'pc-muted' }, 'Binding merges only the declared policy parameters and resets facts review, attestation, and decision for explicit human review. Prior case history is retained.'),
+      'Bind applicable version and reopen review'),
+    ] : null,
     status);
 }

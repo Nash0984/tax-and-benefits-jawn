@@ -89,6 +89,7 @@ test('dated policy binding invalidates stale decisions while retaining facts, pr
   const second = await activate(app, policyBody({ effectiveFrom: '2026-02-01', label: 'Later synthetic policy' }));
   view = (await app.call(path)).json;
   assert.equal(view.policyBinding.current, false);
+  assert.deepEqual(view.policyComparison.values, [{ name: 'federalPovertyLevel', before: 100000, after: 100000, status: 'unchanged' }]);
   assert.equal(view.history[0].current, false);
   assert.equal((await post(app, `${path}/decision`, { version: view.version, decision: 'approve',
     note: 'Must refuse stale bound policy even if parameters match.', manualRulesReviewed: false })).status, 409);
