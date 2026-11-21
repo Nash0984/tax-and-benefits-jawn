@@ -100,6 +100,10 @@
 .pc-package-row p { margin-top: 7px; }
 .pc-renewals { display: flex; flex-direction: column; gap: 15px; min-width: 0; }
 .pc-renewal-card { display: flex; flex-direction: column; gap: 14px; }
+.pc-renewal-correction { padding: 1rem; border-left: 4px solid var(--agency-accent); background: var(--surface-soft); overflow-wrap: anywhere; }
+.pc-renewal-correction > * + * { margin-top: .5rem; }
+.pc-renewal-instructions { white-space: pre-wrap; }
+.pc-renewal-card [tabindex="-1"]:focus { outline: 2px solid currentColor; outline-offset: 3px; }
 .pc-renewal-start { padding: 0 2px; }
 .pc-renewal-form, .pc-renewal-upload { padding: 14px; border: 1px solid var(--line); background: var(--ground); border-radius: 6px; }
 .pc-renewal-form textarea { min-height: 5rem; }

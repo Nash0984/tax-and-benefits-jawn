@@ -101,6 +101,8 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
         updatedAt: view.updatedAt, workflowState: view.workflowState,
         nextStep: view.noticeSummary?.unreadCount ? 'Review the new notice in this program case.' : view.nextStep,
         noticeSummary: view.noticeSummary,
+        lifecycleEvents: view.lifecycleEvents
+          .map(({ id, eventType, status, dueOn, updatedAt }) => ({ id, eventType, status, dueOn, updatedAt })),
       };
     });
     return { status: 200, body: { cases: linked } };

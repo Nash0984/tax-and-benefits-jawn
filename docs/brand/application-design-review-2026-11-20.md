@@ -174,19 +174,19 @@ correction/resubmission. These are existing capabilities, not missing features
 to suggest again. Real renewal evidence uploads remain blocked until approved
 retention, consent, storage, and cleanup controls are in place.
 
-One concrete human-centered gap is the return path for renewal or change reports:
-staff enter a note when returning a report for more information, but the server
-removes that staff-only note from the applicant view. The resident screen then
-shows only “Staff asked for more information. Update this draft and submit it
-again for review.” File-level review notes can appear, but they do not replace a
-clear request for what to do next. Relevant current code: `src/programs/programCaseRenewals.js`,
-`public/program-case-renewals.js`, and `tests/programCaseRenewals.test.js`.
+**Renewal and change-report correction:** staff enter separate resident
+instructions and a private review note when returning a report. The resident
+sees the requested correction and an action that opens that specific draft.
+The resident sees the existing agency-configured report due date when captured;
+it is not a new deadline for the correction or a legal notice. An older return
+without resident instructions does not repurpose the private note. The flow
+retains request history and does not enable real-document intake.
 
-**Build suggestion, not implemented:** add a separate, applicant-visible request
-with specific actions and any source-backed due date, while keeping internal
-staff notes private. Connect it to the existing draft, evidence, and
-resubmission steps, preserve the audit/history, and keep real-document handling
-behind the existing retention and consent gates.
+The [VITA review pattern](vita-service-design.md) identifies the next actor
+without implying that a filing occurred. [SNAP QC follow-up](../eligibility-qc-corrections.md)
+uses a reason for return, the same case, and a distinct later review. The
+renewal flow uses that sequence without sharing tax or QC records, reviewer
+permissions, deadlines, or notice authority.
 
 A second opportunity is to let a resident respond to a general program-case
 information request with the relevant evidence, not only a text note. The

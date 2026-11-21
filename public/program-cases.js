@@ -118,7 +118,10 @@ async function filterCases() {
 function renderRail() {
   const filtered = !applicantMode && policyReviewFilter.value !== 'all';
   caseListStatus.textContent = `Showing ${cases.length} program ${cases.length === 1 ? 'case' : 'cases'}.`;
-  const rows = cases.map((item) => h('button', {
+  const rows = cases.map((item) => {
+    const returnedReports = applicantMode
+      ? item.lifecycleEvents?.filter((report) => report.status === 'needs_information').length : 0;
+    return h('button', {
     type: 'button', class: 'pc-case-item', 'aria-current': item.id === selectedId ? 'true' : null,
     onclick: () => openCase(item.id),
   }, h('strong', {}, item.reference || `${item.programCode} case`),
@@ -129,9 +132,12 @@ function renderRail() {
   applicantMode && item.noticeSummary?.unreadCount
     ? h('span', { class: 'pc-appeal-status' }, `${item.noticeSummary.unreadCount} new notice${item.noticeSummary.unreadCount === 1 ? '' : 's'} to read`)
     : null,
+  returnedReports ? h('span', { class: 'pc-appeal-status' },
+    `${returnedReports} ${returnedReports === 1 ? 'report needs' : 'reports need'} more information`) : null,
   item.appealStatus ? h('span', { class: 'pc-appeal-status' },
     `Review request: ${pretty(item.appealStatus)} (${item.appealRequestCount || 0} total)`) : null,
-  item.nextStep ? h('span', { class: 'pc-muted' }, item.nextStep) : null));
+  item.nextStep ? h('span', { class: 'pc-muted' }, item.nextStep) : null);
+  });
   caseList.replaceChildren(...(rows.length ? rows : [
     h('div', { class: 'pc-empty' }, h('strong', {}, applicantMode ? 'No cases are linked to this sign-in'
       : filtered ? 'No cases match this filter' : 'No program cases yet'),
@@ -153,8 +159,13 @@ async function openCase(id) {
     currentCase = unpackCase(result);
     renderSelected();
     const url = new URL(location.href);
+    if (url.searchParams.get('case') !== id) url.hash = '';
     url.searchParams.set('case', id);
     history.replaceState(null, '', url);
+    if (applicantMode && /^#renewal-(request|draft)-[a-f0-9-]{36}$/.test(url.hash)) {
+      const target = document.getElementById(url.hash.slice(1));
+      if (target && content.contains(target)) target.focus();
+    }
   } catch (error) {
     errorScreen('Case details could not be loaded', error, () => openCase(id));
   }
