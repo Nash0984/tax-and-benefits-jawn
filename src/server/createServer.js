@@ -15,6 +15,12 @@ import { createPartnerEvaluationService } from '../rules/partnerEvaluationServic
 import { registerPartnerEvaluationRoutes } from './routes/partnerEvaluationRoutes.js';
 import { createProgramCaseService } from '../programs/programCaseService.js';
 import { registerProgramCaseRoutes } from './routes/programCaseRoutes.js';
+import { agencyReviewedReferences, registerProgramReferenceCoverageRoutes } from './routes/programReferenceCoverageRoutes.js';
+import { registerProgramReferencePublicationRoutes } from './routes/programReferencePublicationRoutes.js';
+import { createProgramReferenceReleaseJournal, withProgramReferenceReleases } from '../rules/programReferenceReleaseJournal.js';
+import { createProgramReferencePublisherGrants } from '../rules/programReferencePublisherGrants.js';
+import { programReferenceSuggestions } from '../rules/programReferenceSuggestions.js';
+import { PROGRAM_REFERENCE_SUGGESTION_SCHEMA } from '../programs/programCaseSchema.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
@@ -178,7 +184,7 @@ export function createServer({
   telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
   supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET,
   inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null,
-  vitaScreening = null, programReferenceStore = null,
+  vitaScreening = null, programReferenceStore = null, platformReferenceDb = null, findVerifiedClerkAccount = null,
 }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
@@ -197,6 +203,14 @@ export function createServer({
   const agencyByHostname = new Map();
   const inboundNumberOwners = new Map();
   const aiProviderRegistry = createAiProviderRegistry(aiProviderAdapters);
+  const platformReferenceJournal = platformReferenceDb
+    ? createProgramReferenceReleaseJournal(platformReferenceDb, 'shared') : null;
+  const platformReferenceGrants = platformReferenceDb
+    ? createProgramReferencePublisherGrants(platformReferenceDb, 'shared', clock) : null;
+  if (platformReferenceDb) platformReferenceDb.exec(PROGRAM_REFERENCE_SUGGESTION_SCHEMA);
+  const platformSuggestionQueue = platformReferenceDb
+    ? programReferenceSuggestions({ db: platformReferenceDb, agencyId: 'shared', clock }) : null;
+  const sharedReferences = withProgramReferenceReleases(programReferenceStore, platformReferenceJournal);
   for (const input of tenantInputs) {
     if (!input || typeof input !== 'object' || !input.db || !Array.isArray(input.hostnames)) {
       throw new TypeError('Each agency needs a database and an explicit hostname list.');
@@ -311,9 +325,14 @@ export function createServer({
         agencyId: profile.agencyId, stateCode: profile.stateCode, readJurisdiction: jurisdictionIncomeRules.forDate,
         readFederal: createFederalSnapScreeningReferenceStore(input.db, selectedRuleSets),
       }) : null;
+    const referenceJournal = sharedReferences?.reviewedReferences
+      ? createProgramReferenceReleaseJournal(input.db, profile.agencyId) : null;
+    const referencePublisherGrants = referenceJournal
+      ? createProgramReferencePublisherGrants(input.db, profile.agencyId, clock) : null;
+    const referenceStore = withProgramReferenceReleases(sharedReferences, referenceJournal);
     const programCases = createProgramCaseService({
       db: input.db, agencyId: profile.agencyId, environment: profile.environment,
-      agencyStateCode: profile.stateCode, referenceStore: programReferenceStore,
+      agencyStateCode: profile.stateCode, referenceStore,
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth,
       documentStore: input.documentStore, clock, snapInterviewPolicy,
     });
@@ -342,6 +361,7 @@ export function createServer({
       partners: partnerService,
       partnerEvaluations,
       programCases,
+      referenceStore, referenceJournal, referencePublisherGrants,
       applications: createApplicationService({
         db: input.db,
         agencyId: profile.agencyId,
@@ -596,6 +616,14 @@ export function createServer({
   const idOf = (match) => Number(match[1]);
   registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases: programCases, readJson,
     readBody, maximumDocumentBytes: MAXIMUM_DOCUMENT_BYTES });
+  registerProgramReferenceCoverageRoutes({ route, adminRoute, readJson, agencyRuntime: currentRuntime, clock,
+    sharedReferences, platformSuggestionQueue });
+  registerProgramReferencePublicationRoutes({
+    route, adminRoute, clerkRoute, agencyRuntime: currentRuntime,
+    agencyReferences: () => agencyReviewedReferences(currentRuntime()), sharedReferences, platformIdentity,
+    platformJournal: platformReferenceJournal, platformGrants: platformReferenceGrants, findVerifiedClerkAccount, clock, readJson,
+    platformSuggestionQueue,
+  });
   registerPlatformMcpRoutes({ route, cases: programCases, readJson });
   registerPersonSessionRoutes({
     publicRoute, personRoute, personAuth, residentAccounts, readCookie, readJson, cookieName: PERSON_COOKIE, sessionCookie,
@@ -636,6 +664,7 @@ export function createServer({
     readJson, readCookie, sessionCookie, staffAuthMode, platformOwner, platformCookie: PLATFORM_COOKIE,
     personCookie: PERSON_COOKIE, applicantCookie: APPLICANT_COOKIE, staffCookie: SESSION_COOKIE,
     sharedPreview: developmentPreview.isShared,
+    sharedPolicyPublisher: (identity) => platformReferenceGrants?.find(identity),
   });
   registerSupportRoutes({
     route,
@@ -1281,7 +1310,7 @@ export function createServer({
         ? platformOwner.accessFor(request.staffClerkId, readCookie(request, PLATFORM_COOKIE), normalizeHostHeader(request.headers.host))
         : null;
       if (neutralHostnames.includes(normalizeHostHeader(request.headers.host))
-        && pathname.endsWith('.html') && !['/home.html', '/staff-auth.html', '/platform-owner.html', '/programs/index.html'].includes(pathname)
+        && pathname.endsWith('.html') && !['/home.html', '/staff-auth.html', '/platform-owner.html', '/platform-reference-publication.html', '/programs/index.html'].includes(pathname)
         && !ownerPageAccess && !developmentPreview.runtimeFor(request)) {
         const query = new URLSearchParams({ entry: 'choose-agency' });
         const safeResumePath = pathname === '/apply.html' ? '/apply.html'

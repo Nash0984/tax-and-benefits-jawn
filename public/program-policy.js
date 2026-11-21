@@ -1,4 +1,10 @@
 import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
+import { mountProgramReferenceCoverage } from './program-reference-coverage.js';
+import { mountProgramReferenceSuggestions } from './program-reference-suggestions.js';
+import { mountReferencePublication } from './program-reference-publication.js';
+import { mountReferencePublishers } from './program-reference-publishers.js';
+
+const referencePublication = '/api/program-reference-publication';
 
 const $ = (id) => document.getElementById(id);
 const packageSelect = $('package-select');
@@ -87,6 +93,10 @@ function renderCatalog() {
       h('h3', {}, `${item.programCode || 'Source'} · ${item.jurisdictionCode || 'Jurisdiction unavailable'}`),
       h('p', {}, `${current ? 'Current source' : 'Historical source'} · ${item.id} · ${item.ruleCount ?? item.rules?.length ?? 0} named rules`),
       item.current === false ? h('p', { class: 'pp-muted' }, 'Retained for case history; not offered for new cases or new policy stages.') : null,
+      item.usesVerifiedReferences && isAdmin() ? h('a', { href: '#reference-coverage' }, 'Check reviewed reference dates') : null,
+      item.usesVerifiedReferences && !$('reference-publication').hidden
+        ? h('p', {}, h('a', { href: '#reference-publication' }, 'Publish this agency’s reviewed tables')) : null,
+      item.usesVerifiedReferences ? h('p', {}, h('a', { href: '#reference-suggestions' }, 'Suggest a rule correction')) : null,
       item.scopeIssue ? h('p', { class: 'message message-warning' }, `Review needed: ${item.scopeIssue}`) : null,
       packageDisclosure);
   }) : [h('div', { class: 'pp-empty' }, 'No source packages were returned by the catalog.')]));
@@ -333,8 +343,25 @@ async function load() {
     if (!isAdmin()) {
       $('stage-form').hidden = true;
       setStatus('Administrator access is required to stage, test, or activate policy versions. Staff may inspect policy history below.');
+    } else {
+      mountProgramReferenceCoverage($('reference-coverage'), $('reference-coverage-content'));
     }
-    const [catalogResponse] = await Promise.all([api('/api/program-cases/catalog')]);
+    const [catalogResponse, referenceAccess] = await Promise.all([
+      api('/api/program-cases/catalog'),
+      api('/api/program-references').catch(() => null),
+    ]);
+    if (referenceAccess?.canPublish) {
+      $('reference-publication').hidden = false;
+      mountReferencePublication($('reference-publication-content'), referencePublication);
+      if (isAdmin()) {
+        $('agency-policy-publishers').hidden = false;
+        mountReferencePublishers($('agency-policy-publishers-content'), referencePublication);
+      } else {
+        setStatus('Your agency has granted you reviewed table publishing. Other policy versions still require an administrator.');
+      }
+    }
+    mountProgramReferenceSuggestions($('reference-suggestions'), $('reference-suggestions-content'),
+      isAdmin() || referenceAccess?.canPublish ? $('reference-suggestions-queue') : null);
     catalog = catalogResponse || { packages: [] };
     renderCatalog();
     await loadPolicies();

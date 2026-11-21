@@ -1,0 +1,96 @@
+import { AppError } from '../../errors.js';
+import { compareProgramReferenceCoverage } from '../../rules/programReferenceCoverage.js';
+import { REVIEWED_PORTFOLIO_WORKFLOWS, referenceApplicability } from '../../rules/portfolioReferenceWorkflows.js';
+import { programReferenceSelector, validPolicyDate } from '../../rules/programReferenceStore.js';
+import { evidenceHash } from '../../rules/partnerEvaluationSnapshot.js';
+import { programReferenceSuggestions } from '../../rules/programReferenceSuggestions.js';
+import { canPublishAgencyReferences } from './programReferencePublicationRoutes.js';
+
+const coverage = '/api/admin/program-reference-coverage';
+const suggestions = '/api/program-reference-suggestions';
+const selectorKey = (program, selector) => JSON.stringify(programReferenceSelector(program, selector));
+
+export function agencyReviewedReferences({ referenceStore, profile }) {
+  if (!referenceStore?.reviewedReferences) {
+    throw new AppError(503, 'program_reference_store_unavailable', 'Reviewed reference dates are unavailable.');
+  }
+  const selectors = new Set(REVIEWED_PORTFOLIO_WORKFLOWS.flatMap(({ referenceWorkflow: workflow }) =>
+    (referenceApplicability(workflow, profile.stateCode) ?? []).map((selector) => selectorKey(workflow.program, selector))));
+  return referenceStore.reviewedReferences().filter((row) => selectors.has(selectorKey(row.program, row)));
+}
+
+export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agencyRuntime, clock, readJson,
+  sharedReferences, platformSuggestionQueue }) {
+  const agencyReferences = () => agencyReviewedReferences(agencyRuntime());
+  const reviewQueue = () => programReferenceSuggestions({ ...agencyRuntime(), clock });
+  const selectReference = (rows, { referenceId, contentHash }) => {
+    const selected = rows.find(({ id }) => id === referenceId);
+    if (!selected || evidenceHash(selected) !== contentHash) {
+      throw new AppError(409, 'reviewed_reference_stale', 'That reference is no longer available for this agency. Reload the page and select a current version.');
+    }
+    return selected;
+  };
+
+  route('GET', '/api/program-references', async (_match, _request, user) => {
+    const shared = new Set(platformSuggestionQueue ? sharedReferences.reviewedReferences().map(evidenceHash) : []);
+    return {
+      status: 200,
+      body: { canPublish: canPublishAgencyReferences(agencyRuntime(), user), references: agencyReferences().map((reference) => {
+        const { values, ...row } = reference;
+        const contentHash = evidenceHash(reference);
+        return { ...row, contentHash, shared: shared.has(contentHash) };
+      }) },
+    };
+  });
+
+  route('POST', suggestions, async (_match, request, user) => {
+    const body = await readJson(request);
+    const destination = body.destination ?? 'agency';
+    if (!['agency', 'platform'].includes(destination)
+      || Object.keys(body).some((key) => !['referenceId', 'contentHash', 'sourceCitation', 'suggestion', 'destination'].includes(key))) {
+      throw new AppError(400, 'invalid_reference_suggestion', 'Use only the listed correction suggestion fields.');
+    }
+    const selected = selectReference(agencyReferences(), body);
+    if (destination === 'platform') {
+      if (!platformSuggestionQueue) throw new AppError(503, 'shared_policy_review_unavailable', 'Shared policy review is unavailable.');
+      selectReference(sharedReferences.reviewedReferences(), body);
+    }
+    const { agencyId } = agencyRuntime();
+    const queue = destination === 'platform' ? platformSuggestionQueue : reviewQueue();
+    const actor = destination === 'platform' ? `agency:${agencyId}:staff:${user.id}` : `staff:${user.id}`;
+    return { status: 201, body: queue.submit({ reference: { id: selected.id, contentHash: body.contentHash },
+      sourceCitation: body.sourceCitation, suggestion: body.suggestion, actor }) };
+  });
+  const requireReviewer = (user) => {
+    if (user.role !== 'admin' && !canPublishAgencyReferences(agencyRuntime(), user)) {
+      throw new AppError(403, 'policy_reviewer_required', 'Only authorized agency policy reviewers can review correction suggestions.');
+    }
+  };
+  route('GET', suggestions, async (_match, _request, user) => {
+    requireReviewer(user);
+    return { status: 200, body: { suggestions: reviewQueue().list() } };
+  });
+  route('POST', `${suggestions}/([a-f0-9-]{36})/review`, async (match, request, user) => {
+    requireReviewer(user);
+    if (Object.keys(await readJson(request)).length) {
+      throw new AppError(400, 'invalid_reference_suggestion_review', 'Do not send additional fields when marking a suggestion reviewed.');
+    }
+    return { status: 200, body: reviewQueue().review(match[1], `staff:${user.id}`) };
+  });
+
+  adminRoute('POST', `${coverage}/preview`, async (_match, request) => {
+    const body = await readJson(request);
+    const allowed = ['referenceId', 'contentHash', 'from', 'through'];
+    if (Object.keys(body).some((key) => !allowed.includes(key)) || typeof body.referenceId !== 'string'
+      || typeof body.contentHash !== 'string' || !/^[a-f0-9]{64}$/.test(body.contentHash)
+      || !validPolicyDate(body.from) || !validPolicyDate(body.through) || body.from > body.through) {
+      throw new AppError(400, 'invalid_reference_coverage_preview', 'Choose a reviewed reference and enter a valid inclusive date range.');
+    }
+    const { referenceId, from, through } = body;
+    const active = agencyReferences();
+    const selected = selectReference(active, body);
+    const prior = active.filter((row) => selectorKey(row.program, row) === selectorKey(selected.program, selected));
+    const proposed = prior.map((row) => row.id === referenceId ? { ...row, from, through } : row);
+    return { status: 200, body: compareProgramReferenceCoverage({ prior, proposed }) };
+  });
+}

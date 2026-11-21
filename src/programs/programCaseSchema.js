@@ -1,3 +1,13 @@
+export const PROGRAM_REFERENCE_SUGGESTION_SCHEMA = `
+CREATE TABLE IF NOT EXISTS program_reference_suggestions (
+  id TEXT PRIMARY KEY, agency_id TEXT NOT NULL, reference_id TEXT NOT NULL, reference_hash TEXT NOT NULL,
+  source_citation TEXT NOT NULL, suggestion TEXT NOT NULL, staff_id TEXT NOT NULL, submitted_at TEXT NOT NULL,
+  reviewed_at TEXT, reviewer_id TEXT
+) STRICT;
+CREATE INDEX IF NOT EXISTS program_reference_suggestions_queue
+  ON program_reference_suggestions(agency_id, reviewed_at, submitted_at);
+`;
+
 export const PROGRAM_CASE_SCHEMA = `
 CREATE TABLE IF NOT EXISTS program_cases (
   id TEXT PRIMARY KEY,
@@ -64,6 +74,7 @@ CREATE TABLE IF NOT EXISTS program_case_partner_evidence (
   UNIQUE(agency_id,partner_id,record_id)
 );
 CREATE INDEX IF NOT EXISTS program_partner_case ON program_case_partner_evidence(agency_id,case_id);
+${PROGRAM_REFERENCE_SUGGESTION_SCHEMA}
 CREATE TABLE IF NOT EXISTS program_policy_versions (
   id TEXT PRIMARY KEY, agency_id TEXT NOT NULL, package_id TEXT NOT NULL, package_hash TEXT NOT NULL,
   label TEXT NOT NULL, effective_from TEXT NOT NULL, effective_to TEXT,

@@ -17,7 +17,7 @@ export function agencyEntryUrl(agency, request) {
 
 export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, workspacePreferences, platformIdentity,
   readJson, readCookie, sessionCookie, staffAuthMode, platformOwner, platformCookie, personCookie, applicantCookie, staffCookie,
-  sharedPreview = () => false }) {
+  sharedPreview = () => false, sharedPolicyPublisher = () => false }) {
   publicRoute('GET', '/api/entry', async (_match, request) => {
     const identity = staffAuthMode === 'clerk' ? request.staffClerkId : null;
     const owner = Boolean(platformIdentity(request));
@@ -33,6 +33,7 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     if (saved && !valid && !owner) workspacePreferences.forget(identity);
     return { status: 200, body: {
       staffAuthProvider: staffAuthMode, clerkSignedIn: Boolean(identity), isPlatformOwner: owner,
+      canPublishSharedPolicy: owner || Boolean(identity && sharedPolicyPublisher(identity)),
       sharedPreview: sharedPreview(request),
       currentAgencyId: runtimeForRequest()?.agencyId ?? null,
       membership: membership ? { role: membership.role, isOwner: Boolean(membership.isOwner) } : null,

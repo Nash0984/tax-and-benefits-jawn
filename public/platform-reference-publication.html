@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared reference publishing</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/program-policy.css">
+</head>
+<body>
+  <a class="pp-skip" href="#policy-main">Skip to reference publishing</a>
+  <header class="banner">
+    <div class="banner-inner">
+      <div class="banner-title">Platform policy</div>
+      <nav class="banner-tools" aria-label="Platform navigation">
+        <a class="banner-link" href="/">Home</a>
+        <a class="banner-link" href="/platform-owner.html">Platform owner</a>
+        <button type="button" class="usa-button usa-button--outline usa-button--inverse banner-button" id="sign-out" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+  <main id="policy-main" class="policy-control-page" tabindex="-1">
+    <section class="pp-panel pp-coverage" aria-labelledby="publication-heading">
+      <h1 id="publication-heading">Shared reference publishing</h1>
+      <p>These versions can apply across agencies. Check the dates and citation before publishing. An agency’s own reviewed table stays in effect for its scope.</p>
+      <div id="shared-publication" aria-live="polite"><p>Checking publishing access…</p></div>
+    </section>
+    <section class="pp-panel pp-coverage" aria-labelledby="shared-review-heading" id="shared-review" hidden>
+      <h2 id="shared-review-heading">Shared rule correction suggestions</h2>
+      <div id="shared-review-content"></div>
+    </section>
+    <section class="pp-panel pp-coverage" aria-labelledby="publishers-heading" id="shared-publishers" hidden>
+      <h2 id="publishers-heading">Manage shared policy publishers</h2>
+      <p>Only the platform owner can grant or remove this access. It does not grant access to agency records or platform-owner tools.</p>
+      <div id="shared-publishers-content"></div>
+    </section>
+  </main>
+  <script type="module" src="/platform-reference-publication.js"></script>
+</body>
+</html>

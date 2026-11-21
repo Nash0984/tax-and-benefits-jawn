@@ -8,11 +8,11 @@ See [rules engine standards](rules-engine-standards.md) for the technical archit
 
 - The two version-pinned `seedProgramParameters.ts` files indexed by the platform source registry yielded 103 candidate records. The [import index](../../rules/parameter-candidates/index.json) records paths, row counts and hashes; the importer parses their data without executing donor code or replaying a migration. The donor label `approved` is preserved as a source claim, not imported as approval.
 - The platform owner can open **Rules and provenance registry → View staged program parameters**. The candidate store is separate from the verified release store. No case, staff policy authoring action, or solver reads candidate data for execution. The Drive reference archive contains a separate comparison service, not another approved parameter table; it was not run or deployed.
-- A release is reviewed in code against primary sources. A release defines each parameter's exact scope, units and covered dates. Same-date matches from more than one released version are reported as ambiguous, never ordered by most recently added. Coverage dates used for a finite implementation are not claims that the underlying legislation or policy expired.
+- A release is reviewed against a cited primary source. It defines each parameter's exact scope, units and covered dates. Same-date matches from more than one released version are reported as ambiguous, never ordered by most recently added. Coverage dates used for a finite implementation are not claims that the underlying legislation or policy expired.
 - Cases retain the exact release IDs and hashes in the existing policy binding and proof records. A new case binds the matching set, when available. After a release change an operator must bind the currently applicable version before a new review; prior proofs and decisions stay retained. Changes or renewals use their own effective date. No missing table is replaced by another jurisdiction, an older year, or a federal number.
 - Before binding a replacement, staff can compare its covered dates, primary sources, and the rule values selected by the saved case facts against the bound version. A date without released coverage has no replacement to bind. Missing inputs are not changes, and a comparison is not an evaluation or decision. Binding reopens the review without changing the historical record.
 
-## Verified checks and limits
+## Initial reviewed checks and limits
 
 | Program check | Covered period and scope | Primary authority and limits |
 | --- | --- | --- |
@@ -25,6 +25,30 @@ See [rules engine standards](rules-engine-standards.md) for the technical archit
 
 Federal CTC uses a federal-only release. Philadelphia uses independent Pennsylvania and city records, not federal income guidelines. LIHEAP needs both its federal state-plan authority and the actual state table. Lifeline uses a federal regulation and the separate published geographic table; a state law is not implied. Unsupported seed programs, dates, filing situations and jurisdictions remain evidence, not verified coverage.
 
+## Publish reviewed reference tables without changing code
+
+- **Agency:** Open **Program policy versions → Publish this agency’s reviewed tables**. An agency administrator can publish directly or use **Manage agency policy publishers** to grant or revoke this permission for an existing staff member. A grant does not give access to other administrator functions. Agency publication is limited to applicable state and local tables in the signed-in agency's own store.
+- **Shared:** Open **Shared reference publishing** from the signed-in workspace or the platform owner's **Rules and provenance registry**. The platform owner can grant or revoke the narrow publishing permission for an existing account with a verified primary sign-in email. Shared publication does not give access to agency case records, and ordinary agency publication cannot change shared tables.
+- **Review:** Choose a table and add a new period or replace the selected period. Enter the dates, values, primary citation and change reason. Preview the exact change before confirming publication. New overlaps block publication. New gaps must be corrected or explicitly confirmed for the exact reported dates and recorded reason. Changing a value, reason or date after preview requires a fresh preview. Review and publication are separate actions; a preview never changes the active table.
+- **Storage:** The initial reviewed tables in the repository are the starting data. The app stores and audits subsequent publications in the existing shared or agency database. Before the first local publication of a selector, an agency uses the shared schedule for that selector. Afterward the agency's entire reviewed schedule for that selector takes precedence; later shared changes cannot overwrite it or fill its deliberate gaps. Case bindings and earlier proof snapshots are not rewritten. No code edit is needed to update the dates or values of an existing supported selector.
+- **Corrections:** Eligibility staff can choose **Suggest rule correction** from **Program cases**, cite a source, and flag a specific reviewed version. The default destination is the staff member's own agency; staff can explicitly send a concern about a shared table to platform policy reviewers instead. Acknowledgment does not change a table. Submit only policy information, never case or household details.
+
+## Check a change to the repository's starting tables
+
+The GitHub repository standards workflow checks changes to the initial tables on the merged pull-request result against its base parent, and on pushes to `main` against the previous branch revision. This check is separate from publication in the app. To run the repository check locally:
+
+```sh
+git worktree add --detach ../program-reference-baseline <prior-reviewed-commit>
+npm run references:check -- ../program-reference-baseline
+git worktree remove ../program-reference-baseline
+```
+
+The report compares the exact program, parameter key, authority layer, jurisdiction, and units used by the evaluator. It lists the outer review windows before and after (not a promise of continuous coverage), then prints any new gaps or overlapping versions with inclusive dates and the current workflows that request the selector. A gap means the proposal removes dates already covered by a row, or leaves newly unfilled dates *between* proposed rows. Removing an entire selector counts as lost coverage. Adjacent fiscal years or tax years join without a gap, and unchanged dates outside the review windows do not require a new review. The check does not infer that a rule expired, predict the next release date, or decide eligibility.
+
+If a gap is deliberate (for example, a newly documented review cutoff or an intentional withdrawal), add a new entry in [`program-reference-coverage-exclusions.json`](../../config/program-reference-coverage-exclusions.json) in the same reviewed change. Include a unique `id`, the exact `program`, `key`, `layer`, `jurisdiction`, and `basis` from the report, the exact inclusive `from` and `through` dates, and a `reason` describing the source or review decision. Prior entries remain in the record and cannot excuse a gap introduced by a later release. Newly added exclusions that do not match a reported gap fail the check, as do unreviewed gaps and all newly introduced overlaps. Exclusions do not make those dates executable.
+
+Use `npm run --silent references:check -- ../program-reference-baseline --json` for a machine-readable report. Exit status `1` means the comparison needs review; `2` means the check could not run with the supplied inputs. Use a prior release checkout, not archived database rows: the archive contains withdrawn versions that are not executable. The checker reads only code and coverage review records; it does not update the database or publish a release.
+
 ## Verification
 
-Run `node --test tests/programReferenceWorkflows.test.js tests/platformAuthorityRegistry.test.js`. These tests exercise the case solver and binding paths, including a release replacement that changes a check for unchanged case facts, the date cutover, the same income above one state limit and below another, distinct tax and service results, restricted owner access, and rejection of ambiguous or expired values.
+Run `node --test tests/programReferenceCoverage.test.js tests/programReferenceAdmin.test.js tests/programReferencePublication.test.js tests/programReferenceWorkflows.test.js tests/platformAuthorityRegistry.test.js`. These tests exercise release coverage, publishing permissions and correction routes, the case solver and binding paths, the date cutover, and rejection of ambiguous or expired values.

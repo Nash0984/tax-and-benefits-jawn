@@ -304,6 +304,7 @@ async function staffStart() {
     applyAgencyBranding(session, { pageLabel: 'Program cases' });
     document.getElementById('caseworker-name').textContent = session.user?.name || session.user?.email || '';
     document.getElementById('policy-link').hidden = false;
+    document.getElementById('rule-correction-link').hidden = false;
     if (!staffSignoutWired) {
       signOut.addEventListener('click', () => { lifecycleQueueSelection = {}; });
       wireSignOut(signOut);

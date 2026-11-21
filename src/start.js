@@ -139,6 +139,7 @@ const sendStaffInvite = createResendStaffInviteSender();
 const application = createServer({
   jurisdictionIncomeSources,
   programReferenceStore,
+  platformReferenceDb: platformDb,
   tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
   developmentPreviewStorage: createDevelopmentPreviewStorage({ db: platformDb }),
   vitaScreening,
@@ -162,6 +163,13 @@ const application = createServer({
     const identity = await clerkClient.users.getUser(clerkId);
     const primary = identity.emailAddresses.find((address) => address.id === identity.primaryEmailAddressId);
     return primary?.verification?.status === 'verified' ? primary.emailAddress : null;
+  },
+  findVerifiedClerkAccount: async (email) => {
+    const { data } = await clerkClient.users.getUserList({ emailAddress: [email], limit: 2 });
+    const matches = data.filter((identity) => identity.emailAddresses.some((address) =>
+      address.id === identity.primaryEmailAddressId && address.verification?.status === 'verified'
+      && address.emailAddress.toLowerCase() === email));
+    return matches.length === 1 ? matches[0].id : null;
   },
 });
 for (const tenant of tenants) tenant.server = application;

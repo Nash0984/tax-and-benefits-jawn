@@ -10,11 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Check reviewed program reference dates before release
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            prior=$(git rev-parse HEAD^1)
+          else
+            prior=${PUSH_BEFORE:?Missing prior release revision}
+          fi
+          git worktree add --detach "$RUNNER_TEMP/program-reference-baseline" "$prior"
+          npm run references:check -- "$RUNNER_TEMP/program-reference-baseline"
       - run: npm run standards:check
       - run: node --test tests/fileStandards.test.js tests/documentationConsistency.test.js tests/repositoryHealth.test.js tests/uiScreenCoverage.test.js tests/publicJurisdictionDiscovery.test.js
       - run: npm run build

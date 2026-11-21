@@ -6,6 +6,10 @@ import { PROGRAM_REFERENCES } from './programReferenceData.js';
 export const validPolicyDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 
+// This order also binds the exact-match SQL query below.
+export const programReferenceSelector = (program, { key, layer, jurisdiction, basis }) =>
+  [program, key, layer, jurisdiction, basis];
+
 const registryUrl = new URL('../../rules/parameter-candidates/index.json', import.meta.url);
 export function loadParameterCandidates() {
   const index = JSON.parse(readFileSync(registryUrl, 'utf8'));
@@ -40,7 +44,9 @@ const referenceValueCount = {
 };
 
 function validReference(reference) {
-  return /^[a-z0-9-]+$/.test(reference.id) && /^[A-Z_]+$/.test(reference.program)
+  return reference && ['id', 'program', 'key', 'layer', 'jurisdiction', 'basis'].every((field) => typeof reference[field] === 'string')
+    && /^[a-z0-9-]+$/.test(reference.id)
+    && /^[A-Z_]+$/.test(reference.program)
     && /^[a-z-]+$/.test(reference.key) && /^[a-z0-9-]+$/.test(reference.basis)
     && ['federal', 'federal-area', 'state', 'city'].includes(reference.layer)
     && /^[A-Z-]+$/.test(reference.jurisdiction) && (reference.layer === 'federal') === (reference.jurisdiction === 'US')
@@ -50,7 +56,18 @@ function validReference(reference) {
     && validAuthority(reference.authority);
 }
 
+export function validateProgramReferences(references) {
+  if (!Array.isArray(references)) throw new TypeError('Expected a list of verified program references.');
+  const ids = new Set();
+  for (const reference of references) {
+    if (!validReference(reference)) throw new TypeError(`Invalid verified program reference: ${reference?.id ?? '(missing ID)'}.`);
+    if (ids.has(reference.id)) throw new TypeError(`Duplicate verified program reference ID: ${reference.id}.`);
+    ids.add(reference.id);
+  }
+}
+
 export function createProgramReferenceStore(db, { references = PROGRAM_REFERENCES, candidates = loadParameterCandidates() } = {}) {
+  validateProgramReferences(references);
   db.exec(`
     CREATE TABLE IF NOT EXISTS program_parameter_candidate_batches (
       id TEXT PRIMARY KEY, content_hash TEXT NOT NULL, payload TEXT NOT NULL CHECK(json_valid(payload))
@@ -82,19 +99,27 @@ export function createProgramReferenceStore(db, { references = PROGRAM_REFERENCE
       retain(candidateById, id, candidate, (hash, payload) => insertCandidates.run(id, hash, payload));
     }
     for (const reference of references) {
-      if (!validReference(reference)) throw new TypeError(`Invalid verified program reference: ${reference.id}.`);
       const { id, program, key, layer, jurisdiction, basis, from, through } = reference;
       retain(byId, id, reference, (hash, payload) => insert.run(id, program, key, layer, jurisdiction, basis, from, through, hash, payload));
     }
   });
-  // Only releases in the reviewed code version may execute. Retained versions
-  // remain available as evidence even when a later code release withdraws one.
+  // These reviewed bootstrap records are distinct from the retained archive.
+  // Publisher-managed releases can replace a selector outside this base store.
   const published = new Map(references.map((row) => [row.id, evidenceHash(row)]));
+  function reviewedReferences() {
+    return [...published].map(([id, hash]) => {
+      const row = byId.get(id);
+      if (!row || row.content_hash !== hash || fingerprint(row) !== hash) {
+        throw new TypeError('Reviewed program reference integrity check failed.');
+      }
+      return JSON.parse(row.payload);
+    });
+  }
   const select = db.prepare(`SELECT id,content_hash,payload FROM verified_program_references
     WHERE program=? AND parameter=? AND layer=? AND jurisdiction=? AND basis=?`);
   function resolve(program, selector, date) {
     if (!validPolicyDate(date)) return { status: 'invalid_date' };
-    const matching = select.all(program, selector.key, selector.layer, selector.jurisdiction, selector.basis)
+    const matching = select.all(...programReferenceSelector(program, selector))
       .filter((row) => published.has(row.id));
     if (!matching.length) return { status: 'missing_reference' };
     const records = [];
@@ -115,5 +140,5 @@ export function createProgramReferenceStore(db, { references = PROGRAM_REFERENCE
     if (batches.some((row) => fingerprint(row) !== row.content_hash)) throw new TypeError('Program parameter candidate integrity check failed.');
     return { status: 'candidate_only', batches: batches.map((row) => JSON.parse(row.payload)) };
   }
-  return { resolve, staged };
+  return { resolve, staged, reviewedReferences };
 }

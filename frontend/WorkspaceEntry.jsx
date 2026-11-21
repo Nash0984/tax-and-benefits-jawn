@@ -185,6 +185,15 @@ export default function WorkspaceEntry() {
 
       {entry?.isPlatformOwner && entry?.sharedPreview && <OwnerDevelopmentAccounts />}
 
+      {entry?.canPublishSharedPolicy && (
+        <section className="workspace-entry box" aria-labelledby="shared-policy-heading">
+          <p className="workspace-entry-label">Platform policy</p>
+          <h2 id="shared-policy-heading">Shared reference publishing</h2>
+          <p>Review corrections and check the dates of shared rule tables before publishing.</p>
+          <a className="usa-button button" href="/platform-reference-publication.html">Open shared policy publishing</a>
+        </section>
+      )}
+
       {isSignedIn ? <section className="workspace-entry workspace-account box" aria-labelledby="identity-heading">
         <p className="workspace-entry-label">Signed in as</p>
         <h2 id="identity-heading">{displayIdentity(user)}</h2>

@@ -276,6 +276,8 @@ export function ruleSourceRegistrySection() {
       h('span', {}, 'This register records evidence and code references, not agency determinations. Review current primary sources and test rule transfers before activating policy through the agency’s policy controls.')),
     h('p', { class: 'owner-section-copy' }, h('a', { href: '/api/platform/program-parameter-candidates' },
       'View staged program parameters (JSON)'), ' · Imported values, dates, and source status are retained for review and are not executable.'),
+    h('p', { class: 'owner-section-copy' }, h('a', { href: '/platform-reference-publication.html' },
+      'Publish shared reviewed reference tables'), ' · Preview dates and publish cited replacements separately from candidate evidence.'),
     filterForm,
     status,
     content,
