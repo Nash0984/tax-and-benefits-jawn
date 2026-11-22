@@ -70,6 +70,7 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
           compilerVersion: evidence.compilerVersion, providerRevision: settings.revision, llmEnabled: provider.enabled });
       });
       const solved = await solver({ kind: 'portfolio', facts: { values: facts }, rules: { encodings: packageValue.encodings } });
+      store.find(id);
       if (solved.status !== 'sat' || solved.uniqueness !== 'unsat' || !solved.proof
         || !packageValue.encodings.every((_rule, index) => [0, 1].includes(solved.model?.[`portfolio_check_${index}`]))) {
         throw new AppError(503, 'program_solver_inconclusive', 'The solver could not prove a unique result. No decision was made.');

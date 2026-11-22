@@ -66,7 +66,7 @@ function applicantSnapshot(snapshot) {
   };
 }
 
-export function createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, solver = runZ3 }) {
+export function createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, access, solver = runZ3 }) {
   const now = () => clock().toISOString();
   const actorFor = (user) => `staff:${user.id}`;
   const findEvent = (caseId, eventId) => {
@@ -206,6 +206,11 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     }
     const conditions = ['e.agency_id=?', 'c.agency_id=?'];
     const params = [agencyId, agencyId];
+    const programs = access?.currentCodes();
+    if (programs != null) {
+      conditions.push('UPPER(c.program_code) IN (SELECT value FROM json_each(?))');
+      params.push(JSON.stringify(programs));
+    }
     if (status !== 'all') { conditions.push('e.status=?'); params.push(status); }
     if (due === 'missing') conditions.push('e.due_on IS NULL');
     if (due === 'past' || due === 'current') {
@@ -498,6 +503,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     });
     try {
       const solved = await solver({ kind: 'portfolio', facts: { values: facts }, rules: { encodings: pkg.encodings } });
+      store.find(caseId); // Recheck the assignment after the solver has run.
       if (solved.status !== 'sat' || solved.uniqueness !== 'unsat' || !solved.proof
         || !pkg.encodings.every((_rule, index) => [0, 1].includes(solved.model?.[`portfolio_check_${index}`]))) {
         fail(503, 'program_solver_inconclusive', 'The source-encoded check could not prove a unique result. No decision was made.');

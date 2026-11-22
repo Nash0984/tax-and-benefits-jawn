@@ -96,6 +96,12 @@ test('program-specific applicant facts reach staff evaluation, explicit decision
   const retried = await app.call(`${path}/submit`, { method: 'POST', body: submitBody });
   assert.equal(retried.status, 200, retried.text);
   assert.equal(retried.json.submissions.length, 1);
+  const packetReader = (await app.signIn('worker')).cookie;
+  assert.equal((await app.call(path, { as: packetReader })).json.submissions.length, 1);
+  assert.equal((await app.call('/api/admin/staff/worker/program-access', {
+    method: 'PATCH', body: { programCode: view.programCode, granted: false },
+  })).status, 200);
+  assert.equal((await app.call(path, { as: packetReader })).status, 404, 'retained submission packets follow the case assignment');
   const changed = await app.call(`${path}/facts`, { method: 'PUT', body: { version: view.version, facts: { ...facts, magiIncome: 200000 } } });
   assert.equal(changed.status, 200, changed.text);
   assert.equal(changed.json.decision, null);
@@ -178,6 +184,14 @@ test('signed partner evidence is program-bound, consent-gated, staff-reviewed, c
   const saved = await app.call(`${path}/facts`, { method: 'PUT', body: { version: view.version,
     facts: { magiIncome: 0, federalPovertyLevel: 100000 } } });
   view = saved.json;
+  const worker = (await app.signIn('worker')).cookie;
+  assert.equal((await app.call('/api/admin/staff/worker/program-access', {
+    method: 'PATCH', body: { programCode: view.programCode, granted: false },
+  })).status, 200);
+  assert.equal((await app.call(`${path}/partner-evidence/${received.json.id}/review`, { method: 'POST', as: worker, body: {
+    version: view.version, status: 'approved', applyAssertions: true, note: 'Reviewed signed synthetic income source.',
+  } })).status, 404);
+  assert.deepEqual((await app.call('/api/admin/consents?status=all', { as: worker })).json.consents, []);
   const reviewed = await app.call(`${path}/partner-evidence/${received.json.id}/review`, { method: 'POST', body: {
     version: view.version, status: 'approved', applyAssertions: true, note: 'Reviewed signed synthetic income source.', } });
   assert.equal(reviewed.status, 200, reviewed.text); view = reviewed.json;

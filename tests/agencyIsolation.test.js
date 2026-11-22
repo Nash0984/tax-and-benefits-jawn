@@ -62,6 +62,8 @@ function tenant({ agencyId, hostname, displayName, householdName, primaryColor }
     role: 'caseworker',
     password: TEST_PASSWORD,
   }, 'test setup');
+  db.prepare(`INSERT INTO staff_program_assignments(agency_id,staff_id,program_code)
+    SELECT ?,id,'SNAP' FROM staff_users`).run(agencyId);
   const hostnames = [hostname];
   const server = createServer({
     tenants: [{

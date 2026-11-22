@@ -243,7 +243,9 @@ function renderStartPanel() {
   if (packages.some((pkg) => pkg.id === preselectedPackageId)) choices.value = preselectedPackageId;
   const packageSearch = h('input', { class: 'input input-wide', id: 'package-search', type: 'search', maxlength: '100',
     placeholder: 'Filter by program or jurisdiction' });
-  const packageCount = h('p', { class: 'hint', role: 'status' }, `${packages.length} current rule sources available`);
+  const packageCount = h('p', { class: 'hint', role: 'status' }, packages.length
+    ? `${packages.length} current rule sources available`
+    : 'No assigned programs have a current source package available to start a case.');
   packageSearch.addEventListener('input', () => {
     const selected = choices.value;
     const query = packageSearch.value.trim().toLocaleLowerCase();
@@ -320,7 +322,8 @@ function renderStartPanel() {
 
 async function loadCatalog() {
   const response = await api('/api/program-cases/catalog');
-  catalog = response || { packages: [] };
+  const assigned = new Set(response.assignedProgramCodes || []);
+  catalog = { ...response, packages: response.packages.filter(({ programCode }) => assigned.has(programCode.toUpperCase())) };
 }
 
 async function staffStart() {

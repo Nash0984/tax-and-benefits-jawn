@@ -28,6 +28,7 @@ const directory = createStaffManagementDirectory({
   updateStatus,
   saveDetails,
   issueInvite: issueStaffInvite,
+  changeProgram,
 });
 
 function clearNotice() {
@@ -62,6 +63,7 @@ async function loadStaff() {
   try {
     const result = await api('/api/admin/staff');
     state.staff = Array.isArray(result?.staff) ? result.staff : [];
+    state.assignablePrograms = result.assignablePrograms || [];
     state.loading = false;
     state.pendingDisable = null;
     renderList();
@@ -125,6 +127,23 @@ async function updateStatus(username, disabled) {
   } finally {
     setBusy(false);
     pageNotice.focus();
+  }
+}
+
+async function changeProgram(username, programCode, granted) {
+  if (!programCode || state.busy) return;
+  setBusy(true);
+  try {
+    await api(`/api/admin/staff/${encodeURIComponent(username)}/program-access`, {
+      method: 'PATCH', body: { programCode, granted },
+    });
+    await loadStaff();
+    void refreshHistorySafely();
+    showNotice('success', granted ? 'Program assigned' : 'Program assignment removed', `${programCode} · @${username}`);
+  } catch (error) {
+    showNotice('error', 'Could not change program access', error.message || 'Try again.');
+  } finally {
+    setBusy(false);
   }
 }
 

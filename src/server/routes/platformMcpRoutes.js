@@ -4,9 +4,9 @@ import { exactProgramInput } from '../../programs/programCaseStore.js';
 const tools = [
   { name: 'list_program_packages', description: 'Inspect source-pinned policy packages, citations, required inputs and mapping status. Counts are not verified legal coverage.',
     inputSchema: { type: 'object', properties: { programCode: { type: 'string' }, jurisdictionCode: { type: 'string' }, offset: { type: 'integer', minimum: 0 }, limit: { type: 'integer', minimum: 1, maximum: 50 } }, additionalProperties: false } },
-  { name: 'list_program_cases', description: 'List program-specific cases in the authenticated agency. No cross-program household data is copied.',
+  { name: 'list_program_cases', description: 'List cases only in programs assigned to the authenticated staff member.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
-  { name: 'read_program_case', description: 'Read a case, source versions, human decisions and retained evaluation evidence in the authenticated agency.',
+  { name: 'read_program_case', description: 'Read retained case evidence only within an assigned program.',
     inputSchema: { type: 'object', properties: { caseId: { type: 'string' } }, required: ['caseId'], additionalProperties: false } },
   { name: 'evaluate_program_case', description: 'Explicitly reevaluate saved case facts with the shared Z3 engine and agency-controlled audited LLM assistance. Writes evaluation evidence, increments the case version and invalidates prior approval. Never makes a human decision or submits an application.',
     inputSchema: { type: 'object', properties: { caseId: { type: 'string' }, version: { type: 'integer', minimum: 1 } }, required: ['caseId', 'version'], additionalProperties: false },
@@ -64,7 +64,7 @@ export function registerPlatformMcpRoutes({ route, cases, readJson }) {
       } else {
         exactProgramInput(args, params.name === 'read_program_case' ? ['caseId'] : ['caseId', 'version']);
         if (!validCaseId(args.caseId)) throw new AppError(400, 'invalid_program_case', 'Use a valid case identifier.');
-        value = params.name === 'read_program_case' ? cases.read(args.caseId)
+        value = params.name === 'read_program_case' ? cases.read(args.caseId, user)
           : await cases.evaluate(args.caseId, { version: args.version }, user);
       }
       cases.recordMcpAction(tool, args, user, 'completed');

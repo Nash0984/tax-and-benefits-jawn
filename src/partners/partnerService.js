@@ -52,7 +52,8 @@ function isValidDate(text) {
 
 export const DEFAULT_PARTNER_LIMITS = { attemptsPerMinute: 600, refusalsLoggedPerMinute: 20 };
 
-export function createPartnerService({ db, rules, clock = () => new Date(), limits = {} }) {
+export function createPartnerService({ db, rules, clock = () => new Date(), limits = {}, agencyId,
+  isProgramCasePerson = () => false }) {
   const now = () => clock().toISOString();
   const cap = { ...DEFAULT_PARTNER_LIMITS, ...limits };
   // Every attempt counts, accepted or refused, by the partner ID the sender claims. A partner sending a whole sheet stays well under it.
@@ -241,6 +242,7 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
       partner = db.prepare('SELECT * FROM partners WHERE id = ?').get(record.partnerId);
       if (!partner) throw reject(401, 'partner_not_found', 'That partner is not registered.');
       checkSignature(partner, record, signature);
+      if (isProgramCasePerson(record.personId)) throw reject(403, 'partner_program_channel_required', 'Use the evidence channel for this program case.');
       if (partner.status !== 'approved') throw reject(403, 'partner_suspended', 'This partner is suspended and cannot send records.');
       if (!rule.allowedTypes.includes(partner.partner_type)) {
         throw reject(403, 'not_allowed_for_partner_type', `A ${partner.partner_type} partner cannot send this kind of record.`);
@@ -379,9 +381,11 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
     const rows = db
       .prepare(
         `SELECT r.*, p.name AS partner_name, p.partner_type AS partner_type FROM partner_records r JOIN partners p ON p.id = r.partner_id
-         WHERE (? = 'all' OR r.review_status = ?) ORDER BY r.received_at ASC, r.id ASC LIMIT 500`,
+         WHERE (? = 'all' OR r.review_status = ?) AND NOT EXISTS
+           (SELECT 1 FROM program_cases c WHERE c.agency_id=? AND c.person_id=r.person_id)
+         ORDER BY r.received_at ASC, r.id ASC LIMIT 500`,
       )
-      .all(status, status);
+      .all(status, status, agencyId ?? '');
     return { status, records: rows.map(describeRow) };
   }
 
@@ -394,7 +398,7 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
     if (cleanNote.length > 500) throw reject(400, 'invalid_value', 'The note is 500 characters or fewer.');
     if (decision === 'decline' && cleanNote === '') throw reject(400, 'note_required', 'Say why the record is declined.');
     const row = db.prepare('SELECT * FROM partner_records WHERE partner_id = ? AND record_id = ?').get(partnerId, recordId);
-    if (!row) throw reject(404, 'record_not_found', 'No such record.');
+    if (!row || isProgramCasePerson(row.person_id)) throw reject(404, 'record_not_found', 'No such record.');
     if (row.review_status !== 'pending') throw reject(409, 'already_reviewed', `This record was already ${row.review_status}.`);
     return withTransaction(db, () => {
       const at = now();
@@ -440,7 +444,7 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
   }
 
   // Active consents across all people, so staff can see which ones end soon. Only the newest consent per person and partner counts.
-  function listConsents(status = 'ending_soon') {
+  function listConsents(status = 'ending_soon', canAccessPerson = () => true) {
     const wanted = ['active', 'ending_soon', 'expired', 'revoked', 'all'];
     if (!wanted.includes(status)) throw reject(400, 'invalid_value', `status must be one of: ${wanted.join(', ')}.`);
 
@@ -448,7 +452,7 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
     const soon = new Date(clock().getTime() + CONSENT_SOON_DAYS * DAY_MS).toISOString();
     const rows = db.prepare('SELECT c.*, p.name AS partner_name FROM partner_consents c JOIN partners p ON p.id = c.partner_id ORDER BY c.id ASC').all();
     const newest = new Map(rows.map((row) => [`${row.person_id}:${row.partner_id}`, row]));
-    const all = [...newest.values()].map((row) => {
+    const all = [...newest.values()].filter((row) => canAccessPerson(row.person_id)).map((row) => {
       let currentStatus = 'active';
       if (row.revoked_at !== null) currentStatus = 'revoked';
       else if (!(row.expires_at > at)) currentStatus = 'expired';

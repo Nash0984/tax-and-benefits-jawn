@@ -66,6 +66,19 @@ test('versioned notice review, resident history, local receipt and appeal handof
   assert.equal(submit.status, 200, submit.text);
   assert.equal(submit.json.revisions[0].status, 'in_review');
   const reviewer = await app.signIn('worker', TEST_PASSWORD);
+  const otherCase = await createDecidedCase(app);
+  const reviewInput = { revision: 1, decision: 'reject', note: 'Clarify the synthetic review text before approval.' };
+  assert.equal((await app.call(`/api/program-cases/${otherCase.id}/notices/${notice.id}/review`, {
+    method: 'POST', as: reviewer.cookie, body: reviewInput,
+  })).status, 404, 'a notice cannot be reviewed through another case, even in the same program');
+  const assign = (granted) => app.call('/api/admin/staff/worker/program-access', {
+    method: 'PATCH', body: { programCode: view.programCode, granted },
+  });
+  assert.equal((await assign(false)).status, 200);
+  assert.equal((await app.call(`${casePath}/notices/${notice.id}/review`, {
+    method: 'POST', as: reviewer.cookie, body: reviewInput,
+  })).status, 404);
+  assert.equal((await assign(true)).status, 200);
   const rejected = await app.call(`${casePath}/notices/${notice.id}/review`, {
     method: 'POST', as: reviewer.cookie,
     body: { revision: 1, decision: 'reject', note: 'Clarify the synthetic review text before approval.' },
@@ -166,6 +179,12 @@ test('versioned notice review, resident history, local receipt and appeal handof
   assert.equal(appeal.json.appealDeadlineOn, '2026-12-06');
   assert.equal(appeal.json.events[0].note.includes('not been filed with a hearing authority'), true);
   assert.equal((await app.call('/api/program-case-appeals')).json.appeals[0].id, appeal.json.id);
+  assert.equal((await assign(false)).status, 200);
+  assert.deepEqual((await app.call('/api/program-case-appeals', { as: reviewer.cookie })).json.appeals, []);
+  assert.equal((await app.call(`/api/program-case-appeals/${appeal.json.id}/review`, {
+    method: 'POST', as: reviewer.cookie, body: { action: 'start_review', note: 'A synthetic scope check does not change the appeal.' },
+  })).status, 404);
+  assert.equal((await assign(true)).status, 200);
   let residentList = await app.call('/api/person/program-cases', { as: resident.cookie });
   assert.equal(residentList.json.cases.find((item) => item.id === view.id).appealStatus, 'review_requested');
 

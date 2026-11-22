@@ -11,6 +11,7 @@ import { createEmployerRecordSource } from '../../src/income/employerRecordSourc
 import { seedSampleCases } from '../../src/seed/seedSampleCases.js';
 import { createServer } from '../../src/server/createServer.js';
 import { createStaffAuth } from '../../src/auth/staffAuth.js';
+import { loadPortfolioCatalog } from '../../src/rules/portfolioCatalog.js';
 import { createAgencyRuntime } from '../../src/eligibility/agencyRuntime.js';
 import { createAgencyInvitationSender } from '../../src/messaging/agencyInvitationSender.js';
 import { seedSyntheticRetentionPolicy } from './syntheticRetentionPolicy.js';
@@ -20,6 +21,12 @@ export const TEST_PASSWORD = 'correct-horse-battery';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const readJson = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
 
+export function seedTestProgramAssignments(db, agencyId, usernames, codes) {
+  const add = db.prepare(`INSERT INTO staff_program_assignments(agency_id,staff_id,program_code)
+    SELECT ?,id,? FROM staff_users WHERE username=? ON CONFLICT DO NOTHING`);
+  for (const username of usernames) for (const code of codes) add.run(agencyId, code.toUpperCase(), username);
+}
+
 export async function startTestServer({
   signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false,
   staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail,
@@ -28,6 +35,7 @@ export async function startTestServer({
   developmentPreviewStorage, developmentSignInIssuer,
   vitaScreening, vitaStoreForAgency, programReferenceStore, platformReferenceDb, findVerifiedClerkAccount,
   seedInvitationSender = true, canApproveInvitationSender = (user) => user.isOwner === true,
+  seedStaffProgramAccess = true,
   supportContentEncryptionKey = 'test-only-inbound-reply-key-material-0123456789',
 } = {}) {
   const db = openDatabase(':memory:');
@@ -38,6 +46,9 @@ export async function startTestServer({
   const staff = createStaffAuth({ db, clock: fixedClock });
   staff.createUser({ username: 'tester', displayName: 'Test Caseworker', role: 'admin', password: TEST_PASSWORD }, 'test setup');
   staff.createUser({ username: 'worker', displayName: 'Plain Caseworker', role: 'caseworker', password: TEST_PASSWORD }, 'test setup');
+  const testPrograms = seedStaffProgramAccess ? ['SNAP', 'MD_SNAP', 'DE_SNAP',
+    ...new Set(loadPortfolioCatalog().list().map(({ programCode }) => programCode))] : [];
+  seedTestProgramAssignments(db, 'synthetic-demo', ['tester', 'worker'], testPrograms);
   const sampleCases = readJson('sample', 'cases.json');
   const sentStaffInvites = [];
   const sendTestStaffInvite = sendStaffInvite ?? Object.assign(
@@ -68,6 +79,7 @@ export async function startTestServer({
         const tenantStaff = createStaffAuth({ db: tenantDb, clock: fixedClock });
         tenantStaff.createUser({ username: 'tester', displayName: `${agency.profile.displayName} Admin`, role: 'admin', password: TEST_PASSWORD }, 'test setup');
         tenantStaff.createUser({ username: 'worker', displayName: `${agency.profile.displayName} Worker`, role: 'caseworker', password: TEST_PASSWORD }, 'test setup');
+        seedTestProgramAssignments(tenantDb, agency.agencyId, ['tester', 'worker'], testPrograms);
         seedSampleCases(tenantDb, sampleCases, { clock: fixedClock });
         if (seedDocumentRetentionPolicy) seedSyntheticRetentionPolicy(tenantDb, agency.agencyId);
       }

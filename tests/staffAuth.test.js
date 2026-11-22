@@ -162,6 +162,10 @@ describe('accounts, temporary passwords and disabling', () => {
     assert.equal((await app.call('/api/auth/password', { method: 'POST', as: cookie, body: { currentPassword: temporary, newPassword: 'short' } })).json.error, 'weak_password');
     assert.equal((await app.call('/api/auth/password', { method: 'POST', as: cookie, body: { currentPassword: temporary, newPassword: 'new.person is my name' } })).json.error, 'weak_password');
     assert.equal((await app.call('/api/auth/password', { method: 'POST', as: cookie, body: { currentPassword: temporary, newPassword: 'a brand new password' } })).status, 200);
+    assert.equal((await app.call('/api/cases', { as: cookie })).json.error, 'staff_program_access_required');
+    assert.equal((await app.call('/api/admin/staff/new.person/program-access', {
+      method: 'PATCH', body: { programCode: 'SNAP', granted: true },
+    })).status, 200);
     assert.equal((await app.call('/api/cases', { as: cookie })).status, 200);
     assert.equal((await app.signIn('new.person', temporary)).status, 401, 'the temporary password stopped working');
   });

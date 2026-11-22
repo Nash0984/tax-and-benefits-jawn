@@ -4,6 +4,7 @@ import { PARTNER_EVALUATION_SCHEMA } from '../rules/partnerEvaluationSchema.js';
 import { migrateProgramCaseSchema } from '../programs/programCaseSchema.js';
 import { QC_CORRECTION_SCHEMA } from '../eligibility/qcCorrectionSchema.js';
 import { migrateBenefitInterviewSchema } from '../resident/benefitInterviewSchema.js';
+import { STAFF_PROGRAM_ACCESS_SCHEMA } from '../auth/staffProgramAccess.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS cases (
@@ -562,6 +563,7 @@ export function openDatabase(path) {
   db.exec('PRAGMA foreign_keys = ON');
   if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
   db.exec(SCHEMA);
+  db.exec(STAFF_PROGRAM_ACCESS_SCHEMA);
   db.exec(SUPPORT_SCHEMA);
   db.exec(PARTNER_EVALUATION_SCHEMA);
   migrateProgramCaseSchema(db);

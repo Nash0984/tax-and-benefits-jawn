@@ -7,6 +7,8 @@ const ACTIONS = {
   'staff.enabled': 'Staff access enabled',
   'staff.disabled': 'Staff access disabled',
   'staff.updated': 'Staff details or role updated',
+  'staff.program_assigned': 'Program assigned',
+  'staff.program_removed': 'Program assignment removed',
 };
 const USERNAME = /^[a-z0-9][a-z0-9._-]{2,31}$/;
 const PAGE_SIZE = 50;
@@ -26,7 +28,8 @@ export function readStaffAccessHistory(db, before = null) {
   const usernameForId = (id) => Number.isSafeInteger(id) && id > 0 ? accountById.get(id)?.username : undefined;
   const history = rows.slice(0, PAGE_SIZE).map((row) => {
     const details = JSON.parse(row.details_json);
-    const targetAccount = row.event === 'staff.clerk_link_issued' || row.event === 'staff.clerk_linked'
+    const programChange = row.event === 'staff.program_assigned' || row.event === 'staff.program_removed';
+    const targetAccount = programChange || row.event === 'staff.clerk_link_issued' || row.event === 'staff.clerk_linked'
       ? usernameForId(details.userId) ?? 'Unavailable account'
       : typeof details.username === 'string' && USERNAME.test(details.username) ? details.username : 'Unavailable account';
     let actor;
@@ -44,7 +47,9 @@ export function readStaffAccessHistory(db, before = null) {
       const matches = legacyActor.all(row.actor, row.actor);
       actor = matches.length === 1 ? matches[0].username : 'Agency operator (legacy record)';
     }
-    return { actor, targetAccount, action: ACTIONS[row.event], timestamp: row.at };
+    const action = programChange && /^[A-Z0-9_ -]{1,80}$/.test(details.programCode)
+      ? `${ACTIONS[row.event]}: ${details.programCode}` : ACTIONS[row.event];
+    return { actor, targetAccount, action, timestamp: row.at };
   });
   return { history, nextBefore: rows.length > PAGE_SIZE ? rows[PAGE_SIZE - 1].seq : null };
 }

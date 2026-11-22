@@ -35,6 +35,7 @@ import { createVitaScreeningPolicy } from '../referrals/vitaScreeningPolicy.js';
 import { createFederalSnapScreeningReferenceStore, createJurisdictionSnapScreeningReferenceReader } from '../rules/snapScreeningReferenceStore.js';
 import { createSnapInterviewPolicy } from '../programs/snapInterviewPolicy.js';
 import { ABSOLUTE_TIMEOUT_MS, createStaffAuth } from '../auth/staffAuth.js';
+import { createStaffProgramAccess } from '../auth/staffProgramAccess.js';
 import { createPersonAuth } from '../auth/personAuth.js';
 import { createApplicantAuth } from '../auth/applicantAuth.js';
 import { createResidentAccounts } from '../resident/residentAccounts.js';
@@ -316,7 +317,9 @@ export function createServer({
     const jurisdictionIncomeRules = jurisdictionIncomeSources && profile.stateCode
       ? createJurisdictionIncomeRules({ db: input.db, agencyId: profile.agencyId, stateCode: profile.stateCode, sourcePack: jurisdictionIncomeSources, clock })
       : null;
-    const partnerService = partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, clock, limits: partnerLimits }) : null;
+    const programAccess = createStaffProgramAccess({ db: input.db, agencyId: profile.agencyId, clock });
+    const partnerService = partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, clock, limits: partnerLimits, agencyId: profile.agencyId,
+      isProgramCasePerson: programAccess.isProgramCasePerson }) : null;
     const partnerEvaluations = partnerService ? createPartnerEvaluationService({
       db: input.db, agencyId: profile.agencyId, partners: partnerService, rules: partnerRules,
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, environment: profile.environment, clock,
@@ -336,10 +339,10 @@ export function createServer({
       db: input.db, agencyId: profile.agencyId, environment: profile.environment,
       agencyStateCode: profile.stateCode, referenceStore,
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth,
-      documentStore: input.documentStore, clock, snapInterviewPolicy,
+      documentStore: input.documentStore, clock, snapInterviewPolicy, access: programAccess,
     });
     const qcCorrections = createQcCorrectionService({ db: input.db, agencyId: profile.agencyId,
-      stateCode: profile.stateCode, enabled: profile.programs.SNAP.enabled, clock });
+      stateCode: profile.stateCode, enabled: profile.programs.SNAP.enabled, clock, programAccess });
     const agencyBranding = createAgencyBranding({
       db: input.db,
       agencyId: profile.agencyId,
@@ -366,6 +369,7 @@ export function createServer({
       partners: partnerService,
       partnerEvaluations,
       programCases,
+      programAccess,
       referenceStore, referenceJournal, referencePublisherGrants,
       applications: createApplicationService({
         db: input.db,
@@ -619,6 +623,10 @@ export function createServer({
   const clerkRoute = (method, pattern, handler) => route(method, pattern, handler, 'clerk');
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
+  const snapRoute = (method, pattern, handler, access = 'staff') => route(method, pattern, (match, request, user) => {
+    if (access === 'staff' || access === 'admin') currentRuntime().programAccess.requireProgram('SNAP');
+    return handler(match, request, user);
+  }, access);
   const idOf = (match) => Number(match[1]);
   registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases: programCases, qcCorrections, agencyRuntime: currentRuntime, readJson,
     readBody, maximumDocumentBytes: MAXIMUM_DOCUMENT_BYTES });
@@ -710,7 +718,7 @@ export function createServer({
   }));
 
   registerApplicantRoutes({
-    route,
+    route: snapRoute,
     publicRoute,
     adminRoute,
     readJson,
@@ -760,6 +768,7 @@ export function createServer({
       branding: currentRuntime().agencyBranding.get(),
       programs: Object.fromEntries(Object.entries(currentRuntime().profile.programs).map(([name, program]) => [name, program.enabled])),
       user,
+      assignedProgramCodes: currentRuntime().programAccess.codesFor(user),
       qcFollowUp: qcCorrections.canOpen(user),
       isPlatformOwner: Boolean(platformIdentity(request)),
       platformAccess: request.platformAccess ? {
@@ -950,7 +959,28 @@ export function createServer({
     return { status: 200, body: { signedOut: true }, headers: { 'set-cookie': sessionCookie('', 0) } };
   }, 'passwordChange');
   route('POST', '/api/auth/password', async (_match, request, user) => ({ status: 200, body: staffAuth.changePassword(user, await readJson(request)) }), 'passwordChange');
-  adminRoute('GET', '/api/admin/staff', async () => ({ status: 200, body: { staff: staffAuth.listUsers() } }));
+  function assignablePrograms() {
+    const runtime = currentRuntime();
+    const choices = new Set(runtime.programCases.programCodes());
+    if (runtime.profile.programs.SNAP.enabled) choices.add('SNAP');
+    for (const { programCode } of runtime.db.prepare('SELECT DISTINCT UPPER(program_code) AS programCode FROM program_cases WHERE agency_id=?')
+      .all(runtime.agencyId)) choices.add(programCode);
+    return [...choices].sort();
+  }
+  adminRoute('GET', '/api/admin/staff', async () => ({
+    status: 200,
+    body: {
+      staff: staffAuth.listUsers().map((account) => ({
+        ...account, programCodes: currentRuntime().programAccess.assignmentsFor(account.id),
+      })),
+      assignablePrograms: assignablePrograms(),
+    },
+  }));
+  adminRoute('PATCH', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/program-access', async (match, request) => {
+    const input = await readJson(request);
+    const actor = authorize('admin', request);
+    return { status: 200, body: currentRuntime().programAccess.change(match[1], input, actor, assignablePrograms()) };
+  });
   registerStaffInvitationSenderRoutes({
     adminRoute, authorize, readJson, currentRuntime, sendStaffInvite, canApproveInvitationSender, staffAuthMode,
   });
@@ -1079,7 +1109,7 @@ export function createServer({
   });
 
   registerCaseRoutes({
-    route,
+    route: snapRoute,
     readJson,
     idOf,
     cases,
@@ -1138,16 +1168,21 @@ export function createServer({
       status: 200,
       body: partners.setPartnerStatus(match[1], (await readJson(request)).status, user.displayName),
     }));
-    registerPartnerEvaluationRoutes({ route, evaluations: partnerEvaluations, readJson });
-    route('GET', '/api/admin/partner-records', async (_match, request) => {
+    registerPartnerEvaluationRoutes({ route: snapRoute, evaluations: partnerEvaluations, readJson,
+      requireLegacyPerson: (id) => currentRuntime().programAccess.requireLegacyPerson(id) });
+    snapRoute('GET', '/api/admin/partner-records', async (_match, request) => {
       const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
       return { status: 200, body: partners.listRecords(query.get('status') ?? 'pending') };
     });
-    route('POST', '/api/admin/partner-records/([A-Za-z0-9-]+)/([A-Za-z0-9-]+)/review', async (match, request, user) => ({
-      status: 200,
-      body: partners.reviewRecord(match[1], match[2], await readJson(request), user.displayName),
-    }));
-    route('POST', '/api/admin/people/([A-Za-z0-9-]+)/access-code', async (match, _request, user) => ({ status: 201, body: personAuth.issueCode(match[1], user.displayName) }));
+    snapRoute('POST', '/api/admin/partner-records/([A-Za-z0-9-]+)/([A-Za-z0-9-]+)/review', async (match, request, user) => {
+      const body = await readJson(request);
+      currentRuntime().programAccess.requireProgram('SNAP');
+      return { status: 200, body: partners.reviewRecord(match[1], match[2], body, user.displayName) };
+    });
+    route('POST', '/api/admin/people/([A-Za-z0-9-]+)/access-code', async (match, _request, user) => {
+      currentRuntime().programAccess.requirePersonProgram(match[1]);
+      return { status: 201, body: personAuth.issueCode(match[1], user.displayName) };
+    });
     // The person's own consents and the partners they may choose. The person ID always comes from the session, never from the request.
     personRoute('GET', '/api/person/consents', async (_match, _request, person) => ({
       status: 200,
@@ -1164,12 +1199,24 @@ export function createServer({
     });
     route('GET', '/api/admin/consents', async (_match, request) => {
       const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
-      return { status: 200, body: partners.listConsents(query.get('status') ?? 'ending_soon') };
+      const access = currentRuntime().programAccess;
+      const codes = access.currentCodes();
+      return { status: 200, body: partners.listConsents(query.get('status') ?? 'ending_soon',
+        (id) => access.canAccessPerson(id, codes)) };
     });
-    route('GET', '/api/admin/people/([A-Za-z0-9-]+)/ledger', async (match) => ({ status: 200, body: partners.personLedger(match[1]) }));
-    route('POST', '/api/consents', async (_match, request, user) => ({ status: 201, body: partners.grantConsent(await readJson(request), user.displayName, 'staff') }));
-    route('POST', '/api/consents/revoke', async (_match, request, user) => ({ status: 200, body: partners.revokeConsent(await readJson(request), user.displayName, 'staff') }));
-    route('GET', '/api/abawd/people/([A-Za-z0-9-]+)/months', async (match, request) => {
+    snapRoute('GET', '/api/admin/people/([A-Za-z0-9-]+)/ledger', async (match) => {
+      currentRuntime().programAccess.requireLegacyPerson(match[1]);
+      return { status: 200, body: partners.personLedger(match[1]) };
+    });
+    for (const [path, method, status] of [['', 'grantConsent', 201], ['/revoke', 'revokeConsent', 200]]) {
+      route('POST', `/api/consents${path}`, async (_match, request, user) => {
+        const body = await readJson(request);
+        currentRuntime().programAccess.requirePersonProgram(body.personId);
+        return { status, body: partners[method](body, user.displayName, 'staff') };
+      });
+    }
+    snapRoute('GET', '/api/abawd/people/([A-Za-z0-9-]+)/months', async (match, request) => {
+      currentRuntime().programAccess.requireLegacyPerson(match[1]);
       const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
       return { status: 200, body: partners.monthlyStatus(match[1], query.get('from'), query.get('to')) };
     });
@@ -1295,7 +1342,8 @@ export function createServer({
             if (elevated) platformOwner.recordRequest(request.platformAccess, runtime.db, { ...auditDetails, status: 'started' });
             let result;
             try {
-              result = await candidate.handler(match, request, user);
+              const execute = () => candidate.handler(match, request, user);
+              result = await (scopedStaffRoute ? runtime.programAccess.runStaff(user, execute) : execute());
             } catch (error) {
               if (elevated) platformOwner.recordRequest(request.platformAccess, runtime.db, { ...auditDetails, status: error.status ?? 500 });
               throw error;

@@ -13,20 +13,20 @@ import { createProgramCaseRenewals } from './programCaseRenewals.js';
 import { createProgramNoticeAppealService } from './programNoticeAppeals.js';
 
 export function createProgramCaseService({ db, agencyId, agencyStateCode, referenceStore, environment, providerRegistry, providerSettings,
-  personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy }) {
+  personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy, access }) {
   const portfolio = loadPortfolioCatalog();
   const catalog = {
     ...portfolio,
     get: (id) => snapInterviewPolicy && id === snapInterviewPolicy.packageValue.id ? snapInterviewPolicy.packageValue : portfolio.get(id),
   };
   const policies = createPortfolioPolicyService({ db, agencyId, agencyStateCode, referenceStore, catalog, clock, solver, providerSettings, providerRegistry, environment });
-  const store = createProgramCaseStore({ db, agencyId, catalog, clock, policies,
+  const store = createProgramCaseStore({ db, agencyId, catalog, clock, policies, access,
     intakePackageSummary: snapInterviewPolicy?.packageSummary, providerRevision: () => providerSettings.read().revision });
   const evaluations = createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver });
   const partnerEvidence = createProgramPartnerEvidence({ db, agencyId, store, environment, clock });
   const lifecycle = createProgramCaseLifecycle({ db, agencyId, store });
-  const noticeAppeals = createProgramNoticeAppealService({ db, agencyId, store });
-  const renewals = createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, solver });
+  const noticeAppeals = createProgramNoticeAppealService({ db, agencyId, store, access });
+  const renewals = createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, solver, access });
   const staffActor = (user) => `staff:${user.id}`;
   const syntheticOnly = () => {
     if (environment !== 'synthetic') throw new AppError(409, 'program_processing_authority_required', 'Configure the agency processing authority before using this development submission adapter with real records.');
@@ -128,6 +128,8 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
       return store.view(id);
     },
     catalog: () => ({ packages: catalog.list(), repository: catalog.manifest.repository, revision: catalog.manifest.revision, scope: catalog.manifest.inspectionScope }),
+    programCodes: () => [...catalog.list().map(({ programCode }) => programCode.toUpperCase()),
+      ...(snapInterviewPolicy ? [snapInterviewPolicy.packageValue.programCode.toUpperCase()] : [])],
     list: ({ policyReview = 'all' } = {}) => {
       if (!['all', 'needs_review', 'replacement_available', 'coverage_lost'].includes(policyReview)) {
         throw new AppError(400, 'invalid_program_policy_review_filter', 'Choose a supported policy review filter.');
@@ -137,7 +139,12 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     },
     read: (id, user) => ({ ...store.view(id), lifecycleEvents: renewals.caseEvents(id).events,
       ...noticeAppeals.caseView(id, null, user) }),
-    create: (body, user) => { syntheticOnly(); return store.create(body, staffActor(user)); },
+    create: (body, user) => {
+      syntheticOnly();
+      const programCode = catalog.get(body?.packageId)?.programCode;
+      if (programCode) access?.requireProgram(programCode, user);
+      return store.create(body, staffActor(user));
+    },
     fileResidentInterview: ({ program, policyDate, residentInterview, actor }) => {
       syntheticOnly();
       const source = catalog.get(program.packageId);

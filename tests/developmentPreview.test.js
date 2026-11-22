@@ -53,6 +53,9 @@ test('shared preview selection never grants staff access and verified staff stay
   const signedIn = await app.call('/api/session', { as: cookie });
   assert.equal(signedIn.json.agencyId, 'california-demo');
   assert.equal(signedIn.json.user.role, 'caseworker');
+  assert.equal((await app.call('/api/cases')).status, 403, 'verified agency membership is not a program assignment');
+  app.agencyDbs.get('california-demo').prepare(`INSERT INTO staff_program_assignments(agency_id,staff_id,program_code)
+    SELECT 'california-demo',id,'SNAP' FROM staff_users WHERE username='scoped'`).run();
   assert.equal((await app.call('/api/cases')).status, 200);
   assert.equal((await app.call('/caseworker.html')).status, 200);
   assert.equal((await app.call('/api/admin/staff')).status, 403);

@@ -15,11 +15,12 @@ export function exactProgramInput(body, keys) {
     throw new AppError(400, 'invalid_program_case', 'Use only the named fields for this action.');
   }
 }
-export function createProgramCaseStore({ db, agencyId, catalog, clock, providerRevision, policies, intakePackageSummary, onCreated = () => {} }) {
+export function createProgramCaseStore({ db, agencyId, catalog, clock, providerRevision, policies, intakePackageSummary, access, onCreated = () => {} }) {
   const now = () => clock().toISOString();
   const find = (id) => {
     const row = db.prepare('SELECT * FROM program_cases WHERE id=? AND agency_id=?').get(id, agencyId);
     if (!row) throw new AppError(404, 'program_case_not_found', 'That program case is unavailable.');
+    access?.checkCaseProgram(row.program_code);
     return row;
   };
   const currentPackage = (row) => {
@@ -72,11 +73,13 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
   };
   function list(personId, { policyReview = 'all' } = {}) {
     const staff = personId === undefined;
+    const scope = JSON.stringify(access?.currentCodes() ?? null);
     const rows = staff
       ? db.prepare(`SELECT c.*,b.snapshot_json AS policy_snapshot_json FROM program_cases c
           LEFT JOIN program_case_policy_bindings b ON b.case_id=c.id AND b.agency_id=c.agency_id
-          WHERE c.agency_id=? AND (?='all' OR b.case_id IS NOT NULL) ORDER BY c.updated_at DESC,c.id LIMIT ?`)
-        .iterate(agencyId, policyReview, policyReview === 'all' ? 100 : -1)
+          WHERE c.agency_id=? AND (?='null' OR UPPER(c.program_code) IN (SELECT value FROM json_each(?)))
+          AND (?='all' OR b.case_id IS NOT NULL) ORDER BY c.updated_at DESC,c.id LIMIT ?`)
+        .iterate(agencyId, scope, scope, policyReview, policyReview === 'all' ? 100 : -1)
       : db.prepare(`SELECT * FROM program_cases WHERE agency_id=? AND person_id=?
           ORDER BY updated_at DESC,id LIMIT 100`).iterate(agencyId, personId);
     const cases = [];

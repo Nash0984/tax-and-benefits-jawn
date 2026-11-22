@@ -90,6 +90,15 @@ test('applicant renewal drafts resume, upload evidence, receive staff review and
   const file = await app.call(evidencePath);
   assert.equal(file.status, 200);
   assert.equal(file.text, pdf.toString());
+  const reviewer = (await app.signIn('worker')).cookie;
+  const assignmentPath = '/api/admin/staff/worker/program-access';
+  const assign = (granted) => app.call(assignmentPath, { method: 'PATCH', body: { programCode: view.programCode, granted } });
+  assert.equal((await assign(false)).status, 200);
+  assert.equal((await app.call(evidencePath, { as: reviewer })).status, 404);
+  assert.deepEqual((await app.call('/api/program-cases/lifecycle-queue', { as: reviewer })).json.events, []);
+  assert.equal((await assign(true)).status, 200);
+  assert.equal((await app.call(evidencePath, { as: reviewer })).text, pdf.toString());
+  assert.equal((await app.call('/api/program-cases/lifecycle-queue', { as: reviewer })).json.events[0].id, event.id);
 
   const inReview = await post(app, `${casePath}/lifecycle-events/${event.id}/status`, {
     version: event.version, status: 'in_review', note: 'Staff began a synthetic review of the renewal.',

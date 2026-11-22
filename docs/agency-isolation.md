@@ -8,6 +8,12 @@ Agency staff users/sessions, applicant access codes/sessions, cases, income reco
 
 The configured agency profile is validated at startup. Its display name and theme are returned by the same-host session endpoints and applied by the public and staff screens. SNAP calculations use only the dated rule history in the jurisdictional family named by that agency's explicit SNAP binding; a disabled program has no rule-set binding. Partner rules are also named per runtime agency. The current fictional agencies explicitly select the same test partner rule set; that shared binding is not evidence that a real agency uses those rules.
 
+## Staff program assignments
+
+Agency membership does not grant access to case records. In **Staff Management**, expand **Program assignments** for a staff account, choose a program, and select **Assign program**. Use **Remove** to revoke an assignment. Any agency administrator can make these changes. A platform owner can manage assignments while using an audited, temporary agency grant, but that entry does not grant case access. Administrators who work on cases also need explicit assignments. Both actions appear in staff access history.
+
+Assign programs before staff resume case work after enabling this change: existing accounts are not assigned automatically. The server checks assignments on each request, including requests made with an already active session. The program code on the stored case governs access; a similarly named program or a different state program code is not a substitute. Applicant sign-in and access to the applicant's own case use separate controls. Assigning programs never copies applicant facts, evidence, or records between programs.
+
 ## Synthetic support workspace
 
 The staff-only support workspace follows the same host-selected agency store and permissions. It stores interaction metadata and a template-only event history; it does not accept free-text message bodies, actual contact destinations, applicant codes, or case details. Contact labels are selected from fixed fictional fixtures. Private-case history is hidden until that staff member makes a short-lived synthetic identity-and-authority attestation. Legal-notice simulations are administrator-only and remain explicit placeholders, not legally valid notices.

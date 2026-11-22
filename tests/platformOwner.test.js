@@ -407,7 +407,11 @@ test('entry and protected requests are audited centrally and in the selected sto
   const app = await fixture(t);
   app.claim();
   const access = await app.enter();
-  await app.call('/api/cases', { as: access.cookie });
+  assert.equal((await app.call('/api/cases', { as: access.cookie })).status, 403);
+  const grant = await app.call('/api/admin/staff/worker/program-access', {
+    as: access.cookie, method: 'PATCH', body: { programCode: 'SNAP', granted: true },
+  });
+  assert.equal(grant.status, 200, grant.text);
   const targetId = app.caseIdForAgency('synthetic-alt', '4826');
   await app.call(`/api/cases/${targetId}`, { as: access.cookie });
   await app.call('/api/admin/staff/missing/status', { as: access.cookie, method: 'POST', body: { disabled: true } });
@@ -441,5 +445,5 @@ test('broken audit trails deny elevated operations without disabling Clerk platf
   assert.equal((await app.call('/api/platform/session')).json.isPlatformOwner, true);
   assert.equal((await app.call('/api/platform/access', { method: 'POST', body: { agencyId: 'synthetic-alt', reasonCode: 'incident_response' } })).status, 503);
   const healthy = await app.enter('synthetic-demo', 'incident_response');
-  assert.equal((await app.call('/api/cases', { as: healthy.cookie })).status, 200);
+  assert.equal((await app.call('/api/admin/staff', { as: healthy.cookie })).status, 200);
 });

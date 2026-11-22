@@ -1,11 +1,16 @@
 import { canPublishAgencyReferences } from './programReferencePublicationRoutes.js';
 
-export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, personRoute, cases, qcCorrections, agencyRuntime,
+export function registerProgramCaseRoutes({ route: register, adminRoute, publicRoute, personRoute, cases, qcCorrections, agencyRuntime,
   readJson, readBody, maximumDocumentBytes }) {
   const base = '/api/program-cases';
   const item = `${base}/([a-f0-9-]{36})`;
   const event = `${item}/lifecycle-events/([a-f0-9-]{36})`;
   const evidence = `${event}/evidence/([a-f0-9-]{36})`;
+  const access = () => agencyRuntime().programAccess;
+  const route = (method, path, handler) => register(method, path, (match, request, user) => {
+    if (path.startsWith(item)) access().requireCase(match[1]);
+    return handler(match, request, user);
+  });
   const own = `/api/person/program-cases/([a-f0-9-]{36})`;
   const ownEvent = `${own}/lifecycle-events/([a-f0-9-]{36})`;
   const ownEvidence = `${ownEvent}/evidence/([a-f0-9-]{36})`;
@@ -15,7 +20,9 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
       referenceCoverage: { ...coverage, canPublishAgencyReferences: canPublishAgencyReferences(agencyRuntime(), user) },
     } } : view };
   };
-  route('GET', `${base}/catalog`, async () => ({ status: 200, body: cases.catalog() }));
+  route('GET', `${base}/catalog`, async () => ({
+    status: 200, body: { ...cases.catalog(), assignedProgramCodes: access().currentCodes() },
+  }));
   route('GET', `${base}/policies`, async () => ({ status: 200, body: cases.policyList() }));
   route('GET', `${base}/deadlines`, async () => ({ status: 200, body: cases.listLifecycleDeadlines() }));
   route('GET', `${base}/lifecycle-queue`, async (_match, request) => {
@@ -62,15 +69,13 @@ export function registerProgramCaseRoutes({ route, adminRoute, publicRoute, pers
   route('POST', `${item}/notices`, async (match, request, user) => ({
     status: 201, body: cases.createNotice(match[1], await readJson(request), user),
   }));
-  route('POST', `${item}/notices/([a-f0-9-]{36})/revisions`, async (match, request, user) => ({
-    status: 201, body: cases.reviseNotice(match[2], await readJson(request), user),
-  }));
-  route('POST', `${item}/notices/([a-f0-9-]{36})/submit`, async (match, request, user) => ({
-    status: 200, body: cases.submitNotice(match[2], await readJson(request), user),
-  }));
-  route('POST', `${item}/notices/([a-f0-9-]{36})/review`, async (match, request, user) => ({
-    status: 200, body: cases.reviewNotice(match[2], await readJson(request), user),
-  }));
+  for (const [path, method, status] of [['revisions', 'reviseNotice', 201], ['submit', 'submitNotice', 200], ['review', 'reviewNotice', 200]]) {
+    route('POST', `${item}/notices/([a-f0-9-]{36})/${path}`, async (match, request, user) => {
+      const body = await readJson(request);
+      access().requireNoticeCase(match[1], match[2]);
+      return { status, body: cases[method](match[2], body, user) };
+    });
+  }
   route('GET', item, async (match, _request, user) => {
     const view = cases.read(match[1], user);
     const corrections = qcCorrections.forCase(match[1], user);

@@ -15,6 +15,12 @@ Keep isolated UI-fixture results separate from identity-provider verification. A
 
 **How to apply:** Keep fixture authentication inside optional test scripts and isolated stores, never in production routes. State explicitly which identity-provider behavior was not verified; do not treat synthetic fixture success as a live sign-in check.
 
+When the change is in an already-signed-in staff screen rather than in sign-in itself, an isolated local-mode server can create the real staff session before browser navigation.
+
+**Why:** This verifies the screen and server's access decisions without fabricating an identity or relying on an unrelated sign-in-page transition.
+
+**How to apply:** Sign in through the isolated server's unmodified local login endpoint and give Chromium the server-issued cookie. Open the actual staff page and check the resulting writes and authorization in the same synthetic store. This does not verify Clerk login or the login form.
+
 Verify continuous role-to-role journeys, not only individually rendered screens or catalog counts.
 
 **Why:** Correct API inventories and isolated page checks can coexist with broken source selection or transitions between editable staff inputs and bound policy values.

@@ -8,7 +8,25 @@ function statusPill(text, className = '') {
   return h('span', { class: `staff-pill ${className}`.trim() }, text);
 }
 
-export function createStaffManagementDirectory({ root, summary, refreshButton, state, updateStatus, saveDetails, issueInvite }) {
+export function createStaffManagementDirectory({ root, summary, refreshButton, state, updateStatus, saveDetails, issueInvite, changeProgram }) {
+  function programAssignments(staff) {
+    const assigned = staff.programCodes || [];
+    const options = (state.assignablePrograms || []).filter((code) => !assigned.includes(code));
+    const select = h('select', { 'aria-label': `Program to assign to ${staff.username}`, required: true, disabled: state.busy },
+      h('option', { value: '' }, 'Choose a program'),
+      ...options.map((code) => h('option', { value: code }, code)));
+    return h('details', { class: 'staff-program-assignments' },
+      h('summary', {}, `Program assignments (${assigned.length})`),
+      assigned.length ? h('ul', {}, ...assigned.map((code) => h('li', {},
+        `${code} `,
+        h('button', { type: 'button', class: 'button button-secondary', disabled: state.busy,
+          'aria-label': `Remove ${code} from ${staff.username}`, onclick: () => changeProgram(staff.username, code, false) }, 'Remove'))))
+        : h('p', {}, 'No program case access.'),
+      options.length ? h('form', { onsubmit: (event) => {
+        event.preventDefault();
+        void changeProgram(staff.username, select.value, true);
+      } }, select, h('button', { type: 'submit', class: 'button button-secondary', disabled: state.busy }, 'Assign program')) : null);
+  }
   function makeDisableConfirmation(staff) {
     const confirm = h('button', {
       type: 'button',
@@ -220,6 +238,7 @@ export function createStaffManagementDirectory({ root, summary, refreshButton, s
           h('span', { class: 'staff-username' }, `@${staff.username}`),
         ),
         h('div', { class: 'staff-meta', 'aria-label': 'Staff status' }, ...meta),
+        programAssignments(staff),
       ),
       actions,
     );

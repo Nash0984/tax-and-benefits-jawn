@@ -28,12 +28,13 @@ JOIN program_cases p ON p.id=f.case_id AND p.agency_id=f.agency_id
 JOIN staff_users supervisor ON supervisor.id=w.supervisor_id
 LEFT JOIN staff_users assignee ON assignee.id=w.assignee_id`;
 
-export function createQcCorrectionService({ db, agencyId, stateCode, enabled, clock = () => new Date() }) {
+export function createQcCorrectionService({ db, agencyId, stateCode, enabled, clock = () => new Date(), programAccess }) {
   const active = (id) => typeof id === 'number' && Boolean(db.prepare(`SELECT 1 FROM staff_users
     WHERE id=? AND disabled_at IS NULL AND must_change_password=0 AND platform_owner_id IS NULL`).get(id));
   const supervisor = (id) => active(id) && Boolean(db.prepare('SELECT 1 FROM qc_eligibility_supervisors WHERE staff_id=?').get(id));
   const worker = (id) => active(id) && Boolean(db.prepare("SELECT 1 FROM staff_users WHERE id=? AND role='caseworker'").get(id));
-  const available = (user) => enabled && active(user?.id);
+  const hasProgram = (user) => !programAccess || programAccess.canAccess(user, 'SNAP');
+  const available = (user) => enabled && active(user?.id) && hasProgram(user);
   const verifySupervisor = (id) => {
     if (!supervisor(id)) reject(409, 'qc_supervisor_required', 'Choose an active staff account explicitly authorized as an eligibility supervisor.');
   };
@@ -155,7 +156,7 @@ export function createQcCorrectionService({ db, agencyId, stateCode, enabled, cl
         target: entry.target_name, detail: JSON.parse(entry.detail_json) }));
     const workers = row.supervisor_id === user.id && ['ready', 'assigned', 'accepted', 'returned'].includes(row.status)
       ? db.prepare(`SELECT id,display_name AS name,username FROM staff_users WHERE role='caseworker' AND disabled_at IS NULL
-        AND must_change_password=0 AND platform_owner_id IS NULL AND id<>? ORDER BY display_name,id`).all(user.id) : [];
+        AND must_change_password=0 AND platform_owner_id IS NULL AND id<>? ORDER BY display_name,id`).all(user.id).filter(hasProgram) : [];
     return { ...view, history, workers };
   }
 
@@ -180,8 +181,8 @@ export function createQcCorrectionService({ db, agencyId, stateCode, enabled, cl
         case 'assign':
           as(true, ['ready', 'assigned', 'accepted', 'returned']);
           strict(input, ['version', 'workerId', 'instructions']);
-          if (!worker(input.workerId) || input.workerId === user.id) {
-            reject(400, 'qc_correction_worker_required', 'Choose another active agency caseworker.');
+          if (!worker(input.workerId) || !hasProgram({ id: input.workerId }) || input.workerId === user.id) {
+            reject(400, 'qc_correction_worker_required', 'Choose another active agency caseworker assigned to SNAP.');
           }
           assigneeId = input.workerId;
           details = { workerId: assigneeId, instructions: reason(input.instructions) };

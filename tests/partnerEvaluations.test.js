@@ -211,6 +211,10 @@ test('staff can evaluate and verify a saved result after the current evidence ch
   assert.deepEqual(readPartnerRows(), partnerRecordsBeforeReplay);
   assert.equal((await app.call(verifyPath, { anonymous: true })).status, 401);
   assert.equal((await app.call(verifyPath.replace(fixture.personId, 'other-person'))).status, 404);
+  assert.equal((await app.call('/api/admin/staff/worker/program-access', {
+    method: 'PATCH', body: { programCode: 'SNAP', granted: false },
+  })).status, 200);
+  assert.equal((await app.call(verifyPath, { as: worker.cookie })).json.error, 'staff_program_access_required');
   const ledger = (await app.call(`/api/admin/people/${fixture.personId}/ledger`)).json;
   assert.equal(ledger.entries.find((item) => item.recordId === 'synthetic-hours-001').reviewStatus, 'approved');
   assert.equal(ledger.entries.find((item) => item.recordId === 'synthetic-hours-002').reviewStatus, 'pending');

@@ -179,7 +179,8 @@ test('neutral owner entry requires explicit audited elevation; expired preferenc
   const access = await f.call('/api/platform/access', { method: 'POST', body: { agencyId: 'synthetic-alt', reasonCode: 'case_review' } });
   assert.equal(access.status, 201, access.text);
   const cookie = access.headers.get('set-cookie').split(';')[0];
-  assert.equal((await f.call('/api/cases', { as: cookie })).status, 200);
+  assert.equal((await f.call('/api/cases', { as: cookie })).json.error, 'staff_program_access_required');
+  assert.equal((await f.call('/api/admin/staff', { as: cookie })).status, 200);
   assert.equal((await f.call('/caseworker.html', { as: cookie })).status, 200, 'A valid owner grant must also open the real workspace page');
   assert.equal((await f.call('/api/session', { as: cookie })).json.agencyId, 'synthetic-alt');
   assert.equal((await f.select()).status, 403);

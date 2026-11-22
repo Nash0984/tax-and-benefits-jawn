@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS program_cases (
   updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS program_case_agency ON program_cases(agency_id,updated_at);
+CREATE INDEX IF NOT EXISTS program_case_agency_program ON program_cases(agency_id,upper(program_code),updated_at);
 CREATE TABLE IF NOT EXISTS program_case_evaluations (
   id TEXT PRIMARY KEY,
   case_id TEXT NOT NULL REFERENCES program_cases(id),

@@ -13,7 +13,7 @@ const isDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.tes
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const parseJson = (value) => JSON.parse(value);
 
-export function createProgramNoticeAppealService({ db, agencyId, store }) {
+export function createProgramNoticeAppealService({ db, agencyId, store, access }) {
   const now = () => store.now();
   const staff = (user) => {
     if (!user || !['admin', 'caseworker'].includes(user.role)) {
@@ -111,6 +111,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
       FROM program_case_notice_revisions r JOIN program_case_notices n ON n.id=r.notice_id
       WHERE r.agency_id=? AND r.notice_id=? AND r.revision=?`).get(agencyId, noticeId, revision);
     if (!result) throw new AppError(404, 'program_notice_not_found', 'That notice revision is unavailable.');
+    store.find(result.case_id);
     return result;
   }
   function requireCurrentSnapshot(revision) {
@@ -423,6 +424,7 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
     exactProgramInput(body, ['action', 'note']);
     const appeal = db.prepare('SELECT * FROM program_case_appeals WHERE id=? AND agency_id=?').get(id, agencyId);
     if (!appeal) throw new AppError(404, 'program_appeal_not_found', 'That appeal request is unavailable.');
+    const row = store.find(appeal.case_id);
     const actions = {
       start_review: { from: ['filed_in_workspace', 'information_received'], to: 'staff_review', visible: false },
       request_information: { from: ['staff_review'], to: 'information_requested', visible: true },
@@ -432,7 +434,6 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
     if (!action || !action.from.includes(appeal.status) || !text(body.note, 10, 2000)) {
       invalid('Choose an available review action and enter a note of 10–2,000 characters.');
     }
-    const row = store.find(appeal.case_id);
     const at = now();
     withTransaction(db, () => {
       const current = db.prepare('SELECT status FROM program_case_appeals WHERE id=? AND agency_id=?').get(id, agencyId);
@@ -477,11 +478,13 @@ export function createProgramNoticeAppealService({ db, agencyId, store }) {
     return appealView(id, true);
   }
   function queue() {
-    return { appeals: db.prepare(`SELECT id,case_id AS caseId,status,created_at AS createdAt
-      FROM program_case_appeals WHERE agency_id=? ORDER BY
-      CASE status WHEN 'filed_in_workspace' THEN 0 WHEN 'information_received' THEN 1
+    const scope = JSON.stringify(access?.currentCodes() ?? null);
+    return { appeals: db.prepare(`SELECT a.id FROM program_case_appeals a
+      JOIN program_cases c ON c.id=a.case_id AND c.agency_id=a.agency_id
+      WHERE a.agency_id=? AND (?='null' OR UPPER(c.program_code) IN (SELECT value FROM json_each(?))) ORDER BY
+      CASE a.status WHEN 'filed_in_workspace' THEN 0 WHEN 'information_received' THEN 1
         WHEN 'staff_review' THEN 2 WHEN 'information_requested' THEN 3 ELSE 4 END,
-      created_at,rowid LIMIT 100`).all(agencyId).map((item) => appealView(item.id)) };
+      a.created_at,a.rowid LIMIT 100`).all(agencyId, scope, scope).map((item) => appealView(item.id)) };
   }
   return {
     caseView, queue, createNotice, reviseNotice, submitNotice, reviewNotice,
