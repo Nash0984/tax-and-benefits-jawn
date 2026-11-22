@@ -10,6 +10,7 @@
 - [Public-benefits platform direction](public-benefits-platform-direction.md) — National multi-program OS, not a SNAP/tax workbench; MCP is one interface. Reuse portfolio evidence.
 - [Partner API portal direction](partner-api-portal-direction.md) — The partner API portal should feel genuinely modern; clarify concrete capabilities before broad implementation.
 - [Z3 runtime](z3-runtime.md) — Z3 5.4.1 context-option initialization breaks before solving; proof settings need isolated module configuration.
+- [CPC assumption checking](cpc-assumption-checking.md) — Ethos 0.2.5 needs stdin to retain its command-line reference; test a relabeled proof against the wrong target.
 - [Ignored validation source data](ignored-validation-source-data.md) — clean task validation can omit ignored source files; verify approved data before interpreting test failures.
 - [QC sidecar validation](qc-sidecar-validation.md) — Test sibling checkouts with their own pinned tools and an isolated synthetic database.
 - [White-label QC handoffs](white-label-qc-handoffs.md) — Name the producing system and keep the same adapter boundary for portfolio systems and client integrations.

@@ -1,4 +1,5 @@
 import { h, api, formatDateTime } from './shared.js';
+import { aiAssistanceLabel, differentRuleResult, evidenceHelp, originalRuleResult, ruleEvidenceGuideLink } from './evidence-help.js';
 
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 const STALE_REASONS = {
@@ -11,9 +12,9 @@ const STALE_REASONS = {
 };
 const EVIDENCE_PARTS = [
   ['input', 'Saved inputs'],
-  ['ruleSnapshot', 'Rule snapshot'],
-  ['reference', 'Reference material'],
-  ['solver', 'Solver proof'],
+  ['ruleSnapshot', 'Rules used for this check'],
+  ['reference', 'Reference calculation'],
+  ['solver', 'Original Z3 record and any saved proof'],
   ['instructions', 'Instructions'],
   ['llmInput', 'Language-model input'],
   ['llmOutput', 'Language-model output'],
@@ -54,7 +55,7 @@ function evidenceBlock(name, value) {
   } catch {
     pre.textContent = String(value);
   }
-  return h('section', { class: 'pe-proof-part' }, h('h4', {}, name), pre);
+  return h('details', { class: 'pe-proof-part' }, h('summary', {}, name), pre);
 }
 
 function savedResultCheck(path) {
@@ -145,8 +146,8 @@ export function partnerEvaluationsPanel(personId, ledger) {
           h('span', {}, `${item.exemptionCount ?? 0} exemptions`),
           h('span', {}, `${item.pendingRecords ?? 0} pending records`)),
         h('div', { class: 'pe-llm' },
-          h('strong', {}, `Language-model status: ${item.llmStatus ?? 'not recorded'}`),
-          item.llmSummary ? h('p', {}, item.llmSummary) : h('p', {}, 'No language-model summary recorded. This is separate from the deterministic solver explanation.'),
+          h('strong', {}, `AI assistance: ${aiAssistanceLabel(item.llmStatus)}`),
+          item.llmSummary ? h('p', {}, item.llmSummary) : h('p', {}, 'No AI summary is recorded. The rule engine calculates the result separately.'),
           item.llmFlags?.length ? h('ul', {}, item.llmFlags.map((flag) => h('li', {}, `${flag.ruleId}: ${flag.reasonCode.replaceAll('_', ' ')}. Requires staff review.`))) : null),
         h('button', { type: 'button', class: 'button button-secondary pe-proof-button',
           'aria-label': timestamp ? `View saved evidence for ${item.month}, recorded ${formatDateTime(timestamp)}` : `View saved evidence for ${item.month}` }, 'View saved evidence'));
@@ -199,6 +200,11 @@ export function partnerEvaluationsPanel(personId, ledger) {
       const heading = h('h3', { tabindex: -1 }, `Saved evidence for ${result.month}`);
       proof.replaceChildren(
         heading,
+        h('p', { class: 'section-note' }, 'Opening this record does not rerun the rules, independently verify a proof, or change the partner record or staff decision.'),
+        h('p', {}, `Original rule check: ${originalRuleResult(evidence.solver?.status)}`),
+        h('p', {}, `Different-result check: ${differentRuleResult(evidence.solver?.uniqueness)}`),
+        h('p', {}, evidence.solver?.proof ? 'Original Z3 proof saved.' : 'No original Z3 proof is recorded for this check.'),
+        evidenceHelp('Saved proof or replay?', 'A saved proof holds the engine’s original steps. A replay reruns the calculation on the saved inputs and rules. An independent checker checks proof steps rather than rerunning the calculation.'),
         result.status === 'completed' ? savedResultCheck(path)
           : h('p', { class: 'section-note' }, 'Only completed evaluations have a result you can verify.'),
         h('details', {},
@@ -258,8 +264,10 @@ export function partnerEvaluationsPanel(personId, ledger) {
   });
 
   section.append(...[
-    h('h2', { id: 'pe-title' }, 'Audit evaluation'),
-    h('p', { class: 'section-note' }, 'Review approved SNAP partner evidence and the rules used at the time. You can verify a saved result without changing it. Staff still make the final decision.'),
+    h('h2', { id: 'pe-title' }, 'SNAP partner rule checks'),
+    h('p', { class: 'section-note' }, 'See what the rules returned for approved partner evidence and verify a saved result without changing it. The check does not approve pending evidence or decide benefits.'),
+    evidenceHelp('Which records count in this check?', 'The check uses approved records for the selected month. Pending records are shown separately so staff can see what still needs review.'),
+    h('p', {}, ruleEvidenceGuideLink()),
     h('div', { class: 'pe-controls' },
       h('div', { class: 'field pe-month-field' },
         h('label', { for: 'pe-month' }, 'Evaluation month'),

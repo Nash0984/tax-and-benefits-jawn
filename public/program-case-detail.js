@@ -5,6 +5,8 @@ import { decisionHistoryPanel } from './program-case-decisions.js';
 import { hasPendingPartnerEvidence, renderProgramPartnerEvidence } from './program-case-partners.js';
 import { caseLifecyclePanel } from './program-case-lifecycle.js';
 import { noticeAppealPanels } from './program-case-notices.js';
+import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
+import { ruleEvidenceGuideLink } from './evidence-help.js';
 
 const field = (id, title, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, title), control, hint ? h('span', { class: 'hint' }, hint) : null);
@@ -179,7 +181,7 @@ function staffActions(view, actions, status) {
 function historyStatus(item) {
   const status = String(item.status || '').toLowerCase();
   const complete = status === 'completed' || status === 'complete';
-  const state = item.current === false ? 'Stale' : item.current === true ? 'Current' : 'Currentness unknown';
+  const state = item.current === false ? 'Not current' : item.current === true ? 'Current' : 'Not known if current';
   const llm = String(item.llmStatus || '').toLowerCase();
   const aiOn = Boolean(item.assistance) || (Boolean(llm) &&
     !['disabled', 'off', 'not_configured', 'not_used', 'not_run', 'skipped'].includes(llm));
@@ -205,17 +207,15 @@ function assistancePanel(item) {
 function technicalEvidence(item) {
   const solver = item.solver || {};
   return h('details', { class: 'pc-technical-evidence' },
-    h('summary', {}, 'Technical evidence, model, and immutable hashes'),
-    h('dl', { class: 'pc-evidence' }, h('dt', {}, 'Input hash'), h('dd', {}, item.inputHash || 'Not supplied'),
-      h('dt', {}, 'Rule hash'), h('dd', {}, item.ruleHash || 'Not supplied'),
-      h('dt', {}, 'Proof status'), h('dd', {}, evidenceText(solver.proof)),
-      h('dt', {}, 'Uniqueness'), h('dd', {}, evidenceText(solver.uniqueness)),
+    h('summary', {}, 'Open the full rule check record'),
+    h('dl', { class: 'pc-evidence' }, h('dt', {}, 'Input fingerprint'), h('dd', {}, item.inputHash || 'Not recorded'),
+      h('dt', {}, 'Rule package fingerprint'), h('dd', {}, item.ruleHash || 'Not recorded'),
       h('dt', {}, 'AI status'), h('dd', {}, item.llmStatus || 'Not supplied'),
       h('dt', {}, 'Assistance flags'), h('dd', {}, evidenceText(item.assistance?.flags))),
-    h('details', {}, h('summary', {}, 'Model details'), h('pre', { class: 'pc-pre' }, evidenceText(item.model ?? solver.model))),
+    h('details', {}, h('summary', {}, 'Values found by the rule engine'), h('pre', { class: 'pc-pre' }, evidenceText(item.model ?? solver.model))),
     h('details', {}, h('summary', {}, 'Full solver record'), h('pre', { class: 'pc-pre' }, evidenceText(solver))),
-    solver.smtlib ? h('details', {}, h('summary', {}, 'SMT-LIB evidence'), h('pre', { class: 'pc-pre' }, evidenceText(solver.smtlib))) : null,
-    solver.proof ? h('details', {}, h('summary', {}, 'Proof details'), h('pre', { class: 'pc-pre' }, evidenceText(solver.proof))) : null,
+    solver.smtlib ? h('details', {}, h('summary', {}, 'Exact inputs and encoded rules (SMT-LIB)'), h('pre', { class: 'pc-pre' }, evidenceText(solver.smtlib))) : null,
+    solver.proof ? h('details', {}, h('summary', {}, 'Original Z3 proof text'), h('pre', { class: 'pc-pre' }, evidenceText(solver.proof))) : null,
     h('details', {}, h('summary', {}, 'Complete evaluation record'), h('pre', { class: 'pc-pre' }, evidenceText(item))));
 }
 
@@ -223,14 +223,15 @@ function historyEntry(item) {
   const state = historyStatus(item);
   const checks = Array.isArray(item.ruleChecks) ? item.ruleChecks : [];
   const manual = Array.isArray(item.manualRules) ? item.manualRules : [];
-  const statusLabel = state.complete ? 'Completed' : `Incomplete · ${state.status}`;
+  const statusLabel = ruleCheckStatus(state.status);
   return h('details', { class: 'pc-history' },
     h('summary', {}, `${time(item.createdAt)} · ${statusLabel} · ${state.state} · AI ${state.aiOn ? 'on' : 'off'}`),
     h('p', { class: item.current === false || !state.complete ? 'message message-warning' : 'message message-info' },
-      `${statusLabel}. ${item.current === false ? 'This result is stale and does not reflect the current case inputs or rules.' :
-        item.current === true ? 'This result is current for its recorded inputs and rule package.' : 'Currentness was not supplied.'}`),
-    h('section', { class: 'pc-deterministic-checks' }, h('h4', {}, 'Deterministic rule checks'),
-      checks.length ? checks.map(ruleCheckRow) : h('p', { class: 'pc-muted' }, 'No deterministic per-rule results were recorded.')),
+      `${statusLabel}. ${item.current === false ? 'Do not use this record as a current check.' :
+        item.current === true ? 'This check still matches the current case.' : 'The record does not say whether this check still applies.'}`),
+    h('section', { class: 'pc-deterministic-checks' }, h('h4', {}, 'Results by rule'),
+      checks.length ? checks.map(ruleCheckRow) : h('p', { class: 'pc-muted' }, 'No individual rule results were recorded.')),
+    portfolioProofHelp(item.solver),
     manual.length ? h('section', { class: 'pc-history-manual' }, h('h4', {}, 'Manual rules recorded for this evaluation'),
       h('ul', { class: 'pc-list' }, manual.map((rule) => h('li', {}, typeof rule === 'string' ? rule :
         `${rule.ruleName || rule.key || 'Manual rule'}${rule.reason ? ` — ${rule.reason}` : ''}`)))) : null,
@@ -239,10 +240,11 @@ function historyEntry(item) {
     technicalEvidence(item));
 }
 
-function historyPanel(history = []) {
-  return h('section', { class: 'pc-panel' }, h('h3', {}, 'Evaluation history'),
+function historyPanel(history = [], showReviewGuide = false) {
+  return h('section', { class: 'pc-panel' }, h('h3', {}, 'Rule check history'),
+    showReviewGuide ? h('p', {}, ruleEvidenceGuideLink()) : null,
     history.length ? history.map(historyEntry) :
-      h('p', { class: 'pc-muted' }, 'No evaluation history was supplied for this case.'));
+      h('p', { class: 'pc-muted' }, 'No rule checks are shown for this case.'));
 }
 
 function publishedSnapIncomePanel(view, applicant, actions, status) {
@@ -305,7 +307,7 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
   if (!applicant && !view.intakePolicy) children.push(staffActions(view, actions, status));
   if (!view.intakePolicy) children.push(...noticeAppealPanels(view, applicant, actions),
     ...closingSections(view, applicant, actions, status), packagePanel(view.package));
-  if (!applicant) children.push(historyPanel(view.history));
+  if (!applicant) children.push(historyPanel(view.history, true));
   else if (Array.isArray(view.history)) children.push(historyPanel(view.history));
   return children;
 }

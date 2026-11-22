@@ -1238,7 +1238,7 @@ export function createServer({
     if (!insidePublic || hidden) throw new AppError(404, 'not_found', 'Not found.');
     const info = await stat(filePath).catch(() => null);
     if (!info || !info.isFile()) throw new AppError(404, 'not_found', 'Not found.');
-    const type = CONTENT_TYPES[extname(filePath)];
+    const type = relative === 'rule-evidence-demo.json' ? 'application/json; charset=utf-8' : CONTENT_TYPES[extname(filePath)];
     if (!type) throw new AppError(404, 'not_found', 'Not found.');
     const content = await readFile(filePath);
     response.writeHead(200, { ...pageSecurityHeaders, ...(staffAuthMode === 'clerk' ? { 'content-security-policy': clerkContentSecurityPolicy(preview) } : {}), 'content-type': type, 'cache-control': 'no-store', 'content-length': content.length });
@@ -1318,7 +1318,7 @@ export function createServer({
         ? platformOwner.accessFor(request.staffClerkId, readCookie(request, PLATFORM_COOKIE), normalizeHostHeader(request.headers.host))
         : null;
       if (neutralHostnames.includes(normalizeHostHeader(request.headers.host))
-        && pathname.endsWith('.html') && !['/home.html', '/staff-auth.html', '/platform-owner.html', '/platform-reference-publication.html', '/programs/index.html'].includes(pathname)
+        && pathname.endsWith('.html') && !['/home.html', '/staff-auth.html', '/platform-owner.html', '/platform-reference-publication.html', '/programs/index.html', '/rule-evidence-guide.html'].includes(pathname)
         && !ownerPageAccess && !developmentPreview.runtimeFor(request)) {
         const query = new URLSearchParams({ entry: 'choose-agency' });
         const safeResumePath = pathname === '/apply.html' ? '/apply.html'

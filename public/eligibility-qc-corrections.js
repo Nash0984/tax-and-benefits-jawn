@@ -1,6 +1,6 @@
 import { h, api, applyAgencyBranding, requireStaff, wireSignOut } from './shared.js';
-import { correctionStates, money, correctionUrl, issuanceSummary } from './qc-correction-evidence.js';
 import { groupQueueEntries, queueGroup } from './review-queue-groups.js';
+import { correctionStates, money, correctionUrl, issuanceSummary, qcFindingHelp } from './qc-correction-evidence.js';
 
 const base = '/api/eligibility-qc-corrections';
 const queueUrl = '/eligibility-qc-corrections.html';
@@ -107,7 +107,7 @@ function roleActions(item) {
     if (['accepted', 'returned'].includes(item.status)) {
       const numberInput = (name) => h('input', { id: name, name, class: 'input', type: 'number', min: 0, step: 1, required: true, inputmode: 'numeric' });
       return [action(item, 'submit-evidence', 'Send issuance evidence to supervisor', [
-        h('p', {}, 'Enter amounts from the payment ledger, in cents. The QC authorization is not proof that the amount was issued.'),
+        h('p', {}, 'Enter amounts actually issued, in cents, as recorded in the payment ledger. Do not copy the authorized or expected amounts from the finding.'),
         field('original', 'Original issuance (cents)', numberInput('original')),
         field('supplemental', 'Supplemental issuance (cents)', numberInput('supplemental')),
         field('reference', 'Payment-ledger reference (no household details)', h('input', { id: 'reference', name: 'reference',
@@ -130,12 +130,13 @@ function renderDetail(item) {
     linkToCase(item),
     h('p', {}, correctionStates[item.status]),
     h('p', {}, `Supervisor: ${item.supervisor} · Assigned worker: ${item.assignee ?? 'Not yet assigned'}`),
-    h('div', { class: 'pc-rule' }, h('h3', {}, 'Frozen QC finding · read only'),
-      h('p', {}, `Active review · underissuance · round ${finding.round}`),
-      h('p', {}, `${money(finding.authorizedCents)} authorized · ${money(finding.expectedCents)} expected · ${money(finding.varianceCents)} difference`),
+    h('div', { class: 'pc-rule' }, h('h3', {}, 'Saved quality-control finding (read only)'),
+      h('p', {}, `Review round ${finding.round}: the review found that the authorized amount was too low.`),
+      h('p', {}, `${money(finding.authorizedCents)} recorded as authorized · ${money(finding.expectedCents)} expected by the review · ${money(finding.varianceCents)} difference`),
+      qcFindingHelp(),
       h('p', {}, finding.citation),
-      h('p', {}, `QC recorded a send on ${new Date(finding.sendRecordedAt).toLocaleString()}. This is not a federal acceptance.`)),
-    h('h3', {}, 'Issuance evidence'), issuanceSummary(item), submitted, ...roleActions(item)),
+      h('p', {}, `The quality-control record shows a send on ${new Date(finding.sendRecordedAt).toLocaleString()}. It does not show federal acceptance.`)),
+    h('h3', {}, 'Evidence of payment'), issuanceSummary(item), submitted, ...roleActions(item)),
   h('section', { class: 'pc-panel' }, h('h2', {}, 'Follow-up history'),
     h('ol', { class: 'pc-list' }, item.history.map((entry) => h('li', {},
       h('strong', {}, eventNames[entry.action]), ` · ${entry.actor} · ${new Date(entry.at).toLocaleString()}`,

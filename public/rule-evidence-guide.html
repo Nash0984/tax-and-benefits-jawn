@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>What a benefits rule check can prove</title>
+  <link rel="stylesheet" href="/rule-evidence-guide.css">
+</head>
+<body>
+  <main class="evidence-guide">
+    <header>
+      <p class="eyebrow">Civic-tech review brief · Fictional example</p>
+      <h1>What a benefits rule check can prove</h1>
+      <p class="lede">A reviewer should be able to inspect a calculation without having to trust the software that produced it. The person affected should still be able to challenge the facts, the rule, or the agency’s decision.</p>
+      <nav aria-label="On this page">
+        <a href="#demo">Try the example</a>
+        <a href="#review">Use the reviewer guide</a>
+        <a href="#field">See work in the field</a>
+      </nav>
+    </header>
+
+    <section class="guide-section" id="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Try three certificate checks</h2>
+      <p>A fictional program checks whether a household lives in the service area and has monthly income at or below 60% of $2,500. The example household lives in the area and reports $1,500—exactly at the limit. The two encoded checks were met. These are made-up rules, not SNAP policy or an eligibility decision.</p>
+      <p>The certificate addresses a narrow question: <strong>could a different result fit those exact inputs and rules?</strong> Predict what the checker should do in each trial, then reveal its recorded result.</p>
+      <div class="cases">
+        <article class="trial">
+          <h3>1. Original certificate</h3>
+          <p>Give the checker the certificate and the exact inputs and rules it was made for.</p>
+          <details>
+            <summary>Reveal the recorded result</summary>
+            <p><strong>Accepted.</strong> Ethos checked the proof steps. A different result cannot fit these exact constraints.</p>
+          </details>
+        </article>
+        <article class="trial">
+          <h3>2. Changed proof step</h3>
+          <p>Keep the inputs and rules the same. Replace one inference rule in the certificate.</p>
+          <details>
+            <summary>Reveal the recorded result</summary>
+            <p><strong>Rejected.</strong> The fingerprint still matched the target, but Ethos did not accept the proof steps.</p>
+          </details>
+        </article>
+        <article class="trial">
+          <h3>3. Different input, same answer</h3>
+          <p>Change the income to $1,499.99. Both rules are still met. Try the original certificate on this new input.</p>
+          <details>
+            <summary>Reveal the recorded result</summary>
+            <p><strong>Rejected.</strong> The certificate was for a different set of inputs. Changing its fingerprint to match the new inputs still did not make the proof pass.</p>
+          </details>
+        </article>
+      </div>
+      <p class="note"><strong>This page reveals recorded results from an offline run.</strong> It does not run a checker in your browser. There are no household records to upload and no verdict is saved to a case. <a href="/rule-evidence-demo.json" download="fictional-rule-check.json">Download the fictional inputs, certificates, and results</a>.</p>
+      <details class="trial">
+        <summary>How to check the example independently</summary>
+        <p>The example was generated with <a href="https://github.com/cvc5/cvc5/releases/tag/cvc5-1.4.2">cvc5 1.4.2</a>, then checked with <a href="https://github.com/cvc5/ethos/releases/tag/ethos-0.2.5">Ethos 0.2.5</a> and the <a href="https://github.com/cvc5/cvc5/tree/cvc5-1.4.2/proofs/eo/cpc">matching CPC rules</a>. The checker compares the proof with a separately supplied reference system, not just the fingerprint.</p>
+        <p>In a copy of <code>jawn_the_younger</code>, open <code>docs/engineering/portfolio-proof-certificates.md</code> for setup, the offline command, and instructions for checking the downloaded files.</p>
+      </details>
+    </section>
+
+    <section class="guide-section" id="review" aria-labelledby="review-title">
+      <h2 id="review-title">What should a reviewer check next?</h2>
+      <dl>
+        <dt>Facts and coverage</dt>
+        <dd>Check whether the facts are supported and whether the rule package covers the right jurisdiction, date, and exceptions. A proof cannot resolve a missing fact or an omitted rule.</dd>
+        <dt>Calculation</dt>
+        <dd>Read the result and the inputs it used. A saved proof is the engine’s record. Replay runs the saved calculation again. An independent certificate check examines proof steps instead. These are separate kinds of evidence.</dd>
+        <dt>Agency action</dt>
+        <dd>Read the staff decision, reasons, and applicable review instructions separately. A notice shown in an account is not proof of outside delivery. A quality-control finding is not proof that a payment was issued.</dd>
+      </dl>
+      <p class="note"><strong>How to read an older case:</strong> The original engine records remain available. A native Z3 proof whose format cannot be independently checked remains unavailable for that check. This does not mean the result was disproved or that an appeal was decided.</p>
+    </section>
+
+    <section class="guide-section" id="field" aria-labelledby="field-title">
+      <h2 id="field-title">Where this fits with work already under way</h2>
+      <p>These are publicly documented examples, not integrations or endorsements. Each points to a different question worth testing with fictional records.</p>
+      <div class="references">
+        <article class="reference">
+          <h3>PolicyEngine</h3>
+          <p>Its <a href="https://github.com/PolicyEngine/policyengine-snapscreener-validation">SNAP Screener validation tool</a> compares calculations to find discrepancies. For a boundary case where two tools disagree, what single input or rule accounts for the difference?</p>
+        </article>
+        <article class="reference">
+          <h3>Code for America</h3>
+          <p>Its <a href="https://codeforamerica.org/news/anthropic-partnership">SNAP Policy Navigator announcement</a> describes supplying caseworkers with policy information across levels of government. Can a worker find the source for a rule and tell where interpretation still requires judgment?</p>
+        </article>
+        <article class="reference">
+          <h3>Georgetown’s Policy2Code</h3>
+          <p>The <a href="https://digitalgovernmenthub.org/publications/policy2code-demo-day-recap">Digital Benefits Network and Massive Data Institute recap</a> describes experiments translating policy into logic and code. Can a reviewer find a case where the translation omitted an exception, even if the code has a valid proof?</p>
+        </article>
+        <article class="reference">
+          <h3>Better Government Lab</h3>
+          <p>Its <a href="https://www.bettergovernmentlab.org/resources/snap-error-flagging-rules-state-specific-excel-workbooks">state-specific SNAP workbooks</a> help agencies choose which cases to review. Can staff distinguish a flag that deserves review from a confirmed error and from evidence of a corrected payment?</p>
+        </article>
+      </div>
+      <p><strong>A useful joint exercise:</strong> Pick one public rule and one fictional household near its boundary. Record the expected result and its source before either tool runs. Preserve any disagreement and ask a policy reviewer which reading the authority supports.</p>
+    </section>
+  </main>
+</body>
+</html>

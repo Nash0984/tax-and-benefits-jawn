@@ -1,4 +1,5 @@
 import { h } from './shared.js';
+import { evidenceHelp, snapshotMatchLabel } from './evidence-help.js';
 
 const field = (id, label, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, label), control, hint ? h('p', { class: 'hint' }, hint) : null);
@@ -8,6 +9,13 @@ const formatDate = (value) => value
 const statusLabel = (value) => value === 'filed_in_workspace'
   ? 'Recorded for agency review' : String(value || 'unknown').replaceAll('_', ' ');
 const decisionKind = (view) => view.decision?.decision === 'approve' ? 'approval' : 'denial';
+
+function savedRecordCheck(matches, fingerprint, applicant, type) {
+  return h('div', {},
+    h('p', { class: 'pc-source' }, snapshotMatchLabel(matches, fingerprint)),
+    evidenceHelp('What was checked in this saved record?', `${type} has a saved record. A fingerprint is a short code calculated from that record. The check compares it with the stored code. It does not confirm that the facts or decision were correct, or rerun the rules.`),
+    !applicant && fingerprint ? h('p', { class: 'pc-source' }, `Record fingerprint: ${fingerprint}`) : null);
+}
 
 function noticeBodyForm(view, actions, { revise = null } = {}) {
   const kind = decisionKind(view);
@@ -65,7 +73,8 @@ function noticeRevisionCard(notice, revision, applicant, actions) {
       h('h4', {}, revision.title),
       h('span', { class: 'pc-pill' }, `Revision ${revision.revision} · ${statusLabel(revision.status)}`)),
     h('p', { class: 'pc-notice-copy' }, revision.body),
-    h('p', { class: 'pc-source' }, `Type: ${statusLabel(revision.kind)} · Snapshot: ${revision.snapshotHash || 'Unavailable'} · Reproducible: ${revision.snapshotReproducible ? 'yes' : 'no'}`),
+    h('p', { class: 'pc-source' }, `Type: ${statusLabel(revision.kind)}`),
+    savedRecordCheck(revision.snapshotReproducible, revision.snapshotHash, applicant, 'This notice'),
     revision.appealDeadlineOn ? h('p', {}, `Appeal date recorded: ${formatDate(revision.appealDeadlineOn)}. This is not a legal deadline determination.`) : null,
     revision.deadlineSource ? h('p', { class: 'pc-source' },
       `Deadline source: ${revision.deadlineSource.title} · ${revision.deadlineSource.url} · checked ${formatDate(revision.deadlineSource.checkedOn)}`) : null);
@@ -142,11 +151,11 @@ function appealCard(appeal, applicant, actions) {
       h('span', { class: 'pc-pill' }, statusLabel(appeal.status))),
     h('p', {}, appeal.statement),
     appeal.accessNeeds ? h('p', {}, h('strong', {}, 'Access needs: '), appeal.accessNeeds) : null,
-    h('p', { class: 'pc-source' }, `Evidence snapshot ${appeal.evidenceHash} · Reproducible: ${appeal.evidenceSnapshotReproducible ? 'yes' : 'no'}`),
+    savedRecordCheck(appeal.evidenceSnapshotReproducible, appeal.evidenceHash, applicant, 'This request for review'),
     appeal.appealDeadlineOn ? h('p', { class: 'pc-muted' }, `Notice recorded date: ${formatDate(appeal.appealDeadlineOn)}. The agency must confirm applicable deadlines.`) : null);
   if (!applicant) {
     card.append(h('details', { class: 'disclosure' },
-      h('summary', {}, 'Case and decision evidence snapshot'),
+      h('summary', {}, 'Open the case and decision evidence saved with this request'),
       h('pre', { class: 'pc-pre' }, JSON.stringify(appeal.evidenceSnapshot, null, 2))));
   }
   const history = (appeal.events || []).map((event) => h('div', { class: 'pc-appeal-event' },
@@ -198,7 +207,8 @@ export function noticeAppealPanels(view, applicant, actions) {
   const appeals = view.appeals || [];
   const noticePanel = h('section', { class: 'pc-panel pc-notices' },
     h('h3', {}, applicant ? 'Notices for this case' : 'Notice drafts and review'),
-    h('p', { class: 'pc-muted' }, 'Approved notices appear automatically in the linked resident account. In-app availability, resident viewing, and external delivery are recorded separately.'));
+    h('p', { class: 'pc-muted' }, 'Approved notices appear in the linked resident account. Making a notice available there is not proof that it was delivered outside the account.'),
+    evidenceHelp('Available, viewed, or delivered?', 'Available means the notice can be opened in the resident account. Viewed means the resident marked it as viewed. Delivery outside the account is recorded separately.'));
   if (!applicant && ['approve', 'deny'].includes(view.decision?.decision)) {
     noticePanel.append(h('details', { class: 'disclosure' },
       h('summary', {}, 'Draft a versioned notice'),
@@ -215,7 +225,8 @@ export function noticeAppealPanels(view, applicant, actions) {
     h('h3', {}, applicant ? 'Requests for review' : 'Appeal and review handoffs'),
     h('p', { class: 'pc-muted' }, applicant
       ? 'A request here is stored for agency staff. It is not an appeal filed with a hearing authority.'
-      : 'Requests are linked to the notice revision and case evidence captured at filing. Staff review is not a hearing or final authority decision.'));
+      : 'Requests are linked to the notice version and case evidence saved when the request was made. Staff review is not a hearing or final authority decision.'),
+    evidenceHelp('What does preparing a handoff mean?', 'Staff can prepare a record for a hearing authority. Preparing the record does not send it, schedule a hearing, or record the outcome.'));
   appealPanel.append(...(appeals.length ? appeals.map((appeal) => appealCard(appeal, applicant, actions))
     : [h('p', { class: 'pc-muted' }, 'No review requests are recorded for this case.')]));
   return [noticePanel, appealPanel];

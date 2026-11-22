@@ -1,4 +1,5 @@
 import { api, h } from './shared.js';
+import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
 
 const dateLabel = (value) => value
   ? new Date(`${value.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })
@@ -62,14 +63,16 @@ function priorHistory(report) {
   const decisions = report.prior?.decisions || [];
   const evaluations = report.prior?.evaluations || [];
   return h('details', { class: 'pc-package-row' },
-    h('summary', {}, `Prior program history · ${decisions.length} determinations · ${evaluations.length} evaluation records`),
+    h('summary', {}, `Prior program history · ${decisions.length} staff decisions · ${evaluations.length} rule check records`),
     decisions.length ? h('ol', {}, decisions.map((item) => h('li', {},
       `${item.decision.decision || 'Recorded'} · ${dateTime(item.createdAt)} · ${item.decision.note || 'No note retained.'}`)))
       : h('p', { class: 'pc-muted' }, 'No prior staff determinations are recorded for this program case.'),
     evaluations.map((item) => h('details', { class: 'pc-history' },
-      h('summary', {}, `Retained source proof · ${item.status} · ${dateTime(item.createdAt)}`),
-      h('p', { class: 'pc-source' }, `Input ${item.inputHash} · rules ${item.ruleHash}`),
-      item.result ? h('pre', { class: 'pc-pre' }, JSON.stringify(item.result, null, 2)) : null)));
+      h('summary', {}, `Earlier rule check · ${ruleCheckStatus(item.status)} · ${dateTime(item.createdAt)}`),
+      portfolioProofHelp(item.result?.solver),
+      h('p', { class: 'pc-source' }, `Input fingerprint: ${item.inputHash || 'Not recorded'} · Rule package fingerprint: ${item.ruleHash || 'Not recorded'}`),
+      item.result ? h('details', {}, h('summary', {}, 'Open the saved rule check record'),
+        h('pre', { class: 'pc-pre' }, JSON.stringify(item.result, null, 2))) : null)));
 }
 
 function evidencePanel(report, applicant, context) {
@@ -288,9 +291,10 @@ function reportCard(view, report, applicant, context) {
     report.summary ? h('p', {}, report.summary) : null,
     !applicant && report.staffNote ? h('div', { class: 'message message-info' }, h('strong', {}, 'Staff review note'), h('p', {}, report.staffNote)) : null,
     report.evaluation ? h('div', { class: 'pc-renewal-evaluation' },
-      h('strong', {}, `Program rule check · ${report.evaluation.current ? 'current' : 'out of date'} · ${report.evaluation.status}`),
-      h('p', { class: 'pc-muted' }, 'This check is not an eligibility determination. Authorized staff must make any benefits decision.'),
-      report.evaluation.result?.ruleChecks?.map((check) => h('p', {}, `${check.met ? 'Met' : 'Not met'} · ${check.ruleName}`)),
+      h('strong', {}, `Program rule check · ${report.evaluation.current ? 'Current' : 'Not current'} · ${ruleCheckStatus(report.evaluation.status)}`),
+      h('p', { class: 'pc-muted' }, 'This check is not a benefits decision. Authorized staff make that decision separately.'),
+      report.evaluation.result?.ruleChecks?.map((check) => h('p', {}, `${check.met === true ? 'Met' : check.met === false ? 'Not met' : 'Result not recorded'} · ${check.ruleName}`)),
+      h('details', {}, h('summary', {}, 'How this rule check was recorded'), portfolioProofHelp(report.evaluation.result?.solver)),
       report.evaluation.errorCode ? h('p', { class: 'message message-warning' }, `Last check could not finish (${report.evaluation.errorCode}).`) : null) : null);
   if (applicant && ['draft', 'needs_information'].includes(report.status)) card.append(applicantForm(view, report, context));
   card.append(evidencePanel(report, applicant, context));

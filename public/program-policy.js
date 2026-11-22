@@ -3,6 +3,8 @@ import { mountProgramReferenceCoverage } from './program-reference-coverage.js';
 import { mountProgramReferenceSuggestions } from './program-reference-suggestions.js';
 import { mountReferencePublication } from './program-reference-publication.js';
 import { mountReferencePublishers } from './program-reference-publishers.js';
+import { portfolioProofHelp, ruleCheckOutcome } from './portfolio-proof-help.js';
+import { ruleEvidenceGuideLink } from './evidence-help.js';
 
 const referencePublication = '/api/program-reference-publication';
 
@@ -179,14 +181,16 @@ function renderModelReview(evidence) {
 function renderTest(test) {
   if (!test) return null;
   return h('div', { class: `pp-test-result message ${test.passed ? 'message-success' : 'message-warning'}` },
-    h('strong', {}, `Boundary test ${test.passed ? 'passed' : 'did not pass'} · ${test.results?.length || 0} scenarios`),
-    h('p', {}, `Test content hash: ${test.contentHash || 'Not supplied'} · ${test.createdAt ? new Date(test.createdAt).toLocaleString() : 'Time not supplied'}`),
+    h('strong', {}, `Policy test ${test.passed ? 'passed' : 'did not pass'} · ${test.results?.length || 0} examples`),
+    h('p', {}, ruleEvidenceGuideLink()),
+    h('p', {}, `Test content fingerprint: ${test.contentHash || 'Not recorded'} · ${test.createdAt ? new Date(test.createdAt).toLocaleString() : 'Time not recorded'}`),
     renderModelReview(test.evidence),
     (test.results || []).map((result) => h('details', { class: 'pp-evidence' },
-      h('summary', {}, `${result.name} · ${result.passed ? 'Expected outcome matched' : 'Outcome did not match'}`),
-      h('p', {}, `Expected outcome ${result.expectedOutcome} · Z3 solver status ${result.solver?.status || 'not supplied'} · Uniqueness ${result.solver?.uniqueness || 'not supplied'}`),
+      h('summary', {}, `${result.name} · ${result.passed ? 'Test passed' : 'Test did not pass'}`),
+      h('p', {}, `Expected: ${ruleCheckOutcome(result.expectedOutcome)}. Recorded: ${ruleCheckOutcome(result.solver?.model?.outcome_code)}.`),
+      portfolioProofHelp(result.solver),
       h('details', {}, h('summary', {}, 'Test facts and source parameters'), h('pre', {}, JSON.stringify(result.facts, null, 2))),
-      h('details', {}, h('summary', {}, 'Z3 proof, model, and full solver evidence'),
+      h('details', {}, h('summary', {}, 'Open the original proof and full test record'),
         h('pre', {}, JSON.stringify({ proof: result.solver?.proof, model: result.solver?.model }, null, 2)),
         h('pre', {}, JSON.stringify(result.solver, null, 2))))));
 }

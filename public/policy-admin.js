@@ -1,4 +1,5 @@
 import { h, api, applyAgencyBranding } from './shared.js';
+import { aiAssistanceLabel, differentRuleResult, evidenceHelp, originalRuleResult, ruleEvidenceGuideLink } from './evidence-help.js';
 
 const $ = (id) => document.getElementById(id);
 const templates = $('base-package');
@@ -28,13 +29,25 @@ function linkSources(items = []) {
     h('a', { href: item.url, target: '_blank', rel: 'noopener noreferrer' }, item.title), ' — source content is not independently verified by this app.')));
 }
 
+function testRuleRecord(label, solver) {
+  return h('section', {}, h('h4', {}, label),
+    h('p', {}, originalRuleResult(solver?.status)),
+    h('p', {}, differentRuleResult(solver?.uniqueness)),
+    h('p', {}, solver?.proof ? 'Original Z3 proof saved. Opening it does not verify the proof independently.'
+      : 'No original Z3 proof is recorded for this test.'),
+    h('details', {}, h('summary', {}, 'Open the technical rule check record (SMT-LIB and Z3 proof)'),
+      h('p', {}, `Engine: ${solver?.solver ?? 'Not recorded'} · Original status: ${solver?.status ?? 'Not recorded'} · Different-result status: ${solver?.uniqueness ?? 'Not recorded'}`),
+      h('pre', { class: 'policy-editor-output' }, solver?.smtlib ?? 'Not recorded'),
+      h('pre', { class: 'policy-editor-output' }, solver?.proof ?? 'Not recorded')));
+}
+
 async function showTest(target, runId) {
   const run = await api(`/api/admin/policy-tests/${runId}`);
   const artifact = run.artifact;
   if (!artifact) return message(target, 'error', 'Test evidence unavailable', 'The test did not retain a completed artifact.');
   const table = h('div', { class: 'policy-comparison' },
     h('table', {},
-      h('caption', {}, `${artifact.scenarioCount} test scenarios. Identical results show implementation parity, not legal validity.`),
+      h('caption', {}, `${artifact.scenarioCount} test examples. A match means the two versions returned the same result for that example.`),
       h('thead', {}, h('tr', {}, ...['Test scenario', 'Baseline result', 'Candidate result', 'Changed'].map((label) => h('th', { scope: 'col' }, label)))),
       h('tbody', {}, artifact.comparisons.map((item) => h('tr', {},
         h('th', { scope: 'row' }, item.scenarioId),
@@ -42,17 +55,18 @@ async function showTest(target, runId) {
         h('td', {}, factsSummary(item)),
         h('td', {}, item.changed ? 'Yes' : 'No'))))));
   const formal = artifact.comparisons.map((item) => h('details', {},
-    h('summary', {}, `${item.scenarioId}: stored Z3 inputs and proof artifacts`),
+    h('summary', {}, `${item.scenarioId}: open saved test details`),
     h('h4', {}, 'Test facts'), h('pre', { class: 'policy-editor-output' }, JSON.stringify(item.syntheticFacts, null, 2)),
-    h('h4', {}, 'Baseline SMT-LIB and proof'), h('pre', { class: 'policy-editor-output' }, item.baseline.solver.smtlib),
-    h('pre', { class: 'policy-editor-output' }, item.baseline.solver.proof),
-    h('h4', {}, 'Candidate SMT-LIB and proof'), h('pre', { class: 'policy-editor-output' }, item.candidate.solver.smtlib),
-    h('pre', { class: 'policy-editor-output' }, item.candidate.solver.proof)));
+    testRuleRecord('Baseline rule check', item.baseline.solver),
+    testRuleRecord('Proposed policy rule check', item.candidate.solver)));
   target.replaceChildren(
     h('div', { class: 'message message-info' }, h('strong', {}, `Impact test ${run.status}`),
       h('p', {}, `Candidate ${artifact.candidate.id} compared with ${artifact.baseline.id}; ${artifact.changedScenarioIds.length} test scenario results changed.`),
-      h('p', {}, `SHA-256: ${run.artifactHash}. Optional LLM status: ${run.llmStatus}.`),
-      run.llmOutput ? h('p', {}, `LLM assistance (advisory): ${run.llmOutput.summary}`) : null),
+      h('p', {}, `Saved test fingerprint: ${run.artifactHash}. AI assistance: ${aiAssistanceLabel(run.llmStatus)}.`),
+      run.llmOutput ? h('p', {}, `AI summary for staff review: ${run.llmOutput.summary}`) : null),
+    h('p', {}, 'These examples do not establish that a policy is legally correct or authorize it for use.'),
+    evidenceHelp('What does this comparison show?', 'The baseline is the version used for comparison. The proposed policy is the version under review. A changed result shows where staff should examine the difference; it does not tell them which version is right.'),
+    h('p', {}, ruleEvidenceGuideLink()),
     table, ...formal);
 }
 
@@ -61,7 +75,7 @@ function showIncomeTest(target, run) {
   if (!artifact) return message(target, 'error', 'Test evidence unavailable', 'The test did not retain a completed artifact.');
   const summary = h('div', { class: 'policy-comparison' },
     h('table', {},
-      h('caption', {}, `${artifact.scenarioCount} test scenarios. Matching reference and solver results show implementation parity, not legal approval.`),
+      h('caption', {}, `${artifact.scenarioCount} test examples. A match between the reference calculation and the rule engine is a consistency check, not approval of the policy.`),
       h('thead', {}, h('tr', {}, ...['Test scenario', 'Baseline', 'Candidate', 'Changed'].map((label) => h('th', { scope: 'col' }, label)))),
       h('tbody', {}, artifact.comparisons.map((item) => h('tr', {},
         h('th', { scope: 'row' }, item.scenarioId),
@@ -69,23 +83,24 @@ function showIncomeTest(target, run) {
         h('td', {}, `${item.candidate.reference.status} (${item.candidate.reference.reasonCode})`),
         h('td', {}, item.changed ? 'Yes' : 'No'))))));
   const evidence = artifact.comparisons.map((item) => h('details', {},
-    h('summary', {}, `${item.scenarioId}: hashes and Z3 proof evidence`),
-    h('p', {}, `Facts SHA-256: ${item.factsHash}`),
+    h('summary', {}, `${item.scenarioId}: open saved test details`),
+    h('p', {}, `Test facts fingerprint: ${item.factsHash}`),
+    h('details', {}, h('summary', {}, 'Open the test facts'),
+      h('pre', { class: 'policy-editor-output' }, JSON.stringify(item.syntheticFacts, null, 2))),
     ...['baseline', 'candidate'].map((side) => {
       const result = item[side];
       return h('section', {},
-        h('h4', {}, `${side} policy ${result.policyVersion}`),
-        h('p', {}, `Policy SHA-256: ${result.policyHash}; input SHA-256: ${result.inputHash}; solver SHA-256: ${result.solverHash}`),
-        h('p', {}, `Solver ${result.solver.solver}; status ${result.solver.status}; uniqueness ${result.solver.uniqueness}; outcome ${result.solver.model.outcome_code}`),
-        h('details', {}, h('summary', {}, 'Test facts, SMT-LIB, and proof'),
-          h('pre', { class: 'policy-editor-output' }, JSON.stringify(item.syntheticFacts, null, 2)),
-          h('pre', { class: 'policy-editor-output' }, result.solver.smtlib),
-          h('pre', { class: 'policy-editor-output' }, result.solver.proof)));
+        testRuleRecord(`${side === 'baseline' ? 'Baseline' : 'Proposed'} policy ${result.policyVersion}`, result.solver),
+        h('details', {}, h('summary', {}, 'Open fingerprints and recorded result code'),
+          h('p', {}, `Policy SHA-256: ${result.policyHash}; input SHA-256: ${result.inputHash}; solver SHA-256: ${result.solverHash}`),
+          h('p', {}, `Recorded result code: ${result.solver?.model?.outcome_code ?? 'Not recorded'}`)));
     })));
   target.replaceChildren(
     h('div', { class: 'message message-info' }, h('strong', {}, `Income policy test ${run.status}`),
       h('p', {}, `Candidate ${artifact.candidate.id} (${artifact.candidate.hash}) compared with ${artifact.baseline.id}.`),
-      h('p', {}, `Artifact SHA-256: ${run.artifactHash}. Optional LLM assistance: not used. Human activation required.`)),
+      h('p', {}, `Saved test fingerprint: ${run.artifactHash}. AI assistance was not used. The policy still requires activation by authorized staff.`)),
+    evidenceHelp('What does a matching income test mean?', 'The reference calculation and the rule engine agreed for the test inputs. They can agree and still omit a rule or reflect an incorrect policy assumption.'),
+    h('p', {}, ruleEvidenceGuideLink()),
     summary, ...evidence);
 }
 

@@ -59,6 +59,11 @@ test('neutral entry is public, routes residents safely, and separates platform a
   assert.equal((await f.call('/staff-auth.html')).status, 200);
   assert.equal((await f.call('/platform-owner.html')).status, 200);
   assert.equal((await f.call('/caseworker.html')).status, 303);
+  assert.equal((await f.call('/rule-evidence-guide.html')).status, 200);
+  const fictionalDemo = await f.call('/rule-evidence-demo.json');
+  assert.equal(fictionalDemo.status, 200);
+  assert.match(fictionalDemo.headers.get('content-type'), /^application\/json/);
+  assert.equal(fictionalDemo.json.example, 'fictional-threshold-and-residency');
 
   const apply = await f.call('/apply.html?application=4826');
   const applyLocation = new URL(apply.headers.get('location'), 'http://preview.test');

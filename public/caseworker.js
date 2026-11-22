@@ -1,5 +1,6 @@
 import { api, ApiError, applyAgencyBranding, chevron, dollars, formatDate, formatDateTime, h, requireStaff, wireSignOut } from './shared.js';
 import { codeDeliverySection } from './codeDelivery.js';
+import { aiAssistanceLabel, differentRuleResult, evidenceHelp, originalRuleResult, ruleCheckStatus, ruleEvidenceGuideLink } from './evidence-help.js';
 
 const STATUS_LABELS = {
   awaiting_applicant: ['Waiting on applicant', 'chip-waiting'],
@@ -414,6 +415,7 @@ function calculationSection(detail) {
   }
   if (!detail.calculation) return null;
   const calculation = detail.calculation;
+  const evaluation = detail.rulesEvaluation;
   return h(
     'section',
     { class: 'section', 'aria-labelledby': 'calculation-heading' },
@@ -423,17 +425,24 @@ function calculationSection(detail) {
       h('a', { href: `/jurisdiction-rules.html?date=${encodeURIComponent(detail.appliedOn)}` }, 'Inspect dated state rules, sources, and remaining checks.')) : null,
     h('p', { class: 'section-note' }, `Rules: ${calculation.ruleSetId}. Open a step to see its rule.`),
     h('div', { class: 'box', id: 'rules-engine-status' },
-      h('h3', {}, 'Rules execution and AI assistance'),
-      h('p', {}, detail.rulesEvaluation && !detail.rulesEvaluation.stale
-        ? `Z3: ${detail.rulesEvaluation.solverStatus ?? 'not completed'}. Alternative-result check: ${detail.rulesEvaluation.counterexampleStatus ?? 'not completed'}. LLM assistance: ${detail.rulesEvaluation.llmStatus}.`
-        : 'The amounts below are a reference calculation. A fresh Z3 evaluation runs before any staff decision; LLM assistance follows agency controls.'),
-      detail.rulesEvaluation?.stale ? h('p', { class: 'section-note' }, 'Facts, rules, or provider settings changed; the previous evaluation is not current.') : '',
+      h('h3', {}, 'Rule check and AI assistance'),
+      evaluation ? h('p', {}, `${ruleCheckStatus(evaluation.status)}. ${evaluation.stale
+        ? 'This saved check is no longer current. The amounts below come from the reference calculation.'
+        : 'This check still matches the saved inputs, rules, and agency settings.'}`)
+        : h('p', {}, 'The amounts below come from the reference calculation. No rule check is recorded yet.'),
+      evaluation ? h('ul', {},
+        h('li', {}, `Original rule check: ${originalRuleResult(evaluation.solverStatus)}`),
+        h('li', {}, `Different-result check: ${differentRuleResult(evaluation.counterexampleStatus)}`),
+        h('li', {}, `AI assistance: ${aiAssistanceLabel(evaluation.llmStatus)}`)) : null,
+      evidenceHelp('What did the rule engine check?', 'It checked whether the saved inputs and loaded rules fit together, then looked for a different result. The saved record is not an independent check of the original proof.'),
+      evidenceHelp('What is AI assistance?', 'When enabled, AI may summarize the check or flag items for staff review. It does not calculate eligibility or approve benefits.'),
+      h('p', {}, ruleEvidenceGuideLink()),
       detail.rulesEvaluation?.summary ? h('div', {},
         h('strong', {}, 'AI-generated review summary — advisory, not a legal proof'),
         h('p', {}, detail.rulesEvaluation.summary)) : '',
       ...(detail.rulesEvaluation?.flags ?? []).map((flag) => h('p', { class: 'section-note' }, `AI review flag: ${flag.ruleId} — ${flag.reasonCode}. Staff must assess this advisory flag.`)),
       detail.rulesEvaluation
-        ? h('a', { class: 'text-link', href: `/api/cases/${detail.id}/rules-evaluations/${detail.rulesEvaluation.id}`, target: '_blank', rel: 'noopener' }, 'Open the evaluation audit JSON')
+        ? h('a', { class: 'text-link', href: `/api/cases/${detail.id}/rules-evaluations/${detail.rulesEvaluation.id}`, target: '_blank', rel: 'noopener' }, 'Open the saved rule check record (JSON, new tab)')
         : '',
       detail.status !== 'decided' ? h('div', { class: 'button-row' },
         h('button', { class: 'button button-secondary', type: 'button', onclick: (event) => {
@@ -443,7 +452,7 @@ function calculationSection(detail) {
             showNotice('success', 'Rules evaluated', 'Z3 checked the loaded SNAP rules. Final approval remains with authorized staff.');
           });
         } }, 'Evaluate rules and configured AI assistance')) : '',
-      h('p', { class: 'section-note' }, 'A satisfiable constraint model is not itself a benefit approval or proof of legal completeness. Loaded policy coverage, evidence, and the staff decision remain distinct.'),
+      h('p', { class: 'section-note' }, 'A rule check does not verify the household’s facts or confirm that every applicable rule was checked. Authorized staff make the benefits decision.'),
     ),
     h(
       'div',
