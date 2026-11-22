@@ -12,3 +12,9 @@ Run checks against a separate `qc_platform` checkout using the versions pinned b
 Bootstrapping the sidecar's newer pinned npm with `npm exec` from its own checkout can fail before npm launches, because the system npm enforces the sidecar's version requirement. Resolve the pinned tools outside the checkout, then run checks inside it. On NixOS an upstream Node binary may also need the matching Nix GCC runtime on its library path; scope that setting to the isolated command.
 
 For negative exports, use USDA's numbered FNS-245 form and the current-year field table on the [public format guide](https://snapqcs.fns.usda.gov/Get380Schema.aspx). Its worked example still shows older lettered fields. Do not backfill a current answer from a historical field unless the meanings match; in particular, notice compliance does not establish whether notice was required and sent. Keep prior clearance findings intact and require new clearance before exporting a new report. Public format guidance and a state-confirmed send do not prove an authorized pilot accepted the file.
+
+For database races, verify the same regression against the old and fixed code on a disposable PostgreSQL server with separate connections. Start overlap tests at the service boundary and use the signed-in API to check the saved outcome.
+
+**Why:** Authentication queries can schedule simultaneous HTTP calls far enough apart to hide a race, and the embedded database serializes transactions rather than testing PostgreSQL's row-lock behavior.
+
+**How to apply:** Run the sidecar's database-backed tests against a loopback or private Unix socket fixture with the required extensions. Do not use shared or live databases.
