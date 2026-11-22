@@ -5,6 +5,7 @@ import { isValidIncomeDate } from '../income/incomeEvidence.js';
 import { compilePartnerMonth } from './partnerMonthConstraints.js';
 import { compilePortfolio } from './portfolioExpressions.js';
 import { checkArchivedPortfolioResult } from './archivedPortfolioReplay.js';
+import { checkArchivedPartnerMonthResult } from './archivedPartnerMonthReplay.js';
 
 const api = await init();
 try {
@@ -17,6 +18,10 @@ try {
   if (workerData.kind === 'archived_portfolio_replay') {
     parentPort.postMessage(await checkArchivedPortfolioResult({
       c, solver, replaySolverVersion: api.getFullVersion(), evidence: workerData.evidence, ruleCount: workerData.ruleCount,
+    }));
+  } else if (workerData.kind === 'archived_partner_month_replay') {
+    parentPort.postMessage(await checkArchivedPartnerMonthResult({
+      c, solver, replaySolverVersion: api.getFullVersion(), evidence: workerData.evidence,
     }));
   } else {
     await solveEvaluation(c, solver, api.getFullVersion());

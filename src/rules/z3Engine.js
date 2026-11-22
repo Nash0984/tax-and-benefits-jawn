@@ -38,3 +38,8 @@ export function runZ3(job) {
 export function replayArchivedPortfolioResult(evidence, ruleCount) {
   return runZ3({ kind: 'archived_portfolio_replay', evidence, ruleCount });
 }
+
+// Internal, read-only replay; the agency service verifies the archive's audit binding first.
+export function replayArchivedPartnerMonthResult(evidence) {
+  return runZ3({ kind: 'archived_partner_month_replay', evidence });
+}

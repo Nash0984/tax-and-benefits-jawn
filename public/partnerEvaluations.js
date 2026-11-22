@@ -10,7 +10,7 @@ const STALE_REASONS = {
   evaluation_incomplete: 'The evaluation did not complete.',
 };
 const EVIDENCE_PARTS = [
-  ['input', 'Approved input'],
+  ['input', 'Saved inputs'],
   ['ruleSnapshot', 'Rule snapshot'],
   ['reference', 'Reference material'],
   ['solver', 'Solver proof'],
@@ -18,6 +18,13 @@ const EVIDENCE_PARTS = [
   ['llmInput', 'Language-model input'],
   ['llmOutput', 'Language-model output'],
 ];
+const VERIFICATION_MESSAGES = new Map([
+  ['verified', ['Saved result verified', 'The saved rules support the same result: approved hours, exemption count, hours still needed, and the monthly outcome.']],
+  ['result_mismatch', ['Saved result did not match', 'The saved rules did not reproduce the recorded result. Ask your agency’s support team to review this evaluation before relying on it.']],
+  ['invalid_archive', ['Saved evidence could not be confirmed', 'Ask your agency’s support team to review this evaluation before relying on it.']],
+  ['constraints_format_unavailable', ['Saved rules could not be read', 'This check cannot read the format used to save the rules. Ask your agency’s support team to review this evaluation.']],
+  ['inconclusive', ['Check did not reach a result', 'Try again. If the check still cannot finish, ask your agency’s support team to review this evaluation.']],
+]);
 
 const latestLedgerMonth = (ledger) => {
   const months = (ledger?.monthlyStatus?.months ?? [])
@@ -48,6 +55,49 @@ function evidenceBlock(name, value) {
     pre.textContent = String(value);
   }
   return h('section', { class: 'pe-proof-part' }, h('h4', {}, name), pre);
+}
+
+function savedResultCheck(path) {
+  const button = h('button', { type: 'button', class: 'button button-secondary pe-proof-button' }, 'Verify saved result');
+  const status = h('div', { class: 'pe-verification-status', role: 'status', 'aria-atomic': 'true' });
+  const versions = h('div', { class: 'pe-verification-versions' });
+  const unavailable = VERIFICATION_MESSAGES.get('inconclusive');
+  let checking = false;
+  button.addEventListener('click', async () => {
+    if (checking) return;
+    checking = true;
+    button.setAttribute('aria-disabled', 'true');
+    versions.replaceChildren();
+    status.replaceChildren(h('p', {}, 'Checking the saved result…'));
+    const show = ([heading, text]) => status.replaceChildren(h('strong', {}, heading), h('p', {}, text));
+    try {
+      const result = await api(`${path}/verify`);
+      show(VERIFICATION_MESSAGES.get(result?.status) ?? unavailable);
+      if (result?.proofStatus === 'proof_format_unavailable') {
+        status.append(h('p', {}, 'This check does not validate the original proof certificate.'));
+      }
+      if (result?.recordedSolverVersion && result?.replaySolverVersion) {
+        versions.replaceChildren(h('details', {},
+          h('summary', {}, 'Calculation software versions'),
+          h('dl', {},
+            h('dt', {}, 'Rules format'), h('dd', {}, result.compilerVersion),
+            h('dt', {}, 'Original calculation software'), h('dd', {}, result.recordedSolverVersion),
+            h('dt', {}, 'Software used for this check'), h('dd', {}, result.replaySolverVersion))));
+      }
+    } catch (error) {
+      show(['Could not check the saved result', error.status === 429
+        ? 'Wait a minute, then try again.'
+        : error.status === 404
+          ? 'This evaluation is no longer available. Refresh the evaluation history.'
+          : 'Try again. If the check still cannot finish, ask your agency’s support team for help.']);
+    } finally {
+      checking = false;
+      button.removeAttribute('aria-disabled');
+    }
+  });
+  return h('div', { class: 'pe-verification' },
+    h('p', { class: 'section-note' }, 'Check the result against the rules saved with this evaluation, not today’s rules. This won’t change any records or make a benefits decision.'),
+    button, status, versions);
 }
 
 export function partnerEvaluationsPanel(personId, ledger) {
@@ -98,7 +148,8 @@ export function partnerEvaluationsPanel(personId, ledger) {
           h('strong', {}, `Language-model status: ${item.llmStatus ?? 'not recorded'}`),
           item.llmSummary ? h('p', {}, item.llmSummary) : h('p', {}, 'No language-model summary recorded. This is separate from the deterministic solver explanation.'),
           item.llmFlags?.length ? h('ul', {}, item.llmFlags.map((flag) => h('li', {}, `${flag.ruleId}: ${flag.reasonCode.replaceAll('_', ' ')}. Requires staff review.`))) : null),
-        h('button', { type: 'button', class: 'button button-secondary pe-proof-button', 'aria-label': `Inspect recorded proof for evaluation ${item.id}` }, 'Inspect recorded proof'));
+        h('button', { type: 'button', class: 'button button-secondary pe-proof-button',
+          'aria-label': timestamp ? `View saved evidence for ${item.month}, recorded ${formatDateTime(timestamp)}` : `View saved evidence for ${item.month}` }, 'View saved evidence'));
       row.querySelector('.pe-proof-button').addEventListener('click', () => inspect(item));
       return row;
     });
@@ -133,29 +184,34 @@ export function partnerEvaluationsPanel(personId, ledger) {
 
   async function inspect(evaluation) {
     const version = ++proofVersion;
+    const path = `/api/admin/people/${encodeURIComponent(personId)}/rules-evaluations/${encodeURIComponent(evaluation.id)}`;
     proof.replaceChildren(h('div', { class: 'pe-loading', role: 'status' },
       h('span', { class: 'pe-skeleton pe-skeleton-title', 'aria-hidden': 'true' }),
-      'Loading recorded proof…'));
+      'Loading saved evidence…'));
     try {
-      const result = await api(`/api/admin/people/${encodeURIComponent(personId)}/rules-evaluations/${encodeURIComponent(evaluation.id)}`);
+      const result = await api(path);
       if (version !== proofVersion) return;
       const evidence = result?.evidence;
       if (!evidence || typeof evidence !== 'object') {
-        proof.replaceChildren(h('div', { class: 'message message-warning' }, h('strong', {}, 'Proof evidence is unavailable')));
+        proof.replaceChildren(h('div', { class: 'message message-warning', role: 'status' }, h('strong', {}, 'Saved evidence is unavailable')));
         return;
       }
+      const heading = h('h3', { tabindex: -1 }, `Saved evidence for ${result.month}`);
       proof.replaceChildren(
-        h('div', { class: 'pe-proof-heading' },
-          h('h3', {}, `Recorded proof · evaluation ${evaluation.id}`),
-          h('p', { class: 'section-note' }, 'Read-only evidence captured with this evaluation. It does not change the partner record or the human review decision.')),
-        ...EVIDENCE_PARTS.map(([key, label]) => evidenceBlock(label, evidence[key])),
+        heading,
+        result.status === 'completed' ? savedResultCheck(path)
+          : h('p', { class: 'section-note' }, 'Only completed evaluations have a result you can verify.'),
+        h('details', {},
+          h('summary', {}, 'Technical evidence'),
+          ...EVIDENCE_PARTS.map(([key, label]) => evidenceBlock(label, evidence[key]))),
       );
+      heading.focus();
     } catch (error) {
       if (version !== proofVersion) return;
       proof.replaceChildren(h('div', { class: 'message message-error' },
-        h('strong', {}, 'Could not load recorded proof'),
+        h('strong', {}, 'Could not load saved evidence'),
         h('p', {}, error.message),
-        h('button', { type: 'button', class: 'button button-secondary', onclick: () => inspect(evaluation) }, 'Retry proof')));
+        h('button', { type: 'button', class: 'button button-secondary', onclick: () => inspect(evaluation) }, 'Try again')));
     }
   }
 
@@ -203,7 +259,7 @@ export function partnerEvaluationsPanel(personId, ledger) {
 
   section.append(...[
     h('h2', { id: 'pe-title' }, 'Audit evaluation'),
-    h('p', { class: 'section-note' }, 'Review approved SNAP partner evidence with its policy sources and replayable solver proof. Keep pending evidence in view and inspect the reasoning before making a decision. Human review remains final.'),
+    h('p', { class: 'section-note' }, 'Review approved SNAP partner evidence and the rules used at the time. You can verify a saved result without changing it. Staff still make the final decision.'),
     h('div', { class: 'pe-controls' },
       h('div', { class: 'field pe-month-field' },
         h('label', { for: 'pe-month' }, 'Evaluation month'),

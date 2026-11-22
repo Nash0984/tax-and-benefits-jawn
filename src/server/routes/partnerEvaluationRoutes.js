@@ -15,4 +15,7 @@ export function registerPartnerEvaluationRoutes({ route, evaluations, readJson }
   route('GET', `${base}/([a-f0-9-]{36})`, async (match) => ({
     status: 200, body: evaluations.read(match[1], match[2]),
   }));
+  route('GET', `${base}/([a-f0-9-]{36})/verify`, async (match, _request, user) => ({
+    status: 200, body: await evaluations.replay(match[1], match[2], user),
+  }));
 }

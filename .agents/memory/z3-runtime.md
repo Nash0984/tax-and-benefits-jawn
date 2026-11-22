@@ -20,3 +20,7 @@ source in this workspace, even though the same proofs ran in the main process.
 **How to apply:** Prefer the Node 22 runtime used by this repository's CI for
 release checks. On Node 24, `--test-isolation=none` is useful to diagnose the
 workspace discrepancy; it is not a replacement for a normal CI run.
+
+For a solver-upgrade regression, capture a real completed synthetic run with the older solver binding in an isolated scratch copy, then freeze its evidence and audit chain. Do not simulate an upgrade by editing a version string or regenerate the archive when a check fails.
+
+**Why:** A changed label can exercise version reporting but cannot reveal changes in how different Z3 builds serialize or parse constraints. A scratch copy can use an older published binding without changing the application lockfile or installed runtime.

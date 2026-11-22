@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { runZ3 } from '../src/rules/z3Engine.js';
+import { replayArchivedPartnerMonthResult, runZ3 } from '../src/rules/z3Engine.js';
 import { createPartnerEvaluationService } from '../src/rules/partnerEvaluationService.js';
+import { evidenceHash } from '../src/rules/partnerEvaluationSnapshot.js';
 import { createPartnerService } from '../src/partners/partnerService.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
+import { openDatabase } from '../src/database/openDatabase.js';
 import { startTestServer } from './helpers/startTestServer.js';
 import { seedPartnerEvaluation } from './helpers/partnerEvaluationFixture.js';
 
@@ -13,6 +15,124 @@ const month = '2026-11';
 const hour = (hours, extra = {}) => ({ recordType: 'hours', month, hours, reviewStatus: 'approved', superseded: false, ...extra });
 const exemption = (extra = {}) => ({ recordType: 'exemption', startsOn: '2026-11-02', endsOn: '2026-11-05',
   reviewStatus: 'approved', superseded: false, ...extra });
+// This is an actual completed partner-service run, including its original audit chain.
+// Never regenerate it to make a compiler or solver upgrade pass.
+const archived = JSON.parse(readFileSync(new URL('./fixtures/archivedPartnerMonthEvidence.json', import.meta.url), 'utf8'));
+const archivedEvidence = () => ({ compilerVersion: archived.row.compiler_version, solver: JSON.parse(archived.row.solver_json) });
+const savedOutputs = { outcome_code: 2, approved_hours: 61, approved_exemptions: 0, hours_deficit: 19 };
+const staff = { id: 'synthetic-verifier' };
+
+function restoreArchive(t, evaluation = archived.row) {
+  const db = openDatabase(':memory:');
+  t.after(() => db.close());
+  const restoreRow = (table, row) => {
+    const fields = Object.keys(row);
+    db.prepare(`INSERT INTO ${table} (${fields.join(',')}) VALUES (${fields.map(() => '?').join(',')})`)
+      .run(...Object.values(row));
+  };
+  for (const entry of archived.audit) restoreRow('audit_log', entry);
+  restoreRow('partner_rules_evaluations', evaluation);
+  return db;
+}
+
+function archiveService(db, agencyId = archived.row.agency_id) {
+  const useLiveData = () => assert.fail('Archive replay must not use current evidence, policy, compiler input, or AI.');
+  const blocked = new Proxy({}, { get: useLiveData, ownKeys: useLiveData });
+  return createPartnerEvaluationService({
+    db, agencyId, partners: blocked, rules: blocked, providerRegistry: blocked,
+    providerSettings: blocked, environment: 'synthetic', solver: useLiveData,
+  });
+}
+
+test('read-only partner replay verifies the frozen Z3 5.4.0 result with a different runtime, without current sources', async (t) => {
+  const db = restoreArchive(t);
+  const { captureHash, ...capture } = archived;
+  assert.equal(evidenceHash(capture), captureHash);
+  const { compilerVersion, solver } = archivedEvidence();
+  assert.equal(compilerVersion, 'snap-partner-month-z3-v1');
+  assert.equal(archived.bindingPackage, 'z3-solver@5.4.0');
+  assert.match(solver.solver, /^5\.4\.0\.0 .* z3-5\.4\.0$/);
+  assert.deepEqual(Object.fromEntries(Object.keys(savedOutputs).map((key) => [key, solver.model[key]])), savedOutputs);
+  assert.equal(verifyAuditLog(db).head, archived.auditHead);
+  assert.equal(db.prepare('SELECT count(*) AS count FROM partner_records').get().count, 0);
+  db.exec('PRAGMA query_only = ON');
+  const { person_id: personId, id } = archived.row;
+  const service = archiveService(db);
+  const checked = await service.replay(personId, id, staff);
+  assert.equal(checked.status, 'verified');
+  assert.equal(checked.satisfiability, 'sat');
+  assert.equal(checked.uniqueness, 'unsat');
+  assert.equal(checked.proofStatus, 'proof_format_unavailable');
+  assert.equal(checked.compilerVersion, compilerVersion);
+  assert.equal(checked.recordedSolverVersion, solver.solver);
+  assert.ok(checked.replaySolverVersion);
+  assert.notEqual(checked.replaySolverVersion, checked.recordedSolverVersion);
+  await assert.rejects(service.replay('other-person', id, staff), { status: 404, code: 'partner_evaluation_not_found' });
+  await assert.rejects(archiveService(db, 'another-agency').replay(personId, id, staff), { status: 404, code: 'partner_evaluation_not_found' });
+  assert.equal(verifyAuditLog(db).head, archived.auditHead);
+  assert.deepEqual({ ...db.prepare('SELECT * FROM partner_rules_evaluations WHERE id = ?').get(id) }, archived.row);
+});
+
+test('the partner replay tests each saved output even if the old uniqueness assertion omits it', async () => {
+  for (const [field, value] of Object.entries(savedOutputs)) {
+    const evidence = archivedEvidence();
+    evidence.solver.model[field] = field === 'outcome_code' ? 0 : value + 1;
+    evidence.solver.uniquenessAssertion = '(distinct outcome_code 2)';
+    const result = await replayArchivedPartnerMonthResult(evidence);
+    assert.equal(result.status, 'result_mismatch', field);
+    assert.equal(result.satisfiability, 'sat', field);
+    assert.equal(result.uniqueness, 'sat', field);
+  }
+  const evidence = archivedEvidence();
+  delete evidence.solver.model.hours_deficit;
+  assert.equal((await replayArchivedPartnerMonthResult(evidence)).status, 'invalid_archive');
+});
+
+test('partner replay accepts older rows whose audit events used separate clock readings', async (t) => {
+  const earlier = (date) => new Date(new Date(date).getTime() - 1).toISOString();
+  const row = { ...archived.row, started_at: earlier(archived.row.started_at), completed_at: earlier(archived.row.completed_at) };
+  const db = restoreArchive(t, row);
+  db.exec('PRAGMA query_only = ON');
+  assert.equal(verifyAuditLog(db).head, archived.auditHead);
+  assert.equal((await archiveService(db).replay(row.person_id, row.id, staff)).status, 'verified');
+  assert.deepEqual({ ...db.prepare('SELECT * FROM partner_rules_evaluations').get() }, row);
+  assert.equal(verifyAuditLog(db).head, archived.auditHead);
+});
+
+test('partner replay distinguishes an unreadable archive format from a changed result', async () => {
+  const evidence = archivedEvidence();
+  const unsupported = { ...evidence, compilerVersion: 'unknown-partner-compiler' };
+  const invalidSmtlib = structuredClone(evidence);
+  invalidSmtlib.solver.smtlib += '(assert (unknown_partner_operation 0))';
+  for (const snapshot of [unsupported, invalidSmtlib]) {
+    const checked = await replayArchivedPartnerMonthResult(snapshot);
+    assert.equal(checked.status, 'constraints_format_unavailable');
+    assert.equal(checked.proofStatus, 'proof_format_unavailable');
+  }
+});
+
+test('partner replay refuses evidence that is incomplete or no longer matches its audit record', async (t) => {
+  const db = restoreArchive(t);
+  const service = archiveService(db);
+  const { person_id: personId, id } = archived.row;
+  const edits = [
+    "UPDATE partner_rules_evaluations SET status = 'failed'",
+    "UPDATE partner_rules_evaluations SET rule_json = '{}'",
+    "UPDATE partner_rules_evaluations SET input_json = '{'",
+    "UPDATE partner_rules_evaluations SET compiler_version = 'unrecorded-compiler'",
+    "UPDATE partner_rules_evaluations SET solver_json = json_set(solver_json, '$.model.approved_hours', 62)",
+    "UPDATE audit_log SET details_json = '{}' WHERE event = 'partner.rules_evaluation_completed'",
+  ];
+  for (const sql of edits) {
+    db.exec('SAVEPOINT changed_archive');
+    try {
+      db.exec(sql);
+      assert.deepEqual(await service.replay(personId, id, staff), { status: 'invalid_archive' }, sql);
+    } finally {
+      db.exec('ROLLBACK TO changed_archive; RELEASE changed_archive');
+    }
+  }
+});
 
 test('partner Z3 compiler proves approved evidence arithmetic independently, with externally supplied thresholds', async () => {
   const fixtures = [
@@ -36,8 +156,9 @@ test('partner Z3 compiler proves approved evidence arithmetic independently, wit
   assert.equal(malformed.status, 'failed');
 });
 
-test('staff can evaluate pending evidence, approve it, inspect replay evidence and detect changed sources without changing decisions', async (t) => {
-  const app = await startTestServer();
+test('staff can evaluate and verify a saved result after the current evidence changes without changing decisions', async (t) => {
+  let time = Date.parse('2026-11-06T15:00:00Z');
+  const app = await startTestServer({ clock: () => new Date(time++) });
   t.after(() => app.close());
   const fixture = await seedPartnerEvaluation(app);
   await fixture.submit('synthetic-hours-001', 80);
@@ -63,13 +184,33 @@ test('staff can evaluate pending evidence, approve it, inspect replay evidence a
   assert.ok(detail.json.evidence.solver.proof);
   assert.match(detail.json.evidence.solver.smtlib, /monthly_hours_required/);
   assert.deepEqual(detail.json.evidence.ruleSnapshot, rules);
-  const replay = await runZ3({ kind: 'partner_month', facts: detail.json.evidence.input, rules: detail.json.evidence.ruleSnapshot });
-  assert.deepEqual(replay.model, detail.json.evidence.solver.model, 'Recorded inputs and policy independently reproduce the solver result.');
   assert.equal(detail.json.evidence.actorId, `staff:${worker.json.user.id}`);
+  const auditTimes = app.db.prepare(`SELECT at FROM audit_log
+    WHERE event IN ('partner.rules_evaluation_started', 'partner.rules_evaluation_completed')
+      AND json_extract(details_json, '$.runId') = ? ORDER BY seq`).all(completed.json.id).map(({ at }) => at);
+  assert.deepEqual(auditTimes, [detail.json.startedAt, detail.json.completedAt]);
   assert.match(detail.json.explanation, /Staff must establish applicability/);
   assert.equal((await app.call(`${fixture.path}?month=${month}`)).json.evaluations.length, 2);
   await fixture.submit('synthetic-hours-002', 10, { replaces: 'synthetic-hours-001' });
   assert.equal((await app.call(`${fixture.path}/${completed.json.id}`)).json.isCurrent, false);
+  const auditBeforeReplay = verifyAuditLog(app.db);
+  const readEvaluationRows = () => app.db.prepare('SELECT * FROM partner_rules_evaluations ORDER BY id').all();
+  const readPartnerRows = () => app.db.prepare('SELECT * FROM partner_records ORDER BY id').all();
+  const evaluationsBeforeReplay = readEvaluationRows();
+  const partnerRecordsBeforeReplay = readPartnerRows();
+  const verifyPath = `${fixture.path}/${completed.json.id}/verify`;
+  const replay = await app.call(verifyPath, { as: worker.cookie });
+  assert.equal(replay.status, 200, replay.text);
+  assert.equal(replay.json.status, 'verified');
+  assert.equal(replay.json.proofStatus, 'proof_format_unavailable');
+  assert.equal(replay.json.recordedSolverVersion, detail.json.solverVersion);
+  assert.equal(replay.json.replaySolverVersion, detail.json.solverVersion);
+  // The local test authentication middleware renews the staff session separately.
+  assert.deepEqual(verifyAuditLog(app.db), auditBeforeReplay);
+  assert.deepEqual(readEvaluationRows(), evaluationsBeforeReplay);
+  assert.deepEqual(readPartnerRows(), partnerRecordsBeforeReplay);
+  assert.equal((await app.call(verifyPath, { anonymous: true })).status, 401);
+  assert.equal((await app.call(verifyPath.replace(fixture.personId, 'other-person'))).status, 404);
   const ledger = (await app.call(`/api/admin/people/${fixture.personId}/ledger`)).json;
   assert.equal(ledger.entries.find((item) => item.recordId === 'synthetic-hours-001').reviewStatus, 'approved');
   assert.equal(ledger.entries.find((item) => item.recordId === 'synthetic-hours-002').reviewStatus, 'pending');
@@ -141,6 +282,7 @@ test('evaluations and their proof snapshots cannot cross agency databases', asyn
   assert.equal(session.status, 200, session.text);
   const as = session.headers.get('set-cookie').split(';')[0];
   assert.equal((await app.call(`${fixture.path}/${result.json.id}`, { headers, as })).status, 404);
+  assert.equal((await app.call(`${fixture.path}/${result.json.id}/verify`, { headers, as })).status, 404);
   assert.deepEqual((await app.call(`${fixture.path}?month=${month}`, { headers, as })).json.evaluations, []);
   assert.equal((await app.call(fixture.path, { method: 'POST', body: { month }, headers, as })).status, 404);
   assert.equal(app.agencyDbs.get(other.agencyId).prepare('SELECT count(*) AS n FROM partner_rules_evaluations').get().n, 0);

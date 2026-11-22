@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { appendAudit } from '../audit/auditLog.js';
+import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { resolveAiProviderRoute } from '../ai/providerSettings.js';
 import { validateRulesAssistance } from '../ai/validateRulesAssistance.js';
 import { createRateLimiter } from '../server/rateLimiter.js';
 import { AppError } from '../errors.js';
-import { runZ3 } from './z3Engine.js';
+import { replayArchivedPartnerMonthResult, runZ3 } from './z3Engine.js';
 import { partnerMonthBounds } from './partnerMonthConstraints.js';
 import { evidenceHash, explainPartnerReference, readPartnerEvaluationSnapshot } from './partnerEvaluationSnapshot.js';
 
@@ -29,6 +29,7 @@ export function createPartnerEvaluationService({
 }) {
   const inFlight = new Set();
   const limiter = createRateLimiter({ limit: 12, windowMs: 60000, clock });
+  const replayLimiter = createRateLimiter({ limit: 12, windowMs: 60000, clock });
   const now = () => clock().toISOString();
   const snapshot = (personId, month) => readPartnerEvaluationSnapshot({ db, partners, personId, month });
   const stored = (personId, id) => db.prepare(
@@ -74,9 +75,14 @@ export function createPartnerEvaluationService({
       ORDER BY started_at DESC, rowid DESC LIMIT 20`).all(agencyId, personId, month).map(project) };
   }
 
-  function read(personId, id) {
+  function requireStored(personId, id) {
     const row = stored(personId, id);
     if (!row) throw new AppError(404, 'partner_evaluation_not_found', 'That evaluation is not available.');
+    return row;
+  }
+
+  function read(personId, id) {
+    const row = requireStored(personId, id);
     return {
       ...project(row),
       evidence: {
@@ -87,6 +93,51 @@ export function createPartnerEvaluationService({
         promptHash: row.prompt_hash, actorId: row.actor_id, policyRevision: row.policy_revision,
       },
     };
+  }
+
+  async function replay(personId, id, user) {
+    const row = requireStored(personId, id);
+    if (!replayLimiter.hit(String(user.id)).allowed) {
+      throw new AppError(429, 'partner_replay_rate_limited', 'Wait a minute before checking another saved result.');
+    }
+    if (row.status !== 'completed' || !row.solver_json || !verifyAuditLog(db).ok) return { status: 'invalid_archive' };
+    const events = db.prepare(`SELECT event, actor, details_json FROM audit_log
+      WHERE event IN ('partner.rules_evaluation_started', 'partner.rules_evaluation_completed')
+        AND json_extract(details_json, '$.runId') = ?
+      ORDER BY seq`).all(id);
+    if (events.length !== 2) return { status: 'invalid_archive' };
+    const [start, completion] = events;
+    let input, ruleSnapshot, archivedSolver, started, completed;
+    try {
+      input = JSON.parse(row.input_json);
+      ruleSnapshot = JSON.parse(row.rule_json);
+      archivedSolver = JSON.parse(row.solver_json);
+      started = JSON.parse(start.details_json);
+      completed = JSON.parse(completion.details_json);
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      return { status: 'invalid_archive' };
+    }
+    const matches = (event, details) => event.actor === row.actor_id && details.program === row.program
+      && details.month === row.month && details.inputHash === row.input_hash && details.ruleHash === row.rule_hash;
+    // Older writers took separate clock readings for the row and each audit event.
+    if (start.event !== 'partner.rules_evaluation_started' || completion.event !== 'partner.rules_evaluation_completed'
+      || !matches(start, started) || !matches(completion, completed) || input?.month !== row.month
+      || evidenceHash(input) !== row.input_hash || evidenceHash(ruleSnapshot) !== row.rule_hash
+      || started.ruleVersion !== ruleSnapshot?.id || started.compilerVersion !== row.compiler_version
+      || completed.solverHash !== evidenceHash(archivedSolver)) return { status: 'invalid_archive' };
+
+    let verification;
+    try {
+      verification = await replayArchivedPartnerMonthResult({ compilerVersion: row.compiler_version, solver: archivedSolver });
+    } catch (error) {
+      if (!['solver_timeout', 'solver_busy', 'solver_unavailable'].includes(error?.code)) throw error;
+      throw new AppError(503, error.code, 'The saved result could not be checked right now. Try again.');
+    }
+    if (verification.status === 'failed') {
+      throw new AppError(503, 'partner_replay_failed', 'The saved result could not be checked right now. Try again.');
+    }
+    return verification;
   }
 
   async function evaluate(personId, request, user) {
@@ -120,14 +171,15 @@ export function createPartnerEvaluationService({
     inFlight.add(key);
     try {
       withTransaction(db, () => {
+        const startedAt = now();
         db.prepare(`INSERT INTO partner_rules_evaluations
           (id,agency_id,person_id,program,month,compiler_version,input_hash,input_json,rule_hash,rule_json,reference_json,
            policy_revision,actor_id,status,llm_status,provider_id,model_id,instructions_text,prompt_hash,started_at)
           VALUES (?,?,?,'SNAP',?,?,?,?,?,?,?,?,?,'started',?,?,?,?,?,?)`)
           .run(id, agencyId, personId, month, PARTNER_COMPILER_VERSION, inputHash, JSON.stringify(source.input), ruleHash,
             JSON.stringify(activeRules), JSON.stringify(source.reference), settings.revision, actor, llmStatus,
-            profile?.providerId ?? null, profile?.modelId ?? null, INSTRUCTIONS, evidenceHash(INSTRUCTIONS), now());
-        appendAudit(db, { actor, event: 'partner.rules_evaluation_started', at: now(),
+            profile?.providerId ?? null, profile?.modelId ?? null, INSTRUCTIONS, evidenceHash(INSTRUCTIONS), startedAt);
+        appendAudit(db, { actor, event: 'partner.rules_evaluation_started', at: startedAt,
           details: { runId: id, program: 'SNAP', month, inputHash, ruleHash, ruleVersion: rules.id, compilerVersion: PARTNER_COMPILER_VERSION } });
       });
       try {
@@ -192,9 +244,10 @@ export function createPartnerEvaluationService({
         if (llmStatus === 'started' || llmStatus === 'completed') llmStatus = 'failed';
       }
       withTransaction(db, () => {
+        const completedAt = now();
         db.prepare(`UPDATE partner_rules_evaluations SET status=?,solver_json=?,llm_status=?,llm_output_json=?,error_code=?,completed_at=? WHERE id=?`)
-          .run(errorCode ? 'failed' : 'completed', solved ? JSON.stringify(solved) : null, llmStatus, llmOutput, errorCode, now(), id);
-        appendAudit(db, { actor, event: errorCode ? 'partner.rules_evaluation_failed' : 'partner.rules_evaluation_completed', at: now(),
+          .run(errorCode ? 'failed' : 'completed', solved ? JSON.stringify(solved) : null, llmStatus, llmOutput, errorCode, completedAt, id);
+        appendAudit(db, { actor, event: errorCode ? 'partner.rules_evaluation_failed' : 'partner.rules_evaluation_completed', at: completedAt,
           details: { runId: id, program: 'SNAP', month, inputHash, ruleHash, solverHash: solved ? evidenceHash(solved) : null,
             llmStatus, outputHash: llmOutput ? evidenceHash(llmOutput) : null, errorCode } });
       });
@@ -204,5 +257,5 @@ export function createPartnerEvaluationService({
     } finally { inFlight.delete(key); }
   }
 
-  return Object.freeze({ evaluate, list, read });
+  return Object.freeze({ evaluate, list, read, replay });
 }
