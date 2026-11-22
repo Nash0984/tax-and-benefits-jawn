@@ -9,6 +9,15 @@ CREATE TABLE IF NOT EXISTS qc_eligibility_sources (
 CREATE TABLE IF NOT EXISTS qc_eligibility_supervisors (
   staff_id INTEGER PRIMARY KEY REFERENCES staff_users(id)
 );
+CREATE TABLE IF NOT EXISTS qc_eligibility_release_operators (
+  staff_id INTEGER PRIMARY KEY REFERENCES staff_users(id)
+);
+CREATE TABLE IF NOT EXISTS qc_eligibility_connection_preferences (
+  agency_id TEXT PRIMARY KEY,
+  display_label TEXT NOT NULL,
+  paused INTEGER NOT NULL CHECK (paused IN (0,1)),
+  version INTEGER NOT NULL CHECK (version > 0)
+);
 CREATE TABLE IF NOT EXISTS qc_eligibility_findings (
   id TEXT PRIMARY KEY,
   agency_id TEXT NOT NULL,
@@ -21,9 +30,6 @@ CREATE TABLE IF NOT EXISTS qc_eligibility_findings (
   finding_hash TEXT NOT NULL,
   UNIQUE(agency_id,source_system,source_agency,source_case_id,round)
 );
-CREATE INDEX IF NOT EXISTS qc_eligibility_findings_case ON qc_eligibility_findings(agency_id,case_id);
-CREATE UNIQUE INDEX IF NOT EXISTS qc_eligibility_findings_case_sample ON qc_eligibility_findings
-  (agency_id,case_id,json_extract(finding_json,'$.sampleMonth'));
 CREATE TRIGGER IF NOT EXISTS qc_eligibility_findings_no_update
   BEFORE UPDATE ON qc_eligibility_findings BEGIN SELECT RAISE(ABORT,'Frozen QC finding cannot be changed'); END;
 CREATE TRIGGER IF NOT EXISTS qc_eligibility_findings_no_delete
@@ -33,11 +39,18 @@ CREATE TRIGGER IF NOT EXISTS qc_eligibility_findings_no_replace
     SELECT 1 FROM qc_eligibility_findings WHERE id=NEW.id OR (agency_id=NEW.agency_id AND source_system=NEW.source_system
       AND source_agency=NEW.source_agency AND source_case_id=NEW.source_case_id AND round=NEW.round)
   ) BEGIN SELECT RAISE(ABORT,'Frozen QC finding cannot be replaced'); END;
-CREATE TRIGGER IF NOT EXISTS qc_eligibility_findings_no_replace_sample
-  BEFORE INSERT ON qc_eligibility_findings WHEN EXISTS (
-    SELECT 1 FROM qc_eligibility_findings WHERE agency_id=NEW.agency_id AND case_id=NEW.case_id
-      AND json_extract(finding_json,'$.sampleMonth')=json_extract(NEW.finding_json,'$.sampleMonth')
-  ) BEGIN SELECT RAISE(ABORT,'Frozen QC finding cannot be replaced'); END;
+CREATE TABLE IF NOT EXISTS qc_eligibility_case_links (
+  id TEXT PRIMARY KEY REFERENCES qc_eligibility_findings(id),
+  agency_id TEXT NOT NULL,
+  case_id TEXT NOT NULL REFERENCES program_cases(id),
+  sample_month TEXT NOT NULL,
+  UNIQUE(agency_id,case_id,sample_month)
+);
+INSERT INTO qc_eligibility_case_links (id,agency_id,case_id,sample_month)
+  SELECT id,agency_id,case_id,json_extract(finding_json,'$.sampleMonth')
+  FROM qc_eligibility_findings WHERE true ON CONFLICT(id) DO NOTHING;
+DROP INDEX IF EXISTS qc_eligibility_findings_case_sample;
+DROP TRIGGER IF EXISTS qc_eligibility_findings_no_replace_sample;
 CREATE TABLE IF NOT EXISTS qc_eligibility_corrections (
   id TEXT PRIMARY KEY REFERENCES qc_eligibility_findings(id),
   supervisor_id INTEGER NOT NULL REFERENCES staff_users(id),

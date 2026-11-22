@@ -39,6 +39,7 @@ function openCorrection(event, item) {
 
 const eventNames = {
   finding_linked: 'Linked released QC finding', supervisor_transferred: 'Transferred supervisor responsibility',
+  case_link_corrected: 'Designated operator corrected the case link; earlier work is retained in the audit history',
   assign: 'Assigned follow-up', accept: 'Acknowledged assignment', 'submit-evidence': 'Submitted issuance evidence',
   return: 'Returned for correction', confirm: 'Verified issuance evidence',
 };
@@ -69,7 +70,7 @@ function action(item, name, label, fields, values) {
     } catch (error) {
       if (!form.isConnected) return;
       status(error.message, true);
-      if (error.code === 'qc_correction_changed' && !form.querySelector('[data-reload]')) {
+      if (['qc_correction_changed', 'qc_review_returned', 'qc_source_unavailable'].includes(error.code) && !form.querySelector('[data-reload]')) {
         form.append(h('button', { class: 'button button-secondary', type: 'button', 'data-reload': true,
           onclick: () => load({ focus: true }) }, 'Reload correction'));
       }
@@ -136,7 +137,13 @@ function renderDetail(item) {
       qcFindingHelp(),
       h('p', {}, finding.citation),
       h('p', {}, `The quality-control record shows a send on ${new Date(finding.sendRecordedAt).toLocaleString()}. It does not show federal acceptance.`)),
-    h('h3', {}, 'Evidence of payment'), issuanceSummary(item), submitted, ...roleActions(item)),
+    item.sourceReview?.regionalReturnAt
+      ? h('p', { class: 'pc-status-error', role: 'status' }, 'The Regional Office returned this review. The original finding and payment evidence are kept as recorded. Reconcile this follow-up with your QC and issuance offices before taking further action.')
+      : item.sourceReview?.unavailable
+        ? h('p', { role: 'status' }, 'The QC system could not confirm whether this review was returned. Reload the follow-up before continuing.')
+        : null,
+    h('h3', {}, 'Evidence of payment'), issuanceSummary(item), submitted,
+    ...(item.sourceReview?.regionalReturnAt || item.sourceReview?.unavailable ? [] : roleActions(item))),
   h('section', { class: 'pc-panel' }, h('h2', {}, 'Follow-up history'),
     h('ol', { class: 'pc-list' }, item.history.map((entry) => h('li', {},
       h('strong', {}, eventNames[entry.action]), ` · ${entry.actor} · ${new Date(entry.at).toLocaleString()}`,

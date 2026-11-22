@@ -10,7 +10,8 @@ import { createProgramReferenceReleaseJournal, scopeForReference } from '../src/
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 
 const referenceDb = new DatabaseSync(':memory:');
-const app = await startTestServer({ multiAgency: true, programReferenceStore: createProgramReferenceStore(referenceDb, { candidates: [] }) });
+const app = await startTestServer({ multiAgency: true, readQcRelease: async () => ({ regionalReturnAt: null }),
+  programReferenceStore: createProgramReferenceStore(referenceDb, { candidates: [] }) });
 let browser;
 const suggestions = '/api/program-reference-suggestions';
 const gap = { program: 'LIFELINE', key: 'income-authority', layer: 'federal', jurisdiction: 'US',
@@ -34,6 +35,7 @@ async function seedQcFollowUps() {
   service.bindSource({ source: 'qc_platform', sourceAgency: 'demo-state', serviceAlias: 'qc-test-service' });
   const supervisorId = member('tester');
   const workerId = member('worker');
+  app.db.prepare('INSERT INTO qc_eligibility_release_operators VALUES (?)').run(workerId);
   assert.equal(service.changeSupervisorGrant(supervisorId, true), true);
   const { packages } = await get(`${casePath}/catalog`);
   const packageId = packages.find((item) => item.programCode === 'SNAP' && item.jurisdictionCode === 'US').id;
@@ -46,7 +48,7 @@ async function seedQcFollowUps() {
       trace: [{ id: 'qc.amount', value: 10000, citation: 'FNS-380-1 Item 10' }, { id: 'qc.chosen_allot', value: 29800 }],
     }] }) });
     const { id: caseId } = await post(casePath, { packageId, policyDate: '2025-10-01' });
-    const { id } = service.importFinding({ finding, caseId, supervisorId });
+    const { id } = service.importFinding({ finding, caseId, supervisorId }, workerId);
     ids.set(reviewNo, id);
     if (reviewNo === '269992') {
       await post(`${qcPath}/${id}/assign`, { version: 1, workerId, instructions: 'Verify the sampled month.' });

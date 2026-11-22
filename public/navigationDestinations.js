@@ -18,6 +18,10 @@ export const DESTINATIONS = [
     description: 'Review program facts, renewals, reported changes, evidence and staff determinations.' },
   { id: 'qc-follow-up', href: '/eligibility-qc-corrections.html', title: 'SNAP QC follow-up', audience: 'qc-follow-up',
     description: 'Assign or carry out corrections on existing SNAP cases after a released QC finding.' },
+  { id: 'qc-release-linking', href: '/eligibility-qc-releases.html', title: 'Link SNAP QC findings', audience: 'qc-release',
+    description: 'Match a released quality control finding to the right SNAP case or see its follow-up status.' },
+  { id: 'qc-connection', href: '/eligibility-qc-connection.html', title: 'SNAP QC connection', audience: 'qc-connection',
+    description: 'Maintain the approved QC connection and designate the staff who can link findings.' },
   { id: 'evidence', href: '/review.html', title: 'Partner evidence review', audience: 'staff',
     description: 'Review partner submissions and exemptions before applying evidence.' },
   { id: 'support', href: '/support.html', title: 'Support and follow-up', audience: 'staff',
@@ -57,6 +61,8 @@ export function navigationDestinations(session = {}, pathname = '/', search = ''
     audiences.push('staff');
     if (session.user.role === 'admin') audiences.push('admin');
     if (session.qcFollowUp === true) audiences.push('qc-follow-up');
+    if (session.qcReleaseOperator === true) audiences.push('qc-release');
+    if (session.user.role === 'admin' && session.programs?.SNAP === true) audiences.push('qc-connection');
   }
   if (screen?.audience === 'sources') audiences.push('sources');
   return DESTINATIONS.filter((item) => audiences.includes(item.audience));

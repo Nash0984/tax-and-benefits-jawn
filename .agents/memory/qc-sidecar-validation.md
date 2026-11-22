@@ -18,3 +18,18 @@ For database races, verify the same regression against the old and fixed code on
 **Why:** Authentication queries can schedule simultaneous HTTP calls far enough apart to hide a race, and the embedded database serializes transactions rather than testing PostgreSQL's row-lock behavior.
 
 **How to apply:** Run the sidecar's database-backed tests against a loopback or private Unix socket fixture with the required extensions. Do not use shared or live databases.
+
+For a route-level overlap test, rendezvous after both requests have passed real
+session checks, then run the original service calls and database operations.
+This covers both HTTP error mapping and lock behavior without mocking
+authentication or a transaction outcome.
+
+When a package-runner bootstrap does not install the pinned Node executable,
+extract the registry's platform-specific Node package and pinned package
+manager archives into an isolated tool directory. Check the versions on that
+directory's PATH before installing the sidecar from its lockfiles.
+
+With a system-installed Chromium, pass its absolute executable path through
+`QCP_PDF_BROWSER_EXECUTABLE` when running the cross-app browser check. The
+browser fixture reuses the PDF renderer's launch options; setting `CHROME_PATH`
+alone will still make Playwright look for its own browser download.

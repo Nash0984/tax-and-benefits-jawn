@@ -22,7 +22,9 @@ import { createProgramReferencePublisherGrants } from '../rules/programReference
 import { programReferenceSuggestions } from '../rules/programReferenceSuggestions.js';
 import { PROGRAM_REFERENCE_SUGGESTION_SCHEMA } from '../programs/programCaseSchema.js';
 import { registerQcCorrectionRoutes } from './routes/qcCorrectionRoutes.js';
+import { registerQcReleaseRoutes } from './routes/qcReleaseRoutes.js';
 import { createQcCorrectionService } from '../eligibility/qcCorrectionService.js';
+import { createQcReleaseWorkflow } from '../eligibility/qcReleaseWorkflow.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
@@ -188,6 +190,7 @@ export function createServer({
   supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET,
   inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null,
   vitaScreening = null, programReferenceStore = null, platformReferenceDb = null, findVerifiedClerkAccount = null,
+  readQcRelease,
 }) {
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
@@ -342,7 +345,10 @@ export function createServer({
       documentStore: input.documentStore, clock, snapInterviewPolicy, access: programAccess,
     });
     const qcCorrections = createQcCorrectionService({ db: input.db, agencyId: profile.agencyId,
-      stateCode: profile.stateCode, enabled: profile.programs.SNAP.enabled, clock, programAccess });
+      stateCode: profile.stateCode, enabled: profile.programs.SNAP.enabled, clock, programAccess, readRelease: readQcRelease });
+    const qcReleases = createQcReleaseWorkflow({ db: input.db, agencyId: profile.agencyId,
+      stateCode: profile.stateCode, enabled: profile.programs.SNAP.enabled, clock, programAccess,
+      corrections: qcCorrections, readRelease: readQcRelease });
     const agencyBranding = createAgencyBranding({
       db: input.db,
       agencyId: profile.agencyId,
@@ -354,6 +360,7 @@ export function createServer({
       agencyId: profile.agencyId,
       profile,
       qcCorrections,
+      qcReleases,
       agencyBranding,
       invitationSender: createAgencyInvitationSender({ db: input.db, agencyId: profile.agencyId, clock }),
       hostnames: Object.freeze([...input.hostnames]),
@@ -639,6 +646,7 @@ export function createServer({
     platformSuggestionQueue,
   });
   registerQcCorrectionRoutes({ route, corrections: qcCorrections, readJson });
+  registerQcReleaseRoutes({ route, adminRoute, releases: proxyService('qcReleases'), readJson });
   registerPlatformMcpRoutes({ route, cases: programCases, readJson });
   registerPersonSessionRoutes({
     publicRoute, personRoute, personAuth, residentAccounts, readCookie, readJson, cookieName: PERSON_COOKIE, sessionCookie,
@@ -770,6 +778,7 @@ export function createServer({
       user,
       assignedProgramCodes: currentRuntime().programAccess.codesFor(user),
       qcFollowUp: qcCorrections.canOpen(user),
+      qcReleaseOperator: currentRuntime().qcReleases.canLink(user),
       isPlatformOwner: Boolean(platformIdentity(request)),
       platformAccess: request.platformAccess ? {
         agencyId: request.platformAccess.agencyId, reasonCode: request.platformAccess.reasonCode, expiresAt: request.platformAccess.expiresAt,

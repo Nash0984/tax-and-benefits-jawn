@@ -29,10 +29,12 @@ test('QC adapter refuses unavailable, cross-agency, ambiguous, and inconsistent 
   const finding = await load([frozenRow]);
   assert.deepEqual([finding.authorizedCents, finding.expectedCents, finding.varianceCents], [19800, 29800, 10000]);
   assert.equal(finding.source, 'qc_platform');
+  await assert.rejects(load([{ ...frozenRow, regionalReturnAt: '2025-12-10T00:00:00.000Z' }]), { code: 'qc_review_returned' });
 });
 
 test('designated eligibility staff hand off, reconcile, and retain issuance evidence without changing the frozen SNAP finding', async (t) => {
-  const app = await startTestServer({ multiAgency: true, signedIn: false });
+  const app = await startTestServer({ multiAgency: true, signedIn: false,
+    readQcRelease: async () => ({ regionalReturnAt: null }) });
   t.after(() => app.close());
   const supervisor = await app.signIn('tester');
   const worker = await app.signIn('worker');
@@ -41,7 +43,9 @@ test('designated eligibility staff hand off, reconcile, and retain issuance evid
   const member = (name) => app.db.prepare('SELECT id FROM staff_users WHERE username=?').get(name).id;
   const supervisorId = member('tester');
   const workerId = member('worker');
-  const service = createQcCorrectionService({ db: app.db, agencyId: 'synthetic-demo', stateCode: 'MD', enabled: true });
+  const agencyId = app.tenants.find((tenant) => tenant.db === app.db).agencyId;
+  const service = createQcCorrectionService({ db: app.db, agencyId, stateCode: 'MD', enabled: true });
+  const importFinding = (data) => service.importFinding(data, workerId);
   const call = (path, actor = supervisor, options = {}) => app.call(path, { as: actor?.cookie ?? null, ...options });
   const ok = async (path, actor, options) => {
     const result = await call(path, actor, options);
@@ -59,22 +63,25 @@ test('designated eligibility staff hand off, reconcile, and retain issuance evid
   const unrelated = await open('WIC');
   const finding = await load([frozenRow]);
   const input = { finding, caseId: caseRecord.id, supervisorId };
-  assert.throws(() => service.importFinding(input), { code: 'qc_source_not_bound' });
+  assert.throws(() => service.importFinding(input), { code: 'qc_release_operator_required' });
+  assert.throws(() => importFinding(input), { code: 'qc_release_operator_required' });
+  app.db.prepare('INSERT INTO qc_eligibility_release_operators VALUES (?)').run(workerId);
+  assert.throws(() => importFinding(input), { code: 'qc_source_not_bound' });
   service.bindSource({ source: finding.source, sourceAgency: finding.sourceAgency, serviceAlias: 'qc-test-service' });
-  assert.throws(() => service.importFinding({ ...input, finding: { ...finding, sourceAgency: 'different-agency' } }),
+  assert.throws(() => importFinding({ ...input, finding: { ...finding, sourceAgency: 'different-agency' } }),
     { code: 'qc_source_not_bound' });
   assert.throws(() => service.bindSource({ source: finding.source, sourceAgency: 'different-agency', serviceAlias: 'qc-test-service' }),
     { code: 'qc_source_already_bound' });
-  assert.throws(() => service.importFinding(input), { code: 'qc_supervisor_required' });
+  assert.throws(() => importFinding(input), { code: 'qc_supervisor_required' });
   assert.equal(service.changeSupervisorGrant(supervisorId, true), true);
-  assert.throws(() => service.importFinding({ ...input, caseId: unrelated.id }), { code: 'qc_snap_case_required' });
+  assert.throws(() => importFinding({ ...input, caseId: unrelated.id }), { code: 'qc_snap_case_required' });
   assert.equal((await ok('/api/session')).qcFollowUp, true);
   assert.equal((await ok('/api/session', worker)).qcFollowUp, false);
-  const { id } = service.importFinding(input);
-  assert.deepEqual(service.importFinding(input), { id, imported: false });
-  assert.throws(() => service.importFinding({ ...input, finding: { ...finding, releaseHash: 'd'.repeat(64) } }),
+  const { id } = importFinding(input);
+  assert.deepEqual(importFinding(input), { id, imported: false });
+  assert.throws(() => importFinding({ ...input, finding: { ...finding, releaseHash: 'd'.repeat(64) } }),
     { code: 'qc_frozen_finding_conflict' });
-  assert.throws(() => service.importFinding({ ...input, caseId: randomUUID() }), { code: 'qc_snap_case_required' });
+  assert.throws(() => importFinding({ ...input, caseId: randomUUID() }), { code: 'qc_snap_case_required' });
   const frozen = () => app.db.prepare('SELECT * FROM qc_eligibility_findings WHERE id=?').get(id);
   const local = () => app.db.prepare('SELECT * FROM program_cases WHERE id=?').get(caseRecord.id);
   const before = frozen();
@@ -138,12 +145,32 @@ test('designated eligibility staff hand off, reconcile, and retain issuance evid
     releaseId: 'release-100', reviewNo: 'review-17' };
   service.bindSource({ source: partnerFinding.source, sourceAgency: partnerFinding.sourceAgency, serviceAlias: 'agency-connector' });
   service.changeSupervisorGrant(supervisorId, true);
-  assert.throws(() => service.importFinding({ finding: partnerFinding, caseId: caseRecord.id, supervisorId }),
+  assert.throws(() => importFinding({ finding: partnerFinding, caseId: caseRecord.id, supervisorId }),
     { code: 'qc_case_month_already_linked' });
   const secondCase = await open('SNAP');
-  const partner = service.importFinding({ finding: partnerFinding, caseId: secondCase.id, supervisorId });
+  const partner = importFinding({ finding: partnerFinding, caseId: secondCase.id, supervisorId });
   assert.equal((await ok(`${base}/${partner.id}`)).finding.source, 'agency_qc');
-  assert.throws(() => service.importFinding({ finding: { ...partnerFinding, expectedCents: 1 }, caseId: caseRecord.id, supervisorId }),
+  assert.throws(() => importFinding({ finding: { ...partnerFinding, expectedCents: 1 }, caseId: caseRecord.id, supervisorId }),
     { code: 'qc_frozen_finding_unavailable' });
+  const thirdCase = await open('SNAP');
+  const newLink = { ...input, caseId: thirdCase.id };
+  const relink = { version: 7, reason: 'The agency reconciled a mistaken case match.', reviewedLedger: true };
+  assert.throws(() => importFinding(newLink), { code: 'qc_case_link_conflict' });
+  assert.throws(() => importFinding({ ...newLink, relink: { ...relink, version: 6 } }), { code: 'qc_correction_changed' });
+  assert.throws(() => importFinding({ ...newLink, relink: { ...relink, reviewedLedger: false } }), { code: 'qc_issuance_review_required' });
+  assert.throws(() => importFinding({ ...newLink, caseId: secondCase.id, relink }), { code: 'qc_case_month_already_linked' });
+  assert.deepEqual(importFinding({ ...newLink, relink }), { id, imported: false, relinked: true });
+  assert.deepEqual(frozen(), before);
+  assert.equal((await call(item, worker)).status, 404);
+  assert.equal((await ok(casePath)).qcCorrections, undefined);
+  const corrected = await ok(item);
+  assert.equal(corrected.caseId, thirdCase.id);
+  assert.equal(corrected.status, 'ready');
+  assert.equal(corrected.evidence, null);
+  assert.deepEqual(corrected.history.map((entry) => entry.action), ['case_link_corrected']);
+  const history = app.db.prepare('SELECT actor_id,action,detail_json FROM qc_eligibility_correction_events WHERE correction_id=? ORDER BY version').all(id);
+  assert.equal(history.at(-2).action, 'confirm');
+  assert.equal(history.at(-1).actor_id, workerId);
+  assert.equal(JSON.parse(history.at(-1).detail_json).priorCaseId, caseRecord.id);
   assert.equal(verifyAuditLog(app.db).ok, true);
 });
