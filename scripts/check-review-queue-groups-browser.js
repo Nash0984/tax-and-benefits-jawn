@@ -22,8 +22,8 @@ const get = async (path) => {
   assert.equal(response.status, 200, response.text);
   return response.json;
 };
-const post = async (path, body) => {
-  const response = await app.call(path, { method: 'POST', body });
+const post = async (path, body, as) => {
+  const response = await app.call(path, { method: 'POST', body, as });
   assert.ok(response.status === 200 || response.status === 201, response.text);
   return response.json;
 };
@@ -33,10 +33,12 @@ async function seedQcFollowUps() {
   const service = createQcCorrectionService({ db: app.db, agencyId: 'synthetic-demo', stateCode: 'MD', enabled: true });
   service.bindSource({ source: 'qc_platform', sourceAgency: 'demo-state', serviceAlias: 'qc-test-service' });
   const supervisorId = member('tester');
+  const workerId = member('worker');
   assert.equal(service.changeSupervisorGrant(supervisorId, true), true);
   const { packages } = await get(`${casePath}/catalog`);
   const packageId = packages.find((item) => item.programCode === 'SNAP' && item.jurisdictionCode === 'US').id;
-  for (const reviewNo of ['269990', '269991', '269992']) {
+  const ids = new Map();
+  for (const reviewNo of ['269990', '269991', '269992', '269993']) {
     const scope = { sourceAgency: 'demo-state', sourceCaseId: randomUUID(), releaseId: randomUUID(), sourceCaseNumber: `FIX-${reviewNo}` };
     const finding = await readQcPlatformRelease({ ...scope, query: async () => ({ rows: [{
       ...scope, reviewNo, sampleMonth: '2025-10', round: 1, item8: 3, authorizedCents: '19800', varianceCents: '10000',
@@ -45,10 +47,12 @@ async function seedQcFollowUps() {
     }] }) });
     const { id: caseId } = await post(casePath, { packageId, policyDate: '2025-10-01' });
     const { id } = service.importFinding({ finding, caseId, supervisorId });
+    ids.set(reviewNo, id);
     if (reviewNo === '269992') {
-      await post(`${qcPath}/${id}/assign`, { version: 1, workerId: member('worker'), instructions: 'Verify the sampled month.' });
+      await post(`${qcPath}/${id}/assign`, { version: 1, workerId, instructions: 'Verify the sampled month.' });
     }
   }
+  return { service, supervisorId, workerId, ids };
 }
 
 try {
@@ -67,7 +71,7 @@ try {
   await post('/api/consents', { personId: 'synthetic-other-person', partnerId: fixture.partnerId });
   await fixture.submit('queue-other-person', 30, { personId: 'synthetic-other-person' });
   await fixture.submit('queue-record-two', 20);
-  await seedQcFollowUps();
+  const qc = await seedQcFollowUps();
 
   browser = await browserDriver();
   const { send, evaluate, wait, navigate, responsive } = browser;
@@ -113,17 +117,68 @@ try {
   await wait("document.querySelector('#detail').textContent.includes('Reviewed by')");
   assert.equal((await get('/api/admin/partner-records?status=pending')).records.length, 2);
 
-  await navigate(`${app.baseUrl}/eligibility-qc-corrections.html`);
+  const queueUrl = '/eligibility-qc-corrections.html';
+  const qcGroup = (state) => `#qc-workspace details[data-queue-group=${state}]`;
+  const qcUrl = (reviewNo) => `${queueUrl}?correction=${qc.ids.get(reviewNo)}`;
+  const qcLink = (state, reviewNo) => `${qcGroup(state)}[open] a[href="${qcUrl(reviewNo)}"]`;
+  const backLink = `#qc-workspace a[href="${queueUrl}"]`;
+  const isFocused = (selector) => `document.activeElement.matches(${JSON.stringify(selector)})`;
+  const isOpen = (state) => `document.querySelector(${JSON.stringify(`${qcGroup(state)}[open]`)})`;
+
+  await navigate(`${app.baseUrl}${queueUrl}`);
   await wait("document.querySelectorAll('#qc-workspace details').length === 2");
-  assert.match(await evaluate("document.querySelector('#qc-workspace details[data-queue-group=ready] summary').textContent"), /2 follow-ups/);
-  await enter('#qc-workspace details[data-queue-group=ready] summary');
-  await wait("document.querySelectorAll('#qc-workspace details[data-queue-group=ready][open] a').length === 2");
+  assert.match(await evaluate(`document.querySelector('${qcGroup('ready')} summary').textContent`), /3 follow-ups/);
+  await enter(`${qcGroup('ready')} summary`);
+  await wait(isOpen('ready'));
+  await enter(`${qcGroup('assigned')} summary`);
+  await wait(`!${isOpen('assigned')}`);
+  await evaluate(`document.querySelector('${qcGroup('ready')} summary').focus()`);
   await responsive('Grouped SNAP QC follow-ups');
-  await evaluate("document.querySelector('#qc-workspace details[data-queue-group=ready] a').click()");
-  await wait("document.querySelector('#qc-workspace h2')?.textContent.startsWith('QC review ')");
-  assert.equal((await get(qcPath)).corrections.length, 3);
+  await enter(qcLink('ready', '269990'));
+  await wait("document.activeElement.textContent.startsWith('QC review 269990')");
+  await enter(backLink);
+  await wait(isFocused(qcLink('ready', '269990')));
+  assert.equal(await evaluate(`Boolean(${isOpen('assigned')})`), false, 'Keep the other group collapsed');
+
+  await evaluate('history.forward()');
+  await wait("document.activeElement.textContent.startsWith('QC review 269990')");
+  const moved = `${qcPath}/${qc.ids.get('269990')}`;
+  const worker = await app.signIn('worker');
+  assert.equal(worker.status, 200);
+  await post(`${moved}/assign`, { version: 1, workerId: qc.workerId, instructions: 'Verify the sampled month.' });
+  await post(`${moved}/accept`, { version: 2 }, worker.cookie);
+  await post(`${moved}/submit-evidence`, { version: 3, originalIssuedCents: 19800, supplementalIssuedCents: 10000,
+    reference: 'FIX-ISSUANCE-9990', reviewedIssuanceRecord: true }, worker.cookie);
+  await post(`${moved}/confirm`, { version: 4, reviewedIssuanceRecord: true });
+  await evaluate('history.back()');
+  await wait(isFocused(qcLink('confirmed', '269990')));
+  assert.equal(await evaluate(`Boolean(${isOpen('assigned')})`), false);
+  assert.equal(await evaluate(`Boolean(${isOpen('ready')})`), true);
+  assert.equal(await evaluate(`document.querySelectorAll('a[href="${qcUrl('269990')}"]').length`), 1, 'No stale copy in the original group');
+
+  await enter(qcLink('ready', '269991'));
+  await wait("document.activeElement.textContent.startsWith('QC review 269991')");
+  assert.equal(qc.service.changeSupervisorGrant(qc.workerId, true), true);
+  assert.equal(qc.service.transfer(qc.ids.get('269991'), qc.workerId), true);
+  await enter(backLink);
+  await wait(isFocused(`${qcGroup('ready')} summary`));
+  assert.equal(await evaluate(`Boolean(document.querySelector('a[href="${qcUrl('269991')}"]'))`), false);
+  assert.equal((await app.call(`${qcPath}/${qc.ids.get('269991')}`)).status, 404);
+
+  await enter(qcLink('confirmed', '269990'));
+  await wait("document.activeElement.textContent.startsWith('QC review 269990')");
+  assert.equal(qc.service.changeSupervisorGrant(qc.supervisorId, false), true);
+  await enter(backLink);
+  await wait("document.activeElement.textContent === 'Your SNAP follow-up'");
+  assert.match(await evaluate("document.getElementById('qc-workspace').textContent"), /No SNAP QC corrections/);
+  assert.deepEqual((await get(qcPath)).corrections, []);
+
+  await navigate(`${app.baseUrl}${qcUrl('269990')}`);
+  await wait("document.getElementById('qc-status').textContent.includes('not available to you')");
+  await enter(backLink);
+  await wait("document.getElementById('qc-workspace').textContent.includes('No SNAP QC corrections')");
   assert.deepEqual(browser.exceptions, []);
-  console.log('Review queue groups passed in Chromium: policy refresh and individual review, partner evidence, SNAP QC links, keyboard and three widths.');
+  console.log('Review queue groups passed in Chromium: policy and partner review, SNAP QC disclosure and focus restoration, status moves, access loss, and responsive keyboard checks.');
 } finally {
   if (browser) await browser.close();
   await app.close();

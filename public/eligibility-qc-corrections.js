@@ -3,10 +3,40 @@ import { correctionStates, money, correctionUrl, issuanceSummary } from './qc-co
 import { groupQueueEntries, queueGroup } from './review-queue-groups.js';
 
 const base = '/api/eligibility-qc-corrections';
+const queueUrl = '/eligibility-qc-corrections.html';
 const content = document.getElementById('qc-workspace');
 const feedback = document.getElementById('qc-status');
-const requested = new URLSearchParams(location.search).get('correction');
-const id = /^[0-9a-f-]{36}$/.test(requested ?? '') ? requested : null;
+let currentId;
+let loadVersion = 0;
+
+function requestedCorrection() {
+  const requested = new URLSearchParams(location.search).get('correction');
+  return /^[0-9a-f-]{36}$/.test(requested ?? '') ? requested : null;
+}
+
+function plainClick(event) {
+  return !event.defaultPrevented && event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+}
+
+function backToQueue() {
+  return h('a', { href: queueUrl, onclick: (event) => {
+    if (!plainClick(event) || history.state?.qcFromQueue !== true) return;
+    event.preventDefault();
+    history.back();
+  } }, 'Back to SNAP QC follow-up');
+}
+
+function openCorrection(event, item) {
+  if (!plainClick(event)) return;
+  const disclosures = Object.fromEntries([...content.querySelectorAll('details[data-queue-group]')]
+    .map((group) => [group.dataset.queueGroup, group.open]));
+  // Keep navigation hints in this history entry, never queue data or access decisions.
+  history.replaceState({ qcQueueReturn: { id: item.id, group: item.status, disclosures } }, '');
+  history.pushState({ qcFromQueue: true }, '', correctionUrl(item.id));
+  event.preventDefault();
+  void load({ focus: true });
+}
+
 const eventNames = {
   finding_linked: 'Linked released QC finding', supervisor_transferred: 'Transferred supervisor responsibility',
   assign: 'Assigned follow-up', accept: 'Acknowledged assignment', 'submit-evidence': 'Submitted issuance evidence',
@@ -32,13 +62,16 @@ function action(item, name, label, fields, values) {
     try {
       const body = { version: item.version, ...values(form.elements) };
       const result = await api(`${base}/${encodeURIComponent(item.id)}/${name}`, { method: 'POST', body });
+      if (!form.isConnected) return;
       renderDetail(result);
       content.querySelector('h2').focus();
       status(correctionStates[result.status]);
     } catch (error) {
+      if (!form.isConnected) return;
       status(error.message, true);
       if (error.code === 'qc_correction_changed' && !form.querySelector('[data-reload]')) {
-        form.append(h('button', { class: 'button button-secondary', type: 'button', 'data-reload': true, onclick: load }, 'Reload correction'));
+        form.append(h('button', { class: 'button button-secondary', type: 'button', 'data-reload': true,
+          onclick: () => load({ focus: true }) }, 'Reload correction'));
       }
     } finally {
       submit.disabled = false;
@@ -92,7 +125,7 @@ function renderDetail(item) {
   const submitted = item.status === 'evidence_submitted' ? h('p', {},
     `Record ${item.evidence.reference}: ${money(item.evidence.originalIssuedCents)} original and ${money(item.evidence.supplementalIssuedCents)} supplemental issuance.`) : null;
   content.replaceChildren(h('section', { class: 'pc-panel' },
-    h('a', { href: '/eligibility-qc-corrections.html' }, 'Back to SNAP QC follow-up'),
+    backToQueue(),
     h('h2', { tabindex: '-1' }, `QC review ${finding.reviewNo} · ${finding.sampleMonth}`),
     linkToCase(item),
     h('p', {}, correctionStates[item.status]),
@@ -111,30 +144,55 @@ function renderDetail(item) {
       entry.action === 'submit-evidence' ? h('p', {}, `${entry.detail.reference}: ${money(entry.detail.originalIssuedCents)} original and ${money(entry.detail.supplementalIssuedCents)} supplemental reported.`) : null)))));
 }
 
-function renderQueue(corrections) {
+function renderQueue(corrections, returnTo) {
   const groups = groupQueueEntries(corrections, (item) => item.status);
-  content.replaceChildren(h('section', { class: 'pc-panel' }, h('h2', {}, 'Your SNAP follow-up'),
-    corrections.length ? [...groups].map(([state, items]) => queueGroup(state,
+  const heading = h('h2', { tabindex: '-1' }, 'Your SNAP follow-up');
+  const target = corrections.find((item) => item.id === returnTo?.id);
+  let targetLink;
+  let originSummary;
+  const sections = [...groups].map(([state, items]) => {
+    const open = state === target?.status || (returnTo?.disclosures?.[state] ?? (items.length === 1 && state !== 'confirmed'));
+    const section = queueGroup(state,
       `${correctionStates[state]} · ${items.length} ${items.length === 1 ? 'follow-up' : 'follow-ups'}`,
-      items.map((item) => h('article', { class: 'pc-rule' },
-        h('h3', {}, h('a', { href: correctionUrl(item.id) }, `Review ${item.finding.reviewNo} · ${item.finding.sampleMonth}`)),
-        h('p', {}, item.caseReference))),
-      { open: items.length === 1 && state !== 'confirmed' }))
-      : h('p', {}, 'No SNAP QC corrections are currently assigned to you.')));
+      items.map((item) => {
+        const link = h('a', { href: correctionUrl(item.id), onclick: (event) => openCorrection(event, item) },
+          `Review ${item.finding.reviewNo} · ${item.finding.sampleMonth}`);
+        if (item === target) targetLink = link;
+        return h('article', { class: 'pc-rule' }, h('h3', {}, link), h('p', {}, item.caseReference));
+      }), { open });
+    if (state === returnTo?.group) originSummary = section.querySelector('summary');
+    return section;
+  });
+  content.replaceChildren(h('section', { class: 'pc-panel' }, heading,
+    sections.length ? sections : h('p', {}, 'No SNAP QC corrections are currently assigned to you.')));
+  if (returnTo) (targetLink ?? originSummary ?? heading).focus();
 }
 
-async function load() {
+async function load({ focus = false } = {}) {
+  const version = ++loadVersion;
+  const id = requestedCorrection();
+  currentId = id;
+  const returnTo = history.state?.qcQueueReturn;
+  content.replaceChildren();
   status('Loading SNAP QC follow-up…');
   try {
-    if (id) renderDetail(await api(`${base}/${encodeURIComponent(id)}`));
-    else {
+    if (id) {
+      const item = await api(`${base}/${encodeURIComponent(id)}`);
+      if (version !== loadVersion) return;
+      renderDetail(item);
+      if (focus) content.querySelector('h2').focus();
+    } else {
       const { corrections } = await api(base);
-      renderQueue(corrections);
+      if (version !== loadVersion) return;
+      renderQueue(corrections, returnTo);
     }
     status('');
   } catch (error) {
-    content.replaceChildren(h('a', { href: '/eligibility-qc-corrections.html' }, 'Back to SNAP QC follow-up'), ' ',
-      h('button', { type: 'button', class: 'button button-secondary', onclick: load }, 'Retry'));
+    if (version !== loadVersion) return;
+    const retry = h('button', { type: 'button', class: 'button button-secondary',
+      onclick: () => load({ focus: true }) }, 'Retry');
+    content.replaceChildren(id ? backToQueue() : null, id ? ' ' : null, retry);
+    if (focus || returnTo) retry.focus();
     status(error.message, true);
   }
 }
@@ -144,7 +202,13 @@ async function start() {
   applyAgencyBranding(session);
   document.getElementById('staff-name').textContent = session.user.displayName;
   wireSignOut(document.getElementById('sign-out'));
-  await load();
+  window.addEventListener('popstate', () => {
+    if (currentId !== requestedCorrection()) void load({ focus: true });
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) void load();
+  });
+  await load({ focus: history.state?.qcFromQueue === true });
 }
 
 start().catch((error) => status(error.message, true));
