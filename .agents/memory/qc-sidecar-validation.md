@@ -8,3 +8,7 @@ Run checks against a separate `qc_platform` checkout using the versions pinned b
 **Why:** The sidecar has different toolchain and test setup requirements. The eligibility application's recursive test discovery can run sibling tests with the wrong runtime even if the sibling is Git-ignored.
 
 **How to apply:** Verify the actual tool versions without changing the eligibility project's toolchain. Run sidecar fixtures on isolated synthetic data without inherited database or Clerk connections. Browser fixture sign-in and recorded sends are not live SNAP-QCS submissions.
+
+Bootstrapping the sidecar's newer pinned npm with `npm exec` from its own checkout can fail before npm launches, because the system npm enforces the sidecar's version requirement. Resolve the pinned tools outside the checkout, then run checks inside it. On NixOS an upstream Node binary may also need the matching Nix GCC runtime on its library path; scope that setting to the isolated command.
+
+For negative exports, use USDA's numbered FNS-245 form and the current-year field table on the [public format guide](https://snapqcs.fns.usda.gov/Get380Schema.aspx). Its worked example still shows older lettered fields. Do not backfill a current answer from a historical field unless the meanings match; in particular, notice compliance does not establish whether notice was required and sent. Keep prior clearance findings intact and require new clearance before exporting a new report. Public format guidance and a state-confirmed send do not prove an authorized pilot accepted the file.
