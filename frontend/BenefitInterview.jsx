@@ -112,6 +112,8 @@ export function BenefitInterview({ request, onFiled }) {
   function showError(cause, fallback) {
     setError(cause?.code === 'invalid_benefit_interview' ? cause.message
       : cause?.code === 'benefit_interview_policy_unavailable' ? cause.message
+      : cause?.code === 'benefit_interview_not_configured'
+        ? 'Applications are not available for this agency right now. Browse the directory for official program information.'
       : cause?.code === 'benefit_interview_changed' ? 'This draft has changed. Reopen the saved version to continue.'
         : fallback);
   }
@@ -175,7 +177,13 @@ export function BenefitInterview({ request, onFiled }) {
   }
 
   if (!settings && !error) return null;
-  if (settings && !settings.availablePrograms.length && !draft) return null;
+  if (settings && !settings.availablePrograms.length && !draft) return (
+    <section className="resident-state-panel benefit-interview" aria-labelledby="benefit-interview-heading">
+      <h2 id="benefit-interview-heading">Applications are not available here yet</h2>
+      <p>Browse the directory for programs in your area and their official application steps.</p>
+      <a className="usa-button button" href="/programs/">Find programs and services</a>
+    </section>
+  );
   const step = draft?.step ?? 0;
   const finalStep = step === INTERVIEW_STEPS.length - 1;
   const fields = (step === 6 ? fieldsForPrograms(programs) : INTERVIEW_FIELDS).filter((field) => field.step === step);
@@ -191,7 +199,11 @@ export function BenefitInterview({ request, onFiled }) {
       {notice && <p role="status">{notice}</p>}
       {error && <div className="resident-alert resident-alert-error" role="alert">
         <p>{error}</p>
-        {(!settings || error.includes('draft has changed')) && (
+        {!settings && <button type="button" className="button button-secondary" onClick={() => {
+          setError('');
+          setReload((value) => value + 1);
+        }}>Try again</button>}
+        {error.includes('draft has changed') && (
           <button type="button" className="button button-secondary" onClick={() => {
             setOpen(false);
             setError('');
@@ -206,7 +218,10 @@ export function BenefitInterview({ request, onFiled }) {
         {saving ? 'Opening…' : draft && !draft.receipt ? 'Continue test application' : draft?.receipt ? 'Start another test application' : 'Start test application'}
       </button></div>}
       {!open && settings && !settings.availablePrograms.length && draft && !draft.receipt && (
-        <p role="status">Your draft is saved. You can continue when the dated SNAP income standards are available.</p>
+        <div role="status">
+          <p>Your draft is saved. You can continue when the dated program rules are available.</p>
+          <a href="/programs/">Review program information</a>
+        </div>
       )}
       {open && (
         <form onSubmit={advance} className="benefit-interview-form">

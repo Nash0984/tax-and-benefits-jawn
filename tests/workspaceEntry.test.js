@@ -41,8 +41,11 @@ test('neutral entry is public, routes residents safely, and separates platform a
   assert.match(home.text, /href="\/apply\.html"/);
   assert.match(home.text, /Sign in with a resident account/);
   assert.match(home.text, /Signing in alone does not link every case/);
-  assert.match(home.text, /application number and code for an income application/);
-  assert.match(home.text, /case ID, person ID, and code for a program case/);
+  assert.match(home.text, /application number and code for an existing SNAP application/);
+  assert.match(home.text, /For an existing SNAP application/);
+  assert.match(home.text, /Share pay information the agency requested/);
+  assert.doesNotMatch(home.text, /SNAP income review/);
+  assert.match(home.text, /case ID, person ID, and code for another program case/);
   assert.match(home.text, /agency named in your access message/);
   assert.match(home.text, /person ID and one-time access code/);
   assert.match(home.text, /href="\/resident"/);

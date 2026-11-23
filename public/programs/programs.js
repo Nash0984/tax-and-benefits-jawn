@@ -115,8 +115,8 @@ function createCard(program) {
     nextStepLink));
     if (program.id === 'snap-pa') {
       side.append(h('p', { class: 'snap-note' },
-        'Use the ', h('a', { href: '/apply.html' }, 'SNAP income review'),
-        ' to prepare evidence for staff review. For official program filing, continue through the Pennsylvania application link above.'));
+        'If the agency asked for pay information, use ', h('a', { href: '/apply.html' }, 'your application number and code'),
+        ' to share it for staff review. To apply for SNAP, use Pennsylvania’s official application link above.'));
     }
   } else {
     side.append(h('section', { class: 'resident-next-step is-unavailable', 'aria-label': 'Next step unavailable' },
@@ -198,7 +198,7 @@ function createFamilyCard(family, familyPrograms) {
   );
   if (family.jurisdictions?.length) {
     card.append(h('details', { class: 'family-jurisdictions' },
-      h('summary', {}, `${family.jurisdictions.length} jurisdictions represented`),
+      h('summary', {}, `${family.jurisdictions.length} states or service areas represented`),
       h('p', {}, family.jurisdictions.join(', '))));
   }
   if (hasWorkflows && staffDirectory) card.append(sourceWorkflowPicker(family, workflows));
@@ -211,9 +211,9 @@ function sourceWorkflowPicker(family, workflows) {
   const scopeId = `workflow-scope-${family.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
   const sourceId = `workflow-source-${family.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
   const scope = h('select', { class: 'filter-input', id: scopeId, required: true },
-    h('option', { value: '' }, 'Choose a jurisdiction'), jurisdictions.map((value) => h('option', { value }, value.toUpperCase())));
+    h('option', { value: '' }, 'Choose a state or service area'), jurisdictions.map((value) => h('option', { value }, value.toUpperCase())));
   const source = h('select', { class: 'filter-input', id: sourceId, required: true, disabled: true },
-    h('option', { value: '' }, 'Choose a jurisdiction first'));
+    h('option', { value: '' }, 'Choose a state or service area first'));
   const launch = h('a', { class: 'family-view-button family-source-link', href: '/program-cases.html', 'aria-disabled': 'true',
     onclick: (event) => {
       if (!source.value || !validPackageId(source.value)) {
@@ -341,18 +341,18 @@ function render() {
   list.replaceChildren(...matches.map(createCard));
   list.hidden = matches.length === 0;
   listingHeading.hidden = matches.length === 0;
-  count.textContent = `${familyCards.length} ${familyCards.length === 1 ? 'family' : 'families'} in view · ${matches.length} of ${programs.length} jurisdiction-specific listings shown`;
+  count.textContent = `${familyCards.length} ${familyCards.length === 1 ? 'program group' : 'program groups'} in view · ${matches.length} of ${programs.length} state or service-area listings shown`;
   const context = document.getElementById('directory-context');
   context.textContent = jurisdiction
-    ? `Exploring: ${jurisdiction}. Listings may have additional local requirements.`
-    : 'Choose a jurisdiction below, or explore all jurisdictions.';
+    ? `Showing: ${jurisdiction}. The agency may have additional local requirements.`
+    : 'Choose a state or service area below, or explore all listings.';
   if (jurisdiction) context.dataset.jurisdiction = jurisdiction;
   else delete context.dataset.jurisdiction;
 
   if (!matches.length && !familyCards.length) {
     showEmpty('No programs match those filters', 'Try another search term or remove one of the filters. Program families and local listings are shown separately.', true);
   } else if (!matches.length) {
-    showEmpty('No jurisdiction-specific listing in this view', 'The family catalog above may still describe broader coverage. A family is not an application pathway; use an actual local listing when available.', false);
+    showEmpty('No local listing in this view', 'The program groups above may still describe broader information. They are not applications; use a local listing when one is available.', false);
   } else {
     statePanel.hidden = true;
   }
@@ -475,7 +475,7 @@ async function loadDirectory() {
       ...(jurisdiction ? [jurisdiction] : []),
       ...programs.map((program) => program.jurisdiction),
       ...families.flatMap((family) => family.jurisdictions || []),
-    ], 'All jurisdictions');
+    ], 'All states and service areas');
     if (jurisdiction && [...jurisdictionFilter.options].some((option) => option.value === jurisdiction)) {
       jurisdictionFilter.value = jurisdiction;
     }

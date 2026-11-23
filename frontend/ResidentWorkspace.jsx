@@ -82,13 +82,13 @@ function ApplicationCard({ application, onUnlink, busy }) {
     >
       <div className="resident-app-heading">
         <div>
-          <span className="resident-kind">{isIncome ? 'Income application' : 'Program case'}</span>
+          <span className="resident-kind">{isIncome ? 'SNAP application' : 'Program case'}</span>
           <h3 id={`resident-app-${application.kind}-${application.id}`}>
             {application.label || application.program || 'Benefits application'}
           </h3>
           <p className="resident-app-meta">
             {application.program && application.label ? `${application.program} · ` : ''}
-            {application.jurisdictionCode || 'Jurisdiction not listed'}
+            {application.jurisdictionCode || 'Service area not listed'}
           </p>
         </div>
         <span className="resident-state">{readableValue(application.state)}</span>
@@ -121,13 +121,13 @@ function ApplicationCard({ application, onUnlink, busy }) {
         </section>
         {application.consentStatus != null && (
           <section className="resident-fact">
-            <h4>Consent</h4>
+            <h4>Permission to use pay information</h4>
             <p>{readableValue(application.consentStatus)}</p>
           </section>
         )}
         {application.partnerEvidenceStatus != null && (
           <section className="resident-fact">
-            <h4>Partner evidence</h4>
+            <h4>Information from a community partner</h4>
             <p>{readableValue(application.partnerEvidenceStatus)}</p>
           </section>
         )}
@@ -171,7 +171,7 @@ function ApplicationCard({ application, onUnlink, busy }) {
                 <span className="resident-record-status">
                   {receipt.authorityReceipt
                     ? readableValue(receipt.authorityReceipt)
-                    : 'Authority receipt not provided'}
+                    : 'No receipt from the public agency'}
                 </span>
               </li>
             ))}
@@ -180,8 +180,8 @@ function ApplicationCard({ application, onUnlink, busy }) {
           <p className="resident-quiet">No receipts are listed.</p>
         )}
         <p className="resident-receipt-note">
-          A receipt shown here is a record in your account; it does not by itself confirm
-          acceptance by an authority.
+          This receipt confirms that this system saved your information. It does not confirm
+          that the public agency received or accepted it.
         </p>
       </section>
 
@@ -249,7 +249,7 @@ function LinkForm({ onLinked, busy, setBusy, setError, setNotice }) {
       <div className="resident-section-heading">
         <div>
           <p className="resident-kicker">Secure linking</p>
-          <h2 id="resident-link-heading">Bring an existing application here</h2>
+          <h2 id="resident-link-heading">Link an existing application or case</h2>
         </div>
         <span className="resident-lock-mark" aria-hidden="true">
           Secure
@@ -267,7 +267,7 @@ function LinkForm({ onLinked, busy, setBusy, setError, setNotice }) {
             value={kind}
             onChange={(event) => setKind(event.target.value)}
           >
-            <option value="income">Income application</option>
+            <option value="income">SNAP application</option>
             <option value="program-case">Program case</option>
           </select>
         </div>
@@ -651,7 +651,7 @@ function ResidentWorkspace() {
           <p className="resident-kicker">Your applications</p>
           <h1>Your applications, in one place</h1>
           <p className="resident-lead">
-            Sign in to securely link and resume your applications. Each program and jurisdiction
+            Sign in to securely link and resume your applications. Each program and service area
             stays separate.
           </p>
         </header>
@@ -676,12 +676,11 @@ function ResidentWorkspace() {
           <p className="resident-kicker">Your applications</p>
           <h1>Your applications</h1>
           <p className="resident-lead">
-            Pick up where you left off. Your application information stays organized by program and
-            jurisdiction.
+            Pick up where you left off. Your applications stay organized by program and service area.
           </p>
         </div>
         <a className="resident-account-link" href="/resident/account">
-          Account and session
+          Account settings
         </a>
       </header>
 
@@ -711,8 +710,8 @@ function ResidentWorkspace() {
           <p className="resident-kicker">Private account</p>
           <h2>Set up your account</h2>
           <p>
-            This creates an account with this agency so you can link your applications. It does not
-            create or submit a benefits application.
+            Set up your account to start an application for programs available here or link a case
+            you already have.
           </p>
           <button
             className="usa-button button"
@@ -767,7 +766,7 @@ function ResidentWorkspace() {
                     aria-labelledby={`resident-group-${kind}`}
                   >
                     <h3 id={`resident-group-${kind}`}>
-                      {kind === 'income' ? 'Income applications' : 'Program cases'}
+                      {kind === 'income' ? 'SNAP applications' : 'Program cases'}
                     </h3>
                     <div className="resident-card-list">
                       {group.map((application) => (

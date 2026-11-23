@@ -88,7 +88,7 @@ const errorBox = () => (state.error ? h('div', { class: 'message message-error',
 function progress() {
   const number = STEP_NUMBER[state.step];
   if (number === 0) return null;
-  const names = { 1: 'choose how', 2: 'check', 3: 'send' };
+  const names = { 1: 'choose a source', 2: 'review', 3: 'send to staff' };
   return h(
     'div',
     {},
@@ -230,23 +230,23 @@ function chooseStep() {
         }
       },
     },
-    h('h1', {}, 'How do you want to show your income?'),
-    h('p', {}, 'Choose the SNAP income source you want to use. This build uses test records and test files; it is designed for agency-configured sources, but no real provider is connected here.'),
+    h('h1', {}, 'How would you like to share your pay information?'),
+    h('p', {}, 'This development version uses example records and files. It is not connected to an employer or payroll company.'),
     h(
       'fieldset',
       {},
-      h('legend', { class: 'visually-hidden' }, 'Choose how to show your income'),
-      choice('auto', 'Use a test payroll record', 'This reads a local test record, not an employer or payroll company. You can review what it found before sending it to staff.'),
-      choice('docs', 'Upload a test file', 'Use a fabricated pay statement only. Any agency-configured AI provider is named in the consent notice; staff must review the evidence.'),
+      h('legend', { class: 'visually-hidden' }, 'Choose how to share your pay information'),
+      choice('auto', 'Use an example pay record', 'Review the example amount before sharing it with staff.'),
+      choice('docs', 'Upload an example pay document', 'Use a fictional document only. If document-reading AI is enabled, the consent notice names it; staff must check the results.'),
     ),
     h(
       'div',
       { class: 'consent-panel' },
-      h('label', { class: 'check', for: 'income-consent' }, consentCheckbox, 'I agree to the following SNAP-only use:'),
+      h('label', { class: 'check', for: 'income-consent' }, consentCheckbox, 'I agree to this use for SNAP:'),
       consentText,
     ),
     errorBox(),
-    h('p', { class: 'section-note' }, `Authorized staff at ${state.agencyName} can review this SNAP information. An evidence match is not an eligibility decision or a benefit award.`),
+    h('p', { class: 'section-note' }, `Authorized staff at ${state.agencyName} can review this SNAP information. A match does not decide eligibility or award benefits.`),
     h('div', { class: 'button-row' },
       button(state.method === 'auto' ? 'Check test source' : state.method === 'docs' ? 'Add test file' : 'Continue to the next step', { type: 'submit' }),
       state.consentId
@@ -277,9 +277,9 @@ function reviewAutoStep() {
     return h(
       'div',
       { class: 'applicant-block' },
-      h('h1', {}, 'We could not find your pay'),
-      h('div', { class: 'message message-warning' }, h('strong', {}, 'No test source record matched this application.'), h('p', {}, 'You can use a test file instead.')),
-      h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), button('Use a test file', { onclick: () => { state.method = 'docs'; go('choose'); } })),
+      h('h1', {}, 'No example pay record was found'),
+      h('div', { class: 'message message-warning' }, h('strong', {}, 'There is no example pay record for this application.'), h('p', {}, 'You can upload an example document instead.')),
+      h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), button('Upload an example document', { onclick: () => { state.method = 'docs'; go('choose'); } })),
     );
   }
   const radio = (value, label) =>
@@ -292,18 +292,18 @@ function reviewAutoStep() {
         if (state.right === 'yes') go('send');
       },
     },
-    h('h1', {}, 'Is this your pay?'),
-    h('p', {}, 'This local SNAP test source returned one test record. It is not a real employer or payroll verification.'),
+    h('h1', {}, 'Does this pay information look right?'),
+    h('p', {}, 'This example record comes from the development system, not your employer or payroll company.'),
     h('dl', { class: 'pay-card' },
       h('dt', {}, 'Source record'), h('dd', {}, state.found.source.recordId),
       h('dt', {}, 'Employer label'), h('dd', {}, state.found.employerName),
       h('dt', {}, 'Monthly gross income'), h('dd', { class: 'pay-figure' }, `${dollars(state.found.monthlyPay)} per month`),
       h('dt', {}, 'Income period'), h('dd', {}, `${state.found.source.periodStart} to ${state.found.source.periodEnd}`),
-      h('dt', {}, 'Consistency check'), h('dd', {}, state.verification.status === 'verified' ? 'Test source matches the applicant report' : state.verification.status === 'conflict' ? 'Amounts differ; staff review required' : 'Needs staff review'),
+      h('dt', {}, 'Comparison with what you reported'), h('dd', {}, state.verification.status === 'verified' ? 'The example amount matches what you reported' : state.verification.status === 'conflict' ? 'The amounts differ; staff must review them' : 'Staff must review this information'),
     ),
     h('fieldset', {}, h('legend', {}, 'Is this right?'), radio('yes', 'Yes, this is my pay'), radio('no', 'No, this is not right')),
     state.right === 'no'
-      ? h('div', { class: 'message message-warning' }, h('p', {}, 'No problem. You can use a test file instead.'), button('Use a test file', { onclick: () => { state.method = 'docs'; go('choose'); } }))
+      ? h('div', { class: 'message message-warning' }, h('p', {}, 'You can upload an example document instead.'), button('Upload an example document', { onclick: () => { state.method = 'docs'; go('choose'); } }))
       : null,
     h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go('choose') }), state.right === 'yes' ? button('Continue to review', { type: 'submit' }) : null),
   );
@@ -314,8 +314,10 @@ function docsStep() {
     type: 'file',
     class: 'visually-hidden',
     id: 'pay-stub-files',
+    'aria-label': 'Choose an example pay document',
     accept: 'image/jpeg,image/png,application/pdf',
     multiple: true,
+    disabled: state.uploading,
     onchange: async () => {
       const files = Array.from(picker.files ?? []);
       if (files.length === 0) return;
@@ -360,10 +362,14 @@ function docsStep() {
       },
     },
     h('h1', {}, 'Add your pay stubs'),
-    h('p', {}, 'Add a fabricated test pay statement only, never real household data. A configured AI extractor can suggest facts; a caseworker must review the evidence and confirm the monthly amount.'),
+    h('p', {}, 'Use a fictional pay document only. If document-reading AI is enabled, it may suggest amounts; a caseworker must check the document and confirm the monthly amount.'),
     picker,
-    h('label', { class: 'button button-secondary', for: 'pay-stub-files', role: 'button' }, state.uploading ? 'Adding...' : 'Add a pay stub'),
-    h('p', { class: 'section-note' }, 'Photos (JPG or PNG) or PDF files, up to 10 MB each. The file is stored in this agency’s separate test environment.'),
+    button(state.uploading ? 'Adding documents…' : 'Choose example pay documents', {
+      secondary: true,
+      disabled: state.uploading,
+      onclick: () => picker.click(),
+    }),
+    h('p', { class: 'section-note' }, 'Add a photo (JPG or PNG) or PDF, up to 10 MB each. The file is stored in this agency’s separate development records.'),
     state.documents.length
       ? h('ul', { class: 'file-list' }, ...state.documents.map((document) => h('li', {}, h('span', {}, document.name), h('span', { class: 'ok' }, 'Added'))))
       : null,
@@ -375,8 +381,8 @@ function docsStep() {
 function sendStep() {
   const summary =
     state.method === 'auto' && state.found
-      ? `${dollars(state.found.monthlyPay)} per month from test source ${state.found.source.recordId}`
-      : `${state.documents.length} test file${state.documents.length === 1 ? '' : 's'} for caseworker review`;
+      ? `${dollars(state.found.monthlyPay)} per month from example record ${state.found.source.recordId}`
+      : `${state.documents.length} example document${state.documents.length === 1 ? '' : 's'} for staff review`;
   return h(
     'form',
     {
@@ -397,9 +403,9 @@ function sendStep() {
         }
       },
     },
-    h('h1', {}, 'Review income information'),
-    h('div', { class: 'pay-card' }, h('dl', {}, h('dt', {}, 'Income evidence for staff review'), h('dd', {}, summary))),
-    h('p', { class: 'section-note' }, 'By sending, you confirm this is test information. A staff member reviews conflicts and makes any eligibility decision; this step does not approve benefits.'),
+    h('h1', {}, 'Review the information before sending'),
+    h('div', { class: 'pay-card' }, h('dl', {}, h('dt', {}, 'Pay information for staff review'), h('dd', {}, summary))),
+    h('p', { class: 'section-note' }, 'Confirm this is example information before sending. A staff member reviews it; this step does not decide eligibility or award benefits.'),
     errorBox(),
     h('div', { class: 'button-row' }, button('Back', { secondary: true, onclick: () => go(state.method === 'auto' ? 'review-auto' : 'docs') }), button('Send to my caseworker', { type: 'submit' })),
   );
@@ -438,23 +444,23 @@ function ongoingConsentPanel() {
         render();
       } catch (error) { fail(error); }
     } }) : null,
-    h('p', { class: 'section-note' }, 'Withdrawal stops future model calls and attempts to cancel calls still running. It cannot recall data already transmitted or erase the existing case and audit records.'),
+    h('p', { class: 'section-note' }, 'If you withdraw permission, the system stops new AI requests and tries to cancel requests still running. It cannot undo information already sent or remove existing case and audit records.'),
     errorBox());
 }
 
 function doneStep() {
   const nextStep = state.residentMode
     ? h('p', {}, 'Return to your applications to review other linked records.')
-    : h('p', {}, 'To correct the review record, ask the person who supplied your access code and provide its number.');
+    : h('p', {}, 'If any detail is wrong, contact the agency and give them your application number.');
   return h(
     'div',
     { class: 'applicant-block' },
-    h('div', { class: 'message message-success' }, h('h1', {}, 'Income evidence received'), h('p', {}, `SNAP review record ${state.applicationNumber}`)),
+    h('div', { class: 'message message-success' }, h('h1', {}, 'Your pay information was saved for staff review'), h('p', {}, `Application number: ${state.applicationNumber}`)),
     h('h2', {}, 'What happens next'),
-    h('p', {}, 'Your income evidence is saved with this application for staff review. To complete the official SNAP filing, continue through Pennsylvania’s application route. This workflow does not send a decision letter or text message.'),
+    h('p', {}, 'Your information is saved here with this SNAP application for staff review. To apply for SNAP, follow the official instructions for your jurisdiction in the program directory. This step does not send a decision letter or text message.'),
     nextStep,
     ongoingConsentPanel(),
-    h('a', { href: '/programs/' }, 'View SNAP and other program pathways'),
+    h('a', { href: '/programs/' }, 'Find the official SNAP application and other program steps'),
   );
 }
 
@@ -462,8 +468,8 @@ function render() {
   const steps = { find: findStep, choose: chooseStep, 'review-auto': reviewAutoStep, docs: docsStep, send: sendStep, done: doneStep };
   app.replaceChildren(
     h('div', { class: 'message message-warning', id: 'development-notice', role: 'note' },
-      h('strong', {}, 'Use test records only'),
-      h('p', {}, 'Use fabricated test records only; do not enter real household or medical information or upload real pay stubs. Employer verification and official filing use agency-approved connections.')),
+      h('strong', {}, 'Development version: use example information only'),
+      h('p', {}, 'Do not enter real household, medical, or pay information, or upload real pay documents. This version uses example records; it is not connected to an employer or an official filing system.')),
     ...[progress(), steps[state.step]()].filter(Boolean),
   );
   app.querySelector('h1')?.setAttribute('tabindex', '-1');

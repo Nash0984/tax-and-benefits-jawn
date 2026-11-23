@@ -56,7 +56,8 @@ function setAgencyTheme(session) {
       } else {
         image?.remove();
       }
-      const label = link.querySelector('#home-brand-name') || link.querySelector('span:not(.brand-mark)');
+      const label = link.querySelector('#home-brand-name')
+        || link.querySelector(':scope > span:not(.brand-mark)');
       if (label) label.textContent = brandTitle;
       link.setAttribute('aria-label', `${brandTitle} home`);
       let attribution = link.querySelector('.home-brand-attribution');
