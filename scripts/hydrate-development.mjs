@@ -5,6 +5,7 @@ import { clerkClient } from '@clerk/express';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
 import { checkAbawdRules } from '../src/partners/abawdRules.js';
+import { assignDevelopmentProgramAccess } from '../src/seed/developmentProgramAssignments.js';
 import {
   assertDevelopmentProvisioning, DEVELOPMENT_ACCOUNT_ROLES, DEVELOPMENT_RESIDENTS,
   developmentAccount, developmentResidentAccount, linkDevelopmentResidents,
@@ -81,6 +82,15 @@ try {
         clerk: clerkClient, secret: process.env.SESSION_SECRET, agencyId: agency.agencyId,
       });
       const workflows = await hydrateSyntheticWorkflows({ db, agencyId: agency.agencyId, rules, directory });
+      const programCodes = [
+        ...(agency.programs?.SNAP?.enabled ? ['SNAP'] : []),
+        ...(workflows.identifiers.programCase?.programCode
+          ? [workflows.identifiers.programCase.programCode]
+          : []),
+      ];
+      const programAssignments = assignDevelopmentProgramAccess({
+        db, agencyId: agency.agencyId, programCodes,
+      });
       const credentials = JSON.parse(readFileSync(workflows.operatorCredentialPaths.applicantAndPersonCodes, 'utf8'));
       const residents = linkDevelopmentResidents({
         db, agency, residents: residentIdentities, credentials,
@@ -91,7 +101,7 @@ try {
       );
       console.log(JSON.stringify({
         agencyId: agency.agencyId, staffAccounts: accounts.length, residentAccounts: residents.length,
-        workflows: workflowSummary, platformOwner: 'existing owner preserved',
+        workflows: workflowSummary, programAssignments, platformOwner: 'existing owner preserved',
       }));
     } finally { db.close(); }
   }

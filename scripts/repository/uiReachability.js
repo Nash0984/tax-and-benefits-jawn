@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { parse } from 'acorn';
@@ -60,6 +61,14 @@ export async function inspectUiReachability(root) {
       : resolve(root, dirname(from), specifier.split(/[?#]/)[0]));
     return sources.has(path) ? path : null;
   }
+  function existsOutsideUiGraph(from, specifier) {
+    const clean = specifier.split(/[?#]/)[0];
+    const absolutePath = clean.startsWith('/')
+      ? resolve(root, 'public', clean.slice(1))
+      : resolve(root, dirname(from), clean);
+    const projectPath = relative(root, absolutePath);
+    return projectPath !== '' && !projectPath.startsWith('..') && existsSync(absolutePath);
+  }
   function pageTarget(from, value) {
     if (typeof value !== 'string' || /^(https?:|mailto:|tel:|#)/.test(value)) return null;
     const clean = value.split(/[?#]/)[0];
@@ -77,7 +86,9 @@ export async function inspectUiReachability(root) {
         if (match[1].toLowerCase() === 'script') {
           const target = local(file, match[3]);
           if (target) connect(edges, file, target);
-          else if (/^(\/|\.)/.test(match[3])) missing.push({ file, specifier: match[3] });
+          else if (/^(\/|\.)/.test(match[3]) && !existsOutsideUiGraph(file, match[3])) {
+            missing.push({ file, specifier: match[3] });
+          }
         } else {
           const target = pageTarget(file, match[3]);
           if (target) connect(navigation, file, target);
@@ -122,7 +133,9 @@ export async function inspectUiReachability(root) {
           for (const item of node.specifiers) module.imports.set(item.local.name, {
             file: target, name: item.type === 'ImportDefaultSpecifier' ? 'default' : item.imported?.name, namespace: item.type === 'ImportNamespaceSpecifier',
           });
-        } else if (/^(\.|\/)/.test(node.source.value) && javascript.has(extname(node.source.value))) {
+        } else if (/^(\.|\/)/.test(node.source.value)
+          && javascript.has(extname(node.source.value))
+          && !existsOutsideUiGraph(file, node.source.value)) {
           missing.push({ file, specifier: node.source.value });
         }
       }
@@ -130,7 +143,9 @@ export async function inspectUiReachability(root) {
         if (typeof node.source.value === 'string') {
           const target = local(file, node.source.value);
           if (target) connect(edges, owner, target);
-          else missing.push({ file, specifier: node.source.value });
+          else if (!existsOutsideUiGraph(file, node.source.value)) {
+            missing.push({ file, specifier: node.source.value });
+          }
         } else dynamic.push({ file, line: node.loc.start.line, kind: 'computed import' });
       }
       const targetMember = node.type === 'CallExpression' ? node.callee

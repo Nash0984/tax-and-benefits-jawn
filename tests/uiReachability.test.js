@@ -58,3 +58,10 @@ test('computed imports and navigation are reported as unresolved rather than ass
     assert.equal(report.computedReferences.length, 2);
   });
 });
+test('valid project-local imports outside the UI graph are not reported as missing', async () => {
+  await fixture({
+    'public/staff-auth.html': entry,
+    'public/entry.js': "import {fields} from '../src/resident/benefitInterviewFields.js'; console.log(fields);",
+    'src/resident/benefitInterviewFields.js': 'export const fields=[];',
+  }, (report) => assert.deepEqual(report.missingLocalScripts, []));
+});
