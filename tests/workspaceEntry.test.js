@@ -47,10 +47,10 @@ test('neutral entry is public, routes residents safely, and separates platform a
   assert.match(home.text, /person ID and one-time access code/);
   assert.match(home.text, /href="\/resident"/);
   assert.match(home.text, /href="\/partner\.html"/);
-  assert.match(home.text, /Agency staff &amp; platform administrators/);
-  assert.match(home.text, /platform-administrator access is separate from the platform-owner console/i);
+  assert.match(home.text, /Agency staff and administrators/);
+  assert.match(home.text, /Agency administrators also manage staff access/);
   assert.match(home.text, /Platform owner/);
-  assert.match(home.text, /distinct grant/);
+  assert.match(home.text, /requires its own explicit grant/);
   assert.equal((await f.call('/home.html')).status, 200);
   const agencyHome = await f.call('/', { headers: { host: f.host } });
   assert.equal(agencyHome.status, 200);

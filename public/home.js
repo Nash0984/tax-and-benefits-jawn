@@ -1,3 +1,5 @@
+import { getHomeBrandTitle } from './homeBranding.js';
+
 const form = document.getElementById('agency-route-form');
 const agencyChoice = document.getElementById('agency-choice');
 const destinationChoice = document.getElementById('agency-destination');
@@ -29,8 +31,7 @@ function setAgencyTheme(session) {
   const branding = session?.branding;
   const agencyName = typeof branding?.agencyDisplayName === 'string' ? branding.agencyDisplayName.trim().slice(0, 100)
     : typeof session?.agencyName === 'string' ? session.agencyName.trim().slice(0, 100) : '';
-  const brandTitle = typeof branding?.brandTitle === 'string' ? branding.brandTitle
-    : agencyName ? `${agencyName} · Benefits and Services` : 'Benefits and Services';
+  const brandTitle = getHomeBrandTitle(branding, agencyName);
   if (brandTitle) {
     brandName.textContent = brandTitle;
     document.title = `${brandTitle} · Public information and services`;

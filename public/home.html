@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#203f37">
-  <meta name="description" content="Find public benefits and services, continue a case, or connect with a community partner.">
+  <meta name="description" content="Find benefits and local services, continue a program case, share authorized evidence, or use agency tools.">
   <title>Benefits and Services</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
@@ -19,8 +19,9 @@
          <span id="home-brand-name">Benefits <i>&amp;</i> Services</span>
       </a>
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="/programs/">Explore programs</a>
-        <a href="#for-partners">For community partners</a>
+        <a href="/programs/">Find benefits</a>
+        <a href="#service-map">All services</a>
+        <a href="#for-partners">Community partners</a>
           <a class="header-staff-link" href="/staff-auth.html" data-staff-sign-in>Agency staff <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -30,49 +31,76 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> A clearer way to find support</p>
-          <h1 id="hero-title">Good help starts<br>with a <em>next step.</em></h1>
-          <p class="hero-lede">Explore benefits and local services, find the right place to begin, and understand what happens next.</p>
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> Benefits, cases, and agency services</p>
+          <h1 id="hero-title">Find services.<br><em>Move a case forward.</em></h1>
+          <p class="hero-lede">Residents, community partners, and agency teams use different services here. Choose the path that matches what you need to do.</p>
           <div class="hero-actions">
-            <a class="action-primary" href="/programs/">Explore programs <span aria-hidden="true">→</span></a>
-            <a class="action-secondary" href="/program-cases.html?applicant=1">Continue with a case access code <span aria-hidden="true">↗</span></a>
+            <a class="action-primary" href="/programs/">Browse benefits and services <span aria-hidden="true">→</span></a>
+            <a class="action-secondary" href="/resident">Sign in to your resident account <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero-note"><span class="note-symbol" aria-hidden="true">i</span> You can look around before choosing an agency or signing in.</p>
+          <p class="hero-note"><span class="note-symbol" aria-hidden="true">i</span> Browse public listings before choosing an agency or signing in.</p>
           <p class="jurisdiction-context" id="jurisdiction-context" role="status" aria-live="polite">
             No jurisdiction is selected. Browse directory listings across jurisdictions, or filter by location.
           </p>
         </div>
-        <div class="hero-art" aria-label="Illustration of a path connecting people with local services" role="img">
-          <div class="art-sun"></div>
-          <div class="art-line art-line-one"></div>
-          <div class="art-line art-line-two"></div>
-          <div class="art-hill hill-back"></div>
-          <div class="art-hill hill-front"></div>
-          <div class="art-path"></div>
-          <div class="art-marker marker-one"><span></span></div>
-          <div class="art-marker marker-two"><span></span></div>
-          <div class="art-marker marker-three"><span></span></div>
-          <div class="art-label label-one">A place to start</div>
-          <div class="art-label label-two">Support, closer</div>
-          <span class="art-caption">Your route is your own.</span>
+        <div class="hero-service-map" id="service-map" aria-labelledby="service-map-title">
+          <p class="eyebrow">Services in this application</p>
+          <h2 id="service-map-title">What you can do here</h2>
+          <div class="hero-services">
+            <article class="hero-service">
+              <p class="service-audience">Residents and families</p>
+              <h3>Find programs and local services</h3>
+              <p>Browse by jurisdiction and see where to begin.</p>
+              <a class="text-link" href="/programs/">Open the program directory <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="hero-service">
+              <p class="service-audience">Residents and families</p>
+              <h3>Start or continue your case</h3>
+              <p>Provide information for SNAP income review, return to linked program cases, and manage partner consent.</p>
+              <a class="text-link" href="/apply.html">Start SNAP income review <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="hero-service">
+              <p class="service-audience">Community partners</p>
+              <h3>Provide supporting evidence</h3>
+              <p>Registered partners can submit authorized income, work, and exemption evidence.</p>
+              <a class="text-link" href="#for-partners">Partner services <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="hero-service">
+              <p class="service-audience">Agency teams</p>
+              <h3>Review cases and program evidence</h3>
+              <p>Review income, documents, partner evidence, program cases, and SNAP quality-control follow-up.</p>
+              <a class="text-link" href="/staff-auth.html" data-staff-sign-in>Agency staff sign in <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="hero-service">
+              <p class="service-audience">Agency administrators</p>
+              <h3>Manage agency operations</h3>
+              <p>Manage staff access, agency branding, rule sources, policy versions, and AI-provider settings.</p>
+              <a class="text-link" href="/staff-auth.html" data-staff-sign-in>Agency administrator sign in <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="hero-service">
+              <p class="service-audience">Platform owner</p>
+              <h3>Govern platform-wide operations</h3>
+              <p>Owner access is separate from agency accounts and permissions.</p>
+              <a class="text-link" href="/platform-owner.html">Platform owner sign in <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
         </div>
       </div>
-      <div class="hero-bottom" aria-hidden="true"><span>Public access</span><span class="bottom-line"></span><span>Made for real life</span></div>
     </section>
 
     <section class="start-section" aria-labelledby="start-title">
       <div class="section-heading">
-        <p class="eyebrow">Choose your next step</p>
-        <h2 id="start-title">Start where you are.</h2>
-        <p>Different people come here for different reasons. Pick the route that fits today.</p>
+        <p class="eyebrow">For residents and families</p>
+        <h2 id="start-title">Find a service or continue a program case.</h2>
+        <p>Program cases stay separate. Sign in to see cases linked to your account, or use the access details for a specific case.</p>
       </div>
       <div class="path-list">
         <article class="path-item path-featured">
           <span class="path-number">01</span>
           <div class="path-content">
-            <p class="path-audience">For residents and families</p>
+            <p class="path-audience">Browse without signing in</p>
             <h3>Find benefits and local services</h3>
-            <p>Browse the public directory to see programs, local listings, and official next steps.</p>
+            <p>Browse the public directory for programs, local listings, and official next steps in each jurisdiction.</p>
             <a href="/programs/" class="text-link">Open the program directory <span aria-hidden="true">→</span></a>
           </div>
           <span class="path-stamp" aria-hidden="true">Explore<br>at your pace</span>
@@ -81,8 +109,8 @@
           <span class="path-number">02</span>
           <div class="path-content">
             <p class="path-audience">Already connected to a program?</p>
-            <h3>Return to a case</h3>
-            <p>Choose the route that matches the access details you have.</p>
+            <h3>Return to your account or case</h3>
+            <p>Each program case is linked separately. Sign in to see cases already linked to you, or use the code for the specific case you need.</p>
             <div class="resident-return-choice">
               <h4>Sign in with a resident account</h4>
               <p>See cases you have linked to your account. To link another case, use its agency-issued one-time proof: an application number and code for an income application, or a case ID, person ID, and code for a program case. Signing in alone does not link every case.</p>
@@ -93,14 +121,19 @@
               <p>Use the person ID and one-time access code given to you by agency staff. Have the name of the agency that issued them; choose that agency before entering your details. This route shows cases linked to that sign-in.</p>
               <a href="/program-cases.html?applicant=1" class="text-link">Continue with a case access code <span aria-hidden="true">→</span></a>
             </div>
+            <div class="resident-return-choice">
+              <h4>Choose what a community partner may share</h4>
+              <p>Review your consent choices for partner-provided evidence.</p>
+              <a href="/consent.html" class="text-link">Manage partner consent <span aria-hidden="true">→</span></a>
+            </div>
           </div>
         </article>
         <article class="path-item">
           <span class="path-number">03</span>
           <div class="path-content">
-            <p class="path-audience">For a specific income review</p>
-            <h3>Share information for SNAP review</h3>
-            <p>Use the existing income-review workflow to provide details for agency review.</p>
+            <p class="path-audience">For SNAP income review</p>
+            <h3>Provide income information</h3>
+            <p>Enter information for agency review and follow the next steps for this income review.</p>
             <a href="/apply.html" class="text-link">Go to SNAP income review <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -149,11 +182,13 @@
 
     <section class="partner-section" id="for-partners" aria-labelledby="partner-title">
       <div class="partner-inner">
-        <div class="partner-ornament" aria-hidden="true">
-          <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span>
-          <span class="orbit-core"><span></span></span>
-          <span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span>
-          <span class="partner-word">Together,<br>with consent.</span>
+        <div class="partner-services">
+          <p class="eyebrow">Partner services</p>
+          <ul class="partner-capabilities">
+            <li>Submit resident-authorized income or work evidence.</li>
+            <li>Provide supporting exemption evidence.</li>
+            <li>Follow the review of a partner submission.</li>
+          </ul>
         </div>
         <div class="partner-copy">
           <p class="eyebrow">For community partners</p>
@@ -176,8 +211,8 @@
           <div class="access-icon agency-icon" aria-hidden="true"><span></span><span></span><span></span></div>
           <div>
             <p class="access-label">Agency staff tools</p>
-            <h3>Agency staff &amp; platform administrators</h3>
-            <p>Agency administrators manage access only within their own agency. Platform-administrator access is separate from the platform-owner console and must be assigned.</p>
+            <h3>Agency staff and administrators</h3>
+            <p>Staff review income, documents, cases, partner evidence, and SNAP QC follow-up. Agency administrators also manage staff access, branding, rule sources, policy versions, and AI-provider settings within their agency.</p>
             <a href="/staff-auth.html" class="text-link" data-staff-sign-in>Staff and platform administrator sign in <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -186,7 +221,7 @@
           <div>
             <p class="access-label">Separate platform access</p>
             <h3>Platform owner</h3>
-            <p>Platform owner access is platform-wide, separate from platform-administrator access, and requires a distinct grant.</p>
+            <p>Platform owner access is platform-wide, separate from every agency account and agency administrator role, and requires its own explicit grant.</p>
             <a href="/platform-owner.html" class="text-link">Platform owner sign in <span aria-hidden="true">→</span></a>
           </div>
         </article>
