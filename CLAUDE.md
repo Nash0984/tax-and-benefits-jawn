@@ -90,6 +90,7 @@ The partner portal is one track. The research also lists the cited-rules MCP ser
 
 ## Working agreements
 
+- Token spend: do the work in the main session with the fewest tool calls. Start subagents, workflows and connector sweeps only after the user agrees. Before any step likely to use over 100,000 tokens, say the estimate and wait. `.claude/settings.json` enforces the first rule by asking before `Agent` and `Workflow` run.
 - The user's preferences for this session: ask clarifying questions before long answers, and keep replies short (answer first, short sentences, numbers and names, no dashes). The user can change these at any time.
 - Historical branch workflow: `claude/optimistic-babbage-qscamj` was used during earlier work. It is not an instruction to reset or switch the current branch. Inspect the live Git state and follow `CONTRIBUTING.md`; preserve all existing commits. The owner's 2026-11-09 instruction was to ignore the unrelated `copilot-pull-request-reviewer` check; do not treat that as permission to ignore repository tests or CI findings.
 - License (decided 2026-11-09): code is Apache-2.0, and the spec, rule files and sample data are CC0. The user said not to hold work for the Maryland ownership question, a secret scan or a lawyer review right now. Do not raise those as blockers again unless the user does.
