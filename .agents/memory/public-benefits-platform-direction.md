@@ -140,6 +140,12 @@ Federal authority sources may be referenced by multiple program packages, but SN
 
 **How to apply:** Treat source-to-package placement as a reversible, non-executable candidate until reviewed. Do not infer a program, split a grouped jurisdiction, reject a rule, or activate policy from a citation or topic label alone.
 
+Use the multiple Philadelphia program mappings as distinct tests of rules-as-code composition. Each program may need its own local, state, and federal authorities, executable rules, and effective-dated policy parameters; combine layers only when that program's authority requires it. Philadelphia is one useful test set, not a template to copy blindly to every program or jurisdiction.
+
+**Why:** The owner clarified that the Philadelphia programs, alongside Cook County/Chicago and NYC examples, demonstrate why program-specific mappings and governed policy data matter.
+
+**How to apply:** For each program, verify its authority chain, parameters, dates, executable logic, and workflow independently. Test the result against that program's requirements. A solver can prove consequences of encoded rules, but cannot prove the rules or parameters are complete or legally correct.
+
 Before researching or implementing a capability, consult the relevant existing inventories, registers, and reviewed outputs in this app and the portfolio. Reuse applicable prior work and recorded source versions; investigate material gaps, conflicts, changes, or staleness rather than recreating the same result. Do not require a new portfolio-wide GitHub/Drive sweep before every code change, or make unrelated inventory omissions prerequisites for finishing an independently verifiable accepted requirement.
 
 **Why:** The owner repeatedly clarified that substantial, already-completed work exists across repositories and Drive and corrected repeated duplicate discovery.
