@@ -44,7 +44,7 @@ try {
   assert.equal(await evaluate("[...document.querySelectorAll('button')].some(x=>x.textContent==='Record staff decision')"), false);
   await set('fact-magiIncome', '90000'); await click('Save program facts');
   await wait("/saved/i.test(document.querySelector('#page-status').textContent)");
-  await click('Attest these facts');
+  await click('File information for review');
   await wait("document.querySelector('#page-status').textContent === 'Saved.'");
   await responsive('Program applicant facts');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, deviceScaleFactor: 1, mobile: true });
@@ -85,15 +85,40 @@ try {
   await set('decision-choice', 'approve'); await set('decision-note', 'Reviewed the source encodings, facts, and signed synthetic evidence.');
   await click('Record staff decision');
   await wait("document.body.textContent.includes('Recorded staff decision')");
-  await click('Send development submission');
+  await click('Run local packet test');
   await wait("document.body.textContent.includes('SYNTHETIC-')");
   const result = (await app.call(`/api/program-cases/${view.id}`)).json;
   assert.equal(result.state, 'submitted'); assert.ok(result.history[0].solver.proof);
   assert.equal(result.partnerEvidence[0].status, 'approved');
   assert.equal(result.submissions[0].authorityReceipt, false);
+  assert.match(await evaluate("document.body.textContent"), /never an authority receipt or confirmation/);
   await responsive('Program completed case');
+  const cityPackage = packages.find((item) => item.programCode === 'PHL_WAGE_TAX_REFUND'
+    && item.jurisdictionCode === 'phl' && item.current);
+  const cityCreated = await app.call('/api/program-cases', { method: 'POST',
+    body: { packageId: cityPackage.id, policyDate: '2025-01-01' } });
+  assert.equal(cityCreated.status, 201, cityCreated.text);
+  const cityFacts = await app.call(`/api/program-cases/${cityCreated.json.id}/facts`, {
+    method: 'PUT',
+    body: { version: cityCreated.json.version, facts: {
+      paTaxForgivenessApproved: true,
+      philadelphiaWageTaxWithheldCents: 1,
+      philadelphiaCityTaxFeeDebtStatus: 'unknown',
+    } },
+  });
+  assert.equal(cityFacts.status, 200, cityFacts.text);
+  await navigate(`${app.baseUrl}/program-cases.html?case=${cityCreated.json.id}`);
+  await wait("document.querySelector('#fact-philadelphiaCityTaxFeeDebtStatus')?.value==='unknown'");
+  assert.match(await evaluate("document.body.textContent"), /not a denial/i);
+  await click('Run named-rule check');
+  await wait("/Check Philadelphia City records/.test(document.querySelector('#page-status').textContent)");
+  const unresolved = (await app.call(`/api/program-cases/${cityCreated.json.id}`)).json;
+  assert.equal(unresolved.state, 'draft');
+  assert.equal(unresolved.decision, null);
+  assert.equal(unresolved.history.length, 0);
+  await responsive('Philadelphia debt status unresolved');
   await evaluate('document.activeElement?.blur()');
-  await browser.screenshot('program-case-completed');
+  await browser.screenshot('program-case-philadelphia-unresolved');
   assert.deepEqual(browser.exceptions, []);
   console.log('Program case browser passed: staff create, policy-input protection, applicant access/save/attestation, browser signing, consent-bound partner evidence, staff review/application, actual Z3 proof, human decision, synthetic submission, labels, focus and 390/768/1280px layouts.');
 } finally {

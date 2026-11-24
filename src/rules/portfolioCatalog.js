@@ -18,7 +18,10 @@ export function loadPortfolioCatalog() {
     const hash = createHash('sha256').update(text).digest('hex');
     if (hash !== entry.sha256) throw new Error('Portfolio package integrity check failed.');
     const value = JSON.parse(text);
-    if (value.id !== entry.id || value.rules.length !== entry.ruleCount) throw new Error('Portfolio manifest disagrees with package.');
+    if (value.id !== entry.id || value.rules.length !== entry.ruleCount
+      || value.programCode !== entry.programCode || value.jurisdictionCode !== entry.jurisdictionCode) {
+      throw new Error('Portfolio manifest disagrees with package identity or scope.');
+    }
     return { ...value, hash, current: !manifest.currentPackageIds || manifest.currentPackageIds.includes(value.id) };
   });
   const packages = [...imported, ...REVIEWED_PORTFOLIO_WORKFLOWS].map((value) => {
@@ -48,7 +51,28 @@ export function loadPortfolioCatalog() {
       caseFields.set(name, { name, type, label });
     }
     const factDefinitions = [...caseFields.values()].map((field) => ({ ...field, ...portfolioFactMetadata(field.name) }));
-    return Object.freeze({ ...value, scopeIssue, current: value.current && !replaced,
+    const traceabilityIssues = new Set();
+    if (scopeIssue) traceabilityIssues.add('Program or jurisdiction mapping needs review.');
+    if (manualRules.length) traceabilityIssues.add(`${manualRules.length} rule${manualRules.length === 1 ? '' : 's'} need staff review because the expression could not be inspected.`);
+    if (!factDefinitions.length) traceabilityIssues.add('No typed case facts are connected to this package.');
+    for (const rule of value.rules) {
+      if (!rule.description?.trim()) traceabilityIssues.add(`${rule.ruleName || rule.id}: human-readable explanation is missing.`);
+      if (!rule.statutoryCitation?.trim()) traceabilityIssues.add(`${rule.ruleName || rule.id}: authority citation is missing.`);
+      if (!rule.source?.repository || !rule.source?.revision) {
+        traceabilityIssues.add(`${rule.ruleName || rule.id}: source repository or revision is missing.`);
+      } else if (!value.referenceWorkflow && (!rule.source.path || !rule.source.sha256)) {
+        traceabilityIssues.add(`${rule.ruleName || rule.id}: source artifact path or fingerprint is missing.`);
+      }
+      if (!rule.effectiveDate && !value.referenceWorkflow) {
+        traceabilityIssues.add(`${rule.ruleName || rule.id}: effective period is missing.`);
+      }
+    }
+    const lifecycleStatus = replaced ? 'replaced' : value.current ? 'active' : 'historical';
+    const traceability = Object.freeze({
+      status: traceabilityIssues.size ? 'review_required' : 'traceable',
+      issues: [...traceabilityIssues],
+    });
+    return Object.freeze({ ...value, scopeIssue, lifecycleStatus, traceability, current: value.current && !replaced,
       sourceRevision: value.rules[0]?.source.revision ?? null,
       requiredFacts: factDefinitions.sort((a, b) => a.name.localeCompare(b.name)),
       ...(value.referenceWorkflow ? { solverFactNames: [...fields.keys()] } : {}),

@@ -14,14 +14,18 @@ Do not accept provider URLs, API keys, or adapter code from a browser or client 
 
 ## Agency configuration
 
-Each tenant database stores its own provider profiles, optional non-personal client/contract reference, and assignments for:
+Each tenant database stores its own provider profiles, optional active non-personal client/contract code, client-specific route overrides, and assignments for:
 
 - `explanation`
 - `document_assistance`
 - `income_extraction`
 - `translation`
 
-The owner and agency administrators can manage only the agency selected by the existing exact-host router. Client references are bounded metadata, are not included in the audit event, and are never sent to a model. Provider/profile/model identifiers are validated against registered server adapters; task routes are checked against declared capabilities. Updates use a revision number to reject stale writes.
+The owner and agency administrators can manage only the agency selected by the existing exact-host router. The active code selects a matching override; unassigned tasks use the agency route. Client references are bounded metadata, are not included in the audit event, and are never sent to a model. Provider/profile/model identifiers are validated against registered server adapters; task routes are checked against declared capabilities. Updates use a revision number to reject stale writes.
+
+## Portable provider setup
+
+Install an approved server-side adapter in the host application and configure its credential through that host's protected secret store or approved provider integration. Keep the provider endpoint and credentials out of agency settings, browser requests, and case records. Confirm the adapter's supported task list and model IDs in the server registry before configuring a route. No live provider connection is implied by a saved profile.
 
 ## Owner recovery
 

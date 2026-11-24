@@ -157,7 +157,7 @@ export function createPartnerEvaluationService({
     if (!limiter.hit(String(user.id)).allowed) throw new AppError(429, 'partner_evaluation_rate_limited', 'Wait a minute before starting more evaluations.');
     const settings = structuredClone(providerSettings.read());
     const activeRules = structuredClone(rules);
-    const route = resolveAiProviderRoute(settings.policy, 'explanation', agencyId);
+    const route = resolveAiProviderRoute(settings.policy, 'explanation', settings.policy.clientReference);
     const profile = settings.policy.profiles.find((item) => item.profileId === route.profileId);
     const id = randomUUID();
     const actor = `staff:${user.id}`;

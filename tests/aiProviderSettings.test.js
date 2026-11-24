@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createAiProviderRegistry } from '../src/ai/providerRegistry.js';
+import { resolveAiProviderRoute } from '../src/ai/providerSettings.js';
+import { programCaseProviderSnapshot } from '../src/programs/programCaseAssistance.js';
 import { startTestServer, TEST_PASSWORD } from './helpers/startTestServer.js';
 
 const syntheticAdapter = {
@@ -114,6 +116,36 @@ test('owner can configure agency task routes and still sign in if provider setti
   assert.equal(reset.json.revision, 2);
   assert.equal(reset.json.configurationError, null);
   assert.equal((await app.call('/api/session', { as: owner.cookie })).json.user.isOwner, true);
+});
+
+test('client contract overrides are saved, selected by the active code, and excluded from audit content', async (t) => {
+  const app = await startTestServer({ signedIn: false, aiProviderAdapters: [syntheticAdapter] });
+  t.after(() => app.close());
+  app.staff.assignOwner('tester', 'test fixture');
+  const owner = await app.signIn('tester', TEST_PASSWORD);
+  const saved = await app.call('/api/admin/ai-provider-settings', {
+    method: 'PUT',
+    as: owner.cookie,
+    body: {
+      revision: 0,
+      enabled: true,
+      clientReference: 'contract-blue',
+      profiles: [{ profileId: 'contract-text', providerId: 'synthetic-text', modelId: 'synthetic-model-v1', enabled: true }],
+      taskRoutes: { explanation: null, document_assistance: null, income_extraction: null, translation: null },
+      clientOverrides: [{ clientReference: 'contract-blue', taskRoutes: { explanation: 'contract-text' } }],
+    },
+  });
+  assert.equal(saved.status, 200, saved.text);
+  assert.equal(saved.json.policy.clientOverrides.length, 1);
+  assert.deepEqual(resolveAiProviderRoute(saved.json.policy, 'explanation', saved.json.policy.clientReference), {
+    enabled: true, profileId: 'contract-text', source: 'client_override', matchedClientOverride: true,
+  });
+  assert.equal(programCaseProviderSnapshot(saved.json, 'synthetic-demo').providerId, 'synthetic-text');
+  assert.equal(programCaseProviderSnapshot(saved.json, 'synthetic-demo').modelId, 'synthetic-model-v1');
+  assert.equal(resolveAiProviderRoute(saved.json.policy, 'translation', saved.json.policy.clientReference).source, 'agency_default');
+  assert.equal(resolveAiProviderRoute(saved.json.policy, 'translation', saved.json.policy.clientReference).enabled, false);
+  const audit = app.db.prepare("SELECT details_json FROM audit_log WHERE event = 'ai_provider_policy.updated'").get();
+  assert.equal(audit.details_json.includes('contract-blue'), false);
 });
 
 test('Clerk-linked owner retains agency provider controls without changing authentication', async (t) => {

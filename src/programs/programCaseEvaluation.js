@@ -36,6 +36,12 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
       .some(([name, value]) => input.facts[name] !== value))) {
       throw new AppError(409, 'program_income_review_not_ready', 'Resolve open information requests and verify the filed income standards before reviewing.');
     }
+    const unresolvedFact = packageValue.referenceWorkflow?.unresolvedFacts?.find(({ fact, values }) =>
+      values.includes(input.facts[fact]));
+    if (unresolvedFact) {
+      throw new AppError(409, 'program_fact_unresolved',
+        'Check Philadelphia City records and record the debt-condition status before running this rule check. No decision was made.');
+    }
     const facts = requireReferenceInputs(input.datedReferenceInput) ?? input.facts;
     try { portfolioFactDeclarations(packageValue.encodings, facts); } catch {
       throw new AppError(400, 'invalid_program_facts', 'Save all required source-typed facts before evaluating.');

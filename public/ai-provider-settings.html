@@ -40,24 +40,39 @@
       <div class="staff-card-head">
         <div>
           <h2>Agency configuration</h2>
-          <p>Credentials are managed on the server, not entered here. Only providers with an enabled server connection appear. The browser cannot supply credentials or a custom service address.</p>
+          <p>Credentials are managed in protected server configuration, not entered here. Only providers with an enabled server connection appear. The browser cannot supply credentials or a custom service address.</p>
         </div>
         <span id="agency-role" class="staff-pill staff-pill-owner"></span>
       </div>
       <div class="field">
-        <label class="usa-label" for="client-reference">Client or contract reference (optional)</label>
-        <input class="usa-input input input-wide" id="client-reference" name="clientReference" maxlength="120" autocomplete="off" aria-describedby="client-reference-hint">
-        <span class="usa-hint hint" id="client-reference-hint">Use a non-personal client or contract code only. Never enter applicant data or credentials; this reference is not sent to a model.</span>
+        <label class="usa-label" for="client-reference">Active client or contract code (optional)</label>
+        <input class="usa-input input input-wide" id="client-reference" name="clientReference" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,119}" autocomplete="off" aria-describedby="client-reference-hint">
+        <span class="usa-hint hint" id="client-reference-hint">Use a non-personal code only. It selects a matching override below and is not sent to a provider. Never enter applicant data or credentials.</span>
       </div>
       <label class="check" for="routing-enabled">
         <input id="routing-enabled" name="enabled" type="checkbox">
         <span>Enable configured routes</span>
       </label>
       <div id="task-routes" class="ai-task-routes"></div>
+      <section class="ai-overrides" aria-labelledby="overrides-title">
+        <div>
+          <h3 id="overrides-title">Client and contract routes</h3>
+          <p>Overrides apply only when the active code above matches. Unassigned tasks use the agency route.</p>
+        </div>
+        <div class="ai-override-create">
+          <div class="field">
+            <label class="usa-label" for="client-override-reference">New client or contract code</label>
+            <input class="usa-input input" id="client-override-reference" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,119}" autocomplete="off" aria-describedby="client-override-hint">
+            <span id="client-override-hint" class="usa-hint hint">Letters, numbers, dots, underscores, and hyphens only. Do not enter a person’s name or account data.</span>
+          </div>
+          <button class="usa-button usa-button--outline button button-secondary" id="add-client-override" type="button">Add client routes</button>
+        </div>
+        <div id="client-overrides" class="ai-client-overrides"></div>
+      </section>
       <section class="ai-profiles" aria-labelledby="profiles-title">
         <div>
           <h3 id="profiles-title">Provider profiles</h3>
-          <p>One agency can configure multiple providers and choose a different profile for each task.</p>
+          <p>One agency can configure multiple providers and choose a different profile for each task and client contract.</p>
         </div>
         <div id="provider-catalog" class="ai-provider-catalog" role="status"></div>
         <fieldset id="profile-fieldset" class="ai-profile-fieldset" disabled>

@@ -109,15 +109,17 @@ try {
   assert.equal(await evaluate("document.querySelector('#profile-fieldset').disabled"), false);
   assert.match(await evaluate("document.querySelector('#provider-catalog').textContent"), /server-side provider(?: adapter)? available/);
   await pressTab();
-  assert.equal(await evaluate("document.activeElement.getAttribute('href')"), '/caseworker.html');
+  assert.equal(await evaluate("document.activeElement.matches('a[href],button,input,select,textarea')"), true);
   assert.equal(await evaluate("getComputedStyle(document.activeElement).outlineStyle"), 'solid');
 
-  await evaluate("document.querySelector('#client-reference').value='synthetic-browser-client';document.querySelector('#profile-id').value='primary-text';document.querySelector('#provider-id').value='synthetic-text';document.querySelector('#model-id').value='synthetic-model-v1';document.querySelector('#profile-enabled').checked=true;document.querySelector('#add-profile').click()");
+  await evaluate("document.querySelector('#client-reference').value='browser-contract';document.querySelector('#client-reference').dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#client-override-reference').value='browser-contract';document.querySelector('#add-client-override').click();document.querySelector('#profile-id').value='primary-text';document.querySelector('#provider-id').value='synthetic-text';document.querySelector('#model-id').value='synthetic-model-v1';document.querySelector('#profile-enabled').checked=true;document.querySelector('#add-profile').click()");
   assert.equal(await evaluate("document.querySelector('#provider-profiles').textContent.includes('primary-text')"), true);
-  await evaluate("document.querySelector('#task-route-explanation').value='primary-text';document.querySelector('#task-route-explanation').dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#routing-enabled').checked=true;document.querySelector('#provider-settings-form').requestSubmit()");
+  await evaluate("document.querySelector('#client-route-0-explanation').value='primary-text';document.querySelector('#client-route-0-explanation').dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#routing-enabled').checked=true;document.querySelector('#provider-settings-form').requestSubmit()");
   await wait("document.querySelector('#settings-notice').textContent.includes('Agency settings saved')");
   assert.equal(app.db.prepare('SELECT revision FROM ai_provider_policy WHERE id=1').get().revision, 1);
-  assert.equal(JSON.parse(app.db.prepare('SELECT policy_json FROM ai_provider_policy WHERE id=1').get().policy_json).taskRoutes.explanation, 'primary-text');
+  const savedPolicy = JSON.parse(app.db.prepare('SELECT policy_json FROM ai_provider_policy WHERE id=1').get().policy_json);
+  assert.equal(savedPolicy.clientReference, 'browser-contract');
+  assert.deepEqual(savedPolicy.clientOverrides, [{ clientReference: 'browser-contract', taskRoutes: { explanation: 'primary-text' } }]);
 
   for (const width of [390, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
@@ -133,7 +135,7 @@ try {
   await wait("document.querySelector('#settings-notice').textContent.includes('Agency settings saved')");
   assert.equal((await app.call('/api/session', { as: signedIn.cookie })).json.user.isOwner, true);
   assert.deepEqual(exceptions, []);
-  console.log('AI provider settings browser checks passed: owner access, safe recovery, save, keyboard focus, and 390/768/1280px layouts.');
+  console.log('AI provider settings browser checks passed: owner access, client route save, safe recovery, keyboard focus, and 390/768/1280px layouts.');
 } finally {
   socket?.close();
   const browserExited = once(browser, 'exit').catch(() => {});

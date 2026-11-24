@@ -45,7 +45,7 @@ export function createRulesEngine({
   function getLlmDisclosure() {
     const settings = providerSettings.read();
     if (settings.configurationError) throw new AppError(503, 'ai_provider_settings_unavailable', 'Repair the agency provider configuration before evaluating rules.');
-    const route = resolveAiProviderRoute(settings.policy, 'explanation', agencyId);
+    const route = resolveAiProviderRoute(settings.policy, 'explanation', settings.policy.clientReference);
     const profile = settings.policy.profiles.find((entry) => entry.profileId === route.profileId);
     return {
       enabled: route.enabled, policyRevision: settings.revision,

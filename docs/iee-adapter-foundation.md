@@ -28,7 +28,7 @@ packages, policy controls or submission workflows under `src/programs/`.
 - No state IEE API, vendor protocol, identity provider, or case-management system is connected.
 - This adapter registry implements no Medicaid determination or external data exchange; do not extend that limitation to other services.
 - No Medicaid health facts, SNAP exemption facts, or ABAWD partner records are routed through this income-verification adapter.
-- The current applicant and caseworker flows do not call this adapter registry yet. It is a tested integration boundary, not a feature exposed in the UI.
+- No applicant or caseworker flow treats the test adapter as a resident case connection. The case screen states that local filing and staff review do not transmit an application to an authority. There is no verified live IEE contract or connection in this app.
 - The configured profiles are synthetic demonstrations, not valid agency configurations. Use only sample data in development.
 
 Before a live adapter is built, define a state-specific contract from the agency's approved vendor documentation and sandbox, authentication and authorization requirements, allowed fields, error and retry behavior, idempotency, and audit requirements. Review data-sharing terms, accessibility, retention, encryption, backup/recovery, and security requirements before any real household information is introduced. Implement and test one adapter at a time against the same program-scoped conformance expectations.

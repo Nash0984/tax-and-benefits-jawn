@@ -11,7 +11,7 @@ test('commercial assessment preserves job, AI, portfolio, economics and release 
     assert.ok(ids.includes(id));
   }
   const all = JSON.stringify(commercialReport);
-  for (const claim of ['completeEligibilityDetermination=false', 'synthetic', 'TaxSlayer', 'Truv', 'Z3', 'jawnarch', 'qc_platform', 'JAWNmono1', '414 tests']) {
+  for (const claim of ['completeEligibilityDetermination=false', 'test sessions', 'TaxSlayer', 'Truv', 'Z3', 'jawnarch', 'qc_platform', 'JAWNmono1', '586 tests']) {
     assert.ok(all.includes(claim), `Missing assessment boundary: ${claim}`);
   }
   for (const section of commercialReport.sections) {
@@ -22,8 +22,8 @@ test('commercial assessment preserves job, AI, portfolio, economics and release 
 
 test('report HTML is self-contained, escaped, navigable and sized for delivery', () => {
   assert.equal(escapeHtml('<img onerror="x">&'), '&lt;img onerror=&quot;x&quot;&gt;&amp;');
-  const html = renderHtml('synthetic-revision');
-  assert.match(html, /synthetic-revision/);
+  const html = renderHtml('reviewed-base');
+  assert.match(html, /reviewed-base/);
   assert.match(html, /scope="row"/);
   assert.match(html, /aria-label="Report contents"/);
   assert.doesNotMatch(html, /<script|<iframe|<link[^>]*stylesheet|<img/);
@@ -32,7 +32,7 @@ test('report HTML is self-contained, escaped, navigable and sized for delivery',
 });
 
 test('report PDF generates a readable multi-page document', () => {
-  const pdf = renderPdf('synthetic-revision');
+  const pdf = renderPdf('reviewed-base');
   assert.ok(pdf.bytes.subarray(0, 5).equals(Buffer.from('%PDF-')));
   assert.ok(pdf.pages >= commercialReport.sections.length + 2);
   assert.ok(pdf.bytes.length > 10000);

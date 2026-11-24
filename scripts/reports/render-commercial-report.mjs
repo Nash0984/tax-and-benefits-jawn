@@ -32,7 +32,7 @@ td:first-child{font-weight:700;width:24%}td:nth-child(2){width:27%}code{overflow
 @media print{body{background:white}main{padding:0;max-width:none}nav{display:none}section{break-before:page}.table-wrap{overflow:visible}table{min-width:0}tr{break-inside:avoid}a{color:inherit}}
 </style></head><body><main><header><p class="kicker">Product reality · Competitive parity · Commercial readiness</p>
 <h1>${e(report.title)}</h1><p class="lead">${e(report.subtitle)}</p>
-<p class="meta">Assessed ${e(report.date)} · Application-code baseline <code>${e(revision)}</code></p>
+<p class="meta">Assessed ${e(report.date)} · Base revision <code>${e(revision)}</code>; this review also inspected the current working tree.</p>
 <p class="verdict">${e(report.verdict)}</p><p>${e(report.summary)}</p>
 <h2>Positioning grounded in the implementation</h2><p>${e(report.positioning)}</p>
 <h3>Three priorities</h3><ol>${report.recommendations.map((item) => `<li>${e(item)}</li>`).join('')}</ol>
@@ -48,7 +48,7 @@ ${section.rows ? `<div class="table-wrap" role="region" aria-label="${e(section.
 <tbody>${section.rows.map((row) => `<tr>${row.map((cell, index) => index === 0 ? `<th scope="row">${e(cell)}</th>` : `<td>${e(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
 ${section.evidence ? `<div class="evidence"><h3>Implementation evidence in this repository</h3><ul>${section.evidence.map((path) => `<li><code>${e(path)}</code></li>`).join('')}</ul></div>` : ''}
 </section>`).join('')}
-<section id="sources"><h2>Sources and evidence</h2><p>External pages were fetched on the assessment date. Published product capabilities are vendor/organization statements, not independently benchmarked facts. Local evidence paths identify inspectable source and tests, not public links.</p>
+<section id="sources"><h2>Sources and evidence</h2><p>External page retrieval dates are listed with each source. Published product capabilities are vendor/organization statements, not independently benchmarked facts. Local evidence paths identify inspectable source and tests, not public links.</p>
 <ol class="sources">${report.sources.map(([id, title, url, note]) => `<li value="${e(id)}"><strong>${e(title)}</strong><br>
 ${url.startsWith('https://') ? `<a href="${e(url)}">${e(url)}</a>` : `<code>${e(url)}</code>`}<br>${e(note)}</li>`).join('')}</ol>
 <p class="meta">No real household/medical data was used. No publication or live submission was performed. PDF is a reading companion, not a tagged accessibility-conformance artifact; this HTML provides semantic headings and tables.</p></section></main></body></html>`;
@@ -72,7 +72,7 @@ export function renderPdf(revision) {
   text('PRODUCT REALITY / COMPETITIVE PARITY / COMMERCIAL READINESS', { size: 8, bold: true });
   text(report.title, { size: 26, bold: true, gap: 16 });
   text(report.subtitle, { size: 12 });
-  text(`Assessed ${report.date} | Application baseline ${revision}`, { size: 8 });
+  text(`Assessed ${report.date} | Base revision ${revision}; current working tree inspected`, { size: 8 });
   text(report.verdict, { size: 14, bold: true, color: '#855b17' });
   text(report.summary, { size: 11 });
   text('Positioning grounded in the implementation', { size: 14, bold: true });

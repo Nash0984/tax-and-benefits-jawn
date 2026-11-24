@@ -67,16 +67,20 @@ const workflows = [
   },
   {
     program: 'PHL_WAGE_TAX_REFUND', jurisdiction: 'phl', title: 'Philadelphia income-based Wage Tax refund checks',
-    note: 'Checks the Pennsylvania tax forgiveness and Philadelphia withholding prerequisites for the petition year. It does not calculate or request a refund.',
+    note: 'Checks Pennsylvania tax forgiveness, Philadelphia Wage Tax withholding, and the City tax-or-fee debt condition for the petition year. Staff must check City records; an unchecked status remains unresolved and is not a denial. This does not calculate or request a refund.',
     sources: [stateApproval, cityPetition],
     checks: [
       ['phl-schedule-sp', 'Pennsylvania approved tax forgiveness', 'Philadelphia income-based Wage Tax refund petition; PA Schedule SP',
         '(assert (= (ite paTaxForgivenessApproved 1 0) referenceApprovalRequired))'],
       ['phl-tax-withheld', 'Philadelphia Wage Tax was withheld', 'Philadelphia income-based Wage Tax refund petition',
         '(assert (> philadelphiaWageTaxWithheldCents referenceMinimumWithheldCents))'],
+      ['phl-city-tax-fee-debt', 'Philadelphia City tax-or-fee debt condition is satisfied', 'Philadelphia 2025 income-based Wage Tax refund petition and City Code procedures',
+        '(assert (= philadelphiaCityTaxFeeDebtStatus "satisfied"))'],
     ],
     facts: [['paTaxForgivenessApproved', 'Bool', 'Pennsylvania tax forgiveness approved'],
-      ['philadelphiaWageTaxWithheldCents', 'Int', 'Philadelphia Wage Tax withheld (cents)']],
+      ['philadelphiaWageTaxWithheldCents', 'Int', 'Philadelphia Wage Tax withheld (cents)'],
+      ['philadelphiaCityTaxFeeDebtStatus', 'String', 'City tax-or-fee debt status']],
+    unresolvedFacts: [{ fact: 'philadelphiaCityTaxFeeDebtStatus', values: ['unknown'] }],
     calculation: 'phl',
   },
 ];
@@ -84,7 +88,8 @@ const workflows = [
 export const REVIEWED_PORTFOLIO_WORKFLOWS = workflows.map((workflow) => {
   const hash = evidenceHash(workflow);
   const rules = workflow.checks.map(([id, ruleName, statutoryCitation, z3Logic]) => ({
-    id, key: id, ruleName, statutoryCitation, z3Logic, source: { repository: 'jawn_the_younger', revision: hash },
+    id, key: id, ruleName, description: `${ruleName}. ${workflow.note}`,
+    statutoryCitation, z3Logic, source: { repository: 'jawn_the_younger', revision: hash },
   }));
   return {
     id: `portfolio-${hash.slice(0, 24)}`, hash, programCode: workflow.program, jurisdictionCode: workflow.jurisdiction,

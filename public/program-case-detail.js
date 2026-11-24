@@ -24,6 +24,11 @@ function factLabel(name) {
 function factControl(fact, value, applicant, policyParameter = false) {
   const id = `fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
   const editable = !policyParameter && (!applicant || fact.editableByApplicant === true);
+  if (fact.choices && editable) {
+    return h('select', { class: 'input input-wide', id, name: fact.name, required: true },
+      h('option', { value: '', selected: !value }, 'Choose a status'),
+      fact.choices.map((choice) => h('option', { value: choice.value, selected: value === choice.value }, choice.label)));
+  }
   if (fact.type === 'Bool' && !editable) {
     return h('input', { class: 'input input-wide', id, name: fact.name, type: 'text', readonly: true,
       'aria-readonly': 'true', value: value === true ? 'True' : value === false ? 'False' : '' });
@@ -82,6 +87,12 @@ function packagePanel(pkg) {
     h('summary', {}, 'Source package, citations, and provenance'),
     h('div', { class: 'disclosure-body' },
       h('p', { class: 'pc-muted' }, `${pkg.ruleCount ?? rules.length} named rules · ${pkg.programCode || ''} · ${pkg.jurisdictionCode || ''}`),
+      h('p', { class: 'pc-muted' }, `Package status: ${pkg.lifecycleStatus || (pkg.current ? 'active' : 'historical')}.`),
+      pkg.traceability?.status === 'review_required' ? h('div', { class: 'message message-warning pc-notice' },
+        h('strong', {}, 'Source traceability needs review'),
+        h('p', {}, 'The package is retained. Missing source, scope, date, or explanation details are shown here rather than filled in by assumption.'),
+        h('ul', { class: 'pc-list' }, pkg.traceability.issues.slice(0, 8).map((issue) => h('li', {}, issue))),
+        pkg.traceability.issues.length > 8 ? h('p', {}, `${pkg.traceability.issues.length - 8} more traceability gaps.`) : null) : null,
       pkg.executionIssue ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Execution issue'), h('p', {}, pkg.executionIssue)) : null,
       manual.length ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Manual rules require staff review'), h('ul', { class: 'pc-list' }, manual)) : null,
       h('p', { class: 'pc-muted' }, 'Named source encodings are not comprehensive legal determinations. Citations may be inherited by the source package; their presence does not certify current legal coverage.'),
@@ -93,13 +104,14 @@ function factsPanel(view, applicant, actions, status) {
   const controls = definitions.map((fact) => {
     const parameters = view.intakePolicy?.parameters || view.policyBinding?.snapshot?.parameters || {};
     const policyParameter = fact.role === 'policy_parameter' && Object.hasOwn(parameters, fact.name);
-    const value = policyParameter && Object.hasOwn(parameters, fact.name) ? parameters[fact.name] : view.facts?.[fact.name];
+    const savedValue = policyParameter && Object.hasOwn(parameters, fact.name) ? parameters[fact.name] : view.facts?.[fact.name];
+    const value = savedValue ?? fact.defaultValue;
     const editable = !policyParameter && (!applicant || fact.editableByApplicant === true);
     const originLabel = policyParameter ? ' — bound policy parameter (read-only)'
       : applicant && !editable ? ' — staff-supplied policy/verified input (read-only)' : '';
-    const roleHint = policyParameter ? 'Value comes only from the bound, dated policy version.'
+    const roleHint = fact.reviewGuidance || (policyParameter ? 'Value comes only from the bound, dated policy version.'
       : fact.role === 'policy_parameter' ? 'Staff must verify this source-typed policy input; a dated version can bind maintained parameter values.'
-      : fact.role === 'staff_verified_input' ? 'Staff-verified input.' : 'Reported case fact.';
+        : fact.role === 'staff_verified_input' ? 'Staff-verified input.' : 'Reported case fact.');
     const missingOrigin = applicant && !editable && (value === undefined || value === null || value === '');
     const control = factControl(fact, value, applicant, policyParameter);
     const label = view.intakePolicy && fact.name === 'monthlyGrossIncome'
@@ -107,7 +119,7 @@ function factsPanel(view, applicant, actions, status) {
     return h('div', { class: 'pc-fact' }, field(`fact-${fact.name.replace(/[^a-zA-Z0-9_-]/g, '-')}`,
       `${label}${originLabel}`, control,
       applicant ? `${roleHint}${missingOrigin ? ' Staff will complete this value. You can still save and file your information.' : ''} Use the stated source units.`
-        : `Source symbol: ${fact.name} · Type: ${fact.type} · ${roleHint} Use the source's stated unit and meaning; do not infer a unit.`));
+      : `Source symbol: ${fact.name} · Type: ${fact.type} · ${roleHint} Use the source's stated unit and meaning; do not infer a unit.`));
   });
   const formStatus = h('div', { class: 'pc-fact-status', 'aria-live': 'polite' });
   const form = h('form', { class: 'pc-form' },
@@ -278,17 +290,18 @@ function closingSections(view, applicant, actions, status) {
     const issue = h('button', { class: 'button button-secondary', type: 'button' }, 'Issue applicant access code');
     issue.addEventListener('click', () => actions.issueCode(issue));
     const canSubmit = view.state === 'decided' && view.decision?.decision === 'approve';
-    const submit = h('button', { class: 'button', type: 'button', disabled: !canSubmit }, 'Forward approved packet');
+    const submit = h('button', { class: 'button', type: 'button', disabled: !canSubmit }, 'Run local packet test');
     submit.addEventListener('click', () => actions.submit({ version: view.version, idempotencyKey: crypto.randomUUID() }, submit));
-    sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Applicant access and packet forwarding'),
+    sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Applicant access and local filing'),
       h('p', { class: 'pc-muted' }, 'The access code is displayed once. Applicant access is limited to this person’s bound program cases.'),
-      !canSubmit ? h('p', { class: 'pc-muted' }, 'A development submission is available only after the case is decided and staff explicitly approves it.') : null,
+      h('p', { class: 'pc-muted' }, 'Internal filing and staff review are separate from sending a packet to an authority. No verified agency-specific authority interface is connected here.'),
+      !canSubmit ? h('p', { class: 'pc-muted' }, 'A local packet test is available only after the case is decided and staff explicitly approves it.') : null,
       h('div', { class: 'pc-actions' }, issue, h('a', { class: 'button button-secondary', href: `/consent.html` }, 'Optional partner-specific consent'), submit),
       status));
   }
   const submissions = view.submissions || [];
   sections.push(h('section', { class: 'pc-panel' }, h('h3', {}, 'Submissions'),
-    h('p', { class: 'pc-muted' }, 'Development submissions produce test receipts, never an authority receipt.'),
+    h('p', { class: 'pc-muted' }, 'Local packet tests produce test receipts, never an authority receipt or confirmation that an application reached an agency system.'),
     submissions.length ? submissions.map((item) => h('article', { class: 'pc-rule' },
       h('strong', {}, `${item.status || 'Submission'} · ${item.environment || 'Environment not supplied'}`),
       h('p', {}, `Receipt ${item.receiptId || 'not supplied'} · ${time(item.submittedAt)}`),

@@ -7,13 +7,15 @@ const form = document.getElementById('provider-settings-form');
 const referenceInput = document.getElementById('client-reference');
 const enabledInput = document.getElementById('routing-enabled');
 const routesRoot = document.getElementById('task-routes');
+const overridesRoot = document.getElementById('client-overrides');
+const overrideReferenceInput = document.getElementById('client-override-reference');
 const profilesRoot = document.getElementById('provider-profiles');
 const providerCatalog = document.getElementById('provider-catalog');
 const providerSelect = document.getElementById('provider-id');
 const profileFieldset = document.getElementById('profile-fieldset');
 const revisionLabel = document.getElementById('settings-revision');
 const saveButton = document.getElementById('save-settings');
-const state = { settings: null, profiles: [], taskRoutes: {}, providers: [], tasks: {} };
+const state = { settings: null, profiles: [], taskRoutes: {}, clientOverrides: [], clientReference: '', providers: [], tasks: {} };
 
 function showNotice(kind, title, message, retry = null) {
   const children = [h('strong', {}, title), h('p', {}, message)];
@@ -30,13 +32,18 @@ function providerFor(id) {
   return state.providers.find((provider) => provider.id === id);
 }
 
+function hasConfiguredRoute() {
+  return Object.values(state.taskRoutes).some(Boolean)
+    || state.clientOverrides.some((entry) => Object.values(entry.taskRoutes).some(Boolean));
+}
+
 function renderCatalog() {
   providerSelect.replaceChildren(...state.providers.map((provider) => h('option', { value: provider.id }, provider.displayName)));
   profileFieldset.disabled = state.providers.length === 0;
   if (!state.providers.length) {
     providerCatalog.replaceChildren(
       h('strong', {}, 'No compatible model provider is available to this app yet.'),
-      h('p', {}, 'For Replit-managed development access, approve the provider integration in the Project Editor. Once its server-side credentials are available, the provider will appear here. Never enter provider credentials on this agency settings page.'),
+      h('p', {}, 'A compatible provider adapter must be installed and configured in protected server settings by the system administrator. Never enter provider credentials on this agency settings page.'),
     );
     return;
   }
@@ -79,6 +86,11 @@ function renderProfiles() {
           for (const taskId of Object.keys(state.taskRoutes)) {
             if (state.taskRoutes[taskId] === profile.profileId) state.taskRoutes[taskId] = null;
           }
+          for (const entry of state.clientOverrides) {
+            for (const taskId of Object.keys(entry.taskRoutes)) {
+              if (entry.taskRoutes[taskId] === profile.profileId) entry.taskRoutes[taskId] = null;
+            }
+          }
           render();
         },
       }, `Remove ${profile.profileId}`));
@@ -108,7 +120,7 @@ function renderRoutes() {
       name: taskId,
       onchange: (event) => {
         state.taskRoutes[taskId] = event.target.value || null;
-        enabledInput.disabled = state.providers.length === 0 || !Object.values(state.taskRoutes).some(Boolean);
+        enabledInput.disabled = state.providers.length === 0 || !hasConfiguredRoute();
       },
     }, ...options);
     if (!state.providers.length) select.disabled = true;
@@ -120,13 +132,61 @@ function renderRoutes() {
   routesRoot.replaceChildren(...rows);
 }
 
+function renderClientOverrides() {
+  if (!state.clientOverrides.length) {
+    overridesRoot.replaceChildren(h('p', { class: 'ai-empty' }, 'No client-specific routes configured.'));
+    return;
+  }
+  const optionsForTask = (taskId, selected) => {
+    const options = [h('option', { value: '', selected: !selected }, 'Use agency route')];
+    const usableProfiles = state.profiles.filter((item) => providerFor(item.providerId)?.connected
+      && providerFor(item.providerId).tasks.includes(taskId));
+    for (const profile of usableProfiles) {
+      options.push(h('option', { value: profile.profileId, selected: selected === profile.profileId },
+        `${profile.profileId} · ${providerFor(profile.providerId).displayName}`));
+    }
+    const unavailable = profileFor(selected);
+    if (unavailable && !usableProfiles.some((profile) => profile.profileId === selected)) {
+      options.push(h('option', { value: selected, selected: true, disabled: true }, `${selected} · unavailable; remove or replace`));
+    }
+    return options;
+  };
+  overridesRoot.replaceChildren(...state.clientOverrides.map((entry, index) => {
+    const routes = Object.entries(state.tasks).map(([taskId, task]) => {
+      const id = `client-route-${index}-${taskId}`;
+      const select = h('select', {
+        class: 'input',
+        id,
+        onchange: (event) => {
+          entry.taskRoutes[taskId] = event.target.value || null;
+          enabledInput.disabled = state.providers.length === 0 || !hasConfiguredRoute();
+        },
+      }, ...optionsForTask(taskId, entry.taskRoutes[taskId]));
+      return h('div', { class: 'field' }, h('label', { for: id }, task.label), select);
+    });
+    return h('article', { class: 'ai-client-override' },
+      h('h4', {}, `Client or contract: ${entry.clientReference}`),
+      h('div', { class: 'ai-client-override-routes' }, ...routes),
+      h('div', { class: 'ai-client-override-actions' },
+        h('button', {
+          type: 'button',
+          class: 'button button-secondary',
+          onclick: () => {
+            state.clientOverrides = state.clientOverrides.filter((item) => item !== entry);
+            renderClientOverrides();
+          },
+        }, `Remove routes for ${entry.clientReference}`)));
+  }));
+}
+
 function render() {
-  referenceInput.value = state.settings.policy.clientReference ?? '';
+  referenceInput.value = state.clientReference;
   enabledInput.checked = state.settings.policy.enabled;
-  enabledInput.disabled = state.providers.length === 0 || !Object.values(state.taskRoutes).some(Boolean);
+  enabledInput.disabled = state.providers.length === 0 || !hasConfiguredRoute();
   renderCatalog();
   renderProfiles();
   renderRoutes();
+  renderClientOverrides();
   const timestamp = state.settings.updatedAt ? `Saved ${state.settings.updatedAt}` : 'Not saved yet';
   revisionLabel.textContent = `Configuration revision ${state.settings.revision}. ${timestamp}.`;
   if (state.settings.configurationError) {
@@ -144,12 +204,34 @@ async function loadSettings() {
     state.tasks = result.tasks;
     state.profiles = result.policy.profiles;
     state.taskRoutes = { ...result.policy.taskRoutes };
+    state.clientReference = result.policy.clientReference ?? '';
+    state.clientOverrides = result.policy.clientOverrides.map((item) => ({
+      clientReference: item.clientReference,
+      taskRoutes: { ...item.taskRoutes },
+    }));
     document.getElementById('execution-notice').textContent = result.notice;
     render();
   } catch (error) {
     showNotice('error', 'Could not load provider settings', error.message, loadSettings);
   }
 }
+
+referenceInput.addEventListener('input', () => { state.clientReference = referenceInput.value; });
+
+document.getElementById('add-client-override').addEventListener('click', () => {
+  const reference = overrideReferenceInput.value.trim().toLowerCase();
+  if (!/^[a-z0-9][a-z0-9._-]{0,119}$/.test(reference)
+    || state.clientOverrides.some((item) => item.clientReference.toLowerCase() === reference)
+    || state.clientOverrides.length >= 100) {
+    showNotice('error', 'Check the client code', 'Enter a unique non-personal code using letters, numbers, dots, underscores, or hyphens.');
+    overrideReferenceInput.focus();
+    return;
+  }
+  state.clientOverrides.push({ clientReference: reference, taskRoutes: {} });
+  overrideReferenceInput.value = '';
+  renderClientOverrides();
+  overridesRoot.querySelector('select')?.focus();
+});
 
 document.getElementById('add-profile').addEventListener('click', () => {
   const profileId = document.getElementById('profile-id').value.trim();
@@ -185,6 +267,11 @@ form.addEventListener('submit', async (event) => {
         clientReference: referenceInput.value,
         profiles: state.profiles.map(({ profileId, providerId, modelId, enabled }) => ({ profileId, providerId, modelId, enabled })),
         taskRoutes: state.taskRoutes,
+        clientOverrides: state.clientOverrides
+          .filter((entry) => Object.values(entry.taskRoutes).some(Boolean))
+          .map((entry) => ({ clientReference: entry.clientReference, taskRoutes: Object.fromEntries(
+            Object.entries(entry.taskRoutes).filter(([, profileId]) => profileId),
+          ) })),
       },
     });
     state.settings = result;
@@ -192,6 +279,11 @@ form.addEventListener('submit', async (event) => {
     state.tasks = result.tasks;
     state.profiles = result.policy.profiles;
     state.taskRoutes = { ...result.policy.taskRoutes };
+    state.clientReference = result.policy.clientReference ?? '';
+    state.clientOverrides = result.policy.clientOverrides.map((item) => ({
+      clientReference: item.clientReference,
+      taskRoutes: { ...item.taskRoutes },
+    }));
     render();
     showNotice('success', 'Agency settings saved', 'SNAP extraction runs only through an enabled server-side adapter after the applicant notice names the provider. Provider settings never change sign-in or eligibility rules.');
   } catch (error) {

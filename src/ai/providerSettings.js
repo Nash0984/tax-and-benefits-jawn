@@ -196,7 +196,8 @@ function normalizeRequest(input, providerRegistry) {
   }
   return {
     enabled: input.enabled,
-    clientReference: normalizeClientReference(input.clientReference),
+    clientReference: input.clientReference === null || input.clientReference === ''
+      ? null : normalizeOverrideReference(input.clientReference),
     profiles,
     taskRoutes: normalizedRoutes,
     clientOverrides,
@@ -235,9 +236,13 @@ export function createAiProviderSettings({ db, agencyId, providerRegistry, clock
     const installedIds = new Set(providers.map((provider) => provider.id));
     let policy = defaultPolicy();
     let configurationError = null;
+    let invalidClientReference = false;
     if (row) {
       try {
         policy = normalizeStoredPolicy(JSON.parse(row.policy_json));
+        if (policy.clientReference) {
+          try { normalizeOverrideReference(policy.clientReference); } catch { invalidClientReference = true; }
+        }
         const invalidProfile = policy.profiles.some((profile) => {
           const adapter = providerRegistry.get(profile.providerId);
           return !adapter || !Object.keys(AI_TASKS).some((taskId) => providerRegistry.supports(profile.providerId, taskId, profile.modelId));
@@ -247,18 +252,21 @@ export function createAiProviderSettings({ db, agencyId, providerRegistry, clock
           const profile = policy.profiles.find((item) => item.profileId === profileId);
           return !profile || !providerRegistry.supports(profile.providerId, taskId, profile.modelId);
         });
-        const invalidRouting = invalidRoutes(policy.taskRoutes)
+        const invalidRouting = invalidClientReference || invalidRoutes(policy.taskRoutes)
           || policy.clientOverrides.some((entry) => invalidRoutes(entry.taskRoutes));
         if (invalidProfile || invalidRouting) {
           policy = { ...policy, enabled: false };
-          configurationError = 'A configured provider adapter or task route is no longer available. AI routing is disabled; remove or replace the unavailable profile and save to repair these settings.';
+          configurationError = invalidClientReference
+            ? 'The saved client or contract code is invalid. AI routing is disabled; replace it with a non-personal code and save to repair these settings.'
+            : 'A configured provider adapter or task route is no longer available. AI routing is disabled; remove or replace the unavailable profile and save to repair these settings.';
         }
       } catch {
         policy = defaultPolicy();
         configurationError = 'Saved provider settings could not be read. AI routing is disabled; save the displayed defaults to replace them. Sign-in and other agency functions are unaffected.';
       }
     }
-    const incomeRoute = resolveAiProviderRoute(policy, 'income_extraction', agencyId);
+    const routingReference = invalidClientReference ? null : policy.clientReference;
+    const incomeRoute = resolveAiProviderRoute(policy, 'income_extraction', routingReference);
     const incomeProfile = incomeRoute.profileId
       ? policy.profiles.find((profile) => profile.profileId === incomeRoute.profileId)
       : null;
@@ -267,7 +275,7 @@ export function createAiProviderSettings({ db, agencyId, providerRegistry, clock
       && incomeProfile?.enabled
       && providerRegistry.supports(incomeProfile.providerId, 'income_extraction', incomeProfile.modelId),
     );
-    const rulesRoute = resolveAiProviderRoute(policy, 'explanation', agencyId);
+    const rulesRoute = resolveAiProviderRoute(policy, 'explanation', routingReference);
     const rulesProfile = policy.profiles.find((profile) => profile.profileId === rulesRoute.profileId);
     const rulesAssistanceAvailable = Boolean(rulesRoute.enabled && rulesProfile?.enabled
       && providerRegistry.supports(rulesProfile.providerId, 'explanation', rulesProfile.modelId));

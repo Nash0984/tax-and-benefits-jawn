@@ -32,6 +32,7 @@ export const strategySections = [
     paragraphs: [
       'Assessment target: Nash0984/jawn_the_younger in this workspace. The owner’s national scope and substantial prior development are accepted as product direction and research leads. This focused update did not repeat a portfolio-wide GitHub/Drive inventory and does not claim that uninspected functionality is absent.',
       'The earlier report source retains repository-specific findings and transfer candidates for jawnarch, JAWNmono1 and qc_platform. Those findings are historical evidence leads, not freshly executed sibling applications. Some portfolio material has since been integrated here; only current code/tests establish which parts. Do not repeat the earlier blanket claim that nothing has transferred.',
+      'The current local catalog contains 462 packages: 299 current, 153 historical and 10 replaced. Of the current packages, 211 pass the traceability checks and 88 remain visibly review-required. The current set includes 152 rule records without effective dates, three scope-mapping issues and three rules requiring manual review. Records remain available; these are evidence gaps, not findings that the rules are legally wrong. Missing dates and scope must be resolved from approved evidence rather than guessed.',
       'Use the existing provenance/source registries and prior inventories before building anything again. Owner-authorized reuse still requires matching interfaces, policy dates, dependencies, rights, authentication, tenant/program boundaries and tests. Source ownership does not confer a third-party provider contract or government submission authorization.',
     ],
     rows: [
@@ -40,7 +41,7 @@ export const strategySections = [
       ['qc_platform', 'Separate quality-control sidecar', 'Prior findings include outcome monitoring/backtesting. Keep its state-enterprise sidecar role and data authority separate from this product; transfer pure methods selectively where useful.'],
       ['External civic rules-as-code projects', 'Reference and selective reuse', 'PolicyEngine, NYC Opportunity, Benefit Decision Toolkit and USWDS remain relevant leads from earlier research. Recheck policy/legal scope and licenses before code transfer; none supplies universal legal correctness.'],
     ],
-    evidence: ['scripts/competitive-analysis-data.mjs', 'src/platform/ruleSourceRegistry.js', 'src/platform/authorityRegistry.js', 'src/platform/authorityPackageMap.js'],
+    evidence: ['scripts/competitive-analysis-data.mjs', 'src/platform/ruleSourceRegistry.js', 'src/platform/authorityRegistry.js', 'src/platform/authorityPackageMap.js', 'src/rules/portfolioCatalog.js', 'tests/portfolioCatalog.test.js'],
   },
   {
     id: 'commercial', title: 'Commercial viability and realistic entry paths',
@@ -73,12 +74,12 @@ export const strategySections = [
   },
   {
     id: 'release', title: 'Integrated engineering and release-readiness findings',
-    introduction: 'The preceding shipping review applies to the same application-code baseline. Report-only changes do not turn synthetic verification into production validation.',
+    introduction: 'This November 24 follow-up reviewed the current working tree. Report-only changes and test-data workflows do not establish production validation.',
     rows: [
-      ['Passed', '414 tests / 17 suites; zero failures or skips', 'Build, eight interactive synthetic browser scripts, dependency audit and clean/synchronized Git at the reviewed baseline. These checks are not legal certification or load testing.'],
-      ['Passed, scoped', 'Authorization, secrets and dependency review', 'Agency/person/role isolation regression coverage; no credential-pattern matches across 792 tracked files; npm audit zero vulnerabilities; direct package names checked and permissive license options found. Not an exhaustive security audit.'],
+      ['Passed', '586 tests / 17 suites; zero failures or skips', 'Build, repository standards, and four authenticated browser journeys passed on November 24. The browser sessions were created by the test server; Clerk login and live external services were not tested. These checks are not legal certification or load testing.'],
+      ['Previously reviewed', 'Authorization, secrets and dependency review', 'The November 14 report recorded agency/person/role isolation regression coverage, dependency review and package-license checks. Those checks were not repeated in this follow-up and are not an exhaustive security assessment.'],
       ['Release dependency', 'Durable protected data storage', 'Startup uses local SQLite and filesystem documents. Production persistence, backup retention, encryption/key management and recovery need verification. Do not replace the existing database without an explicit architecture decision.'],
-      ['Release dependency', 'Real-data AI processing and provider agreements', 'Inspected income-extraction path permits synthetic processing only. Real-data authority, retention, vendor terms and operational quality must be approved before enabling live transmission. Preserve consent and human-review safeguards.'],
+      ['Release dependency', 'Real-data AI processing and provider agreements', 'Inspected income-extraction path accepts test data only. Real-data authority, retention, vendor terms and operational quality must be approved before enabling live transmission. Preserve consent and human-review safeguards.'],
       ['Release dependency', 'Production identity, deployment and operations', 'Managed Clerk development keys are expected in preview. Production identity, monitoring and deployment behavior were not exercised; the deployment service reported this app unpublished. Nothing was published.'],
       ['Release dependency', 'External completion and legal acceptance', 'State-system connections, authority acknowledgements, complete policy coverage, formal accessibility assessment and jurisdiction-specific audit/notice requirements remain scope-specific acceptance work.'],
     ],

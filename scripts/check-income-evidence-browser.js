@@ -99,9 +99,9 @@ try {
   await send('DOM.setFileInputFiles', { nodeId: fileNode.nodeId, files: [uploadPath] });
   await wait("document.querySelector('.file-list')?.textContent.includes('Added')");
   await evaluate("document.querySelector('#app form').requestSubmit()");
-  await wait("document.querySelector('#app h1')?.textContent==='Review income information'");
+  await wait("document.querySelector('#app h1')?.textContent==='Review the information before sending'");
   await evaluate("document.querySelector('#app form').requestSubmit()");
-  await wait("document.querySelector('#app h1')?.textContent.includes('Income evidence received')");
+  await wait("document.querySelector('#app h1')?.textContent==='Your pay information was saved for staff review'");
   await evaluate("[...document.querySelectorAll('#app button')].find(b=>b.textContent==='Withdraw processing permission').click()");
   await wait("document.querySelector('#app')?.textContent.includes('Permission has been withdrawn')");
   await evaluate("document.querySelector('#renew-income-consent').click();document.querySelector('#renew-income-consent').closest('form').requestSubmit()");
@@ -119,8 +119,8 @@ try {
   await evaluate("document.querySelector('#income-evidence-attested').click();document.querySelector('#statement-amount').closest('form').requestSubmit()");
   await wait("document.querySelector('#detail')?.textContent.includes('Ready to decide')");
   await evaluate("[...document.querySelectorAll('#detail button')].find(b=>b.textContent==='Evaluate rules and configured AI assistance').click()");
-  await wait("document.querySelector('#rules-engine-status')?.textContent.includes('LLM assistance: completed')");
-  assert.match(await evaluate("document.querySelector('#rules-engine-status').textContent"), /Alternative-result check: unsat/);
+  await wait("document.querySelector('#rules-engine-status')?.textContent.includes('AI assistance: Summary recorded')");
+  assert.match(await evaluate("document.querySelector('#rules-engine-status').textContent"), /Different-result check: No different result was possible/);
   assert.equal(await evaluate("document.querySelector('#policy-control-link')?.hidden"), false);
   await send('Page.navigate', { url: `${app.baseUrl}/policy-admin.html` });
   await wait("document.querySelector('#stage-form')!==null");
@@ -136,7 +136,7 @@ try {
     document.querySelector('#stage-form').requestSubmit();
   })()`);
   await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — staged')");
-  await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Run synthetic impact test').click()");
+  await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Run impact test').click()");
   await wait("document.querySelector('#revision-list')?.textContent.includes('snap-fy2028-browser-test — tested')");
   await evaluate("[...document.querySelectorAll('#revision-list button')].find(b=>b.textContent==='Open latest test evidence').click()");
   await wait("document.querySelector('#revision-list')?.textContent.includes('Impact test completed')");

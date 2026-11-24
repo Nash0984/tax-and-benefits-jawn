@@ -112,10 +112,16 @@ test('federal tax and Lifeline references select independent tax-year and geogra
   const enrollment = { snapEnrolled: false, medicaidEnrolled: true, ssiEnrolled: false, fphaEnrolled: false, veteransPensionEnrolled: false };
   const withEnrollment = md.saveFacts(newCase.id, { version: newCase.version, facts: enrollment }, staff);
   assert.equal(proved(await evaluate(md, withEnrollment), [true]).basis.references[0].basis, 'verified-program-participation');
-  const wage = { paTaxForgivenessApproved: true, philadelphiaWageTaxWithheldCents: 1 };
-  const refund = proved(await evaluate(pa, open(pa, 'PHL_WAGE_TAX_REFUND', 'phl', '2025-01-01', wage)), [true, true]);
+  const wage = { paTaxForgivenessApproved: true, philadelphiaWageTaxWithheldCents: 1, philadelphiaCityTaxFeeDebtStatus: 'satisfied' };
+  const refund = proved(await evaluate(pa, open(pa, 'PHL_WAGE_TAX_REFUND', 'phl', '2025-01-01', wage)), [true, true, true]);
   assert.deepEqual(refund.basis.references.map(({ layer, jurisdiction }) => [layer, jurisdiction]), [['state', 'PA'], ['city', 'PHL']]);
-  proved(await evaluate(pa, open(pa, 'PHL_WAGE_TAX_REFUND', 'phl', '2025-12-31', { ...wage, paTaxForgivenessApproved: false })), [false, true]);
+  proved(await evaluate(pa, open(pa, 'PHL_WAGE_TAX_REFUND', 'phl', '2025-12-31', { ...wage, paTaxForgivenessApproved: false })), [false, true, true]);
+  proved(await evaluate(pa, open(pa, 'PHL_WAGE_TAX_REFUND', 'phl', '2025-12-31', { ...wage, philadelphiaCityTaxFeeDebtStatus: 'unsatisfied' })), [true, true, false]);
+  const unresolved = open(pa, 'PHL_WAGE_TAX_REFUND', 'phl', '2025-12-31', {
+    ...wage, philadelphiaCityTaxFeeDebtStatus: 'unknown',
+  });
+  await assert.rejects(evaluate(pa, unresolved), { code: 'program_fact_unresolved' });
+  assert.equal(unresolved.state, 'draft');
   await assert.rejects(evaluate(pa, open(pa, 'PHL_WAGE_TAX_REFUND', 'phl', '2026-01-01', wage)), { code: 'program_reference_outside_period' });
 });
 

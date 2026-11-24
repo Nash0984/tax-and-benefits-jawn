@@ -21,7 +21,7 @@ export function createIncomeExtractionService({ providerRegistry, providerSettin
   function getDisclosure() {
     const settings = providerSettings.read();
     if (settings.configurationError) throw new AppError(503, 'income_extraction_unavailable', 'Repair the agency AI configuration before income processing.');
-    const route = resolveAiProviderRoute(settings.policy, 'income_extraction', agencyId);
+    const route = resolveAiProviderRoute(settings.policy, 'income_extraction', settings.policy.clientReference);
     if (!route.enabled) return { active: false, providerId: null, providerName: null, modelId: null };
     if (environment !== 'synthetic') throw new AppError(503, 'real_data_ai_not_authorized', 'Live document transmission has not been authorized.');
     const profile = settings.policy.profiles.find((item) => item.profileId === route.profileId);
