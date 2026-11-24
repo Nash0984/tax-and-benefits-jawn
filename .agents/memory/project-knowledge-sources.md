@@ -36,7 +36,13 @@ Do not start or propose another broad portfolio/evidence inventory when existing
 
 **Why:** Repeated portfolio scans consume effort without advancing implementation and create avoidable review loops.
 
-**How to apply:** Locate the existing answer once, state what it already establishes, and move to the requested decision or build. If a targeted current-source check is genuinely necessary, name the exact claim and reason before doing it.
+**How to apply:** Locate the existing answer once, state what it already establishes, and move to the requested decision or build. If a targeted current-source check is genuinely necessary, name the exact claim and reason before doing it. For procurement/IEE work, search the existing source map and relevant document formats first; if the expected corpus is still not found, ask for a location instead of treating a partial result as complete.
+
+For IEE and procurement requirements, do not treat the first relevant report or solicitation as the full source set. The owner says dozens of procurement-type documents already exist. If the expected material cannot be located within the authorized project scope, stop and ask the owner which repository, directory, or connected source to inspect before widening the search or concluding it is absent.
+
+**Why:** The owner has already built a substantial procurement evidence corpus and wants missing locations surfaced rather than guessed.
+
+**How to apply:** Search the existing source map and relevant document formats first. If the expected procurement set is still not found within scope, ask for its location instead of treating a partial result as complete.
 
 The separate SNAP QC product has substantial source snapshots and architecture/workflow material in connected Google Drive, including `qc_platform-main.zip`, `current-qc_platform-source.json`, `current-qc_platform-files.jsonl`, and the `SNAP quality control master document`. The source register observed the GitHub `main` branch on 2026-11-13; a Drive archive was modified 2026-11-12, so neither proves live branch currency or runtime behavior.
 
