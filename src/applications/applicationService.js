@@ -7,11 +7,6 @@ import {
   snapIncomeConsentText,
   SNAP_INCOME_CONSENT_VERSION,
 } from '../income/incomeEvidence.js';
-import {
-  configuredAgencyEnvironment,
-  DEFAULT_SYNTHETIC_UPLOAD_CLEANUP_MS,
-  validateSyntheticUploadCleanupLifetime,
-} from './syntheticUploadCleanup.js';
 import { createApplicationConsentService } from './applicationConsent.js';
 import { createApplicationDocumentService } from './applicationDocuments.js';
 
@@ -21,11 +16,8 @@ export function createApplicationService({
   db, agencyId, jurisdictionCode = 'US', incomePolicyForDate = () => null,
   documentRetentionPolicyForDate = () => null,
   incomeSourceRegistry, incomeExtractionService, rulesEngine, aiCallScope, documentStore, clock = () => new Date(),
-  environment = configuredAgencyEnvironment(agencyId),
-  syntheticUploadCleanupMs = DEFAULT_SYNTHETIC_UPLOAD_CLEANUP_MS,
 }) {
   const now = () => clock().toISOString();
-  validateSyntheticUploadCleanupLifetime(syntheticUploadCleanupMs);
   const extractionDisclosure = () => incomeExtractionService?.getDisclosure()
     ?? { active: false, providerId: null, providerName: null, modelId: null };
   const currentNotice = (sourceMode, caseRow = null) => {
@@ -35,23 +27,17 @@ export function createApplicationService({
         ?? incomePolicyForDate(now().slice(0, 10)))
       : null;
     const retention = activeIncomePolicy?.documentRetention;
-    const retentionContext = sourceMode === 'uploaded_document' && caseRow
-      ? documentService?.retentionDescription(caseRow, now()) ?? { kind: 'unavailable' }
+    const retentionContext = sourceMode === 'uploaded_document'
+      ? documentService?.retentionDescription(now()) ?? { kind: 'unavailable' }
       : { kind: 'unavailable' };
     const providerId = disclosure?.active ? disclosure.providerId : null;
     const providerName = disclosure?.active ? disclosure.providerName : null;
     const modelId = disclosure?.active ? disclosure.modelId : null;
     const rulesDisclosure = rulesEngine.getLlmDisclosure();
-    const fixtureCleanupDuration = retentionContext.kind === 'synthetic_fixture_cleanup'
-      ? retentionContext.lifetimeMs % (24 * 60 * 60 * 1000) === 0
-        ? `${retentionContext.lifetimeMs / (24 * 60 * 60 * 1000)} day(s)`
-        : `${retentionContext.lifetimeMs / (60 * 60 * 1000)} hour(s)`
-      : null;
     const retentionNotice = sourceMode !== 'uploaded_document'
       ? ''
-      : retentionContext.kind === 'synthetic_fixture_cleanup'
-        ? `This development test case schedules each uploaded file for operational fixture cleanup ${fixtureCleanupDuration} after upload. This is not a legal retention policy or compliance determination. Staff access is blocked immediately if consent is withdrawn.`
-        : retention && (!retention.retentionStart || retention.retentionStart === 'upload_month')
+      : retention && retentionContext.kind === 'legal_policy'
+        && (!retention.retentionStart || retention.retentionStart === 'upload_month')
           ? `The active ${activeIncomePolicy.jurisdictionCode} SNAP rule ${activeIncomePolicy.id} retains uploaded files for ${retention.retentionMonths} calendar months from the month of upload. If consent is withdrawn, staff access is blocked immediately; the file remains stored until its scheduled deletion date.`
           : 'This agency has no active approved document-retention rule supported by this SNAP upload flow. Uploads are unavailable until one is activated.';
     const text = `${snapIncomeConsentText(sourceMode, providerName)} ${rulesDisclosure.enabled
@@ -111,7 +97,6 @@ export function createApplicationService({
   documentService = createApplicationDocumentService({
     db, loadApplication, requireAwaiting, requireConsent: consentService.requireConsent,
     extractionDisclosure, documentStore, now, incomePolicyForDate, documentRetentionPolicyForDate, jurisdictionCode,
-    agencyId, environment, syntheticUploadCleanupMs,
   });
 
   async function lookupEmployerRecord(number, body) {

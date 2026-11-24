@@ -4,7 +4,7 @@ import { createJawnIeeReferralReceiver } from './jawnIeeReferralReceiver.js';
 import { NOTICE_VERSION } from './vitaReferralContract.js';
 
 export function createResidentVitaScreening({
-  db, sourceDb, tenantId, jurisdictionCode, secret, clock, residentAccounts, isTestResident, screen,
+  db, sourceDb, tenantId, jurisdictionCode, secret, clock, residentAccounts, screen,
 }) {
   if (db === sourceDb) throw new TypeError('VITA and IEE must use separate stores.');
   initializeVitaTestStore(sourceDb, tenantId);
@@ -12,12 +12,10 @@ export function createResidentVitaScreening({
   const receiver = createJawnIeeReferralReceiver({
     db, tenantId, jurisdictionCode, secret, clock, verifyConsent: sender.consentIsActive, screen,
   });
-  const available = async (clerkId) => Boolean(residentAccounts.account(clerkId)
-    && await isTestResident(clerkId, tenantId)
-    && residentAccounts.account(clerkId));
-  const requireTestResident = async (clerkId) => {
+  const available = async (clerkId) => Boolean(residentAccounts.account(clerkId));
+  const requireResidentAccount = async (clerkId) => {
     if (!await available(clerkId)) {
-      throw new AppError(403, 'vita_test_resident_required', 'This screening exercise is available only to provisioned test residents of this agency.');
+      throw new AppError(403, 'vita_resident_account_required', 'This screening exercise is available only to a resident account for this agency.');
     }
   };
   const checkFields = (input, keys) => {
@@ -36,17 +34,17 @@ export function createResidentVitaScreening({
       if (input.noticeVersion !== NOTICE_VERSION || input.confirmed !== true) {
         throw new AppError(400, 'vita_consent_required', 'Review the current permission notice and explicitly agree before sharing.');
       }
-      await requireTestResident(clerkId);
+      await requireResidentAccount(clerkId);
       return sender.grant(clerkId, scope);
     },
     async revoke(clerkId, consentId, input, scope) {
       checkFields(input, []);
-      await requireTestResident(clerkId);
+      await requireResidentAccount(clerkId);
       return sender.revoke(clerkId, consentId, scope);
     },
     async run(clerkId, consentId, input, scope) {
       checkFields(input, []);
-      await requireTestResident(clerkId);
+      await requireResidentAccount(clerkId);
       return receiver.receive(sender.issue(clerkId, consentId, scope));
     },
   });

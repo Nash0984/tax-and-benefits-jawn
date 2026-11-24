@@ -10,7 +10,6 @@ import { requireReferenceInputs } from '../rules/portfolioReferencePolicy.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { runZ3 } from '../rules/z3Engine.js';
 import { exactProgramInput } from './programCaseStore.js';
-import { DEFAULT_SYNTHETIC_UPLOAD_CLEANUP_MS } from '../applications/syntheticUploadCleanup.js';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const EVENT_TYPES = new Set(['renewal', 'change_report']);
@@ -19,6 +18,7 @@ const QUEUE_SORTS = new Set(['due_asc', 'due_desc', 'status']);
 const EVIDENCE_TYPES = new Set(['income', 'household', 'residency', 'identity', 'expense', 'other']);
 const CHANGE_CATEGORIES = new Set(['address', 'income', 'household_composition', 'employment', 'assets', 'other']);
 const RETURN_ACTION = 'staff_status_needs_information';
+const DEVELOPMENT_EVIDENCE_CLEANUP_MS = 7 * 24 * 60 * 60 * 1000;
 
 function validDate(value) {
   return typeof value === 'string' && DATE_PATTERN.test(value) && Number.isFinite(Date.parse(value))
@@ -387,7 +387,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const stored = documentStore.save(file, type.extension);
     const id = randomUUID();
     const at = now();
-    const expiresAt = new Date(clock().getTime() + DEFAULT_SYNTHETIC_UPLOAD_CLEANUP_MS).toISOString();
+    const expiresAt = new Date(clock().getTime() + DEVELOPMENT_EVIDENCE_CLEANUP_MS).toISOString();
     const name = cleanFileName(originalName);
     const actor = `person:${person.personId}`;
     try {
@@ -404,7 +404,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
         appendRevision(updated, 'evidence_added', actor);
         audit(actor, 'program.synthetic_fixture_evidence_added', caseRow, {
           eventId, evidenceId: id, evidenceType, sha256: stored.sha256, sizeBytes: file.length,
-          cleanupType: 'synthetic_fixture_operational', cleanupLifetimeMs: DEFAULT_SYNTHETIC_UPLOAD_CLEANUP_MS,
+          cleanupType: 'synthetic_fixture_operational', cleanupLifetimeMs: DEVELOPMENT_EVIDENCE_CLEANUP_MS,
           cleanupExpiresAt: expiresAt, retentionPolicyId: null, legalRetentionPolicy: false,
         });
       });

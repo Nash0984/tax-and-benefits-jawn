@@ -16,7 +16,7 @@ import { openDatabase } from '../src/database/openDatabase.js';
 import { createDocumentStore } from '../src/documents/documentStore.js';
 import { appendAudit } from '../src/audit/auditLog.js';
 import { createEmployerRecordSource } from '../src/income/employerRecordSource.js';
-import { seedSampleCases } from '../src/seed/seedSampleCases.js';
+import { seedSampleCases } from './helpers/seedSampleCases.js';
 import { createAgencyRouter, normalizeHostHeader } from '../src/server/agencyRouter.js';
 import { createServer } from '../src/server/createServer.js';
 import { seedSyntheticRetentionPolicy } from './helpers/syntheticRetentionPolicy.js';

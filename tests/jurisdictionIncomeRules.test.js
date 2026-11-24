@@ -8,7 +8,7 @@ import { startTestServer } from './helpers/startTestServer.js';
 
 const pack = JSON.parse(readFileSync(new URL('../config/jurisdiction-snap-sources.json', import.meta.url)));
 const profiles = JSON.parse(readFileSync(new URL('../config/iee-agency-profiles.json', import.meta.url))).profiles;
-const fixtures = JSON.parse(readFileSync(new URL('../sample/cases.json', import.meta.url)));
+const fixtures = JSON.parse(readFileSync(new URL('./fixtures/sample-cases.json', import.meta.url)));
 const clock = () => new Date('2026-11-13T12:00:00.000Z');
 function service(t, stateCode = 'MD', sourcePack = pack) {
   const db = openDatabase(':memory:');

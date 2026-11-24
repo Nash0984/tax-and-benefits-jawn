@@ -126,15 +126,11 @@ sign-in/setup HTML remains deliberately shadowed in Clerk mode. Original
 `project/*.dc.html` prototypes and brand-review HTML are not running application
 screens.
 
-The real-account browser check is
-`scripts/check-hydrated-development-browser.mjs`, with reusable journeys in
-`scripts/browser/workflowJourneys.js`. It uses actual provisioned Clerk identities,
-the running database and ordinary person/application access-code authentication,
-not fixture screens. It covers caseworker, administrator, agency owner, applicant,
-information-request/response handoff, public partner/consent surfaces, directory
-reload/back/forward, role navigation, keyboard menus and 390/768/1280px layouts.
-The program-case queue collapses after selection on narrow screens. Source
-selection has a text filter without removing any packages.
+The persistent-account browser harness was removed with the account and case
+generators. The current automated role and workflow checks use isolated test
+databases; they do not prove a live Clerk sign-in. The program-case queue
+collapses after selection on narrow screens. Source selection has a text filter
+without removing any packages.
 
 Live screenshots are generated under the ignored `generated-artifacts/` directory;
 they are not source files or permanent verification of a changing deployment.

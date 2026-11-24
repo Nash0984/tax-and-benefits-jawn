@@ -1,5 +1,4 @@
 import { createServer as createHttpServer } from 'node:http';
-import { registerDevelopmentAccountAccess } from '../platform/developmentAccountAccess.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { readFile, stat } from 'node:fs/promises';
@@ -181,7 +180,7 @@ export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute
 
 export function createServer({
   db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null,
-  developmentPreviewStorage = null, developmentSignInIssuer = null, ruleSets, abawdRules, partnerApiSpec,
+  developmentPreviewStorage = null, ruleSets, abawdRules, partnerApiSpec,
   options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {},
   partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local',
   communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null,
@@ -422,7 +421,6 @@ export function createServer({
       runtime.vitaScreening = createResidentVitaScreening({
         db: input.db, sourceDb: input.vitaSourceDb, tenantId: profile.agencyId, jurisdictionCode,
         secret: input.vitaBoundaryKey, clock, residentAccounts: runtime.residentAccounts,
-        isTestResident: vitaScreening.isTestResident,
         screen: createVitaScreeningPolicy({
           readFederal: vitaScreening.readFederal,
           readJurisdiction: jurisdictionIncomeRules
@@ -435,14 +433,14 @@ export function createServer({
         resolveRole: async (clerkId) => {
           const member = runtime.staffAuth.userForClerkId(clerkId);
           if (member) {
-            const role = await vitaScreening.testStaffRole?.(clerkId, profile.agencyId, member);
             const current = runtime.staffAuth.userForClerkId(clerkId);
-            return current?.id === member.id && current.role === member.role && current.isOwner === member.isOwner
-              ? role ?? null : null;
+            if (current?.id !== member.id || current.role !== member.role || current.isOwner !== member.isOwner
+              || member.mustChangePassword) return null;
+            if (member.isOwner) return 'coordinator';
+            return member.role === 'caseworker' ? 'preparer'
+              : member.role === 'admin' ? 'reviewer' : null;
           }
-          if (runtime.residentAccounts.account(clerkId)
-            && await vitaScreening.isTestResident(clerkId, profile.agencyId)
-            && runtime.residentAccounts.account(clerkId)) return 'resident';
+          if (runtime.residentAccounts.account(clerkId)) return 'resident';
           return null;
         },
       });
@@ -678,10 +676,6 @@ export function createServer({
     readJson, readCookie, sessionCookie, platformIdentity, platformOwner, platformCookie: PLATFORM_COOKIE,
     sessionCookies: [SESSION_COOKIE, PERSON_COOKIE, APPLICANT_COOKIE, PLATFORM_COOKIE],
   });
-  registerDevelopmentAccountAccess({
-    publicRoute, readJson, agencies, platformOwner, platformIdentity,
-    isShared: developmentPreview.isShared, issuer: developmentSignInIssuer, clock,
-  });
   registerEntryRoutes({
     publicRoute, agencies, runtimeForRequest: () => requestScope.getStore(), workspacePreferences, platformIdentity,
     readJson, readCookie, sessionCookie, staffAuthMode, platformOwner, platformCookie: PLATFORM_COOKIE,
@@ -815,7 +809,6 @@ export function createServer({
       staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
       ownerSetupRequired: Boolean(platformOwner && !platformOwner.hasOwner()),
       isPlatformOwner: Boolean(owner),
-      developmentAccountsAvailable: Boolean(owner && developmentSignInIssuer && developmentPreview.isShared(request)),
       activeAccess: access ? { agencyId: access.agencyId, reasonCode: access.reasonCode, expiresAt: access.expiresAt } : null,
       reasons: PLATFORM_REASONS,
       agencies: owner ? [...agencies.values()].map((agency) => ({

@@ -1,7 +1,7 @@
 # VITA-to-benefits test screening
 
-In the development preview, sign in with a provisioned resident test account
-and open its agency. On **Your applications → Find free tax preparation**,
+In the nonproduction preview, sign in with a resident account for the selected
+agency. On **Your applications → Find free tax preparation**,
 **Try benefit screening with a test tax record** explains exactly what is
 shared. Choosing **Give screening permission** records a 24-hour grant but
 sends nothing. **Run test screening** returns a comparison, not an eligibility
@@ -25,9 +25,10 @@ for coverage of the original 11 screens and the in-app guide.
   `ieeBenefitScreeningReferral.service.ts` and inbound
   `vitaBenefitReferralBoundary.routes.ts` are the donor references. The
   separate draft name `jawn.iee-vita-referral.v1` describes the other direction.
-- The resident API requires verified development Clerk identity provenance,
-  an active resident membership, and the current agency. Its browser requests
-  cannot supply the source tax facts, grant lifetime, or receiving agency.
+- The resident API requires an active resident membership and the current
+  agency. Its browser requests cannot supply the source tax facts, grant
+  lifetime, or receiving agency. Agency staff access uses their existing staff
+  role and agency-owner assignment; no special preview account is created.
   The sender uses a separate test SQLite store for each agency; the receiver
   uses only that agency's existing SQLite store. The original HMAC message
   format is passed inside this application with a process-local signing key;
@@ -67,9 +68,5 @@ or every jurisdiction.
 - `node --test tests/vitaScreening.test.js` exercises all configured agencies
   with isolated test stores and checks invalid signatures, scope, changed
   payloads, exact retries, rollback, expiry, withdrawal, and a missing
-  effective local reference. It supplies the verified identity boundary
-  in the test HTTP server only.
-- `node scripts/check-resident-development-browser.mjs --vita-screening`
-  exercises real Clerk development sign-in and the California intake path in
-  Chromium, including keyboard controls, reload, retry and withdrawal. It
-  refuses to replace an already active permission on the test account.
+  effective local reference. It supplies an isolated identity boundary in the
+  test HTTP server; it does not prove a live Clerk sign-in.

@@ -8,7 +8,7 @@ import { checkAbawdRules } from '../../src/partners/abawdRules.js';
 import { openDatabase } from '../../src/database/openDatabase.js';
 import { createDocumentStore } from '../../src/documents/documentStore.js';
 import { createEmployerRecordSource } from '../../src/income/employerRecordSource.js';
-import { seedSampleCases } from '../../src/seed/seedSampleCases.js';
+import { seedSampleCases } from './seedSampleCases.js';
 import { createServer } from '../../src/server/createServer.js';
 import { createStaffAuth } from '../../src/auth/staffAuth.js';
 import { loadPortfolioCatalog } from '../../src/rules/portfolioCatalog.js';
@@ -32,7 +32,7 @@ export async function startTestServer({
   staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail,
   seedDocumentRetentionPolicy = true, telnyxWebhookPublicKey, inboundPhoneNumbersByAgency, inboundSmsEnabledByAgency,
   jurisdictionIncomeSources = null, neutralEntry = false, neutralHostnames: extraNeutralHostnames = [], workspacePreferences,
-  developmentPreviewStorage, developmentSignInIssuer,
+  developmentPreviewStorage,
   vitaScreening, vitaStoreForAgency, programReferenceStore, platformReferenceDb, findVerifiedClerkAccount,
   readQcRelease,
   seedInvitationSender = true, canApproveInvitationSender = (user) => user.isOwner === true,
@@ -50,7 +50,7 @@ export async function startTestServer({
   const testPrograms = seedStaffProgramAccess ? ['SNAP', 'MD_SNAP', 'DE_SNAP',
     ...new Set(loadPortfolioCatalog().list().map(({ programCode }) => programCode))] : [];
   seedTestProgramAssignments(db, 'synthetic-demo', ['tester', 'worker'], testPrograms);
-  const sampleCases = readJson('sample', 'cases.json');
+  const sampleCases = readJson('tests', 'fixtures', 'sample-cases.json');
   const sentStaffInvites = [];
   const sendTestStaffInvite = sendStaffInvite ?? Object.assign(
     async (invitation) => { sentStaffInvites.push(invitation); },
@@ -120,7 +120,6 @@ export async function startTestServer({
     allowedHostnames,
     preview,
     developmentPreviewStorage,
-    developmentSignInIssuer,
     vitaScreening,
     programReferenceStore,
     platformReferenceDb, findVerifiedClerkAccount,

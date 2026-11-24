@@ -46,8 +46,8 @@ These observations agree with the implementation:
   `WorkspaceEntry`.
 - `frontend/WorkspaceEntry.jsx` renders the signed-in agency and role entry.
 - `tests/workspaceEntry.test.js` checks anonymous root access and the signed-in
-  root shell. `scripts/check-public-entry-browser.js` exercises anonymous entry
-  and public-to-resident/staff handoffs.
+  root shell. Public-to-resident and staff handoffs are not currently covered by
+  a live-browser test.
 
 ## Local design inventory
 

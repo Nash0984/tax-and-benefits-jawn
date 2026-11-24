@@ -34,10 +34,6 @@ async function setup(t) {
     jurisdictionIncomeSources: reference,
     vitaScreening: {
       readFederal: createFederalSnapScreeningReferenceStore(federalDb, loadRuleSets(fileURLToPath(new URL('../rules/', import.meta.url)))),
-      isTestResident: async (identity, agency) => identity?.startsWith(`user_${agency}_`),
-      testStaffRole: async (identity, agency) => agency === 'california-demo' ? ({
-        user_Preparer: 'preparer', user_Reviewer: 'reviewer', user_Coordinator: 'coordinator',
-      })[identity] : null,
     },
     vitaStoreForAgency(agency) {
       const vitaSourceDb = new DatabaseSync(':memory:');
@@ -104,10 +100,11 @@ test('screening requires consent and a same-agency owner; retries, expiry and re
   for (const call of [owner, neighbor, sameIdentityOtherAgency, paResident, ordinary]) {
     expect(await call('/api/resident/account', 'POST', {}), 201);
   }
-  assert.equal(expect(await ordinary(root), 200).available, false);
+  assert.equal(expect(await ordinary(root), 200).available, true);
   expect(await owner(`${root}/consent`, 'POST', { ...grant, confirmed: false }), 400);
   expect(await owner(`${root}/consent`, 'POST', { ...grant, annualIncome: 123 }), 400);
-  expect(await ordinary(`${root}/consent`, 'POST', grant), 403);
+  const ordinaryConsent = expect(await ordinary(`${root}/consent`, 'POST', grant), 200).consent;
+  expect(await ordinary(action(ordinaryConsent, 'screen'), 'POST', {}), 201);
   const { consent } = expect(await owner(`${root}/consent`, 'POST', grant), 200);
   assert.deepEqual(expect(await owner(`${root}/consent`, 'POST', grant), 200).consent, consent);
   const screening = action(consent, 'screen');
@@ -158,6 +155,7 @@ test('VITA practice keeps intake, independent review, signing, local acceptance,
   db.prepare(`INSERT INTO staff_users (username, display_name, role, password_hash, created_at, clerk_user_id)
     SELECT 'coordinator','Test coordinator','admin',password_hash,?,'user_Coordinator'
     FROM staff_users WHERE username = 'tester'`).run(new Date(start).toISOString());
+  db.prepare("UPDATE staff_users SET is_owner=1 WHERE username='coordinator'");
   const person = app.callAs(ca);
   const another = app.callAs(ca, 'user_california-demo_two');
   const elsewhere = app.callAs(pa);

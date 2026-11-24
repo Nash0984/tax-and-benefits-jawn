@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { openDatabase } from '../src/database/openDatabase.js';
-import { seedSampleCases } from '../src/seed/seedSampleCases.js';
+import { seedSampleCases } from './helpers/seedSampleCases.js';
 import { createApplicantAuth } from '../src/auth/applicantAuth.js';
 import { createCodeDelivery } from '../src/messaging/codeDelivery.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
@@ -11,7 +11,7 @@ import { startTestServer } from './helpers/startTestServer.js';
 
 const admin = { id: 1, role: 'admin' };
 const worker = { id: 2, role: 'caseworker' };
-const sample = JSON.parse(readFileSync(new URL('../sample/cases.json', import.meta.url), 'utf8'));
+const sample = JSON.parse(readFileSync(new URL('./fixtures/sample-cases.json', import.meta.url), 'utf8'));
 const post = (body) => ({ method: 'POST', body });
 const confirmation = { identityVerified: true, destinationVerified: true, consentGranted: true, consentVersion: 'synthetic-v1' };
 

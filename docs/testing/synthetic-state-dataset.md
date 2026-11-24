@@ -45,7 +45,7 @@ node verify.mjs .
 | `access.jsonl` | Allowed/denied test specifications for staff, anonymous, cross-agency, cross-program and cross-purpose access |
 | `cases.csv` | Quoted flat summary for database evaluation; full facts remain in JSONL |
 | `sqlite/<agency>/<program>/fixtures.sqlite` | Separate offline fixture stores for each agency and program; **not the app schema** |
-| `app-seed/<agency>.json` | Limited SNAP projection compatible with the existing `seedSampleCases` function |
+| `app-seed/<agency>.json` | Limited SNAP projection consumed only by the isolated test fixture loader in `tests/helpers/seedSampleCases.js` |
 | `negative-inputs.json` | Deliberately invalid and hostile input for validation/security tests; never execute or render as HTML |
 | `policy-boundaries.json` | Explicitly artificial cents/date boundaries, not actual benefit or tax rules |
 | `snap-golden-fy2026.json`, `snap-fy2026-rule-snapshot.json` | Seven reused hand-worked historical federal-base SNAP regression cases and the associated repository rule snapshot, separate from the November 2026 scenarios |
@@ -84,7 +84,7 @@ The bundled verifier checks hashes, counts, unique identities, relationships, st
 
 The current app supports a smaller SNAP seeder; the extended program and operational records are **target-model fixtures**, not a claim those workflows are implemented here. Program enablement from existing agency configuration is preserved, not activated by generating data. The existing local submission simulator is tested only as a local routing simulator; it cannot receive a completed authority application.
 
-`app-seed/<agency>.json` contains only fields supported by `seedSampleCases`. For mismatched evidence, the projection intentionally leaves confirmation pending; detailed discrepancy facts remain in the full export. Other household attributes, histories, weekly pay, tax records and medical expenses are not imported by that seeder. Do not mistake a successful seed for complete scenario coverage.
+`app-seed/<agency>.json` contains only fields supported by the isolated test fixture loader. It is not loaded into agency databases when the application starts. For mismatched evidence, the projection intentionally leaves confirmation pending; detailed discrepancy facts remain in the full export. Other household attributes, histories, weekly pay, tax records and medical expenses are not imported by that loader. Do not mistake a successful fixture load for complete scenario coverage.
 
 Use the function only in a new, disposable database created with the app's schema. The seeder intentionally skips insertion when cases already exist. No CLI in this package writes to an agency's active database. Tests in `tests/syntheticStateDataset.test.js` exercise this limited adapter against an in-memory app database.
 

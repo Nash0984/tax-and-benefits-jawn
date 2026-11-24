@@ -10,7 +10,6 @@ import { checkAbawdRules } from './partners/abawdRules.js';
 import { openDatabase } from './database/openDatabase.js';
 import { createDocumentStore } from './documents/documentStore.js';
 import { createEmployerRecordSource } from './income/employerRecordSource.js';
-import { seedSampleCases } from './seed/seedSampleCases.js';
 import { createServer } from './server/createServer.js';
 import { createStaffAuth } from './auth/staffAuth.js';
 import { createIeeAdapterRegistry } from './eligibility/adapterRegistry.js';
@@ -29,7 +28,6 @@ import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
 import { createDevelopmentPreviewStorage } from './server/developmentPreview.js';
 import { createFederalSnapScreeningReferenceStore } from './rules/snapScreeningReferenceStore.js';
 import { createProgramReferenceStore } from './rules/programReferenceStore.js';
-import { createVitaTestIdentityCheck, createVitaTestStaffRoleCheck } from './referrals/vitaTestIdentity.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -53,8 +51,6 @@ const ruleSets = loadRuleSets(join(root, 'rules'));
 const clerkDevelopment = process.env.NODE_ENV !== 'production' && process.env.CLERK_SECRET_KEY?.startsWith('sk_test_');
 const vitaScreening = clerkDevelopment ? {
   readFederal: createFederalSnapScreeningReferenceStore(platformDb, ruleSets),
-  isTestResident: createVitaTestIdentityCheck((id) => clerkClient.users.getUser(id)),
-  testStaffRole: createVitaTestStaffRoleCheck((id) => clerkClient.users.getUser(id)),
 } : null;
 const ieeProfileConfig = readJsonFile('config', 'iee-agency-profiles.json');
 const agencyProfiles = listAgencyProfiles(ieeProfileConfig.profiles);
@@ -84,7 +80,6 @@ const ieeAdapterRegistry = createIeeAdapterRegistry({
     MEDICAID: [],
   },
 });
-const sampleCases = readJsonFile('sample', 'cases.json');
 const employerRecords = createEmployerRecordSource(readJsonFile('sample', 'employer-records.json'));
 const partnerRuleSet = checkAbawdRules(readJsonFile('rules', 'abawd', 'abawd-pl119-21.json'));
 const partnerRuleSets = new Map([[partnerRuleSet.id, partnerRuleSet]]);
@@ -94,7 +89,6 @@ const tenants = agencyRuntime.agencies.map((agency) => {
   const tenantDirectory = agencyDataDirectory(dataDirectory, agency.agencyId, legacyDataAgencyId);
   mkdirSync(tenantDirectory, { recursive: true });
   const db = openDatabase(join(tenantDirectory, 'app.db'));
-  const added = seedSampleCases(db, sampleCases);
   const staffAuth = createStaffAuth({ db });
   const ownerSetupRequired = !staffAuth.hasOwner();
   const partnerRules = partnerRuleSets.get(agency.partnerRuleSetId);
@@ -129,7 +123,6 @@ const tenants = agencyRuntime.agencies.map((agency) => {
     partnerRuleSetId: agency.partnerRuleSetId,
     inboundPhoneNumbers: agency.inboundPhoneNumbers,
     inboundSmsEnabled: agency.inboundSmsEnabled,
-    added,
     ownerSetupRequired,
   };
 });
@@ -143,11 +136,6 @@ const application = createServer({
   tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
   developmentPreviewStorage: createDevelopmentPreviewStorage({ db: platformDb }),
   vitaScreening,
-  developmentSignInIssuer: clerkDevelopment
-    ? { getUser: (id) => clerkClient.users.getUser(id),
-      issue: (input) => clerkClient.signInTokens.createSignInToken(input),
-      revoke: (id) => clerkClient.signInTokens.revokeSignInToken(id) }
-    : null,
   ruleSets, abawdRules: partnerRuleSet,
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
   employerRecords, publicDirectory: join(root, 'public'),
@@ -195,9 +183,6 @@ server.listen(port, host, () => {
     }
     console.log('  Then open /setup.html on that agency hostname. Existing accounts are unchanged.');
     console.log('');
-  }
-  for (const tenant of tenants) {
-    if (tenant.added > 0) console.log(`  Loaded ${tenant.added} sample cases for ${tenant.profile.displayName} (${tenant.agencyId}).`);
   }
   console.log(`  IEE adapter config: ${ieeAdapterRegistry.agencyProfiles.length} synthetic profiles; no live connections.`);
   for (const tenant of tenants) {

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { openDatabase } from '../src/database/openDatabase.js';
-import { seedSampleCases } from '../src/seed/seedSampleCases.js';
+import { seedSampleCases } from './helpers/seedSampleCases.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
 import { createAgencyBackup, restoreAgencyBackup } from '../src/tenancy/agencyRecovery.js';

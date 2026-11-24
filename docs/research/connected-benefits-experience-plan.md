@@ -156,4 +156,3 @@ with bounded, cited, auditable output; it must not invent a legal outcome.
 - `public/platformOwner.js`
 - `src/server/routes`
 - `src/auth`
-- `scripts/check-hydrated-development-browser.mjs`

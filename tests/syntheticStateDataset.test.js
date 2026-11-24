@@ -5,7 +5,7 @@ import { resolve, join } from 'node:path';
 import { buildDataset } from '../scripts/synthetic-dataset/build.mjs';
 import { verifyDataset } from '../scripts/synthetic-dataset/verify.mjs';
 import { openDatabase } from '../src/database/openDatabase.js';
-import { seedSampleCases } from '../src/seed/seedSampleCases.js';
+import { seedSampleCases } from './helpers/seedSampleCases.js';
 import { snapGoldenCases } from '../scripts/synthetic-dataset/snap-golden.mjs';
 import { calculateSnapBenefit } from '../src/calculation/calculateSnapBenefit.js';
 import { loadRuleSets, findRuleSet } from '../src/calculation/snapRules.js';

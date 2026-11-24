@@ -11,10 +11,6 @@
   "scripts": {
     "start": "npm run build && node src/start.js",
     "build": "node scripts/build-staff-auth.js",
-    "development:hydrate": "node scripts/hydrate-development.mjs hydrate",
-    "development:credentials": "node scripts/hydrate-development.mjs credentials",
-    "development:check": "node scripts/check-hydrated-development-browser.mjs && node scripts/check-agency-owner-setup-browser.js && node scripts/check-applicant-income-submission-browser.js && node scripts/check-platform-owner-browser.js && node scripts/check-staff-management-browser.js && node scripts/check-partner-evaluations-browser.js && node --test tests/roleWorkflows.test.js tests/partnerPortal.test.js",
-    "development:ui:check": "node scripts/check-development-accounts-browser.mjs",
     "development:rehearse-agency-storage": "node scripts/rehearse-agency-storage.mjs",
     "mcp": "node src/mcp/start.js",
     "repo:status": "node scripts/repository-status.js",

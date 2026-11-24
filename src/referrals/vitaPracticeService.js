@@ -4,7 +4,7 @@ import { withTransaction } from '../database/openDatabase.js';
 import { digest } from './vitaReferralContract.js';
 import { guide, practiceActions, practicePhase } from './vitaPracticeDefinition.js';
 
-const unsupported = () => new AppError(403, 'vita_practice_not_available', 'VITA practice is available only to provisioned test accounts in this agency.');
+const unsupported = () => new AppError(403, 'vita_practice_not_available', 'VITA practice is available only to a current resident or staff account for this agency.');
 const missing = () => new AppError(404, 'vita_practice_not_found', 'No matching practice return was found.');
 const noAction = () => new AppError(409, 'vita_practice_action_unavailable', 'This action is not available at the current step. Reload to see the latest status.');
 const shape = (value, keys) => value && typeof value === 'object' && !Array.isArray(value)
