@@ -9,6 +9,8 @@ capabilities justify the cost. The owner deferred any cloud trial or migration.
 No provider resources, application bindings, schemas, or records were changed.
 The later [disposable storage rehearsal](#disposable-storage-rehearsal) verifies the database access model locally without configuring an application database or cloud service.
 
+For the complete cross-reference of every project memory topic against the current platform mission and tenant-control evidence, see the [tenant-control memory cross-reference](../engineering/tenant-control-memory-cross-reference.md). That companion identifies the older sample-agency instruction that conflicts with the owner's later removal direction; it does not replace live code, configuration, or tests as evidence.
+
 ## What the app uses today
 
 | Boundary | Observed source | Recommended destination |
