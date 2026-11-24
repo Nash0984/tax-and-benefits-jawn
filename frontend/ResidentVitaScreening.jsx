@@ -117,12 +117,12 @@ export function ResidentVitaScreening({ request, endpoint = defaultEndpoint, sho
   if (flow?.available === false) return null;
   return (
     <section className="resident-vita-screening" aria-labelledby="vita-screening-heading" aria-busy={Boolean(busy)}>
-      <h3 id="vita-screening-heading">Try benefit screening with a test tax record</h3>
+      <h3 id="vita-screening-heading">Benefit screening with a practice tax record</h3>
       {error && <p role="alert">{error}</p>}
       {!flow && (error ? <button type="button" className="usa-button button button-secondary"
         onClick={() => { setError(''); setReload((attempt) => attempt + 1); }}>Reload test screening</button>
         : <p role="status">Checking test screening access…</p>)}
-      {(flow?.available && !flow.notice) && <p>No test tax record is available for this agency.</p>}
+      {(flow?.available && !flow.notice) && <p>This agency has no authorized tax-record source connected. No record can be shared or screened.</p>}
       {flow?.notice && <>
         {showPracticeLink && <p><a href="/vita-practice">Open the VITA test workflow</a> to practice the entire journey before screening.</p>}
         <p>

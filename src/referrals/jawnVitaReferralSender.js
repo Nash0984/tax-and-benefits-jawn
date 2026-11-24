@@ -6,11 +6,11 @@ import {
 } from './vitaReferralContract.js';
 
 // Adapted from jawn_vita_efile_diy's ieeBenefitScreeningReferral.service.ts.
-// This deployment has only an immutable test return, never a browser-provided
-// income, a benefit interview answer, or access to a live VITA return.
+// The agency store is schema-only at startup. Tax records must come from an
+// authorized source; tests load their fixture into an isolated store.
 const inactive = () => new AppError(409, 'vita_consent_not_active', 'This permission is no longer active. Review and give new permission to screen again.');
 
-export function initializeVitaTestStore(db, tenantId) {
+export function initializeVitaStore(db) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS vita_test_returns (
       tenant_id TEXT PRIMARY KEY,
@@ -37,9 +37,6 @@ export function initializeVitaTestStore(db, tenantId) {
     CREATE INDEX IF NOT EXISTS vita_test_screening_subject
       ON vita_test_screening_consents (tenant_id, subject_key, granted_at);
   `);
-  // Fictional return for the explicitly provisioned development accounts.
-  db.prepare(`INSERT OR IGNORE INTO vita_test_returns VALUES (?, ?, ?, ?, ?)`)
-    .run(tenantId, 2025, 30_000, 2, 1);
 }
 
 export function createJawnVitaReferralSender({ db, tenantId, jurisdictionCode, secret, clock }) {
@@ -113,7 +110,7 @@ export function createJawnVitaReferralSender({ db, tenantId, jurisdictionCode, s
         const prior = current.get(tenantId, key);
         if (view(prior, now)?.status === 'active') return view(prior, now);
         const sample = scopedSample(scope);
-        if (!sample) throw new AppError(409, 'vita_sample_missing', 'No test tax record is available for this agency.');
+        if (!sample) throw new AppError(409, 'vita_source_unavailable', 'This agency has no authorized tax-record source connected, so a practice return cannot be started.');
         const id = randomUUID();
         db.prepare(`INSERT INTO vita_test_screening_consents
           (consent_id, tenant_id, subject_key, intake_session_id, notice_version, granted_at,

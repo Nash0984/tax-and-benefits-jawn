@@ -88,7 +88,14 @@ export function createVitaPracticeService({ sourceDb, tenantId, jurisdictionCode
     async read(clerkId) {
       const actor = await identity(clerkId);
       const rows = actor.role === 'resident' ? allOwned.all(tenantId, actor.key) : agencyQueue.all(tenantId);
-      return { role: actor.role, agencyName: agencyName(), jurisdictionCode, cases: rows.map((row) => view(row, actor)), guide };
+      return {
+        role: actor.role,
+        agencyName: agencyName(),
+        jurisdictionCode,
+        cases: rows.map((row) => view(row, actor)),
+        taxRecordSourceAvailable: Boolean(sample.get(tenantId)),
+        guide,
+      };
     },
     async start(clerkId, input) {
       const actor = await identity(clerkId, 'resident');
@@ -99,7 +106,7 @@ export function createVitaPracticeService({ sourceDb, tenantId, jurisdictionCode
         const prior = byMode.get(tenantId, actor.key, input.mode);
         if (prior) return view(prior, actor);
         const facts = sample.get(tenantId);
-        if (!facts) throw new AppError(409, 'vita_practice_no_record', 'No fictional tax record was loaded for this agency.');
+        if (!facts) throw new AppError(409, 'vita_source_unavailable', 'This agency has no authorized tax-record source connected, so a practice return cannot be started.');
         const id = randomUUID();
         const now = clock().toISOString();
         add.run(id, tenantId, actor.key, input.mode, facts.tax_year, facts.annual_income, facts.household_size, facts.children, now);

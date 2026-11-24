@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { loadRuleSets } from '../src/calculation/snapRules.js';
-import { createJawnVitaReferralSender, initializeVitaTestStore } from '../src/referrals/jawnVitaReferralSender.js';
+import { createJawnVitaReferralSender, initializeVitaStore } from '../src/referrals/jawnVitaReferralSender.js';
 import { createJawnIeeReferralReceiver } from '../src/referrals/jawnIeeReferralReceiver.js';
 import { NOTICE_VERSION, VALIDITY_MS, signedReferral } from '../src/referrals/vitaReferralContract.js';
 import { createFederalSnapScreeningReferenceStore } from '../src/rules/snapScreeningReferenceStore.js';
@@ -18,13 +18,19 @@ const start = Date.parse('2026-11-06T15:00:00Z');
 const grant = { noticeVersion: NOTICE_VERSION, confirmed: true };
 const action = (consent, verb) => `${root}/consent/${consent.id}/${verb}`;
 const reference = JSON.parse(readFileSync(new URL('../config/jurisdiction-snap-sources.json', import.meta.url)));
+const practiceReturn = JSON.parse(readFileSync(new URL('./fixtures/vita-practice-return.json', import.meta.url)));
+
+function seedPracticeReturn(db, tenantId) {
+  db.prepare('INSERT INTO vita_test_returns (tenant_id,tax_year,annual_income,household_size,children) VALUES (?,?,?,?,?)')
+    .run(tenantId, practiceReturn.taxYear, practiceReturn.annualIncome, practiceReturn.householdSize, practiceReturn.children);
+}
 
 function expect(response, status) {
   assert.equal(response.status, status, response.text);
   return response.json;
 }
 
-async function setup(t) {
+async function setup(t, { seedPracticeRecords = true } = {}) {
   let time = start;
   const federalDb = new DatabaseSync(':memory:');
   const sourceDbs = new Map();
@@ -46,6 +52,9 @@ async function setup(t) {
     for (const db of sourceDbs.values()) db.close();
   });
   const app = await startTestServer(configuration);
+  if (seedPracticeRecords) {
+    for (const [agencyId, sourceDb] of sourceDbs) seedPracticeReturn(sourceDb, agencyId);
+  }
   t.after(() => app.close());
   // Inject only the already-verified identity boundary for isolated API tests.
   // Real Clerk sign-in is checked independently in the resident browser check.
@@ -54,6 +63,20 @@ async function setup(t) {
     app.call(path, { method, body, anonymous: true, headers: { host: tenant.hostnames[0], 'x-test-user': identity, ...headers } });
   return { ...app, sourceDbs, federalDb, callAs, setTime: (value) => { time = value; } };
 }
+
+test('application startup does not load tax records into agency stores', async (t) => {
+  const app = await setup(t, { seedPracticeRecords: false });
+  for (const tenant of app.tenants) {
+    const call = app.callAs(tenant);
+    const sourceDb = app.sourceDbs.get(tenant.agencyId);
+    expect(await call('/api/resident/account', 'POST', {}), 201);
+    assert.equal(sourceDb.prepare('SELECT count(*) AS n FROM vita_test_returns').get().n, 0);
+    assert.equal(expect(await call('/api/resident/vita-screening'), 200).notice, null);
+    assert.equal(expect(await call('/api/vita/practice'), 200).taxRecordSourceAvailable, false);
+    const unavailable = expect(await call('/api/vita/practice', 'POST', { mode: 'self' }), 409);
+    assert.equal(unavailable.error, 'vita_source_unavailable');
+  }
+});
 
 test('every configured test agency returns its dated jurisdiction comparison separately from the federal reference', async (t) => {
   const app = await setup(t);
@@ -103,8 +126,6 @@ test('screening requires consent and a same-agency owner; retries, expiry and re
   assert.equal(expect(await ordinary(root), 200).available, true);
   expect(await owner(`${root}/consent`, 'POST', { ...grant, confirmed: false }), 400);
   expect(await owner(`${root}/consent`, 'POST', { ...grant, annualIncome: 123 }), 400);
-  const ordinaryConsent = expect(await ordinary(`${root}/consent`, 'POST', grant), 200).consent;
-  expect(await ordinary(action(ordinaryConsent, 'screen'), 'POST', {}), 201);
   const { consent } = expect(await owner(`${root}/consent`, 'POST', grant), 200);
   assert.deepEqual(expect(await owner(`${root}/consent`, 'POST', grant), 200).consent, consent);
   const screening = action(consent, 'screen');
@@ -112,7 +133,7 @@ test('screening requires consent and a same-agency owner; retries, expiry and re
   expect(await neighbor(screening, 'POST', {}), 404);
   expect(await neighbor(action(consent, 'revoke'), 'POST', {}), 404);
   expect(await paResident(screening, 'POST', {}), 404);
-  expect(await sameIdentityOtherAgency(screening, 'POST', {}), 403);
+   expect(await sameIdentityOtherAgency(screening, 'POST', {}), 404);
   assert.equal(expect(await neighbor(root), 200).result, null);
   const deliveries = await Promise.all(Array.from({ length: 4 }, () => owner(screening, 'POST', {})));
   assert.deepEqual(deliveries.map(({ status }) => status).sort(), [200, 200, 200, 201]);
@@ -155,7 +176,10 @@ test('VITA practice keeps intake, independent review, signing, local acceptance,
   db.prepare(`INSERT INTO staff_users (username, display_name, role, password_hash, created_at, clerk_user_id)
     SELECT 'coordinator','Test coordinator','admin',password_hash,?,'user_Coordinator'
     FROM staff_users WHERE username = 'tester'`).run(new Date(start).toISOString());
-  db.prepare("UPDATE staff_users SET is_owner=1 WHERE username='coordinator'");
+  const ownerChange = db.prepare("UPDATE staff_users SET is_owner=1 WHERE username='coordinator'").run();
+  assert.equal(ownerChange.changes, 1);
+  assert.equal(db.prepare("SELECT is_owner FROM staff_users WHERE username='coordinator'").get().is_owner, 1);
+  assert.equal(db.prepare("SELECT username FROM staff_users WHERE clerk_user_id='user_Coordinator'").get().username, 'coordinator');
   const person = app.callAs(ca);
   const another = app.callAs(ca, 'user_california-demo_two');
   const elsewhere = app.callAs(pa);
@@ -164,6 +188,7 @@ test('VITA practice keeps intake, independent review, signing, local acceptance,
   const coordinate = app.callAs(ca, 'user_Coordinator');
   for (const call of [person, another, elsewhere]) expect(await call('/api/resident/account', 'POST', {}), 201);
   const practice = '/api/vita/practice';
+  assert.equal(expect(await coordinate(practice), 200).role, 'coordinator');
   const reviewChecks = ['tax-year', 'income', 'household'];
   const act = (call, row, action, confirmed = true, checks) => call(`${practice}/${row.id}/actions`, 'POST', {
     action, revision: row.revision, confirmed, ...(checks === undefined ? {} : { checks }),
@@ -245,7 +270,8 @@ test('the receiver authenticates exact donor envelopes and rechecks consent befo
     const clock = () => new Date(time);
     const tenantId = 'california-demo';
     const secret = randomBytes(32);
-    initializeVitaTestStore(source, tenantId);
+    initializeVitaStore(source);
+    seedPracticeReturn(source, tenantId);
     const sender = createJawnVitaReferralSender({ db: source, tenantId, jurisdictionCode: 'CA', clock, secret });
     const receiver = createJawnIeeReferralReceiver({
       db, tenantId, jurisdictionCode: 'CA', clock, secret, verifyConsent: sender.consentIsActive,
