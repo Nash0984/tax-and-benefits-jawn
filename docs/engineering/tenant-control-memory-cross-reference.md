@@ -76,4 +76,4 @@ All 27 topic links in `.agents/memory/MEMORY.md` resolve to 27 tracked topic fil
 
 ## Recordkeeping and next decision
 
-This report is a focused companion to the existing storage-boundary review, not a new source inventory or a product feature. The existing review remains the detailed storage-options record. The memory entry that asks for ten preloaded agencies now conflicts with the owner's removal direction; it should be corrected only after the owner confirms the memory edit. No application source, database file, profile, or account was changed for this report.
+This report is a focused companion to the existing storage-boundary review, not a new source inventory or a product feature. The existing review remains the detailed storage-options record. The stale memory instructions to retain ten populated agencies and preserve existing generated accounts/cases were updated after the owner approved the correction. No application source, database file, profile, or account was changed for this report.

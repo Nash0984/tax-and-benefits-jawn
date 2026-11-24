@@ -3,11 +3,11 @@ name: Agency data boundaries
 description: Decisions for isolating synthetic agency records and assigning each request to one agency.
 ---
 
-**Rule:** Ordinary production agency access remains exact-host selected, with separate SQLite/upload stores and explicit program-rule bindings. The shared development preview may select a synthetic workspace through server-stored, expiring, host-and-identity-bound context, but that context is never authorization. Staff remain restricted to their verified agency; only an explicit, reason-required, time-limited platform-owner grant permits cross-agency staff operations. Never treat a caller-supplied agency ID or forwarded header as permission.
+**Rule:** Agency access must be bound to server-verified identity and current agency membership, with program-specific authorization for protected work. Agency records must not cross their authorized boundary. Exact-host routing and separate SQLite/upload files are current implementation choices, not the platform mission or an approved production storage design. A shared development entry may select a configured agency through server-stored, expiring, host-and-identity-bound context, but that context is never authorization. Only a separate, reason-required, time-limited platform-owner grant permits cross-agency staff operations; never treat a caller-supplied agency ID or forwarded header as permission.
 
-**Why:** Separate stores protect single-agency SQL and prevent accidental data mixing. The user requested platform-wide ownership without agency administrators being able to revoke that role, and explicitly chose audited access rather than an invisible bypass. Dated applications still need the appropriate historical rule family.
+**Why:** Agency membership, program authorization, and accountable platform operations support real agency and staff jobs. The current local-file layout is not itself an independent security boundary, and the owner requires implementation choices to be justified by the platform mission and recognized practice rather than preserved because they already exist. Dated applications still need the appropriate historical rule family.
 
-**How to apply:** Give each new agency validated configuration, isolated stores, and explicit rule-set IDs; production requires verified exact hostnames. Preserve owner access independently of agency/provider settings. Development context never replaces staff, applicant, person or partner authentication; never carry it across identities or into production. Before live data, verify trusted ingress, audit retention, recovery, and agency-approved legal/security requirements.
+**How to apply:** Verify identity, agency membership, and program permissions on the server and at the data-access boundary. Assess host routing, storage, and recovery against the actual deployment instead of assuming the present SQLite layout is production-ready. Keep platform-owner access independent of agency/provider settings and auditable. Development context never replaces staff, applicant, person or partner authentication; never carry it across identities or into production. Before live data, verify trusted ingress, audit retention, recovery, and agency-approved legal/security requirements.
 
 **Rule:** Resolve filing-day rules in the responsible jurisdiction's timezone and retain each independently dated government reference with the signed filing. Do not use the federal fiscal-year dates to extend local tables.
 
@@ -51,11 +51,11 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Bind remembered selections to the current authenticated identity and recheck authorization. Never carry the previous browser user's account into another person's session, infer authentication from a saved selection, or restore an expired owner elevation grant.
 
-The user wants at least ten realistic jurisdiction-based sample agencies and cases clearly labeled as test data, using the actual rules applicable to their case dates. These development fixtures demonstrate loading records into isolated agency stores; they do not limit the product to a demonstration or imply that government agencies are clients or live systems are connected.
+Do not prepopulate fixed jurisdiction agencies, separate local databases, or startup accounts/cases by default; the owner directed their removal. This does not decide whether agency-scoped accounts, access checks, or another storage model remain. Evaluate each against the platform mission and recognized practice, not its current frontend or backend location, and bring unsupported choices to the owner.
 
-**Why:** The user explicitly distinguished realistic presentation from real agency participation and clarified that “test data” is the right owner-facing term; “synthetic” caused confusion.
+**Why:** The owner later directed removal of the preloaded agency profiles, their separate files, generated accounts/cases, and startup sample setup because they obscured the actual product state. This supersedes the earlier direction to keep at least ten jurisdiction-based sample agencies.
 
-**How to apply:** Use recognizable jurisdictions with fictional agency branding and visible test-data labels. Keep `is_synthetic` as an internal field name unless a separately approved schema change renames it. Preserve per-agency database boundaries and do not treat realistic names as policy approval, live credentials, or permission to collect real resident data.
+**How to apply:** Do not recreate those fixtures without renewed owner approval. Keep the mission requirement for correct agency and program access separate from the decision about how tenants are routed or stored. Do not treat a profile count, local database file, or startup seed as customer onboarding or proof of working agency service.
 
 Do not derive state categorical-income tables from rounded federal limits or assume state tables follow the October federal fiscal-year clock. Distinguish exact source effective dates from a conservative source-review boundary when an end date is unstated.
 
@@ -75,11 +75,11 @@ Stage relevant donor parameter records, including competing copies, as evidence;
 
 **How to apply:** Reuse existing version binding and proof paths. Preserve source versions, record units and the applicable period, distinguish actual effective dates from review cutoffs, and make missing or overlapping references visible without substituting a general federal rule.
 
-**Rule:** Synthetic development accounts must exercise persistent database-backed workflows through normal authentication, not just role descriptors or screenshot fixtures.
+**Rule:** Any explicitly provisioned development account must exercise the real application workflow through normal authentication, not just a role label or screenshot fixture. Do not create preloaded accounts or records as startup behavior by default.
 
-**Why:** The owner wants realistic, populated work for every role so development can reveal actual handoff, access and usability problems. Only platform owners may work across agency boundaries.
+**Why:** Real authentication and persisted workflows reveal actual access and handoff behavior, while the owner later directed removal of generated accounts, cases, and startup sample setup. Only platform owners may work across agency boundaries.
 
-**How to apply:** Reuse existing datasets and domain services, preserve existing accounts and records, and distinguish generated scenario descriptions from provisioned identities and executable workflows. Explain the shared development address without implying shared permissions; never publish test credentials or enable synthetic access in production.
+**How to apply:** Provision a test identity only when needed for a specific verified workflow. Do not make the app recreate sample accounts or cases at startup. Explain shared development access without implying shared permissions; never publish test credentials or enable test access in production.
 
 **Rule:** Before changing public catalog, role, or case-data persistence, reconcile the project's existing architecture research with the actual database topology, schemas, migrations, seeds, tenant boundaries, and runtime. Do not infer that a shared database is appropriate from generic practice alone; evaluate multi-tenant scale and the specific government-regulated operating context before recommending a storage boundary.
 
