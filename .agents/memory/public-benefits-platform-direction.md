@@ -42,6 +42,12 @@ RAG is integral to the intended platform from inception: retrieved policy/source
 
 **How to apply:** Trace source ingestion, chunk creation, retrieval, provider transport, persistence, output/audit records, and tenant/jurisdiction boundaries in executable code and actual storage catalogs. Do not infer where provider-side or application-side chunks are stored from the architecture description or provider name.
 
+The owner clarified that IEE is a government-defined type of software, not by itself a named agency endpoint or this application's internal rules engine. Assess JAWN's own eligibility-system workflows separately from any connection to a specific agency system.
+
+**Why:** The code's adapter-shaped interface led to an incorrect assumption that “the IEE” meant a particular external system.
+
+**How to apply:** Do not connect the app to an unspecified IEE or treat an adapter as the rules engine. Identify a specific external interface before proposing interoperability; separately evaluate the product's own eligibility and casework capabilities against the government-defined software category.
+
 Income verification is a first-class competitive capability and must be neuro-symbolic end to end: model-assisted extraction may propose evidence facts, but program-specific symbolic rules must validate them, explain conflicts, cite authoritative sources, and route uncertainty to staff. Do not treat an extracted document or confidence score as verified income.
 
 Use shared rules-engine infrastructure for policy/compliance evaluation across income services, document-derived facts, eligibility, exemptions, and QC, while retaining separate authorized data and program/jurisdiction rule packages. Pure OCR/classification may produce candidates without making a compliance determination, but its AI actions must still be auditable.
