@@ -22,6 +22,7 @@ export async function browserDriver() {
   let sequence = 0;
   const pending = new Map();
   const exceptions = [];
+  const networkErrors = [];
   const navigationWaiters = [];
   socket.onmessage = ({ data }) => {
     const value = JSON.parse(data);
@@ -32,6 +33,8 @@ export async function browserDriver() {
       if (value.error) entry.reject(new Error(value.error.message)); else entry.resolve(value.result);
     } else if (value.method === 'Runtime.exceptionThrown') {
       exceptions.push(value.params.exceptionDetails.exception?.description || value.params.exceptionDetails.text);
+    } else if (value.method === 'Network.responseReceived' && value.params.response.status >= 400) {
+      networkErrors.push(`${value.params.response.status} ${new URL(value.params.response.url).pathname}`);
     } else if (value.method === 'Page.loadEventFired') {
       for (const waiter of navigationWaiters.splice(0)) {
         clearTimeout(waiter.timer);
@@ -78,8 +81,8 @@ export async function browserDriver() {
     }
     throw new Error(`UI state timed out: ${expression}`);
   };
-  await send('Page.enable'); await send('Runtime.enable');
-  return { send, evaluate, wait, exceptions, navigate,
+  await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
+  return { send, evaluate, wait, exceptions, networkErrors, navigate,
     async responsive(label) {
       for (const width of [390, 768, 1280]) {
         await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });

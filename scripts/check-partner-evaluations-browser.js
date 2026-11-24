@@ -3,7 +3,7 @@ import { startTestServer } from '../tests/helpers/startTestServer.js';
 import { seedPartnerEvaluation } from '../tests/helpers/partnerEvaluationFixture.js';
 import { browserDriver } from './browser/driver.js';
 
-// Maintained version of the prior workspace-only check. Uses isolated synthetic
+// Maintained version of the prior workspace-only check. Uses isolated fictional
 // stores, real Z3 execution and the existing test authentication boundary.
 const app = await startTestServer();
 let browser;
@@ -29,10 +29,15 @@ try {
   await evaluate("document.querySelector('.pe-controls button').click()");
   await wait("document.querySelector('.pe-history-item')?.innerText.includes('Hours met')");
   assert.equal(app.db.prepare("SELECT review_status FROM partner_records WHERE record_id='browser-record-pending'").get().review_status, 'pending');
-  assert.equal(await evaluate("document.querySelector('.pe-llm').innerText.includes('disabled')"), true);
+  assert.equal(await evaluate("document.querySelector('.pe-llm').innerText.includes('Turned off')"), true);
   await evaluate("document.querySelector('.pe-proof-button').click()");
-  await wait("document.querySelector('.pe-proof').innerText.includes('uniquenessAssertion')");
+  await wait("document.querySelector('.pe-proof').innerText.includes('Original Z3 proof saved.')");
+  assert.equal(await evaluate("document.querySelector('.pe-proof').innerText.includes('Different-result check:')"), true);
+  assert.equal(await evaluate("document.querySelector('.pe-proof details').open"), false, 'Detailed proof fields stay collapsed until requested');
   await responsive('Partner evidence evaluation');
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, deviceScaleFactor: 1, mobile: true });
+  await browser.screenshot('partner-evaluation-review-mobile');
+  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
   await browser.screenshot('partner-evaluation-review');
 
   // Staff approval changes the usable evidence and invalidates the old result.
@@ -45,6 +50,7 @@ try {
   await evaluate("document.querySelector('.pe-controls button').click()");
   await wait("document.querySelector('.pe-history-item')?.innerText.includes('Hours 100')");
   assert.deepEqual(browser.exceptions, []);
+  assert.deepEqual(browser.networkErrors, []);
   console.log('PASS: partner evidence, real Z3 proof, pending evidence exclusion, staff approval, stale/fresh evaluations and responsive layouts.');
 } finally {
   if (browser) await browser.close();
