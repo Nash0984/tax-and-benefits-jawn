@@ -173,7 +173,11 @@ try {
   await evaluate("document.querySelector('#refresh-staff-history').click()");
   await wait("document.querySelectorAll('.staff-history-entry').length === 50");
   assert.equal(await evaluate("Array.from(document.querySelectorAll('.staff-row')).find(row=>row.textContent.includes('@tester')).textContent.includes('Owner')"), true);
-  assert.equal(await evaluate("Array.from(document.querySelectorAll('.staff-row')).find(row=>row.textContent.includes('@tester')).querySelectorAll('button').length"), 1);
+  assert.equal(
+    await evaluate("Array.from(document.querySelectorAll('.staff-row')).find(row=>row.textContent.includes('@tester')).querySelector('.staff-row-actions').querySelectorAll('button').length"),
+    1,
+    'Agency owners retain account editing but do not get disable or invitation actions',
+  );
   await evaluate("document.querySelector('#edit-staff-tester').click()");
   assert.equal(await evaluate("document.activeElement.id"), 'edit-name-tester');
   assert.equal(await evaluate("document.querySelector('#edit-role-tester').disabled"), true);
