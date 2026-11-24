@@ -27,11 +27,11 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Keep platform ownership separate from agency membership and preserve audited, time-limited agency entry. Do not interpret an agency-owner title as platform-wide authorization.
 
-**Rule:** Each agency serves only its configured state; agency staff do not work cases across state lines.
+**Rule:** Staff access is bounded by the agency they belong to. Program-to-jurisdiction mappings determine the applicable authority and rules for a program; they do not grant staff access to another agency.
 
-**Why:** The owner explicitly chose one state's programs per agency.
+**Why:** The owner clarified that agency membership governs staff access, while Philadelphia, Cook County/Chicago, and NYC illustrate distinct program-specific authority relationships across local, state, and federal levels.
 
-**How to apply:** Enforce the state boundary in staff program assignment and case creation. Do not infer that a city or county program belongs to a state without a verified jurisdiction mapping.
+**How to apply:** Keep agency authorization separate from program authority mapping. Preserve each program’s jurisdiction and rule layers when selecting a case workflow; never use a program mapping to widen staff or cross-agency access.
 
 **Rule:** Platform administrator and platform owner are distinct access levels; agency administrator is also a separate, agency-scoped role.
 
