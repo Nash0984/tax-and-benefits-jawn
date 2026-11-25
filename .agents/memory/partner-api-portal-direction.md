@@ -8,3 +8,9 @@ The user wants the community partner API portal to offer genuinely modern, advan
 **Why:** Broad quality goals do not specify every behavior, but neither do they invalidate concrete workflow requirements and approvals the owner has subsequently supplied.
 
 **How to apply:** Use the current accepted task and explicit owner decisions to identify approved work. Do not assume priorities remain undefined or ask the owner to approve the same work again. Use the chat question tool for a genuinely unresolved material assumption, policy change, or permission expansion. Keep partner data permissions, consent, and auditable access intact.
+
+The owner clarified that evidence verification is one broad service, not an income-only feature. Internal casework and the community partner portal are distinct channels around that service; partner evidence can cover income, exemptions, participation, documents, ABAWD needs, and other support. The external IEE exchange is a separate optional integration. White-label configuration must let each agency enable any one of these capabilities or a combination without conflating the service, channel, or destination.
+
+**Why:** The product must support agencies with different operating models while retaining one coherent evidence and casework model.
+
+**How to apply:** Keep the shared evidence service separate from staff/applicant and partner interfaces, and keep external IEE connectors behind their own agency configuration. Do not require one channel or external connector just to use the others.
