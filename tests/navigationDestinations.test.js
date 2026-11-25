@@ -28,6 +28,14 @@ test('public and entry navigation keeps resident, applicant and partner paths di
   assert.ok(!resident.some((item) => item.id === 'cases'));
   assert.equal(isCurrentDestination(resident.find((item) => item.id === 'person-cases'), '/program-cases.html', '?applicant=1'), true);
 
+  const signedInResident = navigationDestinations({
+    person: { personId: 'resident-account' },
+  }, '/program-cases.html');
+  assert.ok(signedInResident.some((item) => item.id === 'resident-account'));
+  assert.ok(signedInResident.some((item) => item.id === 'person-cases'));
+  assert.ok(!signedInResident.some((item) => item.id === 'partner'));
+  assert.ok(!signedInResident.some((item) => item.audience === 'staff'));
+
   const staff = navigationDestinations({
     user: { role: 'caseworker' },
     assignedProgramCodes: ['SNAP'],

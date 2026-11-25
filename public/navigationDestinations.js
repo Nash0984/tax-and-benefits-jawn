@@ -80,6 +80,8 @@ export function navigationDestinations(session = {}, pathname = '/') {
     if (session.qcReleaseOperator === true) audiences.push('qc-release');
     if (role === 'admin' && session.programs?.SNAP === true) audiences.push('qc-connection');
     if (session.vitaPracticeAvailable === true && pathname === '/caseworker.html') audiences.push('vita-test');
+  } else if (session.person) {
+    audiences.push('resident');
   } else if (!session.user && session.isPlatformOwner !== true) {
     audiences.push('resident', 'partner');
   }
