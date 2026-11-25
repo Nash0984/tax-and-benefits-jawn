@@ -1,5 +1,5 @@
-// Portable, dependency-free build of the review kit. Not imported by the app.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+// Build the review kit from workspace sources and installed USWDS. Not imported by the app.
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../..');
@@ -10,6 +10,10 @@ if (upstreamVersion !== kit.uswdsVersion) throw new Error('Review the kit when t
 const components = JSON.parse(read('docs/brand/components.json'));
 const out = resolve(root, 'generated-artifacts/jawn-brand-kit');
 mkdirSync(out, { recursive: true });
+const sourceExports = resolve(root, 'docs/brand/source-exports');
+const outputReferences = resolve(out, 'references');
+rmSync(outputReferences, { recursive: true, force: true });
+cpSync(sourceExports, outputReferences, { recursive: true });
 const historicalGallery = read('generated-artifacts/jawn-brand-kit/history.html');
 
 function rgb(hex) {

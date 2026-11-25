@@ -64,18 +64,29 @@ For the `jawn_vita_efile_diy` test journey, see the
 | `civic-references.md` | Civic institutions' values and distinctive, non-copying implications for JAWN |
 | `history.md` | Earlier design directions, traceable influences and trade-offs |
 | `records.md` | Versioned package and connected-service distribution contract |
+| `source-exports/` | Versioned Miro exports and early JAWN logo source used by the historical review builder |
 | `review.template.html` | Visual review source; never served as an application route |
 | `../../scripts/brand/build-kit.mjs` | Builds portable review HTML, token files and contrast evidence |
 
-After retrieving the identified owner-design source exports, run
-`node scripts/brand/build-history.mjs` then `node scripts/brand/build-kit.mjs`.
-The generated review package is under
+The Miro source exports and early JAWN logo sheet required to rebuild the
+historical gallery are versioned in [`source-exports/`](source-exports/).
+They are source material, not generated output or application assets.
+
+From a clean checkout, run `npm ci` and then
+`npm run brand:review:build`. The command builds the historical gallery,
+portable kit and expanded comparison in dependency order. The generated review
+package is under
 `generated-artifacts/jawn-brand-kit/`: self-contained HTML, DTCG-format token
 JSON, scoped CSS, Tailwind-compatible token exports and computed contrast
 results. Git tracks the small source files and generator, not bulky rendered
 output. No database migration or runtime dependency is needed to store static
 design decisions. Connected-service review copies are supplementary, not a
-second competing canonical token source.
+second competing token authority.
+
+The expanded comparison is a standalone review artifact. The application does
+not serve or import it. Its test runs the same build command before checking
+the generated comparison, so the result does not depend on previously created
+files in `generated-artifacts/`.
 
 Run `node scripts/brand/check-kit.mjs` after building to exercise all three
 directions and all three presentation modes in Chromium at 320, 390, 768 and

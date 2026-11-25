@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '../..');
 const out = resolve(root, 'generated-artifacts/jawn-brand-kit');
-const refs = resolve(out, 'references');
+const refs = resolve(root, 'docs/brand/source-exports');
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const documents = new Map();
 for (const file of readdirSync(refs).filter(f => /^miro-(explicit-design-sources|design-batch-\d+)\.svg$/.test(f))) {

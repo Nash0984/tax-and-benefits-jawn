@@ -10,7 +10,7 @@ const root = resolve(import.meta.dirname, '..');
 const outputPath = resolve(root, 'generated-artifacts/jawn-brand-comparison/review.html');
 
 test('expanded brand review preserves every source direction without creating a release', async () => {
-  execFileSync(process.execPath, ['scripts/brand/build-expanded-review.mjs'], {
+  execFileSync(process.execPath, ['scripts/brand/build-review.mjs'], {
     cwd: root,
     stdio: 'pipe',
   });
