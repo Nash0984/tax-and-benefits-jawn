@@ -39,6 +39,12 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Keep role names, sign-in destinations, and permission checks separate. Never use owner grants as platform-administrator grants; where the permission model lacks a distinct check, preserve the label but do not imply enforcement or invent scope.
 
+Legal and operational actor roles, including community-partner categories, are represented across program and jurisdiction rules, data schemas, services, screens, and tests. The owner says this role work already exists in the repository; no single file is an exhaustive role inventory.
+
+**Why:** The owner clarified that role definitions are distributed because the code was developed across multiple sources and that community partners can have distinct program- and jurisdiction-specific capacities, including official SNAP outreach partners.
+
+**How to apply:** Reconcile the relevant rule packages, policy parameters, authority records, backend authorization, frontend workflows, and tests before declaring a role missing or complete. Keep an organization's category, an individual staff account, a person's representative authority, evidence consent, and permission to perform a program action distinct. Do not invent a global partner taxonomy or derive legal authority from a UI label, signature, or generic consent.
+
 **Rule:** Maryland must never be the default loaded account or agency. Every product role must have explicit frontend and backend workflows, checked for technical correctness, domain logic, visual consistency, accessibility, and human-centered usability.
 
 **Why:** The owner explicitly required a non-Maryland default and end-to-end role-specific workflows, not merely different role labels or hidden buttons. They reiterated that usability matters alongside safety for all of these workflows.
