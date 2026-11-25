@@ -77,6 +77,21 @@ inputs appear to have changed.
 **How to apply:** Use the same input derivation as the evaluator, but keep preview
 fields outside the fingerprinted case input and label past checks separately.
 
+**Rule:** Treat evidence intake as a shared capability with distinct applicant and
+community-partner channels. Applicants may provide evidence with a filing or add
+it later. A partner submission is not a substitute for the application, and
+Medicaid community-engagement evidence must not inherit SNAP work-requirement
+rules.
+
+**Why:** The owner clarified that evidence submission must work across evidence
+types and programs, while Medicaid community-engagement work is a distinct
+program-specific capability and partner submission is a separate channel.
+
+**How to apply:** Reuse common evidence records, provenance, consent and review
+controls, but bind each claim to its program, jurisdiction, case, authorized
+submitter and effective rule version. Do not automatically reuse one submission
+across programs or turn a partner record into an eligibility decision.
+
 **Rule:** There is no DAF-facing system in scope for the supervisor workflow.
 
 **Why:** The owner clarified that “DAF” was a typo, not a product or role.
