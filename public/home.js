@@ -163,7 +163,7 @@ function renderAgencies(entry) {
   if (!available.length) {
     routeStatus.textContent = 'No agency website is configured here yet. You can still browse the public program directory.';
   } else if (entry.sharedPreview) {
-    routeStatus.textContent = 'Select the agency that issued your access details. Its development workspace uses test records only.';
+    routeStatus.textContent = 'Select the agency that issued your access details. The records available at this address are for testing only.';
     previewNote.hidden = false;
   } else {
     routeStatus.textContent = 'Choose the agency that provided your access details. Its website opens in this tab.';

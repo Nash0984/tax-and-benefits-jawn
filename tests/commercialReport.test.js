@@ -11,7 +11,7 @@ test('commercial assessment preserves job, AI, portfolio, economics and release 
     assert.ok(ids.includes(id));
   }
   const all = JSON.stringify(commercialReport);
-  for (const claim of ['completeEligibilityDetermination=false', 'test sessions', 'TaxSlayer', 'Truv', 'Z3', 'jawnarch', 'qc_platform', 'JAWNmono1', '586 tests']) {
+  for (const claim of ['completeEligibilityDetermination=false', 'test sessions', 'TaxSlayer', 'Truv', 'Z3', 'jawnarch', 'qc_platform', 'JAWNmono1', '576 tests']) {
     assert.ok(all.includes(claim), `Missing assessment boundary: ${claim}`);
   }
   for (const section of commercialReport.sections) {

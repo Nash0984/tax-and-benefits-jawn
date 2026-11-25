@@ -40,9 +40,9 @@ claim a dedicated DAF role is covered without identifying that system.
 
 The brief consolidates earlier competitive research and implementation
 evidence; it is not a new competitor test. Its state-procurement ambition is
-broader than the November 14 commercial-readiness report's bounded readiness
-assessment. Read the latter as a capability/evidence assessment, not as a
-reduction of the intended product scope.
+broader than the commercial-readiness report's bounded readiness assessment.
+Read the report as a capability/evidence assessment, not as a reduction of
+the intended product scope.
 
 ## Complete HTML path inventory
 
@@ -67,7 +67,7 @@ installed skills. No claim is made that all of those file contents were read.
 | --- | --- |
 | `docs/research/state-service-wayfinding.md` | Tracked, detailed source brief. Covers state-buyer scope, prior competitive research, assembly boundaries, seven audience journeys, the proposed wayfinding pattern, and selected browser evidence. |
 | `generated-artifacts/state-service-wayfinding.html` | Ignored, one-off HTML rendering of that brief. No tracked renderer was found. The first viewport repeats the brief title below the title banner, so it is not a maintained source or a final report template. |
-| `scripts/reports/commercial-report.mjs`, `commercial-strategy.mjs`, `commercial-capabilities.mjs` | Current source for `generated-artifacts/public-benefits-competitive-analysis.html` and its PDF, rendered by `scripts/reports/render-commercial-report.mjs`. Its date is November 14; use the newer state-service brief for the owner's broader product ambition. |
+| `scripts/reports/commercial-report.mjs`, `commercial-strategy.mjs`, `commercial-capabilities.mjs` | Current source for `generated-artifacts/public-benefits-competitive-analysis.html` and its PDF, rendered by `scripts/reports/render-commercial-report.mjs`. Refreshed November 25 with current implementation and test evidence; use the state-service brief for the owner's broader product ambition. |
 | `scripts/competitive-analysis-data.mjs` and `scripts/generate-competitive-analysis.mjs` | November 11 historical research and legacy report generator. The generator targets dated historical HTML/PDF outputs that are not currently present in `generated-artifacts/`. The research remains a historical source, not a current implementation inventory. |
 | `docs/brand/review.template.html` and `scripts/brand/build-kit.mjs` | Tracked template and builder for `generated-artifacts/jawn-brand-kit/review.html`. The three identity options are proposals; none is selected or applied to the application. |
 | `scripts/brand/build-history.mjs` | Builder for `generated-artifacts/jawn-brand-kit/history.html` and its 12 historical system sheets. These preserve earlier design evidence; they are not live screens or approval records. |

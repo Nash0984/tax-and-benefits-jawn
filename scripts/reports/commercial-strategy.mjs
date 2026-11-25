@@ -74,9 +74,9 @@ export const strategySections = [
   },
   {
     id: 'release', title: 'Integrated engineering and release-readiness findings',
-    introduction: 'This November 24 follow-up reviewed the current working tree. Report-only changes and test-data workflows do not establish production validation.',
+    introduction: 'This November 25 follow-up reviewed the current working tree. Report-only changes and test-data workflows do not establish production validation.',
     rows: [
-      ['Passed', '586 tests / 17 suites; zero failures or skips', 'Build, repository standards, and four authenticated browser journeys passed on November 24. The browser sessions were created by the test server; Clerk login and live external services were not tested. These checks are not legal certification or load testing.'],
+      ['Passed', '576 tests / 19 suites; zero failures or skips', 'The full suite, build and repository standards passed on November 25. Four November 24 browser journeys used test-server-created sessions; live Clerk sign-in and external services were not tested. These checks are not legal certification or load testing.'],
       ['Previously reviewed', 'Authorization, secrets and dependency review', 'The November 14 report recorded agency/person/role isolation regression coverage, dependency review and package-license checks. Those checks were not repeated in this follow-up and are not an exhaustive security assessment.'],
       ['Release dependency', 'Durable protected data storage', 'Startup uses local SQLite and filesystem documents. Production persistence, backup retention, encryption/key management and recovery need verification. Do not replace the existing database without an explicit architecture decision.'],
       ['Release dependency', 'Real-data AI processing and provider agreements', 'Inspected income-extraction path accepts test data only. Real-data authority, retention, vendor terms and operational quality must be approved before enabling live transmission. Preserve consent and human-review safeguards.'],
