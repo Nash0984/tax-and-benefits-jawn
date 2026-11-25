@@ -65,6 +65,12 @@
       "format": "SVG markup parser validation; preserve asset geometry. Not an XML conformance or accessibility audit."
     },
     {
+      "id": "png-image",
+      "extensions": [".png"],
+      "validator": "png-header",
+      "format": "Validate PNG signature and IHDR fields; this does not fully decode image pixels or assess visual accessibility."
+    },
+    {
       "id": "editorconfig",
       "paths": [".editorconfig"],
       "validator": "text",
@@ -96,12 +102,6 @@
     }
   ],
   "purposes": [
-    {
-      "id": "platform-metadata",
-      "paths": [".agents/agent_assets_metadata.toml"],
-      "responsibility": "Repository owner reviews; Replit asset tooling regenerates metadata.",
-      "validation": "TOML syntax and common text checks; never manually rewrite generated values."
-    },
     {
       "id": "dependency-lock",
       "paths": ["package-lock.json"],

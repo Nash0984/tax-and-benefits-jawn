@@ -5,7 +5,7 @@ description: "Find and apply vetted founder and government contracting playbooks
 
 # Business in a Box
 
-Use this skill to choose a founder workflow or plan the next business decision for a civic-tech or govtech venture. The [source catalog](references/source-catalog.md) preserves the original skills and explains what each covers. A request to find or compare skills is not permission to install or run one.
+Use this skill to choose a founder workflow or plan the next business decision for a civic-tech or govtech venture. The [source catalog](references/source-catalog.md) links to upstream playbooks and describes their intended scope; it does not store or freeze those sources. A request to find or compare skills is not permission to install or run one.
 
 ## Choose one goal
 

@@ -18,7 +18,8 @@ The inventory contains paths and declared responsibilities, never file contents.
 
 ## Standards and maintenance
 
-- All current types are text: validate UTF-8, disallow NUL bytes and unresolved merge markers.
+- Text types validate UTF-8 and reject NUL bytes or unresolved merge markers. The PNG type checks
+  the signature and IHDR fields only; it is not a full image decoder or accessibility review.
   New binary formats, symlinks or submodules require an explicit standard, not silent skipping.
 - JavaScript uses Acorn's ECMAScript module parser. JSX, HTML, CSS, Markdown and YAML use
   Prettier's parsers. JSON uses strict `JSON.parse`; TOML uses `smol-toml`;

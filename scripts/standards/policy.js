@@ -24,6 +24,7 @@ export function validatePolicy(policy) {
     'csv',
     'text',
     'yaml',
+    'png-header',
   ]);
   for (const group of ['types', 'purposes']) {
     if (!Array.isArray(policy[group]) || !policy[group].length) {

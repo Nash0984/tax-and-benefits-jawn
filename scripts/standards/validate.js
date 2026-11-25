@@ -3,14 +3,20 @@ import { parse as parseJavaScript } from 'acorn';
 import { parse as parseCsv } from 'csv-parse/sync';
 import { parse as parseToml } from 'smol-toml';
 import * as prettier from 'prettier';
+import { validatePngHeader } from './validatePngHeader.js';
 
 export async function validateContent(bytes, path, classification, options) {
+  const validator = classification.type.validator;
+  if (validator === 'png-header') {
+    validatePngHeader(bytes);
+    return;
+  }
+
   const content = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   if (content.includes('\0')) throw new Error('NUL bytes are not allowed in tracked text');
   if (/^(?:<{7} |={7}$|>{7} )/m.test(content)) {
     throw new Error('Unresolved merge conflict marker');
   }
-  const validator = classification.type.validator;
   if (validator === 'javascript') {
     parseJavaScript(content, { ecmaVersion: 'latest', sourceType: 'module', allowHashBang: true });
   } else if (validator === 'json') {
