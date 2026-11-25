@@ -184,7 +184,7 @@ export function createServer({
   db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null,
   developmentPreviewStorage = null, ruleSets, abawdRules, partnerApiSpec,
   options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {},
-  partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode = 'local',
+  partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode,
   communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null,
   sendStaffInvite = null, canApproveInvitationSender = () => false, getVerifiedClerkEmail = null,
   telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
@@ -193,6 +193,9 @@ export function createServer({
   vitaScreening = null, programReferenceStore = null, platformReferenceDb = null, findVerifiedClerkAccount = null,
   readQcRelease,
 }) {
+  if (staffAuthMode !== 'clerk' && staffAuthMode !== 'local') {
+    throw new TypeError('Set staffAuthMode explicitly to "clerk" or "local".');
+  }
   const requestScope = new AsyncLocalStorage();
   const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
   const tenantInputs = configuredTenants ?? [{

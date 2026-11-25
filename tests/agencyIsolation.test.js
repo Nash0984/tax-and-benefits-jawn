@@ -84,6 +84,7 @@ function tenant({ agencyId, hostname, displayName, householdName, primaryColor }
     employerRecords,
     publicDirectory,
     allowedHostnames: [],
+    staffAuthMode: 'local',
   });
   return { agencyId, hostname, hostnames, profile, server, db, uploadRoot };
 }

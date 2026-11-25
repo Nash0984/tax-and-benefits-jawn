@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { createStaffAuth } from '../src/auth/staffAuth.js';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
+import { createServer } from '../src/server/createServer.js';
 import { startTestServer, TEST_PASSWORD } from './helpers/startTestServer.js';
 
 function fixture(t, clock) {
@@ -12,6 +13,10 @@ function fixture(t, clock) {
 }
 const account = { username: 'existing', displayName: 'Synthetic Staff', role: 'admin', password: TEST_PASSWORD };
 const post = (body) => ({ method: 'POST', body, anonymous: true });
+
+test('application startup refuses to guess a staff authentication mode', () => {
+  assert.throws(() => createServer({}), /Set staffAuthMode explicitly/);
+});
 
 test('Clerk signup alone grants no agency access; first owner requires private proof', (t) => {
   const { db, auth } = fixture(t);
