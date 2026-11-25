@@ -153,7 +153,7 @@ test('every imported runnable package type-checks and proves its recorded result
   }
 });
 
-test('signed partner evidence is program-bound, consent-gated, staff-reviewed, content-bound and never auto-applied', async (t) => {
+test('signed partner evidence enters the agency review queue and changes only after staff review', async (t) => {
   const app = await startTestServer({ clock: () => new Date('2026-11-10T12:00:00Z') }); t.after(() => app.close());
   const packageValue = loadPortfolioCatalog().list().find((item) => item.programCode === 'nm_medicaid');
   let view = (await app.call('/api/program-cases', { method: 'POST', body: { packageId: packageValue.id, policyDate: '2026-11-10' } })).json;
@@ -181,6 +181,12 @@ test('signed partner evidence is program-bound, consent-gated, staff-reviewed, c
   assert.equal((await send(record)).json.duplicate, true);
   view = (await app.call(path)).json;
   assert.deepEqual(view.facts, {});
+  const pendingQueue = await app.call('/api/program-cases?evidenceReview=pending');
+  assert.equal(pendingQueue.status, 200, pendingQueue.text);
+  assert.equal(pendingQueue.json.cases.length, 1);
+  assert.equal(pendingQueue.json.cases[0].id, view.id);
+  assert.equal(pendingQueue.json.cases[0].pendingEvidenceCount, 1);
+  assert.equal((await app.call('/api/program-cases?evidenceReview=unknown')).status, 400);
   const saved = await app.call(`${path}/facts`, { method: 'PUT', body: { version: view.version,
     facts: { magiIncome: 0, federalPovertyLevel: 100000 } } });
   view = saved.json;
@@ -197,6 +203,12 @@ test('signed partner evidence is program-bound, consent-gated, staff-reviewed, c
   assert.equal(reviewed.status, 200, reviewed.text); view = reviewed.json;
   assert.equal(view.facts.magiIncome, 100000);
   assert.equal(view.decision, null);
+  assert.deepEqual((await app.call('/api/program-cases?evidenceReview=pending')).json.cases, []);
+  const staffCases = (await app.call('/api/program-cases')).json.cases;
+  assert.equal(staffCases.find((item) => item.id === view.id).pendingEvidenceCount, 0);
+  const applicant = await app.personSession(view.personId);
+  const applicantCases = await app.call('/api/person/program-cases', { as: applicant.cookie });
+  assert.equal(Object.hasOwn(applicantCases.json.cases[0], 'pendingEvidenceCount'), false);
   const evaluated = await app.call(`${path}/evaluate`, { method: 'POST', body: { version: view.version } });
   assert.equal(evaluated.status, 200, evaluated.text);
   assert.equal(evaluated.json.history[0].inputSnapshot.partnerEvidence[0].recordHash, view.partnerEvidence[0].recordHash);

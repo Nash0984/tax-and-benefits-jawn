@@ -80,12 +80,16 @@ fields outside the fingerprinted case input and label past checks separately.
 **Rule:** Treat evidence intake as a shared capability with distinct applicant and
 community-partner channels. Applicants may provide evidence with a filing or add
 it later. A partner submission is not a substitute for the application, and
+evidence is sent to the authorized receiving agency, not to a program as though it
+were an agency. The receiving agency's authorized staff evaluates submitted
+evidence as part of verification; partners and integrations only submit it.
 Medicaid community-engagement evidence must not inherit SNAP work-requirement
 rules.
 
 **Why:** The owner clarified that evidence submission must work across evidence
-types and programs, while Medicaid community-engagement work is a distinct
-program-specific capability and partner submission is a separate channel.
+types and programs; each submission is addressed to the receiving agency, and
+that agency evaluates it within the relevant verification process. Medicaid
+community-engagement work is distinct from SNAP work-requirement rules.
 
 **How to apply:** Reuse common evidence records, provenance, consent and review
 controls, but bind each claim to its program, jurisdiction, case, authorized

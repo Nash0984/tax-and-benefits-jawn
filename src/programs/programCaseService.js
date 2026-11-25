@@ -130,11 +130,14 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     catalog: () => ({ packages: catalog.list(), repository: catalog.manifest.repository, revision: catalog.manifest.revision, scope: catalog.manifest.inspectionScope }),
     programCodes: () => [...catalog.list().map(({ programCode }) => programCode.toUpperCase()),
       ...(snapInterviewPolicy ? [snapInterviewPolicy.packageValue.programCode.toUpperCase()] : [])],
-    list: ({ policyReview = 'all' } = {}) => {
+    list: ({ policyReview = 'all', evidenceReview = 'all' } = {}) => {
       if (!['all', 'needs_review', 'replacement_available', 'coverage_lost'].includes(policyReview)) {
         throw new AppError(400, 'invalid_program_policy_review_filter', 'Choose a supported policy review filter.');
       }
-      return { cases: store.list(undefined, { policyReview }).cases.map((item) => ({ ...item,
+      if (!['all', 'pending'].includes(evidenceReview)) {
+        throw new AppError(400, 'invalid_program_evidence_review_filter', 'Choose a supported evidence review filter.');
+      }
+      return { cases: store.list(undefined, { policyReview, evidenceReview }).cases.map((item) => ({ ...item,
         lifecycleEvents: renewals.caseEvents(item.id).events.map(({ id, eventType, status, dueOn, updatedAt }) => ({ id, eventType, status, dueOn, updatedAt })) })) };
     },
     read: (id, user) => ({ ...store.view(id), lifecycleEvents: renewals.caseEvents(id).events,

@@ -92,3 +92,9 @@ Stage relevant donor parameter records, including competing copies, as evidence;
 **Why:** The owner paused catalog implementation until the existing storage research and regulated multi-tenant architecture are reconciled. A premature database choice could put public catalog data, roles, executable rules, and resident case evidence in the wrong trust boundaries.
 
 **How to apply:** Locate and verify the existing research and live data paths before proposing schema or tenancy changes. Keep the catalog, role authority, rules engine, and program/agency case records conceptually distinct; recommend their physical placement only after evidence-based architecture review and owner direction.
+
+**Rule:** The development system currently contains no protected health information. Build the capability toward future protected-data use without claiming that current development storage is FedRAMP-certified; real protected data will use the planned FedRAMP-certified database.
+
+**Why:** The owner clarified that protected health information is not present in development today, that capability work should continue, and that the FedRAMP-certified database is planned for future production use.
+
+**How to apply:** Keep development tests free of real protected data and describe current infrastructure accurately. Build and test workflows now; before accepting real protected data, verify the production database, authorization boundary, access controls, retention, and agency approvals.

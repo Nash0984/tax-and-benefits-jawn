@@ -84,6 +84,8 @@ CREATE TABLE IF NOT EXISTS program_case_partner_evidence (
   UNIQUE(agency_id,partner_id,record_id)
 );
 CREATE INDEX IF NOT EXISTS program_partner_case ON program_case_partner_evidence(agency_id,case_id);
+CREATE INDEX IF NOT EXISTS program_partner_pending_case ON program_case_partner_evidence(agency_id,case_id)
+  WHERE status='pending';
 ${PROGRAM_REFERENCE_SUGGESTION_SCHEMA}
 CREATE TABLE IF NOT EXISTS program_policy_versions (
   id TEXT PRIMARY KEY, agency_id TEXT NOT NULL, package_id TEXT NOT NULL, package_hash TEXT NOT NULL,

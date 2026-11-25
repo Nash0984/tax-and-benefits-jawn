@@ -9,6 +9,7 @@ const validPackageId = (value) => typeof value === 'string' && /^portfolio-[a-f0
 const caseList = document.getElementById('case-rail-list');
 const caseListStatus = document.getElementById('case-rail-status');
 const policyReviewFilter = document.getElementById('case-policy-review');
+const evidenceReviewFilter = document.getElementById('case-evidence-review');
 const content = document.getElementById('case-content');
 const pageStatus = document.getElementById('page-status');
 const signOut = document.getElementById('sign-out');
@@ -81,7 +82,11 @@ async function withButton(button, task, message) {
 async function refreshCases(reloadCurrent = true) {
   const request = ++caseListRequest;
   const filter = applicantMode ? 'all' : policyReviewFilter.value;
-  const query = filter === 'all' ? '' : `?${new URLSearchParams({ policyReview: filter })}`;
+  const evidenceFilter = applicantMode ? 'all' : evidenceReviewFilter.value;
+  const params = new URLSearchParams();
+  if (filter !== 'all') params.set('policyReview', filter);
+  if (evidenceFilter !== 'all') params.set('evidenceReview', evidenceFilter);
+  const query = params.size ? `?${params}` : '';
   const path = applicantMode ? '/api/person/program-cases' : `/api/program-cases${query}`;
   let result;
   try {
@@ -116,7 +121,7 @@ async function filterCases() {
 }
 
 function renderRail() {
-  const filtered = !applicantMode && policyReviewFilter.value !== 'all';
+  const filtered = !applicantMode && (policyReviewFilter.value !== 'all' || evidenceReviewFilter.value !== 'all');
   caseListStatus.textContent = `Showing ${cases.length} program ${cases.length === 1 ? 'case' : 'cases'}.`;
   const rows = cases.map((item) => {
     const returnedReports = applicantMode
@@ -127,6 +132,8 @@ function renderRail() {
   }, h('strong', {}, item.reference || `${item.programCode} case`),
   h('span', {}, `${item.programCode} · ${item.jurisdictionCode}`),
   h('span', {}, `${pretty(item.workflowState || item.state)} · Updated ${dateTime(item.updatedAt)}`),
+  !applicantMode && item.pendingEvidenceCount > 0 ? h('span', { class: 'pc-evidence-review-status' },
+    `${item.pendingEvidenceCount} ${item.pendingEvidenceCount === 1 ? 'submission' : 'submissions'} awaiting staff review`) : null,
   !applicantMode && item.policyReview ? h('span', { class: 'pc-policy-review-status' },
     `${item.policyReview.status === 'replacement_available' ? 'Replacement available' : 'Coverage unavailable'} · ${item.policyReview.policyDate}`) : null,
   applicantMode && item.noticeSummary?.unreadCount
@@ -140,9 +147,11 @@ function renderRail() {
   });
   caseList.replaceChildren(...(rows.length ? rows : [
     h('div', { class: 'pc-empty' }, h('strong', {}, applicantMode ? 'No cases are linked to this sign-in'
-      : filtered ? 'No cases match this filter' : 'No program cases yet'),
+      : evidenceReviewFilter.value === 'pending' ? 'No evidence is waiting for staff review'
+        : filtered ? 'No cases match these filters' : 'No program cases yet'),
     h('p', {}, applicantMode ? 'If you expected a case, contact the staff member who provided your access code.'
-      : filtered ? 'Choose another rule release review filter.' : 'Start a separate case for a program from the source catalog.')),
+      : evidenceReviewFilter.value === 'pending' ? 'New partner submissions will appear here until agency staff review them.'
+        : filtered ? 'Choose another case queue filter.' : 'Start a separate case for a program from the source catalog.')),
   ]));
 }
 
@@ -362,7 +371,9 @@ async function staffStart() {
     await loadCatalog();
     await refreshCases();
     document.getElementById('case-policy-review-filter').hidden = false;
+    document.getElementById('case-evidence-review-filter').hidden = false;
     policyReviewFilter.onchange = filterCases;
+    evidenceReviewFilter.onchange = filterCases;
     appealQueue = (await api('/api/program-case-appeals')).appeals || [];
     if (!selectedId) renderStartPanel();
   } catch (error) {
