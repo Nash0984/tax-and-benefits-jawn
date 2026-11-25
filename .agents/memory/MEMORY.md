@@ -7,6 +7,7 @@
 - [SQLite WAL backup checks](sqlite-wal-backup.md) — Read-only validation can create WAL sidecars; clean them only from isolated copies after closing.
 - [Staff history privacy](staff-history-privacy.md) — Project only staff events; label unresolved legacy actors without exposing free-form identity data or rewriting the chain.
 - [Live code and project boundaries](live-code-project-boundaries.md) — Verify current source; distinguish sibling-project features and explain any proposed code transfer.
+- [GitHub implementation comparisons](github-implementation-comparisons.md) — Check relevant integrated JAWN modules and active Code for America code before choosing an implementation.
 - [Public-benefits platform direction](public-benefits-platform-direction.md) — National multi-program OS, not a SNAP/tax workbench; MCP is one interface. Reuse portfolio evidence.
 - [Partner API portal direction](partner-api-portal-direction.md) — The partner API portal should feel genuinely modern; clarify concrete capabilities before broad implementation.
 - [Z3 runtime](z3-runtime.md) — Z3 5.4.1 context-option initialization breaks before solving; proof settings need isolated module configuration.

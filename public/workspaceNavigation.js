@@ -1,4 +1,4 @@
-import { navigationDestinations, isCurrentDestination } from './navigationDestinations.js';
+import { navigationDestinations, groupDestinations, isCurrentDestination } from './navigationDestinations.js';
 // Shared responsive navigation. The existing controls and permission checks stay
 // in place; this module changes only their presentation and keyboard behavior.
 const headers = new WeakSet();
@@ -14,20 +14,39 @@ export function installWorkspaceDestinations(tools, session) {
     retained = document.createElement('div');
     retained.dataset.originalHeaderLinks = '';
     retained.hidden = true;
-    [...tools.children].filter((node) => node.tagName === 'A').forEach((link) => retained.append(link));
+     [...tools.children].filter((node) => node.tagName === 'A').forEach((link) => {
+       if (link.id === 'vita-practice-link') link.remove();
+       else retained.append(link);
+     });
     tools.append(retained);
   }
   const nav = document.createElement(tools.tagName === 'NAV' ? 'div' : 'nav');
   nav.className = 'workspace-destinations';
-  nav.setAttribute('aria-label', 'Services and administration');
-  for (const item of navigationDestinations(session, location.pathname, location.search)) {
-    const link = document.createElement('a');
-    link.className = 'banner-link';
-    link.href = item.href;
-    link.textContent = item.title;
-    if (item.id === 'home' && !document.getElementById('choose-workspace-link')) link.id = 'choose-workspace-link';
-    if (isCurrentDestination(item, location.pathname, location.search)) link.setAttribute('aria-current', 'page');
-    nav.append(link);
+   nav.setAttribute('aria-label', 'Task navigation');
+   for (const group of groupDestinations(navigationDestinations(session, location.pathname))) {
+     const section = document.createElement('section');
+     const heading = document.createElement('h2');
+     const list = document.createElement('ul');
+     heading.className = 'workspace-nav-heading';
+     heading.id = `workspace-nav-${group.id}`;
+     heading.textContent = group.title;
+     section.className = 'workspace-nav-group';
+     section.setAttribute('aria-labelledby', heading.id);
+     list.className = 'workspace-nav-list';
+     for (const item of group.items) {
+       const link = document.createElement('a');
+       const row = document.createElement('li');
+       link.className = 'banner-link workspace-nav-link';
+       link.href = item.href;
+       link.textContent = item.title;
+       if (item.id === 'home' && !document.getElementById('choose-workspace-link')) link.id = 'choose-workspace-link';
+       if (item.id === 'vita-test') link.id = 'vita-practice-link';
+       if (isCurrentDestination(item, location.pathname, location.search)) link.setAttribute('aria-current', 'page');
+       row.append(link);
+       list.append(row);
+     }
+     section.append(heading, list);
+     nav.append(section);
   }
   tools.prepend(nav);
   const title = document.querySelector('.banner-title');

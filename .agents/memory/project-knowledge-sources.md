@@ -9,6 +9,12 @@ Use the category-specific sources in [the project knowledge map](../../docs/engi
 
 **How to apply:** Before describing a capability or repeating research, follow the map to the source for that claim and identify whether it is current, historical, or unverified.
 
+Required program and procurement evidence must be available locally to the running application; Google Drive may be a research source, not a runtime dependency. Preserve exact relevant sections and citations in the repository rather than relying on a Drive connection or copying full source files.
+
+**Why:** The owner requires the application to have everything it needs locally across programs and RFPs, with source traceability and no runtime dependence on Google Drive.
+
+**How to apply:** When a feature depends on program rules or procurement requirements, retain the exact cited sections locally and verify that the implementation uses them without requiring Google Drive at runtime.
+
 Memory is context, not a second task queue or an independent completion gate. Product ambitions establish direction; the accepted task establishes the work and its completion criteria. Do not silently add new prerequisites, reinterpret development as demo-only scope, or substitute a sequence of isolated improvements for completing the accepted integration.
 
 **Why:** Broad discovery and safety reminders can otherwise be misread as instructions to restart research or wait for live approvals even when the current work is authorized synthetic development.

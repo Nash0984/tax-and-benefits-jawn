@@ -1,4 +1,5 @@
 import { api, ApiError, applyAgencyBranding, chevron, dollars, formatDate, formatDateTime, h, requireStaff, wireSignOut } from './shared.js';
+import { installWorkspaceDestinations } from './workspaceNavigation.js';
 import { codeDeliverySection } from './codeDelivery.js';
 import { aiAssistanceLabel, differentRuleResult, evidenceHelp, originalRuleResult, ruleCheckStatus, ruleEvidenceGuideLink } from './evidence-help.js';
 
@@ -707,7 +708,10 @@ document.getElementById('ai-provider-settings-link').hidden = session.user.role 
 document.getElementById('policy-control-link').hidden = session.user.role !== 'admin';
 if (session.environment === 'synthetic' && session.staffAuthProvider === 'clerk') {
   void api('/api/vita/practice/access').then(({ available }) => {
-    document.getElementById('vita-practice-link').hidden = !available;
+    if (available) installWorkspaceDestinations(document.querySelector('.banner-tools'), {
+      ...session,
+      vitaPracticeAvailable: true,
+    });
   }).catch(() => {
     // The optional link is not required to load the case manager.
   });

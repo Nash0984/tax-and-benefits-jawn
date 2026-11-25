@@ -623,17 +623,21 @@ function ResidentWorkspace() {
 
   if (accountPage)
     return (
-      <ResidentAccountPage
-        account={account}
-        loading={loading}
-        error={error}
-        onRetry={() => setRetry((value) => value + 1)}
-      />
+      <div className="resident-workspace">
+        <ResidentTaskNavigation />
+        <ResidentAccountPage
+          account={account}
+          loading={loading}
+          error={error}
+          onRetry={() => setRetry((value) => value + 1)}
+        />
+      </div>
     );
 
   if (!isLoaded || loading) {
     return (
       <div className="resident-workspace" aria-busy="true">
+        <ResidentTaskNavigation />
         <header className="resident-intro">
           <p className="resident-kicker">Your applications</p>
           <h1>Welcome back</h1>
@@ -647,6 +651,7 @@ function ResidentWorkspace() {
   if (!isSignedIn) {
     return (
       <div className="resident-workspace">
+        <ResidentTaskNavigation />
         <header className="resident-intro">
           <p className="resident-kicker">Your applications</p>
           <h1>Your applications, in one place</h1>
@@ -671,6 +676,7 @@ function ResidentWorkspace() {
 
   return (
     <div className="resident-workspace">
+      <ResidentTaskNavigation />
       <header className="resident-intro resident-home-intro">
         <div>
           <p className="resident-kicker">Your applications</p>
@@ -816,5 +822,30 @@ function ResidentWorkspace() {
         </span>
       </footer>
     </div>
+  );
+}
+
+function ResidentTaskNavigation() {
+  const pathname = window.location.pathname.replace(/\/$/, '') || '/';
+  const items = [
+    { href: '/resident', title: 'Your applications', pathname: '/resident' },
+    { href: '/resident/account', title: 'Account settings', pathname: '/resident/account' },
+    { href: '/program-cases.html?applicant=1', title: 'Access a program case' },
+    { href: '/apply.html', title: 'Provide requested pay information' },
+  ];
+
+  return (
+    <nav className="resident-task-navigation" aria-label="Resident tasks">
+      <h2>Resident tasks</h2>
+      <ul>
+        {items.map((item) => (
+          <li key={item.href}>
+            <a href={item.href} aria-current={item.pathname === pathname ? 'page' : undefined}>
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

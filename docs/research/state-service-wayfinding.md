@@ -187,18 +187,59 @@ Context.dev helped locate primary material; the focused Lazyweb search returned
 no matching flows. The staff sources above are public training or vendor
 materials, not live accounts or an independent accessibility evaluation.
 
+### Read-only source-code comparison for this navigation
+
+Checked 25 November 2026. The current app's role and capability evidence remains
+its `/api/session` response and route guards in `src/server/createServer.js`,
+`src/server/routes/`, and `src/auth/staffProgramAccess.js`. The destination list
+does not copy another product's role names.
+
+- [`Nash0984/JAWNmono1` at `09aaa591140bddbbc02ff50018860e80388f34c42`](https://github.com/Nash0984/JAWNmono1/tree/09aaa591140bddbbc02ff50018860e80388f34c42):
+  `portal/config/roles/pageRoles.ts` declares a different role set and
+  `portal/components/auth/RoleGuard.tsx` gates page rendering in the client.
+  These files are useful for comparing job labels, not proof of this app's
+  server permissions or a reason to add those roles here.
+- [`codeforamerica/vita-min` at `9e9023608a78898c90172fbe22cb18f9212e066a`](https://github.com/codeforamerica/vita-min/tree/9e9023608a78898c90172fbe22cb18f9212e066a):
+  the README describes separate filer, state-filing, and volunteer-Hub
+  experiences. `app/lib/ability.rb` applies role- and organization-scoped
+  permissions. It is an active comparison source, not an integrated tax workflow
+  in this app; no tax code or role set was transferred.
+- [`codeforamerica/sebt-self-service-portal` at `de45ad3109e0346f3efa684f658f76b57f1900a1`](https://github.com/codeforamerica/sebt-self-service-portal/tree/de45ad3109e0346f3efa684f658f76b57f1900a1):
+  `HouseholdController.cs` protects household reads with server authorization;
+  `AllowedActionsResponse.cs` returns action availability separately. This
+  supports keeping menu visibility separate from the authorization decision.
+- `codeforamerica/shiba` and `codeforamerica/michigan-benefits` were marked
+  archived by GitHub despite recent repository metadata. They were not treated
+  as active product evidence. `codeforamerica/safety-net-blueprint` is an
+  active contract project, not a running casework application.
+
+### Primary-source role and work references
+
+- USDA's FY 2027 [SNAP QC Handbook 310](https://www.fna.usda.gov/snap/qc/handbook310),
+  § 153, states that a State must employ sufficient QC staff to perform all
+  aspects of the performance reporting system and meet review requirements.
+  This supports keeping QC work distinct; it does not prescribe a universal
+  reviewer job title. The edition and change history are recorded in
+  [SNAP QC state operations](snap-qc-state-operations.md#r02).
+- New York DOH [RFP C043776](https://www.health.ny.gov/funding/rfp/c043776/rfp.pdf),
+  §§ 3.2.1 and 3.2.3, pp. 13–15, distinguishes consumer-facing work from
+  worker-facing work and names state and local delivery participants. This is
+  evidence for that procurement's task language, not a source of roles or
+  access rules for this app. Broader procurement findings are in
+  [safety-net procurement and rules evidence](safety-net-procurement-and-rules-evidence.md).
+
 ## Current journey map
 
 | Audience and job | Current location, context, and return cues | Gap and preferred return |
 | --- | --- | --- |
 | Public: `/` → `/programs/` → listing or official service | Home works before sign-in. Directory filters by jurisdiction and shows responsible authority and next step; desktop header marks its link current. Home offers “Explore programs” and the directory uses “Find programs and local services” as its heading. | Use one discovery name and distinguish **Browsing services in** from the record-owning agency. Returning from a listing should preserve search and location where possible. Do not render a catalog/source listing as an application, referral, or filing. |
 | Public-to-protected: `/home.html?entry=choose-agency` → resident, access-code, partner, or staff destination | Agency chooser names the issuing agency and preserves the allowed requested destination. Keyboard activation of resident, program-case, income, and partner links put focus on the agency choice in preview. | Repeat the chosen task at the handoff; replace generic “Continue to agency” with the actual destination where possible. A return to public discovery should not silently change a record’s agency. |
-| Resident: `/resident` → linked application → `/resident`; `/resident/account` → applications | “Your applications” shows agency, jurisdiction, program groups, and saved links. A linked program case has “Return to your applications”; account settings have “Return to applications.” | The resident header has no section navigation/current state, and the browser title can stay generic. Keep **Your applications** and **Your account** consistent, make the return visible near the case heading, and say whether it leaves the case or signs the person out. |
-| Direct resident access: `/program-cases.html?applicant=1`, `/apply.html`, `/consent.html` | Program cases ask for person ID and agency code. SNAP income review uses application number and code. Consent has a separate person entry. Program-case and staff modes share a route but not the same nav selection; direct code mode does not assume a resident account. | Match the link, page title, and heading to the credential and task. Offer a named return to the public access choices before entry; in direct code mode keep **Sign out** separate, and name the issuing agency and help path. Do not turn access codes into universal account credentials. |
-| Community partner: `/partner.html` → signed evidence → receipt; staff `/review.html` | The partner page shows agency context, organization ID/private-key input, review steps, and a staff-review disclaimer. The main current link says “Partner evidence,” the browser title “Partner portal,” and the page heading “Partner evidence and exemption review.” | Public “Partner sign in” suggests an account login, but the entry begins with organization signing credentials. Prefer **Send partner evidence** on the submission side and **Review partner evidence** for staff. Return to partner tasks or the same in-page result; do not promise a partner account or saved draft if none exists. |
-| Caseworker: `/staff-auth.html` → `/caseworker.html`, `/program-cases.html`, `/review.html`, `/support.html` | Selected agency and authorized links are present. Shared navigation marks the current destination. Program cases have a queue/detail view and a separate renewal/change queue. Income, partner review, and support have different labels between menu, title, and/or heading. | Keep program, case, and current queue visible when opening a record. Provide **Back to case queue**, **Back to income queue**, or **Back to partner evidence review**, restoring valid filters, position, and focus. Reserve **Agency services** for the cross-task starting point. A `Home` link with different anonymous and signed-in outcomes is not a reliable queue return. |
-| Agency administrator and platform owner | Agency admin links expand after an admin grant; staff management is marked current. Branding/policy/provider pages are related admin tasks. Platform console is separate, with explicit, audited, time-limited agency access. | Use **Staff management** consistently. Name the agency and administrative scope, and return to **Agency services** or **Agency access** according to role. Never turn choosing an agency into a grant. Platform owner paths were mapped in source, not verified with a signed-in owner in this pass. |
-| Taxpayer, VITA staff, quality control, and referral operators | Existing directory and separate portfolio work establish this scope, not live end-to-end flows in this preview. Support provides practice-only appointments/referrals; the VITA portfolio has separate intake, preparer, quality reviewer, site, and filing roles. | Apply the same pattern where integrations exist: **Back to appointment options**, **Back to your tax return**, **Back to returns awaiting review**, or **Back to referral queue**. Name provider/site, jurisdiction, and tax year; separate handoff, acknowledgment, and official disposition. |
+| Resident: `/resident` → linked application → `/resident`; `/resident/account` → applications | Resident pages now show a task nav for applications, account settings, direct program-case access, and requested pay information. The current resident page is marked in that nav. | Keep the linked-case return visible and distinct from navigation to another task. The direct case and income links still require their separate server-issued access paths. |
+| Direct resident access: `/program-cases.html?applicant=1`, `/apply.html`, `/consent.html` | Program cases ask for person ID and agency code. SNAP income review uses application number and code. Consent has a separate person entry. Applicant and staff case destinations use different query modes; the query alone does not select navigation permissions. | Match the link and page heading to the credential and task. Keep sign-out separate, and name the issuing agency and help path. Do not turn access codes into universal account credentials. |
+| Community partner: `/partner.html` → signed evidence → receipt; staff `/review.html` | Public partner submission and staff evidence review appear in different task sections. Staff review is shown only to staff with the required SNAP assignment. | Return to partner tasks or the same in-page result; do not promise a partner account or saved draft if none exists. |
+| Caseworker: `/staff-auth.html` → `/caseworker.html`, `/program-cases.html`, `/review.html`, `/support.html` | Shared navigation is grouped by work. The signed-in staff role, assigned program codes, and server-computed QC capabilities control staff links; the case and applicant modes remain separate. | Keep program, case, and current queue visible when opening a record. Preserve valid filters, position, and focus on return. A `Home` link is not a reliable queue return. |
+| Agency administrator and platform owner | Agency administration appears for the server-verified administrator role. The owner console appears only when the server session identifies a platform owner; opening its URL is not a grant. | Keep agency administration distinct from platform access. Do not turn choosing an agency into a grant. |
+| Taxpayer, VITA staff, quality control, and referral operators | The existing “VITA test workflow” link is preserved, but appears only when its server access endpoint reports it available. This does not establish a full tax-filing workflow in this app. QC destinations use their separate server-computed capabilities. | Do not relabel the test endpoint as a complete filing service. Keep preparation, quality review, signature, transmission, authority acceptance, and refund status distinct if a complete tax workflow is later integrated. |
 
 ## Recommended pattern: service, scope, task, return
 
@@ -229,7 +270,8 @@ materials, not live accounts or an independent accessibility evaluation.
    implement a return. Keep acknowledgments precise: *sent for review*,
    *submitted to authority*, and *authority accepted* require different evidence.
 
-The pattern uses [USWDS header](https://designsystem.digital.gov/components/header/)
+The pattern uses [USWDS header](https://designsystem.digital.gov/components/header/),
+[USWDS side navigation](https://designsystem.digital.gov/components/side-navigation/),
 and [breadcrumb](https://designsystem.digital.gov/components/breadcrumb/)
 guidance for current location and true hierarchy. [GOV.UK service navigation](https://design-system.service.gov.uk/components/service-navigation/)
 and [back link](https://design-system.service.gov.uk/components/back-link/)
