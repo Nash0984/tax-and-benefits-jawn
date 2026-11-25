@@ -5,6 +5,7 @@ const agencyChoice = document.getElementById('agency-choice');
 const destinationChoice = document.getElementById('agency-destination');
 const continueButton = document.getElementById('agency-continue');
 const routeStatus = document.getElementById('agency-route-status');
+const routeGuidance = document.getElementById('agency-route-guidance');
 const previewNote = document.getElementById('agency-preview-note');
 const jurisdictionContext = document.getElementById('jurisdiction-context');
 const brandName = document.getElementById('home-brand-name');
@@ -129,6 +130,20 @@ function updateAgencyControls() {
   continueButton.disabled = !canOpen(agency);
 }
 
+function updateRouteGuidance() {
+  const guidance = {
+    '/partner.html': 'Choose the agency that invited you. Sign in with your individual partner account, then enter the organization’s one-time invitation code.',
+    '/program-cases.html?applicant=1': 'Choose the agency named in your message. Have your person ID and one-time case access code ready.',
+    '/apply.html': 'Choose the agency handling your SNAP application. Have the application number and access code it provided ready.',
+    '/resident': 'Choose the agency where your account and applications are held.',
+    '/resident/account': 'Choose the agency where you want to update your account details.',
+    '/signin.html': 'Choose your agency, then sign in with your staff account.',
+    '/staff-auth.html': 'Choose your agency, then sign in with your staff account.',
+  };
+  routeGuidance.textContent = guidance[destinationChoice.value]
+    ?? 'Choose an agency or service area to open its public website.';
+}
+
 function renderAgencies(entry) {
   entryData = entry;
   const agencies = Array.isArray(entry.agencies) ? entry.agencies : [];
@@ -148,7 +163,7 @@ function renderAgencies(entry) {
   if (!available.length) {
     routeStatus.textContent = 'No agency website is configured here yet. You can still browse the public program directory.';
   } else if (entry.sharedPreview) {
-    routeStatus.textContent = 'Select the agency that issued your access details. Opening a demo agency uses fictional records only.';
+    routeStatus.textContent = 'Select the agency that issued your access details. Its development workspace uses test records only.';
     previewNote.hidden = false;
   } else {
     routeStatus.textContent = 'Choose the agency that provided your access details. Its website opens in this tab.';
@@ -224,7 +239,9 @@ async function initialize() {
     destinationChoice.value = ['/signin.html', '/staff-auth.html'].includes(requestedNext)
       ? (staffRoute || requestedNext) : requestedNext;
   }
+  updateRouteGuidance();
   agencyChoice.addEventListener('change', updateAgencyControls);
+  destinationChoice.addEventListener('change', updateRouteGuidance);
   form.addEventListener('submit', openAgency);
 
   if (new URLSearchParams(location.search).get('entry') === 'choose-agency') {

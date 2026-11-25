@@ -1,6 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { SUPPORT_SCHEMA } from '../support/supportSchema.js';
 import { PARTNER_EVALUATION_SCHEMA } from '../rules/partnerEvaluationSchema.js';
+import { PARTNER_MEMBERSHIP_SCHEMA } from '../partners/partnerMembershipSchema.js';
 import { migrateProgramCaseSchema } from '../programs/programCaseSchema.js';
 import { QC_CORRECTION_SCHEMA } from '../eligibility/qcCorrectionSchema.js';
 import { migrateBenefitInterviewSchema } from '../resident/benefitInterviewSchema.js';
@@ -566,6 +567,7 @@ export function openDatabase(path) {
   db.exec(STAFF_PROGRAM_ACCESS_SCHEMA);
   db.exec(SUPPORT_SCHEMA);
   db.exec(PARTNER_EVALUATION_SCHEMA);
+  db.exec(PARTNER_MEMBERSHIP_SCHEMA);
   migrateProgramCaseSchema(db);
   db.exec(QC_CORRECTION_SCHEMA);
   migrateBenefitInterviewSchema(db);

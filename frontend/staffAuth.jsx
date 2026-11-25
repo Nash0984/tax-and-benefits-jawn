@@ -10,6 +10,7 @@ import WorkspaceEntry from './WorkspaceEntry.jsx';
 import DevelopmentSignIn from './DevelopmentSignIn.jsx';
 import ResidentWorkspace from './ResidentWorkspace.jsx';
 import VitaPractice from './vita/VitaPractice.jsx';
+import PartnerAccess from './PartnerAccess.jsx';
 
 const clerkPubKey = publishableKeyFromHost(
   window.location.hostname,
@@ -55,7 +56,7 @@ export async function waitForStaffAuth() {
 }
 export async function signOutStaff() {
   await waitForStaffAuth();
-  await api('/api/entry/signout', {});
+  await api('/api/entry/signout', { method: 'POST', body: {} });
   await clerkClient.signOut({ redirectUrl: basePath || '/' });
 }
 function SessionBridge() {
@@ -174,10 +175,58 @@ function Access({ setup = false }) {
     <p><button className="usa-button usa-button--outline button button-secondary" onClick={() => signOutStaff().catch((e) => setError(e.message))}>Sign out</button></p>
   </>;
 }
+
+function SignOutPage() {
+  const { signOut } = useClerk();
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function signOutEverywhere() {
+    setBusy(true);
+    setError('');
+    try {
+      await api('/api/entry/signout', { method: 'POST', body: {} });
+      await signOut({ redirectUrl: `${basePath}/` });
+    } catch (requestError) {
+      setError(requestError.message || 'Sign out could not be completed. Try again.');
+      setBusy(false);
+    }
+  }
+
+  return <section className="workspace-entry box" aria-busy={busy}>
+    <p className="workspace-entry-label">Account access</p>
+    <h1>Sign out</h1>
+    <p>End your account session and clear this browser’s agency access.</p>
+    {error && <p className="message message-error" role="alert">{error}</p>}
+    <button className="usa-button" type="button" onClick={signOutEverywhere} disabled={busy}>
+      {busy ? 'Signing out…' : 'Sign out'}
+    </button>
+    <p><a href={`${basePath}/partner.html`}>Return to the partner portal</a></p>
+  </section>;
+}
+
 function ClerkProviderWithRoutes({ renderPages }) {
   const [authPath, setLocation] = useLocation();
   const [agency, setAgency] = useState(null);
   const brandTitle = agency?.branding?.brandTitle || agency?.agencyName || 'Benefits and services';
+  const requestedRedirect = new URLSearchParams(window.location.search).get('redirect_url');
+  let authFallback = `${basePath}/`;
+  if (requestedRedirect) {
+    try {
+      const candidate = new URL(requestedRedirect, window.location.origin);
+      const agencyId = candidate.searchParams.get('agency');
+      const sameOrigin = candidate.origin === window.location.origin;
+      if (sameOrigin && candidate.pathname === `${basePath}/partner.html`
+        && [...candidate.searchParams.keys()].length === 0) {
+        authFallback = `${basePath}/partner.html`;
+      } else if (sameOrigin
+        && candidate.pathname === `${basePath}/partner-access`
+        && [...candidate.searchParams.keys()].length === 1
+        && agencyId && /^[a-z0-9][a-z0-9-]{1,63}$/.test(agencyId)) {
+        authFallback = `${basePath}/partner-access?agency=${encodeURIComponent(agencyId)}`;
+      }
+    } catch { /* ignore untrusted redirect values */ }
+  }
   const rawLogo = agency?.branding?.logoUrl;
   const logoImageUrl = rawLogo === '/logo.svg' ? `${window.location.origin}/logo.svg`
     : typeof rawLogo === 'string' && /^data:image\/png;base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(rawLogo)
@@ -244,8 +293,8 @@ function ClerkProviderWithRoutes({ renderPages }) {
     telemetry={{ disabled: true }}
     signInUrl={`${basePath}/sign-in`}
     signUpUrl={`${basePath}/sign-up`}
-      signInFallbackRedirectUrl={`${basePath}/`}
-    signUpFallbackRedirectUrl={`${basePath}/`}
+      signInFallbackRedirectUrl={authFallback}
+    signUpFallbackRedirectUrl={authFallback}
     localization={{
       signIn: { start: { title: 'Sign in to your account', subtitle: 'For residents, agency staff and platform administrators' } },
       signUp: { start: { title: 'Create your account', subtitle: 'View your applications or accept an agency invitation' } },
@@ -270,6 +319,8 @@ function ClerkProviderWithRoutes({ renderPages }) {
           <Route path="/vita-practice" component={VitaPractice} />
           <Route path="/setup.html"><Access setup /></Route>
           <Route path="/staff-access"><Access /></Route>
+          <Route path="/partner-access"><PartnerAccess /></Route>
+          <Route path="/sign-out"><SignOutPage /></Route>
           <Route path="/staff-auth.html" component={WorkspaceEntry} />
           <Route path="/" component={WorkspaceEntry} />
           <Route><h1>Page not found</h1><a href="/">Return home</a></Route>

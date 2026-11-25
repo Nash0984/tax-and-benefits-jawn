@@ -21,6 +21,14 @@ test('public and entry navigation keeps resident, applicant and partner paths di
   assert.ok(!worker.some((item) => item.audience === 'admin'));
   assert.ok(entryDestinations({ role: 'admin' }).some((item) => item.id === 'models'));
 
+  const partner = entryDestinations(null, [{ partnerId: 'pantry-1' }]);
+  assert.ok(partner.some((item) => item.id === 'partner'));
+  assert.ok(!partner.some((item) => ['person-cases', 'directory'].includes(item.id)));
+  assert.ok(!partner.some((item) => ['staff', 'admin', 'owner'].includes(item.audience)));
+  const staffAndPartner = entryDestinations({ role: 'caseworker' }, [{ partnerId: 'pantry-1' }]);
+  assert.ok(staffAndPartner.some((item) => item.id === 'cases'));
+  assert.ok(staffAndPartner.some((item) => item.id === 'partner'));
+
   const resident = navigationDestinations({}, '/program-cases.html', '?applicant=1');
   assert.ok(resident.some((item) => item.id === 'resident-account'));
   assert.ok(resident.some((item) => item.id === 'person-cases'));
@@ -50,6 +58,14 @@ test('public and entry navigation keeps resident, applicant and partner paths di
   assert.ok(!staffOnApplicantQuery.some((item) => item.id === 'person-cases'));
   assert.equal(isCurrentDestination({ href: '/programs/' }, '/programs/index.html'), true);
   assert.equal(isCurrentDestination({ href: '/program-cases.html', id: 'cases' }, '/program-cases.html', '?applicant=1'), false);
+
+  const signedInPartner = navigationDestinations({
+    clerkSignedIn: true,
+    partnerMemberships: [{ partnerId: 'pantry-1' }],
+  }, '/partner.html');
+  assert.ok(signedInPartner.some((item) => item.id === 'partner'));
+  assert.ok(!signedInPartner.some((item) => ['person-cases', 'resident-account', 'cases', 'owner'].includes(item.id)));
+  assert.ok(!navigationDestinations({ clerkSignedIn: true }, '/partner.html').some((item) => item.id === 'partner'));
 });
 
 test('directory query round trip preserves agency defaults, explicit scope and unrelated parameters', () => {

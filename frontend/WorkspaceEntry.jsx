@@ -89,6 +89,7 @@ export default function WorkspaceEntry() {
 
   const agencies = Array.isArray(entry?.agencies)
     ? [...entry.agencies].sort((a, b) => String(a.displayName).localeCompare(String(b.displayName))) : [];
+  const partnerMemberships = Array.isArray(entry?.partnerMemberships) ? entry.partnerMemberships : [];
   const selectedAgency = agencies.find((agency) => String(agency.agencyId) === agencyChoice);
 
   async function switchAccount() {
@@ -159,10 +160,13 @@ export default function WorkspaceEntry() {
     <div className="workspace-home">
       <header className="workspace-intro">
           <p className="workspace-eyebrow">{entry?.isPlatformOwner ? 'Platform owner access' : 'Benefits and services'}</p>
-        <h1>{entry?.isPlatformOwner ? 'Welcome back' : entry?.currentAgencyId ? 'Your agency services' : 'Choose your agency'}</h1>
+        <h1>{entry?.isPlatformOwner ? 'Welcome back' : partnerMemberships.length > 0 && !entry?.membership
+          ? 'Your partner workspace' : entry?.currentAgencyId ? 'Your agency services' : 'Choose your agency'}</h1>
         <p className="workspace-lead">
           {entry?.isPlatformOwner
             ? 'Open an agency’s staff tools or manage platform settings in your owner console.'
+            : partnerMemberships.length > 0 && !entry?.membership
+              ? 'Your partner access is linked to the agency and organizations that invited you.'
             : entry?.currentAgencyId ? 'Your agency is selected. Choose the task you want to complete.'
             : 'Choose an agency to apply for services, submit evidence or open staff tools.'}
         </p>
@@ -237,7 +241,7 @@ export default function WorkspaceEntry() {
             </section>
           )}
 
-          {!entry?.isPlatformOwner && agencies.length > 0 && (!entry?.currentAgencyId
+          {!entry?.isPlatformOwner && partnerMemberships.length === 0 && agencies.length > 0 && (!entry?.currentAgencyId
             || new URLSearchParams(window.location.search).get('entry') === 'choose-agency') && (
             <section className="workspace-entry box" aria-labelledby="agency-heading">
               <p className="workspace-entry-label">Choose an agency</p>
@@ -280,21 +284,32 @@ export default function WorkspaceEntry() {
                 <p className="workspace-entry-label">Current agency</p>
                 <h2 id="roles-heading">{agencies.find((agency) => agency.agencyId === entry.currentAgencyId)?.displayName || 'Agency services'}</h2>
                 <p className="section-note">
-                  {entry.membership ? 'Your authorized agency tools are listed below.' : 'Use the access details provided by your agency for your application, consent or partner work.'}
-                  {!entry.membership && <> <a href="/staff-access">Agency staff sign-in and invitations</a>.</>}
-                  {!entry.membership && !entry.isPlatformOwner && <> <a href="/?entry=choose-agency">Change agency</a>.</>}
+                  {entry.membership && partnerMemberships.length > 0
+                    ? 'Choose the staff or partner task you are authorized to perform.'
+                    : entry.membership ? 'Your authorized agency tools are listed below.'
+                      : partnerMemberships.length > 0
+                        ? 'Your partner account is tied to this agency and its approved partner organizations.'
+                        : 'Use the access details provided by your agency for your application, consent or partner work.'}
+                  {!entry.membership && partnerMemberships.length === 0 && <> <a href="/staff-access">Agency staff sign-in and invitations</a>.</>}
+                  {!entry.membership && partnerMemberships.length === 0 && !entry.isPlatformOwner && <> <a href="/?entry=choose-agency">Change agency</a>.</>}
                 </p>
-                <article className="workspace-entry box" aria-labelledby="resident-entry-heading">
+                {partnerMemberships.length > 0 && <article className="workspace-entry box" aria-labelledby="partner-entry-heading">
+                  <p className="workspace-entry-label">Community partner</p>
+                  <h2 id="partner-entry-heading">Submit evidence for partner review</h2>
+                  <p>Your sign-in identifies you. The partner organization’s signing key separately verifies each evidence submission.</p>
+                  <a className="usa-button button" href="/partner.html">Open partner portal</a>
+                </article>}
+                {partnerMemberships.length === 0 && <article className="workspace-entry box" aria-labelledby="resident-entry-heading">
                   <p className="workspace-entry-label">For residents</p>
                   <h2 id="resident-entry-heading">Your applications</h2>
                   <p>Link an existing application with its current one-time code, then return to it from this agency-bound account.</p>
                   {isSignedIn ? <a className="usa-button button" href="/resident">View your applications</a>
                     : <a className="usa-button button" href="/sign-up">Create a resident account</a>}
-                </article>
+                </article>}
                 <div className="workspace-entry-grid" aria-label="Agency role actions">
-                  {entryDestinations(entry.membership).map((link) => (
+                  {entryDestinations(entry.membership, partnerMemberships).map((link) => (
                     <article className="workspace-entry box" key={link.href}>
-                      <p className="workspace-entry-label">{link.audience === 'admin' ? 'Administration' : link.audience === 'staff' ? 'Agency team' : 'Agency services'}</p>
+                      <p className="workspace-entry-label">{link.audience === 'admin' ? 'Administration' : link.audience === 'staff' ? 'Agency team' : link.audience === 'partner' ? 'Community partner' : 'Agency services'}</p>
                       <h2>{link.title}</h2>
                       <p>{link.description}</p>
                       {link.staff ? (

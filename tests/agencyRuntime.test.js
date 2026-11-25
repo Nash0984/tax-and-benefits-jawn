@@ -84,13 +84,14 @@ test('named demo hosts and legacy aliases return the correct public agency metad
       assert.equal(response.json.agencyName, agencyName);
       assert.equal(response.json.stateCode, stateCode);
       assert.equal(response.json.environment, 'synthetic');
-      assert.match(agencyDemoNotice(response.json), /kept separate for each agency/);
+      assert.match(agencyDemoNotice(response.json), /Development site: use test information only/);
+      assert.doesNotMatch(agencyDemoNotice(response.json), /shared preview/i);
     }
   }
 });
 
-test('network disclaimer identifies synthetic jurisdiction context without trusting arbitrary state markup', () => {
-  assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: 'MD' }), /MD jurisdiction.*Test records only/);
+test('development notice identifies jurisdiction context without trusting arbitrary state markup', () => {
+  assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: 'MD' }), /MD jurisdiction.*Development site: use test information only/);
   assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: 'PA' }), /PA jurisdiction/);
   assert.match(agencyDemoNotice({ environment: 'synthetic', stateCode: '<img>' }), /US jurisdiction/);
   assert.equal(agencyDemoNotice({ environment: 'live', stateCode: 'MD' }), '');

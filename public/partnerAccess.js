@@ -1,4 +1,5 @@
 import { api, h, formatDateTime } from './shared.js';
+import { partnerMemberManagement } from './partnerMembers.js';
 
 const field = (id, label, control, hint) => h('div', { class: 'field' },
   h('label', { for: id }, label), control, hint ? h('span', { class: 'hint' }, hint) : null);
@@ -87,8 +88,9 @@ export function partnerAdministration() {
             await load();
           } catch (error) { output.textContent = error.message; change.disabled = false; }
         } }, partner.status === 'approved' ? 'Suspend partner' : 'Restore partner');
+        const members = partnerMemberManagement(partner, data.agencyId);
         list.append(h('li', {}, h('span', {}, h('strong', {}, partner.name),
-          ` · ${partner.id} · ${partner.partnerType.replaceAll('_', ' ')} · ${partner.status}`), change, output));
+          ` · ${partner.id} · ${partner.partnerType.replaceAll('_', ' ')} · ${partner.status}`), change, output, members));
       }
       content.replaceChildren(h('p', {}, 'Administrator-only agency access. Organization registration is not individual consent, staff approval of evidence, or a benefit determination.'),
         data.partners.length ? list : h('p', { role: 'status' }, 'No partners registered. Verify an organization and register its public key below.'),

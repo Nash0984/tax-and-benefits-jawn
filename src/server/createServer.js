@@ -10,6 +10,7 @@ import { createSyntheticPayrollAdapter } from '../income/employerRecordSource.js
 import { createCaseService } from '../cases/caseService.js';
 import { AppError } from '../errors.js';
 import { createPartnerService } from '../partners/partnerService.js';
+import { createPartnerMembershipService } from '../partners/partnerMembershipService.js';
 import { createPartnerEvaluationService } from '../rules/partnerEvaluationService.js';
 import { registerPartnerEvaluationRoutes } from './routes/partnerEvaluationRoutes.js';
 import { createProgramCaseService } from '../programs/programCaseService.js';
@@ -72,6 +73,7 @@ import { registerSupportRoutes } from './routes/supportRoutes.js';
 import { registerCaseRoutes } from './routes/caseRoutes.js';
 import { createJurisdictionIncomeRules } from '../rules/jurisdictionIncomeRules.js';
 import { registerEntryRoutes } from './routes/entryRoutes.js';
+import { registerPartnerMembershipRoutes } from './routes/partnerMembershipRoutes.js';
 import { registerDevelopmentPreview } from './developmentPreview.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
@@ -322,6 +324,7 @@ export function createServer({
     const programAccess = createStaffProgramAccess({ db: input.db, agencyId: profile.agencyId, clock });
     const partnerService = partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, clock, limits: partnerLimits, agencyId: profile.agencyId,
       isProgramCasePerson: programAccess.isProgramCasePerson }) : null;
+    const partnerMemberships = createPartnerMembershipService({ db: input.db, clock });
     const partnerEvaluations = partnerService ? createPartnerEvaluationService({
       db: input.db, agencyId: profile.agencyId, partners: partnerService, rules: partnerRules,
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, environment: profile.environment, clock,
@@ -373,6 +376,7 @@ export function createServer({
       jurisdictionIncomeRules,
       cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, jurisdictionIncomeRules, clock }),
       partners: partnerService,
+      partnerMemberships,
       partnerEvaluations,
       programCases,
       programAccess,
@@ -621,11 +625,12 @@ export function createServer({
   }
 
   const routes = [];
-  // access: 'staff' (the default, so a new route is closed until someone opens it), 'admin', 'public', or
+  // access: 'staff' (the default), 'admin', 'public', 'clerk', 'account', or
   // 'passwordChange' (a staff member who must still choose a new password).
   const route = (method, pattern, handler, access = 'staff') => routes.push({ method, pattern: new RegExp(`^${pattern}$`), handler, access });
   const publicRoute = (method, pattern, handler) => route(method, pattern, handler, 'public');
   const clerkRoute = (method, pattern, handler) => route(method, pattern, handler, 'clerk');
+  const accountRoute = (method, pattern, handler) => route(method, pattern, handler, 'account');
   const personRoute = (method, pattern, handler) => route(method, pattern, handler, 'person');
   const adminRoute = (method, pattern, handler) => route(method, pattern, handler, 'admin');
   const snapRoute = (method, pattern, handler, access = 'staff') => route(method, pattern, (match, request, user) => {
@@ -682,6 +687,17 @@ export function createServer({
     personCookie: PERSON_COOKIE, applicantCookie: APPLICANT_COOKIE, staffCookie: SESSION_COOKIE,
     sharedPreview: developmentPreview.isShared,
     sharedPolicyPublisher: (identity) => platformReferenceGrants?.find(identity),
+  });
+  registerPartnerMembershipRoutes({
+    publicRoute, accountRoute, adminRoute, agencies,
+    runtimeForRequest: () => requestScope.getStore(),
+    readJson, getVerifiedClerkEmail, clock,
+    limitSubmission: (request) => limitRequest(publicPosts, request),
+    limitInvitation: (request, actorKey, email) => {
+      limitRequest(staffInvitations, request, actorKey);
+      limitRequest(staffInvitationRecipients, request, createHash('sha256').update(email).digest('hex'));
+    },
+    limitClaim: (request) => limitRequest(signIns, request),
   });
   registerSupportRoutes({
     route,
@@ -1164,7 +1180,9 @@ export function createServer({
       return { status: 200, body: partnerApiSpec ?? {} };
     });
     publicRoute('POST', '/api/partner/records', async (_match, request) => ({ status: 201, body: partners.submitRecord(await readJson(request)) }));
-    adminRoute('GET', '/api/admin/partners', async () => ({ status: 200, body: partners.listPartners() }));
+    adminRoute('GET', '/api/admin/partners', async () => ({
+      status: 200, body: { ...partners.listPartners(), agencyId: currentRuntime().agencyId },
+    }));
     adminRoute('POST', '/api/admin/partners', async (_match, request, user) => ({ status: 201, body: partners.registerPartner(await readJson(request), user.displayName) }));
     adminRoute('POST', '/api/admin/partners/([A-Za-z0-9-]+)/status', async (match, request, user) => ({
       status: 200,
@@ -1250,6 +1268,10 @@ export function createServer({
       const person = personAuth.personForToken(readCookie(request, PERSON_COOKIE));
       if (!person) throw new AppError(401, 'person_sign_in_required', 'Sign in with your access code to continue.');
       return person;
+    }
+    if (access === 'account') {
+      if (!request.staffClerkId) throw new AppError(401, 'account_sign_in_required', 'Sign in to continue.');
+      return { clerkUserId: request.staffClerkId };
     }
     if (access === 'clerk') {
       if (!request.staffClerkId) throw new AppError(401, 'resident_sign_in_required', 'Sign in to your resident account to continue.');

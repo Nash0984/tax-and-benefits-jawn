@@ -14,3 +14,9 @@ The owner clarified that evidence verification is one broad service, not an inco
 **Why:** The product must support agencies with different operating models while retaining one coherent evidence and casework model.
 
 **How to apply:** Keep the shared evidence service separate from staff/applicant and partner interfaces, and keep external IEE connectors behind their own agency configuration. Do not require one channel or external connector just to use the others.
+
+Partner staff use individual Clerk accounts linked to an agency-approved partner organization. The organization's signing key is a separate control for verifying submitted evidence; it does not replace the staff member's identity or access authorization.
+
+**Why:** The owner explicitly approved individual partner accounts and clarified that the organization's key must not be the only control.
+
+**How to apply:** Human portal submissions require a signed-in account, active organization membership, and a valid organization signature. Keep the separate machine/API path organization-signed and do not treat that signature as a human login.

@@ -1,12 +1,12 @@
-// The partner portal. A partner loads a private key, reads a sign-in sheet, approves each row, and the page signs
-// and sends the approved rows. Nothing is sent until a person on the partner's staff approves the row.
+// The partner portal. A partner staff member selects an authorized organization, loads its private key, reviews a sheet, and signs
+// and sends the reviewed rows. Nothing is sent until partner staff confirm the submission.
 import { h, api, applyAgencyBranding } from './shared.js';
 import { buildRecord, exemptionProblems, importPrivateKey, newBatchId, readSheet, recordIdFor, rowProblems, signRecord } from './partnerImport.js';
 import { mountProgramEvidence } from './program-partner-submit.js';
 
 const HELD_BACK = new Set(['treatment_program']); // substance treatment records wait for legal review (42 CFR Part 2)
 
-const state = { partnerId: '', key: null, keyNotice: '', rules: null, rows: [], batchId: newBatchId(), nextLine: 1, confirmed: false, notice: '' };
+const state = { partnerId: '', memberships: [], key: null, keyNotice: '', rules: null, rows: [], batchId: newBatchId(), nextLine: 1, confirmed: false, notice: '' };
 const sections = document.getElementById('sections');
 const live = h('div', { 'aria-live': 'polite' });
 const reviewHost = h('div');
@@ -29,42 +29,59 @@ function addRow(row) {
   state.confirmed = false;
 }
 
-// Step 1: who is sending
+// Step 1: select an organization already linked to this person's account.
 function identitySection() {
   const status = h('p', { class: 'section-note', role: 'status' }, state.keyNotice || (state.key
-    ? 'Key loaded in this browser. It is not sent anywhere and is forgotten when you close the page.' : 'No key loaded.'));
-  const partnerId = h('input', { class: 'input', id: 'partner-id', name: 'partnerId', type: 'text', autocomplete: 'off', placeholder: 'food-bank-12' });
-  partnerId.addEventListener('input', () => { state.partnerId = partnerId.value.trim(); state.confirmed = false; render(); });
+    ? 'Organization key loaded in this tab. It is not uploaded. Clear it before leaving a shared device.' : 'No organization key loaded.'));
+  const partnerId = h('select', { class: 'input input-wide', id: 'partner-id', name: 'partnerId', required: true },
+    state.memberships.map((membership) => h('option', { value: membership.partnerId }, membership.partnerName)));
+  partnerId.value = state.partnerId;
   const keyFile = h('input', { class: 'input input-wide', id: 'key-file', type: 'file', accept: '.key,.pem,text/plain' });
+  partnerId.disabled = state.memberships.length < 2;
+  partnerId.addEventListener('change', () => {
+    if (partnerId.value === state.partnerId) return;
+    state.partnerId = partnerId.value;
+    state.key = null;
+    state.rows = [];
+    state.confirmed = false;
+    state.batchId = newBatchId();
+    state.nextLine = 1;
+    keyFile.value = '';
+    state.keyNotice = 'Organization changed. Load the matching organization signing key.';
+    status.textContent = state.keyNotice;
+    render();
+  });
   keyFile.addEventListener('change', async () => {
     state.key = null;
     state.keyNotice = '';
     state.confirmed = false;
     const file = keyFile.files[0];
-    if (!file) { status.textContent = 'No key loaded.'; render(); return; }
+    if (!file) { status.textContent = 'No organization key loaded.'; render(); return; }
     try {
       state.key = await importPrivateKey(await file.text());
-      status.textContent = 'Key loaded in this browser. It is not sent anywhere and is forgotten when you close the page.';
+      status.textContent = 'Organization key loaded in this tab. It is not uploaded. Clear it before leaving a shared device.';
     } catch (error) {
       state.keyNotice = error.message;
       status.textContent = error.message;
     }
     render();
   });
-  return h('section', { class: 'section' }, h('h2', {}, '1. Your organization'),
+  return h('section', { class: 'section' }, h('h2', {}, '1. Your partner organization'),
     h('div', { class: 'form-grid' },
-      field('partner-id', 'Partner ID', partnerId, 'The ID registered for your test organization.'),
-      field('key-file', 'Private key file', keyFile, 'The test .key file from partner-sign.js. This app holds the matching public key.')),
+      field('partner-id', 'Organization', partnerId, 'Only organizations that granted your account access appear here.'),
+      field('key-file', 'Organization signing key', keyFile, 'Use the private key provided by your organization. It signs evidence but does not sign you in.')),
     status, h('button', { type: 'button', class: 'button button-secondary', onclick: () => {
       state.key = null; state.keyNotice = ''; state.partnerId = ''; state.rows = []; state.confirmed = false;
-      keyFile.value = ''; partnerId.value = ''; status.textContent = 'Partner key and draft rows cleared from this page.'; render();
-    } }, 'Clear key and drafts'));
+      keyFile.value = ''; partnerId.value = state.memberships[0]?.partnerId ?? ''; state.partnerId = partnerId.value;
+      status.textContent = 'Organization key and page entries cleared.'; render();
+    } }, 'Clear key and page entries'));
 }
 
 // Step 2: the sheet
 function sheetSection() {
   const file = h('input', { class: 'input input-wide', id: 'sheet-file', type: 'file', accept: '.csv,text/csv' });
-  const note = h('p', { class: 'section-note', role: 'status' }, 'Columns: personId, month (YYYY-MM), activity, hours. Export a spreadsheet as CSV.');
+  const note = h('p', { class: 'section-note', role: 'status' },
+    'Choose a CSV with columns personId, month (YYYY-MM), activity and hours. It is read in this browser; rows are sent only after you review and confirm them.');
   file.addEventListener('change', async () => {
     const chosen = file.files[0];
     if (!chosen) return;
@@ -125,9 +142,12 @@ function reviewSection() {
   const rows = state.rows;
   const approvedRows = rows.filter((r) => r.approved && !r.result?.ok);
   const confirm = h('input', { type: 'checkbox', id: 'confirm', name: 'confirm', checked: state.confirmed });
-  confirm.addEventListener('change', () => { state.confirmed = confirm.checked; });
   const canSend = state.key && /^[A-Za-z0-9-]{3,64}$/.test(state.partnerId) && approvedRows.length > 0;
-  const sendButton = h('button', { class: 'button', type: 'button', disabled: !canSend }, `Sign and submit ${approvedRows.length} ${approvedRows.length === 1 ? 'row' : 'rows'} for review`);
+  const sendButton = h('button', { class: 'button', type: 'button', disabled: !canSend || !state.confirmed }, `Sign and submit ${approvedRows.length} ${approvedRows.length === 1 ? 'row' : 'rows'} for review`);
+  confirm.addEventListener('change', () => {
+    state.confirmed = confirm.checked;
+    sendButton.disabled = !canSend || !state.confirmed;
+  });
   const progress = h('p', { class: 'section-note', role: 'status' }, state.notice);
   sendButton.addEventListener('click', async () => {
     if (!confirm.checked) { progress.textContent = 'Tick the box to confirm these rows come from your own records and the people agreed to share them.'; return; }
@@ -137,7 +157,7 @@ function reviewSection() {
       try {
         const record = buildRecord({ partnerId: state.partnerId, row, recordId: recordIdFor(state.batchId, row.line), issuedAt: new Date().toISOString() });
         const body = await signRecord(state.key, record);
-        await api('/api/partner/records', { method: 'POST', body });
+        await api('/api/partner/portal/records', { method: 'POST', body });
         row.result = { ok: true, text: 'Recorded for staff review' };
       } catch (error) {
         if (error.code === 'rate_limited') {
@@ -169,7 +189,7 @@ function reviewSection() {
   const approveAll = h('button', { class: 'button button-secondary', type: 'button' }, 'Approve every row that passes');
   approveAll.addEventListener('click', () => { for (const row of rows) if (!row.result?.ok && problemsFor(row).length === 0) row.approved = true; render(); });
   return h('section', { class: 'section' }, h('h2', {}, '3. Review and submit for agency review'),
-    h('p', { class: 'section-note' }, 'Rows with a problem cannot be approved. Remove and re-enter a row, or fix the sheet and load it again. The platform checks the signature, partner type, consent and rules on every row. Acceptance only records evidence for staff review; it is not a final decision or official reporting through the agency’s state system.'),
+    h('p', { class: 'section-note' }, 'Rows with a problem cannot be approved. Remove and re-enter a row, or fix the sheet and load it again. The agency checks the organization signature, partner authority, consent and rules. Staff review the received evidence and make any final case decision.'),
     table,
     h('div', { class: 'button-row' }, approveAll),
     h('label', { class: 'check' }, confirm, 'These rows come from our own records, and the people named agreed to share them with us.'),
@@ -181,22 +201,62 @@ function render() {
   reviewHost.replaceChildren(reviewSection());
 }
 
-async function loadRules() {
-try {
-  const session = await api('/api/session');
-  applyAgencyBranding(session, { pageLabel: 'Partner portal' });
-  state.rules = await api('/api/partner/rules');
-  const activity = document.getElementById('h-activity');
-  if (activity) activity.replaceChildren(...state.rules.activities.map((a) => h('option', { value: a.code }, `${a.label} (${a.code})`)));
-  const exemption = document.getElementById('x-code');
-  if (exemption) exemption.replaceChildren(...state.rules.exemptions.filter((item) => !HELD_BACK.has(item.code)).map((item) => h('option', { value: item.code }, item.label)));
-  live.replaceChildren();
-} catch (error) {
-  live.replaceChildren(message('error', 'Could not load the rules', error.message),
-    h('button', { type: 'button', class: 'button button-secondary', onclick: async () => { await loadRules(); render(); } }, 'Retry loading rules'));
+async function loadPartnerPortal() {
+  const status = document.getElementById('partner-access-status');
+  const signOut = document.getElementById('partner-sign-out');
+  try {
+    const session = await api('/api/partner/session');
+    applyAgencyBranding(session, { pageLabel: 'Community partner portal' });
+    if (session.clerkSignedIn && signOut) {
+      signOut.hidden = false;
+      signOut.addEventListener('click', () => window.location.assign('/sign-out'), { once: true });
+    }
+    if (!session.agencyId) {
+      sections.replaceChildren(message('info', 'Open your agency’s partner link',
+        'Use the partner access link provided by the agency that invited your organization.'));
+      if (status) status.textContent = 'Your agency could not be identified from this address.';
+      return false;
+    }
+    if (!session.clerkSignedIn) {
+      const returnTo = encodeURIComponent('/partner.html');
+      sections.replaceChildren(message('info', 'Sign in to your partner account',
+        'Your partner account is separate from the organization signing key. Sign in with the account your agency invited.'),
+      h('a', { class: 'button', href: `/sign-in?redirect_url=${returnTo}` }, 'Sign in'));
+      if (status) status.textContent = 'Sign in is required before you can use partner services.';
+      return false;
+    }
+    if (session.partnerSignedIn !== true || !Array.isArray(session.partnerMemberships) || session.partnerMemberships.length === 0) {
+      const access = `/partner-access?agency=${encodeURIComponent(session.agencyId)}`;
+      sections.replaceChildren(message('warning', 'Partner access is not linked to this account',
+        'Ask the agency administrator to issue a one-time invitation for your verified work email.'),
+      h('a', { class: 'button button-secondary', href: access }, 'Accept an invitation'));
+      if (status) status.textContent = 'No partner organization is linked to this account.';
+      return false;
+    }
+    state.memberships = session.partnerMemberships;
+    state.partnerId = state.memberships[0].partnerId;
+    state.rules = await api('/api/partner/rules');
+    const activity = document.getElementById('h-activity');
+    if (activity) activity.replaceChildren(...state.rules.activities.map((a) => h('option', { value: a.code }, `${a.label} (${a.code})`)));
+    const exemption = document.getElementById('x-code');
+    if (exemption) exemption.replaceChildren(...state.rules.exemptions.filter((item) => !HELD_BACK.has(item.code)).map((item) => h('option', { value: item.code }, item.label)));
+    if (status) status.textContent = `Signed in for ${state.memberships.map((membership) => membership.partnerName).join(', ')}.`;
+    live.replaceChildren();
+    return true;
+  } catch (error) {
+    sections.replaceChildren(message('error', 'Partner services are unavailable', error.message),
+      h('button', { type: 'button', class: 'button button-secondary', onclick: async () => {
+        if (await loadPartnerPortal()) mountPartnerWorkspace();
+      } }, 'Retry'));
+    if (status) status.textContent = 'Partner account could not be checked.';
+    return false;
+  }
 }
+
+function mountPartnerWorkspace() {
+  sections.replaceChildren(identitySection(), sheetSection(), exemptionSection(), reviewHost, live);
+  render();
+  mountProgramEvidence(sections, () => ({ partnerId: state.partnerId, key: state.key }));
 }
-await loadRules();
-sections.replaceChildren(identitySection(), sheetSection(), exemptionSection(), reviewHost, live);
-render();
-mountProgramEvidence(sections, () => ({ partnerId: state.partnerId, key: state.key }));
+
+if (await loadPartnerPortal()) mountPartnerWorkspace();

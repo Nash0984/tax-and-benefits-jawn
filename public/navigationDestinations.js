@@ -58,11 +58,12 @@ export const DESTINATIONS = [
   { id: 'vita-test', href: '/vita-practice', title: 'VITA test workflow', audience: 'vita-test', section: 'test', showInEntry: false },
 ];
 
-export function entryDestinations(membership) {
-  const audiences = membership ? ['staff', ...(membership.role === 'admin' ? ['admin'] : [])]
-    : ['resident', 'partner'];
+export function entryDestinations(membership, partnerMemberships = []) {
+  const audiences = membership
+    ? ['staff', ...(membership.role === 'admin' ? ['admin'] : []), ...(partnerMemberships.length > 0 ? ['partner'] : [])]
+    : partnerMemberships.length > 0 ? ['partner'] : ['resident', 'partner'];
   return DESTINATIONS.filter((item) => item.showInEntry !== false
-    && (audiences.includes(item.audience) || item.id === 'directory'));
+    && (audiences.includes(item.audience) || (partnerMemberships.length === 0 && item.id === 'directory')));
 }
 
 export function navigationDestinations(session = {}, pathname = '/') {
@@ -82,7 +83,9 @@ export function navigationDestinations(session = {}, pathname = '/') {
     if (session.vitaPracticeAvailable === true && pathname === '/caseworker.html') audiences.push('vita-test');
   } else if (session.person) {
     audiences.push('resident');
-  } else if (!session.user && session.isPlatformOwner !== true) {
+  } else if (session.partnerMemberships?.length > 0) {
+    audiences.push('partner');
+  } else if (!session.user && session.isPlatformOwner !== true && session.clerkSignedIn !== true) {
     audiences.push('resident', 'partner');
   }
 

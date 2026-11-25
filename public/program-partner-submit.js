@@ -96,7 +96,7 @@ export function mountProgramEvidence(host, getSigningContext) {
     submit.textContent = 'Sending signed evidence…';
     feedback('Sending this signed record for staff review. It remains pending and does not update case facts.');
     try {
-      const result = await api('/api/partner/program-evidence', { method: 'POST', body: envelope });
+      const result = await api('/api/partner/portal/program-evidence', { method: 'POST', body: envelope });
       const reference = result?.record?.recordId || envelope.record.recordId;
       envelope = null;
       form.reset();

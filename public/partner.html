@@ -3,31 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Partner evidence</title>
+  <title>Community partner portal</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="banner">
     <div class="banner-inner">
-      <div class="banner-title" id="agency-title">Partner Portal</div>
-      <div class="banner-tools">
-        <a class="banner-link" href="/caseworker.html">Staff portal</a>
-        <a class="banner-link" href="/rules.html">Cited rules</a>
-        <a class="banner-link" href="/review.html">Partner review</a>
+      <div class="banner-title" id="agency-title">Community partner portal</div>
+      <div class="banner-tools" aria-label="Partner account">
+        <button class="usa-button usa-button--outline button button-secondary" id="partner-sign-out" type="button" hidden>Sign out</button>
       </div>
     </div>
   </header>
   <main class="tool-page" id="app">
-      <h1>Partner evidence and exemption review</h1>
-    <div class="message message-warning" role="note">
-      <strong>Use test records only</strong>
-      <p>Records are saved for staff review. Official state reporting follows the agency’s configured state-system workflow. Do not upload real attendance sheets, household information, or medical records.</p>
-    </div>
-    <p class="section-note">Upload a fabricated sign-in sheet, review each row, and submit eligible evidence for staff review. Your browser signs each record; the private key stays on your device.</p>
+      <h1>Submit evidence to your agency</h1>
+    <p class="section-note" role="status" id="partner-access-status">Checking your partner account and organization access…</p>
     <div class="message message-info">
-      <strong>What a partner can send</strong>
-      <p>A record can add hours or show an exemption. It cannot report that someone failed a requirement. The workflow checks the person's consent before accepting evidence. Acceptance here is not a government eligibility decision or proof of state receipt.</p>
+      <strong>Your account and organization are separate controls</strong>
+      <p>Sign in with your individual partner account. It is linked to the organizations that invited you. The organization’s signing key separately verifies evidence submissions; it does not replace your account sign-in.</p>
+    </div>
+    <div class="message message-info">
+      <strong>What happens after submission</strong>
+      <p>The agency records consented evidence for authorized staff review. Staff review the evidence and make any final case decision. Enter only information the agency requested and keep sensitive details to the minimum needed.</p>
     </div>
     <div id="sections"></div>
   </main>

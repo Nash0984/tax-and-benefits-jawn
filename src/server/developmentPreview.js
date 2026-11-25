@@ -6,8 +6,8 @@ export const DEVELOPMENT_SCOPE_COOKIE = 'jawn_development_agency';
 const LIFETIME_SECONDS = 60 * 60;
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 
-// A development routing context is NOT a staff, applicant or partner grant.
-// Every API still performs its existing authentication against the selected DB.
+// A development routing context only selects an agency runtime. It is not a
+// staff, resident or partner grant; every API checks that role in the selected agency.
 export function createDevelopmentPreviewStorage({ db, clock = () => new Date() }) {
   db.exec(`CREATE TABLE IF NOT EXISTS development_agency_context (
     token_hash TEXT PRIMARY KEY, agency_id TEXT NOT NULL, hostname TEXT NOT NULL,
@@ -39,7 +39,8 @@ export function registerDevelopmentPreview({
   const isShared = (request) => enabled
     && neutralHostnames.includes(normalizeHostHeader(request.headers.host));
   const assignments = (request) => request.staffClerkId && !platformIdentity(request)
-    ? [...agencies.values()].filter((agency) => agency.staffAuth.userForClerkId(request.staffClerkId))
+    ? [...agencies.values()].filter((agency) => agency.staffAuth.userForClerkId(request.staffClerkId)
+      || agency.partnerMemberships?.hasAnyMembership(request.staffClerkId))
     : [];
   const synthetic = (agency) => agency?.profile.environment === 'synthetic';
   if (enabled) {

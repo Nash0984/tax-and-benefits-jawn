@@ -210,12 +210,12 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
     if (!valid) throw reject(401, 'bad_signature', 'The signature does not match this record and partner key.');
   }
 
-  function rejectAndLog(error, record) {
+  function rejectAndLog(error, record, actor = null) {
     const partnerId = claimedPartner(record);
     const seen = refusalLog.hit(partnerId);
     if (seen.allowed) {
       appendAudit(db, {
-        actor: `partner:${partnerId}`,
+        actor: actor ?? `partner:${partnerId}`,
         event: 'partner.record_rejected',
         details: { reason: error.code, recordId: typeof record?.recordId === 'string' ? record.recordId.slice(0, 64) : null },
         at: now(),
@@ -228,11 +228,15 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
 
   // Accepts one signed record from a partner. Every check runs on the server; nothing the partner says is trusted
   // until the signature, the partner's approval, its type and the person's consent all pass.
-  function submitRecord({ record, signature }) {
+  function submitRecord({ record, signature }, actor = null) {
     const claimed = claimedPartner(record);
+    if (actor !== null && (typeof actor !== 'string' || !/^partner_member:user_[A-Za-z0-9]{1,100}$/.test(actor))) {
+      throw new TypeError('A partner member audit identity must be a verified Clerk user ID.');
+    }
+    const auditActor = actor ?? `partner:${claimed}`;
     const turn = attempts.hit(claimed);
     if (!turn.allowed) {
-      if (turn.count === turn.limit + 1) appendAudit(db, { actor: `partner:${claimed}`, event: 'partner.rate_limited', details: { perMinute: turn.limit }, at: now() });
+      if (turn.count === turn.limit + 1) appendAudit(db, { actor: auditActor, event: 'partner.rate_limited', details: { perMinute: turn.limit }, at: now() });
       throw new AppError(429, 'rate_limited', `Too many records a minute from this partner. Wait ${turn.retryAfterSeconds} seconds, then send again. Records already accepted are not repeated.`, { retryAfterSeconds: turn.retryAfterSeconds });
     }
     let rule;
@@ -263,7 +267,7 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
         if (old.superseded_by) throw reject(409, 'already_replaced', 'That record was already replaced.');
       }
     } catch (error) {
-      if (error instanceof AppError) throw rejectAndLog(error, record);
+      if (error instanceof AppError) throw rejectAndLog(error, record, actor);
       throw error;
     }
 
@@ -292,7 +296,7 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
         record.replaces ?? null,
       );
       appendAudit(db, {
-        actor: `partner:${record.partnerId}`,
+        actor: auditActor,
         event: 'partner.record_accepted',
         details: { recordId: record.recordId, personId: record.personId, recordType: record.recordType, replaces: record.replaces ?? null, citation: rule.citation },
         at: receivedAt,

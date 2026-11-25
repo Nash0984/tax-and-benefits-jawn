@@ -65,6 +65,18 @@ test('shared preview selection never grants staff access and verified staff stay
   assert.equal((await app.call('/api/session?agencyId=oregon-demo', {
     headers: { 'x-forwarded-host': 'oregon-demo.localhost' },
   })).json.agencyId, 'california-demo');
+  const partnerDb = app.agencyDbs.get('california-demo');
+  partnerDb.prepare(`INSERT INTO partners (id, name, partner_type, public_key_pem, status, registered_at)
+    VALUES ('food-bank-ca', 'California Food Bank', 'volunteer_site', 'public-key', 'approved', '2026-01-01T00:00:00.000Z')`).run();
+  partnerDb.prepare(`INSERT INTO partner_memberships
+    (id, partner_id, clerk_user_id, display_name, status, invited_at, joined_at)
+    VALUES ('partner-member-ca', 'food-bank-ca', 'user_Partner', 'Partner Staff', 'active',
+      '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z')`).run();
+  identity = 'user_Partner';
+  const partnerSession = await app.call('/api/partner/session');
+  assert.equal(partnerSession.json.agencyId, 'california-demo');
+  assert.equal(partnerSession.json.partnerMemberships[0].partnerId, 'food-bank-ca');
+  assert.equal((await app.call('/api/cases')).status, 403, 'partner access does not create staff access');
   identity = 'user_Unassigned';
   assert.equal((await app.call('/api/session', { as: cookie })).json.agencyId, null);
   assert.equal((await app.call('/api/cases', { as: cookie })).status, 403);

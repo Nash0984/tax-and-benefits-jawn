@@ -20,8 +20,11 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
     if (!partner || partner.status !== 'approved') throw reject(403, 'program_partner_unavailable', 'The partner is not approved for this agency.');
     if (!consentActive(row, partner.id)) throw reject(403, 'program_partner_consent_required', 'Current program-case consent for this partner is required.');
   }
-  function submit(body) {
+  function submit(body, actor = null) {
     if (environment !== 'synthetic') throw reject(409, 'program_processing_authority_required', 'This development evidence channel accepts synthetic records only.');
+    if (actor !== null && (typeof actor !== 'string' || !/^partner_member:user_[A-Za-z0-9]{1,100}$/.test(actor))) {
+      throw new TypeError('A partner member audit identity must be a verified Clerk user ID.');
+    }
     exactProgramInput(body, ['record', 'signature']);
     const { record, signature } = body;
     exactProgramInput(record, ['schemaVersion', 'recordId', 'partnerId', 'caseId', 'programCode', 'jurisdictionCode',
@@ -55,6 +58,9 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
     const prior = db.prepare('SELECT id,record_hash,case_id FROM program_case_partner_evidence WHERE agency_id=? AND partner_id=? AND record_id=?').get(agencyId, record.partnerId, record.recordId);
     if (prior) {
       if (prior.record_hash !== hash || prior.case_id !== row.id) throw reject(409, 'program_evidence_duplicate_conflict', 'That record identifier is already bound to different evidence.');
+      if (actor) withTransaction(db, () => store.audit(actor, 'program.partner_evidence_resent', row, {
+        evidenceId: prior.id, recordHash: hash, status: 'retained',
+      }));
       return { id: prior.id, accepted: true, duplicate: true, status: 'retained' };
     }
     const id = randomUUID();
@@ -62,7 +68,7 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
       db.prepare(`INSERT INTO program_case_partner_evidence(id,agency_id,case_id,partner_id,record_id,record_json,record_hash,signature,created_at)
         VALUES(?,?,?,?,?,?,?,?,?)`).run(id, agencyId, row.id, record.partnerId, record.recordId, JSON.stringify(record), hash, signature, store.now());
       db.prepare("UPDATE program_cases SET state='draft',decision_json=NULL,attestation_json=NULL,version=version+1,updated_at=? WHERE id=? AND agency_id=?").run(store.now(), row.id, agencyId);
-      store.audit(`partner:${partner.id}`, 'program.partner_evidence_received', row, { evidenceId: id, recordHash: hash, status: 'pending' });
+      store.audit(actor ?? `partner:${partner.id}`, 'program.partner_evidence_received', row, { evidenceId: id, recordHash: hash, status: 'pending' });
     });
     return { id, accepted: true, duplicate: false, status: 'pending', applied: false };
   }
