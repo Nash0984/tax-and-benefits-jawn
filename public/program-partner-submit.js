@@ -14,6 +14,7 @@ const validDate = (value) => {
 
 export function mountProgramEvidence(host, getSigningContext) {
   const caseId = h('input', { class: 'input input-wide', id: 'program-evidence-case', required: true, autocomplete: 'off' });
+  const consentReference = h('input', { class: 'input input-wide', id: 'program-evidence-consent', autocomplete: 'off', maxlength: '36' });
   const programCode = h('input', { class: 'input input-wide', id: 'program-evidence-program', required: true, autocomplete: 'off' });
   const jurisdictionCode = h('input', { class: 'input input-wide', id: 'program-evidence-jurisdiction', required: true, autocomplete: 'off' });
   const evidenceType = h('select', { class: 'input input-wide', id: 'program-evidence-type', required: true },
@@ -31,6 +32,8 @@ export function mountProgramEvidence(host, getSigningContext) {
   const form = h('form', { class: 'disclosure-body' },
     h('div', { class: 'form-grid' },
       field('program-evidence-case', 'Case ID', caseId, 'Copy the UUID from the case worksheet.'),
+      field('program-evidence-consent', 'Consent reference (optional)', consentReference,
+        'Use the reference shared by the resident. If supplied, it must match their active grant to this organization.'),
       field('program-evidence-program', 'Program code', programCode, 'Use the exact programCode from the case worksheet.'),
       field('program-evidence-jurisdiction', 'Jurisdiction code', jurisdictionCode, 'Use the exact jurisdictionCode from the case worksheet.'),
       field('program-evidence-type', 'Evidence type', evidenceType),
@@ -43,9 +46,9 @@ export function mountProgramEvidence(host, getSigningContext) {
   let sending = false;
 
   const lockFields = (locked) => {
-    for (const control of [caseId, programCode, jurisdictionCode, evidenceType, evidenceCode, observedOn, assertions]) control.disabled = locked;
+    for (const control of [caseId, consentReference, programCode, jurisdictionCode, evidenceType, evidenceCode, observedOn, assertions]) control.disabled = locked;
   };
-  for (const control of [caseId, programCode, jurisdictionCode, evidenceType, evidenceCode, observedOn, assertions]) {
+  for (const control of [caseId, consentReference, programCode, jurisdictionCode, evidenceType, evidenceCode, observedOn, assertions]) {
     control.addEventListener('input', () => { if (!envelope && !sending) feedback(''); });
     control.addEventListener('change', () => { if (!envelope && !sending) feedback(''); });
   }
@@ -84,6 +87,7 @@ export function mountProgramEvidence(host, getSigningContext) {
         issuedAt: new Date().toISOString(),
         assertions: parsedAssertions,
       };
+      if (consentReference.value.trim()) record.consentReference = consentReference.value.trim();
       try {
         envelope = await signRecord(signing.key, record);
       } catch (error) {
@@ -100,6 +104,7 @@ export function mountProgramEvidence(host, getSigningContext) {
       const reference = result?.record?.recordId || envelope.record.recordId;
       envelope = null;
       form.reset();
+      consentReference.value = '';
       assertions.value = '{}';
       lockFields(false);
       submit.textContent = 'Sign and submit program evidence';

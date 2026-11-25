@@ -55,9 +55,24 @@ function consentRow(consent, refresh) {
       out.replaceChildren(note('error', 'Not saved', error.message));
     }
   });
+  const referenceStatus = h('span', { class: 'section-note', role: 'status', 'aria-live': 'polite' });
+  const copyReference = h('button', { type: 'button', class: 'button button-secondary' }, 'Copy consent reference');
+  copyReference.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(consent.consentReference);
+      referenceStatus.textContent = 'Reference copied. Share it with this organization once; connected submissions can reuse it.';
+    } catch {
+      referenceStatus.textContent = `Copy is unavailable. Your consent reference is ${consent.consentReference}.`;
+    }
+  });
+  const reference = live ? h('div', { class: 'field' },
+    h('strong', {}, 'Consent reference'),
+    h('code', {}, consent.consentReference),
+    h('p', { class: 'hint' }, 'This identifies your active grant. It does not authorize a partner on its own; the partner must still be approved and sign each submission.'),
+    copyReference, referenceStatus) : null;
   return h('li', {}, h('span', {}, h('strong', {}, consent.partnerName), ' ', h('span', { class: `chip ${status[0]}` }, status[1]),
     h('br'), h('span', { class: 'section-note' }, consent.status === 'revoked' ? `You stopped sharing on ${day(consent.revokedAt)}.` : live ? `Until ${day(consent.expiresAt)}.` : `Ended ${day(consent.expiresAt)}.`)),
-    action, out);
+    reference, action, out);
 }
 
 function shareForm(partners, consents, refresh) {
@@ -87,7 +102,7 @@ async function showConsents() {
   const refresh = showConsents;
   app.replaceChildren(h('h1', {}, 'Who can send your information'),
     h('p', { class: 'section-note' }, `Person ID ${view.personId}.`),
-    note('info', 'What an organization can send', 'Only your work hours or the kind of exemption you have, with dates. Never a diagnosis, and never anything that says you did not meet a rule. You can stop at any time, and each yes ends on its own.'),
+    note('info', 'What an organization can send', 'The agency decides what each organization may submit under its program and jurisdiction rules. Agency staff review submissions before they can affect a case; the organization does not decide eligibility. You can stop sharing at any time.'),
     h('h2', {}, 'Your choices'),
     view.consents.length === 0 ? h('p', { class: 'section-note' }, 'You have not said yes to any organization yet.') : h('ul', { class: 'file-list' }, view.consents.map((consent) => consentRow(consent, refresh))),
     h('h2', {}, 'Share with another organization'),

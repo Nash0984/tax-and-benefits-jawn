@@ -16,9 +16,14 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
     return db.prepare(`SELECT 1 FROM partner_consents WHERE person_id=? AND partner_id=? AND revoked_at IS NULL
       AND (expires_at IS NULL OR expires_at>?)`).get(row.person_id, partnerId, store.now());
   }
-  function authorize(row, partner) {
+  function authorize(row, partner, consentReference) {
     if (!partner || partner.status !== 'approved') throw reject(403, 'program_partner_unavailable', 'The partner is not approved for this agency.');
-    if (!consentActive(row, partner.id)) throw reject(403, 'program_partner_consent_required', 'Current program-case consent for this partner is required.');
+    const consent = consentReference
+      ? db.prepare(`SELECT 1 FROM partner_consents WHERE person_id=? AND partner_id=? AND consent_reference=?
+          AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at>?)`)
+        .get(row.person_id, partner.id, consentReference, store.now())
+      : consentActive(row, partner.id);
+    if (!consent) throw reject(403, 'program_partner_consent_required', 'Current consent for this person and partner is required.');
   }
   function federalSnapPartnerRule(row, record) {
     const code = row.program_code.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
@@ -42,7 +47,7 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
     exactProgramInput(body, ['record', 'signature']);
     const { record, signature } = body;
     exactProgramInput(record, ['schemaVersion', 'recordId', 'partnerId', 'caseId', 'programCode', 'jurisdictionCode',
-      'evidenceType', 'evidenceCode', 'observedOn', 'issuedAt', 'assertions']);
+      'evidenceType', 'evidenceCode', 'observedOn', 'issuedAt', 'assertions', 'consentReference']);
     if (!limiter.hit(String(record.partnerId).slice(0, 64)).allowed) throw reject(429, 'program_partner_rate_limited', 'Wait a minute before sending more records.');
     if (record.schemaVersion !== 'program-evidence-v1' || !ID.test(record.recordId ?? '') || !ID.test(record.partnerId ?? '')
       || typeof record.caseId !== 'string' || !/^[a-f0-9-]{36}$/.test(record.caseId)
@@ -52,6 +57,11 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
       || !Number.isFinite(Date.parse(record.observedOn)) || new Date(record.observedOn).toISOString().slice(0, 10) !== record.observedOn
       || typeof record.issuedAt !== 'string' || !Number.isFinite(Date.parse(record.issuedAt))
       || Math.abs(clock().getTime() - Date.parse(record.issuedAt)) > 300000) throw reject(400, 'invalid_program_evidence', 'Use the program evidence schema and current timestamp.');
+    if (record.consentReference !== undefined
+      && (typeof record.consentReference !== 'string'
+        || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(record.consentReference))) {
+      throw reject(400, 'invalid_program_evidence', 'Use the consent reference shown in the person’s consent record.');
+    }
     const row = store.find(record.caseId);
     if (record.programCode !== row.program_code || record.jurisdictionCode !== row.jurisdiction_code) throw reject(409, 'program_evidence_scope_mismatch', 'Evidence must name exactly this case’s program and jurisdiction.');
     const partner = db.prepare('SELECT * FROM partners WHERE id=?').get(record.partnerId);
@@ -59,7 +69,7 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
     let valid = false;
     try { valid = verify(null, Buffer.from(canonicalJson(record)), createPublicKey(partner.public_key_pem), Buffer.from(signature, 'base64')); } catch { /* reject below */ }
     if (!valid) throw reject(401, 'bad_signature', 'The signature does not match this record.');
-    authorize(row, partner);
+    authorize(row, partner, record.consentReference);
     const applicableRule = federalSnapPartnerRule(row, record);
     if (applicableRule && !applicableRule.partnerTypes.includes(partner.partner_type)) {
       throw reject(403, 'not_allowed_for_partner_type',
@@ -102,7 +112,7 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
       throw reject(400, 'invalid_program_evidence_review', 'Record an approval or decline, an application choice, and a reason of 10–1500 characters.');
     }
     const partner = db.prepare('SELECT * FROM partners WHERE id=?').get(item.partner_id);
-    if (body.status === 'approved') authorize(row, partner);
+    if (body.status === 'approved') authorize(row, partner, JSON.parse(item.record_json).consentReference);
     const record = JSON.parse(item.record_json);
     const actor = `staff:${user.id}`;
     const reviewValue = { status: body.status, applied: body.applyAssertions, note: body.note.trim(), actor, at: store.now() };

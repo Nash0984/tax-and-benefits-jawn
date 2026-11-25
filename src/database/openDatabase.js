@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
+import { randomUUID } from 'node:crypto';
 import { SUPPORT_SCHEMA } from '../support/supportSchema.js';
 import { PARTNER_EVALUATION_SCHEMA } from '../rules/partnerEvaluationSchema.js';
 import { PARTNER_MEMBERSHIP_SCHEMA } from '../partners/partnerMembershipSchema.js';
@@ -296,6 +297,7 @@ CREATE TABLE IF NOT EXISTS partner_consents (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   person_id TEXT NOT NULL,
   partner_id TEXT NOT NULL REFERENCES partners (id),
+  consent_reference TEXT NOT NULL,
   granted_at TEXT NOT NULL,
   expires_at TEXT,
   revoked_at TEXT
@@ -528,6 +530,16 @@ function addConsentExpiry(db) {
   }
 }
 
+function addPartnerConsentReferences(db) {
+  const columns = new Set(db.prepare('PRAGMA table_info(partner_consents)').all().map((column) => column.name));
+  if (!columns.has('consent_reference')) db.exec('ALTER TABLE partner_consents ADD COLUMN consent_reference TEXT');
+  const update = db.prepare('UPDATE partner_consents SET consent_reference = ? WHERE id = ? AND consent_reference IS NULL');
+  for (const row of db.prepare('SELECT id FROM partner_consents WHERE consent_reference IS NULL').all()) {
+    update.run(randomUUID(), row.id);
+  }
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS partner_consents_reference ON partner_consents(consent_reference)');
+}
+
 function addIncomeConsentProviderColumns(db) {
   const columns = db.prepare('PRAGMA table_info(income_consents)').all().map((column) => column.name);
   if (!columns.includes('provider_id')) db.exec('ALTER TABLE income_consents ADD COLUMN provider_id TEXT');
@@ -573,6 +585,7 @@ export function openDatabase(path) {
   migrateBenefitInterviewSchema(db);
   addReviewColumns(db);
   addConsentExpiry(db);
+  addPartnerConsentReferences(db);
   addIncomeConsentProviderColumns(db);
   addSupportInboundColumns(db);
   addDocumentRetentionColumns(db);

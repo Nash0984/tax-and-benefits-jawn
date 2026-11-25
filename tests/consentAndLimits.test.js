@@ -134,8 +134,12 @@ test('a database made before consent expiry gives each old consent one year from
     old.close();
     const db = openDatabase(path);
     assert.equal(db.prepare('SELECT expires_at FROM partner_consents').get().expires_at, '2027-03-10T12:00:00.000Z');
+    const reference = db.prepare('SELECT consent_reference FROM partner_consents').get().consent_reference;
+    assert.match(reference, /^[0-9a-f-]{36}$/i);
     db.close();
-    openDatabase(path).close();
+    const reopened = openDatabase(path);
+    assert.equal(reopened.prepare('SELECT consent_reference FROM partner_consents').get().consent_reference, reference);
+    reopened.close();
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

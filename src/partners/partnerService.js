@@ -1,4 +1,4 @@
-import { createPublicKey, verify } from 'node:crypto';
+import { createPublicKey, randomUUID, verify } from 'node:crypto';
 import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
@@ -135,18 +135,23 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
     requireId(partnerId, 'Partner ID');
     if (!db.prepare('SELECT 1 FROM partners WHERE id = ?').get(partnerId)) throw reject(404, 'partner_not_found', 'That partner is not registered.');
     const end = consentEnd(expiresOn);
-    const active = db.prepare(`SELECT id, expires_at FROM partner_consents WHERE person_id = ? AND partner_id = ? AND ${ACTIVE_CONSENT}`).get(personId, partnerId, now());
-    if (active && expiresOn === undefined) return { personId, partnerId, active: true, expiresAt: active.expires_at };
+    const active = db.prepare(`SELECT id, expires_at, consent_reference FROM partner_consents WHERE person_id = ? AND partner_id = ? AND ${ACTIVE_CONSENT}`).get(personId, partnerId, now());
+    if (active && expiresOn === undefined) {
+      return { personId, partnerId, active: true, expiresAt: active.expires_at, consentReference: active.consent_reference };
+    }
     return withTransaction(db, () => {
       const at = now();
       if (active) {
         db.prepare('UPDATE partner_consents SET expires_at = ? WHERE id = ?').run(end, active.id);
         appendAudit(db, { actor, event: 'consent.expiry_changed', details: { personId, partnerId, expiresAt: end, via }, at });
       } else {
-        db.prepare('INSERT INTO partner_consents (person_id, partner_id, granted_at, expires_at) VALUES (?, ?, ?, ?)').run(personId, partnerId, at, end);
+        db.prepare('INSERT INTO partner_consents (person_id, partner_id, consent_reference, granted_at, expires_at) VALUES (?, ?, ?, ?, ?)')
+          .run(personId, partnerId, randomUUID(), at, end);
         appendAudit(db, { actor, event: 'consent.granted', details: { personId, partnerId, expiresAt: end, via }, at });
       }
-      return { personId, partnerId, active: true, expiresAt: end };
+      const current = db.prepare(`SELECT consent_reference FROM partner_consents WHERE person_id = ? AND partner_id = ? AND ${ACTIVE_CONSENT}`)
+        .get(personId, partnerId, at);
+      return { personId, partnerId, active: true, expiresAt: end, consentReference: current.consent_reference };
     });
   }
 
@@ -170,6 +175,9 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
     requireId(record.partnerId, 'partnerId');
     requireId(record.personId, 'personId');
     if (record.replaces !== undefined) requireId(record.replaces, 'replaces');
+    if (record.consentReference !== undefined && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(record.consentReference)) {
+      throw reject(400, 'invalid_value', 'consentReference must be a consent reference issued by this agency.');
+    }
     const issued = new Date(record.issuedAt ?? '');
     if (Number.isNaN(issued.getTime())) throw reject(400, 'invalid_value', 'issuedAt must be a date and time.');
     if (issued.getTime() > clock().getTime() + ALLOWED_CLOCK_SKEW_MS) throw reject(400, 'issued_in_future', 'issuedAt is in the future.');
@@ -251,7 +259,11 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
       if (!rule.allowedTypes.includes(partner.partner_type)) {
         throw reject(403, 'not_allowed_for_partner_type', `A ${partner.partner_type} partner cannot send this kind of record.`);
       }
-      const consent = db.prepare(`SELECT 1 FROM partner_consents WHERE person_id = ? AND partner_id = ? AND ${ACTIVE_CONSENT}`).get(record.personId, record.partnerId, now());
+      const consent = record.consentReference
+        ? db.prepare(`SELECT 1 FROM partner_consents WHERE person_id = ? AND partner_id = ? AND consent_reference = ? AND ${ACTIVE_CONSENT}`)
+          .get(record.personId, record.partnerId, record.consentReference, now())
+        : db.prepare(`SELECT 1 FROM partner_consents WHERE person_id = ? AND partner_id = ? AND ${ACTIVE_CONSENT}`)
+          .get(record.personId, record.partnerId, now());
       if (!consent) {
         const last = db.prepare('SELECT revoked_at, expires_at FROM partner_consents WHERE person_id = ? AND partner_id = ? ORDER BY id DESC LIMIT 1').get(record.personId, record.partnerId);
         if (last && last.revoked_at === null) throw reject(403, 'consent_expired', `This person's consent for this partner ended on ${String(last.expires_at).slice(0, 10)}. They need to give it again.`);
@@ -438,7 +450,8 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
       if (row.revoked_at !== null) status = 'revoked';
       else if (!(row.expires_at > at)) status = 'expired';
       else if (row.expires_at <= soon) status = 'ending_soon';
-      return { personId, partnerId: row.partner_id, partnerName: row.partner_name, grantedAt: row.granted_at, expiresAt: row.expires_at, revokedAt: row.revoked_at, status };
+      return { personId, partnerId: row.partner_id, partnerName: row.partner_name, consentReference: row.consent_reference,
+        grantedAt: row.granted_at, expiresAt: row.expires_at, revokedAt: row.revoked_at, status };
     });
   }
 

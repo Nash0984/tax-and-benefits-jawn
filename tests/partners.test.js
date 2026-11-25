@@ -59,6 +59,7 @@ describe('ABAWD partner records API', () => {
   const foodBank = makePartnerKeys();
   const clinic = makePartnerKeys();
   const stranger = makePartnerKeys();
+  let foodBankConsent;
 
   before(async () => {
     app = await startTestServer();
@@ -73,8 +74,10 @@ describe('ABAWD partner records API', () => {
       assert.equal(status, 201);
     }
     for (const partnerId of ['food-bank-1', 'clinic-1']) {
-      const { status } = await app.call('/api/consents', { method: 'POST', body: { personId: 'person-100', partnerId } });
+      const result = await app.call('/api/consents', { method: 'POST', body: { personId: 'person-100', partnerId } });
+      const { status } = result;
       assert.equal(status, 201);
+      if (partnerId === 'food-bank-1') foodBankConsent = result.json;
     }
   });
   after(async () => {
@@ -94,6 +97,18 @@ describe('ABAWD partner records API', () => {
     assert.equal(status, 201);
     assert.equal(json.accepted, true);
     assert.match(json.citation, /273\.24/);
+  });
+
+  test('a signed record can reference the matching active grant, but not another grant', async () => {
+    assert.match(foodBankConsent.consentReference, /^[0-9a-f-]{36}$/i);
+    const valid = signed(hoursRecord('food-bank-1', 'person-100', '2026-06', 48, 'volunteer', {
+      consentReference: foodBankConsent.consentReference,
+    }), foodBank.privateKey);
+    assert.equal((await send(valid)).status, 201);
+    const wrong = signed(hoursRecord('food-bank-1', 'person-100', '2026-06', 47, 'volunteer', {
+      consentReference: '00000000-0000-4000-8000-000000000000',
+    }), foodBank.privateKey);
+    assert.equal((await send(wrong)).status, 403);
   });
 
   test('a record signed with the wrong key is refused', async () => {

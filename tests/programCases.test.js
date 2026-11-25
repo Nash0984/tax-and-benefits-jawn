@@ -169,16 +169,24 @@ test('signed partner evidence enters the agency review queue and changes only af
   const envelope = (value) => ({ record: value, signature: sign(null, Buffer.from(canonicalJson(value)), keys.privateKey).toString('base64') });
   const send = (value) => app.call('/api/partner/program-evidence', { method: 'POST', anonymous: true, body: envelope(value) });
   assert.equal((await send(record)).status, 403);
-  assert.equal((await app.call('/api/consents', { method: 'POST', body: { personId: view.personId, partnerId } })).status, 201);
+  const consent = await app.call('/api/consents', { method: 'POST', body: { personId: view.personId, partnerId } });
+  assert.equal(consent.status, 201);
+  assert.match(consent.json.consentReference, /^[0-9a-f-]{36}$/i);
   assert.equal((await send({ ...record, programCode: 'SNAP' })).status, 409);
   assert.equal((await send({ ...record, assertions: { federalPovertyLevel: 999999 } })).status, 400);
+  assert.equal((await send({ ...record, consentReference: '00000000-0000-4000-8000-000000000000' })).status, 403,
+    'an unrelated reference cannot reuse another grant');
   assert.equal((await app.call('/api/partner/program-evidence', { method: 'POST', anonymous: true, body: {
     ...envelope(record), record: { ...record, assertions: { magiIncome: 1 } },
   } })).status, 401);
-  const received = await send(record);
+  const referencedRecord = { ...record, consentReference: consent.json.consentReference };
+  const received = await send(referencedRecord);
   assert.equal(received.status, 201, received.text);
   assert.equal(received.json.applied, false);
-  assert.equal((await send(record)).json.duplicate, true);
+  assert.equal((await send(referencedRecord)).json.duplicate, true);
+  const resident = await app.personSession(view.personId);
+  const consentView = await app.call('/api/person/consents', { as: resident.cookie });
+  assert.equal(consentView.json.consents[0].consentReference, consent.json.consentReference);
   view = (await app.call(path)).json;
   assert.deepEqual(view.facts, {});
   const pendingQueue = await app.call('/api/program-cases?evidenceReview=pending');
@@ -213,6 +221,8 @@ test('signed partner evidence enters the agency review queue and changes only af
   assert.equal(evaluated.status, 200, evaluated.text);
   assert.equal(evaluated.json.history[0].inputSnapshot.partnerEvidence[0].recordHash, view.partnerEvidence[0].recordHash);
   assert.equal((await app.call('/api/consents/revoke', { method: 'POST', body: { personId: view.personId, partnerId } })).status, 200);
+  assert.equal((await send({ ...referencedRecord, recordId: randomUUID() })).status, 403,
+    'revoking the grant blocks later submissions that cite its reference');
   const afterRevocation = (await app.call(path)).json;
   assert.equal(afterRevocation.history[0].current, false, 'authorization changes make prior evaluation stale without deleting evidence');
   assert.equal((await app.call(`${path}/decision`, { method: 'POST', body: { version: afterRevocation.version,

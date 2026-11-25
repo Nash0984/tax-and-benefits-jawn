@@ -59,9 +59,9 @@ Legal and operational actor roles, including community-partner categories, are r
 
 Do not prepopulate fixed jurisdiction agencies, separate local databases, or startup accounts/cases by default; the owner directed their removal. This does not decide whether agency-scoped accounts, access checks, or another storage model remain. Evaluate each against the platform mission and recognized practice, not its current frontend or backend location, and bring unsupported choices to the owner.
 
-**Why:** The owner later directed removal of the preloaded agency profiles, their separate files, generated accounts/cases, and startup sample setup because they obscured the actual product state. This supersedes the earlier direction to keep at least ten jurisdiction-based sample agencies.
+**Why:** The owner later directed removal of the preloaded agency profiles, their separate files, generated accounts/cases, and startup sample setup because they obscured the actual product state. This supersedes the earlier direction to keep at least ten jurisdiction-based sample agencies. The owner also corrected the framing when code only confirmed a previously established boundary.
 
-**How to apply:** Do not recreate those fixtures without renewed owner approval. Keep the mission requirement for correct agency and program access separate from the decision about how tenants are routed or stored. Do not treat a profile count, local database file, or startup seed as customer onboarding or proof of working agency service.
+**How to apply:** Do not recreate those fixtures without renewed owner approval. Keep the mission requirement for correct agency and program access separate from the decision about how tenants are routed or stored. Do not treat a profile count, local database file, or startup seed as customer onboarding or proof of working agency service. Treat documented boundary decisions as established context; source-code confirmation is verification, not a new discovery, and report it that way.
 
 Do not derive state categorical-income tables from rounded federal limits or assume state tables follow the October federal fiscal-year clock. Distinguish exact source effective dates from a conservative source-review boundary when an end date is unstated.
 
