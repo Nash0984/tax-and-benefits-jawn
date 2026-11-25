@@ -10,7 +10,7 @@ import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 const ID = /^[A-Za-z0-9-]{3,64}$/;
 const reject = (status, code, message) => new AppError(status, code, message);
 
-export function createProgramPartnerEvidence({ db, agencyId, store, environment, clock }) {
+export function createProgramPartnerEvidence({ db, agencyId, store, environment, clock, partnerRules }) {
   const limiter = createRateLimiter({ limit: 120, windowMs: 60000, clock });
   function consentActive(row, partnerId) {
     return db.prepare(`SELECT 1 FROM partner_consents WHERE person_id=? AND partner_id=? AND revoked_at IS NULL
@@ -19,6 +19,20 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
   function authorize(row, partner) {
     if (!partner || partner.status !== 'approved') throw reject(403, 'program_partner_unavailable', 'The partner is not approved for this agency.');
     if (!consentActive(row, partner.id)) throw reject(403, 'program_partner_consent_required', 'Current program-case consent for this partner is required.');
+  }
+  function federalSnapPartnerRule(row, record) {
+    const code = row.program_code.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+    const effective = partnerRules?.effective;
+    if (!code.includes('SNAP') || !effective?.from || !effective?.to
+      || row.policy_date < effective.from || row.policy_date > effective.to) return null;
+
+    if (record.evidenceType === 'exemption') {
+      return partnerRules.exemptions?.find((item) => item.code === record.evidenceCode && item.verified === true) ?? null;
+    }
+    if (record.evidenceType === 'participation') {
+      return partnerRules.hourActivities?.find((item) => item.code === record.evidenceCode && item.verified === true) ?? null;
+    }
+    return null;
   }
   function submit(body, actor = null) {
     if (environment !== 'synthetic') throw reject(409, 'program_processing_authority_required', 'This development evidence channel accepts synthetic records only.');
@@ -46,6 +60,11 @@ export function createProgramPartnerEvidence({ db, agencyId, store, environment,
     try { valid = verify(null, Buffer.from(canonicalJson(record)), createPublicKey(partner.public_key_pem), Buffer.from(signature, 'base64')); } catch { /* reject below */ }
     if (!valid) throw reject(401, 'bad_signature', 'The signature does not match this record.');
     authorize(row, partner);
+    const applicableRule = federalSnapPartnerRule(row, record);
+    if (applicableRule && !applicableRule.partnerTypes.includes(partner.partner_type)) {
+      throw reject(403, 'not_allowed_for_partner_type',
+        `A ${partner.partner_type} partner cannot submit this SNAP evidence type.`);
+    }
     if (!record.assertions || typeof record.assertions !== 'object' || Array.isArray(record.assertions)) throw reject(400, 'invalid_program_evidence', 'Assertions must be named program fields.');
     const fields = new Map(store.currentPackage(row).requiredFacts.map((field) => [field.name, field]));
     for (const [key, value] of Object.entries(record.assertions)) {

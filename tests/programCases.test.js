@@ -208,6 +208,50 @@ test('signed partner evidence is program-bound, consent-gated, staff-reviewed, c
   assert.equal(verifyAuditLog(app.db).ok, true);
 });
 
+test('program evidence uses explicit SNAP partner-type rules without applying them to other programs', async (t) => {
+  const app = await startTestServer({ clock: () => new Date('2026-11-10T12:00:00Z') });
+  t.after(() => app.close());
+  const packageValue = loadPortfolioCatalog().list().find((item) => item.programCode === 'pa_snap');
+  const view = (await app.call('/api/program-cases', {
+    method: 'POST', body: { packageId: packageValue.id, policyDate: '2026-11-10' },
+  })).json;
+  const keys = new Map([
+    ['snap-employer', { type: 'employer', pair: generateKeyPairSync('ed25519') }],
+    ['snap-volunteer-site', { type: 'volunteer_site', pair: generateKeyPairSync('ed25519') }],
+  ]);
+  for (const [id, { type, pair }] of keys) {
+    const response = await app.call('/api/admin/partners', { method: 'POST', body: {
+      id, name: id, partnerType: type, publicKeyPem: pair.publicKey.export({ type: 'spki', format: 'pem' }),
+    } });
+    assert.equal(response.status, 201, response.text);
+    assert.equal((await app.call('/api/consents', {
+      method: 'POST', body: { personId: view.personId, partnerId: id },
+    })).status, 201);
+  }
+
+  async function submit(partnerId) {
+    const { pair } = keys.get(partnerId);
+    const record = {
+      schemaVersion: 'program-evidence-v1', recordId: randomUUID(), partnerId, caseId: view.id,
+      programCode: view.programCode, jurisdictionCode: view.jurisdictionCode,
+      evidenceType: 'participation', evidenceCode: 'work', observedOn: '2026-11-09',
+      issuedAt: '2026-11-10T12:00:00Z', assertions: {},
+    };
+    const signature = sign(null, Buffer.from(canonicalJson(record)), pair.privateKey).toString('base64');
+    return app.call('/api/partner/program-evidence', {
+      method: 'POST', anonymous: true, body: { record, signature },
+    });
+  }
+
+  const wrongCategory = await submit('snap-volunteer-site');
+  assert.equal(wrongCategory.status, 403);
+  assert.equal(wrongCategory.json.error, 'not_allowed_for_partner_type');
+  const correctCategory = await submit('snap-employer');
+  assert.equal(correctCategory.status, 201, correctCategory.text);
+  assert.equal(correctCategory.json.status, 'pending');
+  assert.equal(correctCategory.json.applied, false);
+});
+
 test('optional model assistance is tenant-controlled, bounded and auditable, including rejected responses', async (t) => {
   let invalid = false; let request;
   const app = await startTestServer({ aiProviderAdapters: [{

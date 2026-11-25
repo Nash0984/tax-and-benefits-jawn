@@ -13,7 +13,7 @@ import { createProgramCaseRenewals } from './programCaseRenewals.js';
 import { createProgramNoticeAppealService } from './programNoticeAppeals.js';
 
 export function createProgramCaseService({ db, agencyId, agencyStateCode, referenceStore, environment, providerRegistry, providerSettings,
-  personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy, access }) {
+  personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy, partnerRules, access }) {
   const portfolio = loadPortfolioCatalog();
   const catalog = {
     ...portfolio,
@@ -23,7 +23,7 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
   const store = createProgramCaseStore({ db, agencyId, catalog, clock, policies, access,
     intakePackageSummary: snapInterviewPolicy?.packageSummary, providerRevision: () => providerSettings.read().revision });
   const evaluations = createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver });
-  const partnerEvidence = createProgramPartnerEvidence({ db, agencyId, store, environment, clock });
+  const partnerEvidence = createProgramPartnerEvidence({ db, agencyId, store, environment, clock, partnerRules });
   const lifecycle = createProgramCaseLifecycle({ db, agencyId, store });
   const noticeAppeals = createProgramNoticeAppealService({ db, agencyId, store, access });
   const renewals = createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, solver, access });
