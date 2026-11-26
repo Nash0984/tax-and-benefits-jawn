@@ -148,7 +148,7 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
       if (programCode) access?.requireProgram(programCode, user);
       return store.create(body, staffActor(user));
     },
-    fileResidentInterview: ({ program, policyDate, residentInterview, actor }) => {
+    fileResidentInterview: ({ program, policyDate, residentInterview, actor, personId }) => {
       syntheticOnly();
       const source = catalog.get(program.packageId);
       if (!source || source.programCode !== program.programCode) throw new AppError(409, 'program_intake_policy_invalid',
@@ -159,7 +159,7 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
         name === 'monthlyGrossIncome' && editableByApplicant && type === 'Int')
         ? { monthlyGrossIncome: Number(residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value) } : {};
       const created = store.create({ packageId: program.packageId, policyDate }, actor, {
-        withinTransaction: true, initialReportedFacts, intakePolicy,
+        withinTransaction: true, initialReportedFacts, intakePolicy, personId,
       });
       return lifecycle.file(created.id, { version: created.version }, { personId: created.personId }, {
         withinTransaction: true, residentInterview, intakePolicy,

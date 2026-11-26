@@ -100,11 +100,12 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
       if (!availablePrograms.length && snapInterviewPolicy) throw new AppError(409, 'benefit_interview_policy_unavailable',
         'Your draft is still saved. Both dated SNAP income tables are required before this test application can be filed.');
       const actor = `resident:${identity}`;
+      const personId = `pc-${randomUUID()}`;
       const cases = draft.programs.map((code) => {
         const program = availablePrograms.find((option) => option.code === code);
         if (!program) throw conflict();
         const filed = programCases.fileResidentInterview({
-          program, actor, policyDate,
+          program, actor, policyDate, personId,
           residentInterview: { answers: caseAnswers(draft.answers, code), signedName, signedAt: submittedAt },
         });
         db.prepare(`INSERT INTO resident_case_links (membership_id,case_kind,case_key,proofed_at,created_at)

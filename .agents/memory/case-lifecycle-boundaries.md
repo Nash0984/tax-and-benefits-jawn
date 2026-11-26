@@ -96,6 +96,17 @@ controls, but bind each claim to its program, jurisdiction, case, authorized
 submitter and effective rule version. Do not automatically reuse one submission
 across programs or turn a partner record into an eligibility decision.
 
+**Rule:** A resident may have separate cases for each program and jurisdiction.
+Case facts, rule bindings, evidence review, and decisions remain attached to their
+own case even when the cases belong to the same resident.
+
+**Why:** The owner confirmed that case identity follows the program and jurisdiction,
+not one all-purpose case for a resident.
+
+**How to apply:** Keep resident identity distinct from case identity. Permit a
+resident to access their separate cases without merging their program records,
+authority rules, or staff review.
+
 **Rule:** There is no DAF-facing system in scope for the supervisor workflow.
 
 **Why:** The owner clarified that “DAF” was a typo, not a product or role.

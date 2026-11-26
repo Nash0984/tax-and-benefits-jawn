@@ -140,7 +140,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       ...(intakePolicy ? { intakePolicy } : {}),
       ...programLifecycle(db, agencyId, row, applicant, Boolean(intakePolicy)) };
   }
-  function create(body, actor, { withinTransaction = false, initialReportedFacts = {}, intakePolicy = null } = {}) {
+  function create(body, actor, { withinTransaction = false, initialReportedFacts = {}, intakePolicy = null, personId = null } = {}) {
     exactProgramInput(body, ['packageId', 'policyDate']);
     const packageValue = catalog.get(body.packageId);
     if (!packageValue) throw new AppError(400, 'invalid_program_package', 'Choose an available source package.');
@@ -153,6 +153,10 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     }
     const id = randomUUID();
     const reference = `P-${id.slice(0, 8).toUpperCase()}`;
+    const casePersonId = personId ?? `pc-${id}`;
+    if (typeof casePersonId !== 'string' || !/^[A-Za-z0-9-]{3,64}$/.test(casePersonId)) {
+      throw new AppError(400, 'invalid_person_id', 'Use a valid person identity for this program case.');
+    }
     for (const [name, value] of Object.entries(initialReportedFacts)) {
       const field = packageValue.requiredFacts.find((item) => item.name === name && item.editableByApplicant);
       if (!field || !validPortfolioFact(name, field.type, value)) {
@@ -161,7 +165,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     }
     const insert = () => {
       db.prepare(`INSERT INTO program_cases(id,agency_id,reference,person_id,package_id,package_hash,program_code,jurisdiction_code,policy_date,created_at,updated_at,facts_json)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`).run(id, agencyId, reference, `pc-${id}`, packageValue.id, packageValue.hash,
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`).run(id, agencyId, reference, casePersonId, packageValue.id, packageValue.hash,
         packageValue.programCode, packageValue.jurisdictionCode, body.policyDate, now(), now(),
         JSON.stringify({ ...initialReportedFacts, ...intakePolicy?.parameters }));
       audit(actor, 'program.case_created', find(id), { packageId: packageValue.id, packageHash: packageValue.hash,

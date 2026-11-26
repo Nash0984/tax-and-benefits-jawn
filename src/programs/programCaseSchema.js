@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS program_cases (
   id TEXT PRIMARY KEY,
   agency_id TEXT NOT NULL,
   reference TEXT NOT NULL,
-  person_id TEXT NOT NULL UNIQUE,
+  person_id TEXT NOT NULL,
   package_id TEXT NOT NULL,
   package_hash TEXT NOT NULL,
   program_code TEXT NOT NULL,
@@ -34,10 +34,12 @@ CREATE TABLE IF NOT EXISTS program_cases (
   attestation_json TEXT,
   decision_json TEXT,
   created_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL
+  updated_at TEXT NOT NULL,
+  UNIQUE(agency_id,person_id,program_code,jurisdiction_code)
 );
 CREATE INDEX IF NOT EXISTS program_case_agency ON program_cases(agency_id,updated_at);
 CREATE INDEX IF NOT EXISTS program_case_agency_program ON program_cases(agency_id,upper(program_code),updated_at);
+CREATE INDEX IF NOT EXISTS program_case_agency_person ON program_cases(agency_id,person_id);
 CREATE TABLE IF NOT EXISTS program_case_evaluations (
   id TEXT PRIMARY KEY,
   case_id TEXT NOT NULL REFERENCES program_cases(id),
@@ -302,7 +304,65 @@ INSERT INTO program_case_decisions(id,case_id,agency_id,decision_json,created_at
   WHERE decision_json IS NOT NULL AND NOT EXISTS(SELECT 1 FROM program_case_decisions d WHERE d.case_id=c.id AND d.agency_id=c.agency_id);
 `;
 
+function hasPersonOnlyUniqueConstraint(db) {
+  if (!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='program_cases'").get()) return false;
+  return db.prepare('PRAGMA index_list(program_cases)').all().some((index) => {
+    if (!index.unique) return false;
+    const quoted = `"${String(index.name).replaceAll('"', '""')}"`;
+    const columns = db.prepare(`PRAGMA index_info(${quoted})`).all().map((column) => column.name);
+    return columns.length === 1 && columns[0] === 'person_id';
+  });
+}
+
+function allowOnePersonAcrossProgramCases(db) {
+  if (!hasPersonOnlyUniqueConstraint(db)) return;
+
+  // SQLite cannot remove a table-level UNIQUE constraint. Rebuild only the
+  // parent table with foreign-key checks paused, retaining every case ID so
+  // all existing case history remains attached to the same case.
+  db.exec('PRAGMA foreign_keys = OFF');
+  try {
+    db.exec('BEGIN IMMEDIATE');
+    db.exec(`
+      CREATE TABLE program_cases_replacement (
+        id TEXT PRIMARY KEY,
+        agency_id TEXT NOT NULL,
+        reference TEXT NOT NULL,
+        person_id TEXT NOT NULL,
+        package_id TEXT NOT NULL,
+        package_hash TEXT NOT NULL,
+        program_code TEXT NOT NULL,
+        jurisdiction_code TEXT NOT NULL,
+        policy_date TEXT NOT NULL,
+        facts_json TEXT NOT NULL DEFAULT '{}',
+        version INTEGER NOT NULL DEFAULT 1,
+        state TEXT NOT NULL DEFAULT 'draft' CHECK(state IN ('draft','provided','evaluated','decided','submitted')),
+        attestation_json TEXT,
+        decision_json TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        UNIQUE(agency_id,person_id,program_code,jurisdiction_code)
+      );
+      INSERT INTO program_cases_replacement
+        (id,agency_id,reference,person_id,package_id,package_hash,program_code,jurisdiction_code,policy_date,
+         facts_json,version,state,attestation_json,decision_json,created_at,updated_at)
+      SELECT id,agency_id,reference,person_id,package_id,package_hash,program_code,jurisdiction_code,policy_date,
+        facts_json,version,state,attestation_json,decision_json,created_at,updated_at
+      FROM program_cases;
+      DROP TABLE program_cases;
+      ALTER TABLE program_cases_replacement RENAME TO program_cases;
+    `);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  } finally {
+    db.exec('PRAGMA foreign_keys = ON');
+  }
+}
+
 export function migrateProgramCaseSchema(db) {
+  allowOnePersonAcrossProgramCases(db);
   db.exec('BEGIN IMMEDIATE');
   try {
     db.exec(PROGRAM_CASE_SCHEMA);

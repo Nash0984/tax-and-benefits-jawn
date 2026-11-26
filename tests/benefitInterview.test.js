@@ -78,12 +78,27 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   assert.equal(db.prepare('SELECT COUNT(*) AS count FROM program_case_filings').get().count, 3);
   assert.equal(db.prepare('SELECT COUNT(*) AS count FROM program_case_submissions').get().count, 0);
   assert.equal(db.prepare('SELECT COUNT(*) AS count FROM resident_case_links').get().count, 3);
+  const filedCases = db.prepare(`SELECT person_id,program_code,jurisdiction_code FROM program_cases
+    WHERE id IN (${receipt.cases.map(() => '?').join(',')})`).all(...receipt.cases.map(({ id }) => id));
+  assert.equal(new Set(filedCases.map(({ person_id }) => person_id)).size, 1,
+    'one resident filing keeps one person identity across its separate program cases');
+  assert.equal(new Set(filedCases.map(({ program_code, jurisdiction_code }) =>
+    `${program_code}:${jurisdiction_code}`)).size, 3);
   assert.deepEqual(assertOK(await resident(route)).interview.answers, {});
   assert.equal((await neighbor(`${draftUrl}/submit`, 'POST', sign(resumed.version))).status, 404);
   assert.equal((await california(`${draftUrl}/submit`, 'POST', sign(resumed.version))).status, 404);
 
   const staff = await app.signIn('tester', undefined, pa);
   assert.equal(staff.status, 200);
+  const accessCode = assertOK(await app.call(`/api/admin/people/${filedCases[0].person_id}/access-code`, {
+    method: 'POST', as: staff.cookie, headers: { host: pa },
+  }), 201);
+  const personSession = await app.personSignIn(accessCode.personId, accessCode.code, pa);
+  const personCases = assertOK(await app.call('/api/person/program-cases', {
+    as: personSession.cookie, headers: { host: pa },
+  }));
+  assert.equal(personCases.cases.length, 3,
+    'one person session can access separate program cases without merging their records');
   for (const entry of receipt.cases) {
     const read = `/api/person/program-cases/${entry.id}`;
     assert.equal((await neighbor(read)).status, 401);

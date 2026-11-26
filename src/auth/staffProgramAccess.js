@@ -24,7 +24,8 @@ export function createStaffProgramAccess({ db, agencyId, clock }) {
     JOIN staff_users u ON u.id=a.staff_id AND u.disabled_at IS NULL AND u.platform_owner_id IS NULL
     WHERE a.agency_id=? AND a.staff_id=? AND a.program_code=?`);
   const member = db.prepare(`SELECT id FROM staff_users WHERE username=? AND platform_owner_id IS NULL`);
-  const byPerson = db.prepare('SELECT program_code FROM program_cases WHERE agency_id=? AND person_id=?');
+  const programsByPerson = db.prepare('SELECT DISTINCT program_code FROM program_cases WHERE agency_id=? AND person_id=? ORDER BY program_code');
+  const byPerson = db.prepare('SELECT 1 FROM program_cases WHERE agency_id=? AND person_id=? LIMIT 1');
   const byCase = db.prepare('SELECT program_code FROM program_cases WHERE agency_id=? AND id=?');
   const codesFor = (user) => user ? list.all(agencyId, user.id).map((row) => row.program_code) : [];
   const currentCodes = () => {
@@ -50,9 +51,10 @@ export function createStaffProgramAccess({ db, agencyId, clock }) {
     checkCaseProgram(row.program_code);
   }
   function requirePersonProgram(personId) {
-    const row = typeof personId === 'string' ? byPerson.get(agencyId, personId) : null;
-    if (row) checkCaseProgram(row.program_code);
-    else requireProgram('SNAP');
+    const rows = typeof personId === 'string' ? programsByPerson.all(agencyId, personId) : [];
+    if (rows.length) {
+      for (const row of rows) checkCaseProgram(row.program_code);
+    } else requireProgram('SNAP');
   }
   function isProgramCasePerson(personId) {
     return Boolean(byPerson.get(agencyId, personId));
@@ -94,7 +96,10 @@ export function createStaffProgramAccess({ db, agencyId, clock }) {
     runStaff: (user, handler) => staffRequest.run(user, handler),
     codesFor, currentCodes, requireProgram, canAccess, checkCaseProgram, requireCase, requirePersonProgram, requireNoticeCase, change,
     isProgramCasePerson, requireLegacyPerson,
-    canAccessPerson: (personId, codes) => codes.includes(codeOf(byPerson.get(agencyId, personId)?.program_code ?? 'SNAP')),
+    canAccessPerson: (personId, codes) => {
+      const programs = programsByPerson.all(agencyId, personId).map((row) => codeOf(row.program_code));
+      return (programs.length ? programs : ['SNAP']).every((program) => codes.includes(program));
+    },
     assignmentsFor: (userId) => db.prepare(`SELECT program_code FROM staff_program_assignments
       WHERE agency_id=? AND staff_id=? ORDER BY program_code`).all(agencyId, userId).map((row) => row.program_code),
   };
