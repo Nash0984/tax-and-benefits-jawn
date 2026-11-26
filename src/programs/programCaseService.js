@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { loadPortfolioCatalog } from '../rules/portfolioCatalog.js';
@@ -162,7 +163,7 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     fileResidentInterview: ({ program, policyDate, residentInterview, actor, personId }) => {
       syntheticOnly();
       const source = catalog.get(program.packageId);
-      if (!source || source.programCode !== program.programCode) throw new AppError(409, 'program_intake_policy_invalid',
+      if (!source || !sameCode(source.programCode, program.programCode)) throw new AppError(409, 'program_intake_policy_invalid',
         'The selected program is not available for this test filing.');
       const intakePolicy = source.caseWorkflow === 'snap-benefit' ? snapInterviewPolicy.forFiling(policyDate,
         Number(residentInterview.answers.find(({ key }) => key === 'householdSize').value)) : null;

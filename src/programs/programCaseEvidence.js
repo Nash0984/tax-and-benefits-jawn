@@ -6,6 +6,7 @@ import { withTransaction } from '../database/openDatabase.js';
 import { createRateLimiter } from '../server/rateLimiter.js';
 import { exactProgramInput } from './programCaseStore.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 
 const ID = /^[A-Za-z0-9-]{3,64}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -125,7 +126,7 @@ export function createProgramCaseEvidence({ db, agencyId, store, environment, cl
       throw reject(400, 'invalid_program_evidence', 'Use the consent reference shown in the person’s consent record.');
     }
     const row = store.find(record.caseId);
-    if (record.programCode !== row.program_code || record.jurisdictionCode !== row.jurisdiction_code) {
+    if (!sameCode(record.programCode, row.program_code) || !sameCode(record.jurisdictionCode, row.jurisdiction_code)) {
       throw reject(409, 'program_evidence_scope_mismatch', 'Evidence must name exactly this case’s program and jurisdiction.');
     }
     const partner = db.prepare('SELECT * FROM partners WHERE id=?').get(record.partnerId);

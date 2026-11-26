@@ -120,6 +120,12 @@ The owner says that project content they asked to include in the repository is a
 
 The United States social safety-net OS must integrate the relevant rules and workflows gathered across the authorized portfolio. MCP is one interface, not the platform boundary. Historical descriptions of a small SNAP-only tool are not current capability assessments.
 
+Do not dismiss cross-program failures or packages as unrelated because they sit outside the immediate route or module. They belong to the same product and can affect connected eligibility, evidence, navigation, and service delivery; trace the relationship across the platform before describing impact.
+
+**Why:** The owner corrected calling a connected cross-program package unrelated during a shared SNAP validation regression.
+
+**How to apply:** When changing a shared schema, rule engine, case workflow, or portfolio source, inspect the affected program relationships and run representative cross-program tests. Describe whether the defect is local to one route or crosses service boundaries without implying that other programs are disconnected from the product.
+
 “Workbench” can describe a staff interface, not the scope or positioning of the whole product. The owner explicitly rejects reducing the platform to a dashboard or workbench.
 
 **Why:** The owner explicitly named the product as the United States social safety net OS MCP and stated that it should make the broader rule collection available across jurisdictions.
@@ -151,6 +157,18 @@ Policy parameters must not be hard-coded in application logic. Maintain regularl
 **How to apply:** Keep policy values separate from engine code; validate new versions and boundary cases before activation, preserve source provenance and old versions, and do not confuse a solver proving consequences of an encoding with proof that the encoding accurately covers the law.
 
 All programs in all jurisdictions need workflows. Federal and jurisdiction rules-as-code must both be used where they apply; do not make policy lookups from static code files.
+
+Code casing has no semantic effect for program and jurisdiction identifiers. Searches, lookups, joins, and comparisons must match codes without regard to case; do not discard valid rule shapes because their identifiers use different casing. Preserve source identifiers in stored or displayed records where needed.
+
+**Why:** The owner explicitly clarified that casing must not affect program, jurisdiction, or other code matching.
+
+**How to apply:** Normalize or use case-insensitive comparison at lookup boundaries across configuration, catalogs, stored records, rules, tests, and reports. Never infer that a code, parameter, or rule shape is absent from a case-sensitive search.
+
+Jurisdiction policy must compose all applicable parameter layers, including federal, state, local, and other jurisdictional divisions. Some programs apply multiple layers at the same time.
+
+**Why:** The owner clarified that program rules may contain simultaneous parameters from several jurisdiction levels.
+
+**How to apply:** Resolve dated policy by scope and include every applicable layer; do not replace a federal-plus-state model with a single jurisdiction choice or assume every program has the same layering.
 
 **Why:** The owner clarified that jurisdiction policy parameters can differ from the federal base and that the existing durable records should be reused.
 

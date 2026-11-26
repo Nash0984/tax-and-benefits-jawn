@@ -3,6 +3,7 @@ import { AppError } from '../errors.js';
 import { createHash } from 'node:crypto';
 import { canonicalJson } from '../partners/canonicalJson.js';
 import { findRuleSet } from '../calculation/snapRules.js';
+import { includesCode } from '../identifiers/codeIdentity.js';
 
 // These exact agency bindings identify the operating authority, never a recipient
 // for external transmission. The dated dollar amounts come from stored references.
@@ -51,22 +52,23 @@ const manualRules = [{
 }];
 
 export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdiction, readFederal, ruleSets = [] }) {
-  const binding = Object.hasOwn(bindings, stateCode) ? bindings[stateCode] : null;
+  const jurisdictionCode = typeof stateCode === 'string' ? stateCode.toUpperCase() : '';
+  const binding = Object.hasOwn(bindings, jurisdictionCode) ? bindings[jurisdictionCode] : null;
   if (binding?.[0] !== agencyId) return null;
   const [, name, authorityName, url] = binding;
   const dateFormat = new Intl.DateTimeFormat('en-CA', {
-    timeZone: ['OR', 'WA'].includes(stateCode) ? 'America/Los_Angeles' : 'America/New_York',
+    timeZone: ['OR', 'WA'].includes(jurisdictionCode) ? 'America/Los_Angeles' : 'America/New_York',
     year: 'numeric', month: '2-digit', day: '2-digit',
   });
   const authority = Object.freeze({ name: authorityName, url });
-  const programCode = `${stateCode.toLowerCase()}_snap`;
+  const programCode = `${jurisdictionCode.toLowerCase()}_snap`;
   const id = `resident-${programCode}-snap-benefit-v2`;
   const rules = descriptions.map(([parameter, ruleName, statutoryCitation], index) => ({
     key: `${id}:${index}`, id: `${id}:${index}`, ruleName, statutoryCitation, description: scope,
     z3Logic: `(assert (<= monthlyGrossIncome ${parameter}))`,
   }));
   const definition = {
-    id, programCode, jurisdictionCode: stateCode, legalCoverage: scope, rules, encodings: rules,
+    id, programCode, jurisdictionCode, legalCoverage: scope, rules, encodings: rules,
     requiredFacts: [
       { name: 'monthlyGrossIncome', type: 'Int', minimum: 0, maximum: 1000000, editableByApplicant: true,
         role: 'reported_case_fact', label: 'Reported gross income per month', helpText: 'Whole dollars per month, as reported by the applicant.' },
@@ -79,7 +81,7 @@ export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdictio
 
   function references(date) {
     const jurisdiction = readJurisdiction?.(date);
-    const federal = readFederal?.(stateCode, date);
+    const federal = readFederal?.(jurisdictionCode, date);
     return jurisdiction && federal ? { jurisdiction, federal } : null;
   }
   function forDate(date) {
@@ -91,7 +93,7 @@ export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdictio
       'Your draft is still saved. Both dated SNAP income tables are required before this test application can be filed.');
     const { federal, jurisdiction } = matched;
     const ruleSet = findRuleSet(ruleSets, 'SNAP', date);
-    if (!ruleSet || !ruleSet.stateCodes.includes(stateCode)) throw new AppError(409, 'benefit_interview_policy_unavailable',
+    if (!ruleSet || !includesCode(ruleSet.stateCodes, jurisdictionCode)) throw new AppError(409, 'benefit_interview_policy_unavailable',
       'Your draft is still saved. No matching SNAP calculation rules are available for this jurisdiction and policy date.');
     const largeHousehold = Math.max(0, householdSize - 8);
     if (largeHousehold && !Number.isSafeInteger(jurisdiction.eachAdditionalMember)) {
@@ -100,7 +102,7 @@ export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdictio
     }
     const federalTable = federal.grossMonthlyIncomeLimit;
     return {
-      authority, jurisdictionCode: stateCode, packageId: id, packageHash: packageValue.hash,
+      authority, jurisdictionCode, packageId: id, packageHash: packageValue.hash,
       policyDate: date, householdSize, scope, ruleSet: structuredClone(ruleSet),
       ruleSetHash: evidenceHash(ruleSet),
       parameters: {

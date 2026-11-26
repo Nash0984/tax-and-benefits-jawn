@@ -55,7 +55,7 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
     try {
       if (snapWorkflow && (Object.keys(facts).length !== packageValue.requiredFacts.length
         || packageValue.requiredFacts.some((field) => !Object.hasOwn(facts, field.name)
-          || !validPortfolioFact(field.name, field.type, facts[field.name])))) {
+          || !validPortfolioFact(field.name, field.type, facts[field.name], field)))) {
         throw new Error('Incomplete SNAP facts.');
       }
       portfolioFactDeclarations(packageValue.encodings, portfolioFacts);

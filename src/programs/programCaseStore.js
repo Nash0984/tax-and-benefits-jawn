@@ -7,6 +7,7 @@ import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { programLifecycle, programRequests } from './programCaseLifecycle.js';
 import { validPolicyDate } from '../rules/programReferenceStore.js';
+import { includesCode, sameCode } from '../identifiers/codeIdentity.js';
 
 export const inputForProgramCase = (row) => ({ programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
   policyDate: row.policy_date, facts: JSON.parse(row.facts_json), packageHash: row.package_hash });
@@ -29,7 +30,7 @@ function validateResidentFilingPackage(packageValue, policyDate, intakePolicy) {
 function validateResidentReportedFacts(packageValue, initialReportedFacts) {
   for (const [name, value] of Object.entries(initialReportedFacts)) {
     const field = packageValue.requiredFacts.find((item) => item.name === name && item.editableByApplicant);
-    if (!field || !validPortfolioFact(name, field.type, value)) {
+    if (!field || !validPortfolioFact(name, field.type, value, field)) {
       throw new AppError(400, 'invalid_program_facts', 'The reported facts do not match this program’s source fields.');
     }
   }
@@ -45,7 +46,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
   };
   const findResidentCase = (personId, programCode, jurisdictionCode) => {
     const row = db.prepare(`SELECT id FROM program_cases
-      WHERE agency_id=? AND person_id=? AND program_code=? AND jurisdiction_code=?`).get(
+      WHERE agency_id=? AND person_id=? AND program_code=? COLLATE NOCASE AND jurisdiction_code=? COLLATE NOCASE`).get(
       agencyId, personId, programCode, jurisdictionCode);
     return row ? find(row.id) : null;
   };
@@ -81,8 +82,8 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     const policy = value.intakePolicy;
     if (!policy || evidenceHash(value) !== filed.input_hash || policy.packageId !== row.package_id
       || policy.packageHash !== row.package_hash || policy.policyDate !== row.policy_date
-      || policy.jurisdictionCode !== row.jurisdiction_code || !policy.ruleSet
-      || evidenceHash(policy.ruleSet) !== policy.ruleSetHash || !policy.ruleSet.stateCodes?.includes(row.jurisdiction_code)
+      || !sameCode(policy.jurisdictionCode, row.jurisdiction_code) || !policy.ruleSet
+      || evidenceHash(policy.ruleSet) !== policy.ruleSetHash || !includesCode(policy.ruleSet.stateCodes, row.jurisdiction_code)
       || policy.ruleSet.effective?.from > row.policy_date || policy.ruleSet.effective?.to < row.policy_date) {
       throw new AppError(409, 'program_intake_policy_invalid', 'The filed SNAP policy or calculation evidence could not be verified.');
     }
@@ -207,7 +208,8 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     validateResidentFilingPackage(packageValue, policyDate, intakePolicy);
     validateResidentReportedFacts(packageValue, initialReportedFacts);
     const row = find(id);
-    if (row.program_code !== packageValue.programCode || row.jurisdiction_code !== packageValue.jurisdictionCode) {
+    if (!sameCode(row.program_code, packageValue.programCode)
+      || !sameCode(row.jurisdiction_code, packageValue.jurisdictionCode)) {
       throw new AppError(409, 'program_case_scope_changed', 'The existing case does not match this program and jurisdiction.');
     }
     const selectedPolicy = packageValue.caseWorkflow === 'snap-benefit' ? null : policies.select(packageValue.id, policyDate);
@@ -258,7 +260,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
           || Object.keys(body.facts).length !== packageValue.requiredFacts.length) throw new Error('Incomplete SNAP facts.');
         for (const [name, value] of Object.entries(body.facts)) {
           const field = packageValue.requiredFacts.find((item) => item.name === name);
-          if (!field || !validPortfolioFact(name, field.type, value)) throw new Error('Invalid SNAP fact.');
+          if (!field || !validPortfolioFact(name, field.type, value, field)) throw new Error('Invalid SNAP fact.');
         }
       } else if (!reportedOnly && !packageValue.referenceWorkflow) portfolioFactDeclarations(packageValue.encodings, body.facts);
       else {
@@ -266,7 +268,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         if (!reportedOnly && Object.keys(body.facts).length !== packageValue.requiredFacts.length) throw new Error('Incomplete program facts.');
         for (const [name, value] of Object.entries(body.facts)) {
           const field = packageValue.requiredFacts.find((item) => item.name === name);
-          if (!field || !validPortfolioFact(name, field.type, value)) throw new Error('Invalid reported fact.');
+          if (!field || !validPortfolioFact(name, field.type, value, field)) throw new Error('Invalid reported fact.');
         }
       }
       if (packageValue.caseWorkflow === 'snap-benefit' && (!Number.isSafeInteger(body.facts.monthlyGrossIncome) || body.facts.monthlyGrossIncome < 0)) {

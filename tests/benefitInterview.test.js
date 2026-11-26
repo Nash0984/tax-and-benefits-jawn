@@ -164,6 +164,8 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   instant = new Date('2026-11-07T15:00:00Z');
   staff = await app.signIn('tester', undefined, pa);
   assert.equal(staff.status, 200);
+  db.prepare('UPDATE program_cases SET program_code=lower(program_code),jurisdiction_code=lower(jurisdiction_code) WHERE id=?')
+    .run(snapCase.id);
   const repeatReady = assertOK(await resident(repeatUrl, 'PUT', repeatInput)).interview;
   const repeatedReceipt = assertOK(await resident(`${repeatUrl}/submit`, 'POST', sign(repeatReady.version))).interview.receipt;
   assert.equal(repeatedReceipt.cases[0].id, snapCase.id);

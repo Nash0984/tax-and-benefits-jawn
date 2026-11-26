@@ -90,6 +90,7 @@ test('facts that are not whole numbers in range are refused', () => {
 
 test('rule sets are chosen by effective date', () => {
   assert.equal(findRuleSet(ruleSets, 'SNAP', '2025-10-01')?.id, 'snap-fy2026-48-states-dc');
+  assert.equal(findRuleSet(ruleSets, 'snap', '2025-10-01')?.id, 'snap-fy2026-48-states-dc');
   assert.equal(findRuleSet(ruleSets, 'SNAP', '2026-09-30')?.id, 'snap-fy2026-48-states-dc');
   assert.equal(findRuleSet(ruleSets, 'SNAP', '2026-10-01')?.id, 'snap-fy2027-48-states-dc');
   assert.equal(findRuleSet(ruleSets, 'SNAP', '2027-09-30')?.id, 'snap-fy2027-48-states-dc');

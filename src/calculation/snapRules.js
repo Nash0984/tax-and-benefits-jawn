@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { sameCode } from '../identifiers/codeIdentity.js';
 
 const REQUIRED_TABLES = ['grossMonthlyIncomeLimit', 'netMonthlyIncomeLimit', 'maximumAllotment'];
 const REQUIRED_NUMBERS = [
@@ -76,7 +77,8 @@ export function loadRuleSets(directory) {
 // Returns the rule set whose effective dates contain the date (YYYY-MM-DD), or null.
 export function findRuleSet(ruleSets, program, date) {
   return (
-    ruleSets.find((ruleSet) => ruleSet.program === program && ruleSet.effective.from <= date && date <= ruleSet.effective.to) ??
+    ruleSets.find((ruleSet) => sameCode(ruleSet.program, program)
+      && ruleSet.effective.from <= date && date <= ruleSet.effective.to) ??
     null
   );
 }

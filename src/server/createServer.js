@@ -14,6 +14,7 @@ import { createPartnerMembershipService } from '../partners/partnerMembershipSer
 import { createPartnerEvaluationService } from '../rules/partnerEvaluationService.js';
 import { registerPartnerEvaluationRoutes } from './routes/partnerEvaluationRoutes.js';
 import { createProgramCaseService } from '../programs/programCaseService.js';
+import { includesCode, sameCode } from '../identifiers/codeIdentity.js';
 import { registerProgramCaseRoutes } from './routes/programCaseRoutes.js';
 import { agencyReviewedReferences, registerProgramReferenceCoverageRoutes } from './routes/programReferenceCoverageRoutes.js';
 import { registerProgramReferencePublicationRoutes } from './routes/programReferencePublicationRoutes.js';
@@ -251,7 +252,7 @@ export function createServer({
       agencyName: profile.displayName,
     };
     const boundSnapRules = profile.programs.SNAP.enabled
-      ? ruleSets.find((ruleSet) => ruleSet.id === profile.programs.SNAP.ruleSetId && ruleSet.program === 'SNAP')
+      ? ruleSets.find((ruleSet) => ruleSet.id === profile.programs.SNAP.ruleSetId && sameCode(ruleSet.program, 'SNAP'))
       : null;
     if (profile.programs.SNAP.enabled && !boundSnapRules) {
       throw new TypeError(`Agency ${profile.agencyId} must bind SNAP to one loaded SNAP rule set.`);
@@ -259,8 +260,8 @@ export function createServer({
     // The explicit profile binding identifies the agency's rule family. Keep its dated history
     // available for older cases, but do not expose other jurisdictions' SNAP rule families.
     const selectedRuleSets = boundSnapRules
-      ? ruleSets.filter((ruleSet) => ruleSet.program === 'SNAP'
-        && (profile.stateCode ? ruleSet.stateCodes.includes(profile.stateCode) : ruleSet.area === boundSnapRules.area))
+      ? ruleSets.filter((ruleSet) => sameCode(ruleSet.program, 'SNAP')
+        && (profile.stateCode ? includesCode(ruleSet.stateCodes, profile.stateCode) : ruleSet.area === boundSnapRules.area))
       : [];
     const partnerRules = profile.programs.SNAP.enabled ? (input.partnerRules ?? abawdRules) : null;
     if (input.partnerRuleSetId && partnerRules?.id !== input.partnerRuleSetId) {
