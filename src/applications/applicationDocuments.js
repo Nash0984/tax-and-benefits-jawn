@@ -2,6 +2,7 @@ import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { detectDocumentType, MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { AppError } from '../errors.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 
 const MAXIMUM_DOCUMENTS = 10;
 const SNAP = 'SNAP';
@@ -29,7 +30,7 @@ export function createApplicationDocumentService({
     const date = at.slice(0, 10);
     const explicitPolicy = documentRetentionPolicyForDate?.(program, date, jurisdictionCode) ?? null;
     let policy = explicitPolicy?.documentRetention ? explicitPolicy : null;
-    if (policy === null && program === SNAP) {
+    if (policy === null && sameCode(program, SNAP)) {
       const incomePolicy = incomePolicyForDate(date);
       policy = incomePolicy?.documentRetention ? incomePolicy : null;
     }

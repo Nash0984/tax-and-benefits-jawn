@@ -1,4 +1,5 @@
 import { AppError } from '../errors.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 
 export const qcUuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 export const qcReference = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,119}$/;
@@ -18,7 +19,7 @@ export function validateReleasedSnapFinding(input) {
     && matches(systemId, input.source) && [input.sourceAgency, input.sourceCaseId, input.releaseId, input.reviewNo]
       .every((value) => matches(qcReference, value))
     && [input.releaseHash, input.inputHash, input.ruleSetHash].every((value) => matches(digest, value))
-    && input.program === 'SNAP' && input.findingType === 'underissuance'
+    && sameCode(input.program, 'SNAP') && input.findingType === 'underissuance'
     && Number.isSafeInteger(input.round) && input.round > 0 && matches(month, input.sampleMonth)
     && typeof input.sendRecordedAt === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(input.sendRecordedAt)
     && Number.isFinite(Date.parse(input.sendRecordedAt)) && new Date(input.sendRecordedAt).toISOString() === input.sendRecordedAt

@@ -1,3 +1,5 @@
+import { sameCode } from '../identifiers/codeIdentity.js';
+
 // Explicit development bindings to current source packages. These are not
 // official application adapters or statements of comprehensive rule coverage.
 const programsByState = {
@@ -18,11 +20,12 @@ export function interviewPrograms({ stateCode, catalog, policyDate, snapIntervie
     const option = snapInterviewPolicy.forDate(policyDate);
     return option ? [option] : [];
   }
-  return Object.hasOwn(programsByState, stateCode) ? programsByState[stateCode].flatMap(([code, name, programCode, packageId]) => {
+  const jurisdictionCode = typeof stateCode === 'string' ? stateCode.toUpperCase() : '';
+  return Object.hasOwn(programsByState, jurisdictionCode) ? programsByState[jurisdictionCode].flatMap(([code, name, programCode, packageId]) => {
     const source = catalog.get(packageId);
     if (!source?.current || source.scopeIssue || source.executionIssue
-      || source.programCode !== programCode || source.jurisdictionCode.toUpperCase() !== stateCode
+      || !sameCode(source.programCode, programCode) || !sameCode(source.jurisdictionCode, jurisdictionCode)
       || source.rules.some((rule) => rule.effectiveDate && rule.effectiveDate > policyDate)) return [];
-    return [{ code, name, packageId, programCode, jurisdictionCode: source.jurisdictionCode }];
+    return [{ code, name, packageId, programCode, jurisdictionCode }];
   }) : [];
 }

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { inspectPortfolioExpression } from './portfolioExpressions.js';
 import { portfolioFactMetadata } from './portfolioFactSchema.js';
 import { hasReviewedReplacement, REVIEWED_PORTFOLIO_WORKFLOWS } from './portfolioReferenceWorkflows.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 
 const directory = fileURLToPath(new URL('../../rules/portfolio/', import.meta.url));
 let cached;
@@ -43,7 +44,7 @@ export function loadPortfolioCatalog() {
     if (encodings.length > 30) executionIssue = 'This package needs an explicit bounded execution adapter.';
     const replaced = !value.referenceWorkflow && hasReviewedReplacement(value);
     if (replaced) executionIssue = 'A reviewed dated workflow replaces this source check. The original source and prior case history remain available.';
-    const scopeIssue = value.programCode === 'UNMAPPED' || value.jurisdictionCode === 'UNMAPPED'
+    const scopeIssue = sameCode(value.programCode, 'UNMAPPED') || sameCode(value.jurisdictionCode, 'UNMAPPED')
       ? 'Source scope needs an explicit program/jurisdiction mapping; retained for review, not a jurisdiction-specific determination.' : null;
     const caseFields = new Map([...fields].filter(([name]) => !value.referenceWorkflow || !name.startsWith('reference')));
     for (const [name, type, label] of value.referenceWorkflow?.facts ?? []) {

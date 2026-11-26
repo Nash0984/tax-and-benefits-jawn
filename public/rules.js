@@ -51,7 +51,7 @@ applyAgencyBranding(session, { pageLabel: 'Cited rules' });
 function limitsPanel() {
   const box = h('div', { 'aria-live': 'polite' });
   const form = h('form', { class: 'form-grid' },
-    field('limits-size', 'Household size', numberInput('householdSize', 1, { min: 1, max: 17, required: true, id: 'limits-size' })),
+    field('limits-size', 'Household size', numberInput('householdSize', 1, { min: 1, required: true, id: 'limits-size' })),
     field('limits-date', 'Date', h('input', { class: 'input', id: 'limits-date', name: 'date', type: 'date' }), 'Leave blank for today.'),
     h('div', { class: 'button-row' }, h('button', { class: 'button', type: 'submit' }, 'Look up limits')));
   wire(form, box, async (data) => {
@@ -71,11 +71,11 @@ function limitsPanel() {
 
 function benefitPanel() {
   const box = h('div', { 'aria-live': 'polite' });
-  const money = (name, label) => field(`b-${name}`, label, numberInput(name, '', { id: `b-${name}`, max: 1000000 }), 'Dollars a month. Blank means 0.');
+  const money = (name, label) => field(`b-${name}`, label, numberInput(name, '', { id: `b-${name}` }), 'Dollars a month. Blank means 0.');
   const toggle = (name, label) => h('label', { class: 'check' }, h('input', { type: 'checkbox', name }), label);
   const form = h('form', { class: 'disclosure-body' },
     h('div', { class: 'form-grid' },
-      field('b-size', 'Household size', numberInput('householdSize', 1, { id: 'b-size', min: 1, max: 17, required: true })),
+      field('b-size', 'Household size', numberInput('householdSize', 1, { id: 'b-size', min: 1, required: true })),
       field('b-date', 'Date', h('input', { class: 'input', id: 'b-date', name: 'date', type: 'date' }), 'Blank means today.'),
       money('earnedIncome', 'Earned income'), money('unearnedIncome', 'Unearned income'), money('dependentCare', 'Dependent care'),
       money('medicalExpenses', 'Medical expenses'), money('shelterCosts', 'Shelter costs')),

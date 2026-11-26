@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS cases (
   household_name TEXT NOT NULL,
   applied_on TEXT NOT NULL,
   due_on TEXT NOT NULL,
-  household_size INTEGER NOT NULL CHECK (household_size BETWEEN 1 AND 17),
+  household_size INTEGER NOT NULL CHECK (household_size >= 1),
   has_elderly_or_disabled INTEGER NOT NULL DEFAULT 0 CHECK (has_elderly_or_disabled IN (0, 1)),
   categorically_eligible INTEGER NOT NULL DEFAULT 0 CHECK (categorically_eligible IN (0, 1)),
   unearned_income INTEGER NOT NULL DEFAULT 0 CHECK (unearned_income >= 0),
@@ -579,6 +579,7 @@ export function openDatabase(path) {
   db.exec('PRAGMA foreign_keys = ON');
   if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
   db.exec(SCHEMA);
+  migrateCaseHouseholdSizeRange(db);
   db.exec(STAFF_PROGRAM_ACCESS_SCHEMA);
   db.exec(SUPPORT_SCHEMA);
   db.exec(PARTNER_EVALUATION_SCHEMA);
@@ -609,6 +610,39 @@ export function openDatabase(path) {
     db.exec('ALTER TABLE staff_clerk_links ADD COLUMN email_hash TEXT');
   }
   return db;
+}
+
+function migrateCaseHouseholdSizeRange(db) {
+  const definition = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='cases'").get()?.sql;
+  if (!definition || !/household_size\s+between\s+1\s+and\s+17/i.test(definition)) return;
+
+  const rebuiltDefinition = definition
+    .replace(/^CREATE TABLE\s+(?:IF NOT EXISTS\s+)?["`]?cases["`]?\s*\(/i, 'CREATE TABLE cases_unbounded_household_size (')
+    .replace(/household_size\s+between\s+1\s+and\s+17/i, 'household_size >= 1');
+  if (rebuiltDefinition === definition) throw new Error('The case household-size constraint could not be updated.');
+  const columns = db.prepare('PRAGMA table_info(cases)').all()
+    .map(({ name }) => `"${name.replaceAll('"', '""')}"`).join(', ');
+  if (!columns) throw new Error('The case table has no columns to preserve.');
+
+  let transactionStarted = false;
+  db.exec('PRAGMA foreign_keys = OFF');
+  try {
+    db.exec('BEGIN IMMEDIATE');
+    transactionStarted = true;
+    db.exec(rebuiltDefinition);
+    db.exec(`INSERT INTO cases_unbounded_household_size (${columns}) SELECT ${columns} FROM cases`);
+    db.exec('DROP TABLE cases');
+    db.exec('ALTER TABLE cases_unbounded_household_size RENAME TO cases');
+    db.exec('COMMIT');
+    transactionStarted = false;
+  } catch (error) {
+    if (transactionStarted) db.exec('ROLLBACK');
+    throw error;
+  } finally {
+    db.exec('PRAGMA foreign_keys = ON');
+  }
+  const violations = db.prepare('PRAGMA foreign_key_check').all();
+  if (violations.length > 0) throw new Error('The household-size schema update found broken case references.');
 }
 
 function addDocumentRetentionColumns(db) {

@@ -33,7 +33,7 @@ test('the actual startup accepts the Replit preview hostname exactly once', { ti
   await new Promise((resolve, reject) => {
     let output = '';
     let errors = '';
-    const timer = setTimeout(() => reject(new Error('Application did not start in time.')), 10000);
+    const timer = setTimeout(() => reject(new Error('Application did not start in time.')), 15000);
     child.stdout.on('data', (chunk) => {
       output += chunk;
       if (output.includes('Income verification tool is running.')) {

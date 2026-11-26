@@ -40,7 +40,9 @@ export function normalizeDraft(body, availablePrograms) {
       throw invalidInterview(`Choose a listed answer for ${field.label.toLowerCase()}.`);
     }
     if (['count', 'amount'].includes(field.type)
-      && (!/^\d{1,6}$/.test(trimmed) || Number(trimmed) < (field.min ?? 0) || Number(trimmed) > field.max)) {
+      && (!/^\d+$/.test(trimmed) || !Number.isSafeInteger(Number(trimmed))
+        || Number(trimmed) < (field.min ?? 0)
+        || (Number.isSafeInteger(field.max) && Number(trimmed) > field.max))) {
       throw invalidInterview(`Enter a valid whole number for ${field.label.toLowerCase()}.`);
     }
     answers[key] = trimmed;

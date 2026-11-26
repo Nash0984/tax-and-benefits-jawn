@@ -26,6 +26,26 @@ test('agency profiles validate and freeze tenant branding and independent progra
   assert.ok(Object.isFrozen(validated.branding));
 });
 
+test('program and jurisdiction code casing does not change agency rule bindings', () => {
+  const lowercaseProfile = createAgencyProfile({
+    ...profile,
+    stateCode: profile.stateCode.toLowerCase(),
+    programs: Object.fromEntries(Object.entries(profile.programs).map(([code, configValue]) => [code.toLowerCase(), configValue])),
+  });
+  assert.equal(lowercaseProfile.stateCode, profile.stateCode);
+  assert.deepEqual(Object.keys(lowercaseProfile.programs), ['SNAP', 'MEDICAID']);
+  const lowercaseRuleSets = {
+    snap: ruleSetIdsByProgram.SNAP.map((ruleSet) => ({
+      ...ruleSet, stateCodes: ruleSet.stateCodes.map((code) => code.toLowerCase()),
+    })),
+    medicaid: [],
+  };
+  assert.equal(validateAgencyRuleSetBindings([lowercaseProfile], lowercaseRuleSets), true);
+  assert.throws(() => createAgencyProfile({
+    ...profile, programs: { ...profile.programs, snap: profile.programs.SNAP },
+  }), { code: 'invalid_agency_profile' });
+});
+
 test('agency profiles reject unsafe IDs, CSS values, live profiles without a state, and unknown fields', () => {
   for (const changed of [
     { ...profile, agencyId: '../other-agency' },
@@ -47,7 +67,7 @@ test('the registry keeps white-label profiles and their synthetic cases separate
   assert.equal(registry.agencyProfiles[1].branding.primaryColor, '#303B52');
   assert.deepEqual(await registry.readCase({
     agencyId: 'synthetic-demo',
-    program: 'SNAP',
+    program: 'snap',
     externalCaseId: 'synthetic-case-001',
   }), {
     externalCaseId: 'synthetic-case-001',

@@ -52,7 +52,7 @@ export function validPortfolioFact(name, type, value, constraints = {}) {
   }
   const minimum = Number.isSafeInteger(constraints.minimum) ? constraints.minimum : portfolioFactMetadata(name).minimum;
   const maximum = Number.isSafeInteger(constraints.maximum) ? constraints.maximum : null;
-  return type === 'Int' && Number.isSafeInteger(value) && Math.abs(value) <= 1000000000000
+  return type === 'Int' && Number.isSafeInteger(value)
     && (minimum === null || value >= minimum)
     && (maximum === null || value <= maximum);
 }

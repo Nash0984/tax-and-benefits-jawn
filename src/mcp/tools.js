@@ -31,7 +31,7 @@ function whole(args, name, low, high, fallback) {
   const given = field(args, name);
   const value = given === undefined ? fallback : given;
   if (value === undefined) throw new InputError(`${name} is required.`);
-  if (!Number.isInteger(value) || value < low || value > high) {
+  if (!Number.isSafeInteger(value) || value < low || value > high) {
     throw new InputError(`${name} must be a whole number from ${low} to ${high}.`);
   }
   return value;
@@ -71,7 +71,7 @@ const noRuleSet = (date) => fail(`I cannot confirm that: no rule set covers this
 function snapLimits(rawArgs, context) {
   const args = asObject(rawArgs);
   checkKeys(args, ['householdSize', 'date']);
-  const size = whole(args, 'householdSize', 1, 17);
+  const size = whole(args, 'householdSize', 1, Number.MAX_SAFE_INTEGER);
   const { date, defaulted } = dateInput(args, context.clock);
   const rules = ruleSetFor(context, date);
   if (!rules) return noRuleSet(date);
@@ -85,14 +85,14 @@ function snapLimits(rawArgs, context) {
   const citations = [
     { item: 'grossMonthlyIncomeLimit', citation: cite.grossLimit },
     { item: 'netMonthlyIncomeLimit', citation: cite.netLimit },
-    { item: 'maximumAllotment', citation: cite.householdShare, note: 'The rule file has no separate key for the maximum allotment. It is cited under householdShare, the benefit formula.' },
+    { item: 'maximumAllotment', citation: cite.maximumAllotment },
     { item: 'standardDeduction', citation: cite.standardDeduction },
   ];
   const text = [
     `SNAP limits for ${size} ${size === 1 ? 'person' : 'people'} on ${date}${defaulted ? ' (today)' : ''}, rule set ${rules.id}:`,
     `- Gross monthly income limit: $${figures.grossMonthlyIncomeLimit} (${cite.grossLimit})`,
     `- Net monthly income limit: $${figures.netMonthlyIncomeLimit} (${cite.netLimit})`,
-    `- Maximum monthly allotment: $${figures.maximumAllotment} (${cite.householdShare}, benefit formula)`,
+    `- Maximum monthly allotment: $${figures.maximumAllotment} (${cite.maximumAllotment})`,
     `- Standard deduction: $${figures.standardDeduction} (${cite.standardDeduction})`,
     `Effective ${rules.effective.from} to ${rules.effective.to}. Area: ${rules.area}.`,
   ].join('\n');
@@ -103,8 +103,8 @@ function snapBenefit(rawArgs, context) {
   const args = asObject(rawArgs);
   checkKeys(args, ['householdSize', 'date', ...MONEY_FACTS, ...BOOLEAN_FACTS]);
   const facts = {
-    householdSize: whole(args, 'householdSize', 1, 17),
-    ...Object.fromEntries(MONEY_FACTS.map((name) => [name, whole(args, name, 0, 1000000, 0)])),
+    householdSize: whole(args, 'householdSize', 1, Number.MAX_SAFE_INTEGER),
+    ...Object.fromEntries(MONEY_FACTS.map((name) => [name, whole(args, name, 0, Number.MAX_SAFE_INTEGER, 0)])),
     ...Object.fromEntries(BOOLEAN_FACTS.map((name) => [name, flag(args, name, false)])),
   };
   const { date, defaulted } = dateInput(args, context.clock);
@@ -292,7 +292,7 @@ function abawdStatus(rawArgs, context) {
 }
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
-const moneyProp = { type: 'integer', minimum: 0, maximum: 1000000, description: 'Whole dollars per month. Default 0.' };
+const moneyProp = { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER, description: 'Whole dollars per month. Default 0.' };
 const dateProp = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$', description: 'YYYY-MM-DD. Default: today.' };
 
 export const TOOLS = [
@@ -300,7 +300,7 @@ export const TOOLS = [
     name: 'snap_limits',
     title: 'SNAP income limits and allotment',
     description: 'Gross and net monthly income limits, maximum allotment and standard deduction for a household size on a date, with regulation citations. Says "I cannot confirm that" when no rule set covers the date.',
-    inputSchema: { type: 'object', properties: { householdSize: { type: 'integer', minimum: 1, maximum: 17 }, date: dateProp }, required: ['householdSize'], additionalProperties: false },
+    inputSchema: { type: 'object', properties: { householdSize: { type: 'integer', minimum: 1 }, date: dateProp }, required: ['householdSize'], additionalProperties: false },
     annotations: READ_ONLY,
     run: snapLimits,
   },
@@ -311,7 +311,7 @@ export const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        householdSize: { type: 'integer', minimum: 1, maximum: 17 },
+        householdSize: { type: 'integer', minimum: 1 },
         date: dateProp,
         earnedIncome: moneyProp,
         unearnedIncome: moneyProp,

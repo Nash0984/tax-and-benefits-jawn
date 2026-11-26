@@ -1,7 +1,8 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import { init, killThreads } from 'z3-solver';
 import { validateFacts, valueForSize, standardDeductionForSize } from '../calculation/calculateSnapBenefit.js';
-import { isValidIncomeDate } from '../income/incomeEvidence.js';
+import { isValidIncomeDate, MAXIMUM_SUPPORTED_MONTHLY_AMOUNT } from '../income/incomeEvidence.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 import { compilePartnerMonth } from './partnerMonthConstraints.js';
 import { compilePortfolio } from './portfolioExpressions.js';
 import { checkArchivedPortfolioResult } from './archivedPortfolioReplay.js';
@@ -77,30 +78,33 @@ async function solveEvaluation(c, solver, solverVersion) {
     const outcome = derived('outcome_code', c.If(grossFails, 1, c.If(netFails, 2,
       facts.initialMonth
         ? c.If(allotment.lt(rules.initialMonthMinimumAllotment), 3, c.If(allotment.le(0), 4, 0))
-        : facts.householdSize <= 2 ? 0 : c.If(allotment.le(0), 4, 0))));
+        : facts.householdSize <= rules.minimumBenefitHouseholdSize ? 0 : c.If(allotment.le(0), 4, 0))));
     derived('benefit', c.If(outcome.eq(0),
-      !facts.initialMonth && facts.householdSize <= 2 ? max(rules.minimumBenefit, allotment) : allotment, 0));
+      !facts.initialMonth && facts.householdSize <= rules.minimumBenefitHouseholdSize ? max(rules.minimumBenefit, allotment) : allotment, 0));
   } else if (kind === 'income') {
     const evidence = facts.evidence;
     const amount = integer('monthly_amount', Number.isSafeInteger(evidence?.monthlyPay) ? evidence.monthlyPay : -1);
     const reported = integer('reported_amount', Number.isSafeInteger(facts.reportedMonthlyIncome) ? facts.reportedMonthlyIncome : -1);
-    const program = integer('snap_program', evidence?.program === 'SNAP' ? 1 : 0);
+    const program = integer('snap_program', sameCode(evidence?.program, 'SNAP') ? 1 : 0);
     const provenance = integer('source_provenance', evidence?.sourceAdapterId && evidence?.sourceRecordId && evidence?.sourceEnvironment ? 1 : 0);
     const validDates = isValidIncomeDate(evidence?.periodStart) && isValidIncomeDate(evidence?.periodEnd);
     const dates = integer('valid_period_dates', validDates ? 1 : 0);
     const start = integer('period_start', validDates ? Math.trunc(Date.parse(evidence.periodStart) / 86400000) : 0);
     const end = integer('period_end', validDates ? Math.trunc(Date.parse(evidence.periodEnd) / 86400000) : 0);
     const verified = integer('source_verified', evidence?.sourceVerified === true ? 1 : 0);
-    const maximumMonthlyAmount = rules?.maximumMonthlyAmount ?? 1000000;
+    const maximumMonthlyAmount = rules?.maximumMonthlyAmount ?? MAXIMUM_SUPPORTED_MONTHLY_AMOUNT;
     const valid = c.And(program.eq(1), provenance.eq(1), dates.eq(1), start.le(end),
       amount.ge(0), amount.le(maximumMonthlyAmount), reported.ge(0), reported.le(maximumMonthlyAmount));
     // 0 verified, 1 conflict, 2 unknown; matching model facts alone never verifies a source.
     derived('outcome_code', c.If(valid, c.If(amount.neq(reported), 1, c.If(verified.eq(1), 0, 2)), 2));
   } else if (kind === 'candidate') {
     const items = facts.candidate.items;
-    const report = integer('reported_amount_cents', facts.reportedMonthlyIncome * 100);
+    const reportedCents = Number.isSafeInteger(facts.reportedMonthlyIncome) && facts.reportedMonthlyIncome >= 0
+      && facts.reportedMonthlyIncome <= MAXIMUM_SUPPORTED_MONTHLY_AMOUNT
+      ? Number(BigInt(facts.reportedMonthlyIncome) * 100n) : -1;
+    const report = integer('reported_amount_cents', reportedCents);
     const contradictions = [];
-    const maximumMonthlyAmount = rules?.maximumMonthlyAmount ?? 1000000;
+    const maximumMonthlyAmount = rules?.maximumMonthlyAmount ?? MAXIMUM_SUPPORTED_MONTHLY_AMOUNT;
     const outOfPolicyRange = [
       report.lt(0),
       report.gt(maximumMonthlyAmount * 100),

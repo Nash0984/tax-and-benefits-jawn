@@ -27,7 +27,8 @@ test('all ten jurisdiction snapshots cover the actual sample application dates w
     }
     assert.equal(db.prepare('SELECT count(*) AS n FROM jurisdiction_income_sources').get().n, 1);
   }
-  const md = service(t, 'MD').rules.screen(scenario);
+  const mdRules = service(t, 'MD').rules;
+  const md = mdRules.screen(scenario);
   const pa = service(t, 'PA').rules.screen(scenario);
   assert.equal(md.incomeLimit, 3607);
   assert.equal(md.incomeWithinPublishedLimit, false);
@@ -36,6 +37,7 @@ test('all ten jurisdiction snapshots cover the actual sample application dates w
   assert.equal(md.categoricalEligibilityEstablished, false);
   assert.equal(pa.categoricalEligibilityEstablished, false);
   assert.equal(pa.completeEligibilityCoverage, false);
+  assert.equal(mdRules.screen({ ...scenario, householdSize: 9 }).incomeLimit, 10234);
 });
 
 test('state source periods do not inherit federal fiscal dates or extrapolate missing history', (t) => {
@@ -51,9 +53,22 @@ test('state source periods do not inherit federal fiscal dates or extrapolate mi
   assert.ok(or.forDate('2027-02-28'));
   assert.equal(or.forDate('2027-03-01'), null);
   assert.throws(() => md.forDate('2026-02-30'), /valid application date/);
-  assert.throws(() => md.screen({ ...scenario, householdSize: 9 }), /household size from 1 to 8/);
+  const noIncrementPack = structuredClone(pack);
+  delete noIncrementPack.snapshots.find(({ stateCode }) => stateCode === 'MD').eachAdditionalMember;
+  const noIncrementRules = service(t, 'MD', noIncrementPack).rules;
+  assert.throws(() => noIncrementRules.screen({ ...scenario, householdSize: 9 }), /does not support an income amount/);
   assert.throws(() => md.screen({ ...scenario, stateCode: 'PA' }), /whole-dollar income/);
   assert.throws(() => md.screen({ ...scenario, grossMonthlyIncome: '3608' }), /whole-dollar income/);
+});
+
+test('jurisdiction and program codes match regardless of casing', (t) => {
+  const lowercasePack = {
+    ...structuredClone(pack),
+    program: 'snap',
+    snapshots: pack.snapshots.map((snapshot) => ({ ...snapshot, stateCode: snapshot.stateCode.toLowerCase() })),
+  };
+  const { rules } = service(t, 'md', lowercasePack);
+  assert.equal(rules.describe('2026-11-03').status, 'source_matched');
 });
 
 test('loaded state sources are immutable and malformed or overlapping sources fail explicitly', (t) => {

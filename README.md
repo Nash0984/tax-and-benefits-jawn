@@ -53,7 +53,7 @@ First create or sign in to your Clerk identity. For a new agency owner, run `nod
 
 Earned and other income, the earned income and standard deductions, medical costs for elderly or disabled members, dependent care, excess shelter costs with the cap, the gross and net income tests, categorical eligibility, the 30 percent household share, the first-month rules, and the minimum benefit. Figures come from the FNS cost-of-living memos for fiscal years 2026 and 2027 (48 states and the District of Columbia). Citations are to 7 CFR 273.2, 273.9 and 273.10.
 
-It does not cover the homeless shelter deduction, child support payments, utility allowance rules, destitute households, households of 18 or more, Alaska, Hawaii, Guam or the Virgin Islands, expedited service, work rules, or other programs. Whole dollars only.
+It does not cover the homeless shelter deduction, child support payments, utility allowance rules, destitute households, Alaska, Hawaii, Guam or the Virgin Islands, expedited service, work rules, or other programs. Household-size support follows the dated tables, increments, and caps in the rule data; missing source support is reported rather than guessed. Whole dollars only.
 
 ## Test it
 
@@ -61,7 +61,7 @@ It does not cover the homeless shelter deduction, child support payments, utilit
 npm test
 ```
 
-52 tests cover the calculation (each expected value was worked out by hand from the tables and regulations), rule file checks, every decision path, the audit chain, uploads, and request safety.
+Tests cover the calculation (expected values were worked out from the tables and regulations), rule-file checks, decision paths, the audit chain, uploads, and request safety.
 
 ## Not built yet
 
@@ -118,7 +118,7 @@ This is a development boundary, not support for any state IEE system. A live ada
 
 Tools:
 
-- `snap_limits`: gross and net monthly income limits, maximum allotment and standard deduction for a household size (1 to 17) on a date (default today). Refuses a date no rule set covers.
+- `snap_limits`: gross and net monthly income limits, maximum allotment and standard deduction for any positive whole household size supported by the dated policy data. Refuses a date or household size the rules do not cover. The FY2027 48-states/DC maximum allotment has a rule-data cap for households of 18 or more.
 - `snap_benefit`: the monthly benefit for household facts, with every calculation step, its rule and its citation. Facts left out default to 0 or false, and the answer lists the defaults it used.
 - `abawd_rules`: the time-limit rules after Public Law 119-21 for a topic (`age`, `dependent_child`, `hours`, `exemptions`, `removed_exemptions`), with each entry's citation and verified flag.
 - `list_rule_sets`: the id, effective dates and sources of every rule set.

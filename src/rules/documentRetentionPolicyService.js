@@ -3,6 +3,7 @@ import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
 import { canonicalJson } from '../partners/canonicalJson.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 import { validateDocumentRetentionPolicy } from './policyValidation.js';
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -174,11 +175,11 @@ export function createDocumentRetentionPolicyService({
     const policy = JSON.parse(revision.policy_json);
     validate(policy);
     const activeRows = db.prepare(`SELECT id, policy_json FROM document_retention_policy_revisions
-      WHERE agency_id=? AND program=? AND status='activated' AND activated_at IS NOT NULL`)
+      WHERE agency_id=? AND upper(program)=upper(?) AND status='activated' AND activated_at IS NOT NULL`)
       .all(agencyId, policy.program);
     const overlapping = activeRows.filter((row) => {
       const prior = JSON.parse(row.policy_json);
-      return prior.jurisdictionCode === policy.jurisdictionCode
+      return sameCode(prior.jurisdictionCode, policy.jurisdictionCode)
         && prior.effective.from <= policy.effective.to
         && policy.effective.from <= prior.effective.to;
     });

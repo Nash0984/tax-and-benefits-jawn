@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { calculateSnapBenefit } from '../src/calculation/calculateSnapBenefit.js';
+import { calculateSnapBenefit, valueForSize } from '../src/calculation/calculateSnapBenefit.js';
 import { loadRuleSets, findRuleSet, validateRuleSet } from '../src/calculation/snapRules.js';
 
 const ruleSets = loadRuleSets(fileURLToPath(new URL('../rules/', import.meta.url)));
@@ -26,6 +26,7 @@ const cases = [
   { name: 'one person, wages $640', facts: { earnedIncome: 640 }, benefit: 207, net: 303, share: 91, outcome: 'benefit' },
   { name: 'one person, wages $900', facts: { earnedIncome: 900 }, benefit: 144, net: 511, share: 154, outcome: 'benefit' },
   { name: 'one person, wages $1,950 is over the gross limit', facts: { earnedIncome: 1950 }, benefit: 0, outcome: 'not_eligible_gross' },
+  { name: 'income above the former fixed input ceiling is still evaluated by policy', facts: { earnedIncome: 1000001 }, benefit: 0, outcome: 'not_eligible_gross' },
   { name: 'gross income exactly at the limit passes the gross test', facts: { earnedIncome: 1696 }, benefit: 0, outcome: 'no_benefit_initial_month' },
   { name: 'one dollar over the gross limit fails', facts: { earnedIncome: 1697 }, benefit: 0, outcome: 'not_eligible_gross' },
   { name: 'three people, wages $2,000', facts: { householdSize: 3, earnedIncome: 2000 }, benefit: 367, net: 1391, share: 418, outcome: 'benefit' },
@@ -69,7 +70,7 @@ test('every step names a regulation', () => {
   const result = calculateSnapBenefit({ ...baseFacts, earnedIncome: 1200, shelterCosts: 900, dependentCare: 50 }, rules);
   assert.ok(result.steps.length >= 6);
   for (const step of result.steps) {
-    assert.match(step.cite, /^7 CFR 273\./);
+    assert.match(step.cite, /^(7 CFR 273\.|FNS SNAP Fiscal Year 2026)/);
     assert.ok(step.title && step.rule && step.calculation && step.result);
   }
   assert.deepEqual(result.steps.map((step) => step.number), result.steps.map((_, index) => index + 1));
@@ -84,8 +85,43 @@ test('facts that are not whole numbers in range are refused', () => {
   assert.throws(() => calculateSnapBenefit({ ...baseFacts, earnedIncome: -1 }, rules), RangeError);
   assert.throws(() => calculateSnapBenefit({ ...baseFacts, earnedIncome: 12.5 }, rules), RangeError);
   assert.throws(() => calculateSnapBenefit({ ...baseFacts, householdSize: 0 }, rules), RangeError);
-  assert.throws(() => calculateSnapBenefit({ ...baseFacts, householdSize: 18 }, rules), RangeError);
   assert.throws(() => calculateSnapBenefit({ ...baseFacts, initialMonth: 'yes' }, rules), TypeError);
+});
+
+test('maximum safe whole-dollar inputs remain exact and are evaluated by policy', () => {
+  const result = calculateSnapBenefit({ ...baseFacts, earnedIncome: Number.MAX_SAFE_INTEGER }, rules);
+  assert.equal(result.grossIncome, Number.MAX_SAFE_INTEGER);
+  assert.equal(result.outcome, 'not_eligible_gross');
+});
+
+test('deduction subtotals larger than the safe integer range do not corrupt net income', () => {
+  const result = calculateSnapBenefit({
+    ...baseFacts,
+    hasElderlyOrDisabledMember: true,
+    medicalExpenses: Number.MAX_SAFE_INTEGER,
+    dependentCare: Number.MAX_SAFE_INTEGER,
+  }, rules);
+  assert.equal(result.netIncome, 0);
+  assert.equal(result.householdShare, 0);
+});
+
+test('allotment caps and additional-person amounts come from the dated policy data', () => {
+  const fy2027 = findRuleSet(ruleSets, 'SNAP', '2026-10-01');
+  assert.equal(valueForSize(rules.maximumAllotment, 18), 3969);
+  assert.equal(valueForSize(fy2027.maximumAllotment, 17), 3866);
+  assert.equal(valueForSize(fy2027.maximumAllotment, 18), 3887);
+  assert.equal(valueForSize(fy2027.maximumAllotment, 50), 3887);
+  assert.equal(calculateSnapBenefit({ ...baseFacts, householdSize: 18 }, rules).benefit, 3969);
+  assert.equal(calculateSnapBenefit({ ...baseFacts, householdSize: 18 }, fy2027).benefit, 3887);
+  assert.throws(() => valueForSize(fy2027.grossMonthlyIncomeLimit, Number.MAX_SAFE_INTEGER), RangeError);
+});
+
+test('the minimum-benefit household threshold is read from policy parameters', () => {
+  const fy2027 = findRuleSet(ruleSets, 'SNAP', '2026-10-01');
+  const facts = { ...baseFacts, householdSize: 2, earnedIncome: 3000,
+    categoricallyEligible: true, initialMonth: false };
+  assert.equal(calculateSnapBenefit(facts, fy2027).benefit, fy2027.minimumBenefit);
+  assert.equal(calculateSnapBenefit(facts, { ...fy2027, minimumBenefitHouseholdSize: 1 }).benefit, 0);
 });
 
 test('rule sets are chosen by effective date', () => {

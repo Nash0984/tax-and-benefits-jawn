@@ -88,6 +88,7 @@ test('an administrator stages, tests and activates a SNAP policy with actual Z3 
   assert.equal(enabled.status, 200, enabled.text);
 
   const policy = annualPolicy();
+  policy.stateCodes = policy.stateCodes.map((code) => code.toLowerCase());
   const staged = await app.call('/api/admin/policies', { method: 'POST', body: { ruleSet: policy } });
   assert.equal(staged.status, 201, staged.text);
   const duplicate = await app.call('/api/admin/policies', { method: 'POST', body: { ruleSet: policy } });

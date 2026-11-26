@@ -9,8 +9,8 @@ export const INTERVIEW_STEPS = [
 ];
 
 const choices = (...options) => ({ type: 'choice', options });
-const amount = { type: 'amount', max: 999999 };
-const count = { type: 'count', max: 50 };
+const amount = { type: 'amount' };
+const count = { type: 'count' };
 const yesNo = choices('Yes', 'No', 'Not sure');
 
 export const INTERVIEW_FIELDS = [

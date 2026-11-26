@@ -28,6 +28,7 @@ import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
 import { createDevelopmentPreviewStorage } from './server/developmentPreview.js';
 import { createFederalSnapScreeningReferenceStore } from './rules/snapScreeningReferenceStore.js';
 import { createProgramReferenceStore } from './rules/programReferenceStore.js';
+import { sameCode } from './identifiers/codeIdentity.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -76,7 +77,7 @@ const ieeAdapterRegistry = createIeeAdapterRegistry({
   profiles: agencyProfiles,
   adapters: [createSyntheticSnapAdapter({ agencyIds: agencyProfiles.map((profile) => profile.agencyId) })],
   ruleSetIdsByProgram: {
-    SNAP: ruleSets.filter((ruleSet) => ruleSet.program === 'SNAP').map(({ id, stateCodes }) => ({ id, stateCodes })),
+    SNAP: ruleSets.filter((ruleSet) => sameCode(ruleSet.program, 'SNAP')).map(({ id, stateCodes }) => ({ id, stateCodes })),
     MEDICAID: [],
   },
 });

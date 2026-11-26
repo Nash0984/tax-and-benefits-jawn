@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
+import { sameCode } from '../src/identifiers/codeIdentity.js';
 import { evidenceHash } from '../src/rules/partnerEvaluationSnapshot.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
@@ -89,7 +90,7 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   const snapCase = filedCases.find(({ program_code }) => program_code === 'PA_SNAP');
   assert.ok(snapCase);
   const matchingProgram = options.availablePrograms.find(({ programCode, jurisdictionCode }) =>
-    programCode === snapCase.program_code && jurisdictionCode === snapCase.jurisdiction_code);
+    sameCode(programCode, snapCase.program_code) && sameCode(jurisdictionCode, snapCase.jurisdiction_code));
   assert.ok(matchingProgram);
   assert.equal(new Set(filedCases.map(({ person_id }) => person_id)).size, 1,
     'one resident filing keeps one person identity across its separate program cases');
@@ -283,14 +284,14 @@ test('each new SNAP interview files and reviews against its own exact, immutable
     jurisdictionIncomeSources: JSON.parse(readFileSync(new URL('../config/jurisdiction-snap-sources.json', import.meta.url))),
   });
   const scenarios = [
-    ['delaware-demo', 'DE', 'de-snap-categorical-fy2027', 3608, true, 'Delaware Department'],
-    ['district-of-columbia-demo', 'DC', 'dc-snap-categorical-fy2027', 3608, true, 'DC Department'],
-    ['virginia-demo', 'VA', 'va-snap-categorical-fy2027', 3608, true, 'Virginia Department'],
-    ['washington-demo', 'WA', 'wa-basic-food-categorical-2026-apr', 3607, false, 'Washington State Department'],
-    ['oregon-demo', 'OR', 'or-snap-income-2026-mar', 3607, false, 'Oregon Department'],
+    ['delaware-demo', 'DE', 'de-snap-categorical-fy2027', 18768, true, 'Delaware Department', 18, 12197, 3608],
+    ['district-of-columbia-demo', 'DC', 'dc-snap-categorical-fy2027', 3608, true, 'DC Department', 2, 2345, 3608],
+    ['virginia-demo', 'VA', 'va-snap-categorical-fy2027', 3608, true, 'Virginia Department', 2, 2345, 3608],
+    ['washington-demo', 'WA', 'wa-basic-food-categorical-2026-apr', 3607, false, 'Washington State Department', 2, 2345, 3607],
+    ['oregon-demo', 'OR', 'or-snap-income-2026-mar', 3607, false, 'Oregon Department', 2, 2345, 3607],
   ];
   const filedCases = [];
-  for (const [agency, state, policyId, exactLimit, met, authority] of scenarios) {
+  for (const [agency, state, policyId, exactLimit, met, authority, householdSize, federalLimit, correctedLimit] of scenarios) {
     const host = `${agency}.localhost`;
     const resident = residentRequest(app, owner, host);
     const secondResident = residentRequest(app, other, host);
@@ -303,7 +304,7 @@ test('each new SNAP interview files and reviews against its own exact, immutable
     const url = `${route}/${draft.id}`;
     const ready = assertOK(await resident(url, 'PUT', {
       version: draft.version, step: 8, programs: ['SNAP'], answers: { ...answers, county: 'Test County',
-        city: 'Test Town', householdSize: '2', grossMonthlyIncome: '3608' }, identityProofCaseId: null,
+        city: 'Test Town', householdSize: String(householdSize), grossMonthlyIncome: '3608' }, identityProofCaseId: null,
     })).interview;
     assert.deepEqual(assertOK(await resident(route)).interview, ready);
     assert.equal(assertOK(await secondResident(route)).interview, null);
@@ -317,7 +318,8 @@ test('each new SNAP interview files and reviews against its own exact, immutable
     const personCase = assertOK(await resident(detail));
     assert.equal(personCase.intakePolicy.jurisdiction.id, policyId);
     assert.equal(personCase.intakePolicy.federal.id, 'snap-fy2027-48-states-dc');
-    assert.deepEqual(personCase.intakePolicy.parameters, { federalSnapGrossLimit: 2345, jurisdictionSnapGrossLimit: exactLimit });
+    assert.deepEqual(personCase.intakePolicy.parameters,
+      { federalSnapGrossLimit: federalLimit, jurisdictionSnapGrossLimit: exactLimit });
     assert.equal((await secondResident(detail)).status, 401);
     const otherAgency = scenarios.find(([otherId]) => otherId !== agency)[0];
     const otherHost = `${otherAgency}.localhost`;
@@ -347,6 +349,10 @@ test('each new SNAP interview files and reviews against its own exact, immutable
       medicalExpenses: 0, shelterCosts: 0, hasElderlyOrDisabledMember: false,
       categoricallyEligible: false, initialMonth: false,
     } }));
+    assert.deepEqual({
+      federalSnapGrossLimit: completedFacts.facts.federalSnapGrossLimit,
+      jurisdictionSnapGrossLimit: completedFacts.facts.jurisdictionSnapGrossLimit,
+    }, { federalSnapGrossLimit: 2345, jurisdictionSnapGrossLimit: correctedLimit });
     const reviewed = assertOK(await staffCall('/evaluate', 'POST', { version: completedFacts.version }));
     assert.equal(reviewed.workflowState, 'under_review');
     assert.deepEqual(reviewed.history[0].ruleChecks.map(({ met: match }) => match), [false, met]);
@@ -354,7 +360,12 @@ test('each new SNAP interview files and reviews against its own exact, immutable
     assert.equal(reviewed.history[0].snapCalculation.outcome, 'not_eligible_gross');
     assert.equal(reviewed.history[0].snapSolver.uniqueness, 'unsat');
     assert.ok(reviewed.history[0].snapSolver.proof);
-    assert.deepEqual(reviewed.history[0].inputSnapshot.intakePolicy, filed.intakePolicy);
+    assert.equal(reviewed.history[0].inputSnapshot.intakePolicy.householdSize, 2);
+    assert.deepEqual(reviewed.history[0].inputSnapshot.intakePolicy.parameters, {
+      federalSnapGrossLimit: 2345, jurisdictionSnapGrossLimit: correctedLimit,
+    });
+    assert.equal(reviewed.history[0].inputSnapshot.intakePolicy.federal.hash, filed.intakePolicy.federal.hash);
+    assert.equal(reviewed.history[0].inputSnapshot.intakePolicy.jurisdiction.hash, filed.intakePolicy.jurisdiction.hash);
     assert.equal(reviewed.history[0].completeEligibilityDetermination, false);
     assert.equal(reviewed.history[0].llmStatus, 'disabled');
     assert.equal((await staffCall('/decision', 'POST', {

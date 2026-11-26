@@ -1,25 +1,28 @@
 import { DOCUMENT_RETENTION_PROGRAMS, STATE_CODES } from '../eligibility/agencyProfile.js';
 import { validateRuleSet } from '../calculation/snapRules.js';
+import { MAXIMUM_SUPPORTED_MONTHLY_AMOUNT } from '../income/incomeEvidence.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 
 const LEGACY_INCOME_POLICY_KEYS = ['id', 'program', 'effective', 'maximumMonthlyAmount', 'sources'];
 const INCOME_POLICY_KEYS = [...LEGACY_INCOME_POLICY_KEYS, 'jurisdictionCode', 'documentRetention'];
 const POLICY_KEYS = [
   'id', 'program', 'area', 'stateCodes', 'effective', 'sources', 'grossMonthlyIncomeLimit',
   'netMonthlyIncomeLimit', 'maximumAllotment', 'standardDeduction', 'minimumBenefit',
-  'initialMonthMinimumAllotment', 'earnedIncomeDeductionPercent', 'householdSharePercent',
+  'minimumBenefitHouseholdSize', 'initialMonthMinimumAllotment', 'earnedIncomeDeductionPercent', 'householdSharePercent',
   'excessShelterHalfIncomePercent', 'excessMedicalThreshold', 'maximumExcessShelterDeduction',
   'processingDays', 'citations',
 ];
 const TABLE_KEYS = ['bySize', 'eachAdditionalMember'];
+const ALLOTMENT_TABLE_KEYS = [...TABLE_KEYS, 'caps'];
 const NUMERIC_KEYS = [
-  'minimumBenefit', 'initialMonthMinimumAllotment', 'earnedIncomeDeductionPercent',
+  'minimumBenefit', 'minimumBenefitHouseholdSize', 'initialMonthMinimumAllotment', 'earnedIncomeDeductionPercent',
   'householdSharePercent', 'excessShelterHalfIncomePercent', 'excessMedicalThreshold',
   'maximumExcessShelterDeduction', 'processingDays',
 ];
 const CITATION_KEYS = [
   'grossLimit', 'netLimit', 'eligibilityTests', 'earnedIncomeDeduction', 'standardDeduction',
   'medicalDeduction', 'dependentCareDeduction', 'excessShelterDeduction', 'rounding',
-  'householdShare', 'minimumBenefit', 'initialMonthMinimum', 'noBenefitLargeHousehold',
+  'householdShare', 'maximumAllotment', 'minimumBenefit', 'initialMonthMinimum', 'noBenefitLargeHousehold',
   'processingStandard',
 ];
 const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -28,7 +31,23 @@ const matchesKeys = (value, keys) => record(value)
 const isoDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
   && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
-const integerIn = (value, min = 0, max = 1000000) => Number.isSafeInteger(value) && value >= min && value <= max;
+const integerIn = (value, min = 0, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(value) && value >= min && value <= max;
+const sequentialSizeTable = (value) => record(value) && Object.keys(value).length > 0
+  && Object.keys(value).map(Number).sort((a, b) => a - b)
+    .every((size, index) => Number.isSafeInteger(size) && size === index + 1 && Object.hasOwn(value, String(size)));
+const validCaps = (caps, table) => Array.isArray(caps) && caps.every((cap, index) => {
+  const baseSize = Object.keys(table.bySize).length;
+  const baseAmount = table.bySize[String(baseSize)];
+  const uncappedAmount = integerIn(baseAmount) && integerIn(cap?.minimumHouseholdSize)
+    && integerIn(table.eachAdditionalMember)
+    ? BigInt(baseAmount) + BigInt(cap.minimumHouseholdSize - baseSize) * BigInt(table.eachAdditionalMember)
+    : null;
+  return record(cap) && Object.keys(cap).length === 2 && Object.hasOwn(cap, 'minimumHouseholdSize')
+    && Object.hasOwn(cap, 'maximumAmount') && Number.isSafeInteger(cap.minimumHouseholdSize)
+    && cap.minimumHouseholdSize > baseSize
+    && (index === 0 || cap.minimumHouseholdSize > caps[index - 1].minimumHouseholdSize)
+    && integerIn(cap.maximumAmount) && uncappedAmount !== null && BigInt(cap.maximumAmount) <= uncappedAmount;
+});
 
 function validPublicHttpsUrl(value) {
   if (typeof value !== 'string' || value.length > 2048) return false;
@@ -47,15 +66,15 @@ export function validateEditableSnapPolicy(value, { area, stateCodes }) {
   const errors = [];
   if (!matchesKeys(value, POLICY_KEYS)) return ['Policy package must contain the supported SNAP fields only.'];
   if (!/^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/.test(value.id)) errors.push('Use a new lowercase rule-set ID.');
-  if (value.program !== 'SNAP') errors.push('Only SNAP policy packages are executable by this rules engine today.');
+  if (!sameCode(value.program, 'SNAP')) errors.push('Only SNAP policy packages are executable by this rules engine today.');
   if (typeof value.area !== 'string' || value.area.trim().length < 2 || value.area.length > 120 || value.area !== area) {
     errors.push('Policy area must match this agency’s configured SNAP rule family.');
   }
   if (!Array.isArray(value.stateCodes) || value.stateCodes.length === 0
     || value.stateCodes.length !== stateCodes.length
-    || value.stateCodes.some((code) => typeof code !== 'string' || !STATE_CODES.has(code))
-    || new Set(value.stateCodes).size !== value.stateCodes.length
-    || [...value.stateCodes].sort().join(',') !== [...stateCodes].sort().join(',')) {
+    || value.stateCodes.some((code) => typeof code !== 'string' || !STATE_CODES.has(code.toUpperCase()))
+    || new Set(value.stateCodes.map((code) => typeof code === 'string' ? code.toUpperCase() : code)).size !== value.stateCodes.length
+    || !stateCodes.every((code) => value.stateCodes.some((candidate) => sameCode(candidate, code)))) {
     errors.push('Jurisdictions must exactly match the agency’s configured SNAP rule family.');
   }
   if (!matchesKeys(value.effective, ['from', 'to']) || !isoDate(value.effective.from)
@@ -68,23 +87,29 @@ export function validateEditableSnapPolicy(value, { area, stateCodes }) {
       || !validPublicHttpsUrl(source.url))) {
     errors.push('Provide 1 to 20 titled HTTPS source links on public hosts. The app does not fetch or validate source content.');
   }
-  for (const name of ['grossMonthlyIncomeLimit', 'netMonthlyIncomeLimit', 'maximumAllotment']) {
+  for (const name of ['grossMonthlyIncomeLimit', 'netMonthlyIncomeLimit']) {
     const table = value[name];
-    if (!matchesKeys(table, TABLE_KEYS) || !matchesKeys(table.bySize, ['1', '2', '3', '4', '5', '6', '7', '8'])
+    if (!matchesKeys(table, TABLE_KEYS) || !sequentialSizeTable(table.bySize)
       || Object.values(table.bySize).some((number) => !integerIn(number))
       || !integerIn(table.eachAdditionalMember)) errors.push(`${name} must contain valid whole-dollar household-size values.`);
   }
+  const allotment = value.maximumAllotment;
+  if (!matchesKeys(allotment, ALLOTMENT_TABLE_KEYS) || !sequentialSizeTable(allotment.bySize)
+    || Object.values(allotment.bySize).some((number) => !integerIn(number))
+    || !integerIn(allotment.eachAdditionalMember) || !validCaps(allotment.caps, allotment)) {
+    errors.push('maximumAllotment must contain valid whole-dollar values and dated household-size caps.');
+  }
   const deductions = value.standardDeduction;
-  if (!matchesKeys(deductions, ['bySize', 'sixOrMoreMembers'])
-    || !matchesKeys(deductions.bySize, ['1', '2', '3', '4', '5'])
+  if (!matchesKeys(deductions, ['bySize', 'aboveTableAmount'])
+    || !sequentialSizeTable(deductions.bySize)
     || Object.values(deductions.bySize).some((number) => !integerIn(number))
-    || !integerIn(deductions.sixOrMoreMembers)) {
+    || !integerIn(deductions.aboveTableAmount)) {
     errors.push('standardDeduction must contain valid whole-dollar values.');
   }
   for (const name of NUMERIC_KEYS) {
     const percent = ['earnedIncomeDeductionPercent', 'householdSharePercent', 'excessShelterHalfIncomePercent'].includes(name);
-    if (!integerIn(value[name], name === 'processingDays' ? 1 : 0,
-      percent ? 100 : name === 'processingDays' ? 365 : 1000000)) {
+    if (!integerIn(value[name], name === 'processingDays' ? 1 : name === 'minimumBenefitHouseholdSize' ? 1 : 0,
+      percent ? 100 : Number.MAX_SAFE_INTEGER)) {
       errors.push(`${name} must be a supported whole number${percent ? ' from 0 to 100' : ''}.`);
     }
   }
@@ -105,9 +130,9 @@ export function validateEditableIncomePolicy(value, { jurisdictionCode = 'US' } 
   if (typeof value.id !== 'string' || !/^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/.test(value.id)) {
     errors.push('Use a new lowercase income-policy version ID.');
   }
-  if (value.program !== 'SNAP') errors.push('Income evidence policy is restricted to SNAP.');
+  if (!sameCode(value.program, 'SNAP')) errors.push('Income evidence policy is restricted to SNAP.');
   if (Object.hasOwn(value, 'jurisdictionCode')
-    && value.jurisdictionCode !== jurisdictionCode) {
+    && !sameCode(value.jurisdictionCode, jurisdictionCode)) {
     errors.push(`Jurisdiction must match this agency’s configured ${jurisdictionCode} scope.`);
   }
   if (Object.hasOwn(value, 'documentRetention') && value.documentRetention !== null) {
@@ -132,7 +157,7 @@ export function validateEditableIncomePolicy(value, { jurisdictionCode = 'US' } 
       } else {
         const levels = new Set(retention.sources.map((source) => source.level));
         if (!levels.has('federal')) errors.push('Include a federal authority for SNAP document retention.');
-        if (jurisdictionCode !== 'US' && !levels.has('state') && !levels.has('local')) {
+        if (!sameCode(jurisdictionCode, 'US') && !levels.has('state') && !levels.has('local')) {
           errors.push('Include an applicable state or local retention authority for this agency’s jurisdiction.');
         }
       }
@@ -142,8 +167,8 @@ export function validateEditableIncomePolicy(value, { jurisdictionCode = 'US' } 
     || !isoDate(value.effective.to) || value.effective.from > value.effective.to) {
     errors.push('Effective dates must be real, ordered YYYY-MM-DD dates.');
   }
-  if (!integerIn(value.maximumMonthlyAmount, 1, 1000000)) {
-    errors.push('maximumMonthlyAmount must be a whole-dollar amount from 1 to 1,000,000.');
+  if (!integerIn(value.maximumMonthlyAmount, 1, MAXIMUM_SUPPORTED_MONTHLY_AMOUNT)) {
+    errors.push('maximumMonthlyAmount must be a positive whole-dollar amount within the supported cents range.');
   }
   if (!Array.isArray(value.sources) || value.sources.length === 0 || value.sources.length > 20
     || value.sources.some((source) => !matchesKeys(source, ['title', 'url'])
@@ -164,13 +189,13 @@ export function validateDocumentRetentionPolicy(value, { jurisdictionCode = 'US'
   if (typeof value.id !== 'string' || !/^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/.test(value.id)) {
     errors.push('Use a new lowercase retention-policy version ID.');
   }
-  if (!DOCUMENT_RETENTION_PROGRAMS.includes(value.program)) {
+  if (!DOCUMENT_RETENTION_PROGRAMS.some((program) => sameCode(program, value.program))) {
     errors.push('Retention policies are supported only for SNAP, MEDICAID, or TAX.');
-  } else if (value.program === 'SNAP') {
+  } else if (sameCode(value.program, 'SNAP')) {
     errors.push('SNAP retention remains managed by its SNAP-specific income-policy lifecycle.');
   }
-  if (value.jurisdictionCode !== jurisdictionCode
-    || (value.jurisdictionCode !== 'US' && !STATE_CODES.has(value.jurisdictionCode))) {
+  if (!sameCode(value.jurisdictionCode, jurisdictionCode)
+    || (!sameCode(value.jurisdictionCode, 'US') && !STATE_CODES.has(value.jurisdictionCode?.toUpperCase()))) {
     errors.push(`Jurisdiction must match this agency’s configured ${jurisdictionCode} scope.`);
   }
   if (typeof value.recordCategory !== 'string'

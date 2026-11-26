@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { validateRuleSet } from '../calculation/snapRules.js';
 import { canonicalJson } from '../partners/canonicalJson.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 import { withTransaction } from '../database/openDatabase.js';
 
 const unavailable = () => new AppError(
@@ -22,7 +23,7 @@ export function createFederalSnapScreeningReferenceStore(db, packages = []) {
   const prior = db.prepare('SELECT * FROM federal_snap_screening_references WHERE id = ?');
   const insert = db.prepare('INSERT INTO federal_snap_screening_references VALUES (?, ?, ?, ?, ?)');
   withTransaction(db, () => {
-    for (const rule of packages.filter(({ program }) => program === 'SNAP')) {
+    for (const rule of packages.filter(({ program }) => sameCode(program, 'SNAP'))) {
       if (validateRuleSet(rule).length || !rule.sources.every(({ title, url }) => {
         try { return typeof title === 'string' && Boolean(title) && new URL(url).protocol === 'https:'; }
         catch { return false; }
@@ -41,7 +42,7 @@ export function createFederalSnapScreeningReferenceStore(db, packages = []) {
   });
   const select = db.prepare(`SELECT r.reference_json, r.reference_hash FROM federal_snap_screening_references r
     WHERE effective_from <= ? AND effective_to >= ?
-      AND EXISTS (SELECT 1 FROM json_each(r.reference_json, '$.stateCodes') WHERE value = ?)
+      AND EXISTS (SELECT 1 FROM json_each(r.reference_json, '$.stateCodes') WHERE upper(value) = upper(?))
     LIMIT 2`);
   return (jurisdiction, date) => {
     const rows = select.all(date, date, jurisdiction);
@@ -53,7 +54,7 @@ export function createFederalSnapScreeningReferenceStore(db, packages = []) {
 
 export function createJurisdictionSnapScreeningReferenceReader(db, agencyId, jurisdictionCode) {
   const select = db.prepare(`SELECT snapshot_json, snapshot_hash FROM jurisdiction_income_sources
-    WHERE agency_id = ? AND json_extract(snapshot_json, '$.stateCode') = ?
+    WHERE agency_id = ? AND upper(json_extract(snapshot_json, '$.stateCode')) = upper(?)
       AND json_extract(snapshot_json, '$.effectiveFrom') <= ?
       AND COALESCE(json_extract(snapshot_json, '$.effectiveTo'), json_extract(snapshot_json, '$.reviewedOn')) >= ?
     LIMIT 2`);

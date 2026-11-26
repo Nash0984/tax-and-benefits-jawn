@@ -10,6 +10,7 @@ import { exactProgramInput } from '../programs/programCaseStore.js';
 import { assistProgramCase, programCaseProviderSnapshot } from '../programs/programCaseAssistance.js';
 import { createPortfolioReferencePolicy } from './portfolioReferencePolicy.js';
 import { validPolicyDate as date } from './programReferenceStore.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
 const text = (value, min, max) => typeof value === 'string' && value.trim().length >= min
@@ -85,7 +86,7 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
     const packageMatches = matchesCasePackage(row, retained, available);
     const referenceCoverage = !available && Array.isArray(retained?.references)
       ? { referenceCoverage: { issues: packageMatches && pkg?.referenceWorkflow
-        && pkg.programCode === row.program_code && pkg.jurisdictionCode === row.jurisdiction_code
+        && sameCode(pkg.programCode, row.program_code) && sameCode(pkg.jurisdictionCode, row.jurisdiction_code)
         ? referencePolicy.coverageIssues(pkg, row.policy_date, retained) : [] } } : {};
     if (!packageMatches) {
       return { status: 'unavailable', message: 'No replacement matches the exact source package recorded for this case.', ...referenceCoverage };

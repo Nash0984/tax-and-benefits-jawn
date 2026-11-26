@@ -59,6 +59,17 @@ test('snap_limits: fiscal year 2027 date and size 9 use the right table and incr
   assert.equal(nine.standardDeduction, 299);
 });
 
+test('snap_limits: household sizes use the dated increments and cap', () => {
+  const fy2026 = call('snap_limits', { householdSize: 18, date: '2026-09-30' }).structuredContent;
+  const fy2027 = call('snap_limits', { householdSize: 18, date: '2026-10-01' }).structuredContent;
+  const larger = call('snap_limits', { householdSize: 30, date: '2026-10-01' }).structuredContent;
+  assert.equal(fy2026.maximumAllotment, 3969);
+  assert.equal(fy2027.maximumAllotment, 3887);
+  assert.equal(larger.maximumAllotment, 3887);
+  assert.ok(fy2027.citations.some((citation) => citation.item === 'maximumAllotment'
+    && citation.citation.includes('Fiscal Year 2027')));
+});
+
 test('snap_limits: date defaults to today from the injected clock', () => {
   const result = call('snap_limits', { householdSize: 4 });
   assert.equal(result.structuredContent.date, '2026-01-15');
@@ -78,7 +89,7 @@ test('snap_limits: a date outside every rule set is refused', () => {
 });
 
 test('snap_limits: bad household size and bad date are refused', () => {
-  for (const householdSize of [0, 18, 2.5, '3', null, undefined]) {
+  for (const householdSize of [0, -1, 2.5, '3', null, undefined]) {
     const result = call('snap_limits', { householdSize });
     assert.equal(result.isError, true, `size ${String(householdSize)}`);
     assert.match(result.content[0].text, /householdSize/);
@@ -99,8 +110,15 @@ test('snap_benefit: matches the calculation tests (one person, wages $1,200, fir
   assert.equal(data.outcome, 'benefit');
   assert.equal(data.ruleSetId, 'snap-fy2026-48-states-dc');
   assert.ok(data.steps.length >= 6);
-  for (const step of data.steps) assert.match(step.cite, /^7 CFR 273\./);
+  for (const step of data.steps) assert.ok(step.cite, step.title);
+  assert.ok(data.steps.some((step) => step.cite.includes('Fiscal Year 2026')));
   assert.ok(data.assumptions.some((a) => a.startsWith('shelterCosts')));
+});
+
+test('snap_benefit: evaluates income above the former fixed input ceiling against policy', () => {
+  const result = call('snap_benefit', { householdSize: 1, earnedIncome: 1000001 });
+  assert.equal(result.isError, false);
+  assert.equal(result.structuredContent.outcome, 'not_eligible_gross');
 });
 
 test('snap_benefit: fiscal year 2027 and elderly or disabled cases match the calculation tests', () => {

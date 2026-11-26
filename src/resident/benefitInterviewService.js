@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 import { loadPortfolioCatalog } from '../rules/portfolioCatalog.js';
 import { fieldsForPrograms } from './benefitInterviewFields.js';
 import { interviewPrograms } from './benefitInterviewPrograms.js';
@@ -17,7 +18,7 @@ const unverifiedIdentity = () => new AppError(409, 'benefit_interview_identity_u
 function caseAnswers(answers, programCode) {
   return fieldsForPrograms([programCode])
     .filter(({ key, step }) => Object.hasOwn(answers, key)
-      && (step !== 4 || programCode === 'CHIP'))
+      && (step !== 4 || sameCode(programCode, 'CHIP')))
     .map(({ key, label }) => ({ key, label, value: answers[key] }));
 }
 

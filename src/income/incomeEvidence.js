@@ -1,11 +1,14 @@
+import { sameCode } from '../identifiers/codeIdentity.js';
+
 export const SNAP_INCOME_EVIDENCE_RULE_VERSION = 'snap-income-evidence-v1';
 export const SNAP_INCOME_CONSENT_VERSION = 'snap-income-consent-v2';
+export const MAXIMUM_SUPPORTED_MONTHLY_AMOUNT = Math.floor(Number.MAX_SAFE_INTEGER / 100);
 export const DEFAULT_SNAP_INCOME_EVIDENCE_POLICY = Object.freeze({
   id: SNAP_INCOME_EVIDENCE_RULE_VERSION,
   program: 'SNAP',
   jurisdictionCode: 'US',
   effective: { from: '1900-01-01', to: '9999-12-31' },
-  maximumMonthlyAmount: 1000000,
+  maximumMonthlyAmount: MAXIMUM_SUPPORTED_MONTHLY_AMOUNT,
   documentRetention: null,
   sources: [{
     title: 'SNAP application processing — source reference only',
@@ -58,7 +61,7 @@ export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = []
     if (!RECORD(adapter)
       || typeof adapter.id !== 'string' || !ADAPTER_ID.test(adapter.id)
       || typeof adapter.displayName !== 'string' || !adapter.displayName.trim() || adapter.displayName.length > 80
-      || adapter.program !== 'SNAP'
+      || !sameCode(adapter.program, 'SNAP')
       || !['synthetic', 'live'].includes(adapter.environment)
       || (adapter.environment === 'live' && !allowLive)
       || typeof adapter.lookup !== 'function') {
@@ -68,7 +71,7 @@ export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = []
     byId.set(adapter.id, Object.freeze({
       id: adapter.id,
       displayName: adapter.displayName.trim(),
-      program: adapter.program,
+      program: 'SNAP',
       environment: adapter.environment,
       lookup: adapter.lookup,
     }));
@@ -78,32 +81,32 @@ export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = []
   for (const binding of bindings) {
     if (!exactKeys(binding, ['agencyId', 'program', 'adapterId'])
       || typeof binding.agencyId !== 'string' || !AGENCY_ID.test(binding.agencyId)
-      || binding.program !== 'SNAP'
+      || !sameCode(binding.program, 'SNAP')
       || typeof binding.adapterId !== 'string' || !byId.has(binding.adapterId)) {
       throw adapterError('Each source binding must identify an agency, SNAP, and an installed source adapter.');
     }
     const key = `${binding.agencyId}:SNAP`;
     if (bindingMap.has(key)) throw adapterError(`An income source is already bound for ${binding.agencyId} and SNAP.`);
     const adapter = byId.get(binding.adapterId);
-    if (adapter.program !== binding.program) throw adapterError('The source adapter program does not match its agency binding.');
+    if (!sameCode(adapter.program, binding.program)) throw adapterError('The source adapter program does not match its agency binding.');
     bindingMap.set(key, adapter.id);
   }
 
   return Object.freeze({
     async lookup({ agencyId, program, applicationNumber }) {
-      if (program !== 'SNAP' || typeof agencyId !== 'string' || !AGENCY_ID.test(agencyId)) {
+      if (!sameCode(program, 'SNAP') || typeof agencyId !== 'string' || !AGENCY_ID.test(agencyId)) {
         throw adapterError('Income lookups require an exact agency and SNAP program scope.');
       }
       const adapterId = bindingMap.get(`${agencyId}:SNAP`);
       if (!adapterId) return null;
       const adapter = byId.get(adapterId);
-      const result = await adapter.lookup({ agencyId, program, applicationNumber });
+      const result = await adapter.lookup({ agencyId, program: 'SNAP', applicationNumber });
       if (result === null) return null;
       const expectedKeys = ['sourceRecordId', 'employerName', 'monthlyPay', 'payFrequency', 'periodStart', 'periodEnd', 'sourceVerified', 'normalizationMethod', 'normalizationCitation'];
       if (!exactKeys(result, expectedKeys)
         || typeof result.sourceRecordId !== 'string' || !SOURCE_RECORD_ID.test(result.sourceRecordId)
         || typeof result.employerName !== 'string' || result.employerName.length > 120
-        || !Number.isSafeInteger(result.monthlyPay) || result.monthlyPay < 0 || result.monthlyPay > 1000000
+        || !Number.isSafeInteger(result.monthlyPay) || result.monthlyPay < 0
         || result.payFrequency !== 'monthly'
         || !isValidIncomeDate(result.periodStart) || !isValidIncomeDate(result.periodEnd) || result.periodStart > result.periodEnd
         || typeof result.sourceVerified !== 'boolean'
@@ -134,7 +137,7 @@ export function evaluateIncomeEvidence({ reportedMonthlyIncome, evidence }, poli
   const maximumMonthlyAmount = policy?.maximumMonthlyAmount ?? DEFAULT_SNAP_INCOME_EVIDENCE_POLICY.maximumMonthlyAmount;
   const ruleVersion = policy?.id ?? SNAP_INCOME_EVIDENCE_RULE_VERSION;
   const checks = [
-    { id: 'program_scope', passed: evidence?.program === 'SNAP' },
+    { id: 'program_scope', passed: sameCode(evidence?.program, 'SNAP') },
     { id: 'source_provenance', passed: Boolean(evidence?.sourceAdapterId && evidence?.sourceRecordId && evidence?.sourceEnvironment) },
     { id: 'normalized_monthly_amount', passed: Number.isSafeInteger(evidence?.monthlyPay) && evidence.monthlyPay >= 0 && evidence.monthlyPay <= maximumMonthlyAmount },
     { id: 'pay_period', passed: isValidIncomeDate(evidence?.periodStart) && isValidIncomeDate(evidence?.periodEnd) && evidence.periodStart <= evidence.periodEnd },
@@ -194,7 +197,7 @@ export function validateIncomeExtractionCandidate(value, { documentCount = 20 } 
   const items = value.items.map((item) => {
     if (!exactKeys(item, ['documentIndex', 'grossPayCents', 'payFrequency', 'payPeriodStart', 'payPeriodEnd', 'payDate', 'confidence', 'pageNumber'])
       || !Number.isInteger(item.documentIndex) || item.documentIndex < 0 || item.documentIndex >= documentCount
-      || !Number.isSafeInteger(item.grossPayCents) || item.grossPayCents < 0 || item.grossPayCents > 100000000
+        || !Number.isSafeInteger(item.grossPayCents) || item.grossPayCents < 0
       || !['weekly', 'biweekly', 'semimonthly', 'monthly', 'unknown'].includes(item.payFrequency)
       || !isValidIncomeDate(item.payPeriodStart) || !isValidIncomeDate(item.payPeriodEnd) || item.payPeriodStart > item.payPeriodEnd
       || !(item.payDate === null || isValidIncomeDate(item.payDate))
@@ -224,13 +227,15 @@ export function evaluateExtractionCandidate(
     periods.set(key, item.grossPayCents);
   }
   const singleMonthly = candidate.items.length === 1 && candidate.items[0].payFrequency === 'monthly';
+  const reportedCents = Number.isSafeInteger(reportedMonthlyIncome) && reportedMonthlyIncome >= 0
+    && reportedMonthlyIncome <= maximumMonthlyAmount ? BigInt(reportedMonthlyIncome) * 100n : null;
   const amountMatches = singleMonthly
-    ? candidate.items[0].grossPayCents === reportedMonthlyIncome * 100
+    ? reportedCents !== null && BigInt(candidate.items[0].grossPayCents) === reportedCents
     : null;
   const amountWithinPolicy = Number.isSafeInteger(reportedMonthlyIncome)
     && reportedMonthlyIncome >= 0 && reportedMonthlyIncome <= maximumMonthlyAmount
     && candidate.items.every((item) => item.payFrequency !== 'monthly'
-      || item.grossPayCents <= maximumMonthlyAmount * 100);
+      || BigInt(item.grossPayCents) <= BigInt(maximumMonthlyAmount) * 100n);
   const checks = [
     { id: 'candidate_facts_present', passed: candidate.items.length > 0 },
     { id: 'unique_period_evidence', passed: !duplicatePeriod },

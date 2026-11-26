@@ -5,6 +5,7 @@ import { sameCode } from '../identifiers/codeIdentity.js';
 const REQUIRED_TABLES = ['grossMonthlyIncomeLimit', 'netMonthlyIncomeLimit', 'maximumAllotment'];
 const REQUIRED_NUMBERS = [
   'minimumBenefit',
+  'minimumBenefitHouseholdSize',
   'initialMonthMinimumAllotment',
   'earnedIncomeDeductionPercent',
   'householdSharePercent',
@@ -14,8 +15,6 @@ const REQUIRED_NUMBERS = [
   'processingDays',
 ];
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/; // accepts 2025-10-01, rejects 10/1/2025
-const SIZES = [1, 2, 3, 4, 5, 6, 7, 8];
-const STANDARD_DEDUCTION_SIZES = [1, 2, 3, 4, 5];
 
 function checkEffectiveDates(ruleSet) {
   const problems = [];
@@ -25,10 +24,47 @@ function checkEffectiveDates(ruleSet) {
   return problems;
 }
 
-function checkSizeTable(name, table, sizes) {
+function checkSizeTable(name, table, { requiresIncrement = false } = {}) {
   const problems = [];
-  for (const size of sizes) {
-    if (!Number.isInteger(table?.bySize?.[String(size)])) problems.push(`${name}.bySize.${size} is missing`);
+  const entries = Object.entries(table?.bySize ?? {});
+  const sizes = entries.map(([key]) => Number(key)).sort((a, b) => a - b);
+  if (sizes.length === 0) problems.push(`${name}.bySize must contain household-size values`);
+  for (let index = 0; index < sizes.length; index += 1) {
+    const size = sizes[index];
+    const key = String(size);
+    if (!Number.isSafeInteger(size) || size !== index + 1 || !Object.hasOwn(table.bySize, key)) {
+      problems.push(`${name}.bySize must use consecutive positive household-size keys starting at 1`);
+      break;
+    }
+    if (!Number.isSafeInteger(table.bySize[key]) || table.bySize[key] < 0) {
+      problems.push(`${name}.bySize.${key} must be a non-negative whole-dollar amount`);
+    }
+  }
+  if (requiresIncrement && (!Number.isSafeInteger(table?.eachAdditionalMember) || table.eachAdditionalMember < 0)) {
+    problems.push(`${name}.eachAdditionalMember must be a non-negative whole-dollar amount`);
+  }
+  return problems;
+}
+
+function checkCaps(table) {
+  const caps = table?.caps;
+  if (!Array.isArray(caps)) return ['maximumAllotment.caps must be an array'];
+  const problems = [];
+  let previousSize = 0;
+  const firstUnlistedSize = Object.keys(table?.bySize ?? {}).length + 1;
+  for (const cap of caps) {
+    const baseAmount = table?.bySize?.[String(firstUnlistedSize - 1)];
+    const uncappedAmount = Number.isSafeInteger(baseAmount) && Number.isSafeInteger(cap?.minimumHouseholdSize)
+      && Number.isSafeInteger(table?.eachAdditionalMember)
+      ? BigInt(baseAmount) + BigInt(cap.minimumHouseholdSize - firstUnlistedSize + 1) * BigInt(table.eachAdditionalMember)
+      : null;
+    if (!Number.isSafeInteger(cap?.minimumHouseholdSize) || cap.minimumHouseholdSize < firstUnlistedSize
+      || cap.minimumHouseholdSize <= previousSize || !Number.isSafeInteger(cap.maximumAmount)
+      || cap.maximumAmount < 0 || uncappedAmount === null || BigInt(cap.maximumAmount) > uncappedAmount) {
+      problems.push('maximumAllotment.caps must contain ordered, valid household-size thresholds and whole-dollar amounts');
+      break;
+    }
+    previousSize = cap.minimumHouseholdSize;
   }
   return problems;
 }
@@ -37,11 +73,14 @@ function checkTables(ruleSet) {
   const problems = [];
   for (const name of REQUIRED_TABLES) {
     const table = ruleSet[name];
-    if (!table || typeof table.eachAdditionalMember !== 'number') problems.push(`${name}.eachAdditionalMember is missing`);
-    problems.push(...checkSizeTable(name, table, SIZES));
+    problems.push(...checkSizeTable(name, table, { requiresIncrement: true }));
   }
-  problems.push(...checkSizeTable('standardDeduction', ruleSet.standardDeduction, STANDARD_DEDUCTION_SIZES));
-  if (!Number.isInteger(ruleSet.standardDeduction?.sixOrMoreMembers)) problems.push('standardDeduction.sixOrMoreMembers is missing');
+  problems.push(...checkCaps(ruleSet.maximumAllotment));
+  problems.push(...checkSizeTable('standardDeduction', ruleSet.standardDeduction));
+  if (!Number.isSafeInteger(ruleSet.standardDeduction?.aboveTableAmount)
+    || ruleSet.standardDeduction.aboveTableAmount < 0) {
+    problems.push('standardDeduction.aboveTableAmount must be a non-negative whole-dollar amount');
+  }
   return problems;
 }
 
@@ -50,15 +89,19 @@ export function validateRuleSet(ruleSet) {
   if (typeof ruleSet.id !== 'string' || ruleSet.id === '') problems.push('id is missing');
   if (!Array.isArray(ruleSet.stateCodes)
     || ruleSet.stateCodes.length === 0
-    || ruleSet.stateCodes.some((code) => typeof code !== 'string' || !/^[A-Z]{2}$/.test(code))
-    || new Set(ruleSet.stateCodes).size !== ruleSet.stateCodes.length) {
+    || ruleSet.stateCodes.some((code) => typeof code !== 'string' || !/^[A-Z]{2}$/i.test(code))
+    || new Set(ruleSet.stateCodes.map((code) => code.toUpperCase())).size !== ruleSet.stateCodes.length) {
     problems.push('stateCodes must list unique two-letter jurisdiction codes');
   }
   problems.push(...checkEffectiveDates(ruleSet), ...checkTables(ruleSet));
   for (const name of REQUIRED_NUMBERS) {
-    if (typeof ruleSet[name] !== 'number') problems.push(`${name} is missing`);
+    if (!Number.isSafeInteger(ruleSet[name]) || ruleSet[name] < 0) problems.push(`${name} must be a non-negative whole number`);
   }
+  if (ruleSet.minimumBenefitHouseholdSize < 1) problems.push('minimumBenefitHouseholdSize must be positive');
   if (!ruleSet.citations || typeof ruleSet.citations !== 'object') problems.push('citations are missing');
+  if (typeof ruleSet.citations?.maximumAllotment !== 'string' || ruleSet.citations.maximumAllotment.trim() === '') {
+    problems.push('citations.maximumAllotment is missing');
+  }
   if (!Array.isArray(ruleSet.sources) || ruleSet.sources.length === 0) problems.push('sources are missing');
   return problems;
 }

@@ -1,3 +1,5 @@
+import { sameCode } from '../identifiers/codeIdentity.js';
+
 export const IEE_PROGRAMS = Object.freeze(['SNAP', 'MEDICAID']);
 // Tax preparation is not an IEE eligibility program, but its records still need
 // a distinct retention scope. Keep this catalog separate from agency adapter
@@ -68,7 +70,7 @@ export function createAgencyProfile(value) {
     throw invalid('Each agency needs unique, lowercase, exact hostnames without ports or wildcards.');
   }
   if (!['synthetic', 'live'].includes(value.environment)) throw invalid('environment must be synthetic or live.');
-  if (value.stateCode !== null && (typeof value.stateCode !== 'string' || !STATE_CODES.has(value.stateCode))) {
+  if (value.stateCode !== null && (typeof value.stateCode !== 'string' || !STATE_CODES.has(value.stateCode.toUpperCase()))) {
     throw invalid('stateCode must be a supported US state code or null for a synthetic profile.');
   }
   if (value.environment === 'live' && value.stateCode === null) throw invalid('Live agency profiles must identify a state.');
@@ -81,17 +83,22 @@ export function createAgencyProfile(value) {
     throw invalid('branding.primaryColor must have at least 4.5:1 contrast on white.');
   }
 
-  exactKeys(value.programs, new Set(['SNAP', 'MEDICAID']), 'programs');
-  if (!Object.hasOwn(value.programs, 'SNAP') || !Object.hasOwn(value.programs, 'MEDICAID')) {
+  if (!isRecord(value.programs)) throw invalid('programs must be an object.');
+  const normalizedPrograms = new Map();
+  for (const [inputCode, config] of Object.entries(value.programs)) {
+    const program = IEE_PROGRAMS.find((candidate) => sameCode(candidate, inputCode));
+    if (!program) throw invalid('programs contains an unsupported program code.');
+    if (normalizedPrograms.has(program)) throw invalid(`The ${program} configuration is duplicated with different casing.`);
+    normalizedPrograms.set(program, validateProgramConfig(program, config));
+  }
+  if (IEE_PROGRAMS.some((program) => !normalizedPrograms.has(program))) {
     throw invalid('SNAP and MEDICAID must each have an explicit configuration.');
   }
-  const programs = Object.fromEntries(
-    IEE_PROGRAMS.map((program) => [program, validateProgramConfig(program, value.programs[program])]),
-  );
+  const programs = Object.fromEntries(IEE_PROGRAMS.map((program) => [program, normalizedPrograms.get(program)]));
   const profile = {
     agencyId: value.agencyId,
     displayName: value.displayName.trim(),
-    stateCode: value.stateCode,
+    stateCode: value.stateCode === null ? null : value.stateCode.toUpperCase(),
     environment: value.environment,
     hostnames: Object.freeze([...value.hostnames]),
     branding: { ...value.branding },
@@ -125,22 +132,26 @@ export function validateAgencyRuleSetBindings(profiles, ruleSetIdsByProgram) {
     throw invalid('Rule set IDs must be supplied separately for each program.');
   }
   const idsByProgram = new Map();
-  for (const program of IEE_PROGRAMS) {
-    const ruleSets = ruleSetIdsByProgram[program];
+  for (const [inputCode, ruleSets] of Object.entries(ruleSetIdsByProgram)) {
+    const program = IEE_PROGRAMS.find((candidate) => sameCode(candidate, inputCode));
+    if (!program || idsByProgram.has(program)) throw invalid('Program rule sets must use unique supported program codes.');
     if (!Array.isArray(ruleSets)) throw invalid(`${program} rule sets must be a list.`);
     const byId = new Map();
     for (const ruleSet of ruleSets) {
       exactKeys(ruleSet, new Set(['id', 'stateCodes']), `${program} rule set`);
       if (typeof ruleSet.id !== 'string' || !RULE_SET_ID.test(ruleSet.id)
         || !Array.isArray(ruleSet.stateCodes)
-        || ruleSet.stateCodes.some((code) => typeof code !== 'string' || !STATE_CODES.has(code))
-        || new Set(ruleSet.stateCodes).size !== ruleSet.stateCodes.length) {
+        || ruleSet.stateCodes.some((code) => typeof code !== 'string' || !STATE_CODES.has(code.toUpperCase()))
+        || new Set(ruleSet.stateCodes.map((code) => code.toUpperCase())).size !== ruleSet.stateCodes.length) {
         throw invalid(`${program} rule sets need a valid ID and unique state codes.`);
       }
       if (byId.has(ruleSet.id)) throw invalid(`Duplicate ${program} rule set ID: ${ruleSet.id}.`);
-      byId.set(ruleSet.id, new Set(ruleSet.stateCodes));
+      byId.set(ruleSet.id, new Set(ruleSet.stateCodes.map((code) => code.toUpperCase())));
     }
     idsByProgram.set(program, byId);
+  }
+  if (IEE_PROGRAMS.some((program) => !idsByProgram.has(program))) {
+    throw invalid('Rule set IDs must be supplied separately for each program.');
   }
   for (const profile of listAgencyProfiles(profiles)) {
     for (const program of IEE_PROGRAMS) {
@@ -152,7 +163,7 @@ export function validateAgencyRuleSetBindings(profiles, ruleSetIdsByProgram) {
         error.code = 'agency_ruleset_not_supported';
         throw error;
       }
-      if (profile.stateCode !== null && !stateCodes.has(profile.stateCode)) {
+       if (profile.stateCode !== null && !stateCodes.has(profile.stateCode.toUpperCase())) {
         const error = new TypeError(`Agency ${profile.agencyId}'s ${program} rule set does not cover its state.`);
         error.code = 'agency_ruleset_jurisdiction_mismatch';
         throw error;

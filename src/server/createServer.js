@@ -307,7 +307,7 @@ export function createServer({
     const documentRetentionPolicyForDate = (program, date, scopeJurisdiction) => {
       const packagePolicy = documentRetentionPolicyControls.policyForDate(program, date, scopeJurisdiction);
       if (packagePolicy) return packagePolicy;
-      return program === 'SNAP' ? incomePolicyControls?.policyForDate(date, scopeJurisdiction) ?? null : null;
+      return sameCode(program, 'SNAP') ? incomePolicyControls?.policyForDate(date, scopeJurisdiction) ?? null : null;
     };
     const rulesEngine = createRulesEngine({
       db: input.db, providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings,

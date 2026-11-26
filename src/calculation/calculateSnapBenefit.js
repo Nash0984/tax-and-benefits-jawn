@@ -4,26 +4,43 @@
 // and each half-of-income step to the nearest dollar, a valid reading of option (A). A State that keeps cents and rounds once
 // (Georgia does) can differ by $1. The 30 percent step rounds up, which is option (1) of 273.10(e)(2)(ii)(A).
 
-const roundPercent = (value, percent) => Math.floor((value * percent + 50) / 100); // nearest dollar, .50 rounds up
-const ceilPercent = (value, percent) => Math.floor((value * percent + 99) / 100); // next higher dollar
+const safeNumber = (value, label) => {
+  if (value > BigInt(Number.MAX_SAFE_INTEGER) || value < BigInt(Number.MIN_SAFE_INTEGER)) {
+    throw new RangeError(`${label} exceeds the supported whole-dollar range`);
+  }
+  return Number(value);
+};
+const nonnegativeDifference = (value, deductions, label) => {
+  const remainder = BigInt(value) - deductions.reduce((total, amount) => total + amount, 0n);
+  return remainder > 0n ? safeNumber(remainder, label) : 0;
+};
+const roundPercent = (value, percent) => safeNumber(
+  (BigInt(value) * BigInt(percent) + 50n) / 100n, 'Percentage calculation',
+); // nearest dollar, .50 rounds up
+const ceilPercent = (value, percent) => safeNumber(
+  (BigInt(value) * BigInt(percent) + 99n) / 100n, 'Percentage calculation',
+); // next higher dollar
+const percentAsDollars = (value, percent) => {
+  const cents = BigInt(value) * BigInt(percent);
+  return `$${(cents / 100n).toLocaleString('en-US')}.${String(cents % 100n).padStart(2, '0')}`;
+};
 const dollars = (n) => `$${n.toLocaleString('en-US')}`;
 const people = (size) => `${size} ${size === 1 ? 'person' : 'people'}`;
 
-const FACT_LIMITS = {
-  householdSize: [1, 17], // households of 18 or more have a capped maximum allotment that is not modeled
-  earnedIncome: [0, 1000000],
-  unearnedIncome: [0, 1000000],
-  dependentCare: [0, 1000000],
-  medicalExpenses: [0, 1000000],
-  shelterCosts: [0, 1000000],
-};
+const MONEY_FACTS = ['earnedIncome', 'unearnedIncome', 'dependentCare', 'medicalExpenses', 'shelterCosts'];
 
 export function validateFacts(facts) {
-  for (const [name, [low, high]] of Object.entries(FACT_LIMITS)) {
+  if (!Number.isSafeInteger(facts.householdSize) || facts.householdSize < 1) {
+    throw new RangeError('householdSize must be a positive whole number within the supported integer range');
+  }
+  for (const name of MONEY_FACTS) {
     const value = facts[name];
-    if (!Number.isInteger(value) || value < low || value > high) {
-      throw new RangeError(`${name} must be a whole number from ${low} to ${high}`);
+    if (!Number.isSafeInteger(value) || value < 0) {
+      throw new RangeError(`${name} must be a non-negative whole number within the supported integer range`);
     }
+  }
+  if (!Number.isSafeInteger(facts.earnedIncome + facts.unearnedIncome)) {
+    throw new RangeError('Combined monthly income exceeds the supported whole-dollar range');
   }
   for (const name of ['hasElderlyOrDisabledMember', 'categoricallyEligible', 'initialMonth']) {
     if (typeof facts[name] !== 'boolean') throw new TypeError(`${name} must be true or false`);
@@ -31,11 +48,34 @@ export function validateFacts(facts) {
 }
 
 export function valueForSize(table, size) {
-  return size <= 8 ? table.bySize[String(size)] : table.bySize['8'] + (size - 8) * table.eachAdditionalMember;
+  if (!Number.isSafeInteger(size) || size < 1) throw new RangeError('Household size must be a positive whole number.');
+  const explicitSizes = Object.keys(table.bySize ?? {}).map(Number).sort((a, b) => a - b);
+  const lastExplicitSize = explicitSizes.at(-1);
+  if (!lastExplicitSize) throw new TypeError('The dated policy has no household-size values.');
+  if (size <= lastExplicitSize) {
+    const amount = table.bySize[String(size)];
+    if (!Number.isSafeInteger(amount)) throw new TypeError(`The dated policy has no value for household size ${size}.`);
+    return amount;
+  }
+  const cap = [...(table.caps ?? [])].reverse().find(({ minimumHouseholdSize }) => size >= minimumHouseholdSize);
+  if (cap) return cap.maximumAmount;
+  if (!Number.isSafeInteger(table.eachAdditionalMember)) {
+    throw new TypeError(`The dated policy does not cover household size ${size}.`);
+  }
+  const amount = BigInt(table.bySize[String(lastExplicitSize)])
+    + BigInt(size - lastExplicitSize) * BigInt(table.eachAdditionalMember);
+  return safeNumber(amount, 'The calculated policy amount');
 }
 
 export function standardDeductionForSize(rules, size) {
-  return size >= 6 ? rules.standardDeduction.sixOrMoreMembers : rules.standardDeduction.bySize[String(size)];
+  if (!Number.isSafeInteger(size) || size < 1) throw new RangeError('Household size must be a positive whole number.');
+  const explicitSizes = Object.keys(rules.standardDeduction.bySize ?? {}).map(Number).sort((a, b) => a - b);
+  const lastExplicitSize = explicitSizes.at(-1) ?? 0;
+  const amount = size <= lastExplicitSize
+    ? rules.standardDeduction.bySize[String(size)]
+    : rules.standardDeduction.aboveTableAmount;
+  if (!Number.isSafeInteger(amount)) throw new TypeError(`The dated policy has no standard deduction for household size ${size}.`);
+  return amount;
 }
 
 // Households with no elderly or disabled member, and not categorically eligible, must pass the gross income test.
@@ -77,7 +117,7 @@ function earnedAndStandardSteps(context) {
   const earnedDeduction = roundPercent(facts.earnedIncome, rules.earnedIncomeDeductionPercent);
   const standardDeduction = standardDeductionForSize(rules, size);
   return {
-    amount: earnedDeduction + standardDeduction,
+    amount: BigInt(earnedDeduction) + BigInt(standardDeduction),
     steps: [
       {
         id: 'earned-income-deduction',
@@ -102,10 +142,10 @@ function earnedAndStandardSteps(context) {
 function medicalAndCareSteps(context) {
   const { facts, rules, cite } = context;
   const steps = [];
-  let amount = 0;
+  let amount = 0n;
   if (facts.hasElderlyOrDisabledMember && facts.medicalExpenses > 0) {
     const medicalDeduction = Math.max(0, facts.medicalExpenses - rules.excessMedicalThreshold);
-    amount += medicalDeduction;
+    amount += BigInt(medicalDeduction);
     steps.push({
       id: 'medical-deduction',
       title: 'Medical expenses deduction',
@@ -116,7 +156,7 @@ function medicalAndCareSteps(context) {
     });
   }
   if (facts.dependentCare > 0) {
-    amount += facts.dependentCare;
+    amount += BigInt(facts.dependentCare);
     steps.push({
       id: 'dependent-care-deduction',
       title: 'Dependent care deduction',
@@ -183,7 +223,7 @@ function householdShareStep(context, netIncome) {
       id: 'household-share',
       title: 'Share the household pays',
       rule: `The household pays ${rules.householdSharePercent} percent of net income, rounded up to the next dollar.`,
-      calculation: `${rules.householdSharePercent}% × ${dollars(netIncome)} = $${((netIncome * rules.householdSharePercent) / 100).toFixed(2)}`,
+      calculation: `${rules.householdSharePercent}% × ${dollars(netIncome)} = ${percentAsDollars(netIncome, rules.householdSharePercent)}`,
       result: dollars(share),
       cite: cite.householdShare,
     },
@@ -194,7 +234,7 @@ function householdShareStep(context, netIncome) {
 function benefitFromAllotment(context, allotment) {
   const { facts, rules, cite, size } = context;
   const initialMinimum = rules.initialMonthMinimumAllotment;
-  const base = { benefit: 0, reason: '', outcome: 'benefit', rule: `Maximum benefit for ${people(size)} minus the household share.`, cite: cite.householdShare };
+  const base = { benefit: 0, reason: '', outcome: 'benefit', rule: `Maximum benefit for ${people(size)} minus the household share.`, cite: cite.maximumAllotment };
   if (facts.initialMonth && allotment < initialMinimum) {
     return {
       ...base,
@@ -204,12 +244,12 @@ function benefitFromAllotment(context, allotment) {
       cite: cite.initialMonthMinimum,
     };
   }
-  if (size <= 2 && !facts.initialMonth) {
+  if (size <= rules.minimumBenefitHouseholdSize && !facts.initialMonth) {
     const belowMinimum = allotment < rules.minimumBenefit;
     return {
       ...base,
       benefit: Math.max(allotment, rules.minimumBenefit),
-      rule: belowMinimum ? `Households of 1 or 2 people receive at least the ${dollars(rules.minimumBenefit)} minimum benefit after the first month.` : base.rule,
+      rule: belowMinimum ? `Households of up to ${rules.minimumBenefitHouseholdSize} people receive at least the ${dollars(rules.minimumBenefit)} minimum benefit after the first month.` : base.rule,
       cite: belowMinimum ? cite.minimumBenefit : base.cite,
     };
   }
@@ -237,7 +277,7 @@ export function calculateSnapBenefit(facts, rules) {
   const basic = earnedAndStandardSteps(context);
   const care = medicalAndCareSteps(context);
   steps.push(...basic.steps, ...care.steps);
-  const incomeBeforeShelter = Math.max(0, grossIncome - basic.amount - care.amount);
+  const incomeBeforeShelter = nonnegativeDifference(grossIncome, [basic.amount, care.amount], 'Income before shelter');
   const shelter = shelterStep(context, incomeBeforeShelter);
   steps.push(...shelter.steps);
 
@@ -255,7 +295,7 @@ export function calculateSnapBenefit(facts, rules) {
 
   let benefit = 0;
   let benefitRule = `Maximum benefit for ${people(context.size)} minus the household share.`;
-  let benefitCite = context.cite.householdShare;
+  let benefitCite = context.cite.maximumAllotment;
   if (outcome === 'benefit') {
     const decided = benefitFromAllotment(context, allotment);
     ({ outcome, reason, benefit } = decided);

@@ -2,13 +2,14 @@ import { createHash } from 'node:crypto';
 import { appendAudit } from '../audit/auditLog.js';
 import { AppError } from '../errors.js';
 import { STATE_CODES } from '../eligibility/agencyProfile.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 import { isValidIncomeDate } from '../income/incomeEvidence.js';
 import { canonicalJson } from '../partners/canonicalJson.js';
 import { withTransaction } from '../database/openDatabase.js';
 
 export function validateJurisdictionIncomeSources(pack) {
   const invalid = () => { throw new TypeError('Invalid dated jurisdiction income source package.'); };
-  if (!pack || pack.program !== 'SNAP' || !isValidIncomeDate(pack.reviewedOn)
+  if (!pack || !sameCode(pack.program, 'SNAP') || !isValidIncomeDate(pack.reviewedOn)
     || typeof pack.scope !== 'string' || !Array.isArray(pack.snapshots) || !pack.snapshots.length
     || !Array.isArray(pack.federalSources) || !pack.federalSources.length) invalid();
   const ids = new Set();
@@ -22,28 +23,46 @@ export function validateJurisdictionIncomeSources(pack) {
   pack.federalSources.forEach(checkSource);
   for (const rule of pack.snapshots) {
     if (!rule || typeof rule.id !== 'string' || !/^[a-z0-9-]{3,100}$/.test(rule.id) || ids.has(rule.id)
-      || !STATE_CODES.has(rule.stateCode) || !isValidIncomeDate(rule.effectiveFrom)
+      || typeof rule.stateCode !== 'string' || !STATE_CODES.has(rule.stateCode.toUpperCase()) || !isValidIncomeDate(rule.effectiveFrom)
       || (rule.effectiveTo !== null && !isValidIncomeDate(rule.effectiveTo))
       || rule.effectiveFrom > (rule.effectiveTo ?? pack.reviewedOn)
-      || !Array.isArray(rule.grossMonthlyBySize) || rule.grossMonthlyBySize.length !== 8
-      || rule.grossMonthlyBySize.some((amount, index, values) => !Number.isInteger(amount)
-        || amount < 1 || amount > 1000000 || (index > 0 && amount < values[index - 1]))
+      || !Array.isArray(rule.grossMonthlyBySize) || rule.grossMonthlyBySize.length === 0
+      || rule.grossMonthlyBySize.some((amount, index, values) => !Number.isSafeInteger(amount)
+        || amount < 1 || (index > 0 && amount < values[index - 1]))
+      || (rule.eachAdditionalMember !== undefined
+        && (!Number.isSafeInteger(rule.eachAdditionalMember) || rule.eachAdditionalMember < 0))
       || typeof rule.notes !== 'string' || !Array.isArray(rule.sources) || !rule.sources.length) invalid();
     rule.sources.forEach(checkSource);
-    const prior = periods.get(rule.stateCode) ?? [];
+    const jurisdictionCode = rule.stateCode.toUpperCase();
+    const prior = periods.get(jurisdictionCode) ?? [];
     const end = rule.effectiveTo ?? pack.reviewedOn;
     if (prior.some((period) => rule.effectiveFrom <= period.to && period.from <= end)) invalid();
     prior.push({ from: rule.effectiveFrom, to: end });
-    periods.set(rule.stateCode, prior);
+    periods.set(jurisdictionCode, prior);
     ids.add(rule.id);
   }
   return pack;
 }
 
+export function grossMonthlyIncomeLimitForSize(snapshot, householdSize) {
+  if (!Number.isSafeInteger(householdSize) || householdSize < 1) return null;
+  const values = snapshot?.grossMonthlyBySize;
+  if (!Array.isArray(values) || values.length === 0) return null;
+  if (householdSize <= values.length) {
+    const amount = values[householdSize - 1];
+    return Number.isSafeInteger(amount) && amount >= 0 ? amount : null;
+  }
+  if (!Number.isSafeInteger(values.at(-1)) || values.at(-1) < 0
+    || !Number.isSafeInteger(snapshot.eachAdditionalMember) || snapshot.eachAdditionalMember < 0) return null;
+  const amount = BigInt(values.at(-1))
+    + BigInt(householdSize - values.length) * BigInt(snapshot.eachAdditionalMember);
+  return amount <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(amount) : null;
+}
+
 /** Public policy data, isolated with its agency; no applicant or contact data is stored here. */
 export function createJurisdictionIncomeRules({ db, agencyId, stateCode, sourcePack, clock = () => new Date() }) {
   validateJurisdictionIncomeSources(sourcePack);
-  const snapshots = sourcePack.snapshots.filter((rule) => rule.stateCode === stateCode);
+  const snapshots = sourcePack.snapshots.filter((rule) => sameCode(rule.stateCode, stateCode));
   if (!snapshots.length) throw new TypeError(`No jurisdiction income sources are configured for ${stateCode}.`);
   db.exec(`CREATE TABLE IF NOT EXISTS jurisdiction_income_sources (
     agency_id TEXT NOT NULL, snapshot_id TEXT NOT NULL, snapshot_hash TEXT NOT NULL,
@@ -91,14 +110,18 @@ export function createJurisdictionIncomeRules({ db, agencyId, stateCode, sourceP
     const keys = ['applicationDate', 'householdSize', 'grossMonthlyIncome', 'serviceAuthorized', 'exceptionsCleared'];
     if (!input || typeof input !== 'object' || Array.isArray(input)
       || Object.keys(input).length !== keys.length || Object.keys(input).some((key) => !keys.includes(key))
-      || !Number.isInteger(input.householdSize) || input.householdSize < 1 || input.householdSize > 8
-      || !Number.isInteger(input.grossMonthlyIncome) || input.grossMonthlyIncome < 0 || input.grossMonthlyIncome > 1000000
+      || !Number.isSafeInteger(input.householdSize) || input.householdSize < 1
+      || !Number.isSafeInteger(input.grossMonthlyIncome) || input.grossMonthlyIncome < 0
       || typeof input.serviceAuthorized !== 'boolean' || typeof input.exceptionsCleared !== 'boolean') {
-      throw new AppError(400, 'invalid_income_screen', 'Use a household size from 1 to 8, whole-dollar income, an application date, and explicit review flags.');
+      throw new AppError(400, 'invalid_income_screen', 'Use a positive whole household size, whole-dollar income, an application date, and explicit review flags.');
     }
     const context = describe(input.applicationDate);
     if (!context.snapshot) return { ...context, incomeLimit: null, incomeWithinPublishedLimit: null, categoricalEligibilityEstablished: false };
-    const incomeLimit = context.snapshot.grossMonthlyBySize[input.householdSize - 1];
+    const incomeLimit = grossMonthlyIncomeLimitForSize(context.snapshot, input.householdSize);
+    if (incomeLimit === null) {
+      throw new AppError(422, 'unsupported_household_size',
+        `The dated ${stateCode} source does not support an income amount for household size ${input.householdSize}. No value was inferred.`);
+    }
     return { ...context, incomeLimit, incomeWithinPublishedLimit: input.grossMonthlyIncome <= incomeLimit,
       reviewFlagsSatisfied: input.serviceAuthorized && input.exceptionsCleared,
       categoricalEligibilityEstablished: false,

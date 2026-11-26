@@ -23,6 +23,10 @@ const baseEvidence = {
 
 test('income evidence status distinguishes exact matches, conflicts, and unverified candidates', () => {
   assert.equal(evaluateIncomeEvidence({ reportedMonthlyIncome: 1100, evidence: baseEvidence }).status, 'verified');
+  assert.equal(evaluateIncomeEvidence({
+    reportedMonthlyIncome: 1100,
+    evidence: { ...baseEvidence, program: 'snap' },
+  }).status, 'verified');
   assert.equal(evaluateIncomeEvidence({ reportedMonthlyIncome: 1000, evidence: baseEvidence }).status, 'conflict');
   assert.equal(evaluateIncomeEvidence({
     reportedMonthlyIncome: 1100,
@@ -34,12 +38,20 @@ test('income evidence status distinguishes exact matches, conflicts, and unverif
   }).status, 'unknown');
 });
 
+test('SNAP income evidence accepts amounts above the former fixed input ceiling', () => {
+  const monthlyPay = 1000001;
+  assert.equal(evaluateIncomeEvidence({
+    reportedMonthlyIncome: monthlyPay,
+    evidence: { ...baseEvidence, monthlyPay },
+  }).status, 'verified');
+});
+
 test('source adapters are server-bound to one SNAP agency and live adapters remain gated', async () => {
   let calls = 0;
   const adapter = {
     id: 'synthetic-payroll',
     displayName: 'Synthetic payroll source',
-    program: 'SNAP',
+    program: 'snap',
     environment: 'synthetic',
     lookup: async ({ agencyId, program, applicationNumber }) => {
       calls += 1;
@@ -61,9 +73,9 @@ test('source adapters are server-bound to one SNAP agency and live adapters rema
   };
   const registry = createIncomeSourceAdapterRegistry({
     adapters: [adapter],
-    bindings: [{ agencyId: 'agency-alpha', program: 'SNAP', adapterId: 'synthetic-payroll' }],
+    bindings: [{ agencyId: 'agency-alpha', program: 'snap', adapterId: 'synthetic-payroll' }],
   });
-  const result = await registry.lookup({ agencyId: 'agency-alpha', program: 'SNAP', applicationNumber: '1234' });
+  const result = await registry.lookup({ agencyId: 'agency-alpha', program: 'snap', applicationNumber: '1234' });
   assert.equal(result.sourceEnvironment, 'synthetic');
   assert.equal(result.program, 'SNAP');
   assert.equal(await registry.lookup({ agencyId: 'agency-beta', program: 'SNAP', applicationNumber: '1234' }), null);

@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { request as httpRequest } from 'node:http';
+import { readFileSync } from 'node:fs';
 import { after, before, describe, test } from 'node:test';
 import { startTestServer } from './helpers/startTestServer.js';
 
 // Smallest valid files for each type the tool accepts.
 const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
 const PDF = Buffer.from('%PDF-1.4\n%%EOF\n');
+const jurisdictionIncomeSources = JSON.parse(readFileSync(new URL('../config/jurisdiction-snap-sources.json', import.meta.url)));
 
 function rawRequest(port, { method = 'GET', path, headers = {} }) {
   return new Promise((resolve, reject) => {
@@ -95,7 +97,10 @@ describe('caseworker API', () => {
     assert.equal(json.calculation.ruleSetId, 'snap-fy2027-48-states-dc');
     assert.equal(json.calculation.netIncome, 743);
     assert.equal(json.calculation.benefit, 83);
-    assert.ok(json.calculation.steps.every((step) => step.cite.startsWith('7 CFR')));
+    assert.ok(json.calculation.steps.every((step) => typeof step.cite === 'string' && step.cite.length > 0));
+    const benefitStep = json.calculation.steps.find((step) => step.title === 'Monthly benefit');
+    assert.equal(benefitStep.cite,
+      'FNA SNAP Fiscal Year 2027 Cost-of-Living Adjustments memo, maximum monthly allotments table');
   });
 
   test('an amount that does not match the calculation is refused and nothing is saved', async () => {
@@ -256,6 +261,24 @@ describe('caseworker API', () => {
     assert.equal(broken.json.ok, false);
     assert.equal(broken.json.firstBadSequence, 3);
   });
+});
+
+test('large-household case review uses the dated jurisdiction member increment', async (t) => {
+  const app = await startTestServer({ multiAgency: true, jurisdictionIncomeSources });
+  t.after(() => app.close());
+  const id = app.caseIdFor('4825');
+  const request = (path, options = {}) => app.call(path, {
+    ...options,
+    headers: { ...(options.headers ?? {}), host: 'maryland-demo.localhost' },
+  });
+  const changed = await request(`/api/cases/${id}/household`, {
+    method: 'PATCH',
+    body: { size: 9, unearnedIncome: 5000 },
+  });
+  assert.equal(changed.status, 200, changed.text);
+  const detail = await request(`/api/cases/${id}`);
+  assert.equal(detail.json.calculation, null);
+  assert.match(detail.json.calculationProblem, /published state gross-income limit of \$10,234/);
 });
 
 describe('applicant API', () => {

@@ -5,6 +5,7 @@ import { findRuleSet, validateRuleSet } from '../calculation/snapRules.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
 import { canonicalJson } from '../partners/canonicalJson.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 import { runZ3 } from './z3Engine.js';
 import { validateEditableSnapPolicy } from './policyValidation.js';
 
@@ -25,6 +26,8 @@ const dayAfter = (date) => {
 };
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
 const overlapping = (a, b) => a.effective.from <= b.effective.to && b.effective.from <= a.effective.to;
+const sameCodes = (left, right) => Array.isArray(left) && Array.isArray(right)
+  && left.length === right.length && left.every((code) => right.some((candidate) => sameCode(code, candidate)));
 
 function syntheticScenarioSet(rules) {
   const size = 1;
@@ -35,12 +38,12 @@ function syntheticScenarioSet(rules) {
     earnedIncome: 0, unearnedIncome: 0, dependentCare: 0, medicalExpenses: 0, shelterCosts: 0, initialMonth: false };
   return [
     { id: 'gross-at-limit', facts: { ...base, unearnedIncome: gross } },
-    { id: 'gross-one-dollar-over', facts: { ...base, unearnedIncome: Math.min(1000000, gross + 1) } },
-    { id: 'net-at-limit', facts: { ...base, unearnedIncome: Math.min(1000000, net + standard) } },
-    { id: 'net-one-dollar-over', facts: { ...base, unearnedIncome: Math.min(1000000, net + standard + 1) } },
+    { id: 'gross-one-dollar-over', facts: { ...base, unearnedIncome: gross + 1 } },
+    { id: 'net-at-limit', facts: { ...base, unearnedIncome: net + standard } },
+    { id: 'net-one-dollar-over', facts: { ...base, unearnedIncome: net + standard + 1 } },
     { id: 'shelter-and-elderly-medical', facts: {
-      ...base, hasElderlyOrDisabledMember: true, unearnedIncome: Math.min(1000000, net + standard + 500),
-      medicalExpenses: Math.min(1000000, rules.excessMedicalThreshold + 50), shelterCosts: rules.maximumExcessShelterDeduction + 100,
+      ...base, hasElderlyOrDisabledMember: true, unearnedIncome: net + standard + 500,
+      medicalExpenses: rules.excessMedicalThreshold + 50, shelterCosts: rules.maximumExcessShelterDeduction + 100,
     } },
     { id: 'categorically-eligible-household', facts: { ...base, categoricallyEligible: true, unearnedIncome: gross + 100 } },
     { id: 'larger-household-first-month', facts: {
@@ -75,7 +78,7 @@ export function createPolicyControlService({ db, agencyId, ruleSets, boundRuleSe
     if (bytes > POLICY_SIZE_LIMIT) fail(413, 'policy_too_large', 'The policy package exceeds the supported size.');
   }
 
-  const scopeRule = originalRuleSets.find((rule) => rule.id === boundRuleSetId && rule.program === 'SNAP');
+  const scopeRule = originalRuleSets.find((rule) => rule.id === boundRuleSetId && sameCode(rule.program, 'SNAP'));
   if (!scopeRule) throw new TypeError('Policy controls need an explicitly bound SNAP rule set.');
   const scope = { area: scopeRule.area, stateCodes: [...scopeRule.stateCodes] };
 
@@ -115,22 +118,21 @@ export function createPolicyControlService({ db, agencyId, ruleSets, boundRuleSe
   }
 
   function activePackageFor(policy, candidates = ruleSets) {
-    const overlaps = candidates.filter((item) => item.program === policy.program
-      && item.stateCodes.every((code) => policy.stateCodes.includes(code))
-      && policy.stateCodes.every((code) => item.stateCodes.includes(code))
+    const overlaps = candidates.filter((item) => sameCode(item.program, policy.program)
+      && sameCodes(item.stateCodes, policy.stateCodes)
       && overlapping(item, policy));
     if (overlaps.length > 1) fail(409, 'policy_baseline_ambiguous', 'The policy period overlaps more than one active rule package.');
     if (overlaps.length === 1) {
       const old = overlaps[0];
-      if (old.area !== policy.area || old.stateCodes.slice().sort().join(',') !== policy.stateCodes.slice().sort().join(',')
+      if (old.area !== policy.area || !sameCodes(old.stateCodes, policy.stateCodes)
         || policy.effective.to !== old.effective.to || policy.effective.from < old.effective.from) {
         fail(409, 'unsupported_policy_replacement', 'A mid-period correction must use the same jurisdiction and end date as the rule package it replaces.');
       }
       return [old];
     }
-    const prior = candidates.filter((item) => item.program === policy.program
+    const prior = candidates.filter((item) => sameCode(item.program, policy.program)
       && item.area === policy.area
-      && item.stateCodes.slice().sort().join(',') === policy.stateCodes.slice().sort().join(',')
+      && sameCodes(item.stateCodes, policy.stateCodes)
       && item.effective.to < policy.effective.from)
       .sort((a, b) => b.effective.to.localeCompare(a.effective.to))[0];
     if (!prior || dayAfter(prior.effective.to) !== policy.effective.from) {
@@ -193,7 +195,8 @@ export function createPolicyControlService({ db, agencyId, ruleSets, boundRuleSe
       fail(409, 'policy_baseline_changed', 'The active policy changed after this revision was staged. Stage the revision again.');
     }
     const baselineFor = (stateCode) => {
-      const stateCandidates = ruleSets.filter((item) => item.program === 'SNAP' && item.stateCodes.includes(stateCode));
+      const stateCandidates = ruleSets.filter((item) => sameCode(item.program, 'SNAP')
+        && item.stateCodes.some((code) => sameCode(code, stateCode)));
       return stateCandidates.filter((item) => overlapping(item, policy)).sort((a, b) => b.effective.from.localeCompare(a.effective.from))[0]
         ?? stateCandidates.filter((item) => item.effective.to < policy.effective.from)
           .sort((a, b) => b.effective.to.localeCompare(a.effective.to))[0];

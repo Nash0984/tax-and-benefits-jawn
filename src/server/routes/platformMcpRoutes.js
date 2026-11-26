@@ -1,4 +1,5 @@
 import { AppError } from '../../errors.js';
+import { sameCode } from '../../identifiers/codeIdentity.js';
 import { exactProgramInput } from '../../programs/programCaseStore.js';
 
 const tools = [
@@ -54,8 +55,9 @@ export function registerPlatformMcpRoutes({ route, cases, readJson }) {
           throw new AppError(400, 'invalid_program_filter', 'Use exact source program/jurisdiction codes and valid pagination.');
         }
         const catalog = cases.catalog();
-        const packages = catalog.packages.filter((item) => item.current && (!args.programCode || item.programCode === args.programCode)
-          && (!args.jurisdictionCode || item.jurisdictionCode === args.jurisdictionCode));
+        const packages = catalog.packages.filter((item) => item.current
+          && (!args.programCode || sameCode(item.programCode, args.programCode))
+          && (!args.jurisdictionCode || sameCode(item.jurisdictionCode, args.jurisdictionCode)));
         const offset = args.offset ?? 0;
         value = { packages: packages.slice(offset, offset + (args.limit ?? 20)), total: packages.length, offset,
           scope: catalog.scope, nationalLegalCoverageVerified: false };

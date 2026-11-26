@@ -124,7 +124,7 @@ test('enabled SNAP extraction is named in consent and remains a staff-reviewed c
     as: applicant.cookie,
     body: { method: 'pay_statement', consentId: consent.json.consentId },
   });
-  assert.equal(sent.status, 201);
+  assert.equal(sent.status, 201, sent.text);
 
   const caseId = app.caseIdFor('4826');
   const detail = await app.call(`/api/cases/${caseId}`, { as: owner.cookie });

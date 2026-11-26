@@ -8,6 +8,7 @@ import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { programLifecycle, programRequests } from './programCaseLifecycle.js';
 import { validPolicyDate } from '../rules/programReferenceStore.js';
 import { includesCode, sameCode } from '../identifiers/codeIdentity.js';
+import { deriveSnapIntakeParameters } from './snapInterviewPolicy.js';
 
 export const inputForProgramCase = (row) => ({ programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
   policyDate: row.policy_date, facts: JSON.parse(row.facts_json), packageHash: row.package_hash });
@@ -73,7 +74,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
         consentActive: item.partner_id ? Boolean(db.prepare(`SELECT 1 FROM partner_consents WHERE person_id=? AND partner_id=? AND revoked_at IS NULL
           AND (expires_at IS NULL OR expires_at>?)`).get(row.person_id, item.partner_id, now())) : null }));
   }
-  function intakePolicyFor(row) {
+  function intakePolicyFor(row, householdSize = JSON.parse(row.facts_json).householdSize) {
     if (catalog.get(row.package_id)?.caseWorkflow !== 'snap-benefit') return null;
     const filed = db.prepare(`SELECT snapshot_json, input_hash FROM program_case_filings
       WHERE case_id=? AND agency_id=? ORDER BY rowid DESC LIMIT 1`).get(row.id, agencyId);
@@ -87,7 +88,17 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       || policy.ruleSet.effective?.from > row.policy_date || policy.ruleSet.effective?.to < row.policy_date) {
       throw new AppError(409, 'program_intake_policy_invalid', 'The filed SNAP policy or calculation evidence could not be verified.');
     }
-    return policy;
+    if (!Number.isSafeInteger(householdSize) || householdSize < 1) {
+      throw new AppError(409, 'program_intake_policy_invalid', 'The current case has no valid household size for its dated SNAP rules.');
+    }
+    if (!policy.federal?.grossMonthlyIncomeLimit || !Array.isArray(policy.jurisdiction?.grossMonthlyBySize)) {
+      if (householdSize !== policy.householdSize) {
+        throw new AppError(409, 'program_intake_policy_invalid',
+          'The filed policy snapshot cannot recalculate a corrected household size from its preserved source tables. Refile against a complete dated source snapshot.');
+      }
+      return policy;
+    }
+    return { ...policy, householdSize, parameters: deriveSnapIntakeParameters(policy, householdSize) };
   }
   const input = (row, policyBinding = policies.binding(row), intakePolicyOverride) => {
     const responses = programRequests(db, agencyId, row.id).filter((item) => item.response)
@@ -250,28 +261,33 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     exactProgramInput(body, ['version', 'facts']);
     const row = find(id); checkVersion(row, body.version);
     const packageValue = currentPackage(row);
-    const parameters = intakePolicyFor(row)?.parameters ?? policies.binding(row).snapshot?.parameters;
+    const filedIntakePolicy = packageValue.caseWorkflow === 'snap-benefit' ? intakePolicyFor(row) : null;
+    const parameters = filedIntakePolicy?.parameters ?? policies.binding(row).snapshot?.parameters;
     if (parameters && Object.entries(parameters).some(([name, value]) => body.facts?.[name] !== value)) {
       throw new AppError(409, 'program_bound_parameter_changed', 'Policy parameters come from the bound, tested version. Stage and activate a new version rather than changing them as case facts.');
     }
+    const factsToSave = { ...body.facts };
+    if (filedIntakePolicy && factsToSave.householdSize !== filedIntakePolicy.householdSize) {
+      Object.assign(factsToSave, intakePolicyFor(row, factsToSave.householdSize).parameters);
+    }
     try {
       if (packageValue.caseWorkflow === 'snap-benefit' && !reportedOnly) {
-        if (!body.facts || typeof body.facts !== 'object' || Array.isArray(body.facts)
-          || Object.keys(body.facts).length !== packageValue.requiredFacts.length) throw new Error('Incomplete SNAP facts.');
-        for (const [name, value] of Object.entries(body.facts)) {
+        if (!factsToSave || typeof factsToSave !== 'object' || Array.isArray(factsToSave)
+          || Object.keys(factsToSave).length !== packageValue.requiredFacts.length) throw new Error('Incomplete SNAP facts.');
+        for (const [name, value] of Object.entries(factsToSave)) {
           const field = packageValue.requiredFacts.find((item) => item.name === name);
           if (!field || !validPortfolioFact(name, field.type, value, field)) throw new Error('Invalid SNAP fact.');
         }
       } else if (!reportedOnly && !packageValue.referenceWorkflow) portfolioFactDeclarations(packageValue.encodings, body.facts);
       else {
-        if (!body.facts || typeof body.facts !== 'object' || Array.isArray(body.facts)) throw new Error('Invalid facts.');
-        if (!reportedOnly && Object.keys(body.facts).length !== packageValue.requiredFacts.length) throw new Error('Incomplete program facts.');
-        for (const [name, value] of Object.entries(body.facts)) {
+        if (!factsToSave || typeof factsToSave !== 'object' || Array.isArray(factsToSave)) throw new Error('Invalid facts.');
+        if (!reportedOnly && Object.keys(factsToSave).length !== packageValue.requiredFacts.length) throw new Error('Incomplete program facts.');
+        for (const [name, value] of Object.entries(factsToSave)) {
           const field = packageValue.requiredFacts.find((item) => item.name === name);
           if (!field || !validPortfolioFact(name, field.type, value, field)) throw new Error('Invalid reported fact.');
         }
       }
-      if (packageValue.caseWorkflow === 'snap-benefit' && (!Number.isSafeInteger(body.facts.monthlyGrossIncome) || body.facts.monthlyGrossIncome < 0)) {
+      if (packageValue.caseWorkflow === 'snap-benefit' && (!Number.isSafeInteger(factsToSave.monthlyGrossIncome) || factsToSave.monthlyGrossIncome < 0)) {
         throw new Error('Invalid gross income.');
       }
     } catch {
@@ -280,8 +296,8 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     withTransaction(db, () => {
       checkVersion(find(id), body.version);
       db.prepare("UPDATE program_cases SET facts_json=?,version=version+1,state='draft',decision_json=NULL,attestation_json=NULL,updated_at=? WHERE id=? AND agency_id=?")
-        .run(JSON.stringify(body.facts), now(), id, agencyId);
-      audit(actor, 'program.facts_saved', row, { beforeHash: evidenceHash(JSON.parse(row.facts_json)), afterHash: evidenceHash(body.facts),
+        .run(JSON.stringify(factsToSave), now(), id, agencyId);
+      audit(actor, 'program.facts_saved', row, { beforeHash: evidenceHash(JSON.parse(row.facts_json)), afterHash: evidenceHash(factsToSave),
         invalidatedDecision: Boolean(row.decision_json), retainedPriorEvaluations: true });
     });
     return view(id);

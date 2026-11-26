@@ -46,6 +46,19 @@ test('real Z3 independently derives SNAP thresholds, deductions, rounding and mi
   }
 });
 
+test('real Z3 and the reference calculation apply the dated 18-plus allotment cap', async () => {
+  const fy2027 = findRuleSet(loadRuleSets(fileURLToPath(new URL('../rules/', import.meta.url))), 'SNAP', '2026-10-01');
+  for (const householdSize of [17, 18, 30]) {
+    const facts = { ...base, householdSize };
+    const expected = calculateSnapBenefit(facts, fy2027);
+    const solved = await runZ3({ kind: 'snap', facts, rules: fy2027 });
+    assert.equal(solved.status, 'sat');
+    assert.equal(solved.uniqueness, 'unsat');
+    assert.equal(solved.model.benefit, expected.benefit);
+    assert.equal(expected.benefit, householdSize === 17 ? 3866 : 3887);
+  }
+});
+
 test('Z3 candidate evidence can expose a conflict but never turns model confidence into verified income', async () => {
   const item = { grossPayCents: 110000, payFrequency: 'monthly', payPeriodStart: '2026-10-01', payPeriodEnd: '2026-10-31' };
   const matching = await runZ3({ kind: 'candidate', facts: { reportedMonthlyIncome: 1100, candidate: { items: [item] } } });
