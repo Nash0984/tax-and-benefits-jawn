@@ -81,6 +81,20 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
     if (!stillVerified) throw unverifiedIdentity();
     return row.personId;
   };
+  const ensureResidentCaseLink = (owner, caseId, at) => {
+    const active = db.prepare(`SELECT membership_id AS membershipId FROM resident_case_links
+      WHERE case_kind='program-case' AND case_key=? AND disabled_at IS NULL`).get(caseId);
+    if (active) {
+      if (active.membershipId !== owner) {
+        throw new AppError(409, 'resident_case_link_conflict',
+          'This case is linked to another resident account. Contact the agency for help before submitting.');
+      }
+      return;
+    }
+    db.prepare(`INSERT INTO resident_case_links
+      (membership_id,case_kind,case_key,proofed_at,proof_method,created_at)
+      VALUES(?,'program-case',?,?,'signed_filing',?)`).run(owner, caseId, at, at);
+  };
   const view = (row) => row ? {
     id: row.id, version: row.version, step: row.step, updatedAt: row.updated_at,
     answers: JSON.parse(row.answers_json), programs: JSON.parse(row.programs_json),
@@ -92,7 +106,8 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
     const availablePrograms = programs();
     const owner = member(identity);
     return {
-      stateCode, availablePrograms: availablePrograms.map(({ code, name, authority }) => ({ code, name, authority })),
+      stateCode, availablePrograms: availablePrograms.map(({ code, name, authority, programCode, jurisdictionCode }) =>
+        ({ code, name, authority, programCode, jurisdictionCode })),
       verifiedIdentities: verifiedIdentities(owner),
       interview: availablePrograms.length || snapInterviewPolicy ? view(current(owner)) : null,
     };
@@ -155,10 +170,11 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
           program, actor, policyDate, personId,
           residentInterview: { answers: caseAnswers(draft.answers, code), signedName, signedAt: submittedAt },
         });
-        db.prepare(`INSERT INTO resident_case_links
-          (membership_id,case_kind,case_key,proofed_at,proof_method,created_at)
-          VALUES(?,'program-case',?,?,'signed_filing',?)`).run(owner, filed.id, submittedAt, submittedAt);
-        return { id: filed.id, program: program.name, reference: filed.reference, receiptId: filed.filings[0].receiptId };
+        ensureResidentCaseLink(owner, filed.id, submittedAt);
+        return {
+          id: filed.id, program: program.name, reference: filed.reference,
+          receiptId: filed.filings[0].receiptId, reused: filed.reused,
+        };
       });
       const receipt = { kind: 'local-test-application', authorityReceipt: false, submittedAt, cases };
       db.prepare(`UPDATE resident_benefit_interviews SET receipt_json=?,answers_json='{}',programs_json='[]',
@@ -166,6 +182,7 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
         .run(JSON.stringify(receipt), submittedAt, id, agencyId);
       appendAudit(db, { actor, event: 'resident.benefit_interview_submitted', at: submittedAt,
         details: { interviewId: id, caseIds: cases.map(({ id: caseId }) => caseId),
+          reapplicationCaseIds: cases.filter(({ reused }) => reused).map(({ id: caseId }) => caseId),
           identityContinuity: row.identity_proof_case_id ? 'previously_verified_link' : 'new_identity',
           authorityReceipt: false } });
       return { interview: view(find(id, owner)) };

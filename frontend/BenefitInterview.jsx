@@ -36,7 +36,7 @@ function verifiedIdentityLabel(identity) {
   return `Verified through ${sources}${additional}`;
 }
 
-function Review({ answers, programs, settings, identitySummary, signature, setSignature, confirmed, setConfirmed }) {
+function Review({ answers, programs, settings, identitySummary, filingSummary, signature, setSignature, confirmed, setConfirmed }) {
   const selected = settings.availablePrograms.filter(({ code }) => programs.includes(code));
   return (
     <>
@@ -44,6 +44,7 @@ function Review({ answers, programs, settings, identitySummary, signature, setSi
       <dl className="benefit-interview-review">
         <div><dt>Programs</dt><dd>{selected.map(({ name }) => name).join(', ')}</dd></div>
         <div><dt>Applicant identity</dt><dd>{identitySummary}</dd></div>
+        <div><dt>Case handling</dt><dd>{filingSummary}</dd></div>
         {selected.filter(({ authority }) => authority).map(({ code, authority }) => (
           <div key={code}><dt>Responsible public agency</dt><dd>{authority.name}. Nothing is sent there.</dd></div>
         ))}
@@ -67,12 +68,12 @@ function InterviewReceipt({ receipt }) {
   return (
     <section aria-label="Test application confirmation" className="resident-alert resident-alert-success benefit-interview-receipt">
       <h3>Test application received here</h3>
-      <p>Each program has its own case for staff review. Nothing was sent to a state agency or tax service. This is not an eligibility decision or a payment.</p>
+      <p>Each program and jurisdiction has its own case. Repeat applications are recorded as new filings in the existing case, with prior history retained. Nothing was sent to a public agency or tax service. This is not an eligibility decision or a payment.</p>
       <ul>
-        {receipt.cases.map(({ id, program, reference, receiptId }) => (
+        {receipt.cases.map(({ id, program, reference, receiptId, reused }) => (
           <li key={id}>
             <a href={`/program-cases.html?applicant=1&resident=1&case=${encodeURIComponent(id)}`}>{program} · {reference}</a>
-            <span>Local test receipt: {receiptId}</span>
+            <span>{reused ? 'New filing added to the existing case for fresh staff review.' : 'New case recorded for staff review.'} Local test receipt: {receiptId}</span>
           </li>
         ))}
       </ul>
@@ -207,11 +208,20 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
   const identities = settings?.verifiedIdentities ?? [];
   const selectedIdentity = identities.find(({ identityProofCaseId: id }) => id === identityProofCaseId);
   const identityChoiceUnavailable = Boolean(identityProofCaseId && !selectedIdentity);
+  const selectedPrograms = settings?.availablePrograms.filter(({ code }) => programs.includes(code)) ?? [];
+  const repeatedCases = selectedIdentity ? selectedPrograms.flatMap((program) => {
+    const existingCase = selectedIdentity.cases.find((item) => item.programCode === program.programCode
+      && item.jurisdictionCode === program.jurisdictionCode);
+    return existingCase ? [{ program, existingCase }] : [];
+  }) : [];
   const identitySummary = identityChoiceUnavailable
     ? 'The saved person identity needs a current verified case link'
     : selectedIdentity
     ? `Reuse the verified person identity ${verifiedIdentityLabel(selectedIdentity)}`
     : 'Use a new person identity for these separate cases';
+  const filingSummary = repeatedCases.length
+    ? `Add a new filing to ${repeatedCases.map(({ program, existingCase }) => `${program.name} case ${existingCase.reference}`).join('; ')}. Prior history stays in the case and staff must review the new filing.${selectedPrograms.length > repeatedCases.length ? ' Other selected programs receive separate cases.' : ''}`
+    : 'Create a separate case for each selected program and jurisdiction.';
   return (
     <section className="resident-state-panel benefit-interview" aria-labelledby="benefit-interview-heading">
       <div>
@@ -290,6 +300,9 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
                 <p className="resident-quiet">
                   Each selected program and jurisdiction still gets its own case. This choice only connects those cases to the same person.
                 </p>
+                {repeatedCases.length > 0 && <p className="resident-alert" role="note">
+                  {filingSummary}
+                </p>}
               </fieldset>
             </>}
             {step === 7 && <p>Do not upload real documents. You can send this test application without attachments; staff can request more information after they review the case.</p>}
@@ -301,7 +314,7 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
               </button>
             </div>}
             {finalStep && <Review answers={answers} programs={programs} settings={settings}
-              identitySummary={identitySummary}
+              identitySummary={identitySummary} filingSummary={filingSummary}
               signature={signature} setSignature={setSignature} confirmed={confirmed} setConfirmed={setConfirmed} />}
           </fieldset>
           <div className="benefit-interview-actions">

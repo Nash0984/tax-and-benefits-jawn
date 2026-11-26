@@ -15,6 +15,26 @@ export function exactProgramInput(body, keys) {
     throw new AppError(400, 'invalid_program_case', 'Use only the named fields for this action.');
   }
 }
+
+function validateResidentFilingPackage(packageValue, policyDate, intakePolicy) {
+  if (packageValue.intakeOnly && !intakePolicy) {
+    throw new AppError(409, 'program_resident_filing_required', 'This package is bound when the resident files a signed test application.');
+  }
+  if (!validPolicyDate(policyDate)) throw new AppError(400, 'invalid_policy_date', 'Choose a valid policy date.');
+  if (packageValue.rules.some((rule) => rule.effectiveDate && rule.effectiveDate > policyDate)) {
+    throw new AppError(409, 'program_policy_not_effective', 'At least one encoding begins after that date. Choose an appropriate dated package.');
+  }
+}
+
+function validateResidentReportedFacts(packageValue, initialReportedFacts) {
+  for (const [name, value] of Object.entries(initialReportedFacts)) {
+    const field = packageValue.requiredFacts.find((item) => item.name === name && item.editableByApplicant);
+    if (!field || !validPortfolioFact(name, field.type, value)) {
+      throw new AppError(400, 'invalid_program_facts', 'The reported facts do not match this program’s source fields.');
+    }
+  }
+}
+
 export function createProgramCaseStore({ db, agencyId, catalog, clock, providerRevision, policies, intakePackageSummary, access, onCreated = () => {} }) {
   const now = () => clock().toISOString();
   const find = (id) => {
@@ -22,6 +42,12 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     if (!row) throw new AppError(404, 'program_case_not_found', 'That program case is unavailable.');
     access?.checkCaseProgram(row.program_code);
     return row;
+  };
+  const findResidentCase = (personId, programCode, jurisdictionCode) => {
+    const row = db.prepare(`SELECT id FROM program_cases
+      WHERE agency_id=? AND person_id=? AND program_code=? AND jurisdiction_code=?`).get(
+      agencyId, personId, programCode, jurisdictionCode);
+    return row ? find(row.id) : null;
   };
   const currentPackage = (row) => {
     const packageValue = catalog.get(row.package_id);
@@ -49,7 +75,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
   function intakePolicyFor(row) {
     if (!catalog.get(row.package_id)?.intakeOnly) return null;
     const filed = db.prepare(`SELECT snapshot_json, input_hash FROM program_case_filings
-      WHERE case_id=? AND agency_id=? ORDER BY rowid LIMIT 1`).get(row.id, agencyId);
+      WHERE case_id=? AND agency_id=? ORDER BY rowid DESC LIMIT 1`).get(row.id, agencyId);
     if (!filed) return null;
     const value = JSON.parse(filed.snapshot_json);
     const policy = value.intakePolicy;
@@ -60,10 +86,10 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     }
     return policy;
   }
-  const input = (row, policyBinding = policies.binding(row)) => {
+  const input = (row, policyBinding = policies.binding(row), intakePolicyOverride) => {
     const responses = programRequests(db, agencyId, row.id).filter((item) => item.response)
       .map((item) => ({ requestId: item.id, responseHash: evidenceHash(item.response) }));
-    const intakePolicy = intakePolicyFor(row);
+    const intakePolicy = intakePolicyOverride === undefined ? intakePolicyFor(row) : intakePolicyOverride;
     const value = inputForProgramCase(row);
     const datedReferenceInput = policies.referenceInput(row, value.facts, undefined, policyBinding);
     return { ...value, policyBinding, partnerEvidence: evidenceFor(row),
@@ -144,25 +170,14 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     exactProgramInput(body, ['packageId', 'policyDate']);
     const packageValue = catalog.get(body.packageId);
     if (!packageValue) throw new AppError(400, 'invalid_program_package', 'Choose an available source package.');
-    if (packageValue.intakeOnly && !intakePolicy) {
-      throw new AppError(409, 'program_resident_filing_required', 'This package is bound when the resident files a signed test application.');
-    }
-    if (!validPolicyDate(body.policyDate)) throw new AppError(400, 'invalid_policy_date', 'Choose a valid policy date.');
-    if (packageValue.rules.some((rule) => rule.effectiveDate && rule.effectiveDate > body.policyDate)) {
-      throw new AppError(409, 'program_policy_not_effective', 'At least one encoding begins after that date. Choose an appropriate dated package.');
-    }
+    validateResidentFilingPackage(packageValue, body.policyDate, intakePolicy);
     const id = randomUUID();
     const reference = `P-${id.slice(0, 8).toUpperCase()}`;
     const casePersonId = personId ?? `pc-${id}`;
     if (typeof casePersonId !== 'string' || !/^[A-Za-z0-9-]{3,64}$/.test(casePersonId)) {
       throw new AppError(400, 'invalid_person_id', 'Use a valid person identity for this program case.');
     }
-    for (const [name, value] of Object.entries(initialReportedFacts)) {
-      const field = packageValue.requiredFacts.find((item) => item.name === name && item.editableByApplicant);
-      if (!field || !validPortfolioFact(name, field.type, value)) {
-        throw new AppError(400, 'invalid_program_facts', 'The reported facts do not match this program’s source fields.');
-      }
-    }
+    validateResidentReportedFacts(packageValue, initialReportedFacts);
     const insert = () => {
       db.prepare(`INSERT INTO program_cases(id,agency_id,reference,person_id,package_id,package_hash,program_code,jurisdiction_code,policy_date,created_at,updated_at,facts_json)
         VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`).run(id, agencyId, reference, casePersonId, packageValue.id, packageValue.hash,
@@ -181,6 +196,48 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     if (withinTransaction) insert();
     else withTransaction(db, insert);
     return view(id);
+  }
+  function reopenForResidentFiling(id, {
+    packageValue, policyDate, initialReportedFacts = {}, intakePolicy = null, actor, withinTransaction = false,
+  }) {
+    if (!packageValue) throw new AppError(400, 'invalid_program_package', 'Choose an available source package.');
+    validateResidentFilingPackage(packageValue, policyDate, intakePolicy);
+    validateResidentReportedFacts(packageValue, initialReportedFacts);
+    const row = find(id);
+    if (row.program_code !== packageValue.programCode || row.jurisdiction_code !== packageValue.jurisdictionCode) {
+      throw new AppError(409, 'program_case_scope_changed', 'The existing case does not match this program and jurisdiction.');
+    }
+    const selectedPolicy = policies.select(packageValue.id, policyDate);
+    const priorIntakePolicy = intakePolicyFor(row);
+    const priorBinding = policies.binding(row).snapshot;
+    const previousParameters = priorIntakePolicy?.parameters ?? priorBinding?.parameters ?? {};
+    const nextParameters = intakePolicy?.parameters ?? selectedPolicy?.parameters ?? {};
+    const permittedFacts = new Set(packageValue.requiredFacts.map(({ name }) => name));
+    const facts = Object.fromEntries(Object.entries(JSON.parse(row.facts_json))
+      .filter(([name]) => permittedFacts.has(name) && !Object.hasOwn(previousParameters, name)));
+    const nextFacts = { ...facts, ...initialReportedFacts, ...nextParameters };
+
+    const update = () => {
+      checkVersion(find(id), row.version);
+      db.prepare(`UPDATE program_cases SET package_id=?,package_hash=?,program_code=?,jurisdiction_code=?,
+        policy_date=?,facts_json=?,state='draft',decision_json=NULL,attestation_json=NULL,
+        version=version+1,updated_at=? WHERE id=? AND agency_id=? AND version=?`)
+        .run(packageValue.id, packageValue.hash, packageValue.programCode, packageValue.jurisdictionCode,
+          policyDate, JSON.stringify(nextFacts), now(), id, agencyId, row.version);
+      const reopened = find(id);
+      if (selectedPolicy) policies.bind(reopened, selectedPolicy.id, actor);
+      else db.prepare('DELETE FROM program_case_policy_bindings WHERE case_id=? AND agency_id=?').run(id, agencyId);
+      const current = find(id);
+      audit(actor, 'program.case_reopened_for_resident_filing', current, {
+        previousState: row.state, previousPackageId: row.package_id, previousPackageHash: row.package_hash,
+        previousPolicyDate: row.policy_date, policyDate, previousPolicyId: priorBinding?.id ?? null,
+        policyId: selectedPolicy?.id ?? null, previousFactsHash: evidenceHash(JSON.parse(row.facts_json)),
+        factsHash: evidenceHash(nextFacts), priorFilingsRetained: true, priorDecisionsRetained: true,
+        currentDecisionCleared: Boolean(row.decision_json), informationRequestsRetained: true,
+      });
+      return current;
+    };
+    return withinTransaction ? update() : withTransaction(db, update);
   }
   function saveFacts(id, body, actor, { reportedOnly = false } = {}) {
     exactProgramInput(body, ['version', 'facts']);
@@ -215,7 +272,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     });
     return view(id);
   }
-  return { find, currentPackage, checkVersion, audit, list, view, create, saveFacts, evidenceFor, input,
+  return { find, findResidentCase, currentPackage, checkVersion, audit, list, view, create, reopenForResidentFiling, saveFacts, evidenceFor, input,
     referenceInput: policies.referenceInput, now,
     hasPendingInformation: (row) => programRequests(db, agencyId, row.id).some(({ status }) => status === 'open') };
 }

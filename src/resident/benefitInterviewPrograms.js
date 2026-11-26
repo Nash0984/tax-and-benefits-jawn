@@ -23,6 +23,6 @@ export function interviewPrograms({ stateCode, catalog, policyDate, snapIntervie
     if (!source?.current || source.scopeIssue || source.executionIssue
       || source.programCode !== programCode || source.jurisdictionCode.toUpperCase() !== stateCode
       || source.rules.some((rule) => rule.effectiveDate && rule.effectiveDate > policyDate)) return [];
-    return [{ code, name, packageId, programCode }];
+    return [{ code, name, packageId, programCode, jurisdictionCode: source.jurisdictionCode }];
   }) : [];
 }

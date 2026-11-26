@@ -158,12 +158,27 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
       const initialReportedFacts = source.requiredFacts.some(({ name, editableByApplicant, type }) =>
         name === 'monthlyGrossIncome' && editableByApplicant && type === 'Int')
         ? { monthlyGrossIncome: Number(residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value) } : {};
+      const existing = store.findResidentCase(personId, source.programCode, source.jurisdictionCode);
+      if (existing) {
+        const reopened = store.reopenForResidentFiling(existing.id, {
+          packageValue: source, policyDate, initialReportedFacts, intakePolicy, actor, withinTransaction: true,
+        });
+        return {
+          ...lifecycle.file(existing.id, { version: reopened.version }, { personId }, {
+            withinTransaction: true, residentInterview, intakePolicy, reapplication: true,
+          }),
+          reused: true,
+        };
+      }
       const created = store.create({ packageId: program.packageId, policyDate }, actor, {
         withinTransaction: true, initialReportedFacts, intakePolicy, personId,
       });
-      return lifecycle.file(created.id, { version: created.version }, { personId: created.personId }, {
-        withinTransaction: true, residentInterview, intakePolicy,
-      });
+      return {
+        ...lifecycle.file(created.id, { version: created.version }, { personId: created.personId }, {
+          withinTransaction: true, residentInterview, intakePolicy,
+        }),
+        reused: false,
+      };
     },
     saveFacts: (id, body, user) => { syntheticOnly(); return store.saveFacts(id, body, staffActor(user)); },
     evaluate: (id, body, user) => { syntheticOnly(); return evaluations.evaluate(id, body, staffActor(user)); },

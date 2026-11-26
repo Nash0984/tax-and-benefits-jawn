@@ -111,18 +111,20 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
     });
     return store.view(id, { applicant: Boolean(person) });
   }
-  function file(id, body, person, { withinTransaction = false, residentInterview, intakePolicy } = {}) {
+  function file(id, body, person, {
+    withinTransaction = false, residentInterview, intakePolicy, reapplication = false,
+  } = {}) {
     exactProgramInput(body, ['version']);
     const row = own(id, person); store.checkVersion(row, body.version);
     if (!['draft', 'provided'].includes(row.state)) {
       throw new AppError(409, 'program_case_already_reviewed', 'Save any changed facts before filing a new revision.');
     }
-    if (programRequests(db, agencyId, id).some((item) => item.status === 'open')) {
+    if (!reapplication && programRequests(db, agencyId, id).some((item) => item.status === 'open')) {
       throw new AppError(409, 'program_information_pending', 'Respond to the outstanding information request first.');
     }
     // Filing records what was provided; completeness and eligibility are staff
     // review concerns, not permission to lodge an application.
-    const snapshot = { ...store.input(row), ...(residentInterview ? { residentInterview } : {}),
+    const snapshot = { ...store.input(row, undefined, intakePolicy), ...(residentInterview ? { residentInterview } : {}),
       ...(intakePolicy ? { intakePolicy } : {}) };
     const inputHash = evidenceHash(snapshot);
     const insert = () => {
@@ -134,7 +136,9 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
       db.prepare("UPDATE program_cases SET state='provided',attestation_json=?,version=version+1,updated_at=? WHERE id=? AND agency_id=?")
         .run(JSON.stringify({ actor, at: store.now(), inputHash, programCode: row.program_code,
           consentBasis: 'owner-authorized-synthetic-development' }), store.now(), id, agencyId);
-      store.audit(actor, 'program.application_filed', row, { filingId, inputHash, authorityReceipt: false });
+      store.audit(actor, 'program.application_filed', row, {
+        filingId, inputHash, authorityReceipt: false, reapplication, priorFilingsRetained: reapplication,
+      });
     };
     if (withinTransaction) insert();
     else withTransaction(db, insert);

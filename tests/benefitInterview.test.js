@@ -39,7 +39,8 @@ function assertOK(response, status = 200) {
 const sign = (version) => ({ version, typedSignature: 'Example Resident', confirmed: true });
 
 test('resident can resume and sign a Pennsylvania interview; retry does not duplicate filed program cases', async (t) => {
-  const app = await start(t);
+  let instant = new Date('2026-11-06T15:00:00Z');
+  const app = await start(t, { clock: () => instant });
   const resident = residentRequest(app);
   const neighbor = residentRequest(app, other);
   const california = residentRequest(app, owner, ca);
@@ -84,6 +85,11 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
     'a signed filing alone does not prove identity reuse');
   const filedCases = db.prepare(`SELECT id,person_id,program_code,jurisdiction_code FROM program_cases
     WHERE id IN (${receipt.cases.map(() => '?').join(',')})`).all(...receipt.cases.map(({ id }) => id));
+  const snapCase = filedCases.find(({ program_code }) => program_code === 'PA_SNAP');
+  assert.ok(snapCase);
+  const matchingProgram = options.availablePrograms.find(({ programCode, jurisdictionCode }) =>
+    programCode === snapCase.program_code && jurisdictionCode === snapCase.jurisdiction_code);
+  assert.ok(matchingProgram);
   assert.equal(new Set(filedCases.map(({ person_id }) => person_id)).size, 1,
     'one resident filing keeps one person identity across its separate program cases');
   assert.equal(new Set(filedCases.map(({ program_code, jurisdiction_code }) =>
@@ -92,9 +98,18 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   assert.equal((await neighbor(`${draftUrl}/submit`, 'POST', sign(resumed.version))).status, 404);
   assert.equal((await california(`${draftUrl}/submit`, 'POST', sign(resumed.version))).status, 404);
 
-  const staff = await app.signIn('tester', undefined, pa);
+  let staff = await app.signIn('tester', undefined, pa);
   assert.equal(staff.status, 200);
-  const accessCode = assertOK(await app.call(`/api/admin/people/${filedCases[0].person_id}/access-code`, {
+  const repeatDraft = assertOK(await resident(route, 'POST', {})).interview;
+  const repeatUrl = `${route}/${repeatDraft.id}`;
+  const repeatedAnswers = { ...answers, grossMonthlyIncome: '1800' };
+  const repeatInput = {
+    version: repeatDraft.version, step: 8, answers: repeatedAnswers,
+    programs: [matchingProgram.code], identityProofCaseId: snapCase.id,
+  };
+  assert.equal((await resident(repeatUrl, 'PUT', repeatInput)).status, 409,
+    'a signed filing alone cannot authorize identity reuse');
+  const accessCode = assertOK(await app.call(`/api/admin/people/${snapCase.person_id}/access-code`, {
     method: 'POST', as: staff.cookie, headers: { host: pa },
   }), 201);
   const personSession = await app.personSignIn(accessCode.personId, accessCode.code, pa);
@@ -123,9 +138,84 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   assert.equal(assertOK(await resident('/api/resident/workspace')).applications.length, 3);
   assert.equal(verifyAuditLog(db).ok, true);
 
+  const secondAccessCode = assertOK(await app.call(`/api/admin/people/${snapCase.person_id}/access-code`, {
+    method: 'POST', as: staff.cookie, headers: { host: pa },
+  }), 201);
+  assert.equal(assertOK(await resident('/api/resident/links', 'POST', {
+    kind: 'program-case', caseId: snapCase.id, personId: snapCase.person_id, code: secondAccessCode.code,
+  }), 201).link.id, snapCase.id);
+  const identityOptions = assertOK(await resident(route)).verifiedIdentities;
+  assert.equal(identityOptions.length, 1);
+  const identityProofCase = db.prepare('SELECT reference,jurisdiction_code AS jurisdictionCode FROM program_cases WHERE id=?')
+    .get(snapCase.id);
+  assert.deepEqual(identityOptions[0].cases.map(({ reference, jurisdictionCode }) => ({ reference, jurisdictionCode })),
+    [{ reference: identityProofCase.reference, jurisdictionCode: identityProofCase.jurisdictionCode }]);
+  assert.equal(Object.hasOwn(identityOptions[0], 'personId'), false);
+
+  const originalDecision = { decision: 'deny', note: 'A prior decision stays in the case history.', at: instant.toISOString() };
+  const agencyId = db.prepare('SELECT agency_id AS agencyId FROM program_cases WHERE id=?').get(snapCase.id).agencyId;
+  db.prepare(`UPDATE program_cases SET state='decided',decision_json=?,version=version+1 WHERE id=?`)
+    .run(JSON.stringify(originalDecision), snapCase.id);
+  db.prepare(`INSERT INTO program_case_decisions(id,case_id,agency_id,decision_json,created_at)
+    VALUES('prior-resident-test-decision',?,?,?,?)`)
+    .run(snapCase.id, agencyId, JSON.stringify(originalDecision), originalDecision.at);
+
+  instant = new Date('2026-11-07T15:00:00Z');
+  staff = await app.signIn('tester', undefined, pa);
+  assert.equal(staff.status, 200);
+  const repeatReady = assertOK(await resident(repeatUrl, 'PUT', repeatInput)).interview;
+  const repeatedReceipt = assertOK(await resident(`${repeatUrl}/submit`, 'POST', sign(repeatReady.version))).interview.receipt;
+  assert.equal(repeatedReceipt.cases[0].id, snapCase.id);
+  assert.equal(repeatedReceipt.cases[0].reused, true);
+  assert.deepEqual(assertOK(await resident(`${repeatUrl}/submit`, 'POST', sign(repeatReady.version))).interview.receipt,
+    repeatedReceipt, 'a retry returns the same filing receipt without appending another filing');
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM program_cases').get().count, 3,
+    'a repeat filing uses the existing program and jurisdiction case');
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM program_case_filings WHERE case_id=?').get(snapCase.id).count, 2,
+    'each filing remains separately recorded');
+  assert.deepEqual(db.prepare(`SELECT json_extract(snapshot_json,'$.policyDate') AS policyDate
+    FROM program_case_filings WHERE case_id=? ORDER BY rowid`).all(snapCase.id).map(({ policyDate }) => policyDate),
+  ['2026-11-06', '2026-11-07'], 'prior and current policy dates remain attached to their filing snapshots');
+  const reopened = assertOK(await app.call(`/api/program-cases/${snapCase.id}`, {
+    as: staff.cookie, headers: { host: pa },
+  }));
+  assert.equal(reopened.workflowState, 'filed');
+  assert.equal(reopened.state, 'provided');
+  assert.equal(reopened.policyDate, '2026-11-07', 'the case uses the new filing date');
+  assert.equal(reopened.decision, null, 'the old decision is no longer current');
+  assert.equal(reopened.decisions.length, 1, 'the old decision remains in the history');
+  assert.equal(reopened.facts.monthlyGrossIncome, 1800);
+  assert.deepEqual(reopened.residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value, '1800');
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM resident_case_links WHERE case_key=? AND disabled_at IS NULL')
+    .get(snapCase.id).count, 1, 'reusing an existing case does not duplicate its resident link');
+
+  const requested = await app.call(`/api/program-cases/${snapCase.id}/information-requests`, {
+    method: 'POST', as: staff.cookie, headers: { host: pa },
+    body: { version: reopened.version, items: ['Confirm the current household income.'], dueOn: null, responsibleParty: 'applicant' },
+  });
+  assert.equal(requested.status, 201, requested.text);
+  const pendingRepeatDraft = assertOK(await resident(route, 'POST', {})).interview;
+  const pendingRepeatUrl = `${route}/${pendingRepeatDraft.id}`;
+  const pendingReady = assertOK(await resident(pendingRepeatUrl, 'PUT', {
+    version: pendingRepeatDraft.version, step: 8, answers: { ...answers, grossMonthlyIncome: '2000' },
+    programs: [matchingProgram.code], identityProofCaseId: snapCase.id,
+  })).interview;
+  const pendingReceipt = assertOK(await resident(`${pendingRepeatUrl}/submit`, 'POST', sign(pendingReady.version))).interview.receipt;
+  assert.equal(pendingReceipt.cases[0].id, snapCase.id);
+  assert.equal(pendingReceipt.cases[0].reused, true);
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM program_case_filings WHERE case_id=?').get(snapCase.id).count, 3);
+  const pendingReopened = assertOK(await app.call(`/api/program-cases/${snapCase.id}`, {
+    as: staff.cookie, headers: { host: pa },
+  }));
+  assert.equal(pendingReopened.workflowState, 'awaiting_information',
+    'a new filing does not silently answer an open information request');
+  assert.equal(pendingReopened.informationRequests[0].status, 'open');
+  assert.equal(pendingReopened.facts.monthlyGrossIncome, 2000);
+  assert.equal(pendingReopened.decisions.length, 1);
+
   const nextDraft = assertOK(await resident(route, 'POST', {})).interview;
   const nextDraftUrl = `${route}/${nextDraft.id}`;
-  const reuse = { version: nextDraft.version, step: 8, answers, programs: ['LIHEAP'], identityProofCaseId: filedCases[0].id };
+  const reuse = { version: nextDraft.version, step: 8, answers, programs: ['LIHEAP'], identityProofCaseId: snapCase.id };
   const neighborDraft = assertOK(await neighbor(route, 'POST', {})).interview;
   assert.equal((await neighbor(`${route}/${neighborDraft.id}`, 'PUT', { ...reuse, version: neighborDraft.version })).status, 409,
     'a different membership cannot reuse a case identity');
@@ -133,26 +223,10 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   assert.equal((await california(`${route}/${californiaDraft.id}`, 'PUT', {
     ...reuse, version: californiaDraft.version, programs: ['SNAP'],
   })).status, 409, 'a verified person identity cannot cross agency databases');
-  assert.equal((await resident(nextDraftUrl, 'PUT', reuse)).status, 409,
-    'a signed filing link alone cannot be reused as person proof');
-
-  const secondAccessCode = assertOK(await app.call(`/api/admin/people/${filedCases[0].person_id}/access-code`, {
-    method: 'POST', as: staff.cookie, headers: { host: pa },
-  }), 201);
-  assert.equal(assertOK(await resident('/api/resident/links', 'POST', {
-    kind: 'program-case', caseId: filedCases[0].id, personId: filedCases[0].person_id, code: secondAccessCode.code,
-  }), 201).link.id, filedCases[0].id);
-  const identityOptions = assertOK(await resident(route)).verifiedIdentities;
-  assert.equal(identityOptions.length, 1);
-  const identityProofCase = db.prepare('SELECT reference,jurisdiction_code AS jurisdictionCode FROM program_cases WHERE id=?')
-    .get(filedCases[0].id);
-  assert.deepEqual(identityOptions[0].cases.map(({ reference, jurisdictionCode }) => ({ reference, jurisdictionCode })),
-    [{ reference: identityProofCase.reference, jurisdictionCode: identityProofCase.jurisdictionCode }]);
-  assert.equal(Object.hasOwn(identityOptions[0], 'personId'), false);
 
   const readyToReuse = assertOK(await resident(nextDraftUrl, 'PUT', reuse)).interview;
-  assert.equal(readyToReuse.identityProofCaseId, filedCases[0].id);
-  assert.equal(assertOK(await resident('/api/resident/links/program-case/' + encodeURIComponent(filedCases[0].id), 'DELETE')).unlinked, true);
+  assert.equal(readyToReuse.identityProofCaseId, snapCase.id);
+  assert.equal(assertOK(await resident('/api/resident/links/program-case/' + encodeURIComponent(snapCase.id), 'DELETE')).unlinked, true);
   const beforeStaleSubmit = db.prepare('SELECT COUNT(*) AS count FROM program_cases').get().count;
   const staleSubmit = await resident(`${nextDraftUrl}/submit`, 'POST', sign(readyToReuse.version));
   assert.equal(staleSubmit.status, 409);
@@ -160,18 +234,18 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   assert.equal(db.prepare('SELECT COUNT(*) AS count FROM program_cases').get().count, beforeStaleSubmit,
     'a removed proof link cannot be used during submission');
 
-  const refreshedCode = assertOK(await app.call(`/api/admin/people/${filedCases[0].person_id}/access-code`, {
+  const refreshedCode = assertOK(await app.call(`/api/admin/people/${snapCase.person_id}/access-code`, {
     method: 'POST', as: staff.cookie, headers: { host: pa },
   }), 201);
   assert.equal(assertOK(await resident('/api/resident/links', 'POST', {
-    kind: 'program-case', caseId: filedCases[0].id, personId: filedCases[0].person_id, code: refreshedCode.code,
-  }), 201).link.id, filedCases[0].id);
+    kind: 'program-case', caseId: snapCase.id, personId: snapCase.person_id, code: refreshedCode.code,
+  }), 201).link.id, snapCase.id);
   const reused = assertOK(await resident(`${nextDraftUrl}/submit`, 'POST', sign(readyToReuse.version))).interview;
   assert.equal(reused.receipt.cases.length, 1);
   const reusedCase = db.prepare('SELECT person_id AS personId,program_code AS programCode FROM program_cases WHERE id=?')
     .get(reused.receipt.cases[0].id);
-  assert.equal(reusedCase.personId, filedCases[0].person_id);
-  assert.notEqual(reusedCase.programCode, filedCases[0].program_code);
+  assert.equal(reusedCase.personId, snapCase.person_id);
+  assert.notEqual(reusedCase.programCode, snapCase.program_code);
   assert.equal(verifyAuditLog(db).ok, true);
 });
 
