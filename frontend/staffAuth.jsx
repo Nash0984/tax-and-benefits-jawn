@@ -326,7 +326,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
           <Route><h1>Page not found</h1><a href="/">Return home</a></Route>
         </Switch>
       </main>
-      <footer className="footer"><div className="footer-inner">Secure account access · Role-based permissions · Development environment: use fictional information only.</div></footer>
+      <footer className="footer"><div className="footer-inner">Secure account access · Role-based permissions.</div></footer>
     </div>}
   </ClerkProvider>;
 }

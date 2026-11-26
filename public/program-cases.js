@@ -150,7 +150,7 @@ function renderRail() {
       : evidenceReviewFilter.value === 'pending' ? 'No evidence is waiting for staff review'
         : filtered ? 'No cases match these filters' : 'No program cases yet'),
     h('p', {}, applicantMode ? 'If you expected a case, contact the staff member who provided your access code.'
-      : evidenceReviewFilter.value === 'pending' ? 'New partner submissions will appear here until agency staff review them.'
+       : evidenceReviewFilter.value === 'pending' ? 'New resident and partner submissions will appear here until agency staff review them.'
         : filtered ? 'Choose another case queue filter.' : 'Start a separate case for a program from the source catalog.')),
   ]));
 }

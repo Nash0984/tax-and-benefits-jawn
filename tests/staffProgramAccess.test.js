@@ -47,7 +47,7 @@ test('signed-in same-agency staff get only their assigned programs across HTTP a
   assert.equal((await call('/api/cases')).status, 403);
   assert.equal((await call(`/api/admin/people/${b.json.personId}/access-code`, worker, 'POST', {})).status, 404);
   assert.equal((await call('/api/consents', worker, 'POST', { personId: b.json.personId, partnerId: 'example' })).status, 404);
-  for (const suffix of ['/decision', '/submit', '/notices', '/access-code', `/partner-evidence/${stubId}/review`,
+  for (const suffix of ['/decision', '/submit', '/notices', '/access-code', `/evidence/${stubId}/review`,
     `/lifecycle-events/${stubId}/evaluate`, `/lifecycle-events/${stubId}/status`]) {
     assert.equal((await call(`${other}${suffix}`, worker, 'POST', {})).status, 404, suffix);
   }

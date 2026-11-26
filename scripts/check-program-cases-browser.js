@@ -1,17 +1,15 @@
 import assert from 'node:assert/strict';
-import { generateKeyPairSync } from 'node:crypto';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
+import { canonicalJson } from '../src/partners/canonicalJson.js';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
 import { browserDriver } from './browser/driver.js';
 
 const app = await startTestServer({ clock: () => new Date() });
 const browser = await browserDriver();
-const temporary = await mkdtemp(join(tmpdir(), 'program-evidence-browser-'));
 const { send, evaluate, wait, navigate, responsive } = browser;
 const click = (text) => evaluate(`(() => {const button=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===${JSON.stringify(text)});if(!button)throw new Error('Missing button');button.click();})()`);
 const set = (id, value) => evaluate(`(() => {const input=document.getElementById(${JSON.stringify(id)});if(!input)throw new Error('Missing input');input.value=${JSON.stringify(value)};input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+const choose = (id, value) => evaluate(`(() => {const input=document.getElementById(${JSON.stringify(id)});if(!input)throw new Error('Missing select');input.value=${JSON.stringify(value)};input.dispatchEvent(new Event('change',{bubbles:true}));})()`);
 try {
   const signed = await app.signIn('tester');
   const cookie = signed.cookie.split('=').slice(1).join('=');
@@ -46,7 +44,13 @@ try {
   await wait("/saved/i.test(document.querySelector('#page-status').textContent)");
   await click('File information for review');
   await wait("document.querySelector('#page-status').textContent === 'Saved.'");
-  await responsive('Program applicant facts');
+  await choose('case-evidence-fact', 'magiIncome');
+  await set('case-evidence-value', '90000');
+  await set('case-evidence-date', '2026-11-09');
+  await set('case-evidence-source', 'November income statement');
+  await evaluate("document.querySelector('.pc-case-evidence-review-form').requestSubmit()");
+  await wait("document.body.textContent.includes('Your submission · pending')");
+  await responsive('Resident case evidence');
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, deviceScaleFactor: 1, mobile: true });
   await evaluate('document.activeElement?.blur()');
   await browser.screenshot('program-case-applicant-phone');
@@ -57,28 +61,27 @@ try {
     partnerType: 'volunteer_site', publicKeyPem: keys.publicKey.export({ type: 'spki', format: 'pem' }) } });
   assert.equal(registered.status, 201, registered.text);
   assert.equal((await app.call('/api/consents', { method: 'POST', body: { personId: view.personId, partnerId } })).status, 201);
-  const keyPath = join(temporary, 'synthetic.key');
-  await writeFile(keyPath, keys.privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 });
-  await navigate(`${app.baseUrl}/partner.html`);
-  await wait("!!document.querySelector('#program-evidence-case') && !!document.querySelector('#key-file')");
-  await set('partner-id', partnerId);
-  const document = await send('DOM.getDocument');
-  const keyInput = await send('DOM.querySelector', { nodeId: document.root.nodeId, selector: '#key-file' });
-  await send('DOM.setFileInputFiles', { nodeId: keyInput.nodeId, files: [keyPath] });
-  await wait("document.body.textContent.includes('Key loaded in this browser')");
-  await set('program-evidence-case', view.id); await set('program-evidence-program', view.programCode);
-  await set('program-evidence-jurisdiction', view.jurisdictionCode); await set('program-evidence-type', 'income');
-  await set('program-evidence-code', 'synthetic_income'); await set('program-evidence-date', new Date().toISOString().slice(0, 10));
-  await set('program-evidence-assertions', JSON.stringify({ magiIncome: 80000 }));
-  await evaluate("document.querySelector('#program-evidence-case').closest('form').requestSubmit()");
-  await wait("document.body.textContent.includes('pending')");
-  await responsive('Program partner evidence');
+  const partnerRecord = {
+    schemaVersion: 'program-evidence-v1', recordId: randomUUID(), partnerId, caseId: view.id,
+    programCode: view.programCode, jurisdictionCode: view.jurisdictionCode, evidenceType: 'income',
+    evidenceCode: 'synthetic_income', observedOn: new Date().toISOString().slice(0, 10),
+    issuedAt: new Date().toISOString(), assertions: { magiIncome: 80000 },
+  };
+  const partnerSignature = sign(null, Buffer.from(canonicalJson(partnerRecord)), keys.privateKey).toString('base64');
+  const partnerSubmission = await app.call('/api/partner/program-evidence', {
+    method: 'POST', anonymous: true, body: { record: partnerRecord, signature: partnerSignature },
+  });
+  assert.equal(partnerSubmission.status, 201, partnerSubmission.text);
+  assert.equal(partnerSubmission.json.status, 'pending');
   await setStaffCookie();
   await navigate(`${app.baseUrl}/program-cases.html?case=${view.id}`);
-  await wait("!!document.querySelector('[id^=partner-note-]')");
-  await evaluate("document.querySelector('[id^=partner-note-]').value='Reviewed the signed synthetic income source.';document.querySelector('[id^=partner-apply-]').checked=true");
-  await click('Approve evidence');
-  await wait("!document.querySelector('[id^=partner-note-]')");
+  await wait("document.querySelectorAll('[id^=evidence-note-]').length===2");
+  const approveEvidence = async (source, note) => {
+    await evaluate(`(() => {const card=[...document.querySelectorAll('.pc-case-evidence-row')].find(x=>x.querySelector('strong')?.textContent.includes(${JSON.stringify(source)}));if(!card)throw new Error('Missing '+${JSON.stringify(source)}+' evidence');card.querySelector('[id^=evidence-note-]').value=${JSON.stringify(note)};card.querySelector('[id^=evidence-apply-]').checked=true;[...card.querySelectorAll('button')].find(x=>x.textContent.trim()==='Approve evidence').click();})()`);
+    await wait(`!([...document.querySelectorAll('.pc-case-evidence-row')].find(x=>x.querySelector('strong')?.textContent.includes(${JSON.stringify(source)}))?.querySelector('[id^=evidence-note-]'))`);
+  };
+  await approveEvidence('Resident', 'Compared the applicant report with its source.');
+  await approveEvidence('Community partner', 'Reviewed the signed synthetic income source.');
   assert.equal(await evaluate("document.querySelector('#fact-magiIncome').value"), '80000');
   await click('Run named-rule check');
   await wait("document.querySelector('.pc-history') && ![...document.querySelectorAll('button')].find(x=>x.textContent==='Run named-rule check')?.disabled");
@@ -89,7 +92,8 @@ try {
   await wait("document.body.textContent.includes('SYNTHETIC-')");
   const result = (await app.call(`/api/program-cases/${view.id}`)).json;
   assert.equal(result.state, 'submitted'); assert.ok(result.history[0].solver.proof);
-  assert.equal(result.partnerEvidence[0].status, 'approved');
+  assert.equal(result.evidence.length, 2);
+  assert.ok(result.evidence.every((entry) => entry.status === 'approved'));
   assert.equal(result.submissions[0].authorityReceipt, false);
   assert.match(await evaluate("document.body.textContent"), /never an authority receipt or confirmation/);
   await responsive('Program completed case');
@@ -120,7 +124,7 @@ try {
   await evaluate('document.activeElement?.blur()');
   await browser.screenshot('program-case-philadelphia-unresolved');
   assert.deepEqual(browser.exceptions, []);
-  console.log('Program case browser passed: staff create, policy-input protection, applicant access/save/attestation, browser signing, consent-bound partner evidence, staff review/application, actual Z3 proof, human decision, synthetic submission, labels, focus and 390/768/1280px layouts.');
+  console.log('Program case browser passed: staff create, policy-input protection, real person access-code sign-in, applicant facts/attestation/evidence submission, server-verified partner signature and consent, shared staff review/application, actual Z3 proof, human decision, test submission, labels, focus and 390/768/1280px layouts.');
 } finally {
-  await browser.close(); await app.close(); await rm(temporary, { recursive: true, force: true });
+  await browser.close(); await app.close();
 }

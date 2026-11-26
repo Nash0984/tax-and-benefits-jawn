@@ -2,7 +2,7 @@ import { h } from './shared.js';
 import { programCaseQcEvidence } from './qc-correction-evidence.js';
 import { policyBindingPanel } from './program-case-policy.js';
 import { decisionHistoryPanel } from './program-case-decisions.js';
-import { hasPendingPartnerEvidence, renderProgramPartnerEvidence } from './program-case-partners.js';
+import { hasPendingCaseEvidence, renderCaseEvidence } from './program-case-evidence.js';
 import { caseLifecyclePanel } from './program-case-lifecycle.js';
 import { noticeAppealPanels } from './program-case-notices.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
@@ -163,7 +163,7 @@ function factsPanel(view, applicant, actions, status) {
 }
 
 function staffActions(view, actions, status) {
-  const pendingEvidence = hasPendingPartnerEvidence(view);
+  const pendingEvidence = hasPendingCaseEvidence(view);
   const pendingInformation = (view.informationRequests || []).some((item) => item.status === 'open');
   const evaluate = h('button', { class: 'button button-secondary', type: 'button' }, 'Run named-rule check');
   evaluate.addEventListener('click', () => actions.evaluate({ version: view.version }, evaluate));
@@ -181,8 +181,8 @@ function staffActions(view, actions, status) {
   const decisionBox = h('div', { class: 'pc-panel' }, h('h3', {}, 'Staff decision'),
     h('p', { class: 'pc-muted' }, 'A named-rule check never makes this decision. A staff member must explicitly record the outcome and a reason.'),
     pendingInformation ? h('p', { class: 'message message-warning' }, 'Information is still outstanding. Receive and review the response before recording a determination.') : null,
-    pendingEvidence ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Pending partner evidence'),
-      h('p', {}, 'Review every pending signed partner claim before recording a final approve or deny decision. Requesting information remains available.')) : null,
+    pendingEvidence ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Pending case evidence'),
+      h('p', {}, 'Review every pending resident and partner submission before recording a final approve or deny decision. Requesting information remains available.')) : null,
     h('div', { class: 'pc-field-grid' }, field('decision-choice', 'Decision', decision),
       field('decision-note', 'Decision note (10–1,500 characters)', note, 'Explain the basis or the information needed.')),
     hasManual ? h('label', { class: 'check' }, reviewed, h('span', {}, 'I reviewed the package’s manual rules.')) : null,
@@ -315,7 +315,7 @@ export function renderCase(view, { applicant = false, actions, status } = {}) {
     : policyBindingPanel(view, applicant, actions, status);
   const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyPanel, factsPanel(view, applicant, actions, status)];
   if (!applicant && view.qcCorrections?.length) children.splice(1, 0, programCaseQcEvidence(view.qcCorrections));
-  if (!view.intakePolicy) children.push(renderProgramPartnerEvidence(view, { applicant, actions }));
+  children.push(renderCaseEvidence(view, { applicant, actions }));
   if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));
   if (!applicant && !view.intakePolicy) children.push(staffActions(view, actions, status));
   if (!view.intakePolicy) children.push(...noticeAppealPanels(view, applicant, actions),

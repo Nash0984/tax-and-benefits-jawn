@@ -125,10 +125,10 @@ function ApplicationCard({ application, onUnlink, busy }) {
             <p>{readableValue(application.consentStatus)}</p>
           </section>
         )}
-        {application.partnerEvidenceStatus != null && (
+        {application.evidenceStatus != null && (
           <section className="resident-fact">
-            <h4>Information from a community partner</h4>
-            <p>{readableValue(application.partnerEvidenceStatus)}</p>
+            <h4>Case evidence</h4>
+            <p>{readableValue(application.evidenceStatus)}</p>
           </section>
         )}
       </div>

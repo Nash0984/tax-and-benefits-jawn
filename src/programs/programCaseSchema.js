@@ -71,22 +71,28 @@ CREATE TABLE IF NOT EXISTS program_case_submissions (
   submitted_at TEXT NOT NULL,
   UNIQUE(agency_id,case_id,idempotency_key)
 );
-CREATE TABLE IF NOT EXISTS program_case_partner_evidence (
+CREATE TABLE IF NOT EXISTS program_case_evidence (
   id TEXT PRIMARY KEY,
   agency_id TEXT NOT NULL,
   case_id TEXT NOT NULL REFERENCES program_cases(id),
-  partner_id TEXT NOT NULL REFERENCES partners(id),
+  source_type TEXT NOT NULL CHECK(source_type IN ('resident','community_partner')),
+  source_id TEXT NOT NULL,
+  partner_id TEXT REFERENCES partners(id),
   record_id TEXT NOT NULL,
-  record_json TEXT NOT NULL,
+  record_json TEXT NOT NULL CHECK(json_valid(record_json)),
   record_hash TEXT NOT NULL,
-  signature TEXT NOT NULL,
+  signature TEXT,
   status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','declined')),
   review_json TEXT,
   created_at TEXT NOT NULL,
-  UNIQUE(agency_id,partner_id,record_id)
+  UNIQUE(agency_id,source_type,source_id,record_id),
+  CHECK(
+    (source_type='community_partner' AND source_id=partner_id AND signature IS NOT NULL)
+    OR (source_type='resident' AND partner_id IS NULL AND signature IS NULL)
+  )
 );
-CREATE INDEX IF NOT EXISTS program_partner_case ON program_case_partner_evidence(agency_id,case_id);
-CREATE INDEX IF NOT EXISTS program_partner_pending_case ON program_case_partner_evidence(agency_id,case_id)
+CREATE INDEX IF NOT EXISTS program_case_evidence_case ON program_case_evidence(agency_id,case_id,created_at,id);
+CREATE INDEX IF NOT EXISTS program_case_evidence_pending ON program_case_evidence(agency_id,case_id)
   WHERE status='pending';
 ${PROGRAM_REFERENCE_SUGGESTION_SCHEMA}
 CREATE TABLE IF NOT EXISTS program_policy_versions (
@@ -366,6 +372,22 @@ export function migrateProgramCaseSchema(db) {
   db.exec('BEGIN IMMEDIATE');
   try {
     db.exec(PROGRAM_CASE_SCHEMA);
+    if (db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='program_case_partner_evidence'").get()) {
+      db.exec(`INSERT OR IGNORE INTO program_case_evidence
+        (id,agency_id,case_id,source_type,source_id,partner_id,record_id,record_json,record_hash,signature,status,review_json,created_at)
+        SELECT id,agency_id,case_id,'community_partner',partner_id,partner_id,record_id,record_json,record_hash,signature,status,review_json,created_at
+        FROM program_case_partner_evidence`);
+      const mismatch = db.prepare(`SELECT COUNT(*) AS count FROM program_case_partner_evidence old
+        LEFT JOIN program_case_evidence current ON current.id=old.id
+        WHERE current.id IS NULL OR current.agency_id IS NOT old.agency_id OR current.case_id IS NOT old.case_id
+          OR current.source_type IS NOT 'community_partner' OR current.source_id IS NOT old.partner_id
+          OR current.partner_id IS NOT old.partner_id OR current.record_id IS NOT old.record_id
+          OR current.record_json IS NOT old.record_json OR current.record_hash IS NOT old.record_hash
+          OR current.signature IS NOT old.signature OR current.status IS NOT old.status
+          OR current.review_json IS NOT old.review_json OR current.created_at IS NOT old.created_at`).get().count;
+      if (mismatch) throw new Error(`Cannot migrate ${mismatch} partner evidence records without loss or conflict.`);
+      db.exec('DROP TABLE program_case_partner_evidence');
+    }
     if (!db.prepare('PRAGMA table_info(program_policy_tests)').all().some((column) => column.name === 'evidence_json')) {
       db.exec("ALTER TABLE program_policy_tests ADD COLUMN evidence_json TEXT NOT NULL DEFAULT '{}'");
     }

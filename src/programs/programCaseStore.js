@@ -64,13 +64,13 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
   const audit = (actor, event, row, extra = {}) => appendAudit(db, { actor, event, at: now(),
     details: { caseId: row.id, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code, ...extra } });
   function evidenceFor(row) {
-    return db.prepare(`SELECT e.*,p.status AS partner_status FROM program_case_partner_evidence e
-      JOIN partners p ON p.id=e.partner_id WHERE e.case_id=? AND e.agency_id=? ORDER BY e.created_at,e.id`).all(row.id, agencyId)
-      .map((item) => ({ id: item.id, partnerId: item.partner_id, recordHash: item.record_hash, record: JSON.parse(item.record_json),
-        signature: item.signature, status: item.status, review: item.review_json ? JSON.parse(item.review_json) : null,
-        partnerStatus: item.partner_status,
-        consentActive: Boolean(db.prepare(`SELECT 1 FROM partner_consents WHERE person_id=? AND partner_id=? AND revoked_at IS NULL
-          AND (expires_at IS NULL OR expires_at>?)`).get(row.person_id, item.partner_id, now())) }));
+    return db.prepare(`SELECT e.*,p.status AS partner_status FROM program_case_evidence e
+      LEFT JOIN partners p ON p.id=e.partner_id WHERE e.case_id=? AND e.agency_id=? ORDER BY e.created_at,e.id`).all(row.id, agencyId)
+      .map((item) => ({ id: item.id, sourceType: item.source_type, sourceId: item.source_id, partnerId: item.partner_id,
+        recordHash: item.record_hash, record: JSON.parse(item.record_json), signature: item.signature, status: item.status,
+        review: item.review_json ? JSON.parse(item.review_json) : null, partnerStatus: item.partner_status ?? null,
+        consentActive: item.partner_id ? Boolean(db.prepare(`SELECT 1 FROM partner_consents WHERE person_id=? AND partner_id=? AND revoked_at IS NULL
+          AND (expires_at IS NULL OR expires_at>?)`).get(row.person_id, item.partner_id, now())) : null }));
   }
   function intakePolicyFor(row) {
     if (!catalog.get(row.package_id)?.intakeOnly) return null;
@@ -92,7 +92,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
     const intakePolicy = intakePolicyOverride === undefined ? intakePolicyFor(row) : intakePolicyOverride;
     const value = inputForProgramCase(row);
     const datedReferenceInput = policies.referenceInput(row, value.facts, undefined, policyBinding);
-    return { ...value, policyBinding, partnerEvidence: evidenceFor(row),
+    return { ...value, policyBinding, evidence: evidenceFor(row),
       ...(intakePolicy ? { intakePolicy } : {}),
       ...(datedReferenceInput ? { datedReferenceInput } : {}),
       ...(responses.length ? { informationResponses: responses } : {}) };
@@ -107,7 +107,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
           LEFT JOIN program_case_policy_bindings b ON b.case_id=c.id AND b.agency_id=c.agency_id
           LEFT JOIN (
             SELECT agency_id,case_id,COUNT(*) AS pending_count
-            FROM program_case_partner_evidence WHERE status='pending'
+             FROM program_case_evidence WHERE status='pending'
             GROUP BY agency_id,case_id
           ) e ON e.agency_id=c.agency_id AND e.case_id=c.id
           WHERE c.agency_id=? AND (?='null' OR UPPER(c.program_code) IN (SELECT value FROM json_each(?)))
@@ -160,7 +160,7 @@ export function createProgramCaseStore({ db, agencyId, catalog, clock, providerR
       state: row.state, version: row.version, policyDate: row.policy_date, policyBinding,
       ...(!applicant && !intakePolicy && !policyBinding.current ? { policyComparison: policies.compare(row, policyBinding) } : {}),
       facts: JSON.parse(row.facts_json), package: packageSummary,
-      history, decisions, submissions, partnerEvidence: evidenceFor(row), attestation: row.attestation_json ? JSON.parse(row.attestation_json) : null,
+      history, decisions, submissions, evidence: evidenceFor(row), attestation: row.attestation_json ? JSON.parse(row.attestation_json) : null,
       decision: row.decision_json ? JSON.parse(row.decision_json) : null, updatedAt: row.updated_at, environment: 'synthetic',
       ...(interview ? { residentInterview: JSON.parse(interview.interview) } : {}),
       ...(intakePolicy ? { intakePolicy } : {}),

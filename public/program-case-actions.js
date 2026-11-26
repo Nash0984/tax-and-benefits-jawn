@@ -1,8 +1,7 @@
 import { api } from './shared.js';
+import { hasPendingCaseEvidence } from './program-case-evidence.js';
 
 const casePath = (id, applicant) => `/api/${applicant ? 'person/' : ''}program-cases/${encodeURIComponent(id)}`;
-const hasPendingEvidence = (current) => (current.partnerEvidence || []).some((entry) =>
-  !['approved', 'declined'].includes(String(entry.status || '').toLowerCase()));
 
 export function createCaseActions({ getCase, applicant, withButton, setStatus, showAccessCode }) {
   const currentPath = () => casePath(getCase().id, applicant);
@@ -24,8 +23,8 @@ export function createCaseActions({ getCase, applicant, withButton, setStatus, s
         setStatus('Enter a decision note between 10 and 1,500 characters.', true); return;
       }
       const current = getCase();
-      if (body.decision !== 'request_information' && hasPendingEvidence(current)) {
-        setStatus('Review pending partner evidence before recording a final decision.', true); return;
+      if (body.decision !== 'request_information' && hasPendingCaseEvidence(current)) {
+        setStatus('Review pending case evidence before recording a final decision.', true); return;
       }
       if (body.decision !== 'request_information' && (current.package?.manualRules || []).length && !body.manualRulesReviewed) {
         setStatus('Confirm review of the package’s manual rules before recording this decision.', true); return;
@@ -33,7 +32,7 @@ export function createCaseActions({ getCase, applicant, withButton, setStatus, s
       return withButton(button, () => api(`${currentPath()}/decision`, { method: 'POST', body }), 'Recording staff decision…');
     },
     submit: (body, button) => withButton(button,
-      () => api(`${currentPath()}/submit`, { method: 'POST', body }), 'Forwarding the approved packet to the development adapter…'),
+      () => api(`${currentPath()}/submit`, { method: 'POST', body }), 'Recording the packet in this test case…'),
     attest: (body, button) => withButton(button,
       () => api(`${currentPath()}/file`, { method: 'POST', body }), 'Filing your information for staff review…'),
     requestInformation: (body, button) => withButton(button,
@@ -46,8 +45,12 @@ export function createCaseActions({ getCase, applicant, withButton, setStatus, s
       return null;
     }, 'Issuing a one-time access code…'),
     reviewEvidence: (evidenceId, body, button) => withButton(button,
-      () => api(`/api/program-cases/${encodeURIComponent(getCase().id)}/partner-evidence/${encodeURIComponent(evidenceId)}/review`,
-        { method: 'POST', body }), 'Reviewing signed partner evidence…'),
+      () => api(`/api/program-cases/${encodeURIComponent(getCase().id)}/evidence/${encodeURIComponent(evidenceId)}/review`,
+        { method: 'POST', body }), 'Reviewing case evidence…'),
+    submitEvidence: (body, button) => withButton(button, async () => {
+      await api(`${currentPath()}/evidence`, { method: 'POST', body });
+      return api(currentPath());
+    }, 'Sending case information for agency review…'),
     saveNotice: (body, button, revise = null) => workflow(button,
       revise
         ? `${currentPath()}/notices/${encodeURIComponent(revise.id)}/revisions`

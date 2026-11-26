@@ -136,7 +136,7 @@ try {
   assert.equal(await evaluate("document.querySelectorAll('.family-card').length"), 28);
   for (const path of ['/apply.html', '/partner.html']) {
     await send('Page.navigate', { url: `http://maryland-demo.localhost:${new URL(app.baseUrl).port}${path}` });
-    const notice = 'Development environment';
+    const notice = 'Test information only';
     await wait(`!!document.body && document.body.textContent.includes(${JSON.stringify(notice)})`);
     if (path === '/apply.html') {
       await wait("document.querySelector('#application-number')");

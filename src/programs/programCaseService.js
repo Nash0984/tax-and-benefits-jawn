@@ -5,7 +5,7 @@ import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { loadPortfolioCatalog } from '../rules/portfolioCatalog.js';
 import { createProgramCaseStore, exactProgramInput } from './programCaseStore.js';
 import { createProgramCaseEvaluation } from './programCaseEvaluation.js';
-import { createProgramPartnerEvidence } from './programPartnerEvidence.js';
+import { createProgramCaseEvidence } from './programCaseEvidence.js';
 import { createPortfolioPolicyService } from '../rules/portfolioPolicyService.js';
 import { appendAudit } from '../audit/auditLog.js';
 import { createProgramCaseLifecycle, programRequests } from './programCaseLifecycle.js';
@@ -23,13 +23,14 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
   const store = createProgramCaseStore({ db, agencyId, catalog, clock, policies, access,
     intakePackageSummary: snapInterviewPolicy?.packageSummary, providerRevision: () => providerSettings.read().revision });
   const evaluations = createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver });
-  const partnerEvidence = createProgramPartnerEvidence({ db, agencyId, store, environment, clock, partnerRules });
+  const caseEvidence = createProgramCaseEvidence({ db, agencyId, store, environment, clock, partnerRules });
   const lifecycle = createProgramCaseLifecycle({ db, agencyId, store });
   const noticeAppeals = createProgramNoticeAppealService({ db, agencyId, store, access });
   const renewals = createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, solver, access });
   const staffActor = (user) => `staff:${user.id}`;
   const syntheticOnly = () => {
-    if (environment !== 'synthetic') throw new AppError(409, 'program_processing_authority_required', 'Configure the agency processing authority before using this development submission adapter with real records.');
+    if (environment !== 'synthetic') throw new AppError(409, 'program_processing_authority_required',
+      'Official submission is not enabled for this agency. Configure its processing authority before sending real records.');
   };
   const requireDeterminationScope = (row) => {
     if (catalog.get(row.package_id)?.intakeOnly) throw new AppError(409, 'program_income_review_only',
@@ -49,7 +50,7 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     const packageValue = store.currentPackage(row);
     const run = evaluations.requireCurrent(row);
     if (body.decision !== 'request_information' && store.evidenceFor(row).some((item) => item.status === 'pending')) {
-      throw new AppError(409, 'program_pending_partner_evidence', 'Review the pending partner evidence before making a final decision.');
+      throw new AppError(409, 'program_pending_case_evidence', 'Review all pending case evidence before making a final decision.');
     }
     if (!['approve', 'deny', 'request_information'].includes(body.decision) || typeof body.note !== 'string'
       || body.note.trim().length < 10 || body.note.length > 1500 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(body.note)
@@ -182,7 +183,8 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     },
     saveFacts: (id, body, user) => { syntheticOnly(); return store.saveFacts(id, body, staffActor(user)); },
     evaluate: (id, body, user) => { syntheticOnly(); return evaluations.evaluate(id, body, staffActor(user)); },
-    decide, submit, submitPartnerEvidence: partnerEvidence.submit, reviewPartnerEvidence: partnerEvidence.review,
+    decide, submit, submitPartnerEvidence: caseEvidence.submitPartner, submitResidentEvidence: caseEvidence.submitResident,
+    reviewEvidence: caseEvidence.review,
     requestInformation: (id, body, user) => { syntheticOnly(); return lifecycle.request(id, body, user); },
     respondInformation: (id, requestId, body, user) => {
       syntheticOnly(); return lifecycle.respond(id, requestId, body, staffActor(user));

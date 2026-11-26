@@ -274,9 +274,9 @@ describe('partner account and organization signature together', () => {
     assert.equal(submitted.status, 201, submitted.text);
     assert.equal(submitted.json.status, 'pending');
     const audit = app.db.prepare('SELECT actor, event FROM audit_log WHERE actor = ? AND event = ?')
-      .get('partner_member:user_partner', 'program.partner_evidence_received');
+      .get('partner_member:user_partner', 'program.case_evidence_received');
     assert.equal(audit?.actor, 'partner_member:user_partner');
-    assert.equal(audit?.event, 'program.partner_evidence_received');
+    assert.equal(audit?.event, 'program.case_evidence_received');
   });
 
   test('agency admins manage partner membership and revoked access is checked again on each request', async () => {

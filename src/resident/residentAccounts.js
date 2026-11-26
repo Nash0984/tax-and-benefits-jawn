@@ -408,9 +408,12 @@ export function createResidentAccounts({
           : detail.nextStep,
         noticeSummary: detail.noticeSummary,
         continueUrl: `/program-cases.html?applicant=1&resident=1&case=${encodeURIComponent(detail.id)}`,
-        partnerEvidenceStatus: detail.partnerEvidence.map((evidence) => ({
+        evidenceStatus: detail.evidence.map((evidence) => ({
+          source: evidence.sourceType,
           status: evidence.status,
-          consentStatus: evidence.consentActive ? 'active' : 'not_active',
+          ...(evidence.sourceType === 'community_partner' ? {
+            consentStatus: evidence.consentActive ? 'active' : 'not_active',
+          } : {}),
         })),
       });
     }

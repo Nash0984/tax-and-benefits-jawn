@@ -49,7 +49,7 @@ export function programLifecycle(db, agencyId, row, applicant = false, incomeRev
       ? 'Staff reviewed the published gross-income standards. This test review did not determine eligibility.'
       : 'Authorized staff must review the evidence and record a determination.')
     : workflowState === 'determined' ? 'Review the staff determination and any forwarding receipt.'
-    : workflowState === 'forwarded' ? 'The development adapter has received the packet. This is not authority acceptance.'
+    : workflowState === 'forwarded' ? 'The test case record contains the packet. This is not an official submission or agency receipt.'
     : 'Save this program’s facts, then file them for staff review. Filing does not require an eligibility approval.';
   return { workflowState, nextStep, informationRequests, filings, appealStatus,
     appealRequestCount: reviewRequests.length };

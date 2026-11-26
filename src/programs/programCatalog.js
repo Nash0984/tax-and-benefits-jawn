@@ -23,7 +23,7 @@ export function getProgramCatalog() {
       coverageNote: instances.length
         ? 'Inspect each listing for its jurisdiction, authority, source review and available next step. A listing does not establish a live integration.'
         : sourceWorkflows.length
-          ? 'Source-bound development workflows are available for the listed jurisdictions. Inspect the exact source, effective period and connection status before proceeding.'
+          ? 'Source-linked workflows are configured for the listed jurisdictions. Check the exact source, effective period and connection status before proceeding.'
           : 'Program family included in the broader catalog. A jurisdiction-specific authority, reviewed source and pathway must be configured before an application action is offered.',
     };
   });

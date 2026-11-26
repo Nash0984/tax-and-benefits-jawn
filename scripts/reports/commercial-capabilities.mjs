@@ -5,9 +5,9 @@ export const capabilitySections = [
     introduction: 'Users of eligibility, verification and agency administration software will recognize these workflows. A tested internal workflow is not the same as completing a transaction with an outside authority.',
     rows: [
       ['Applicant income verification', 'Implemented; browser-tested with test documents', 'Access code, provider-specific consent, upload, extraction candidate, confirmation and staff review. Employer records use test fixtures; payroll/bank network coverage is not established.'],
-      ['Community-partner evidence', 'Implemented; browser-tested', 'Partner registration, signing, consent, pending evidence and human approval. A signature establishes the signing key, not the truth of the underlying claim.'],
+      ['Case evidence from applicants and partners', 'Implemented; browser-tested', 'Resident statements and partner records share a case-scoped staff-review queue. Partner identity, signatures and consent remain distinct; staff decides whether facts are applied. A signature establishes the signing key, not the truth of the underlying claim.'],
       ['SNAP calculation and exemptions', 'Implemented for supported rules', 'Cited/effective-dated calculations and partner/exemption checks. This is not evidence that every SNAP exception in every jurisdiction is executable.'],
-      ['Other program casework, including Medicaid', 'Implemented; package-dependent', 'Separate case facts, applicant attestation, partner evidence, Z3 checks, human decision and simulated submission. The engine explicitly records completeEligibilityDetermination=false for these named-rule checks.'],
+      ['Other program casework, including Medicaid', 'Implemented; package-dependent', 'Separate case facts, applicant attestation, resident and partner evidence review, Z3 checks, human decision and simulated submission. The engine explicitly records completeEligibilityDetermination=false for these named-rule checks.'],
       ['Program discovery and source review', 'Implemented; coverage varies', 'Program directory, source/provenance registries and package mapping. Cataloged, sourced, executable, reviewed and officially connected are different coverage states.'],
       ['Policy administration', 'Implemented; browser-tested', 'Stage policy, run typed boundary scenarios, inspect solver proof, approve activation and explicitly rebind a case. Review and legal completeness remain human responsibilities.'],
       ['Agency and platform administration', 'Implemented; browser-tested', 'Agency-bound staff, independent platform owner, explicit agency entry, permissions, invitations and history. Actual production Clerk sign-in was not exercised.'],
@@ -16,7 +16,7 @@ export const capabilitySections = [
       ['Tax-return preparation and filing', 'Not established as end-to-end functionality here', 'Program/tax-relief rules and related portfolio work do not establish a complete return engine, tax-year forms, signatures, transmission, rejection correction, amendments or IRS/state acceptance.'],
       ['Renewals, appeals and financial operations', 'Full lifecycle parity not established', 'Do not infer complete ex parte renewal, hearings, adverse-action notice delivery, issuance, recoupment or reconciliation from case status, a human decision or a contact log.'],
     ],
-    evidence: ['src/programs/programCaseEvaluation.js', 'src/programs/syntheticSubmissionSimulator.js', 'src/programs/programCaseService.js', 'src/programs/programPartnerEvidence.js', 'src/programs/programDirectory.js', 'src/calculation/snapRules.js', 'tests/roleWorkflows.test.js'],
+    evidence: ['src/programs/programCaseEvaluation.js', 'src/programs/syntheticSubmissionSimulator.js', 'src/programs/programCaseService.js', 'src/programs/programCaseEvidence.js', 'src/programs/programDirectory.js', 'src/calculation/snapRules.js', 'tests/roleWorkflows.test.js'],
   },
   {
     id: 'intelligence', title: 'Neurosymbolic AI, machine learning and predictive analytics',

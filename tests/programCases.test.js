@@ -202,11 +202,11 @@ test('signed partner evidence enters the agency review queue and changes only af
   assert.equal((await app.call('/api/admin/staff/worker/program-access', {
     method: 'PATCH', body: { programCode: view.programCode, granted: false },
   })).status, 200);
-  assert.equal((await app.call(`${path}/partner-evidence/${received.json.id}/review`, { method: 'POST', as: worker, body: {
+  assert.equal((await app.call(`${path}/evidence/${received.json.id}/review`, { method: 'POST', as: worker, body: {
     version: view.version, status: 'approved', applyAssertions: true, note: 'Reviewed signed synthetic income source.',
   } })).status, 404);
   assert.deepEqual((await app.call('/api/admin/consents?status=all', { as: worker })).json.consents, []);
-  const reviewed = await app.call(`${path}/partner-evidence/${received.json.id}/review`, { method: 'POST', body: {
+  const reviewed = await app.call(`${path}/evidence/${received.json.id}/review`, { method: 'POST', body: {
     version: view.version, status: 'approved', applyAssertions: true, note: 'Reviewed signed synthetic income source.', } });
   assert.equal(reviewed.status, 200, reviewed.text); view = reviewed.json;
   assert.equal(view.facts.magiIncome, 100000);
@@ -219,7 +219,7 @@ test('signed partner evidence enters the agency review queue and changes only af
   assert.equal(Object.hasOwn(applicantCases.json.cases[0], 'pendingEvidenceCount'), false);
   const evaluated = await app.call(`${path}/evaluate`, { method: 'POST', body: { version: view.version } });
   assert.equal(evaluated.status, 200, evaluated.text);
-  assert.equal(evaluated.json.history[0].inputSnapshot.partnerEvidence[0].recordHash, view.partnerEvidence[0].recordHash);
+  assert.equal(evaluated.json.history[0].inputSnapshot.evidence[0].recordHash, view.evidence[0].recordHash);
   assert.equal((await app.call('/api/consents/revoke', { method: 'POST', body: { personId: view.personId, partnerId } })).status, 200);
   assert.equal((await send({ ...referencedRecord, recordId: randomUUID() })).status, 403,
     'revoking the grant blocks later submissions that cite its reference');
@@ -227,6 +227,73 @@ test('signed partner evidence enters the agency review queue and changes only af
   assert.equal(afterRevocation.history[0].current, false, 'authorization changes make prior evaluation stale without deleting evidence');
   assert.equal((await app.call(`${path}/decision`, { method: 'POST', body: { version: afterRevocation.version,
     decision: 'approve', note: 'Synthetic staff review must not use stale evidence.', manualRulesReviewed: true } })).status, 409);
+  assert.equal(verifyAuditLog(app.db).ok, true);
+});
+
+test('resident evidence shares the case review queue, stays pending, and applies only after staff approval', async (t) => {
+  const app = await startTestServer({ clock: () => new Date('2026-11-10T12:00:00Z') });
+  t.after(() => app.close());
+  const packageValue = loadPortfolioCatalog().list().find((item) => item.programCode === 'nm_medicaid');
+  let view = (await app.call('/api/program-cases', {
+    method: 'POST', body: { packageId: packageValue.id, policyDate: '2026-11-10' },
+  })).json;
+  const path = `/api/program-cases/${view.id}`;
+  const facts = await app.call(`${path}/facts`, {
+    method: 'PUT', body: { version: view.version, facts: { magiIncome: 0, federalPovertyLevel: 100000 } },
+  });
+  assert.equal(facts.status, 200, facts.text);
+  view = facts.json;
+  const code = await app.call(`${path}/access-code`, { method: 'POST', body: {} });
+  const resident = await app.personSignIn(code.json.personId, code.json.code);
+  const body = {
+    version: view.version, recordId: randomUUID(), evidenceCode: 'magiIncome',
+    observedOn: '2026-11-09', issuedAt: '2026-11-10T12:00:00Z',
+    sourceDescription: 'November income statement', value: 100000,
+  };
+  const ownPath = `/api/person/program-cases/${view.id}`;
+  const submitted = await app.call(`${ownPath}/evidence`, { method: 'POST', as: resident.cookie, body });
+  assert.equal(submitted.status, 201, submitted.text);
+  assert.equal(submitted.json.status, 'pending');
+  assert.equal(submitted.json.applied, false);
+  const retry = await app.call(`${ownPath}/evidence`, { method: 'POST', as: resident.cookie, body });
+  assert.equal(retry.status, 201, retry.text);
+  assert.equal(retry.json.duplicate, true);
+  assert.equal(app.db.prepare("SELECT COUNT(*) AS count FROM program_case_evidence WHERE source_type='resident'").get().count, 1);
+  const otherResident = await app.personSession('different-person');
+  assert.equal((await app.call(`${ownPath}/evidence`, { method: 'POST', as: otherResident.cookie, body })).status, 404);
+  assert.equal((await app.call(`${ownPath}/evidence`, { method: 'POST', as: resident.cookie, body: {
+    ...body, recordId: randomUUID(), evidenceCode: 'federalPovertyLevel',
+  } })).status, 400, 'an applicant cannot submit staff-verified policy inputs');
+
+  view = (await app.call(path)).json;
+  assert.equal(view.evidence.length, 1);
+  assert.equal(view.evidence[0].sourceType, 'resident');
+  assert.equal(view.evidence[0].status, 'pending');
+  assert.equal(view.facts.magiIncome, 0, 'the resident assertion is not applied before staff review');
+  assert.equal((await app.call('/api/program-cases?evidenceReview=pending')).json.cases[0].pendingEvidenceCount, 1);
+  const evaluated = await app.call(`${path}/evaluate`, { method: 'POST', body: { version: view.version } });
+  assert.equal(evaluated.status, 200, evaluated.text);
+  view = evaluated.json;
+  const blocked = await app.call(`${path}/decision`, { method: 'POST', body: {
+    version: view.version, decision: 'approve', note: 'Reviewed all current case facts.', manualRulesReviewed: true,
+  } });
+  assert.equal(blocked.status, 409);
+  assert.equal(blocked.json.error, 'program_pending_case_evidence');
+
+  const reviewVersion = view.version;
+  const reviewed = await app.call(`${path}/evidence/${submitted.json.id}/review`, { method: 'POST', body: {
+    version: reviewVersion, status: 'approved', applyAssertions: true, note: 'Compared the reported value with its source.',
+  } });
+  assert.equal(reviewed.status, 200, reviewed.text);
+  assert.equal(reviewed.json.facts.magiIncome, 100000);
+  assert.equal(reviewed.json.evidence[0].status, 'approved');
+  assert.equal(reviewed.json.evidence[0].review.applied, true);
+  assert.equal(reviewed.json.history[0].current, false);
+  const staleReview = await app.call(`${path}/evidence/${submitted.json.id}/review`, { method: 'POST', body: {
+    version: reviewVersion, status: 'declined', applyAssertions: false, note: 'A stale second review must not overwrite approval.',
+  } });
+  assert.equal(staleReview.status, 409);
+  assert.equal((await app.call(path)).json.evidence[0].status, 'approved');
   assert.equal(verifyAuditLog(app.db).ok, true);
 });
 

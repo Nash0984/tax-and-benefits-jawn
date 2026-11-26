@@ -68,9 +68,9 @@ try {
   applyAgencyBranding(session, { pageLabel: 'Dated rules' });
   const network = await api('/api/demo/network');
   document.getElementById('network-list').replaceChildren(
-    h('p', { id: 'jurisdiction-count' }, `${network.agencies.length} development jurisdictions configured.`),
+    h('p', { id: 'jurisdiction-count' }, `${network.agencies.length} test jurisdiction profiles available for comparison.`),
     h('table', { class: 'jurisdiction-table' },
-      h('caption', {}, 'White-label network demo agencies'),
+      h('caption', {}, 'Test agency profiles'),
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Agency'), h('th', { scope: 'col' }, 'Jurisdiction'))),
       h('tbody', {}, ...network.agencies.map((agency) => h('tr', {},
         h('th', { scope: 'row' }, agency.agencyName), h('td', {}, agency.stateCode ?? 'Unspecified'))))));

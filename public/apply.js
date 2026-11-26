@@ -231,7 +231,7 @@ function chooseStep() {
       },
     },
     h('h1', {}, 'How would you like to share your pay information?'),
-    h('p', {}, 'This development version uses example records and files. It is not connected to an employer or payroll company.'),
+    h('p', {}, 'This flow uses test pay records and files. It is not connected to an employer or payroll company.'),
     h(
       'fieldset',
       {},
@@ -293,7 +293,7 @@ function reviewAutoStep() {
       },
     },
     h('h1', {}, 'Does this pay information look right?'),
-    h('p', {}, 'This example record comes from the development system, not your employer or payroll company.'),
+    h('p', {}, 'This example record comes from test data, not your employer or payroll company.'),
     h('dl', { class: 'pay-card' },
       h('dt', {}, 'Source record'), h('dd', {}, state.found.source.recordId),
       h('dt', {}, 'Employer label'), h('dd', {}, state.found.employerName),
@@ -369,7 +369,7 @@ function docsStep() {
       disabled: state.uploading,
       onclick: () => picker.click(),
     }),
-    h('p', { class: 'section-note' }, 'Add a photo (JPG or PNG) or PDF, up to 10 MB each. The file is stored in this agency’s separate development records.'),
+    h('p', { class: 'section-note' }, 'Add a photo (JPG or PNG) or PDF, up to 10 MB each. The file is stored as test evidence in this agency’s records.'),
     state.documents.length
       ? h('ul', { class: 'file-list' }, ...state.documents.map((document) => h('li', {}, h('span', {}, document.name), h('span', { class: 'ok' }, 'Added'))))
       : null,
@@ -468,8 +468,8 @@ function render() {
   const steps = { find: findStep, choose: chooseStep, 'review-auto': reviewAutoStep, docs: docsStep, send: sendStep, done: doneStep };
   app.replaceChildren(
     h('div', { class: 'message message-warning', id: 'development-notice', role: 'note' },
-      h('strong', {}, 'Development version: use example information only'),
-      h('p', {}, 'Do not enter real household, medical, or pay information, or upload real pay documents. This version uses example records; it is not connected to an employer or an official filing system.')),
+      h('strong', {}, 'Test information only'),
+      h('p', {}, 'Do not enter real household, medical, or pay information, or upload real pay documents. This flow uses test records; it is not connected to an employer or an official filing system.')),
     ...[progress(), steps[state.step]()].filter(Boolean),
   );
   app.querySelector('h1')?.setAttribute('tabindex', '-1');

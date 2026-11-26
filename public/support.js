@@ -148,14 +148,14 @@ function banner() {
         navButton('Compliance', 'compliance'),
         navButton('Performance', 'performance'),
         ...(state.data?.canConfigure && isAdmin() ? [navButton('Contact center settings', 'policy')] : [])),
-      h('section', { class: 'support-safety', 'aria-label': 'Development environment' },
-        h('strong', {}, mode ? 'Development environment' : 'No live contact'),
-        h('p', {}, 'Records contain fictional information. Live contact is not enabled.'),
+      h('section', { class: 'support-safety', 'aria-label': 'Test records and contact status' },
+        h('strong', {}, mode ? 'Test records only' : 'No live contact'),
+        h('p', {}, 'Records use fictional information. Live contact is not enabled.'),
         h('details', { class: 'support-safety-details' },
           h('summary', {}, 'Provider and delivery details'),
           h('p', {}, `Email provider: ${providerStatus(providers.email?.status)}; staff invitations only.`),
           h('p', {}, `SMS: ${providerStatus(providers.sms?.status)}. Voice: ${providerStatus(providers.voice?.status)}.`),
-          h('p', {}, 'This development queue uses practice records for email, SMS, chat, voice, and postal mail. Live delivery and calls are disabled. Audio and transcripts are not captured; notices are not mailed.'),
+          h('p', {}, 'This contact center uses test records for email, SMS, chat, voice, and postal mail. Live delivery and calls are disabled. Audio and transcripts are not captured; notices are not mailed.'),
           policy ? h('p', { class: 'support-hours' }, `Hours shown in ${policy.timeZone}: ${shortDays(policy.days)} · ${policy.opens}–${policy.closes}`) : null))));
 }
 function navButton(title, view) {
