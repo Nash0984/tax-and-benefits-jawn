@@ -6,6 +6,7 @@ import { PARTNER_MEMBERSHIP_SCHEMA } from '../partners/partnerMembershipSchema.j
 import { migrateProgramCaseSchema } from '../programs/programCaseSchema.js';
 import { QC_CORRECTION_SCHEMA } from '../eligibility/qcCorrectionSchema.js';
 import { migrateBenefitInterviewSchema } from '../resident/benefitInterviewSchema.js';
+import { migrateResidentCaseLinkSchema } from '../resident/residentCaseLinkSchema.js';
 import { STAFF_PROGRAM_ACCESS_SCHEMA } from '../auth/staffProgramAccess.js';
 
 const SCHEMA = `
@@ -436,6 +437,8 @@ CREATE TABLE IF NOT EXISTS resident_case_links (
   case_kind TEXT NOT NULL CHECK (case_kind IN ('income', 'program-case')),
   case_key TEXT NOT NULL,
   proofed_at TEXT NOT NULL,
+  proof_method TEXT NOT NULL DEFAULT 'legacy_unverified'
+    CHECK (proof_method IN ('legacy_unverified', 'applicant_access_code', 'person_access_code', 'signed_filing')),
   created_at TEXT NOT NULL,
   disabled_at TEXT
 );
@@ -582,6 +585,7 @@ export function openDatabase(path) {
   db.exec(PARTNER_MEMBERSHIP_SCHEMA);
   migrateProgramCaseSchema(db);
   db.exec(QC_CORRECTION_SCHEMA);
+  migrateResidentCaseLinkSchema(db);
   migrateBenefitInterviewSchema(db);
   addReviewColumns(db);
   addConsentExpiry(db);

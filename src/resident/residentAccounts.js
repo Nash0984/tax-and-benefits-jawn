@@ -109,12 +109,12 @@ export function createResidentAccounts({
     return row;
   }
 
-  function storeLink(member, kind, key) {
+  function storeLink(member, kind, key, proofMethod) {
     const at = now();
     return withTransaction(db, () => {
       const prior = db
         .prepare(
-          `SELECT id,membership_id FROM resident_case_links
+          `SELECT id,membership_id,proof_method AS proofMethod FROM resident_case_links
         WHERE case_kind=? AND case_key=? AND disabled_at IS NULL`,
         )
         .get(kind, key);
@@ -125,11 +125,24 @@ export function createResidentAccounts({
           'That record is already linked to a resident account. Contact the agency if you believe this is an error.',
         );
       }
-      if (prior) return { kind, id: key, linkedAt: at };
+      if (prior) {
+        db.prepare(`UPDATE resident_case_links SET proofed_at=?,proof_method=?
+          WHERE id=? AND membership_id=?`).run(at, proofMethod, prior.id, member.id);
+        appendAudit(db, {
+          actor: `resident:${member.clerk_user_id}`,
+          event: 'resident.case_reverified',
+          details: {
+            agencyId, kind, caseKeyHash: sha256(key),
+            previousProofMethod: prior.proofMethod, proofMethod,
+          },
+          at,
+        });
+        return { kind, id: key, linkedAt: at };
+      }
       db.prepare(
-        `INSERT INTO resident_case_links (membership_id,case_kind,case_key,proofed_at,created_at)
-        VALUES(?,?,?,?,?)`,
-      ).run(member.id, kind, key, at, at);
+        `INSERT INTO resident_case_links (membership_id,case_kind,case_key,proofed_at,proof_method,created_at)
+        VALUES(?,?,?,?,?,?)`,
+      ).run(member.id, kind, key, at, proofMethod, at);
       appendAudit(db, {
         actor: `resident:${member.clerk_user_id}`,
         event: 'resident.case_linked',
@@ -141,7 +154,7 @@ export function createResidentAccounts({
                 ) || null,
             }
           : {}),
-        details: { agencyId, kind, caseKeyHash: sha256(key), proof: 'agency-issued-one-time-code' },
+        details: { agencyId, kind, caseKeyHash: sha256(key), proofMethod },
         at,
       });
       return { kind, id: key, linkedAt: at };
@@ -175,7 +188,7 @@ export function createResidentAccounts({
           'The application number or access code is incorrect, expired, or already used.',
         );
       }
-      return { link: storeLink(member, 'income', body.applicationNumber) };
+      return { link: storeLink(member, 'income', body.applicationNumber, 'applicant_access_code') };
     }
     if (body?.kind === 'program-case') {
       if (
@@ -217,7 +230,7 @@ export function createResidentAccounts({
           'case_link_proof_failed',
           'The case could not be verified with those details.',
         );
-      return { link: storeLink(member, 'program-case', body.caseId) };
+      return { link: storeLink(member, 'program-case', body.caseId, 'person_access_code') };
     }
     throw new AppError(
       400,

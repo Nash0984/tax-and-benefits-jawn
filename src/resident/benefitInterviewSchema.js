@@ -17,4 +17,8 @@ export function migrateBenefitInterviewSchema(db) {
     CREATE INDEX IF NOT EXISTS resident_benefit_interviews_history
       ON resident_benefit_interviews (agency_id, membership_id, updated_at);
   `);
+  const columns = new Set(db.prepare('PRAGMA table_info(resident_benefit_interviews)').all().map(({ name }) => name));
+  if (!columns.has('identity_proof_case_id')) {
+    db.exec('ALTER TABLE resident_benefit_interviews ADD COLUMN identity_proof_case_id TEXT');
+  }
 }

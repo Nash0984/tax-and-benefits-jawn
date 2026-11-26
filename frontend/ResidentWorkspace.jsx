@@ -517,6 +517,7 @@ function ResidentWorkspace() {
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState('');
   const [retry, setRetry] = useState(0);
+  const [interviewRevision, setInterviewRevision] = useState(0);
   const accountPage = window.location.pathname.replace(/\/$/, '') === '/resident/account';
 
   const loadWorkspace = useCallback(async () => {
@@ -571,6 +572,7 @@ function ResidentWorkspace() {
     try {
       await loadWorkspace();
       setError('');
+      setInterviewRevision((value) => value + 1);
     } catch {
       setError('Your applications could not be refreshed. Please try again.');
     } finally {
@@ -745,7 +747,7 @@ function ResidentWorkspace() {
             <a href="/resident/account">Account settings</a>
           </div>
 
-          <BenefitInterview key={`${userId}:${account.agencyId}`} request={residentRequest} onFiled={refresh} />
+          <BenefitInterview key={`${userId}:${account.agencyId}`} request={residentRequest} onFiled={refresh} revision={interviewRevision} />
           <ResidentTaxHelp key={`${userId}:${account.agencyId}:tax-help`} request={residentRequest} />
 
           {applications.length ? (

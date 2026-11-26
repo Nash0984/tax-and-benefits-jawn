@@ -11,6 +11,8 @@ const conflict = () => new AppError(409, 'benefit_interview_changed',
   'This application changed. Reopen the saved version before continuing.');
 const unavailable = () => new AppError(404, 'benefit_interview_unavailable',
   'This application is not available in your account.');
+const unverifiedIdentity = () => new AppError(409, 'benefit_interview_identity_unverified',
+  'That person identity is no longer linked through a verified person access code. Choose another verified case or start a new applicant identity.');
 
 function caseAnswers(answers, programCode) {
   return fieldsForPrograms([programCode])
@@ -42,17 +44,57 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
   const current = (owner) => db.prepare(`SELECT * FROM resident_benefit_interviews
     WHERE agency_id=? AND membership_id=? ORDER BY receipt_json IS NOT NULL, updated_at DESC, rowid DESC LIMIT 1`)
     .get(agencyId, owner);
+  const verifiedIdentities = (owner) => {
+    const rows = db.prepare(`SELECT c.id AS proofCaseId,c.person_id AS personId,c.reference,
+        c.program_code AS programCode,c.jurisdiction_code AS jurisdictionCode
+      FROM resident_case_links l JOIN program_cases c ON c.id=l.case_key AND c.agency_id=?
+      WHERE l.membership_id=? AND l.case_kind='program-case' AND l.disabled_at IS NULL
+        AND l.proof_method='person_access_code'
+      ORDER BY l.created_at,l.id`).all(agencyId, owner);
+    const identities = new Map();
+    for (const row of rows) {
+      let identity = identities.get(row.personId);
+      if (!identity) {
+        identity = { identityProofCaseId: row.proofCaseId, cases: [] };
+        identities.set(row.personId, identity);
+      }
+      identity.cases.push({
+        reference: row.reference,
+        programCode: row.programCode,
+        jurisdictionCode: row.jurisdictionCode,
+      });
+    }
+    return [...identities.values()];
+  };
+  const resolveVerifiedIdentity = (owner, proofCaseId, allowRemovedSource = false) => {
+    if (proofCaseId === null) return null;
+    const row = db.prepare(`SELECT c.person_id AS personId FROM resident_case_links l
+      JOIN program_cases c ON c.id=l.case_key AND c.agency_id=?
+      WHERE l.membership_id=? AND l.case_kind='program-case' AND l.case_key=?
+        AND (? OR l.disabled_at IS NULL) AND l.proof_method='person_access_code'`)
+      .get(agencyId, owner, proofCaseId, Number(allowRemovedSource));
+    const stillVerified = row && db.prepare(`SELECT 1 FROM resident_case_links l
+      JOIN program_cases c ON c.id=l.case_key AND c.agency_id=?
+      WHERE l.membership_id=? AND l.case_kind='program-case' AND l.disabled_at IS NULL
+        AND l.proof_method='person_access_code' AND c.person_id=? LIMIT 1`)
+      .get(agencyId, owner, row.personId);
+    if (!stillVerified) throw unverifiedIdentity();
+    return row.personId;
+  };
   const view = (row) => row ? {
     id: row.id, version: row.version, step: row.step, updatedAt: row.updated_at,
     answers: JSON.parse(row.answers_json), programs: JSON.parse(row.programs_json),
+    identityProofCaseId: row.identity_proof_case_id ?? null,
     receipt: row.receipt_json ? JSON.parse(row.receipt_json) : null,
   } : null;
 
   function read(identity) {
     const availablePrograms = programs();
+    const owner = member(identity);
     return {
       stateCode, availablePrograms: availablePrograms.map(({ code, name, authority }) => ({ code, name, authority })),
-      interview: availablePrograms.length || snapInterviewPolicy ? view(current(member(identity))) : null,
+      verifiedIdentities: verifiedIdentities(owner),
+      interview: availablePrograms.length || snapInterviewPolicy ? view(current(owner)) : null,
     };
   }
   function begin(identity, body) {
@@ -71,14 +113,19 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
   function save(identity, id, body) {
     const draft = normalizeDraft(body, requireAvailable());
     const owner = member(identity);
-    const updated = db.prepare(`UPDATE resident_benefit_interviews
-      SET answers_json=?,programs_json=?,step=?,updated_at=?,version=version+1
-      WHERE id=? AND agency_id=? AND membership_id=? AND version=? AND receipt_json IS NULL`)
-      .run(JSON.stringify(draft.answers), JSON.stringify(draft.programs), draft.step, now(), id, agencyId, owner, draft.version);
-    const row = find(id, owner);
-    if (!row) throw unavailable();
-    if (!updated.changes) throw conflict();
-    return { interview: view(row) };
+    return withTransaction(db, () => {
+      const existing = find(id, owner);
+      if (!existing) throw unavailable();
+      if (existing.receipt_json || existing.version !== draft.version) throw conflict();
+      resolveVerifiedIdentity(owner, draft.identityProofCaseId);
+      const updated = db.prepare(`UPDATE resident_benefit_interviews
+        SET answers_json=?,programs_json=?,identity_proof_case_id=?,step=?,updated_at=?,version=version+1
+        WHERE id=? AND agency_id=? AND membership_id=? AND version=? AND receipt_json IS NULL`)
+        .run(JSON.stringify(draft.answers), JSON.stringify(draft.programs), draft.identityProofCaseId,
+          draft.step, now(), id, agencyId, owner, draft.version);
+      if (!updated.changes) throw conflict();
+      return { interview: view(find(id, owner)) };
+    });
   }
   function submit(identity, id, body) {
     requireInterviewKeys(body, ['version', 'typedSignature', 'confirmed']);
@@ -100,7 +147,7 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
       if (!availablePrograms.length && snapInterviewPolicy) throw new AppError(409, 'benefit_interview_policy_unavailable',
         'Your draft is still saved. Both dated SNAP income tables are required before this test application can be filed.');
       const actor = `resident:${identity}`;
-      const personId = `pc-${randomUUID()}`;
+      const personId = resolveVerifiedIdentity(owner, row.identity_proof_case_id, true) ?? `pc-${randomUUID()}`;
       const cases = draft.programs.map((code) => {
         const program = availablePrograms.find((option) => option.code === code);
         if (!program) throw conflict();
@@ -108,8 +155,9 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
           program, actor, policyDate, personId,
           residentInterview: { answers: caseAnswers(draft.answers, code), signedName, signedAt: submittedAt },
         });
-        db.prepare(`INSERT INTO resident_case_links (membership_id,case_kind,case_key,proofed_at,created_at)
-          VALUES(?,'program-case',?,?,?)`).run(owner, filed.id, submittedAt, submittedAt);
+        db.prepare(`INSERT INTO resident_case_links
+          (membership_id,case_kind,case_key,proofed_at,proof_method,created_at)
+          VALUES(?,'program-case',?,?,'signed_filing',?)`).run(owner, filed.id, submittedAt, submittedAt);
         return { id: filed.id, program: program.name, reference: filed.reference, receiptId: filed.filings[0].receiptId };
       });
       const receipt = { kind: 'local-test-application', authorityReceipt: false, submittedAt, cases };
@@ -117,7 +165,9 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
         submitted_version=version,version=version+1,updated_at=? WHERE id=? AND agency_id=?`)
         .run(JSON.stringify(receipt), submittedAt, id, agencyId);
       appendAudit(db, { actor, event: 'resident.benefit_interview_submitted', at: submittedAt,
-        details: { interviewId: id, caseIds: cases.map(({ id: caseId }) => caseId), authorityReceipt: false } });
+        details: { interviewId: id, caseIds: cases.map(({ id: caseId }) => caseId),
+          identityContinuity: row.identity_proof_case_id ? 'previously_verified_link' : 'new_identity',
+          authorityReceipt: false } });
       return { interview: view(find(id, owner)) };
     });
   }

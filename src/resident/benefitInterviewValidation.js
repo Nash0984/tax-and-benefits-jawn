@@ -16,8 +16,12 @@ export function validInterviewVersion(version) {
 }
 
 export function normalizeDraft(body, availablePrograms) {
-  requireInterviewKeys(body, ['version', 'step', 'answers', 'programs']);
+  requireInterviewKeys(body, ['version', 'step', 'answers', 'programs', 'identityProofCaseId']);
   validInterviewVersion(body.version);
+  if (body.identityProofCaseId !== null
+    && (typeof body.identityProofCaseId !== 'string' || !/^[a-f0-9-]{36}$/i.test(body.identityProofCaseId))) {
+    throw invalidInterview('Choose a verified linked case or start a new applicant identity.');
+  }
   if (!Number.isInteger(body.step) || body.step < 0 || body.step >= INTERVIEW_STEPS.length
     || !isRecord(body.answers) || !Array.isArray(body.programs)
     || body.programs.length > availablePrograms.length || new Set(body.programs).size !== body.programs.length
