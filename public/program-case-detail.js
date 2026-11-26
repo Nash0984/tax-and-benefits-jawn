@@ -45,6 +45,7 @@ function factControl(fact, value, applicant, policyParameter = false) {
   if (fact.type === 'Int') {
     props.type = 'number'; props.step = '1'; props.inputmode = 'numeric';
     if (Number.isSafeInteger(fact.minimum)) props.min = String(fact.minimum);
+    if (Number.isSafeInteger(fact.maximum)) props.max = String(fact.maximum);
     if (value !== undefined && value !== null) props.value = String(value);
   } else {
     props.type = 'text'; props.maxlength = '120';
@@ -109,7 +110,7 @@ function factsPanel(view, applicant, actions, status) {
     const editable = !policyParameter && (!applicant || fact.editableByApplicant === true);
     const originLabel = policyParameter ? ' — bound policy parameter (read-only)'
       : applicant && !editable ? ' — staff-supplied policy/verified input (read-only)' : '';
-    const roleHint = fact.reviewGuidance || (policyParameter ? 'Value comes only from the bound, dated policy version.'
+    const roleHint = fact.reviewGuidance || fact.helpText || (policyParameter ? 'Value comes only from the bound, dated policy version.'
       : fact.role === 'policy_parameter' ? 'Staff must verify this source-typed policy input; a dated version can bind maintained parameter values.'
         : fact.role === 'staff_verified_input' ? 'Staff-verified input.' : 'Reported case fact.');
     const missingOrigin = applicant && !editable && (value === undefined || value === null || value === '');
@@ -165,11 +166,14 @@ function factsPanel(view, applicant, actions, status) {
 function staffActions(view, actions, status) {
   const pendingEvidence = hasPendingCaseEvidence(view);
   const pendingInformation = (view.informationRequests || []).some((item) => item.status === 'open');
-  const evaluate = h('button', { class: 'button button-secondary', type: 'button' }, 'Run named-rule check');
+  const currentSnap = view.history?.find((item) => item.current)?.snapCalculation?.calculation;
+  const evaluate = h('button', { class: 'button button-secondary', type: 'button' },
+    view.package?.caseWorkflow === 'snap-benefit' ? 'Calculate SNAP benefit and prove it' : 'Run named-rule check');
   evaluate.addEventListener('click', () => actions.evaluate({ version: view.version }, evaluate));
   const decision = h('select', { class: 'input', id: 'decision-choice', required: true },
     h('option', { value: '' }, 'Choose a staff decision'),
-    h('option', { value: 'approve', disabled: pendingEvidence }, 'Approve'),
+    h('option', { value: 'approve', disabled: pendingEvidence || (view.package?.caseWorkflow === 'snap-benefit'
+      && currentSnap && currentSnap.eligible !== true) }, 'Approve'),
     h('option', { value: 'deny', disabled: pendingEvidence }, 'Deny'));
   const note = h('textarea', { class: 'input input-wide', id: 'decision-note', minlength: '10', maxlength: '1500', required: true });
   const reviewed = h('input', { type: 'checkbox', id: 'manual-reviewed' });
@@ -183,6 +187,8 @@ function staffActions(view, actions, status) {
     pendingInformation ? h('p', { class: 'message message-warning' }, 'Information is still outstanding. Receive and review the response before recording a determination.') : null,
     pendingEvidence ? h('div', { class: 'message message-warning pc-notice' }, h('strong', {}, 'Pending case evidence'),
       h('p', {}, 'Review every pending resident and partner submission before recording a final approve or deny decision. Requesting information remains available.')) : null,
+    view.package?.caseWorkflow === 'snap-benefit' && currentSnap?.eligible === false
+      ? h('p', { class: 'message message-warning' }, 'The current calculation does not support approval. Review the complete case and record a reasoned decision.') : null,
     h('div', { class: 'pc-field-grid' }, field('decision-choice', 'Decision', decision),
       field('decision-note', 'Decision note (10–1,500 characters)', note, 'Explain the basis or the information needed.')),
     hasManual ? h('label', { class: 'check' }, reviewed, h('span', {}, 'I reviewed the package’s manual rules.')) : null,
@@ -222,6 +228,8 @@ function technicalEvidence(item) {
     h('summary', {}, 'Open the full rule check record'),
     h('dl', { class: 'pc-evidence' }, h('dt', {}, 'Input fingerprint'), h('dd', {}, item.inputHash || 'Not recorded'),
       h('dt', {}, 'Rule package fingerprint'), h('dd', {}, item.ruleHash || 'Not recorded'),
+      item.snapRuleSetHash ? h('dt', {}, 'SNAP rule-set fingerprint') : null,
+      item.snapRuleSetHash ? h('dd', {}, item.snapRuleSetHash) : null,
       h('dt', {}, 'AI status'), h('dd', {}, item.llmStatus || 'Not supplied'),
       h('dt', {}, 'Assistance flags'), h('dd', {}, evidenceText(item.assistance?.flags))),
     h('details', {}, h('summary', {}, 'Values found by the rule engine'), h('pre', { class: 'pc-pre' }, evidenceText(item.model ?? solver.model))),
@@ -248,6 +256,10 @@ function historyEntry(item) {
       h('ul', { class: 'pc-list' }, manual.map((rule) => h('li', {}, typeof rule === 'string' ? rule :
         `${rule.ruleName || rule.key || 'Manual rule'}${rule.reason ? ` — ${rule.reason}` : ''}`)))) : null,
     state.complete ? assistancePanel(item) : null,
+    snapCalculationPanel(item.snapCalculation),
+    item.snapSolver ? h('details', { class: 'pc-technical-evidence' },
+      h('summary', {}, 'Open SNAP calculation proof'),
+      h('pre', { class: 'pc-pre' }, evidenceText(item.snapSolver))) : null,
     item.errorCode ? h('p', { class: 'message message-warning' }, `Recorded error code: ${item.errorCode}`) : null,
     technicalEvidence(item));
 }
@@ -259,16 +271,18 @@ function historyPanel(history = [], showReviewGuide = false) {
       h('p', { class: 'pc-muted' }, 'No rule checks are shown for this case.'));
 }
 
-function publishedSnapIncomePanel(view, applicant, actions, status) {
+function snapBenefitPolicyPanel(view, applicant, actions, status) {
   const { intakePolicy: policy } = view;
   const current = view.history?.find((item) => item.current);
   const check = h('button', { class: 'button button-secondary', type: 'button',
-    disabled: view.informationRequests?.some((item) => item.status === 'open') }, 'Review published income standards');
+    disabled: view.informationRequests?.some((item) => item.status === 'open') }, 'Calculate SNAP benefit and verify with Z3');
   if (!applicant) check.addEventListener('click', () => actions.evaluate({ version: view.version }, check));
+  const ruleSet = policy.ruleSet;
   return h('section', { class: 'pc-panel' },
-    h('h3', {}, 'SNAP filing and income review'),
+    h('h3', {}, 'SNAP case review'),
     h('p', {}, `Responsible public agency: ${policy.authority.name}. This case was not sent there.`),
     h('p', {}, `Policy date: ${day(policy.policyDate)} · Reported household size: ${policy.householdSize}`),
+    h('p', { class: 'pc-muted' }, `Dated calculation rules: ${ruleSet.id} · ${day(ruleSet.effective.from)} through ${day(ruleSet.effective.to)}.`),
     h('p', { class: 'pc-muted' }, policy.scope),
     h('ul', {}, [policy.federal, policy.jurisdiction].map((source) => h('li', {},
       `${source.id} · ${day(source.from)} through ${day(source.to)}`,
@@ -276,6 +290,24 @@ function publishedSnapIncomePanel(view, applicant, actions, status) {
     current ? h('ul', { class: 'pc-list' }, current.ruleChecks.map(({ ruleName, met }) =>
       h('li', {}, `${ruleName}: ${met ? 'Within the published limit' : 'Above the published limit'}.`))) : null,
     applicant ? null : h('div', { class: 'pc-actions' }, check, status));
+}
+
+function snapCalculationPanel(value) {
+  if (!value?.calculation) return null;
+  const calculation = value.calculation;
+  const result = calculation.eligible
+    ? `Calculated monthly benefit: $${calculation.benefit.toLocaleString('en-US')}.`
+    : `Calculated benefit: $0. ${calculation.reason || 'The calculation did not produce a benefit.'}`;
+  return h('section', { class: 'pc-snap-calculation', 'aria-label': 'SNAP calculation result' },
+    h('h4', {}, 'SNAP budget calculation'),
+    h('p', { class: 'message message-info' }, result),
+    h('p', { class: 'pc-muted' }, `Outcome: ${String(calculation.outcome).replaceAll('_', ' ')} · Rule set: ${calculation.ruleSetId}`),
+    h('p', { class: 'pc-muted' }, 'This proves the calculation only. Agency staff must review other eligibility requirements and evidence before recording a decision.'),
+    h('ol', { class: 'pc-list' }, calculation.steps.map((step) => h('li', {},
+      h('strong', {}, step.title),
+      h('p', {}, step.rule),
+      h('p', {}, `${step.calculation} → ${step.result}`),
+      h('p', { class: 'pc-source' }, step.cite || 'No citation supplied for this calculation step.')))));
 }
 
 function closingSections(view, applicant, actions, status) {
@@ -311,14 +343,15 @@ function closingSections(view, applicant, actions, status) {
 }
 
 export function renderCase(view, { applicant = false, actions, status } = {}) {
-  const policyPanel = view.intakePolicy ? publishedSnapIncomePanel(view, applicant, actions, status)
+  const snapWorkflow = view.package?.caseWorkflow === 'snap-benefit';
+  const policyPanel = snapWorkflow ? snapBenefitPolicyPanel(view, applicant, actions, status)
     : policyBindingPanel(view, applicant, actions, status);
   const children = [caseHeader(view), caseLifecyclePanel(view, applicant, actions), policyPanel, factsPanel(view, applicant, actions, status)];
   if (!applicant && view.qcCorrections?.length) children.splice(1, 0, programCaseQcEvidence(view.qcCorrections));
   children.push(renderCaseEvidence(view, { applicant, actions }));
   if (view.residentInterview) children.splice(2, 0, residentInterviewPanel(view.residentInterview));
-  if (!applicant && !view.intakePolicy) children.push(staffActions(view, actions, status));
-  if (!view.intakePolicy) children.push(...noticeAppealPanels(view, applicant, actions),
+  if (!applicant && (!view.intakePolicy || snapWorkflow)) children.push(staffActions(view, actions, status));
+  if (!view.intakePolicy || snapWorkflow) children.push(...noticeAppealPanels(view, applicant, actions),
     ...closingSections(view, applicant, actions, status), packagePanel(view.package));
   if (!applicant) children.push(historyPanel(view.history, true));
   else if (Array.isArray(view.history)) children.push(historyPanel(view.history));

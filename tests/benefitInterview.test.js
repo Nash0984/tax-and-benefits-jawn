@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
+import { evidenceHash } from '../src/rules/partnerEvaluationSnapshot.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
 const route = '/api/resident/benefit-interview';
@@ -334,13 +335,23 @@ test('each new SNAP interview files and reviews against its own exact, immutable
       .get(filed.intakePolicy.federal.id).reference_hash);
     assert.equal(filed.intakePolicy.jurisdiction.hash, db.prepare('SELECT snapshot_hash FROM jurisdiction_income_sources WHERE agency_id=? AND snapshot_id=?')
       .get(agency, policyId).snapshot_hash);
+    assert.equal(filed.intakePolicy.ruleSetHash, evidenceHash(filed.intakePolicy.ruleSet));
+    assert.equal(filed.intakePolicy.ruleSet.stateCodes.includes(state), true);
     assert.equal((await staffCall('/facts', 'PUT', {
       version: filed.version, facts: { ...filed.facts, jurisdictionSnapGrossLimit: 9999 },
     })).status, 409);
-    const reviewed = assertOK(await staffCall('/evaluate', 'POST', { version: filed.version }));
+    const completedFacts = assertOK(await staffCall('/facts', 'PUT', { version: filed.version, facts: {
+      ...filed.facts, householdSize: 2, earnedIncome: 3608, unearnedIncome: 0, dependentCare: 0,
+      medicalExpenses: 0, shelterCosts: 0, hasElderlyOrDisabledMember: false,
+      categoricallyEligible: false, initialMonth: false,
+    } }));
+    const reviewed = assertOK(await staffCall('/evaluate', 'POST', { version: completedFacts.version }));
     assert.equal(reviewed.workflowState, 'under_review');
     assert.deepEqual(reviewed.history[0].ruleChecks.map(({ met: match }) => match), [false, met]);
     assert.equal(reviewed.history[0].solver.uniqueness, 'unsat');
+    assert.equal(reviewed.history[0].snapCalculation.outcome, 'not_eligible_gross');
+    assert.equal(reviewed.history[0].snapSolver.uniqueness, 'unsat');
+    assert.ok(reviewed.history[0].snapSolver.proof);
     assert.deepEqual(reviewed.history[0].inputSnapshot.intakePolicy, filed.intakePolicy);
     assert.equal(reviewed.history[0].completeEligibilityDetermination, false);
     assert.equal(reviewed.history[0].llmStatus, 'disabled');

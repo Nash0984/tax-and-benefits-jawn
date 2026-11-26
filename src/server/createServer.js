@@ -337,6 +337,7 @@ export function createServer({
       && jurisdictionIncomeRules ? createSnapInterviewPolicy({
         agencyId: profile.agencyId, stateCode: profile.stateCode, readJurisdiction: jurisdictionIncomeRules.forDate,
         readFederal: createFederalSnapScreeningReferenceStore(input.db, selectedRuleSets),
+        ruleSets: selectedRuleSets,
       }) : null;
     const referenceJournal = sharedReferences?.reviewedReferences
       ? createProgramReferenceReleaseJournal(input.db, profile.agencyId) : null;

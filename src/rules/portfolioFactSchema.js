@@ -5,6 +5,8 @@ const REPORTED_FACTS = new Set([...PARTNER_INCOME, 'grossMonthlyIncomeCents', 'g
   'grossAnnualHouseholdIncomeCents', 'programHouseholdSize']);
 const POSITIVE_PARAMETERS = new Set(['annualFederalPovertyLevel', 'areaMedianIncome', 'federalPovertyLevel',
   'smiMonthlyCents', 'stateMedianIncome']);
+const SNAP_AMOUNT_FACTS = new Set(['monthlyGrossIncome', 'earnedIncome', 'unearnedIncome', 'dependentCare',
+  'medicalExpenses', 'shelterCosts']);
 const NONNEGATIVE_AMOUNTS = new Set(['grossMonthlyIncomeCents', 'grossIncomeLast30DaysCents',
   'grossAnnualHouseholdIncomeCents', 'philadelphiaWageTaxWithheldCents']);
 const PHILADELPHIA_DEBT_STATUS = Object.freeze([
@@ -38,8 +40,9 @@ export function portfolioFactMetadata(name) {
     partnerAssertable: PARTNER_CASE_FACTS.has(name),
     // A zero poverty/median-income input is unresolved, not a usable policy
     // parameter. Counts cannot be negative; no benefit amount is invented here.
-    minimum: POSITIVE_PARAMETERS.has(name) || name === 'programHouseholdSize' ? 1
+    minimum: POSITIVE_PARAMETERS.has(name) || name === 'programHouseholdSize' || name === 'householdSize' ? 1
       : count || name === 'numberOfQualifyingChildren' || name === 'tanfPaymentStandard' || NONNEGATIVE_AMOUNTS.has(name) ? 0 : null,
+    maximum: SNAP_AMOUNT_FACTS.has(name) ? 1000000 : name === 'householdSize' ? 17 : null,
   };
 }
 
@@ -52,5 +55,6 @@ export function validPortfolioFact(name, type, value) {
   }
   const { minimum } = portfolioFactMetadata(name);
   return type === 'Int' && Number.isSafeInteger(value) && Math.abs(value) <= 1000000000000
-    && (minimum === null || value >= minimum);
+    && (minimum === null || value >= minimum)
+    && (portfolioFactMetadata(name).maximum === null || value <= portfolioFactMetadata(name).maximum);
 }

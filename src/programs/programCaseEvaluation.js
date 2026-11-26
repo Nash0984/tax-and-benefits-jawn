@@ -8,6 +8,9 @@ import { createRateLimiter } from '../server/rateLimiter.js';
 import { exactProgramInput } from './programCaseStore.js';
 import { assistProgramCase, programCaseProviderSnapshot } from './programCaseAssistance.js';
 import { requireReferenceInputs } from '../rules/portfolioReferencePolicy.js';
+import { inspectPortfolioExpression } from '../rules/portfolioExpressions.js';
+import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
+import { evaluateSnapBenefit } from './snapBenefitEvaluation.js';
 
 export function createProgramCaseEvaluation({ db, agencyId, store, providerSettings, providerRegistry, clock, solver = runZ3 }) {
   const inFlight = new Set();
@@ -32,9 +35,10 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
     const packageValue = store.currentPackage(row);
     if (packageValue.executionIssue) throw new AppError(409, 'program_execution_mapping_required', packageValue.executionIssue);
     const input = store.input(row);
-    if (packageValue.intakeOnly && (store.hasPendingInformation(row) || Object.entries(input.intakePolicy.parameters)
+    const snapWorkflow = packageValue.caseWorkflow === 'snap-benefit';
+    if (snapWorkflow && (store.hasPendingInformation(row) || Object.entries(input.intakePolicy.parameters)
       .some(([name, value]) => input.facts[name] !== value))) {
-      throw new AppError(409, 'program_income_review_not_ready', 'Resolve open information requests and verify the filed income standards before reviewing.');
+      throw new AppError(409, 'program_income_review_not_ready', 'Resolve open information requests and keep the filed SNAP policy parameters unchanged before reviewing.');
     }
     const unresolvedFact = packageValue.referenceWorkflow?.unresolvedFacts?.find(({ fact, values }) =>
       values.includes(input.facts[fact]));
@@ -43,14 +47,26 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
         'Check Philadelphia City records and record the debt-condition status before running this rule check. No decision was made.');
     }
     const facts = requireReferenceInputs(input.datedReferenceInput) ?? input.facts;
-    try { portfolioFactDeclarations(packageValue.encodings, facts); } catch {
+    const encodedFactNames = [...new Set(packageValue.encodings.flatMap((rule) =>
+      inspectPortfolioExpression(rule.z3Logic).requiredFacts.map(({ name }) => name)))];
+    const portfolioFacts = snapWorkflow
+      ? Object.fromEntries(encodedFactNames.map((name) => [name, facts[name]]))
+      : facts;
+    try {
+      if (snapWorkflow && (Object.keys(facts).length !== packageValue.requiredFacts.length
+        || packageValue.requiredFacts.some((field) => !Object.hasOwn(facts, field.name)
+          || !validPortfolioFact(field.name, field.type, facts[field.name])))) {
+        throw new Error('Incomplete SNAP facts.');
+      }
+      portfolioFactDeclarations(packageValue.encodings, portfolioFacts);
+    } catch {
       throw new AppError(400, 'invalid_program_facts', 'Save all required source-typed facts before evaluating.');
     }
     if (inFlight.has(id) || inFlight.size >= 4) throw new AppError(409, 'program_evaluation_in_progress', 'Wait for the active evaluation to finish.');
     if (!limiter.hit(actor).allowed) throw new AppError(429, 'program_evaluation_rate_limited', 'Wait a minute before starting more evaluations.');
     const settings = structuredClone(providerSettings.read());
-    const provider = packageValue.intakeOnly
-      ? { revision: settings.revision, enabled: false, processingAuthority: 'local-published-income-review' }
+    const provider = snapWorkflow
+      ? { revision: settings.revision, enabled: false, processingAuthority: 'agency-snap-case-review' }
       : programCaseProviderSnapshot(settings, agencyId);
     const runId = randomUUID();
     const inputHash = evidenceHash(input);
@@ -75,13 +91,22 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
         store.audit(actor, 'program.evaluation_started', row, { runId, inputHash, ruleHash: packageValue.hash,
           compilerVersion: evidence.compilerVersion, providerRevision: settings.revision, llmEnabled: provider.enabled });
       });
-      const solved = await solver({ kind: 'portfolio', facts: { values: facts }, rules: { encodings: packageValue.encodings } });
+      const [solved, snapResult] = await Promise.all([
+        solver({ kind: 'portfolio', facts: { values: portfolioFacts }, rules: { encodings: packageValue.encodings } }),
+        snapWorkflow ? evaluateSnapBenefit({ facts, ruleSet: input.intakePolicy.ruleSet, solver }) : null,
+      ]);
       store.find(id);
       if (solved.status !== 'sat' || solved.uniqueness !== 'unsat' || !solved.proof
         || !packageValue.encodings.every((_rule, index) => [0, 1].includes(solved.model?.[`portfolio_check_${index}`]))) {
         throw new AppError(503, 'program_solver_inconclusive', 'The solver could not prove a unique result. No decision was made.');
       }
       evidence.solver = solved;
+      if (snapResult) {
+        evidence.snapCalculation = snapResult.calculation;
+        evidence.snapSolver = snapResult.proof;
+        evidence.snapRuleSetHash = input.intakePolicy.ruleSetHash;
+        evidence.snapCompilerVersion = snapResult.compilerVersion;
+      }
       evidence.ruleChecks = packageValue.encodings.map((rule, index) => ({ key: rule.key, ruleId: rule.id,
         ruleName: rule.ruleName, met: solved.model[`portfolio_check_${index}`] === 1, citation: rule.statutoryCitation }));
       persistEvidence();

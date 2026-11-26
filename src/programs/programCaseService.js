@@ -34,7 +34,7 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
   };
   const requireDeterminationScope = (row) => {
     if (catalog.get(row.package_id)?.intakeOnly) throw new AppError(409, 'program_income_review_only',
-      'This test case supports filing, information requests and gross-income review, not a SNAP determination or forwarding.');
+      'This package supports income screening only and cannot make a program determination.');
   };
   function decide(id, body, user) {
     exactProgramInput(body, ['version', 'decision', 'note', 'manualRulesReviewed']);
@@ -49,6 +49,11 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     }
     const packageValue = store.currentPackage(row);
     const run = evaluations.requireCurrent(row);
+    const snapCalculation = packageValue.caseWorkflow === 'snap-benefit'
+      ? JSON.parse(run.result_json || '{}').snapCalculation : null;
+    if (packageValue.caseWorkflow === 'snap-benefit' && !snapCalculation) {
+      throw new AppError(409, 'program_snap_calculation_required', 'Run and review the SNAP calculation before recording a decision.');
+    }
     if (body.decision !== 'request_information' && store.evidenceFor(row).some((item) => item.status === 'pending')) {
       throw new AppError(409, 'program_pending_case_evidence', 'Review all pending case evidence before making a final decision.');
     }
@@ -58,7 +63,12 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     if (body.decision !== 'request_information' && (packageValue.manualRules.length || packageValue.scopeIssue) && !body.manualRulesReviewed) {
       throw new AppError(409, 'program_manual_review_required', 'Review and acknowledge the source requirements that do not have executable assertions.');
     }
+    if (body.decision === 'approve' && snapCalculation && snapCalculation.calculation?.eligible !== true) {
+      throw new AppError(409, 'program_snap_budget_not_met', 'The recorded SNAP calculation does not support approval. Review the calculation and other case evidence.');
+    }
     const decision = { decision: body.decision, note: body.note.trim(), manualRulesReviewed: body.manualRulesReviewed,
+      ...(body.decision === 'approve' && snapCalculation ? { monthlyBenefit: snapCalculation.calculation.benefit,
+        ruleSetId: snapCalculation.calculation.ruleSetId } : {}),
       actor: staffActor(user), at: store.now(), runId: run.id, inputHash: run.input_hash, ruleHash: run.rule_hash };
     withTransaction(db, () => {
       store.checkVersion(store.find(id), body.version);
@@ -154,11 +164,16 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
       const source = catalog.get(program.packageId);
       if (!source || source.programCode !== program.programCode) throw new AppError(409, 'program_intake_policy_invalid',
         'The selected program is not available for this test filing.');
-      const intakePolicy = source.intakeOnly ? snapInterviewPolicy.forFiling(policyDate,
+      const intakePolicy = source.caseWorkflow === 'snap-benefit' ? snapInterviewPolicy.forFiling(policyDate,
         Number(residentInterview.answers.find(({ key }) => key === 'householdSize').value)) : null;
-      const initialReportedFacts = source.requiredFacts.some(({ name, editableByApplicant, type }) =>
-        name === 'monthlyGrossIncome' && editableByApplicant && type === 'Int')
-        ? { monthlyGrossIncome: Number(residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value) } : {};
+      const initialReportedFacts = source.caseWorkflow === 'snap-benefit'
+        ? {
+          householdSize: Number(residentInterview.answers.find(({ key }) => key === 'householdSize').value),
+          monthlyGrossIncome: Number(residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value),
+        }
+        : source.requiredFacts.some(({ name, editableByApplicant, type }) =>
+          name === 'monthlyGrossIncome' && editableByApplicant && type === 'Int')
+          ? { monthlyGrossIncome: Number(residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value) } : {};
       const existing = store.findResidentCase(personId, source.programCode, source.jurisdictionCode);
       if (existing) {
         const reopened = store.reopenForResidentFiling(existing.id, {

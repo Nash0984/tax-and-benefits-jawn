@@ -132,7 +132,9 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
   function stage(body, user) {
     exactProgramInput(body, ['packageId', 'label', 'effectiveFrom', 'effectiveTo', 'parameters', 'citation', 'note']);
     const pkg = catalog.get(body.packageId);
-    if (!pkg || pkg.executionIssue || pkg.scopeIssue || pkg.intakeOnly) fail(400, 'invalid_program_policy_package', 'Choose a mapped, executable source package available for policy staging.');
+    if (!pkg || pkg.executionIssue || pkg.scopeIssue || pkg.intakeOnly || pkg.caseWorkflow) {
+      fail(400, 'invalid_program_policy_package', 'Choose a mapped, executable portfolio package available for policy staging.');
+    }
     if (pkg.referenceWorkflow) fail(409, 'program_verified_reference_managed', 'This workflow uses reviewed authority references. Staff cannot stage a replacement value as a case or agency fact.');
     if (!text(body.label, 3, 120) || !text(body.citation, 10, 1500) || !text(body.note, 10, 1500)
       || !date(body.effectiveFrom) || (body.effectiveTo != null && (!date(body.effectiveTo) || body.effectiveTo < body.effectiveFrom))

@@ -20,7 +20,7 @@ export function programRequests(db, agencyId, id, applicant = false) {
   });
 }
 
-export function programLifecycle(db, agencyId, row, applicant = false, incomeReviewOnly = false) {
+export function programLifecycle(db, agencyId, row, applicant = false) {
   const informationRequests = programRequests(db, agencyId, row.id, applicant);
   const pending = informationRequests.filter((item) => item.status === 'open');
   const filings = db.prepare(`SELECT id,filed_at AS filedAt,input_hash AS inputHash FROM program_case_filings
@@ -45,9 +45,7 @@ export function programLifecycle(db, agencyId, row, applicant = false, incomeRev
     ? `${pending[0].responsibleParty === 'staff' ? 'Agency staff' : 'The applicant'} must respond to the information request.`
     : workflowState === 'ready_for_review' ? 'Agency staff must review the response and run a fresh rule evaluation.'
     : workflowState === 'filed' ? 'Agency staff will review the filed information.'
-    : workflowState === 'under_review' ? (incomeReviewOnly
-      ? 'Staff reviewed the published gross-income standards. This test review did not determine eligibility.'
-      : 'Authorized staff must review the evidence and record a determination.')
+    : workflowState === 'under_review' ? 'Authorized staff must review the evidence and record a determination.'
     : workflowState === 'determined' ? 'Review the staff determination and any forwarding receipt.'
     : workflowState === 'forwarded' ? 'The test case record contains the packet. This is not an official submission or agency receipt.'
     : 'Save this program’s facts, then file them for staff review. Filing does not require an eligibility approval.';

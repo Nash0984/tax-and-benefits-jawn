@@ -2,6 +2,7 @@ import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { AppError } from '../errors.js';
 import { createHash } from 'node:crypto';
 import { canonicalJson } from '../partners/canonicalJson.js';
+import { findRuleSet } from '../calculation/snapRules.js';
 
 // These exact agency bindings identify the operating authority, never a recipient
 // for external transmission. The dated dollar amounts come from stored references.
@@ -17,12 +18,39 @@ const descriptions = [
   ['federalSnapGrossLimit', 'Federal regular gross-income standard', '7 CFR 273.9(a); 7 CFR 273.9(a)(3)'],
   ['jurisdictionSnapGrossLimit', 'Published jurisdiction gross-income standard', '7 CFR 273.2(j); see the attached jurisdiction table'],
 ];
-const scope = 'Gross-income comparisons only. Neither result establishes categorical eligibility, SNAP eligibility, or a denial.';
+const scope = 'This workflow calculates SNAP gross/net income tests, deductions, and monthly benefit from a dated rule set. The calculation does not decide every eligibility or procedural requirement; agency staff review the full case and evidence.';
 const parameters = descriptions.map(([name, label]) => ({
   name, label, type: 'Int', minimum: 1, editableByApplicant: false, role: 'policy_parameter',
 }));
 
-export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdiction, readFederal }) {
+const snapFacts = [
+  { name: 'householdSize', type: 'Int', minimum: 1, maximum: 17, editableByApplicant: true,
+    role: 'reported_case_fact', label: 'Household size', helpText: 'Number of people applying together for SNAP.' },
+  { name: 'earnedIncome', type: 'Int', minimum: 0, maximum: 1000000, editableByApplicant: false,
+    role: 'staff_verified_input', label: 'Verified earned income per month', helpText: 'Whole dollars per month, after staff review of supporting evidence.' },
+  { name: 'unearnedIncome', type: 'Int', minimum: 0, maximum: 1000000, editableByApplicant: false,
+    role: 'staff_verified_input', label: 'Verified unearned income per month', helpText: 'Whole dollars per month, after staff review of supporting evidence.' },
+  { name: 'dependentCare', type: 'Int', minimum: 0, maximum: 1000000, editableByApplicant: false,
+    role: 'staff_verified_input', label: 'Allowable dependent-care costs per month', helpText: 'Whole dollars per month.' },
+  { name: 'medicalExpenses', type: 'Int', minimum: 0, maximum: 1000000, editableByApplicant: false,
+    role: 'staff_verified_input', label: 'Medical expenses per month', helpText: 'Whole dollars per month; the calculation applies the dated rule set and household facts.' },
+  { name: 'shelterCosts', type: 'Int', minimum: 0, maximum: 1000000, editableByApplicant: false,
+    role: 'staff_verified_input', label: 'Allowable shelter costs per month', helpText: 'Whole dollars per month, after staff review.' },
+  { name: 'hasElderlyOrDisabledMember', type: 'Bool', editableByApplicant: false,
+    role: 'staff_verified_input', label: 'Household includes an elderly or disabled member' },
+  { name: 'categoricallyEligible', type: 'Bool', editableByApplicant: false,
+    role: 'staff_verified_input', label: 'Household is categorically eligible' },
+  { name: 'initialMonth', type: 'Bool', editableByApplicant: false,
+    role: 'staff_verified_input', label: 'This is the initial benefit month' },
+];
+
+const manualRules = [{
+  key: 'snap-full-case-review',
+  ruleName: 'Other SNAP eligibility and procedural requirements',
+  reason: 'The calculation proves only the income tests, deductions, and benefit amount represented by its dated rule set. Staff must review all other applicable eligibility, verification, notice, and procedural requirements.',
+}];
+
+export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdiction, readFederal, ruleSets = [] }) {
   const binding = Object.hasOwn(bindings, stateCode) ? bindings[stateCode] : null;
   if (binding?.[0] !== agencyId) return null;
   const [, name, authorityName, url] = binding;
@@ -32,16 +60,19 @@ export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdictio
   });
   const authority = Object.freeze({ name: authorityName, url });
   const programCode = `${stateCode.toLowerCase()}_snap`;
-  const id = `resident-${programCode}-published-income-v1`;
+  const id = `resident-${programCode}-snap-benefit-v2`;
   const rules = descriptions.map(([parameter, ruleName, statutoryCitation], index) => ({
     key: `${id}:${index}`, id: `${id}:${index}`, ruleName, statutoryCitation, description: scope,
     z3Logic: `(assert (<= monthlyGrossIncome ${parameter}))`,
   }));
   const definition = {
     id, programCode, jurisdictionCode: stateCode, legalCoverage: scope, rules, encodings: rules,
-    requiredFacts: [{ name: 'monthlyGrossIncome', type: 'Int', minimum: 0, editableByApplicant: true,
-      role: 'reported_case_fact' }, ...parameters],
-    current: true, executionIssue: null, scopeIssue: null, manualRules: [], intakeOnly: true,
+    requiredFacts: [
+      { name: 'monthlyGrossIncome', type: 'Int', minimum: 0, maximum: 1000000, editableByApplicant: true,
+        role: 'reported_case_fact', label: 'Reported gross income per month', helpText: 'Whole dollars per month, as reported by the applicant.' },
+      ...snapFacts, ...parameters,
+    ],
+    current: true, executionIssue: null, scopeIssue: null, manualRules, caseWorkflow: 'snap-benefit',
   };
   const packageValue = Object.freeze({ ...definition, hash: evidenceHash(definition) });
   const { encodings, ...summary } = packageValue;
@@ -59,6 +90,9 @@ export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdictio
     if (!matched) throw new AppError(409, 'benefit_interview_policy_unavailable',
       'Your draft is still saved. Both dated SNAP income tables are required before this test application can be filed.');
     const { federal, jurisdiction } = matched;
+    const ruleSet = findRuleSet(ruleSets, 'SNAP', date);
+    if (!ruleSet || !ruleSet.stateCodes.includes(stateCode)) throw new AppError(409, 'benefit_interview_policy_unavailable',
+      'Your draft is still saved. No matching SNAP calculation rules are available for this jurisdiction and policy date.');
     const largeHousehold = Math.max(0, householdSize - 8);
     if (largeHousehold && !Number.isSafeInteger(jurisdiction.eachAdditionalMember)) {
       throw new AppError(409, 'benefit_interview_policy_unavailable',
@@ -67,7 +101,8 @@ export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdictio
     const federalTable = federal.grossMonthlyIncomeLimit;
     return {
       authority, jurisdictionCode: stateCode, packageId: id, packageHash: packageValue.hash,
-      policyDate: date, householdSize, scope,
+      policyDate: date, householdSize, scope, ruleSet: structuredClone(ruleSet),
+      ruleSetHash: evidenceHash(ruleSet),
       parameters: {
         federalSnapGrossLimit: federalTable.bySize[Math.min(householdSize, 8)] + largeHousehold * federalTable.eachAdditionalMember,
         jurisdictionSnapGrossLimit: jurisdiction.grossMonthlyBySize[Math.min(householdSize, 8) - 1]
