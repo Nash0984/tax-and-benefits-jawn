@@ -373,6 +373,43 @@ test('each new SNAP interview files and reviews against its own exact, immutable
     }
     assert.equal(verifyAuditLog(db).ok, true);
   }
+  const approvalIdentity = 'user_TestBenefitApproval';
+  const approvalResident = residentRequest(app, approvalIdentity, 'delaware-demo.localhost');
+  assertOK(await approvalResident('/api/resident/account', 'POST', {}), 201);
+  const approvalDraft = assertOK(await approvalResident(route, 'POST', {})).interview;
+  const approvalReady = assertOK(await approvalResident(`${route}/${approvalDraft.id}`, 'PUT', {
+    version: approvalDraft.version, step: 8, programs: ['SNAP'],
+    answers: { ...answers, county: 'Test County', city: 'Test Town', householdSize: '2', grossMonthlyIncome: '1000' },
+    identityProofCaseId: null,
+  })).interview;
+  const approvalReceipt = assertOK(await approvalResident(`${route}/${approvalDraft.id}/submit`, 'POST', sign(approvalReady.version))).interview.receipt;
+  const approvalCaseId = approvalReceipt.cases[0].id;
+  const approvalHost = 'delaware-demo.localhost';
+  const approvalStaff = (await app.signIn('worker', undefined, approvalHost)).cookie;
+  const approvalPath = `/api/program-cases/${approvalCaseId}`;
+  const approvalCall = (suffix = '', method = 'GET', body) => app.call(approvalPath + suffix, {
+    method, body, as: approvalStaff, headers: { host: approvalHost },
+  });
+  const approvalFiled = assertOK(await approvalCall());
+  const approvalFacts = assertOK(await approvalCall('/facts', 'PUT', { version: approvalFiled.version, facts: {
+    ...approvalFiled.facts, householdSize: 2, earnedIncome: 1000, unearnedIncome: 0, dependentCare: 0,
+    medicalExpenses: 0, shelterCosts: 0, hasElderlyOrDisabledMember: false,
+    categoricallyEligible: false, initialMonth: false,
+  } }));
+  const approvalEvaluated = assertOK(await approvalCall('/evaluate', 'POST', { version: approvalFacts.version }));
+  assert.equal(approvalEvaluated.history[0].snapCalculation.eligible, true);
+  assert.equal(approvalEvaluated.history[0].completeEligibilityDetermination, false);
+  assert.equal((await approvalCall('/decision', 'POST', {
+    version: approvalEvaluated.version, decision: 'approve', note: 'Calculation reviewed; manual review was not acknowledged.',
+    manualRulesReviewed: false,
+  })).status, 409);
+  const approved = assertOK(await approvalCall('/decision', 'POST', {
+    version: approvalEvaluated.version, decision: 'approve',
+    note: 'Staff reviewed the calculation, evidence, and other SNAP requirements.',
+    manualRulesReviewed: true,
+  }));
+  assert.equal(approved.decision.monthlyBenefit, approvalEvaluated.history[0].snapCalculation.benefit);
+  assert.equal(approved.state, 'decided');
   const oregon = residentRequest(app, owner, 'oregon-demo.localhost');
   const { id, url, version, receipt } = filedCases.at(-1);
   // This is still February 28 in Oregon, though March 1 UTC and in Delaware.

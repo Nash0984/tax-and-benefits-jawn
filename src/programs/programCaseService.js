@@ -63,12 +63,12 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     if (body.decision !== 'request_information' && (packageValue.manualRules.length || packageValue.scopeIssue) && !body.manualRulesReviewed) {
       throw new AppError(409, 'program_manual_review_required', 'Review and acknowledge the source requirements that do not have executable assertions.');
     }
-    if (body.decision === 'approve' && snapCalculation && snapCalculation.calculation?.eligible !== true) {
+    if (body.decision === 'approve' && snapCalculation && snapCalculation.eligible !== true) {
       throw new AppError(409, 'program_snap_budget_not_met', 'The recorded SNAP calculation does not support approval. Review the calculation and other case evidence.');
     }
     const decision = { decision: body.decision, note: body.note.trim(), manualRulesReviewed: body.manualRulesReviewed,
-      ...(body.decision === 'approve' && snapCalculation ? { monthlyBenefit: snapCalculation.calculation.benefit,
-        ruleSetId: snapCalculation.calculation.ruleSetId } : {}),
+      ...(body.decision === 'approve' && snapCalculation ? { monthlyBenefit: snapCalculation.benefit,
+        ruleSetId: snapCalculation.ruleSetId } : {}),
       actor: staffActor(user), at: store.now(), runId: run.id, inputHash: run.input_hash, ruleHash: run.rule_hash };
     withTransaction(db, () => {
       store.checkVersion(store.find(id), body.version);
