@@ -327,7 +327,8 @@ export function createServer({
       ? createJurisdictionIncomeRules({ db: input.db, agencyId: profile.agencyId, stateCode: profile.stateCode, sourcePack: jurisdictionIncomeSources, clock })
       : null;
     const programAccess = createStaffProgramAccess({ db: input.db, agencyId: profile.agencyId, clock });
-    const partnerService = partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, clock, limits: partnerLimits, agencyId: profile.agencyId,
+    const partnerRulePeriods = partnerRules ? checkAbawdRulePeriods([...abawdEarlierRules, partnerRules]) : null;
+    const partnerService = partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, rulePeriods: partnerRulePeriods, clock, limits: partnerLimits, agencyId: profile.agencyId,
       isProgramCasePerson: programAccess.isProgramCasePerson }) : null;
     const partnerMemberships = createPartnerMembershipService({ db: input.db, clock });
     const partnerEvaluations = partnerService ? createPartnerEvaluationService({
@@ -380,7 +381,7 @@ export function createServer({
       partnerRules,
       // Earlier ABAWD rule files answer months before the agency's current file; the current file stays the partner rules.
       rulesContext: { clock, snapRuleSets: selectedRuleSets, snapJurisdictionDeductions, abawdRules: partnerRules,
-        abawdRulePeriods: partnerRules ? checkAbawdRulePeriods([...abawdEarlierRules, partnerRules]) : null },
+        abawdRulePeriods: partnerRulePeriods },
       jurisdictionIncomeRules,
       cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, jurisdictionIncomeRules, jurisdictionCode: profile.stateCode, clock }),
       partners: partnerService,

@@ -85,7 +85,7 @@ A test of whether community partners can send SNAP time-limit records (ABAWD hou
 - `src/partners/` checks each record: the Ed25519 signature, that the partner is approved and its type may send that record, that the person has consented, and that the recordId is new. Every accepted or refused record goes into the audit log.
 - `scripts/partner-sign.js` is all a partner needs: `node scripts/partner-sign.js keys my-org` makes a key pair, and `node scripts/partner-sign.js sign my-org.key record.json` prints the signed body to send.
 
-Routes: `POST /api/partner/records`, `GET /api/abawd/people/{personId}/months?from=YYYY-MM&to=YYYY-MM`, `GET /api/partner/spec`. The routes `POST /api/admin/partners` and `POST /api/admin/partners/{id}/status` stand in for state staff screens. Consent is covered in the consent sections below.
+Routes: `POST /api/partner/records`, `GET /api/abawd/people/{personId}/months?from=YYYY-MM&to=YYYY-MM`, `GET /api/partner/spec`. The monthly status judges each month by the rule file in force on its first day: `abawd-pl119-21.json` from 2025-07-04, `abawd-pl118-5.json` from 2023-09-01 to 2025-07-03, and unknown before that. An exemption that month's file does not list does not count. The routes `POST /api/admin/partners` and `POST /api/admin/partners/{id}/status` stand in for state staff screens. Consent is covered in the consent sections below.
 
 Not done yet: network access beyond this computer, key rotation, and a government security review. Staff sign-in, the partner web form, the consent screen, consent expiry and rate limits are covered in the sections below.
 

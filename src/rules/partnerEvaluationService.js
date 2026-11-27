@@ -148,7 +148,8 @@ export function createPartnerEvaluationService({
     const { month } = request;
     const source = snapshot(personId, month);
     const bounds = partnerMonthBounds(month);
-    if (bounds.last < rules.effective.from || bounds.first > rules.effective.to) {
+    // A month is judged by the rule file in force on its first day; this proof uses the current file only.
+    if (bounds.first < rules.effective.from || bounds.first > rules.effective.to) {
       throw new AppError(409, 'partner_policy_outside_period', 'No loaded partner rule package covers this reporting month.');
     }
     if (!source.input.records.length) throw new AppError(404, 'partner_evidence_not_found', 'No partner records are available for that month.');
