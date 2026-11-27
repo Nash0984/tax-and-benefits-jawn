@@ -93,8 +93,10 @@ test('Montana started July 1, 2026; Maryland uses the January 1, 2027 default', 
   const montana = checkMedicaidCommunityEngagement(applicant({ jurisdiction: 'MT', applicationMonth: '2026-06', months: [] }), rules);
   assert.equal(montana.status, 'not_in_effect');
   assert.equal(montana.startDate, '2026-07-01');
+  // Maryland has no recorded start date, so before the January 1, 2027 latest start the answer is unknown:
+  // a jurisdiction may start earlier (42 CFR 435.559(b)).
   const maryland = checkMedicaidCommunityEngagement(applicant({ applicationMonth: '2026-12', months: [] }), rules);
-  assert.equal(maryland.status, 'not_in_effect');
+  assert.equal(maryland.status, 'unknown');
   assert.equal(maryland.startDate, '2027-01-01');
 });
 
@@ -162,9 +164,14 @@ test('renewal: Montana needs 3 months in the period, whether or not consecutive'
   const months = ['2026-08', '2026-09', '2026-10', '2026-11'].map((value, index) => month(value, { workHours: index === 1 ? 10 : 80 }));
   const met = checkMedicaidCommunityEngagement({ ...applicant(), jurisdiction: 'MT', checkType: 'renewal', renewalMonth: '2026-12', applicationMonth: undefined, months }, rules);
   assert.equal(met.status, 'met');
-  const short = checkMedicaidCommunityEngagement({ ...applicant(), jurisdiction: 'MT', checkType: 'renewal', renewalMonth: '2026-12', applicationMonth: undefined,
-    months: months.map((entry, index) => (index < 2 ? { ...entry, workHours: 0 } : entry)) }, rules);
+  const shortMonths = months.map((entry, index) => (index < 2 ? { ...entry, workHours: 0 } : entry));
+  const short = checkMedicaidCommunityEngagement({ ...applicant(), jurisdiction: 'MT', checkType: 'renewal', renewalMonth: '2026-12', reviewPeriodStart: '2026-08', applicationMonth: undefined,
+    months: shortMonths }, rules);
   assert.equal(short.status, 'not_met');
+  const noPeriod = checkMedicaidCommunityEngagement({ ...applicant(), jurisdiction: 'MT', checkType: 'renewal', renewalMonth: '2026-12', applicationMonth: undefined, months: shortMonths }, rules);
+  assert.equal(noPeriod.status, 'unknown', 'months not listed are unknown, never a failure');
+  const empty = checkMedicaidCommunityEngagement({ ...applicant(), jurisdiction: 'NE', checkType: 'renewal', renewalMonth: '2027-04', applicationMonth: undefined, months: [] }, rules);
+  assert.equal(empty.status, 'unknown');
 });
 
 test('recently released from a public institution is deemed for 3 months (42 CFR 435.553(b))', () => {
@@ -176,6 +183,14 @@ test('recently released from a public institution is deemed for 3 months (42 CFR
     jurisdiction: 'NE', releasedFromPublicInstitutionOn: '2026-09-30', months: [month('2027-01')],
   }), rules);
   assert.equal(later.months[0].status, 'not_met');
+  const stillInside = checkMedicaidCommunityEngagement(applicant({
+    jurisdiction: 'NE', applicationMonth: '2027-04', releasedFromPublicInstitutionOn: '2027-03-20', months: [month('2027-03')],
+  }), rules);
+  assert.equal(stillInside.months[0].status, 'deemed_met', 'an inmate on the first day of the month is deemed for it');
+  const releasedLater = checkMedicaidCommunityEngagement(applicant({
+    jurisdiction: 'NE', applicationMonth: '2027-06', releasedFromPublicInstitutionOn: '2027-05-10', months: [month('2027-01')],
+  }), rules);
+  assert.equal(releasedLater.months[0].status, 'unknown', 'a release after the month says nothing certain about that month');
 });
 
 test('a seasonal worker meets the month through the 6-month average (42 CFR 435.552(a)(7))', () => {

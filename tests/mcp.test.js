@@ -410,3 +410,9 @@ test('abawd_status: an exemption that is not in force that month is ignored with
   assert.equal(data.months[0].status, 'short');
   assert.equal(data.months[0].notInForce[0], 'indian');
 });
+
+test('abawd_status refuses a birth month after a listed month', () => {
+  const result = call('abawd_status', { birthMonth: '2026-06', months: [{ month: '2026-01' }] });
+  assert.equal(result.isError, true);
+  assert.match(result.content[0].text, /birthMonth 2026-06 is after the listed month 2026-01/);
+});

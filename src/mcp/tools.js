@@ -116,22 +116,47 @@ function snapLimits(rawArgs, context) {
 }
 
 // Pay for one period, in cents, turned into whole dollars a month (7 CFR 273.10(c)(2)(i)). Unknown frequency stays unknown.
-function earnedIncomeFromPay(args) {
+// The agency's recorded method is used; with none recorded, the federal multipliers are used and the answer says so.
+function earnedIncomeFromPay(args, jurisdiction) {
   const pay = asObject(field(args, 'earnedIncomePay'));
   checkKeys(pay, ['amountCents', 'payFrequency']);
   if (field(args, 'earnedIncome') !== undefined) throw new InputError('Give earnedIncome or earnedIncomePay, not both.');
+  const recorded = jurisdiction?.incomeConversionMethod ?? null;
+  let conversion;
   try {
-    return convertIncomeToMonthly({ amountCents: pay.amountCents, payFrequency: pay.payFrequency });
+    conversion = convertIncomeToMonthly({ amountCents: pay.amountCents, payFrequency: pay.payFrequency, method: recorded ?? 'federal_multipliers' });
   } catch (error) {
     if (error instanceof RangeError) throw new InputError(`earnedIncomePay: ${error.message}`);
     throw error;
   }
+  if (conversion.status === 'converted' && conversion.monthlyWholeDollars > MAXIMUM_MONTHLY_DOLLARS) {
+    throw new InputError(`earnedIncomePay converts to more than ${MAXIMUM_MONTHLY_DOLLARS} dollars a month.`);
+  }
+  return { ...conversion, agencyMethodRecorded: recorded !== null };
+}
+
+// The first month is judged by the rules in force in the application month, so the date must be in that month.
+function benefitDate(args, context) {
+  const applicationDate = field(args, 'applicationDate');
+  if (typeof applicationDate === 'string' && args.date === undefined && DATE_PATTERN.test(applicationDate) && isRealDate(applicationDate)) {
+    return { date: applicationDate, defaulted: false };
+  }
+  const chosen = dateInput(args, context.clock);
+  if (typeof applicationDate === 'string' && applicationDate.slice(0, 7) !== chosen.date.slice(0, 7)) {
+    throw new InputError('date and applicationDate must fall in the same month: the first month uses the rules in force when the household applied.');
+  }
+  return chosen;
 }
 
 function snapBenefit(rawArgs, context) {
   const args = asObject(rawArgs);
   checkKeys(args, ['householdSize', 'date', 'jurisdiction', 'earnedIncomePay', ...MONEY_FACTS, ...BOOLEAN_FACTS, ...OPTIONAL_FACTS]);
-  const conversion = field(args, 'earnedIncomePay') === undefined ? null : earnedIncomeFromPay(args);
+  const jurisdictionCode = jurisdictionArg(args);
+  const { date, defaulted } = benefitDate(args, context);
+  const { ruleSet: rules, refusal } = ruleSetFor(context, date, jurisdictionCode);
+  if (!rules) return noRuleSet(date, jurisdictionCode, refusal);
+  const jurisdiction = jurisdictionDeductionsFor(context.snapJurisdictionDeductions ?? [], jurisdictionCode, date);
+  const conversion = field(args, 'earnedIncomePay') === undefined ? null : earnedIncomeFromPay(args, jurisdiction);
   if (conversion?.status === 'unknown') return fail(`I cannot confirm that: ${conversion.reason}`, { conversion });
   const facts = {
     householdSize: whole(args, 'householdSize', 1, MAXIMUM_HOUSEHOLD_SIZE),
@@ -148,11 +173,6 @@ function snapBenefit(rawArgs, context) {
       Object.assign(facts, Object.fromEntries([[name, value]]));
     }
   }
-  const jurisdictionCode = jurisdictionArg(args);
-  const { date, defaulted } = dateInput(args, context.clock);
-  const { ruleSet: rules, refusal } = ruleSetFor(context, date, jurisdictionCode);
-  if (!rules) return noRuleSet(date, jurisdictionCode, refusal);
-  const jurisdiction = jurisdictionDeductionsFor(context.snapJurisdictionDeductions ?? [], jurisdictionCode, date);
   let result;
   try {
     result = calculateSnapBenefit(facts, rules, jurisdiction ?? (usesJurisdictionOptions(facts) ? { code: jurisdictionCode } : null));
@@ -170,7 +190,8 @@ function snapBenefit(rawArgs, context) {
     `Monthly SNAP benefit in ${jurisdictionCode}: $${result.benefit} (${result.outcome}) on ${date}${defaulted ? ' (today)' : ''}, rule set ${rules.id}.`,
     result.reason ? `Reason: ${result.reason}` : '',
     ...lines,
-    conversion ? `Earned income: ${conversion.monthlyCents} cents a month from pay received ${conversion.payFrequency}, rounded to $${conversion.monthlyWholeDollars} [${conversion.citation}; ${conversion.roundingCitation}]. The agency may use its own conversion standard or the exact monthly figure instead.` : '',
+    conversion ? `Earned income: ${conversion.monthlyCents} cents a month from pay received ${conversion.payFrequency}, rounded to $${conversion.monthlyWholeDollars} [${conversion.citation}; ${conversion.roundingCitation}].${conversion.agencyMethodRecorded ? '' : ` No conversion method is recorded for ${jurisdictionCode}, so the federal multipliers were used; the agency may use its public assistance standard or the exact monthly figure instead.`}` : '',
+    facts.categoricallyEligible ? '' : 'Gross income test: the federal limit (130 percent of the poverty line) is used. A household the agency treats as categorically eligible, for example under a higher jurisdiction limit, skips it: set categoricallyEligible true.',
     assumptions.length > 0 ? `Assumptions: ${assumptions.join('; ')}.` : '',
   ].filter(Boolean).join('\n');
   return { text, structured: { ruleSetId: rules.id, jurisdiction: jurisdictionCode, date, facts, assumptions, ...(conversion ? { incomeConversion: conversion } : {}), outcome: result.outcome, reason: result.reason, eligible: result.eligible, benefit: result.benefit, grossIncome: result.grossIncome, netIncome: result.netIncome, householdShare: result.householdShare, steps: result.steps, citations } };
@@ -300,6 +321,8 @@ function ageInput(args) {
   if (args.birthMonth !== undefined) {
     if (typeof args.birthMonth !== 'string' || !MONTH_PATTERN.test(args.birthMonth)) throw new InputError('birthMonth must be a month written YYYY-MM.');
     // A person reaches each age in their birth month, so the age band changes that month (FNS and state guidance apply 65 "from the month" of the birthday).
+    const firstListed = Array.isArray(args.months) ? args.months.map((entry) => entry?.month).filter((month) => typeof month === 'string' && MONTH_PATTERN.test(month)).sort()[0] : undefined;
+    if (firstListed && firstListed < args.birthMonth) throw new InputError(`birthMonth ${args.birthMonth} is after the listed month ${firstListed}.`);
     return (month) => Math.floor((monthNumber(month) - monthNumber(args.birthMonth)) / 12);
   }
   const age = args.age === undefined ? null : whole(args, 'age', 0, 120);
@@ -312,7 +335,9 @@ function abawdStatus(rawArgs, context) {
   const args = asObject(rawArgs);
   checkKeys(args, ['months', 'age', 'birthMonth', 'periodStart', 'jurisdiction']);
   const jurisdiction = jurisdictionArg(args);
-  if (SNAP_JURISDICTIONS_NOT_LOADED.includes(jurisdiction)) return fail(notLoadedMessage(jurisdiction), { jurisdiction });
+  if (SNAP_JURISDICTIONS_NOT_LOADED.includes(jurisdiction)) {
+    return fail(`I cannot confirm that for ${jurisdiction}: Alaska, Hawaii, Guam and the U.S. Virgin Islands have their own time-limit provisions (good-faith exemptions in Alaska and Hawaii, and a different waiver test in noncontiguous jurisdictions, Pub. L. 119-21 sec. 10102(b)-(c)), and those are not loaded here yet.`, { jurisdiction });
+  }
   if (!STATE_CODES.has(jurisdiction)) return fail(`I cannot confirm that: the SNAP time-limit rules here cover the 48 states and the District of Columbia, not ${jurisdiction}.`, { jurisdiction });
   const periods = context.abawdRulePeriods ?? [context.abawdRules];
   const current = context.abawdRules;
@@ -412,7 +437,7 @@ const MEDICAID_LABEL = {
 // Medicaid community engagement status. Separate rule file and checker from every SNAP tool.
 function medicaidCommunityEngagementStatus(rawArgs, context) {
   const args = asObject(rawArgs);
-  checkKeys(args, ['jurisdiction', 'checkType', 'applicationMonth', 'renewalMonth', 'age', 'exclusions', 'deemed',
+  checkKeys(args, ['jurisdiction', 'checkType', 'applicationMonth', 'renewalMonth', 'reviewPeriodStart', 'age', 'exclusions', 'deemed',
     'releasedFromPublicInstitutionOn', 'seasonalWorker', 'sixMonthAverageIncomeCents', 'months']);
   const rules = context.medicaidCommunityEngagementRules;
   if (!rules) return fail('I cannot confirm that: no Medicaid community engagement rule file is loaded here.');
@@ -547,6 +572,7 @@ export const TOOLS = [
         checkType: { type: 'string', enum: ['applicant', 'renewal'] },
         applicationMonth: { type: 'string', pattern: MONTH_SCHEMA, description: 'Applicants: YYYY-MM.' },
         renewalMonth: { type: 'string', pattern: MONTH_SCHEMA, description: 'Renewals: YYYY-MM.' },
+        reviewPeriodStart: { type: 'string', pattern: MONTH_SCHEMA, description: 'Renewals: first month since the last determination. Months in the period that are not listed are unknown.' },
         age: { type: 'integer', minimum: 0, maximum: 130, description: 'Leave out when unknown.' },
         exclusions: { type: 'array', items: { type: 'object', properties: { code: { type: 'string' }, category: { type: 'string' } }, required: ['code'], additionalProperties: false } },
         deemed: { type: 'array', items: { type: 'string', enum: ['medicare', 'mandatory_coverage_group'] } },

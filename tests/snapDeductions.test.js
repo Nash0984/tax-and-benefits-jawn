@@ -109,3 +109,21 @@ test('the Z3 re-check fails closed on facts it does not model, so it can never a
   const plain = await runZ3({ kind: 'snap', facts: { ...base, earnedIncome: 2000 }, rules: fy2027 });
   assert.equal(plain.status, 'sat');
 });
+
+test('review fixes: proration uses the application month, homeless excludes a utility allowance, conversion respects the ceiling', () => {
+  const handler = createHandler({ clock: () => new Date(2026, 10, 27) });
+  const call = (args) => handler.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'snap_benefit', arguments: { jurisdiction: 'MD', ...args } } }).result;
+  const september = call({ householdSize: 1, initialMonth: true, applicationDate: '2026-09-01' });
+  assert.equal(september.structuredContent.ruleSetId, 'snap-fy2026-48-states-dc', 'a September 2026 first month uses FY2026');
+  assert.equal(september.structuredContent.benefit, 298);
+  const mismatch = call({ householdSize: 1, initialMonth: true, applicationDate: '2026-09-01', date: '2026-11-27' });
+  assert.equal(mismatch.isError, true);
+  assert.match(mismatch.content[0].text, /same month/);
+  assert.throws(() => calculateSnapBenefit({ ...base, householdSize: 1, homeless: true, utilityAllowance: 'heating_and_cooling' }, fy2027, maryland2027), /not both/);
+  const huge = call({ householdSize: 1, earnedIncomePay: { amountCents: 100000000, payFrequency: 'weekly' } });
+  assert.equal(huge.isError, true);
+  assert.match(huge.content[0].text, /more than 1000000 dollars a month/);
+  const weekly = call({ householdSize: 1, earnedIncomePay: { amountCents: 30000, payFrequency: 'weekly' } });
+  assert.equal(weekly.structuredContent.incomeConversion.agencyMethodRecorded, false);
+  assert.match(weekly.content[0].text, /No conversion method is recorded for MD/);
+});

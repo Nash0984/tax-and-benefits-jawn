@@ -55,6 +55,9 @@ function validateOptionalFacts(facts) {
     if (!isRealDate(facts.applicationDate)) throw new RangeError('applicationDate must be a real date written YYYY-MM-DD');
     if (facts.initialMonth !== true) throw new RangeError('applicationDate applies only to the first month (initialMonth true)');
   }
+  if (facts.homeless === true && (facts.utilityAllowance ?? 'none') !== 'none') {
+    throw new RangeError('A homeless household takes either the homeless shelter deduction or a utility allowance with its shelter costs, not both (7 CFR 273.9(d)(6)(i)).');
+  }
   if (facts.homeless === true && facts.shelterCosts > 0) {
     throw new RangeError('A homeless household takes either the homeless shelter deduction or its shelter costs, not both (7 CFR 273.9(d)(6)(i)).');
   }

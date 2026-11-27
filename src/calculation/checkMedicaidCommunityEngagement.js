@@ -65,8 +65,10 @@ function jurisdictionRow(rules, code) {
   if (rules.jurisdictionsNotCovered.codes.includes(upper)) return { code: upper, territory: true };
   if (!STATE_CODES.has(upper)) refuse(`jurisdiction ${upper} is not a state or the District of Columbia.`);
   const row = rules.jurisdictions.find((item) => item.code === upper);
-  return row ?? {
-    code: upper, startDate: rules.startDate.default, applicantLookBackMonths: null, beneficiaryMonths: null,
+  if (row) return { ...row, startDateRecorded: true };
+  // No row: the latest start applies, but the jurisdiction may have elected an earlier one (42 CFR 435.559(b)).
+  return {
+    code: upper, startDate: rules.startDate.default, startDateRecorded: false, applicantLookBackMonths: null, beneficiaryMonths: null,
     holdHarmlessElected: null, goodFaithExemptionThrough: null, optionalShortTermHardship: null,
     source: `No jurisdiction-specific primary source recorded; ${rules.startDate.citation}`, asOf: rules.holdHarmless.asOf,
   };
@@ -99,13 +101,17 @@ function evaluateMonth(entry, person, rules, row) {
   if (!Array.isArray(hardships)) refuse(`${where}.hardships must be a list of codes.`);
   const base = { month: entry.month };
 
+  let inmateUnknown = false;
   if (person.releasedFrom) {
-    // Deemed when the person was an inmate at any point in the 3 months ending on the first day of the month.
-    const firstDay = `${entry.month}-01`;
-    const windowStart = monthFromIndex(monthIndex(entry.month) - rules.recentlyReleasedInmate.monthsEndingOnFirstDay);
-    if (person.releasedFrom >= `${windowStart}-01` && person.releasedFrom <= firstDay) {
+    // Deemed when the person was an inmate at any point in the 3 months ending on the first day of the month
+    // (42 CFR 435.553(b)), or for part of the month itself (435.553(a)(4) with 435.554(c)(9)). A release after the
+    // month ends says the person was an inmate at some time before it, but not whether that time reached this month.
+    const windowStart = `${monthFromIndex(monthIndex(entry.month) - rules.recentlyReleasedInmate.monthsEndingOnFirstDay)}-01`;
+    const lastDay = `${monthFromIndex(monthIndex(entry.month) + 1)}-01`;
+    if (person.releasedFrom >= windowStart && person.releasedFrom < lastDay) {
       return { ...base, status: 'deemed_met', metBy: 'recently_released_inmate', citation: rules.recentlyReleasedInmate.citation };
     }
+    if (person.releasedFrom >= lastDay) inmateUnknown = true;
   }
   let hardshipUnknown = false;
   for (const code of hardships) {
@@ -137,6 +143,7 @@ function evaluateMonth(entry, person, rules, row) {
     ...(person.seasonalWorker === null ? ['seasonalWorker'] : []),
     ...(person.seasonalWorker === true && person.sixMonthAverage === null ? ['sixMonthAverageIncomeCents'] : []),
     ...(hardshipUnknown ? ['the jurisdiction\'s election of the claimed hardship option (42 CFR 435.555)'] : []),
+    ...(inmateUnknown ? ['whether the person was an inmate of a public institution in or just before this month'] : []),
   ];
   if (missing.length > 0) return { ...base, status: 'unknown', missing, hours: total };
   return {
@@ -206,12 +213,17 @@ export function checkMedicaidCommunityEngagement(input, rules) {
   if (input.releasedFromPublicInstitutionOn !== undefined && input.releasedFromPublicInstitutionOn !== null && !isRealDate(input.releasedFromPublicInstitutionOn)) {
     refuse('releasedFromPublicInstitutionOn must be a date written YYYY-MM-DD, or left out.');
   }
+  if (input.reviewPeriodStart !== undefined && (input.checkType !== 'renewal' || typeof input.reviewPeriodStart !== 'string'
+    || !MONTH.test(input.reviewPeriodStart) || input.reviewPeriodStart >= checkMonth)) {
+    refuse('reviewPeriodStart is for renewals only: the first month of the review period, YYYY-MM, before renewalMonth.');
+  }
   const months = input.months ?? [];
   if (!Array.isArray(months) || months.length > 36) refuse('months must be a list of at most 36 months.');
   const seen = new Set();
   for (const entry of months) {
     if (typeof entry?.month !== 'string' || !MONTH.test(entry.month)) refuse('each months entry needs a month written YYYY-MM.');
     if (seen.has(entry.month)) refuse(`The month ${entry.month} appears twice.`);
+    if (input.reviewPeriodStart && entry.month < input.reviewPeriodStart) refuse(`The month ${entry.month} is before reviewPeriodStart ${input.reviewPeriodStart}.`);
     if (entry.month >= checkMonth) refuse(`months must come before the ${input.checkType === 'applicant' ? 'application' : 'renewal'} month ${checkMonth}.`);
     seen.add(entry.month);
   }
@@ -226,6 +238,10 @@ export function checkMedicaidCommunityEngagement(input, rules) {
     lookBack: { applicantMonths: row.applicantLookBackMonths, beneficiaryMonths: row.beneficiaryMonths, citation: `${rules.lookBack.applicantMonths.citation}; ${rules.lookBack.beneficiaryMonths.citation}` },
     goodFaithExemption: { through: row.goodFaithExemptionThrough, latestEnd: rules.goodFaithExemption.latestEnd, citation: rules.goodFaithExemption.citation },
   };
+  if (`${checkMonth}-01` < row.startDate && !row.startDateRecorded) {
+    return { ...common, status: 'unknown', months: [], reasons: [{ code: 'start_date', citation: rules.startDate.citation }],
+      notes: [`No primary source records whether ${row.code} started before ${row.startDate}, the latest start date; a jurisdiction may start earlier.`] };
+  }
   if (`${checkMonth}-01` < row.startDate) {
     return { ...common, status: 'not_in_effect', reasons: [{ code: 'start_date', citation: `${rules.startDate.citation}; ${row.source}` }], months: [] };
   }
@@ -262,12 +278,16 @@ export function checkMedicaidCommunityEngagement(input, rules) {
   } else {
     const metCount = evaluated.filter((item) => item.status === 'met' || item.status === 'deemed_met').length;
     const unknownCount = evaluated.filter((item) => item.status === 'unknown').length;
+    // Months of the review period that are not listed are unknown; without reviewPeriodStart the period is unknown too.
+    const unlisted = input.reviewPeriodStart ? monthIndex(checkMonth) - monthIndex(input.reviewPeriodStart) - evaluated.length : Infinity;
+    const open = unknownCount + unlisted;
+    if (!input.reviewPeriodStart) notes.push('Give reviewPeriodStart (the first month since the last determination) so months not listed can be counted; until then they are unknown.');
     const needed = row.beneficiaryMonths;
     if (needed === null) {
-      status = metCount === 0 && unknownCount === 0 ? 'not_met' : 'unknown';
+      status = metCount === 0 && open === 0 ? 'not_met' : 'unknown';
       notes.push(`No primary source records how many months ${row.code} requires at renewal.`);
     } else if (metCount >= needed) status = 'met';
-    else status = metCount + unknownCount >= needed ? 'unknown' : 'not_met';
+    else status = metCount + open >= needed ? 'unknown' : 'not_met';
   }
   if (person.unknown) {
     status = status === 'met' ? 'met' : 'unknown';

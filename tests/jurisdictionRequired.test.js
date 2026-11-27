@@ -41,7 +41,7 @@ test('the 48 states and DC are served; Alaska, Hawaii, Guam and the Virgin Islan
     for (const [name, args] of [['snap_limits', { householdSize: 4 }], ['snap_benefit', { householdSize: 4 }], ['abawd_status', { age: 40, months: [{ month: '2026-01' }] }]]) {
       const refused = call(name, { ...args, jurisdiction: code });
       assert.equal(refused.isError, true, `${name} ${code}`);
-      assert.match(refused.content[0].text, NOT_LOADED, `${name} ${code}`);
+      assert.match(refused.content[0].text, name === 'abawd_status' ? /own time-limit provisions/ : NOT_LOADED, `${name} ${code}`);
       assert.match(refused.content[0].text, /I cannot confirm that/);
     }
   }
