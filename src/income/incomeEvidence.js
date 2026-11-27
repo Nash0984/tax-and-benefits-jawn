@@ -234,6 +234,30 @@ export function validateIncomeExtractionCandidate(value, { documentCount = 20 } 
   return { schemaVersion: value.schemaVersion, items };
 }
 
+// Each extracted pay item as a monthly figure, through the same conversion payroll sources and the MCP tool use
+// (7 CFR 273.10(c)(2)(i): weekly times 4.3, every two weeks times 2.15). An unknown frequency, or pay too large to
+// convert exactly, stays unknown. Every figure is unconfirmed: a caseworker confirms the monthly amount before it counts.
+export function monthlyEquivalentsForCandidate(candidate, method = 'federal_multipliers') {
+  return candidate.items.map((item) => {
+    let converted;
+    try {
+      converted = convertIncomeToMonthly({ amountCents: item.grossPayCents, payFrequency: item.payFrequency, method });
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      converted = { status: 'unknown', monthlyCents: null, monthlyWholeDollars: null, method,
+        reason: 'The pay is too large to convert to a monthly amount exactly.' };
+    }
+    return { documentIndex: item.documentIndex, payFrequency: item.payFrequency, ...converted, confirmed: false };
+  });
+}
+
+// The amount one item is compared with the report by: a monthly item by its exact cents, an item paid by the week,
+// two weeks or half month by its converted whole dollars. Null when the item could not be converted.
+export function comparableMonthlyCents(item, figure) {
+  if (figure.status !== 'converted') return null;
+  return item.payFrequency === 'monthly' ? BigInt(item.grossPayCents) : BigInt(figure.monthlyWholeDollars) * 100n;
+}
+
 // Model facts are never independently verified. These symbolic checks can find
 // contradictions, but even a matching candidate must be confirmed by a worker.
 export function evaluateExtractionCandidate(
@@ -252,23 +276,24 @@ export function evaluateExtractionCandidate(
     }
     periods.set(key, item.grossPayCents);
   }
-  const singleMonthly = candidate.items.length === 1 && candidate.items[0].payFrequency === 'monthly';
+  const monthlyEquivalents = monthlyEquivalentsForCandidate(candidate);
+  // One item, of any known frequency, is compared with the report after conversion. Several items need a caseworker.
+  const single = candidate.items.length === 1 ? comparableMonthlyCents(candidate.items[0], monthlyEquivalents[0]) : null;
   const reportedCents = Number.isSafeInteger(reportedMonthlyIncome) && reportedMonthlyIncome >= 0
     && reportedMonthlyIncome <= maximumMonthlyAmount ? BigInt(reportedMonthlyIncome) * 100n : null;
-  const amountMatches = singleMonthly
-    ? reportedCents !== null && BigInt(candidate.items[0].grossPayCents) === reportedCents
-    : null;
+  const amountMatches = single === null ? null : reportedCents !== null && single === reportedCents;
   const amountWithinPolicy = Number.isSafeInteger(reportedMonthlyIncome)
     && reportedMonthlyIncome >= 0 && reportedMonthlyIncome <= maximumMonthlyAmount
-    && candidate.items.every((item) => item.payFrequency !== 'monthly'
-      || BigInt(item.grossPayCents) <= BigInt(maximumMonthlyAmount) * 100n);
+    && candidate.items.every((item, index) => item.payFrequency === 'unknown'
+      || (monthlyEquivalents[index].status === 'converted'
+        && BigInt(monthlyEquivalents[index].monthlyCents) <= BigInt(maximumMonthlyAmount) * 100n));
   const checks = [
     { id: 'candidate_facts_present', passed: candidate.items.length > 0 },
     { id: 'unique_period_evidence', passed: !duplicatePeriod },
     { id: 'consistent_period_amounts', passed: !contradictoryPeriod },
     { id: 'income_amount_within_policy_limit', passed: amountWithinPolicy },
     { id: 'known_pay_frequency', passed: candidate.items.length > 0 && candidate.items.every((item) => item.payFrequency !== 'unknown') },
-    ...(singleMonthly ? [{ id: 'reported_amount_match', passed: amountMatches }] : []),
+    ...(single !== null ? [{ id: 'reported_amount_match', passed: amountMatches }] : []),
     { id: 'human_confirmation', passed: false },
   ];
   return {
@@ -279,5 +304,6 @@ export function evaluateExtractionCandidate(
         : 'extraction_candidate_requires_human_review',
     ruleVersion: policy?.id ?? SNAP_INCOME_EVIDENCE_RULE_VERSION,
     checks,
+    monthlyEquivalents,
   };
 }
