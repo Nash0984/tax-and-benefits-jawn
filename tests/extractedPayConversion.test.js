@@ -63,7 +63,7 @@ test('one weekly pay stub is compared with the report after conversion, and Z3 a
 });
 
 test('a converted amount above the agency policy limit is outside policy, and Z3 agrees', async () => {
-  const policy = { id: 'synthetic-income-policy', maximumMonthlyAmount: 2000 };
+  const policy = { id: 'sample-income-policy', maximumMonthlyAmount: 2000 };
   for (const facts of [
     { reportedMonthlyIncome: 1500, candidate: candidate(item(50000, 'weekly')) }, // $2,150 a month after conversion
     { reportedMonthlyIncome: 1500, candidate: candidate(item(Number.MAX_SAFE_INTEGER, 'weekly')) }, // cannot be converted
@@ -78,8 +78,8 @@ test('a converted amount above the agency policy limit is outside policy, and Z3
 
 test('a weekly pay stub read from a document reaches the caseworker converted, and counts only after confirmation', async (t) => {
   const adapter = {
-    id: 'synthetic-vision', displayName: 'Synthetic Vision Provider', capabilities: ['vision', 'structured-output'],
-    tasks: ['income_extraction'], validateModelId: (modelId) => modelId === 'synthetic-vision-v1',
+    id: 'sample-vision', displayName: 'Sample Vision Provider', capabilities: ['vision', 'structured-output'],
+    tasks: ['income_extraction'], validateModelId: (modelId) => modelId === 'sample-vision-v1',
     generate: async () => { throw new Error('This extraction-only adapter must not run general generation.'); },
     extractIncomeEvidence: async () => candidate(item(25582, 'weekly')), // 255.82 x 4.3 = 1100.026, so $1,100 a month
   };
@@ -88,14 +88,14 @@ test('a weekly pay stub read from a document reaches the caseworker converted, a
   const owner = await app.signIn('tester');
   const configured = await app.call('/api/admin/ai-provider-settings', { method: 'PUT', as: owner.cookie, body: {
     revision: 0, enabled: true, clientReference: null,
-    profiles: [{ profileId: 'income-vision', providerId: 'synthetic-vision', modelId: 'synthetic-vision-v1', enabled: true }],
+    profiles: [{ profileId: 'income-vision', providerId: 'sample-vision', modelId: 'sample-vision-v1', enabled: true }],
     taskRoutes: { explanation: null, document_assistance: null, income_extraction: 'income-vision', translation: null },
   } });
   assert.equal(configured.status, 200, configured.text);
   const applicant = await app.applicantSession('4826');
   const consent = await app.incomeConsent('4826', 'uploaded_document', applicant.cookie);
   assert.equal((await app.call('/api/applications/4826/documents', { method: 'POST', as: applicant.cookie, rawBody: PNG,
-    headers: { 'x-file-name': 'synthetic-test.png', 'x-income-consent-id': consent.json.consentId } })).status, 201);
+    headers: { 'x-file-name': 'sample-test.png', 'x-income-consent-id': consent.json.consentId } })).status, 201);
   const sent = await app.call('/api/applications/4826/income', { method: 'POST', as: applicant.cookie,
     body: { method: 'pay_statement', consentId: consent.json.consentId } });
   assert.equal(sent.status, 201, sent.text);

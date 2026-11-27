@@ -61,7 +61,7 @@ describe('case page routes', () => {
     const huge = await app.call(`/api/cases/${id}/household`, { method: 'PATCH', body: { unearnedIncome: Number.MAX_SAFE_INTEGER } });
     assert.equal(huge.status, 200, 'with no earned income yet the total still fits');
     const confirm = await app.call(`/api/cases/${id}/income/confirm`, { method: 'POST', body: {
-      amount: 900, periodStart: '2026-10-01', periodEnd: '2026-10-31', evidenceAttested: true, resolutionNote: 'Synthetic source evidence establishes the reviewed amount.',
+      amount: 900, periodStart: '2026-10-01', periodEnd: '2026-10-31', evidenceAttested: true, resolutionNote: 'Sample source evidence establishes the reviewed amount.',
     } });
     assert.equal(confirm.status, 400, confirm.text);
     assert.equal(confirm.json.error, 'invalid_value');
