@@ -335,8 +335,8 @@ test('each new SNAP interview files and reviews against its own exact, immutable
     assert.equal(filed.programCode, `${state.toLowerCase()}_snap`);
     assert.deepEqual(filed.residentInterview, personCase.residentInterview);
     assert.equal(filed.intakePolicy.packageHash, filed.package.hash);
-    assert.equal(filed.intakePolicy.federal.hash, db.prepare('SELECT reference_hash FROM federal_snap_screening_references WHERE id=?')
-      .get(filed.intakePolicy.federal.id).reference_hash);
+    assert.equal(filed.intakePolicy.federal.hash, db.prepare(`SELECT reference_hash FROM federal_snap_screening_reference_versions
+      WHERE id=? ORDER BY sequence DESC LIMIT 1`).get(filed.intakePolicy.federal.id).reference_hash);
     assert.equal(filed.intakePolicy.jurisdiction.hash, db.prepare('SELECT snapshot_hash FROM jurisdiction_income_sources WHERE agency_id=? AND snapshot_id=?')
       .get(agency, policyId).snapshot_hash);
     assert.equal(filed.intakePolicy.ruleSetHash, evidenceHash(filed.intakePolicy.ruleSet));

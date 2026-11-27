@@ -10,19 +10,38 @@ const unavailable = () => new AppError(
 );
 const digest = (value) => createHash('sha256').update(value).digest('hex');
 
-// Import the existing, cited rules-as-code data as immutable public reference
-// versions. Screening resolves the data from SQLite, not from source files.
+// Import the cited rules-as-code data as an append-only list of immutable
+// versions, as programReferenceReleaseJournal.js does for program references.
+// A rule file whose content changes is appended under the same id with a new
+// hash and a higher sequence; earlier versions stay readable by their hash, so
+// a filing that pinned one can still be checked. Screening reads the highest
+// sequence of each id. Every read and every load checks the stored hash.
+const VERSIONS = 'federal_snap_screening_reference_versions';
+const LEGACY = 'federal_snap_screening_references';
+
 export function createFederalSnapScreeningReferenceStore(db, packages = []) {
-  db.exec(`CREATE TABLE IF NOT EXISTS federal_snap_screening_references (
-    id TEXT PRIMARY KEY,
+  db.exec(`CREATE TABLE IF NOT EXISTS ${VERSIONS} (
+    sequence INTEGER PRIMARY KEY,
+    id TEXT NOT NULL,
     effective_from TEXT NOT NULL,
     effective_to TEXT NOT NULL,
     reference_json TEXT NOT NULL CHECK (json_valid(reference_json)),
     reference_hash TEXT NOT NULL
-  ) STRICT`);
-  const prior = db.prepare('SELECT * FROM federal_snap_screening_references WHERE id = ?');
-  const insert = db.prepare('INSERT INTO federal_snap_screening_references VALUES (?, ?, ?, ?, ?)');
+  ) STRICT;
+  CREATE INDEX IF NOT EXISTS ${VERSIONS}_id ON ${VERSIONS}(id, sequence DESC);`);
+  const legacy = db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(LEGACY);
+  const latest = db.prepare(`SELECT * FROM ${VERSIONS} WHERE id = ? ORDER BY sequence DESC LIMIT 1`);
+  const insert = db.prepare(`INSERT INTO ${VERSIONS}(id, effective_from, effective_to, reference_json, reference_hash)
+    VALUES (?, ?, ?, ?, ?)`);
+  const intact = (row) => digest(row.reference_json) === row.reference_hash;
   withTransaction(db, () => {
+    // Databases made before versioning hold one row per id. Keep that row as
+    // the first version so filings that pinned its hash stay checkable.
+    if (legacy) {
+      db.exec(`INSERT INTO ${VERSIONS}(id, effective_from, effective_to, reference_json, reference_hash)
+        SELECT l.id, l.effective_from, l.effective_to, l.reference_json, l.reference_hash FROM ${LEGACY} l
+        WHERE NOT EXISTS (SELECT 1 FROM ${VERSIONS} v WHERE v.id = l.id) ORDER BY l.rowid`);
+    }
     for (const rule of packages.filter(({ program }) => sameCode(program, 'SNAP'))) {
       if (validateRuleSet(rule).length || !rule.sources.every(({ title, url }) => {
         try { return typeof title === 'string' && Boolean(title) && new URL(url).protocol === 'https:'; }
@@ -33,23 +52,32 @@ export function createFederalSnapScreeningReferenceStore(db, packages = []) {
         grossMonthlyIncomeLimit: rule.grossMonthlyIncomeLimit, sources: rule.sources,
       });
       const hash = digest(reference);
-      const row = prior.get(rule.id);
-      if (row && (row.reference_hash !== hash || digest(row.reference_json) !== hash)) {
-        throw new TypeError('A federal screening reference changed without a new version.');
-      }
-      if (!row) insert.run(rule.id, rule.effective.from, rule.effective.to, reference, hash);
+      const row = latest.get(rule.id);
+      if (row && !intact(row)) throw new TypeError('A stored federal screening reference failed its integrity check.');
+      if (!row || row.reference_hash !== hash) insert.run(rule.id, rule.effective.from, rule.effective.to, reference, hash);
     }
   });
-  const select = db.prepare(`SELECT r.reference_json, r.reference_hash FROM federal_snap_screening_references r
-    WHERE effective_from <= ? AND effective_to >= ?
+  const select = db.prepare(`SELECT r.reference_json, r.reference_hash FROM ${VERSIONS} r
+    WHERE r.sequence IN (SELECT max(sequence) FROM ${VERSIONS} GROUP BY id)
+      AND effective_from <= ? AND effective_to >= ?
       AND EXISTS (SELECT 1 FROM json_each(r.reference_json, '$.stateCodes') WHERE upper(value) = upper(?))
     LIMIT 2`);
-  return (jurisdiction, date) => {
+  const byHash = db.prepare(`SELECT reference_json, reference_hash FROM ${VERSIONS}
+    WHERE id = ? AND reference_hash = ? ORDER BY sequence DESC LIMIT 1`);
+  const read = (jurisdiction, date) => {
     const rows = select.all(date, date, jurisdiction);
     if (rows.length === 0) return null;
-    if (rows.length > 1 || digest(rows[0].reference_json) !== rows[0].reference_hash) throw unavailable();
+    if (rows.length > 1 || !intact(rows[0])) throw unavailable();
     return JSON.parse(rows[0].reference_json);
   };
+  // The exact version a filing pinned, current or not.
+  read.version = (id, hash) => {
+    const row = byHash.get(id, hash);
+    if (!row) return null;
+    if (!intact(row)) throw unavailable();
+    return JSON.parse(row.reference_json);
+  };
+  return read;
 }
 
 export function createJurisdictionSnapScreeningReferenceReader(db, agencyId, jurisdictionCode) {
