@@ -45,6 +45,7 @@ import { createResidentAccounts } from '../resident/residentAccounts.js';
 import { createBenefitInterviewService } from '../resident/benefitInterviewService.js';
 import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
+import { checkAbawdRulePeriods } from '../partners/abawdRules.js';
 import { createAgencyProfile } from '../eligibility/agencyProfile.js';
 import { createLegacyAgencyProfile } from '../eligibility/agencyRuntime.js';
 import { createAgencyBranding } from '../branding/agencyBranding.js';
@@ -183,7 +184,7 @@ export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute
 
 export function createServer({
   db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null,
-  developmentPreviewStorage = null, ruleSets, abawdRules, partnerApiSpec,
+  developmentPreviewStorage = null, ruleSets, abawdRules, abawdEarlierRules = [], partnerApiSpec,
   options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {},
   partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode,
   communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null,
@@ -377,7 +378,9 @@ export function createServer({
       db: input.db,
       documentStore: input.documentStore,
       partnerRules,
-      rulesContext: { clock, snapRuleSets: selectedRuleSets, abawdRules: partnerRules },
+      // Earlier ABAWD rule files answer months before the agency's current file; the current file stays the partner rules.
+      rulesContext: { clock, snapRuleSets: selectedRuleSets, abawdRules: partnerRules,
+        abawdRulePeriods: partnerRules ? checkAbawdRulePeriods([...abawdEarlierRules, partnerRules]) : null },
       jurisdictionIncomeRules,
       cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, jurisdictionIncomeRules, clock }),
       partners: partnerService,

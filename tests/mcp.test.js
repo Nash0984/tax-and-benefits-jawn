@@ -151,7 +151,7 @@ test('abawd_rules: every exemption now carries a verified citation', () => {
   assert.equal(result.isError, false);
   const data = result.structuredContent;
   assert.equal(data.ruleSetId, 'abawd-pl119-21');
-  assert.equal(data.exemptions.length, 7);
+  assert.equal(data.exemptions.length, 10); // unemployment compensation, TANF work and 30 hours a week added 2026-11-27
   assert.ok(data.exemptions.every((entry) => entry.citation));
   assert.deepEqual(data.exemptions.filter((entry) => !entry.verified).map((entry) => entry.code), []);
   assert.match(result.content[0].text, /indian: .*1603\(28\).*citation verified/);
@@ -340,4 +340,68 @@ test('abawd_status: refuses bad input without guessing', () => {
     assert.equal(result.isError, true, JSON.stringify(args));
     assert.match(result.content[0].text, /Invalid input/);
   }
+});
+
+test('abawd_status: months more than 36 months apart are refused, so short months are never counted across periods', () => {
+  const result = call('abawd_status', { age: 40, months: [{ month: '2020-01' }, { month: '2023-02' }, { month: '2026-11' }] });
+  assert.equal(result.isError, true);
+  assert.match(result.content[0].text, /36-month period/);
+  const fixed = call('abawd_status', { age: 40, periodStart: '2024-01', months: [{ month: '2027-01' }] });
+  assert.equal(fixed.isError, true, 'a fixed clock period runs 2024-01 to 2026-12');
+  assert.match(fixed.content[0].text, /2024-01 to 2026-12/);
+});
+
+test('abawd_status: the 2025 law applies only from 2025-07-04; earlier months use the Fiscal Responsibility Act rules', () => {
+  const data = call('abawd_status', {
+    age: 40,
+    months: [
+      { month: '2024-03', exemptions: ['veteran'] },
+      { month: '2025-08', exemptions: ['veteran'] },
+    ],
+  }).structuredContent;
+  assert.deepEqual(data.months.map((m) => [m.month, m.status, m.ruleSetId]), [
+    ['2024-03', 'exempt', 'abawd-pl118-5'],
+    ['2025-08', 'short', 'abawd-pl119-21'],
+  ]);
+  assert.equal(data.months[1].ignoredRemoved[0].code, 'veteran');
+});
+
+test('abawd_status: the age band follows each month (52 until 2024-09, 54 until 2025-07-03, 64 after)', () => {
+  const data = call('abawd_status', { age: 53, months: [{ month: '2024-09' }, { month: '2024-10' }, { month: '2025-08' }] }).structuredContent;
+  assert.deepEqual(data.months.map((m) => m.status), ['not_subject', 'short', 'short']);
+  const sixty = call('abawd_status', { age: 60, months: [{ month: '2024-03' }, { month: '2025-08' }] }).structuredContent;
+  assert.deepEqual(sixty.months.map((m) => m.status), ['not_subject', 'short']);
+});
+
+test('abawd_status: a birth month gives the age month by month', () => {
+  const data = call('abawd_status', { birthMonth: '1961-03', months: [{ month: '2026-02' }, { month: '2026-03' }] }).structuredContent;
+  assert.deepEqual(data.months.map((m) => [m.status, m.age]), [['short', 64], ['not_subject', 65]]);
+  assert.equal(call('abawd_status', { age: 40, birthMonth: '1961-03', months: [{ month: '2026-02' }] }).isError, true);
+});
+
+test('abawd_status: a month before 2023-09-01 has no rule file and is unknown', () => {
+  const data = call('abawd_status', { age: 40, months: [{ month: '2023-08', hours: 0 }, { month: '2023-09', hours: 0 }] }).structuredContent;
+  assert.deepEqual(data.months.map((m) => m.status), ['unknown', 'short']);
+  assert.equal(data.unknownMonths, 1);
+});
+
+test('abawd_status: unemployment compensation, TANF work, 30 hours a week and workfare count', () => {
+  const data = call('abawd_status', {
+    age: 40,
+    months: [
+      { month: '2026-01', exemptions: ['unemployment_compensation'] },
+      { month: '2026-02', exemptions: ['tanf_work_compliance'] },
+      { month: '2026-03', exemptions: ['employed_30_hours'] },
+      { month: '2026-04', hours: 0, workfareCompliant: true },
+    ],
+  }).structuredContent;
+  assert.deepEqual(data.months.map((m) => m.status), ['exempt', 'exempt', 'exempt', 'met']);
+  assert.ok(data.citations.some((c) => c.citation.includes('273.24(a)(1)(iv)')));
+  assert.equal(data.shortMonths, 0);
+});
+
+test('abawd_status: an exemption that is not in force that month is ignored with a note, not an error', () => {
+  const data = call('abawd_status', { age: 40, months: [{ month: '2024-05', exemptions: ['indian'] }] }).structuredContent;
+  assert.equal(data.months[0].status, 'short');
+  assert.equal(data.months[0].notInForce[0], 'indian');
 });

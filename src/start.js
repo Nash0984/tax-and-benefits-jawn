@@ -83,6 +83,7 @@ const ieeAdapterRegistry = createIeeAdapterRegistry({
 });
 const employerRecords = createEmployerRecordSource(readJsonFile('sample', 'employer-records.json'));
 const partnerRuleSet = checkAbawdRules(readJsonFile('rules', 'abawd', 'abawd-pl119-21.json'));
+const abawdEarlierRules = [checkAbawdRules(readJsonFile('rules', 'abawd', 'abawd-pl118-5.json'))];
 const partnerRuleSets = new Map([[partnerRuleSet.id, partnerRuleSet]]);
 const neutralHostnames = [...new Set([...agencyRuntime.neutralHostnames, ...(previewHostname ? [previewHostname] : [])])];
 
@@ -137,7 +138,7 @@ const application = createServer({
   tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
   developmentPreviewStorage: createDevelopmentPreviewStorage({ db: platformDb }),
   vitaScreening,
-  ruleSets, abawdRules: partnerRuleSet,
+  ruleSets, abawdRules: partnerRuleSet, abawdEarlierRules,
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,

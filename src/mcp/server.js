@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadRuleSets } from '../calculation/snapRules.js';
-import { checkAbawdRules } from '../partners/abawdRules.js';
+import { checkAbawdRulePeriods, checkAbawdRules } from '../partners/abawdRules.js';
 import { checkMedicaidCommunityEngagementRules } from '../calculation/checkMedicaidCommunityEngagement.js';
 import { callTool, toolList } from './tools.js';
 
@@ -22,12 +22,14 @@ export function loadRules() {
   // eslint-disable-next-line security/detect-non-literal-fs-filename -- a fixed path inside the repo, never built from a request
   const abawd = JSON.parse(readFileSync(fileURLToPath(new URL('abawd/abawd-pl119-21.json', RULES_DIR)), 'utf8'));
   // eslint-disable-next-line security/detect-non-literal-fs-filename -- a fixed path inside the repo, never built from a request
+  const abawdBefore2025 = JSON.parse(readFileSync(fileURLToPath(new URL('abawd/abawd-pl118-5.json', RULES_DIR)), 'utf8'));
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- a fixed path inside the repo, never built from a request
   const medicaid = JSON.parse(readFileSync(fileURLToPath(new URL('medicaid/medicaid-community-engagement-pl119-21.json', RULES_DIR)), 'utf8'));
-  return { snapRuleSets, abawdRules: checkAbawdRules(abawd), medicaidCommunityEngagementRules: checkMedicaidCommunityEngagementRules(medicaid) };
+  return { snapRuleSets, abawdRules: checkAbawdRules(abawd), abawdRulePeriods: checkAbawdRulePeriods([abawdBefore2025, abawd]), medicaidCommunityEngagementRules: checkMedicaidCommunityEngagementRules(medicaid) };
 }
 
 export function createHandler({ clock = () => new Date(), rules = loadRules() } = {}) {
-  const context = { clock, snapRuleSets: rules.snapRuleSets, abawdRules: rules.abawdRules, medicaidCommunityEngagementRules: rules.medicaidCommunityEngagementRules };
+  const context = { clock, snapRuleSets: rules.snapRuleSets, abawdRules: rules.abawdRules, abawdRulePeriods: rules.abawdRulePeriods, medicaidCommunityEngagementRules: rules.medicaidCommunityEngagementRules };
 
   function handleRequest(id, method, params) {
     switch (method) {

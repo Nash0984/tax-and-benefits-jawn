@@ -2,6 +2,7 @@
 // A figure with no citation in the file is refused with "I cannot confirm that".
 import { calculateSnapBenefit, valueForSize, standardDeductionForSize } from '../calculation/calculateSnapBenefit.js';
 import { findRuleSet } from '../calculation/snapRules.js';
+import { abawdRulesForMonth, ageRangeForMonth } from '../partners/abawdRules.js';
 import { checkMedicaidCommunityEngagement, MedicaidInputError } from '../calculation/checkMedicaidCommunityEngagement.js';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -213,85 +214,138 @@ function listRuleSets(rawArgs, context) {
 }
 
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
+const monthNumber = (month) => Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 1;
+const monthText = (number) => `${Math.floor(number / 12)}-${String((number % 12) + 1).padStart(2, '0')}`;
 
-function monthEntry(raw, rules, index) {
+function monthEntry(raw, periods, index) {
   const entry = asObject(raw);
-  checkKeys(entry, ['month', 'hours', 'exemptions']);
+  checkKeys(entry, ['month', 'hours', 'exemptions', 'workfareCompliant']);
   const where = `months[${index}]`;
   if (typeof entry.month !== 'string' || !MONTH_PATTERN.test(entry.month)) throw new InputError(`${where}.month must be a month written YYYY-MM.`);
+  const rules = abawdRulesForMonth(periods, entry.month);
+  const maximumHours = Math.max(...periods.map((period) => period.maximumHoursInOneRecord));
   const hours = entry.hours === undefined ? 0 : entry.hours;
-  if (!Number.isInteger(hours) || hours < 0 || hours > rules.maximumHoursInOneRecord) {
-    throw new InputError(`${where}.hours must be a whole number from 0 to ${rules.maximumHoursInOneRecord}.`);
+  if (!Number.isInteger(hours) || hours < 0 || hours > maximumHours) {
+    throw new InputError(`${where}.hours must be a whole number from 0 to ${maximumHours}.`);
   }
+  if (entry.workfareCompliant !== undefined && typeof entry.workfareCompliant !== 'boolean') throw new InputError(`${where}.workfareCompliant must be true or false.`);
   const codes = entry.exemptions === undefined ? [] : entry.exemptions;
   if (!Array.isArray(codes) || codes.some((code) => typeof code !== 'string')) throw new InputError(`${where}.exemptions must be a list of exemption codes.`);
+  const known = new Set(periods.flatMap((period) => [...period.exemptions, ...period.removedExemptions].map((candidate) => candidate.code)));
   const valid = [];
   const removed = [];
+  const notInForce = [];
   for (const code of codes) {
-    const rule = rules.exemptions.find((candidate) => candidate.code === code);
-    const gone = rules.removedExemptions.find((candidate) => candidate.code === code);
+    if (!known.has(code)) throw new InputError(`${where}.exemptions has unknown code "${code}". Known codes: ${[...known].join(', ')}.`);
+    const rule = rules?.exemptions.find((candidate) => candidate.code === code);
+    const gone = rules?.removedExemptions.find((candidate) => candidate.code === code);
     if (rule) valid.push(rule);
     else if (gone) removed.push(gone);
-    else throw new InputError(`${where}.exemptions has unknown code "${code}". Known codes: ${rules.exemptions.map((candidate) => candidate.code).join(', ')}.`);
+    else notInForce.push(code);
   }
-  return { month: entry.month, hours, valid, removed };
+  return { month: entry.month, hours, valid, removed, notInForce, workfareCompliant: entry.workfareCompliant === true, rules };
 }
 
-// Month-by-month ABAWD status from hours and exemption codes the caller supplies. Every status carries the rule behind it.
-function abawdStatus(rawArgs, context) {
-  const args = asObject(rawArgs);
-  checkKeys(args, ['months', 'age']);
-  const rules = context.abawdRules;
-  const hoursCitation = rules.citations?.monthlyHoursRequired;
-  if (!hoursCitation?.citation) return fail('I cannot confirm that: the rule file gives no citation for the monthly hours requirement.', { ruleSetId: rules.id });
-  if (!Array.isArray(args.months) || args.months.length < 1 || args.months.length > rules.periodMonths) {
-    throw new InputError(`months must list 1 to ${rules.periodMonths} months.`);
+function ageInput(args) {
+  if (args.age !== undefined && args.birthMonth !== undefined) throw new InputError('Give age or birthMonth, not both.');
+  if (args.birthMonth !== undefined) {
+    if (typeof args.birthMonth !== 'string' || !MONTH_PATTERN.test(args.birthMonth)) throw new InputError('birthMonth must be a month written YYYY-MM.');
+    // A person reaches each age in their birth month, so the age band changes that month (FNS and state guidance apply 65 "from the month" of the birthday).
+    return (month) => Math.floor((monthNumber(month) - monthNumber(args.birthMonth)) / 12);
   }
   const age = args.age === undefined ? null : whole(args, 'age', 0, 120);
-  const entries = args.months.map((raw, index) => monthEntry(raw, rules, index));
+  return () => age;
+}
+
+// Month-by-month ABAWD status from hours and exemption codes the caller supplies. Each month uses the rule file in force
+// on its first day, so the 2025 law applies only from its 2025-07-04 enactment. Every status carries the rule behind it.
+function abawdStatus(rawArgs, context) {
+  const args = asObject(rawArgs);
+  checkKeys(args, ['months', 'age', 'birthMonth', 'periodStart']);
+  const periods = context.abawdRulePeriods ?? [context.abawdRules];
+  const current = context.abawdRules;
+  const hoursCitation = current.citations?.monthlyHoursRequired;
+  if (!hoursCitation?.citation) return fail('I cannot confirm that: the rule file gives no citation for the monthly hours requirement.', { ruleSetId: current.id });
+  const periodMonths = current.periodMonths;
+  if (!Array.isArray(args.months) || args.months.length < 1 || args.months.length > periodMonths) {
+    throw new InputError(`months must list 1 to ${periodMonths} months.`);
+  }
+  const ageFor = ageInput(args);
+  const entries = args.months.map((raw, index) => monthEntry(raw, periods, index));
   const seen = new Set();
   for (const entry of entries) {
     if (seen.has(entry.month)) throw new InputError(`The month ${entry.month} appears twice.`);
     seen.add(entry.month);
   }
   entries.sort((a, b) => (a.month < b.month ? -1 : 1));
+  // The limit is 3 countable months in one 36-month period. The agency measures it with a fixed or a rolling clock
+  // (7 CFR 273.24(b)(3)); either way, months more than 36 months apart are never counted together.
+  let window;
+  if (args.periodStart !== undefined) {
+    if (typeof args.periodStart !== 'string' || !MONTH_PATTERN.test(args.periodStart)) throw new InputError('periodStart must be a month written YYYY-MM.');
+    window = { from: args.periodStart, to: monthText(monthNumber(args.periodStart) + periodMonths - 1), clock: 'fixed' };
+    const outside = entries.find((entry) => entry.month < window.from || entry.month > window.to);
+    if (outside) throw new InputError(`The month ${outside.month} is outside the fixed 36-month period ${window.from} to ${window.to}.`);
+  } else {
+    window = { from: entries[0].month, to: entries.at(-1).month, clock: 'rolling' };
+    if (monthNumber(window.to) - monthNumber(window.from) >= periodMonths) {
+      throw new InputError(`The months ${window.from} and ${window.to} do not fall in one 36-month period. Ask about one period at a time.`);
+    }
+  }
 
-  const ageCitation = rules.citations?.ageRange;
-  const outsideAge = age !== null && (age < rules.ageRange.min || age > rules.ageRange.max);
   const citations = new Map();
   const cite = (item, citation, verified) => citations.set(`${item}|${citation}`, { item, citation, verified: verified === true });
+  const notes = ['A short month counts toward the time limit only if the person received SNAP that month. The agency decides that from the case file.'];
   const months = entries.map((entry) => {
-    const base = { month: entry.month, hours: entry.hours };
-    const ignoredRemoved = entry.removed.map((gone) => ({ code: gone.code, removedBy: gone.removedBy }));
+    const age = ageFor(entry.month);
+    const base = { month: entry.month, hours: entry.hours, ...(age === null ? {} : { age }) };
+    const rules = entry.rules;
+    if (!rules) return { ...base, status: 'unknown', ruleSetId: null, reason: `No rule file here covers ${entry.month}. I cannot confirm that.` };
+    const withRule = { ...base, ruleSetId: rules.id, ignoredRemoved: entry.removed.map((gone) => ({ code: gone.code, removedBy: gone.removedBy })), notInForce: entry.notInForce };
     for (const gone of entry.removed) cite(`removedExemptions.${gone.code}`, gone.removedBy, gone.verified);
-    if (outsideAge) {
+    const band = ageRangeForMonth(rules, entry.month);
+    const ageCitation = rules.citations?.ageRange;
+    if (age !== null && (age < band.min || age > band.max)) {
       cite('ageRange', ageCitation?.citation ?? 'none', ageCitation?.verified);
-      return { ...base, status: 'not_subject', reason: `Age ${age} is outside the ${rules.ageRange.min} to ${rules.ageRange.max} band.`, ignoredRemoved };
+      return { ...withRule, status: 'not_subject', reason: `Age ${age} is outside the ${band.min} to ${band.max} band in ${entry.month}.` };
     }
     if (entry.valid.length > 0) {
       for (const rule of entry.valid) cite(`exemptions.${rule.code}`, rule.citation, rule.verified);
-      return { ...base, status: 'exempt', exemptions: entry.valid.map((rule) => ({ code: rule.code, citation: rule.citation, verified: rule.verified === true })), ignoredRemoved };
+      return { ...withRule, status: 'exempt', exemptions: entry.valid.map((rule) => ({ code: rule.code, citation: rule.citation, verified: rule.verified === true })) };
     }
-    cite('monthlyHoursRequired', hoursCitation.citation, hoursCitation.verified);
-    return { ...base, status: entry.hours >= rules.monthlyHoursRequired ? 'met' : 'short', hoursRequired: rules.monthlyHoursRequired, ignoredRemoved };
+    if (entry.workfareCompliant && rules.workfare) {
+      cite('workfare', rules.workfare.citation, rules.workfare.verified);
+      return { ...withRule, status: 'met', metBy: 'workfare', citation: rules.workfare.citation };
+    }
+    const required = rules.citations.monthlyHoursRequired;
+    cite('monthlyHoursRequired', required.citation, required.verified);
+    return { ...withRule, status: entry.hours >= rules.monthlyHoursRequired ? 'met' : 'short', hoursRequired: rules.monthlyHoursRequired };
   });
   const shortMonths = months.filter((item) => item.status === 'short').length;
-  const notes = ['A short month counts toward the time limit only if the person received SNAP that month. The state decides that from the case file.'];
-  if (age !== null && age === rules.ageRange.max + 1) notes.push(`Age ${age} is a rule-file open question: ${rules.verification?.openItems?.[0] ?? 'see the rule file'}`);
-  if (months.some((item) => item.ignoredRemoved.length > 0)) notes.push('Removed exemptions were ignored. They no longer exempt anyone after Pub. L. 119-21.');
+  const unknownMonths = months.filter((item) => item.status === 'unknown').length;
+  if (months.some((item) => item.age === current.ageRange.max + 1 && item.ruleSetId === current.id)) {
+    notes.push(`Age ${current.ageRange.max + 1} is a rule-file open question: ${current.verification?.openItems?.[0] ?? 'see the rule file'}`);
+  }
+  if (months.some((item) => item.ignoredRemoved?.length > 0)) notes.push('Removed exemptions were ignored. They no longer exempt anyone after Pub. L. 119-21.');
+  if (months.some((item) => item.notInForce?.length > 0)) notes.push('Some exemption codes were not in force in the month given and were ignored.');
+  if (entries.some((entry) => entry.month === '2025-07')) notes.push('Pub. L. 119-21 was enacted on 2025-07-04, mid-month. July 2025 uses the rules in force on its first day.');
+  if (unknownMonths > 0) notes.push(`${unknownMonths} month(s) fall outside every rule file here, so they are unknown.`);
   const list = [...citations.values()];
   if (list.some((entry) => entry.verified === false)) notes.push('Citation not yet verified for entries marked in the citations list. Check them against the statute text before relying on them.');
-  const label = { met: 'met the hours', short: 'short of the hours', exempt: 'exempt', not_subject: 'not subject to the time limit' };
+  const label = { met: 'met the hours', short: 'short of the hours', exempt: 'exempt', not_subject: 'not subject to the time limit', unknown: 'unknown' };
   const text = [
-    `ABAWD status for ${months.length} ${months.length === 1 ? 'month' : 'months'}, rule set ${rules.id}:`,
+    `ABAWD status for ${months.length} ${months.length === 1 ? 'month' : 'months'} in one ${periodMonths}-month period (${window.clock} clock, ${window.from} to ${window.to}):`,
     ...months.map((item) => {
-      const why = item.status === 'exempt' ? item.exemptions.map((x) => `${x.code} [${x.citation}]`).join('; ') : item.status === 'not_subject' ? item.reason : `${item.hours} of ${rules.monthlyHoursRequired} hours [${hoursCitation.citation}]`;
-      return `- ${item.month}: ${label[item.status]} (${why})`;
+      const why = item.status === 'exempt' ? item.exemptions.map((x) => `${x.code} [${x.citation}]`).join('; ')
+        : item.status === 'not_subject' || item.status === 'unknown' ? item.reason
+          : item.metBy === 'workfare' ? `workfare [${item.citation}]`
+            : `${item.hours} of ${item.hoursRequired} hours`;
+      return `- ${item.month}: ${label[item.status]} (${why}${item.ruleSetId ? `; rule set ${item.ruleSetId}` : ''})`;
     }),
-    `Short months: ${shortMonths} of ${rules.countableMonthsAllowed} countable months allowed in ${rules.periodMonths} (${rules.citations?.countableMonthsAllowed?.citation ?? 'no citation'}).`,
+    `Short months: ${shortMonths} of ${current.countableMonthsAllowed} countable months allowed in ${periodMonths} (${current.citations?.countableMonthsAllowed?.citation ?? 'no citation'}).`,
     ...notes,
   ].join('\n');
-  return { text, structured: { ruleSetId: rules.id, age, months, shortMonths, countableMonthsAllowed: rules.countableMonthsAllowed, periodMonths: rules.periodMonths, notes, citations: list } };
+  return { text, structured: { ruleSetId: current.id, window, months, shortMonths, unknownMonths, countableMonthsAllowed: current.countableMonthsAllowed, periodMonths, notes, citations: list } };
 }
 
 const MEDICAID_LABEL = {
@@ -381,11 +435,13 @@ export const TOOLS = [
   {
     name: 'abawd_status',
     title: 'ABAWD month-by-month status',
-    description: 'For each month the caller lists (hours worked and exemption codes), says whether the person met the 80 hour rule, was exempt, was short, or was outside the age band, with the rule behind each result and its verified flag. It does not decide whether the person received SNAP that month.',
+    description: 'For each month the caller lists (hours worked and exemption codes), says whether the person met the 80 hour rule, was exempt, was short, or was outside the age band, with the rule behind each result and its verified flag. Each month uses the rule file in force on its first day: Pub. L. 119-21 from 2025-07-04, the Fiscal Responsibility Act rules from 2023-09-01, and unknown before that. All months must fall in one 36-month period. It does not decide whether the person received SNAP that month.',
     inputSchema: {
       type: 'object',
       properties: {
-        age: { type: 'integer', minimum: 0, maximum: 120, description: 'Optional. Outside 18 to 64 the person is not subject to the time limit.' },
+        age: { type: 'integer', minimum: 0, maximum: 120, description: 'Optional. One age for every month. Outside each month\'s age band the person is not subject to the time limit.' },
+        birthMonth: { type: 'string', pattern: '^\\d{4}-(0[1-9]|1[0-2])$', description: 'Optional, in place of age: YYYY-MM. The age is worked out month by month.' },
+        periodStart: { type: 'string', pattern: '^\\d{4}-(0[1-9]|1[0-2])$', description: 'Optional: first month of the agency\'s fixed 36-month period. Without it, the months must fall within 36 months of each other.' },
         months: {
           type: 'array',
           minItems: 1,
@@ -396,6 +452,7 @@ export const TOOLS = [
               month: { type: 'string', pattern: '^\\d{4}-(0[1-9]|1[0-2])$', description: 'YYYY-MM.' },
               hours: { type: 'integer', minimum: 0, maximum: 744, description: 'Qualifying hours in the month. Default 0.' },
               exemptions: { type: 'array', items: { type: 'string' }, description: 'Exemption codes that applied in the month. See abawd_rules.' },
+              workfareCompliant: { type: 'boolean', description: 'Participated in and complied with a workfare program that month (7 CFR 273.24(a)(1)(iv)).' },
             },
             required: ['month'],
             additionalProperties: false,
