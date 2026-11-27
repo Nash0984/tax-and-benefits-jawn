@@ -1,10 +1,9 @@
 // The tools of the cited-rules MCP server. Every answer comes from the rule files in rules/.
 // A figure with no citation in the file is refused with "I cannot confirm that".
-import { calculateSnapBenefit, SnapPolicyUnknownError, standardDeductionForSize, usesJurisdictionOptions, valueForSize } from '../calculation/calculateSnapBenefit.js';
+import { calculateSnapBenefit, calculationErrorKind, SnapPolicyUnknownError, standardDeductionForSize, usesJurisdictionOptions, valueForSize } from '../calculation/calculateSnapBenefit.js';
 import { jurisdictionDeductionsFor } from '../calculation/snapJurisdictionDeductions.js';
 import { SNAP_JURISDICTIONS_NOT_LOADED, notLoadedMessage, snapRuleSetForJurisdiction } from '../calculation/snapRules.js';
 import { STATE_CODES } from '../eligibility/agencyProfile.js';
-import { MAXIMUM_HOUSEHOLD_SIZE, MAXIMUM_MONTHLY_DOLLARS } from '../calculation/snapInputLimits.js';
 import { abawdRulesForMonth, ageRangeForMonth } from '../partners/abawdRules.js';
 import { checkMedicaidCommunityEngagement, MedicaidInputError } from '../calculation/checkMedicaidCommunityEngagement.js';
 import { convertIncomeToMonthly } from '../income/convertIncomeToMonthly.js';
@@ -16,6 +15,21 @@ const MONEY_FACTS = ['earnedIncome', 'unearnedIncome', 'dependentCare', 'medical
 const ABAWD_TOPICS = ['age', 'dependent_child', 'hours', 'exemptions', 'removed_exemptions'];
 
 class InputError extends Error {}
+
+class PolicyGap extends Error {}
+
+// Facts the calculator cannot work out exactly, such as a household whose income limit passes the safe integer range,
+// are the caller's input error. A rule file with no value for the household is answered "I cannot confirm that".
+function calculated(compute) {
+  try {
+    return compute();
+  } catch (error) {
+    const kind = calculationErrorKind(error);
+    if (kind === 'input') throw new InputError(error.message);
+    if (kind === 'policy') throw new PolicyGap(error.message);
+    throw error;
+  }
+}
 
 const fail = (message, extra = {}) => ({ isError: true, text: message, structured: { ruleSetId: null, citations: [], error: message, ...extra } });
 
@@ -39,7 +53,7 @@ function whole(args, name, low, high, fallback) {
   const value = given === undefined ? fallback : given;
   if (value === undefined) throw new InputError(`${name} is required.`);
   if (!Number.isSafeInteger(value) || value < low || value > high) {
-    throw new InputError(`${name} must be a whole number from ${low} to ${high}.`);
+    throw new InputError(`${name} must be a whole number ${high === Number.MAX_SAFE_INTEGER ? `of ${low} or more` : `from ${low} to ${high}`}.`);
   }
   return value;
 }
@@ -86,18 +100,18 @@ const noRuleSet = (date, jurisdiction, refusal) => fail(refusal, { date, jurisdi
 function snapLimits(rawArgs, context) {
   const args = asObject(rawArgs);
   checkKeys(args, ['householdSize', 'date', 'jurisdiction']);
-  const size = whole(args, 'householdSize', 1, MAXIMUM_HOUSEHOLD_SIZE);
+  const size = whole(args, 'householdSize', 1, Number.MAX_SAFE_INTEGER);
   const jurisdiction = jurisdictionArg(args);
   const { date, defaulted } = dateInput(args, context.clock);
   const { ruleSet: rules, refusal } = ruleSetFor(context, date, jurisdiction);
   if (!rules) return noRuleSet(date, jurisdiction, refusal);
   const cite = rules.citations;
-  const figures = {
+  const figures = calculated(() => ({
     grossMonthlyIncomeLimit: valueForSize(rules.grossMonthlyIncomeLimit, size),
     netMonthlyIncomeLimit: valueForSize(rules.netMonthlyIncomeLimit, size),
     maximumAllotment: valueForSize(rules.maximumAllotment, size),
     standardDeduction: standardDeductionForSize(rules, size),
-  };
+  }));
   const citations = [
     { item: 'grossMonthlyIncomeLimit', citation: cite.grossLimit },
     { item: 'netMonthlyIncomeLimit', citation: cite.netLimit },
@@ -129,9 +143,6 @@ function earnedIncomeFromPay(args, jurisdiction) {
     if (error instanceof RangeError) throw new InputError(`earnedIncomePay: ${error.message}`);
     throw error;
   }
-  if (conversion.status === 'converted' && conversion.monthlyWholeDollars > MAXIMUM_MONTHLY_DOLLARS) {
-    throw new InputError(`earnedIncomePay converts to more than ${MAXIMUM_MONTHLY_DOLLARS} dollars a month.`);
-  }
   return { ...conversion, agencyMethodRecorded: recorded !== null };
 }
 
@@ -159,12 +170,12 @@ function snapBenefit(rawArgs, context) {
   const conversion = field(args, 'earnedIncomePay') === undefined ? null : earnedIncomeFromPay(args, jurisdiction);
   if (conversion?.status === 'unknown') return fail(`I cannot confirm that: ${conversion.reason}`, { conversion });
   const facts = {
-    householdSize: whole(args, 'householdSize', 1, MAXIMUM_HOUSEHOLD_SIZE),
-    ...Object.fromEntries(MONEY_FACTS.map((name) => [name, whole(args, name, 0, MAXIMUM_MONTHLY_DOLLARS, 0)])),
+    householdSize: whole(args, 'householdSize', 1, Number.MAX_SAFE_INTEGER),
+    ...Object.fromEntries(MONEY_FACTS.map((name) => [name, whole(args, name, 0, Number.MAX_SAFE_INTEGER, 0)])),
     ...Object.fromEntries(BOOLEAN_FACTS.map((name) => [name, flag(args, name, false)])),
   };
   if (conversion) facts.earnedIncome = conversion.monthlyWholeDollars;
-  if (field(args, 'childSupportPaid') !== undefined) facts.childSupportPaid = whole(args, 'childSupportPaid', 0, MAXIMUM_MONTHLY_DOLLARS);
+  if (field(args, 'childSupportPaid') !== undefined) facts.childSupportPaid = whole(args, 'childSupportPaid', 0, Number.MAX_SAFE_INTEGER);
   if (field(args, 'homeless') !== undefined) facts.homeless = flag(args, 'homeless');
   for (const name of ['utilityAllowance', 'applicationDate']) {
     const value = field(args, name);
@@ -178,8 +189,7 @@ function snapBenefit(rawArgs, context) {
     result = calculateSnapBenefit(facts, rules, jurisdiction ?? (usesJurisdictionOptions(facts) ? { code: jurisdictionCode } : null));
   } catch (error) {
     if (error instanceof SnapPolicyUnknownError) return fail(`I cannot confirm that: ${error.message}`, { ruleSetId: rules.id });
-    if (error instanceof RangeError || error instanceof TypeError) throw new InputError(error.message);
-    throw error;
+    return calculated(() => { throw error; });
   }
   const assumptions = Object.entries(facts)
     .filter(([name]) => name !== 'householdSize' && field(args, name) === undefined && !(name === 'earnedIncome' && conversion))
@@ -468,8 +478,8 @@ function medicaidCommunityEngagementStatus(rawArgs, context) {
 }
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
-const moneyProp = { type: 'integer', minimum: 0, maximum: MAXIMUM_MONTHLY_DOLLARS, description: 'Whole dollars per month. Default 0.' };
-const householdSizeProp = { type: 'integer', minimum: 1, maximum: MAXIMUM_HOUSEHOLD_SIZE };
+const moneyProp = { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER, description: 'Whole dollars per month. Default 0.' };
+const householdSizeProp = { type: 'integer', minimum: 1 };
 const MONTH_SCHEMA = '^\\d{4}-(0[1-9]|1[0-2])$';
 const JURISDICTION_PROP = { type: 'string', pattern: '^[A-Za-z]{2}$', description: 'Two-letter code of the state or the District of Columbia, for example MD. Alaska, Hawaii, Guam and the U.S. Virgin Islands are refused until their tables are loaded.' };
 const dateProp = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$', description: 'YYYY-MM-DD. Default: today.' };
@@ -496,7 +506,7 @@ export const TOOLS = [
         earnedIncomePay: {
           type: 'object',
           description: 'In place of earnedIncome: the pay for one period in cents and how often it is paid. Weekly pay is multiplied by 4.3 and every-two-weeks pay by 2.15 (7 CFR 273.10(c)(2)(i)).',
-          properties: { amountCents: { type: 'integer', minimum: 0, maximum: 100000000 }, payFrequency: { type: 'string', enum: ['weekly', 'biweekly', 'semimonthly', 'monthly', 'unknown'] } },
+          properties: { amountCents: { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER }, payFrequency: { type: 'string', enum: ['weekly', 'biweekly', 'semimonthly', 'monthly', 'unknown'] } },
           required: ['amountCents', 'payFrequency'],
           additionalProperties: false,
         },
@@ -578,7 +588,7 @@ export const TOOLS = [
         deemed: { type: 'array', items: { type: 'string', enum: ['medicare', 'mandatory_coverage_group'] } },
         releasedFromPublicInstitutionOn: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' },
         seasonalWorker: { type: 'boolean' },
-        sixMonthAverageIncomeCents: { type: 'integer', minimum: 0, maximum: 100000000 },
+        sixMonthAverageIncomeCents: { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER },
         months: {
           type: 'array',
           maxItems: 36,
@@ -591,7 +601,7 @@ export const TOOLS = [
               workProgramHours: { type: 'integer', minimum: 0, maximum: 744 },
               educationHours: { type: 'integer', minimum: 0, maximum: 744 },
               halfTimeEducation: { type: 'boolean' },
-              monthlyIncomeCents: { type: 'integer', minimum: 0, maximum: 100000000 },
+              monthlyIncomeCents: { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER },
               hardships: { type: 'array', items: { type: 'string' } },
             },
             required: ['month'],
@@ -622,6 +632,7 @@ export function callTool(name, args, context) {
     return tool.run(args, context);
   } catch (error) {
     if (error instanceof InputError) return fail(`Invalid input: ${error.message}`);
+    if (error instanceof PolicyGap) return fail(`I cannot confirm that: ${error.message}`);
     throw error;
   }
 }

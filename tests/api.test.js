@@ -224,11 +224,13 @@ describe('caseworker API', () => {
     assert.ok(changed.json.history.some((entry) => entry.event === 'household.updated'));
     const bad = await app.call(`/api/cases/${id}/household`, { method: 'PATCH', body: { size: 0 } });
     assert.equal(bad.status, 400);
-    for (const body of [{ size: 1000 }, { size: 2 ** 50 }, { shelterCosts: 1000001 }, { unearnedIncome: Number.MAX_SAFE_INTEGER }]) {
-      const tooLarge = await app.call(`/api/cases/${id}/household`, { method: 'PATCH', body });
-      assert.equal(tooLarge.status, 400, JSON.stringify(body));
-      assert.equal(tooLarge.json.error, 'invalid_value');
+    // No regulation caps household size or income: large real values are calculated against the dated policy.
+    for (const body of [{ size: 31 }, { size: 1000 }, { size: 3, shelterCosts: 1000001 }]) {
+      const large = await app.call(`/api/cases/${id}/household`, { method: 'PATCH', body });
+      assert.equal(large.status, 200, JSON.stringify(body));
+      assert.ok(large.json.calculation, JSON.stringify(body));
     }
+    assert.equal((await app.call(`/api/cases/${id}/household`, { method: 'PATCH', body: { size: 3, shelterCosts: 700 } })).status, 200);
     const text = await app.call(`/api/cases/${id}/household`, { method: 'PATCH', body: { shelterCosts: 'a lot' } });
     assert.equal(text.status, 400);
   });

@@ -1,10 +1,10 @@
+import { AppError } from '../errors.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { convertIncomeToMonthly } from './convertIncomeToMonthly.js';
-import { MAXIMUM_MONTHLY_CENTS, MAXIMUM_MONTHLY_DOLLARS } from '../calculation/snapInputLimits.js';
 
 export const SNAP_INCOME_EVIDENCE_RULE_VERSION = 'snap-income-evidence-v1';
 export const SNAP_INCOME_CONSENT_VERSION = 'snap-income-consent-v2';
-export const MAXIMUM_SUPPORTED_MONTHLY_AMOUNT = MAXIMUM_MONTHLY_DOLLARS;
+export const MAXIMUM_SUPPORTED_MONTHLY_AMOUNT = Math.floor(Number.MAX_SAFE_INTEGER / 100);
 export const DEFAULT_SNAP_INCOME_EVIDENCE_POLICY = Object.freeze({
   id: SNAP_INCOME_EVIDENCE_RULE_VERSION,
   program: 'SNAP',
@@ -61,17 +61,24 @@ function exactKeys(value, keys) {
 // under 7 CFR 273.10(c)(2)(i) with the agency's recorded method, and records the method and citation.
 const SOURCE_KEYS = ['sourceRecordId', 'employerName', 'monthlyPay', 'payFrequency', 'periodStart', 'periodEnd', 'sourceVerified', 'normalizationMethod', 'normalizationCitation'];
 const PER_PERIOD_FREQUENCIES = ['weekly', 'biweekly', 'semimonthly'];
+const TOO_LARGE_TO_CONVERT = Symbol('pay too large to convert exactly');
 
 function normalizedPay(result, conversionMethod) {
   const perPeriod = Object.hasOwn(result, 'payPerPeriodCents') ? result.payPerPeriodCents : null;
   if (result.payFrequency === 'monthly' && perPeriod === null
-    && Number.isSafeInteger(result.monthlyPay) && result.monthlyPay >= 0 && result.monthlyPay <= MAXIMUM_MONTHLY_DOLLARS) {
+    && Number.isSafeInteger(result.monthlyPay) && result.monthlyPay >= 0) {
     return { monthlyPay: result.monthlyPay, normalizationMethod: result.normalizationMethod, normalizationCitation: result.normalizationCitation };
   }
   if (!PER_PERIOD_FREQUENCIES.includes(result.payFrequency) || result.monthlyPay !== null
-    || !Number.isSafeInteger(perPeriod) || perPeriod < 0 || perPeriod > 100_000_000) return null;
-  const converted = convertIncomeToMonthly({ amountCents: perPeriod, payFrequency: result.payFrequency, method: conversionMethod });
-  if (converted.status !== 'converted' || converted.monthlyWholeDollars > MAXIMUM_MONTHLY_DOLLARS) return null;
+    || !Number.isSafeInteger(perPeriod) || perPeriod < 0) return null;
+  let converted;
+  try {
+    converted = convertIncomeToMonthly({ amountCents: perPeriod, payFrequency: result.payFrequency, method: conversionMethod });
+  } catch (error) {
+    if (error instanceof RangeError) return TOO_LARGE_TO_CONVERT;
+    throw error;
+  }
+  if (converted.status !== 'converted') return null;
   return { monthlyPay: converted.monthlyWholeDollars, normalizationMethod: converted.method, normalizationCitation: `${converted.citation}; ${converted.roundingCitation}` };
 }
 
@@ -124,13 +131,19 @@ export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = []
       const result = await adapter.lookup({ agencyId, program: 'SNAP', applicationNumber });
       if (result === null) return null;
       const pay = RECORD(result) ? normalizedPay(result, conversionMethod) : null;
-      if (!(exactKeys(result, SOURCE_KEYS) || exactKeys(result, [...SOURCE_KEYS, 'payPerPeriodCents'])) || pay === null
+      const malformed = !(exactKeys(result, SOURCE_KEYS) || exactKeys(result, [...SOURCE_KEYS, 'payPerPeriodCents']))
         || typeof result.sourceRecordId !== 'string' || !SOURCE_RECORD_ID.test(result.sourceRecordId)
         || typeof result.employerName !== 'string' || result.employerName.length > 120
         || !isValidIncomeDate(result.periodStart) || !isValidIncomeDate(result.periodEnd) || result.periodStart > result.periodEnd
         || typeof result.sourceVerified !== 'boolean'
         || typeof result.normalizationMethod !== 'string' || !result.normalizationMethod.trim() || result.normalizationMethod.length > 80
-        || !(result.normalizationCitation === null || (typeof result.normalizationCitation === 'string' && result.normalizationCitation.length <= 300))) {
+        || !(result.normalizationCitation === null || (typeof result.normalizationCitation === 'string' && result.normalizationCitation.length <= 300));
+      // Pay too large to convert exactly is a fact about a well-formed record, answered as an input error.
+      // A malformed record is a fault in the server-side adapter and stays one.
+      if (!malformed && pay === TOO_LARGE_TO_CONVERT) {
+        throw new AppError(400, 'invalid_income_source_record', 'The payroll source reports pay too large to convert to a monthly amount exactly. Upload a pay statement instead.');
+      }
+      if (malformed || pay === null || pay === TOO_LARGE_TO_CONVERT) {
         throw adapterError(`Income source adapter ${adapter.id} returned invalid or unsupported evidence.`);
       }
       return {
@@ -216,7 +229,7 @@ export function validateIncomeExtractionCandidate(value, { documentCount = 20 } 
   const items = value.items.map((item) => {
     if (!exactKeys(item, ['documentIndex', 'grossPayCents', 'payFrequency', 'payPeriodStart', 'payPeriodEnd', 'payDate', 'confidence', 'pageNumber'])
       || !Number.isInteger(item.documentIndex) || item.documentIndex < 0 || item.documentIndex >= documentCount
-        || !Number.isSafeInteger(item.grossPayCents) || item.grossPayCents < 0 || item.grossPayCents > MAXIMUM_MONTHLY_CENTS
+        || !Number.isSafeInteger(item.grossPayCents) || item.grossPayCents < 0
       || !['weekly', 'biweekly', 'semimonthly', 'monthly', 'unknown'].includes(item.payFrequency)
       || !isValidIncomeDate(item.payPeriodStart) || !isValidIncomeDate(item.payPeriodEnd) || item.payPeriodStart > item.payPeriodEnd
       || !(item.payDate === null || isValidIncomeDate(item.payDate))
@@ -225,6 +238,30 @@ export function validateIncomeExtractionCandidate(value, { documentCount = 20 } 
     return { ...item };
   });
   return { schemaVersion: value.schemaVersion, items };
+}
+
+// Each extracted pay item as a monthly figure, through convertIncomeToMonthly with the federal multipliers, the
+// payroll registry's default (7 CFR 273.10(c)(2)(i): weekly times 4.3, every two weeks times 2.15). An unknown frequency, or pay too large to
+// convert exactly, stays unknown. Every figure is unconfirmed: a caseworker confirms the monthly amount before it counts.
+export function monthlyEquivalentsForCandidate(candidate, method = 'federal_multipliers') {
+  return candidate.items.map((item) => {
+    let converted;
+    try {
+      converted = convertIncomeToMonthly({ amountCents: item.grossPayCents, payFrequency: item.payFrequency, method });
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      converted = { status: 'unknown', monthlyCents: null, monthlyWholeDollars: null, method,
+        reason: 'The pay is too large to convert to a monthly amount exactly.' };
+    }
+    return { documentIndex: item.documentIndex, payFrequency: item.payFrequency, ...converted, confirmed: false };
+  });
+}
+
+// The amount one item is compared with the report by: a monthly item by its exact cents, an item paid by the week,
+// two weeks or half month by its converted whole dollars. Null when the item could not be converted.
+export function comparableMonthlyCents(item, figure) {
+  if (figure.status !== 'converted') return null;
+  return item.payFrequency === 'monthly' ? BigInt(item.grossPayCents) : BigInt(figure.monthlyWholeDollars) * 100n;
 }
 
 // Model facts are never independently verified. These symbolic checks can find
@@ -245,23 +282,24 @@ export function evaluateExtractionCandidate(
     }
     periods.set(key, item.grossPayCents);
   }
-  const singleMonthly = candidate.items.length === 1 && candidate.items[0].payFrequency === 'monthly';
+  const monthlyEquivalents = monthlyEquivalentsForCandidate(candidate);
+  // One item, of any known frequency, is compared with the report after conversion. Several items need a caseworker.
+  const single = candidate.items.length === 1 ? comparableMonthlyCents(candidate.items[0], monthlyEquivalents[0]) : null;
   const reportedCents = Number.isSafeInteger(reportedMonthlyIncome) && reportedMonthlyIncome >= 0
     && reportedMonthlyIncome <= maximumMonthlyAmount ? BigInt(reportedMonthlyIncome) * 100n : null;
-  const amountMatches = singleMonthly
-    ? reportedCents !== null && BigInt(candidate.items[0].grossPayCents) === reportedCents
-    : null;
+  const amountMatches = single === null ? null : reportedCents !== null && single === reportedCents;
   const amountWithinPolicy = Number.isSafeInteger(reportedMonthlyIncome)
     && reportedMonthlyIncome >= 0 && reportedMonthlyIncome <= maximumMonthlyAmount
-    && candidate.items.every((item) => item.payFrequency !== 'monthly'
-      || BigInt(item.grossPayCents) <= BigInt(maximumMonthlyAmount) * 100n);
+    && candidate.items.every((item, index) => item.payFrequency === 'unknown'
+      || (monthlyEquivalents[index].status === 'converted'
+        && BigInt(monthlyEquivalents[index].monthlyCents) <= BigInt(maximumMonthlyAmount) * 100n));
   const checks = [
     { id: 'candidate_facts_present', passed: candidate.items.length > 0 },
     { id: 'unique_period_evidence', passed: !duplicatePeriod },
     { id: 'consistent_period_amounts', passed: !contradictoryPeriod },
     { id: 'income_amount_within_policy_limit', passed: amountWithinPolicy },
     { id: 'known_pay_frequency', passed: candidate.items.length > 0 && candidate.items.every((item) => item.payFrequency !== 'unknown') },
-    ...(singleMonthly ? [{ id: 'reported_amount_match', passed: amountMatches }] : []),
+    ...(single !== null ? [{ id: 'reported_amount_match', passed: amountMatches }] : []),
     { id: 'human_confirmation', passed: false },
   ];
   return {
@@ -272,5 +310,6 @@ export function evaluateExtractionCandidate(
         : 'extraction_candidate_requires_human_review',
     ruleVersion: policy?.id ?? SNAP_INCOME_EVIDENCE_RULE_VERSION,
     checks,
+    monthlyEquivalents,
   };
 }

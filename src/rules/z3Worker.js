@@ -1,7 +1,7 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import { init, killThreads } from 'z3-solver';
 import { usesJurisdictionOptions, validateFacts, valueForSize, standardDeductionForSize } from '../calculation/calculateSnapBenefit.js';
-import { isValidIncomeDate, MAXIMUM_SUPPORTED_MONTHLY_AMOUNT } from '../income/incomeEvidence.js';
+import { comparableMonthlyCents, isValidIncomeDate, MAXIMUM_SUPPORTED_MONTHLY_AMOUNT, monthlyEquivalentsForCandidate } from '../income/incomeEvidence.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { compilePartnerMonth } from './partnerMonthConstraints.js';
 import { compilePortfolio } from './portfolioExpressions.js';
@@ -112,11 +112,18 @@ async function solveEvaluation(c, solver, solverVersion) {
       report.lt(0),
       report.gt(maximumMonthlyAmount * 100),
     ];
+    // The monthly conversion is fixed arithmetic done before solving, as the SNAP kind takes its table values.
+    const figures = monthlyEquivalentsForCandidate(facts.candidate);
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
       const amount = integer(`gross_pay_cents_${i}`, item.grossPayCents);
-      if (item.payFrequency === 'monthly') outOfPolicyRange.push(amount.gt(maximumMonthlyAmount * 100));
-      if (items.length === 1 && item.payFrequency === 'monthly') contradictions.push(amount.neq(report));
+      if (item.payFrequency !== 'unknown') {
+        outOfPolicyRange.push(figures[i].status === 'converted'
+          ? integer(`monthly_equivalent_cents_${i}`, figures[i].monthlyCents).gt(maximumMonthlyAmount * 100)
+          : c.Bool.val(true));
+      }
+      const comparable = comparableMonthlyCents(item, figures[i]);
+      if (items.length === 1 && comparable !== null) contradictions.push(integer(`comparable_monthly_cents_${i}`, Number(comparable)).neq(report));
       for (let j = 0; j < i; j++) {
         const other = items[j];
         if (item.payPeriodStart === other.payPeriodStart && item.payPeriodEnd === other.payPeriodEnd && item.payFrequency === other.payFrequency) {

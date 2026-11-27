@@ -174,11 +174,16 @@ function incomeVerificationPanel(detail) {
   const extraction = verification.evidence?.extraction ?? verification.evidence?.priorExtraction;
   const candidates = extraction?.candidate?.items ?? [];
   const hasWeeklyConversionCandidate = candidates.some((candidate) => ['weekly', 'biweekly'].includes(candidate.payFrequency));
-  const candidateCards = candidates.map((candidate) => h(
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  // The server converts each suggestion to a monthly figure; it stays unconfirmed until the caseworker confirms an amount.
+  const monthlyNote = (figure) => (figure?.status === 'converted'
+    ? ` · about ${usd.format(figure.monthlyWholeDollars)} a month (${figure.citation}), not confirmed`
+    : figure ? ' · monthly amount unknown' : '');
+  const candidateCards = candidates.map((candidate, index) => h(
     'div',
     { class: 'box-row' },
     h('span', { class: 'label' }, `Provider suggestion · document ${candidate.documentIndex + 1}, page ${candidate.pageNumber}`),
-    h('span', { class: 'value' }, `${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(candidate.grossPayCents / 100)} gross · ${candidate.payFrequency} · ${candidate.payPeriodStart} to ${candidate.payPeriodEnd} · ${Math.round(candidate.confidence * 100)}% model confidence`),
+    h('span', { class: 'value' }, `${usd.format(candidate.grossPayCents / 100)} gross · ${candidate.payFrequency} · ${candidate.payPeriodStart} to ${candidate.payPeriodEnd} · ${Math.round(candidate.confidence * 100)}% model confidence${monthlyNote(extraction.monthlyEquivalents?.[index])}`),
   ));
   return h(
     'div',
@@ -276,6 +281,11 @@ function incomeSection(detail) {
       && candidates[0].grossPayCents % 100 === 0
       ? candidates[0]
       : null;
+    // One weekly, every-two-weeks or twice-monthly suggestion starts the field at its converted monthly figure.
+    const convertedFigure = candidates.length === 1 && candidates[0].payFrequency !== 'monthly'
+      && extraction?.monthlyEquivalents?.[0]?.status === 'converted' ? extraction.monthlyEquivalents[0] : null;
+    const suggestedAmount = singleMonthlyCandidate ? String(singleMonthlyCandidate.grossPayCents / 100)
+      : convertedFigure ? String(convertedFigure.monthlyWholeDollars) : '';
     const input = h('input', {
       class: 'input',
       id: 'statement-amount',
@@ -283,7 +293,7 @@ function incomeSection(detail) {
       inputmode: 'numeric',
       min: '0',
       step: '1',
-      value: singleMonthlyCandidate ? String(singleMonthlyCandidate.grossPayCents / 100) : '',
+      value: suggestedAmount,
       required: true,
     });
     const periodStart = h('input', { class: 'input', id: 'statement-period-start', type: 'date', value: singleMonthlyCandidate?.payPeriodStart ?? '', required: true });

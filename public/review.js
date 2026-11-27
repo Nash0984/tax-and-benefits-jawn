@@ -15,7 +15,8 @@ const layout = document.getElementById('queue-layout');
 
 const keyOf = (record) => `${record.partnerId}/${record.recordId}`;
 const STATUS_CHIP = new Map([['pending', ['chip-check', 'Waiting']], ['approved', ['chip-done', 'Approved']], ['declined', ['chip-hold', 'Declined']]]);
-const MONTH_CHIP = new Map([['met', ['chip-done', 'Met the hours']], ['short', ['chip-check', 'Short of the hours']], ['exempt', ['chip-ready', 'Exempt']]]);
+const MONTH_CHIP = new Map([['met', ['chip-done', 'Met the hours']], ['short', ['chip-check', 'Short of the hours']], ['exempt', ['chip-ready', 'Exempt']],
+  ['unknown', ['chip-check', 'Unknown: no rule file covers this month']]]);
 
 function describe(record) {
   const d = record.detail;

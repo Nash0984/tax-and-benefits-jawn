@@ -81,7 +81,7 @@ const knownHours = (value, name, where) => {
 };
 const knownCents = (value, name, where) => {
   if (value === undefined || value === null) return null;
-  if (!Number.isSafeInteger(value) || value < 0 || value > 100_000_000) refuse(`${where}.${name} must be whole cents from 0 to 100000000, or left out when unknown.`);
+  if (!Number.isSafeInteger(value) || value < 0) refuse(`${where}.${name} must be a non-negative whole number of cents, or left out when unknown.`);
   return value;
 };
 const knownFlag = (value, name, where) => {

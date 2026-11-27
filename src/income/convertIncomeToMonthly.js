@@ -6,7 +6,6 @@ import { readFileSync } from 'node:fs';
 // eslint-disable-next-line security/detect-non-literal-fs-filename -- a fixed rule file inside the repo, never built from a request
 const CONVERSION = JSON.parse(readFileSync(new URL('../../rules/income-conversion/snap-monthly-income-conversion.json', import.meta.url), 'utf8'));
 const FREQUENCIES = Object.keys(CONVERSION.federalMultipliers);
-const MAXIMUM_AMOUNT_CENTS = 100_000_000; // $1,000,000 per payment, the same ceiling as monthly amounts
 
 export const INCOME_CONVERSION_RULES = CONVERSION;
 
@@ -14,8 +13,8 @@ const roundHalfUp = (numerator, denominator) => (numerator * 2n + denominator) /
 const unknown = (reason, method) => ({ status: 'unknown', monthlyCents: null, monthlyWholeDollars: null, method, reason, citation: CONVERSION.citations.agencyChoice });
 
 export function convertIncomeToMonthly({ amountCents, payFrequency, method = 'federal_multipliers', paymentsInMonth } = {}) {
-  if (!Number.isSafeInteger(amountCents) || amountCents < 0 || amountCents > MAXIMUM_AMOUNT_CENTS) {
-    throw new RangeError(`amountCents must be whole cents from 0 to ${MAXIMUM_AMOUNT_CENTS}.`);
+  if (!Number.isSafeInteger(amountCents) || amountCents < 0) {
+    throw new RangeError('amountCents must be a non-negative whole number of cents.');
   }
   if (payFrequency === 'unknown') return unknown('The pay frequency is unknown, so the monthly amount cannot be worked out.', method);
   if (!FREQUENCIES.includes(payFrequency)) throw new RangeError(`payFrequency must be one of: ${[...FREQUENCIES, 'unknown'].join(', ')}.`);
@@ -36,6 +35,8 @@ export function convertIncomeToMonthly({ amountCents, payFrequency, method = 'fe
     return unknown('The agency public assistance conversion standard is not recorded here.', method);
   }
   const exact = BigInt(amountCents) * BigInt(numerator);
+  // No rule caps pay. The only limit is exactness: a product past the safe integer range is refused, never rounded.
+  if (exact > BigInt(Number.MAX_SAFE_INTEGER)) throw new RangeError('amountCents is too large to convert to a monthly amount exactly.');
   const divisor = BigInt(denominator);
   const monthlyCents = roundHalfUp(exact, divisor);
   const monthlyWholeDollars = roundHalfUp(exact, divisor * 100n);

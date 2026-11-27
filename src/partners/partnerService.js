@@ -3,6 +3,7 @@ import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
 import { createRateLimiter } from '../server/rateLimiter.js';
+import { abawdRulesForMonth } from './abawdRules.js';
 import { canonicalJson } from './canonicalJson.js';
 
 const ID_PATTERN = /^[A-Za-z0-9-]{3,64}$/; // accepts "food-bank-12", rejects "a b" and "../x"
@@ -52,7 +53,9 @@ function isValidDate(text) {
 
 export const DEFAULT_PARTNER_LIMITS = { attemptsPerMinute: 600, refusalsLoggedPerMinute: 20 };
 
-export function createPartnerService({ db, rules, clock = () => new Date(), limits = {}, agencyId,
+// rules: the current rule file; records are checked against it when they arrive. rulePeriods: every dated rule file,
+// including the current one; the monthly status judges each month by the file in force on its first day.
+export function createPartnerService({ db, rules, rulePeriods = [rules], clock = () => new Date(), limits = {}, agencyId,
   isProgramCasePerson = () => false }) {
   const now = () => clock().toISOString();
   const cap = { ...DEFAULT_PARTNER_LIMITS, ...limits };
@@ -318,7 +321,10 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
   }
 
   // Shows, month by month, whether a person met the hours rule, was exempt, or fell short, from accepted partner
-  // records only. Age and household facts live in the case file and are not decided here.
+  // records only. Each month uses the rule file in force on its first day, as the abawd_status tool does: Pub. L.
+  // 119-21 from 2025-07-04, the earlier file before it, and unknown where no file covers the month. An exemption that
+  // file does not list (not yet in force, or removed) does not exempt that month. Age and household facts live in
+  // the case file and are not decided here.
   function monthlyStatus(personId, from, to) {
     requireId(personId, 'Person ID');
     if (!MONTH_PATTERN.test(from ?? '') || !MONTH_PATTERN.test(to ?? '') || from > to) throw reject(400, 'invalid_value', 'from and to must be months, YYYY-MM, with from first.');
@@ -333,34 +339,44 @@ export function createPartnerService({ db, rules, clock = () => new Date(), limi
       const hours = hourRows.reduce((sum, row) => sum + row.hours, 0);
       const sources = (rows) => rows.map((row) => ({ partnerId: row.partner_id, recordId: row.record_id }));
       const pending = pendingRows.filter((row) => (row.record_type === 'hours' ? row.month === month : row.starts_on <= last && row.ends_on >= first)).length;
-      if (exemptions.length > 0) {
+      const monthRules = abawdRulesForMonth(rulePeriods, month);
+      if (!monthRules) {
+        return { month, status: 'unknown', ruleSetId: null, reason: `No rule file here covers ${month}. I cannot confirm that.`,
+          hours, pendingRecords: pending, sources: sources([...exemptions, ...hourRows]) };
+      }
+      const inForce = exemptions.filter((row) => monthRules.exemptions.some((rule) => rule.code === row.exemption_code));
+      const ignored = [...new Set(exemptions.filter((row) => !inForce.includes(row)).map((row) => row.exemption_code))];
+      const base = { month, ruleSetId: monthRules.id, ...(ignored.length > 0 ? { notInForce: ignored } : {}) };
+      if (inForce.length > 0) {
         return {
-          month,
+          ...base,
           status: 'exempt',
-          exemptions: exemptions.map((row) => ({ code: row.exemption_code, citation: exemptionByCode.get(row.exemption_code)?.citation ?? null })),
+          exemptions: inForce.map((row) => ({ code: row.exemption_code, citation: monthRules.exemptions.find((rule) => rule.code === row.exemption_code).citation })),
           hours,
           pendingRecords: pending,
-          sources: sources([...exemptions, ...hourRows]),
+          sources: sources([...inForce, ...hourRows]),
         };
       }
       return {
-        month,
-        status: hours >= rules.monthlyHoursRequired ? 'met' : 'short',
+        ...base,
+        status: hours >= monthRules.monthlyHoursRequired ? 'met' : 'short',
         hours,
-        hoursRequired: rules.monthlyHoursRequired,
+        hoursRequired: monthRules.monthlyHoursRequired,
         pendingRecords: pending,
         sources: sources(hourRows),
       };
     });
     const shortMonths = result.filter((item) => item.status === 'short').length;
+    const unknownMonths = result.filter((item) => item.status === 'unknown').length;
     return {
       personId,
       ruleSetId: rules.id,
       months: result,
       shortMonths,
+      unknownMonths,
       countableMonthsAllowed: rules.countableMonthsAllowed,
       periodMonths: rules.periodMonths,
-      note: 'Counts only records staff approved. A short month counts toward the time limit only if the person received SNAP that month. The state decides that from the case file.',
+      note: 'Counts only records staff approved. Each month uses the rule file in force on its first day; a month no rule file covers is unknown. A short month counts toward the time limit only if the person received SNAP that month. The state decides that from the case file.',
     };
   }
 

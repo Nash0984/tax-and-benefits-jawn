@@ -351,7 +351,8 @@ export function createApplicationService({
           program: 'SNAP', sourceMode: 'uploaded_document', documentIds: documents.map((document) => document.id),
           aiActionId, rulesEvaluation: evaluation.rulesEvaluation,
           extraction: extraction.status === 'candidate'
-            ? { providerId: extraction.providerId, modelId: extraction.modelId, candidate: extraction.candidate } : null,
+            ? { providerId: extraction.providerId, modelId: extraction.modelId, candidate: extraction.candidate,
+              monthlyEquivalents: candidateEvaluation.monthlyEquivalents } : null,
         });
         db.prepare(
           `INSERT INTO income_records (case_id, source, submitted_at) VALUES (?, 'pay_statement', ?)`,
