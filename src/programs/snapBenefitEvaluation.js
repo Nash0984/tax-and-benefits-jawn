@@ -1,5 +1,5 @@
 import { AppError } from '../errors.js';
-import { calculateSnapBenefit, validateFacts } from '../calculation/calculateSnapBenefit.js';
+import { calculateSnapBenefit, calculationErrorKind, validateFacts } from '../calculation/calculateSnapBenefit.js';
 import { runZ3 } from '../rules/z3Engine.js';
 
 const CALCULATION_FIELDS = Object.freeze([
@@ -42,10 +42,11 @@ export async function evaluateSnapBenefit({ facts, ruleSet, solver = runZ3 }) {
   try {
     calculation = calculateSnapBenefit(calculationFacts, ruleSet);
   } catch (error) {
-    // Facts the calculator cannot work out exactly, such as a household of 2^50, are an input error, not a server fault.
-    if (error instanceof RangeError || error instanceof TypeError) {
-      throw new AppError(400, 'invalid_program_facts', `The SNAP facts cannot be calculated: ${error.message.replace(/\.$/, '')}.`);
-    }
+    // Facts the calculator cannot work out exactly, such as a household of 2^50, are an input error; a rule file
+    // with no value for the household is a policy gap. Anything else stays a server fault.
+    const kind = calculationErrorKind(error);
+    if (kind === 'input') throw new AppError(400, 'invalid_program_facts', `The SNAP facts cannot be calculated: ${error.message.replace(/\.$/, '')}.`);
+    if (kind === 'policy') throw new AppError(409, 'program_snap_rules_unavailable', `The dated SNAP rules do not cover this household: ${error.message.replace(/\.$/, '')}.`);
     throw error;
   }
   const proof = await solver({ kind: 'snap', facts: calculationFacts, rules: ruleSet });

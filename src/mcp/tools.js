@@ -1,6 +1,6 @@
 // The tools of the cited-rules MCP server. Every answer comes from the rule files in rules/.
 // A figure with no citation in the file is refused with "I cannot confirm that".
-import { calculateSnapBenefit, SnapPolicyUnknownError, standardDeductionForSize, usesJurisdictionOptions, valueForSize } from '../calculation/calculateSnapBenefit.js';
+import { calculateSnapBenefit, calculationErrorKind, SnapPolicyUnknownError, standardDeductionForSize, usesJurisdictionOptions, valueForSize } from '../calculation/calculateSnapBenefit.js';
 import { jurisdictionDeductionsFor } from '../calculation/snapJurisdictionDeductions.js';
 import { SNAP_JURISDICTIONS_NOT_LOADED, notLoadedMessage, snapRuleSetForJurisdiction } from '../calculation/snapRules.js';
 import { STATE_CODES } from '../eligibility/agencyProfile.js';
@@ -16,13 +16,17 @@ const ABAWD_TOPICS = ['age', 'dependent_child', 'hours', 'exemptions', 'removed_
 
 class InputError extends Error {}
 
-// The calculator throws RangeError or TypeError for facts it cannot work out exactly, such as a household whose
-// income limit passes the safe integer range. That is the caller's input error, answered as one, never an internal error.
+class PolicyGap extends Error {}
+
+// Facts the calculator cannot work out exactly, such as a household whose income limit passes the safe integer range,
+// are the caller's input error. A rule file with no value for the household is answered "I cannot confirm that".
 function calculated(compute) {
   try {
     return compute();
   } catch (error) {
-    if (error instanceof RangeError || error instanceof TypeError) throw new InputError(error.message);
+    const kind = calculationErrorKind(error);
+    if (kind === 'input') throw new InputError(error.message);
+    if (kind === 'policy') throw new PolicyGap(error.message);
     throw error;
   }
 }
@@ -49,7 +53,7 @@ function whole(args, name, low, high, fallback) {
   const value = given === undefined ? fallback : given;
   if (value === undefined) throw new InputError(`${name} is required.`);
   if (!Number.isSafeInteger(value) || value < low || value > high) {
-    throw new InputError(`${name} must be a whole number from ${low} to ${high}.`);
+    throw new InputError(`${name} must be a whole number ${high === Number.MAX_SAFE_INTEGER ? `of ${low} or more` : `from ${low} to ${high}`}.`);
   }
   return value;
 }
@@ -628,6 +632,7 @@ export function callTool(name, args, context) {
     return tool.run(args, context);
   } catch (error) {
     if (error instanceof InputError) return fail(`Invalid input: ${error.message}`);
+    if (error instanceof PolicyGap) return fail(`I cannot confirm that: ${error.message}`);
     throw error;
   }
 }

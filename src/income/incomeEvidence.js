@@ -61,6 +61,7 @@ function exactKeys(value, keys) {
 // under 7 CFR 273.10(c)(2)(i) with the agency's recorded method, and records the method and citation.
 const SOURCE_KEYS = ['sourceRecordId', 'employerName', 'monthlyPay', 'payFrequency', 'periodStart', 'periodEnd', 'sourceVerified', 'normalizationMethod', 'normalizationCitation'];
 const PER_PERIOD_FREQUENCIES = ['weekly', 'biweekly', 'semimonthly'];
+const TOO_LARGE_TO_CONVERT = Symbol('pay too large to convert exactly');
 
 function normalizedPay(result, conversionMethod) {
   const perPeriod = Object.hasOwn(result, 'payPerPeriodCents') ? result.payPerPeriodCents : null;
@@ -74,7 +75,7 @@ function normalizedPay(result, conversionMethod) {
   try {
     converted = convertIncomeToMonthly({ amountCents: perPeriod, payFrequency: result.payFrequency, method: conversionMethod });
   } catch (error) {
-    if (error instanceof RangeError) return null; // past the exact integer range: refused as unsupported evidence
+    if (error instanceof RangeError) return TOO_LARGE_TO_CONVERT;
     throw error;
   }
   if (converted.status !== 'converted') return null;
@@ -130,15 +131,20 @@ export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = []
       const result = await adapter.lookup({ agencyId, program: 'SNAP', applicationNumber });
       if (result === null) return null;
       const pay = RECORD(result) ? normalizedPay(result, conversionMethod) : null;
-      if (!(exactKeys(result, SOURCE_KEYS) || exactKeys(result, [...SOURCE_KEYS, 'payPerPeriodCents'])) || pay === null
+      const malformed = !(exactKeys(result, SOURCE_KEYS) || exactKeys(result, [...SOURCE_KEYS, 'payPerPeriodCents']))
         || typeof result.sourceRecordId !== 'string' || !SOURCE_RECORD_ID.test(result.sourceRecordId)
         || typeof result.employerName !== 'string' || result.employerName.length > 120
         || !isValidIncomeDate(result.periodStart) || !isValidIncomeDate(result.periodEnd) || result.periodStart > result.periodEnd
         || typeof result.sourceVerified !== 'boolean'
         || typeof result.normalizationMethod !== 'string' || !result.normalizationMethod.trim() || result.normalizationMethod.length > 80
-        || !(result.normalizationCitation === null || (typeof result.normalizationCitation === 'string' && result.normalizationCitation.length <= 300))) {
-        // A record the service cannot use, such as pay too large to convert exactly, is an input error, not a server fault.
-        throw new AppError(400, 'invalid_income_source_record', 'The payroll source returned a pay record that cannot be used. Upload a pay statement instead.');
+        || !(result.normalizationCitation === null || (typeof result.normalizationCitation === 'string' && result.normalizationCitation.length <= 300));
+      // Pay too large to convert exactly is a fact about a well-formed record, answered as an input error.
+      // A malformed record is a fault in the server-side adapter and stays one.
+      if (!malformed && pay === TOO_LARGE_TO_CONVERT) {
+        throw new AppError(400, 'invalid_income_source_record', 'The payroll source reports pay too large to convert to a monthly amount exactly. Upload a pay statement instead.');
+      }
+      if (malformed || pay === null || pay === TOO_LARGE_TO_CONVERT) {
+        throw adapterError(`Income source adapter ${adapter.id} returned invalid or unsupported evidence.`);
       }
       return {
         program: 'SNAP',
@@ -234,8 +240,8 @@ export function validateIncomeExtractionCandidate(value, { documentCount = 20 } 
   return { schemaVersion: value.schemaVersion, items };
 }
 
-// Each extracted pay item as a monthly figure, through the same conversion payroll sources and the MCP tool use
-// (7 CFR 273.10(c)(2)(i): weekly times 4.3, every two weeks times 2.15). An unknown frequency, or pay too large to
+// Each extracted pay item as a monthly figure, through convertIncomeToMonthly with the federal multipliers, the
+// payroll registry's default (7 CFR 273.10(c)(2)(i): weekly times 4.3, every two weeks times 2.15). An unknown frequency, or pay too large to
 // convert exactly, stays unknown. Every figure is unconfirmed: a caseworker confirms the monthly amount before it counts.
 export function monthlyEquivalentsForCandidate(candidate, method = 'federal_multipliers') {
   return candidate.items.map((item) => {

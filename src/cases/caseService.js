@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { appendAudit } from '../audit/auditLog.js';
-import { calculateSnapBenefit } from '../calculation/calculateSnapBenefit.js';
+import { calculateSnapBenefit, calculationErrorKind } from '../calculation/calculateSnapBenefit.js';
 import { findRuleSet } from '../calculation/snapRules.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
@@ -16,7 +16,8 @@ export function addDays(date, days) {
 
 function wholeNumber(value, name, low, high) {
   if (!Number.isInteger(value) || value < low || value > high) {
-    throw new AppError(400, 'invalid_value', `${name} must be a whole number from ${low} to ${high}.`);
+    const range = high === Number.MAX_SAFE_INTEGER ? `of ${low} or more` : `from ${low} to ${high}`;
+    throw new AppError(400, 'invalid_value', `${name} must be a whole number ${range}.`);
   }
   return value;
 }
@@ -36,15 +37,16 @@ function reasonText(value, name) {
 
 const dollars = (n) => `$${n.toLocaleString('en-US')}`;
 
-// The calculator throws RangeError or TypeError for facts it cannot work out exactly, such as a household whose
-// income limit passes the safe integer range. That is the caller's input error: a 400 with the calculator's reason.
+// Facts the calculator cannot work out exactly, such as a household whose income limit passes the safe integer
+// range, are the caller's input error: a 400 with the calculator's reason. A rule file with no value for the
+// household is a 409 policy gap. Any other error stays a server fault.
 function calculate(facts, rules) {
   try {
     return calculateSnapBenefit(facts, rules);
   } catch (error) {
-    if (error instanceof RangeError || error instanceof TypeError) {
-      throw new AppError(400, 'invalid_value', `These household facts cannot be calculated: ${error.message.replace(/\.$/, '')}.`);
-    }
+    const kind = calculationErrorKind(error);
+    if (kind === 'input') throw new AppError(400, 'invalid_value', `These household facts cannot be calculated: ${error.message.replace(/\.$/, '')}.`);
+    if (kind === 'policy') throw new AppError(409, 'snap_rules_incomplete', `The dated SNAP rules do not cover this household: ${error.message.replace(/\.$/, '')}.`);
     throw error;
   }
 }
@@ -102,9 +104,15 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
   }
 
   // Refuses, before anything is saved, household facts the calculator cannot work out with this earned income.
+  // A rule file gap does not block saving: the case page shows it as a calculation problem.
   function checkCalculable(caseRow, earnedIncome) {
     const rules = ruleSetFor(caseRow.applied_on);
-    if (rules) calculate(factsFor(caseRow, { found_monthly: earnedIncome }), rules);
+    if (!rules) return;
+    try {
+      calculate(factsFor(caseRow, { found_monthly: earnedIncome }), rules);
+    } catch (error) {
+      if (!(error instanceof AppError && error.status === 409)) throw error;
+    }
   }
 
   function calculationFor(caseRow, income) {
@@ -126,7 +134,8 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
       calculation = calculate(facts, rules);
     } catch (error) {
       // A row stored before this check (or written outside the routes) shows its problem instead of a server error.
-      if (error instanceof AppError) return { calculation: null, problem: `${error.message} Correct the household before calculating.` };
+      if (error instanceof AppError && error.status === 400) return { calculation: null, problem: `${error.message} Correct the household before calculating.` };
+      if (error instanceof AppError) return { calculation: null, problem: `${error.message} Add the missing value to the rule file.` };
       throw error;
     }
     if (jurisdiction && !calculation.eligible && !facts.categoricallyEligible && !facts.hasElderlyOrDisabledMember) {

@@ -3,7 +3,7 @@ import { AppError } from '../errors.js';
 import { createHash } from 'node:crypto';
 import { canonicalJson } from '../partners/canonicalJson.js';
 import { findRuleSet } from '../calculation/snapRules.js';
-import { valueForSize } from '../calculation/calculateSnapBenefit.js';
+import { calculationErrorKind, valueForSize } from '../calculation/calculateSnapBenefit.js';
 import { grossMonthlyIncomeLimitForSize } from '../rules/jurisdictionIncomeRules.js';
 
 // These exact agency bindings identify the operating authority, never a recipient
@@ -62,10 +62,11 @@ export function deriveSnapIntakeParameters(intakePolicy, householdSize) {
     federalSnapGrossLimit = valueForSize(federalTable, householdSize);
   } catch (error) {
     // A size whose limit passes the safe integer range is an input error; a table with no value is a policy gap.
-    if (error instanceof RangeError) {
+    const kind = calculationErrorKind(error);
+    if (kind === 'input') {
       throw new AppError(400, 'invalid_household_size', `This household size cannot be calculated: ${error.message.replace(/\.$/, '')}.`);
     }
-    if (error instanceof TypeError) {
+    if (kind === 'policy') {
       throw new AppError(409, 'benefit_interview_policy_unavailable', 'The dated federal table does not provide a valid amount for this household size.');
     }
     throw error;

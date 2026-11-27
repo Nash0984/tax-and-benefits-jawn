@@ -150,7 +150,16 @@ export function createPartnerEvaluationService({
     const bounds = partnerMonthBounds(month);
     // A month is judged by the rule file in force on its first day; this proof uses the current file only.
     if (bounds.first < rules.effective.from || bounds.first > rules.effective.to) {
-      throw new AppError(409, 'partner_policy_outside_period', 'No loaded partner rule package covers this reporting month.');
+      throw new AppError(409, 'partner_policy_outside_period', bounds.last >= rules.effective.from
+        ? `Formal evaluation uses the current rule file, in force from ${rules.effective.from}. This month is judged by the rule file in force on its first day; see the monthly status.`
+        : 'No loaded partner rule package covers this reporting month.');
+    }
+    // The solver counts every approved exemption record; the monthly status counts only codes the rule file lists.
+    const inForce = new Set(rules.exemptions.map((rule) => rule.code));
+    if (source.input.records.some((record) => record.recordType === 'exemption' && record.reviewStatus === 'approved'
+      && !record.superseded && !inForce.has(record.exemptionCode))) {
+      throw new AppError(409, 'partner_exemption_not_in_force',
+        'An approved exemption record for this month uses a code the current rule file does not list. Review that record before a formal evaluation.');
     }
     if (!source.input.records.length) throw new AppError(404, 'partner_evidence_not_found', 'No partner records are available for that month.');
     if (environment !== 'synthetic') throw new AppError(409, 'real_data_ai_not_authorized', 'This development evaluation accepts synthetic evidence only.');

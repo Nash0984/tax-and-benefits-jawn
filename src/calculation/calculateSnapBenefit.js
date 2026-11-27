@@ -35,6 +35,21 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 // "I cannot confirm that" with the message, never a guessed figure.
 export class SnapPolicyUnknownError extends Error {}
 
+// A dated policy table with no value for a household size. It extends TypeError so earlier checks still match, and
+// callers answer it as a gap in the rule file, never as the caller's input error.
+export class SnapPolicyGapError extends TypeError {}
+
+// A fact of the wrong kind, such as a flag that is not true or false. RangeError covers out-of-range facts.
+export class SnapFactTypeError extends TypeError {}
+
+// How an edge answers a calculator error: 'input' for facts it cannot work out (a 400), 'policy' for a rule file gap
+// (a 409 or "I cannot confirm that"), and null for anything else, which stays a server fault.
+export function calculationErrorKind(error) {
+  if (error instanceof RangeError || error instanceof SnapFactTypeError) return 'input';
+  if (error instanceof SnapPolicyGapError) return 'policy';
+  return null;
+}
+
 const isRealDate = (text) => {
   if (typeof text !== 'string' || !DATE_PATTERN.test(text)) return false;
   const date = new Date(`${text}T00:00:00Z`);
@@ -47,7 +62,7 @@ function validateOptionalFacts(facts) {
   if (facts.childSupportPaid !== undefined && (!Number.isSafeInteger(facts.childSupportPaid) || facts.childSupportPaid < 0)) {
     throw new RangeError('childSupportPaid must be a non-negative whole number of dollars');
   }
-  if (facts.homeless !== undefined && typeof facts.homeless !== 'boolean') throw new TypeError('homeless must be true or false');
+  if (facts.homeless !== undefined && typeof facts.homeless !== 'boolean') throw new SnapFactTypeError('homeless must be true or false');
   if (facts.utilityAllowance !== undefined && !UTILITY_ALLOWANCE_NAMES.includes(facts.utilityAllowance)) {
     throw new RangeError(`utilityAllowance must be one of: ${UTILITY_ALLOWANCE_NAMES.join(', ')}`);
   }
@@ -82,7 +97,7 @@ export function validateFacts(facts) {
     throw new RangeError('Combined monthly income exceeds the supported whole-dollar range');
   }
   for (const name of ['hasElderlyOrDisabledMember', 'categoricallyEligible', 'initialMonth']) {
-    if (typeof facts[name] !== 'boolean') throw new TypeError(`${name} must be true or false`);
+    if (typeof facts[name] !== 'boolean') throw new SnapFactTypeError(`${name} must be true or false`);
   }
   validateOptionalFacts(facts);
 }
@@ -91,16 +106,16 @@ export function valueForSize(table, size) {
   if (!Number.isSafeInteger(size) || size < 1) throw new RangeError('Household size must be a positive whole number.');
   const explicitSizes = Object.keys(table.bySize ?? {}).map(Number).sort((a, b) => a - b);
   const lastExplicitSize = explicitSizes.at(-1);
-  if (!lastExplicitSize) throw new TypeError('The dated policy has no household-size values.');
+  if (!lastExplicitSize) throw new SnapPolicyGapError('The dated policy has no household-size values.');
   if (size <= lastExplicitSize) {
     const amount = table.bySize[String(size)];
-    if (!Number.isSafeInteger(amount)) throw new TypeError(`The dated policy has no value for household size ${size}.`);
+    if (!Number.isSafeInteger(amount)) throw new SnapPolicyGapError(`The dated policy has no value for household size ${size}.`);
     return amount;
   }
   const cap = [...(table.caps ?? [])].reverse().find(({ minimumHouseholdSize }) => size >= minimumHouseholdSize);
   if (cap) return cap.maximumAmount;
   if (!Number.isSafeInteger(table.eachAdditionalMember)) {
-    throw new TypeError(`The dated policy does not cover household size ${size}.`);
+    throw new SnapPolicyGapError(`The dated policy does not cover household size ${size}.`);
   }
   const amount = BigInt(table.bySize[String(lastExplicitSize)])
     + BigInt(size - lastExplicitSize) * BigInt(table.eachAdditionalMember);
@@ -114,7 +129,7 @@ export function standardDeductionForSize(rules, size) {
   const amount = size <= lastExplicitSize
     ? rules.standardDeduction.bySize[String(size)]
     : rules.standardDeduction.aboveTableAmount;
-  if (!Number.isSafeInteger(amount)) throw new TypeError(`The dated policy has no standard deduction for household size ${size}.`);
+  if (!Number.isSafeInteger(amount)) throw new SnapPolicyGapError(`The dated policy has no standard deduction for household size ${size}.`);
   return amount;
 }
 

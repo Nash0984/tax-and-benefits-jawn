@@ -95,5 +95,20 @@ describe('partner monthly status uses the rule file in force each month', () => 
     const reply = await app.call(`/api/admin/people/${PERSON}/rules-evaluations`, { method: 'POST', body: { month: '2025-07' } });
     assert.equal(reply.status, 409, reply.text);
     assert.equal(reply.json.error, 'partner_policy_outside_period');
+    assert.match(reply.json.message, /current rule file, in force from 2025-07-04/);
+  });
+
+  test('an approved exemption whose code the rule file does not list is ignored, and a formal evaluation is refused', async () => {
+    await exemption('dated-clinic', 'medically_unfit', '2026-03-01', '2026-03-31');
+    await approveAll();
+    const recordId = `dated-${counter}`;
+    // A record stored under an older rule file can carry a code the current file removed.
+    app.db.prepare("UPDATE partner_records SET exemption_code = 'veteran' WHERE record_id = ?").run(recordId);
+    const data = await months('2026-03', '2026-03');
+    assert.equal(data.months[0].status, 'short');
+    assert.deepEqual(data.months[0].notInForce, ['veteran']);
+    const reply = await app.call(`/api/admin/people/${PERSON}/rules-evaluations`, { method: 'POST', body: { month: '2026-03' } });
+    assert.equal(reply.status, 409, reply.text);
+    assert.equal(reply.json.error, 'partner_exemption_not_in_force');
   });
 });
