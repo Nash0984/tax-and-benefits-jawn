@@ -1,6 +1,6 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import { init, killThreads } from 'z3-solver';
-import { validateFacts, valueForSize, standardDeductionForSize } from '../calculation/calculateSnapBenefit.js';
+import { usesJurisdictionOptions, validateFacts, valueForSize, standardDeductionForSize } from '../calculation/calculateSnapBenefit.js';
 import { isValidIncomeDate, MAXIMUM_SUPPORTED_MONTHLY_AMOUNT } from '../income/incomeEvidence.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { compilePartnerMonth } from './partnerMonthConstraints.js';
@@ -53,6 +53,9 @@ async function solveEvaluation(c, solver, solverVersion) {
   const { kind, facts, rules } = workerData;
   if (kind === 'snap') {
     validateFacts(facts);
+    // Child support, homeless, utility allowance and proration facts are not modelled here, so a job carrying them
+    // cannot be proved and fails closed instead of agreeing with a calculation it did not check.
+    if (usesJurisdictionOptions(facts)) throw new Error('Unsupported SNAP facts for the solver.');
     const earned = integer('earned_income', facts.earnedIncome);
     const unearned = integer('unearned_income', facts.unearnedIncome);
     const care = integer('dependent_care', facts.dependentCare);

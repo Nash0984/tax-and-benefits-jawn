@@ -6,6 +6,7 @@ import { randomBytes } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { verifyAuditLog } from './audit/auditLog.js';
 import { loadRuleSets } from './calculation/snapRules.js';
+import { loadJurisdictionDeductions } from './calculation/snapJurisdictionDeductions.js';
 import { checkAbawdRules } from './partners/abawdRules.js';
 import { openDatabase } from './database/openDatabase.js';
 import { createDocumentStore } from './documents/documentStore.js';
@@ -49,6 +50,7 @@ const workspacePreferences = createWorkspacePreferences({ db: platformDb });
 
 const options = { helpPhone: '[PHONE NUMBER]', ...readJsonFile('agency-options.json') };
 const ruleSets = loadRuleSets(join(root, 'rules'));
+const snapJurisdictionDeductions = loadJurisdictionDeductions(join(root, 'rules', 'snap-jurisdiction-deductions'), ruleSets);
 const clerkDevelopment = process.env.NODE_ENV !== 'production' && process.env.CLERK_SECRET_KEY?.startsWith('sk_test_');
 const vitaScreening = clerkDevelopment ? {
   readFederal: createFederalSnapScreeningReferenceStore(platformDb, ruleSets),
@@ -138,7 +140,7 @@ const application = createServer({
   tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
   developmentPreviewStorage: createDevelopmentPreviewStorage({ db: platformDb }),
   vitaScreening,
-  ruleSets, abawdRules: partnerRuleSet, abawdEarlierRules,
+  ruleSets, snapJurisdictionDeductions, abawdRules: partnerRuleSet, abawdEarlierRules,
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,

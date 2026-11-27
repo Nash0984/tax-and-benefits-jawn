@@ -12,6 +12,9 @@ const POLICY_KEYS = [
   'excessShelterHalfIncomePercent', 'excessMedicalThreshold', 'maximumExcessShelterDeduction',
   'processingDays', 'citations',
 ];
+// Added with the homeless shelter deduction, child support, utility allowance and proration steps. Packages saved
+// before they existed stay valid without them.
+const DEDUCTION_POLICY_KEYS = [...POLICY_KEYS, 'homelessShelterDeductionMaximumCents'];
 const TABLE_KEYS = ['bySize', 'eachAdditionalMember'];
 const ALLOTMENT_TABLE_KEYS = [...TABLE_KEYS, 'caps'];
 const NUMERIC_KEYS = [
@@ -25,6 +28,7 @@ const CITATION_KEYS = [
   'householdShare', 'maximumAllotment', 'minimumBenefit', 'initialMonthMinimum', 'noBenefitLargeHousehold',
   'processingStandard',
 ];
+const DEDUCTION_CITATION_KEYS = [...CITATION_KEYS, 'homelessShelterDeduction', 'childSupportDeduction', 'utilityAllowance', 'initialMonthProration'];
 const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const matchesKeys = (value, keys) => record(value)
   && Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
@@ -64,7 +68,8 @@ function validPublicHttpsUrl(value) {
 /** Strictly validates editable SNAP policy input. This checks structure, not whether law is interpreted correctly. */
 export function validateEditableSnapPolicy(value, { area, stateCodes }) {
   const errors = [];
-  if (!matchesKeys(value, POLICY_KEYS)) return ['Policy package must contain the supported SNAP fields only.'];
+  const withDeductions = matchesKeys(value, DEDUCTION_POLICY_KEYS);
+  if (!withDeductions && !matchesKeys(value, POLICY_KEYS)) return ['Policy package must contain the supported SNAP fields only.'];
   if (!/^[a-z0-9][a-z0-9-]{1,126}[a-z0-9]$/.test(value.id)) errors.push('Use a new lowercase rule-set ID.');
   if (!sameCode(value.program, 'SNAP')) errors.push('Only SNAP policy packages are executable by this rules engine today.');
   if (typeof value.area !== 'string' || value.area.trim().length < 2 || value.area.length > 120 || value.area !== area) {
@@ -106,14 +111,14 @@ export function validateEditableSnapPolicy(value, { area, stateCodes }) {
     || !integerIn(deductions.aboveTableAmount)) {
     errors.push('standardDeduction must contain valid whole-dollar values.');
   }
-  for (const name of NUMERIC_KEYS) {
+  for (const name of withDeductions ? [...NUMERIC_KEYS, 'homelessShelterDeductionMaximumCents'] : NUMERIC_KEYS) {
     const percent = ['earnedIncomeDeductionPercent', 'householdSharePercent', 'excessShelterHalfIncomePercent'].includes(name);
     if (!integerIn(value[name], name === 'processingDays' ? 1 : name === 'minimumBenefitHouseholdSize' ? 1 : 0,
       percent ? 100 : Number.MAX_SAFE_INTEGER)) {
       errors.push(`${name} must be a supported whole number${percent ? ' from 0 to 100' : ''}.`);
     }
   }
-  if (!matchesKeys(value.citations, CITATION_KEYS)
+  if (!matchesKeys(value.citations, withDeductions ? DEDUCTION_CITATION_KEYS : CITATION_KEYS)
     || Object.values(value.citations).some((citation) => typeof citation !== 'string' || citation.trim().length < 3 || citation.length > 500)) {
     errors.push('Every supported SNAP calculation field needs a specific legal citation.');
   }

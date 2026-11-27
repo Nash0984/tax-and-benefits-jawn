@@ -1,6 +1,7 @@
 // The tools of the cited-rules MCP server. Every answer comes from the rule files in rules/.
 // A figure with no citation in the file is refused with "I cannot confirm that".
-import { calculateSnapBenefit, valueForSize, standardDeductionForSize } from '../calculation/calculateSnapBenefit.js';
+import { calculateSnapBenefit, SnapPolicyUnknownError, standardDeductionForSize, usesJurisdictionOptions, valueForSize } from '../calculation/calculateSnapBenefit.js';
+import { jurisdictionDeductionsFor } from '../calculation/snapJurisdictionDeductions.js';
 import { findRuleSet } from '../calculation/snapRules.js';
 import { MAXIMUM_HOUSEHOLD_SIZE, MAXIMUM_MONTHLY_DOLLARS } from '../calculation/snapInputLimits.js';
 import { abawdRulesForMonth, ageRangeForMonth } from '../partners/abawdRules.js';
@@ -9,6 +10,7 @@ import { convertIncomeToMonthly } from '../income/convertIncomeToMonthly.js';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const BOOLEAN_FACTS = ['hasElderlyOrDisabledMember', 'categoricallyEligible', 'initialMonth'];
+const OPTIONAL_FACTS = ['childSupportPaid', 'homeless', 'utilityAllowance', 'applicationDate'];
 const MONEY_FACTS = ['earnedIncome', 'unearnedIncome', 'dependentCare', 'medicalExpenses', 'shelterCosts'];
 const ABAWD_TOPICS = ['age', 'dependent_child', 'hours', 'exemptions', 'removed_exemptions'];
 
@@ -118,7 +120,7 @@ function earnedIncomeFromPay(args) {
 
 function snapBenefit(rawArgs, context) {
   const args = asObject(rawArgs);
-  checkKeys(args, ['householdSize', 'date', 'earnedIncomePay', ...MONEY_FACTS, ...BOOLEAN_FACTS]);
+  checkKeys(args, ['householdSize', 'date', 'jurisdiction', 'earnedIncomePay', ...MONEY_FACTS, ...BOOLEAN_FACTS, ...OPTIONAL_FACTS]);
   const conversion = field(args, 'earnedIncomePay') === undefined ? null : earnedIncomeFromPay(args);
   if (conversion?.status === 'unknown') return fail(`I cannot confirm that: ${conversion.reason}`, { conversion });
   const facts = {
@@ -127,10 +129,33 @@ function snapBenefit(rawArgs, context) {
     ...Object.fromEntries(BOOLEAN_FACTS.map((name) => [name, flag(args, name, false)])),
   };
   if (conversion) facts.earnedIncome = conversion.monthlyWholeDollars;
+  if (field(args, 'childSupportPaid') !== undefined) facts.childSupportPaid = whole(args, 'childSupportPaid', 0, MAXIMUM_MONTHLY_DOLLARS);
+  if (field(args, 'homeless') !== undefined) facts.homeless = flag(args, 'homeless');
+  for (const name of ['utilityAllowance', 'applicationDate']) {
+    const value = field(args, name);
+    if (value !== undefined) {
+      if (typeof value !== 'string') throw new InputError(`${name} must be text.`);
+      Object.assign(facts, Object.fromEntries([[name, value]]));
+    }
+  }
   const { date, defaulted } = dateInput(args, context.clock);
   const rules = ruleSetFor(context, date);
   if (!rules) return noRuleSet(date);
-  const result = calculateSnapBenefit(facts, rules);
+  const jurisdictionCode = field(args, 'jurisdiction');
+  if (jurisdictionCode !== undefined && (typeof jurisdictionCode !== 'string' || !/^[A-Za-z]{2}$/.test(jurisdictionCode))) {
+    throw new InputError('jurisdiction must be a two-letter code, for example MD.');
+  }
+  const jurisdiction = jurisdictionCode === undefined ? null
+    : jurisdictionDeductionsFor(context.snapJurisdictionDeductions ?? [], jurisdictionCode, date);
+  const label = jurisdictionCode === undefined ? 'a household with no jurisdiction given' : jurisdictionCode.toUpperCase();
+  let result;
+  try {
+    result = calculateSnapBenefit(facts, rules, jurisdiction ?? (usesJurisdictionOptions(facts) ? { code: label } : null));
+  } catch (error) {
+    if (error instanceof SnapPolicyUnknownError) return fail(`I cannot confirm that: ${error.message}`, { ruleSetId: rules.id });
+    if (error instanceof RangeError || error instanceof TypeError) throw new InputError(error.message);
+    throw error;
+  }
   const assumptions = Object.entries(facts)
     .filter(([name]) => name !== 'householdSize' && field(args, name) === undefined && !(name === 'earnedIncome' && conversion))
     .map(([name, value]) => `${name} not given, used ${value}`);
@@ -444,6 +469,11 @@ export const TOOLS = [
         hasElderlyOrDisabledMember: { type: 'boolean', description: 'Default false.' },
         categoricallyEligible: { type: 'boolean', description: 'Default false.' },
         initialMonth: { type: 'boolean', description: 'First month of benefits. Default false.' },
+        jurisdiction: { type: 'string', pattern: '^[A-Za-z]{2}$', description: 'Two-letter jurisdiction code. Needed for utility allowances, the homeless shelter deduction, child support and proration, which only Maryland has recorded.' },
+        childSupportPaid: { ...moneyProp, description: 'Legally obligated child support paid to or for someone outside the household, whole dollars a month.' },
+        homeless: { type: 'boolean', description: 'Every member is homeless and none has free shelter all month. Leave shelterCosts out.' },
+        utilityAllowance: { type: 'string', enum: ['none', 'heating_and_cooling', 'limited', 'telephone'], description: 'The jurisdiction utility allowance the household qualifies for; shelterCosts then holds rent or mortgage without utilities.' },
+        applicationDate: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$', description: 'With initialMonth true: the application date, for first-month proration.' },
       },
       required: ['householdSize'],
       additionalProperties: false,

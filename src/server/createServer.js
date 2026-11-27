@@ -184,7 +184,7 @@ export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute
 
 export function createServer({
   db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null,
-  developmentPreviewStorage = null, ruleSets, abawdRules, abawdEarlierRules = [], partnerApiSpec,
+  developmentPreviewStorage = null, ruleSets, snapJurisdictionDeductions = [], abawdRules, abawdEarlierRules = [], partnerApiSpec,
   options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {},
   partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode,
   communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null,
@@ -379,7 +379,7 @@ export function createServer({
       documentStore: input.documentStore,
       partnerRules,
       // Earlier ABAWD rule files answer months before the agency's current file; the current file stays the partner rules.
-      rulesContext: { clock, snapRuleSets: selectedRuleSets, abawdRules: partnerRules,
+      rulesContext: { clock, snapRuleSets: selectedRuleSets, snapJurisdictionDeductions, abawdRules: partnerRules,
         abawdRulePeriods: partnerRules ? checkAbawdRulePeriods([...abawdEarlierRules, partnerRules]) : null },
       jurisdictionIncomeRules,
       cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, jurisdictionIncomeRules, clock }),

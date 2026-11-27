@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRuleSets } from '../../src/calculation/snapRules.js';
+import { loadJurisdictionDeductions } from '../../src/calculation/snapJurisdictionDeductions.js';
 import { checkAbawdRules } from '../../src/partners/abawdRules.js';
 import { openDatabase } from '../../src/database/openDatabase.js';
 import { createDocumentStore } from '../../src/documents/documentStore.js';
@@ -109,6 +110,7 @@ export async function startTestServer({
     workspacePreferences,
     ...(multiAgency ? { tenants, defaultAgencyId } : { db }),
     ruleSets: rules,
+    snapJurisdictionDeductions: loadJurisdictionDeductions(join(root, 'rules', 'snap-jurisdiction-deductions'), rules),
     abawdRules: partnerRules,
     abawdEarlierRules,
     partnerApiSpec: readJson('spec', 'abawd-partner-api.openapi.json'),
