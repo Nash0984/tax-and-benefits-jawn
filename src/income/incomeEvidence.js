@@ -1,8 +1,10 @@
 import { sameCode } from '../identifiers/codeIdentity.js';
+import { convertIncomeToMonthly } from './convertIncomeToMonthly.js';
+import { MAXIMUM_MONTHLY_CENTS, MAXIMUM_MONTHLY_DOLLARS } from '../calculation/snapInputLimits.js';
 
 export const SNAP_INCOME_EVIDENCE_RULE_VERSION = 'snap-income-evidence-v1';
 export const SNAP_INCOME_CONSENT_VERSION = 'snap-income-consent-v2';
-export const MAXIMUM_SUPPORTED_MONTHLY_AMOUNT = Math.floor(Number.MAX_SAFE_INTEGER / 100);
+export const MAXIMUM_SUPPORTED_MONTHLY_AMOUNT = MAXIMUM_MONTHLY_DOLLARS;
 export const DEFAULT_SNAP_INCOME_EVIDENCE_POLICY = Object.freeze({
   id: SNAP_INCOME_EVIDENCE_RULE_VERSION,
   program: 'SNAP',
@@ -54,7 +56,26 @@ function exactKeys(value, keys) {
  * adapters are rejected by default; the imported app currently runs synthetic
  * profiles only. No provider URL or adapter choice comes from the browser.
  */
-export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = [], allowLive = false } = {}) {
+// A source reports either a monthly amount (payFrequency "monthly") or the pay for one period in cents
+// (payPerPeriodCents, with monthlyPay null). The registry, not the source, converts per-period pay to monthly
+// under 7 CFR 273.10(c)(2)(i) with the agency's recorded method, and records the method and citation.
+const SOURCE_KEYS = ['sourceRecordId', 'employerName', 'monthlyPay', 'payFrequency', 'periodStart', 'periodEnd', 'sourceVerified', 'normalizationMethod', 'normalizationCitation'];
+const PER_PERIOD_FREQUENCIES = ['weekly', 'biweekly', 'semimonthly'];
+
+function normalizedPay(result, conversionMethod) {
+  const perPeriod = Object.hasOwn(result, 'payPerPeriodCents') ? result.payPerPeriodCents : null;
+  if (result.payFrequency === 'monthly' && perPeriod === null
+    && Number.isSafeInteger(result.monthlyPay) && result.monthlyPay >= 0 && result.monthlyPay <= MAXIMUM_MONTHLY_DOLLARS) {
+    return { monthlyPay: result.monthlyPay, normalizationMethod: result.normalizationMethod, normalizationCitation: result.normalizationCitation };
+  }
+  if (!PER_PERIOD_FREQUENCIES.includes(result.payFrequency) || result.monthlyPay !== null
+    || !Number.isSafeInteger(perPeriod) || perPeriod < 0 || perPeriod > 100_000_000) return null;
+  const converted = convertIncomeToMonthly({ amountCents: perPeriod, payFrequency: result.payFrequency, method: conversionMethod });
+  if (converted.status !== 'converted' || converted.monthlyWholeDollars > MAXIMUM_MONTHLY_DOLLARS) return null;
+  return { monthlyPay: converted.monthlyWholeDollars, normalizationMethod: converted.method, normalizationCitation: `${converted.citation}; ${converted.roundingCitation}` };
+}
+
+export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = [], allowLive = false, conversionMethod = 'federal_multipliers' } = {}) {
   if (!Array.isArray(adapters) || !Array.isArray(bindings)) throw adapterError('Income adapters and bindings must be lists.');
   const byId = new Map();
   for (const adapter of adapters) {
@@ -102,12 +123,10 @@ export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = []
       const adapter = byId.get(adapterId);
       const result = await adapter.lookup({ agencyId, program: 'SNAP', applicationNumber });
       if (result === null) return null;
-      const expectedKeys = ['sourceRecordId', 'employerName', 'monthlyPay', 'payFrequency', 'periodStart', 'periodEnd', 'sourceVerified', 'normalizationMethod', 'normalizationCitation'];
-      if (!exactKeys(result, expectedKeys)
+      const pay = RECORD(result) ? normalizedPay(result, conversionMethod) : null;
+      if (!(exactKeys(result, SOURCE_KEYS) || exactKeys(result, [...SOURCE_KEYS, 'payPerPeriodCents'])) || pay === null
         || typeof result.sourceRecordId !== 'string' || !SOURCE_RECORD_ID.test(result.sourceRecordId)
         || typeof result.employerName !== 'string' || result.employerName.length > 120
-        || !Number.isSafeInteger(result.monthlyPay) || result.monthlyPay < 0
-        || result.payFrequency !== 'monthly'
         || !isValidIncomeDate(result.periodStart) || !isValidIncomeDate(result.periodEnd) || result.periodStart > result.periodEnd
         || typeof result.sourceVerified !== 'boolean'
         || typeof result.normalizationMethod !== 'string' || !result.normalizationMethod.trim() || result.normalizationMethod.length > 80
@@ -121,13 +140,13 @@ export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = []
         sourceEnvironment: adapter.environment,
         sourceRecordId: result.sourceRecordId,
         employerName: result.employerName,
-        monthlyPay: result.monthlyPay,
+        monthlyPay: pay.monthlyPay,
         payFrequency: result.payFrequency,
         periodStart: result.periodStart,
         periodEnd: result.periodEnd,
         sourceVerified: result.sourceVerified,
-        normalizationMethod: result.normalizationMethod,
-        normalizationCitation: result.normalizationCitation,
+        normalizationMethod: pay.normalizationMethod,
+        normalizationCitation: pay.normalizationCitation,
       };
     },
   });
@@ -197,7 +216,7 @@ export function validateIncomeExtractionCandidate(value, { documentCount = 20 } 
   const items = value.items.map((item) => {
     if (!exactKeys(item, ['documentIndex', 'grossPayCents', 'payFrequency', 'payPeriodStart', 'payPeriodEnd', 'payDate', 'confidence', 'pageNumber'])
       || !Number.isInteger(item.documentIndex) || item.documentIndex < 0 || item.documentIndex >= documentCount
-        || !Number.isSafeInteger(item.grossPayCents) || item.grossPayCents < 0
+        || !Number.isSafeInteger(item.grossPayCents) || item.grossPayCents < 0 || item.grossPayCents > MAXIMUM_MONTHLY_CENTS
       || !['weekly', 'biweekly', 'semimonthly', 'monthly', 'unknown'].includes(item.payFrequency)
       || !isValidIncomeDate(item.payPeriodStart) || !isValidIncomeDate(item.payPeriodEnd) || item.payPeriodStart > item.payPeriodEnd
       || !(item.payDate === null || isValidIncomeDate(item.payDate))

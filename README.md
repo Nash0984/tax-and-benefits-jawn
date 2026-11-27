@@ -118,9 +118,11 @@ This is a development boundary, not support for any state IEE system. A live ada
 
 Tools:
 
-- `snap_limits`: gross and net monthly income limits, maximum allotment and standard deduction for any positive whole household size supported by the dated policy data. Refuses a date or household size the rules do not cover. The FY2027 48-states/DC maximum allotment has a rule-data cap for households of 18 or more.
-- `snap_benefit`: the monthly benefit for household facts, with every calculation step, its rule and its citation. Facts left out default to 0 or false, and the answer lists the defaults it used.
+- `snap_limits`: gross and net monthly income limits, maximum allotment and standard deduction for a household of 1 to 30 people in a jurisdiction on a date. The jurisdiction is required. The 48 states and DC are covered; Alaska, Hawaii, Guam and the U.S. Virgin Islands are refused until their tables are loaded. Both fiscal years cap the maximum allotment for 18 or more people (FY2026 from Pub. L. 119-21 sec. 10101, FY2027 from the FNA memo).
+- `snap_benefit`: the monthly benefit for household facts in a jurisdiction, with every calculation step, its rule and its citation. Money facts are whole dollars up to $1,000,000 a month; `earnedIncomePay` takes pay per period in cents and converts weekly pay by 4.3 and every-two-weeks pay by 2.15. Child support paid, an all-homeless household, a utility allowance and first-month proration use the jurisdiction's recorded choices, which only Maryland has; elsewhere those facts get "I cannot confirm that". Facts left out default to 0 or false, and the answer lists the defaults it used.
 - `abawd_rules`: the time-limit rules after Public Law 119-21 for a topic (`age`, `dependent_child`, `hours`, `exemptions`, `removed_exemptions`), with each entry's citation and verified flag.
+- `abawd_status`: hours and exemption codes by month in a jurisdiction. Each month uses the law in force on its first day (Pub. L. 119-21 from 2025-07-04, the Fiscal Responsibility Act rules from 2023-09-01, unknown before), and all months must fall in one 36-month period.
+- `medicaid_community_engagement_status`: the Medicaid community engagement requirement (SSA 1902(xx); 42 CFR 435.550 to 435.563) for one person in one jurisdiction, from `rules/medicaid/`. Unknown facts and unrecorded jurisdiction choices give "unknown". The rules page does not offer it.
 - `list_rule_sets`: the id, effective dates and sources of every rule set.
 
 Every result has `citations` and `ruleSetId` in its structured content.
@@ -137,7 +139,7 @@ Limits:
 Two pages sit beside the case manager. Both run on the same server (`npm start`).
 
 - `/rules.html` asks the cited-rules tools over HTTP: income limits, SNAP benefit steps, an ABAWD month check, and the rules in force. Every answer names its citation. An entry marked "not yet verified" is shown that way, and the open items from the research (age maximum, state dates, Indian definitions) stay visible. The routes are `GET /api/rules/tools` and `POST /api/rules/tools/{name}`.
-- The MCP server has a fifth tool, `abawd_status`: hours and exemption codes by month in, met, short, exempt or not subject out, with the rule behind each month. It does not decide whether the person received SNAP that month.
+- The ABAWD month check uses `abawd_status`: hours and exemption codes by month in, met, short, exempt, not subject or unknown out, with the rule behind each month. It does not decide whether the person received SNAP that month. An agency's rules page answers for the agency's own jurisdiction.
 - `/partner.html` lets a partner load a private key file, read a sign-in sheet (CSV with personId, month, activity, hours), approve each row, then sign and send in the browser. The key stays in the page. Rows with problems cannot be approved. The state still checks the signature, partner type, consent and rules on every row. The page can add hours or show an exemption and has no way to report a failure. Treatment program exemptions are held back until a legal review under 42 CFR Part 2, and the three exemptions removed by Pub. L. 119-21 are not offered. Routes: `GET /api/partner/rules` plus the existing partner routes.
 
 The browser signing needs a browser with Ed25519 in Web Crypto (current Chrome, Firefox and Safari).

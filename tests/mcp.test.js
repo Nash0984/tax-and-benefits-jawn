@@ -9,7 +9,12 @@ const handler = createHandler({ clock: () => new Date(2026, 0, 15) }); // fixed 
 
 let nextId = 1;
 const request = (method, params) => handler.handleMessage({ jsonrpc: '2.0', id: nextId++, method, params });
-const call = (name, args) => request('tools/call', { name, arguments: args }).result;
+// The SNAP calculation tools now require a jurisdiction. These tests are about other behaviour, so they ask for
+// Maryland unless a test gives its own; tests/jurisdictionRequired.test.js covers the missing and refused cases.
+const NEEDS_JURISDICTION = new Set(['snap_limits', 'snap_benefit', 'abawd_status']);
+const withJurisdiction = (name, args) => (NEEDS_JURISDICTION.has(name) && args && typeof args === 'object' && !Array.isArray(args)
+  && !Object.hasOwn(args, 'jurisdiction') ? { jurisdiction: 'MD', ...args } : args);
+const call = (name, args) => request('tools/call', { name, arguments: withJurisdiction(name, args) }).result;
 
 test('initialize returns the protocol version, tools capability and server info', () => {
   const { result } = request('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } });
@@ -27,9 +32,9 @@ test('ping returns an empty result', () => {
   assert.deepEqual(request('ping').result, {});
 });
 
-test('tools/list names the five tools with input schemas', () => {
+test('tools/list names the six tools with input schemas', () => {
   const { tools } = request('tools/list').result;
-  assert.deepEqual(tools.map((tool) => tool.name), ['snap_limits', 'snap_benefit', 'abawd_rules', 'abawd_status', 'list_rule_sets']);
+  assert.deepEqual(tools.map((tool) => tool.name), ['snap_limits', 'snap_benefit', 'abawd_rules', 'abawd_status', 'medicaid_community_engagement_status', 'list_rule_sets']);
   for (const tool of tools) {
     assert.equal(tool.inputSchema.type, 'object');
     assert.ok(tool.description.length > 20);
@@ -63,7 +68,7 @@ test('snap_limits: household sizes use the dated increments and cap', () => {
   const fy2026 = call('snap_limits', { householdSize: 18, date: '2026-09-30' }).structuredContent;
   const fy2027 = call('snap_limits', { householdSize: 18, date: '2026-10-01' }).structuredContent;
   const larger = call('snap_limits', { householdSize: 30, date: '2026-10-01' }).structuredContent;
-  assert.equal(fy2026.maximumAllotment, 3969);
+  assert.equal(fy2026.maximumAllotment, 3777); // Pub. L. 119-21 sec. 10101 cap, effective 2025-10-01
   assert.equal(fy2027.maximumAllotment, 3887);
   assert.equal(larger.maximumAllotment, 3887);
   assert.ok(fy2027.citations.some((citation) => citation.item === 'maximumAllotment'
@@ -75,7 +80,7 @@ test('snap_limits: date defaults to today from the injected clock', () => {
   assert.equal(result.structuredContent.date, '2026-01-15');
   assert.equal(result.structuredContent.maximumAllotment, 994);
   const later = createHandler({ clock: () => new Date(2026, 10, 9) });
-  const reply = later.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'snap_limits', arguments: { householdSize: 1 } } });
+  const reply = later.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'snap_limits', arguments: { householdSize: 1, jurisdiction: 'MD' } } });
   assert.equal(reply.result.structuredContent.ruleSetId, 'snap-fy2027-48-states-dc');
 });
 
@@ -115,10 +120,10 @@ test('snap_benefit: matches the calculation tests (one person, wages $1,200, fir
   assert.ok(data.assumptions.some((a) => a.startsWith('shelterCosts')));
 });
 
-test('snap_benefit: evaluates income above the former fixed input ceiling against policy', () => {
+test('snap_benefit: income above the $1,000,000 input limit is refused with a clear message', () => {
   const result = call('snap_benefit', { householdSize: 1, earnedIncome: 1000001 });
-  assert.equal(result.isError, false);
-  assert.equal(result.structuredContent.outcome, 'not_eligible_gross');
+  assert.equal(result.isError, true);
+  assert.match(result.content[0].text, /earnedIncome must be a whole number from 0 to 1000000/);
 });
 
 test('snap_benefit: fiscal year 2027 and elderly or disabled cases match the calculation tests', () => {
@@ -151,7 +156,7 @@ test('abawd_rules: every exemption now carries a verified citation', () => {
   assert.equal(result.isError, false);
   const data = result.structuredContent;
   assert.equal(data.ruleSetId, 'abawd-pl119-21');
-  assert.equal(data.exemptions.length, 7);
+  assert.equal(data.exemptions.length, 10); // unemployment compensation, TANF work and 30 hours a week added 2026-11-27
   assert.ok(data.exemptions.every((entry) => entry.citation));
   assert.deepEqual(data.exemptions.filter((entry) => !entry.verified).map((entry) => entry.code), []);
   assert.match(result.content[0].text, /indian: .*1603\(28\).*citation verified/);
@@ -181,9 +186,27 @@ test('abawd_rules: the age band is answered with its open conflict, and unknown 
 
 test('list_rule_sets returns ids, dates and sources', () => {
   const data = call('list_rule_sets', {}).structuredContent;
-  assert.deepEqual(data.ruleSets.map((r) => r.id), ['snap-fy2026-48-states-dc', 'snap-fy2027-48-states-dc', 'abawd-pl119-21']);
+  assert.deepEqual(data.ruleSets.map((r) => r.id), ['snap-fy2026-48-states-dc', 'snap-fy2027-48-states-dc', 'abawd-pl119-21', 'medicaid-community-engagement-pl119-21']);
   assert.deepEqual(data.ruleSets[0].effective, { from: '2025-10-01', to: '2026-09-30' });
   assert.ok(data.ruleSets.every((r) => r.sources.length > 0));
+});
+
+test('medicaid_community_engagement_status: $650 of income meets a Nebraska month with 60 hours', () => {
+  const result = call('medicaid_community_engagement_status', {
+    jurisdiction: 'NE', checkType: 'applicant', applicationMonth: '2026-08', age: 30, seasonalWorker: false,
+    months: [{ month: '2026-07', workHours: 60, communityServiceHours: 0, workProgramHours: 0, educationHours: 0, halfTimeEducation: false, monthlyIncomeCents: 65000 }],
+  });
+  assert.equal(result.isError, false);
+  assert.equal(result.structuredContent.status, 'met');
+  assert.match(result.content[0].text, /435\.552\(a\)\(6\)/);
+  assert.match(result.content[0].text, /2026-05-01/);
+});
+
+test('medicaid_community_engagement_status: missing facts give unknown and bad input is refused', () => {
+  const unknown = call('medicaid_community_engagement_status', { jurisdiction: 'MD', checkType: 'applicant', applicationMonth: '2027-02', months: [{ month: '2027-01', workHours: 20 }] });
+  assert.equal(unknown.structuredContent.status, 'unknown');
+  assert.equal(call('medicaid_community_engagement_status', { jurisdiction: 'MD', checkType: 'applicant' }).isError, true);
+  assert.equal(call('medicaid_community_engagement_status', { jurisdiction: 'MD', checkType: 'applicant', applicationMonth: '2027-02', bogus: 1 }).isError, true);
 });
 
 test('every tool result carries citations and ruleSetId, including refusals', () => {
@@ -264,7 +287,7 @@ test('stdio process: initialize, tools/list and tools/call over newline-delimite
     JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } } }),
     JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }),
     JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }),
-    JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'snap_limits', arguments: { householdSize: 1, date: '2026-01-15' } } }),
+    JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'snap_limits', arguments: { householdSize: 1, date: '2026-01-15', jurisdiction: 'MD' } } }),
     '{broken',
     JSON.stringify({ jsonrpc: '2.0', id: 4, method: 'nope' }),
     JSON.stringify({ jsonrpc: '2.0', id: 5, method: 'ping' }),
@@ -272,7 +295,7 @@ test('stdio process: initialize, tools/list and tools/call over newline-delimite
   assert.equal(replies.length, 6); // the notification gets no reply
   assert.equal(replies[0].id, 1);
   assert.equal(replies[0].result.protocolVersion, '2025-06-18');
-  assert.equal(replies[1].result.tools.length, 5);
+  assert.equal(replies[1].result.tools.length, 6);
   assert.equal(replies[2].result.structuredContent.maximumAllotment, 298);
   assert.equal(replies[3].error.code, -32700);
   assert.equal(replies[4].error.code, -32601);
@@ -322,4 +345,74 @@ test('abawd_status: refuses bad input without guessing', () => {
     assert.equal(result.isError, true, JSON.stringify(args));
     assert.match(result.content[0].text, /Invalid input/);
   }
+});
+
+test('abawd_status: months more than 36 months apart are refused, so short months are never counted across periods', () => {
+  const result = call('abawd_status', { age: 40, months: [{ month: '2020-01' }, { month: '2023-02' }, { month: '2026-11' }] });
+  assert.equal(result.isError, true);
+  assert.match(result.content[0].text, /36-month period/);
+  const fixed = call('abawd_status', { age: 40, periodStart: '2024-01', months: [{ month: '2027-01' }] });
+  assert.equal(fixed.isError, true, 'a fixed clock period runs 2024-01 to 2026-12');
+  assert.match(fixed.content[0].text, /2024-01 to 2026-12/);
+});
+
+test('abawd_status: the 2025 law applies only from 2025-07-04; earlier months use the Fiscal Responsibility Act rules', () => {
+  const data = call('abawd_status', {
+    age: 40,
+    months: [
+      { month: '2024-03', exemptions: ['veteran'] },
+      { month: '2025-08', exemptions: ['veteran'] },
+    ],
+  }).structuredContent;
+  assert.deepEqual(data.months.map((m) => [m.month, m.status, m.ruleSetId]), [
+    ['2024-03', 'exempt', 'abawd-pl118-5'],
+    ['2025-08', 'short', 'abawd-pl119-21'],
+  ]);
+  assert.equal(data.months[1].ignoredRemoved[0].code, 'veteran');
+});
+
+test('abawd_status: the age band follows each month (52 until 2024-09, 54 until 2025-07-03, 64 after)', () => {
+  const data = call('abawd_status', { age: 53, months: [{ month: '2024-09' }, { month: '2024-10' }, { month: '2025-08' }] }).structuredContent;
+  assert.deepEqual(data.months.map((m) => m.status), ['not_subject', 'short', 'short']);
+  const sixty = call('abawd_status', { age: 60, months: [{ month: '2024-03' }, { month: '2025-08' }] }).structuredContent;
+  assert.deepEqual(sixty.months.map((m) => m.status), ['not_subject', 'short']);
+});
+
+test('abawd_status: a birth month gives the age month by month', () => {
+  const data = call('abawd_status', { birthMonth: '1961-03', months: [{ month: '2026-02' }, { month: '2026-03' }] }).structuredContent;
+  assert.deepEqual(data.months.map((m) => [m.status, m.age]), [['short', 64], ['not_subject', 65]]);
+  assert.equal(call('abawd_status', { age: 40, birthMonth: '1961-03', months: [{ month: '2026-02' }] }).isError, true);
+});
+
+test('abawd_status: a month before 2023-09-01 has no rule file and is unknown', () => {
+  const data = call('abawd_status', { age: 40, months: [{ month: '2023-08', hours: 0 }, { month: '2023-09', hours: 0 }] }).structuredContent;
+  assert.deepEqual(data.months.map((m) => m.status), ['unknown', 'short']);
+  assert.equal(data.unknownMonths, 1);
+});
+
+test('abawd_status: unemployment compensation, TANF work, 30 hours a week and workfare count', () => {
+  const data = call('abawd_status', {
+    age: 40,
+    months: [
+      { month: '2026-01', exemptions: ['unemployment_compensation'] },
+      { month: '2026-02', exemptions: ['tanf_work_compliance'] },
+      { month: '2026-03', exemptions: ['employed_30_hours'] },
+      { month: '2026-04', hours: 0, workfareCompliant: true },
+    ],
+  }).structuredContent;
+  assert.deepEqual(data.months.map((m) => m.status), ['exempt', 'exempt', 'exempt', 'met']);
+  assert.ok(data.citations.some((c) => c.citation.includes('273.24(a)(1)(iv)')));
+  assert.equal(data.shortMonths, 0);
+});
+
+test('abawd_status: an exemption that is not in force that month is ignored with a note, not an error', () => {
+  const data = call('abawd_status', { age: 40, months: [{ month: '2024-05', exemptions: ['indian'] }] }).structuredContent;
+  assert.equal(data.months[0].status, 'short');
+  assert.equal(data.months[0].notInForce[0], 'indian');
+});
+
+test('abawd_status refuses a birth month after a listed month', () => {
+  const result = call('abawd_status', { birthMonth: '2026-06', months: [{ month: '2026-01' }] });
+  assert.equal(result.isError, true);
+  assert.match(result.content[0].text, /birthMonth 2026-06 is after the listed month 2026-01/);
 });

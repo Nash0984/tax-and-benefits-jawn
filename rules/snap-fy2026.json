@@ -9,6 +9,8 @@
       "title": "FNS SNAP Fiscal Year 2026 Cost-of-Living Adjustments memo (signed 2025-08-14)",
       "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf"
     },
+    { "title": "Public Law 119-21, sec. 10101(a), 7 U.S.C. 2012(u)(2)(I) as rewritten (signed 2025-07-04)", "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm" },
+    { "title": "FNS Information Memorandum, SNAP Provisions of the One Big Beautiful Bill Act of 2025 (2025-09-04): sec. 10101 effective October 1, 2025", "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-implementation.pdf" },
     { "title": "7 CFR 273.9 Income and deductions", "url": "https://www.ecfr.gov/current/title-7/section-273.9" },
     { "title": "7 CFR 273.10 Determining household eligibility and benefit levels", "url": "https://www.ecfr.gov/current/title-7/section-273.10" },
     { "title": "7 CFR 273.2 Office operations and application processing", "url": "https://www.ecfr.gov/current/title-7/section-273.2" }
@@ -24,7 +26,7 @@
   "maximumAllotment": {
     "bySize": { "1": 298, "2": 546, "3": 785, "4": 994, "5": 1183, "6": 1421, "7": 1571, "8": 1789 },
     "eachAdditionalMember": 218,
-    "caps": []
+    "caps": [{ "minimumHouseholdSize": 18, "maximumAmount": 3777 }]
   },
   "standardDeduction": {
     "bySize": { "1": 209, "2": 209, "3": 209, "4": 223, "5": 261 },
@@ -37,6 +39,7 @@
   "householdSharePercent": 30,
   "excessShelterHalfIncomePercent": 50,
   "excessMedicalThreshold": 35,
+  "homelessShelterDeductionMaximumCents": 19899,
   "maximumExcessShelterDeduction": 744,
   "processingDays": 30,
   "citations": {
@@ -50,10 +53,14 @@
     "excessShelterDeduction": "7 CFR 273.10(e)(1)(i)(H) and (I)",
     "rounding": "7 CFR 273.10(e)(1)(ii)(A)",
     "householdShare": "7 CFR 273.10(e)(2)(ii)(A)",
-    "maximumAllotment": "FNS SNAP Fiscal Year 2026 Cost-of-Living Adjustments memo, maximum monthly allotments table",
+    "maximumAllotment": "FNS SNAP Fiscal Year 2026 Cost-of-Living Adjustments memo, maximum monthly allotments table; cap for 18 or more people derived from 7 U.S.C. 2012(u)(2)(I) as rewritten by Pub. L. 119-21 sec. 10101(a) (\"an additional 22 percent per person, which additional percentage shall not total more than 200 percent\"), effective October 1, 2025 per the FNS information memorandum of 2025-09-04: 180 + 200 = 380 percent of the $994 4-person allotment is $3,777.20, rounded down to $3,777 as the FY2027 memo rounds its $3,887 cap. The FY2026 memo itself is silent on the cap",
     "minimumBenefit": "7 CFR 273.10(e)(2)(ii)(C)",
     "initialMonthMinimum": "7 CFR 273.10(e)(2)(ii)(B)",
     "noBenefitLargeHousehold": "7 CFR 273.10(e)(2)(iii)",
-    "processingStandard": "7 CFR 273.2(g)(1)"
+    "processingStandard": "7 CFR 273.2(g)(1)",
+    "homelessShelterDeduction": "7 CFR 273.9(d)(6)(i); 7 CFR 273.10(e)(1)(i)(G); maximum from the FNS SNAP Fiscal Year 2026 Cost-of-Living Adjustments memo ($198.99)",
+    "childSupportDeduction": "7 CFR 273.9(d)(5); 7 CFR 273.10(e)(1)(i)(F)",
+    "utilityAllowance": "7 CFR 273.9(d)(6)(iii)",
+    "initialMonthProration": "7 CFR 273.10(a)(1)(ii) and (iii)"
   }
 }

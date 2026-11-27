@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { sameCode } from '../identifiers/codeIdentity.js';
+import { includesCode, sameCode } from '../identifiers/codeIdentity.js';
 
 const REQUIRED_TABLES = ['grossMonthlyIncomeLimit', 'netMonthlyIncomeLimit', 'maximumAllotment'];
 const REQUIRED_NUMBERS = [
@@ -117,11 +117,31 @@ export function loadRuleSets(directory) {
   return ruleSets;
 }
 
-// Returns the rule set whose effective dates contain the date (YYYY-MM-DD), or null.
-export function findRuleSet(ruleSets, program, date) {
+// Returns the rule set whose effective dates contain the date (YYYY-MM-DD) and, when a jurisdiction code is given,
+// whose stateCodes list that jurisdiction; or null.
+export function findRuleSet(ruleSets, program, date, jurisdictionCode) {
   return (
     ruleSets.find((ruleSet) => sameCode(ruleSet.program, program)
-      && ruleSet.effective.from <= date && date <= ruleSet.effective.to) ??
+      && ruleSet.effective.from <= date && date <= ruleSet.effective.to
+      && (jurisdictionCode === undefined || includesCode(ruleSet.stateCodes, jurisdictionCode))) ??
     null
   );
+}
+
+// These four have their own SNAP income limits, allotments and deductions in the FNS cost-of-living memos.
+// Their tables are not loaded yet, so every calculation for them is refused in plain words.
+export const SNAP_JURISDICTIONS_NOT_LOADED = Object.freeze(['AK', 'HI', 'GU', 'VI']);
+export const notLoadedMessage = (code) => `I cannot confirm that for ${code.toUpperCase()}: Alaska, Hawaii, Guam and the U.S. Virgin Islands have their own SNAP income limits, allotments and deductions, and their tables are not loaded here yet.`;
+
+// The SNAP rule set for a jurisdiction on a date, or a plain refusal that says why there is none.
+export function snapRuleSetForJurisdiction(ruleSets, jurisdictionCode, date) {
+  const code = String(jurisdictionCode).toUpperCase();
+  if (SNAP_JURISDICTIONS_NOT_LOADED.includes(code)) return { ruleSet: null, refusal: notLoadedMessage(code) };
+  const ruleSet = findRuleSet(ruleSets, 'SNAP', date, code);
+  if (ruleSet) return { ruleSet, refusal: null };
+  const listed = ruleSets.some((candidate) => sameCode(candidate.program, 'SNAP') && includesCode(candidate.stateCodes, code));
+  return {
+    ruleSet: null,
+    refusal: listed ? `I cannot confirm that: no rule set covers this date (${date}).` : `I cannot confirm that: No SNAP rule set here covers ${code}.`,
+  };
 }

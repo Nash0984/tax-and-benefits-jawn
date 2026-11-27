@@ -5,6 +5,7 @@ import { findRuleSet } from '../calculation/snapRules.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
 import { isValidIncomeDate } from '../income/incomeEvidence.js';
+import { MAXIMUM_HOUSEHOLD_SIZE, MAXIMUM_MONTHLY_DOLLARS } from '../calculation/snapInputLimits.js';
 import { rulesInputHash } from '../rules/rulesEngine.js';
 import { grossMonthlyIncomeLimitForSize } from '../rules/jurisdictionIncomeRules.js';
 
@@ -36,7 +37,9 @@ function reasonText(value, name) {
 
 const dollars = (n) => `$${n.toLocaleString('en-US')}`;
 
-export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncomeRules = null, clock = () => new Date() }) {
+// jurisdictionCode: the agency's jurisdiction; every rule set lookup is limited to it. Null only for a sample agency with none.
+export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncomeRules = null, jurisdictionCode = null, clock = () => new Date() }) {
+  const ruleSetFor = (date) => findRuleSet(ruleSets, 'SNAP', date, jurisdictionCode ?? undefined);
   const now = () => clock().toISOString();
 
   function loadCase(id) {
@@ -92,7 +95,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
     if (jurisdictionIncomeRules && !jurisdiction) {
       return { calculation: null, problem: `No source-checked jurisdiction income table is loaded for ${caseRow.applied_on}. A shared federal table alone cannot establish this state's dated rules.` };
     }
-    const rules = findRuleSet(ruleSets, 'SNAP', caseRow.applied_on);
+    const rules = ruleSetFor(caseRow.applied_on);
     if (!rules) {
       return {
         calculation: null,
@@ -100,6 +103,10 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
       };
     }
     const facts = factsFor(caseRow, income);
+    if (facts.householdSize > MAXIMUM_HOUSEHOLD_SIZE
+      || ['earnedIncome', 'unearnedIncome', 'dependentCare', 'medicalExpenses', 'shelterCosts'].some((name) => facts[name] > MAXIMUM_MONTHLY_DOLLARS)) {
+      return { calculation: null, problem: `A stored household fact is above the supported limit (${MAXIMUM_HOUSEHOLD_SIZE} people, ${dollars(MAXIMUM_MONTHLY_DOLLARS)} a month). Correct the household before calculating.` };
+    }
     const calculation = calculateSnapBenefit(facts, rules);
     if (jurisdiction && !calculation.eligible && !facts.categoricallyEligible && !facts.hasElderlyOrDisabledMember) {
       const limit = grossMonthlyIncomeLimitForSize(jurisdiction, facts.householdSize);
@@ -131,7 +138,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
     const { calculation, problem } = calculationFor(caseRow, income);
     const rulesEvaluation = rulesEngine.latest(id);
     if (rulesEvaluation) {
-      const rules = findRuleSet(ruleSets, 'SNAP', caseRow.applied_on);
+      const rules = ruleSetFor(caseRow.applied_on);
       let policyRevision = null;
       try { policyRevision = rulesEngine.getLlmDisclosure().policyRevision; } catch { /* Display remains available for repair. */ }
       rulesEvaluation.stale = !calculation || rulesEvaluation.inputHash !== rulesInputHash('snap', factsFor(caseRow, income), rules)
@@ -219,15 +226,15 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
         throw new AppError(409, 'reopen_first', 'Reopen the case before changing the household.');
       }
       const next = {
-        household_size: 'size' in body ? wholeNumber(body.size, 'Household size', 1, Number.MAX_SAFE_INTEGER) : caseRow.household_size,
+        household_size: 'size' in body ? wholeNumber(body.size, 'Household size', 1, MAXIMUM_HOUSEHOLD_SIZE) : caseRow.household_size,
         has_elderly_or_disabled:
           'hasElderlyOrDisabledMember' in body ? (yesOrNo(body.hasElderlyOrDisabledMember, 'Elderly or disabled member') ? 1 : 0) : caseRow.has_elderly_or_disabled,
         categorically_eligible:
           'categoricallyEligible' in body ? (yesOrNo(body.categoricallyEligible, 'Categorically eligible') ? 1 : 0) : caseRow.categorically_eligible,
-        unearned_income: 'unearnedIncome' in body ? wholeNumber(body.unearnedIncome, 'Other monthly income', 0, Number.MAX_SAFE_INTEGER) : caseRow.unearned_income,
-        shelter_costs: 'shelterCosts' in body ? wholeNumber(body.shelterCosts, 'Shelter costs', 0, Number.MAX_SAFE_INTEGER) : caseRow.shelter_costs,
-        dependent_care: 'dependentCare' in body ? wholeNumber(body.dependentCare, 'Dependent care costs', 0, Number.MAX_SAFE_INTEGER) : caseRow.dependent_care,
-        medical_expenses: 'medicalExpenses' in body ? wholeNumber(body.medicalExpenses, 'Medical costs', 0, Number.MAX_SAFE_INTEGER) : caseRow.medical_expenses,
+        unearned_income: 'unearnedIncome' in body ? wholeNumber(body.unearnedIncome, 'Other monthly income', 0, MAXIMUM_MONTHLY_DOLLARS) : caseRow.unearned_income,
+        shelter_costs: 'shelterCosts' in body ? wholeNumber(body.shelterCosts, 'Shelter costs', 0, MAXIMUM_MONTHLY_DOLLARS) : caseRow.shelter_costs,
+        dependent_care: 'dependentCare' in body ? wholeNumber(body.dependentCare, 'Dependent care costs', 0, MAXIMUM_MONTHLY_DOLLARS) : caseRow.dependent_care,
+        medical_expenses: 'medicalExpenses' in body ? wholeNumber(body.medicalExpenses, 'Medical costs', 0, MAXIMUM_MONTHLY_DOLLARS) : caseRow.medical_expenses,
       };
       const changed = Object.keys(next).filter((key) => next[key] !== caseRow[key]);
       if (changed.length === 0) return getCase(id);
@@ -265,7 +272,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
     if (initial.status !== 'needs_confirmation' || !initialIncome) throw new AppError(409, 'nothing_to_confirm', 'This case has no income waiting for your confirmation.');
     if (!body || Object.keys(body).some((key) => !['amount', 'periodEnd', 'periodStart', 'evidenceAttested', 'resolutionNote'].includes(key))
       || body.evidenceAttested !== true) throw new AppError(400, 'evidence_attestation_required', 'Confirm that you reviewed the source evidence, and enter the monthly amount and income period.');
-    const reviewedAmount = wholeNumber(body.amount, 'The amount on the pay statement', 0, Number.MAX_SAFE_INTEGER);
+    const reviewedAmount = wholeNumber(body.amount, 'The amount on the pay statement', 0, MAXIMUM_MONTHLY_DOLLARS);
     const resolutionNote = body.resolutionNote ?? '';
     if (typeof resolutionNote !== 'string' || resolutionNote.length > 1000
       || (reviewedAmount !== initial.reported_monthly_income && resolutionNote.trim().length < 5)) {
@@ -296,7 +303,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
       if (caseRow.status !== 'needs_confirmation' || !income) {
         throw new AppError(409, 'nothing_to_confirm', 'This case has no income waiting for your confirmation.');
       }
-      const amount = wholeNumber(body.amount, 'The amount on the pay statement', 0, Number.MAX_SAFE_INTEGER);
+      const amount = wholeNumber(body.amount, 'The amount on the pay statement', 0, MAXIMUM_MONTHLY_DOLLARS);
       if (!isValidIncomeDate(body.periodStart) || !isValidIncomeDate(body.periodEnd)
         || body.periodStart > body.periodEnd) {
         throw new AppError(400, 'invalid_value', 'Enter valid start and end dates for the income period you reviewed.');
@@ -364,7 +371,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
     const { calculation, problem } = calculationFor(row, income);
     if (!calculation) throw new AppError(409, 'case_not_ready', problem ?? 'Confirm the income before evaluating SNAP rules.');
     await rulesEngine.evaluateSnap({ caseId: id, actor, facts: factsFor(row, income),
-      rules: findRuleSet(ruleSets, 'SNAP', row.applied_on), reference: calculation });
+      rules: ruleSetFor(row.applied_on), reference: calculation });
     return getCase(id);
   }
 
@@ -416,7 +423,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
       }
       const { calculation, problem } = calculationFor(caseRow, income);
       if (!calculation) throw new AppError(409, 'no_rules', problem);
-      const currentRules = findRuleSet(ruleSets, 'SNAP', caseRow.applied_on);
+      const currentRules = ruleSetFor(caseRow.applied_on);
       if (evaluation.status !== 'completed' || evaluation.inputHash !== rulesInputHash('snap', factsFor(caseRow, income), currentRules)
         || evaluation.policyRevision !== rulesEngine.getLlmDisclosure().policyRevision) {
         throw new AppError(409, 'rules_evaluation_stale', 'Facts or provider controls changed during evaluation. Review and retry.');
@@ -429,7 +436,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
             calculated: calculation.benefit,
           });
         }
-        amount = wholeNumber(body.amount, 'The amount to approve', 0, Number.MAX_SAFE_INTEGER);
+        amount = wholeNumber(body.amount, 'The amount to approve', 0, MAXIMUM_MONTHLY_DOLLARS);
         if (amount !== calculation.benefit) {
           throw new AppError(
             409,

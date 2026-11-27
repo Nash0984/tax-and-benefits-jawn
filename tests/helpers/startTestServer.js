@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRuleSets } from '../../src/calculation/snapRules.js';
+import { loadJurisdictionDeductions } from '../../src/calculation/snapJurisdictionDeductions.js';
 import { checkAbawdRules } from '../../src/partners/abawdRules.js';
 import { openDatabase } from '../../src/database/openDatabase.js';
 import { createDocumentStore } from '../../src/documents/documentStore.js';
@@ -61,6 +62,7 @@ export async function startTestServer({
   if (seedDocumentRetentionPolicy) seedSyntheticRetentionPolicy(db, 'synthetic-demo');
   const rules = loadRuleSets(join(root, 'rules'));
   const partnerRules = checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl119-21.json'));
+  const abawdEarlierRules = [checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl118-5.json'))];
   const neutralHostnames = neutralEntry
     ? [...new Set(['localhost', '127.0.0.1', '[::1]', ...extraNeutralHostnames])]
     : [];
@@ -108,7 +110,9 @@ export async function startTestServer({
     workspacePreferences,
     ...(multiAgency ? { tenants, defaultAgencyId } : { db }),
     ruleSets: rules,
+    snapJurisdictionDeductions: loadJurisdictionDeductions(join(root, 'rules', 'snap-jurisdiction-deductions'), rules),
     abawdRules: partnerRules,
+    abawdEarlierRules,
     partnerApiSpec: readJson('spec', 'abawd-partner-api.openapi.json'),
     options: { agencyName: 'Test Agency', caseworkerName: 'Test Caseworker', helpPhone: '555-0100' },
     employerRecords: createEmployerRecordSource(readJson('sample', 'employer-records.json')),

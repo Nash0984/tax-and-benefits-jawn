@@ -55,3 +55,18 @@ test('the Indian exemption is verified and states all three definitions', () => 
   assert.match(indian.citation, /25 U\.S\.C\. 1603\(13\), 1603\(28\) and 1679\(a\)/);
   assert.deepEqual(Object.keys(indian.definitions), ['indian', 'urbanIndian', 'californiaIndian']);
 });
+
+test('the Fiscal Responsibility Act rule file passes the validator and ends the day before Pub. L. 119-21', () => {
+  const fra = JSON.parse(readFileSync(new URL('../rules/abawd/abawd-pl118-5.json', import.meta.url), 'utf8'));
+  assert.equal(checkAbawdRules(fra), fra);
+  assert.equal(fra.effective.to, '2025-07-03');
+  assert.equal(rules.effective.from, '2025-07-04');
+  assert.deepEqual(fra.ageRanges.map((band) => band.max), [50, 52, 54]);
+  for (const item of fra.exemptions) assert.match(item.citation, /CFR|U\.S\.C\./, item.code);
+});
+
+test('the validator refuses overlapping or gapped age bands', () => {
+  const fra = JSON.parse(readFileSync(new URL('../rules/abawd/abawd-pl118-5.json', import.meta.url), 'utf8'));
+  const broken = { ...fra, ageRanges: [{ from: '2023-09-01', to: '2023-10-15', min: 18, max: 50 }, ...fra.ageRanges.slice(1)] };
+  assert.throws(() => checkAbawdRules(broken), /ageRanges/);
+});

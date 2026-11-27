@@ -45,6 +45,7 @@ import { createResidentAccounts } from '../resident/residentAccounts.js';
 import { createBenefitInterviewService } from '../resident/benefitInterviewService.js';
 import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
+import { checkAbawdRulePeriods } from '../partners/abawdRules.js';
 import { createAgencyProfile } from '../eligibility/agencyProfile.js';
 import { createLegacyAgencyProfile } from '../eligibility/agencyRuntime.js';
 import { createAgencyBranding } from '../branding/agencyBranding.js';
@@ -183,7 +184,7 @@ export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute
 
 export function createServer({
   db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null,
-  developmentPreviewStorage = null, ruleSets, abawdRules, partnerApiSpec,
+  developmentPreviewStorage = null, ruleSets, snapJurisdictionDeductions = [], abawdRules, abawdEarlierRules = [], partnerApiSpec,
   options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {},
   partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode,
   communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null,
@@ -377,9 +378,11 @@ export function createServer({
       db: input.db,
       documentStore: input.documentStore,
       partnerRules,
-      rulesContext: { clock, snapRuleSets: selectedRuleSets, abawdRules: partnerRules },
+      // Earlier ABAWD rule files answer months before the agency's current file; the current file stays the partner rules.
+      rulesContext: { clock, snapRuleSets: selectedRuleSets, snapJurisdictionDeductions, abawdRules: partnerRules,
+        abawdRulePeriods: partnerRules ? checkAbawdRulePeriods([...abawdEarlierRules, partnerRules]) : null },
       jurisdictionIncomeRules,
-      cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, jurisdictionIncomeRules, clock }),
+      cases: createCaseService({ db: input.db, ruleSets: selectedRuleSets, rulesEngine, jurisdictionIncomeRules, jurisdictionCode: profile.stateCode, clock }),
       partners: partnerService,
       partnerMemberships,
       partnerEvaluations,
@@ -1147,8 +1150,9 @@ export function createServer({
       if (!currentRuntime().profile.programs.SNAP.enabled) {
         throw new AppError(403, 'program_not_enabled', 'SNAP tools are not enabled for this agency.');
       }
-      const tools = toolList().filter((tool) => currentRuntime().partnerRules
-        || (!tool.name.startsWith('abawd_') && tool.name !== 'list_rule_sets'));
+      // The rules page serves SNAP tools only; Medicaid tools stay on the MCP server, which loads their own rule file.
+      const tools = toolList().filter((tool) => !tool.name.startsWith('medicaid_') && (currentRuntime().partnerRules
+        || (!tool.name.startsWith('abawd_') && tool.name !== 'list_rule_sets')));
       return { status: 200, body: { tools } };
     });
     publicRoute('POST', '/api/rules/tools/([a-z_]+)', async (match, request) => {
@@ -1158,7 +1162,16 @@ export function createServer({
       if ((!currentRuntime().partnerRules && (match[1].startsWith('abawd_') || match[1] === 'list_rule_sets'))) {
         throw new AppError(403, 'program_not_enabled', 'Partner rule tools are not enabled for this agency.');
       }
-      const outcome = callTool(match[1], await readJson(request), rulesContext);
+      // The agency's own jurisdiction answers its rules page; a request for another jurisdiction is refused.
+      const body = await readJson(request);
+      const agencyJurisdiction = currentRuntime().profile.stateCode;
+      if (agencyJurisdiction && body && typeof body === 'object' && !Array.isArray(body) && ['snap_limits', 'snap_benefit', 'abawd_status'].includes(match[1])) {
+        if (body.jurisdiction === undefined) body.jurisdiction = agencyJurisdiction;
+        else if (typeof body.jurisdiction !== 'string' || body.jurisdiction.toUpperCase() !== agencyJurisdiction.toUpperCase()) {
+          return { status: 422, body: { error: 'rules_refused', message: `This agency's rules page answers for ${agencyJurisdiction} only.` } };
+        }
+      }
+      const outcome = match[1].startsWith('medicaid_') ? undefined : callTool(match[1], body, rulesContext);
       if (!outcome) throw new AppError(404, 'unknown_tool', 'No rules tool has that name.');
       if (outcome.isError) return { status: 422, body: { error: 'rules_refused', message: outcome.text } };
       return { status: 200, body: { text: outcome.text, ...outcome.structured } };

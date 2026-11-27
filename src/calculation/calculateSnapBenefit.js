@@ -28,6 +28,45 @@ const dollars = (n) => `$${n.toLocaleString('en-US')}`;
 const people = (size) => `${size} ${size === 1 ? 'person' : 'people'}`;
 
 const MONEY_FACTS = ['earnedIncome', 'unearnedIncome', 'dependentCare', 'medicalExpenses', 'shelterCosts'];
+const UTILITY_ALLOWANCE_NAMES = ['none', 'heating_and_cooling', 'limited', 'telephone'];
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+// Thrown when a result depends on an agency choice that no recorded primary source settles. Callers answer
+// "I cannot confirm that" with the message, never a guessed figure.
+export class SnapPolicyUnknownError extends Error {}
+
+const isRealDate = (text) => {
+  if (typeof text !== 'string' || !DATE_PATTERN.test(text)) return false;
+  const date = new Date(`${text}T00:00:00Z`);
+  return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === text;
+};
+
+// The optional facts: legally obligated child support paid, an all-homeless household, a utility allowance and the
+// application date for first-month proration. Leaving them out gives the same result as before they existed.
+function validateOptionalFacts(facts) {
+  if (facts.childSupportPaid !== undefined && (!Number.isSafeInteger(facts.childSupportPaid) || facts.childSupportPaid < 0)) {
+    throw new RangeError('childSupportPaid must be a non-negative whole number of dollars');
+  }
+  if (facts.homeless !== undefined && typeof facts.homeless !== 'boolean') throw new TypeError('homeless must be true or false');
+  if (facts.utilityAllowance !== undefined && !UTILITY_ALLOWANCE_NAMES.includes(facts.utilityAllowance)) {
+    throw new RangeError(`utilityAllowance must be one of: ${UTILITY_ALLOWANCE_NAMES.join(', ')}`);
+  }
+  if (facts.applicationDate !== undefined) {
+    if (!isRealDate(facts.applicationDate)) throw new RangeError('applicationDate must be a real date written YYYY-MM-DD');
+    if (facts.initialMonth !== true) throw new RangeError('applicationDate applies only to the first month (initialMonth true)');
+  }
+  if (facts.homeless === true && (facts.utilityAllowance ?? 'none') !== 'none') {
+    throw new RangeError('A homeless household takes either the homeless shelter deduction or a utility allowance with its shelter costs, not both (7 CFR 273.9(d)(6)(i)).');
+  }
+  if (facts.homeless === true && facts.shelterCosts > 0) {
+    throw new RangeError('A homeless household takes either the homeless shelter deduction or its shelter costs, not both (7 CFR 273.9(d)(6)(i)).');
+  }
+}
+
+export function usesJurisdictionOptions(facts) {
+  return (facts.childSupportPaid ?? 0) > 0 || facts.homeless === true
+    || (facts.utilityAllowance ?? 'none') !== 'none' || facts.applicationDate !== undefined;
+}
 
 export function validateFacts(facts) {
   if (!Number.isSafeInteger(facts.householdSize) || facts.householdSize < 1) {
@@ -45,6 +84,7 @@ export function validateFacts(facts) {
   for (const name of ['hasElderlyOrDisabledMember', 'categoricallyEligible', 'initialMonth']) {
     if (typeof facts[name] !== 'boolean') throw new TypeError(`${name} must be true or false`);
   }
+  validateOptionalFacts(facts);
 }
 
 export function valueForSize(table, size) {
@@ -166,26 +206,91 @@ function medicalAndCareSteps(context) {
       cite: cite.dependentCareDeduction,
     });
   }
+  const childSupport = facts.childSupportPaid ?? 0;
+  if (childSupport > 0) {
+    const treatment = context.jurisdiction?.childSupport ?? null;
+    if (treatment === null) {
+      throw new SnapPolicyUnknownError(`no child support treatment (deduction or exclusion) is recorded for ${context.jurisdictionLabel}.`);
+    }
+    if (treatment !== 'deduction') {
+      throw new SnapPolicyUnknownError(`${context.jurisdictionLabel} treats child support paid as an income exclusion, which this calculation does not model.`);
+    }
+    amount += BigInt(childSupport);
+    steps.push({
+      id: 'child-support-deduction',
+      title: 'Child support deduction',
+      rule: 'Legally obligated child support paid to or for someone outside the household is deducted.',
+      calculation: dollars(childSupport),
+      result: dollars(childSupport),
+      cite: `${cite.childSupportDeduction}; ${context.jurisdiction.childSupportCitation}`,
+    });
+  }
   return { amount, steps };
+}
+
+// The homeless shelter deduction replaces the excess shelter step for an all-homeless household (7 CFR 273.9(d)(6)(i)).
+function homelessStep(context) {
+  const { rules, cite, jurisdiction } = context;
+  const cents = jurisdiction?.homelessShelterDeductionCents ?? null;
+  if (cents === null) throw new SnapPolicyUnknownError(`no homeless shelter deduction is recorded for ${context.jurisdictionLabel}.`);
+  if (!Number.isSafeInteger(rules.homelessShelterDeductionMaximumCents) || cents > rules.homelessShelterDeductionMaximumCents) {
+    throw new SnapPolicyUnknownError(`the recorded homeless shelter deduction is not within the federal maximum in ${rules.id}.`);
+  }
+  const amount = Number((BigInt(cents) + 50n) / 100n); // nearest dollar, .50 rounds up
+  return {
+    amount,
+    step: {
+      id: 'homeless-shelter-deduction',
+      title: 'Homeless shelter deduction',
+      rule: 'A household whose members are all homeless, and who do not have free shelter all month, gets the homeless shelter deduction instead of the excess shelter deduction. The amount is rounded to the nearest dollar.',
+      calculation: `$${(cents / 100).toFixed(2)} rounded`,
+      result: dollars(amount),
+      cite: `${cite.homelessShelterDeduction}; ${jurisdiction.homelessShelterDeductionCitation}; ${cite.rounding}`,
+    },
+  };
+}
+
+function utilityAllowanceFor(context) {
+  const name = context.facts.utilityAllowance ?? 'none';
+  if (name === 'none') return 0;
+  const table = context.jurisdiction?.utilityAllowances ?? null;
+  const amount = table ? Object.entries(table).find(([key]) => key === name)?.[1] : undefined;
+  if (!Number.isSafeInteger(amount)) throw new SnapPolicyUnknownError(`no utility allowance values are recorded for ${context.jurisdictionLabel}.`);
+  return amount;
 }
 
 function shelterStep(context, incomeBeforeShelter) {
   const { facts, rules, cite } = context;
-  if (facts.shelterCosts <= 0) return { amount: 0, steps: [] };
+  if (facts.homeless === true) {
+    const homeless = homelessStep(context);
+    return { amount: homeless.amount, steps: [homeless.step] };
+  }
+  const utility = utilityAllowanceFor(context);
+  const shelterCosts = facts.shelterCosts + utility;
+  if (shelterCosts <= 0) return { amount: 0, steps: [] };
+  const utilitySteps = utility > 0 ? [{
+    id: 'utility-allowance',
+    title: 'Utility allowance',
+    rule: `The ${facts.utilityAllowance.replaceAll('_', ' ')} utility allowance is added to shelter costs.`,
+    calculation: `${dollars(facts.shelterCosts)} + ${dollars(utility)}`,
+    result: dollars(shelterCosts),
+    cite: `${cite.utilityAllowance}; ${context.jurisdiction.utilityAllowanceCitation}`,
+  }] : [];
   const halfIncome = roundPercent(incomeBeforeShelter, rules.excessShelterHalfIncomePercent);
-  const excess = Math.max(0, facts.shelterCosts - halfIncome);
+  const excess = Math.max(0, shelterCosts - halfIncome);
   const uncapped = facts.hasElderlyOrDisabledMember;
   const deduction = uncapped ? excess : Math.min(excess, rules.maximumExcessShelterDeduction);
   return {
     amount: deduction,
     steps: [
+      ...utilitySteps,
       {
         id: 'excess-shelter-deduction',
         title: 'Excess shelter deduction',
         rule: uncapped
           ? 'Shelter costs above half of remaining income are deducted. There is no cap for a household with an elderly or disabled member.'
           : `Shelter costs above half of remaining income are deducted, up to ${dollars(rules.maximumExcessShelterDeduction)}.`,
-        calculation: `${dollars(facts.shelterCosts)} − ${dollars(halfIncome)} = ${dollars(excess)}${deduction < excess ? `, capped at ${dollars(deduction)}` : ''}`,
+        calculation: `${dollars(shelterCosts)} − ${dollars(halfIncome)} = ${dollars(excess)}${deduction < excess ? `, capped at ${dollars(deduction)}` : ''}`,
         result: dollars(deduction),
         cite: cite.excessShelterDeduction,
       },
@@ -230,11 +335,59 @@ function householdShareStep(context, netIncome) {
   };
 }
 
+// First-month proration from the application date (7 CFR 273.10(a)(1)(ii)-(iii)): the full allotment times the days
+// from the application date to the end of the month, over the month length, rounded down to the whole dollar.
+function prorationDays(method, applicationDate) {
+  const day = Number(applicationDate.slice(8, 10));
+  if (method === 'standard_30_day') return { days: 31 - Math.min(day, 30), monthLength: 30 };
+  const [year, month] = applicationDate.split('-').map(Number);
+  const monthLength = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return { days: monthLength + 1 - day, monthLength };
+}
+
+function prorate(context, allotment) {
+  const { facts, cite } = context;
+  const method = context.jurisdiction?.prorationMethod ?? null;
+  const results = (method ? [method] : ['standard_30_day', 'exact_days']).map((name) => {
+    const { days, monthLength } = prorationDays(name, facts.applicationDate);
+    return { name, days, monthLength, amount: allotment > 0 ? Number((BigInt(allotment) * BigInt(days)) / BigInt(monthLength)) : 0 };
+  });
+  if (results.some((result) => result.amount !== results[0].amount)) {
+    throw new SnapPolicyUnknownError(`the first-month proration method (30-day month or exact days) is not recorded for ${context.jurisdictionLabel}, and the two methods give $${results[0].amount} and $${results[1].amount} for an application on ${facts.applicationDate}.`);
+  }
+  const [chosen] = results;
+  return {
+    amount: chosen.amount,
+    step: {
+      id: 'initial-month-proration',
+      title: 'First month prorated from the application date',
+      rule: `The first month pays from the application date to the end of the month${method ? '' : ' (the 30-day and exact-days methods agree for this date)'}, rounded down to the whole dollar.`,
+      calculation: `${dollars(Math.max(allotment, 0))} × ${chosen.days} ÷ ${chosen.monthLength}`,
+      result: dollars(chosen.amount),
+      cite: cite.initialMonthProration,
+    },
+  };
+}
+
 // Applies the first month and minimum benefit rules to the allotment (maximum allotment minus the household share).
 function benefitFromAllotment(context, allotment) {
   const { facts, rules, cite, size } = context;
   const initialMinimum = rules.initialMonthMinimumAllotment;
   const base = { benefit: 0, reason: '', outcome: 'benefit', rule: `Maximum benefit for ${people(size)} minus the household share.`, cite: cite.maximumAllotment };
+  if (facts.initialMonth && facts.applicationDate !== undefined) {
+    const prorated = prorate(context, allotment);
+    if (prorated.amount < initialMinimum) {
+      return {
+        ...base,
+        outcome: 'no_benefit_initial_month',
+        reason: `The prorated first month benefit would be under ${dollars(initialMinimum)}, so none is issued.`,
+        rule: `No benefit is issued for the first month when it would be under ${dollars(initialMinimum)}.`,
+        cite: cite.initialMonthMinimum,
+        prorationStep: prorated.step,
+      };
+    }
+    return { ...base, benefit: prorated.amount, prorationStep: prorated.step };
+  }
   if (facts.initialMonth && allotment < initialMinimum) {
     return {
       ...base,
@@ -259,9 +412,13 @@ function benefitFromAllotment(context, allotment) {
   return { ...base, benefit: allotment };
 }
 
-export function calculateSnapBenefit(facts, rules) {
+// jurisdiction: the agency choices row from snapJurisdictionDeductions for the household's jurisdiction and date, or null.
+export function calculateSnapBenefit(facts, rules, jurisdiction = null) {
   validateFacts(facts);
-  const context = { facts, rules, cite: rules.citations, size: facts.householdSize };
+  const context = {
+    facts, rules, jurisdiction, cite: rules.citations, size: facts.householdSize,
+    jurisdictionLabel: jurisdiction?.code ?? 'this jurisdiction',
+  };
   const steps = [];
   const grossIncome = facts.earnedIncome + facts.unearnedIncome;
   let outcome = 'benefit';
@@ -296,11 +453,13 @@ export function calculateSnapBenefit(facts, rules) {
   let benefit = 0;
   let benefitRule = `Maximum benefit for ${people(context.size)} minus the household share.`;
   let benefitCite = context.cite.maximumAllotment;
+  let prorationStep = null;
   if (outcome === 'benefit') {
     const decided = benefitFromAllotment(context, allotment);
     ({ outcome, reason, benefit } = decided);
     benefitRule = decided.rule;
     benefitCite = decided.cite;
+    prorationStep = decided.prorationStep ?? null;
   }
   const maximum = valueForSize(rules.maximumAllotment, context.size);
   steps.push({
@@ -308,9 +467,10 @@ export function calculateSnapBenefit(facts, rules) {
     title: 'Monthly benefit',
     rule: benefitRule,
     calculation: `${dollars(maximum)} − ${dollars(share)} = ${allotment < 0 ? `−${dollars(-allotment)}` : dollars(allotment)}`,
-    result: dollars(benefit),
+    result: dollars(prorationStep ? Math.max(allotment, 0) : benefit),
     cite: benefitCite,
   });
+  if (prorationStep) steps.push(prorationStep);
 
   return {
     ruleSetId: rules.id,
