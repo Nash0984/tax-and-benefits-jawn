@@ -63,7 +63,7 @@ test('snap_limits: household sizes use the dated increments and cap', () => {
   const fy2026 = call('snap_limits', { householdSize: 18, date: '2026-09-30' }).structuredContent;
   const fy2027 = call('snap_limits', { householdSize: 18, date: '2026-10-01' }).structuredContent;
   const larger = call('snap_limits', { householdSize: 30, date: '2026-10-01' }).structuredContent;
-  assert.equal(fy2026.maximumAllotment, 3969);
+  assert.equal(fy2026.maximumAllotment, 3777); // Pub. L. 119-21 sec. 10101 cap, effective 2025-10-01
   assert.equal(fy2027.maximumAllotment, 3887);
   assert.equal(larger.maximumAllotment, 3887);
   assert.ok(fy2027.citations.some((citation) => citation.item === 'maximumAllotment'

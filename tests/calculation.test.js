@@ -107,11 +107,15 @@ test('deduction subtotals larger than the safe integer range do not corrupt net 
 
 test('allotment caps and additional-person amounts come from the dated policy data', () => {
   const fy2027 = findRuleSet(ruleSets, 'SNAP', '2026-10-01');
-  assert.equal(valueForSize(rules.maximumAllotment, 18), 3969);
+  // Pub. L. 119-21 sec. 10101 caps the add-on at 200 percent from October 1, 2025: 3.8 x $994 = $3,777 for FY2026.
+  // The earlier test asserted $3,969 (no cap), which encoded the missing statute cap.
+  assert.equal(valueForSize(rules.maximumAllotment, 17), 3751);
+  assert.equal(valueForSize(rules.maximumAllotment, 18), 3777);
+  assert.equal(valueForSize(rules.maximumAllotment, 20), 3777);
   assert.equal(valueForSize(fy2027.maximumAllotment, 17), 3866);
   assert.equal(valueForSize(fy2027.maximumAllotment, 18), 3887);
   assert.equal(valueForSize(fy2027.maximumAllotment, 50), 3887);
-  assert.equal(calculateSnapBenefit({ ...baseFacts, householdSize: 18 }, rules).benefit, 3969);
+  assert.equal(calculateSnapBenefit({ ...baseFacts, householdSize: 18 }, rules).benefit, 3777);
   assert.equal(calculateSnapBenefit({ ...baseFacts, householdSize: 18 }, fy2027).benefit, 3887);
   assert.throws(() => valueForSize(fy2027.grossMonthlyIncomeLimit, Number.MAX_SAFE_INTEGER), RangeError);
 });
