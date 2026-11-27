@@ -36,6 +36,19 @@ function reasonText(value, name) {
 
 const dollars = (n) => `$${n.toLocaleString('en-US')}`;
 
+// The calculator throws RangeError or TypeError for facts it cannot work out exactly, such as a household whose
+// income limit passes the safe integer range. That is the caller's input error: a 400 with the calculator's reason.
+function calculate(facts, rules) {
+  try {
+    return calculateSnapBenefit(facts, rules);
+  } catch (error) {
+    if (error instanceof RangeError || error instanceof TypeError) {
+      throw new AppError(400, 'invalid_value', `These household facts cannot be calculated: ${error.message.replace(/\.$/, '')}.`);
+    }
+    throw error;
+  }
+}
+
 // jurisdictionCode: the agency's jurisdiction; every rule set lookup is limited to it. Null only for a sample agency with none.
 export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncomeRules = null, jurisdictionCode = null, clock = () => new Date() }) {
   const ruleSetFor = (date) => findRuleSet(ruleSets, 'SNAP', date, jurisdictionCode ?? undefined);
@@ -88,6 +101,12 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
     };
   }
 
+  // Refuses, before anything is saved, household facts the calculator cannot work out with this earned income.
+  function checkCalculable(caseRow, earnedIncome) {
+    const rules = ruleSetFor(caseRow.applied_on);
+    if (rules) calculate(factsFor(caseRow, { found_monthly: earnedIncome }), rules);
+  }
+
   function calculationFor(caseRow, income) {
     if (!income || income.found_monthly === null) return { calculation: null, problem: null };
     const jurisdiction = jurisdictionIncomeRules?.forDate(caseRow.applied_on);
@@ -102,7 +121,14 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
       };
     }
     const facts = factsFor(caseRow, income);
-    const calculation = calculateSnapBenefit(facts, rules);
+    let calculation;
+    try {
+      calculation = calculate(facts, rules);
+    } catch (error) {
+      // A row stored before this check (or written outside the routes) shows its problem instead of a server error.
+      if (error instanceof AppError) return { calculation: null, problem: `${error.message} Correct the household before calculating.` };
+      throw error;
+    }
     if (jurisdiction && !calculation.eligible && !facts.categoricallyEligible && !facts.hasElderlyOrDisabledMember) {
       const limit = grossMonthlyIncomeLimitForSize(jurisdiction, facts.householdSize);
       if (limit === null || facts.earnedIncome + facts.unearnedIncome <= limit) {
@@ -233,6 +259,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
       };
       const changed = Object.keys(next).filter((key) => next[key] !== caseRow[key]);
       if (changed.length === 0) return getCase(id);
+      checkCalculable({ ...caseRow, ...next }, loadIncome(id)?.found_monthly ?? 0);
       db.prepare(
         `UPDATE cases SET household_size = ?, has_elderly_or_disabled = ?, categorically_eligible = ?, unearned_income = ?,
          shelter_costs = ?, dependent_care = ?, medical_expenses = ? WHERE id = ?`,
@@ -268,6 +295,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
     if (!body || Object.keys(body).some((key) => !['amount', 'periodEnd', 'periodStart', 'evidenceAttested', 'resolutionNote'].includes(key))
       || body.evidenceAttested !== true) throw new AppError(400, 'evidence_attestation_required', 'Confirm that you reviewed the source evidence, and enter the monthly amount and income period.');
     const reviewedAmount = wholeNumber(body.amount, 'The amount on the pay statement', 0, Number.MAX_SAFE_INTEGER);
+    checkCalculable(initial, reviewedAmount);
     const resolutionNote = body.resolutionNote ?? '';
     if (typeof resolutionNote !== 'string' || resolutionNote.length > 1000
       || (reviewedAmount !== initial.reported_monthly_income && resolutionNote.trim().length < 5)) {
@@ -299,6 +327,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
         throw new AppError(409, 'nothing_to_confirm', 'This case has no income waiting for your confirmation.');
       }
       const amount = wholeNumber(body.amount, 'The amount on the pay statement', 0, Number.MAX_SAFE_INTEGER);
+      checkCalculable(caseRow, amount);
       if (!isValidIncomeDate(body.periodStart) || !isValidIncomeDate(body.periodEnd)
         || body.periodStart > body.periodEnd) {
         throw new AppError(400, 'invalid_value', 'Enter valid start and end dates for the income period you reviewed.');

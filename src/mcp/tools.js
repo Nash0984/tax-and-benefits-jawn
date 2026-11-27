@@ -16,6 +16,17 @@ const ABAWD_TOPICS = ['age', 'dependent_child', 'hours', 'exemptions', 'removed_
 
 class InputError extends Error {}
 
+// The calculator throws RangeError or TypeError for facts it cannot work out exactly, such as a household whose
+// income limit passes the safe integer range. That is the caller's input error, answered as one, never an internal error.
+function calculated(compute) {
+  try {
+    return compute();
+  } catch (error) {
+    if (error instanceof RangeError || error instanceof TypeError) throw new InputError(error.message);
+    throw error;
+  }
+}
+
 const fail = (message, extra = {}) => ({ isError: true, text: message, structured: { ruleSetId: null, citations: [], error: message, ...extra } });
 
 function checkKeys(args, allowed) {
@@ -91,12 +102,12 @@ function snapLimits(rawArgs, context) {
   const { ruleSet: rules, refusal } = ruleSetFor(context, date, jurisdiction);
   if (!rules) return noRuleSet(date, jurisdiction, refusal);
   const cite = rules.citations;
-  const figures = {
+  const figures = calculated(() => ({
     grossMonthlyIncomeLimit: valueForSize(rules.grossMonthlyIncomeLimit, size),
     netMonthlyIncomeLimit: valueForSize(rules.netMonthlyIncomeLimit, size),
     maximumAllotment: valueForSize(rules.maximumAllotment, size),
     standardDeduction: standardDeductionForSize(rules, size),
-  };
+  }));
   const citations = [
     { item: 'grossMonthlyIncomeLimit', citation: cite.grossLimit },
     { item: 'netMonthlyIncomeLimit', citation: cite.netLimit },
@@ -174,8 +185,7 @@ function snapBenefit(rawArgs, context) {
     result = calculateSnapBenefit(facts, rules, jurisdiction ?? (usesJurisdictionOptions(facts) ? { code: jurisdictionCode } : null));
   } catch (error) {
     if (error instanceof SnapPolicyUnknownError) return fail(`I cannot confirm that: ${error.message}`, { ruleSetId: rules.id });
-    if (error instanceof RangeError || error instanceof TypeError) throw new InputError(error.message);
-    throw error;
+    return calculated(() => { throw error; });
   }
   const assumptions = Object.entries(facts)
     .filter(([name]) => name !== 'householdSize' && field(args, name) === undefined && !(name === 'earnedIncome' && conversion))

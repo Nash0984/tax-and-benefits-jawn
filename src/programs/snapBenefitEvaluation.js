@@ -38,7 +38,16 @@ export async function evaluateSnapBenefit({ facts, ruleSet, solver = runZ3 }) {
     throw new AppError(409, 'program_snap_rules_unavailable', 'No dated SNAP calculation rule set is attached to this filing.');
   }
 
-  const calculation = calculateSnapBenefit(calculationFacts, ruleSet);
+  let calculation;
+  try {
+    calculation = calculateSnapBenefit(calculationFacts, ruleSet);
+  } catch (error) {
+    // Facts the calculator cannot work out exactly, such as a household of 2^50, are an input error, not a server fault.
+    if (error instanceof RangeError || error instanceof TypeError) {
+      throw new AppError(400, 'invalid_program_facts', `The SNAP facts cannot be calculated: ${error.message.replace(/\.$/, '')}.`);
+    }
+    throw error;
+  }
   const proof = await solver({ kind: 'snap', facts: calculationFacts, rules: ruleSet });
   if (proof.status !== 'sat' || proof.uniqueness !== 'unsat' || !proof.proof
     || !Object.hasOwn(OUTCOME_CODES, calculation.outcome)

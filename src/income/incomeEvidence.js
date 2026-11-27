@@ -1,3 +1,4 @@
+import { AppError } from '../errors.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { convertIncomeToMonthly } from './convertIncomeToMonthly.js';
 
@@ -136,7 +137,8 @@ export function createIncomeSourceAdapterRegistry({ adapters = [], bindings = []
         || typeof result.sourceVerified !== 'boolean'
         || typeof result.normalizationMethod !== 'string' || !result.normalizationMethod.trim() || result.normalizationMethod.length > 80
         || !(result.normalizationCitation === null || (typeof result.normalizationCitation === 'string' && result.normalizationCitation.length <= 300))) {
-        throw adapterError(`Income source adapter ${adapter.id} returned invalid or unsupported evidence.`);
+        // A record the service cannot use, such as pay too large to convert exactly, is an input error, not a server fault.
+        throw new AppError(400, 'invalid_income_source_record', 'The payroll source returned a pay record that cannot be used. Upload a pay statement instead.');
       }
       return {
         program: 'SNAP',

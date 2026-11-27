@@ -57,16 +57,25 @@ export function deriveSnapIntakeParameters(intakePolicy, householdSize) {
     throw new AppError(400, 'invalid_household_size', 'Household size must be a positive whole number.');
   }
   const federalTable = intakePolicy?.federal?.grossMonthlyIncomeLimit;
-  const jurisdiction = intakePolicy?.jurisdiction;
-  const jurisdictionLimit = grossMonthlyIncomeLimitForSize(jurisdiction, householdSize);
+  let federalSnapGrossLimit;
+  try {
+    federalSnapGrossLimit = valueForSize(federalTable, householdSize);
+  } catch (error) {
+    // A size whose limit passes the safe integer range is an input error; a table with no value is a policy gap.
+    if (error instanceof RangeError) {
+      throw new AppError(400, 'invalid_household_size', `This household size cannot be calculated: ${error.message.replace(/\.$/, '')}.`);
+    }
+    if (error instanceof TypeError) {
+      throw new AppError(409, 'benefit_interview_policy_unavailable', 'The dated federal table does not provide a valid amount for this household size.');
+    }
+    throw error;
+  }
+  const jurisdictionLimit = grossMonthlyIncomeLimitForSize(intakePolicy?.jurisdiction, householdSize);
   if (jurisdictionLimit === null) {
     throw new AppError(409, 'benefit_interview_policy_unavailable',
       'The dated jurisdiction table does not provide a valid amount for this household size.');
   }
-  return {
-    federalSnapGrossLimit: valueForSize(federalTable, householdSize),
-    jurisdictionSnapGrossLimit: jurisdictionLimit,
-  };
+  return { federalSnapGrossLimit, jurisdictionSnapGrossLimit: jurisdictionLimit };
 }
 
 export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdiction, readFederal, ruleSets = [] }) {
