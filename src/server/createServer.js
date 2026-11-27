@@ -1147,8 +1147,9 @@ export function createServer({
       if (!currentRuntime().profile.programs.SNAP.enabled) {
         throw new AppError(403, 'program_not_enabled', 'SNAP tools are not enabled for this agency.');
       }
-      const tools = toolList().filter((tool) => currentRuntime().partnerRules
-        || (!tool.name.startsWith('abawd_') && tool.name !== 'list_rule_sets'));
+      // The rules page serves SNAP tools only; Medicaid tools stay on the MCP server, which loads their own rule file.
+      const tools = toolList().filter((tool) => !tool.name.startsWith('medicaid_') && (currentRuntime().partnerRules
+        || (!tool.name.startsWith('abawd_') && tool.name !== 'list_rule_sets')));
       return { status: 200, body: { tools } };
     });
     publicRoute('POST', '/api/rules/tools/([a-z_]+)', async (match, request) => {
@@ -1158,7 +1159,7 @@ export function createServer({
       if ((!currentRuntime().partnerRules && (match[1].startsWith('abawd_') || match[1] === 'list_rule_sets'))) {
         throw new AppError(403, 'program_not_enabled', 'Partner rule tools are not enabled for this agency.');
       }
-      const outcome = callTool(match[1], await readJson(request), rulesContext);
+      const outcome = match[1].startsWith('medicaid_') ? undefined : callTool(match[1], await readJson(request), rulesContext);
       if (!outcome) throw new AppError(404, 'unknown_tool', 'No rules tool has that name.');
       if (outcome.isError) return { status: 422, body: { error: 'rules_refused', message: outcome.text } };
       return { status: 200, body: { text: outcome.text, ...outcome.structured } };

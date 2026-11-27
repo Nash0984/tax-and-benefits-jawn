@@ -27,9 +27,9 @@ test('ping returns an empty result', () => {
   assert.deepEqual(request('ping').result, {});
 });
 
-test('tools/list names the five tools with input schemas', () => {
+test('tools/list names the six tools with input schemas', () => {
   const { tools } = request('tools/list').result;
-  assert.deepEqual(tools.map((tool) => tool.name), ['snap_limits', 'snap_benefit', 'abawd_rules', 'abawd_status', 'list_rule_sets']);
+  assert.deepEqual(tools.map((tool) => tool.name), ['snap_limits', 'snap_benefit', 'abawd_rules', 'abawd_status', 'medicaid_community_engagement_status', 'list_rule_sets']);
   for (const tool of tools) {
     assert.equal(tool.inputSchema.type, 'object');
     assert.ok(tool.description.length > 20);
@@ -181,9 +181,27 @@ test('abawd_rules: the age band is answered with its open conflict, and unknown 
 
 test('list_rule_sets returns ids, dates and sources', () => {
   const data = call('list_rule_sets', {}).structuredContent;
-  assert.deepEqual(data.ruleSets.map((r) => r.id), ['snap-fy2026-48-states-dc', 'snap-fy2027-48-states-dc', 'abawd-pl119-21']);
+  assert.deepEqual(data.ruleSets.map((r) => r.id), ['snap-fy2026-48-states-dc', 'snap-fy2027-48-states-dc', 'abawd-pl119-21', 'medicaid-community-engagement-pl119-21']);
   assert.deepEqual(data.ruleSets[0].effective, { from: '2025-10-01', to: '2026-09-30' });
   assert.ok(data.ruleSets.every((r) => r.sources.length > 0));
+});
+
+test('medicaid_community_engagement_status: $650 of income meets a Nebraska month with 60 hours', () => {
+  const result = call('medicaid_community_engagement_status', {
+    jurisdiction: 'NE', checkType: 'applicant', applicationMonth: '2026-08', age: 30, seasonalWorker: false,
+    months: [{ month: '2026-07', workHours: 60, communityServiceHours: 0, workProgramHours: 0, educationHours: 0, halfTimeEducation: false, monthlyIncomeCents: 65000 }],
+  });
+  assert.equal(result.isError, false);
+  assert.equal(result.structuredContent.status, 'met');
+  assert.match(result.content[0].text, /435\.552\(a\)\(6\)/);
+  assert.match(result.content[0].text, /2026-05-01/);
+});
+
+test('medicaid_community_engagement_status: missing facts give unknown and bad input is refused', () => {
+  const unknown = call('medicaid_community_engagement_status', { jurisdiction: 'MD', checkType: 'applicant', applicationMonth: '2027-02', months: [{ month: '2027-01', workHours: 20 }] });
+  assert.equal(unknown.structuredContent.status, 'unknown');
+  assert.equal(call('medicaid_community_engagement_status', { jurisdiction: 'MD', checkType: 'applicant' }).isError, true);
+  assert.equal(call('medicaid_community_engagement_status', { jurisdiction: 'MD', checkType: 'applicant', applicationMonth: '2027-02', bogus: 1 }).isError, true);
 });
 
 test('every tool result carries citations and ruleSetId, including refusals', () => {
@@ -272,7 +290,7 @@ test('stdio process: initialize, tools/list and tools/call over newline-delimite
   assert.equal(replies.length, 6); // the notification gets no reply
   assert.equal(replies[0].id, 1);
   assert.equal(replies[0].result.protocolVersion, '2025-06-18');
-  assert.equal(replies[1].result.tools.length, 5);
+  assert.equal(replies[1].result.tools.length, 6);
   assert.equal(replies[2].result.structuredContent.maximumAllotment, 298);
   assert.equal(replies[3].error.code, -32700);
   assert.equal(replies[4].error.code, -32601);
