@@ -140,7 +140,7 @@ describe('rules over HTTP', () => {
   });
 
   test('snap_limits answers with citations', async () => {
-    const { status, json } = await app.call('/api/rules/tools/snap_limits', { method: 'POST', body: { householdSize: 1, date: '2026-01-15' } });
+    const { status, json } = await app.call('/api/rules/tools/snap_limits', { method: 'POST', body: { jurisdiction: 'MD', householdSize: 1, date: '2026-01-15' } });
     assert.equal(status, 200);
     assert.equal(json.grossMonthlyIncomeLimit, 1696);
     assert.ok(json.citations.length > 0);

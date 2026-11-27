@@ -2,7 +2,8 @@
 // A figure with no citation in the file is refused with "I cannot confirm that".
 import { calculateSnapBenefit, SnapPolicyUnknownError, standardDeductionForSize, usesJurisdictionOptions, valueForSize } from '../calculation/calculateSnapBenefit.js';
 import { jurisdictionDeductionsFor } from '../calculation/snapJurisdictionDeductions.js';
-import { findRuleSet } from '../calculation/snapRules.js';
+import { SNAP_JURISDICTIONS_NOT_LOADED, notLoadedMessage, snapRuleSetForJurisdiction } from '../calculation/snapRules.js';
+import { STATE_CODES } from '../eligibility/agencyProfile.js';
 import { MAXIMUM_HOUSEHOLD_SIZE, MAXIMUM_MONTHLY_DOLLARS } from '../calculation/snapInputLimits.js';
 import { abawdRulesForMonth, ageRangeForMonth } from '../partners/abawdRules.js';
 import { checkMedicaidCommunityEngagement, MedicaidInputError } from '../calculation/checkMedicaidCommunityEngagement.js';
@@ -68,19 +69,28 @@ function dateInput(args, clock) {
   return { date: args.date, defaulted: false };
 }
 
-function ruleSetFor(context, date) {
-  return findRuleSet(context.snapRuleSets, 'SNAP', date);
+// Every calculation tool asks for the jurisdiction: limits, allotments and agency choices differ by jurisdiction.
+function jurisdictionArg(args) {
+  const value = field(args, 'jurisdiction');
+  if (value === undefined) throw new InputError('jurisdiction is required: give the two-letter code of the state or the District of Columbia, for example MD.');
+  if (typeof value !== 'string' || !/^[A-Za-z]{2}$/.test(value)) throw new InputError('jurisdiction must be a two-letter code, for example MD.');
+  return value.toUpperCase();
 }
 
-const noRuleSet = (date) => fail(`I cannot confirm that: no rule set covers this date (${date}).`, { date });
+function ruleSetFor(context, date, jurisdiction) {
+  return snapRuleSetForJurisdiction(context.snapRuleSets, jurisdiction, date);
+}
+
+const noRuleSet = (date, jurisdiction, refusal) => fail(refusal, { date, jurisdiction });
 
 function snapLimits(rawArgs, context) {
   const args = asObject(rawArgs);
-  checkKeys(args, ['householdSize', 'date']);
+  checkKeys(args, ['householdSize', 'date', 'jurisdiction']);
   const size = whole(args, 'householdSize', 1, MAXIMUM_HOUSEHOLD_SIZE);
+  const jurisdiction = jurisdictionArg(args);
   const { date, defaulted } = dateInput(args, context.clock);
-  const rules = ruleSetFor(context, date);
-  if (!rules) return noRuleSet(date);
+  const { ruleSet: rules, refusal } = ruleSetFor(context, date, jurisdiction);
+  if (!rules) return noRuleSet(date, jurisdiction, refusal);
   const cite = rules.citations;
   const figures = {
     grossMonthlyIncomeLimit: valueForSize(rules.grossMonthlyIncomeLimit, size),
@@ -95,14 +105,14 @@ function snapLimits(rawArgs, context) {
     { item: 'standardDeduction', citation: cite.standardDeduction },
   ];
   const text = [
-    `SNAP limits for ${size} ${size === 1 ? 'person' : 'people'} on ${date}${defaulted ? ' (today)' : ''}, rule set ${rules.id}:`,
+    `SNAP limits for ${size} ${size === 1 ? 'person' : 'people'} in ${jurisdiction} on ${date}${defaulted ? ' (today)' : ''}, rule set ${rules.id}:`,
     `- Gross monthly income limit: $${figures.grossMonthlyIncomeLimit} (${cite.grossLimit})`,
     `- Net monthly income limit: $${figures.netMonthlyIncomeLimit} (${cite.netLimit})`,
     `- Maximum monthly allotment: $${figures.maximumAllotment} (${cite.maximumAllotment})`,
     `- Standard deduction: $${figures.standardDeduction} (${cite.standardDeduction})`,
     `Effective ${rules.effective.from} to ${rules.effective.to}. Area: ${rules.area}.`,
   ].join('\n');
-  return { text, structured: { ruleSetId: rules.id, date, householdSize: size, effective: rules.effective, area: rules.area, ...figures, citations } };
+  return { text, structured: { ruleSetId: rules.id, jurisdiction, date, householdSize: size, effective: rules.effective, area: rules.area, ...figures, citations } };
 }
 
 // Pay for one period, in cents, turned into whole dollars a month (7 CFR 273.10(c)(2)(i)). Unknown frequency stays unknown.
@@ -138,19 +148,14 @@ function snapBenefit(rawArgs, context) {
       Object.assign(facts, Object.fromEntries([[name, value]]));
     }
   }
+  const jurisdictionCode = jurisdictionArg(args);
   const { date, defaulted } = dateInput(args, context.clock);
-  const rules = ruleSetFor(context, date);
-  if (!rules) return noRuleSet(date);
-  const jurisdictionCode = field(args, 'jurisdiction');
-  if (jurisdictionCode !== undefined && (typeof jurisdictionCode !== 'string' || !/^[A-Za-z]{2}$/.test(jurisdictionCode))) {
-    throw new InputError('jurisdiction must be a two-letter code, for example MD.');
-  }
-  const jurisdiction = jurisdictionCode === undefined ? null
-    : jurisdictionDeductionsFor(context.snapJurisdictionDeductions ?? [], jurisdictionCode, date);
-  const label = jurisdictionCode === undefined ? 'a household with no jurisdiction given' : jurisdictionCode.toUpperCase();
+  const { ruleSet: rules, refusal } = ruleSetFor(context, date, jurisdictionCode);
+  if (!rules) return noRuleSet(date, jurisdictionCode, refusal);
+  const jurisdiction = jurisdictionDeductionsFor(context.snapJurisdictionDeductions ?? [], jurisdictionCode, date);
   let result;
   try {
-    result = calculateSnapBenefit(facts, rules, jurisdiction ?? (usesJurisdictionOptions(facts) ? { code: label } : null));
+    result = calculateSnapBenefit(facts, rules, jurisdiction ?? (usesJurisdictionOptions(facts) ? { code: jurisdictionCode } : null));
   } catch (error) {
     if (error instanceof SnapPolicyUnknownError) return fail(`I cannot confirm that: ${error.message}`, { ruleSetId: rules.id });
     if (error instanceof RangeError || error instanceof TypeError) throw new InputError(error.message);
@@ -162,13 +167,13 @@ function snapBenefit(rawArgs, context) {
   const citations = [...new Set(result.steps.map((step) => step.cite))].map((citation) => ({ citation, steps: result.steps.filter((step) => step.cite === citation).map((step) => step.number) }));
   const lines = result.steps.map((step) => `${step.number}. ${step.title} ${step.calculation} = ${step.result} [${step.cite}] Rule: ${step.rule}`);
   const text = [
-    `Monthly SNAP benefit: $${result.benefit} (${result.outcome}) on ${date}${defaulted ? ' (today)' : ''}, rule set ${rules.id}.`,
+    `Monthly SNAP benefit in ${jurisdictionCode}: $${result.benefit} (${result.outcome}) on ${date}${defaulted ? ' (today)' : ''}, rule set ${rules.id}.`,
     result.reason ? `Reason: ${result.reason}` : '',
     ...lines,
     conversion ? `Earned income: ${conversion.monthlyCents} cents a month from pay received ${conversion.payFrequency}, rounded to $${conversion.monthlyWholeDollars} [${conversion.citation}; ${conversion.roundingCitation}]. The agency may use its own conversion standard or the exact monthly figure instead.` : '',
     assumptions.length > 0 ? `Assumptions: ${assumptions.join('; ')}.` : '',
   ].filter(Boolean).join('\n');
-  return { text, structured: { ruleSetId: rules.id, date, facts, assumptions, ...(conversion ? { incomeConversion: conversion } : {}), outcome: result.outcome, reason: result.reason, eligible: result.eligible, benefit: result.benefit, grossIncome: result.grossIncome, netIncome: result.netIncome, householdShare: result.householdShare, steps: result.steps, citations } };
+  return { text, structured: { ruleSetId: rules.id, jurisdiction: jurisdictionCode, date, facts, assumptions, ...(conversion ? { incomeConversion: conversion } : {}), outcome: result.outcome, reason: result.reason, eligible: result.eligible, benefit: result.benefit, grossIncome: result.grossIncome, netIncome: result.netIncome, householdShare: result.householdShare, steps: result.steps, citations } };
 }
 
 function citedEntry(entry) {
@@ -305,7 +310,10 @@ function ageInput(args) {
 // on its first day, so the 2025 law applies only from its 2025-07-04 enactment. Every status carries the rule behind it.
 function abawdStatus(rawArgs, context) {
   const args = asObject(rawArgs);
-  checkKeys(args, ['months', 'age', 'birthMonth', 'periodStart']);
+  checkKeys(args, ['months', 'age', 'birthMonth', 'periodStart', 'jurisdiction']);
+  const jurisdiction = jurisdictionArg(args);
+  if (SNAP_JURISDICTIONS_NOT_LOADED.includes(jurisdiction)) return fail(notLoadedMessage(jurisdiction), { jurisdiction });
+  if (!STATE_CODES.has(jurisdiction)) return fail(`I cannot confirm that: the SNAP time-limit rules here cover the 48 states and the District of Columbia, not ${jurisdiction}.`, { jurisdiction });
   const periods = context.abawdRulePeriods ?? [context.abawdRules];
   const current = context.abawdRules;
   const hoursCitation = current.citations?.monthlyHoursRequired;
@@ -372,6 +380,10 @@ function abawdStatus(rawArgs, context) {
   }
   if (months.some((item) => item.ignoredRemoved?.length > 0)) notes.push('Removed exemptions were ignored. They no longer exempt anyone after Pub. L. 119-21.');
   if (months.some((item) => item.notInForce?.length > 0)) notes.push('Some exemption codes were not in force in the month given and were ignored.');
+  const implementation = (current.stateImplementation ?? []).find((row) => row.state === jurisdiction);
+  if (implementation?.ageBandFrom && months.some((item) => item.ruleSetId === current.id && `${item.month}-01` < implementation.ageBandFrom)) {
+    notes.push(`${jurisdiction} applied the new age band from ${implementation.ageBandFrom} (${implementation.source}). Federal law applies from ${current.effective.from}; the agency's own date may govern its case actions.`);
+  }
   if (entries.some((entry) => entry.month === '2025-07')) notes.push('Pub. L. 119-21 was enacted on 2025-07-04, mid-month. July 2025 uses the rules in force on its first day.');
   if (unknownMonths > 0) notes.push(`${unknownMonths} month(s) fall outside every rule file here, so they are unknown.`);
   const list = [...citations.values()];
@@ -389,7 +401,7 @@ function abawdStatus(rawArgs, context) {
     `Short months: ${shortMonths} of ${current.countableMonthsAllowed} countable months allowed in ${periodMonths} (${current.citations?.countableMonthsAllowed?.citation ?? 'no citation'}).`,
     ...notes,
   ].join('\n');
-  return { text, structured: { ruleSetId: current.id, window, months, shortMonths, unknownMonths, countableMonthsAllowed: current.countableMonthsAllowed, periodMonths, notes, citations: list } };
+  return { text, structured: { ruleSetId: current.id, jurisdiction, window, months, shortMonths, unknownMonths, countableMonthsAllowed: current.countableMonthsAllowed, periodMonths, notes, citations: list } };
 }
 
 const MEDICAID_LABEL = {
@@ -434,14 +446,15 @@ const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: 
 const moneyProp = { type: 'integer', minimum: 0, maximum: MAXIMUM_MONTHLY_DOLLARS, description: 'Whole dollars per month. Default 0.' };
 const householdSizeProp = { type: 'integer', minimum: 1, maximum: MAXIMUM_HOUSEHOLD_SIZE };
 const MONTH_SCHEMA = '^\\d{4}-(0[1-9]|1[0-2])$';
+const JURISDICTION_PROP = { type: 'string', pattern: '^[A-Za-z]{2}$', description: 'Two-letter code of the state or the District of Columbia, for example MD. Alaska, Hawaii, Guam and the U.S. Virgin Islands are refused until their tables are loaded.' };
 const dateProp = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$', description: 'YYYY-MM-DD. Default: today.' };
 
 export const TOOLS = [
   {
     name: 'snap_limits',
     title: 'SNAP income limits and allotment',
-    description: 'Gross and net monthly income limits, maximum allotment and standard deduction for a household size on a date, with regulation citations. Says "I cannot confirm that" when no rule set covers the date.',
-    inputSchema: { type: 'object', properties: { householdSize: householdSizeProp, date: dateProp }, required: ['householdSize'], additionalProperties: false },
+    description: 'Gross and net monthly income limits, maximum allotment and standard deduction for a household size in a jurisdiction on a date, with regulation citations. Says "I cannot confirm that" when no rule set covers the jurisdiction or the date.',
+    inputSchema: { type: 'object', properties: { householdSize: householdSizeProp, date: dateProp, jurisdiction: JURISDICTION_PROP }, required: ['householdSize', 'jurisdiction'], additionalProperties: false },
     annotations: READ_ONLY,
     run: snapLimits,
   },
@@ -469,13 +482,13 @@ export const TOOLS = [
         hasElderlyOrDisabledMember: { type: 'boolean', description: 'Default false.' },
         categoricallyEligible: { type: 'boolean', description: 'Default false.' },
         initialMonth: { type: 'boolean', description: 'First month of benefits. Default false.' },
-        jurisdiction: { type: 'string', pattern: '^[A-Za-z]{2}$', description: 'Two-letter jurisdiction code. Needed for utility allowances, the homeless shelter deduction, child support and proration, which only Maryland has recorded.' },
+        jurisdiction: JURISDICTION_PROP,
         childSupportPaid: { ...moneyProp, description: 'Legally obligated child support paid to or for someone outside the household, whole dollars a month.' },
         homeless: { type: 'boolean', description: 'Every member is homeless and none has free shelter all month. Leave shelterCosts out.' },
         utilityAllowance: { type: 'string', enum: ['none', 'heating_and_cooling', 'limited', 'telephone'], description: 'The jurisdiction utility allowance the household qualifies for; shelterCosts then holds rent or mortgage without utilities.' },
         applicationDate: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$', description: 'With initialMonth true: the application date, for first-month proration.' },
       },
-      required: ['householdSize'],
+      required: ['householdSize', 'jurisdiction'],
       additionalProperties: false,
     },
     annotations: READ_ONLY,
@@ -496,6 +509,7 @@ export const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
+        jurisdiction: JURISDICTION_PROP,
         age: { type: 'integer', minimum: 0, maximum: 120, description: 'Optional. One age for every month. Outside each month\'s age band the person is not subject to the time limit.' },
         birthMonth: { type: 'string', pattern: '^\\d{4}-(0[1-9]|1[0-2])$', description: 'Optional, in place of age: YYYY-MM. The age is worked out month by month.' },
         periodStart: { type: 'string', pattern: '^\\d{4}-(0[1-9]|1[0-2])$', description: 'Optional: first month of the agency\'s fixed 36-month period. Without it, the months must fall within 36 months of each other.' },
@@ -516,7 +530,7 @@ export const TOOLS = [
           },
         },
       },
-      required: ['months'],
+      required: ['months', 'jurisdiction'],
       additionalProperties: false,
     },
     annotations: READ_ONLY,

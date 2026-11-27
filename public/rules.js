@@ -2,7 +2,17 @@
 // A citation marked "not yet verified" is shown that way and never hidden.
 import { h, api, applyAgencyBranding, dollars } from './shared.js';
 
-const callTool = (name, body) => api(`/api/rules/tools/${name}`, { method: 'POST', body });
+// SNAP limits, allotments and agency choices differ by jurisdiction, so every calculation sends one. An agency page
+// answers for its own jurisdiction; a page with none asks the visitor to choose.
+const JURISDICTIONS = ['AL', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD',
+  'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN',
+  'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'];
+let chosenJurisdiction = '';
+const JURISDICTION_TOOLS = new Set(['snap_limits', 'snap_benefit', 'abawd_status']);
+const callTool = (name, body) => {
+  if (JURISDICTION_TOOLS.has(name) && !chosenJurisdiction) return Promise.reject(new Error('Choose a jurisdiction first.'));
+  return api(`/api/rules/tools/${name}`, { method: 'POST', body: JURISDICTION_TOOLS.has(name) ? { ...body, jurisdiction: chosenJurisdiction } : body });
+};
 
 function chipFor(verified) {
   return verified ? h('span', { class: 'chip chip-done' }, 'citation verified') : h('span', { class: 'chip chip-check' }, 'not yet verified');
@@ -47,6 +57,19 @@ const compact = (object) => Object.fromEntries(Object.entries(object).filter(([,
 
 const session = await api('/api/session');
 applyAgencyBranding(session, { pageLabel: 'Cited rules' });
+chosenJurisdiction = session.stateCode ?? '';
+
+function jurisdictionPanel() {
+  if (session.stateCode) {
+    return h('p', { class: 'section-note' }, `Answers are for ${session.stateCode}, this agency's jurisdiction. Alaska, Hawaii, Guam and the U.S. Virgin Islands have their own tables, which are not loaded yet.`);
+  }
+  const select = h('select', { class: 'input', id: 'jurisdiction', name: 'jurisdiction', required: true },
+    h('option', { value: '' }, 'Choose a jurisdiction'), ...JURISDICTIONS.map((code) => h('option', { value: code }, code)));
+  select.addEventListener('change', () => { chosenJurisdiction = select.value; });
+  return h('section', { class: 'section' }, h('h2', {}, 'Jurisdiction'),
+    h('p', { class: 'section-note' }, 'The 48 states and the District of Columbia are covered. Alaska, Hawaii, Guam and the U.S. Virgin Islands have their own tables, which are not loaded yet.'),
+    field('jurisdiction', 'State or District of Columbia', select));
+}
 
 function limitsPanel() {
   const box = h('div', { 'aria-live': 'polite' });
@@ -100,8 +123,8 @@ function benefitPanel() {
   return panel('SNAP benefit', 'Every calculation step with its rule and regulation citation.', form, box);
 }
 
-const STATUS_LABEL = { met: 'Met the hours', short: 'Short of the hours', exempt: 'Exempt', not_subject: 'Not subject to the limit' };
-const STATUS_CHIP = { met: 'chip-done', short: 'chip-check', exempt: 'chip-ready', not_subject: 'chip-waiting' };
+const STATUS_LABEL = { met: 'Met the hours', short: 'Short of the hours', exempt: 'Exempt', not_subject: 'Not subject to the limit', unknown: 'Unknown' };
+const STATUS_CHIP = { met: 'chip-done', short: 'chip-check', exempt: 'chip-ready', not_subject: 'chip-waiting', unknown: 'chip-waiting' };
 
 function abawdStatusPanel() {
   const box = h('div', { 'aria-live': 'polite' });
@@ -145,7 +168,7 @@ function abawdStatusPanel() {
         h('div', { class: 'box' }, result.months.map((item) => h('div', { class: 'box-row' },
           h('span', { class: 'label' }, item.month),
           h('span', { class: 'value' }, h('span', { class: `chip ${STATUS_CHIP[item.status]}` }, STATUS_LABEL[item.status]),
-            ` ${item.status === 'exempt' ? item.exemptions.map((x) => x.code).join(', ') : item.status === 'not_subject' ? item.reason : `${item.hours} of ${item.hoursRequired} hours`}`)))),
+            ` ${item.status === 'exempt' ? item.exemptions.map((x) => x.code).join(', ') : item.status === 'not_subject' || item.status === 'unknown' ? item.reason : item.metBy === 'workfare' ? 'workfare' : `${item.hours} of ${item.hoursRequired} hours`}`)))),
         citationList(result.citations));
     } catch (error) {
       showError(box, error);
@@ -178,4 +201,4 @@ function rulesInForcePanel() {
 
 const agencySession = await api('/api/session');
 applyAgencyBranding(agencySession, { pageLabel: 'Cited rules' });
-document.getElementById('panels').append(limitsPanel(), benefitPanel(), abawdStatusPanel(), rulesInForcePanel());
+document.getElementById('panels').append(jurisdictionPanel(), limitsPanel(), benefitPanel(), abawdStatusPanel(), rulesInForcePanel());

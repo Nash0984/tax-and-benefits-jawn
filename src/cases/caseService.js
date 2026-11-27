@@ -37,7 +37,9 @@ function reasonText(value, name) {
 
 const dollars = (n) => `$${n.toLocaleString('en-US')}`;
 
-export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncomeRules = null, clock = () => new Date() }) {
+// jurisdictionCode: the agency's jurisdiction; every rule set lookup is limited to it. Null only for a sample agency with none.
+export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncomeRules = null, jurisdictionCode = null, clock = () => new Date() }) {
+  const ruleSetFor = (date) => findRuleSet(ruleSets, 'SNAP', date, jurisdictionCode ?? undefined);
   const now = () => clock().toISOString();
 
   function loadCase(id) {
@@ -93,7 +95,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
     if (jurisdictionIncomeRules && !jurisdiction) {
       return { calculation: null, problem: `No source-checked jurisdiction income table is loaded for ${caseRow.applied_on}. A shared federal table alone cannot establish this state's dated rules.` };
     }
-    const rules = findRuleSet(ruleSets, 'SNAP', caseRow.applied_on);
+    const rules = ruleSetFor(caseRow.applied_on);
     if (!rules) {
       return {
         calculation: null,
@@ -136,7 +138,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
     const { calculation, problem } = calculationFor(caseRow, income);
     const rulesEvaluation = rulesEngine.latest(id);
     if (rulesEvaluation) {
-      const rules = findRuleSet(ruleSets, 'SNAP', caseRow.applied_on);
+      const rules = ruleSetFor(caseRow.applied_on);
       let policyRevision = null;
       try { policyRevision = rulesEngine.getLlmDisclosure().policyRevision; } catch { /* Display remains available for repair. */ }
       rulesEvaluation.stale = !calculation || rulesEvaluation.inputHash !== rulesInputHash('snap', factsFor(caseRow, income), rules)
@@ -369,7 +371,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
     const { calculation, problem } = calculationFor(row, income);
     if (!calculation) throw new AppError(409, 'case_not_ready', problem ?? 'Confirm the income before evaluating SNAP rules.');
     await rulesEngine.evaluateSnap({ caseId: id, actor, facts: factsFor(row, income),
-      rules: findRuleSet(ruleSets, 'SNAP', row.applied_on), reference: calculation });
+      rules: ruleSetFor(row.applied_on), reference: calculation });
     return getCase(id);
   }
 
@@ -421,7 +423,7 @@ export function createCaseService({ db, ruleSets, rulesEngine, jurisdictionIncom
       }
       const { calculation, problem } = calculationFor(caseRow, income);
       if (!calculation) throw new AppError(409, 'no_rules', problem);
-      const currentRules = findRuleSet(ruleSets, 'SNAP', caseRow.applied_on);
+      const currentRules = ruleSetFor(caseRow.applied_on);
       if (evaluation.status !== 'completed' || evaluation.inputHash !== rulesInputHash('snap', factsFor(caseRow, income), currentRules)
         || evaluation.policyRevision !== rulesEngine.getLlmDisclosure().policyRevision) {
         throw new AppError(409, 'rules_evaluation_stale', 'Facts or provider controls changed during evaluation. Review and retry.');

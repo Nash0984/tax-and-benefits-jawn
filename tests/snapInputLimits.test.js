@@ -7,7 +7,7 @@ import { INTERVIEW_FIELDS } from '../src/resident/benefitInterviewFields.js';
 import { normalizeDraft } from '../src/resident/benefitInterviewValidation.js';
 
 const handler = createHandler({ clock: () => new Date(2026, 10, 9) });
-const call = (name, args) => handler.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }).result;
+const call = (name, args) => handler.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: { jurisdiction: 'MD', ...args } } }).result;
 
 test('MCP SNAP tools refuse a household above the limit with a clear message', () => {
   for (const name of ['snap_limits', 'snap_benefit']) {

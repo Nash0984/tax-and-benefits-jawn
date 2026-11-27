@@ -4,7 +4,6 @@ import { createHash } from 'node:crypto';
 import { canonicalJson } from '../partners/canonicalJson.js';
 import { findRuleSet } from '../calculation/snapRules.js';
 import { valueForSize } from '../calculation/calculateSnapBenefit.js';
-import { includesCode } from '../identifiers/codeIdentity.js';
 import { MAXIMUM_HOUSEHOLD_SIZE, MAXIMUM_MONTHLY_DOLLARS } from '../calculation/snapInputLimits.js';
 import { grossMonthlyIncomeLimitForSize } from '../rules/jurisdictionIncomeRules.js';
 
@@ -112,8 +111,8 @@ export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdictio
     if (!matched) throw new AppError(409, 'benefit_interview_policy_unavailable',
       'Your draft is still saved. Both dated SNAP income tables are required before this test application can be filed.');
     const { federal, jurisdiction } = matched;
-    const ruleSet = findRuleSet(ruleSets, 'SNAP', date);
-    if (!ruleSet || !includesCode(ruleSet.stateCodes, jurisdictionCode)) throw new AppError(409, 'benefit_interview_policy_unavailable',
+    const ruleSet = findRuleSet(ruleSets, 'SNAP', date, jurisdictionCode);
+    if (!ruleSet) throw new AppError(409, 'benefit_interview_policy_unavailable',
       'Your draft is still saved. No matching SNAP calculation rules are available for this jurisdiction and policy date.');
     const federalTable = federal.grossMonthlyIncomeLimit;
     const federalSnapshot = { id: federal.id, ...federal.effective, sources: federal.sources,

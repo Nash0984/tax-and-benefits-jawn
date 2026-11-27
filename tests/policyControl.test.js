@@ -117,10 +117,10 @@ test('an administrator stages, tests and activates a SNAP policy with actual Z3 
   assert.equal(activated.json.status, 'activated');
 
   const historical = await app.call('/api/rules/tools/snap_limits', {
-    method: 'POST', body: { householdSize: 1, date: '2027-09-30' },
+    method: 'POST', body: { jurisdiction: 'MD', householdSize: 1, date: '2027-09-30' },
   });
   const current = await app.call('/api/rules/tools/snap_limits', {
-    method: 'POST', body: { householdSize: 1, date: '2027-10-01' },
+    method: 'POST', body: { jurisdiction: 'MD', householdSize: 1, date: '2027-10-01' },
   });
   assert.equal(historical.json.ruleSetId, baseline.id);
   assert.equal(current.json.ruleSetId, policy.id);

@@ -42,7 +42,7 @@ test('the agency option is recorded: exact monthly figure counts the paychecks i
 test('H9: 3 people paid $500 a week with $1,000 rent get $431 in fiscal year 2027, not $485', () => {
   const handler = createHandler({ clock: () => new Date(2026, 10, 9) });
   const reply = handler.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'snap_benefit', arguments: {
-    householdSize: 3, date: '2026-11-09', earnedIncomePay: { amountCents: 50000, payFrequency: 'weekly' }, shelterCosts: 1000,
+    jurisdiction: 'MD', householdSize: 3, date: '2026-11-09', earnedIncomePay: { amountCents: 50000, payFrequency: 'weekly' }, shelterCosts: 1000,
   } } });
   const data = reply.result.structuredContent;
   assert.equal(reply.result.isError, false);
@@ -50,7 +50,7 @@ test('H9: 3 people paid $500 a week with $1,000 rent get $431 in fiscal year 202
   assert.equal(data.benefit, 431);
   assert.equal(data.incomeConversion.method, 'federal_multipliers');
   const unknown = handler.handleMessage({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'snap_benefit', arguments: {
-    householdSize: 3, date: '2026-11-09', earnedIncomePay: { amountCents: 50000, payFrequency: 'unknown' },
+    jurisdiction: 'MD', householdSize: 3, date: '2026-11-09', earnedIncomePay: { amountCents: 50000, payFrequency: 'unknown' },
   } } });
   assert.equal(unknown.result.isError, true);
   assert.match(unknown.result.content[0].text, /I cannot confirm that/);

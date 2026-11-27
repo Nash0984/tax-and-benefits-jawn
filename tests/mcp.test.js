@@ -9,7 +9,12 @@ const handler = createHandler({ clock: () => new Date(2026, 0, 15) }); // fixed 
 
 let nextId = 1;
 const request = (method, params) => handler.handleMessage({ jsonrpc: '2.0', id: nextId++, method, params });
-const call = (name, args) => request('tools/call', { name, arguments: args }).result;
+// The SNAP calculation tools now require a jurisdiction. These tests are about other behaviour, so they ask for
+// Maryland unless a test gives its own; tests/jurisdictionRequired.test.js covers the missing and refused cases.
+const NEEDS_JURISDICTION = new Set(['snap_limits', 'snap_benefit', 'abawd_status']);
+const withJurisdiction = (name, args) => (NEEDS_JURISDICTION.has(name) && args && typeof args === 'object' && !Array.isArray(args)
+  && !Object.hasOwn(args, 'jurisdiction') ? { jurisdiction: 'MD', ...args } : args);
+const call = (name, args) => request('tools/call', { name, arguments: withJurisdiction(name, args) }).result;
 
 test('initialize returns the protocol version, tools capability and server info', () => {
   const { result } = request('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } });
@@ -75,7 +80,7 @@ test('snap_limits: date defaults to today from the injected clock', () => {
   assert.equal(result.structuredContent.date, '2026-01-15');
   assert.equal(result.structuredContent.maximumAllotment, 994);
   const later = createHandler({ clock: () => new Date(2026, 10, 9) });
-  const reply = later.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'snap_limits', arguments: { householdSize: 1 } } });
+  const reply = later.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'snap_limits', arguments: { householdSize: 1, jurisdiction: 'MD' } } });
   assert.equal(reply.result.structuredContent.ruleSetId, 'snap-fy2027-48-states-dc');
 });
 
@@ -282,7 +287,7 @@ test('stdio process: initialize, tools/list and tools/call over newline-delimite
     JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } } }),
     JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }),
     JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }),
-    JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'snap_limits', arguments: { householdSize: 1, date: '2026-01-15' } } }),
+    JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'snap_limits', arguments: { householdSize: 1, date: '2026-01-15', jurisdiction: 'MD' } } }),
     '{broken',
     JSON.stringify({ jsonrpc: '2.0', id: 4, method: 'nope' }),
     JSON.stringify({ jsonrpc: '2.0', id: 5, method: 'ping' }),
