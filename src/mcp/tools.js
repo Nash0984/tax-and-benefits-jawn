@@ -4,6 +4,7 @@ import { calculateSnapBenefit, valueForSize, standardDeductionForSize } from '..
 import { findRuleSet } from '../calculation/snapRules.js';
 import { abawdRulesForMonth, ageRangeForMonth } from '../partners/abawdRules.js';
 import { checkMedicaidCommunityEngagement, MedicaidInputError } from '../calculation/checkMedicaidCommunityEngagement.js';
+import { convertIncomeToMonthly } from '../income/convertIncomeToMonthly.js';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const BOOLEAN_FACTS = ['hasElderlyOrDisabledMember', 'categoricallyEligible', 'initialMonth'];
@@ -101,20 +102,36 @@ function snapLimits(rawArgs, context) {
   return { text, structured: { ruleSetId: rules.id, date, householdSize: size, effective: rules.effective, area: rules.area, ...figures, citations } };
 }
 
+// Pay for one period, in cents, turned into whole dollars a month (7 CFR 273.10(c)(2)(i)). Unknown frequency stays unknown.
+function earnedIncomeFromPay(args) {
+  const pay = asObject(field(args, 'earnedIncomePay'));
+  checkKeys(pay, ['amountCents', 'payFrequency']);
+  if (field(args, 'earnedIncome') !== undefined) throw new InputError('Give earnedIncome or earnedIncomePay, not both.');
+  try {
+    return convertIncomeToMonthly({ amountCents: pay.amountCents, payFrequency: pay.payFrequency });
+  } catch (error) {
+    if (error instanceof RangeError) throw new InputError(`earnedIncomePay: ${error.message}`);
+    throw error;
+  }
+}
+
 function snapBenefit(rawArgs, context) {
   const args = asObject(rawArgs);
-  checkKeys(args, ['householdSize', 'date', ...MONEY_FACTS, ...BOOLEAN_FACTS]);
+  checkKeys(args, ['householdSize', 'date', 'earnedIncomePay', ...MONEY_FACTS, ...BOOLEAN_FACTS]);
+  const conversion = field(args, 'earnedIncomePay') === undefined ? null : earnedIncomeFromPay(args);
+  if (conversion?.status === 'unknown') return fail(`I cannot confirm that: ${conversion.reason}`, { conversion });
   const facts = {
     householdSize: whole(args, 'householdSize', 1, Number.MAX_SAFE_INTEGER),
     ...Object.fromEntries(MONEY_FACTS.map((name) => [name, whole(args, name, 0, Number.MAX_SAFE_INTEGER, 0)])),
     ...Object.fromEntries(BOOLEAN_FACTS.map((name) => [name, flag(args, name, false)])),
   };
+  if (conversion) facts.earnedIncome = conversion.monthlyWholeDollars;
   const { date, defaulted } = dateInput(args, context.clock);
   const rules = ruleSetFor(context, date);
   if (!rules) return noRuleSet(date);
   const result = calculateSnapBenefit(facts, rules);
   const assumptions = Object.entries(facts)
-    .filter(([name]) => name !== 'householdSize' && field(args, name) === undefined)
+    .filter(([name]) => name !== 'householdSize' && field(args, name) === undefined && !(name === 'earnedIncome' && conversion))
     .map(([name, value]) => `${name} not given, used ${value}`);
   const citations = [...new Set(result.steps.map((step) => step.cite))].map((citation) => ({ citation, steps: result.steps.filter((step) => step.cite === citation).map((step) => step.number) }));
   const lines = result.steps.map((step) => `${step.number}. ${step.title} ${step.calculation} = ${step.result} [${step.cite}] Rule: ${step.rule}`);
@@ -122,9 +139,10 @@ function snapBenefit(rawArgs, context) {
     `Monthly SNAP benefit: $${result.benefit} (${result.outcome}) on ${date}${defaulted ? ' (today)' : ''}, rule set ${rules.id}.`,
     result.reason ? `Reason: ${result.reason}` : '',
     ...lines,
+    conversion ? `Earned income: ${conversion.monthlyCents} cents a month from pay received ${conversion.payFrequency}, rounded to $${conversion.monthlyWholeDollars} [${conversion.citation}; ${conversion.roundingCitation}]. The agency may use its own conversion standard or the exact monthly figure instead.` : '',
     assumptions.length > 0 ? `Assumptions: ${assumptions.join('; ')}.` : '',
   ].filter(Boolean).join('\n');
-  return { text, structured: { ruleSetId: rules.id, date, facts, assumptions, outcome: result.outcome, reason: result.reason, eligible: result.eligible, benefit: result.benefit, grossIncome: result.grossIncome, netIncome: result.netIncome, householdShare: result.householdShare, steps: result.steps, citations } };
+  return { text, structured: { ruleSetId: rules.id, date, facts, assumptions, ...(conversion ? { incomeConversion: conversion } : {}), outcome: result.outcome, reason: result.reason, eligible: result.eligible, benefit: result.benefit, grossIncome: result.grossIncome, netIncome: result.netIncome, householdShare: result.householdShare, steps: result.steps, citations } };
 }
 
 function citedEntry(entry) {
@@ -410,6 +428,13 @@ export const TOOLS = [
         householdSize: { type: 'integer', minimum: 1 },
         date: dateProp,
         earnedIncome: moneyProp,
+        earnedIncomePay: {
+          type: 'object',
+          description: 'In place of earnedIncome: the pay for one period in cents and how often it is paid. Weekly pay is multiplied by 4.3 and every-two-weeks pay by 2.15 (7 CFR 273.10(c)(2)(i)).',
+          properties: { amountCents: { type: 'integer', minimum: 0, maximum: 100000000 }, payFrequency: { type: 'string', enum: ['weekly', 'biweekly', 'semimonthly', 'monthly', 'unknown'] } },
+          required: ['amountCents', 'payFrequency'],
+          additionalProperties: false,
+        },
         unearnedIncome: moneyProp,
         dependentCare: moneyProp,
         medicalExpenses: moneyProp,
