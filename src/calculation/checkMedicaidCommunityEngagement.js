@@ -63,7 +63,7 @@ function jurisdictionRow(rules, code) {
   if (typeof code !== 'string' || !/^[A-Za-z]{2}$/.test(code)) refuse('jurisdiction must be a two-letter code, for example MD.');
   const upper = code.toUpperCase();
   if (rules.jurisdictionsNotCovered.codes.includes(upper)) return { code: upper, territory: true };
-  if (!STATE_CODES.has(upper)) refuse(`jurisdiction ${upper} is not a state or the District of Columbia.`);
+  if (!STATE_CODES.has(upper)) refuse(`jurisdiction ${upper} is not one of the 50 states or the District of Columbia.`);
   const row = rules.jurisdictions.find((item) => item.code === upper);
   if (row) return { ...row, startDateRecorded: true };
   // No row: the latest start applies, but the jurisdiction may have elected an earlier one (42 CFR 435.559(b)).

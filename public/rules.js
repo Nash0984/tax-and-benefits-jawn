@@ -68,7 +68,7 @@ function jurisdictionPanel() {
   select.addEventListener('change', () => { chosenJurisdiction = select.value; });
   return h('section', { class: 'section' }, h('h2', {}, 'Jurisdiction'),
     h('p', { class: 'section-note' }, 'The 48 states and the District of Columbia are covered. Alaska, Hawaii, Guam and the U.S. Virgin Islands have their own tables, which are not loaded yet.'),
-    field('jurisdiction', 'State or District of Columbia', select));
+    field('jurisdiction', 'Jurisdiction', select));
 }
 
 function limitsPanel() {

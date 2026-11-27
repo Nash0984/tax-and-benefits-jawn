@@ -320,7 +320,7 @@ function ageInput(args) {
   if (args.age !== undefined && args.birthMonth !== undefined) throw new InputError('Give age or birthMonth, not both.');
   if (args.birthMonth !== undefined) {
     if (typeof args.birthMonth !== 'string' || !MONTH_PATTERN.test(args.birthMonth)) throw new InputError('birthMonth must be a month written YYYY-MM.');
-    // A person reaches each age in their birth month, so the age band changes that month (FNS and state guidance apply 65 "from the month" of the birthday).
+    // A person reaches each age in their birth month, so the age band changes that month (FNS and jurisdiction guidance apply 65 "from the month" of the birthday).
     const firstListed = Array.isArray(args.months) ? args.months.map((entry) => entry?.month).filter((month) => typeof month === 'string' && MONTH_PATTERN.test(month)).sort()[0] : undefined;
     if (firstListed && firstListed < args.birthMonth) throw new InputError(`birthMonth ${args.birthMonth} is after the listed month ${firstListed}.`);
     return (month) => Math.floor((monthNumber(month) - monthNumber(args.birthMonth)) / 12);
