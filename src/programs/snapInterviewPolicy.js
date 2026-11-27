@@ -5,6 +5,7 @@ import { canonicalJson } from '../partners/canonicalJson.js';
 import { findRuleSet } from '../calculation/snapRules.js';
 import { valueForSize } from '../calculation/calculateSnapBenefit.js';
 import { includesCode } from '../identifiers/codeIdentity.js';
+import { MAXIMUM_HOUSEHOLD_SIZE, MAXIMUM_MONTHLY_DOLLARS } from '../calculation/snapInputLimits.js';
 import { grossMonthlyIncomeLimitForSize } from '../rules/jurisdictionIncomeRules.js';
 
 // These exact agency bindings identify the operating authority, never a recipient
@@ -27,17 +28,17 @@ const parameters = descriptions.map(([name, label]) => ({
 }));
 
 const snapFacts = [
-  { name: 'householdSize', type: 'Int', minimum: 1, editableByApplicant: true,
+  { name: 'householdSize', type: 'Int', minimum: 1, maximum: MAXIMUM_HOUSEHOLD_SIZE, editableByApplicant: true,
     role: 'reported_case_fact', label: 'Household size', helpText: 'Number of people applying together for SNAP.' },
-  { name: 'earnedIncome', type: 'Int', minimum: 0, editableByApplicant: false,
+  { name: 'earnedIncome', type: 'Int', minimum: 0, maximum: MAXIMUM_MONTHLY_DOLLARS, editableByApplicant: false,
     role: 'staff_verified_input', label: 'Verified earned income per month', helpText: 'Whole dollars per month, after staff review of supporting evidence.' },
-  { name: 'unearnedIncome', type: 'Int', minimum: 0, editableByApplicant: false,
+  { name: 'unearnedIncome', type: 'Int', minimum: 0, maximum: MAXIMUM_MONTHLY_DOLLARS, editableByApplicant: false,
     role: 'staff_verified_input', label: 'Verified unearned income per month', helpText: 'Whole dollars per month, after staff review of supporting evidence.' },
-  { name: 'dependentCare', type: 'Int', minimum: 0, editableByApplicant: false,
+  { name: 'dependentCare', type: 'Int', minimum: 0, maximum: MAXIMUM_MONTHLY_DOLLARS, editableByApplicant: false,
     role: 'staff_verified_input', label: 'Allowable dependent-care costs per month', helpText: 'Whole dollars per month.' },
-  { name: 'medicalExpenses', type: 'Int', minimum: 0, editableByApplicant: false,
+  { name: 'medicalExpenses', type: 'Int', minimum: 0, maximum: MAXIMUM_MONTHLY_DOLLARS, editableByApplicant: false,
     role: 'staff_verified_input', label: 'Medical expenses per month', helpText: 'Whole dollars per month; the calculation applies the dated rule set and household facts.' },
-  { name: 'shelterCosts', type: 'Int', minimum: 0, editableByApplicant: false,
+  { name: 'shelterCosts', type: 'Int', minimum: 0, maximum: MAXIMUM_MONTHLY_DOLLARS, editableByApplicant: false,
     role: 'staff_verified_input', label: 'Allowable shelter costs per month', helpText: 'Whole dollars per month, after staff review.' },
   { name: 'hasElderlyOrDisabledMember', type: 'Bool', editableByApplicant: false,
     role: 'staff_verified_input', label: 'Household includes an elderly or disabled member' },
@@ -89,7 +90,7 @@ export function createSnapInterviewPolicy({ agencyId, stateCode, readJurisdictio
   const definition = {
     id, programCode, jurisdictionCode, legalCoverage: scope, rules, encodings: rules,
     requiredFacts: [
-      { name: 'monthlyGrossIncome', type: 'Int', minimum: 0, editableByApplicant: true,
+      { name: 'monthlyGrossIncome', type: 'Int', minimum: 0, maximum: MAXIMUM_MONTHLY_DOLLARS, editableByApplicant: true,
         role: 'reported_case_fact', label: 'Reported gross income per month', helpText: 'Whole dollars per month, as reported by the applicant.' },
       ...snapFacts, ...parameters,
     ],

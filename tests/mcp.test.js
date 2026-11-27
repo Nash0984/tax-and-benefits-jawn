@@ -115,10 +115,10 @@ test('snap_benefit: matches the calculation tests (one person, wages $1,200, fir
   assert.ok(data.assumptions.some((a) => a.startsWith('shelterCosts')));
 });
 
-test('snap_benefit: evaluates income above the former fixed input ceiling against policy', () => {
+test('snap_benefit: income above the $1,000,000 input limit is refused with a clear message', () => {
   const result = call('snap_benefit', { householdSize: 1, earnedIncome: 1000001 });
-  assert.equal(result.isError, false);
-  assert.equal(result.structuredContent.outcome, 'not_eligible_gross');
+  assert.equal(result.isError, true);
+  assert.match(result.content[0].text, /earnedIncome must be a whole number from 0 to 1000000/);
 });
 
 test('snap_benefit: fiscal year 2027 and elderly or disabled cases match the calculation tests', () => {
