@@ -1,10 +1,9 @@
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { convertIncomeToMonthly } from './convertIncomeToMonthly.js';
-import { MAXIMUM_MONTHLY_CENTS, MAXIMUM_MONTHLY_DOLLARS } from '../calculation/snapInputLimits.js';
 
 export const SNAP_INCOME_EVIDENCE_RULE_VERSION = 'snap-income-evidence-v1';
 export const SNAP_INCOME_CONSENT_VERSION = 'snap-income-consent-v2';
-export const MAXIMUM_SUPPORTED_MONTHLY_AMOUNT = MAXIMUM_MONTHLY_DOLLARS;
+export const MAXIMUM_SUPPORTED_MONTHLY_AMOUNT = Math.floor(Number.MAX_SAFE_INTEGER / 100);
 export const DEFAULT_SNAP_INCOME_EVIDENCE_POLICY = Object.freeze({
   id: SNAP_INCOME_EVIDENCE_RULE_VERSION,
   program: 'SNAP',
@@ -65,13 +64,19 @@ const PER_PERIOD_FREQUENCIES = ['weekly', 'biweekly', 'semimonthly'];
 function normalizedPay(result, conversionMethod) {
   const perPeriod = Object.hasOwn(result, 'payPerPeriodCents') ? result.payPerPeriodCents : null;
   if (result.payFrequency === 'monthly' && perPeriod === null
-    && Number.isSafeInteger(result.monthlyPay) && result.monthlyPay >= 0 && result.monthlyPay <= MAXIMUM_MONTHLY_DOLLARS) {
+    && Number.isSafeInteger(result.monthlyPay) && result.monthlyPay >= 0) {
     return { monthlyPay: result.monthlyPay, normalizationMethod: result.normalizationMethod, normalizationCitation: result.normalizationCitation };
   }
   if (!PER_PERIOD_FREQUENCIES.includes(result.payFrequency) || result.monthlyPay !== null
-    || !Number.isSafeInteger(perPeriod) || perPeriod < 0 || perPeriod > 100_000_000) return null;
-  const converted = convertIncomeToMonthly({ amountCents: perPeriod, payFrequency: result.payFrequency, method: conversionMethod });
-  if (converted.status !== 'converted' || converted.monthlyWholeDollars > MAXIMUM_MONTHLY_DOLLARS) return null;
+    || !Number.isSafeInteger(perPeriod) || perPeriod < 0) return null;
+  let converted;
+  try {
+    converted = convertIncomeToMonthly({ amountCents: perPeriod, payFrequency: result.payFrequency, method: conversionMethod });
+  } catch (error) {
+    if (error instanceof RangeError) return null; // past the exact integer range: refused as unsupported evidence
+    throw error;
+  }
+  if (converted.status !== 'converted') return null;
   return { monthlyPay: converted.monthlyWholeDollars, normalizationMethod: converted.method, normalizationCitation: `${converted.citation}; ${converted.roundingCitation}` };
 }
 
@@ -216,7 +221,7 @@ export function validateIncomeExtractionCandidate(value, { documentCount = 20 } 
   const items = value.items.map((item) => {
     if (!exactKeys(item, ['documentIndex', 'grossPayCents', 'payFrequency', 'payPeriodStart', 'payPeriodEnd', 'payDate', 'confidence', 'pageNumber'])
       || !Number.isInteger(item.documentIndex) || item.documentIndex < 0 || item.documentIndex >= documentCount
-        || !Number.isSafeInteger(item.grossPayCents) || item.grossPayCents < 0 || item.grossPayCents > MAXIMUM_MONTHLY_CENTS
+        || !Number.isSafeInteger(item.grossPayCents) || item.grossPayCents < 0
       || !['weekly', 'biweekly', 'semimonthly', 'monthly', 'unknown'].includes(item.payFrequency)
       || !isValidIncomeDate(item.payPeriodStart) || !isValidIncomeDate(item.payPeriodEnd) || item.payPeriodStart > item.payPeriodEnd
       || !(item.payDate === null || isValidIncomeDate(item.payDate))

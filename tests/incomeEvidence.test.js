@@ -38,15 +38,11 @@ test('income evidence status distinguishes exact matches, conflicts, and unverif
   }).status, 'unknown');
 });
 
-test('SNAP income evidence above the $1,000,000 monthly limit is not verified', () => {
+test('SNAP income evidence accepts amounts above the former fixed input ceiling', () => {
   const monthlyPay = 1000001;
   assert.equal(evaluateIncomeEvidence({
     reportedMonthlyIncome: monthlyPay,
     evidence: { ...baseEvidence, monthlyPay },
-  }).status, 'unknown');
-  assert.equal(evaluateIncomeEvidence({
-    reportedMonthlyIncome: 1000000,
-    evidence: { ...baseEvidence, monthlyPay: 1000000 },
   }).status, 'verified');
 });
 

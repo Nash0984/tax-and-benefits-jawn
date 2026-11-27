@@ -4,7 +4,6 @@ import { calculateSnapBenefit, SnapPolicyUnknownError, standardDeductionForSize,
 import { jurisdictionDeductionsFor } from '../calculation/snapJurisdictionDeductions.js';
 import { SNAP_JURISDICTIONS_NOT_LOADED, notLoadedMessage, snapRuleSetForJurisdiction } from '../calculation/snapRules.js';
 import { STATE_CODES } from '../eligibility/agencyProfile.js';
-import { MAXIMUM_HOUSEHOLD_SIZE, MAXIMUM_MONTHLY_DOLLARS } from '../calculation/snapInputLimits.js';
 import { abawdRulesForMonth, ageRangeForMonth } from '../partners/abawdRules.js';
 import { checkMedicaidCommunityEngagement, MedicaidInputError } from '../calculation/checkMedicaidCommunityEngagement.js';
 import { convertIncomeToMonthly } from '../income/convertIncomeToMonthly.js';
@@ -86,7 +85,7 @@ const noRuleSet = (date, jurisdiction, refusal) => fail(refusal, { date, jurisdi
 function snapLimits(rawArgs, context) {
   const args = asObject(rawArgs);
   checkKeys(args, ['householdSize', 'date', 'jurisdiction']);
-  const size = whole(args, 'householdSize', 1, MAXIMUM_HOUSEHOLD_SIZE);
+  const size = whole(args, 'householdSize', 1, Number.MAX_SAFE_INTEGER);
   const jurisdiction = jurisdictionArg(args);
   const { date, defaulted } = dateInput(args, context.clock);
   const { ruleSet: rules, refusal } = ruleSetFor(context, date, jurisdiction);
@@ -129,9 +128,6 @@ function earnedIncomeFromPay(args, jurisdiction) {
     if (error instanceof RangeError) throw new InputError(`earnedIncomePay: ${error.message}`);
     throw error;
   }
-  if (conversion.status === 'converted' && conversion.monthlyWholeDollars > MAXIMUM_MONTHLY_DOLLARS) {
-    throw new InputError(`earnedIncomePay converts to more than ${MAXIMUM_MONTHLY_DOLLARS} dollars a month.`);
-  }
   return { ...conversion, agencyMethodRecorded: recorded !== null };
 }
 
@@ -159,12 +155,12 @@ function snapBenefit(rawArgs, context) {
   const conversion = field(args, 'earnedIncomePay') === undefined ? null : earnedIncomeFromPay(args, jurisdiction);
   if (conversion?.status === 'unknown') return fail(`I cannot confirm that: ${conversion.reason}`, { conversion });
   const facts = {
-    householdSize: whole(args, 'householdSize', 1, MAXIMUM_HOUSEHOLD_SIZE),
-    ...Object.fromEntries(MONEY_FACTS.map((name) => [name, whole(args, name, 0, MAXIMUM_MONTHLY_DOLLARS, 0)])),
+    householdSize: whole(args, 'householdSize', 1, Number.MAX_SAFE_INTEGER),
+    ...Object.fromEntries(MONEY_FACTS.map((name) => [name, whole(args, name, 0, Number.MAX_SAFE_INTEGER, 0)])),
     ...Object.fromEntries(BOOLEAN_FACTS.map((name) => [name, flag(args, name, false)])),
   };
   if (conversion) facts.earnedIncome = conversion.monthlyWholeDollars;
-  if (field(args, 'childSupportPaid') !== undefined) facts.childSupportPaid = whole(args, 'childSupportPaid', 0, MAXIMUM_MONTHLY_DOLLARS);
+  if (field(args, 'childSupportPaid') !== undefined) facts.childSupportPaid = whole(args, 'childSupportPaid', 0, Number.MAX_SAFE_INTEGER);
   if (field(args, 'homeless') !== undefined) facts.homeless = flag(args, 'homeless');
   for (const name of ['utilityAllowance', 'applicationDate']) {
     const value = field(args, name);
@@ -468,8 +464,8 @@ function medicaidCommunityEngagementStatus(rawArgs, context) {
 }
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
-const moneyProp = { type: 'integer', minimum: 0, maximum: MAXIMUM_MONTHLY_DOLLARS, description: 'Whole dollars per month. Default 0.' };
-const householdSizeProp = { type: 'integer', minimum: 1, maximum: MAXIMUM_HOUSEHOLD_SIZE };
+const moneyProp = { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER, description: 'Whole dollars per month. Default 0.' };
+const householdSizeProp = { type: 'integer', minimum: 1 };
 const MONTH_SCHEMA = '^\\d{4}-(0[1-9]|1[0-2])$';
 const JURISDICTION_PROP = { type: 'string', pattern: '^[A-Za-z]{2}$', description: 'Two-letter code of the state or the District of Columbia, for example MD. Alaska, Hawaii, Guam and the U.S. Virgin Islands are refused until their tables are loaded.' };
 const dateProp = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$', description: 'YYYY-MM-DD. Default: today.' };
@@ -496,7 +492,7 @@ export const TOOLS = [
         earnedIncomePay: {
           type: 'object',
           description: 'In place of earnedIncome: the pay for one period in cents and how often it is paid. Weekly pay is multiplied by 4.3 and every-two-weeks pay by 2.15 (7 CFR 273.10(c)(2)(i)).',
-          properties: { amountCents: { type: 'integer', minimum: 0, maximum: 100000000 }, payFrequency: { type: 'string', enum: ['weekly', 'biweekly', 'semimonthly', 'monthly', 'unknown'] } },
+          properties: { amountCents: { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER }, payFrequency: { type: 'string', enum: ['weekly', 'biweekly', 'semimonthly', 'monthly', 'unknown'] } },
           required: ['amountCents', 'payFrequency'],
           additionalProperties: false,
         },
@@ -578,7 +574,7 @@ export const TOOLS = [
         deemed: { type: 'array', items: { type: 'string', enum: ['medicare', 'mandatory_coverage_group'] } },
         releasedFromPublicInstitutionOn: { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' },
         seasonalWorker: { type: 'boolean' },
-        sixMonthAverageIncomeCents: { type: 'integer', minimum: 0, maximum: 100000000 },
+        sixMonthAverageIncomeCents: { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER },
         months: {
           type: 'array',
           maxItems: 36,
@@ -591,7 +587,7 @@ export const TOOLS = [
               workProgramHours: { type: 'integer', minimum: 0, maximum: 744 },
               educationHours: { type: 'integer', minimum: 0, maximum: 744 },
               halfTimeEducation: { type: 'boolean' },
-              monthlyIncomeCents: { type: 'integer', minimum: 0, maximum: 100000000 },
+              monthlyIncomeCents: { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER },
               hardships: { type: 'array', items: { type: 'string' } },
             },
             required: ['month'],
