@@ -102,6 +102,14 @@ try {
     await wait(`document.querySelector('[data-owner-view="${id}"]').hidden===false`);
     assert.equal(await evaluate("[...document.querySelectorAll('[data-owner-view]')].filter(panel=>getComputedStyle(panel).display!=='none').length"), 1, 'Only the selected owner task is visible');
   };
+  await wait("document.querySelector('[data-owner-view=\"overview\"]').hidden===false");
+  assert.equal(await evaluate("location.hash"), '#overview', 'The owner lands on the overview first');
+  await wait("document.querySelector('.owner-overview-body')?.getAttribute('aria-busy')==='false'");
+  assert.equal(await evaluate("document.querySelectorAll('.owner-check').length"), 3, 'The overview lists the app checks');
+  assert.equal(await evaluate("document.querySelectorAll('.owner-check-ok').length"), 3, 'Every app check passes in the synthetic run');
+  assert.match(await evaluate("document.querySelector('.owner-next-step')?.textContent ?? ''"), /no manager yet/);
+  await evaluate("document.querySelector('.owner-next-step-link').click()");
+  await wait("document.querySelector('[data-owner-view=\"workspaces\"]').hidden===false");
   assert.equal(await evaluate("document.querySelector('#owner-agency').value"), '', 'No agency is selected for the owner');
   assert.equal(await evaluate("document.querySelector('#owner-access-form').getBoundingClientRect().top < document.querySelector('.owner-agencies-card').getBoundingClientRect().top"), true, 'Workspace entry comes before the directory');
   await evaluate("document.querySelector('#owner-agency-search').value='nothing-matches';document.querySelector('#owner-agency-search').dispatchEvent(new Event('input'))");
@@ -168,7 +176,7 @@ try {
     await mkdir('generated-artifacts', { recursive: true });
     const shellShot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80 });
     await writeFile(`generated-artifacts/platform-owner-shell-${width}.jpg`, Buffer.from(shellShot.data, 'base64'));
-    for (const view of ['communications', 'rules-sources', 'access-history', 'workspaces']) {
+    for (const view of ['overview', 'communications', 'rules-sources', 'access-history', 'workspaces']) {
       await selectView(view);
       assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${view} does not overflow at ${width}px`);
       if (width === 390) assert.equal(await evaluate("[...document.querySelectorAll('.owner-task-link')].every(link=>{const rect=link.getBoundingClientRect();return rect.left>=0&&rect.right<=innerWidth})"), true, 'All owner tasks are visible on a phone');

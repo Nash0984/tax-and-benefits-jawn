@@ -1,4 +1,5 @@
 export const OWNER_TASKS = [
+  ['overview', 'Overview'],
   ['workspaces', 'Agencies'],
   ['communications', 'Communications'],
   ['rules-sources', 'Rules & sources'],
@@ -15,7 +16,7 @@ export function createOwnerTaskNavigation(h, root) {
 
   function syncOwnerTaskView(moveFocus = false) {
     const requested = window.location.hash.slice(1);
-    const active = OWNER_TASKS.some(([id]) => id === requested) ? requested : 'workspaces';
+    const active = OWNER_TASKS.some(([id]) => id === requested) ? requested : 'overview';
     const views = [...root.querySelectorAll('[data-owner-view]')];
     views.forEach((view) => {
       view.hidden = view.dataset.ownerView !== active;
@@ -24,7 +25,7 @@ export function createOwnerTaskNavigation(h, root) {
       if (link.dataset.ownerViewLink === active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    if (!requested) history.replaceState(null, '', `${window.location.pathname}${window.location.search}#workspaces`);
+    if (!requested) history.replaceState(null, '', `${window.location.pathname}${window.location.search}#overview`);
     if (moveFocus) {
       const activeView = views.find((view) => view.dataset.ownerView === active);
       const heading = activeView?.querySelector('h1, h2, h3');
