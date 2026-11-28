@@ -479,6 +479,25 @@
 .owner-provider-error { padding: 20px; border: 1px solid var(--error); background: var(--error-tint); color: var(--error); }
 .owner-provider-error p { margin: 5px 0 12px; color: var(--error); font-size: 14px; }
 
+/* Overview tab: app checks and next setup steps */
+.owner-overview-card { padding: 20px; }
+.owner-overview-summary { font-weight: 700; margin: 0 0 12px; padding: 10px 12px; border-radius: 4px; }
+.owner-overview-summary-ok { background: var(--success-tint); border: 1px solid var(--success-line); color: var(--ink); }
+.owner-overview-summary-problem { background: var(--warning-tint); border: 1px solid var(--warning-line); color: var(--warning-ink); }
+.owner-checks, .owner-next-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.owner-check { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.owner-check p { margin: 2px 0 0; }
+.owner-check-mark { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; }
+.owner-check-ok .owner-check-mark { background: var(--success-tint); color: var(--success); border: 1px solid var(--success-line); }
+.owner-check-problem .owner-check-mark { background: var(--error-tint); color: var(--error); border: 1px solid var(--error); }
+.owner-next-title { margin: 20px 0 10px; font-size: 18px; color: var(--ink); }
+.owner-next-step { padding: 14px; border: 1px solid var(--warning-line); background: var(--warning-tint); border-radius: 4px; }
+.owner-next-step p { margin: 6px 0; }
+.owner-next-step-command { display: grid; gap: 4px; margin: 8px 0; font-size: 14px; color: var(--ink-mid); }
+.owner-next-step-command code { overflow-wrap: anywhere; padding: 6px 8px; background: var(--paper); border: 1px solid var(--line); }
+.owner-next-step-link { font-weight: 700; color: var(--primary-dark); }
+.owner-overview-asof { margin: 14px 0 0; font-size: 13px; color: var(--ink-soft); }
+
 @media (max-width: 900px) {
   .owner-console-grid, .owner-setup-layout { grid-template-columns: 1fr; }
   .owner-history-entry { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -501,7 +520,7 @@
   .owner-intro { align-items: flex-start; padding-bottom: 18px; margin-bottom: 18px; }
   .owner-intro p { font-size: 15px; }
   .owner-gate-card { grid-template-columns: 1fr; gap: 11px; padding: 21px; }
-  .owner-setup-card, .owner-agencies-card, .owner-access-card { padding: 16px; }
+  .owner-setup-card, .owner-agencies-card, .owner-access-card, .owner-overview-card { padding: 16px; }
   .owner-aside { padding: 16px; }
   .owner-denied-card { grid-template-columns: 1fr; gap: 12px; padding: 19px; }
   .owner-denied-card h2 { font-size: 21px; }

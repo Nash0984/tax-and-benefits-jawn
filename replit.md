@@ -31,7 +31,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/staff-management.html`: owners and active administrators can list agency staff, create grants, email/reissue invitations, and enable/disable access.
 - `/ai-provider-settings.html`: owners and active administrators configure agency-scoped provider profiles and assign registered adapters to explanation, document-assistance, or translation tasks.
 - `/setup.html`: agency owner setup after Clerk sign-in, protected by a private Shell code.
-- `/platform-owner.html`: private platform-owner setup, agency directory, audited temporary agency access, and platform access history.
+- `/platform-owner.html`: private platform-owner setup, an Overview that shows whether the app is working and which agencies still need a manager, agency directory, audited temporary agency access, and platform access history.
 - `/apply.html`: applicant page; staff must issue a one-time code for sample application 4826 from the caseworker screen.
 - `/programs/index.html`: unified public directory of broader program families and their jurisdiction-specific listings, including existing Pennsylvania/Philadelphia entries. Families without local setup have no application action. Its development-only route test sends no application data and cannot determine eligibility or contact an authority.
 - `/partner.html`: partner portal.

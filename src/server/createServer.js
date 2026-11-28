@@ -860,6 +860,40 @@ export function createServer({
   publicRoute('GET', '/api/platform/history', async (_match, request) => ({
     status: 200, body: requirePlatformService().history(request.staffClerkId),
   }));
+  // One owner page answer to "is the app working, and what is left to set up?"
+  // Each check reads state the app already holds; nothing here changes data.
+  publicRoute('GET', '/api/platform/overview', async (_match, request) => {
+    requirePlatformService().requireOwner(request.staffClerkId);
+    const today = clock().toISOString().slice(0, 10);
+    const runtimes = [...agencies.values()];
+    const answering = runtimes.filter((runtime) => {
+      try { return Boolean(runtime.db.prepare('SELECT 1 AS ok').get()); } catch { return false; }
+    });
+    const snapRules = (ruleSets ?? []).filter((rule) => sameCode(rule.program, 'SNAP')
+      && rule.effective?.from <= today && rule.effective?.to >= today);
+    const withoutOwner = runtimes.filter((runtime) => !runtime.staffAuth.hasOwner());
+    const checks = [
+      { id: 'database', ok: answering.length === runtimes.length,
+        label: 'Agency data stores answer',
+        detail: `${answering.length} of ${runtimes.length} agency data stores answer.` },
+      { id: 'rules', ok: snapRules.length > 0,
+        label: 'SNAP rules cover today',
+        detail: snapRules.length
+          ? `SNAP rules for ${today} are loaded: ${snapRules.map((rule) => rule.id).join(', ')}.`
+          : `No SNAP rule file covers ${today}. Add the next fiscal year's rule file.` },
+      { id: 'sign-in', ok: staffAuthMode === 'clerk',
+        label: 'Staff sign-in works',
+        detail: staffAuthMode === 'clerk' ? 'You are signed in through Clerk as the platform owner.' : 'Clerk sign-in is not configured.' },
+    ];
+    const nextSteps = withoutOwner.length ? [{
+      id: 'agency-owners',
+      title: `${withoutOwner.length} of ${runtimes.length} agencies have no manager yet`,
+      detail: 'An agency manager signs staff in and runs that agency. Until one is set up, nobody can use that agency.',
+      command: 'node scripts/staff-admin.js setup-owner --agency <agency ID>',
+      agencies: withoutOwner.map((runtime) => ({ agencyId: runtime.agencyId, displayName: runtime.profile.displayName })),
+    }] : [];
+    return { status: 200, body: { asOf: today, checks, nextSteps } };
+  });
   publicRoute('GET', '/api/platform/contact-center-providers', async (_match, request) => {
     const owner = requirePlatformService();
     const selections = owner.listContactCenterProviders(request.staffClerkId).selections;

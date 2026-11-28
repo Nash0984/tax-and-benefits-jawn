@@ -3,6 +3,7 @@ import { authorityRegistrySection } from './platform-owner/authorityRegistry.js'
 import { dateTime, notice, text } from './platform-owner/ui.js';
 import { contactCenterProviderSection } from './platform-owner/providerSettings.js';
 import { ruleSourceRegistrySection } from './platform-owner/ruleSourceRegistry.js';
+import { overviewSection } from './platform-owner/overview.js';
 import { createOwnerTaskNavigation } from './platform-owner/viewNavigation.js';
 
 const app = document.querySelector('#platform-owner-app');
@@ -335,11 +336,18 @@ function renderOwner(session) {
   const historyButton = h('button', { type: 'button', class: 'button button-secondary', id: 'owner-refresh-history' }, 'Refresh history');
   historyButton.addEventListener('click', () => loadHistory(historyContainer, historyButton));
 
+  const overviewView = h('section', {
+    class: 'owner-task-view',
+    id: 'owner-view-overview',
+    'aria-label': 'Overview',
+    'data-owner-view': 'overview',
+  }, overviewSection());
   const workspaceView = h('section', {
     class: 'owner-task-view owner-workspaces-view',
     id: 'owner-view-workspaces',
     'aria-labelledby': 'owner-workspaces-title',
     'data-owner-view': 'workspaces',
+    hidden: true,
   },
     h('h2', { class: 'visually-hidden', id: 'owner-workspaces-title' }, 'Agency access'),
     session.activeAccess ? renderActiveAccess(session.activeAccess, agencies, reasons) : null,
@@ -391,8 +399,9 @@ function renderOwner(session) {
 
   const { navigation, syncOwnerTaskView } = createOwnerTaskNavigation(h, app);
   app.replaceChildren(
-    pageIntro('Platform owner', 'Platform administration', 'Manage agencies, communication defaults and policy sources.'),
+    pageIntro('Platform owner', 'Platform administration', 'See whether the app is working, then manage agencies, communication defaults and policy sources.'),
     navigation,
+    overviewView,
     workspaceView,
     communicationsView,
     sourcesView,

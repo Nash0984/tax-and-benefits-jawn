@@ -19,6 +19,8 @@ Once claimed, setup closes. No agency API can disable, demote, transfer, or reli
 
 ## Use the console
 
+The console opens on **Overview**. It checks that every agency data store answers, that a SNAP rule file covers today's date, and that Clerk staff sign-in is configured. It also lists agencies that have no agency owner yet, with the `node scripts/staff-admin.js setup-owner --agency <agency ID>` command to run in the private Shell. The Overview only reads; it changes no data and grants no access.
+
 The console lists configured agencies and their agency-owner setup status. Choose an agency and a listed operational reason to enter its workspace. Each grant:
 
 - lasts **15 minutes**, without sliding renewal;

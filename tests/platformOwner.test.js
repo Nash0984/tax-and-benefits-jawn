@@ -447,3 +447,25 @@ test('broken audit trails deny elevated operations without disabling Clerk platf
   const healthy = await app.enter('synthetic-demo', 'incident_response');
   assert.equal((await app.call('/api/admin/staff', { as: healthy.cookie })).status, 200);
 });
+
+test('owner overview reports app checks and agencies still missing a manager', async (t) => {
+  const app = await fixture(t);
+  for (const [identity, expected] of [[null, 401], ['user_Stranger', 403]]) {
+    app.identity(identity);
+    assert.equal((await app.call('/api/platform/overview')).status, expected);
+  }
+  app.claim();
+  const response = await app.call('/api/platform/overview');
+  assert.equal(response.status, 200, response.text);
+  const { asOf, checks, nextSteps } = response.json;
+  assert.equal(asOf, '2026-11-06');
+  assert.deepEqual(checks.map((check) => check.id), ['database', 'rules', 'sign-in']);
+  assert.equal(checks.every((check) => check.ok && typeof check.detail === 'string'), true, JSON.stringify(checks));
+  assert.match(checks.find((check) => check.id === 'rules').detail, /snap-fy2027/);
+  const session = (await app.call('/api/platform/session')).json;
+  const missing = session.agencies.filter((agency) => !agency.ownerConfigured).map((agency) => agency.agencyId).sort();
+  const listed = (nextSteps[0]?.agencies ?? []).map((agency) => agency.agencyId).sort();
+  assert.deepEqual(listed, missing);
+  if (missing.length) assert.match(nextSteps[0].command, /setup-owner --agency/);
+  assert.equal(JSON.stringify(response.json).includes(OWNER), false, 'The overview never echoes the owner identity');
+});
