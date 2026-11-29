@@ -1,6 +1,6 @@
 # Build order decision record (draft, evidence incomplete)
 
-Status: started 2026-11-29. Nothing is decided. Decision owner: Graham O'Neill. Test applied: the standard in `CLAUDE.md` ("best available technical standard and best product, with the comparison on file").
+Status: started 2026-11-29. Nothing is decided. Owner statement, 2026-11-29: no buyer evidence exists for any option, so every option fails P2 below. Decision owner: Graham O'Neill. Test applied: the standard in `CLAUDE.md` ("best available technical standard and best product, with the comparison on file").
 
 ## Question
 
@@ -14,6 +14,7 @@ In what order, and as how many products, should JAWN be built so a state agency 
 | B | One multi-tenant platform shared by states, with QC as a module | VISION-06, 2026-06-02 |
 | C | Partner portal and income verification first | `CLAUDE.md`, 2026-11-09 on |
 | D | A standalone verification pilot that proves explainable execution on synthetic data | "lil JAWN" charter, undated |
+| E | An independent engine test kit offered to states and vendors: synthetic households checked against an independent calculation from the cited law | `docs/research/engine-test-kit-trial-offer-draft.md`, 2026-11-09 |
 
 ## Criteria
 
@@ -31,12 +32,13 @@ In what order, and as how many products, should JAWN be built so a state agency 
 | B | VISION-06 states 11 configured jurisdictions with row level isolation (it also quotes 47 from MASTER-01). Not verified here. No FedRAMP authorization. | A GenTax analogy only. VISION-06 section 6 says the shared service model is the target, not the current state. | No state deployment. No measured buyer job. |
 | C | This repo: 684 of 684 tests pass in CI (2026-11-29). Signed partner records (Ed25519), open spec (OpenAPI 3.1, CC0). | None measured. `CLAUDE.md` records that no state names partner records as accepted proof. | Key rotation, TLS, NIST SP 800-63 identity proofing and a 800-53 security review are not done. |
 | D | Not read in full. Charter describes one engine that executes a rule and explains it with a citation, with two human checkpoints. | Not measured. | Date and status unknown. |
+| E | On the owner's own calculator: 82 parameter values compared with PolicyEngine's published rules and 20 designed households, all matched. A 3,000 household sweep found a $1 difference in about 1% of cases (trial offer draft). Not rerun here. | The only option with procurement documents on file. `docs/research/safety-net-procurement-and-rules-evidence.md` records that Connecticut asks for tests of new and removed eligibility conditions, New York describes a requirements to test to release chain, and Washington specifies modernized rules as a distinct component. That shows a stated need. It is not a buyer. | Covers SNAP FY2026 and FY2027 and ABAWD. Medicaid community engagement and state options are not covered. The offer has not been sent to anyone. |
 
 This repo already holds more than option C. It has jurisdiction specific SNAP screening, a Medicaid community engagement checker, staff and platform owner pages, and QC correction follow up (`docs/research/state-service-wayfinding.md`). In practice it is a slice of the full platform in option A, or of option B.
 
 ## Evidence still needed
 
-1. Buyer demand: for each option, the agency or state that would adopt it and what it would pay for. Source: conversations or procurement documents. None on file.
+1. Buyer demand: for each option, the agency or state that would adopt it and what it would pay for. Source: conversations or procurement documents. None on file, confirmed by the owner on 2026-11-29. The cheapest first signal is to send the free trial offer (option E) to one state or vendor named in the procurement evidence, and record the reply and its date here.
 2. One buyer job per option, measured against the incumbent or manual route. Candidates: QC review cycle time and error rate, renewal correction round trips, hours verification turnaround.
 3. A check of each technical claim against the current standard (NIST SP 800-53 Rev 5 Moderate, FedRAMP, WCAG 2.2 AA, OMB M-25-21). A mapping document exists in `qc_platform` and is unread.
 4. The three unread vision documents (VOL-7, Maryland Direct master plan, Manoli thread).
