@@ -28,6 +28,18 @@ Hosting boundary, agency routing beyond storage, observability, accessibility, s
 | I4 | Session cookies are `HttpOnly; SameSite=Strict; Secure`. Every sign-in failure gives the same answer. | `src/server/createServer.js:121` | SC-23 | Strength. |
 | I5 | Partner key rotation and revocation are not built. | `CLAUDE.md` status table | IA-5, SC-12 | Gap. |
 
+## What one real procurement requires
+
+One public state document was read: Alaska Department of Health RFP 2025-1600-0188, Eligibility Modernization Milestone 2, issued 2025-03-24 (`https://github.com/akhealth/RFP-IES-Milestone2/blob/main/00_IES_MILESTONE2_RFP.md`, listed in `docs/research/safety-net-jurisdiction-evidence.csv`). Line numbers refer to that file as fetched on 2026-11-29. It is one state, so it shows what acceptance can look like, not what every state requires.
+
+- **Gate:** the solution must receive an Authority to Operate from the state's Security Assessor before it is deployed, and must meet the CMS security framework MARS-E 2.2 / ARC-AMPE. If no ATO is issued the state owes no further cost and may end the contract (lines 1304 to 1310).
+- **Hosted vendors:** a vendor that supplies a hosted or SaaS solution must provide a Type 2 SOC 2 report every year. Missing reports can be treated as a material breach (lines 1438 to 1443).
+- **State stack:** its current system runs in the Azure commercial cloud, with PostgreSQL as the primary application database, Java Spring Boot, and a mainframe connector with a PostgreSQL adapter (lines 766 to 800, 880 to 888).
+- **Code and accessibility:** delivered code must follow the 18F open source policy and the 18F accessibility and API guidance (lines 1050 to 1060).
+- **Hosting:** the vendor is not asked to host the data (lines 1070 to 1072).
+
+What this means here: acceptance in this document turns on the state's ATO process and security assessor, not on a named database or a FedRAMP badge alone. A single file SQLite database is not the state's stack, and the assessor would need to accept it. The open source license and USWDS use match the 18F policy. Whether a vendor hosted pilot would need a SOC 2 Type 2 report is a question to ask a real agency.
+
 ## Recommended order
 
 1. D5: require the dedicated key and refuse to start without it. Small. Needs a test that fails today.
