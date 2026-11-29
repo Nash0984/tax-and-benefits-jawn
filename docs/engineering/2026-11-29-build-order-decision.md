@@ -14,7 +14,7 @@ In what order, and as how many products, should JAWN be built so a state agency 
 | B | One multi-tenant platform shared by states, with QC as a module | VISION-06, 2026-06-02 |
 | C | Partner portal and income verification first | `CLAUDE.md`, 2026-11-09 on |
 | D (not an option, owner 2026-11-29: a pilot is a step taken once an option is chosen) | A standalone verification pilot that proves explainable execution on synthetic data | "lil JAWN" charter, undated |
-| E (removed by the owner, 2026-11-29: not a real product) | An independent engine test kit offered to states and vendors: synthetic households checked against an independent calculation from the cited law | `docs/research/engine-test-kit-trial-offer-draft.md`, 2026-11-09 |
+| E (removed by the owner, 2026-11-29: not a real product) | An independent engine test kit offered to states and vendors: synthetic households checked against an independent calculation from the cited law | the engine test kit trial offer draft, 2026-11-09 (file deleted 2026-11-29, see Git history) |
 
 ## Criteria
 

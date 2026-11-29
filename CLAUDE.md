@@ -61,7 +61,7 @@ These come from the research and the legal basis. They are the starting position
 - `master-findings-benefits-tech-strategy.md`: ranked options, the ten findings, the consolidation plan, next actions.
 - `income-verification-brainstorm-and-options.md`: the partner portal evaluation, the security list, the refined person-led design, the legal basis table, the stress test.
 - `partner-change-reporting.md`: the sketch of the keyed API, the review queue and the case ledger.
-- `engine-test-kit-free-trial-offer-draft.md`, `open-source-contribution-backlog.md`: the other tracks.
+- `open-source-contribution-backlog.md`: the other track. The engine test kit draft was deleted on 2026-11-29 (see Git history).
 
 ## Where things are
 
