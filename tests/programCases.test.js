@@ -368,11 +368,42 @@ test('optional model assistance is tenant-controlled, bounded and auditable, inc
   assert.equal(view.decision, null);
   invalid = true;
   const rejected = await app.call(`${path}/evaluate`, { method: 'POST', body: { version: view.version } });
-  assert.equal(rejected.status, 503);
+  // An invalid model answer is discarded and recorded. It must not block the evaluation.
+  assert.equal(rejected.status, 200, rejected.text);
   const history = (await app.call(path)).json.history;
-  assert.equal(history[0].status, 'failed');
+  assert.equal(history[0].status, 'completed');
   assert.equal(history[0].llmStatus, 'failed');
+  assert.equal(history[0].assistanceErrorCode, 'invalid_rules_assistance');
+  assert.equal(history[0].assistance, null);
+  assert.deepEqual(history[0].ruleChecks, history[1].ruleChecks, 'The rule checks are identical with the assistant completed and failed.');
   assert.equal(history[0].rawModelResponse.output.decision, 'approve', 'rejected output remains evidence, never a decision');
   assert.equal((await app.call(path)).json.decision, null);
+  assert.equal(verifyAuditLog(app.db).ok, true);
+});
+
+test('a model provider outage does not block a program case evaluation', async (t) => {
+  const app = await startTestServer({ aiProviderAdapters: [{
+    id: 'outage-text', displayName: 'Synthetic outage fixture', tasks: ['explanation'], capabilities: ['text', 'structured-output'],
+    validateModelId: (id) => id === 'outage-model-v1',
+    generate: async () => { throw Object.assign(new Error('Provider unavailable.'), { code: 'provider_service_error' }); },
+  }] }); t.after(() => app.close());
+  const packageValue = loadPortfolioCatalog().list().find((item) => item.programCode === 'nm_medicaid');
+  let view = (await app.call('/api/program-cases', { method: 'POST', body: { packageId: packageValue.id, policyDate: '2026-11-10' } })).json;
+  const path = `/api/program-cases/${view.id}`;
+  view = (await app.call(`${path}/facts`, { method: 'PUT', body: { version: view.version, facts: { magiIncome: 100000, federalPovertyLevel: 100000 } } })).json;
+  const configured = await app.call('/api/admin/ai-provider-settings', { method: 'PUT', body: {
+    revision: 0, enabled: true, clientReference: null,
+    profiles: [{ profileId: 'outage', providerId: 'outage-text', modelId: 'outage-model-v1', enabled: true }],
+    taskRoutes: { explanation: 'outage', document_assistance: null, income_extraction: null, translation: null },
+  } });
+  assert.equal(configured.status, 200, configured.text);
+  const evaluated = await app.call(`${path}/evaluate`, { method: 'POST', body: { version: view.version } });
+  assert.equal(evaluated.status, 200, evaluated.text);
+  const run = evaluated.json.history[0];
+  assert.equal(run.status, 'completed');
+  assert.equal(run.llmStatus, 'failed');
+  assert.equal(run.assistanceErrorCode, 'provider_service_error');
+  assert.ok(run.ruleChecks.length > 0);
+  assert.equal(evaluated.json.decision, null, 'A person still decides.');
   assert.equal(verifyAuditLog(app.db).ok, true);
 });

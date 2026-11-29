@@ -211,6 +211,8 @@ export function createPortfolioPolicyService({ db, agencyId, catalog, clock, sol
             promptHash: provider.promptHash, providerId: provider.providerId, modelId: provider.modelId });
         },
         onOutput: (output) => { evidence.rawModelResponse = output; },
+        // An administrator test still reports a model failure as a failed test. It does not make a decision.
+        throwOnFailure: true,
       }));
       if (providerSettings.read().revision !== settings.revision) fail(409, 'program_policy_provider_changed', 'Model settings changed during testing. Run the test again.');
       const passed = results.every((item) => item.passed);

@@ -3,6 +3,7 @@ import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { resolveAiProviderRoute } from '../ai/providerSettings.js';
 import { validateRulesAssistance } from '../ai/validateRulesAssistance.js';
+import { recordedAssistanceCode } from '../ai/assistanceFailure.js';
 import { createRateLimiter } from '../server/rateLimiter.js';
 import { AppError } from '../errors.js';
 import { replayArchivedPartnerMonthResult, runZ3 } from './z3Engine.js';
@@ -16,7 +17,6 @@ const RULE_IDS = new Set(['approved-evidence', 'monthly-hours', 'approved-exempt
 const OUTCOMES = ['met', 'exempt', 'short'];
 const FAILURE_CODES = new Set(['solver_timeout', 'solver_busy', 'solver_unavailable', 'solver_inconclusive',
   'rules_implementation_conflict', 'rules_policy_changed', 'partner_evidence_changed',
-  'rules_assistance_unavailable', 'rules_assistance_timeout', 'invalid_rules_assistance',
   'ai_provider_settings_unavailable', 'real_data_ai_not_authorized']);
 
 // Independent engineering references, not claims of formal conformance:
@@ -62,6 +62,7 @@ export function createPartnerEvaluationService({
       exemptionCount: reference.exemptions?.length ?? 0, pendingRecords: reference.pendingRecords,
       humanDecisionRequired: true, explanation: explainPartnerReference(reference, ruleSnapshot, input),
       llmStatus: row.llm_status, llmSummary: output?.summary ?? null, llmFlags: output?.flags ?? [],
+      assistanceErrorCode: row.assistance_error_code ?? null,
       providerId: row.provider_id, modelId: row.model_id,
       ruleSetId: ruleSnapshot.id, ruleHash: row.rule_hash, inputHash: row.input_hash, compilerVersion: row.compiler_version,
       solverStatus: solved?.status ?? null, uniqueness: solved?.uniqueness ?? null, solverVersion: solved?.solver ?? null,
@@ -179,6 +180,8 @@ export function createPartnerEvaluationService({
     let llmInput = null;
     let llmOutput = null;
     let errorCode = null;
+    // The model only explains. Its failure is recorded here and never fails the evaluation.
+    let assistanceErrorCode = null;
     inFlight.add(key);
     try {
       withTransaction(db, () => {
@@ -211,11 +214,11 @@ export function createPartnerEvaluationService({
           throw Object.assign(new Error(), { code: 'rules_implementation_conflict' });
         }
         assertCurrent();
-        if (route.enabled) {
-          const adapter = providerRegistry.get(profile?.providerId);
-          if (!profile?.enabled || !adapter || !providerRegistry.supports(profile.providerId, 'explanation', profile.modelId)) {
-            throw Object.assign(new Error(), { code: 'rules_assistance_unavailable' });
-          }
+        const adapter = route.enabled ? providerRegistry.get(profile?.providerId) : null;
+        const assistanceReady = Boolean(profile?.enabled && adapter)
+          && providerRegistry.supports(profile.providerId, 'explanation', profile.modelId);
+        if (route.enabled && !assistanceReady) assistanceErrorCode = 'rules_assistance_unavailable';
+        if (route.enabled && assistanceReady) {
           llmInput = {
             program: 'SNAP', month, ruleVersion: activeRules.id, solverModel: {
               outcome_code: solved.model.outcome_code, approved_hours: solved.model.approved_hours,
@@ -247,6 +250,10 @@ export function createPartnerEvaluationService({
             llmOutput = encoded;
             validateRulesAssistance(output, RULE_IDS);
             llmStatus = 'completed';
+          } catch (error) {
+            // An outage, timeout or invalid answer is recorded. The rejected output stays in llm_output_json for audit.
+            assistanceErrorCode = recordedAssistanceCode(error);
+            llmStatus = 'failed';
           } finally { clearTimeout(timer); }
         }
         assertCurrent();
@@ -256,11 +263,12 @@ export function createPartnerEvaluationService({
       }
       withTransaction(db, () => {
         const completedAt = now();
-        db.prepare(`UPDATE partner_rules_evaluations SET status=?,solver_json=?,llm_status=?,llm_output_json=?,error_code=?,completed_at=? WHERE id=?`)
-          .run(errorCode ? 'failed' : 'completed', solved ? JSON.stringify(solved) : null, llmStatus, llmOutput, errorCode, completedAt, id);
+        db.prepare(`UPDATE partner_rules_evaluations SET status=?,solver_json=?,llm_status=?,llm_output_json=?,error_code=?,assistance_error_code=?,completed_at=? WHERE id=?`)
+          .run(errorCode ? 'failed' : 'completed', solved ? JSON.stringify(solved) : null, llmStatus, llmOutput, errorCode,
+            assistanceErrorCode, completedAt, id);
         appendAudit(db, { actor, event: errorCode ? 'partner.rules_evaluation_failed' : 'partner.rules_evaluation_completed', at: completedAt,
           details: { runId: id, program: 'SNAP', month, inputHash, ruleHash, solverHash: solved ? evidenceHash(solved) : null,
-            llmStatus, outputHash: llmOutput ? evidenceHash(llmOutput) : null, errorCode } });
+            llmStatus, outputHash: llmOutput ? evidenceHash(llmOutput) : null, assistanceErrorCode, errorCode } });
       });
       const result = project(stored(personId, id));
       if (errorCode) throw new AppError(503, errorCode, 'The evidence evaluation could not complete. Its audit record was retained; no staff decision was changed.', { evaluation: result });

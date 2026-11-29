@@ -70,7 +70,10 @@ test('read-only partner replay verifies the frozen Z3 5.4.0 result with a differ
   await assert.rejects(service.replay('other-person', id, staff), { status: 404, code: 'partner_evaluation_not_found' });
   await assert.rejects(archiveService(db, 'another-agency').replay(personId, id, staff), { status: 404, code: 'partner_evaluation_not_found' });
   assert.equal(verifyAuditLog(db).head, archived.auditHead);
-  assert.deepEqual({ ...db.prepare('SELECT * FROM partner_rules_evaluations WHERE id = ?').get(id) }, archived.row);
+  // The archive is frozen. A column added later stays empty for an archived row and is not part of the archive.
+  const { assistance_error_code: laterColumn, ...stored } = db.prepare('SELECT * FROM partner_rules_evaluations WHERE id = ?').get(id);
+  assert.equal(laterColumn, null);
+  assert.deepEqual({ ...stored }, archived.row);
 });
 
 test('the partner replay tests each saved output even if the old uniqueness assertion omits it', async () => {
@@ -95,7 +98,9 @@ test('partner replay accepts older rows whose audit events used separate clock r
   db.exec('PRAGMA query_only = ON');
   assert.equal(verifyAuditLog(db).head, archived.auditHead);
   assert.equal((await archiveService(db).replay(row.person_id, row.id, staff)).status, 'verified');
-  assert.deepEqual({ ...db.prepare('SELECT * FROM partner_rules_evaluations').get() }, row);
+  const { assistance_error_code: laterColumn, ...stored } = db.prepare('SELECT * FROM partner_rules_evaluations').get();
+  assert.equal(laterColumn, null, 'A column added after the archive stays empty for an archived row.');
+  assert.deepEqual({ ...stored }, row);
   assert.equal(verifyAuditLog(db).head, archived.auditHead);
 });
 
@@ -259,10 +264,15 @@ test('enabled LLM assistance is minimized, schema-bounded, recorded, and cannot 
   assert.ok(detail.evidence.promptHash);
   invalid = true;
   const failed = await app.call(fixture.path, { method: 'POST', body: { month } });
-  assert.equal(failed.status, 503);
-  assert.equal(failed.json.error, 'invalid_rules_assistance');
-  assert.equal(failed.json.details.evaluation.status, 'failed');
-  const failureDetail = (await app.call(`${fixture.path}/${failed.json.details.evaluation.id}`)).json;
+  // An invalid model answer is discarded and recorded. It must not block the evaluation.
+  assert.equal(failed.status, 201, failed.text);
+  assert.equal(failed.json.status, 'completed');
+  assert.equal(failed.json.llmStatus, 'failed');
+  assert.equal(failed.json.assistanceErrorCode, 'invalid_rules_assistance');
+  assert.equal(failed.json.llmSummary, null);
+  assert.equal(failed.json.outcome, result.json.outcome, 'The result is identical with the assistant completed and failed.');
+  assert.equal(failed.json.errorCode, null);
+  const failureDetail = (await app.call(`${fixture.path}/${failed.json.id}`)).json;
   assert.equal(failureDetail.evidence.llmOutput.decision, 'approve', 'Rejected output is retained for audit, not acted on.');
   assert.equal(failureDetail.humanDecisionRequired, true);
   assert.equal(app.db.prepare('SELECT review_status FROM partner_records').get().review_status, 'approved');
