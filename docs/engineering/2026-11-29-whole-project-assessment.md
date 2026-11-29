@@ -4,7 +4,7 @@ Status: 2026-11-29. Read only. Nothing in this page is approved, and no buyer ha
 
 ## Bottom line
 
-The project is a credible prototype with strong decision integrity and no buyer. As built, it is not sellable as a platform. The slices closest to a sale are the engine test kit (option E) and the free cited rules server, because they need rules quality and packaging, not state hosting. This is an opinion from the documents and code listed below, and the build order decision is still the owner's.
+The project is a credible prototype with strong decision integrity and no buyer. As built, it is not sellable as a platform. The owner removed option E (the engine test kit) on 2026-11-29 because a test kit is not a real product, and the rest of this page that names option E, track 2 or the trial offer no longer applies. The partner portal (option C) is now the closest to a sale, and the free cited rules server is a free add on. This is an opinion from the documents and code listed below, and the build order decision is still the owner's.
 
 ## What exists
 
@@ -31,7 +31,7 @@ The README line on the supervisor role matches the code: "Send to supervisor" lo
 
 | Option | Closest to a sale? | What stands in the way | Rough size |
 | --- | --- | --- | --- |
-| E, engine test kit for testing firms | Yes | Rules coverage (Medicaid, state options, rounding, utility allowances), packaging the engine to run on its own, proof of independence, 5 firms and 1 state test lead to agree to a pilot (master findings: bet to test by 2026-12-09). Price band $25k to $75k per state is a simulated buyer estimate, not a quote. | M to L |
+| E, engine test kit for testing firms | Removed by the owner 2026-11-29 | Rules coverage (Medicaid, state options, rounding, utility allowances), packaging the engine to run on its own, proof of independence, 5 firms and 1 state test lead to agree to a pilot (master findings: bet to test by 2026-12-09). Price band $25k to $75k per state is a simulated buyer estimate, not a quote. | M to L |
 | 1, free cited rules server | Yes, but free | A benchmark of 50 navigator questions with at least 70 percent accepted. Builds standing, not revenue. | M |
 | C, partner portal | Not yet | A state must name partner records as accepted proof. None found. The research points at the 2028-01-01 documentation rule. Key rotation, TLS and identity proofing are not built. | L |
 | A, QC platform | No | Rules values are placeholders, QC rules are unsourced for 7 programs, no agency named. | XL |
@@ -53,7 +53,7 @@ The README line on the supervisor role matches the code: "Send to supervisor" lo
 - Cover Medicaid community engagement and state options for option E.
 - Keep a dated comparison with PolicyEngine on file. 82 parameters and 20 households matched once. Rerun it on the current rules.
 
-### Track 2, package the engine (option E)
+### Track 2, package the engine (option E, removed 2026-11-29)
 
 - Run the calculation and the solver without the web app, with fixed inputs and reproducible outputs.
 - Write the test kit contract, license (Apache for code, CC0 for rules) and an independence statement.

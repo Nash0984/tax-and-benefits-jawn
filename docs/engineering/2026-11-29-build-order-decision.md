@@ -14,7 +14,7 @@ In what order, and as how many products, should JAWN be built so a state agency 
 | B | One multi-tenant platform shared by states, with QC as a module | VISION-06, 2026-06-02 |
 | C | Partner portal and income verification first | `CLAUDE.md`, 2026-11-09 on |
 | D | A standalone verification pilot that proves explainable execution on synthetic data | "lil JAWN" charter, undated |
-| E | An independent engine test kit offered to states and vendors: synthetic households checked against an independent calculation from the cited law | `docs/research/engine-test-kit-trial-offer-draft.md`, 2026-11-09 |
+| E (removed by the owner, 2026-11-29: not a real product) | An independent engine test kit offered to states and vendors: synthetic households checked against an independent calculation from the cited law | `docs/research/engine-test-kit-trial-offer-draft.md`, 2026-11-09 |
 
 ## Criteria
 
@@ -52,7 +52,7 @@ Limits: a tier is not final. For FY2028 a state may elect its FY2025 or FY2026 r
 
 ## Evidence still needed
 
-1. Buyer demand: for each option, the agency or state that would adopt it and what it would pay for. Source: conversations or procurement documents. None on file, confirmed by the owner on 2026-11-29. Owner direction, same date: do not send the free trial offer (option E) yet, because the people at the agencies are not finalized. The buyers are the existing state and territory agencies, listed under "Target agencies" below. A conversation or reply from any of them is the first evidence to record here, with its date.
+1. Buyer demand: for each option, the agency or state that would adopt it and what it would pay for. Source: conversations or procurement documents. None on file, confirmed by the owner on 2026-11-29. Owner direction, same date: option E (the engine test kit) is removed because a test kit is not a real product, so the trial offer is not sent. The buyers are the existing state and territory agencies, listed under "Target agencies" below. A conversation or reply from any of them is the first evidence to record here, with its date.
 2. One buyer job per option, measured against the incumbent or manual route. Candidates: QC review cycle time and error rate, renewal correction round trips, hours verification turnaround.
 3. A check of each technical claim against the current standard (NIST SP 800-53 Rev 5 Moderate, FedRAMP, WCAG 2.2 AA, OMB M-25-21). A mapping document exists in `qc_platform` and is unread.
 4. The three unread vision documents (VOL-7, Maryland Direct master plan, Manoli thread).
