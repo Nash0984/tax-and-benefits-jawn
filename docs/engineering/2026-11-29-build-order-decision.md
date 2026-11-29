@@ -40,7 +40,15 @@ This repo already holds more than option C. It has jurisdiction specific SNAP sc
 
 The buyers are real agencies that already exist: the state, District of Columbia and territory agencies that run SNAP and Medicaid. `docs/research/safety-net-jurisdiction-evidence.csv` lists 56 jurisdictions (50 states, 1 federal district, 5 territories), each with a source document or a note that none was mapped. 24 have a located or reviewed document, such as an RFP, an RFI, a state operations page or a technical plan. 32 are listed from national discovery with no state package mapped. No person at any agency is identified, and no agency has been contacted.
 
-Not done yet: join this list with each agency's published payment error rate and cost share tier (USDA publishes both), so the agencies with the strongest financial reason to buy come first. That shows need. It does not show intent to buy.
+### Financial exposure by agency, FY2025 (added 2026-11-29)
+
+`docs/research/snap-error-rate-cost-share-fy2025.csv` joins those jurisdictions with USDA's FY2025 SNAP payment error rates (published 2026-06-24, `https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-per.pdf`) and the state cost share tiers of 7 U.S.C. 2013(a)(2)(B). The statute text was read from Cornell LII on 2026-11-29, because the official uscode.house.gov page did not load. 53 jurisdictions have a SNAP rate. The 3 NAP territories (American Samoa, Northern Mariana Islands, Puerto Rico) have none and are not in the file.
+
+- If the FY2025 rate applied from FY2028, 21 jurisdictions would owe 15 percent of benefit cost, 16 would owe 10, 6 would owe 5, and 10 would owe 0.
+- 7 of the 21 have a rate at or above 13.33 percent (rate times 1.5 is at least 20), so their start moves to FY2029: Alaska, District of Columbia, New Mexico, Delaware, Georgia, Illinois, Oregon.
+- The other 14 at 15 percent start in FY2028: New York, Maryland, Florida, Minnesota, Massachusetts, Rhode Island, Virginia, Guam, Oklahoma, California, Hawaii, Maine, Arizona, Colorado. Only 4 of them (New York, Virginia, California, Maine) have a located or reviewed document in the jurisdiction file.
+
+Limits: a tier is not final. For FY2028 a state may elect its FY2025 or FY2026 rate, and from FY2029 the rate from three years earlier applies. No FY2026 rate was found on the USDA page. The file does not compute dollars, because state benefit costs were not pulled. It shows a financial reason to buy, not intent to buy.
 
 ## Evidence still needed
 
