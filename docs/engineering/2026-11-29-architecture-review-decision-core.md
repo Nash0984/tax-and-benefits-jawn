@@ -23,7 +23,7 @@ Rule data files and their citations and verified flags, the supervisor decision 
 | S7 | A submission needs an approved decision tied to the current run, and it is synthetic only. Unresolved facts stop evaluation with "No decision was made". | `src/programs/programCaseService.js`, `src/programs/programCaseEvaluation.js` | Strength. |
 | S8 | Only partner records with review status approved count toward a month. | `src/rules/partnerEvaluationService.js:157` | Strength, matches `CLAUDE.md` default 7. |
 | S9 | Tests cover the claim that enabled assistance is minimized, schema bounded, recorded and cannot issue a decision, and that the Z3 re-check fails closed on facts it does not model. | `tests/rulesEngine.test.js:229`, `tests/partnerEvaluations.test.js:105` | Strength. |
-| G1 | When assistance is enabled, a model provider failure or timeout fails the whole evaluation, so no decision can be made until an administrator repairs or turns off assistance. It fails closed, but an optional explanation service can stop authoritative decisions. | `src/rules/rulesEngine.js` (the catch block and the final thrown error near the end of `evaluate`) | Gap. Needs an owner decision on which failures should block. |
+| G1 | At the commit read, a model provider failure or timeout failed the whole evaluation, so no decision could be made until an administrator repaired or turned off assistance. | `src/rules/rulesEngine.js` (the catch block and the final thrown error near the end of `evaluate`) | Resolved 2026-11-29 under the owner direction that a model outage never blocks a decision. PR #35 (`d4138f9`) covers the rules engine, and PR #36 (`4419480`) covers partner evaluations and program cases. A provider failure, timeout, invalid answer or unavailable adapter is recorded with a failure code (`src/ai/assistanceFailure.js`) and the unchanged result and the human decision go ahead. Withdrawn or missing consent, real data and a changed provider policy still block. CI passed on the merge commits of #34, #35 and #36. |
 | G2 | The model call sits inside the `evaluate` function in the rules engine file, next to the authoritative result, and the `rules` module imports `ai`. The safeguard that a model cannot change a result rests on discipline within one function. | `src/rules/rulesEngine.js`, layer map finding 5 | Gap. Move the assistance step behind an interface after the result is sealed, and add a test that results are identical with assistance on, off and failed. |
 | G3 | The model's `summary` is free text up to 5000 characters that staff see. The schema bounds the shape, not the content. Pages render text without HTML, so the risk is low. | `src/ai/validateRulesAssistance.js` | Low. Add a rendering test. |
 | G4 | A supervisor path exists for awards that differ from the calculation. Whether a supervisor override is bounded and audited was not read. | `src/cases/caseService.js` (around lines 477 and 529 to 551) | Open. |
@@ -31,12 +31,12 @@ Rule data files and their citations and verified flags, the supervisor decision 
 
 ## What this means
 
-The decision core is stronger than the layer map alone suggested. A model cannot change a number or issue a decision in the code read, and the human decision step is bound to a hashed, current evaluation. The remaining issues are structural (G2) and operational (G1), plus two things not yet read (G4, G5).
+The decision core is stronger than the layer map alone suggested. A model cannot change a number or issue a decision in the code read, and the human decision step is bound to a hashed, current evaluation. G1 is resolved. The remaining issue is structural (G2), plus two things not yet read (G4, G5).
 
 ## Recommended order
 
-1. G2: add the test first (identical results with assistance on, off and failed), then move the assistance step out of `evaluate`. Medium.
-2. G1: decide which assistance failures should block a decision. Consent and authorization failures should keep blocking. A provider outage need not. Needs the owner.
+1. G2: the test of identical results with assistance on, off and failed exists since PR #35 (`tests/rulesEngine.test.js`). Move the assistance step out of `evaluate` behind an interface. Medium.
+2. G1: done, see the table.
 3. G5: check for shared state between the SNAP and Medicaid paths and between agencies in the solver worker. Read only.
 4. G4: read the supervisor decision function.
 5. Read the rule data files for citations, dates and verified flags against "cite or refuse".
