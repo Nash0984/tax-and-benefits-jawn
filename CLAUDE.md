@@ -61,7 +61,7 @@ These come from the research and the legal basis. They are the starting position
 - `master-findings-benefits-tech-strategy.md`: ranked options, the ten findings, the consolidation plan, next actions.
 - `income-verification-brainstorm-and-options.md`: the partner portal evaluation, the security list, the refined person-led design, the legal basis table, the stress test.
 - `partner-change-reporting.md`: the sketch of the keyed API, the review queue and the case ledger.
-- `engine-test-kit-free-trial-offer-draft.md`, `open-source-contribution-backlog.md`: the other tracks.
+- `open-source-contribution-backlog.md`: the other track. The engine test kit draft was deleted on 2026-11-29 (see Git history).
 
 ## Where things are
 
@@ -91,7 +91,7 @@ Historical implementation snapshot, not a current status report. Keep these entr
 
 ## Scope: what else is open
 
-The partner portal is one track. The research also lists the cited-rules MCP server (more tools and a benchmark of 50 navigator questions), the engine test kit for testing firms, an exemption finder, the PolicyEngine and OSCER contributions, the consolidation of the older repositories, and funding steps (Cities Deliver, PBIF). Each is in scope when the user asks. Use any tool, connector or repository the session offers when it helps.
+The partner portal is one track. The research also lists the cited-rules MCP server (more tools and a benchmark of 50 navigator questions), an exemption finder, the PolicyEngine and OSCER contributions, the consolidation of the older repositories, and funding steps (Cities Deliver, PBIF). Each is in scope when the user asks. Owner direction, 2026-11-29: the engine test kit (option E in the build order record) is removed, because a test kit is not a real product. The pilot (option D) is not an option either, because a pilot is a step taken once an option is chosen. Use any tool, connector or repository the session offers when it helps.
 
 ## Working agreements
 
