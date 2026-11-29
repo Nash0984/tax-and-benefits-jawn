@@ -36,9 +36,15 @@ In what order, and as how many products, should JAWN be built so a state agency 
 
 This repo already holds more than option C. It has jurisdiction specific SNAP screening, a Medicaid community engagement checker, staff and platform owner pages, and QC correction follow up (`docs/research/state-service-wayfinding.md`). In practice it is a slice of the full platform in option A, or of option B.
 
+## Target agencies
+
+The buyers are real agencies that already exist: the state, District of Columbia and territory agencies that run SNAP and Medicaid. `docs/research/safety-net-jurisdiction-evidence.csv` lists 56 jurisdictions (50 states, 1 federal district, 5 territories), each with a source document or a note that none was mapped. 24 have a located or reviewed document, such as an RFP, an RFI, a state operations page or a technical plan. 32 are listed from national discovery with no state package mapped. No person at any agency is identified, and no agency has been contacted.
+
+Not done yet: join this list with each agency's published payment error rate and cost share tier (USDA publishes both), so the agencies with the strongest financial reason to buy come first. That shows need. It does not show intent to buy.
+
 ## Evidence still needed
 
-1. Buyer demand: for each option, the agency or state that would adopt it and what it would pay for. Source: conversations or procurement documents. None on file, confirmed by the owner on 2026-11-29. The cheapest first signal is to send the free trial offer (option E) to one state or vendor named in the procurement evidence, and record the reply and its date here.
+1. Buyer demand: for each option, the agency or state that would adopt it and what it would pay for. Source: conversations or procurement documents. None on file, confirmed by the owner on 2026-11-29. Owner direction, same date: do not send the free trial offer (option E) yet, because the people at the agencies are not finalized. The buyers are the existing state and territory agencies, listed under "Target agencies" below. A conversation or reply from any of them is the first evidence to record here, with its date.
 2. One buyer job per option, measured against the incumbent or manual route. Candidates: QC review cycle time and error rate, renewal correction round trips, hours verification turnaround.
 3. A check of each technical claim against the current standard (NIST SP 800-53 Rev 5 Moderate, FedRAMP, WCAG 2.2 AA, OMB M-25-21). A mapping document exists in `qc_platform` and is unread.
 4. The three unread vision documents (VOL-7, Maryland Direct master plan, Manoli thread).
