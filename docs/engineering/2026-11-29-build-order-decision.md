@@ -54,7 +54,7 @@ Limits: a tier is not final. For FY2028 a state may elect its FY2025 or FY2026 r
 
 1. Buyer demand: for each option, the agency or state that would adopt it and what it would pay for. Source: conversations or procurement documents. None on file, confirmed by the owner on 2026-11-29. Owner direction, same date: option E (the engine test kit) is removed because a test kit is not a real product, so the trial offer is not sent. The buyers are the existing state and territory agencies, listed under "Target agencies" below. A conversation or reply from any of them is the first evidence to record here, with its date.
 2. One buyer job per option, measured against the incumbent or manual route. Candidates: QC review cycle time and error rate, renewal correction round trips, hours verification turnaround.
-3. A check of each technical claim against the current standard (NIST SP 800-53 Rev 5 Moderate, FedRAMP, WCAG 2.2 AA, OMB M-25-21). A mapping document exists in `qc_platform` and is unread.
+3. A check of each technical claim against the current standard (NIST SP 800-53 Rev 5 Moderate, FedRAMP, WCAG 2.2 AA, OMB M-25-21). A mapping document exists in `qc_platform` (`docs/NIST_800_53_MAP.md`: 54 controls, 21 implemented, 26 partial, 5 inherited, 1 organizational, by its own page at commit `7c12aab`). Its claims are not verified here.
 4. The three unread vision documents (VOL-7, Maryland Direct master plan, Manoli thread).
 5. A comparison with named alternatives already in the research: Cúram, Deloitte HHS NextGen, PolicyEngine, GenTax, Salesforce Government Cloud, Truv and Truework.
 
