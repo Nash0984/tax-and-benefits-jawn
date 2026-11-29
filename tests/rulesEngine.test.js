@@ -172,10 +172,18 @@ test('tenant LLM controls, audit replay, schema rejection, owner recovery and hu
 
   mode = 'invalid';
   const failed = await app.call(`/api/cases/${id}/evaluate`, { method: 'POST' });
-  assert.equal(failed.status, 503);
-  assert.equal(failed.json.error, 'invalid_rules_assistance');
+  // An invalid model answer is discarded and recorded. It must not block the authoritative result.
+  assert.equal(failed.status, 200, failed.text);
+  assert.equal(failed.json.rulesEvaluation.status, 'completed');
+  assert.equal(failed.json.rulesEvaluation.llmStatus, 'failed');
+  assert.equal(failed.json.rulesEvaluation.assistanceErrorCode, 'invalid_rules_assistance');
+  assert.equal(failed.json.rulesEvaluation.summary, null);
+  assert.deepEqual(failed.json.rulesEvaluation.flags, []);
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM decisions WHERE case_id = ?').get(id).n, 0);
-  assert.equal(app.db.prepare('SELECT status FROM rules_engine_runs WHERE id = ?').get(failed.json.details.rulesEvaluation.id).status, 'failed');
+  const failedRun = app.db.prepare('SELECT status, llm_status, llm_output_hash FROM rules_engine_runs WHERE id = ?').get(failed.json.rulesEvaluation.id);
+  assert.equal(failedRun.status, 'completed');
+  assert.equal(failedRun.llm_status, 'failed');
+  assert.match(failedRun.llm_output_hash, /^[0-9a-f]{64}$/, 'The rejected output stays recorded for audit.');
   assert.equal((await app.call('/api/session')).status, 200);
 
   const disabled = await app.call('/api/admin/ai-provider-settings', { method: 'PUT', body: {
@@ -187,11 +195,75 @@ test('tenant LLM controls, audit replay, schema rejection, owner recovery and hu
   assert.equal(off.status, 200, off.text);
   assert.equal(off.json.rulesEvaluation.llmStatus, 'disabled');
   assert.equal(calls.length, 2, 'No hidden provider call after an explicit toggle off.');
+  assert.deepEqual(failed.json.calculation, off.json.calculation, 'The result is identical with assistance on, failed and off.');
+  assert.deepEqual(evaluated.json.calculation, off.json.calculation, 'The result is identical with assistance completed and off.');
   const decision = await app.call(`/api/cases/${id}/decision`, { method: 'POST',
     headers: { 'idempotency-key': 'human-rules-decision' }, body: { action: 'approve', amount: off.json.calculation.benefit } });
   assert.equal(decision.status, 201, decision.text);
   assert.ok(decision.json.decision.rulesRunId);
   assert.equal((await app.call('/api/audit/verify')).json.ok, true);
+});
+
+test('a model provider outage does not block the rules result or the human decision', async (t) => {
+  const app = await startTestServer({ aiProviderAdapters: [{
+    id: 'outage-reviewer', displayName: 'Synthetic Outage Reviewer', capabilities: ['text', 'structured-output'],
+    tasks: ['explanation'], validateModelId: (id) => id === 'outage-v1',
+    generate: async () => { throw Object.assign(new Error('Provider unavailable.'), { code: 'provider_service_error' }); },
+  }] });
+  t.after(() => app.close());
+  const settings = await app.call('/api/admin/ai-provider-settings');
+  assert.equal((await app.call('/api/admin/ai-provider-settings', { method: 'PUT', body: {
+    ...settings.json.policy, revision: settings.json.revision, enabled: true,
+    profiles: [{ profileId: 'outage', providerId: 'outage-reviewer', modelId: 'outage-v1', enabled: true }],
+    taskRoutes: { ...settings.json.policy.taskRoutes, explanation: 'outage' },
+  } })).status, 200);
+  const id = app.caseIdFor('4821');
+  const evaluated = await app.call(`/api/cases/${id}/evaluate`, { method: 'POST' });
+  assert.equal(evaluated.status, 200, evaluated.text);
+  assert.equal(evaluated.json.rulesEvaluation.status, 'completed');
+  assert.equal(evaluated.json.rulesEvaluation.llmStatus, 'failed');
+  assert.equal(evaluated.json.rulesEvaluation.assistanceErrorCode, 'provider_service_error');
+  assert.equal(evaluated.json.rulesEvaluation.errorCode, null);
+  assert.equal(evaluated.json.rulesEvaluation.solverStatus, 'sat');
+  const decision = await app.call(`/api/cases/${id}/decision`, { method: 'POST',
+    headers: { 'idempotency-key': 'outage-human-decision' }, body: { action: 'approve', amount: evaluated.json.calculation.benefit } });
+  assert.equal(decision.status, 201, decision.text);
+  assert.ok(app.db.prepare("SELECT COUNT(*) AS n FROM audit_log WHERE event = 'ai.rules_assistance_failed'").get().n >= 1,
+    'The outage is recorded in the audit log.');
+  assert.equal((await app.call('/api/audit/verify')).json.ok, true);
+});
+
+test('withdrawn consent during a model call still blocks the evaluation and the decision', async (t) => {
+  let applicant;
+  let consent;
+  const app = await startTestServer({ aiProviderAdapters: [{
+    id: 'withdrawal-reviewer', displayName: 'Synthetic Withdrawal Reviewer', capabilities: ['text', 'structured-output'],
+    tasks: ['explanation'], validateModelId: (id) => id === 'withdrawal-v1',
+    generate: async ({ signal }) => {
+      assert.equal((await app.call('/api/applications/4821/income-consent/revoke', {
+        method: 'POST', as: applicant.cookie, body: { consentId: consent.json.consentId },
+      })).status, 200);
+      await new Promise((_resolve, reject) => {
+        const abort = () => reject(Object.assign(new Error('The provider request was aborted.'), { code: 'provider_request_aborted' }));
+        if (signal.aborted) abort(); else signal.addEventListener('abort', abort, { once: true });
+      });
+    },
+  }] });
+  t.after(() => app.close());
+  const settings = await app.call('/api/admin/ai-provider-settings');
+  assert.equal((await app.call('/api/admin/ai-provider-settings', { method: 'PUT', body: {
+    ...settings.json.policy, revision: settings.json.revision, enabled: true,
+    profiles: [{ profileId: 'withdrawal', providerId: 'withdrawal-reviewer', modelId: 'withdrawal-v1', enabled: true }],
+    taskRoutes: { ...settings.json.policy.taskRoutes, explanation: 'withdrawal' },
+  } })).status, 200);
+  applicant = await app.applicantSession('4821');
+  consent = await app.incomeConsent('4821', 'synthetic_payroll', applicant.cookie);
+  assert.equal(consent.status, 201, consent.text);
+  const id = app.caseIdFor('4821');
+  const blocked = await app.call(`/api/cases/${id}/evaluate`, { method: 'POST' });
+  assert.equal(blocked.status, 409, blocked.text);
+  assert.equal(blocked.json.error, 'income_consent_required');
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM decisions WHERE case_id = ?').get(id).n, 0);
 });
 
 test('a reference calculation disagreement fails closed and is recorded', async (t) => {
