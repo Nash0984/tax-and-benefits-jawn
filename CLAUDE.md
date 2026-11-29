@@ -81,7 +81,7 @@ Historical implementation snapshot, not a current status report. Keep these entr
 | Earned-income ledger with benefit changes (Partner Change Reporting sketch) | Not done |
 | Security review against NIST SP 800-53 moderate | Not done |
 | License | Done: Apache-2.0 for code, CC0 for spec, rules and sample data |
-| Applicant routes use a 4 digit application number as the only credential | Not done. Next, with a CI workflow (user said "both" on 2026-11-09: this fix and the dated actions) |
+| Applicant routes use a 4 digit application number as the only credential | Done (checked 2026-11-29). Applicant routes need a session from a staff-issued one-time 12 character code, stored as a hash, with a 15 minute lock after 5 failures and a session tied to one application number. See `src/auth/applicantAuth.js` and `tests/applicantAuth.test.js`. |
 | A state that names partner records as accepted proof | Not found yet. This gates real use. |
 
 ## Scope: what else is open

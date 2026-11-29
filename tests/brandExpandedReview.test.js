@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { browserDriver } from '../scripts/browser/driver.js';
@@ -9,7 +9,11 @@ import { browserDriver } from '../scripts/browser/driver.js';
 const root = resolve(import.meta.dirname, '..');
 const outputPath = resolve(root, 'generated-artifacts/jawn-brand-comparison/review.html');
 
+const releasePath = resolve(root, 'generated-artifacts/jawn-brand-kit/release-manifest.json');
+const readRelease = () => (existsSync(releasePath) ? readFileSync(releasePath, 'utf8') : null);
+
 test('expanded brand review preserves every source direction without creating a release', async () => {
+  const releaseBefore = readRelease();
   execFileSync(process.execPath, ['scripts/brand/build-review.mjs'], {
     cwd: root,
     stdio: 'pipe',
@@ -21,7 +25,9 @@ test('expanded brand review preserves every source direction without creating a 
   const source = JSON.parse(readFileSync(resolve(root, 'docs/brand/expanded-directions.json'), 'utf8'));
   const identity = JSON.parse(readFileSync(resolve(root, 'docs/brand/identity.json'), 'utf8'));
   const distribution = JSON.parse(readFileSync(resolve(root, 'docs/brand/distribution-record.json'), 'utf8'));
-  const release = JSON.parse(readFileSync(resolve(root, 'generated-artifacts/jawn-brand-kit/release-manifest.json'), 'utf8'));
+  // The review build must neither create nor change a release package. A fresh clone has none.
+  const releaseAfter = readRelease();
+  assert.equal(releaseAfter, releaseBefore, 'the review build must not create or change a release manifest');
   assert.equal(source.additionalDirections.length, 14);
   assert.equal(directions.length, 17);
   assert.equal(directions.filter((item) => item.reviewCategory === 'treatment-reference').length, 5);
@@ -42,9 +48,12 @@ test('expanded brand review preserves every source direction without creating a 
   assert.equal(identity.applicationChangesAuthorized, false);
   assert.equal(distribution.status, 'proposed');
   assert.equal(distribution.applicationApplied, false);
-  assert.equal(release.status, 'proposed');
-  assert.equal(release.approved, false);
-  assert.equal(release.applicationApplied, false);
+  if (releaseAfter) {
+    const release = JSON.parse(releaseAfter);
+    assert.equal(release.status, 'proposed');
+    assert.equal(release.approved, false);
+    assert.equal(release.applicationApplied, false);
+  }
   assert.match(html, /not a brand release/i);
   assert.match(html, /existing JAWN Design folder in Google Drive is the proposed final package home/i);
   assert.match(html, /Twelve visual directions and five treatment references/);
