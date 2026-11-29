@@ -10,12 +10,22 @@ export async function browserDriver() {
   const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
     '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank',
-  ], { stdio: 'ignore' });
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  // Keep the tail of the browser's error output and any launch failure, so a failed start says why.
+  let startupOutput = '';
+  let launchFailure = '';
+  browser.stderr.on('data', (chunk) => { startupOutput = (startupOutput + chunk).slice(-2000); });
+  browser.once('error', (error) => { launchFailure = error.message; });
+  browser.once('exit', (code, signal) => { launchFailure ||= `exited with ${code ?? signal}`; });
   let port;
-  for (let i = 0; i < 100; i++) {
+  // A cold first start of a browser can be slow on a shared runner, so allow 15 seconds.
+  for (let i = 0; i < 300 && !launchFailure; i++) {
     try { port = (await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]; break; } catch { await delay(50); }
   }
-  if (!port) { browser.kill(); throw new Error('Chromium did not start.'); }
+  if (!port) {
+    browser.kill();
+    throw new Error(`Chromium did not start${launchFailure ? ` (${launchFailure})` : ''}. ${startupOutput}`.trim());
+  }
   const page = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
   const socket = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
