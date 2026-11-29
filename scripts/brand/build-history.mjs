@@ -1,10 +1,12 @@
 // Index actual historical design exports; do not recreate or approve their designs.
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '../..');
 const out = resolve(root, 'generated-artifacts/jawn-brand-kit');
+// A fresh clone has no generated-artifacts folder (it is gitignored), and this is the first build step.
+mkdirSync(out, { recursive: true });
 const refs = resolve(root, 'docs/brand/source-exports');
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const documents = new Map();

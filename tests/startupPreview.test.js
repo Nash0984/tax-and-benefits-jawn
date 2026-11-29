@@ -14,7 +14,12 @@ test('startup assigns the Replit development alias once and serves its exact-hos
   await new Promise((resolve) => probe.close(resolve));
   const directory = mkdtempSync(join(tmpdir(), 'delivery-startup-'));
   const child = spawn(process.execPath, ['src/start.js'], {
-    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, REPLIT_DEV_DOMAIN: 'preview.example.replit.dev' },
+    // Synthetic Clerk fixture, the same kind tests/startup.test.js uses, so the test does not depend on the host's provisioned keys.
+    env: {
+      ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, REPLIT_DEV_DOMAIN: 'preview.example.replit.dev',
+      CLERK_PUBLISHABLE_KEY: `pk_test_${Buffer.from('synthetic.clerk.accounts.dev$').toString('base64')}`,
+      CLERK_SECRET_KEY: 'sk_test_synthetic_fixture_not_a_real_key',
+    },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   t.after(async () => {

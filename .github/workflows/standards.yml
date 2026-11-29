@@ -29,7 +29,12 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/program-reference-baseline" "$prior"
           npm run references:check -- "$RUNNER_TEMP/program-reference-baseline"
       - run: npm run standards:check
-      - run: node --test tests/fileStandards.test.js tests/documentationConsistency.test.js tests/repositoryHealth.test.js tests/uiScreenCoverage.test.js tests/publicJurisdictionDiscovery.test.js
+      - name: Run the full test suite
+        # The spec reporter ends with a list of failing tests, so a red run names its failure in the last lines of the log.
+        run: npm test -- --test-reporter=spec
+        env:
+          # scripts/browser/driver.js reads this path to start the browser the tests drive.
+          CHROMIUM_PATH: google-chrome
       - run: npm run build
         env:
           # Synthetic fixture, the same kind tests/startup.test.js uses. It is a public test key, not a credential.
