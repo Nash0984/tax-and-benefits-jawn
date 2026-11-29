@@ -91,7 +91,7 @@ Historical implementation snapshot, not a current status report. Keep these entr
 
 ## Scope: what else is open
 
-The partner portal is one track. The research also lists the cited-rules MCP server (more tools and a benchmark of 50 navigator questions), an exemption finder, the PolicyEngine and OSCER contributions, the consolidation of the older repositories, and funding steps (Cities Deliver, PBIF). Each is in scope when the user asks. Owner direction, 2026-11-29: the engine test kit (option E in the build order record) is removed, because a test kit is not a real product. Use any tool, connector or repository the session offers when it helps.
+The partner portal is one track. The research also lists the cited-rules MCP server (more tools and a benchmark of 50 navigator questions), an exemption finder, the PolicyEngine and OSCER contributions, the consolidation of the older repositories, and funding steps (Cities Deliver, PBIF). Each is in scope when the user asks. Owner direction, 2026-11-29: the engine test kit (option E in the build order record) is removed, because a test kit is not a real product. The pilot (option D) is not an option either, because a pilot is a step taken once an option is chosen. Use any tool, connector or repository the session offers when it helps.
 
 ## Working agreements
 

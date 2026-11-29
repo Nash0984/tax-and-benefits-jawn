@@ -4,7 +4,7 @@ Status: 2026-11-29. Read only. Nothing in this page is approved, and no buyer ha
 
 ## Bottom line
 
-The project is a credible prototype with strong decision integrity and no buyer. As built, it is not sellable as a platform. The owner removed option E (the engine test kit) on 2026-11-29 because a test kit is not a real product, and the rest of this page that names option E, track 2 or the trial offer no longer applies. The partner portal (option C) is now the closest to a sale, and the free cited rules server is a free add on. This is an opinion from the documents and code listed below, and the build order decision is still the owner's.
+The project is a credible prototype with strong decision integrity and no buyer. As built, it is not sellable as a platform. The owner removed option E (the engine test kit) on 2026-11-29 because a test kit is not a real product, and the rest of this page that names option E, track 2 or the trial offer no longer applies. The owner also said option D (a pilot) is not an option, because a pilot is a step taken once an option is chosen. That leaves A, B and C. The partner portal (option C) is now the closest to a sale, and the free cited rules server is a free add on. This is an opinion from the documents and code listed below, and the build order decision is still the owner's.
 
 ## What exists
 
@@ -36,7 +36,7 @@ The README line on the supervisor role matches the code: "Send to supervisor" lo
 | C, partner portal | Not yet | A state must name partner records as accepted proof. None found. The research points at the 2028-01-01 documentation rule. Key rotation, TLS and identity proofing are not built. | L |
 | A, QC platform | No | Rules values are placeholders, QC rules are unsourced for 7 programs, no agency named. | XL |
 | B, full platform | No | Whole procurement bar above, plus no state deployment, plus a team of one against Nava (765 staff) and Maximus. | XL |
-| D, one engine with two checkpoints | Unknown | Charter not read in full. | Unknown |
+| D, one engine with two checkpoints (pilot) | Not an option, owner 2026-11-29: a pilot is a step after the decision | Charter not read in full. | Unknown |
 
 ## What to do, in order
 
