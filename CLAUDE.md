@@ -37,6 +37,7 @@ These come from the research and the legal basis. They are the starting position
 8. **Every change is audited** in the hash-chained log, by the real actor, and never with a password or code in it.
 9. **Cite or refuse.** A rules answer with no citation says so. An entry with `verified: false` is shown as not yet verified, so the reader can judge it.
 10. **Not legal advice.** Pages and docs say so, because the research marks several items for an attorney.
+11. **A model outage never blocks a decision** (owner direction, 2026-11-29). Model assistance only explains. When the provider is down, slow or returns an invalid answer, the failure is recorded and the authoritative result and the human decision go ahead. Authorization problems still block, because they decide whether data may be sent: withdrawn or missing consent, real data, and a provider policy that changed mid run. This holds in `src/rules/rulesEngine.js` (SNAP, income and candidate evaluations). The partner evaluation and program case paths still block on a model failure and should follow.
 
 ## Standards and the tech spec
 

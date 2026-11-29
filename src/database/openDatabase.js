@@ -558,6 +558,8 @@ function addIncomeConsentProviderColumns(db) {
   if (!rulesColumns.includes('reference_json')) db.exec("ALTER TABLE rules_engine_runs ADD COLUMN reference_json TEXT NOT NULL DEFAULT '{}'");
   if (!rulesColumns.includes('instructions_text')) db.exec('ALTER TABLE rules_engine_runs ADD COLUMN instructions_text TEXT');
   if (!rulesColumns.includes('llm_authority_json')) db.exec('ALTER TABLE rules_engine_runs ADD COLUMN llm_authority_json TEXT');
+  // Why the optional model assistance failed. It never changes the run status.
+  if (!rulesColumns.includes('assistance_error_code')) db.exec('ALTER TABLE rules_engine_runs ADD COLUMN assistance_error_code TEXT');
 }
 
 function addSupportInboundColumns(db) {
