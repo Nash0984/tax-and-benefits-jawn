@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS partner_rules_evaluations (
   llm_input_json TEXT,
   llm_output_json TEXT,
   error_code TEXT,
+  assistance_error_code TEXT,
   started_at TEXT NOT NULL,
   completed_at TEXT
 );

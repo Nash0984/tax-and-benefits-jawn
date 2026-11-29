@@ -132,7 +132,8 @@ export function createProgramCaseEvaluation({ db, agencyId, store, providerSetti
         db.prepare("UPDATE program_cases SET state='evaluated',decision_json=NULL,version=version+1,updated_at=? WHERE id=? AND agency_id=?")
           .run(store.now(), id, agencyId);
         store.audit(actor, 'program.evaluation_completed', row, { runId, inputHash, ruleHash: packageValue.hash,
-          resultHash: evidenceHash(evidence), llmStatus: evidence.llmStatus, finalDecision: 'human-required' });
+          resultHash: evidenceHash(evidence), llmStatus: evidence.llmStatus, assistanceErrorCode: evidence.assistanceErrorCode ?? null,
+          finalDecision: 'human-required' });
       });
       return store.view(id);
     } catch (error) {
