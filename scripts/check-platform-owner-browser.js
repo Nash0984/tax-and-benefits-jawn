@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
+import { chromiumPath } from './browser/chromiumPath.js';
 
 const control = openPlatformDatabase(':memory:');
 const platform = createPlatformOwner({ db: control });
@@ -33,7 +34,7 @@ const fixture = createServer((request, response) => {
 await new Promise((resolve) => fixture.listen(0, '127.0.0.1', resolve));
 const baseUrl = `http://127.0.0.1:${fixture.address().port}`;
 const profile = await mkdtemp(join(tmpdir(), 'platform-owner-browser-'));
-const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
+const browser = spawn(chromiumPath(), [
   '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank',
 ], { stdio: 'ignore' });

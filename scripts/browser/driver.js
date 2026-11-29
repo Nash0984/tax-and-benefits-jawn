@@ -4,10 +4,11 @@ import { mkdtemp, readFile, rm, mkdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { chromiumPath } from './chromiumPath.js';
 
 export async function browserDriver() {
   const profile = await mkdtemp(join(tmpdir(), 'role-workflows-browser-'));
-  const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
+  const browser = spawn(chromiumPath(), [
     '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
     '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });

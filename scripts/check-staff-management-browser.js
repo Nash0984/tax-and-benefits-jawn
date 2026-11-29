@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer, TEST_PASSWORD } from '../tests/helpers/startTestServer.js';
 import { appendAudit } from '../src/audit/auditLog.js';
+import { chromiumPath } from './browser/chromiumPath.js';
 
 const app = await startTestServer({ signedIn: false, staffAuthMode: 'clerk', clock: () => new Date() });
 app.staff.assignOwner('tester', 'synthetic browser fixture');
@@ -73,7 +74,7 @@ const fixture = createServer(async (request, response) => {
 await new Promise((resolve) => fixture.listen(0, '127.0.0.1', resolve));
 const baseUrl = `http://127.0.0.1:${fixture.address().port}`;
 const profile = await mkdtemp(join(tmpdir(), 'staff-browser-'));
-const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
+const browser = spawn(chromiumPath(), [
   '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank',
 ], { stdio: 'ignore' });

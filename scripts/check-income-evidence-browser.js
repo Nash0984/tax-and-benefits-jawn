@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
+import { chromiumPath } from './browser/chromiumPath.js';
 
 const app = await startTestServer({ aiProviderAdapters: [{
   id: 'synthetic-evidence', displayName: 'Synthetic Evidence Reviewer',
@@ -22,7 +23,7 @@ const app = await startTestServer({ aiProviderAdapters: [{
 const profile = await mkdtemp(join(tmpdir(), 'income-browser-'));
 const uploadPath = join(profile, 'synthetic-pay.png');
 await writeFile(uploadPath, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j7b8AAAAASUVORK5CYII=', 'base64'));
-const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
+const browser = spawn(chromiumPath(), [
   '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank',
 ], { stdio: 'ignore' });

@@ -6,11 +6,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
+import { chromiumPath } from './browser/chromiumPath.js';
 
 const sourcePack = JSON.parse(await readFile(new URL('../config/jurisdiction-snap-sources.json', import.meta.url), 'utf8'));
 const app = await startTestServer({ signedIn: false, multiAgency: true, neutralEntry: true, jurisdictionIncomeSources: sourcePack });
 const profile = await mkdtemp(join(tmpdir(), 'program-directory-browser-'));
-const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
+const browser = spawn(chromiumPath(), [
   '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank',
 ], { stdio: 'ignore' });

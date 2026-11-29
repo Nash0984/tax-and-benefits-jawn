@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
+import { chromiumPath } from './browser/chromiumPath.js';
 
 const app = await startTestServer({ signedIn: false });
 const staff = await app.signIn('tester');
@@ -20,7 +21,7 @@ const emptyPng = join(profile, 'empty-test.png');
 const validPng = join(profile, 'synthetic-pay-stub.png');
 await writeFile(emptyPng, Buffer.alloc(0));
 await writeFile(validPng, Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex'));
-const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
+const browser = spawn(chromiumPath(), [
   '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank',
 ], { stdio: 'ignore' });
