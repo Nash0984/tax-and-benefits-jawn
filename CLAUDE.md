@@ -12,6 +12,10 @@ inspect live source and tests through the knowledge map.
 
 Use [the project knowledge map](docs/engineering/knowledge-sources.md) to distinguish these durable decisions and research pointers from current implementation facts, agent memory, and temporary task history.
 
+## The standard for what is in force (owner direction, 2026-11-29)
+
+A decision, plan or feature is in force only if it is the best available technical standard and the best product for its job. An earlier approval is an input to this test, not an exception to it. Each item needs three things on file: a comparison against the named current standard with tests that prove it, a measured win over the incumbent or manual route on a buyer job, and the comparison with its date and result. No evidence on file means not in force. The design defaults below stand on their stated reasons until a comparison replaces them. The draft North Star is in [`docs/engineering/north-star.md`](docs/engineering/north-star.md), and the first decision tested against this standard is the [build order record](docs/engineering/2026-11-29-build-order-decision.md).
+
 ## Purpose
 
 - **The problem.** Pub. L. 119-21 sec. 10102 put more adults under the SNAP time limit (ABAWD), and Medicaid community engagement starts for coverage from 2027-01-01. States verify hours and exemptions by phone and paper. Arkansas 2018: 18,000 adults lost coverage while over 95% met the rule or were exempt, so paperwork caused the losses.
