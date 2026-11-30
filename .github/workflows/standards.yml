@@ -17,6 +17,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Fail on a high or critical vulnerability in a production dependency
+        run: npm audit --omit=dev --audit-level=high
       - name: Check reviewed program reference dates before release
         env:
           PUSH_BEFORE: ${{ github.event.before }}

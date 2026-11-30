@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer, TEST_PASSWORD } from '../tests/helpers/startTestServer.js';
+import { chromiumPath } from './browser/chromiumPath.js';
 
 const app = await startTestServer({
   signedIn: false,
@@ -22,7 +23,7 @@ app.staff.assignOwner('tester', 'synthetic browser fixture');
 const signedIn = await app.signIn('tester', TEST_PASSWORD);
 const token = signedIn.cookie.split('=')[1];
 const profile = await mkdtemp(join(tmpdir(), 'ai-provider-settings-browser-'));
-const browser = spawn(process.env.CHROMIUM_PATH || 'chromium', [
+const browser = spawn(chromiumPath(), [
   '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank',
 ], { stdio: 'ignore' });
