@@ -66,8 +66,44 @@ No option passes the standard today, because none has buyer evidence on file. Th
 
 Owner direction, 2026-11-30: build the whole JAWN the Younger platform. This repository is a white-label public benefits and tax platform for state agencies, and the partner portal is one part of it. An earlier version of this section said "the whole partner portal (option C)". That was an agent's misreading, and it is corrected here.
 
-Removed on 2026-11-29: option E (the engine test kit, because it is not a real product) and option D (a pilot is a step taken once an option is chosen, not an option). Options A, B and C remain as the candidate orders of work. Which order is set is not yet recorded. The owner records it here.
+Removed on 2026-11-29: option E (the engine test kit, because it is not a real product) and option D (a pilot is a step taken once an option is chosen, not an option). Options A, B and C remain as the candidate orders of work. The order of work is recorded below, from information gathered on 2026-11-30.
 
 Evidence relied on: the owner's professional opinion and the goal of a product that does the state's job and is better than the researched products. No buyer evidence is on file. The owner also directed on 2026-11-30 that the evidence and review checks stop and the build start, so none of them gates this decision. The cost, stated for the record: the standard in `CLAUDE.md` says an item with no comparison and no measured buyer win on file is not in force, so the platform is built on the owner's call and is not yet shown to meet that standard.
 
 Work done under this direction: ordered schema migrations (PR #41) and partner key rotation and revocation (PR #42). The next items are not set.
+
+## Order of work (recorded 2026-11-30 from fresh information)
+
+The owner directed that the order be set only from information gathered fresh. This section uses nothing from the research documents or agent memory. Every fact below was read or run on 2026-11-30. It was derived by an agent, so the owner confirms or edits it.
+
+### Facts the order rests on
+
+| Fact | Source, read 2026-11-30 |
+| --- | --- |
+| States must implement Medicaid community engagement by 2027-01-01. From 2028-01-01 a state must require documentation when it is reasonably available and no reliable state data exists. | CMS interim final rule, 91 FR 33348 (2026-06-03), [govinfo PDF](https://www.govinfo.gov/content/pkg/FR-2026-06-03/pdf/2026-11094.pdf) |
+| For community service hours, CMS says states are best placed to find reliable sources and recommends that states work with the organizations where people serve to set up data exchanges. Where no reliable data exists, the state must verify hours in an auditable way. | Same rule, section on verifying community service, 91 FR 33400 |
+| The rule's examples of supporting information: the nature of the program, dates and hours, a description of the activity, the organization's name and address, and a point of contact who can confirm the hours. | Same rule, 91 FR 33400 |
+| Work hours and community service hours add together toward the 80 hour month. | Same rule, worked example |
+| Our partner record carries only month, activity and hours. Our partner registry holds a name and type, with no address or point of contact. | `spec/abawd-partner-api.openapi.json`, `src/database/openDatabase.js` (`partners` table) |
+| Our Medicaid community engagement rule file was checked against the rule and the CFR on 2026-11-27, and the checker has 301 lines. | `rules/medicaid/medicaid-community-engagement-pl119-21.json` |
+| Emmy, CMS's own tool, shipped version 0.16.0 on 2026-11-19 with a signed JSON report to the agency and an individual ID in tokenized links. OSCER's last commit was 2026-10-26. | `DSACMS/iv-cbv-payroll` commit 461ae3d, `navapbc/oscer` commit eccbedb |
+| On 2026-01-29 CMS announced that ten technology companies pledged more than $600 million of free or reduced cost products and services to states for these requirements. | [CMS fact sheet](https://cms.gov/newsroom/fact-sheets/fact-sheet-pledges-medicaid-technology-companies-support-community-engagement-implementation-related) |
+| Buyers are buying through existing channels: Arizona AHCCCS community engagement task orders, a Maine single source notice (2026-06-01 to 2027-03-31), and New York's Medicaid eligibility system RFP, which closed 2026-11-09. | AHCCCS task order YH26-0082, Maine notice of intent 2026-06-16, search of state procurement notices |
+| `main` had 703 tests passing in CI at the merge of PR #42. Ordered migrations and partner key rotation exist. | GitHub Actions, PRs #41 and #42 |
+
+### The order
+
+1. **Make partner evidence match what the rule says supports a determination.** Add the organization's address and a point of contact to the partner registry, and a controlled description of the activity to the hours record. Hand the person's state ID to the partner. Deliver accepted records to the state's system as a signed report, as Emmy does. Reason: the rule names these items and recommends exactly this kind of exchange, the 2028-01-01 documentation requirement is the nearest dated driver, and Emmy already ships the delivery and the ID link.
+2. **Enforce a secure connection and refuse records signed long ago.** Small, and needed by any state.
+3. **Make the platform deployable in a state's environment.** Postgres, a state identity provider through OIDC or SAML (borrowing from `qc_platform`), encryption at rest, key separation, then the ATO and SOC 2 gap list. Reason: both state solicitations read on 2026-11-29 require them, and no sale can close without them.
+4. **Partner staff identity proofing and the earned income ledger.** Needed for partner staff access, with no dated driver found.
+5. **Case work completeness: notices, appeals, interviews, a resident account and a supervisor interface.** What a state buys in a full eligibility system, but the buyers found today procure on multi year cycles, so no near date drives it.
+6. **Consolidate the duplicated partner verification, income verification and audit log code, and split `createServer.js`.** Do this while touching the same files in steps 1 to 5.
+
+### Not refreshed today, so not used to set the order
+
+SNAP rule gaps and state rounding, the three open ABAWD items, SNAP cost share dates, QC corrections, VITA and tax, and any buyer conversation. None has been contacted. Refresh these before placing them in the order.
+
+### What this order does not claim
+
+Community engagement is the only requirement with a fresh dated driver. A state cannot adopt a new vendor's verification before 2027-01-01. The 2028-01-01 documentation requirement and the states' own procurement cycles are the realistic window. CMS tools and vendor pledges are free or cheap, so the position that lasts is the part they lack: records signed by the organization where the person served.
