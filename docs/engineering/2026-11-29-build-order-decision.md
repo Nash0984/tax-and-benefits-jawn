@@ -64,4 +64,8 @@ No option passes the standard today, because none has buyer evidence on file. Un
 
 ## Decision
 
-Pending. To be recorded here by the owner with the date and the evidence relied on.
+Option C, the whole partner portal, is built now. Owner direction, 2026-11-30. Options E and D were removed on 2026-11-29 (see above), and A and B are not started.
+
+Evidence relied on: the owner's professional opinion and the goal of a product better than Emmy and OSCER. No buyer evidence is on file. The owner also directed on 2026-11-30 that the evidence and review checks stop and the build start, so none of them gates this decision. The cost, stated for the record: the standard in `CLAUDE.md` says an item with no comparison and no measured buyer win on file is not in force, so the portal is built on the owner's call and is not yet shown to meet that standard.
+
+Build order the owner confirmed, 2026-11-30: ordered schema migrations first, then partner key rotation and revocation, TLS and partner authentication, the person's state ID handoff, delivery to the state's system, partner staff identity proofing, and the earned income ledger.

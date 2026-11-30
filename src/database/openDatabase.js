@@ -580,26 +580,25 @@ function addSupportInboundColumns(db) {
   )`);
 }
 
-export function openDatabase(path) {
-  const db = new DatabaseSync(path);
-  db.exec('PRAGMA foreign_keys = ON');
-  if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
-  db.exec(SCHEMA);
-  migrateCaseHouseholdSizeRange(db);
-  db.exec(STAFF_PROGRAM_ACCESS_SCHEMA);
-  db.exec(SUPPORT_SCHEMA);
-  db.exec(PARTNER_EVALUATION_SCHEMA);
-  db.exec(PARTNER_MEMBERSHIP_SCHEMA);
-  migrateProgramCaseSchema(db);
-  db.exec(QC_CORRECTION_SCHEMA);
-  migrateResidentCaseLinkSchema(db);
-  migrateBenefitInterviewSchema(db);
-  addReviewColumns(db);
-  addConsentExpiry(db);
-  addPartnerConsentReferences(db);
-  addIncomeConsentProviderColumns(db);
-  addSupportInboundColumns(db);
-  addDocumentRetentionColumns(db);
+// Ordered, named schema changes. Each runs once per database and is recorded here, so a
+// database shows which changes it has had and a change never runs twice. The base schema
+// statements are all CREATE IF NOT EXISTS and still run on every open, in the order below.
+const SCHEMA_MIGRATIONS_TABLE = `CREATE TABLE IF NOT EXISTS schema_migrations (
+  id TEXT PRIMARY KEY,
+  applied_at TEXT NOT NULL
+)`;
+
+function runOnce(db, id, change) {
+  if (db.prepare('SELECT 1 FROM schema_migrations WHERE id = ?').get(id)) return;
+  change(db);
+  db.prepare('INSERT INTO schema_migrations (id, applied_at) VALUES (?, ?)').run(id, new Date().toISOString());
+}
+
+export function listAppliedMigrations(db) {
+  return db.prepare('SELECT id, applied_at AS appliedAt FROM schema_migrations ORDER BY applied_at, id').all();
+}
+
+function addStaffIdentityColumns(db) {
   const staffColumns = db.prepare('PRAGMA table_info(staff_users)').all().map((column) => column.name);
   if (!staffColumns.includes('is_owner')) {
     db.exec("ALTER TABLE staff_users ADD COLUMN is_owner INTEGER NOT NULL DEFAULT 0 CHECK (is_owner IN (0, 1) AND (is_owner = 0 OR role = 'admin'))");
@@ -609,12 +608,40 @@ export function openDatabase(path) {
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_clerk_identity ON staff_users(clerk_user_id) WHERE clerk_user_id IS NOT NULL');
   if (!staffColumns.includes('platform_owner_id')) db.exec('ALTER TABLE staff_users ADD COLUMN platform_owner_id TEXT');
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_platform_identity ON staff_users(platform_owner_id) WHERE platform_owner_id IS NOT NULL');
+}
+
+function addCodeRevocationAndEmailHashColumns(db) {
   if (!db.prepare('PRAGMA table_info(applicant_codes)').all().some((column) => column.name === 'revoked_at')) {
     db.exec('ALTER TABLE applicant_codes ADD COLUMN revoked_at TEXT');
   }
   if (!db.prepare('PRAGMA table_info(staff_clerk_links)').all().some((column) => column.name === 'email_hash')) {
     db.exec('ALTER TABLE staff_clerk_links ADD COLUMN email_hash TEXT');
   }
+}
+
+export function openDatabase(path) {
+  const db = new DatabaseSync(path);
+  db.exec('PRAGMA foreign_keys = ON');
+  if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
+  db.exec(SCHEMA_MIGRATIONS_TABLE);
+  db.exec(SCHEMA);
+  runOnce(db, '0001_case_household_size_range', migrateCaseHouseholdSizeRange);
+  db.exec(STAFF_PROGRAM_ACCESS_SCHEMA);
+  db.exec(SUPPORT_SCHEMA);
+  db.exec(PARTNER_EVALUATION_SCHEMA);
+  db.exec(PARTNER_MEMBERSHIP_SCHEMA);
+  runOnce(db, '0002_program_case_schema', migrateProgramCaseSchema);
+  db.exec(QC_CORRECTION_SCHEMA);
+  runOnce(db, '0003_resident_case_link_schema', migrateResidentCaseLinkSchema);
+  runOnce(db, '0004_benefit_interview_schema', migrateBenefitInterviewSchema);
+  runOnce(db, '0005_partner_record_review_columns', addReviewColumns);
+  runOnce(db, '0006_partner_consent_expiry', addConsentExpiry);
+  runOnce(db, '0007_partner_consent_references', addPartnerConsentReferences);
+  runOnce(db, '0008_income_consent_provider_columns', addIncomeConsentProviderColumns);
+  runOnce(db, '0009_support_inbound_columns', addSupportInboundColumns);
+  runOnce(db, '0010_document_retention_columns', addDocumentRetentionColumns);
+  runOnce(db, '0011_staff_identity_columns', addStaffIdentityColumns);
+  runOnce(db, '0012_code_revocation_and_email_hash_columns', addCodeRevocationAndEmailHashColumns);
   return db;
 }
 
