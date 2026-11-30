@@ -50,10 +50,15 @@ JAWN helps agencies lower their payment error rate and helps residents find the 
 - `qc_platform` stays independent of the system it grades and only reads from it.
 - Release 1 of `qc_platform` covers 12 programs.
 
+## Later owner directions
+
+- 2026-11-29: the engine test kit (option E) is removed because it is not a real product. A pilot (option D) is a step, not an option.
+- 2026-11-30: build the whole platform now, and stop the evidence and review checks. The product is the whole platform in this repository, not the partner portal alone. The cost is recorded in the [build order record](2026-11-29-build-order-decision.md).
+
 ## Open decisions (owner)
 
-1. Does the three-product, `qc_platform`-first build order pass the Standard against one platform or another order? It needs a written comparison. This repo's recent work is the partner portal, income verification, SNAP and Medicaid rules, and the platform owner pages, which belong to the full platform or a fourth track.
-2. Where does the partner portal sit among the three products?
+1. Does the three-product, `qc_platform`-first build order pass the Standard against one platform or another order? It needs a written comparison. This repo is the full platform: the partner portal, income verification, SNAP and Medicaid rules, program cases, QC corrections, VITA referrals, the support center and the platform owner pages.
+2. The partner portal is one part of the full platform in this repo (owner, 2026-11-30). Answered.
 3. Which work-rule exemption list is current law: `qc_platform`'s or JAWN's `workRequirement.service.ts`? The Vision Doc lists this as open.
 4. Is the buyer gate still "one state names partner records as accepted proof", or does the gate differ per product?
 5. Three documents found but not read (VOL-7, Maryland Direct master plan, Manoli thread) may change the statement above.

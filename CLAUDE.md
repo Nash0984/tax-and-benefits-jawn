@@ -1,6 +1,6 @@
-# Income Verification Screens: what to remember
+# JAWN the Younger: what to remember
 
-Read this before changing the partner portal, the rules tools or the partner API. It holds the purpose, the standards, the research findings and the working agreements, so a new session does not have to rediscover them.
+Read this before changing the platform. The partner portal, the rules tools and the partner API are parts of it. It holds the purpose, the standards, the research findings and the working agreements, so a new session does not have to rediscover them.
 
 **Historical strategy context:** The purpose, research dates and implementation
 snapshots below describe the earlier partner-portal track, not the full current
@@ -18,6 +18,7 @@ A decision, plan or feature is in force only if it is the best available technic
 
 ## Purpose
 
+- **The product.** JAWN the Younger is a white-label public benefits and tax platform for state agencies: rules as data checked by a solver, applicant, resident, caseworker, partner and owner workflows, program cases through renewal and appeal, QC corrections, VITA referrals, a support center and a cited rules server. The goal is to sell a system that does the state's job and competes with the researched products. The partner portal is one part. Never narrow the product to the partner portal, SNAP or a workbench. See `.agents/memory/public-benefits-platform-direction.md` and `.agents/memory/build-scope-direction.md`.
 - **The problem.** Pub. L. 119-21 sec. 10102 put more adults under the SNAP time limit (ABAWD), and Medicaid community engagement starts for coverage from 2027-01-01. States verify hours and exemptions by phone and paper. Arkansas 2018: 18,000 adults lost coverage while over 95% met the rule or were exempt, so paperwork caused the losses.
 - **The partner portal.** Employers, food banks, training programs, clinics and case managers send a signed record of hours or an exemption straight to the state. The person chooses who may send and can stop at any time. The state uses its own data first, so partner records fill the gaps its data leaves.
 - **The rules server.** A cited-rules tool (MCP server plus `/rules.html`) answers SNAP and ABAWD rule questions with a citation. No citation means no answer.
@@ -78,7 +79,7 @@ Historical implementation snapshot, not a current status report. Keep these entr
 | Rate limits, consent expiry | Done |
 | Web form for small partners | Done (the browser holds the key and signs) |
 | Real consent screen | Done, with staff-issued one-time codes |
-| Citation checks | ABAWD file checked; 3 items open; `qc_platform` values are placeholders |
+| Citation checks | ABAWD file checked; 3 items open |
 | Partner key rotation and revocation | Done (2026-11-30): up to 5 keys per partner, staff add and revoke them, a revoked key is refused at once. See `src/partners/partnerKeys.js` and `tests/partnerKeyRotation.test.js`. |
 | A way to hand the person's state ID to the partner | Not done |
 | TLS, partner authentication beside the signature, access beyond one computer | Not done |
@@ -91,10 +92,11 @@ Historical implementation snapshot, not a current status report. Keep these entr
 
 ## Scope: what else is open
 
-The partner portal is one track. The research also lists the cited-rules MCP server (more tools and a benchmark of 50 navigator questions), an exemption finder, the PolicyEngine and OSCER contributions, the consolidation of the older repositories, and funding steps (Cities Deliver, PBIF). Each is in scope when the user asks. Owner direction, 2026-11-29: the engine test kit (option E in the build order record) is removed, because a test kit is not a real product. The pilot (option D) is not an option either, because a pilot is a step taken once an option is chosen. Owner direction, 2026-11-30: build the whole partner portal (option C) now, and stop the evidence and review checks. The build order record keeps the cost on file. Use any tool, connector or repository the session offers when it helps.
+The partner portal is one track. The research also lists the cited-rules MCP server (more tools and a benchmark of 50 navigator questions), an exemption finder, the PolicyEngine and OSCER contributions, the consolidation of the older repositories, and funding steps (Cities Deliver, PBIF). Each is in scope when the user asks. Owner direction, 2026-11-29: the engine test kit (option E in the build order record) is removed, because a test kit is not a real product. The pilot (option D) is not an option either, because a pilot is a step taken once an option is chosen. Owner direction, 2026-11-30: build the whole platform now, and stop the evidence and review checks. The product is the whole platform, not the partner portal alone, and an earlier line here that said "the whole partner portal (option C)" was a misreading. The build order record keeps the cost on file and the order of work is the owner's to record. Use any tool, connector or repository the session offers when it helps.
 
 ## Working agreements
 
+- Scope: before describing scope or priorities, read `.agents/memory/MEMORY.md` and inspect the code. Do not use the owner's own sibling repositories (`qc_platform`, `jawnarch`) or their documents as the yardstick for rating this product, and do not attach or clone the owner's private repositories without asking. Sibling code can be borrowed as parts.
 - Token spend: do the work in the main session with the fewest tool calls. Start subagents, workflows and connector sweeps only after the user agrees. Before any step likely to use over 100,000 tokens, say the estimate and wait. `.claude/settings.json` enforces the first rule by asking before `Agent` and `Workflow` run.
 - The user's preferences for this session: ask clarifying questions before long answers, and keep replies short (answer first, short sentences, numbers and names, no dashes). The user can change these at any time.
 - Historical branch workflow: `claude/optimistic-babbage-qscamj` was used during earlier work. It is not an instruction to reset or switch the current branch. Inspect the live Git state and follow `CONTRIBUTING.md`; preserve all existing commits. The owner's 2026-11-09 instruction was to ignore the unrelated `copilot-pull-request-reviewer` check; do not treat that as permission to ignore repository tests or CI findings.

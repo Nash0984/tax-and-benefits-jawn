@@ -9,7 +9,7 @@ A gap counts as a sale blocker only if a buyer document on file requires somethi
 Limits of the test:
 
 - Two documents are a small sample. Four other states refused automated download and were not read.
-- Both documents buy a full integrated eligibility platform. Neither buys a QC platform, a partner portal or an engine test kit, so the bar is the largest one in the repo and may be too high for options C and E.
+- Both documents buy a full integrated eligibility platform. That is the job the owner set for this product, so this bar is the target, not a limit to argue down.
 - Alaska does not ask the vendor to host the data. Washington requires the state's own Azure tenant.
 - No agency has been contacted, so no requirement here has been confirmed with a buyer.
 
@@ -28,9 +28,9 @@ Limits of the test:
 
 | Id | Gap | Why it does not block |
 | --- | --- | --- |
-| D3 | No schema version table or ordered migrations. | No document requires it. An assessor may ask for change control (CM-3). Fix after the blockers. |
+| D3 | No schema version table or ordered migrations. | Built 2026-11-30 (PR #41): a `schema_migrations` table and 13 named, ordered changes. No rollback yet. An assessor may ask for change control (CM-3). |
 | D7 | No restore drill record, recovery point or recovery time. | Backup and restore work. Washington's 99.9 percent figure makes the drill evidence useful later. |
-| I5 | Partner key rotation and revocation not built. | Matters only to the partner portal (option C). Neither state document mentions it. |
+| I5 | Partner key rotation and revocation not built. | Built 2026-11-30 (PR #42). Neither state document mentions it, and it is part of the partner portal inside the platform. |
 
 ## Gaps dropped
 
@@ -61,7 +61,7 @@ Limits of the test:
 
 ## Recommended order
 
-1. Record the build order decision. It sets which bar applies. Options C and E drop D2, I1 and D4 from the blocker list.
+1. The bar above is the target. The order across tracks is the owner's to record in the build order record.
 2. D5, then the G4 error message. Both are small.
 3. G5 read only check.
 4. Draft the ATO and SOC 2 gap list against MARS-E 2.2, and ask one real agency whether a vendor hosted pilot needs a SOC 2 Type 2 report.

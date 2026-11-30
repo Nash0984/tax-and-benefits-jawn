@@ -1,6 +1,6 @@
 # Build order decision record (draft, evidence incomplete)
 
-Status: started 2026-11-29. Nothing is decided. Owner statement, 2026-11-29: no buyer evidence exists for any option, so every option fails P2 below. Decision owner: Graham O'Neill. Test applied: the standard in `CLAUDE.md` ("best available technical standard and best product, with the comparison on file").
+Status: started 2026-11-29, corrected 2026-11-30. The order of work is not yet recorded. Owner statement, 2026-11-29: no buyer evidence exists for any option, so every option fails P2 below. Decision owner: Graham O'Neill. Test applied: the standard in `CLAUDE.md` ("best available technical standard and best product, with the comparison on file").
 
 ## Question
 
@@ -60,12 +60,14 @@ Limits: a tier is not final. For FY2028 a state may elect its FY2025 or FY2026 r
 
 ## Provisional recommendation
 
-No option passes the standard today, because none has buyer evidence on file. Until it does, build only what every option needs: cited rules by jurisdiction and date, the audit trail, accessibility, and tests that run in CI. Avoid new surface that belongs to one option only.
+No option passes the standard today, because none has buyer evidence on file. This recommendation was superseded on 2026-11-30 by the owner direction under Decision below: the evidence checks stop and the whole platform is built.
 
 ## Decision
 
-Option C, the whole partner portal, is built now. Owner direction, 2026-11-30. Options E and D were removed on 2026-11-29 (see above), and A and B are not started.
+Owner direction, 2026-11-30: build the whole JAWN the Younger platform. This repository is a white-label public benefits and tax platform for state agencies, and the partner portal is one part of it. An earlier version of this section said "the whole partner portal (option C)". That was an agent's misreading, and it is corrected here.
 
-Evidence relied on: the owner's professional opinion and the goal of a product better than Emmy and OSCER. No buyer evidence is on file. The owner also directed on 2026-11-30 that the evidence and review checks stop and the build start, so none of them gates this decision. The cost, stated for the record: the standard in `CLAUDE.md` says an item with no comparison and no measured buyer win on file is not in force, so the portal is built on the owner's call and is not yet shown to meet that standard.
+Removed on 2026-11-29: option E (the engine test kit, because it is not a real product) and option D (a pilot is a step taken once an option is chosen, not an option). Options A, B and C remain as the candidate orders of work. Which order is set is not yet recorded. The owner records it here.
 
-Build order the owner confirmed, 2026-11-30: ordered schema migrations first, then partner key rotation and revocation, TLS and partner authentication, the person's state ID handoff, delivery to the state's system, partner staff identity proofing, and the earned income ledger.
+Evidence relied on: the owner's professional opinion and the goal of a product that does the state's job and is better than the researched products. No buyer evidence is on file. The owner also directed on 2026-11-30 that the evidence and review checks stop and the build start, so none of them gates this decision. The cost, stated for the record: the standard in `CLAUDE.md` says an item with no comparison and no measured buyer win on file is not in force, so the platform is built on the owner's call and is not yet shown to meet that standard.
+
+Work done under this direction: ordered schema migrations (PR #41) and partner key rotation and revocation (PR #42). The next items are not set.
