@@ -17,7 +17,9 @@ const schemas = spec.components.schemas;
 const documentedCodes = schemas.Problem.properties.error.enum;
 
 // Codes that only the staff and admin routes throw. A partner never sees them, so the partner spec leaves them out.
-const NOT_FOR_PARTNERS = new Set(['invalid_public_key', 'unknown_partner_type', 'partner_exists', 'record_not_found', 'note_required', 'already_reviewed']);
+const NOT_FOR_PARTNERS = new Set(['invalid_public_key', 'unknown_partner_type', 'partner_exists', 'record_not_found', 'note_required', 'already_reviewed',
+  // Thrown only by the staff routes that add and revoke a partner's signing keys.
+  'key_exists', 'key_revoked', 'too_many_keys', 'key_not_found', 'key_already_revoked']);
 
 function refsIn(value, found = []) {
   if (Array.isArray(value)) value.forEach((item) => refsIn(item, found));
