@@ -1,10 +1,11 @@
-import { createPublicKey, randomUUID, verify } from 'node:crypto';
+import { createPublicKey, randomUUID } from 'node:crypto';
 import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
 import { createRateLimiter } from '../server/rateLimiter.js';
 import { abawdRulesForMonth } from './abawdRules.js';
 import { canonicalJson } from './canonicalJson.js';
+import { keyFingerprint, MAX_ACTIVE_PARTNER_KEYS, verifyPartnerSignature } from './partnerKeys.js';
 
 const ID_PATTERN = /^[A-Za-z0-9-]{3,64}$/; // accepts "food-bank-12", rejects "a b" and "../x"
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/; // accepts 2026-10, rejects 2026-13
@@ -68,33 +69,42 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
   const exemptionByCode = new Map(rules.exemptions.map((item) => [item.code, item]));
   const removedByCode = new Map((rules.removedExemptions ?? []).map((item) => [item.code, item]));
 
-  function registerPartner({ id, name, partnerType, publicKeyPem }, actor) {
-    requireId(id, 'Partner ID');
-    if (typeof name !== 'string' || name.trim() === '' || name.length > 200) throw reject(400, 'invalid_value', 'Partner name is 1 to 200 characters.');
-    if (!rules.partnerTypes.includes(partnerType)) throw reject(400, 'unknown_partner_type', `Partner type must be one of: ${rules.partnerTypes.join(', ')}.`);
-    let key;
+  // Reads a public key a partner sent. Only an Ed25519 public key is accepted, and a private key is refused outright.
+  function parsePartnerKey(publicKeyPem) {
     if (typeof publicKeyPem !== 'string' || publicKeyPem.length > 10000
       || !publicKeyPem.trim().startsWith('-----BEGIN PUBLIC KEY-----') || publicKeyPem.includes('PRIVATE KEY')) {
       throw reject(400, 'invalid_public_key', 'Provide the organization’s public PEM key only. Never send a private key.');
     }
+    let key;
     try {
       key = createPublicKey(publicKeyPem);
     } catch {
       throw reject(400, 'invalid_public_key', 'The public key is not a valid PEM key.');
     }
     if (key.asymmetricKeyType !== 'ed25519') throw reject(400, 'invalid_public_key', 'Partner keys must be Ed25519.');
+    return key;
+  }
+
+  function registerPartner({ id, name, partnerType, publicKeyPem }, actor) {
+    requireId(id, 'Partner ID');
+    if (typeof name !== 'string' || name.trim() === '' || name.length > 200) throw reject(400, 'invalid_value', 'Partner name is 1 to 200 characters.');
+    if (!rules.partnerTypes.includes(partnerType)) throw reject(400, 'unknown_partner_type', `Partner type must be one of: ${rules.partnerTypes.join(', ')}.`);
+    const key = parsePartnerKey(publicKeyPem);
     const exists = db.prepare('SELECT 1 FROM partners WHERE id = ?').get(id);
     if (exists) throw reject(409, 'partner_exists', 'A partner with that ID is already registered.');
     return withTransaction(db, () => {
       const at = now();
+      const pem = key.export({ type: 'spki', format: 'pem' });
       db.prepare('INSERT INTO partners (id, name, partner_type, public_key_pem, status, registered_at) VALUES (?, ?, ?, ?, ?, ?)').run(
         id,
         name.trim(),
         partnerType,
-        key.export({ type: 'spki', format: 'pem' }),
+        pem,
         'approved',
         at,
       );
+      db.prepare("INSERT INTO partner_keys (partner_id, public_key_pem, fingerprint, status, added_at, added_by) VALUES (?, ?, ?, 'active', ?, ?)")
+        .run(id, pem, keyFingerprint(pem), at, actor ?? 'staff');
       appendAudit(db, { actor, event: 'partner.registered', details: { partnerId: id, partnerType }, at });
       return { id, name: name.trim(), partnerType, status: 'approved' };
     });
@@ -116,6 +126,57 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
   function listPartners() {
     return { partnerTypes: [...rules.partnerTypes],
       partners: db.prepare('SELECT id, name, partner_type AS partnerType, status, registered_at AS registeredAt FROM partners ORDER BY name, id').all() };
+  }
+
+  const KEY_COLUMNS = `id, fingerprint, status, added_at AS addedAt, added_by AS addedBy,
+    revoked_at AS revokedAt, revoked_by AS revokedBy, revoked_reason AS revokedReason`;
+
+  function requirePartner(partnerId) {
+    requireId(partnerId, 'Partner ID');
+    if (!db.prepare('SELECT 1 FROM partners WHERE id = ?').get(partnerId)) throw reject(404, 'partner_not_found', 'That partner is not registered.');
+  }
+
+  // Lists a partner's keys by fingerprint. The key text itself is not returned.
+  function listPartnerKeys(partnerId) {
+    requirePartner(partnerId);
+    return { partnerId, keys: db.prepare(`SELECT ${KEY_COLUMNS} FROM partner_keys WHERE partner_id = ? ORDER BY id`).all(partnerId) };
+  }
+
+  // Adds a second key so a partner can switch signing keys without a gap. The old key stays active until staff revoke it.
+  function addPartnerKey(partnerId, { publicKeyPem } = {}, actor) {
+    requirePartner(partnerId);
+    const pem = parsePartnerKey(publicKeyPem).export({ type: 'spki', format: 'pem' });
+    const fingerprint = keyFingerprint(pem);
+    return withTransaction(db, () => {
+      const existing = db.prepare('SELECT status FROM partner_keys WHERE partner_id = ? AND fingerprint = ?').get(partnerId, fingerprint);
+      if (existing?.status === 'revoked') throw reject(409, 'key_revoked', 'That key was revoked and cannot be added again. Make a new key pair.');
+      if (existing) throw reject(409, 'key_exists', 'That key is already active for this partner.');
+      const active = db.prepare("SELECT COUNT(*) AS n FROM partner_keys WHERE partner_id = ? AND status = 'active'").get(partnerId).n;
+      if (active >= MAX_ACTIVE_PARTNER_KEYS) throw reject(409, 'too_many_keys', `A partner can hold ${MAX_ACTIVE_PARTNER_KEYS} active keys. Revoke one first.`);
+      const at = now();
+      const result = db.prepare("INSERT INTO partner_keys (partner_id, public_key_pem, fingerprint, status, added_at, added_by) VALUES (?, ?, ?, 'active', ?, ?)")
+        .run(partnerId, pem, fingerprint, at, actor ?? 'staff');
+      const id = Number(result.lastInsertRowid);
+      appendAudit(db, { actor, event: 'partner.key_added', details: { partnerId, keyId: id, fingerprint }, at });
+      return { id, partnerId, fingerprint, status: 'active', addedAt: at };
+    });
+  }
+
+  // Revokes one key at once. Records signed with it are refused from this moment, and it can never be added back.
+  function revokePartnerKey(partnerId, keyId, { reason } = {}, actor) {
+    requirePartner(partnerId);
+    if (typeof reason !== 'string' || reason.trim() === '' || reason.length > 200) throw reject(400, 'invalid_value', 'Give a reason of 1 to 200 characters.');
+    return withTransaction(db, () => {
+      const key = db.prepare('SELECT id, fingerprint, status FROM partner_keys WHERE partner_id = ? AND id = ?').get(partnerId, keyId);
+      if (!key) throw reject(404, 'key_not_found', 'That key does not belong to this partner.');
+      if (key.status === 'revoked') throw reject(409, 'key_already_revoked', 'That key is already revoked.');
+      const at = now();
+      db.prepare("UPDATE partner_keys SET status = 'revoked', revoked_at = ?, revoked_by = ?, revoked_reason = ? WHERE id = ?")
+        .run(at, actor ?? 'staff', reason.trim(), key.id);
+      appendAudit(db, { actor, event: 'partner.key_revoked', details: { partnerId, keyId: key.id, fingerprint: key.fingerprint, reason: reason.trim() }, at });
+      const activeKeys = db.prepare("SELECT COUNT(*) AS n FROM partner_keys WHERE partner_id = ? AND status = 'active'").get(partnerId).n;
+      return { id: key.id, partnerId, status: 'revoked', activeKeys };
+    });
   }
 
   const endOfDay = (date) => `${date}T23:59:59.999Z`;
@@ -212,13 +273,7 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
 
   function checkSignature(partner, record, signature) {
     if (typeof signature !== 'string' || signature.length === 0 || signature.length > 200) throw reject(401, 'bad_signature', 'The signature is missing.');
-    let valid = false;
-    try {
-      valid = verify(null, Buffer.from(canonicalJson(record), 'utf8'), createPublicKey(partner.public_key_pem), Buffer.from(signature, 'base64'));
-    } catch {
-      valid = false;
-    }
-    if (!valid) throw reject(401, 'bad_signature', 'The signature does not match this record and partner key.');
+    if (!verifyPartnerSignature(db, partner, record, signature)) throw reject(401, 'bad_signature', 'The signature does not match this record and partner key.');
   }
 
   function rejectAndLog(error, record, actor = null) {
@@ -524,5 +579,5 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     return { personId, entries, consents, needsAttention: entries.filter((entry) => entry.flags.some((flag) => !flag.startsWith('Replaced'))).length, monthlyStatus: status };
   }
 
-  return { registerPartner, setPartnerStatus, listPartners, grantConsent, revokeConsent, submitRecord, monthlyStatus, listRecords, reviewRecord, personLedger, listConsents, consentsFor, listApprovedPartners };
+  return { registerPartner, setPartnerStatus, listPartners, listPartnerKeys, addPartnerKey, revokePartnerKey, grantConsent, revokeConsent, submitRecord, monthlyStatus, listRecords, reviewRecord, personLedger, listConsents, consentsFor, listApprovedPartners };
 }

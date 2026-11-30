@@ -1,6 +1,6 @@
-import { createPublicKey, randomUUID, verify } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
-import { canonicalJson } from '../partners/canonicalJson.js';
+import { verifyPartnerSignature } from '../partners/partnerKeys.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { createRateLimiter } from '../server/rateLimiter.js';
@@ -133,11 +133,7 @@ export function createProgramCaseEvidence({ db, agencyId, store, environment, cl
     if (typeof signature !== 'string' || !/^[A-Za-z0-9+/]{86}==$/.test(signature) || !partner) {
       throw reject(401, 'bad_signature', 'A registered partner signature is required.');
     }
-    let valid = false;
-    try {
-      valid = verify(null, Buffer.from(canonicalJson(record)), createPublicKey(partner.public_key_pem), Buffer.from(signature, 'base64'));
-    } catch { /* Invalid keys and signatures are rejected below. */ }
-    if (!valid) throw reject(401, 'bad_signature', 'The signature does not match this record.');
+    if (!verifyPartnerSignature(db, partner, record, signature)) throw reject(401, 'bad_signature', 'The signature does not match this record.');
     authorizePartner(row, partner, record.consentReference);
     const applicableRule = federalSnapPartnerRule(row, record);
     if (applicableRule && !applicableRule.partnerTypes.includes(partner.partner_type)) {

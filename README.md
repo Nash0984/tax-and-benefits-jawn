@@ -144,6 +144,8 @@ Two pages sit beside the case manager. Both run on the same server (`npm start`)
 
 The browser signing needs a browser with Ed25519 in Web Crypto (current Chrome, Firefox and Safari).
 
+A partner can hold up to 5 signing keys. An administrator adds a new key under "Signing keys" on the partner access screen (`GET` and `POST /api/admin/partners/{id}/keys`), waits until the partner signs with it, then revokes the old one (`POST /api/admin/partners/{id}/keys/{keyId}/revoke`, with a reason). A revoked key is refused at once and can never be added back. Each change is in the audit log by fingerprint, never by key text. Records signed under any active key are accepted, so the partner API and its spec do not change.
+
 ## Research behind the design
 
 `docs/research/` holds the working documents this build follows: the brainstorm and options, the master findings and strategy, the partner change reporting sketch, the test kit trial offer draft and the open-source contribution backlog. Design points taken from them: the person starts each share and can revoke it, records only help, only a category and dates leave a clinic, the state uses its own data first, and no risk score decides a claim.
