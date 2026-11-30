@@ -9,6 +9,7 @@
 - [Live code and project boundaries](live-code-project-boundaries.md) — Verify current source; distinguish sibling-project features and explain any proposed code transfer.
 - [GitHub implementation comparisons](github-implementation-comparisons.md) — Check relevant integrated JAWN modules and active Code for America code before choosing an implementation.
 - [Public-benefits platform direction](public-benefits-platform-direction.md) — National multi-program OS, not a SNAP/tax workbench; MCP is one interface. Reuse portfolio evidence.
+- [Build scope direction](build-scope-direction.md) — The product is the whole platform, never just the partner portal; decisions of 2026-11-29 and 2026-11-30; do not rate against the owner's own repos.
 - [Partner API portal direction](partner-api-portal-direction.md) — The partner API portal should feel genuinely modern; clarify concrete capabilities before broad implementation.
 - [Z3 runtime](z3-runtime.md) — Z3 5.4.1 context-option initialization breaks before solving; proof settings need isolated module configuration.
 - [CPC assumption checking](cpc-assumption-checking.md) — Ethos 0.2.5 needs stdin to retain its command-line reference; test a relabeled proof against the wrong target.

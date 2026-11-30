@@ -148,7 +148,7 @@ A partner can hold up to 5 signing keys. An administrator adds a new key under "
 
 ## Research behind the design
 
-`docs/research/` holds the working documents this build follows: the brainstorm and options, the master findings and strategy, the partner change reporting sketch, the test kit trial offer draft and the open-source contribution backlog. Design points taken from them: the person starts each share and can revoke it, records only help, only a category and dates leave a clinic, the state uses its own data first, and no risk score decides a claim.
+`docs/research/` holds the working documents this build follows: the brainstorm and options, the master findings and strategy, the partner change reporting sketch and the open-source contribution backlog. Design points taken from them: the person starts each share and can revoke it, records only help, only a category and dates leave a clinic, the state uses its own data first, and no risk score decides a claim.
 
 ## Staff review and case ledger
 
