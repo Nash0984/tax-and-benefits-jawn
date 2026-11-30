@@ -4,6 +4,7 @@ import { SUPPORT_SCHEMA } from '../support/supportSchema.js';
 import { PARTNER_EVALUATION_SCHEMA } from '../rules/partnerEvaluationSchema.js';
 import { PARTNER_MEMBERSHIP_SCHEMA } from '../partners/partnerMembershipSchema.js';
 import { migrateProgramCaseSchema } from '../programs/programCaseSchema.js';
+import { migratePartnerKeySchema } from '../partners/partnerKeys.js';
 import { QC_CORRECTION_SCHEMA } from '../eligibility/qcCorrectionSchema.js';
 import { migrateBenefitInterviewSchema } from '../resident/benefitInterviewSchema.js';
 import { migrateResidentCaseLinkSchema } from '../resident/residentCaseLinkSchema.js';
@@ -642,6 +643,7 @@ export function openDatabase(path) {
   runOnce(db, '0010_document_retention_columns', addDocumentRetentionColumns);
   runOnce(db, '0011_staff_identity_columns', addStaffIdentityColumns);
   runOnce(db, '0012_code_revocation_and_email_hash_columns', addCodeRevocationAndEmailHashColumns);
+  runOnce(db, '0013_partner_keys', migratePartnerKeySchema);
   return db;
 }
 

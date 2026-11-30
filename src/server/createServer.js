@@ -1241,6 +1241,13 @@ export function createServer({
       status: 200,
       body: partners.setPartnerStatus(match[1], (await readJson(request)).status, user.displayName),
     }));
+    adminRoute('GET', '/api/admin/partners/([A-Za-z0-9-]+)/keys', async (match) => ({ status: 200, body: partners.listPartnerKeys(match[1]) }));
+    adminRoute('POST', '/api/admin/partners/([A-Za-z0-9-]+)/keys', async (match, request, user) => ({
+      status: 201, body: partners.addPartnerKey(match[1], await readJson(request), user.displayName),
+    }));
+    adminRoute('POST', '/api/admin/partners/([A-Za-z0-9-]+)/keys/([0-9]+)/revoke', async (match, request, user) => ({
+      status: 200, body: partners.revokePartnerKey(match[1], Number(match[2]), await readJson(request), user.displayName),
+    }));
     registerPartnerEvaluationRoutes({ route: snapRoute, evaluations: partnerEvaluations, readJson,
       requireLegacyPerson: (id) => currentRuntime().programAccess.requireLegacyPerson(id) });
     snapRoute('GET', '/api/admin/partner-records', async (_match, request) => {

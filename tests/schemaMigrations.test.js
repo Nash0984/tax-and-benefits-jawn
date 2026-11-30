@@ -18,6 +18,7 @@ const EXPECTED_IDS = [
   '0010_document_retention_columns',
   '0011_staff_identity_columns',
   '0012_code_revocation_and_email_hash_columns',
+  '0013_partner_keys',
 ];
 
 function databasePath() {

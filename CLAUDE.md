@@ -79,7 +79,7 @@ Historical implementation snapshot, not a current status report. Keep these entr
 | Web form for small partners | Done (the browser holds the key and signs) |
 | Real consent screen | Done, with staff-issued one-time codes |
 | Citation checks | ABAWD file checked; 3 items open; `qc_platform` values are placeholders |
-| Partner key rotation and revocation | Not done |
+| Partner key rotation and revocation | Done (2026-11-30): up to 5 keys per partner, staff add and revoke them, a revoked key is refused at once. See `src/partners/partnerKeys.js` and `tests/partnerKeyRotation.test.js`. |
 | A way to hand the person's state ID to the partner | Not done |
 | TLS, partner authentication beside the signature, access beyond one computer | Not done |
 | Identity proofing for partner staff (NIST 800-63) | Not done |
