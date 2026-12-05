@@ -37,7 +37,7 @@ export function createAgencyRuntime({ profiles, runtime }) {
   const seenInboundNumbers = new Set();
   const agencies = runtime.agencies.map((item) => {
     if (item === null || typeof item !== 'object' || Array.isArray(item)
-      || Object.keys(item).some((key) => !['agencyId', 'helpPhone', 'hostnames', 'verifiedHostnames', 'partnerRuleSetId', 'inboundPhoneNumbers', 'inboundSmsEnabled'].includes(key))
+      || Object.keys(item).some((key) => !['agencyId', 'helpPhone', 'hostnames', 'verifiedHostnames', 'partnerRuleSetId', 'medicaidPartnerRuleSetId', 'inboundPhoneNumbers', 'inboundSmsEnabled'].includes(key))
       || ['agencyId', 'helpPhone', 'hostnames', 'partnerRuleSetId'].some((key) => !(key in item))) {
       throw invalid('Each runtime agency must contain agencyId, hostnames, partnerRuleSetId, helpPhone, and optional inboundPhoneNumbers.');
     }
@@ -77,6 +77,12 @@ export function createAgencyRuntime({ profiles, runtime }) {
     if (typeof item.partnerRuleSetId !== 'string' || !RULE_SET_ID.test(item.partnerRuleSetId)) {
       throw invalid(`Runtime agency ${item.agencyId} needs an explicit partner rule-set ID.`);
     }
+    // Optional. Names the Medicaid community engagement rule file whose partnerRecords block the agency takes from
+    // partners. Left out, the agency refuses Medicaid partner records.
+    if (item.medicaidPartnerRuleSetId !== undefined
+      && (typeof item.medicaidPartnerRuleSetId !== 'string' || !RULE_SET_ID.test(item.medicaidPartnerRuleSetId))) {
+      throw invalid(`Runtime agency ${item.agencyId} has an invalid Medicaid partner rule-set ID.`);
+    }
     const inboundPhoneNumbers = item.inboundPhoneNumbers ?? [];
     const inboundSmsEnabled = item.inboundSmsEnabled ?? false;
     if (!Array.isArray(inboundPhoneNumbers) || inboundPhoneNumbers.length > 100
@@ -96,6 +102,7 @@ export function createAgencyRuntime({ profiles, runtime }) {
       inboundPhoneNumbers: Object.freeze([...inboundPhoneNumbers]),
       inboundSmsEnabled,
       partnerRuleSetId: item.partnerRuleSetId,
+      medicaidPartnerRuleSetId: item.medicaidPartnerRuleSetId ?? null,
       options: Object.freeze({ agencyName: profile.displayName, helpPhone: item.helpPhone }),
     });
   });

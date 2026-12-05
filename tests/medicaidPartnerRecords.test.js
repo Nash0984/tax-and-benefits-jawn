@@ -136,6 +136,16 @@ describe('Medicaid partner records', () => {
     assert.equal(ledger.medicaidMonthlyStatus.program, 'medicaid');
   });
 
+  test('a reviewer sees and decides only the programs they are assigned', () => {
+    const pending = medicaidHours('employer-1', '2027-06', 'work', 12);
+    accept(pending);
+    const snapOnly = service.listRecords('all', ['snap']).records;
+    assert.ok(snapOnly.length > 0 && snapOnly.every((row) => row.program === 'snap'));
+    assert.ok(service.listRecords('pending', ['medicaid']).records.some((row) => row.recordId === pending.recordId));
+    assert.throws(() => service.reviewRecord('employer-1', pending.recordId, { decision: 'approve' }, 'SNAP Reviewer', ['snap']), { code: 'record_not_found' });
+    assert.equal(service.reviewRecord('employer-1', pending.recordId, { decision: 'approve' }, 'Medicaid Reviewer', ['medicaid']).reviewStatus, 'approved');
+  });
+
   test('an agency without Medicaid refuses Medicaid records and the Medicaid status', () => {
     const snapOnly = createPartnerService({ db: openDatabase(':memory:'), rules: snapRules, clock });
     snapOnly.registerPartner({ id: 'employer-1', name: 'Test', partnerType: 'employer', publicKeyPem: partners['employer-1'][1].publicKeyPem }, 'Test Admin');
@@ -162,5 +172,28 @@ describe('Medicaid records on a server whose agency does not run Medicaid', () =
     assert.equal(result.json.error, 'program_not_enabled');
     const rules = await app.call('/api/partner/rules', { anonymous: true });
     assert.equal(rules.json.medicaid, null);
+  });
+});
+
+describe('Medicaid partner records switched on per agency', () => {
+  test('only the Pennsylvania demo names a Medicaid partner rule set, and a bad one is refused', async () => {
+    const { createAgencyRuntime } = await import('../src/eligibility/agencyRuntime.js');
+    const profiles = readJson('config/iee-agency-profiles.json').profiles;
+    const runtime = readJson('config/agency-runtime.json');
+    const configured = createAgencyRuntime({ profiles, runtime });
+    assert.deepEqual(configured.agencies.filter((agency) => agency.medicaidPartnerRuleSetId).map((agency) => agency.agencyId), ['synthetic-alt']);
+    const broken = structuredClone(runtime);
+    broken.agencies[0].medicaidPartnerRuleSetId = 'not a rule set';
+    assert.throws(() => createAgencyRuntime({ profiles, runtime: broken }), /Medicaid partner rule-set ID/);
+  });
+
+  test('the Pennsylvania demo publishes its Medicaid partner rules and the Maryland demo does not', async (t) => {
+    const app = await startTestServer({ multiAgency: true, signedIn: false });
+    t.after(() => app.close());
+    const pennsylvania = await app.call('/api/partner/rules', { anonymous: true, headers: { host: 'pennsylvania-demo.localhost' } });
+    assert.equal(pennsylvania.json.medicaid.ruleSetId, medicaidRules.id);
+    assert.ok(pennsylvania.json.medicaid.activities.some((activity) => activity.code === 'community_service'));
+    const maryland = await app.call('/api/partner/rules', { anonymous: true, headers: { host: 'maryland-demo.localhost' } });
+    assert.equal(maryland.json.medicaid, null);
   });
 });

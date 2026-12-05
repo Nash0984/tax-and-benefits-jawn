@@ -538,22 +538,32 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
 
   const REVIEW_STATUSES = ['pending', 'approved', 'declined'];
 
+  const reviewPrograms = (programs) => {
+    const wanted = (programs ?? PROGRAMS).filter((program) => PROGRAMS.includes(program));
+    if (wanted.length === 0) throw new TypeError('A reviewer needs at least one program.');
+    return wanted;
+  };
+
   // The review queue: oldest first. No score ranks it, so a claim is never ordered by a guess about the person.
-  function listRecords(status = 'pending') {
+  // programs: the programs this reviewer may review; records for other programs stay out of the queue.
+  function listRecords(status = 'pending', programs) {
     if (status !== 'all' && !REVIEW_STATUSES.includes(status)) throw reject(400, 'invalid_value', 'status must be pending, approved, declined or all.');
+    const allowed = reviewPrograms(programs);
     const rows = db
       .prepare(
         `SELECT r.*, p.name AS partner_name, p.partner_type AS partner_type FROM partner_records r JOIN partners p ON p.id = r.partner_id
-         WHERE (? = 'all' OR r.review_status = ?) AND NOT EXISTS
+         WHERE (? = 'all' OR r.review_status = ?) AND r.program IN (${allowed.map(() => '?').join(', ')}) AND NOT EXISTS
            (SELECT 1 FROM program_cases c WHERE c.agency_id=? AND c.person_id=r.person_id)
          ORDER BY r.received_at ASC, r.id ASC LIMIT 500`,
       )
-      .all(status, status, agencyId ?? '');
+      .all(status, status, ...allowed, agencyId ?? '');
     return { status, records: rows.map(describeRow) };
   }
 
   // Staff approve or decline one received record. Only approved records count in the monthly status. A decline needs a reason.
-  function reviewRecord(partnerId, recordId, { decision, note } = {}, actor) {
+  // programs: the programs this reviewer may review. A record for another program answers as if it did not exist.
+  function reviewRecord(partnerId, recordId, { decision, note } = {}, actor, programs) {
+    const allowed = reviewPrograms(programs);
     requireId(partnerId, 'Partner ID');
     requireId(recordId, 'Record ID');
     if (!['approve', 'decline'].includes(decision)) throw reject(400, 'invalid_value', 'decision must be approve or decline.');
@@ -561,7 +571,7 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     if (cleanNote.length > 500) throw reject(400, 'invalid_value', 'The note is 500 characters or fewer.');
     if (decision === 'decline' && cleanNote === '') throw reject(400, 'note_required', 'Say why the record is declined.');
     const row = db.prepare('SELECT * FROM partner_records WHERE partner_id = ? AND record_id = ?').get(partnerId, recordId);
-    if (!row || isProgramCasePerson(row.person_id)) throw reject(404, 'record_not_found', 'No such record.');
+    if (!row || isProgramCasePerson(row.person_id) || !allowed.includes(row.program ?? 'snap')) throw reject(404, 'record_not_found', 'No such record.');
     if (row.review_status !== 'pending') throw reject(409, 'already_reviewed', `This record was already ${row.review_status}.`);
     return withTransaction(db, () => {
       const at = now();

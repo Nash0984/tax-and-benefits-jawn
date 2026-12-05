@@ -100,6 +100,9 @@ const tenants = agencyRuntime.agencies.map((agency) => {
   const ownerSetupRequired = !staffAuth.hasOwner();
   const partnerRules = partnerRuleSets.get(agency.partnerRuleSetId);
   if (!partnerRules) throw new Error(`Agency ${agency.agencyId} references an unavailable partner rule set.`);
+  if (agency.medicaidPartnerRuleSetId && agency.medicaidPartnerRuleSetId !== medicaidCommunityEngagementRules.id) {
+    throw new Error(`Agency ${agency.agencyId} references an unavailable Medicaid partner rule set.`);
+  }
   const agencyOptions = {
     ...agency.options,
     helpPhone: agency.agencyId === defaultAgencyId && agency.options.helpPhone === '[PHONE NUMBER]'
@@ -128,6 +131,7 @@ const tenants = agencyRuntime.agencies.map((agency) => {
     options: agencyOptions,
     partnerRules,
     partnerRuleSetId: agency.partnerRuleSetId,
+    medicaidCommunityEngagementRules: agency.medicaidPartnerRuleSetId ? medicaidCommunityEngagementRules : null,
     inboundPhoneNumbers: agency.inboundPhoneNumbers,
     inboundSmsEnabled: agency.inboundSmsEnabled,
     ownerSetupRequired,
@@ -143,7 +147,7 @@ const application = createServer({
   tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
   developmentPreviewStorage: createDevelopmentPreviewStorage({ db: platformDb }),
   vitaScreening,
-  ruleSets, snapJurisdictionDeductions, abawdRules: partnerRuleSet, abawdEarlierRules, medicaidCommunityEngagementRules,
+  ruleSets, snapJurisdictionDeductions, abawdRules: partnerRuleSet, abawdEarlierRules,
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,
