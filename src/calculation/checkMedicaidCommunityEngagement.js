@@ -50,6 +50,32 @@ export function validateMedicaidCommunityEngagementRules(rules) {
     }
   }
   if (!Array.isArray(rules?.sources) || rules.sources.length === 0) problems.push('sources are missing');
+  if (rules?.partnerRecords !== undefined) problems.push(...validatePartnerRecords(rules));
+  return problems;
+}
+
+// The partnerRecords block says what a community partner may report. Each dated code must be a code this file
+// already defines, so the partner channel and the checker never name the same fact two ways.
+function validatePartnerRecords(rules) {
+  const problems = [];
+  const block = rules.partnerRecords;
+  const known = new Set([...rules.qualifyingActivities ?? [], ...rules.specifiedExcludedIndividuals ?? []].map((item) => item.code));
+  const results = new Set(['community_engagement', 'specified_excluded_individual']);
+  for (const list of ['hourActivities', 'exemptions']) {
+    const items = block?.[list];
+    if (!Array.isArray(items) || items.length === 0) problems.push(`partnerRecords.${list} are missing`);
+    const codes = new Set();
+    for (const item of items ?? []) {
+      if (typeof item.code !== 'string' || codes.has(item.code)) problems.push(`partnerRecords.${list} has a missing or repeated code ${item.code}`);
+      codes.add(item.code);
+      if (typeof item.label !== 'string' || typeof item.citation !== 'string' || !item.citation) problems.push(`partnerRecords.${list}.${item.code} needs a label and a citation`);
+      if (!Array.isArray(item.partnerTypes) || item.partnerTypes.length === 0) problems.push(`partnerRecords.${list}.${item.code} needs partner types`);
+      if (list === 'exemptions' && (!results.has(item.result) || !known.has(item.code))) {
+        problems.push(`partnerRecords.exemptions.${item.code} must use a code this file defines and a known result`);
+      }
+    }
+  }
+  if (!Number.isInteger(rules.maximumHoursInOneMonth) || rules.maximumHoursInOneMonth < 1) problems.push('maximumHoursInOneMonth must be positive');
   return problems;
 }
 

@@ -11,6 +11,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (...parts) => readFileSync(new URL(parts.join('/'), `file://${root}`), 'utf8');
 const spec = JSON.parse(read('spec', 'abawd-partner-api.openapi.json'));
 const rules = JSON.parse(read('rules', 'abawd', 'abawd-pl119-21.json'));
+const medicaidRules = JSON.parse(read('rules', 'medicaid', 'medicaid-community-engagement-pl119-21.json'));
 const serviceSource = read('src', 'partners', 'partnerService.js');
 const serverSource = read('src', 'server', 'createServer.js');
 const schemas = spec.components.schemas;
@@ -43,6 +44,12 @@ test('the activity, exemption and hours limits in the spec match the rule file',
   assert.deepEqual(schemas.Hours.properties.activity.enum, rules.hourActivities.map((a) => a.code));
   assert.deepEqual(schemas.Exemption.properties.code.enum, rules.exemptions.map((e) => e.code));
   assert.equal(schemas.Hours.properties.hours.maximum, rules.maximumHoursInOneRecord);
+});
+
+test('the Medicaid activity, exemption and hours limits in the spec match the Medicaid rule file', () => {
+  assert.deepEqual(schemas.MedicaidHours.properties.activity.enum, medicaidRules.partnerRecords.hourActivities.map((a) => a.code));
+  assert.deepEqual(schemas.MedicaidExemption.properties.code.enum, medicaidRules.partnerRecords.exemptions.map((e) => e.code));
+  assert.equal(schemas.MedicaidHours.properties.hours.maximum, medicaidRules.maximumHoursInOneMonth);
 });
 
 test('every error code a partner can get is documented, and every documented code exists in the code', () => {

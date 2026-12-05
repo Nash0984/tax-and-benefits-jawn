@@ -20,7 +20,8 @@ const MONTH_CHIP = new Map([['met', ['chip-done', 'Met the hours']], ['short', [
 
 function describe(record) {
   const d = record.detail;
-  return record.recordType === 'hours' ? `${d.month}: ${d.hours} hours of ${d.activity}` : `${d.code}, ${d.startsOn} to ${d.endsOn}`;
+  const program = record.program === 'medicaid' ? 'Medicaid' : 'SNAP';
+  return record.recordType === 'hours' ? `${program}, ${d.month}: ${d.hours} hours of ${d.activity}` : `${program}, ${d.code}, ${d.startsOn} to ${d.endsOn}`;
 }
 
 const row = (label, value) => h('div', { class: 'box-row' }, h('span', { class: 'label' }, label), h('span', { class: 'value' }, value));

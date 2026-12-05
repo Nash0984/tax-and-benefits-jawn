@@ -8,6 +8,7 @@ import { verifyAuditLog } from './audit/auditLog.js';
 import { loadRuleSets } from './calculation/snapRules.js';
 import { loadJurisdictionDeductions } from './calculation/snapJurisdictionDeductions.js';
 import { checkAbawdRules } from './partners/abawdRules.js';
+import { checkMedicaidCommunityEngagementRules } from './calculation/checkMedicaidCommunityEngagement.js';
 import { openDatabase } from './database/openDatabase.js';
 import { createDocumentStore } from './documents/documentStore.js';
 import { createEmployerRecordSource } from './income/employerRecordSource.js';
@@ -86,6 +87,8 @@ const ieeAdapterRegistry = createIeeAdapterRegistry({
 const employerRecords = createEmployerRecordSource(readJsonFile('sample', 'employer-records.json'));
 const partnerRuleSet = checkAbawdRules(readJsonFile('rules', 'abawd', 'abawd-pl119-21.json'));
 const abawdEarlierRules = [checkAbawdRules(readJsonFile('rules', 'abawd', 'abawd-pl118-5.json'))];
+const medicaidCommunityEngagementRules = checkMedicaidCommunityEngagementRules(
+  readJsonFile('rules', 'medicaid', 'medicaid-community-engagement-pl119-21.json'));
 const partnerRuleSets = new Map([[partnerRuleSet.id, partnerRuleSet]]);
 const neutralHostnames = [...new Set([...agencyRuntime.neutralHostnames, ...(previewHostname ? [previewHostname] : [])])];
 
@@ -140,7 +143,7 @@ const application = createServer({
   tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
   developmentPreviewStorage: createDevelopmentPreviewStorage({ db: platformDb }),
   vitaScreening,
-  ruleSets, snapJurisdictionDeductions, abawdRules: partnerRuleSet, abawdEarlierRules,
+  ruleSets, snapJurisdictionDeductions, abawdRules: partnerRuleSet, abawdEarlierRules, medicaidCommunityEngagementRules,
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,
   employerRecords, publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,

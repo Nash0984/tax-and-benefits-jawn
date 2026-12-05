@@ -311,6 +311,7 @@ CREATE TABLE IF NOT EXISTS partner_records (
   record_id TEXT NOT NULL,
   person_id TEXT NOT NULL,
   record_type TEXT NOT NULL CHECK (record_type IN ('hours', 'exemption')),
+  program TEXT NOT NULL DEFAULT 'snap' CHECK (program IN ('snap', 'medicaid')),
   month TEXT,
   activity TEXT,
   hours INTEGER CHECK (hours IS NULL OR hours >= 0),
@@ -520,6 +521,13 @@ function addReviewColumns(db) {
     UPDATE partner_records SET review_status = 'approved', reviewed_by = 'migration', reviewed_at = received_at;`);
 }
 
+// Every partner record made before Medicaid records existed is a SNAP record, so the column defaults to snap.
+function addPartnerRecordProgram(db) {
+  const columns = db.prepare('PRAGMA table_info(partner_records)').all().map((column) => column.name);
+  if (columns.includes('program')) return;
+  db.exec("ALTER TABLE partner_records ADD COLUMN program TEXT NOT NULL DEFAULT 'snap' CHECK (program IN ('snap', 'medicaid'))");
+}
+
 // A consent made before expiry existed has no end date. It is given one year from the day it was granted, so
 // each old consent keeps working for a while and then ends like every new one. A row with no end date counts as ended.
 function addConsentExpiry(db) {
@@ -644,6 +652,7 @@ export function openDatabase(path) {
   runOnce(db, '0011_staff_identity_columns', addStaffIdentityColumns);
   runOnce(db, '0012_code_revocation_and_email_hash_columns', addCodeRevocationAndEmailHashColumns);
   runOnce(db, '0013_partner_keys', migratePartnerKeySchema);
+  runOnce(db, '0014_partner_record_program', addPartnerRecordProgram);
   return db;
 }
 
