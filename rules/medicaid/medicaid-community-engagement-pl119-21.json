@@ -126,6 +126,28 @@
       "asOf": "2026-11-27"
     }
   ],
+  "partnerRecords": {
+    "note": "What a community partner may report through the signed partner records API (spec/abawd-partner-api.openapi.json, program \"medicaid\"). A partner reports facts only: hours of an activity in 42 CFR 435.552(a)(1)-(3) and (5), at-least-half-time enrollment under 435.552(a)(4), or a date range in which the person is a specified excluded individual under 435.554(c). Each record is a code and dates or hours, never a diagnosis or category of condition. Left out because the agency holds the facts itself: Medicare and mandatory coverage groups (435.553(a)(2)-(3)), age under 19 (435.553(a)(1)), inmate of a public institution (435.553(b), 435.554(c)(9)), SNAP household members not exempt from SNAP work requirements (435.554(c)(7)) and the income tests (435.552(a)(6)-(7)). Staff approve each record before it counts. Partner types are the ones the agency's partner register uses.",
+    "checkedOn": "2026-12-05",
+    "checkMethod": "Each citation was read on 2026-12-05 in 42 CFR 435.552, 435.553 and 435.554 on ecfr.gov and law.cornell.edu.",
+    "hourActivities": [
+      { "code": "work", "label": "Work: for money, for goods or services, or unpaid work other than community service", "partnerTypes": ["employer"], "citation": "42 CFR 435.552(a)(1); 435.552(b) (work)" },
+      { "code": "community_service", "label": "Community service with a public or nonprofit organization that tracks the dates and hours", "partnerTypes": ["volunteer_site"], "citation": "42 CFR 435.552(a)(2); 435.552(b) (community service)" },
+      { "code": "work_program", "label": "Work program: WIOA title I, Trade Act section 236, a State or SNAP employment and training program, or a veterans employment and training program", "partnerTypes": ["training_provider"], "citation": "42 CFR 435.552(a)(3); 435.552(b) (work program)" },
+      { "code": "educational_program", "label": "Hours in an educational program, for a person enrolled less than half time, counted in a combination of activities", "partnerTypes": ["training_provider"], "citation": "42 CFR 435.552(a)(5); 435.552(b) (educational program)" }
+    ],
+    "exemptions": [
+      { "code": "half_time_education", "result": "community_engagement", "label": "Enrolled in an educational program at least half time, as the school or institution determines", "partnerTypes": ["training_provider"], "citation": "42 CFR 435.552(a)(4); 435.552(c)" },
+      { "code": "former_foster_youth", "result": "specified_excluded_individual", "label": "Meets the former foster care children eligibility group", "partnerTypes": ["case_manager"], "citation": "42 CFR 435.554(c)(1)" },
+      { "code": "indian", "result": "specified_excluded_individual", "label": "Indian, as defined in 42 CFR 447.51", "partnerTypes": ["tribal_office"], "citation": "42 CFR 435.554(c)(2)" },
+      { "code": "parent_or_caretaker", "result": "specified_excluded_individual", "label": "Parent, guardian, caretaker relative or family caregiver of a dependent child 13 or under or of a disabled individual", "partnerTypes": ["case_manager"], "citation": "42 CFR 435.554(c)(3)" },
+      { "code": "veteran_total_disability", "result": "specified_excluded_individual", "label": "Veteran with a disability rated 100 percent (total) under 38 U.S.C. 1155", "partnerTypes": ["case_manager"], "citation": "42 CFR 435.554(c)(4)" },
+      { "code": "medically_frail", "result": "specified_excluded_individual", "label": "Medically frail or otherwise has special medical needs (the record carries no category or condition)", "partnerTypes": ["medical_provider"], "citation": "42 CFR 435.554(c)(5), as limited by Commonwealth of Massachusetts v. Oz, No. 26-12962-RGS (D. Mass. Oct. 29, 2026)" },
+      { "code": "complying_with_tanf_work_requirements", "result": "specified_excluded_individual", "label": "Complying with requirements imposed under section 407 of the Social Security Act", "partnerTypes": ["case_manager"], "citation": "42 CFR 435.554(c)(6)" },
+      { "code": "treatment_program", "result": "specified_excluded_individual", "label": "Participating in a drug addiction or alcoholic treatment and rehabilitation program", "partnerTypes": ["treatment_program"], "citation": "42 CFR 435.554(c)(8)" },
+      { "code": "pregnant_or_postpartum", "result": "specified_excluded_individual", "label": "Pregnant or entitled to postpartum medical assistance", "partnerTypes": ["medical_provider", "case_manager"], "citation": "42 CFR 435.554(c)(10)" }
+    ]
+  },
   "openItems": [
     "Iowa: a December 1, 2026 start is reported by the KFF tracker only. No primary source was read, so Iowa uses the January 1, 2027 default.",
     "No jurisdiction's hold-harmless election under SMD #26-006 was found in a primary source by 2026-11-27.",

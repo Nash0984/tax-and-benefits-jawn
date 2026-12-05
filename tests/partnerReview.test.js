@@ -124,6 +124,7 @@ test('a database made before review existed keeps counting its old records', () 
     const row = db.prepare('SELECT review_status, reviewed_by FROM partner_records').get();
     assert.equal(row.review_status, 'approved');
     assert.equal(row.reviewed_by, 'migration');
+    assert.equal(db.prepare('SELECT program FROM partner_records').get().program, 'snap');
     db.exec("INSERT INTO partner_records (partner_id, record_id, person_id, record_type, issued_at, received_at, record_json, signature) VALUES ('p', 'r2', 'x', 'hours', 't', 't', '{}', 's')");
     assert.equal(db.prepare("SELECT review_status FROM partner_records WHERE record_id = 'r2'").get().review_status, 'pending');
     db.close();

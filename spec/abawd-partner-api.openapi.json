@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ABAWD Community Partner Records API",
-    "version": "1.1.0",
-    "summary": "An open standard for community partners to send signed SNAP ABAWD hours and exemption records to a state.",
-    "description": "Each partner holds an Ed25519 key. The state registers the partner's public key. A partner signs each record: the signature is Ed25519 over the record written as canonical JSON (keys sorted at every level, no spaces), sent in base64. The state checks the signature, the partner's approval and type, and the person's consent before it receives a record. A received record waits as pending until state staff approve it, and only approved records count. Consent is the person's own choice, lasts at most 365 days and can be stopped at any time. A record can add hours or show an exemption. It can never report that someone failed a requirement. Exemption records carry a code and dates only, never a diagnosis. Each partner is limited to 600 attempts a minute, accepted or refused.",
+    "version": "1.2.0",
+    "summary": "An open standard for community partners to send signed SNAP ABAWD and Medicaid community engagement hours and exemption records to a state.",
+    "description": "Each partner holds an Ed25519 key. The state registers the partner's public key. A partner signs each record: the signature is Ed25519 over the record written as canonical JSON (keys sorted at every level, no spaces), sent in base64. The state checks the signature, the partner's approval and type, and the person's consent before it receives a record. A received record waits as pending until state staff approve it, and only approved records count. Consent is the person's own choice, lasts at most 365 days and can be stopped at any time. A record can add hours or show an exemption. It can never report that someone failed a requirement. Exemption records carry a code and dates only, never a diagnosis. A record is for SNAP unless it says program \"medicaid\". A Medicaid record reports hours under 42 CFR 435.552 or dates under 435.552(a)(4) or 435.554(c), is taken only by a state that runs Medicaid, and never changes a SNAP month. Each partner is limited to 600 attempts a minute, accepted or refused.",
     "license": { "name": "CC0-1.0", "identifier": "CC0-1.0" }
   },
   "paths": {
@@ -31,6 +31,18 @@
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Problem" } } }
           }
         }
+      }
+    },
+    "/api/medicaid/people/{personId}/months": {
+      "get": {
+        "summary": "Month-by-month Medicaid community engagement for one person, from Medicaid records staff approved (state staff only, needs staff sign-in)",
+        "operationId": "medicaidMonthlyStatus",
+        "parameters": [
+          { "name": "personId", "in": "path", "required": true, "schema": { "$ref": "#/components/schemas/Id" } },
+          { "name": "from", "in": "query", "required": true, "schema": { "$ref": "#/components/schemas/Month" } },
+          { "name": "to", "in": "query", "required": true, "schema": { "$ref": "#/components/schemas/Month" } }
+        ],
+        "responses": { "200": { "description": "Status by month: excluded, met or short" }, "400": { "$ref": "#/components/responses/Problem" }, "403": { "$ref": "#/components/responses/Problem" } }
       }
     },
     "/api/abawd/people/{personId}/months": {
@@ -68,14 +80,17 @@
           "partnerId": { "$ref": "#/components/schemas/Id" },
           "personId": { "$ref": "#/components/schemas/Id", "description": "The state's ID for the person, given to the partner with consent." },
           "recordType": { "enum": ["hours", "exemption"] },
+          "program": { "enum": ["snap", "medicaid"], "default": "snap", "description": "The program the record is for. Leave it out for SNAP." },
           "issuedAt": { "type": "string", "format": "date-time" },
-          "replaces": { "$ref": "#/components/schemas/Id", "description": "recordId of this partner's earlier record that this one corrects." },
-          "hours": { "$ref": "#/components/schemas/Hours" },
-          "exemption": { "$ref": "#/components/schemas/Exemption" }
+          "replaces": { "$ref": "#/components/schemas/Id", "description": "recordId of this partner's earlier record for the same program that this one corrects." },
+          "hours": { "type": "object" },
+          "exemption": { "type": "object" }
         },
         "oneOf": [
-          { "properties": { "recordType": { "const": "hours" } }, "required": ["hours"] },
-          { "properties": { "recordType": { "const": "exemption" } }, "required": ["exemption"] }
+          { "properties": { "program": { "const": "snap" }, "recordType": { "const": "hours" }, "hours": { "$ref": "#/components/schemas/Hours" } }, "required": ["hours"] },
+          { "properties": { "program": { "const": "snap" }, "recordType": { "const": "exemption" }, "exemption": { "$ref": "#/components/schemas/Exemption" } }, "required": ["exemption"] },
+          { "properties": { "program": { "const": "medicaid" }, "recordType": { "const": "hours" }, "hours": { "$ref": "#/components/schemas/MedicaidHours" } }, "required": ["program", "hours"] },
+          { "properties": { "program": { "const": "medicaid" }, "recordType": { "const": "exemption" }, "exemption": { "$ref": "#/components/schemas/MedicaidExemption" } }, "required": ["program", "exemption"] }
         ]
       },
       "Hours": {
@@ -98,6 +113,28 @@
           "endsOn": { "$ref": "#/components/schemas/Date" }
         }
       },
+      "MedicaidHours": {
+        "type": "object",
+        "description": "Hours of one activity in one month under 42 CFR 435.552(a)(1)-(3) and (5). The activity names are the regulation's terms in 435.552(b).",
+        "required": ["month", "activity", "hours"],
+        "properties": {
+          "month": { "$ref": "#/components/schemas/Month" },
+          "activity": { "enum": ["work", "community_service", "work_program", "educational_program"] },
+          "hours": { "type": "integer", "minimum": 0, "maximum": 744 }
+        }
+      },
+      "MedicaidExemption": {
+        "type": "object",
+        "description": "Dates of at-least-half-time enrollment in an educational program (42 CFR 435.552(a)(4)) or of being a specified excluded individual (42 CFR 435.554(c)). A code and dates only, never a condition or diagnosis.",
+        "required": ["code", "startsOn", "endsOn"],
+        "properties": {
+          "code": {
+            "enum": ["half_time_education", "former_foster_youth", "indian", "parent_or_caretaker", "veteran_total_disability", "medically_frail", "complying_with_tanf_work_requirements", "treatment_program", "pregnant_or_postpartum"]
+          },
+          "startsOn": { "$ref": "#/components/schemas/Date" },
+          "endsOn": { "$ref": "#/components/schemas/Date" }
+        }
+      },
       "Problem": {
         "type": "object",
         "required": ["error", "message"],
@@ -107,7 +144,7 @@
             "enum": [
               "invalid_json", "json_required", "body_too_large", "invalid_record", "unsupported_version", "invalid_value", "issued_in_future",
               "unknown_activity", "unknown_exemption", "exemption_removed", "partner_not_found", "bad_signature", "partner_suspended",
-              "not_allowed_for_partner_type", "partner_program_channel_required", "no_consent", "consent_expired", "duplicate_record", "cannot_replace", "already_replaced", "rate_limited"
+              "not_allowed_for_partner_type", "partner_program_channel_required", "program_not_enabled", "no_consent", "consent_expired", "duplicate_record", "cannot_replace", "already_replaced", "rate_limited"
             ]
           },
           "message": { "type": "string" },

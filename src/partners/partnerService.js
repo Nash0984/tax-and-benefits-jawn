@@ -54,10 +54,14 @@ function isValidDate(text) {
 
 export const DEFAULT_PARTNER_LIMITS = { attemptsPerMinute: 600, refusalsLoggedPerMinute: 20 };
 
+const PROGRAMS = ['snap', 'medicaid'];
+
 // rules: the current rule file; records are checked against it when they arrive. rulePeriods: every dated rule file,
 // including the current one; the monthly status judges each month by the file in force on its first day.
+// medicaidRules: the Medicaid community engagement rule file, given only when the agency runs Medicaid. Its
+// partnerRecords block names what a partner may report. A Medicaid record never changes a SNAP month, and the reverse.
 export function createPartnerService({ db, rules, rulePeriods = [rules], clock = () => new Date(), limits = {}, agencyId,
-  isProgramCasePerson = () => false }) {
+  isProgramCasePerson = () => false, medicaidRules = null }) {
   const now = () => clock().toISOString();
   const cap = { ...DEFAULT_PARTNER_LIMITS, ...limits };
   // Every attempt counts, accepted or refused, by the partner ID the sender claims. A partner sending a whole sheet stays well under it.
@@ -68,6 +72,20 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
   const activityByCode = new Map(rules.hourActivities.map((item) => [item.code, item]));
   const exemptionByCode = new Map(rules.exemptions.map((item) => [item.code, item]));
   const removedByCode = new Map((rules.removedExemptions ?? []).map((item) => [item.code, item]));
+  const medicaid = medicaidRules?.partnerRecords ?? null;
+  if (medicaidRules && !medicaid) throw new TypeError('The Medicaid rule file has no partnerRecords block.');
+  const medicaidActivityByCode = new Map((medicaid?.hourActivities ?? []).map((item) => [item.code, item]));
+  const medicaidExemptionByCode = new Map((medicaid?.exemptions ?? []).map((item) => [item.code, item]));
+  for (const item of [...medicaidActivityByCode.values(), ...medicaidExemptionByCode.values()]) {
+    for (const type of item.partnerTypes) {
+      if (!rules.partnerTypes.includes(type)) throw new TypeError(`Medicaid partner record ${item.code} names partner type ${type}, which the partner register does not use.`);
+    }
+  }
+  const lookups = {
+    snap: { activities: activityByCode, exemptions: exemptionByCode, maximumHours: rules.maximumHoursInOneRecord },
+    medicaid: { activities: medicaidActivityByCode, exemptions: medicaidExemptionByCode, maximumHours: medicaidRules?.maximumHoursInOneMonth },
+  };
+  const programOf = (record) => record.program ?? 'snap';
 
   // Reads a public key a partner sent. Only an Ed25519 public key is accepted, and a private key is refused outright.
   function parsePartnerKey(publicKeyPem) {
@@ -245,27 +263,32 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     const issued = new Date(record.issuedAt ?? '');
     if (Number.isNaN(issued.getTime())) throw reject(400, 'invalid_value', 'issuedAt must be a date and time.');
     if (issued.getTime() > clock().getTime() + ALLOWED_CLOCK_SKEW_MS) throw reject(400, 'issued_in_future', 'issuedAt is in the future.');
-    if (record.recordType === 'hours') return checkHours(record.hours);
-    if (record.recordType === 'exemption') return checkExemption(record.exemption);
+    if (record.program !== undefined && !PROGRAMS.includes(record.program)) throw reject(400, 'invalid_value', 'program must be snap or medicaid.');
+    const program = programOf(record);
+    if (program === 'medicaid' && !medicaid) throw reject(403, 'program_not_enabled', 'This agency does not take Medicaid records from partners.');
+    if (record.recordType === 'hours') return checkHours(record.hours, program);
+    if (record.recordType === 'exemption') return checkExemption(record.exemption, program);
     throw reject(400, 'invalid_value', 'recordType must be hours or exemption.');
   }
 
-  function checkHours(hours) {
+  function checkHours(hours, program) {
+    const { activities, maximumHours } = lookups[program];
     if (!hours || !MONTH_PATTERN.test(hours.month ?? '')) throw reject(400, 'invalid_value', 'hours.month must be YYYY-MM.');
-    const activity = activityByCode.get(hours.activity);
-    if (!activity) throw reject(400, 'unknown_activity', `hours.activity must be one of: ${[...activityByCode.keys()].join(', ')}.`);
-    if (!Number.isInteger(hours.hours) || hours.hours < 0 || hours.hours > rules.maximumHoursInOneRecord) {
-      throw reject(400, 'invalid_value', `hours.hours must be a whole number from 0 to ${rules.maximumHoursInOneRecord}.`);
+    const activity = activities.get(hours.activity);
+    if (!activity) throw reject(400, 'unknown_activity', `hours.activity must be one of: ${[...activities.keys()].join(', ')}.`);
+    if (!Number.isInteger(hours.hours) || hours.hours < 0 || hours.hours > maximumHours) {
+      throw reject(400, 'invalid_value', `hours.hours must be a whole number from 0 to ${maximumHours}.`);
     }
     return { allowedTypes: activity.partnerTypes, citation: activity.citation };
   }
 
-  function checkExemption(exemption) {
+  function checkExemption(exemption, program) {
+    const { exemptions } = lookups[program];
     if (!exemption) throw reject(400, 'invalid_value', 'exemption is missing.');
-    const removed = removedByCode.get(exemption.code);
+    const removed = program === 'snap' ? removedByCode.get(exemption.code) : null;
     if (removed) throw reject(422, 'exemption_removed', `${removed.label} is no longer an exemption (${removed.removedBy}).`);
-    const rule = exemptionByCode.get(exemption.code);
-    if (!rule) throw reject(400, 'unknown_exemption', `exemption.code must be one of: ${[...exemptionByCode.keys()].join(', ')}.`);
+    const rule = exemptions.get(exemption.code);
+    if (!rule) throw reject(400, 'unknown_exemption', `exemption.code must be one of: ${[...exemptions.keys()].join(', ')}.`);
     if (!isValidDate(exemption.startsOn) || !isValidDate(exemption.endsOn)) throw reject(400, 'invalid_value', 'startsOn and endsOn must be real dates, YYYY-MM-DD.');
     if (exemption.endsOn < exemption.startsOn) throw reject(400, 'invalid_value', 'endsOn is before startsOn.');
     return { allowedTypes: rule.partnerTypes, citation: rule.citation };
@@ -331,8 +354,8 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
       if (duplicate) throw reject(409, 'duplicate_record', 'This partner already sent a record with that recordId.');
       if (record.replaces !== undefined) {
         const old = db.prepare('SELECT * FROM partner_records WHERE partner_id = ? AND record_id = ?').get(record.partnerId, record.replaces);
-        if (!old || old.person_id !== record.personId || old.record_type !== record.recordType) {
-          throw reject(422, 'cannot_replace', 'replaces must name an earlier record from this partner for the same person and type.');
+        if (!old || old.person_id !== record.personId || old.record_type !== record.recordType || old.program !== programOf(record)) {
+          throw reject(422, 'cannot_replace', 'replaces must name an earlier record from this partner for the same person, program and type.');
         }
         if (old.superseded_by) throw reject(409, 'already_replaced', 'That record was already replaced.');
       }
@@ -346,13 +369,14 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
       const hours = record.recordType === 'hours' ? record.hours : null;
       const exemption = record.recordType === 'exemption' ? record.exemption : null;
       db.prepare(
-        `INSERT INTO partner_records (partner_id, record_id, person_id, record_type, month, activity, hours, exemption_code, starts_on, ends_on,
-          issued_at, received_at, record_json, signature, replaces_record_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO partner_records (partner_id, record_id, person_id, record_type, program, month, activity, hours, exemption_code, starts_on, ends_on,
+          issued_at, received_at, record_json, signature, replaces_record_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(
         record.partnerId,
         record.recordId,
         record.personId,
         record.recordType,
+        programOf(record),
         hours?.month ?? null,
         hours?.activity ?? null,
         hours?.hours ?? null,
@@ -368,7 +392,7 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
       appendAudit(db, {
         actor: auditActor,
         event: 'partner.record_accepted',
-        details: { recordId: record.recordId, personId: record.personId, recordType: record.recordType, replaces: record.replaces ?? null, citation: rule.citation },
+        details: { recordId: record.recordId, personId: record.personId, recordType: record.recordType, program: programOf(record), replaces: record.replaces ?? null, citation: rule.citation },
         at: receivedAt,
       });
       return { accepted: true, reviewStatus: 'pending', recordId: record.recordId, receivedAt, citation: rule.citation };
@@ -385,8 +409,7 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     if (!MONTH_PATTERN.test(from ?? '') || !MONTH_PATTERN.test(to ?? '') || from > to) throw reject(400, 'invalid_value', 'from and to must be months, YYYY-MM, with from first.');
     const months = monthsBetween(from, to);
     if (months.length > MAXIMUM_STATUS_MONTHS) throw reject(400, 'invalid_value', `Ask for ${MAXIMUM_STATUS_MONTHS} months or fewer.`);
-    const records = db.prepare("SELECT * FROM partner_records WHERE person_id = ? AND superseded_by IS NULL AND review_status = 'approved'").all(personId);
-    const pendingRows = db.prepare("SELECT * FROM partner_records WHERE person_id = ? AND review_status = 'pending'").all(personId);
+    const { records, pendingRows } = approvedAndPending(personId, 'snap');
     const result = months.map((month) => {
       const { first, last } = monthBounds(month);
       const exemptions = records.filter((row) => row.record_type === 'exemption' && row.starts_on <= last && row.ends_on >= first);
@@ -435,9 +458,61 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
     };
   }
 
+  function approvedAndPending(personId, program) {
+    return {
+      records: db.prepare("SELECT * FROM partner_records WHERE person_id = ? AND program = ? AND superseded_by IS NULL AND review_status = 'approved'").all(personId, program),
+      pendingRows: db.prepare("SELECT * FROM partner_records WHERE person_id = ? AND program = ? AND review_status = 'pending'").all(personId, program),
+    };
+  }
+
+  // Shows, month by month, what approved Medicaid partner records say about community engagement under 42 CFR
+  // 435.552 and 435.554. A specified excluded individual for part or all of a month is excluded that month (435.553(a)(4));
+  // at-least-half-time enrollment demonstrates community engagement (435.552(a)(4)); otherwise the hours of all four
+  // activities add up (435.552(a)(5)). Whether the requirement applied at all (age 19 to 64, the jurisdiction's start
+  // date, Medicare, mandatory groups, the income tests) comes from the case file and is not decided here.
+  function medicaidMonthlyStatus(personId, from, to) {
+    if (!medicaid) throw reject(403, 'program_not_enabled', 'This agency does not take Medicaid records from partners.');
+    requireId(personId, 'Person ID');
+    if (!MONTH_PATTERN.test(from ?? '') || !MONTH_PATTERN.test(to ?? '') || from > to) throw reject(400, 'invalid_value', 'from and to must be months, YYYY-MM, with from first.');
+    const months = monthsBetween(from, to);
+    if (months.length > MAXIMUM_STATUS_MONTHS) throw reject(400, 'invalid_value', `Ask for ${MAXIMUM_STATUS_MONTHS} months or fewer.`);
+    const { records, pendingRows } = approvedAndPending(personId, 'medicaid');
+    const required = medicaidRules.monthlyHoursRequired;
+    const sources = (rows) => rows.map((row) => ({ partnerId: row.partner_id, recordId: row.record_id }));
+    const result = months.map((month) => {
+      const { first, last } = monthBounds(month);
+      const overlaps = (row) => row.starts_on <= last && row.ends_on >= first;
+      const dated = records.filter((row) => row.record_type === 'exemption' && overlaps(row));
+      const hourRows = records.filter((row) => row.record_type === 'hours' && row.month === month);
+      const hours = hourRows.reduce((sum, row) => sum + row.hours, 0);
+      const pendingRecords = pendingRows.filter((row) => (row.record_type === 'hours' ? row.month === month : overlaps(row))).length;
+      const cited = (rows) => rows.map((row) => ({ code: row.exemption_code, citation: medicaidExemptionByCode.get(row.exemption_code)?.citation ?? null }));
+      const excluded = dated.filter((row) => medicaidExemptionByCode.get(row.exemption_code)?.result === 'specified_excluded_individual');
+      if (excluded.length > 0) {
+        return { month, status: 'excluded', exemptions: cited(excluded), hours, pendingRecords, sources: sources([...excluded, ...hourRows]) };
+      }
+      const enrolled = dated.filter((row) => medicaidExemptionByCode.get(row.exemption_code)?.result === 'community_engagement');
+      if (enrolled.length > 0) {
+        return { month, status: 'met', exemptions: cited(enrolled), hours, pendingRecords, sources: sources([...enrolled, ...hourRows]) };
+      }
+      return { month, status: hours >= required ? 'met' : 'short', hours, hoursRequired: required, pendingRecords, sources: sources(hourRows) };
+    });
+    return {
+      personId,
+      program: 'medicaid',
+      ruleSetId: medicaidRules.id,
+      months: result,
+      shortMonths: result.filter((item) => item.status === 'short').length,
+      note: 'Counts only Medicaid records staff approved. Whether the requirement applied in a month (age 19 to 64, the jurisdiction start date, Medicare, mandatory groups, the income tests and short-term hardship) comes from the case file. A short month is not a finding of noncompliance: the agency must first check its own data and give notice (42 CFR 435.557, 435.558).',
+    };
+  }
+
 
   const summarize = (row) => (row.record_type === 'hours' ? { month: row.month, activity: row.activity, hours: row.hours } : { code: row.exemption_code, startsOn: row.starts_on, endsOn: row.ends_on });
-  const citationFor = (row) => (row.record_type === 'hours' ? activityByCode.get(row.activity)?.citation : exemptionByCode.get(row.exemption_code)?.citation) ?? null;
+  const citationFor = (row) => {
+    const { activities, exemptions } = lookups[row.program ?? 'snap'];
+    return (row.record_type === 'hours' ? activities.get(row.activity)?.citation : exemptions.get(row.exemption_code)?.citation) ?? null;
+  };
 
   function describeRow(row) {
     return {
@@ -447,6 +522,7 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
       recordId: row.record_id,
       personId: row.person_id,
       recordType: row.record_type,
+      program: row.program ?? 'snap',
       detail: summarize(row),
       citation: citationFor(row),
       issuedAt: row.issued_at,
@@ -573,11 +649,17 @@ export function createPartnerService({ db, rules, rulePeriods = [rules], clock =
       if (citationFor(row) === null) flags.push('No citation in the rule file');
       return { ...describeRow(row), flags };
     });
-    const months = [...new Set(rows.map((row) => row.month ?? row.starts_on.slice(0, 7)))].sort();
-    const span = months.length > 0 ? monthsBetween(months[0], months[months.length - 1]).slice(0, MAXIMUM_STATUS_MONTHS) : [];
+    const spanFor = (program) => {
+      const months = [...new Set(rows.filter((row) => (row.program ?? 'snap') === program).map((row) => row.month ?? row.starts_on.slice(0, 7)))].sort();
+      return months.length > 0 ? monthsBetween(months[0], months[months.length - 1]).slice(0, MAXIMUM_STATUS_MONTHS) : [];
+    };
+    const span = spanFor('snap');
     const status = span.length > 0 ? monthlyStatus(personId, span[0], span[span.length - 1]) : null;
-    return { personId, entries, consents, needsAttention: entries.filter((entry) => entry.flags.some((flag) => !flag.startsWith('Replaced'))).length, monthlyStatus: status };
+    const medicaidSpan = medicaid ? spanFor('medicaid') : [];
+    const medicaidStatus = medicaidSpan.length > 0 ? medicaidMonthlyStatus(personId, medicaidSpan[0], medicaidSpan[medicaidSpan.length - 1]) : null;
+    return { personId, entries, consents, needsAttention: entries.filter((entry) => entry.flags.some((flag) => !flag.startsWith('Replaced'))).length,
+      monthlyStatus: status, medicaidMonthlyStatus: medicaidStatus };
   }
 
-  return { registerPartner, setPartnerStatus, listPartners, listPartnerKeys, addPartnerKey, revokePartnerKey, grantConsent, revokeConsent, submitRecord, monthlyStatus, listRecords, reviewRecord, personLedger, listConsents, consentsFor, listApprovedPartners };
+  return { registerPartner, setPartnerStatus, listPartners, listPartnerKeys, addPartnerKey, revokePartnerKey, grantConsent, revokeConsent, submitRecord, monthlyStatus, medicaidMonthlyStatus, listRecords, reviewRecord, personLedger, listConsents, consentsFor, listApprovedPartners };
 }

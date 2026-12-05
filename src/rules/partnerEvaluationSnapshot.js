@@ -16,7 +16,7 @@ export function readPartnerEvaluationSnapshot({ db, partners, personId, month })
   return withTransaction(db, () => {
     const rows = db.prepare(`SELECT r.*, p.status AS partner_status
       FROM partner_records r JOIN partners p ON p.id = r.partner_id
-      WHERE r.person_id = ? AND ((r.record_type = 'hours' AND r.month = ?)
+      WHERE r.person_id = ? AND r.program = 'snap' AND ((r.record_type = 'hours' AND r.month = ?)
         OR (r.record_type = 'exemption' AND r.starts_on <= ? AND r.ends_on >= ?))
       ORDER BY r.id LIMIT 501`).all(personId, month, bounds.last, bounds.first);
     if (rows.length > 500) throw new AppError(409, 'partner_evaluation_size_limit', 'This month needs a smaller evidence review before formal evaluation.');

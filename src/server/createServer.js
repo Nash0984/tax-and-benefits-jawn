@@ -180,11 +180,25 @@ function checkRequestOrigin(request, allowedHostnames) {
   }
 }
 
+// What a partner may report for Medicaid, or null when the agency takes no Medicaid partner records.
+function medicaidPartnerRulesSummary(rules) {
+  if (!rules) return null;
+  const entry = (item) => ({ code: item.code, label: item.label, partnerTypes: item.partnerTypes, citation: item.citation });
+  return {
+    ruleSetId: rules.id,
+    monthlyHoursRequired: rules.monthlyHoursRequired,
+    maximumHoursInOneRecord: rules.maximumHoursInOneMonth,
+    activities: rules.partnerRecords.hourActivities.map(entry),
+    exemptions: rules.partnerRecords.exemptions.map((item) => ({ ...entry(item), result: item.result })),
+  };
+}
+
 export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute: 30 };
 
 export function createServer({
   db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null,
   developmentPreviewStorage = null, ruleSets, snapJurisdictionDeductions = [], abawdRules, abawdEarlierRules = [], partnerApiSpec,
+  medicaidCommunityEngagementRules = null,
   options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {},
   partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode,
   communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null,
@@ -328,8 +342,10 @@ export function createServer({
       : null;
     const programAccess = createStaffProgramAccess({ db: input.db, agencyId: profile.agencyId, clock });
     const partnerRulePeriods = partnerRules ? checkAbawdRulePeriods([...abawdEarlierRules, partnerRules]) : null;
+    // Medicaid partner records are taken only by an agency that runs Medicaid, through the same signed partner channel.
+    const medicaidPartnerRules = profile.programs.MEDICAID.enabled ? (input.medicaidCommunityEngagementRules ?? medicaidCommunityEngagementRules) : null;
     const partnerService = partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, rulePeriods: partnerRulePeriods, clock, limits: partnerLimits, agencyId: profile.agencyId,
-      isProgramCasePerson: programAccess.isProgramCasePerson }) : null;
+      isProgramCasePerson: programAccess.isProgramCasePerson, medicaidRules: medicaidPartnerRules }) : null;
     const partnerMemberships = createPartnerMembershipService({ db: input.db, clock });
     const partnerEvaluations = partnerService ? createPartnerEvaluationService({
       db: input.db, agencyId: profile.agencyId, partners: partnerService, rules: partnerRules,
@@ -379,6 +395,7 @@ export function createServer({
       db: input.db,
       documentStore: input.documentStore,
       partnerRules,
+      medicaidPartnerRules: partnerService ? medicaidPartnerRules : null,
       // Earlier ABAWD rule files answer months before the agency's current file; the current file stays the partner rules.
       rulesContext: { clock, snapRuleSets: selectedRuleSets, snapJurisdictionDeductions, abawdRules: partnerRules,
         abawdRulePeriods: partnerRulePeriods },
@@ -1226,6 +1243,7 @@ export function createServer({
         maximumHoursInOneRecord: partnerRules.maximumHoursInOneRecord,
         exemptions: partnerRules.exemptions.map((e) => ({ code: e.code, label: e.label, partnerTypes: e.partnerTypes, citation: e.citation })),
         removedExemptions: partnerRules.removedExemptions.map((e) => ({ code: e.code, label: e.label, removedBy: e.removedBy })),
+        medicaid: medicaidPartnerRulesSummary(currentRuntime().medicaidPartnerRules),
       },
     }));
     publicRoute('GET', '/api/partner/spec', async () => {
@@ -1295,6 +1313,12 @@ export function createServer({
         return { status, body: partners[method](body, user.displayName, 'staff') };
       });
     }
+    route('GET', '/api/medicaid/people/([A-Za-z0-9-]+)/months', async (match, request) => {
+      currentRuntime().programAccess.requireProgram('MEDICAID');
+      currentRuntime().programAccess.requireLegacyPerson(match[1]);
+      const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+      return { status: 200, body: partners.medicaidMonthlyStatus(match[1], query.get('from'), query.get('to')) };
+    });
     snapRoute('GET', '/api/abawd/people/([A-Za-z0-9-]+)/months', async (match, request) => {
       currentRuntime().programAccess.requireLegacyPerson(match[1]);
       const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
