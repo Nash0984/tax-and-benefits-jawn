@@ -222,6 +222,7 @@ export function createServer({
     db,
     documentStore,
     partnerRules: abawdRules,
+    medicaidCommunityEngagementRules,
   }];
   if (!Array.isArray(tenantInputs) || tenantInputs.length === 0) throw new TypeError('At least one agency data store is required.');
 
@@ -342,8 +343,10 @@ export function createServer({
       : null;
     const programAccess = createStaffProgramAccess({ db: input.db, agencyId: profile.agencyId, clock });
     const partnerRulePeriods = partnerRules ? checkAbawdRulePeriods([...abawdEarlierRules, partnerRules]) : null;
-    // Medicaid partner records are taken only by an agency that runs Medicaid, through the same signed partner channel.
-    const medicaidPartnerRules = profile.programs.MEDICAID.enabled ? (input.medicaidCommunityEngagementRules ?? medicaidCommunityEngagementRules) : null;
+    // Medicaid partner records are taken only by an agency whose runtime entry names a Medicaid partner rule set
+    // (medicaidPartnerRuleSetId), through the same signed partner channel. profile.programs.MEDICAID is the income
+    // check connection and does not decide this.
+    const medicaidPartnerRules = input.medicaidCommunityEngagementRules ?? null;
     const partnerService = partnerRules ? createPartnerService({ db: input.db, rules: partnerRules, rulePeriods: partnerRulePeriods, clock, limits: partnerLimits, agencyId: profile.agencyId,
       isProgramCasePerson: programAccess.isProgramCasePerson, medicaidRules: medicaidPartnerRules }) : null;
     const partnerMemberships = createPartnerMembershipService({ db: input.db, clock });
@@ -1268,14 +1271,24 @@ export function createServer({
     }));
     registerPartnerEvaluationRoutes({ route: snapRoute, evaluations: partnerEvaluations, readJson,
       requireLegacyPerson: (id) => currentRuntime().programAccess.requireLegacyPerson(id) });
-    snapRoute('GET', '/api/admin/partner-records', async (_match, request) => {
+    // Staff review partner records for the programs they are assigned: SNAP records with SNAP access, Medicaid
+    // records with Medicaid access. Staff with neither get the usual program access refusal.
+    const reviewablePrograms = () => {
+      const access = currentRuntime().programAccess;
+      const codes = access.currentCodes() ?? [];
+      const programs = [['SNAP', 'snap'], ['MEDICAID', 'medicaid']].filter(([code]) => codes.includes(code)).map(([, program]) => program);
+      if (programs.length === 0) access.requireProgram('SNAP');
+      return programs;
+    };
+    route('GET', '/api/admin/partner-records', async (_match, request) => {
+      const programs = reviewablePrograms();
       const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
-      return { status: 200, body: partners.listRecords(query.get('status') ?? 'pending') };
+      return { status: 200, body: partners.listRecords(query.get('status') ?? 'pending', programs) };
     });
-    snapRoute('POST', '/api/admin/partner-records/([A-Za-z0-9-]+)/([A-Za-z0-9-]+)/review', async (match, request, user) => {
+    route('POST', '/api/admin/partner-records/([A-Za-z0-9-]+)/([A-Za-z0-9-]+)/review', async (match, request, user) => {
+      const programs = reviewablePrograms();
       const body = await readJson(request);
-      currentRuntime().programAccess.requireProgram('SNAP');
-      return { status: 200, body: partners.reviewRecord(match[1], match[2], body, user.displayName) };
+      return { status: 200, body: partners.reviewRecord(match[1], match[2], body, user.displayName, programs) };
     });
     route('POST', '/api/admin/people/([A-Za-z0-9-]+)/access-code', async (match, _request, user) => {
       currentRuntime().programAccess.requirePersonProgram(match[1]);

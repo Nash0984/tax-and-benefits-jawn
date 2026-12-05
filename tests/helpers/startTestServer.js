@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { loadRuleSets } from '../../src/calculation/snapRules.js';
 import { loadJurisdictionDeductions } from '../../src/calculation/snapJurisdictionDeductions.js';
 import { checkAbawdRules } from '../../src/partners/abawdRules.js';
+import { checkMedicaidCommunityEngagementRules } from '../../src/calculation/checkMedicaidCommunityEngagement.js';
 import { openDatabase } from '../../src/database/openDatabase.js';
 import { createDocumentStore } from '../../src/documents/documentStore.js';
 import { createEmployerRecordSource } from '../../src/income/employerRecordSource.js';
@@ -63,6 +64,7 @@ export async function startTestServer({
   const rules = loadRuleSets(join(root, 'rules'));
   const partnerRules = checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl119-21.json'));
   const abawdEarlierRules = [checkAbawdRules(readJson('rules', 'abawd', 'abawd-pl118-5.json'))];
+  const medicaidRules = checkMedicaidCommunityEngagementRules(readJson('rules', 'medicaid', 'medicaid-community-engagement-pl119-21.json'));
   const neutralHostnames = neutralEntry
     ? [...new Set(['localhost', '127.0.0.1', '[::1]', ...extraNeutralHostnames])]
     : [];
@@ -97,6 +99,7 @@ export async function startTestServer({
         db: tenantDb,
         documentStore: createDocumentStore(tenantUploads),
         partnerRules,
+        medicaidCommunityEngagementRules: agency.medicaidPartnerRuleSetId === medicaidRules.id ? medicaidRules : null,
       };
     });
     defaultAgencyId = runtimeConfig.defaultAgencyId;
