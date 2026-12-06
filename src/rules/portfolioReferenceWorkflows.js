@@ -8,6 +8,7 @@ const lifelineAuthority = federal('income-authority', 'federal-poverty-percent')
 const ctcThreshold = federal('phaseout-start', 'tax-year-magi-cents');
 const stateApproval = selector('state-approval', 'state', 'PA', 'tax-year-state-tax-forgiveness');
 const cityPetition = selector('city-petition', 'city', 'PHL', 'tax-year-local-wage-tax-withholding-cents');
+const arkansasTeaLimit = selector('time-limit', 'state', 'AR', 'cumulative-months');
 const supportedConus = new Set('AL AZ AR CA CO CT DE DC FL GA ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
 const lifelineArea = (state) => state === 'AK' || state === 'HI' ? state : supportedConus.has(state) ? 'US-CONUS-DC' : null;
 
@@ -83,6 +84,16 @@ const workflows = [
     unresolvedFacts: [{ fact: 'philadelphiaCityTaxFeeDebtStatus', values: ['unknown'] }],
     calculation: 'phl',
   },
+  {
+    program: 'AR_TANF', jurisdiction: 'ar', title: 'Arkansas TEA 12-month time limit check',
+    note: 'Checks only the state limit on months of TEA cash assistance. It does not check extensions, exempt or deferred months, the federal 60-month limit, or other eligibility.',
+    sources: [arkansasTeaLimit],
+    checks: [['tea-ar-time-limit', 'Countable TEA months are at or below the state limit',
+      'Ark. Code Ann. § 20-76-404(a)(1), as amended by Act 266 of 2023',
+      '(assert (<= tanfCountableMonths referenceMonthLimit))']],
+    facts: [['tanfCountableMonths', 'Int', 'Countable TEA months, including the month being checked']],
+    calculation: 'month-limit',
+  },
 ];
 
 export const REVIEWED_PORTFOLIO_WORKFLOWS = workflows.map((workflow) => {
@@ -100,9 +111,13 @@ export const REVIEWED_PORTFOLIO_WORKFLOWS = workflows.map((workflow) => {
 
 // Retain the original source and any case history, but do not advertise the
 // replaced checks as alternatives to the reviewed workflow in these scopes.
-export function hasReviewedReplacement(value) {
+export function reviewedReplacementRuleIds(value) {
   const { programCode, jurisdictionCode } = value;
-  const ids = new Set(replacedRules[`${programCode.toUpperCase()}:${jurisdictionCode}`]);
+  return new Set(replacedRules[`${programCode.toUpperCase()}:${jurisdictionCode}`]);
+}
+
+export function hasReviewedReplacement(value) {
+  const ids = reviewedReplacementRuleIds(value);
   return value.rules.length > 0 && value.rules.every((rule) => ids.has(rule.id));
 }
 
@@ -113,10 +128,12 @@ const replacedRules = {
   'PHL_WAGE_TAX_REFUND:phl': ['fr_phl_wage_tax_refund_residency', 'fr_phl_wage_tax_refund_income', 'fr_phl_wage_tax_refund_payment'],
   'TAX_CTC:us': ['fr_tax_ctc_qualifying_child_count', 'fr_tax_ctc_agi_phase_out_ceiling'],
   'LIFELINE:us': ['fr_fed_lifeline_income_135', 'fr_fed_lifeline_adjunct'],
+  // Only the 24-month limit is replaced; the imported income screen still runs.
+  'AR_TANF:ar': ['fr_ar_tanf_state_time_limit'],
 };
 
 export function referenceApplicability(workflow, stateCode) {
-  if ((workflow.calculation === 'energy' && workflow.jurisdiction.toUpperCase() !== stateCode)
+  if ((['energy', 'month-limit'].includes(workflow.calculation) && workflow.jurisdiction.toUpperCase() !== stateCode)
     || (workflow.calculation === 'phl' && stateCode !== 'PA')) return null;
   if (workflow.calculation !== 'lifeline') return workflow.sources;
   const area = lifelineArea(stateCode);
@@ -137,6 +154,9 @@ export function deriveReferenceInputs(workflow, references, facts) {
     if (typeof facts.taxFilingJointly !== 'boolean') return { status: 'missing_facts' };
     const limit = references[0].values[Number(facts.taxFilingJointly)];
     return { status: 'available', facts: { referenceIncomeLimitCents: limit } };
+  }
+  if (workflow.calculation === 'month-limit') {
+    return { status: 'available', facts: { referenceMonthLimit: references[0].values[0] } };
   }
   if (workflow.calculation === 'lifeline-program') {
     return { status: 'available', facts: { referenceApprovalRequired: references[0].values[0] } };

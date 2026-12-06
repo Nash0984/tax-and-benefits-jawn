@@ -41,6 +41,7 @@ const referenceValueCount = {
   'tax-year-state-tax-forgiveness': 1,
   'tax-year-local-wage-tax-withholding-cents': 1,
   'verified-program-participation': 1,
+  'cumulative-months': 1,
 };
 
 function validReference(reference) {

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { inspectPortfolioExpression } from './portfolioExpressions.js';
 import { portfolioFactMetadata } from './portfolioFactSchema.js';
-import { hasReviewedReplacement, REVIEWED_PORTFOLIO_WORKFLOWS } from './portfolioReferenceWorkflows.js';
+import { hasReviewedReplacement, reviewedReplacementRuleIds, REVIEWED_PORTFOLIO_WORKFLOWS } from './portfolioReferenceWorkflows.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 
 const directory = fileURLToPath(new URL('../../rules/portfolio/', import.meta.url));
@@ -29,8 +29,17 @@ export function loadPortfolioCatalog() {
     const fields = new Map();
     const encodings = [];
     const manualRules = [];
+    const replacedRules = [];
     let executionIssue = null;
+    const replacedIds = value.referenceWorkflow ? new Set() : reviewedReplacementRuleIds(value);
+    const replaced = !value.referenceWorkflow && hasReviewedReplacement(value);
     for (const rule of value.rules) {
+      // A reviewed workflow owns this check. Keep the source rule for history,
+      // but do not run it beside the other rules still in force.
+      if (!replaced && replacedIds.has(rule.id)) {
+        replacedRules.push({ key: rule.key, ruleName: rule.ruleName });
+        continue;
+      }
       try {
         const inspected = inspectPortfolioExpression(rule.z3Logic);
         for (const field of inspected.requiredFacts) {
@@ -42,7 +51,6 @@ export function loadPortfolioCatalog() {
     }
     if (!encodings.length) executionIssue = 'This package has no directly executable assertions; source requirements remain available for staff review.';
     if (encodings.length > 30) executionIssue = 'This package needs an explicit bounded execution adapter.';
-    const replaced = !value.referenceWorkflow && hasReviewedReplacement(value);
     if (replaced) executionIssue = 'A reviewed dated workflow replaces this source check. The original source and prior case history remain available.';
     const scopeIssue = sameCode(value.programCode, 'UNMAPPED') || sameCode(value.jurisdictionCode, 'UNMAPPED')
       ? 'Source scope needs an explicit program/jurisdiction mapping; retained for review, not a jurisdiction-specific determination.' : null;
@@ -77,7 +85,7 @@ export function loadPortfolioCatalog() {
       sourceRevision: value.rules[0]?.source.revision ?? null,
       requiredFacts: factDefinitions.sort((a, b) => a.name.localeCompare(b.name)),
       ...(value.referenceWorkflow ? { solverFactNames: [...fields.keys()] } : {}),
-      encodings, manualRules, executionIssue });
+      encodings, manualRules, replacedRules, executionIssue });
   });
   const byId = new Map(packages.map((item) => [item.id, item]));
   cached = Object.freeze({

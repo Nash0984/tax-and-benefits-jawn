@@ -125,6 +125,37 @@ test('federal tax and Lifeline references select independent tax-year and geogra
   await assert.rejects(evaluate(pa, open(pa, 'PHL_WAGE_TAX_REFUND', 'phl', '2026-01-01', wage)), { code: 'program_reference_outside_period' });
 });
 
+test('Arkansas TEA uses the 12-month limit from Act 266 of 2023 and retires only the imported 24-month rule', async (t) => {
+  const { agency } = setup(t);
+  const ar = agency('AR').cases;
+  const months = (tanfCountableMonths) => ({ tanfCountableMonths });
+  const basis = proved(await evaluate(ar, open(ar, 'AR_TANF', 'ar', '2024-04-01', months(12))), [true]);
+  assert.equal(basis.facts.referenceMonthLimit, 12);
+  assert.equal(basis.basis.references[0].id, 'tea-ar-time-limit-act266-v1');
+  assert.match(basis.basis.references[0].authority.citation, /20-76-404\(a\)\(1\)/);
+  proved(await evaluate(ar, open(ar, 'AR_TANF', 'ar', '2026-12-06', months(13))), [false]);
+  await assert.rejects(evaluate(ar, open(ar, 'AR_TANF', 'ar', '2024-03-31', months(1))),
+    { code: 'program_reference_outside_period' });
+  const md = agency('MD').cases;
+  await assert.rejects(evaluate(md, open(md, 'AR_TANF', 'ar', '2026-12-06', months(1))),
+    { code: 'program_reference_jurisdiction_not_supported' });
+
+  const catalog = loadPortfolioCatalog();
+  for (const [id, sha256, lifecycle] of [
+    ['portfolio-90e826cb7571fa74229a737f', 'b493f908adabc46086ea4c2dea0f3311a9cec77de86ab0a0b37f565fb19896ae', 'active'],
+    ['portfolio-159d17c9f1ae2db99e23aeb2', 'b7daa6ce5f1b541314e244421dbce6e9d48234d54528568344be315384f0dcda', 'historical'],
+  ]) {
+    const imported = catalog.get(id);
+    assert.equal(imported.hash, sha256);
+    assert.equal(imported.lifecycleStatus, lifecycle);
+    assert.equal(imported.executionIssue, null);
+    assert.deepEqual(imported.rules.map((rule) => rule.id), ['fr_ar_tanf_state_time_limit', 'fr_ar_tanf_income_17fpl']);
+    assert.deepEqual(imported.encodings.map((rule) => rule.id), ['fr_ar_tanf_income_17fpl']);
+    assert.deepEqual(imported.replacedRules.map((rule) => rule.key), ['083c99b8551a9a730af4c6ab']);
+    assert.ok(imported.requiredFacts.every((field) => field.name !== 'tanfCountableMonths'));
+  }
+});
+
 test('overlaps, tampering, and candidate rows never become a federal or cross-program fallback', async (t) => {
   const md = PROGRAM_REFERENCES.find(({ id }) => id === 'liheap-md-fy27-v1');
   const { agency, referenceStore, platformDb } = setup(t, {

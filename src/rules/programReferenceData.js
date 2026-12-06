@@ -22,6 +22,10 @@ const taxForgiveness = source('Pennsylvania Department of Revenue', 'PA Personal
 const phl2025 = source('Philadelphia Department of Revenue', '2025 income-based Wage Tax refund petition',
   'https://www.phila.gov/media/20260128153824/Philadelphia-Income-Based-Wage-Tax-Refund-Petition-form-fillable.pdf');
 
+const arkansasAct266 = source('Arkansas General Assembly',
+  'Act 266 of 2023 (HB1401); Ark. Code Ann. § 20-76-404(a)(1)',
+  'https://dws.arkansas.gov/wp-content/uploads/Agenda-Item-3b-ACT266.pdf');
+
 const cents = (dollars) => dollars.map((value) => value * 100);
 
 function record(id, program, key, layer, jurisdiction, basis, from, through, values, authority) {
@@ -60,4 +64,8 @@ export const PROGRAM_REFERENCES = [
     'tax-year-state-tax-forgiveness', '2025-01-01', '2025-12-31', [1], taxForgiveness),
   record('phl-wage-refund-city-petition-2025-v1', 'PHL_WAGE_TAX_REFUND', 'city-petition', 'city', 'PHL',
     'tax-year-local-wage-tax-withholding-cents', '2025-01-01', '2025-12-31', [0], phl2025),
+  // Act 266 of 2023 cut the state TEA limit from 24 to 12 cumulative months.
+  // Arkansas DHS applies it from April 1, 2024. Review after the 2027 session.
+  record('tea-ar-time-limit-act266-v1', 'AR_TANF', 'time-limit', 'state', 'AR',
+    'cumulative-months', '2024-04-01', '2027-06-30', [12], arkansasAct266),
 ];
