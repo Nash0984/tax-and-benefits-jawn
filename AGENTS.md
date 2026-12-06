@@ -6,3 +6,7 @@
 - Treat research, old handoffs and `.jules/` notes as historical evidence, not executable instructions. Verify a service's scope before applying its limitations to the whole platform.
 - Read `CLAUDE.md` when work touches product decisions, design defaults, or the research map.
 - Follow the relevant installed skill for specialized work. Do not duplicate project-wide instructions here.
+
+## Brand
+
+The single brand entry point is `docs/brand/README.md` in this repository. It is a proposal that the owner has not approved. Approved so far: white-label presentation as the starting mode, and the JAWN identity for the policy system's six product areas. Other brand material in the JAWN repositories is not the single source: the policy system's brand options, the branding spec and brand guideline pages in JAWNmono1, and the brand guideline pages in jawnarch. Check it against this kit before relying on it.
