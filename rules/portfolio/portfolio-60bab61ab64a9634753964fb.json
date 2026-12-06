@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-60bab61ab64a9634753964fb",
+  "programCode": "AOTC",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_aotc_income_phaseout",
+      "jurisdictionCode": "us",
+      "programCode": "AOTC",
+      "ruleName": "AOTC Income Phase-out (IRC § 25A(d))",
+      "description": "American Opportunity Tax Credit: credit phases out between $80,000–$90,000 MAGI (single) or $160,000–$180,000 (MFJ). Eligible for first 4 years of post-secondary education. Maximum credit $2,500/student (100% × $2k + 25% × $2k). 40% refundable as AOTC refund (up to $1,000/student). TY2024, Rev. Proc. 2024-40.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= annualMAGI 9000000))",
+      "statutoryCitation": "IRC § 25A(b); IRC § 25A(d)(2)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "21d1bf6efef492a461978219",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

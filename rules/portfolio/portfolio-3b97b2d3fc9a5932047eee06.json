@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-3b97b2d3fc9a5932047eee06",
+  "programCode": "mt_tanf",
+  "jurisdictionCode": "mt",
+  "rules": [
+    {
+      "id": "fr_mt_tanf_60_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "mt",
+      "programCode": "mt_tanf",
+      "ruleName": "Montana TANF — Federal 60-Month Lifetime Limit (ARM 37.78.101)",
+      "description": "Montana TANF conforms to the federal 60-month lifetime limit. ARM 37.78.101 applies the federal ceiling (42 USC 608(a)(7)); Montana does not impose a shorter state time limit. Countable TANF months tracked in TEAMS (Montana eligibility system).",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= mtTanfCountableMonths 60))",
+      "statutoryCitation": "ARM 37.78.101; 42 USC 608(a)(7); 45 CFR 264.1",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "04d0755a1ae4ffefe41e8505",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "60919b0ec14c48c8afcf415a51c26908c7f6a3ea454d86d51fdc6550c4172e30"
+      }
+    },
+    {
+      "id": "fr_mt_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "mt",
+      "programCode": "mt_tanf",
+      "ruleName": "Montana TANF — Gross Income Test Against Payment Standard (ARM 37.78.418)",
+      "description": "Montana TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=MT). Source: ARM 37.78.418 (DPHHS). Income limit ≈ 46% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "ARM 37.78.418; ARM 37.78.101; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "dae5e194bfbdd32d9f64a3ff",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "60919b0ec14c48c8afcf415a51c26908c7f6a3ea454d86d51fdc6550c4172e30"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

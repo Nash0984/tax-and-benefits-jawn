@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-58a3c5b4541cb526fe4a8e18",
+  "programCode": "WIC",
+  "jurisdictionCode": "DC",
+  "rules": [
+    {
+      "id": "fr_dc_wic_chip_adjunct_eligibility",
+      "jurisdictionCode": "DC",
+      "programCode": "WIC",
+      "ruleName": "DC WIC CHIP Adjunct Eligibility — DC Healthy Families Enrollment Bypasses Income Test",
+      "description": "DC WIC State Plan and DCMR Title 29 § 6200 extend adjunct WIC income eligibility to households with an active DC Healthy Families enrollment. DC Healthy Families is DC's Title XXI CHIP program, covering children and pregnant women up to 300% FPL who do not qualify for standard Medicaid (DC Healthcare Alliance). When any household member is currently enrolled in DC Healthy Families/CHIP, the household is automatically deemed income-eligible for WIC without a separate income determination — enrollment documentation is accepted in lieu of income verification at DC WIC certification sites. Categorical eligibility (pregnant, breastfeeding, child under 5) must still be established independently under 7 CFR 246.7(b). The Boolean predicate chipEnrolled is injected by the DC state eligibility adapter; when true, wicIncomeEligible is forced true regardless of gross income. due_process_trace: 42 U.S.C. § 1397aa (CHIP enabling statute); DCMR Title 29 § 6200. Z3 implication pattern: (assert (=> chipEnrolled wicIncomeEligible)).",
+      "eligibilityDomain": "income",
+      "ruleType": "adjunct_eligibility",
+      "z3Logic": "(assert (=> chipEnrolled wicIncomeEligible))",
+      "statutoryCitation": "DCMR Title 29 § 6200; DC WIC State Plan; 7 CFR 246.7(d)(2)(vi); 42 U.S.C. § 1397aa",
+      "sourceExports": [
+        "WIC_CHIP_ADJUNCT_RULE_DC",
+        "WIC_EXECUTABLE_RULES"
+      ],
+      "key": "f9ea7ef10bb658e7913cfd1d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/wicRules.ts",
+        "sha256": "179db15e9a71f98918102560310c5daf1fc30d6e07bd4cbdc814348ec0069a2e"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-8fe2de9e019e6bd96f169646",
+  "programCode": "TAX_SAVERS_CREDIT",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_tax_savers_credit_agi_ceiling",
+      "jurisdictionCode": "us",
+      "programCode": "TAX_SAVERS_CREDIT",
+      "ruleName": "Retirement Savings Contributions Credit AGI Ceiling (IRC § 25B(b)(1)) — MFJ $79,000",
+      "description": "Saver's Credit (Retirement Savings Contributions Credit): AGI must not exceed $39,500 for single filers, $59,250 for heads of household, or $79,000 for married filing jointly (TY2025, Rev. Proc. 2024-40, § 3.13). The credit rate (10%, 20%, or 50%) depends on filing status and AGI tier. This rule encodes the MFJ ceiling (widest federal limit) in integer cents (7,900,000). Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= adjustedGrossIncome 7900000))",
+      "statutoryCitation": "IRC § 25B(b)(1); Rev. Proc. 2024-40, § 3.13",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "eb64b78ef8939b20f24675fc",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_tax_savers_credit_filer_age",
+      "jurisdictionCode": "us",
+      "programCode": "TAX_SAVERS_CREDIT",
+      "ruleName": "Retirement Savings Contributions Credit Filer Age ≥ 18 (IRC § 25B(c))",
+      "description": "Saver's Credit: the filer must be at least 18 years old at the close of the taxable year. Full-time students and individuals who can be claimed as a dependent on another return are also excluded (IRC § 25B(c)(2)) — those checks are enforced in the calculator layer. Variable: filerAge (integer years, lowercased from FilerAge predicate asserted by createTaxAssertions).",
+      "eligibilityDomain": "eligibility",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= filerAge 18))",
+      "statutoryCitation": "IRC § 25B(c)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "a7d3c2fd30df7ee9d5bd3e86",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

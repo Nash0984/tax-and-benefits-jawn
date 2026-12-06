@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-b17affca649fd0e0b4458c9f",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "va",
+  "rules": [
+    {
+      "id": "fr_va_liheap_60smi",
+      "jurisdictionCode": "va",
+      "programCode": "LIHEAP",
+      "ruleName": "VA LIHEAP Income Test — 60% State Median Income (Va. Code Ann. § 63.2-805)",
+      "description": "Virginia Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 Virginia State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. § 8624(b)(2)); Virginia has adopted the 60% SMI alternative per Va. Code Ann. § 63.2-805 and the VDSS LIHEAP State Plan CY2025. Virginia SMI runs approximately 19% above the national CCDF baseline (see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_VA). The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents ≤ 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Benefit amounts vary by fuel type and heating/cooling need.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 grossIncomeCents) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "Va. Code Ann. § 63.2-805; VDSS LIHEAP State Plan CY2025; 42 U.S.C. § 8624",
+      "sourceExports": [
+        "STATE_ENERGY_VA_LIHEAP_RULES"
+      ],
+      "key": "a4b55225daf241395b8642f8",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-va-liheap.rules.ts",
+        "sha256": "7221ffc030f175a60bb12f69ddc3c6de8a4e9afcb24c1d7f315f93be368ecf51"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

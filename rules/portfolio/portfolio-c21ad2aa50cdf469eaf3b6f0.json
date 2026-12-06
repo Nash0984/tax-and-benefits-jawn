@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-c21ad2aa50cdf469eaf3b6f0",
+  "programCode": "wv_tanf",
+  "jurisdictionCode": "wv",
+  "rules": [
+    {
+      "id": "fr_wv_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "wv",
+      "programCode": "wv_tanf",
+      "ruleName": "WV WORKS — 60-Month Federal Lifetime Limit (W. Va. Code § 9-9-1)",
+      "description": "WV WORKS (TANF) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.1(a)(1)). West Virginia does not impose a shorter state-funded time limit beyond the 60-month ceiling.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "W. Va. Code § 9-9-1; W. Va. Code R. § 78-6-2; 45 CFR 264.1(a)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "WV_AXIOMS"
+      ],
+      "key": "91c61fe46d21398e250d949e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/wv.rules.ts",
+        "sha256": "e6b8e2f11b41a727b6c67e5eaea4a1400f1b6b7c3305df20b486acb43dc0e28b"
+      }
+    },
+    {
+      "id": "fr_wv_tanf_income_35fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "wv",
+      "programCode": "wv_tanf",
+      "ruleName": "WV WORKS — Income Screen (~35% FPL; W. Va. Code R. § 78-6-2)",
+      "description": "WV WORKS (TANF) income ceiling: gross monthly income must not exceed approximately 35% of the Federal Poverty Level per the West Virginia income need standard. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 35 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 35 federalPovertyLevel)))",
+      "statutoryCitation": "W. Va. Code § 9-9-1; W. Va. Code R. § 78-6-2; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "WV_AXIOMS"
+      ],
+      "key": "0131bd0901c71fbf5706892a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/wv.rules.ts",
+        "sha256": "e6b8e2f11b41a727b6c67e5eaea4a1400f1b6b7c3305df20b486acb43dc0e28b"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

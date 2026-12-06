@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-22ffd8eee96937fb8be1610d",
+  "programCode": "wa_chip",
+  "jurisdictionCode": "wa",
+  "rules": [
+    {
+      "id": "fr_wa_chip_income_312fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "wa",
+      "programCode": "wa_chip",
+      "ruleName": "Washington Apple Health for Kids — CHIP Income Test (312% FPL; RCW § 74.09.470)",
+      "description": "Washington Apple Health for Kids (CHIP) covers children under 19 in households with income up to 312% of the Federal Poverty Level per the Washington CHIP State Plan. This is among the most generous CHIP ceilings nationally. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 312 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 312 federalPovertyLevel)))",
+      "statutoryCitation": "RCW § 74.09.470; 42 CFR § 457.310; 42 U.S.C. § 1397bb(b)(1)(B)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_WA_CHIP_RULES"
+      ],
+      "key": "7cadfd1cf66fcc9db7710005",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-wa-chip.rules.ts",
+        "sha256": "b384d656aa7bb2bd293d19119f781b50e0ffcb69ba85d9c30aee20a4719c7c1f"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

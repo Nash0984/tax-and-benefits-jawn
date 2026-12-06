@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-e7f8cce65c2d9289d165c667",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "ca",
+  "rules": [
+    {
+      "id": "fr_ca_liheap_60smi",
+      "jurisdictionCode": "ca",
+      "programCode": "LIHEAP",
+      "ruleName": "CA LIHEAP Income Test — 60% State Median Income (Cal. Health & Safety Code § 50710)",
+      "description": "California Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 California State Median Income (SMI) for the household size. The CA Department of Community Services and Development (CSD) LIHEAP Income Eligibility page (csd.ca.gov, 2026 program year) confirms income limits at 60% SMI, cross-referenced against the HHS ACF FFY2026 CA 60% SMI table. California has adopted the 60% SMI alternative per Cal. Health & Safety Code § 50710 and the CA CSD LIHEAP State Plan CY2025, consistent with 42 U.S.C. § 8624(b)(2). California SMI runs approximately 26% above the national CCDF baseline (HH4 100% SMI: $10,679/month; see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_CA). Cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents ≤ 60 * smiMonthlyCents. Both variables in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 grossIncomeCents) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "Cal. Health & Safety Code § 50710; CA CSD LIHEAP State Plan CY2025; 42 U.S.C. § 8624",
+      "sourceExports": [
+        "STATE_ENERGY_CA_LIHEAP_RULES"
+      ],
+      "key": "369eff38f7af058f6771be6f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ca-liheap.rules.ts",
+        "sha256": "37c383c56f68ed85b9f69e9f6af68f171a156746f13c4521d9fcdfe582037a3c"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

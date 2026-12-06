@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-498e62f2a61ccef22b8309e3",
+  "programCode": "or_medicaid",
+  "jurisdictionCode": "or",
+  "rules": [
+    {
+      "id": "fr_or_medicaid_magi_138fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "or",
+      "programCode": "or_medicaid",
+      "ruleName": "Oregon Health Plan — MAGI Income Test (138% FPL; ORS 414.025)",
+      "description": "Oregon Health Plan (Medicaid) ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults 19-64. Oregon adopted full ACA Medicaid expansion in 2014. The 5% income disregard is folded into the 138% threshold per CMS guidance. Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 138 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "ORS 414.025; OAR 410-200-0015; 42 CFR 435.603(d)(3)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "OR_AXIOMS"
+      ],
+      "key": "991e80f88a4c15eb8d1d9f8c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/or.rules.ts",
+        "sha256": "3f6f9431f0c7c3b68eb8c3792184bf07c234520882e0113946c690b6f198dc00"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

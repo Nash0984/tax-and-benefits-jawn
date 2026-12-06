@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-4382c6fd8913d154c4c7f064",
+  "programCode": "SNAP",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_snap_state_cost_sharing_hr1",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP State Administrative Cost-Sharing — H.R. 1 (P.L. 119-21 § 10103)",
+      "description": "H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 § 10103, eff. Oct. 1, 2026) increases the required state share of SNAP administrative costs. Federal financial participation (FFP) for state administrative costs is reduced; the maximum state cost-share is capped at 75% of total allowable SNAP administrative expenditures under 7 CFR 277.4. Expressed in basis points: state administrative cost share must not exceed 7500 bps (75%).",
+      "eligibilityDomain": "administration",
+      "ruleType": "cost_sharing",
+      "z3Logic": "(assert (<= stateAdminCostShareBps 7500))",
+      "statutoryCitation": "7 U.S.C. § 2025(a) as amended; P.L. 119-21 § 10103; 7 CFR 277.4",
+      "effectiveDate": "2026-10-01",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "68c4ca5ef5455e74405a34ad",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_snap_work_verification_hr1",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP Enhanced Work-Hour Verification — States with Payment Error Rate ≥ 6%",
+      "description": "H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 § 10104, eff. Oct. 1, 2026) mandates enhanced work-hour verification for any state whose annual SNAP combined payment error rate equals or exceeds 6.0% (600 basis points). States must remain below this threshold (600 bps) to avoid triggering corrective action under 7 CFR 275.16 and fiscal sanctions under 7 U.S.C. § 2025(c). Z3 compliance assertion: statePaymentErrorRateBps ≤ 600.",
+      "eligibilityDomain": "work_requirements",
+      "ruleType": "verification_requirement",
+      "z3Logic": "(assert (<= statePaymentErrorRateBps 600))",
+      "statutoryCitation": "7 U.S.C. § 2025(c) as amended; P.L. 119-21 § 10104; 7 CFR 275.16; 7 CFR 273.24(b)",
+      "effectiveDate": "2026-10-01",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "31c395f2389f173bd625f78a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-867003cc701924215d6e02ca",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "ny",
+  "rules": [
+    {
+      "id": "fr_ny_liheap_60smi",
+      "jurisdictionCode": "ny",
+      "programCode": "LIHEAP",
+      "ruleName": "NY HEAP Income Test — 60% State Median Income (N.Y. Soc. Serv. Law § 97)",
+      "description": "New York Home Energy Assistance Program (HEAP/LIHEAP): household gross income must not exceed 60% of the CY2025 New York State Median Income (SMI) for the household size. The NY Office of Temporary and Disability Assistance (OTDA) HEAP 2025-2026 Monthly Income Limits page (otda.ny.gov/programs/heap) publishes official income caps equal to 60% SMI. The LIHEAP Clearinghouse profile for NY confirms \"60% State Median Income\" as New York's HEAP eligibility basis. New York has adopted the 60% SMI alternative per N.Y. Soc. Serv. Law § 97, 18 NYCRR Part 393, and the NY OTDA HEAP State Plan CY2025, consistent with 42 U.S.C. § 8624(b)(2). New York SMI runs approximately 31% above the national CCDF baseline (HH4 100% SMI: $11,134/month; see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_NY). Cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents ≤ 60 * smiMonthlyCents. Both variables in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 grossIncomeCents) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "N.Y. Soc. Serv. Law § 97; 18 NYCRR Part 393; NY OTDA HEAP State Plan CY2025; 42 U.S.C. § 8624",
+      "sourceExports": [
+        "STATE_ENERGY_NY_LIHEAP_RULES"
+      ],
+      "key": "f89f16e07641f21261507853",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ny-liheap.rules.ts",
+        "sha256": "a6f122f91dff32676510c5b66e118118bb85b1dcb6790505bc530ccde0d16b85"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

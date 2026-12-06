@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-4ac8dcc6ec7a9e00ff2034f9",
+  "programCode": "ga_snap",
+  "jurisdictionCode": "ga",
+  "rules": [
+    {
+      "id": "fr_ga_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ga",
+      "programCode": "ga_snap",
+      "ruleName": "Georgia SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "Georgia SNAP net monthly income (after standard, earned income, shelter, and other deductions) must not exceed 100% of the Federal Poverty Level. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); 7 U.S.C. § 2014(e)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_GA_SNAP_VARIANT_2_RULES"
+      ],
+      "key": "7b3e17eca645c1930208f96b",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ga-snap-variant-2.rules.ts",
+        "sha256": "35808f6a6b0204e183bf6003d44178d717513431dc261d1abefaca43eaa0ef77"
+      }
+    },
+    {
+      "id": "fr_ga_snap_gross_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ga",
+      "programCode": "ga_snap",
+      "ruleName": "Georgia SNAP — Standard 130% FPL Gross Income Test (7 CFR 273.9)",
+      "description": "Georgia SNAP uses the standard federal 130% FPL gross income test — no BBCE waiver. Georgia has not elected Broad-Based Categorical Eligibility. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.9(a); 7 U.S.C. § 2014(c)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_GA_SNAP_RULES"
+      ],
+      "key": "455219f93630860404cbf69e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ga-snap.rules.ts",
+        "sha256": "9dac0ff8eada6b33609db083516536ff9ecc58e86f2af6eb491664f5296529f9"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-1bdb3d328878ff3c2b28603f",
+  "programCode": "COOK_HOMEOWNER_EXEMPTION",
+  "jurisdictionCode": "cook",
+  "rules": [
+    {
+      "id": "fr_cook_homeowner_exemption_eligibility",
+      "tenantId": "us",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_HOMEOWNER_EXEMPTION",
+      "ruleName": "Cook County Homeowner Exemption — Owner-Occupancy Test (35 ILCS 200/15-175)",
+      "description": "Cook County Homeowner Exemption reduces the equalized assessed value (EAV) of an owner-occupied primary residence by $10,000, lowering the property tax bill. Eligibility requires both: (1) applicant is the homeowner of record, and (2) the property is the applicant's primary residence as of January 1 of the tax year. Administered by the Cook County Assessor's Office. No income test applies. The Z3 boolean conjunction asserts both conditions simultaneously.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (and isHomeowner isPrimaryResidence))",
+      "statutoryCitation": "35 ILCS 200/15-175",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CHI_AXIOMS"
+      ],
+      "key": "1fa1437315e02a2da74a62fc",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi.rules.ts",
+        "sha256": "4067499b62cf3d8057cffb68c57769507952830aa55c862a15278ee9db88aa28"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-32cf8493d25359254a97f882",
+  "programCode": "ny_tanf",
+  "jurisdictionCode": "ny",
+  "rules": [
+    {
+      "id": "fr_ny_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ny",
+      "programCode": "ny_tanf",
+      "ruleName": "New York Family Assistance — 60-Month Federal Lifetime Limit (NY SSL § 349-w)",
+      "description": "New York Family Assistance (NY state TANF program) countable months of TANF-funded cash assistance must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.1(a)(1); 42 U.S.C. § 608(a)(7)). NY SSL § 349-w codifies the 60-month limit in state law. NY does not provide a state-funded extension beyond 60 months for the Family Assistance category. NYC Safety Net Assistance (SNA) administered by NycRulesEngine is a separate program not subject to this limit.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "NY SSL § 349-w; NY SSL §§ 349–358; 18 NYCRR § 370.2; 45 CFR 264.1(a)(1); 42 U.S.C. § 608(a)(7)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NY_AXIOMS"
+      ],
+      "key": "d48043d70d05cf2179fd08a0",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ny.rules.ts",
+        "sha256": "1b9cc738e5766da4e6ee89e068d9365224cb10bde2486778e785a2cfea0da946"
+      }
+    },
+    {
+      "id": "fr_ny_tanf_income_38fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ny",
+      "programCode": "ny_tanf",
+      "ruleName": "New York Family Assistance — Gross Income Screen (~38% FPL; NY OTDA Payment Standard; 18 NYCRR § 370)",
+      "description": "New York Family Assistance income ceiling: gross monthly income must not exceed the NY OTDA-published payment standard, which for the \"Rest of State\" (upstate social services districts, excluding NYC) is approximately $789/month for a household of 3 (NY OTDA FY2025 payment standard table). This corresponds to approximately 38% of the Federal Poverty Level for a household of 3 ($2,072/month at 100% FPL for a 3-person household in 2025). NY Family Assistance grants are differential payments: benefit = payment_standard – income. Income at or above the payment standard produces zero benefit and categorical ineligibility. DB-backed at runtime (ADR-010 fail-closed). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 38 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 38 federalPovertyLevel)))",
+      "statutoryCitation": "NY SSL §§ 349–358; 18 NYCRR § 370; NY OTDA FY2025 Payment Standard Table; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NY_AXIOMS"
+      ],
+      "key": "fbaba483b88705ebeccbcba6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ny.rules.ts",
+        "sha256": "1b9cc738e5766da4e6ee89e068d9365224cb10bde2486778e785a2cfea0da946"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

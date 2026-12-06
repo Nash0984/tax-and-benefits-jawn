@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-5dc9e8a751d4ab45b7089b4a",
+  "programCode": "ccdf_co",
+  "jurisdictionCode": "co",
+  "rules": [
+    {
+      "id": "fr_co_ccdf_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "co",
+      "programCode": "ccdf_co",
+      "ruleName": "CO CCDF Income Test — 185% FPL @needs-research (9 CCR 2503-9)",
+      "description": "Colorado Child Care Assistance Program (CCAP/CCDF): household gross monthly income estimated at not exceeding 185% of the Federal Poverty Level for the household size. @needs-research — verify against direct CO CDHS CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "9 CCR 2503-9; CO CDHS CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_CO_CCDF_RULES"
+      ],
+      "key": "250eb53d430dbd09b6c64ce1",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-co-ccdf.rules.ts",
+        "sha256": "126c70c1c2497daecf3572adcf39361f7b243ec5e2e9d93469083ed2d1a44232"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

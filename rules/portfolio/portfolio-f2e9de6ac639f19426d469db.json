@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-f2e9de6ac639f19426d469db",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "ga",
+  "rules": [
+    {
+      "id": "fr_ga_liheap_60smi",
+      "tenantId": "us",
+      "jurisdictionCode": "ga",
+      "programCode": "LIHEAP",
+      "ruleName": "GA LIHEAP Income Test — 60% State Median Income (GA DHS LIHEAP State Plan CY2025; OCGA § 49-4-19)",
+      "description": "Georgia Low Income Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Georgia State Median Income (SMI) for the household size. Georgia DFCS adopted the 60% SMI alternative per GA DHS LIHEAP State Plan CY2025 and OCGA § 49-4-19, consistent with 42 U.S.C. § 8624(b)(2). Cooling assistance is more relevant than heating given the Georgia climate. County-level Community Action Agencies administer locally. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 60 × smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 → FULL by Task #6294.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "GA DHS LIHEAP State Plan CY2025; OCGA § 49-4-19; 42 U.S.C. § 8624(b)(2)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_GA_LIHEAP_RULES"
+      ],
+      "key": "6e025514287753edad69259c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ga-liheap.rules.ts",
+        "sha256": "3dc33069e197f577f6df98b6254148399335252d74d1bd14638a4aba4613460d"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

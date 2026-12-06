@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-e78f87db6e2756364a34594c",
+  "programCode": "CCDF",
+  "jurisdictionCode": "tn",
+  "rules": [
+    {
+      "id": "fr_tn_ccdf_85smi_full",
+      "tenantId": "us",
+      "jurisdictionCode": "tn",
+      "programCode": "CCDF",
+      "ruleName": "TN CCDF Income Test — 85% SMI (Tenn. Code Ann. § 71-3-501; TN DHS CCDF State Plan FY2024-2025)",
+      "description": "Tennessee Child Care Certificate Program (CCDF): household gross monthly income must not exceed 85% of the CY2025 Tennessee State Median Income (SMI) for the household size. Source-verified against Tenn. Code Ann. § 71-3-501 and the TN DHS CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). TN adopts the 85% SMI federal ceiling. TN DHS administers through county offices; priority given to TANF families. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 85 × stateMedianIncome. stateMedianIncome is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_tn_ccdf_85smi) → FULL by Task #6303.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 85 stateMedianIncome)))",
+      "statutoryCitation": "Tenn. Code Ann. § 71-3-501; TN DHS Child Care Certificate Program CCDF State Plan FY2024-2025; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_TN_CCDF_VARIANT_2_RULES"
+      ],
+      "key": "59c6515179cc74bbfa0ddc92",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-tn-ccdf-variant-2.rules.ts",
+        "sha256": "048968c620f5a5e7fd206549015db6668954f827f0d1fbd453bafde6e6a44eda"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

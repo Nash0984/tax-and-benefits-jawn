@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-e3747e6eb82aaaa16c2b0cef",
+  "programCode": "ar_snap",
+  "jurisdictionCode": "ar",
+  "rules": [
+    {
+      "id": "fr_ar_snap_gross_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ar",
+      "programCode": "ar_snap",
+      "ruleName": "Arkansas SNAP — Gross Income Test (130% FPL; 7 CFR 273.9(a)(1)(i))",
+      "description": "Arkansas SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Arkansas conforms to the federal gross income standard (7 CFR 273.9(a)(1)(i)) without broad-based categorical eligibility. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.9(a)(1)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AR_AXIOMS"
+      ],
+      "key": "aef2b1b6caa5ec04a6332986",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ar.rules.ts",
+        "sha256": "8f9bc33b0edfd01ced1479495769e183334c40b77c3d581c28faff86ee453c62"
+      }
+    },
+    {
+      "id": "fr_ar_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ar",
+      "programCode": "ar_snap",
+      "ruleName": "Arkansas SNAP — Resource Limit (7 CFR 273.8(b))",
+      "description": "Arkansas SNAP liquid and countable resources must not exceed the federal resource limit for the fiscal year: $3,000 for standard households and $4,500 for households with an elderly (60 or older) or disabled member in FY 2026 (USDA FNS FY 2026 COLA memo). AR does not operate BBCE, so the resource test applies. The applicable limit is bound from the dated policy parameters as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "7 CFR 273.8(b)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AR_AXIOMS"
+      ],
+      "key": "faa0cfad5696a29e3b5a53b9",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ar.rules.ts",
+        "sha256": "8f9bc33b0edfd01ced1479495769e183334c40b77c3d581c28faff86ee453c62"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-dbbc607749cc8bc7266250d0",
+  "programCode": "va_medicaid",
+  "jurisdictionCode": "va",
+  "rules": [
+    {
+      "id": "fr_va_medicaid_magi_138fpl",
+      "jurisdictionCode": "va",
+      "programCode": "va_medicaid",
+      "ruleName": "Virginia Medicaid — MAGI Income Test (138% FPL; 12VAC30-10-150)",
+      "description": "Virginia Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome ≤ 138 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "12VAC30-10-150; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
+      "sourceExports": [
+        "STATE_ENERGY_VA_MEDICAID_RULES"
+      ],
+      "key": "3d91bbeba1a2e7f4f652b0dd",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-va-medicaid.rules.ts",
+        "sha256": "ee2f5acf4bb82b4006a90079e53e5a66142554713f4ba8c7a615ef2eb8b0fb4a"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

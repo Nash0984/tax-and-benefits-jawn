@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-53b6c0e62f8726db57658fe5",
+  "programCode": "de_snap",
+  "jurisdictionCode": "de",
+  "rules": [
+    {
+      "id": "fr_de_snap_gross_income_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "de",
+      "programCode": "de_snap",
+      "ruleName": "Delaware SNAP — Gross Income Test (200% FPL BBCE; 16 Del. Admin. Code 3000 § 8)",
+      "description": "Delaware SNAP gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 200% of the Federal Poverty Level. Delaware expanded the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "16 Del. Admin. Code 3000 § 8; 7 CFR 273.10(e)(1)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "DE_AXIOMS"
+      ],
+      "key": "1a84ea27bba12ecc6a2a89b7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/de.rules.ts",
+        "sha256": "8ff51a66112ab3324590a960f1442de541b830c13fed723bf90ee924cd69441b"
+      }
+    },
+    {
+      "id": "fr_de_snap_resource_waived_bbce",
+      "tenantId": "us",
+      "jurisdictionCode": "de",
+      "programCode": "de_snap",
+      "ruleName": "Delaware SNAP — Resource Test Waived under BBCE",
+      "description": "Delaware SNAP BBCE policy waives the standard resource test for households with income at or below 200% FPL. Encoded as a formal axiom for audit completeness.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert true)",
+      "statutoryCitation": "16 Del. Admin. Code 3000 § 8; 7 CFR 273.2(j)(2)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "DE_AXIOMS"
+      ],
+      "key": "f77826d4e327510e9a882f20",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/de.rules.ts",
+        "sha256": "8ff51a66112ab3324590a960f1442de541b830c13fed723bf90ee924cd69441b"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

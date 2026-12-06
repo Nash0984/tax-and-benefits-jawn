@@ -175,6 +175,15 @@ test('Arkansas TEA uses the 12-month limit from Act 266 of 2023 and the flat $51
     assert.match(imported.executionIssue, /reviewed dated workflow replaces/);
     assert.deepEqual(imported.rules.map((rule) => rule.id), ['fr_ar_tanf_state_time_limit', 'fr_ar_tanf_income_17fpl']);
   }
+  // The corrected rules imported from jawnarch 0acce59 stay behind the reviewed workflows too.
+  const reimported = catalog.list().filter((item) => !item.usesVerifiedReferences
+    && item.programCode === 'ar_tanf' && catalog.manifest.currentPackageIds.includes(item.id));
+  assert.deepEqual(reimported.flatMap((item) => item.rules.map((rule) => rule.id)).sort(),
+    ['fr_ar_tanf_income_eligibility_standard', 'fr_ar_tanf_state_time_limit']);
+  for (const item of reimported) {
+    assert.equal(item.lifecycleStatus, 'replaced');
+    assert.equal(item.current, false);
+  }
 });
 
 test('overlaps, tampering, and candidate rows never become a federal or cross-program fallback', async (t) => {

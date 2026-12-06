@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0b397423ed925d32f0848a6b",
+  "programCode": "de_medicaid",
+  "jurisdictionCode": "de",
+  "rules": [
+    {
+      "id": "fr_de_medicaid_magi_138fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "de",
+      "programCode": "de_medicaid",
+      "ruleName": "Delaware Medicaid — MAGI Income Test (138% FPL; 16 Del. Admin. Code 20110)",
+      "description": "Delaware Diamond State Health Plan Plus (Medicaid) ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level. Delaware adopted full ACA Medicaid expansion in 2014. The 5% income disregard is folded into the 138% threshold per CMS guidance. Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 138 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "16 Del. Admin. Code 20110; 31 Del. C. § 503; 42 CFR 435.603(d)(3)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "DE_AXIOMS"
+      ],
+      "key": "79eb98a526356f11ed6df7d7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/de.rules.ts",
+        "sha256": "8ff51a66112ab3324590a960f1442de541b830c13fed723bf90ee924cd69441b"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

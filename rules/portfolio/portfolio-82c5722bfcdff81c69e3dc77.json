@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-82c5722bfcdff81c69e3dc77",
+  "programCode": "ok_snap",
+  "jurisdictionCode": "ok",
+  "rules": [
+    {
+      "id": "fr_ok_snap_gross_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ok",
+      "programCode": "ok_snap",
+      "ruleName": "Oklahoma SNAP — Gross Income Test (130% FPL; OAC 340:50-7-29; No BBCE)",
+      "description": "Oklahoma SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Oklahoma conforms to the federal gross income standard (7 CFR 273.10(e)(1)(i)) without Broad-Based Categorical Eligibility. The resource test applies ($3,000 standard / $4,500 elderly-or-disabled; see fr_ok_snap_resource_limit). Authority: OAC 340:50-7-29; Oklahoma DHS SNAP Policy Manual. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "OAC 340:50-7-29; 7 CFR 273.10(e)(1)(i); 7 CFR 273.9",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "OK_AXIOMS"
+      ],
+      "key": "c57b9372eec910ea9366af2a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ok.rules.ts",
+        "sha256": "5cff200defb95be445ab4cffe9ff146c2da43afd3c0ebe9937de11a8907b176c"
+      }
+    },
+    {
+      "id": "fr_ok_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ok",
+      "programCode": "ok_snap",
+      "ruleName": "Oklahoma SNAP — Resource Limit ($3,000; OAC 340:50-7-29; 7 CFR 273.8(b)(1))",
+      "description": "Oklahoma SNAP countable liquid and non-liquid resources must not exceed $3,000 for standard households (integer cents: 300000). Households with an elderly (≥60) or disabled member qualify for the $4,500 limit (450000 cents) per 7 CFR 273.8(b)(2). Oklahoma does not operate BBCE, so the federal resource test applies. Value encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "OAC 340:50-7-29; 7 CFR 273.8(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "OK_AXIOMS"
+      ],
+      "key": "8db37d71726afc46a25699cd",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ok.rules.ts",
+        "sha256": "5cff200defb95be445ab4cffe9ff146c2da43afd3c0ebe9937de11a8907b176c"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

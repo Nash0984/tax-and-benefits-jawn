@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0ecb520634e5b84e1f78b428",
+  "programCode": "ccdf_oh",
+  "jurisdictionCode": "oh",
+  "rules": [
+    {
+      "id": "fr_oh_ccdf_145fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "oh",
+      "programCode": "ccdf_oh",
+      "ruleName": "OH CCDF Income Test — 145% FPL @source-cited (OAC § 5101:2-16-41)",
+      "description": "Ohio Child Care Assistance Program (CCDF): household gross monthly income must not exceed 145% of the Federal Poverty Level for the household size. @source-cited — derived from OAC § 5101:2-16-41 and the OH ODJFS CCDF State Plan FY2024-2025. County DJFS offices administer locally. Verify FY2026 ODJFS schedule. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 145 × federalPovertyLevel (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 145 federalPovertyLevel)))",
+      "statutoryCitation": "OAC § 5101:2-16-41; OH ODJFS CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_OH_CCDF_RULES"
+      ],
+      "key": "65e4505b49f1aa1473ee05f3",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-oh-ccdf.rules.ts",
+        "sha256": "1798e0bd8c48b179313be682a9eaf80eef0f510eb9d3aa5229148b7ce1cbf87d"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

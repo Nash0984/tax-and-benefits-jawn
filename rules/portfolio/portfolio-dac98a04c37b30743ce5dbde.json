@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-dac98a04c37b30743ce5dbde",
+  "programCode": "nc_medicaid",
+  "jurisdictionCode": "nc",
+  "rules": [
+    {
+      "id": "fr_nc_medicaid_magi_138fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nc",
+      "programCode": "nc_medicaid",
+      "ruleName": "North Carolina Medicaid Expansion — MAGI Income Test (138% FPL; S.L. 2023-7)",
+      "description": "North Carolina Medicaid expansion (effective October 1, 2023 per S.L. 2023-7): adults 19-64 are eligible at ≤138% FPL MAGI. The 5% income disregard is folded into the 138% threshold per CMS guidance (42 CFR 435.603(d)(3)). Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 138 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "NCGS § 108A-54.3B; S.L. 2023-7; 42 CFR 435.603(d)(3)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NC_AXIOMS"
+      ],
+      "key": "d8d93801c5af47591f0c28d7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/nc.rules.ts",
+        "sha256": "6f0ea20708de9da6fb052d349ea776631e3c751dad2fa9cb2187a95166c736b8"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

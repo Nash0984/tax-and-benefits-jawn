@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-8901fb4a8650250bd9faed08",
+  "programCode": "ccdf_az",
+  "jurisdictionCode": "az",
+  "rules": [
+    {
+      "id": "fr_az_ccdf_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "ccdf_az",
+      "ruleName": "AZ CCDF Income Test — 100% FPL @needs-research (A.R.S. § 46-803) [MOST RESTRICTIVE]",
+      "description": "Arizona Child Care Assistance (CCDF): household gross monthly income estimated at not exceeding 100% of the Federal Poverty Level for the household size. AZ has the most restrictive CCDF income threshold among all 24 JAWN-configured jurisdictions — significantly below the 85% SMI federal ceiling. @needs-research — verify against direct AZ DES CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 100 × federalPovertyLevel (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "A.R.S. § 46-803; AZ DES CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_AZ_CCDF_RULES"
+      ],
+      "key": "c6be31fb75591ab81189d93a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-az-ccdf.rules.ts",
+        "sha256": "fe0dd35e430bc2eb444eb566d87e41711fd898698fecc77fb43aac33290fc2fe"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

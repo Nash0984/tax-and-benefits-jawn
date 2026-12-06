@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-1a450cb9927e5350bb06adab",
+  "programCode": "ccdf_nc",
+  "jurisdictionCode": "nc",
+  "rules": [
+    {
+      "id": "fr_nc_ccdf_75smi",
+      "tenantId": "us",
+      "jurisdictionCode": "nc",
+      "programCode": "ccdf_nc",
+      "ruleName": "NC CCDF Income Test — 75% SMI @needs-research (NCGS § 110-85)",
+      "description": "North Carolina Child Care Subsidy (CCDF): household gross monthly income estimated at not exceeding 75% of the CY2025 North Carolina State Median Income (SMI) for the household size. @needs-research — verify against direct NC DCDEE CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 75 × stateMedianIncome (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 75 stateMedianIncome)))",
+      "statutoryCitation": "NCGS § 110-85; NC DCDEE CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_NC_CCDF_RULES"
+      ],
+      "key": "4bc0f72120bcc8b58322e1b1",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nc-ccdf.rules.ts",
+        "sha256": "bbdd0b9d70bbef32a1062ecb69d24fd27662c19fa5dcd163adba2b6791e6f2a5"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

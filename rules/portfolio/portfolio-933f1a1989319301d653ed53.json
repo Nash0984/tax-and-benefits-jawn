@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-933f1a1989319301d653ed53",
+  "programCode": "WIC",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_wic_income_185",
+      "jurisdictionCode": "us",
+      "programCode": "WIC",
+      "ruleName": "WIC Gross Income Test — 185% FPL",
+      "description": "Household gross income must not exceed 185% of the federal poverty level. Program covers pregnant women, breastfeeding women up to 1 year postpartum, non-breastfeeding women up to 6 months postpartum, infants, and children up to age 5. Households enrolled in SNAP, TANF, or Medicaid bypass this income test entirely under the adjunct eligibility rule — see fr_fed_wic_adjunct_eligibility (7 CFR 246.7(d)(2)(vi)(A)(1)-(3)); gap W-1 resolved by Task #3743.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 246.7(d)(1); 42 U.S.C. § 1786(b)(1)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "41e60c575f1e4f05d286ee56",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

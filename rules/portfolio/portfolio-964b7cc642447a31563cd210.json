@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-964b7cc642447a31563cd210",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "fl",
+  "rules": [
+    {
+      "id": "fr_fl_liheap_150fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "fl",
+      "programCode": "LIHEAP",
+      "ruleName": "FL LIHEAP Income Test — 150% FPL (FL DCF LIHEAP State Plan CY2025)",
+      "description": "Florida Low Income Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. Florida uses the federal-ceiling approach (150% FPL per 42 U.S.C. § 8624(b)(2)) rather than 60% SMI. DCF administers the program through county-level Community Action Agencies. Cooling assistance is more prominent than heating due to Florida's climate. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 150 × federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 → FULL by Task #6231.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 150 federalPovertyLevel)))",
+      "statutoryCitation": "FL DCF LIHEAP State Plan CY2025; 45 CFR 96.85; 42 U.S.C. § 8624(b)(2)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_FL_LIHEAP_RULES"
+      ],
+      "key": "b35fb145e5248eb2a3f80b35",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-fl-liheap.rules.ts",
+        "sha256": "fe891962aa0ab0a43ee7202333a72f669efedb6f23658c1b1aa454d94d6bbfdc"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

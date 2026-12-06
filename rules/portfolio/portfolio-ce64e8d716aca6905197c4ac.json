@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-ce64e8d716aca6905197c4ac",
+  "programCode": "mi_snap",
+  "jurisdictionCode": "mi",
+  "rules": [
+    {
+      "id": "fr_mi_snap_gross_income_bbce_200fpl",
+      "jurisdictionCode": "mi",
+      "programCode": "mi_snap",
+      "ruleName": "Michigan SNAP — Gross Income Test (200% FPL BBCE; MCL 400.106d)",
+      "description": "Michigan SNAP broad-based categorical eligibility gross monthly income must not exceed 200% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome ≤ 200 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "MCL 400.106d; 7 CFR 273.9(e)(11)(i)",
+      "sourceExports": [
+        "STATE_ENERGY_MI_SNAP_RULES"
+      ],
+      "key": "65ccefe33652ba74ca7ddad1",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-mi-snap.rules.ts",
+        "sha256": "a51595e4e7d67b3f5472fff86518bfb40e590a07efc7887536b23efe619c4aa8"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

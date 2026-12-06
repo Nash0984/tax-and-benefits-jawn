@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-b9490207bede0be0c63fdd20",
+  "programCode": "wa_snap",
+  "jurisdictionCode": "wa",
+  "rules": [
+    {
+      "id": "fr_wa_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "wa",
+      "programCode": "wa_snap",
+      "ruleName": "Washington SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "Washington SNAP net monthly income must not exceed 100% FPL even under BBCE. BBCE eliminates the asset test but not the net income floor per 7 CFR 273.2(j). Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); WAC 388-408-0060",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_WA_SNAP_VARIANT_2_RULES"
+      ],
+      "key": "4fbf3be5f21ae10fcb02d873",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-wa-snap-variant-2.rules.ts",
+        "sha256": "cb81e606a9d35676066e56dd8ef04ee18d97e4889206a6a80f253df6e060c426"
+      }
+    },
+    {
+      "id": "fr_wa_snap_bbce_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "wa",
+      "programCode": "wa_snap",
+      "ruleName": "Washington SNAP — BBCE Gross Income Test (200% FPL; WAC 388-408-0060)",
+      "description": "Washington SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level — higher than the federal 130% FPL standard. BBCE eliminates the asset test for qualifying households (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "WAC 388-408-0060; 7 CFR 273.2(j)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_WA_SNAP_RULES"
+      ],
+      "key": "ac22587beaef6e1a62b1ec43",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-wa-snap.rules.ts",
+        "sha256": "8c54f631510aa024275cd30dc3ac2490fbc11582696a893af3a8d2e2fdf4e1f9"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

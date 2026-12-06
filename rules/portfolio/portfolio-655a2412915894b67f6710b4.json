@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-655a2412915894b67f6710b4",
+  "programCode": "ca_medicaid",
+  "jurisdictionCode": "ca",
+  "rules": [
+    {
+      "id": "fr_ca_medicaid_magi_138fpl",
+      "jurisdictionCode": "ca",
+      "programCode": "ca_medicaid",
+      "ruleName": "California Medicaid — MAGI Income Test (138% FPL; Welf. & Inst. Code § 14005.64)",
+      "description": "California Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome ≤ 138 * federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "Welf. & Inst. Code § 14005.64; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
+      "sourceExports": [
+        "STATE_ENERGY_CA_MEDICAID_RULES"
+      ],
+      "key": "4c5dae45de6480aeb89177d6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-ca-medicaid.rules.ts",
+        "sha256": "ea5b4d61f9cb982df5cdf67e7129f8c7ec78a00fdc342bfce1b0dd2af3202029"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

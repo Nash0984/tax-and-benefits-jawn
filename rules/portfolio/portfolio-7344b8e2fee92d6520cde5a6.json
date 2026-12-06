@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-7344b8e2fee92d6520cde5a6",
+  "programCode": "la_snap",
+  "jurisdictionCode": "la",
+  "rules": [
+    {
+      "id": "fr_la_snap_gross_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "la",
+      "programCode": "la_snap",
+      "ruleName": "Louisiana SNAP — Gross Income Test (130% FPL; La. R.S. § 46:321)",
+      "description": "Louisiana SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Louisiana conforms to the federal gross income standard (7 CFR 273.10(e)(1)(i)) without broad-based categorical eligibility. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "La. R.S. § 46:321; 7 CFR 273.10(e)(1)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LA_AXIOMS"
+      ],
+      "key": "916294972525ebbc5336cda9",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/la.rules.ts",
+        "sha256": "484a506836f20d45c89845607e4e4e176c9f0a1bfdab6b0fad5ee5f9210e1beb"
+      }
+    },
+    {
+      "id": "fr_la_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "la",
+      "programCode": "la_snap",
+      "ruleName": "Louisiana SNAP — Resource Limit ($3,000)",
+      "description": "Louisiana SNAP liquid and countable resources must not exceed $3,000 for standard households (integer cents: 300000). Households with an elderly (≥60) or disabled member qualify for the $4,500 limit. LA does not operate BBCE, so the resource test applies. Value encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "La. R.S. § 46:321; 7 CFR 273.8(b)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LA_AXIOMS"
+      ],
+      "key": "2a9e6a262b121e19b1de204f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/la.rules.ts",
+        "sha256": "484a506836f20d45c89845607e4e4e176c9f0a1bfdab6b0fad5ee5f9210e1beb"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

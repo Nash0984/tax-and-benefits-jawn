@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-f7762f7e00cbc4323917d061",
+  "programCode": "ca_tanf",
+  "jurisdictionCode": "ca",
+  "rules": [
+    {
+      "id": "fr_ca_tanf_60_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ca",
+      "programCode": "ca_tanf",
+      "ruleName": "California CalWORKs — Federal 60-Month Lifetime Limit (Welf. & Inst. Code § 11454)",
+      "description": "California CalWORKs conforms to the federal 60-month lifetime limit for TANF-funded cash assistance. Welf. & Inst. Code § 11454 incorporates 42 USC 608(a)(7). California does not impose a shorter state TANF time limit; state-funded Safety Net continuation exists for children only (§ 11453.1) after adults exhaust 60 months but is not TANF-funded. Countable CalWORKs months are tracked in CalSAWS (California Statewide Automated Welfare System).",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= caWorksCountableMonths 60))",
+      "statutoryCitation": "Welf. & Inst. Code § 11454; CDSS ACIN I-68-22; 42 USC 608(a)(7); 45 CFR 264.1",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CA_AXIOMS"
+      ],
+      "key": "9ddf28c603f4576779e53adb",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ca.rules.ts",
+        "sha256": "6d92e266ec96b1fcdbb63ec1dce7999d8337f33123fb9ece4cef5a354a105d46"
+      }
+    },
+    {
+      "id": "fr_ca_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "ca",
+      "programCode": "ca_tanf",
+      "ruleName": "California CalWORKs — Gross Income Test Against Payment Standard (Welf. & Inst. Code § 11450)",
+      "description": "California CalWORKs gross monthly income (before disregards) must not exceed the Minimum Basic Standard of Adequate Care (MBSAC) plus any earned-income supplement for the household size, stored as tanfPaymentStandard in tanf_income_limits (jurisdictionCode=CA). Amounts are source-cited from CDSS ACIN I-68-22 (FY2026 CalWORKs payment standard table). The effective income ceiling corresponds to approximately 55% FPL for a 3-person household. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "Welf. & Inst. Code § 11450; CDSS ACIN I-68-22; MPP § 44-315; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CA_AXIOMS"
+      ],
+      "key": "affa68242e3043efd6243097",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ca.rules.ts",
+        "sha256": "6d92e266ec96b1fcdbb63ec1dce7999d8337f33123fb9ece4cef5a354a105d46"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

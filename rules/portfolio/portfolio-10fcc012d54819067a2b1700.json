@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-10fcc012d54819067a2b1700",
+  "programCode": "LIFELINE",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_lifeline_income_135",
+      "jurisdictionCode": "us",
+      "programCode": "LIFELINE",
+      "ruleName": "Lifeline Income Test — 135% FPL",
+      "description": "Lifeline broadband/phone subsidy ($9.25/month): household income must not exceed 135% of the federal poverty level. Adjunct eligibility: households already receiving SNAP, Medicaid, SSI, Federal Public Housing Assistance, Veterans Pension, or Survivors Benefit are automatically eligible regardless of income. ACP (Affordable Connectivity Program) ended June 1, 2024; Lifeline continues.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 annualHouseholdIncome) (* 135 annualFederalPovertyLevel)))",
+      "statutoryCitation": "47 CFR 54.409(a)(1); FCC WC Docket No. 11-42",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "d40d52751c7e84d1e53021b8",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_lifeline_adjunct",
+      "jurisdictionCode": "us",
+      "programCode": "LIFELINE",
+      "ruleName": "Lifeline Adjunct Eligibility — Program Enrollment",
+      "description": "A household enrolled in SNAP, Medicaid, SSI, Federal Public Housing Assistance (FPHA), or Veterans Pension is automatically eligible for the Lifeline broadband/phone subsidy regardless of income. The adjunct path is represented as a boolean disjunction: if any enrollment flag is true, isEligible must be true. This rule is evaluated independently of fr_fed_lifeline_income_135 — either rule passing is sufficient.",
+      "eligibilityDomain": "program_enrollment",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (=> (or snapEnrolled medicaidEnrolled ssiEnrolled fphaEnrolled veteransPensionEnrolled) isEligible))",
+      "statutoryCitation": "47 CFR 54.409(a)(2)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "5b17359a6f6b72c5a4953f03",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

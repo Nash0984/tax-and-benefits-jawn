@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-967ce536113c758d6598b2b0",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "tx",
+  "rules": [
+    {
+      "id": "fr_tx_liheap_150fpig",
+      "tenantId": "us",
+      "jurisdictionCode": "tx",
+      "programCode": "LIHEAP",
+      "ruleName": "TX CEAP Income Test — 150% FPIG (TX TDHCA Community Affairs Income Guidelines PY2026)",
+      "description": "Texas Comprehensive Energy Assistance Program (CEAP/LIHEAP): household gross monthly income must not exceed 150% of the Federal Poverty Income Guidelines (FPIG) for the household size. Texas uses the federal-ceiling approach (150% FPIG = 150% FPL per 42 U.S.C. § 8624(b)(2)) rather than 60% SMI. FPIG is the Texas-regulatory term for the HHS Federal Poverty Level for the 48 contiguous states + DC (same numeric value). County-level Community Action Agencies administer CEAP on behalf of TDHCA. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 150 × federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider using the HHS poverty guideline table effective for the program year. Promoted from L1 → FULL by Task #6231.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 150 federalPovertyLevel)))",
+      "statutoryCitation": "TX TDHCA Community Affairs Income Guidelines PY2026; 42 U.S.C. § 8624(b)(2); 45 CFR 96.85",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_TX_LIHEAP_RULES"
+      ],
+      "key": "cd8be8fbe04a1e665f15d908",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-tx-liheap.rules.ts",
+        "sha256": "6ccf6d6c5b5f524ce3c03e72aea1955024be6765cd6b362cb8160f40c972eb02"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

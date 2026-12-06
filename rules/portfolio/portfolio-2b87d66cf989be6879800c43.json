@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2b87d66cf989be6879800c43",
+  "programCode": "de_snap",
+  "jurisdictionCode": "de",
+  "rules": [
+    {
+      "id": "fr_de_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "de",
+      "programCode": "de_snap",
+      "ruleName": "Delaware SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "Delaware SNAP net monthly income must not exceed 100% FPL even under BBCE. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); 16 Del. Admin. Code § 11003",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_DE_SNAP_VARIANT_2_RULES"
+      ],
+      "key": "2fc809760824b556c33a376b",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-de-snap-variant-2.rules.ts",
+        "sha256": "404ca39b3a522fb42c8fb0790fbec739fd34c9ea9a67263be9dbdd4256a6f668"
+      }
+    },
+    {
+      "id": "fr_de_snap_bbce_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "de",
+      "programCode": "de_snap",
+      "ruleName": "Delaware SNAP — BBCE Gross Income Test (200% FPL; 16 Del. Admin. Code § 11003)",
+      "description": "Delaware SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "16 Del. Admin. Code § 11003; 7 CFR 273.2(j)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_DE_SNAP_RULES"
+      ],
+      "key": "bfdc2025c1cfc71bc4b6e25a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-de-snap.rules.ts",
+        "sha256": "6cca0926b83e1206ceff4a40960b1f51b6a210b844884c5bad0f714974a02c9f"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

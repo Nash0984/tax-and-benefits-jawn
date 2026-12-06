@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0a2e8bf669ad2bc28e03810a",
+  "programCode": "ma_tanf",
+  "jurisdictionCode": "ma",
+  "rules": [
+    {
+      "id": "fr_ma_tanf_income_need_standard",
+      "tenantId": "us",
+      "jurisdictionCode": "ma",
+      "programCode": "ma_tanf",
+      "ruleName": "Massachusetts TAFDC — Income Test Against Need Standard (106 CMR 704.410)",
+      "description": "Massachusetts TAFDC gross monthly countable income must not exceed the Need Standard for the household size, stored in tanf_income_limits (jurisdictionCode=MA). Source: 106 CMR 704.410 (DTA), Column A (No Rent Allowance), after 10% FY25 increase eff. April 2025. Income limit = Need Standard — one of the most generous nationally. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "106 CMR 704.410; M.G.L. c. 18 § 2; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_MA_TANF_VARIANT_2_RULES"
+      ],
+      "key": "9c45ff20b01a04003f7189a3",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ma-tanf-variant-2.rules.ts",
+        "sha256": "fabfa55f0a3b0e2da6061a6b55668c56acb107aade6d7e565c2bb4b77273a24e"
+      }
+    },
+    {
+      "id": "fr_ma_tanf_24_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ma",
+      "programCode": "ma_tanf",
+      "ruleName": "Massachusetts TAFDC — 24-Month State Time Limit (M.G.L. c. 18 § 2)",
+      "description": "Massachusetts Transitional Aid to Families with Dependent Children (TAFDC) imposes a 24-month cumulative time limit within any 60-month period — significantly shorter than the federal 60-month lifetime limit (42 USC 608(a)(7)). Countable months are tracked by MA DTA. After 24 months, adults may be eligible for Extended TAFDC under certain hardship exemptions.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tafdcCountableMonths 24))",
+      "statutoryCitation": "M.G.L. c. 18 § 2; 106 CMR 704.410; 42 USC 608(a)(7); 45 CFR 264.1",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_MA_TANF_RULES"
+      ],
+      "key": "c19ff1ce7b4b3525ca8d76d6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ma-tanf.rules.ts",
+        "sha256": "af622941506b4e964bf02a8007d9672b00d5f6616611b2233387a966a5d050e2"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

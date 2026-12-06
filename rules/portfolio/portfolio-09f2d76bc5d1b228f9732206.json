@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-09f2d76bc5d1b228f9732206",
+  "programCode": "CCDF",
+  "jurisdictionCode": "nj",
+  "rules": [
+    {
+      "id": "fr_nj_ccdf_200fpl_full",
+      "tenantId": "us",
+      "jurisdictionCode": "nj",
+      "programCode": "CCDF",
+      "ruleName": "NJ CCDF Income Test — 200% FPL (N.J.A.C. 10:15-1.2; NJ DHS CCDF State Plan FY2024-2025)",
+      "description": "New Jersey Child Care Assistance (CCDF): household gross monthly income must not exceed 200% of the Federal Poverty Level for the household size. Source-verified against N.J.A.C. 10:15-1.2 and the NJ DHS CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). The 200% FPL limit is subject to the 85% SMI federal ceiling (45 CFR 98.20), which is enforced at runtime by calculateCCDFEligibility. NJ DHS administers through county boards of social services. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_nj_ccdf_200fpl) → FULL by Task #6303.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "N.J.A.C. 10:15-1.2; NJ DHS Child Care Assistance CCDF State Plan FY2024-2025; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_NJ_CCDF_VARIANT_2_RULES"
+      ],
+      "key": "7861c7365b5156774c6db93d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nj-ccdf-variant-2.rules.ts",
+        "sha256": "46cd6e570d65209fcc97215c414b163fab5fbcf545c5eaa1afb155425d446bd2"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

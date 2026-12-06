@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-55fe682a2928f800d15a373c",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "ma",
+  "rules": [
+    {
+      "id": "fr_ma_liheap_60smi",
+      "tenantId": "us",
+      "jurisdictionCode": "ma",
+      "programCode": "LIHEAP",
+      "ruleName": "MA Fuel Assistance Income Test — 60% State Median Income (MA EOHHS LIHEAP State Plan CY2025; M.G.L. c. 23B § 30)",
+      "description": "Massachusetts Fuel Assistance / LIHEAP: household gross monthly income must not exceed 60% of the CY2025 Massachusetts State Median Income (SMI) for the household size. EOHHS adopted the 60% SMI alternative per MA EOHHS LIHEAP State Plan CY2025 and M.G.L. c. 23B § 30, consistent with 42 U.S.C. § 8624(b)(2). Massachusetts Fuel Assistance is among the most generous nationally reflecting high New England energy costs. Community Action Agencies administer locally. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 60 × smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 → FULL by Task #6294.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "MA EOHHS LIHEAP State Plan CY2025; M.G.L. c. 23B § 30; 42 U.S.C. § 8624(b)(2)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_MA_LIHEAP_RULES"
+      ],
+      "key": "b1eb202ade96cdad2f685cbd",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ma-liheap.rules.ts",
+        "sha256": "9c4446295a22b574182bbbe3bbd9962741ce717c89403f1796f13810cc273337"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}
