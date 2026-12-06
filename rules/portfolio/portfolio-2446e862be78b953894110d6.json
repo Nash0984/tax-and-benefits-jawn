@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2446e862be78b953894110d6",
+  "programCode": "COOK_SENIOR_FREEZE",
+  "jurisdictionCode": "cook",
+  "rules": [
+    {
+      "id": "fr_cook_senior_freeze_age_65",
+      "tenantId": "us",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County Senior Freeze — Age 65+ Requirement (35 ILCS 200/15-172)",
+      "description": "Cook County Senior Freeze Exemption freezes the EAV of a primary residence to prevent property tax increases for qualifying low-income seniors. Age requirement: applicant must be at least 65 years old as of January 1 of the tax year. Both this age axiom (fr_cook_senior_freeze_age_65) and the income cap axiom (fr_cook_senior_freeze_income_cap) must be simultaneously satisfied (SAT). Additional requirements (primary residency, minimum one-year ownership) are verified at the application layer before Z3 invocation.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= applicantAge 65))",
+      "statutoryCitation": "35 ILCS 200/15-172",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CHI_AXIOMS"
+      ],
+      "key": "4bc97c29975fa97a1d157988",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi.rules.ts",
+        "sha256": "4067499b62cf3d8057cffb68c57769507952830aa55c862a15278ee9db88aa28"
+      }
+    },
+    {
+      "id": "fr_cook_senior_freeze_income_cap",
+      "tenantId": "us",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County Senior Freeze — Annual Household Income Cap ($65,000; 35 ILCS 200/15-172)",
+      "description": "Cook County Senior Freeze Exemption income test: annual household income must not exceed $65,000. This is a flat dollar cap, NOT an FPL percentage — encoded in cents per ADR-006 integer-math mandate (6,500,000 cents = $65,000.00). Authority: 35 ILCS 200/15-172. Both this income-cap axiom (fr_cook_senior_freeze_income_cap) and the age axiom (fr_cook_senior_freeze_age_65) must be simultaneously satisfied (SAT). Z3 assertion: annualHouseholdIncomeCents ≤ 6,500,000 (integer comparison; cents).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= annualHouseholdIncomeCents 6500000))",
+      "statutoryCitation": "35 ILCS 200/15-172",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "CHI_AXIOMS"
+      ],
+      "key": "3cd3a5f312f21a22140d831b",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi.rules.ts",
+        "sha256": "4067499b62cf3d8057cffb68c57769507952830aa55c862a15278ee9db88aa28"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

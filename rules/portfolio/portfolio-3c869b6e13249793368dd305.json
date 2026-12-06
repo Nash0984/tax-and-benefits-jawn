@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-3c869b6e13249793368dd305",
+  "programCode": "ia_snap",
+  "jurisdictionCode": "ia",
+  "rules": [
+    {
+      "id": "fr_ia_snap_bbce_gross_160fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ia",
+      "programCode": "ia_snap",
+      "ruleName": "Iowa SNAP — BBCE Gross Income Test (160% FPL; Iowa Admin. Code r. 441-65.1; 7 CFR 273.2(j))",
+      "description": "Iowa SNAP Broad-Based Categorical Eligibility: households must not exceed 160% of the Federal Poverty Level in gross monthly income. Iowa holds a statewide USDA FNS BBCE waiver (7 CFR 273.2(j); Iowa Admin. Code r. 441-65.1). The asset test is eliminated for all BBCE-eligible households (see fr_ia_snap_resource_waived_bbce). Confirmed by state SNAP options registry (bbceGrossLimitPct: 160). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 160 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 160 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.2(j); Iowa Admin. Code r. 441-65.1; 7 CFR 273.9; Iowa HHS SNAP Policy Manual",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "IA_AXIOMS"
+      ],
+      "key": "9f9213b866c64c663cf8b197",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ia.rules.ts",
+        "sha256": "1eb702e954abca6449fcca70c5e3cc03adb77c7469a8988e04e04fbbceb1a74e"
+      }
+    },
+    {
+      "id": "fr_ia_snap_resource_waived_bbce",
+      "tenantId": "us",
+      "jurisdictionCode": "ia",
+      "programCode": "ia_snap",
+      "ruleName": "Iowa SNAP — Resource Test Waived under BBCE (Iowa Admin. Code r. 441-65.1; 7 CFR 273.2(j)(2)(i))",
+      "description": "Iowa SNAP BBCE policy eliminates the standard SNAP asset test for all households covered by the statewide BBCE waiver (Iowa Admin. Code r. 441-65.1). No liquid resource or asset limit applies. The Z3 axiom records the resource waiver without a numeric sentinel. Encoded as a formal axiom for audit completeness and due-process-trace generation.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert true)",
+      "statutoryCitation": "7 CFR 273.2(j)(2)(i); Iowa Admin. Code r. 441-65.1; Iowa HHS SNAP Policy Manual",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "IA_AXIOMS"
+      ],
+      "key": "a3585da5f14e6ea286ff3ba5",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ia.rules.ts",
+        "sha256": "1eb702e954abca6449fcca70c5e3cc03adb77c7469a8988e04e04fbbceb1a74e"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

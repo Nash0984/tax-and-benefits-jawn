@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0120af403a5431cf811f7e32",
+  "programCode": "wi_tanf",
+  "jurisdictionCode": "wi",
+  "rules": [
+    {
+      "id": "fr_wi_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "wi",
+      "programCode": "wi_tanf",
+      "ruleName": "Wisconsin Works — 60-Month Federal Lifetime Limit (Wis. Stat. § 49.141)",
+      "description": "Wisconsin Works (W-2) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.1(a)(1)). Wisconsin does not impose a shorter state-funded time limit beyond the 60-month ceiling.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "Wis. Stat. § 49.141; Wis. Admin. Code DWD § 12.20; 45 CFR 264.1(a)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "WI_AXIOMS"
+      ],
+      "key": "c62d4681d023956e7ca2365a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/wi.rules.ts",
+        "sha256": "7f56a0cd47cbef0887a33e34537d76158f33bd4b1ba97656ef2bd7617881bae3"
+      }
+    },
+    {
+      "id": "fr_wi_tanf_income_115fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "wi",
+      "programCode": "wi_tanf",
+      "ruleName": "Wisconsin Works — Income Screen (~115% FPL; Wis. Admin. Code DWD § 12.20)",
+      "description": "Wisconsin Works (W-2) initial eligibility income ceiling: gross monthly income must not exceed approximately 115% of the Federal Poverty Level per DWD subsidy rate schedules. W-2 is a work-first program; most participants are in employment placements. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 115 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 115 federalPovertyLevel)))",
+      "statutoryCitation": "Wis. Stat. § 49.141; Wis. Admin. Code DWD § 12.20; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "WI_AXIOMS"
+      ],
+      "key": "83138fad2fa6bc1fa5a3c97f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/wi.rules.ts",
+        "sha256": "7f56a0cd47cbef0887a33e34537d76158f33bd4b1ba97656ef2bd7617881bae3"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

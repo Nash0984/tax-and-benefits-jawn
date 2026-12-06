@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-b73ef328c14920f0e42dd527",
+  "programCode": "md_tanf",
+  "jurisdictionCode": "md",
+  "rules": [
+    {
+      "id": "fr_md_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "md",
+      "programCode": "md_tanf",
+      "ruleName": "Maryland TCA — 60-Month Lifetime Limit (COMAR 07.03.03.17)",
+      "description": "Maryland Temporary Cash Assistance (TCA) countable months of TANF-funded cash assistance must not exceed 60 months over a lifetime. Maryland mirrors the federal ceiling and does not extend the clock with a state supplement. 45 CFR 264.1(a)(1) sets the federal floor.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "COMAR 07.03.03.17; Md. Code, Human Services § 5-314; 45 CFR 264.1(a)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MD_AXIOMS"
+      ],
+      "key": "9874e68e9080dc2a01c9d287",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/md.rules.ts",
+        "sha256": "96cb41b15d4c13d8a8d9c04f0ea4b68fcc3bf91bd53abc75dde4f9a2301bb569"
+      }
+    },
+    {
+      "id": "fr_md_tanf_income_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "md",
+      "programCode": "md_tanf",
+      "ruleName": "Maryland TCA — Gross Income Screen (185% FPL; COMAR 07.03.03.09B)",
+      "description": "Maryland TCA initial eligibility categorical screen: gross monthly income must not exceed 185% of the Federal Poverty Level before the need-standard computation in COMAR 07.03.03.09D is applied. Matches the registry adapter MarylandRulesEngine.calculateTANFEligibility() at getMonthlyFPLPercent(size, 185) (COMAR 07.03.03, 185% FPL income test). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "COMAR 07.03.03.09B; Md. Code, Human Services § 5-304; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MD_AXIOMS"
+      ],
+      "key": "4ed16f7298ea32becab9dd1b",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/md.rules.ts",
+        "sha256": "96cb41b15d4c13d8a8d9c04f0ea4b68fcc3bf91bd53abc75dde4f9a2301bb569"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

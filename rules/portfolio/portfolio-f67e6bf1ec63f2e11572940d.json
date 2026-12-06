@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-f67e6bf1ec63f2e11572940d",
+  "programCode": "al_snap",
+  "jurisdictionCode": "al",
+  "rules": [
+    {
+      "id": "fr_al_snap_gross_income_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "al",
+      "programCode": "al_snap",
+      "ruleName": "Alabama SNAP — Gross Income Test (130% FPL; Ala. Code § 38-8-1)",
+      "description": "Alabama SNAP gross monthly income must not exceed 130% of the Federal Poverty Level. Alabama conforms to the federal gross income standard (7 CFR 273.10(e)(1)(i)) without broad-based categorical eligibility. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "Ala. Code § 38-8-1; 7 CFR 273.10(e)(1)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AL_AXIOMS"
+      ],
+      "key": "9cef306a6c6fbb56aeb44656",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts",
+        "sha256": "d93f9fd90ccd87b2b10aaa2de285560382dcc0336719c7b98c255bde2c888ed8"
+      }
+    },
+    {
+      "id": "fr_al_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "al",
+      "programCode": "al_snap",
+      "ruleName": "Alabama SNAP — Resource Limit ($3,000)",
+      "description": "Alabama SNAP liquid and countable resources must not exceed $3,000 for standard households (integer cents: 300000). Households with an elderly (≥60) or disabled member qualify for the $4,500 limit. AL does not operate BBCE, so the resource test applies. Value encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "Ala. Code § 38-8-1; 7 CFR 273.8(b)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "AL_AXIOMS"
+      ],
+      "key": "7ffb9f6802002ddc97664469",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/al.rules.ts",
+        "sha256": "d93f9fd90ccd87b2b10aaa2de285560382dcc0336719c7b98c255bde2c888ed8"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

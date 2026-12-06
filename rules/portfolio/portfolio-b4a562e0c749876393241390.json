@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-b4a562e0c749876393241390",
+  "programCode": "pa_medicaid",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_medicaid_magi_138fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "pa",
+      "programCode": "pa_medicaid",
+      "ruleName": "Pennsylvania Medical Assistance — MAGI Income Test (138% FPL; 55 Pa. Code § 140.8)",
+      "description": "Pennsylvania Medical Assistance ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level. Pennsylvania adopted full ACA Medicaid expansion in 2015 (Healthy PA waiver → full expansion). The 5% income disregard is folded into 138% per CMS guidance. PHL municipal cases are evaluated against this PA state layer for Medicaid; city-specific programs (LOOP, BSRP) use separate axiom namespaces. Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 138 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "55 Pa. Code § 140.8; 62 Pa. Stat. § 441.1; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "PA_AXIOMS"
+      ],
+      "key": "514072d589545d689a720b9b",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/pa.rules.ts",
+        "sha256": "0c2ecabd3a4e248e89656c9dd24c11767eb18ff44bee7a81a97660596cc089d1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

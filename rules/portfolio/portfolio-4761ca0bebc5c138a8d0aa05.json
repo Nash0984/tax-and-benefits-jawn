@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-4761ca0bebc5c138a8d0aa05",
+  "programCode": "ccdf_ut",
+  "jurisdictionCode": "ut",
+  "rules": [
+    {
+      "id": "fr_ut_ccdf_85smi",
+      "tenantId": "us",
+      "jurisdictionCode": "ut",
+      "programCode": "ccdf_ut",
+      "ruleName": "UT CCDF Income Test — 85% State Median Income (Utah Admin. Code R986-700)",
+      "description": "Utah Child Care Assistance Program (CCDF): household gross monthly income must not exceed 85% of the CY2025 Utah State Median Income (SMI) for the household size. Utah uses the federal ceiling (85% SMI per 45 CFR 98.20). The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 85 × stateMedianIncome. Activity requirement: employment, training, or education (Utah Admin. Code R986-700-701).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 85 stateMedianIncome)))",
+      "statutoryCitation": "Utah Admin. Code R986-700; Utah Code Ann. § 35A-3-310; UT DWS CCDF State Plan FY2024-2025; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_UT_CCDF_RULES"
+      ],
+      "key": "ad88ce782531a67a7b0234ce",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ut-ccdf.rules.ts",
+        "sha256": "4671c2d18003e18543997bf8678b0003ab577758ed373f3fe04feb2ce0004449"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

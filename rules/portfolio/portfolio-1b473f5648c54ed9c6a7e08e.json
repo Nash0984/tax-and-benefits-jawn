@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-1b473f5648c54ed9c6a7e08e",
+  "programCode": "wi_snap",
+  "jurisdictionCode": "wi",
+  "rules": [
+    {
+      "id": "fr_wi_snap_gross_income_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "wi",
+      "programCode": "wi_snap",
+      "ruleName": "Wisconsin SNAP — Gross Income Test (200% FPL BBCE; Wis. Admin. Code DHS § 37.18)",
+      "description": "Wisconsin SNAP gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 200% of the Federal Poverty Level. Wisconsin expanded the federal 130% FPL floor via BBCE statewide, waiving the resource test for BBCE households. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "Wis. Admin. Code DHS § 37.18; 7 CFR 273.2(j)(2)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "WI_AXIOMS"
+      ],
+      "key": "17211f64ea70ca8183ea33b8",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/wi.rules.ts",
+        "sha256": "7f56a0cd47cbef0887a33e34537d76158f33bd4b1ba97656ef2bd7617881bae3"
+      }
+    },
+    {
+      "id": "fr_wi_snap_resource_waived_bbce",
+      "tenantId": "us",
+      "jurisdictionCode": "wi",
+      "programCode": "wi_snap",
+      "ruleName": "Wisconsin SNAP — Resource Test Waived under BBCE",
+      "description": "Wisconsin SNAP BBCE policy waives the standard resource test for households with income at or below 200% FPL. Encoded as a formal axiom for audit completeness.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert true)",
+      "statutoryCitation": "Wis. Admin. Code DHS § 37.18; 7 CFR 273.2(j)(2)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "WI_AXIOMS"
+      ],
+      "key": "358e19e421c0bc0d47c8358c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/wi.rules.ts",
+        "sha256": "7f56a0cd47cbef0887a33e34537d76158f33bd4b1ba97656ef2bd7617881bae3"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

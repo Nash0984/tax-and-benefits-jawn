@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-64f5938e87170db633345f5e",
+  "programCode": "COOK_SENIOR_FREEZE",
+  "jurisdictionCode": "cook",
+  "rules": [
+    {
+      "id": "fr_chi_cook_senior_freeze_age",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County Senior Freeze — Age Test (35 ILCS 200/15-172(a))",
+      "description": "Cook County Senior Freeze Exemption: the applicant must be age 65 or older as of January 1 of the assessment year (age ≥ 65). The Freeze locks the EAV at the prior year's level, preventing tax increases from assessment growth. 35 ILCS 200/15-172(a).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= age 65))",
+      "statutoryCitation": "35 ILCS 200/15-172(a)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "b4a74f316ac8582d667a14c6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_cook_senior_freeze_primary_residence",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County Senior Freeze — Primary Residence Test (35 ILCS 200/15-172(b))",
+      "description": "Cook County Senior Freeze Exemption: the property must be the applicant's primary residence in Cook County as of January 1 of the assessment year (isPrimaryResidence = true). 35 ILCS 200/15-172(b).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isPrimaryResidence true))",
+      "statutoryCitation": "35 ILCS 200/15-172(b)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "d0d4047fadb921920fc97619",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_cook_senior_freeze_years",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County Senior Freeze — Residency Duration Test (35 ILCS 200/15-172(c))",
+      "description": "Cook County Senior Freeze Exemption: the applicant must have owned and occupied the property as a primary residence for at least one consecutive year (yearsAtResidence ≥ 1). First-year owners do not qualify. Integer-math: yearsAtResidence is a whole-number count. 35 ILCS 200/15-172(c).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= yearsAtResidence 1))",
+      "statutoryCitation": "35 ILCS 200/15-172(c)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "2d4c2b67bcbac656cca98d40",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_cook_senior_freeze_income",
+      "jurisdictionCode": "cook",
+      "programCode": "COOK_SENIOR_FREEZE",
+      "ruleName": "Cook County Senior Freeze — Income Limit $65,000 (35 ILCS 200/15-172(d))",
+      "description": "Cook County Senior Freeze Exemption: total gross household income for the prior calendar year must not exceed $65,000 (grossAnnualIncomeCents ≤ 6500000). This is a fixed statutory dollar cap — not an FPL-based percentage — encoded as 6500000 cents per ADR-006 integer-cent convention. 35 ILCS 200/15-172(d).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= grossAnnualIncomeCents 6500000))",
+      "statutoryCitation": "35 ILCS 200/15-172(d)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "c8f9cfff480fec267100d7f5",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

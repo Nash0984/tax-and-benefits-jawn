@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-aed555b5a068f0af825d943d",
+  "programCode": "CHI_CITYKEY",
+  "jurisdictionCode": "chi",
+  "rules": [
+    {
+      "id": "fr_chi_citykey_residency",
+      "jurisdictionCode": "chi",
+      "programCode": "CHI_CITYKEY",
+      "ruleName": "CHI CityKey — Chicago Residency Requirement (MCC § 2-176-040, Ord. O2017-1950)",
+      "description": "Chicago CityKey: the applicant must be a current City of Chicago resident (isChicagoResident = true). CityKey is available to all residents regardless of immigration status, housing status, or criminal record history. MCC § 2-176-040, Ord. O2017-1950 (Chicago City Council, April 19, 2017, p. 46765).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isChicagoResident true))",
+      "statutoryCitation": "MCC § 2-176-040, Ord. O2017-1950",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "82a85e4461d9e6eb4bf1ae77",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_citykey_guardian_consent",
+      "jurisdictionCode": "chi",
+      "programCode": "CHI_CITYKEY",
+      "ruleName": "CHI CityKey — Guardian Consent for Applicants Under Age 14 (MCC § 2-176-040, Ord. O2017-1950)",
+      "description": "Chicago CityKey: for applicants under age 14 (age < 14), a parent or legal guardian must provide notarized written consent (guardianConsentPresent = true OR age ≥ 14). Z3 encodes the implication: age < 14 → guardianConsentPresent = true. Applicants aged 14 and older may apply independently. MCC § 2-176-040, Ord. O2017-1950 (Chicago City Council, April 19, 2017, p. 46765).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (or (>= age 14) (= guardianConsentPresent true)))",
+      "statutoryCitation": "MCC § 2-176-040, Ord. O2017-1950",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "624b87de4f1916852bbf479f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

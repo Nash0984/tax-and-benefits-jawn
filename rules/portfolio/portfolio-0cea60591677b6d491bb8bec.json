@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0cea60591677b6d491bb8bec",
+  "programCode": "ccdf_ny",
+  "jurisdictionCode": "ny",
+  "rules": [
+    {
+      "id": "fr_ny_ccdf_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ny",
+      "programCode": "ccdf_ny",
+      "ruleName": "NY CCDF Income Test — 200% FPL @source-cited (18 NYCRR Part 415)",
+      "description": "New York Subsidized Child Care (CCDF): household gross monthly income must not exceed 200% of the Federal Poverty Level for the household size. @source-cited — derived from 18 NYCRR Part 415 and the NY OCFS CCDF State Plan FY2024-2025. Administered through local social services districts. Verify FY2026 OCFS rate schedule annually. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel (ADR-006 integer cross-multiply).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "18 NYCRR Part 415; NY OCFS CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_NY_CCDF_RULES"
+      ],
+      "key": "a402b7caad3ed1d36993b6f4",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-ny-ccdf.rules.ts",
+        "sha256": "6f2282ab03b39b65df80c06e3a368a550b7a9399d4b1ec0fc44eb2e20ae130ec"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

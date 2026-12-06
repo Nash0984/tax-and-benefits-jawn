@@ -4,14 +4,14 @@ import { sameCode } from '../identifiers/codeIdentity.js';
 // official application adapters or statements of comprehensive rule coverage.
 const programsByState = {
   PA: [
-    ['SNAP', 'SNAP food assistance', 'PA_SNAP', 'portfolio-fbc4d57345aa660c96706d8a'],
-    ['TANF', 'TANF cash assistance', 'PA_TANF', 'portfolio-91f24c818dc96139ed1142e4'],
-    ['LIHEAP', 'LIHEAP heating assistance', 'PA_LIHEAP', 'portfolio-3f4a80fe60acf8a0af78824d'],
-    ['CHIP', 'Children’s Health Insurance Program', 'PA_CHIP', 'portfolio-e39a71a95f7ed9d9c8e0eed7'],
+    ['SNAP', 'SNAP food assistance', 'PA_SNAP', 'portfolio-fe6b940d39c5650992bc8b0f'],
+    ['TANF', 'TANF cash assistance', 'PA_TANF', 'portfolio-3000f9770f7becfc2a8a97a0'],
+    ['LIHEAP', 'LIHEAP heating assistance', 'PA_LIHEAP', 'portfolio-38d6239890a4777133da4ed2'],
+    ['CHIP', 'Children’s Health Insurance Program', 'PA_CHIP', 'portfolio-12753adc8e8a205d16fae4fc'],
   ],
   CA: [
-    ['SNAP', 'CalFresh food assistance', 'ca_snap', 'portfolio-179e8cf13594f9d47b1a3558'],
-    ['TANF', 'CalWORKs cash assistance', 'ca_tanf', 'portfolio-71893f87d7d8c49916f3e9af'],
+    ['SNAP', 'CalFresh food assistance', 'ca_snap', 'portfolio-b43e8e252fb84264665856e2'],
+    ['TANF', 'CalWORKs cash assistance', 'ca_tanf', 'portfolio-f7762f7e00cbc4323917d061'],
   ],
 };
 

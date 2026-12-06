@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-5e778b7e4303dd54c8967a91",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "az",
+  "rules": [
+    {
+      "id": "fr_az_liheap_60smi",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "LIHEAP",
+      "ruleName": "AZ LIHEAP Income Test — 60% State Median Income (AZ DES LIHEAP State Plan CY2025; A.R.S. § 46-802)",
+      "description": "Arizona Weatherization and Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Arizona State Median Income (SMI) for the household size. AZ DES adopted the 60% SMI alternative per AZ DES LIHEAP State Plan CY2025 and A.R.S. § 46-802, consistent with 42 U.S.C. § 8624(b)(2). Cooling assistance is particularly important due to the desert climate. Both heating and cooling components available. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 60 × smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 → FULL by Task #6294.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "AZ DES LIHEAP State Plan CY2025; A.R.S. § 46-802; 42 U.S.C. § 8624(b)(2)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_AZ_LIHEAP_RULES"
+      ],
+      "key": "d5f4b6ed3d3a44cab903b809",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-az-liheap.rules.ts",
+        "sha256": "9e2a2e5c77f691a94bdf4288935469bb31d10d4179fe2ead104fa22ac5f487cd"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

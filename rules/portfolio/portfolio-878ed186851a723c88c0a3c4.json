@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-878ed186851a723c88c0a3c4",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "il",
+  "rules": [
+    {
+      "id": "fr_il_liheap_60smi",
+      "jurisdictionCode": "il",
+      "programCode": "LIHEAP",
+      "ruleName": "IL LIHEAP Income Test — 60% State Median Income (305 ILCS 20/4)",
+      "description": "Illinois Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 Illinois State Median Income (SMI) for the household size. The IL Department of Commerce and Economic Opportunity (DCEO) LIHEAP page explicitly states eligibility at \"at or below the 60% state median income.\" Illinois has adopted the 60% SMI alternative per 305 ILCS 20/4 (Energy Assistance Act § 4) and the IL DCEO LIHEAP State Plan CY2025, consistent with 42 U.S.C. § 8624(b)(2). SMI values from the HHS ACF FFY2026 IL 60% SMI table (liheapch.acf.gov). Illinois SMI runs approximately 26% above the national CCDF baseline (HH4 100% SMI: $10,678/month; see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_IL). Cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents ≤ 60 * smiMonthlyCents. Both variables in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 grossIncomeCents) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "305 ILCS 20/4; IL DCEO LIHEAP State Plan CY2025; 42 U.S.C. § 8624",
+      "sourceExports": [
+        "STATE_ENERGY_IL_LIHEAP_RULES"
+      ],
+      "key": "2463163a42f80565cbf858de",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-il-liheap.rules.ts",
+        "sha256": "bd41e3d55868d3b2f473f7b58fd4f3b882bac4634745c5a2b465b7304ad730c7"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-b2577ebb4643b81b26486752",
+  "programCode": "ia_medicaid",
+  "jurisdictionCode": "ia",
+  "rules": [
+    {
+      "id": "fr_ia_medicaid_magi_138fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ia",
+      "programCode": "ia_medicaid",
+      "ruleName": "Iowa Medicaid (Iowa Health and Wellness Plan) — MAGI Income Test (138% FPL; ACA Expansion; 42 CFR 435.603)",
+      "description": "Iowa Medicaid ACA expansion via the Iowa Health and Wellness Plan: MAGI must not exceed 138% of the Federal Poverty Level for adults aged 19–64. Iowa adopted full ACA Medicaid expansion in 2014 (42 U.S.C. § 1396a). Iowa HHS administers Medicaid under Iowa Code § 249A.3. The 5% income disregard is folded into the 138% threshold per CMS guidance (42 CFR 435.603(d)(4)). Higher thresholds apply for children (HAWK-I/CHIP) and pregnant women under separate program categories. Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 138 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "Iowa Code § 249A.3; Iowa Admin. Code r. 441-75; 42 CFR 435.603(d)(3); 42 U.S.C. § 1396a",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "IA_AXIOMS"
+      ],
+      "key": "04721216d20a6deb46d0247e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ia.rules.ts",
+        "sha256": "1eb702e954abca6449fcca70c5e3cc03adb77c7469a8988e04e04fbbceb1a74e"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

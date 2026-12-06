@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-b3e9b8887bb956b3c632e609",
+  "programCode": "LIHEAP",
+  "jurisdictionCode": "dc",
+  "rules": [
+    {
+      "id": "fr_dc_liheap_60smi",
+      "jurisdictionCode": "dc",
+      "programCode": "LIHEAP",
+      "ruleName": "DC LIHEAP Income Test — 60% State Median Income (D.C. Code § 8-1771.01)",
+      "description": "District of Columbia Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 DC State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. § 8624(b)(2)); DC has adopted the 60% SMI alternative per D.C. Code § 8-1771.01 and the DC DHCD LIHEAP State Plan CY2025. DC SMI is the highest of all JAWN-configured jurisdictions — approximately 85% above the national CCDF baseline (see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_DC). The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents ≤ 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 grossIncomeCents) (* 60 smiMonthlyCents)))",
+      "statutoryCitation": "D.C. Code § 8-1771.01; DC DHCD LIHEAP State Plan CY2025; 42 U.S.C. § 8624",
+      "sourceExports": [
+        "STATE_ENERGY_DC_LIHEAP_RULES"
+      ],
+      "key": "9f7246027cc9b12fba5df266",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/state-energy-dc-liheap.rules.ts",
+        "sha256": "b095a66489870fa01e56d756d831ee7683fe160298abe55a7347b5a12156b455"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

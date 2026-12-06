@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-b9bf962ae88d5ded748032de",
+  "programCode": "WIC",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_wic_adjunct_bypass",
+      "tenantId": "us",
+      "jurisdictionCode": "us",
+      "programCode": "WIC",
+      "ruleName": "WIC Federal Adjunct Income Bypass — SNAP/TANF/Medicaid Enrollment (7 CFR 246.7(d)(2)(vi)(A))",
+      "description": "When any household member is currently certified for SNAP (7 CFR 246.7(d)(2)(vi)(A)(1)), TANF cash assistance (7 CFR 246.7(d)(2)(vi)(A)(2)), or Medicaid (7 CFR 246.7(d)(2)(vi)(A)(3)), the WIC income test is automatically passed — no separate income determination is required. Encoded as an implication: (=> adjunct_enrollment wic_income_test_passed). The adjunct disjunction (receives_snap OR receives_tanf OR receives_medicaid) is the antecedent; wic_income_test_passed is the consequent. Nutritional risk (7 CFR 246.7(e)) and categorical eligibility (7 CFR 246.7(b)) remain required regardless of the income path. States may extend the adjunct set via an approved WIC State Plan (e.g. CHIP per 7 CFR 246.7(d)(2)(vi)) but may not remove SNAP, TANF, or Medicaid from the federal adjunct set.",
+      "eligibilityDomain": "income",
+      "ruleType": "adjunct_eligibility",
+      "z3Logic": "(assert (=> (or receives_snap receives_tanf receives_medicaid) wic_income_test_passed))",
+      "statutoryCitation": "7 CFR 246.7(d)(2)(vi)(A)(1)-(3); 42 U.S.C. § 1786(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "FED_AXIOMS"
+      ],
+      "key": "153d71009177a07fbcbd594e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/fed.rules.ts",
+        "sha256": "0ce8e6b0ea063b321f947097481c23404073d722a708590df1507fdec348fbdf"
+      }
+    },
+    {
+      "id": "fr_fed_wic_income_185fpl_standard",
+      "tenantId": "us",
+      "jurisdictionCode": "us",
+      "programCode": "WIC",
+      "ruleName": "WIC Federal Standard Income Test — 185% FPL (7 CFR 246.7(d)(1))",
+      "description": "When no qualifying adjunct enrollment (SNAP, TANF, Medicaid) is active, household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size (7 CFR 246.7(d)(1)). Encoded as a conditional implication: when wic_adjunct_ok is false, the 185% FPL cross-multiply constraint applies (ADR-006 integer arithmetic): 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel. wic_adjunct_ok is set by the eligibility engine from active enrollment data. Nutritional risk (7 CFR 246.7(e)) and categorical eligibility (7 CFR 246.7(b)) remain required regardless of which income path applies.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (=> (not wic_adjunct_ok) (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel))))",
+      "statutoryCitation": "7 CFR 246.7(d)(1); 42 U.S.C. § 1786(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "FED_AXIOMS"
+      ],
+      "key": "c09891c8b4223fdadcccdcf5",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/fed.rules.ts",
+        "sha256": "0ce8e6b0ea063b321f947097481c23404073d722a708590df1507fdec348fbdf"
+      }
+    },
+    {
+      "id": "fr_us_wic_adjunct_eligible_categorical",
+      "tenantId": "us",
+      "jurisdictionCode": "us",
+      "programCode": "WIC",
+      "ruleName": "WIC Adjunct Eligible Categorical Income Bypass (7 CFR § 246.7(d)(2))",
+      "description": "Federal WIC adjunct eligibility: an applicant who participates in or is certified for SNAP, Medicaid, or TANF/Temporary Assistance is automatically income-eligible for WIC without a separate income test (7 CFR § 246.7(d)(2)). The nutritional risk determination by a competent professional authority still applies (7 CFR § 246.7(e)). This categorical income bypass mirrors the SNAP adjunct categorical eligibility concept.",
+      "eligibilityDomain": "adjunct_eligibility",
+      "ruleType": "categorical_test",
+      "z3Logic": "(declare-const receives_snap Bool)\n(declare-const receives_medicaid Bool)\n(declare-const receives_tanf Bool)\n(declare-const wic_adjunct_eligible Bool)\n; WIC adjunct eligibility: participation in SNAP, Medicaid, or TANF\n(assert (= wic_adjunct_eligible (or receives_snap receives_medicaid receives_tanf)))",
+      "statutoryCitation": "7 CFR § 246.7(d)(2); 42 U.S.C. § 1786(b)(7)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "HIGH_GAP_AXIOMS"
+      ],
+      "key": "7f5f8d9c72a58b2b368e00fc",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/high-gap-candidates.rules.ts",
+        "sha256": "267cdfdfd8c634db3e30ebd4060ded083f580c74c247ab90eb356ae631c7f961"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

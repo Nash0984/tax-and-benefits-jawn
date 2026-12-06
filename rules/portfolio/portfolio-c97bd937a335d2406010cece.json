@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-c97bd937a335d2406010cece",
+  "programCode": "ar_tanf",
+  "jurisdictionCode": "ar",
+  "rules": [
+    {
+      "id": "fr_ar_tanf_income_eligibility_standard",
+      "tenantId": "us",
+      "jurisdictionCode": "ar",
+      "programCode": "ar_tanf",
+      "ruleName": "Arkansas TEA — $513 Income Eligibility Standard (TEA Policy Manual § 2351)",
+      "description": "Arkansas TEA countable income must not exceed the $513 monthly Income Eligibility Standard, which is the same for every family size. Countable income is unearned income plus net earned income; for an applicant, net earned income is gross earnings minus 20% (TEA Policy Manual §§ 2351 and 2353.1, effective January 1, 2023). Encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= arTeaMonthlyCountableIncomeCents 51300))",
+      "statutoryCitation": "Arkansas DHS TEA Policy Manual §§ 2351, 2353.1; Ark. Code Ann. § 20-76-401",
+      "effectiveDate": "2023-01-01",
+      "sourceExports": [
+        "AR_AXIOMS"
+      ],
+      "key": "8fc2010a4169c01f9114c7f6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ar.rules.ts",
+        "sha256": "8f9bc33b0edfd01ced1479495769e183334c40b77c3d581c28faff86ee453c62"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

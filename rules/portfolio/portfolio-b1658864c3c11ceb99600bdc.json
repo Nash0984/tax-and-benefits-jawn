@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-b1658864c3c11ceb99600bdc",
+  "programCode": "wi_medicaid",
+  "jurisdictionCode": "wi",
+  "rules": [
+    {
+      "id": "fr_wi_medicaid_adults_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "wi",
+      "programCode": "wi_medicaid",
+      "ruleName": "Wisconsin BadgerCare Plus — Adults Income Test (100% FPL; Wis. Stat. § 49.45)",
+      "description": "Wisconsin BadgerCare Plus (Medicaid) covers adults 19-64 at up to 100% FPL under a Section 1115 waiver — Wisconsin has NOT adopted full ACA Medicaid expansion at 138% FPL. MAGI must not exceed 100% of the Federal Poverty Level for adult coverage. Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "Wis. Stat. § 49.45; Wis. Admin. Code DHS 103.06(8m); CMS 1115 Waiver WI",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "WI_AXIOMS"
+      ],
+      "key": "868a5e8496924a8367d2a8a5",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/wi.rules.ts",
+        "sha256": "7f56a0cd47cbef0887a33e34537d76158f33bd4b1ba97656ef2bd7617881bae3"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

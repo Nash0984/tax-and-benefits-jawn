@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-838b331501e80123737b24e6",
+  "programCode": "pa_tanf",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "pa",
+      "programCode": "pa_tanf",
+      "ruleName": "Pennsylvania TANF — 60-Month Lifetime Limit (55 Pa. Code § 153.44)",
+      "description": "Pennsylvania TANF (Cash Assistance) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling. Pennsylvania does not provide a state-funded extension beyond 60 months for TANF-funded families.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "55 Pa. Code § 153.44; 62 Pa. Stat. § 432.17; 45 CFR 264.1(a)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "PA_AXIOMS"
+      ],
+      "key": "8b5c10aa6a1105e0f862b24c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/pa.rules.ts",
+        "sha256": "0c2ecabd3a4e248e89656c9dd24c11767eb18ff44bee7a81a97660596cc089d1"
+      }
+    },
+    {
+      "id": "fr_pa_tanf_income_185fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "pa",
+      "programCode": "pa_tanf",
+      "ruleName": "Pennsylvania TANF — Gross Income Screen (185% FPL; 55 Pa. Code § 153.44)",
+      "description": "Pennsylvania TANF initial eligibility categorical screen: gross monthly income must not exceed 185% of the Federal Poverty Level before the standard-of-need computation in 55 Pa. Code § 183.94. This is the intake threshold per the Pennsylvania DHS TANF State Plan FY2024. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 185 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 185 federalPovertyLevel)))",
+      "statutoryCitation": "55 Pa. Code § 153.44; Pennsylvania DHS TANF State Plan (FY2024); 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "PA_AXIOMS"
+      ],
+      "key": "96392f6e26ee3c3d57d875d6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/pa.rules.ts",
+        "sha256": "0c2ecabd3a4e248e89656c9dd24c11767eb18ff44bee7a81a97660596cc089d1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

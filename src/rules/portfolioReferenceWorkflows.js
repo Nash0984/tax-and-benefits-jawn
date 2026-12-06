@@ -135,9 +135,11 @@ const replacedRules = {
   'PHL_WAGE_TAX_REFUND:phl': ['fr_phl_wage_tax_refund_residency', 'fr_phl_wage_tax_refund_income', 'fr_phl_wage_tax_refund_payment'],
   'TAX_CTC:us': ['fr_tax_ctc_qualifying_child_count', 'fr_tax_ctc_agi_phase_out_ceiling'],
   'LIFELINE:us': ['fr_fed_lifeline_income_135', 'fr_fed_lifeline_adjunct'],
-  // Reviewed workflows replace both imported Arkansas TEA rules: the 24-month
-  // limit (now 12) and the "about 17% of the FPL" screen (now a flat $513).
-  'AR_TANF:ar': ['fr_ar_tanf_state_time_limit', 'fr_ar_tanf_income_17fpl'],
+  // Reviewed dated workflows are the one Arkansas TEA path. They replace the
+  // imported time limit, the old "about 17% of the FPL" screen, and the
+  // corrected $513 income rule imported from jawnarch 0acce59.
+  'AR_TANF:ar': ['fr_ar_tanf_state_time_limit', 'fr_ar_tanf_income_17fpl',
+    'fr_ar_tanf_income_eligibility_standard'],
 };
 
 export function referenceApplicability(workflow, stateCode) {

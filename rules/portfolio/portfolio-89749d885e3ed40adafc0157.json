@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-89749d885e3ed40adafc0157",
+  "programCode": "ga_tanf",
+  "jurisdictionCode": "ga",
+  "rules": [
+    {
+      "id": "fr_ga_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "ga",
+      "programCode": "ga_tanf",
+      "ruleName": "Georgia TANF — Gross Income Test Against Payment Standard (O.C.G.A. § 49-4-183)",
+      "description": "Georgia TANF gross monthly income must not exceed the Gross Income Ceiling for the household size, stored in tanf_income_limits (jurisdictionCode=GA). Source: GA DFCS TANF Policy Manual Appendix A (MT 82, eff. March 2026). Income limit ≈ 18% FPL — among the most restrictive nationally. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "O.C.G.A. § 49-4-183; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_GA_TANF_VARIANT_2_RULES"
+      ],
+      "key": "58c2797596bfbf782080855f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ga-tanf-variant-2.rules.ts",
+        "sha256": "1b287c1b747015fc07c572c28ddb68622950b7da90c51d4b0e1c92a869897174"
+      }
+    },
+    {
+      "id": "fr_ga_tanf_48_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ga",
+      "programCode": "ga_tanf",
+      "ruleName": "Georgia TANF — 48-Month State Time Limit (O.C.G.A. § 49-4-186)",
+      "description": "Georgia imposes a 48-month cumulative state time limit on TANF-funded cash assistance, shorter than the federal 60-month lifetime limit (42 USC 608(a)(7)). Countable months include all months of Georgia Works TANF receipt. Adults who have exhausted 48 months are ineligible for GA TANF-funded assistance even if the federal 60-month ceiling has not been reached.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= gaWorksCountableMonths 48))",
+      "statutoryCitation": "O.C.G.A. § 49-4-186; O.C.G.A. § 49-4-183; 42 USC 608(a)(7)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_GA_TANF_RULES"
+      ],
+      "key": "dcb90f8a26472a6f8fa37d98",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-ga-tanf.rules.ts",
+        "sha256": "c403e1f39f048dbc774a4429004d383a8f2f3f354e97f88fb6e5a9b07f8df1b3"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

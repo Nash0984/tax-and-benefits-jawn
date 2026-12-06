@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-83c0def80a667b4df4568b9b",
+  "programCode": "co_chip",
+  "jurisdictionCode": "co",
+  "rules": [
+    {
+      "id": "fr_co_chip_income_260fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "co",
+      "programCode": "co_chip",
+      "ruleName": "Colorado CHP+ — CHIP Income Test (260% FPL; C.R.S. § 25.5-8-102)",
+      "description": "Colorado Child Health Plan Plus (CHP+, CHIP) covers children under 19 in households with income up to 260% of the Federal Poverty Level per the Colorado CHIP State Plan. Administered by Colorado HCPF (Health Care Policy and Financing). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 260 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 260 federalPovertyLevel)))",
+      "statutoryCitation": "C.R.S. § 25.5-8-102; 42 CFR § 457.310; 42 U.S.C. § 1397bb(b)(1)(B)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_CO_CHIP_RULES"
+      ],
+      "key": "b3776ac876b290c76b98c669",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-co-chip.rules.ts",
+        "sha256": "d4d1a125ebd6778ae891337cb7dc7ef81e166b15ba628f0a96e1e2b4c6bfa527"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

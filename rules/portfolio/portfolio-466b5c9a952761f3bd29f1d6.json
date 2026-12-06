@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-466b5c9a952761f3bd29f1d6",
+  "programCode": "nc_tanf",
+  "jurisdictionCode": "nc",
+  "rules": [
+    {
+      "id": "fr_nc_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "nc",
+      "programCode": "nc_tanf",
+      "ruleName": "North Carolina Work First — Gross Income Test Against Payment Standard (10A NCAC 71W)",
+      "description": "North Carolina Work First gross monthly income must not exceed the maximum allotment for the household size, stored in tanf_income_limits (jurisdictionCode=NC). Source: NCDHHS Work First Maximum Allotment table (ncdhhs.gov). Income limit ≈ 49% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "10A NCAC 71W .0501; NCGS § 108A-27; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NC_TANF_VARIANT_2_RULES"
+      ],
+      "key": "9644b9e6af6aa2306a3b0daf",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nc-tanf-variant-2.rules.ts",
+        "sha256": "05d682f731c2ace9d109bf8a45db0a18b5fea70e2006f2029598fb794bc522c5"
+      }
+    },
+    {
+      "id": "fr_nc_tanf_24_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "nc",
+      "programCode": "nc_tanf",
+      "ruleName": "North Carolina Work First — 24-Month State Time Limit (NCGS § 108A-27.7)",
+      "description": "North Carolina Work First Family Assistance (TANF) imposes a 24-month state time limit on receipt of TANF-funded assistance within any 60-month period. Federal 60-month lifetime limit (42 USC 608(a)(7)) also applies. Countable Work First months tracked in NC FAST (NC DHHS eligibility system). NC expanded Medicaid under ACA effective October 2023.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= workFirstNcCountableMonths 24))",
+      "statutoryCitation": "NCGS § 108A-27.7; 10A NCAC 71W .0501; 42 USC 608(a)(7); 45 CFR 264.1",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NC_TANF_RULES"
+      ],
+      "key": "0f84ecc88d4c151e26e45be3",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nc-tanf.rules.ts",
+        "sha256": "912ec0f49d7d14e7f6576bc01e243f35121df8e69daf3c72be0136bcfed6af74"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

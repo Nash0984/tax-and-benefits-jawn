@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-6d33d3b51f6e83678de9a829",
+  "programCode": "md_medassist",
+  "jurisdictionCode": "md",
+  "rules": [
+    {
+      "id": "fr_md_medassist_magi_138fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "md",
+      "programCode": "md_medassist",
+      "ruleName": "Maryland Medical Assistance — MAGI Income Test (138% FPL; COMAR 10.09.24.06)",
+      "description": "Maryland Medical Assistance ACA expansion: Modified Adjusted Gross Income (MAGI) must not exceed 138% of the Federal Poverty Level. The 5% income disregard (42 CFR 435.603(d)(3)) is folded into the 138% threshold per CMS guidance. Integer cross-multiply per ADR-006: 100 × magiIncome ≤ 138 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 magiIncome) (* 138 federalPovertyLevel)))",
+      "statutoryCitation": "COMAR 10.09.24.06; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MD_AXIOMS"
+      ],
+      "key": "0adeb8afdaf8d34b0e5b4629",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/md.rules.ts",
+        "sha256": "96cb41b15d4c13d8a8d9c04f0ea4b68fcc3bf91bd53abc75dde4f9a2301bb569"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

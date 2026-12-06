@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-11896e0c359c26f8929a36cb",
+  "programCode": "CHI_UBR",
+  "jurisdictionCode": "chi",
+  "rules": [
+    {
+      "id": "fr_chi_ubr_residency",
+      "jurisdictionCode": "chi",
+      "programCode": "CHI_UBR",
+      "ruleName": "CHI UBR — Chicago Residency Requirement (MCC § 11-12-545(d)(1))",
+      "description": "Chicago Utility Billing Relief (UBR): the applicant must be a current City of Chicago resident (isChicagoResident = true). Residency is verified against City of Chicago utility billing records and DWM account data. MCC § 11-12-545(d)(1).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isChicagoResident true))",
+      "statutoryCitation": "MCC § 11-12-545(d)(1)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "1d7f566def3867ceab807729",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    },
+    {
+      "id": "fr_chi_ubr_account_holder",
+      "jurisdictionCode": "chi",
+      "programCode": "CHI_UBR",
+      "ruleName": "CHI UBR — Water/Sewer Account Holder Requirement (MCC § 11-12-545(d)(1))",
+      "description": "Chicago Utility Billing Relief (UBR): the applicant must be the City of Chicago Department of Water Management water/sewer account holder or co-applicant of record (hasWaterSewerAccount = true). Third-party payers not on the account are ineligible. MCC § 11-12-545(d)(1).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= hasWaterSewerAccount true))",
+      "statutoryCitation": "MCC § 11-12-545(d)(1)",
+      "sourceExports": [
+        "CHI_CITY_AXIOMS"
+      ],
+      "key": "b75d466b9c49dbc34e454e62",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/chi-supplemental.rules.ts",
+        "sha256": "d98cf87c9c097487263eb65064f633d7ec35656923a1445d12b46472a188da57"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

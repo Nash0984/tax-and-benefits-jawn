@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2b12a2872043f79cd45b196f",
+  "programCode": "sd_snap",
+  "jurisdictionCode": "sd",
+  "rules": [
+    {
+      "id": "fr_sd_snap_gross_130fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "sd",
+      "programCode": "sd_snap",
+      "ruleName": "South Dakota SNAP — Standard 130% FPL Gross Income Test (7 CFR 273.9)",
+      "description": "South Dakota SNAP uses the standard federal 130% FPL gross income test — no BBCE waiver. South Dakota has not elected Broad-Based Categorical Eligibility. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 130 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 130 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.9(a); 7 U.S.C. § 2014(c)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "eba6e4458c6f6021993fd465",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "60919b0ec14c48c8afcf415a51c26908c7f6a3ea454d86d51fdc6550c4172e30"
+      }
+    },
+    {
+      "id": "fr_sd_snap_net_100fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "sd",
+      "programCode": "sd_snap",
+      "ruleName": "South Dakota SNAP — Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "description": "South Dakota SNAP net monthly income must not exceed 100% of the Federal Poverty Level. Integer cross-multiply per ADR-006: 100 × monthlyNetIncome ≤ 100 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyNetIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii); 7 U.S.C. § 2014(e)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "MT_ID_WY_ND_SD_VT_NH_ME_AK_HI_RI_AXIOMS"
+      ],
+      "key": "57e71e4cae735ecd67ec2168",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/mt-id-wy-nd-sd-vt-nh-me-ak-hi-ri.rules.ts",
+        "sha256": "60919b0ec14c48c8afcf415a51c26908c7f6a3ea454d86d51fdc6550c4172e30"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

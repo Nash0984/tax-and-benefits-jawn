@@ -37,7 +37,8 @@ async function inspect(directory) {
     if (entry.isSymbolicLink()) throw new Error('Source symlinks are not imported.');
     const path = join(directory, entry.name);
     if (entry.isDirectory()) { await inspect(path); continue; }
-    if (!entry.name.endsWith('.ts')) continue;
+    // Test files check the source rules; they are not policy sources.
+    if (!entry.name.endsWith('.ts') || entry.name.endsWith('.test.ts')) continue;
     const source = await readFile(path, 'utf8');
     const sourcePath = relative(root, path).replaceAll('\\', '/');
     const parsed = await extractStaticRules(source, sourcePath, types.constants);

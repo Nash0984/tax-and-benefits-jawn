@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-7cb5c7d1762b8f8ae4d8ea7a",
+  "programCode": "ne_tanf",
+  "jurisdictionCode": "ne",
+  "rules": [
+    {
+      "id": "fr_ne_tanf_lifetime_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "ne",
+      "programCode": "ne_tanf",
+      "ruleName": "Nebraska Employment First — 60-Month Federal Lifetime Limit (Neb. Rev. Stat. § 68-1721; 45 CFR 264.1(a)(1))",
+      "description": "Nebraska Employment First countable months of TANF-funded assistance must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.1(a)(1); 42 U.S.C. § 608(a)(7)). Neb. Rev. Stat. § 68-1721 governs Employment First eligibility and work requirements. Nebraska does not impose a shorter state-specific time limit. Nebraska DHHS administers the program under Neb. Admin. Code Title 473.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tanfCountableMonths 60))",
+      "statutoryCitation": "Neb. Rev. Stat. § 68-1721; Neb. Admin. Code Title 473; 45 CFR 264.1(a)(1); 42 U.S.C. § 608(a)(7)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NE_AXIOMS"
+      ],
+      "key": "718d362e733b3f28dcc676c8",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ne.rules.ts",
+        "sha256": "83f8206045cf86db195ec94c9fd0c764ffae874aba3ef9892203d4d18efbc739"
+      }
+    },
+    {
+      "id": "fr_ne_tanf_income_51fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "ne",
+      "programCode": "ne_tanf",
+      "ruleName": "Nebraska Employment First — Gross Income Screen (~51% FPL; Nebraska DHHS Payment Standard; Neb. Rev. Stat. § 68-1721)",
+      "description": "Nebraska Employment First gross income ceiling: gross monthly income must not exceed the Nebraska DHHS Employment First payment standard, which for a family of three corresponds to approximately 51% of the Federal Poverty Level ($2,072/month at 100% FPL for a 3-person household in 2025). Employment First grants are differential payments: benefit = standard − income. Income at or above the standard produces zero benefit and categorical ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 51 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 51 federalPovertyLevel)))",
+      "statutoryCitation": "Neb. Rev. Stat. § 68-1721; Neb. Admin. Code Title 473; Nebraska DHHS Employment First Manual; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "NE_AXIOMS"
+      ],
+      "key": "69497ecabb5fefc13b051c86",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/ne.rules.ts",
+        "sha256": "83f8206045cf86db195ec94c9fd0c764ffae874aba3ef9892203d4d18efbc739"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0c520ca70df96937315f3089",
+  "programCode": "pa_snap",
+  "jurisdictionCode": "pa",
+  "rules": [
+    {
+      "id": "fr_pa_snap_gross_income_160fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "pa",
+      "programCode": "pa_snap",
+      "ruleName": "Pennsylvania SNAP — Gross Income Test (160% FPL BBCE; 55 Pa. Code § 501.1)",
+      "description": "Pennsylvania SNAP gross monthly income test under broad-based categorical eligibility (BBCE): gross income must not exceed 160% of the Federal Poverty Level. Pennsylvania expanded the federal 130% FPL floor via BBCE per 62 Pa. Stat. § 432.3(h), effective statewide. Integer cross-multiply per ADR-006: 100 × monthlyGrossIncome ≤ 160 × federalPovertyLevel.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 160 federalPovertyLevel)))",
+      "statutoryCitation": "55 Pa. Code § 501.1; 62 Pa. Stat. § 432.3(h); 7 CFR 273.10(e)(1)(i)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "PA_AXIOMS"
+      ],
+      "key": "0729b30d48b1413b9990d815",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/pa.rules.ts",
+        "sha256": "0c2ecabd3a4e248e89656c9dd24c11767eb18ff44bee7a81a97660596cc089d1"
+      }
+    },
+    {
+      "id": "fr_pa_snap_resource_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "pa",
+      "programCode": "pa_snap",
+      "ruleName": "Pennsylvania SNAP — Resource Limit ($3,000; 55 Pa. Code § 501.7)",
+      "description": "Pennsylvania SNAP liquid and countable resources must not exceed $3,000 for standard households (integer cents: 300000). Households with an elderly (≥60) or disabled member qualify for the $4,500 limit. Households receiving SSI/TANF/GA under BBCE are categorically exempt from the resource test. Value encoded as integer cents per ADR-006.",
+      "eligibilityDomain": "resources",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= resourceCents snapApplicableResourceLimitCents))",
+      "statutoryCitation": "55 Pa. Code § 501.7; 7 CFR 273.8(b)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "PA_AXIOMS"
+      ],
+      "key": "9835794d996bd07a747c101e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/pa.rules.ts",
+        "sha256": "0c2ecabd3a4e248e89656c9dd24c11767eb18ff44bee7a81a97660596cc089d1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-abd1a80069f060c4c082a1c8",
+  "programCode": "ccdf_md",
+  "jurisdictionCode": "md",
+  "rules": [
+    {
+      "id": "fr_md_ccdf_60smi",
+      "tenantId": "us",
+      "jurisdictionCode": "md",
+      "programCode": "ccdf_md",
+      "ruleName": "MD CCDF Income Test — 60% State Median Income (COMAR 07.04.03)",
+      "description": "Maryland Child Care Subsidy Program (CCDF): household gross monthly income must not exceed 60% of the CY2025 Maryland State Median Income (SMI) for the household size. Maryland uses 60% SMI — stricter than the 85% SMI federal ceiling (45 CFR 98.20). The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 60 × stateMedianIncome. Activity requirement: parent/caretaker must be employed, in training, or in an education program (COMAR 07.04.03.03). Sliding-fee copay applies by income tier.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 60 stateMedianIncome)))",
+      "statutoryCitation": "COMAR 07.04.03; Md. Code, Education § 9.5-401; 45 CFR 98.20(a)(1); 42 U.S.C. § 9858c(c)(2)(F)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_MD_CCDF_RULES"
+      ],
+      "key": "a1139d890fe0236be43f25ff",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-md-ccdf.rules.ts",
+        "sha256": "1629a7fe253a4861d3872cab6e871a70ac63dd810ba7e5d3d02b863e34698e8b"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

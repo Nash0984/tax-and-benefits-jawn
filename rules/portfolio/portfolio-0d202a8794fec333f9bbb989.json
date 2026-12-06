@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0d202a8794fec333f9bbb989",
+  "programCode": "ccdf_nm",
+  "jurisdictionCode": "nm",
+  "rules": [
+    {
+      "id": "fr_nm_ccdf_200fpl",
+      "tenantId": "us",
+      "jurisdictionCode": "nm",
+      "programCode": "ccdf_nm",
+      "ruleName": "NM CCDF Income Test — 200% FPL (8.15.2 NMAC)",
+      "description": "New Mexico Child Care Assistance Program (CCAP/CCDF): household gross monthly income must not exceed 200% of the Federal Poverty Level for the household size. New Mexico uses 200% FPL — generous relative to the federal 85% SMI ceiling given NM's lower median income. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 200 × federalPovertyLevel. Activity requirement: employment, job search, education, or training (8.15.2.8 NMAC).",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 200 federalPovertyLevel)))",
+      "statutoryCitation": "8.15.2 NMAC; NMSA § 9-2A-6; NM CYFD CCDF State Plan FY2024-2025; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_NM_CCDF_RULES"
+      ],
+      "key": "36f64561288af3e2628b340c",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-nm-ccdf.rules.ts",
+        "sha256": "f9bec12a94580b57699ff51070aad2571889fef720a3cc40727fc447bdb6edf1"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

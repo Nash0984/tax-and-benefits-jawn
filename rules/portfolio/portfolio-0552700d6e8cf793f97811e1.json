@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-0552700d6e8cf793f97811e1",
+  "programCode": "PHL_LOOP",
+  "jurisdictionCode": "phl",
+  "rules": [
+    {
+      "id": "fr_phl_loop_ownership_years",
+      "jurisdictionCode": "phl",
+      "programCode": "PHL_LOOP",
+      "ruleName": "PHL LOOP — Ownership Duration Test (Philadelphia Code § 19-1303.8)",
+      "description": "Longtime Owner Occupants Program (LOOP): the applicant must have owned and occupied the property as a primary residence for at least 10 consecutive years (yearsOwned ≥ 10). Philadelphia Code § 19-1303.8(2)(a)(i). Integer-math: yearsOwned is a whole-number count; no monetary comparison in this axiom. This is the duration pre-condition for LOOP; assessment-increase, primary-residence, and value-cap tests are separate axioms.",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= yearsOwned 10))",
+      "statutoryCitation": "Philadelphia Code § 19-1303.8(2)(a)(i)",
+      "sourceExports": [
+        "PHL_CITY_AXIOMS"
+      ],
+      "key": "312da94db6222de5fb3e9dd7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/phl.rules.ts",
+        "sha256": "2185eeecee578f2192dbc4173defc2d556b0c6c613037b450eaf588e55d98018"
+      }
+    },
+    {
+      "id": "fr_phl_loop_primary_residence",
+      "jurisdictionCode": "phl",
+      "programCode": "PHL_LOOP",
+      "ruleName": "PHL LOOP — Primary Residence Test (Philadelphia Code § 19-1303.8)",
+      "description": "Longtime Owner Occupants Program (LOOP): the property must be the applicant's primary residence (isPrimaryResidence = true). Both the 10-year ownership period and the assessed- value-increase trigger require continuous owner-occupancy as a primary domicile. Philadelphia Code § 19-1303.8(2)(a).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= isPrimaryResidence true))",
+      "statutoryCitation": "Philadelphia Code § 19-1303.8(2)(a)",
+      "sourceExports": [
+        "PHL_CITY_AXIOMS"
+      ],
+      "key": "ae24c17efedfa0ce07644d91",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/phl.rules.ts",
+        "sha256": "2185eeecee578f2192dbc4173defc2d556b0c6c613037b450eaf588e55d98018"
+      }
+    },
+    {
+      "id": "fr_phl_loop_assessment_value_cap",
+      "jurisdictionCode": "phl",
+      "programCode": "PHL_LOOP",
+      "ruleName": "PHL LOOP — Assessed Value Cap Test (Philadelphia Code § 19-1303.8)",
+      "description": "LOOP assessed-value ceiling: the property's taxable assessed value must not exceed $350,000 (assessedValueCents ≤ 35000000). Cross-multiplication form is unnecessary here (static cap); the literal integer 35000000 represents $350,000.00 in cents per ADR-006.",
+      "eligibilityDomain": "assets",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= assessedValueCents 35000000))",
+      "statutoryCitation": "Philadelphia Code § 19-1303.8(2)(a)(ii)",
+      "sourceExports": [
+        "PHL_CITY_AXIOMS"
+      ],
+      "key": "4327936c013fc9fce69667cf",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/phl.rules.ts",
+        "sha256": "2185eeecee578f2192dbc4173defc2d556b0c6c613037b450eaf588e55d98018"
+      }
+    },
+    {
+      "id": "fr_phl_loop_assessment_increase",
+      "jurisdictionCode": "phl",
+      "programCode": "PHL_LOOP",
+      "ruleName": "PHL LOOP — Assessment Increase Trigger (Philadelphia Code § 19-1303.8)",
+      "description": "LOOP is triggered when an assessed-value increase would cause a significant tax burden. The runtime gate requires assessedValueIncreasePct ≥ 100 (the property assessment must have increased by at least 100%, per the ineligibility branch: assessedValueIncreasePct < 100 AND assessedValueIncreasePct < 300 → ineligible). Effective condition for eligibility: assessedValueIncreasePct ≥ 100. The program notice describes this as \"≥300% in most recent year or ≥100% over 3 years\" but both conditions use the same assessedValueIncreasePct field in the runtime implementation. Philadelphia Code § 19-1303.8(1).",
+      "eligibilityDomain": "categorical",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (>= assessedValueIncreasePct 100))",
+      "statutoryCitation": "Philadelphia Code § 19-1303.8(1)",
+      "sourceExports": [
+        "PHL_CITY_AXIOMS"
+      ],
+      "key": "0b5066c67c8fe0e72991c250",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/phl.rules.ts",
+        "sha256": "2185eeecee578f2192dbc4173defc2d556b0c6c613037b450eaf588e55d98018"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

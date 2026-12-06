@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-d486adf589c914053bfe825b",
+  "programCode": "MD_LIHEAP",
+  "jurisdictionCode": "md",
+  "rules": [
+    {
+      "id": "fr_md_doc_utility_bill_30d",
+      "jurisdictionCode": "md",
+      "programCode": "MD_LIHEAP",
+      "ruleName": "MD OHEP Utility Bill Recency — 30-Day Window",
+      "description": "Maryland Office of Home Energy Programs (OHEP) requires utility bills to be no more than 30 calendar days old at time of application per COMAR 07.01.10. This is the strictest state window and overrides both the PA (60d) and federal fallback (90d) windows for MD OHEP applicants.",
+      "eligibilityDomain": "document_validation",
+      "ruleType": "recency_check",
+      "z3Logic": "(assert (<= documentAgeDays 30))",
+      "statutoryCitation": "COMAR 07.01.10",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "910b4c458fcc46900ef4db95",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

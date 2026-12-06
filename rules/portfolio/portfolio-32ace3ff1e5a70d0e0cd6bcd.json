@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-32ace3ff1e5a70d0e0cd6bcd",
+  "programCode": "fl_tanf",
+  "jurisdictionCode": "fl",
+  "rules": [
+    {
+      "id": "fr_fl_tanf_48_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "fl",
+      "programCode": "fl_tanf",
+      "ruleName": "Florida TCA — 48-Month Cumulative State Time Limit (Fla. Stat. § 414.065)",
+      "description": "Florida Temporary Cash Assistance (TCA) imposes a 48-month cumulative time limit on state-funded cash assistance, which is shorter than the federal 60-month lifetime limit. The federal ceiling (42 USC 608(a)(7)) applies separately as an additional constraint. Cumulative months are counted across all prior periods of FL TCA receipt.",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= tcaCountableMonths 48))",
+      "statutoryCitation": "Fla. Stat. § 414.065; Fla. Admin. Code § 65A-4.201; 42 USC 608(a)(7)",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "FL_AXIOMS"
+      ],
+      "key": "0777cf6ca186312e9c6257d6",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/fl.rules.ts",
+        "sha256": "86e27fe6ab8e96b9bf90b3fe4ab0daa2cd046ce9619aae026a7402a744d0c41d"
+      }
+    },
+    {
+      "id": "fr_fl_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "fl",
+      "programCode": "fl_tanf",
+      "ruleName": "Florida TCA — Gross Income Test Against Payment Standard (Fla. Admin. Code § 65A-4.201)",
+      "description": "Florida TCA gross monthly income must not exceed the payment standard for the household size. Payment standard amounts are stored in tanf_income_limits (jurisdictionCode=FL) and frozen at FY1996 levels per DCF policy. Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "Fla. Admin. Code § 65A-4.201; Fla. Stat. § 414.105; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "FL_AXIOMS"
+      ],
+      "key": "c3437f6674d06371fe24a5c5",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/fl.rules.ts",
+        "sha256": "86e27fe6ab8e96b9bf90b3fe4ab0daa2cd046ce9619aae026a7402a744d0c41d"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

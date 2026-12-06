@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-21163eb70f2f87bf454177f7",
+  "programCode": "UNMAPPED",
+  "jurisdictionCode": "UNMAPPED",
+  "rules": [
+    {
+      "id": "fr_fed_cross_percent_of_fpl",
+      "ruleName": "CROSS_ENROLLMENT: PercentOfFpl — MAGI Income as % of FPL",
+      "description": "Encodes the MAGI household income as a percentage of the federal poverty level. Derived from magiAnnualCents / annualFplCents × 100. Used as the routing pivot for Medicaid (≤138%), CHIP (≤200%), and ACA marketplace (138–400%). Statutory anchor: 42 CFR § 435.603 (MAGI income methodology).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= percentOfFpl (div (* 100 magiAnnualCents) annualFplCents)))",
+      "statutoryCitation": "42 CFR § 435.603; 42 CFR § 435.1200",
+      "cfrCitation": "42 CFR § 435.603",
+      "sourceExports": [
+        "CROSS_ENROLLMENT_AXIOMS"
+      ],
+      "key": "96ade69bcc5cbbf8aca1d26d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    },
+    {
+      "id": "fr_fed_cross_magi_annual_cents",
+      "ruleName": "CROSS_ENROLLMENT: MagiAnnualCents — MAGI Income in Annual Cents",
+      "description": "Bounds check ensuring MAGI annual income (in integer cents) is non-negative. Prevents division-by-zero and negative-income anomalies in the routing computation. Statutory anchor: 42 CFR § 435.603(b) (MAGI computation rules).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "bounds_check",
+      "z3Logic": "(assert (>= magiAnnualCents 0))",
+      "statutoryCitation": "42 CFR § 435.603(b)",
+      "cfrCitation": "42 CFR § 435.603",
+      "sourceExports": [
+        "CROSS_ENROLLMENT_AXIOMS"
+      ],
+      "key": "42a581f0144b10ef6f56fa56",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    },
+    {
+      "id": "fr_fed_cross_household_size",
+      "ruleName": "CROSS_ENROLLMENT: HouseholdSize — MAGI Household Member Count",
+      "description": "Bounds check ensuring the MAGI household size is at least 1. Household size determines the FPL table row used for all percentage computations. Statutory anchor: 42 CFR § 435.603(f) (MAGI household composition rules).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "bounds_check",
+      "z3Logic": "(assert (>= householdSize 1))",
+      "statutoryCitation": "42 CFR § 435.603(f)",
+      "cfrCitation": "42 CFR § 435.603",
+      "sourceExports": [
+        "CROSS_ENROLLMENT_AXIOMS"
+      ],
+      "key": "08270746c9ce5ccacc2f91ef",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    },
+    {
+      "id": "fr_fed_cross_children_under_19",
+      "ruleName": "CROSS_ENROLLMENT: ChildrenUnder19 — CHIP-Eligible Household Members",
+      "description": "Bounds check ensuring the count of children under age 19 in the MAGI household is non-negative. CHIP referral is triggered only when childrenUnder19 ≥ 1. Statutory anchor: 42 U.S.C. § 1397bb(b)(1)(A) (CHIP eligible-child definition: under 19).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "bounds_check",
+      "z3Logic": "(assert (>= childrenUnder19 0))",
+      "statutoryCitation": "42 U.S.C. § 1397bb(b)(1)(A)",
+      "cfrCitation": "42 CFR § 457.305",
+      "sourceExports": [
+        "CROSS_ENROLLMENT_AXIOMS"
+      ],
+      "key": "2955e763d4cbb182b1e9fe00",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    },
+    {
+      "id": "fr_fed_cross_chip_fpl_threshold",
+      "ruleName": "CROSS_ENROLLMENT: ChipFplThresholdPct — CHIP Income Ceiling (200% FPL)",
+      "description": "Federal floor CHIP FPL threshold constant: 200%. States may adopt higher thresholds; this encodes the statutory minimum. A household with percentOfFpl ≤ 200 and childrenUnder19 ≥ 1 must be referred to CHIP. Statutory anchor: 42 U.S.C. § 1397bb(b)(1)(B)(i) (minimum CHIP income level).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "threshold_constant",
+      "z3Logic": "(assert (= chipFplThresholdPct 200))",
+      "statutoryCitation": "42 U.S.C. § 1397bb(b)(1)(B)(i)",
+      "cfrCitation": "42 CFR § 457.310",
+      "sourceExports": [
+        "CROSS_ENROLLMENT_AXIOMS"
+      ],
+      "key": "5dacb59b9648fe43ffbda36a",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    },
+    {
+      "id": "fr_fed_cross_marketplace_min_pct",
+      "ruleName": "CROSS_ENROLLMENT: MarketplaceMinPct — ACA Marketplace Floor (138% FPL)",
+      "description": "Federal ACA marketplace minimum income threshold constant: 138% FPL. Adults with percentOfFpl ≥ 138 in ACA expansion states are ineligible for Medicaid and may qualify for marketplace premium tax credits if also ≤ 400% FPL. Statutory anchor: 26 U.S.C. § 36B(c)(1)(A)(ii) (minimum income for APTC).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "threshold_constant",
+      "z3Logic": "(assert (= marketplaceMinPct 138))",
+      "statutoryCitation": "26 U.S.C. § 36B(c)(1)(A)(ii)",
+      "cfrCitation": "26 CFR § 1.36B-2",
+      "sourceExports": [
+        "CROSS_ENROLLMENT_AXIOMS"
+      ],
+      "key": "54f30a885e183d1cec97893e",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    },
+    {
+      "id": "fr_fed_cross_marketplace_max_pct",
+      "ruleName": "CROSS_ENROLLMENT: MarketplaceMaxPct — ACA Marketplace Ceiling (400% FPL)",
+      "description": "Federal ACA marketplace maximum income threshold constant: 400% FPL. Adults with percentOfFpl > 400 lose eligibility for premium tax credits (though ARPA temporarily removed the cap through 2025; this encodes the statutory default). Statutory anchor: 26 U.S.C. § 36B(b)(3)(A)(i) (applicable percentage table ceiling).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "threshold_constant",
+      "z3Logic": "(assert (= marketplaceMaxPct 400))",
+      "statutoryCitation": "26 U.S.C. § 36B(b)(3)(A)(i)",
+      "cfrCitation": "26 CFR § 1.36B-2",
+      "sourceExports": [
+        "CROSS_ENROLLMENT_AXIOMS"
+      ],
+      "key": "439d64aedc4622260194bc6f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    },
+    {
+      "id": "fr_fed_cross_chip_eligible",
+      "ruleName": "CROSS_ENROLLMENT: ChipEligible — CHIP Routing Decision",
+      "description": "Encodes the CHIP referral routing decision: a household is CHIP-eligible when it contains at least one child under 19 AND household income is at or below 200% FPL. Satisfying this predicate creates an affirmative referral duty under 42 CFR § 435.1200. Statutory anchor: 42 U.S.C. § 1397bb; 42 CFR § 435.1200 (no-wrong-door mandate).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= chipEligible (and (>= childrenUnder19 1) (<= percentOfFpl chipFplThresholdPct))))",
+      "statutoryCitation": "42 U.S.C. § 1397bb; 42 CFR § 435.1200",
+      "cfrCitation": "42 CFR § 435.1200",
+      "sourceExports": [
+        "CROSS_ENROLLMENT_AXIOMS"
+      ],
+      "key": "6a457548a856ff6d17c215bb",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    },
+    {
+      "id": "fr_fed_cross_marketplace_eligible",
+      "ruleName": "CROSS_ENROLLMENT: MarketplaceEligible — ACA Marketplace Routing Decision",
+      "description": "Encodes the ACA marketplace referral routing decision: a household is marketplace-eligible when income falls between 138% and 400% FPL (inclusive). Satisfying this predicate creates an affirmative referral duty under 42 CFR § 435.1200. Statutory anchor: 26 U.S.C. § 36B; 42 CFR § 435.1200 (no-wrong-door mandate).",
+      "eligibilityDomain": "cross_enrollment",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= marketplaceEligible (and (>= percentOfFpl marketplaceMinPct) (<= percentOfFpl marketplaceMaxPct))))",
+      "statutoryCitation": "26 U.S.C. § 36B; 42 CFR § 435.1200",
+      "cfrCitation": "42 CFR § 435.1200",
+      "sourceExports": [
+        "CROSS_ENROLLMENT_AXIOMS"
+      ],
+      "key": "92fa441f63c61519cd29b19f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/cross-enrollment.rules.ts",
+        "sha256": "cebb407bc87e91b8a3b5d48ddc5aaa2e028c116228c461dbffa9037f1fd32898"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

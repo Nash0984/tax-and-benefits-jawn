@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-2d04f9f5371dac078d1aeb62",
+  "programCode": "CCDF",
+  "jurisdictionCode": "az",
+  "rules": [
+    {
+      "id": "fr_az_ccdf_100fpl_full",
+      "tenantId": "us",
+      "jurisdictionCode": "az",
+      "programCode": "CCDF",
+      "ruleName": "AZ CCDF Income Test — 100% FPL [MOST RESTRICTIVE] (A.R.S. § 46-803; AZ DES CCDF State Plan FY2024-2025)",
+      "description": "Arizona Child Care Assistance (CCDF): household gross monthly income must not exceed 100% of the Federal Poverty Level for the household size. AZ has the most restrictive CCDF income threshold among all 24 JAWN-configured jurisdictions — significantly below the 85% SMI federal ceiling (45 CFR 98.20). Source-verified against A.R.S. § 46-803 and the AZ DES CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). AZ DES administers through local DES offices; tribal CCDF plans are separate. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 × monthlyGrossIncome ≤ 100 × federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_az_ccdf_100fpl) → FULL by Task #6303.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= (* 100 monthlyGrossIncome) (* 100 federalPovertyLevel)))",
+      "statutoryCitation": "A.R.S. § 46-803; AZ DES Child Care Assistance CCDF State Plan FY2024-2025; 45 CFR 98.20",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "LIHEAP_CCDF_AZ_CCDF_VARIANT_2_RULES"
+      ],
+      "key": "ba734029de3ec702747a0ecb",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/liheap-ccdf-az-ccdf-variant-2.rules.ts",
+        "sha256": "519579e583ef3a9234a5768a6f6ea08a0705708a4755238ffee3d530fc97c22c"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

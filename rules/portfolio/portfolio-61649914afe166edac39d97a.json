@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-61649914afe166edac39d97a",
+  "programCode": "nj_tanf",
+  "jurisdictionCode": "nj",
+  "rules": [
+    {
+      "id": "fr_nj_tanf_income_gross",
+      "tenantId": "us",
+      "jurisdictionCode": "nj",
+      "programCode": "nj_tanf",
+      "ruleName": "New Jersey WorkFirst NJ — Gross Income Test Against Payment Standard (N.J.A.C. 10:90-3.3)",
+      "description": "New Jersey WorkFirst NJ gross monthly income must not exceed the Schedule I income eligibility level for the household size, stored in tanf_income_limits (jurisdictionCode=NJ) as maxGrossIncome. Source: N.J.A.C. 10:90-3.3 Schedule I & II (Admin. Change 7/10/2023, 55 N.J.R. 1738(a)). Integer direct comparison per ADR-006: monthlyGrossIncome ≤ tanfPaymentStandard.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= monthlyGrossIncome tanfPaymentStandard))",
+      "statutoryCitation": "N.J.A.C. 10:90-3.3; N.J.S.A. 44:10-54; 45 CFR 260.30",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NJ_TANF_VARIANT_2_RULES"
+      ],
+      "key": "04def4ff6030d8176b308958",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nj-tanf-variant-2.rules.ts",
+        "sha256": "31eeee62ef4b1be9cfb32936e9fe8b33a4d02c2eb6d1b9bc9382b3f30585a58c"
+      }
+    },
+    {
+      "id": "fr_nj_tanf_60_month_limit",
+      "tenantId": "us",
+      "jurisdictionCode": "nj",
+      "programCode": "nj_tanf",
+      "ruleName": "New Jersey WorkFirst NJ — Federal 60-Month Lifetime Limit (N.J.S.A. 44:10-54)",
+      "description": "New Jersey WorkFirst NJ (TANF) conforms to the federal 60-month lifetime limit. N.J.S.A. 44:10-54 applies the federal ceiling (42 USC 608(a)(7)). Countable WorkFirst NJ months are tracked in NJ SPIRIT (NJDHS eligibility system).",
+      "eligibilityDomain": "time_limits",
+      "ruleType": "lifetime_limit",
+      "z3Logic": "(assert (<= workFirstNjCountableMonths 60))",
+      "statutoryCitation": "N.J.S.A. 44:10-54; N.J.A.C. 10:90-3.3; 42 USC 608(a)(7); 45 CFR 264.1",
+      "effectiveDate": "2025-10-01",
+      "sourceExports": [
+        "GA_WA_CO_NJ_DE_MA_NC_TN_AZ_NJ_TANF_RULES"
+      ],
+      "key": "7ec7641bff14e07a353c6441",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/engine/policy/governedRules/ga-wa-co-nj-de-ma-nc-tn-az-nj-tanf.rules.ts",
+        "sha256": "e39e6202c76a1d05556736a988dd02428b0c910b6856a75411e8bd3709538f6b"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}

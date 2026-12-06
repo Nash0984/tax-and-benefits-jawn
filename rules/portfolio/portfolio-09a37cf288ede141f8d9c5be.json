@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "portfolio-rules-v1",
+  "id": "portfolio-09a37cf288ede141f8d9c5be",
+  "programCode": "SNAP",
+  "jurisdictionCode": "us",
+  "rules": [
+    {
+      "id": "fr_fed_snap_gross_income",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP Gross Income Test",
+      "description": "Monthly gross income must not exceed the effective household-size SNAP income limit resolved from approved operational parameters.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= grossMonthlyIncome snapGrossIncomeLimitCents))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(i)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "bfecc05109747796fe20a143",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_snap_net_income",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP Net Income Test",
+      "description": "Monthly net income after allowable deductions must not exceed the effective household-size SNAP net income limit resolved from approved operational parameters.",
+      "eligibilityDomain": "income",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (<= netMonthlyIncome snapNetIncomeLimitCents))",
+      "statutoryCitation": "7 CFR 273.10(e)(1)(ii)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "d718dc18c5044966b5f4c531",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_doc_completeness_gate",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "Document Completeness Gate — Required Proofs Must Be Current Before Eligibility Determination",
+      "description": "All required proof documents (income verification, identity, residence, citizenship, utility expense) must be present and within their staleness windows before a formal eligibility determination may be auto-approved. Stale or missing required documents require supervisor review under 7 CFR 273.2(f)(1)–(4) before the determination takes effect. The Hybrid Gateway enforces this gate before the Z3 solve step; this axiom provides the formal legal anchor. The boolean predicate `docCompletenessVerified` is injected by the gateway and is always true when execution reaches the solver — a false value indicates the gate was bypassed and constitutes a compliance violation. Cross-program: applies to SNAP, TANF, Medicaid, LIHEAP/OHEP, and SSI. Pattern: (assert docCompletenessVerified).",
+      "eligibilityDomain": "documentation",
+      "ruleType": "eligibility_test",
+      "z3Logic": "(assert (= docCompletenessVerified true))",
+      "statutoryCitation": "7 CFR 273.2(f)(1)–(4); 45 CFR 205.46; 42 CFR 435.952; 20 CFR 416.704",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "b3401668f479f243619751d3",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_snap_student_exclusion",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP Student Exclusion — Enrolled Students Aged 18–49 (7 CFR § 273.5(a))",
+      "description": "Students enrolled at least half-time in an institution of higher education are ineligible for SNAP unless they qualify for a statutory exemption under 7 CFR § 273.5(b) (e.g., working ≥20 hours/week, caring for a dependent child under age 6, receiving TANF or general assistance, or physically or mentally unfit for employment). The Boolean predicate `studentEnrolled` is set to false by the Hybrid Gateway when the applicant meets any exemption; otherwise it is true and this assertion fails, triggering ineligibility. Negation pattern: (assert (not studentEnrolled)).",
+      "eligibilityDomain": "eligibility",
+      "ruleType": "exclusion",
+      "z3Logic": "(assert (not studentEnrolled))",
+      "statutoryCitation": "7 CFR § 273.5(a); 7 U.S.C. § 2015(e)(1)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "a35926eaa3f309906dfd8ef8",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_snap_ssi_exclusion",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP SSI Categorical Exclusion — Non-Pass-Through States (7 CFR § 273.11(n))",
+      "description": "SSI recipients are categorically ineligible to participate in SNAP as a separate household in states that do not have a federally approved SSI pass-through arrangement. In pass-through states (primarily California), the state supplement is handled such that SSI recipients may still receive SNAP. The Boolean predicate `receivingSsiInNonPassThroughState` is true when the applicant receives SSI and the jurisdiction lacks a pass-through arrangement; the Z3 negation assertion then fails, formally flagging categorical ineligibility. 7 CFR § 273.11(n) — SSI recipient is ineligible as a separate SNAP household. Negation pattern: (assert (not receivingSsiInNonPassThroughState)).",
+      "eligibilityDomain": "eligibility",
+      "ruleType": "exclusion",
+      "z3Logic": "(assert (not receivingSsiInNonPassThroughState))",
+      "statutoryCitation": "7 CFR § 273.11(n); 7 U.S.C. § 2015(b)(2)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "2aff121058006edb9cecaf0f",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_snap_abawd_compound_exemption",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP ABAWD Compound-Condition Exemption — Disability + E&T Enrollment (7 CFR § 273.24(c))",
+      "description": "When an ABAWD applicant is both (1) verified as having a physical or mental health condition that limits their ability to work (disabilityVerified) and (2) enrolled in an approved Employment and Training (E&T) program (inEtProgram), the ABAWD time-limit clock is exempted for the period (abawdExempt). Both conditions must hold simultaneously; either alone is insufficient for this dual-condition exemption path. Exercises compound-antecedent implication: (=> (and condA condB) consequent).",
+      "eligibilityDomain": "exemptions",
+      "ruleType": "exemption",
+      "z3Logic": "(assert (=> (and disabilityVerified inEtProgram) abawdExempt))",
+      "statutoryCitation": "7 CFR § 273.24(b)(3); 7 U.S.C. § 2015(o)(3)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "ad66b51a6b7a2d90c4cd5351",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_snap_abawd_area_waiver_chaining",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP ABAWD Area Waiver Chaining — Waived Area + ABAWD Definition → Time-Limit Exempt (7 CFR 273.24(f))",
+      "description": "When FNS has approved an ABAWD area waiver for the jurisdiction (areaWaiverActive) and the individual meets the ABAWD definition (age 18–64, no dependent children, physically and mentally fit for employment — meetsAbawdDefinition), the individual is automatically exempt from the 3-month time limit in any 36-month period (abawdTimeExempt). The waiver applies to all ABAWD-definition individuals in the area; individuals who do not meet the ABAWD definition are not subject to the time limit in the first place and fall outside this chain. Exercises nested implication: (=> areaWaiverActive (=> meetsAbawdDefinition abawdTimeExempt)).",
+      "eligibilityDomain": "exemptions",
+      "ruleType": "exemption",
+      "z3Logic": "(assert (=> areaWaiverActive (=> meetsAbawdDefinition abawdTimeExempt)))",
+      "statutoryCitation": "7 CFR 273.24(f)(1); 7 U.S.C. § 2015(o)(4)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "f88d3ab1067906a46350a1b7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_snap_expedited_service_compound",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP Expedited Service — Low Income + Minimal Liquid Resources → 7-Day Issuance (7 CFR 273.2(i)(1))",
+      "description": "Expedited SNAP service (benefits issued within 7 calendar days) is mandatory when the household meets both: (1) monthly gross income is less than $150 (grossIncomeBelowExpedited — Hybrid Gateway sets this boolean when monthlyGrossIncomeCents < 15000); and (2) liquid resources (cash, checking/savings accounts) total $100 or less (liquidResourcesBelowExpedited — set when liquidResourcesCents ≤ 10000). Both conditions must be satisfied simultaneously; either condition alone is insufficient to trigger the 7-day mandate. When expeditedServiceGranted is asserted, the case must bypass the standard 30-day eligibility timeline. Exercises compound-antecedent implication: (=> (and condA condB) consequent).",
+      "eligibilityDomain": "eligibility",
+      "ruleType": "expedited_service",
+      "z3Logic": "(assert (=> (and grossIncomeBelowExpedited liquidResourcesBelowExpedited) expeditedServiceGranted))",
+      "statutoryCitation": "7 CFR 273.2(i)(1)(i); 7 U.S.C. § 2020(e)(9)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "54322ff26f6d5c2b66162667",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_doc_income_30d",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "SNAP Income Document Recency — 30-Day Window",
+      "description": "Income verification documents (pay stubs, SSA award letters, etc.) must be no more than 30 calendar days old at the time of submission per 7 CFR 273.2(f)(1)(iii). Older documents are considered stale and require resubmission or eligibility worker override.",
+      "eligibilityDomain": "document_validation",
+      "ruleType": "recency_check",
+      "z3Logic": "(assert (<= documentAgeDays 30))",
+      "statutoryCitation": "7 CFR 273.2(f)(1)(iii)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "d5a6cfa98081a59c6688b9a9",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_doc_utility_bill_90d",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "Federal Utility Bill Recency — 90-Day Window (Federal Fallback)",
+      "description": "Utility bills submitted for shelter expense deduction or residence verification must be no more than 90 calendar days old (federal fallback where no state-specific window applies). States may impose stricter windows. See fr_md_doc_utility_bill_30d and fr_pa_doc_utility_bill_60d for state overrides.",
+      "eligibilityDomain": "document_validation",
+      "ruleType": "recency_check",
+      "z3Logic": "(assert (<= documentAgeDays 90))",
+      "statutoryCitation": "7 CFR 273.9(d)(6)(ii)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "254d588749b9b368967da9a7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_doc_id_not_expired",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "Identity Document Expiry Check — Not Expired at Verification",
+      "description": "Photo identity documents (driver license, state ID, passport) must not be expired at the time of identity verification. The verification date must be on or before the document expiry date. Applies to all programs requiring identity proof per 7 CFR 273.2(f)(1)(i) and 42 CFR 435.952.",
+      "eligibilityDomain": "document_validation",
+      "ruleType": "expiry_check",
+      "z3Logic": "(assert (<= verificationDate expiryDate))",
+      "statutoryCitation": "7 CFR 273.2(f)(1)(i); 42 CFR 435.952",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "b2cb45fc8399c65786559cb7",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    },
+    {
+      "id": "fr_fed_doc_abawd_work_verification",
+      "jurisdictionCode": "us",
+      "programCode": "SNAP",
+      "ruleName": "ABAWD Monthly Work Hours Verification — 80 Hours/Month (H.R. 1, 7 CFR 273.24)",
+      "description": "ABAWD work verification documents must confirm at least 80 hours of qualifying work, workfare, or E&T participation in the benefit month. Applies to ABAWDs aged 18–64 per H.R. 1 (P.L. 119-21 § 10102, eff. July 4, 2025). Combined work/workfare/E&T hours are summed per 7 CFR 273.24(a)(1) and OBBBA § 3101. Documents that verify fewer than 80 hours fail this check and require eligibility worker review.",
+      "eligibilityDomain": "document_validation",
+      "ruleType": "work_verification",
+      "z3Logic": "(assert (>= verifiedHours 80))",
+      "statutoryCitation": "7 CFR 273.24(a)(1); P.L. 119-21 § 2001 (OBBBA § 3101)",
+      "sourceExports": [
+        "FEDERAL_AXIOMS"
+      ],
+      "key": "99de16e22adbde282fe7e22d",
+      "source": {
+        "repository": "Nash0984/jawnarch",
+        "revision": "0acce59c260f5aa563e156a7a0708634f29769aa",
+        "path": "artifacts/jawn-iee/source/api/db/authority/sources/axiomData/federal-baseline.rules.ts",
+        "sha256": "74e574e2fbb371e19e79825ceecc1b07cc15c3049451747eccef0527b24c18ee"
+      }
+    }
+  ],
+  "provenanceStatus": "inherited-source",
+  "legalCoverage": "Imported encodings and citations are preserved; execution does not establish complete or current legal coverage."
+}
