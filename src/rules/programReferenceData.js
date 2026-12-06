@@ -26,6 +26,10 @@ const arkansasAct266 = source('Arkansas General Assembly',
   'Act 266 of 2023 (HB1401); Ark. Code Ann. § 20-76-404(a)(1)',
   'https://dws.arkansas.gov/wp-content/uploads/Agenda-Item-3b-ACT266.pdf');
 
+const arkansasTeaIncome = source('Arkansas Department of Human Services',
+  'TEA Policy Manual §§ 2351, 2353.1 (Income Eligibility Standard)',
+  'https://humanservices.arkansas.gov/wp-content/uploads/Public-Notice-TEA-Income-Limit-Increase-FINAL.pdf');
+
 const cents = (dollars) => dollars.map((value) => value * 100);
 
 function record(id, program, key, layer, jurisdiction, basis, from, through, values, authority) {
@@ -68,4 +72,8 @@ export const PROGRAM_REFERENCES = [
   // Arkansas DHS applies it from April 1, 2024. Review after the 2027 session.
   record('tea-ar-time-limit-act266-v1', 'AR_TANF', 'time-limit', 'state', 'AR',
     'cumulative-months', '2024-04-01', '2027-06-30', [12], arkansasAct266),
+  // TEA compares countable income with one flat monthly standard for every
+  // family size, $513 since January 1, 2023. It is not a share of the FPL.
+  record('tea-ar-income-standard-v1', 'AR_TANF', 'income-standard', 'state', 'AR',
+    'monthly-countable-cents', '2023-01-01', '2027-06-30', cents([513]), arkansasTeaIncome),
 ];

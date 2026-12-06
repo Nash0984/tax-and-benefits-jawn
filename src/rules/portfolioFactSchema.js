@@ -6,7 +6,7 @@ const REPORTED_FACTS = new Set([...PARTNER_INCOME, 'grossMonthlyIncomeCents', 'g
 const POSITIVE_PARAMETERS = new Set(['annualFederalPovertyLevel', 'areaMedianIncome', 'federalPovertyLevel',
   'smiMonthlyCents', 'stateMedianIncome']);
 const NONNEGATIVE_AMOUNTS = new Set(['grossMonthlyIncomeCents', 'grossIncomeLast30DaysCents',
-  'grossAnnualHouseholdIncomeCents', 'philadelphiaWageTaxWithheldCents']);
+  'grossAnnualHouseholdIncomeCents', 'philadelphiaWageTaxWithheldCents', 'arTeaMonthlyCountableIncomeCents']);
 const PHILADELPHIA_DEBT_STATUS = Object.freeze([
   { value: 'unknown', label: 'Not checked or unresolved' },
   { value: 'satisfied', label: 'City records show the condition is satisfied' },

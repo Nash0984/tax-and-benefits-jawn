@@ -42,6 +42,7 @@ const referenceValueCount = {
   'tax-year-local-wage-tax-withholding-cents': 1,
   'verified-program-participation': 1,
   'cumulative-months': 1,
+  'monthly-countable-cents': 1,
 };
 
 function validReference(reference) {
