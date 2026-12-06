@@ -9,6 +9,7 @@ const valuesFor = {
   'tax-year-state-tax-forgiveness': ['Pennsylvania tax forgiveness approval value'],
   'tax-year-local-wage-tax-withholding-cents': ['Withholding floor (dollars)'],
   'verified-program-participation': ['Verified benefit participation value'],
+  'cumulative-months': ['Month limit'],
 };
 const valueLabel = (basis, index, length) => valuesFor[basis]?.[index]
   ?? (basis === 'annual-household-cents' && index === length - 1
