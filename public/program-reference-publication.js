@@ -10,6 +10,7 @@ const valuesFor = {
   'tax-year-local-wage-tax-withholding-cents': ['Withholding floor (dollars)'],
   'verified-program-participation': ['Verified benefit participation value'],
   'cumulative-months': ['Month limit'],
+  'monthly-countable-cents': ['Income Eligibility Standard (dollars)'],
 };
 const valueLabel = (basis, index, length) => valuesFor[basis]?.[index]
   ?? (basis === 'annual-household-cents' && index === length - 1

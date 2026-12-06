@@ -125,34 +125,55 @@ test('federal tax and Lifeline references select independent tax-year and geogra
   await assert.rejects(evaluate(pa, open(pa, 'PHL_WAGE_TAX_REFUND', 'phl', '2026-01-01', wage)), { code: 'program_reference_outside_period' });
 });
 
-test('Arkansas TEA uses the 12-month limit from Act 266 of 2023 and retires only the imported 24-month rule', async (t) => {
+test('Arkansas TEA uses the 12-month limit from Act 266 of 2023 and the flat $513 income standard', async (t) => {
   const { agency } = setup(t);
   const ar = agency('AR').cases;
+  const teaPackage = (title) => loadPortfolioCatalog().list().find((item) =>
+    item.usesVerifiedReferences && item.title === title);
+  const openTea = (title, date, facts) => {
+    const created = ar.create({ packageId: teaPackage(title).id, policyDate: date }, staff);
+    return ar.saveFacts(created.id, { version: created.version, facts }, staff);
+  };
   const months = (tanfCountableMonths) => ({ tanfCountableMonths });
-  const basis = proved(await evaluate(ar, open(ar, 'AR_TANF', 'ar', '2024-04-01', months(12))), [true]);
+  const limit = 'Arkansas TEA 12-month time limit check';
+  const basis = proved(await evaluate(ar, openTea(limit, '2024-04-01', months(12))), [true]);
   assert.equal(basis.facts.referenceMonthLimit, 12);
   assert.equal(basis.basis.references[0].id, 'tea-ar-time-limit-act266-v1');
   assert.match(basis.basis.references[0].authority.citation, /20-76-404\(a\)\(1\)/);
-  proved(await evaluate(ar, open(ar, 'AR_TANF', 'ar', '2026-12-06', months(13))), [false]);
-  await assert.rejects(evaluate(ar, open(ar, 'AR_TANF', 'ar', '2024-03-31', months(1))),
+  proved(await evaluate(ar, openTea(limit, '2026-12-06', months(13))), [false]);
+  await assert.rejects(evaluate(ar, openTea(limit, '2024-03-31', months(1))),
     { code: 'program_reference_outside_period' });
+
+  const income = 'Arkansas TEA income check';
+  const countable = (arTeaMonthlyCountableIncomeCents) => ({ arTeaMonthlyCountableIncomeCents });
+  const incomeBasis = proved(await evaluate(ar, openTea(income, '2023-01-01', countable(51300))), [true]);
+  assert.equal(incomeBasis.facts.referenceIncomeLimitCents, 51300);
+  assert.equal(incomeBasis.basis.references[0].id, 'tea-ar-income-standard-v1');
+  assert.match(incomeBasis.basis.references[0].authority.citation, /2351/);
+  proved(await evaluate(ar, openTea(income, '2026-12-06', countable(51301))), [false]);
+  await assert.rejects(evaluate(ar, openTea(income, '2022-12-31', countable(1))),
+    { code: 'program_reference_outside_period' });
+  assert.throws(() => openTea(income, '2026-12-06', countable(-1)), { code: 'invalid_program_facts' });
+
   const md = agency('MD').cases;
-  await assert.rejects(evaluate(md, open(md, 'AR_TANF', 'ar', '2026-12-06', months(1))),
-    { code: 'program_reference_jurisdiction_not_supported' });
+  for (const title of [limit, income]) {
+    const created = md.create({ packageId: teaPackage(title).id, policyDate: '2026-12-06' }, staff);
+    const field = teaPackage(title).requiredFacts[0].name;
+    const view = md.saveFacts(created.id, { version: created.version, facts: { [field]: 1 } }, staff);
+    await assert.rejects(evaluate(md, view), { code: 'program_reference_jurisdiction_not_supported' });
+  }
 
   const catalog = loadPortfolioCatalog();
-  for (const [id, sha256, lifecycle] of [
-    ['portfolio-90e826cb7571fa74229a737f', 'b493f908adabc46086ea4c2dea0f3311a9cec77de86ab0a0b37f565fb19896ae', 'active'],
-    ['portfolio-159d17c9f1ae2db99e23aeb2', 'b7daa6ce5f1b541314e244421dbce6e9d48234d54528568344be315384f0dcda', 'historical'],
+  for (const [id, sha256] of [
+    ['portfolio-90e826cb7571fa74229a737f', 'b493f908adabc46086ea4c2dea0f3311a9cec77de86ab0a0b37f565fb19896ae'],
+    ['portfolio-159d17c9f1ae2db99e23aeb2', 'b7daa6ce5f1b541314e244421dbce6e9d48234d54528568344be315384f0dcda'],
   ]) {
     const imported = catalog.get(id);
     assert.equal(imported.hash, sha256);
-    assert.equal(imported.lifecycleStatus, lifecycle);
-    assert.equal(imported.executionIssue, null);
+    assert.equal(imported.lifecycleStatus, 'replaced');
+    assert.equal(imported.current, false);
+    assert.match(imported.executionIssue, /reviewed dated workflow replaces/);
     assert.deepEqual(imported.rules.map((rule) => rule.id), ['fr_ar_tanf_state_time_limit', 'fr_ar_tanf_income_17fpl']);
-    assert.deepEqual(imported.encodings.map((rule) => rule.id), ['fr_ar_tanf_income_17fpl']);
-    assert.deepEqual(imported.replacedRules.map((rule) => rule.key), ['083c99b8551a9a730af4c6ab']);
-    assert.ok(imported.requiredFacts.every((field) => field.name !== 'tanfCountableMonths'));
   }
 });
 
