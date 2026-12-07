@@ -17,11 +17,11 @@ Treat the current Replit project and its corresponding GitHub repository as the 
 
 The owner authorizes inspection and reuse of their repository code. An account listing or earlier accessible-repository count is a dated access snapshot, never a ceiling on the portfolio. Verify the source relevant to a transfer and preserve third-party dependency/provider terms.
 
-The owner created `Nash0984/benefit-and-tax-rules`, identifies it as first-party work, and authorizes its use and incorporation into shared JAWN rules-engine work.
+The owner says all code in the current JAWN project and `Nash0984/benefit-and-tax-rules` is their own first-party work, created and owned by them, with project history available to guide incorporation. They authorize using and consolidating that work as the shared JAWN rules-engine foundation.
 
-**Why:** The owner explicitly confirmed repository ownership, creation, and permission to use it.
+**Why:** The owner explicitly confirmed ownership and authorship across both projects and asked that their existing history and code be incorporated rather than treated as external work.
 
-**How to apply:** Do not ask the owner to re-establish ownership or permission. Verify technical behavior, source coverage, and runtime integration separately; do not require policy-content comparison against legacy packages as a condition of incorporation.
+**How to apply:** Use repository history to trace how existing code developed and incorporate useful work without asking the owner to re-establish permission. Treat history as context, not proof of current behavior; verify the live implementation, data, and runtime integration. Do not require policy-content comparison against legacy packages as a condition of incorporation.
 
 The GitHub source-control connector may return no usable connection even when authenticated `gh` CLI access works. Check both on a fresh portfolio review; treat a CLI owner-repository listing as a limited access snapshot, not a census of Replit projects, organizations, or all shared repositories.
 
