@@ -1,5 +1,6 @@
 import { getHomeBrandTitle } from './homeBranding.js';
 import { safeAgencyDestination } from './navigationDestinations.js';
+import { initializeEntryContinuation } from './entryContinuation.js';
 
 const form = document.getElementById('agency-route-form');
 const agencyChoice = document.getElementById('agency-choice');
@@ -221,6 +222,13 @@ async function initialize() {
       jurisdictionContext.textContent = `Agency context: ${current.stateCode}. Browse all jurisdictions or select a location in the public directory.`;
     }
     renderAgencies(entry);
+    void initializeEntryContinuation(entry).catch(() => {
+      const status = document.getElementById('entry-continuation-status');
+      if (status) {
+        status.textContent = 'We could not check for current application sessions. Public listings and the account-free application remain available below.';
+        status.hidden = false;
+      }
+    });
   } catch {
     agencyChoice.replaceChildren(option('Agency options unavailable', '', true));
     continueButton.disabled = true;

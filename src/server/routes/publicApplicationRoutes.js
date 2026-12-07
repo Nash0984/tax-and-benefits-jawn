@@ -19,6 +19,11 @@ export function registerPublicApplicationRoutes({
     body: benefitInterview.readPublic(sessionToken(request)),
   }));
 
+  publicRoute('GET', `${root}/status`, async (_match, request) => ({
+    status: 200,
+    body: benefitInterview.publicStatus(sessionToken(request)),
+  }));
+
   publicRoute('POST', root, async (_match, request) => {
     const body = await readJson(request);
     if (Object.keys(body).length) {

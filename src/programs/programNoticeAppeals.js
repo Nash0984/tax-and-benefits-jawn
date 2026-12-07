@@ -4,6 +4,7 @@ import { withTransaction } from '../database/openDatabase.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { exactProgramInput } from './programCaseStore.js';
 import { createProgramNoticeDeliveryService } from './programNoticeDelivery.js';
+import { actorIdentifier } from '../audit/actorIdentity.js';
 
 const invalid = (message) => { throw new AppError(400, 'invalid_notice_or_appeal', message); };
 const controlChars = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
@@ -16,10 +17,10 @@ const parseJson = (value) => JSON.parse(value);
 export function createProgramNoticeAppealService({ db, agencyId, store, access }) {
   const now = () => store.now();
   const staff = (user) => {
-    if (!user || !['admin', 'caseworker'].includes(user.role)) {
+    if (!user || (!['admin', 'caseworker'].includes(user.role) && user.isPlatformOwner !== true)) {
       throw new AppError(403, 'notice_staff_access_required', 'Only authorized agency caseworkers and administrators may review notices and appeals.');
     }
-    return `staff:${user.id}`;
+    return actorIdentifier(user);
   };
   const ownCase = (id, person) => {
     const row = store.find(id);

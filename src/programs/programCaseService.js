@@ -9,6 +9,7 @@ import { createProgramCaseEvaluation } from './programCaseEvaluation.js';
 import { createProgramCaseEvidence } from './programCaseEvidence.js';
 import { createPortfolioPolicyService } from '../rules/portfolioPolicyService.js';
 import { appendAudit } from '../audit/auditLog.js';
+import { actorIdentifier } from '../audit/actorIdentity.js';
 import { createProgramCaseLifecycle, programRequests } from './programCaseLifecycle.js';
 import { createProgramCaseRenewals } from './programCaseRenewals.js';
 import { createProgramNoticeAppealService } from './programNoticeAppeals.js';
@@ -32,7 +33,7 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
   const lifecycle = createProgramCaseLifecycle({ db, agencyId, store });
   const noticeAppeals = createProgramNoticeAppealService({ db, agencyId, store, access });
   const renewals = createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, solver, access });
-  const staffActor = (user) => `staff:${user.id}`;
+  const staffActor = actorIdentifier;
   const syntheticOnly = () => {
     if (environment !== 'synthetic') throw new AppError(409, 'program_processing_authority_required',
       'Official submission is not enabled for this agency. Configure its processing authority before sending real records.');

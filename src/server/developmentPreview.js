@@ -33,7 +33,7 @@ export function createDevelopmentPreviewStorage({ db, clock = () => new Date() }
 
 export function registerDevelopmentPreview({
   storage, preview, agencies, neutralHostnames, publicRoute, readJson, readCookie,
-  sessionCookie, platformIdentity, platformOwner, platformCookie, sessionCookies,
+  sessionCookie, platformIdentity, sessionCookies,
 }) {
   const enabled = Boolean(storage && preview && process.env.NODE_ENV !== 'production');
   const isShared = (request) => enabled
@@ -46,6 +46,9 @@ export function registerDevelopmentPreview({
   if (enabled) {
     publicRoute('POST', '/api/development/agency', async (_match, request) => {
       if (!isShared(request)) throw new AppError(404, 'not_found', 'Not found.');
+      if (platformIdentity(request)) {
+        throw new AppError(403, 'platform_agency_context_required', 'Choose an agency from the platform-owner console.');
+      }
       const input = await readJson(request);
       if (Object.keys(input).join(',') !== 'agencyId' || typeof input.agencyId !== 'string') {
         throw new AppError(400, 'invalid_agency', 'Choose one configured development agency.');
@@ -57,9 +60,6 @@ export function registerDevelopmentPreview({
         throw new AppError(403, 'agency_access_required', 'Your staff account belongs to a different agency. Switch accounts to continue.');
       }
       const hostname = normalizeHostHeader(request.headers.host);
-      if (platformIdentity(request)) {
-        platformOwner.end(request.staffClerkId, readCookie(request, platformCookie), hostname, agencies);
-      }
       const token = storage.create(agency.agencyId, hostname, request.staffClerkId ?? 'anonymous');
       return { status: 200, body: { agencyId: agency.agencyId, url: '/' }, headers: {
         'set-cookie': [

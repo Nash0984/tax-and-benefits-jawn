@@ -32,6 +32,7 @@ export function seedTestProgramAssignments(db, agencyId, usernames, codes) {
 export async function startTestServer({
   signedIn = true, clock, rateLimits, partnerLimits, allowedHostnames, preview, multiAgency = false,
   staffAuthMode = 'local', aiProviderAdapters = [], platformOwner, sendStaffInvite, getVerifiedClerkEmail,
+  identityDirectory,
   seedDocumentRetentionPolicy = true, telnyxWebhookPublicKey, inboundPhoneNumbersByAgency, inboundSmsEnabledByAgency,
   jurisdictionIncomeSources = null, neutralEntry = false, neutralHostnames: extraNeutralHostnames = [], workspacePreferences,
   developmentPreviewStorage,
@@ -132,6 +133,7 @@ export async function startTestServer({
     platformReferenceDb, findVerifiedClerkAccount,
     readQcRelease,
     aiProviderAdapters,
+    identityDirectory,
     telnyxWebhookPublicKey,
     supportContentEncryptionKey,
     inboundPhoneNumbersByAgency,

@@ -43,6 +43,7 @@ const bundle = await build({
     if(document.getElementById('staff-auth-root'))createRoot(document.getElementById('staff-auth-root')).render(
       location.pathname==='/partner-access'?React.createElement(PartnerAccess):React.createElement(Entry));
   `, resolveDir: process.cwd(), sourcefile: 'synthetic-entry-fixture.jsx', loader: 'jsx' },
+  outfile: 'safe-entry-fixture.js',
   bundle: true, write: false, format: 'esm', target: 'es2022',
   plugins: [{ name: 'test-only-clerk-boundary', setup(builder) {
     builder.onResolve({ filter: /^@clerk\/react$/ }, () => ({ path: 'clerk-fixture', namespace: 'fixture' }));
@@ -66,7 +67,12 @@ const fixture = createServer((request, response) => {
   }
   if (request.url === '/fixture/signout') { identity = null; response.writeHead(200); response.end(); return; }
   if (request.url === '/auth-build/staff-auth.js') {
-    response.writeHead(200, { 'content-type': 'text/javascript' }); response.end(bundle.outputFiles[0].text); return;
+    const javascript = bundle.outputFiles.find((file) => file.path.endsWith('.js'));
+    response.writeHead(200, { 'content-type': 'text/javascript' }); response.end(javascript.text); return;
+  }
+  if (request.url === '/auth-build/staff-auth.css') {
+    const stylesheet = bundle.outputFiles.find((file) => file.path.endsWith('.css'));
+    response.writeHead(200, { 'content-type': 'text/css' }); response.end(stylesheet.text); return;
   }
   if ((entryError && request.url === '/api/entry') || (ledgerError && request.url.includes('/ledger'))
     || (caseError && request.url === '/api/cases') || (rulesError && request.url === '/api/partner/rules')) {

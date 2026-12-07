@@ -65,6 +65,19 @@ export function createPublicBenefitApplicationService({
     };
   }
 
+  function publicStatus(token) {
+    const tokenHash = typeof token === 'string' && /^[A-Za-z0-9_-]{43}$/.test(token)
+      ? hashPublicToken(token) : null;
+    const row = tokenHash
+      ? db.prepare(`SELECT receipt_json FROM public_benefit_interviews
+        WHERE agency_id=? AND token_hash=? AND expires_at>?`).get(agencyId, tokenHash, now())
+      : null;
+    return {
+      hasSavedDraft: Boolean(row && row.receipt_json === null),
+      hasReceipt: Boolean(row && row.receipt_json !== null),
+    };
+  }
+
   function begin(existingToken) {
     availablePrograms();
     const existingHash = typeof existingToken === 'string' && /^[A-Za-z0-9_-]{43}$/.test(existingToken)
@@ -181,6 +194,7 @@ export function createPublicBenefitApplicationService({
 
   return {
     readPublic: read,
+    publicStatus,
     beginPublic: begin,
     savePublic: save,
     submitPublic: submit,

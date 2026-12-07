@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS staff_program_assignments (
 const unavailable = () => new AppError(404, 'program_case_not_found', 'That program case is unavailable.');
 const codeOf = (value) => typeof value === 'string' && /^[A-Za-z0-9_ -]{1,80}$/.test(value) ? value.toUpperCase() : null;
 
-export function createStaffProgramAccess({ db, agencyId, clock }) {
+export function createStaffProgramAccess({ db, agencyId, clock, platformProgramCodes = () => [] }) {
   const staffRequest = new AsyncLocalStorage();
   const list = db.prepare(`SELECT a.program_code FROM staff_program_assignments a
     JOIN staff_users u ON u.id=a.staff_id AND u.disabled_at IS NULL AND u.platform_owner_id IS NULL
@@ -27,14 +27,23 @@ export function createStaffProgramAccess({ db, agencyId, clock }) {
   const programsByPerson = db.prepare('SELECT DISTINCT program_code FROM program_cases WHERE agency_id=? AND person_id=? ORDER BY program_code');
   const byPerson = db.prepare('SELECT 1 FROM program_cases WHERE agency_id=? AND person_id=? LIMIT 1');
   const byCase = db.prepare('SELECT program_code FROM program_cases WHERE agency_id=? AND id=?');
-  const codesFor = (user) => user ? list.all(agencyId, user.id).map((row) => row.program_code) : [];
+  const codesFor = (user) => {
+    if (!user) return [];
+    if (user.isPlatformOwner === true) {
+      return [...new Set(platformProgramCodes().map(codeOf).filter(Boolean))].sort();
+    }
+    return list.all(agencyId, user.id).map((row) => row.program_code);
+  };
   const currentCodes = () => {
     const user = staffRequest.getStore();
     return user ? codesFor(user) : null;
   };
 
   function canAccess(user, programCode) {
-    return Boolean(user && has.get(agencyId, user.id, codeOf(programCode)));
+    const code = codeOf(programCode);
+    if (!user || !code) return false;
+    if (user.isPlatformOwner === true) return codesFor(user).includes(code);
+    return Boolean(has.get(agencyId, user.id, code));
   }
   function requireProgram(programCode, user = staffRequest.getStore()) {
     if (!canAccess(user, programCode)) {

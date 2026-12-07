@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createStaffAuth } from '../src/auth/staffAuth.js';
 import { createWorkspacePreferences } from '../src/auth/workspacePreferences.js';
-import { createPlatformOwner, openPlatformDatabase, PLATFORM_ACCESS_MS } from '../src/platform/platformOwner.js';
+import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { agencyEntryUrl } from '../src/server/routes/entryRoutes.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
@@ -208,26 +208,29 @@ test('missing preferences, cross-origin writes, unavailable hosts, and forged su
   }, { headers: { host: 'localhost:5000' } }), 'http://maryland-demo.localhost:5000/');
 });
 
-test('neutral owner entry requires explicit audited elevation; expired preferences cannot renew it', async (t) => {
+test('neutral owner entry requires an explicit agency context without becoming an agency administrator', async (t) => {
   const f = await fixture(t);
   const setup = f.platform.issueSetup();
   f.platform.claim({ code: setup.code }, 'user_Owner');
   f.identify('user_Owner');
-  assert.match((await f.call('/')).text, /staff-auth-root/);
+  assert.equal((await f.call('/')).status, 200);
   f.preferences.set('user_Owner', 'synthetic-alt');
   assert.equal((await f.call('/api/entry')).json.resume, null);
   assert.equal((await f.call('/api/platform/session')).json.isPlatformOwner, true);
-  const access = await f.call('/api/platform/access', { method: 'POST', body: { agencyId: 'synthetic-alt', reasonCode: 'case_review' } });
-  assert.equal(access.status, 201, access.text);
+  const access = await f.call('/api/platform/agency-context', { method: 'POST', body: { agencyId: 'synthetic-alt' } });
+  assert.equal(access.status, 200, access.text);
   const cookie = access.headers.get('set-cookie').split(';')[0];
-  assert.equal((await f.call('/api/cases', { as: cookie })).json.error, 'staff_program_access_required');
-  assert.equal((await f.call('/api/admin/staff', { as: cookie })).status, 200);
-  assert.equal((await f.call('/caseworker.html', { as: cookie })).status, 200, 'A valid owner grant must also open the real workspace page');
+  assert.equal((await f.call('/api/cases', { as: cookie })).status, 200);
+  assert.equal((await f.call('/api/admin/staff', { as: cookie })).status, 403);
+  assert.equal((await f.call('/caseworker.html', { as: cookie })).status, 200, 'A selected owner agency context opens the casework page');
   assert.equal((await f.call('/api/session', { as: cookie })).json.agencyId, 'synthetic-alt');
   assert.equal((await f.select()).status, 403);
-  f.advance(PLATFORM_ACCESS_MS + 1);
-  assert.equal((await f.call('/caseworker.html', { as: cookie })).status, 303, 'Expired access cannot open an agency shell on the neutral host');
-  assert.equal((await f.call('/api/cases', { as: cookie })).status, 403);
+  f.advance(60 * 60 * 1000);
+  assert.equal((await f.call('/caseworker.html', { as: cookie })).status, 200, 'Agency context is not an expiring access grant');
+  assert.equal((await f.call('/api/cases', { as: cookie })).status, 200);
+  assert.equal((await f.call('/api/platform/agency-context', { method: 'DELETE', body: {}, as: cookie })).status, 200);
+  assert.equal((await f.call('/caseworker.html', { as: cookie })).status, 303, 'Casework requires a selected agency after context is cleared');
+  assert.equal((await f.call('/api/cases', { as: cookie })).status, 409);
   assert.equal((await f.call('/api/entry', { as: cookie })).json.resume, null);
   assert.equal((await f.call('/api/session', { as: cookie })).json.agencyId, null);
 });
@@ -250,9 +253,9 @@ test('resident Clerk identity remains on the public root without staff or owner 
 
   const ownerSession = await f.call('/api/platform/session');
   assert.equal(ownerSession.json.isPlatformOwner, false);
-  assert.equal((await f.call('/api/platform/access', {
+  assert.equal((await f.call('/api/platform/agency-context', {
     method: 'POST',
-    body: { agencyId: 'synthetic-demo', reasonCode: 'case_review' },
+    body: { agencyId: 'synthetic-demo' },
   })).status, 403);
 
   const scopedStaffApi = await f.call('/api/cases', { headers: { host: f.host } });
@@ -268,7 +271,7 @@ test('switch account revokes local applicant/person sessions and clears every co
   const signout = await f.call('/api/entry/signout', { method: 'POST', body: {}, headers: { host: f.host }, as: `ivs_session=${issued.token}` });
   assert.equal(signout.status, 200, signout.text);
   assert.equal(f.staff.userForToken(issued.token), null);
-  for (const name of ['ivs_session', 'ivs_person', 'ivs_applicant', '__Host-ivs_platform']) {
+  for (const name of ['ivs_session', 'ivs_person', 'ivs_applicant', '__Host-ivs_platform_agency']) {
     assert.ok(signout.headers.get('set-cookie').includes(`${name}=;`));
   }
   assert.equal((await f.call('/api/entry/signout', { method: 'POST', body: {} })).status, 200);

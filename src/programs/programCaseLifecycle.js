@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
+import { actorIdentifier } from '../audit/actorIdentity.js';
 import { exactProgramInput } from './programCaseStore.js';
 
 const invalid = (message) => { throw new AppError(400, 'invalid_information_request', message); };
@@ -79,10 +80,10 @@ export function createProgramCaseLifecycle({ db, agencyId, store }) {
       db.prepare(`INSERT INTO program_case_information_requests
         (id,case_id,agency_id,items_json,due_on,responsible_party,actor,requested_at) VALUES(?,?,?,?,?,?,?,?)`)
         .run(requestId, id, agencyId, JSON.stringify(body.items.map((item) => item.trim())), dueOn,
-          body.responsibleParty, `staff:${user.id}`, store.now());
+          body.responsibleParty, actorIdentifier(user), store.now());
       db.prepare("UPDATE program_cases SET state='draft',decision_json=NULL,version=version+1,updated_at=? WHERE id=? AND agency_id=?")
         .run(store.now(), id, agencyId);
-      store.audit(`staff:${user.id}`, 'program.information_requested', row, {
+      store.audit(actorIdentifier(user), 'program.information_requested', row, {
         requestId, itemsHash: evidenceHash(body.items), dueOn, responsibleParty: body.responsibleParty });
     });
     return store.view(id);

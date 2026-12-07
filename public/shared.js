@@ -81,7 +81,10 @@ export async function api(path, { method = 'GET', body, headers = {}, rawBody } 
     redirectToSignIn();
   }
   if (response.status === 403 && data?.error === 'staff_access_required') window.location.href = '/staff-access';
-  if (response.status === 403 && data?.error === 'platform_access_required') window.location.href = '/platform-owner.html';
+  if ((response.status === 409 && data?.error === 'agency_context_required')
+    || (response.status === 403 && data?.error === 'platform_owner_agency_context_required')) {
+    window.location.href = '/platform-owner.html#workspaces';
+  }
   if (response.status === 403 && data?.error === 'agency_scope_required') window.location.href = '/?entry=choose-agency';
   if (!response.ok) {
     throw new ApiError(response.status, data?.error ?? 'error', data?.message ?? 'Something went wrong. Try again.', data?.details);
@@ -219,27 +222,27 @@ export async function requireStaff() {
     redirectToSignIn();
     return new Promise(() => {}); // the page is leaving, so nothing after this runs
   }
-  if (session.platformAccess && !document.getElementById('platform-access-banner')) {
-    const access = session.platformAccess;
+  if (session.platformAgencyContext && !document.getElementById('platform-agency-context-banner')) {
+    const context = session.platformAgencyContext;
     const status = h('span', { role: 'status' });
-    const leave = h('button', { type: 'button', class: 'button button-secondary', onclick: async () => {
-      leave.disabled = true;
+    const returnToConsole = h('button', { type: 'button', class: 'button button-secondary', onclick: async () => {
+      returnToConsole.disabled = true;
       try {
-        await api('/api/platform/exit', { method: 'POST', body: {} });
+        await api('/api/platform/agency-context', { method: 'DELETE', body: {} });
         window.location.href = '/platform-owner.html';
       } catch (error) {
         status.textContent = error.message;
-        leave.disabled = false;
+        returnToConsole.disabled = false;
       }
-    } }, 'End agency access');
-    document.body.prepend(h('aside', { id: 'platform-access-banner', class: 'message message-warning', 'aria-label': 'Audited platform-owner access' },
-      h('strong', {}, `Platform owner · ${access.agencyId}`),
-      h('p', {}, `Audited access: ${access.reasonCode.replaceAll('_', ' ')}. Expires ${new Date(access.expiresAt).toLocaleTimeString()}. Application consent and decision rules still apply.`),
-      h('a', { href: '/platform-owner.html' }, 'Platform console'), ' ', leave, status));
-    const expiry = new Date(access.expiresAt).getTime();
-    const checkExpiry = () => { if (Date.now() >= expiry) window.location.href = '/platform-owner.html'; };
-    setTimeout(checkExpiry, Math.max(0, expiry - Date.now()) + 100);
-    document.addEventListener('visibilitychange', checkExpiry);
+    } }, 'Return to platform console');
+    document.body.prepend(h('aside', {
+      id: 'platform-agency-context-banner',
+      class: 'message message-warning',
+      'aria-label': 'Platform owner agency context',
+    },
+      h('strong', {}, `Platform owner · ${context.agencyName}`),
+      h('p', {}, 'Casework is recorded under your platform-owner identity. Agency staff accounts and permissions remain unchanged.'),
+      returnToConsole, status));
   }
   return session;
 }
@@ -252,7 +255,7 @@ export function wireSignOut(button) {
     if (session.staffAuthProvider === 'clerk') {
       const client = await import('/auth-build/staff-auth.js');
       try {
-        if (session.isPlatformOwner) await api('/api/platform/exit', { method: 'POST', body: {} });
+        if (session.isPlatformOwner) await api('/api/platform/agency-context', { method: 'DELETE', body: {} });
       } finally {
         await client.signOutStaff();
       }

@@ -299,13 +299,14 @@ function validateRestoredSnapshot(snapshotPath, expectedOwnerFingerprint, enviro
       throw new Error('The recovery backup platform owner does not match the protected target profile.');
     }
     const setupCodesRevoked = Number(db.prepare('SELECT COUNT(*) AS count FROM platform_setup').get().count);
-    const accessGrantsRevoked = Number(db.prepare('SELECT COUNT(*) AS count FROM platform_access').get().count);
     db.prepare('DELETE FROM platform_setup').run();
-    db.prepare('DELETE FROM platform_access').run();
+    const hasRetiredAccessTable = Boolean(db.prepare(`SELECT 1 FROM sqlite_master
+      WHERE type='table' AND name='platform_access'`).get());
+    if (hasRetiredAccessTable) db.exec('DROP TABLE platform_access');
     appendAudit(db, {
       actor: 'private platform operator',
       event: 'platform.recovery.restored',
-      details: { environment, accessGrantsRevoked, setupCodesRevoked: setupCodesRevoked > 0 },
+      details: { environment, setupCodesRevoked: setupCodesRevoked > 0 },
     });
   } finally { db.close(); }
   checkDatabase(snapshotPath);

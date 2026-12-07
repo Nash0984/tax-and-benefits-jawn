@@ -38,6 +38,8 @@ test('a person can file a fictional application without creating an account', as
   assert.equal(options.status, 200, options.text);
   assert.deepEqual(options.json.availablePrograms.map(({ code }) => code), ['SNAP', 'MEDICAID', 'LIHEAP', 'CHIP']);
   assert.equal(options.json.interview, null);
+  const emptyStatus = await app.call(`${route}/status`, { anonymous: true, headers: { host: delaware } });
+  assert.deepEqual(emptyStatus.json, { hasSavedDraft: false, hasReceipt: false });
   const earnedIncome = options.json.fields.find(({ source }) => source?.recordId === 'snap_gross_earned_income_cents');
   assert.equal(earnedIncome.type, 'currency');
   const reportedAnswers = { ...answers, [earnedIncome.key]: '1200.25' };
@@ -52,6 +54,9 @@ test('a person can file a fictional application without creating an account', as
   const cookie = started.headers.get('set-cookie')?.split(';')[0];
   assert.match(cookie ?? '', /^__Host-ivs_public_application=[A-Za-z0-9_-]{43}$/);
   assert.equal(JSON.stringify(started.json).includes(cookie.split('=')[1]), false);
+  const draftStatus = await app.call(`${route}/status`, { anonymous: true, headers: { host: delaware, cookie } });
+  assert.deepEqual(draftStatus.json, { hasSavedDraft: true, hasReceipt: false });
+  assert.doesNotMatch(JSON.stringify(draftStatus.json), /Example|Applicant|Philadelphia|1200/);
 
   const draftUrl = `${route}/${started.json.interview.id}`;
   const saved = await app.call(draftUrl, {
@@ -82,6 +87,8 @@ test('a person can file a fictional application without creating an account', as
   assert.equal(submitted.status, 200, submitted.text);
   assert.equal(submitted.json.interview.receipt.authorityReceipt, false);
   assert.equal(submitted.json.interview.receipt.cases.length, 3);
+  const receiptStatus = await app.call(`${route}/status`, { anonymous: true, headers: { host: delaware, cookie } });
+  assert.deepEqual(receiptStatus.json, { hasSavedDraft: false, hasReceipt: true });
   assert.deepEqual((await app.call(route, {
     anonymous: true,
     headers: { host: delaware, cookie },
@@ -114,4 +121,8 @@ test('a person can file a fictional application without creating an account', as
   });
   assert.equal(otherAgency.status, 200, otherAgency.text);
   assert.equal(otherAgency.json.interview, null);
+  assert.deepEqual((await app.call(`${route}/status`, {
+    anonymous: true,
+    headers: { host: ca, cookie },
+  })).json, { hasSavedDraft: false, hasReceipt: false });
 });

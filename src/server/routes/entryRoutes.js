@@ -16,7 +16,7 @@ export function agencyEntryUrl(agency, request) {
 }
 
 export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, workspacePreferences, platformIdentity,
-  readJson, readCookie, sessionCookie, staffAuthMode, platformOwner, platformCookie, personCookie, applicantCookie, staffCookie,
+  readJson, readCookie, sessionCookie, staffAuthMode, platformAgencyCookie, personCookie, applicantCookie, staffCookie,
   sharedPreview = () => false, sharedPolicyPublisher = () => false }) {
   publicRoute('GET', '/api/entry', async (_match, request) => {
     const identity = staffAuthMode === 'clerk' ? request.staffClerkId : null;
@@ -30,8 +30,7 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     const personSignedIn = Boolean(!owner && runtime?.personAuth.personForToken(readCookie(request, personCookie)));
     const saved = identity && workspacePreferences ? workspacePreferences.get(identity) : null;
     const agency = saved ? agencies.get(saved) : null;
-    // Current membership and reachability are rechecked on every read. An owner
-    // preference deliberately cannot recreate (or extend) temporary elevation.
+    // Current membership and reachability are rechecked on every read.
     const valid = agency && !owner && agency.staffAuth.userForClerkId(identity);
     const url = valid ? agencyEntryUrl(agency, request) : null;
     if (saved && !valid && !owner) workspacePreferences.forget(identity);
@@ -49,7 +48,8 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
         .map(([name, program]) => [name, program.enabled])) : {},
       qcFollowUp: Boolean(runtime && runtime.qcCorrections.canOpen(membership)),
       qcReleaseOperator: Boolean(runtime && runtime.qcReleases.canLink(membership)),
-      preferenceStatus: owner ? 'owner_requires_elevation' : saved ? (url ? 'available' : 'unavailable') : 'none',
+       preferenceStatus: owner ? (runtime ? 'owner_agency_selected' : 'owner_select_agency')
+         : saved ? (url ? 'available' : 'unavailable') : 'none',
       resume: url ? {
         agencyId: agency.agencyId,
         displayName: agency.agencyBranding?.get().agencyDisplayName ?? agency.profile.displayName,
@@ -70,7 +70,7 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     if (!runtime || Object.keys(input).join(',') !== 'agencyId' || input.agencyId !== runtime.agencyId) {
       throw new AppError(400, 'agency_navigation_required', 'Open the configured agency site before saving your agency selection.');
     }
-    if (platformIdentity(request)) throw new AppError(403, 'platform_access_required', 'Use the platform console to request explicit, time-limited agency access.');
+    if (platformIdentity(request)) throw new AppError(403, 'platform_owner_agency_context_required', 'Choose an agency from the platform-owner console.');
     if (staffAuthMode !== 'clerk' || !request.staffClerkId) throw new AppError(401, 'sign_in_required', 'Sign in before saving your agency selection.');
     if (!runtime.staffAuth.userForClerkId(request.staffClerkId)) {
       throw new AppError(403, 'staff_access_required', 'This account has no active access here. Ask an agency administrator for an invitation.');
@@ -87,10 +87,8 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     runtime?.staffAuth.signOut(readCookie(request, staffCookie));
     runtime?.personAuth.signOut(readCookie(request, personCookie));
     runtime?.applicantAuth.signOut(readCookie(request, applicantCookie));
-    if (platformIdentity(request)) platformOwner.end(request.staffClerkId, readCookie(request, platformCookie),
-      normalizeHostHeader(request.headers.host), agencies);
     return { status: 200, body: { signedOut: true }, headers: { 'set-cookie':
-      [staffCookie, personCookie, applicantCookie, platformCookie,
+      [staffCookie, personCookie, applicantCookie, platformAgencyCookie,
         ...(sharedPreview(request) ? [DEVELOPMENT_SCOPE_COOKIE] : [])].map((name) => sessionCookie('', 0, name)) } };
   });
 }

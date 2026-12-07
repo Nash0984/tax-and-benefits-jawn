@@ -7,6 +7,7 @@ import { createRateLimiter } from '../server/rateLimiter.js';
 import { exactProgramInput } from './programCaseStore.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
+import { actorIdentifier } from '../audit/actorIdentity.js';
 
 const ID = /^[A-Za-z0-9-]{3,64}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -201,7 +202,7 @@ export function createProgramCaseEvidence({ db, agencyId, store, environment, cl
       || body.note.trim().length < 10 || body.note.length > 1500 || CONTROL.test(body.note)) {
       throw reject(400, 'invalid_program_evidence_review', 'Record an approval or decline, an application choice, and a reason of 10–1,500 characters.');
     }
-    const actor = `staff:${user.id}`;
+    const actor = actorIdentifier(user);
     withTransaction(db, () => {
       const currentRow = store.find(caseId);
       store.checkVersion(currentRow, body.version);

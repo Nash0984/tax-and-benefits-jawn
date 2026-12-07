@@ -25,8 +25,12 @@ function target(workspace, environment = 'development') {
   const service = createPlatformOwner({ db });
   service.claim({ code: service.issueSetup().code }, ownerClerkId);
   const owner = db.prepare('SELECT id FROM platform_owner').get();
+  db.exec(`CREATE TABLE platform_access (
+    token_hash TEXT PRIMARY KEY, id TEXT NOT NULL UNIQUE, owner_id TEXT NOT NULL,
+    agency_id TEXT NOT NULL, hostname TEXT NOT NULL, reason_code TEXT NOT NULL, expires_at TEXT NOT NULL
+  )`);
   db.prepare('INSERT INTO platform_access VALUES (?, ?, ?, ?, ?, ?, ?)')
-    .run('a'.repeat(64), 'synthetic-access', owner.id, 'synthetic-demo', 'test.example', 'audit_review',
+    .run('a'.repeat(64), 'retired-access', owner.id, 'synthetic-demo', 'test.example', 'audit_review',
       new Date(Date.now() + 60 * 60 * 1000).toISOString());
   db.prepare('INSERT INTO platform_setup VALUES (1, ?, ?)')
     .run('b'.repeat(64), new Date(Date.now() + 60 * 60 * 1000).toISOString());
@@ -73,7 +77,7 @@ function prepareRecovery(workspace, environment = 'development') {
   return { ...current, keyDirectory, profilePath };
 }
 
-test('encrypted platform backup restores the pinned owner and audit then revokes access and setup proofs', (t) => {
+test('encrypted platform backup restores the pinned owner and audit then removes retired access and setup proofs', (t) => {
   const workspace = mkdtempSync(join(tmpdir(), 'platform-recovery-roundtrip-'));
   const agencyBefore = createAgencyMarkers(workspace);
   const current = prepareRecovery(workspace);
@@ -94,7 +98,7 @@ test('encrypted platform backup restores the pinned owner and audit then revokes
   assert.equal(existsSync(`${current.databasePath}-wal`), true);
   assert.equal(statSync(backupPath).mode & 0o777, 0o600);
   assert.doesNotMatch(readFileSync(backupPath, 'utf8'), new RegExp(ownerClerkId));
-  assert.doesNotMatch(readFileSync(backupPath, 'utf8'), /synthetic-access|synthetic-demo/);
+  assert.doesNotMatch(readFileSync(backupPath, 'utf8'), /retired-access|synthetic-demo/);
   assert.equal(current.db.prepare('SELECT value FROM synthetic_marker').get().value, 'development-snapshot');
 
   current.db.prepare('INSERT INTO synthetic_marker VALUES (?)').run('changed-after-backup');
@@ -114,14 +118,15 @@ test('encrypted platform backup restores the pinned owner and audit then revokes
   t.after(() => restarted.close());
   assert.equal(createPlatformOwner({ db: restarted }).ownerForClerk(ownerClerkId).id, current.ownerId);
   assert.equal(restarted.prepare('SELECT value FROM synthetic_marker').get().value, 'development-snapshot');
-  assert.equal(restarted.prepare('SELECT COUNT(*) AS count FROM platform_access').get().count, 0);
+  assert.equal(restarted.prepare(`SELECT COUNT(*) AS count FROM sqlite_master
+    WHERE type='table' AND name='platform_access'`).get().count, 0);
   assert.equal(restarted.prepare('SELECT COUNT(*) AS count FROM platform_setup').get().count, 0);
   const audit = restarted.prepare('SELECT event, details_json, hash FROM audit_log ORDER BY seq').all();
   assert.equal(audit.some((row) => row.hash === originalHead), true);
   const recovery = audit.at(-1);
   assert.equal(recovery.event, 'platform.recovery.restored');
   assert.deepEqual(JSON.parse(recovery.details_json), {
-    environment: 'development', accessGrantsRevoked: 1, setupCodesRevoked: true,
+    environment: 'development', setupCodesRevoked: true,
   });
   assert.deepEqual(agencyMarkerHashes(workspace), agencyBefore);
 });

@@ -6,9 +6,10 @@ export const OWNER_TASKS = [
   ['access-history', 'Access history'],
 ];
 
-export function createOwnerTaskNavigation(h, root) {
+export function createOwnerTaskNavigation(h, root, { canManageOwners = false } = {}) {
+  const tasks = canManageOwners ? [...OWNER_TASKS, ['owner-accounts', 'Owner accounts']] : OWNER_TASKS;
   const navigation = h('nav', { class: 'owner-task-nav', 'aria-label': 'Platform owner tasks' },
-    ...OWNER_TASKS.map(([id, label]) => h('a', {
+    ...tasks.map(([id, label]) => h('a', {
       href: `#${id}`,
       class: 'owner-task-link',
       'data-owner-view-link': id,
@@ -16,7 +17,7 @@ export function createOwnerTaskNavigation(h, root) {
 
   function syncOwnerTaskView(moveFocus = false) {
     const requested = window.location.hash.slice(1);
-    const active = OWNER_TASKS.some(([id]) => id === requested) ? requested : 'overview';
+    const active = tasks.some(([id]) => id === requested) ? requested : 'overview';
     const views = [...root.querySelectorAll('[data-owner-view]')];
     views.forEach((view) => {
       view.hidden = view.dataset.ownerView !== active;

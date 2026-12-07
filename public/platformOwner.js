@@ -5,6 +5,7 @@ import { contactCenterProviderSection } from './platform-owner/providerSettings.
 import { ruleSourceRegistrySection } from './platform-owner/ruleSourceRegistry.js';
 import { overviewSection } from './platform-owner/overview.js';
 import { createOwnerTaskNavigation } from './platform-owner/viewNavigation.js';
+import { ownerAccountsSection } from './platform-owner/ownerAccounts.js';
 
 const app = document.querySelector('#platform-owner-app');
 const headerTools = document.querySelector('#owner-header-tools');
@@ -133,29 +134,9 @@ function agencyRecord(agency, onChoose) {
       h('span', { class: `owner-owner-state ${configured ? 'is-configured' : 'is-missing'}` },
         h('span', { class: 'owner-state-dot', 'aria-hidden': 'true' }),
         configured ? 'Agency owner configured' : 'No agency owner configured'),
-      h('button', { type: 'button', class: 'button button-secondary owner-agency-choose', onclick: () => onChoose(agency) }, 'Choose')));
+      h('button', { type: 'button', class: 'button button-secondary owner-agency-choose', onclick: () => onChoose(agency) }, 'Open casework')));
   row.dataset.search = `${text(agency.displayName, id)} ${id}`.toLocaleLowerCase();
   return row;
-}
-
-function renderActiveAccess(active, agencies, reasons) {
-  const agency = agencies.find((item) => item.agencyId === active.agencyId)?.displayName || active.agencyId;
-  const reason = reasons.find((item) => item.value === active.reasonCode)?.label || active.reasonCode;
-  return h('section', { class: 'owner-active-access', 'aria-labelledby': 'active-access-title' },
-    h('div', { class: 'owner-active-indicator' }, h('span', { 'aria-hidden': 'true' }), 'AUDITED ACCESS ACTIVE'),
-    h('div', { class: 'owner-active-body' },
-      h('div', {},
-        h('span', { class: 'owner-kicker' }, 'Current agency'),
-        h('h2', { id: 'active-access-title' }, text(agency, 'Agency'))),
-      h('dl', { class: 'owner-active-meta' },
-        h('div', {}, h('dt', {}, 'Reason'), h('dd', {}, text(reason))),
-        h('div', {}, h('dt', {}, 'Expires'), h('dd', {}, dateTime(active.expiresAt)))),
-      h('p', { class: 'owner-active-note' }, 'This temporary grant expires after 15 minutes. Application consent and program rules remain in force.')),
-    h('div', { class: 'owner-active-actions' },
-      h('a', { class: 'button', href: '/caseworker.html' }, 'Open agency cases'),
-      h('a', { class: 'button button-secondary', href: '/agency-branding.html' }, 'Manage agency branding'),
-      h('button', { class: 'button button-secondary', type: 'button', id: 'owner-exit-access' }, 'Exit audited access')),
-  );
 }
 
 function historyField(label, value, className = '') {
@@ -169,9 +150,11 @@ function renderHistoryEvents(events) {
   const labels = {
     'platform.setup_issued': 'Owner setup code issued',
     'platform.owner_established': 'Platform owner established',
-    'platform.agency_access.started': 'Agency access started',
-    'platform.agency_access.ended': 'Agency access ended',
-    'platform.agency_access.request': 'Agency action recorded',
+    'platform.agency_context.selected': 'Agency workspace selected',
+    'platform.agency_casework.request': 'Owner casework activity recorded',
+    'platform.agency_access.started': 'Historical temporary access started',
+    'platform.agency_access.ended': 'Historical temporary access ended',
+    'platform.agency_access.request': 'Historical agency action recorded',
     'platform.rule_source.updated': 'Policy source reviewed',
     'platform.contact_provider.selected': 'Communication default updated',
     'platform.authority_register.imported': 'Legal authorities imported',
@@ -202,7 +185,7 @@ async function loadHistory(container, button) {
       h('span', { class: 'owner-skeleton owner-skeleton-wide', 'aria-hidden': 'true' }),
       h('span', { class: 'owner-skeleton', 'aria-hidden': 'true' }),
       h('span', { class: 'owner-skeleton owner-skeleton-short', 'aria-hidden': 'true' }),
-      h('span', { class: 'visually-hidden' }, 'Loading platform access history…')),
+      h('span', { class: 'visually-hidden' }, 'Loading platform activity history…')),
   );
   button.disabled = true;
   try {
@@ -211,14 +194,14 @@ async function loadHistory(container, button) {
     container.replaceChildren(events.length
       ? renderHistoryEvents(events)
       : h('div', { class: 'owner-history-empty' },
-        h('strong', {}, 'No platform access events yet'),
-        h('span', {}, 'Owner and agency access events will appear here when recorded.')));
+        h('strong', {}, 'No platform activity yet'),
+        h('span', {}, 'Owner actions and agency-workspace selections will appear here when recorded.')));
     container.dataset.loadState = 'loaded';
   } catch (error) {
     container.replaceChildren(
       h('div', { class: 'owner-history-error' },
         h('strong', {}, 'History could not be loaded'),
-        h('p', {}, error.message || 'Try again to request the latest platform access record.'),
+        h('p', {}, error.message || 'Try again to load the latest platform activity.'),
         h('button', { type: 'button', class: 'button button-secondary', onclick: () => loadHistory(container, button) }, 'Retry history')),
     );
     container.dataset.loadState = 'error';
@@ -232,75 +215,53 @@ function renderOwner(session) {
   setHeader({ signOut: true, signedInLabel: 'Platform owner' });
   const agencies = Array.isArray(session.agencies)
     ? [...session.agencies].sort((a, b) => String(a.displayName).localeCompare(String(b.displayName))) : [];
-  const reasons = Array.isArray(session.reasons) ? session.reasons : [];
-
-  const agencySelect = h('select', {
-    class: 'input input-wide',
-    id: 'owner-agency',
-    name: 'agencyId',
-    required: true,
-    'aria-describedby': 'owner-agency-hint',
-  },
-  h('option', { value: '' }, 'Choose an agency'),
-  ...agencies.map((agency) => h('option', { value: text(agency.agencyId, '') }, `${text(agency.displayName, text(agency.agencyId))} · ${text(agency.agencyId)}`)));
-  const reasonSelect = h('select', {
-    class: 'input input-wide',
-    id: 'owner-reason',
-    name: 'reasonCode',
-    required: true,
-    'aria-describedby': 'owner-reason-hint',
-  },
-  h('option', { value: '' }, 'Choose a reason'),
-  ...reasons.map((reason) => h('option', { value: text(reason.value, '') }, text(reason.label, text(reason.value)))));
-  const accessStatus = h('div', { class: 'owner-form-status', id: 'owner-access-status', role: 'status', 'aria-live': 'polite' });
-  const enterButton = h('button', { type: 'submit', class: 'button', disabled: !agencies.length || !reasons.length }, 'Enter with audited access');
-  const accessForm = h('form', { class: 'owner-form', id: 'owner-access-form', onsubmit: async (event) => {
-    event.preventDefault();
-    accessStatus.replaceChildren();
-    if (!agencySelect.value || !reasonSelect.value) {
-      accessStatus.append(notice('Choose an agency and a reason before entering.'));
-      (!agencySelect.value ? agencySelect : reasonSelect).focus();
-      return;
-    }
-    enterButton.disabled = true;
-    enterButton.textContent = 'Requesting access…';
+  const agencyActionStatus = h('div', { class: 'owner-form-status', id: 'owner-agency-status', role: 'status', 'aria-live': 'polite' });
+  async function openAgency(agency) {
+    agencyActionStatus.replaceChildren();
+    const buttons = [...document.querySelectorAll('.owner-agency-choose')];
+    buttons.forEach((button) => { button.disabled = true; });
     try {
-      const result = await api('/api/platform/access', {
+      await api('/api/platform/agency-context', {
         method: 'POST',
-        body: { agencyId: agencySelect.value, reasonCode: reasonSelect.value },
+        body: { agencyId: agency.agencyId },
       });
-      if (result?.workspaceUrl) window.location.assign(result.workspaceUrl);
-      else {
-        accessStatus.append(notice('Access was granted, but the staff portal address was not returned. Refresh and review active access.'));
-        await load();
-      }
+      window.location.assign('/caseworker.html');
     } catch (error) {
-      accessStatus.append(notice(error.message || 'Audited agency access could not be started.'));
-      enterButton.disabled = false;
-      enterButton.textContent = 'Enter with audited access';
+      agencyActionStatus.append(notice(error.message || 'Agency casework could not be opened.'));
+      buttons.forEach((button) => { button.disabled = false; });
     }
-  } },
-    h('div', { class: 'field' },
-      h('label', { for: 'owner-agency' }, 'Agency'),
-      agencySelect,
-      h('span', { class: 'hint', id: 'owner-agency-hint' }, 'Open this agency with administrator permissions. Records stay separate for each agency.')),
-    h('div', { class: 'field' },
-      h('label', { for: 'owner-reason' }, 'Reason for access'),
-      reasonSelect,
-      h('span', { class: 'hint', id: 'owner-reason-hint' }, 'This reason is saved in the access history.')),
-    h('div', { class: 'owner-form-actions' }, enterButton),
-    accessStatus);
-
+  }
   const agencyList = h('ul', { class: 'owner-agency-list', 'aria-label': 'Agencies and owner status' });
-  if (agencies.length) agencies.forEach((agency) => agencyList.append(agencyRecord(agency, (chosen) => {
-    agencySelect.value = text(chosen.agencyId, '');
-    accessStatus.replaceChildren();
-    document.querySelector('#owner-access-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    reasonSelect.focus();
-  })));
+  if (agencies.length) agencies.forEach((agency) => agencyList.append(agencyRecord(agency, openAgency)));
   else agencyList.append(h('li', { class: 'owner-empty-agencies' },
     h('strong', {}, 'No agencies are available'),
     h('span', {}, 'There are currently no agencies to enter.')));
+
+  const currentAgency = session.selectedAgency;
+  const contextAction = currentAgency ? h('button', {
+    type: 'button',
+    class: 'button button-secondary',
+    id: 'owner-clear-agency-context',
+    onclick: async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        await api('/api/platform/agency-context', { method: 'DELETE', body: {} });
+        window.location.reload();
+      } catch (error) {
+        agencyActionStatus.append(notice(error.message || 'Agency context could not be cleared.'));
+        button.disabled = false;
+      }
+    },
+  }, 'Clear current agency') : null;
+  const currentAgencyPanel = h('section', { class: 'owner-card owner-current-context', 'aria-labelledby': 'owner-current-agency-title' },
+    h('span', { class: 'owner-kicker' }, 'CURRENT WORKSPACE'),
+    h('h2', { id: 'owner-current-agency-title' }, currentAgency ? text(currentAgency.displayName) : 'No agency selected'),
+    h('p', { class: 'owner-section-copy' }, currentAgency
+      ? 'Your platform-owner identity is using this agency as its casework context. It is not an agency staff account.'
+      : 'Select an agency below to open its casework with your platform-owner identity.'),
+    contextAction,
+    agencyActionStatus);
 
   const agencySearch = h('input', {
     class: 'input input-wide',
@@ -349,20 +310,13 @@ function renderOwner(session) {
     'data-owner-view': 'workspaces',
     hidden: true,
   },
-    h('h2', { class: 'visually-hidden', id: 'owner-workspaces-title' }, 'Agency access'),
-    session.activeAccess ? renderActiveAccess(session.activeAccess, agencies, reasons) : null,
-    h('section', { class: 'owner-card owner-access-card', 'aria-labelledby': 'owner-access-title' },
-      h('div', { class: 'owner-section-heading' },
-        h('div', {}, h('span', { class: 'owner-kicker' }, 'AGENCY ACCESS'), h('h2', { id: 'owner-access-title' }, 'Access an agency')),
-        h('span', { class: 'owner-duration' }, '15 MIN')),
-      h('p', { class: 'owner-section-copy' }, 'Choose an agency and record why you need access.'),
-      accessForm,
-      h('p', { class: 'owner-access-note' }, 'Access lasts 15 minutes and is recorded. Agency policies and staff accounts stay unchanged.')),
+    h('h2', { class: 'visually-hidden', id: 'owner-workspaces-title' }, 'Agency workspaces'),
+    currentAgencyPanel,
     h('section', { class: 'owner-card owner-agencies-card', 'aria-labelledby': 'owner-agencies-title' },
       h('div', { class: 'owner-section-heading' },
         h('div', {}, h('span', { class: 'owner-kicker' }, 'DIRECTORY'), h('h2', { id: 'owner-agencies-title' }, 'Agency directory')),
         h('span', { class: 'owner-count' }, `${agencies.length} ${agencies.length === 1 ? 'agency' : 'agencies'}`)),
-      h('p', { class: 'owner-section-copy' }, 'Review agency ownership status or choose an agency to fill the access form. Choosing a row does not start access.'),
+      h('p', { class: 'owner-section-copy' }, 'Open an agency’s casework with your platform-owner identity. Agency staff accounts and permissions remain unchanged.'),
       h('div', { class: 'field owner-agency-search-field' },
         h('label', { for: 'owner-agency-search' }, 'Search agencies'),
         agencySearch,
@@ -386,18 +340,21 @@ function renderOwner(session) {
   const historyView = h('section', {
     class: 'owner-task-view',
     id: 'owner-view-access-history',
-    'aria-label': 'Access history',
+    'aria-label': 'Platform activity history',
     'data-owner-view': 'access-history',
     hidden: true,
   },
     h('section', { class: 'owner-card owner-history-card', 'aria-labelledby': 'owner-history-title' },
       h('div', { class: 'owner-section-heading owner-history-heading' },
-        h('div', {}, h('span', { class: 'owner-kicker' }, 'ACCOUNTABILITY RECORD'), h('h2', { id: 'owner-history-title' }, 'Platform access history'),
-          h('p', { class: 'owner-section-copy' }, 'Review the latest 50 events, including agency, reason, request route, and response status.')),
+        h('div', {}, h('span', { class: 'owner-kicker' }, 'ACCOUNTABILITY RECORD'), h('h2', { id: 'owner-history-title' }, 'Platform activity history'),
+          h('p', { class: 'owner-section-copy' }, 'Review agency-context changes and owner activity. Case details and submitted content are not included.')),
         historyButton),
       historyContainer));
 
-  const { navigation, syncOwnerTaskView } = createOwnerTaskNavigation(h, app);
+  const ownerAccountsView = session.isInitialPlatformOwner ? ownerAccountsSection() : null;
+  const { navigation, syncOwnerTaskView } = createOwnerTaskNavigation(h, app, {
+    canManageOwners: session.isInitialPlatformOwner === true,
+  });
   app.replaceChildren(
     pageIntro('Platform owner', 'Platform administration', 'See whether the app is working, then manage agencies, communication defaults and policy sources.'),
     navigation,
@@ -406,25 +363,10 @@ function renderOwner(session) {
     communicationsView,
     sourcesView,
     historyView,
+    ownerAccountsView,
   );
   syncOwnerTaskView();
 
-  if (session.activeAccess) {
-    const exitButton = document.querySelector('#owner-exit-access');
-    exitButton.addEventListener('click', async () => {
-      exitButton.disabled = true;
-      exitButton.textContent = 'Ending access…';
-      try {
-        await api('/api/platform/exit', { method: 'POST', body: {} });
-        window.location.reload();
-      } catch (error) {
-        exitButton.disabled = false;
-        exitButton.textContent = 'Exit audited access';
-        const activePanel = document.querySelector('.owner-active-access');
-        activePanel.prepend(notice(error.message || 'Audited access could not be ended. Try again.'));
-      }
-    });
-  }
   loadHistory(historyContainer, historyButton);
 }
 

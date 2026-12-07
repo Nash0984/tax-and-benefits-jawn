@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { basename } from 'node:path';
 import { AppError } from '../errors.js';
 import { appendAudit } from '../audit/auditLog.js';
+import { actorIdentifier } from '../audit/actorIdentity.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { detectDocumentType, MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
@@ -68,7 +69,7 @@ function applicantSnapshot(snapshot) {
 
 export function createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, access, solver = runZ3 }) {
   const now = () => clock().toISOString();
-  const actorFor = (user) => `staff:${user.id}`;
+  const actorFor = actorIdentifier;
   const findEvent = (caseId, eventId) => {
     const row = db.prepare(`SELECT * FROM program_case_lifecycle_events
       WHERE id=? AND case_id=? AND agency_id=?`).get(eventId, caseId, agencyId);
