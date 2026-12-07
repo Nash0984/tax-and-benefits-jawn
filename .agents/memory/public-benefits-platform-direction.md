@@ -58,6 +58,12 @@ Income verification is a first-class competitive capability and must be neuro-sy
 
 Use shared rules-engine infrastructure for policy/compliance evaluation across income services, document-derived facts, eligibility, exemptions, and QC, while retaining separate authorized data and program/jurisdiction rule packages. Pure OCR/classification may produce candidates without making a compliance determination, but its AI actions must still be auditable.
 
+The owner wants both delivery options for the shared evaluator: an in-process package and a separately hosted evaluator service. They must run the same evaluator implementation against a pinned, locally available rules release; the service must not become a second rules engine.
+
+**Why:** The owner explicitly said both options should be available for this product.
+
+**How to apply:** Keep one typed evaluator core and expose package and service boundaries around it. Preserve the same rule release, provenance, inputs, proof, and error semantics in both modes. Verify the service's authentication, agency boundary, hosting, availability, and case-data handling before using it; do not invent an agency-level mode switch without a verified product need.
+
 Resident and community-partner evidence are channels into one case-scoped agency review service, not separate decision systems. Keep source identity, partner organizational signature, and partner-specific consent distinct; no submitted claim changes case facts or determines eligibility before an authorized staff review.
 
 **Why:** The owner clarified that residents and community partners may submit varied evidence through modular channels, with agency staff evaluating what was sent. Partner accounts and organization signatures are separate controls.
