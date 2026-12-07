@@ -17,6 +17,12 @@ Treat the current Replit project and its corresponding GitHub repository as the 
 
 The owner authorizes inspection and reuse of their repository code. An account listing or earlier accessible-repository count is a dated access snapshot, never a ceiling on the portfolio. Verify the source relevant to a transfer and preserve third-party dependency/provider terms.
 
+The owner created `Nash0984/benefit-and-tax-rules`, identifies it as first-party work, and authorizes its use and incorporation into shared JAWN rules-engine work.
+
+**Why:** The owner explicitly confirmed repository ownership, creation, and permission to use it.
+
+**How to apply:** Do not ask the owner to re-establish ownership or permission. Verify technical behavior, source coverage, and runtime integration separately; do not require policy-content comparison against legacy packages as a condition of incorporation.
+
 The GitHub source-control connector may return no usable connection even when authenticated `gh` CLI access works. Check both on a fresh portfolio review; treat a CLI owner-repository listing as a limited access snapshot, not a census of Replit projects, organizations, or all shared repositories.
 
 The owner identifies `jawnarch` as the most capable sibling implementation and wants it treated as the primary reuse reference, while comparing `JAWNmono1` for complementary strengths to combine where useful.
