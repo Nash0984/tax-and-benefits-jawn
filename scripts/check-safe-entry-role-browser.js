@@ -9,6 +9,7 @@ import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platf
 import { createAgencyRouter } from '../src/server/agencyRouter.js';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
 import { browserDriver } from './browser/driver.js';
+import { entryDestinations } from '../public/navigationDestinations.js';
 
 const control = openPlatformDatabase(':memory:');
 const preferences = createWorkspacePreferences({ db: control });
@@ -35,10 +36,12 @@ const bundle = await build({
   stdin: { contents: `
     import React from 'react'; import { createRoot } from 'react-dom/client';
     import Entry from './frontend/WorkspaceEntry.jsx';
+    import PartnerAccess from './frontend/PartnerAccess.jsx';
     window.__entryIdentity=await (await fetch('/fixture/identity')).json();
     export async function waitForStaffAuth(){}
     export async function signOutStaff(){await fetch('/api/entry/signout',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});await fetch('/fixture/signout',{method:'POST'});location.href='/'}
-    if(document.getElementById('staff-auth-root'))createRoot(document.getElementById('staff-auth-root')).render(React.createElement(Entry));
+    if(document.getElementById('staff-auth-root'))createRoot(document.getElementById('staff-auth-root')).render(
+      location.pathname==='/partner-access'?React.createElement(PartnerAccess):React.createElement(Entry));
   `, resolveDir: process.cwd(), sourcefile: 'synthetic-entry-fixture.jsx', loader: 'jsx' },
   bundle: true, write: false, format: 'esm', target: 'es2022',
   plugins: [{ name: 'test-only-clerk-boundary', setup(builder) {
@@ -69,6 +72,9 @@ const fixture = createServer((request, response) => {
     || (caseError && request.url === '/api/cases') || (rulesError && request.url === '/api/partner/rules')) {
     response.writeHead(503, { 'content-type': 'application/json' }); response.end(JSON.stringify({ message: 'Synthetic retryable failure' })); return;
   }
+  if (request.method === 'GET' && new URL(request.url, 'http://fixture.local').pathname === '/partner-access') {
+    request.url = '/staff-auth.html';
+  }
   agencyRouter.emit('request', request, response);
 });
 await new Promise((resolve) => fixture.listen(0, '0.0.0.0', resolve));
@@ -83,6 +89,10 @@ const click = async (label) => {
 };
 try {
   await navigate(base + '/');
+  await wait("document.body.classList.contains('home-page')");
+  assert.equal(await evaluate("document.querySelector('#workspace-agency')===null"), true, 'Anonymous visitors see the public landing page');
+  await browser.responsive('Public landing page');
+  await navigate(base + '/staff-auth.html');
   await wait("document.querySelector('#workspace-agency')");
   assert.equal(await evaluate("document.querySelector('#workspace-agency').value"), '');
   assert.equal(await evaluate("Boolean(document.querySelector('#roles-heading'))"), false);
@@ -91,18 +101,18 @@ try {
   const ownerSetup = platform.issueSetup();
   platform.claim({ code: ownerSetup.code }, 'user_EntryOwner');
   identity = 'user_EntryOwner';
-  await navigate(base + '/');
+  await navigate(base + '/staff-auth.html');
   await wait("document.querySelector('#owner-start-heading')");
   assert.equal(await evaluate("document.querySelector('#workspace-agency').value"), '', 'Owner entry never chooses an agency');
   assert.equal(await evaluate("document.querySelector('.workspace-owner-start a').getAttribute('href')"), '/platform-owner.html');
   assert.equal(await evaluate("document.querySelector('.workspace-home').textContent.includes('owner elevation')"), false);
   await browser.responsive('Owner entry with direct console action');
   identity = null;
-  await navigate(base + '/');
+  await navigate(base + '/staff-auth.html');
   await wait("document.querySelector('#workspace-agency')");
   await browser.screenshot('safe-neutral-entry');
   entryError = true;
-  await navigate(base + '/');
+  await navigate(base + '/staff-auth.html');
   await wait("document.body.textContent.includes('Agency options unavailable')");
   await browser.responsive('Entry failure');
   entryError = false;
@@ -113,14 +123,14 @@ try {
   await click('Open selected agency');
   await wait("location.hostname==='maryland-demo.localhost'&&document.querySelector('#roles-heading')");
   await browser.responsive('Agency role chooser');
-  assert.equal(await evaluate("document.querySelectorAll('[aria-label=\"Agency role actions\"] article').length"), 8);
+  const expectedPublicDestinations = entryDestinations(null).map(({ href }) => href).sort();
+  assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('[aria-label=\"Agency role actions\"] article a'), link => link.getAttribute('href')).sort()"),
+    expectedPublicDestinations);
   identity = 'user_First';
   await navigate(agency + '/');
   await wait("document.body.textContent.includes('Synthetic Administrator')");
-  await click('Open staff access');
-  await wait("location.pathname==='/staff-access'");
-  // The raw fixture intentionally doesn't replace Clerk's actual access page;
-  // preference behavior is verified through the real entry component and API.
+  await click('Open staff workspace');
+  await wait("location.pathname==='/caseworker.html'&&document.querySelector('.queue-row')");
   await navigate(base + '/');
   await wait("document.body.textContent.includes('Resume Maryland')");
   await browser.responsive('Personal resume offer');
@@ -129,6 +139,8 @@ try {
   await wait("document.querySelector('#workspace-agency')");
   assert.equal(await evaluate("document.body.textContent.includes('Resume Maryland')"), false);
   await click('Switch account');
+  await wait("location.pathname==='/'&&document.body.classList.contains('home-page')");
+  await navigate(base + '/staff-auth.html');
   await wait("document.querySelector('#identity-heading')?.textContent==='Signed out'");
   identity = 'user_First';
   app.db.prepare("UPDATE staff_users SET disabled_at='2026-11-01' WHERE username='tester'").run();
@@ -152,6 +164,13 @@ try {
   await wait("document.body.textContent.includes('Restore partner')");
   await click('Restore partner');
   await wait("document.body.textContent.includes('Suspend partner')");
+  const partnerInvitation = await evaluate(`(async()=>{
+    const response=await fetch('/api/admin/partners/browser-partner/invitations',{method:'POST',
+      headers:{'content-type':'application/json'},body:JSON.stringify({
+        inviteEmail:'partnerworker@example.invalid',identityVerified:true})});
+    return {status:response.status,json:await response.json()};
+  })()`);
+  assert.equal(partnerInvitation.status, 201);
   await click('Help a person manage partner consent');
   await evaluate("document.querySelector('#consent-access-person').value='browser-person';document.querySelector('#consent-access-verified').checked=true;document.querySelector('#consent-access-person').form.requestSubmit()");
   await wait("document.querySelector('#new-consent-code')");
@@ -173,7 +192,17 @@ try {
   await click('Sign out');
   await wait("document.querySelector('#person-id')");
   rulesError = true;
-  identity = null;
+  identity = 'user_PartnerWorker';
+  await navigate(agency + '/partner-access?agency=synthetic-demo');
+  await wait("document.querySelector('#partner-access-name')");
+  await evaluate(`(()=>{
+    document.querySelector('#partner-access-name').value='Partner Worker';
+    document.querySelector('#partner-access-code').value=${JSON.stringify(partnerInvitation.json.code)};
+    document.querySelector('#partner-access-code').form.requestSubmit();
+  })()`);
+  await wait("document.body.textContent.includes('Your partner access for Synthetic Browser Organization is ready.')");
+  await click('Open partner portal');
+  await wait("location.pathname==='/partner.html'");
   await navigate(agency + '/partner.html');
   await wait("document.body.textContent.includes('Could not load the rules')");
   await browser.responsive('Partner rules failure');
@@ -185,14 +214,14 @@ try {
   // in memory in this fixture, then submit through the real partner UI.
   const privatePem = privateKey.export({ type: 'pkcs8', format: 'pem' });
   await evaluate(`(async()=>{const blob=new File([${JSON.stringify(privatePem)}],'synthetic.key',{type:'text/plain'});const transfer=new DataTransfer();transfer.items.add(blob);document.querySelector('#key-file').files=transfer.files;document.querySelector('#key-file').dispatchEvent(new Event('change'));})()`);
-  await wait("document.body.textContent.includes('Key loaded in this browser')");
+  await wait("document.body.textContent.includes('Organization key loaded in this tab')");
   await evaluate("document.querySelector('#partner-id').value='browser-partner';document.querySelector('#partner-id').dispatchEvent(new Event('input'));document.querySelector('#h-person').value='browser-person';document.querySelector('#h-month').value='2026-10';document.querySelector('#h-activity').value='volunteer';document.querySelector('#h-hours').value='82';document.querySelector('#h-person').form.requestSubmit()");
   await click('Approve every row that passes');
   await evaluate("document.querySelector('#confirm').checked=true;document.querySelector('#confirm').dispatchEvent(new Event('change'))");
   await click('Sign and submit 1 row for review');
   await wait("document.body.textContent.includes('Recorded for staff review')");
   await browser.responsive('Partner submission result');
-  await click('Clear key and drafts');
+  await click('Clear key and page entries');
   assert.equal(await evaluate("document.querySelector('#key-file').value"), '');
   identity = 'user_Second';
   ledgerError = true;
@@ -219,15 +248,19 @@ try {
   await wait("document.querySelector('#detail h1')");
   await browser.responsive('Caseworker detail');
   await browser.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, deviceScaleFactor: 1, mobile: true });
-  await wait("document.querySelector('.banner-menu-toggle')?.hidden===false");
-  assert.equal(await evaluate("document.querySelector('.banner-tools').hidden"), true, 'Mobile header begins compact');
-  await click('Menu');
-  assert.equal(await evaluate("document.querySelector('.banner-tools').hidden"), false, 'All existing role navigation remains available');
-  assert.equal(await evaluate("document.querySelector('.banner-menu-toggle').getAttribute('aria-expanded')"), 'true');
-  await evaluate("document.querySelector('.banner-tools a').focus()");
-  await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });
-  await wait("document.querySelector('.banner-tools').hidden===true");
-  assert.equal(await evaluate("document.activeElement.classList.contains('banner-menu-toggle')"), true, 'Escape returns focus to the menu');
+  await wait("document.querySelector('.workspace-navigation > summary')");
+  assert.equal(await evaluate("!document.querySelector('.workspace-navigation').open"), true, 'Mobile navigation begins collapsed');
+  assert.equal(await evaluate("document.querySelector('.banner-tools').hidden"), false, 'Sign-out and role controls remain available');
+  await evaluate("document.querySelector('.workspace-navigation > summary').focus()");
+  await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
+  await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await wait("document.querySelector('.workspace-navigation').open===true");
+  assert.equal(await evaluate("document.querySelector('.workspace-navigation').open"), true, 'Keyboard opens role navigation');
+  await evaluate("document.querySelector('.workspace-destinations a').focus()");
+  await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await wait("!document.querySelector('.workspace-navigation').open");
+  assert.equal(await evaluate("document.activeElement === document.querySelector('.workspace-navigation > summary')"), true, 'Escape returns focus to the navigation control');
   await wait("document.querySelector('#queue-list').hidden===true");
   assert.equal(await evaluate("getComputedStyle(document.querySelector('.decision')).position"), 'static', 'Mobile decision controls do not cover the evidence');
   assert.equal(await evaluate("document.querySelector('.queue-toggle').getBoundingClientRect().right<=document.querySelector('.queue').getBoundingClientRect().right"), true, 'The queue action fits inside its card');
@@ -278,7 +311,7 @@ try {
   ownerGrantError = false;
   const beforeSuccessfulGrant = ownerGrantAttempts;
   await evaluate("const form=document.querySelector('.owner-entry-form');form.requestSubmit();form.requestSubmit()");
-  await wait("location.pathname==='/caseworker.html'&&document.querySelector('.queue-row')");
+  await wait("location.pathname==='/caseworker.html'&&document.querySelector('#queue-list')");
   assert.equal(ownerGrantAttempts, beforeSuccessfulGrant + 1, 'Double submission creates one audited access grant');
   const ownerSession = await evaluate("fetch('/api/session').then(r=>r.json())");
   assert.equal(ownerSession.agencyId, 'california-demo');
@@ -286,7 +319,7 @@ try {
   await navigate(hostedPreview + '/');
   await wait("document.body.textContent.includes('Continue to agency cases')");
   await click('Continue to agency cases');
-  await wait("location.pathname==='/caseworker.html'&&document.querySelector('.queue-row')");
+  await wait("location.pathname==='/caseworker.html'&&document.querySelector('#queue-list')");
   assert.equal(ownerGrantAttempts, beforeSuccessfulGrant + 1, 'Continuing active access does not request another grant');
   const endedAccess = await evaluate("fetch('/api/platform/exit',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(r=>r.status)");
   assert.equal(endedAccess, 200);
@@ -301,11 +334,19 @@ try {
     const target = new URL(destination.url);
     assert.match(target.hostname, /\.localhost$/, `${destination.displayName} uses its exact local agency hostname`);
     await navigate(target.href);
-    await wait("document.querySelector('#workspace-agency')");
+    await wait("document.body.classList.contains('home-page')");
+    assert.equal(await evaluate("document.querySelector('#workspace-agency')===null"),
+      true, `${destination.displayName} keeps the public homepage separate from staff sign-in`);
+    await navigate(new URL('/staff-auth.html', target).href);
+    console.log('Agency sign-in route:', destination.agencyId,
+      await evaluate("JSON.stringify({url:location.href,title:document.title,body:document.body.innerText.slice(0,300)})"));
+    await wait("document.querySelector('#roles-heading')");
+    assert.equal(await evaluate("document.querySelector('#roles-heading').textContent"), destination.displayName);
     const session = await evaluate("fetch('/api/session').then(response=>response.json())");
     assert.equal(session.agencyId, destination.agencyId, `${destination.displayName} resolves to its isolated agency`);
     assert.equal(session.agencyName, destination.displayName);
-    assert.equal(await evaluate("document.querySelectorAll('[aria-label=\"Agency role actions\"] article').length"), 8);
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('[aria-label=\"Agency role actions\"] article a'), link => link.getAttribute('href')).sort()"),
+      expectedPublicDestinations);
     await navigate(new URL('/setup.html', target).href);
     await wait("document.querySelector('#setup-code')");
     assert.equal(await evaluate("document.body.textContent.includes('A public visitor cannot register without a private setup code.')"), true);

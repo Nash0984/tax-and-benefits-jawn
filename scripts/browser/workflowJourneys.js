@@ -16,17 +16,18 @@ export async function checkStaffDestinations(browser, origin, admin = false) {
       [path], `Exactly one current navigation destination for ${path}`);
     await browser.responsive(`Live ${admin ? 'administrator' : 'caseworker'} ${path}`);
     await browser.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-    await browser.wait('matchMedia("(max-width: 760px)").matches && document.querySelector(".banner-menu-toggle")?.hidden === false');
-    await browser.evaluate(`(() => { const menu=document.querySelector('.banner-menu-toggle');menu?.focus();menu?.click(); })()`);
-    assert.equal(await browser.evaluate(`document.querySelector('.banner-menu-toggle')?.getAttribute('aria-expanded')`), 'true', path);
-    await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });
-    await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape' });
-    await browser.wait(`document.querySelector('.banner-menu-toggle')?.getAttribute('aria-expanded') === 'false'`);
-    assert.equal(await browser.evaluate(`document.querySelector('.banner-menu-toggle')?.getAttribute('aria-expanded')`), 'false', path);
-    await browser.evaluate(`document.querySelector('.banner-menu-toggle').click()`);
-    await browser.evaluate(`(() => { const link=document.querySelector('.workspace-destinations a');link.focus();
-      link.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); })()`);
-    assert.equal(await browser.evaluate(`document.querySelector('.banner-menu-toggle')?.getAttribute('aria-expanded')`), 'false', path);
+    await browser.wait('matchMedia("(max-width: 760px)").matches && document.querySelector(".workspace-navigation > summary")');
+    await browser.evaluate(`document.querySelector('.workspace-navigation > summary').focus()`);
+    await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
+    await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    await browser.wait('document.querySelector(".workspace-navigation")?.open === true');
+    assert.equal(await browser.evaluate(`document.querySelector('.workspace-navigation').open`), true, path);
+    await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await browser.wait('document.querySelector(".workspace-navigation")?.open === false');
+    assert.equal(await browser.evaluate(`!document.querySelector('.workspace-navigation').open`), true, path);
+    assert.equal(await browser.evaluate(`document.activeElement === document.querySelector('.workspace-navigation > summary')`), true,
+      `${path}: Escape returns focus`);
     await browser.screenshot(`live-navigation-${admin ? 'admin' : 'worker'}-${path.slice(1, -5)}-390`);
   }
 }

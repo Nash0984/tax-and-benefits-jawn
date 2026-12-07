@@ -204,6 +204,7 @@ function render() {
 async function loadPartnerPortal() {
   const status = document.getElementById('partner-access-status');
   const signOut = document.getElementById('partner-sign-out');
+  let failedStage = 'partner access';
   try {
     const session = await api('/api/partner/session');
     applyAgencyBranding(session, { pageLabel: 'Community partner portal' });
@@ -235,6 +236,7 @@ async function loadPartnerPortal() {
     }
     state.memberships = session.partnerMemberships;
     state.partnerId = state.memberships[0].partnerId;
+    failedStage = 'rules';
     state.rules = await api('/api/partner/rules');
     const activity = document.getElementById('h-activity');
     if (activity) activity.replaceChildren(...state.rules.activities.map((a) => h('option', { value: a.code }, `${a.label} (${a.code})`)));
@@ -244,10 +246,13 @@ async function loadPartnerPortal() {
     live.replaceChildren();
     return true;
   } catch (error) {
-    sections.replaceChildren(message('error', 'Partner services are unavailable', error.message),
+    const rulesFailed = failedStage === 'rules';
+    sections.replaceChildren(message('error',
+      rulesFailed ? 'Could not load the rules' : 'Partner access could not be checked',
+      'Try again. If the problem continues, contact your agency administrator.'),
       h('button', { type: 'button', class: 'button button-secondary', onclick: async () => {
         if (await loadPartnerPortal()) mountPartnerWorkspace();
-      } }, 'Retry'));
+      } }, rulesFailed ? 'Retry loading rules' : 'Retry'));
     if (status) status.textContent = 'Partner account could not be checked.';
     return false;
   }

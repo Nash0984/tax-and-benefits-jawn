@@ -1,6 +1,6 @@
 // Small helpers shared by both pages. Text is always added as text, never as HTML.
 import { agencyDemoNotice } from './agencyDemo.js';
-import { installHeaderNavigation, installQueueNavigation, installWorkspaceDestinations } from './workspaceNavigation.js';
+import { installQueueNavigation, installWorkspaceDestinations } from './workspaceNavigation.js';
 
 const BRAND_MODE = /^(jawn|cobrand|white)$/;
 
@@ -146,7 +146,6 @@ export function applyAgencyBranding(session, { pageLabel: requestedPageLabel } =
   if (favicon) favicon.href = safeAgencyLogo(branding?.logoUrl) ?? 'data:,';
   const header = document.querySelector('.banner-tools, #owner-header-tools');
   installWorkspaceDestinations(header, session);
-  installHeaderNavigation(header);
   installQueueNavigation();
   installQueueNavigation({ listId: 'case-rail', detailId: 'case-content', rowSelector: '.pc-case-item', label: 'program case queue' });
   const demoText = agencyDemoNotice(session);

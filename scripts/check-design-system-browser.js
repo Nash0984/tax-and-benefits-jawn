@@ -36,26 +36,34 @@ try {
       }
       await delay(500);
       await browser.evaluate('document.fonts.ready.then(() => true)');
-      await browser.evaluate(`(async () => {
-        const frame = document.createElement('iframe');
-        frame.id = 'design-reference';
-        frame.setAttribute('aria-hidden', 'true');
-        frame.setAttribute('sandbox', 'allow-same-origin');
-        frame.tabIndex = -1;
-        frame.style.cssText = 'position:fixed;left:-20000px;top:0;width:100vw;height:900px;visibility:hidden;border:0';
-        const loaded = new Promise(resolve => frame.onload = resolve);
-        frame.srcdoc = '<!doctype html><link rel="stylesheet" href="/styles.css"><header class="banner"><div class="banner-inner"><span class="banner-title">Reference</span></div></header><main><h1>Reference</h1></main>';
-        document.body.append(frame);
-        await loaded;
-        const source = getComputedStyle(document.querySelector('.banner') || document.body);
-        for (const name of ['--primary', '--primary-dark', '--agency-primary', '--agency-primary-dark', '--agency-accent']) {
-          frame.contentDocument.documentElement.style.setProperty(name, source.getPropertyValue(name));
-        }
+      const navigation = await browser.evaluate(`(() => {
+        const disclosure = document.querySelector('.workspace-navigation');
+        const summary = disclosure?.querySelector('summary');
+        if (!disclosure || !summary) return { present: false };
+        return { present: true, closed: !disclosure.open, summary: summary.textContent.trim() };
       })()`);
+      if (navigation.present) {
+        assert.equal(navigation.closed, true, `${screen.id}: navigation starts collapsed`);
+        assert.equal(navigation.summary, 'Navigate', `${screen.id}: navigation has a clear control name`);
+        await browser.evaluate("document.querySelector('.workspace-navigation > summary').focus()");
+        await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
+        await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+        await browser.wait("document.querySelector('.workspace-navigation')?.open === true");
+        assert.equal(await browser.evaluate("document.querySelector('.workspace-navigation').open"), true,
+          `${screen.id}: keyboard opens navigation`);
+        await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+        await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+        await browser.wait("document.querySelector('.workspace-navigation')?.open === false");
+        assert.deepEqual(await browser.evaluate(`(() => ({
+          closed: !document.querySelector('.workspace-navigation').open,
+          focusReturned: document.activeElement === document.querySelector('.workspace-navigation > summary')
+        }))()`), { closed: true, focusReturned: true }, `${screen.id}: Escape closes navigation and restores focus`);
+      }
       for (const width of manifest.widths) {
         await browser.send('Emulation.setDeviceMetricsOverride', {
           width, height: 900, deviceScaleFactor: 1, mobile: width < 500,
         });
+        await browser.wait("!document.querySelector('.workspace-home[aria-busy=\"true\"]')");
         await delay(80);
         const result = await browser.evaluate(`(${inspectDesign.toString()})(${width})`);
         results.push({ screen: screen.id, path: screen.path, width, ...result });

@@ -140,7 +140,7 @@ export default function WorkspaceEntry() {
       }
       // Missing grants are handled by staff access's invitation path.
     }
-      window.location.assign('/staff-access');
+      window.location.assign('/caseworker.html');
   }
 
   if (!isLoaded || loading) {
@@ -293,6 +293,12 @@ export default function WorkspaceEntry() {
                   {!entry.membership && partnerMemberships.length === 0 && <> <a href="/staff-access">Agency staff sign-in and invitations</a>.</>}
                   {!entry.membership && partnerMemberships.length === 0 && !entry.isPlatformOwner && <> <a href="/?entry=choose-agency">Change agency</a>.</>}
                 </p>
+                {entry.membership && <div className="workspace-entry-start">
+                  <button className="usa-button button" type="button" onClick={openStaffWorkspace} disabled={busy === 'staff'}>
+                    {busy === 'staff' ? 'Opening staff workspace…' : 'Open staff workspace'}
+                  </button>
+                  <p className="footnote">This saves your agency choice for next time you sign in.</p>
+                </div>}
                 {partnerMemberships.length > 0 && <article className="workspace-entry box" aria-labelledby="partner-entry-heading">
                   <p className="workspace-entry-label">Community partner</p>
                   <h2 id="partner-entry-heading">Submit evidence for partner review</h2>

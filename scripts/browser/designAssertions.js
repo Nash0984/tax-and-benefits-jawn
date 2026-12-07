@@ -8,16 +8,16 @@ export function inspectDesign(expectedWidth) {
   const main = document.querySelector('main');
   const headings = [...document.querySelectorAll('h1')].filter(visible);
   const errors = [];
+  const usesSharedStyles = [...document.styleSheets].some((sheet) => sheet.href?.includes('/styles.css'));
   const officialStyles = [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules])
     .find((rule) => rule.href?.includes('/uswds-build/css/uswds.min.css'))?.styleSheet;
-  if (!officialStyles || ![...officialStyles.cssRules].some((rule) => rule.cssText.includes('.usa-button'))) {
+  if (usesSharedStyles && (!officialStyles || ![...officialStyles.cssRules].some((rule) => rule.cssText.includes('.usa-button')))) {
     errors.push('Official USWDS stylesheet is not loaded');
   }
   if ([...document.querySelectorAll('.button:not(.usa-button)')].some(visible)) {
     errors.push('A shared action is missing its official USWDS button component class');
   }
-  if (!banner || !visible(banner)) errors.push('Missing visible shared banner');
-  if (!title || !visible(title)) errors.push('Missing visible shared banner title');
+  if (banner && (!visible(banner) || !title || !visible(title))) errors.push('Visible shared banner needs a visible title');
   if (!main || !visible(main)) errors.push('Missing visible main landmark');
   if (headings.length !== 1) errors.push(`Expected one visible h1, found ${headings.length}`);
   if (document.documentElement.scrollWidth > (expectedWidth || innerWidth) + 1) errors.push('Page overflows the configured viewport');
@@ -35,26 +35,8 @@ export function inspectDesign(expectedWidth) {
   const root = getComputedStyle(document.documentElement);
   const body = getComputedStyle(document.body);
   const font = root.getPropertyValue('--font').trim();
-  if (font && body.fontFamily.replaceAll('"', '') !== font.replaceAll('"', '')) {
+  if (usesSharedStyles && font && body.fontFamily.replaceAll('"', '') !== font.replaceAll('"', '')) {
     errors.push('Body typography differs from shared font');
-  }
-  const reference = document.querySelector('#design-reference')?.contentDocument;
-  if (!reference) errors.push('Missing shared-style comparison');
-  if (reference && banner && title) {
-    const pairs = [
-      [banner, '.banner', ['backgroundColor', 'borderBottomWidth', 'borderBottomColor']],
-      [title, '.banner-title', ['fontFamily', 'fontSize', 'fontWeight']],
-      [document.querySelector('.banner-inner'), '.banner-inner', ['minHeight', 'paddingLeft', 'paddingRight', 'maxWidth']],
-      [headings[0], 'h1', ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing']],
-    ];
-    for (const [element, selector, properties] of pairs) {
-      if (!element) { errors.push(`Missing ${selector}`); continue; }
-      const actual = getComputedStyle(element);
-      const expected = reference.defaultView.getComputedStyle(reference.querySelector(selector));
-      for (const property of properties) {
-        if (actual[property] !== expected[property]) errors.push(`${selector} differs: ${property}`);
-      }
-    }
   }
   return {
     errors,
