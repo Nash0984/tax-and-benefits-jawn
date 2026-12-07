@@ -1,0 +1,241 @@
+.application-shell {
+  width: min(100% - 2rem, 56rem);
+  margin: 2rem auto 4rem;
+}
+
+.application-shell h1 {
+  margin: 0.25rem 0 0.75rem;
+  color: #183b32;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.08;
+}
+
+.application-intro {
+  max-width: 42rem;
+  margin: 0 0 1.5rem;
+  color: #34443f;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.application-boundary,
+.application-card,
+.application-review,
+.application-receipt {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #d2ddd8;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 0.25rem 1rem rgb(24 59 50 / 6%);
+}
+
+.application-boundary {
+  border-left: 0.35rem solid #a14b26;
+}
+
+.application-boundary strong {
+  display: block;
+  color: #392119;
+  font-size: 1.05rem;
+}
+
+.application-boundary p,
+.application-card p,
+.application-receipt p {
+  line-height: 1.6;
+}
+
+.application-boundary a {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-weight: 700;
+}
+
+#application-status {
+  min-height: 1.5rem;
+  margin: 1rem 0;
+  color: #34443f;
+}
+
+.application-error {
+  padding: 0.75rem 1rem;
+  border: 1px solid #a4262c;
+  border-radius: 0.5rem;
+  background: #fff4f4;
+  color: #7b171d;
+}
+
+.application-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: #34443f;
+}
+
+.application-progress progress {
+  width: min(50%, 16rem);
+  min-height: 0.85rem;
+  accent-color: #176b54;
+}
+
+.application-card h2,
+.application-receipt h2 {
+  margin-top: 0;
+  color: #183b32;
+}
+
+.application-field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+.application-field label,
+.application-program-option {
+  font-weight: 700;
+}
+
+.application-field input,
+.application-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #67756f;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #17231f;
+  font: inherit;
+}
+
+.application-field input:focus-visible,
+.application-field select:focus-visible,
+.application-program-option input:focus-visible,
+.application-actions button:focus-visible,
+.application-start:focus-visible {
+  outline: 3px solid #1b6eaa;
+  outline-offset: 2px;
+}
+
+.application-help {
+  color: #52625b;
+  font-size: 0.92rem;
+}
+
+.application-program-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.application-program-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem;
+  border: 1px solid #c4d1cb;
+  border-radius: 0.55rem;
+  cursor: pointer;
+}
+
+.application-program-option input {
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0.1rem 0 0;
+  accent-color: #176b54;
+}
+
+.application-review dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.4fr) 1fr;
+  gap: 0.75rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.application-review dt {
+  color: #52625b;
+  font-weight: 700;
+}
+
+.application-review dd {
+  margin: 0;
+}
+
+.application-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.application-actions button,
+.application-start {
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid #176b54;
+  border-radius: 0.45rem;
+  background: #176b54;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.application-actions button.secondary {
+  background: #fff;
+  color: #164d3f;
+}
+
+.application-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 1rem 0;
+  line-height: 1.5;
+}
+
+.application-check input {
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.15rem;
+  accent-color: #176b54;
+}
+
+.application-receipt {
+  border-color: #176b54;
+  background: #f4faf6;
+}
+
+.application-receipt ul {
+  padding-left: 1.2rem;
+}
+
+.application-receipt li {
+  margin: 0.75rem 0;
+}
+
+@media (min-width: 48rem) {
+  .application-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+  }
+}
+
+@media print {
+  .banner,
+  .application-actions,
+  .application-boundary a {
+    display: none !important;
+  }
+
+  .application-shell {
+    width: 100%;
+    margin: 0;
+  }
+}

@@ -4,9 +4,16 @@ import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { loadPortfolioCatalog } from '../rules/portfolioCatalog.js';
-import { fieldsForPrograms } from './benefitInterviewFields.js';
+import { createPublicBenefitApplicationService } from '../applications/publicBenefitApplicationService.js';
 import { interviewPrograms } from './benefitInterviewPrograms.js';
-import { invalidInterview, normalizeDraft, requireInterviewKeys, validateFiling, validInterviewVersion } from './benefitInterviewValidation.js';
+import { caseAnswers, interviewView } from './benefitInterviewRecords.js';
+import {
+  invalidInterview,
+  normalizeDraft,
+  requireInterviewKeys,
+  validateFiling,
+  validInterviewVersion,
+} from './benefitInterviewValidation.js';
 
 const conflict = () => new AppError(409, 'benefit_interview_changed',
   'This application changed. Reopen the saved version before continuing.');
@@ -15,23 +22,21 @@ const unavailable = () => new AppError(404, 'benefit_interview_unavailable',
 const unverifiedIdentity = () => new AppError(409, 'benefit_interview_identity_unverified',
   'That person identity is no longer linked through a verified person access code. Choose another verified case or start a new applicant identity.');
 
-function caseAnswers(answers, programCode) {
-  return fieldsForPrograms([programCode])
-    .filter(({ key, step }) => Object.hasOwn(answers, key)
-      && (step !== 4 || sameCode(programCode, 'CHIP')))
-    .map(({ key, label }) => ({ key, label, value: answers[key] }));
-}
-
 export function createBenefitInterviewService({ db, agencyId, stateCode, environment, programCases, clock, snapInterviewPolicy }) {
   const catalog = loadPortfolioCatalog();
   const now = () => clock().toISOString();
   const filingDate = (instant) => snapInterviewPolicy?.policyDate(new Date(instant)) ?? instant.slice(0, 10);
   const programs = (policyDate = filingDate(now())) => environment === 'synthetic'
     ? interviewPrograms({ stateCode, catalog, policyDate, snapInterviewPolicy }) : [];
+  const publicPrograms = (policyDate = filingDate(now())) => environment === 'synthetic' && snapInterviewPolicy
+    ? [snapInterviewPolicy.forDate(policyDate)].filter(Boolean) : [];
+  const publicApplication = createPublicBenefitApplicationService({
+    db, agencyId, stateCode, clock, programCases, publicPrograms, filingDate,
+  });
   const requireAvailable = () => {
     const result = programs();
     if (!result.length) throw new AppError(409, 'benefit_interview_not_configured',
-      'A test benefits interview is not configured for this agency.');
+      'A public application is not configured for this agency.');
     return result;
   };
   const member = (identity) => {
@@ -96,12 +101,7 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
       (membership_id,case_kind,case_key,proofed_at,proof_method,created_at)
       VALUES(?,'program-case',?,?,'signed_filing',?)`).run(owner, caseId, at, at);
   };
-  const view = (row) => row ? {
-    id: row.id, version: row.version, step: row.step, updatedAt: row.updated_at,
-    answers: JSON.parse(row.answers_json), programs: JSON.parse(row.programs_json),
-    identityProofCaseId: row.identity_proof_case_id ?? null,
-    receipt: row.receipt_json ? JSON.parse(row.receipt_json) : null,
-  } : null;
+  const view = interviewView;
 
   function read(identity) {
     const availablePrograms = programs();
@@ -189,5 +189,5 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
       return { interview: view(find(id, owner)) };
     });
   }
-  return { read, begin, save, submit };
+  return { read, begin, save, submit, ...publicApplication };
 }

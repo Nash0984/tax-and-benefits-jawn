@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203f37">
+  <title>Start an application</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/application.css">
+</head>
+<body>
+  <header class="banner">
+    <div class="banner-inner">
+      <div class="banner-title">Public benefits</div>
+      <nav class="banner-tools" aria-label="Application navigation">
+        <a class="banner-link" href="/programs/">Find programs</a>
+        <a class="banner-link" href="/">Home</a>
+      </nav>
+    </div>
+  </header>
+  <main class="application-shell content-shell" id="application-app" aria-labelledby="application-title">
+    <p class="eyebrow">Apply without an account</p>
+    <h1 id="application-title">Start an application</h1>
+    <p class="application-intro">You do not need an email address or an account to begin. You can save progress in this browser and return for up to 30 days.</p>
+    <aside class="application-boundary" aria-label="Where this application goes">
+      <strong>This workflow records a local case for agency staff review.</strong>
+      <p>It does not send an application to a government agency, make an eligibility decision, or submit evidence. Use fictional information here.</p>
+      <a href="/programs/">Find official program information and next steps</a>
+    </aside>
+    <div id="application-status" role="status" aria-live="polite">Loading application options…</div>
+    <section id="application-content" aria-live="polite"></section>
+  </main>
+  <script type="module" src="/application.js"></script>
+</body>
+</html>

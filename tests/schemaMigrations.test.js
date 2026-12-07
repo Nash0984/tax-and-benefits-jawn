@@ -20,6 +20,7 @@ const EXPECTED_IDS = [
   '0012_code_revocation_and_email_hash_columns',
   '0013_partner_keys',
   '0014_partner_record_program',
+  '0015_public_benefit_interview_schema',
 ];
 
 function databasePath() {

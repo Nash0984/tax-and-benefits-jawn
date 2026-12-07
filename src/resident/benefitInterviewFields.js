@@ -5,7 +5,7 @@
 // contact details, account numbers, or tax records.
 export const INTERVIEW_STEPS = [
   'About you', 'Your household', 'Income and employment', 'Housing and utilities',
-  'Health and coverage', 'Choose programs', 'Program questions', 'Documents', 'Review and sign',
+  'Health and coverage', 'Choose programs', 'Program questions', 'Review and sign',
 ];
 
 const choices = (...options) => ({ type: 'choice', options });
@@ -14,8 +14,8 @@ const count = { type: 'count' };
 const yesNo = choices('Yes', 'No', 'Not sure');
 
 export const INTERVIEW_FIELDS = [
-  { key: 'firstName', label: 'Test first name', step: 0, type: 'text', required: true },
-  { key: 'lastName', label: 'Test last name', step: 0, type: 'text', required: true },
+  { key: 'firstName', label: 'First name', step: 0, type: 'text', required: true },
+  { key: 'lastName', label: 'Last name', step: 0, type: 'text', required: true },
   { key: 'county', label: 'County', step: 0, type: 'text', required: true },
   { key: 'city', label: 'City or town', step: 0, type: 'text' },
   { key: 'preferredLanguage', label: 'Preferred language', step: 0, type: 'text' },

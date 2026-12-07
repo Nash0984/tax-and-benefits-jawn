@@ -6,7 +6,7 @@ import { PARTNER_MEMBERSHIP_SCHEMA } from '../partners/partnerMembershipSchema.j
 import { migrateProgramCaseSchema } from '../programs/programCaseSchema.js';
 import { migratePartnerKeySchema } from '../partners/partnerKeys.js';
 import { QC_CORRECTION_SCHEMA } from '../eligibility/qcCorrectionSchema.js';
-import { migrateBenefitInterviewSchema } from '../resident/benefitInterviewSchema.js';
+import { migrateBenefitInterviewSchema, migratePublicBenefitInterviewSchema } from '../resident/benefitInterviewSchema.js';
 import { migrateResidentCaseLinkSchema } from '../resident/residentCaseLinkSchema.js';
 import { STAFF_PROGRAM_ACCESS_SCHEMA } from '../auth/staffProgramAccess.js';
 import { SHARED_POLICY_TEST_SCHEMA } from '../rules/shared/service.js';
@@ -655,6 +655,7 @@ export function openDatabase(path) {
   runOnce(db, '0012_code_revocation_and_email_hash_columns', addCodeRevocationAndEmailHashColumns);
   runOnce(db, '0013_partner_keys', migratePartnerKeySchema);
   runOnce(db, '0014_partner_record_program', addPartnerRecordProgram);
+  runOnce(db, '0015_public_benefit_interview_schema', migratePublicBenefitInterviewSchema);
   return db;
 }
 

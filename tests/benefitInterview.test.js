@@ -57,7 +57,7 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   const { interview: draft } = assertOK(await resident(route, 'POST', {}));
   assert.equal(assertOK(await resident(route, 'POST', {})).interview.id, draft.id);
   const draftUrl = `${route}/${draft.id}`;
-  const save = { version: draft.version, step: 8, answers, programs: ['CHIP', 'SNAP', 'TANF'], identityProofCaseId: null };
+  const save = { version: draft.version, step: 7, answers, programs: ['CHIP', 'SNAP', 'TANF'], identityProofCaseId: null };
   assert.equal((await resident(draftUrl, 'PUT', { ...save, programs: ['VITA'] })).status, 400);
   assert.equal((await resident(draftUrl, 'PUT', { ...save, answers: { ...answers, ssn: '000000000' } })).status, 400);
   assert.equal((await neighbor(draftUrl, 'PUT', save)).status, 404);
@@ -65,7 +65,7 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   assert.deepEqual(assertOK(await resident(draftUrl, 'PUT', save)).interview.answers, answers);
   assert.equal((await resident(draftUrl, 'PUT', save)).status, 409);
   const resumed = assertOK(await resident(route)).interview;
-  assert.equal(resumed.step, 8);
+  assert.equal(resumed.step, 7);
   assert.equal(assertOK(await neighbor(route)).interview, null);
   assert.equal(db.prepare('SELECT COUNT(*) AS count FROM program_cases').get().count, 0);
   assert.equal((await resident(`${draftUrl}/submit`, 'POST', { ...sign(resumed.version), confirmed: false })).status, 400);
@@ -106,7 +106,7 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   const repeatUrl = `${route}/${repeatDraft.id}`;
   const repeatedAnswers = { ...answers, grossMonthlyIncome: '1800' };
   const repeatInput = {
-    version: repeatDraft.version, step: 8, answers: repeatedAnswers,
+    version: repeatDraft.version, step: 7, answers: repeatedAnswers,
     programs: [matchingProgram.code], identityProofCaseId: snapCase.id,
   };
   assert.equal((await resident(repeatUrl, 'PUT', repeatInput)).status, 409,
@@ -201,7 +201,7 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   const pendingRepeatDraft = assertOK(await resident(route, 'POST', {})).interview;
   const pendingRepeatUrl = `${route}/${pendingRepeatDraft.id}`;
   const pendingReady = assertOK(await resident(pendingRepeatUrl, 'PUT', {
-    version: pendingRepeatDraft.version, step: 8, answers: { ...answers, grossMonthlyIncome: '2000' },
+    version: pendingRepeatDraft.version, step: 7, answers: { ...answers, grossMonthlyIncome: '2000' },
     programs: [matchingProgram.code], identityProofCaseId: snapCase.id,
   })).interview;
   const pendingReceipt = assertOK(await resident(`${pendingRepeatUrl}/submit`, 'POST', sign(pendingReady.version))).interview.receipt;
@@ -219,7 +219,7 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
 
   const nextDraft = assertOK(await resident(route, 'POST', {})).interview;
   const nextDraftUrl = `${route}/${nextDraft.id}`;
-  const reuse = { version: nextDraft.version, step: 8, answers, programs: ['LIHEAP'], identityProofCaseId: snapCase.id };
+  const reuse = { version: nextDraft.version, step: 7, answers, programs: ['LIHEAP'], identityProofCaseId: snapCase.id };
   const neighborDraft = assertOK(await neighbor(route, 'POST', {})).interview;
   assert.equal((await neighbor(`${route}/${neighborDraft.id}`, 'PUT', { ...reuse, version: neighborDraft.version })).status, 409,
     'a different membership cannot reuse a case identity');
@@ -261,7 +261,7 @@ test('failed second program filing rolls back all California cases and leaves a 
   const { interview: draft } = assertOK(await resident(route, 'POST', {}));
   const url = `${route}/${draft.id}`;
   const { interview: ready } = assertOK(await resident(url, 'PUT', {
-    version: draft.version, step: 8, answers: { ...answers, county: 'Los Angeles' }, programs: ['SNAP', 'TANF'],
+      version: draft.version, step: 7, answers: { ...answers, county: 'Los Angeles' }, programs: ['SNAP', 'TANF'],
     identityProofCaseId: null,
   }));
   db.exec(`CREATE TEMP TRIGGER fail_second_program BEFORE INSERT ON program_cases
@@ -303,7 +303,7 @@ test('each new SNAP interview files and reviews against its own exact, immutable
     const draft = assertOK(await resident(route, 'POST', {})).interview;
     const url = `${route}/${draft.id}`;
     const ready = assertOK(await resident(url, 'PUT', {
-      version: draft.version, step: 8, programs: ['SNAP'], answers: { ...answers, county: 'Test County',
+      version: draft.version, step: 7, programs: ['SNAP'], answers: { ...answers, county: 'Test County',
         city: 'Test Town', householdSize: String(householdSize), grossMonthlyIncome: '3608' }, identityProofCaseId: null,
     })).interview;
     assert.deepEqual(assertOK(await resident(route)).interview, ready);
@@ -391,7 +391,7 @@ test('each new SNAP interview files and reviews against its own exact, immutable
   assertOK(await approvalResident('/api/resident/account', 'POST', {}), 201);
   const approvalDraft = assertOK(await approvalResident(route, 'POST', {})).interview;
   const approvalReady = assertOK(await approvalResident(`${route}/${approvalDraft.id}`, 'PUT', {
-    version: approvalDraft.version, step: 8, programs: ['SNAP'],
+    version: approvalDraft.version, step: 7, programs: ['SNAP'],
     answers: { ...answers, county: 'Test County', city: 'Test Town', householdSize: '2', grossMonthlyIncome: '1000' },
     identityProofCaseId: null,
   })).interview;
@@ -431,7 +431,7 @@ test('each new SNAP interview files and reviews against its own exact, immutable
   const otherOregon = residentRequest(app, other, 'oregon-demo.localhost');
   const orphan = assertOK(await otherOregon(route, 'POST', {})).interview;
   const saved = assertOK(await otherOregon(`${route}/${orphan.id}`, 'PUT', {
-    version: orphan.version, step: 8, programs: ['SNAP'], answers, identityProofCaseId: null,
+    version: orphan.version, step: 7, programs: ['SNAP'], answers, identityProofCaseId: null,
   })).interview;
   instant = '2027-03-01T08:00:00Z';
   const afterExpiry = assertOK(await oregon(route));

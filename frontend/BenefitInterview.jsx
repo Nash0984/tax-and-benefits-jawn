@@ -40,7 +40,7 @@ function Review({ answers, programs, settings, identitySummary, filingSummary, s
   const selected = settings.availablePrograms.filter(({ code }) => programs.includes(code));
   return (
     <>
-      <p>Check the answers being sent for local test review. Use Back to make changes before you sign.</p>
+      <p>Check the answers being sent for staff review. Use Back to make changes before you sign.</p>
       <dl className="benefit-interview-review">
         <div><dt>Programs</dt><dd>{selected.map(({ name }) => name).join(', ')}</dd></div>
         <div><dt>Applicant identity</dt><dd>{identitySummary}</dd></div>
@@ -53,12 +53,12 @@ function Review({ answers, programs, settings, identitySummary, filingSummary, s
         ))}
       </dl>
       <div className="benefit-interview-field">
-        <label htmlFor="benefit-interview-signature">Type the test first and last name shown above (required)</label>
+        <label htmlFor="benefit-interview-signature">Type the first and last name shown above (required)</label>
         <input id="benefit-interview-signature" className="input" value={signature} onChange={(event) => setSignature(event.target.value)} required maxLength={161} autoComplete="off" />
       </div>
       <label className="benefit-interview-check">
         <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} required />
-        I used fictional information and want to send this test application for staff review here.
+        I used fictional information and want to send this application for staff review here.
       </label>
     </>
   );
@@ -66,8 +66,8 @@ function Review({ answers, programs, settings, identitySummary, filingSummary, s
 
 function InterviewReceipt({ receipt }) {
   return (
-    <section aria-label="Test application confirmation" className="resident-alert resident-alert-success benefit-interview-receipt">
-      <h3>Test application received here</h3>
+    <section aria-label="Application confirmation" className="resident-alert resident-alert-success benefit-interview-receipt">
+      <h3>Application recorded for staff review</h3>
       <p>Each program and jurisdiction has its own case. Repeat applications are recorded as new filings in the existing case, with prior history retained. Nothing was sent to a public agency or tax service. This is not an eligibility decision or a payment.</p>
       <ul>
         {receipt.cases.map(({ id, program, reference, receiptId, reused }) => (

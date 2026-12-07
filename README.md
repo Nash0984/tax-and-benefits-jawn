@@ -17,11 +17,11 @@ Then open:
 
 - Neutral entry and agency selection: http://localhost:3000/
 - Program directory: http://localhost:3000/programs/
-- On the explicitly selected agency host: `/caseworker.html`, `/apply.html`, `/program-cases.html` and `/program-policy.html`, subject to role and session requirements.
+- On the explicitly selected agency host: `/application.html` starts a public application without an account; `/apply.html` handles requested SNAP income evidence; `/program-cases.html` and `/program-policy.html` support their separate staff and resident workflows.
 
 The first start initializes separate SQLite databases and upload folders for the configured synthetic agencies. `localhost` and preview hosts are neutral entry points, not implicit agency selections. Existing `data/app.db` and `data/uploads/` remain assigned to `synthetic-demo`; other stores are under `data/agencies/<agencyId>/`. Preserve these stores and their audit history; do not delete runtime data as routine setup or cleanup. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `replit.md` for setup and first staff sign-in instructions.
 
-Staff routes require staff sign-in. Applicants need their application number and a one-time access code issued by staff after an identity check. This development app is still not approved for real household or income data. Use synthetic sample data only.
+Staff routes require staff sign-in. A new application can be filed without an account and is recorded locally for agency staff review; it is not sent to a public authority. Existing SNAP income evidence and resident case access still require a one-time code issued by staff. This application is not approved for real household or income data. Use fictional sample data only.
 
 ## Synthetic agency profiles
 

@@ -33,6 +33,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/setup.html`: agency owner setup after Clerk sign-in, protected by a private Shell code.
 - `/platform-owner.html`: private platform-owner setup, an Overview that shows whether the app is working and which agencies still need a manager, agency directory, audited temporary agency access, and platform access history.
 - `/apply.html`: applicant page; staff must issue a one-time code for sample application 4826 from the caseworker screen.
+- `/application.html`: public account-free application flow. It records a local case for staff review and does not submit to a public authority; use fictional information only.
 - `/programs/index.html`: unified public directory of broader program families and their jurisdiction-specific listings, including existing Pennsylvania/Philadelphia entries. Families without local setup have no application action. Its development-only route test sends no application data and cannot determine eligibility or contact an authority.
 - `/partner.html`: partner portal.
 - `/rules.html`: cited rules.
@@ -109,7 +110,7 @@ Reviewers can start the consent handoff before evidence exists using **Help a pe
 
 Run `node scripts/check-safe-entry-role-browser.js` for isolated neutral entry, explicit navigation, per-identity restore/revocation/switching, partner onboarding, consent handoff, signed evidence and review, denied administrator access, case recovery, keyboard labels/focus, and phone/tablet/desktop checks. It supplies the verified Clerk boundary in its test-only gateway and does not test live Clerk sign-in.
 
-Use synthetic data only. This setup is for development, not an agency production deployment. Applicant routes require an application number and a one-time code issued by staff after identity verification. Codes and sessions are application- and agency-scoped, separate from staff and consent sessions. Do not enter real household, income, health, or identity information.
+Use fictional data only. The account-free application flow records local cases for agency staff review; it does not submit to a public authority. Existing applicant case access and requested SNAP income-evidence routes require an application number or person ID and a one-time code issued by staff after identity verification. Codes and sessions are agency-scoped and separate from staff and consent sessions. Do not enter real household, income, health, or identity information.
 
 Only explicitly configured agency hostnames, loopback aliases, and the runtime-provided `REPLIT_DEV_DOMAIN` are accepted as request hosts. Cross-origin writes remain blocked. Clerk verifies staff sessions; the selected agency database supplies ordinary roles, active status, and ownership. Only an explicitly issued, expiring platform-owner grant can override staff agency scope; public/applicant/person requests remain host-scoped. Caller-supplied identity headers or Clerk profile metadata cannot grant access. The static staff pages keep the Clerk browser SDK loaded to refresh its session cookie. Replit preview framing is allowed only in development. If cookies are blocked in the embedded preview, open the preview in a separate browser tab.
 

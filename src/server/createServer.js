@@ -31,6 +31,7 @@ import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerSharedRuleRoutes } from './routes/sharedRuleRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
 import { registerResidentRoutes } from './routes/residentRoutes.js';
+import { registerPublicApplicationRoutes } from './routes/publicApplicationRoutes.js';
 import { registerResidentVitaScreeningRoutes } from './routes/residentVitaScreeningRoutes.js';
 import { createResidentVitaScreening } from '../referrals/residentVitaScreening.js';
 import { createVitaPracticeService } from '../referrals/vitaPracticeService.js';
@@ -109,6 +110,7 @@ const SESSION_COOKIE = 'ivs_session';
 const PERSON_COOKIE = 'ivs_person';
 const APPLICANT_COOKIE = 'ivs_applicant';
 const PLATFORM_COOKIE = '__Host-ivs_platform';
+const PUBLIC_APPLICATION_COOKIE = '__Host-ivs_public_application';
 
 function readCookie(request, name) {
   for (const part of (request.headers.cookie ?? '').split(';')) {
@@ -700,6 +702,14 @@ export function createServer({
     readJson,
     limitLink: (request) => limitRequest(signIns, request),
     identityForRequest: (request) => request.staffClerkId,
+  });
+  registerPublicApplicationRoutes({
+    publicRoute,
+    benefitInterview: proxyService('benefitInterview'),
+    readCookie,
+    readJson,
+    cookieName: PUBLIC_APPLICATION_COOKIE,
+    sessionCookie,
   });
   registerResidentVitaScreeningRoutes({
     clerkRoute, currentRuntime, readJson, limitLink: (request) => limitRequest(signIns, request),
@@ -1493,6 +1503,7 @@ export function createServer({
         && !ownerPageAccess && !developmentPreview.runtimeFor(request)) {
         const query = new URLSearchParams({ entry: 'choose-agency' });
         const safeResumePath = pathname === '/apply.html' ? '/apply.html'
+          : pathname === '/application.html' ? '/application.html'
           : pathname === '/partner.html' ? '/partner.html'
             : pathname === '/signin.html' ? '/signin.html'
             : pathname === '/program-cases.html' && new URLSearchParams(search).get('applicant') === '1'

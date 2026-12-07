@@ -49,7 +49,7 @@ export function normalizeDraft(body, availablePrograms) {
   }
   if (Object.hasOwn(answers, 'children') && Object.hasOwn(answers, 'householdSize')
     && Number(answers.children) >= Number(answers.householdSize)) {
-    throw invalidInterview('The number of children must leave room for the applicant in this test household.');
+    throw invalidInterview('The number of children cannot exceed the total number of people in the household.');
   }
   return { ...body, answers, programs: availablePrograms.map(({ code }) => code).filter((code) => body.programs.includes(code)) };
 }
@@ -61,7 +61,7 @@ export function validateFiling(body, draft) {
   const expected = `${draft.answers.firstName} ${draft.answers.lastName}`;
   if (body.confirmed !== true || typeof body.typedSignature !== 'string' || body.typedSignature.length > 161
     || controls.test(body.typedSignature) || body.typedSignature.trim() !== expected) {
-    throw invalidInterview('Confirm this is a test application and type the first and last name shown on the review.');
+    throw invalidInterview('Type the applicant name shown on the review to sign this filing.');
   }
   return expected;
 }

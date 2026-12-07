@@ -134,6 +134,7 @@ function updateRouteGuidance() {
   const guidance = {
     '/partner.html': 'Choose the agency that invited you. Sign in with your individual partner account, then enter the organization’s one-time invitation code.',
     '/program-cases.html?applicant=1': 'Choose the agency named in your message. Have your person ID and one-time case access code ready.',
+    '/application.html': 'Choose the agency for the programs you want to apply for. No account or email address is required.',
     '/apply.html': 'Choose the agency handling your SNAP application. Have the application number and access code it provided ready.',
     '/resident': 'Choose the agency where your account and applications are held.',
     '/resident/account': 'Choose the agency where you want to update your account details.',
