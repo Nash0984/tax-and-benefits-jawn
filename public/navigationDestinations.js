@@ -2,7 +2,7 @@
 // its own agency/person/role checks; displaying a link never grants access.
 export const NAVIGATION_SECTIONS = [
   { id: 'find', title: 'Find services' },
-  { id: 'resident', title: 'Use your resident account' },
+  { id: 'resident', title: 'Your applications and cases' },
   { id: 'partner', title: 'Share partner evidence' },
   { id: 'casework', title: 'Review cases and support people' },
   { id: 'quality-control', title: 'Resolve SNAP QC findings' },
@@ -16,6 +16,8 @@ export const DESTINATIONS = [
   { id: 'home', href: '/', title: 'Home', audience: 'all', section: 'find' },
   { id: 'directory', href: '/programs/', title: 'Find benefits and services', audience: 'all', section: 'find',
     description: 'Explore programs and official next steps for your jurisdiction.' },
+  { id: 'application', href: '/application.html', title: 'Apply without an account', audience: 'all', section: 'find',
+    description: 'Start or return to an application without creating an account or providing an email address.' },
   { id: 'resident-account', href: '/resident', title: 'Your resident account', audience: 'resident', section: 'resident',
     description: 'Manage your account and linked applications.', showInEntry: false },
   { id: 'resident-settings', href: '/resident/account', title: 'Account settings', audience: 'resident', section: 'resident',
@@ -58,12 +60,19 @@ export const DESTINATIONS = [
   { id: 'vita-test', href: '/vita-practice', title: 'VITA test workflow', audience: 'vita-test', section: 'test', showInEntry: false },
 ];
 
-export function entryDestinations(membership, partnerMemberships = []) {
-  const audiences = membership
-    ? ['staff', ...(membership.role === 'admin' ? ['admin'] : []), ...(partnerMemberships.length > 0 ? ['partner'] : [])]
-    : partnerMemberships.length > 0 ? ['partner'] : ['resident', 'partner'];
-  return DESTINATIONS.filter((item) => item.showInEntry !== false
-    && (audiences.includes(item.audience) || (partnerMemberships.length === 0 && item.id === 'directory')));
+export function entryDestinations(entry = {}) {
+  const hasRole = Boolean(entry.membership || entry.partnerMemberships?.length
+    || entry.residentAccount || entry.personSignedIn || entry.isPlatformOwner);
+  return navigationDestinations({ ...entry, user: entry.membership })
+    .filter((item) => item.showInEntry !== false
+      && !['sources', 'owner'].includes(item.audience)
+      && (item.audience !== 'all' || (!hasRole && ['directory', 'application'].includes(item.id))));
+}
+
+export function safeAgencyDestination(value) {
+  return ['/signin.html', '/staff-auth.html', '/resident', '/resident/account'].includes(value)
+    || DESTINATIONS.some((item) => ['all', 'resident', 'partner'].includes(item.audience) && item.href === value)
+    ? value : null;
 }
 
 export function navigationDestinations(session = {}, pathname = '/') {
@@ -81,13 +90,14 @@ export function navigationDestinations(session = {}, pathname = '/') {
     if (session.qcReleaseOperator === true) audiences.push('qc-release');
     if (role === 'admin' && session.programs?.SNAP === true) audiences.push('qc-connection');
     if (session.vitaPracticeAvailable === true && pathname === '/caseworker.html') audiences.push('vita-test');
-  } else if (session.person) {
+  } else if (session.person || session.personSignedIn === true || session.residentAccount === true) {
     audiences.push('resident');
   } else if (session.partnerMemberships?.length > 0) {
     audiences.push('partner');
   } else if (!session.user && session.isPlatformOwner !== true && session.clerkSignedIn !== true) {
     audiences.push('resident', 'partner');
   }
+  if (session.partnerMemberships?.length > 0 && !audiences.includes('partner')) audiences.push('partner');
 
   return DESTINATIONS.filter((item) => audiences.includes(item.audience)
     && (!item.requiredProgram || assignedPrograms.has(item.requiredProgram))

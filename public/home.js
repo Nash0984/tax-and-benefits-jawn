@@ -1,4 +1,5 @@
 import { getHomeBrandTitle } from './homeBranding.js';
+import { safeAgencyDestination } from './navigationDestinations.js';
 
 const form = document.getElementById('agency-route-form');
 const agencyChoice = document.getElementById('agency-choice');
@@ -9,10 +10,6 @@ const routeGuidance = document.getElementById('agency-route-guidance');
 const previewNote = document.getElementById('agency-preview-note');
 const jurisdictionContext = document.getElementById('jurisdiction-context');
 const brandName = document.getElementById('home-brand-name');
-const routeOptions = new Set([
-  '/', '/program-cases.html?applicant=1', '/apply.html', '/partner.html',
-  '/signin.html', '/staff-auth.html', '/resident', '/resident/account',
-]);
 let entryData = null;
 
 async function getJson(path, options = {}) {
@@ -175,14 +172,10 @@ function canOpenForEntry(agency, entry) {
   return (entry.sharedPreview === true && agency.previewEntry === true) || Boolean(supportedAgencyUrl(agency.url));
 }
 
-function safeNextPath(value) {
-  return routeOptions.has(value) ? value : null;
-}
-
 async function openAgency(event) {
   event.preventDefault();
   const agency = selectedAgency();
-  const destination = safeNextPath(destinationChoice.value);
+  const destination = safeAgencyDestination(destinationChoice.value);
   if (!canOpen(agency) || !destination) {
     routeStatus.textContent = 'Choose an available agency and a destination to continue.';
     return;
@@ -234,7 +227,7 @@ async function initialize() {
     routeStatus.textContent = 'Agency options could not be loaded. The public program directory remains available.';
   }
 
-  const requestedNext = safeNextPath(new URLSearchParams(location.search).get('next'));
+  const requestedNext = safeAgencyDestination(new URLSearchParams(location.search).get('next'));
   if (requestedNext) {
     const staffRoute = document.querySelector('[data-auth-provider]:not([disabled])')?.value;
     destinationChoice.value = ['/signin.html', '/staff-auth.html'].includes(requestedNext)

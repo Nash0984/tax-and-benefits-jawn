@@ -11,21 +11,24 @@ import { readDirectoryFilters, directoryFilterUrl } from '../public/programs/fil
 import { startTestServer } from './helpers/startTestServer.js';
 
 test('public and entry navigation keeps resident, applicant and partner paths distinct', () => {
-  const publicTasks = entryDestinations(null);
+  const publicTasks = entryDestinations();
   assert.ok(publicTasks.some((item) => item.id === 'person-cases'));
   assert.ok(publicTasks.some((item) => item.id === 'partner'));
   assert.ok(!publicTasks.some((item) => ['resident-account', 'resident-settings', 'vita-test'].includes(item.id)));
   assert.ok(!publicTasks.some((item) => ['staff', 'admin', 'owner'].includes(item.audience)));
-  const worker = entryDestinations({ role: 'caseworker' });
+  const worker = entryDestinations({ membership: { role: 'caseworker' }, assignedProgramCodes: ['SNAP'], clerkSignedIn: true });
   assert.ok(worker.some((item) => item.id === 'cases'));
   assert.ok(!worker.some((item) => item.audience === 'admin'));
-  assert.ok(entryDestinations({ role: 'admin' }).some((item) => item.id === 'models'));
+  assert.ok(entryDestinations({ membership: { role: 'admin' }, clerkSignedIn: true }).some((item) => item.id === 'models'));
 
-  const partner = entryDestinations(null, [{ partnerId: 'pantry-1' }]);
+  const partner = entryDestinations({ clerkSignedIn: true, partnerMemberships: [{ partnerId: 'pantry-1' }] });
   assert.ok(partner.some((item) => item.id === 'partner'));
   assert.ok(!partner.some((item) => ['person-cases', 'directory'].includes(item.id)));
   assert.ok(!partner.some((item) => ['staff', 'admin', 'owner'].includes(item.audience)));
-  const staffAndPartner = entryDestinations({ role: 'caseworker' }, [{ partnerId: 'pantry-1' }]);
+  const staffAndPartner = entryDestinations({
+    membership: { role: 'caseworker' }, assignedProgramCodes: ['SNAP'],
+    clerkSignedIn: true, partnerMemberships: [{ partnerId: 'pantry-1' }],
+  });
   assert.ok(staffAndPartner.some((item) => item.id === 'cases'));
   assert.ok(staffAndPartner.some((item) => item.id === 'partner'));
 
@@ -129,7 +132,7 @@ test('shared navigation follows server session capabilities rather than URL cont
 test('destinations render in non-empty task groups and identify the current route mode', () => {
   const groups = groupDestinations(navigationDestinations({}, '/'));
   assert.ok(groups.some((group) => group.title === 'Find services'));
-  assert.ok(groups.some((group) => group.title === 'Use your resident account'));
+  assert.ok(groups.some((group) => group.title === 'Your applications and cases'));
   assert.ok(groups.some((group) => group.title === 'Share partner evidence'));
   assert.ok(groups.every((group) => group.items.length > 0));
   assert.ok(DESTINATIONS.every((item) => item.section));

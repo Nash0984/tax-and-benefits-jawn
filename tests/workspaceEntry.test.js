@@ -88,6 +88,44 @@ test('neutral entry is public, routes residents safely, and separates platform a
   assert.match((await f.call('/')).text, /staff-auth-root/);
 });
 
+test('entry metadata follows current staff grants, real resident membership, and agency-scoped case-code sessions', async (t) => {
+  const f = await fixture(t);
+  const headers = { host: f.host };
+  f.identify('user_First');
+  const staff = (await f.call('/api/entry', { headers })).json;
+  const session = (await f.call('/api/session', { headers })).json;
+  assert.equal(staff.membership.role, 'admin');
+  assert.deepEqual(staff.assignedProgramCodes, session.assignedProgramCodes);
+  assert.deepEqual(staff.programs, session.programs);
+  assert.equal(staff.qcFollowUp, session.qcFollowUp);
+  assert.equal(staff.qcReleaseOperator, session.qcReleaseOperator);
+  assert.equal(staff.residentAccount, false);
+
+  f.identify('user_Resident');
+  assert.equal((await f.call('/api/entry', { headers })).json.residentAccount, false,
+    'a Clerk identity by itself is not a resident membership');
+  assert.equal((await f.call('/api/resident/account', { method: 'POST', headers, body: {} })).status, 201);
+  const resident = (await f.call('/api/entry', { headers })).json;
+  assert.equal(resident.residentAccount, true);
+  assert.equal(resident.membership, null, 'resident access must not be represented as a staff user');
+  assert.equal(resident.personSignedIn, false);
+  assert.deepEqual(resident.assignedProgramCodes, []);
+  assert.equal((await f.call('/api/entry', { headers: { host: f.altHost } })).json.residentAccount, false);
+
+  f.identify('user_First');
+  const issued = await f.call('/api/admin/people/person-1/access-code', { method: 'POST', headers, body: {} });
+  assert.equal(issued.status, 201);
+  f.identify(null);
+  const signed = await f.personSignIn('person-1', issued.json.code, f.host);
+  assert.equal(signed.status, 200);
+  const person = (await f.call('/api/entry', { headers, as: signed.cookie })).json;
+  assert.equal(person.personSignedIn, true);
+  assert.equal(person.membership, null);
+  assert.equal(person.residentAccount, false);
+  assert.equal(Object.hasOwn(person, 'personId'), false, 'entry needs a session indicator, not case or person details');
+  assert.equal((await f.call('/api/entry', { headers: { host: f.altHost }, as: signed.cookie })).json.personSignedIn, false);
+});
+
 test('fresh entry is neutral; query, cookies and forwarded hosts cannot select Maryland', async (t) => {
   const f = await fixture(t);
   for (const headers of [{}, { 'x-forwarded-host': f.host, cookie: 'agencyId=synthetic-demo; ivs_session=old-browser-person' }]) {

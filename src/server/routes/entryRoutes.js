@@ -26,6 +26,8 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
       : staffAuthMode === 'local' ? runtime.staffAuth.userForToken(readCookie(request, staffCookie)) : null) : null;
     const partnerMemberships = !owner && identity
       ? runtime?.partnerMemberships?.membershipsForClerkUser(identity) ?? [] : [];
+    const residentAccount = Boolean(!owner && identity && runtime?.residentAccounts.account(identity));
+    const personSignedIn = Boolean(!owner && runtime?.personAuth.personForToken(readCookie(request, personCookie)));
     const saved = identity && workspacePreferences ? workspacePreferences.get(identity) : null;
     const agency = saved ? agencies.get(saved) : null;
     // Current membership and reachability are rechecked on every read. An owner
@@ -39,7 +41,14 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
       sharedPreview: sharedPreview(request),
       currentAgencyId: runtimeForRequest()?.agencyId ?? null,
       membership: membership ? { role: membership.role, isOwner: Boolean(membership.isOwner) } : null,
-       partnerMemberships,
+      partnerMemberships,
+      residentAccount,
+      personSignedIn,
+      assignedProgramCodes: runtime ? runtime.programAccess.codesFor(membership) : [],
+      programs: runtime ? Object.fromEntries(Object.entries(runtime.profile.programs)
+        .map(([name, program]) => [name, program.enabled])) : {},
+      qcFollowUp: Boolean(runtime && runtime.qcCorrections.canOpen(membership)),
+      qcReleaseOperator: Boolean(runtime && runtime.qcReleases.canLink(membership)),
       preferenceStatus: owner ? 'owner_requires_elevation' : saved ? (url ? 'available' : 'unavailable') : 'none',
       resume: url ? {
         agencyId: agency.agencyId,

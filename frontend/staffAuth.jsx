@@ -134,7 +134,7 @@ function Access({ setup = false }) {
         : { code: fields.get('code') });
       form.reset();
       await api('/api/workspace/selection', { agencyId: session.agencyId });
-      window.location.replace('/caseworker.html');
+      window.location.replace('/');
     } catch (error) { setError(error.message); } finally { setBusy(false); }
   }
   return <>
@@ -148,7 +148,7 @@ function Access({ setup = false }) {
     {session?.user && <div><p>Your agency account is connected{session.user.isOwner ? ' as owner' : ''}.</p>
       <button className="usa-button button" disabled={busy} onClick={async () => {
         setBusy(true); setError('');
-        try { await api('/api/workspace/selection', { agencyId: session.agencyId }); window.location.assign('/caseworker.html'); }
+        try { await api('/api/workspace/selection', { agencyId: session.agencyId }); window.location.assign('/'); }
         catch (e) { setError(e.message); setBusy(false); }
       }}>Open agency staff tools</button></div>}
     {session && !session.user && <>
@@ -185,7 +185,7 @@ function SignOutPage() {
     setBusy(true);
     setError('');
     try {
-      await api('/api/entry/signout', { method: 'POST', body: {} });
+      await api('/api/entry/signout', {});
       await signOut({ redirectUrl: `${basePath}/` });
     } catch (requestError) {
       setError(requestError.message || 'Sign out could not be completed. Try again.');
