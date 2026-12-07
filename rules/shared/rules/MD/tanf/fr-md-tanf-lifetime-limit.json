@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-md-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_md_tanf_lifetime_limit"
+  ],
+  "title": "Maryland TCA - 60-Month Lifetime Limit (COMAR 07.03.03.17)",
+  "statement": "Maryland TCA - 60-Month Lifetime Limit (COMAR 07.03.03.17)",
+  "program": "tanf",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "COMAR 07.03.03.17; Md. Code, Human Services Sec. 5-314; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.03.20",
+          "quote": "(1) Unless exempt because of hardship, TCA may not be paid for an adult parent who has received a total of 60 cumulative months of TCA funded wholly or in part by federal funds in Maryland and all other states.",
+          "quote_sha256": "9c871db7e84e51e16c65934fc557a31128462a8038f363424a5f15f182f8054c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland TCA - 60-Month Lifetime Limit (COMAR 07.03.03.17)",
+      "notes": "Maryland Temporary Cash Assistance (TCA) countable months of TANF-funded cash assistance must not exceed 60 months over a lifetime. Maryland mirrors the federal ceiling and does not extend the clock with a state supplement. 45 CFR 264.0(b)(1) sets the federal floor. Workbook source file: md.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 32, id fr_md_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 228 (fr_md_tanf_lifetime_limit)"
+    }
+  ]
+}

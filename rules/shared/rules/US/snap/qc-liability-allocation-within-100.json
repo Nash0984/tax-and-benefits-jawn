@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.liability.allocation-within-100",
+  "former_ids": [
+    "qc.liability.allocation_within_100"
+  ],
+  "title": "New investment and at-risk percentages are each at most 50 percent of the liability",
+  "statement": "New investment and at-risk percentages are each at most 50 percent of the liability",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.at_risk_pct",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.new_investment_pct",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "v.new_investment_pct"
+                },
+                {
+                  "ref": "snap.qc.liability.max_investment_pct"
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "v.at_risk_pct"
+                },
+                {
+                  "ref": "qc.liability.at_risk_max_pct"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(e)(1)",
+          "role": "sets",
+          "quote": "Choose any combination of these options.",
+          "quote_sha256": "8ba080541a1bde115c7df1b82698e0dcdf44971c9e6e14015633277e5ed616a6"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "New investment and at-risk percentages are each at most 50 percent of the liability",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 24, id qc.liability.allocation_within_100"
+    }
+  ]
+}

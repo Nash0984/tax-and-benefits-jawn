@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-config.income-limit-basis.pa",
+  "former_ids": [
+    "workbook.ccdf_config.income_limit_basis.pa"
+  ],
+  "title": "PA Child care assistance (CCDF) income limit basis",
+  "statement": "PA Child care assistance (CCDF) income limit basis",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "FPL",
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 3041.22; PA OCDEL Child Care Works CCDF State Plan; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?d&file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter3042%2Fs3042.31.html",
+          "quote": "(a) At initial application, annual family income may not exceed 200% of the FPIG.",
+          "quote_sha256": "d2b19378c671f4efc6d93191b744267d62d5d6c226a0aab1717bf70d5adfc4b3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PA Child care assistance (CCDF) income limit basis",
+      "notes": "notes: Pennsylvania CCDF (Child Care Works) uses 235% FPL - one of the most generous thresholds nationally. Activity requirement applies.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 88, id workbook.ccdf_config.income_limit_basis.pa"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State CCDF Configs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_ccdf_configs",
+      "locator": "row 3, column incomeThresholdType"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.ga.income-screen.peachcare-children",
+  "former_ids": [
+    "chip.ga.income_screen.peachcare_children"
+  ],
+  "title": "GA CHIP income screen: PeachCare for Kids (children through age 18)",
+  "description": "Compares an already verified program-group income percentage with that group's sourced ceiling. This is not a full eligibility decision.",
+  "statement": "Compares an already verified program-group income percentage with that group's sourced ceiling. This is not a full eligibility decision.",
+  "program": "chip",
+  "jurisdiction": "GA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countableIncomePercentOfFPL",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "verifiedCoverageGroupCode",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-11-21",
+        "to": "2026-12-31"
+      },
+      "status": "draft",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "ne",
+              "args": [
+                {
+                  "fact": "verifiedCoverageGroupCode"
+                },
+                "peachcare_children"
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "countableIncomePercentOfFPL"
+                },
+                {
+                  "ref": "chip.ga.income_limit_percent.peachcare_children"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Georgia Department of Community Health, PeachCare for Kids Eligibility Criteria",
+          "role": "sets",
+          "url": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+          "quote": "Income amounts are based on 247 percent of the Federal Poverty Guidelines and are updated annually.",
+          "quote_sha256": "c17d544b330a2629afee4d2d03cd7ef594435e3b2466e257163694b73b28fcdf"
+        },
+        {
+          "citation": "Georgia Department of Community Health, PeachCare for Kids Eligibility Criteria",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ga-dch-peachcare-eligibility",
+          "document_type": "guidance",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "The administering agency states the 247% ceiling for PeachCare children and separately excludes Medicaid-eligible children.",
+          "url": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria",
+          "document_sha256": "150b62e65ef8a141b5c2238eeeda78b151fb0e5b70936c932445194eaf3ebba6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "GA CHIP income screen: PeachCare for Kids (children through age 18)",
+      "notes": "Checks the published percentage ceiling only for an established Georgia PeachCare for Kids child group. It does not set the household's MAGI, use the undated dollar table from the web page, decide Medicaid eligibility, or test age, other coverage or continuous eligibility. The dates delimit this checked edition rather than establishing when Georgia first adopted the standard. The source dates identify the checked edition, not when Georgia first adopted the standard. Applies only when the reviewer has established the named coverage group and verified the countable income percentage using that program's applicable disregards and income period."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/state-income-policy.json",
+      "locator": "record 1, id chip.ga.income_screen.peachcare_children"
+    },
+    {
+      "repository": "qc_platform",
+      "path": "portal/assets/georgia-peachcare-renewal-income.json",
+      "locator": "https://dch.georgia.gov/peachcare-kids/eligibility-criteria"
+    }
+  ]
+}

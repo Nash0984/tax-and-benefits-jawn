@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-income-limit-fpl-pct.wi",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_income_limit_fpl_pct.wi"
+  ],
+  "title": "Wisconsin tanf income limit fpl pct",
+  "statement": "Wisconsin tanf income limit fpl pct",
+  "program": "tanf",
+  "jurisdiction": "WI",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 115,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 26, column tanfIncomePercent (no citation in the source row)",
+          "role": "sets",
+          "url": "https://dcf.wisconsin.gov/manuals/w-2-manual/Production/03/03.2.1_115_Percent_Gross_Income_Test.htm",
+          "quote": "...at application is less than or equal to 115% of the FPL ... for the size of the W-2 Group, the group may be considered for all W-2 services or a JAL",
+          "quote_sha256": "7d6c34572cb8151b70e4b93cf5029b4ea0ac7933e0e5bffd9aa2a427d6b22106"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Wisconsin tanf income limit fpl pct",
+      "notes": "Wisconsin uses Broad-Based Cat-El at 200% FPL (Wis. Admin. Code DHS Sec. 37.18). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 578, id workbook.snap_tanf_config.tanf_income_limit_fpl_pct.wi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 26, column tanfIncomePercent"
+    }
+  ]
+}

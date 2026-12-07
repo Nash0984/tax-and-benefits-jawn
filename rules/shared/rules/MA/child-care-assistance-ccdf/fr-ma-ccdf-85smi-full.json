@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ma-ccdf-85smi-full",
+  "former_ids": [
+    "fr_ma_ccdf_85smi_full"
+  ],
+  "title": "MA EEC Income Test - 85% SMI (M.G.L. c. 15D Sec. 5; MA EEC CCDF State Plan FY2024-2025)",
+  "statement": "MA EEC Income Test - 85% SMI (M.G.L. c. 15D Sec. 5; MA EEC CCDF State Plan FY2024-2025)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "MA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "stateMedianIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                85,
+                {
+                  "fact": "stateMedianIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 15D Sec. 5; MA EEC Subsidized Child Care CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/eec-ccfa-2026-04-income-eligible-consolidated-policies-may-6-2026/download",
+          "quote": "Families must have a total gross household income at or below 85% of the State Median Income (SMI)",
+          "quote_sha256": "cae7f9577749dbdfa844d5e447ecfcf169247d1a7032eecfd520a06652818a52"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MA EEC Income Test - 85% SMI (M.G.L. c. 15D Sec. 5; MA EEC CCDF State Plan FY2024-2025)",
+      "notes": "Massachusetts Subsidized Child Care (EEC/CCDF): household gross monthly income must not exceed 85% of the CY2025 Massachusetts State Median Income (SMI) for the household size. Source-verified against M.G.L. c. 15D Sec. 5 and the MA EEC CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). MA adopts the 85% SMI federal ceiling. MA EEC administers; community child care providers handle enrollment. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 85 x stateMedianIncome. stateMedianIncome is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_ma_ccdf_85smi) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 29, id fr_ma_ccdf_85smi_full"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 200 (fr_ma_ccdf_85smi_full)"
+    }
+  ]
+}

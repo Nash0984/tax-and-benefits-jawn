@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.tax-caleitc-agi-ceiling-cents.ca",
+  "former_ids": [
+    "workbook.yaml.tax_caleitc_agi_ceiling_cents.ca"
+  ],
+  "title": "CalEITC AGI ceiling, tax year 2024",
+  "statement": "CalEITC AGI ceiling, tax year 2024",
+  "program": "policy-parameters",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "value": 3113700,
+      "legal_basis": [
+        {
+          "citation": "jurisdictionEitcTables.ts",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CalEITC AGI ceiling, tax year 2024",
+      "notes": "Conflicts with another JAWN file (Q-042). Labeled as statutory constants in source; no evidence captured. Detail: $31,137; seedCaPrograms.ts says $31,950 (Q-042).. Proof task, 2026-12-06: the source differs. Source: $31,950 (AGI and earned income must be less than $31,951). Quote: \"In taxable year 2024, is the amount on federal Form 1040 ... line 11 (federal AGI) less than $31,951? ... Both your earned income and federal adjusted gross income (AGI) must be less than $31,951 to qualify for the California credit.\" (https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/policy-parameters.json",
+      "locator": "record 255, id workbook.yaml.tax_caleitc_agi_ceiling_cents.ca"
+    },
+    {
+      "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+      "path": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+      "locator": "row 38 (ca.tax_caleitc.agi_ceiling_cents)"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.shelter.internet-excluded",
+  "former_ids": [
+    "snap.shelter.internet_excluded"
+  ],
+  "title": "Internet service fees are not counted in the excess shelter deduction",
+  "statement": "Internet service fees are not counted in the excess shelter deduction",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2014(e)(6)(E)",
+          "role": "sets",
+          "quote": "Any service fee associated with internet connection shall not be used in computing the excess shelter expense deduction under this paragraph",
+          "quote_sha256": "c46452b874d02ec45d510a7f3390478e3cb0a45ca4b7dfb6956cfe0b827be539"
+        },
+        {
+          "citation": "7 U.S.C. 2014",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2014",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2014, Eligible households sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2014",
+          "document_sha256": "f25793de5dca558d9f67f0ab71e4fabe14f3412160d7c13ed758dcbd57d31f9a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Internet service fees are not counted in the excess shelter deduction",
+      "notes": "Added by P.L. 119-21 sec. 10104; effective 2025-07-04 per the FNS OBBB implementation memoranda, which are not stored. Check that State SUA tables exclude internet costs."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 102, id snap.shelter.internet_excluded"
+    }
+  ]
+}

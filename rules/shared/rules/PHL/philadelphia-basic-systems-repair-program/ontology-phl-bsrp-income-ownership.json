@@ -1,0 +1,118 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.phl-bsrp-income-ownership",
+  "former_ids": [
+    "ontology.phl_bsrp_income_ownership"
+  ],
+  "title": "BSRP provides grants up to $24,000 for basic system repairs (roof, plumbing, electrical, heating) for low-income owner-occupants. Gross household income must not exceed 80% AMI for the Philadelphia MS",
+  "statement": "BSRP provides grants up to $24,000 for basic system repairs (roof, plumbing, electrical, heating) for low-income owner-occupants. Gross household income must not exceed 80% AMI for the Philadelphia MS",
+  "program": "philadelphia-basic-systems-repair-program",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ami_80_pct_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_primary_residence",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "phl_bsrp_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "years_owned",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_income_cents"
+                        },
+                        {
+                          "fact": "ami_80_pct_cents"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "years_owned"
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "fact": "is_primary_residence"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "phl_bsrp_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Code Sec. 9-1703; 24 CFR Part 570 (CDBG); 24 CFR Sec. 570.208(a)(3)",
+          "role": "sets",
+          "url": "https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "BSRP provides grants up to $24,000 for basic system repairs (roof, plumbing, electrical, heating) for low-income owner-occupants. Gross household income must not exceed 80% AMI for the Philadelphia MS",
+      "notes": "BSRP provides grants up to $24,000 for basic system repairs (roof, plumbing, electrical, heating) for low-income owner-occupants. Gross household income must not exceed 80% AMI for the Philadelphia MSA (HUD Area Median Income, updated annually). Property must be single-family residential, owner-occupied for at least 1 year, and located within Philadelphia city limits. No outstanding municipal liens that are not part of an active payment agreement. Decides: phl_bsrp_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: BSRP income limit is 100% AMI (e.g., $85,900 for 1 person). Quote: \"Basic Systems Repair Program, Philly First Home Program, Turn the Key Program (100% AMI), | $85,900 | $98,200 | $110,500 | $122,700 | $132,600 | $142,400 | $152,200 | $162,000 | $9,800\" (https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-basic-systems-repair-program.json",
+      "locator": "record 3, id ontology.phl_bsrp_income_ownership"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 202 (phl_bsrp_income_ownership)"
+    }
+  ]
+}

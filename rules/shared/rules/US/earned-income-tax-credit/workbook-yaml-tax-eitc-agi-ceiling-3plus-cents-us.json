@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.tax-eitc-agi-ceiling-3plus-cents.us",
+  "former_ids": [
+    "workbook.yaml.tax_eitc_agi_ceiling_3plus_cents.us"
+  ],
+  "title": "EITC AGI ceiling, 3 or more children (one value for everyone)",
+  "statement": "EITC AGI ceiling, 3 or more children (one value for everyone)",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "value": 5989900,
+      "legal_basis": [
+        {
+          "citation": "jurisdictionEitcTables.ts",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf",
+          "quote": "Completed Phaseout Amount (Married Filing Jointly) $56,004 $62,688 $66,819 $25,511 ... Completed Phaseout Amount (All other filing statuses) $49,084 $55,768 $59,899 $18,591",
+          "quote_sha256": "d03ccebbdb185a0aab48cb709a8015d5f6e227d94c8da014d731815b98bc30a5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "EITC AGI ceiling, 3 or more children (one value for everyone)",
+      "notes": "One ceiling used for every household, child count and filing status (Q-041). Labeled as statutory constants in source; no evidence captured. Detail: Comment calls this the joint ceiling; $59,899 is the single/head-of-household figure for 2024 (V-015).."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 487, id workbook.yaml.tax_eitc_agi_ceiling_3plus_cents.us"
+    },
+    {
+      "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+      "path": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+      "locator": "row 37 (us.tax_eitc.agi_ceiling_3plus_cents)"
+    }
+  ]
+}

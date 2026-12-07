@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-pa-liheap-60smi",
+  "former_ids": [
+    "fr_pa_liheap_60smi"
+  ],
+  "title": "PA LIHEAP Income Test - 60% State Median Income (55 Pa. Code Sec. 601.1)",
+  "statement": "PA LIHEAP Income Test - 60% State Median Income (55 Pa. Code Sec. 601.1)",
+  "program": "liheap",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "grossIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smiMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "grossIncomeCents"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "smiMonthlyCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 601.1; PA DHS LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?d&file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter601%2Fchap601toc.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PA LIHEAP Income Test - 60% State Median Income (55 Pa. Code Sec. 601.1)",
+      "notes": "Pennsylvania Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 Pennsylvania State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. Sec. 8624(b)(2)); Pennsylvania has adopted the 60% SMI alternative per 55 Pa. Code Sec. 601.1 and the PA DHS LIHEAP State Plan CY2025. Pennsylvania SMI runs approximately 3% above the national CCDF baseline (see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_PA). The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Pennsylvania operates both heating and cooling LIHEAP components. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% of the poverty level (55 Pa. Code 601.31(1)); 2026-2027 State Plan also uses 150% FPIG. Quote: \"(1) Income limit. The gross annual income of an eligible household shall equal or be less than 150% of the poverty level established for Pennsylvania by the United States Department of Health and Human Services. The limits, which are subject to change annually, are published in each year's LIHEAP St\" (https://www.pacodeandbulletin.gov/Display/pacode?d&file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter601%2Fchap601toc.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 23, id fr_pa_liheap_60smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 335 (fr_pa_liheap_60smi)"
+    }
+  ]
+}

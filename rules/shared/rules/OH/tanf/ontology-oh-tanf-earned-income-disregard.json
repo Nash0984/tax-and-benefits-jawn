@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.oh-tanf-earned-income-disregard",
+  "former_ids": [
+    "ontology.oh_tanf_earned_income_disregard"
+  ],
+  "title": "Ohio Works First earned income disregard: first $250 per month plus 50% of the remaining earned income is excluded from countable income",
+  "statement": "Ohio Works First earned income disregard: first $250 per month plus 50% of the remaining earned income is excluded from countable income",
+  "program": "tanf",
+  "jurisdiction": "OH",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "countable_earned_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "countable_earned_income"
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        250
+                      ]
+                    }
+                  ]
+                },
+                0.5
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "OAC Sec. 5101:1-23-10; 42 USC 602(a)(7)",
+          "role": "sets",
+          "quote": "(a) The assistance group's gross earned income; minus, (b) The two hundred-fifty dollar and one-half of the remainder disregards described in division (D)(3) of section 5107.10 of the Revised Code, when applicable;",
+          "quote_sha256": "5a7091ba17082315356a7e474cc7293573a3c90fa4aa6050051afbf8e36fa704"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Ohio Works First earned income disregard: first $250 per month plus 50% of the remaining earned income is excluded from countable income",
+      "notes": "Ohio Works First earned income disregard: first $250 per month plus 50% of the remaining earned income is excluded from countable income Decides: tanf_oh_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 230, id ontology.oh_tanf_earned_income_disregard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 290 (oh_tanf_earned_income_disregard)"
+    }
+  ]
+}

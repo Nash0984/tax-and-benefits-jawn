@@ -1,0 +1,110 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.medicaid-former-foster-care",
+  "former_ids": [
+    "ontology.medicaid_former_foster_care"
+  ],
+  "title": "Individuals under age 26 who were in foster care and receiving Medicaid upon aging out are eligible for Medicaid regardless of income",
+  "statement": "Individuals under age 26 who were in foster care and receiving Medicaid upon aging out are eligible for Medicaid regardless of income",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "former_foster_care",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_at_aging_out",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_former_foster_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        26
+                      ]
+                    },
+                    {
+                      "fact": "former_foster_care"
+                    },
+                    {
+                      "fact": "medicaid_at_aging_out"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_former_foster_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.150",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.150",
+          "quote": "The agency must provide Medicaid to individuals who: (1) Are under age 26; ... (3) Were in foster care under the responsibility of the State ... and enrolled in Medicaid ... upon attaining: (i) Age 18 ...",
+          "quote_sha256": "e35a2552f893bc7d2db519163d1043f2fb9e4b6f38aad4f5f66c48970a145b58"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Individuals under age 26 who were in foster care and receiving Medicaid upon aging out are eligible for Medicaid regardless of income",
+      "notes": "Individuals under age 26 who were in foster care and receiving Medicaid upon aging out are eligible for Medicaid regardless of income Decides: medicaid_former_foster_eligible. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 53, id ontology.medicaid_former_foster_care"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 33 (medicaid_former_foster_care)"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.ipv.state-imposes-when-court-silent",
+  "former_ids": [
+    "snap.ipv.state_imposes_when_court_silent"
+  ],
+  "title": "When a court imposes no disqualification period the State applies the standard penalty unless it is contrary to the court order",
+  "statement": "When a court imposes no disqualification period the State applies the standard penalty unless it is contrary to the court order",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "court_found_ipv",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "court_imposed_period",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "penalty_contrary_to_court_order",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "court_found_ipv"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "court_imposed_period"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "penalty_contrary_to_court_order"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.16(b)(7)",
+          "role": "sets",
+          "quote": "the State agency shall impose the appropriate disqualification penalty specified in paragraphs (b)(1), (b)(2), (b)(3), (b)(4), and (b)(5) of this section unless it is contrary to the court order",
+          "quote_sha256": "c066573bc1885fc39a8957c5b040537598f32878e3d30b7e58ceafa31b9564e1"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "When a court imposes no disqualification period the State applies the standard penalty unless it is contrary to the court order",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 123, id snap.ipv.state_imposes_when_court_silent"
+    }
+  ]
+}

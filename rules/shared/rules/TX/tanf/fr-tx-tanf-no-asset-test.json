@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tx-tanf-no-asset-test",
+  "former_ids": [
+    "fr_tx_tanf_no_asset_test"
+  ],
+  "title": "Texas TANF - No Asset / Resource Test (1 Tex. Admin. Code Sec. 372.303)",
+  "statement": "Texas TANF - No Asset / Resource Test (1 Tex. Admin. Code Sec. 372.303)",
+  "program": "tanf",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfAssetTestApplies",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "tanfAssetTestApplies"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "1 Tex. Admin. Code Sec. 372.303; 42 USC 608(a)(2); HHSC TANF Policy Sec. 2200",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/node/285146"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas TANF - No Asset / Resource Test (1 Tex. Admin. Code Sec. 372.303)",
+      "notes": "Texas TANF does not apply a separate asset or resource test to TANF-funded cash-assistance households. The eligibility determination relies solely on the income test and time-limit rules. The solver asserts tanfAssetTestApplies = 0 to confirm no asset test is applied. 42 USC 608(a)(2) permits states to define countable resources; Texas elected to waive the test. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Texas TANF has a $1,000 resource limit (Texas Works Handbook A-1220).. Quote: \"A household is not eligible for benefits if the total value of accessible resources is over $1,000.\" (https://fhb.hhs.texas.gov/node/285146). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 92, id fr_tx_tanf_no_asset_test"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 437 (fr_tx_tanf_no_asset_test)"
+    }
+  ]
+}

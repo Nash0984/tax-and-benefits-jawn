@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-sc-tanf-income-28fpl",
+  "former_ids": [
+    "fr_sc_tanf_income_28fpl"
+  ],
+  "title": "South Carolina Family Independence - Income Screen (~28% FPL; S.C. Code Ann. Regs. 114-4710)",
+  "statement": "South Carolina Family Independence - Income Screen (~28% FPL; S.C. Code Ann. Regs. 114-4710)",
+  "program": "tanf",
+  "jurisdiction": "SC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                28,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "S.C. Code Ann. Sec. 43-5-380; S.C. Code Ann. Regs. 114-4710; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://dss.sc.gov/media/ebfb3wuo/sc-tanf-state-plan-12-2025.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "South Carolina Family Independence - Income Screen (~28% FPL; S.C. Code Ann. Regs. 114-4710)",
+      "notes": "South Carolina Family Independence (TANF) income ceiling: gross monthly income must not exceed approximately 28% of the Federal Poverty Level per the SC benefit need standard. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 28 x federalPovertyLevel. Workbook source file: sc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Need standard is 50% FPL ($1,110 for 3); gross income limit is 185% of need standard ($2,053 for 3, about 92% FPL); maximum payment $449 for 3 (about 20% FPL).. Quote: \"To determine the Gross Income Limit, multiply the Need Standard by 1.85 and drop the cents.\" (https://dss.sc.gov/media/ebfb3wuo/sc-tanf-state-plan-12-2025.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 61, id fr_sc_tanf_income_28fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 330 (fr_sc_tanf_income_28fpl)"
+    }
+  ]
+}

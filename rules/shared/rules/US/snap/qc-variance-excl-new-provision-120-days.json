@@ -1,0 +1,110 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.variance-excl.new-provision-120-days",
+  "former_ids": [
+    "qc.variance_excl.new_provision_120_days"
+  ],
+  "title": "Variance excluded: new regulation or implementing memo for a Federal law change, within 120 days of the required implementation date",
+  "statement": "Variance excluded: new regulation or implementing memo for a Federal law change, within 120 days of the required implementation date",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.from_new_provision",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.occurred_before_state_implemented",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.recertified_or_acted_on_since",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.within_120_days_of_implementation_date",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.from_new_provision"
+            },
+            {
+              "fact": "v.within_120_days_of_implementation_date"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.occurred_before_state_implemented"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.recertified_or_acted_on_since"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.12(d)(2)(vii)",
+          "role": "sets",
+          "quote": "any variance resulting from application of a new Program regulation or implementing memorandum of a mandatory or optional change in Federal law that occurs during the first 120 days from the required implementation date",
+          "quote_sha256": "97a627c101eba0b1bbd480eecf5e3fa75dc34375421c1529214424cb89745afb"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance excluded: new regulation or implementing memo for a Federal law change, within 120 days of the required implementation date",
+      "notes": "Value is true when the variance is excluded from the error analysis. The period starts on the required date, or on an earlier State implementation date if the State told the FNS Regional Office in writing beforehand. It ends on the 120th day after the start: the required date, or the earlier State date when (vii)(A) applies ((vii)(A), (D)). A State that implemented after the period cannot exclude. Implementation is the date of written statewide notice to workers. See qc.variance_exclusion.new_provision_days. The exclusion lasts only \"until the case is required to be recertified or acted upon for some other reason\" (7 CFR 275.12(d)(2)(vii)); v.recertified_or_acted_on_since is yes when that happened before the sample month."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 27, id qc.variance_excl.new_provision_120_days"
+    }
+  ]
+}

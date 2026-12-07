@@ -1,0 +1,126 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tn-medicaid-children-250fpl",
+  "former_ids": [
+    "ontology.tn_medicaid_children_250fpl"
+  ],
+  "title": "Tennessee CoverKids (CHIP) and TennCare cover children under 19 at up to 250% of the Federal Poverty Level.",
+  "statement": "Tennessee CoverKids (CHIP) and TennCare cover children under 19 at up to 250% of the Federal Poverty Level.",
+  "program": "medicaid",
+  "jurisdiction": "TN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_tn_children_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "magiMonthlyIncome"
+                            },
+                            100
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "federalPovertyLevel"
+                            },
+                            250
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_tn_children_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "T.C.A. Sec. 71-5-101; 42 U.S.C. Sec. 1396a(a)(10)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Tennessee | 195% | 142% | 133% | 250% | 195% | N/A | 84%($) | No",
+          "quote_sha256": "496c314e6e76a590521e3cd8715e21f245541a3e9019ca963287270203786f00"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Tennessee CoverKids (CHIP) and TennCare cover children under 19 at up to 250% of the Federal Poverty Level.",
+      "notes": "Tennessee CoverKids (CHIP) and TennCare cover children under 19 at up to 250% of the Federal Poverty Level. Decides: medicaid_tn_children_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 140, id ontology.tn_medicaid_children_250fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 356 (tn_medicaid_children_250fpl)"
+    }
+  ]
+}

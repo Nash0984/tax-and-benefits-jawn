@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.ssi-state-supplement.ny",
+  "former_ids": [
+    "workbook.snap_tanf_config.ssi_state_supplement.ny"
+  ],
+  "title": "New York ssi state supplement",
+  "statement": "New York ssi state supplement",
+  "program": "ssi",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 8700,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 12, column stateSupplementSSI (no citation in the source row)",
+          "role": "sets",
+          "url": "https://opwdd.ny.gov/system/files/documents/2025/11/25-inf-06-attachment-1.pdf",
+          "quote": "A | A | Living Alone | $994 | $87 | $1,081",
+          "quote_sha256": "3cabe905e613dab2b2af754fba4a3be6b746aba0e83a85947c7adb66999627dd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New York ssi state supplement",
+      "notes": "New York uses Broad-Based Cat-El at 200% FPL. High SUA reflects upstate heating costs. SSI state supplement (SSP) applies. FA grant amounts are upstate-region estimates (18 NYCRR Sec. 370.2); NYC rates are higher under local DSS schedules. TANF runtime path: NYRulesEngine.calculateTANFEligibility() -> loadTANFMaxBenefitFromDB() (ADR-010). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 50, id workbook.snap_tanf_config.ssi_state_supplement.ny"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 12, column stateSupplementSSI"
+    }
+  ]
+}

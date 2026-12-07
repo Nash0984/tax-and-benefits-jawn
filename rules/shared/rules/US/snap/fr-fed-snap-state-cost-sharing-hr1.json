@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-snap-state-cost-sharing-hr1",
+  "former_ids": [
+    "fr_fed_snap_state_cost_sharing_hr1"
+  ],
+  "title": "SNAP State Administrative Cost-Sharing - H.R. 1 (P.L. 119-21 Sec. 10103)",
+  "statement": "SNAP State Administrative Cost-Sharing - H.R. 1 (P.L. 119-21 Sec. 10103)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "stateAdminCostShareBps",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "stateAdminCostShareBps"
+            },
+            7500
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. Sec. 2025(a) as amended; P.L. 119-21 Sec. 10103; 7 CFR 277.4",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-section10106-adminCostSharing-qas.pdf",
+          "quote": "Beginning in fiscal year 2027, the Federal share of SNAP administrative costs will be reduced from 50 percent to 25 percent",
+          "quote_sha256": "5599bd0591c6aee87bebb02b62a6e167ad25013b447a2c433be8e9a42d8a8c5f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP State Administrative Cost-Sharing - H.R. 1 (P.L. 119-21 Sec. 10103)",
+      "notes": "H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 Sec. 10103, eff. Oct. 1, 2026) increases the required state share of SNAP administrative costs. Federal financial participation (FFP) for state administrative costs is reduced; the maximum state cost-share is capped at 75% of total allowable SNAP administrative expenditures under 7 CFR 277.4. Expressed in basis points: state administrative cost share must not exceed 7500 bps (75%). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 18, id fr_fed_snap_state_cost_sharing_hr1"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 86 (fr_fed_snap_state_cost_sharing_hr1)"
+    }
+  ]
+}

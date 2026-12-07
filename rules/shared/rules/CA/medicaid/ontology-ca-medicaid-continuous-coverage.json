@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ca-medicaid-continuous-coverage",
+  "former_ids": [
+    "ontology.ca_medicaid_continuous_coverage"
+  ],
+  "title": "California provides 12-month continuous Medi-Cal eligibility for children and adults, preventing coverage loss mid-year due to income changes",
+  "statement": "California provides 12-month continuous Medi-Cal eligibility for children and adults, preventing coverage loss mid-year due to income changes",
+  "program": "medicaid",
+  "jurisdiction": "CA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "medicaid_ca_continuous_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "months_since_enrollment",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "months_since_enrollment"
+                    },
+                    12
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_ca_continuous_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CA W&IC Sec. 14011; 42 CFR 435.926",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.926"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "California provides 12-month continuous Medi-Cal eligibility for children and adults, preventing coverage loss mid-year due to income changes",
+      "notes": "California provides 12-month continuous Medi-Cal eligibility for children and adults, preventing coverage loss mid-year due to income changes Decides: medicaid_ca_continuous_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 42 CFR 435.926 requires 12-month continuous eligibility for children under 19 only; it does not cover adults.. Quote: \"(b) Eligibility. The agency must provide continuous eligibility for the period specified in paragraph (c) of this section for an individual who is: (1) Under age 19; and\" (https://www.ecfr.gov/current/title-42/section-435.926). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 105, id ontology.ca_medicaid_continuous_coverage"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 238 (ca_medicaid_continuous_coverage)"
+    }
+  ]
+}

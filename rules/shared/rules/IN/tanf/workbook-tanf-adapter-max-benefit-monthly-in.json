@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.tanf-adapter.max-benefit-monthly.in",
+  "former_ids": [
+    "workbook.tanf_adapter.max_benefit_monthly.in"
+  ],
+  "title": "IN TANF: benefitMax",
+  "statement": "IN TANF: benefitMax",
+  "program": "tanf",
+  "jurisdiction": "IN",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 28800,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 6, column benefitMax (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.in.gov/dA/ca19d2287e/Indiana-TANF-State-Plan_Renewal.pdf?language_id=1"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "IN TANF: benefitMax",
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $513 for a family of 3 ($288 was the older payment). Quote: \"The maximum benefit amount by household size is as follows: # of Members Monthly Amount 1 $248 2 409 3 513 4 617\" (https://www.in.gov/dA/ca19d2287e/Indiana-TANF-State-Plan_Renewal.pdf?language_id=1). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 797, id workbook.tanf_adapter.max_benefit_monthly.in"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_adapter_multi_state_tanf_specs",
+      "locator": "row 6, column benefitMax"
+    }
+  ]
+}

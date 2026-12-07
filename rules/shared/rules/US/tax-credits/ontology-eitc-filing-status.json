@@ -1,0 +1,99 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.eitc-filing-status",
+  "former_ids": [
+    "ontology.eitc_filing_status"
+  ],
+  "title": "The EITC is not available to married individuals filing separately; eligible statuses include single, head of household, qualifying surviving spouse, and married filing jointly",
+  "statement": "The EITC is not available to married individuals filing separately; eligible statuses include single, head of household, qualifying surviving spouse, and married filing jointly",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "eitc_filing_status_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "married_filing_separately",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filing_status"
+                        },
+                        {
+                          "fact": "married_filing_separately"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "eitc_filing_status_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 USC 32(d)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "The EITC is not available to married individuals filing separately; eligible statuses include single, head of household, qualifying surviving spouse, and married filing jointly",
+      "notes": "The EITC is not available to married individuals filing separately; eligible statuses include single, head of household, qualifying surviving spouse, and married filing jointly Decides: eitc_filing_status_eligible. Modality: prohibition; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Married filing separately is barred except for a separated spouse who lives with a qualifying child more than half the year and meets the 32(d)(2)(B) separation test (since TY2021). Quote: \"In the case of an individual who is married, this section shall apply only if a joint return is filed ... (B) Special rule for separated spouse An individual shall not be treated as married if such individual - (i) is married ... and does not file a joint return ... (ii) resides with a qualifying ch\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tax-credits.json",
+      "locator": "record 2, id ontology.eitc_filing_status"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 82 (eitc_filing_status)"
+    }
+  ]
+}

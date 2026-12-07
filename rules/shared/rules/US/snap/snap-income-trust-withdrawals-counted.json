@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.trust-withdrawals-counted",
+  "former_ids": [
+    "snap.income.trust_withdrawals_counted"
+  ],
+  "title": "Withdrawals or dividends received from an excludable trust count as income in the month received unless otherwise exempt",
+  "statement": "Withdrawals or dividends received from an excludable trust count as income in the month received unless otherwise exempt",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "trust_is_excluded_resource",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "withdrawal_or_dividend_received",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "trust_is_excluded_resource"
+            },
+            {
+              "fact": "withdrawal_or_dividend_received"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(b)(2)(vi)",
+          "role": "sets",
+          "quote": "Such trust withdrawals shall be considered income in the month received",
+          "quote_sha256": "e29080df64eae25d24f5ca78a5d5e1ab182eaba6bfc91594b0561cada13376e6"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Withdrawals or dividends received from an excludable trust count as income in the month received unless otherwise exempt",
+      "notes": "Dividends the household may take as income or reinvest count in the month they become available."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 161, id snap.income.trust_withdrawals_counted"
+    }
+  ]
+}

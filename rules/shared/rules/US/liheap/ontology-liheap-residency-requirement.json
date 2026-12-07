@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.liheap-residency-requirement",
+  "former_ids": [
+    "ontology.liheap_residency_requirement"
+  ],
+  "title": "Applicant must reside in the state where assistance is requested",
+  "statement": "Applicant must reside in the state where assistance is requested",
+  "program": "liheap",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "application_state",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liheap_residency_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "residency_state",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "residency_state"
+                    },
+                    {
+                      "fact": "application_state"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "liheap_residency_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 8624",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Applicant must reside in the state where assistance is requested",
+      "notes": "Applicant must reside in the state where assistance is requested Decides: liheap_residency_eligible. Modality: obligation; domain: residency. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 33, id ontology.liheap_residency_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 73 (liheap_residency_requirement)"
+    }
+  ]
+}

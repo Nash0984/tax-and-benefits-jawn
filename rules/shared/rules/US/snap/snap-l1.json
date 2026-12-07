@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.l1",
+  "former_ids": [
+    "snap.l1"
+  ],
+  "title": "Line 1: gross earned income",
+  "description": "Total gross monthly earned income",
+  "statement": "Total gross monthly earned income",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earned",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "earned"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
+          "role": "sets",
+          "quote": "1. Add Line K from Self-Employment addendum sheet (if applicable) and all earned income listed above.",
+          "quote_sha256": "815df92bfc78d27f3c20b978397274e416830e2b49436b7d40b39057b717258d"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Line 1: gross earned income)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Line 1: gross earned income"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 29, id snap.l1"
+    }
+  ]
+}

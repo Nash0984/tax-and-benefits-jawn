@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.opt.resource-exclusions-aligned-with-tanf-medicaid",
+  "former_ids": [
+    "snap.opt.resource_exclusions_aligned_with_tanf_medicaid"
+  ],
+  "title": "State option: exclude resources excluded for TANF cash assistance or Medicaid section 1931",
+  "statement": "State option: exclude resources excluded for TANF cash assistance or Medicaid section 1931",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.8(e)(19)",
+          "role": "sets",
+          "quote": "At State agency option, any resources that the State agency excludes when determining eligibility or benefits for TANF cash assistance",
+          "quote_sha256": "8acc7bde540394f01621e78f815db706cdc17709e6068977857ad623784a23d5"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "State option: exclude resources excluded for TANF cash assistance or Medicaid section 1931",
+      "notes": "Federal default false. State plan entry required. Cannot exclude licensed vehicles not excluded under 2014(g)(2)(C)-(D), cash on hand or readily available bank, certificate, stock or bond holdings. May exclude IDA deposits."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 64, id snap.opt.resource_exclusions_aligned_with_tanf_medicaid"
+    }
+  ]
+}

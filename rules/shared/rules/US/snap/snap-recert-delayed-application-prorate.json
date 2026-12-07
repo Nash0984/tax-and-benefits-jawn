@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.recert.delayed-application-prorate",
+  "former_ids": [
+    "snap.recert.delayed_application_prorate"
+  ],
+  "title": "An application filed within 30 days after the certification period ends is treated as recertification with benefits prorated from the application date",
+  "statement": "An application filed within 30 days after the certification period ends is treated as recertification with benefits prorated from the application date",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "days_after_cert_end_filed",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "filed_after_cert_end",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "filed_after_cert_end"
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "days_after_cert_end_filed"
+                },
+                30
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.14(e)(3)",
+          "role": "sets",
+          "quote": "If a household files an application within 30 days after the end of the certification period, the application shall be considered an application for recertification; however, benefits must be prorated",
+          "quote_sha256": "a973c251531d11f2219c13c607cb4332cd56025e19950ea27b4e31e0314d3ba5"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "An application filed within 30 days after the certification period ends is treated as recertification with benefits prorated from the application date",
+      "notes": "If the State's fault delayed the application past the first of the month of the would-be new period, benefits are prorated from the new application date and restored back to the date the new period should have begun."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 162, id snap.recert.delayed_application_prorate"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-nslp-reduced-185",
+  "former_ids": [
+    "fr_fed_nslp_reduced_185"
+  ],
+  "title": "NSLP Reduced-Price Meals Income Test - 185% FPL",
+  "statement": "NSLP Reduced-Price Meals Income Test - 185% FPL",
+  "program": "national-school-lunch-program",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "annualFederalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "annualHouseholdIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "annualHouseholdIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                185,
+                {
+                  "fact": "annualFederalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1758(b)(1)(B); 7 CFR 245.6(b)(2)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1758.htm",
+          "quote": "The income guidelines for determining eligibility for reduced price lunches for any school year shall be 185 percent of the applicable family size income levels contained in the nonfarm income poverty guidelines prescribed by the Office of Management and Budget, as adjusted annually in accordance with subparagraph (B).",
+          "quote_sha256": "2cb41118bed4756f50c0ba644bed89af44cc508317629562d72102b470e6d21c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NSLP Reduced-Price Meals Income Test - 185% FPL",
+      "notes": "National School Lunch Program: households with annual income between 130% and 185% FPL qualify for REDUCED-PRICE meals (max $0.40/lunch, $0.30/breakfast). School Breakfast Program (SBP) uses identical income thresholds. 42 U.S.C. Sec. 1758(b)(1)(B). Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/national-school-lunch-program.json",
+      "locator": "record 1, id fr_fed_nslp_reduced_185"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 411 (fr_fed_nslp_reduced_185)"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nj-tanf-60-month-limit",
+  "former_ids": [
+    "fr_nj_tanf_60_month_limit"
+  ],
+  "title": "New Jersey WorkFirst NJ - Federal 60-Month Lifetime Limit (N.J.S.A. 44:10-54)",
+  "statement": "New Jersey WorkFirst NJ - Federal 60-Month Lifetime Limit (N.J.S.A. 44:10-54)",
+  "program": "tanf",
+  "jurisdiction": "NJ",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "workFirstNjCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "workFirstNjCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.J.S.A. 44:10-54; N.J.A.C. 10:90-3.3; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://www.nj.gov/humanservices/providers/rulefees/regs/rulesfiles/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF",
+          "quote": "(a) Effective April 2, 1997, eligibility for cash assistance benefits shall be limited to a lifetime total of 60 cumulative months for an adult individual recipient, except as otherwise provided in this subsection",
+          "quote_sha256": "d00d992f0a4d004924126691c4f260df399f5c0f5d9f0e8692c34640f2b2a9de"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Jersey WorkFirst NJ - Federal 60-Month Lifetime Limit (N.J.S.A. 44:10-54)",
+      "notes": "New Jersey WorkFirst NJ (TANF) conforms to the federal 60-month lifetime limit. N.J.S.A. 44:10-54 applies the federal ceiling (42 USC 608(a)(7)). Countable WorkFirst NJ months are tracked in NJ SPIRIT (NJDHS eligibility system). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 146, id fr_nj_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 521 (fr_nj_tanf_60_month_limit)"
+    }
+  ]
+}

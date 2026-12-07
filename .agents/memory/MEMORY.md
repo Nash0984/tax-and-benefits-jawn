@@ -8,6 +8,7 @@
 - [Staff history privacy](staff-history-privacy.md) — Project only staff events; label unresolved legacy actors without exposing free-form identity data or rewriting the chain.
 - [Live code and project boundaries](live-code-project-boundaries.md) — Verify current source; distinguish sibling-project features and explain any proposed code transfer.
 - [GitHub implementation comparisons](github-implementation-comparisons.md) — Check relevant integrated JAWN modules and active Code for America code before choosing an implementation.
+- [GitHub source access](github-source-access.md) — A refused connector archive redirect need not prevent a pinned checkout through authenticated Git.
 - [Public-benefits platform direction](public-benefits-platform-direction.md) — National multi-program OS, not a SNAP/tax workbench; MCP is one interface. Reuse portfolio evidence.
 - [Build scope direction](build-scope-direction.md) — The product is the whole platform, never just the partner portal; decisions of 2026-11-29 and 2026-11-30; do not rate against the owner's own repos.
 - [Partner API portal direction](partner-api-portal-direction.md) — The partner API portal should feel genuinely modern; clarify concrete capabilities before broad implementation.

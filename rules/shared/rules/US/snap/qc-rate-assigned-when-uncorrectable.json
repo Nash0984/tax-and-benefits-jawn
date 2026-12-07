@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.rate.assigned-when-uncorrectable",
+  "former_ids": [
+    "qc.rate.assigned_when_uncorrectable"
+  ],
+  "title": "FNS assigns an error rate from best available information when it cannot accurately correct a State sampling, estimation or data-management deficiency",
+  "statement": "FNS assigns an error rate from best available information when it cannot accurately correct a State sampling, estimation or data-management deficiency",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.fns_can_correct_accurately",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.state_sampling_or_estimation_deficient",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.state_sampling_or_estimation_deficient"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.fns_can_correct_accurately"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(b)(2)(ii)",
+          "role": "sets",
+          "quote": "If FNS cannot accurately correct the State agency's deficiency, FNS will assign the State agency a payment error rate or negative case error rate based upon the best information available.",
+          "quote_sha256": "f17da5c038de5761a992bb32d2fc3279f10d931da09d51d7e67841970b748d6c"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "FNS assigns an error rate from best available information when it cannot accurately correct a State sampling, estimation or data-management deficiency",
+      "notes": "Assigned rate is used in liability after consultation; State may appeal under Part 283."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 16, id qc.rate.assigned_when_uncorrectable"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.l32",
+  "former_ids": [
+    "snap.l32"
+  ],
+  "title": "Line 32: maximum allotment",
+  "description": "Thrifty Food Plan maximum for the household size; a household of 18 or more gets the flat figure (snap.param.tfp_18_plus)",
+  "statement": "Thrifty Food Plan maximum for the household size; a household of 18 or more gets the flat figure (snap.param.tfp_18_plus)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lookupAddl",
+          "table": "snap.param.tfp",
+          "addl": "snap.param.tfp_addl",
+          "key": {
+            "ref": "snap.hh"
+          },
+          "from": 8
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
+          "role": "sets",
+          "quote": "32. Enter Thrifty Food Plan for household size.",
+          "quote_sha256": "f656f88032512f8483909b2d5c6c8fe2aaed0f799caaf821cdc1158888c47d67"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Line 32: maximum allotment)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Line 32: maximum allotment"
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "min",
+          "args": [
+            {
+              "op": "lookupAddl",
+              "table": "snap.param.tfp",
+              "addl": "snap.param.tfp_addl",
+              "key": {
+                "ref": "snap.hh"
+              },
+              "from": 8
+            },
+            {
+              "ref": "snap.param.tfp_18_plus"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
+          "role": "sets",
+          "quote": "32. Enter Thrifty Food Plan for household size.",
+          "quote_sha256": "f656f88032512f8483909b2d5c6c8fe2aaed0f799caaf821cdc1158888c47d67"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Line 32: maximum allotment)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Line 32: maximum allotment",
+      "notes": "From FY2027 the FNA COLA page lists a flat figure for 18 or more. The cap is min(formula, flat figure): sizes 9 to 17 stay below it. Earlier months have no flat figure and use the record that ends 2026-09-30. A new rule version, because a database already seeded keeps the old record under its own key."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 52, id snap.l32"
+    },
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 53, id snap.l32"
+    }
+  ]
+}

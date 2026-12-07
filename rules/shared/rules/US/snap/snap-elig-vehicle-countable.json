@@ -1,0 +1,156 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.vehicle-countable",
+  "former_ids": [
+    "snap.elig.vehicle_countable"
+  ],
+  "title": "Countable value of one licensed or unlicensed vehicle",
+  "statement": "Countable value of one licensed or unlicensed vehicle",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.encumbrance",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.excluded",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.exempt_from_equity_test",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.fair_market_value",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "1996-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "v.excluded"
+            },
+            0,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "v.exempt_from_equity_test"
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "v.fair_market_value"
+                        },
+                        {
+                          "ref": "snap.param.vehicle_fmv_threshold"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "v.fair_market_value"
+                            },
+                            {
+                              "ref": "snap.param.vehicle_fmv_threshold"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "v.fair_market_value"
+                            },
+                            {
+                              "fact": "v.encumbrance"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.8(f)(1)(ii)-(iv), (f)(2)",
+          "role": "sets",
+          "quote": "Count as a resource only the greater of the two amounts if the vehicle has a countable fair market value of more than $4,650",
+          "quote_sha256": "945f5d10739e1ce7cc9a261d7af2d2b4193c505f76af5c812f3205afdef2aaf1"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Countable value of one licensed or unlicensed vehicle",
+      "notes": "Amounts in cents. v.excluded covers the 273.8(e)(3) exclusions; v.exempt_from_equity_test covers 273.8(f)(2)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 28, id snap.elig.vehicle_countable"
+    }
+  ]
+}

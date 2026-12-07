@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.proration.days-remaining",
+  "former_ids": [
+    "snap.proration.days_remaining"
+  ],
+  "title": "Initial month: days from the application day to the end of the month, counting both",
+  "description": "Days of the initial month the household is certified for (application day through the last day)",
+  "statement": "Days of the initial month the household is certified for (application day through the last day)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "days",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "application_day",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "days_in_month",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "fact": "days_in_month"
+                },
+                {
+                  "fact": "application_day"
+                }
+              ]
+            },
+            1
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(a)(1)(ii) and (iii) (eCFR, https://www.ecfr.gov/current/title-7/part-273)",
+          "role": "sets",
+          "quote": "The State agency shall prorate benefits over the exact length of a particular calendar or fiscal month.",
+          "quote_sha256": "705fe0343659416273c715bc7582186c93848e9d938691bfa0d02cc9bde36f23"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+          "role_note": "7 CFR 273.10(a)(1)(ii) and (iii) state the initial-month proration and its rounding and minimum recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+        "verified_at": "2026-12-05"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+        "at": "2026-12-05",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Initial month: days from the application day to the end of the month, counting both",
+      "notes": "Uses the exact number of days in the month (option (B)); the 30-day month option in (A) is not modelled."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 58, id snap.proration.days_remaining"
+    }
+  ]
+}

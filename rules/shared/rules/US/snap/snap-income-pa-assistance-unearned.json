@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.pa-assistance-unearned",
+  "former_ids": [
+    "snap.income.pa_assistance_unearned"
+  ],
+  "title": "Public assistance (SSI, TANF, GA, need-based programs) is unearned income, including vendor payments unless specifically excluded, and work-for-benefit programs without other compensation",
+  "statement": "Public assistance (SSI, TANF, GA, need-based programs) is unearned income, including vendor payments unless specifically excluded, and work-for-benefit programs without other compensation",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "is_public_assistance_payment",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "vendor_payment_specifically_excluded",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "is_public_assistance_payment"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "vendor_payment_specifically_excluded"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(b)(2)(i)",
+          "role": "sets",
+          "quote": "Such assistance is considered to be unearned income even if provided in the form of a vendor payment",
+          "quote_sha256": "acac1a4e812578777d09fefeb21d465683d3e80a5c0eb1ae2d1d21ae3dcb58c3"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Public assistance (SSI, TANF, GA, need-based programs) is unearned income, including vendor payments unless specifically excluded, and work-for-benefit programs without other compensation",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 160, id snap.income.pa_assistance_unearned"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.tanf-adapter.asset-limit.mi",
+  "former_ids": [
+    "workbook.tanf_adapter.asset_limit.mi"
+  ],
+  "title": "MI TANF: assetLimit",
+  "statement": "MI TANF: assetLimit",
+  "program": "tanf",
+  "jurisdiction": "MI",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 300000,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 7, column assetLimit (no citation in the source row)",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/bp/public/bem/400.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MI TANF: assetLimit",
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $15,000 cash assets; $200,000 real property. Quote: \"FIP, RCA and SDA Asset Limit ... $15,000 or less for cash, investments and retirement plans. $200,000 for real property assets.\" (https://mdhhs-pres-prod.michigan.gov/olmweb/ex/bp/public/bem/400.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 799, id workbook.tanf_adapter.asset_limit.mi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_adapter_multi_state_tanf_specs",
+      "locator": "row 7, column assetLimit"
+    }
+  ]
+}

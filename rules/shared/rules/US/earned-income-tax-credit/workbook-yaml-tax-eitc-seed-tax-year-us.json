@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.tax-eitc-seed-tax-year.us",
+  "former_ids": [
+    "workbook.yaml.tax_eitc_seed_tax_year.us"
+  ],
+  "title": "Tax year used for all state tax-credit axioms",
+  "statement": "Tax year used for all state tax-credit axioms",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "value": "2024",
+      "legal_basis": [
+        {
+          "citation": "jurisdictionEitcTables.ts",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Tax year used for all state tax-credit axioms",
+      "notes": "Stale: two filing seasons old (Q-041). Labeled as statutory constants in source; no evidence captured."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 486, id workbook.yaml.tax_eitc_seed_tax_year.us"
+    },
+    {
+      "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+      "path": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+      "locator": "row 36 (us.tax_eitc.seed_tax_year)"
+    }
+  ]
+}

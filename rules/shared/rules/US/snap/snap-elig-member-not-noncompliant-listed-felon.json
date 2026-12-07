@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.member.not-noncompliant-listed-felon",
+  "former_ids": [
+    "snap.elig.member.not_noncompliant_listed_felon"
+  ],
+  "title": "Individual is not a convicted listed felon who is out of compliance with sentence or (k) restrictions",
+  "statement": "Individual is not a convicted listed felon who is out of compliance with sentence or (k) restrictions",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.convicted_listed_offense",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.in_compliance_with_sentence_and_restrictions",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "m.convicted_listed_offense"
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "m.in_compliance_with_sentence_and_restrictions"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2015(r)(1)",
+          "role": "sets",
+          "quote": "the individual is not in compliance with the terms of the sentence of the individual or the restrictions under subsection (k)",
+          "quote_sha256": "99160dda9db6ca7a2fa5cce5a877825800bdfdc7bf2b31475b416908476a7cec"
+        },
+        {
+          "citation": "7 U.S.C. 2015",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2015",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2015, Eligibility disqualifications sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+          "document_sha256": "f7fdf210a04d340ec21c906329818aad60c4b5f829270c94e6661297774fd17a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Individual is not a convicted listed felon who is out of compliance with sentence or (k) restrictions",
+      "notes": "Listed offenses: aggravated sexual abuse, murder, chapter 110 title 18 offenses, sexual assault, and State offenses the Attorney General finds substantially similar. Verification is in 7 CFR 273.11(s)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 48, id snap.elig.member.not_noncompliant_listed_felon"
+    }
+  ]
+}

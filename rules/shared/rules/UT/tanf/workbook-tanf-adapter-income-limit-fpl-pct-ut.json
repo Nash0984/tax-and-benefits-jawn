@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.tanf-adapter.income-limit-fpl-pct.ut",
+  "former_ids": [
+    "workbook.tanf_adapter.income_limit_fpl_pct.ut"
+  ],
+  "title": "UT TANF: incomeFPLPct",
+  "statement": "UT TANF: incomeFPLPct",
+  "program": "tanf",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 185,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 5, column incomeFPLPct (no citation in the source row)",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/department/092126tanf.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "UT TANF: incomeFPLPct",
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross limit $1,050 for 3 (185% of the Standard Needs Budget, not FPL). Quote: \"They meet the following monthly income limits effective March 2026: Household Size Test 1 Gross Income Test 2 Net Income Test 3 Cash Assistance Payment Amount ... 3 $1,050 $568 $662\" (https://jobs.utah.gov/department/092126tanf.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 788, id workbook.tanf_adapter.income_limit_fpl_pct.ut"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_adapter_multi_state_tanf_specs",
+      "locator": "row 5, column incomeFPLPct"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.qc.renewal.continuation",
+  "former_ids": [
+    "chip.qc.renewal.continuation"
+  ],
+  "title": "Separate CHIP option to continue enrollment while termination review is pending",
+  "statement": "Separate CHIP option to continue enrollment while termination review is pending",
+  "program": "chip",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "continuation_offered",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "continuation_offered"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 457.1170 (June 2, 2024 edition)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/on/2024-06-02/title-42/chapter-IV/subchapter-D/part-457/subpart-K/section-457.1170",
+          "quote": "A State must ensure the opportunity for continuation of enrollment pending the completion of review of a suspension or termination of enrollment, including a decision to disenroll for failure to pay cost sharing.",
+          "quote_sha256": "4cac2c1b4ee5758f7d71449b3722440da282e16b6fcc046260d86ffc80c88cb7"
+        },
+        {
+          "citation": "42 CFR § 457.1170 (June 2, 2024 edition)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "42cfr457-1170-2024-06-02",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Requires the opportunity for continued enrollment pending termination review.",
+          "url": "https://www.ecfr.gov/on/2024-06-02/title-42/chapter-IV/subchapter-D/part-457/subpart-K/section-457.1170",
+          "document_sha256": "e5b4661dd150e6ec83cc1fbfc880f4e74597844264ab7e2996974547a46b85e2"
+        },
+        {
+          "citation": "CMS CIB, November 18, 2025, § 71102 and Appendix F",
+          "role": "explains",
+          "role_detail": "interprets_requirement",
+          "document_id": "cms-2025-11-18",
+          "document_type": "memo",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Explains non-enforcement of amendments with future compliance dates under the statutory moratorium.",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11182025.pdf",
+          "document_sha256": "43c8eb89db2b02d07e60549fc73b881ce6af8d33330fbd96c240e2261e554fb8"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Separate CHIP option to continue enrollment while termination review is pending",
+      "notes": "Uses the pre-amendment rule for an opportunity to continue enrollment pending suspension or termination review. Does not apply the 2024 amendment on untimely determinations or presume the enrollee accepted continuation. See CMS's November 18, 2025 bulletin on the statutory moratorium."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 7, id chip.qc.renewal.continuation"
+    }
+  ]
+}

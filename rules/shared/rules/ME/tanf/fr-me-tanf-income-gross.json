@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-me-tanf-income-gross",
+  "former_ids": [
+    "fr_me_tanf_income_gross"
+  ],
+  "title": "Maine ASPIRE - Gross Income Test Against Payment Standard (10-144 CMR 601)",
+  "statement": "Maine ASPIRE - Gross Income Test Against Payment Standard (10-144 CMR 601)",
+  "program": "tanf",
+  "jurisdiction": "ME",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "10-144 CMR 601; 22 M.R.S. Sec. 3769; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/22/title22sec3762.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maine ASPIRE - Gross Income Test Against Payment Standard (10-144 CMR 601)",
+      "notes": "Maine ASPIRE gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=ME). Source: 10-144 CMR 601 (Maine DHHS). Income limit ~ 46% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: No gross income test; income less disregards ($108 plus 50% of remaining earnings) is deducted from the standard of need, and no other income test may be applied. Quote: \"(7-F) ... In determining financial eligibility and benefit levels for TANF applicants and TANF recipients, the department shall deduct the income less any applicable income disregards from the standard of need and may not apply any other income test;\" (https://legislature.maine.gov/statutes/22/title22sec3762.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 133, id fr_me_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 493 (fr_me_tanf_income_gross)"
+    }
+  ]
+}

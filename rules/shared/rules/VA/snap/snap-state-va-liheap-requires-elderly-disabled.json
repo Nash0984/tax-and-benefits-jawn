@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.va.liheap-requires-elderly-disabled",
+  "former_ids": [
+    "snap.state.va.liheap_requires_elderly_disabled"
+  ],
+  "title": "Virginia: energy assistance qualifies a household for the utility standard only if a member is 60 or older or disabled",
+  "statement": "Virginia: energy assistance qualifies a household for the utility standard only if a member is 60 or older or disabled",
+  "program": "snap",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-11-01"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "Virginia SNAP Manual Vol. V, Part X, p. 3 (Transmittal 36)",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf",
+          "quote": "Recipients of Low-Income Home Energy Assistance payments may claim the utility standard, even if they do not incur direct utility costs, if: 1) they received energy assistance at the current residence during the previous 12 months; and 2) the SNAP household contains a household member who is 60 years of age or older or is disabled",
+          "quote_sha256": "62237a308cf523f51124bce74d80e57d4e25e70584b72bcb21cb59a70029d29a"
+        },
+        {
+          "citation": "Virginia DSS SNAP Manual Transmittal #36",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "va-snap-transmittal-36",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Claude, primary-text read 2026-10-13; promotion to tier 0 approved by Graham O'Neill 2026-10-13",
+          "role_note": "Virginia's manual applies the federal limit from 2025-11-01, the date Transmittal 36 gives for the P.L. 119-21 provisions",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/transmittals/SNAP-Transmittal-36.pdf",
+          "document_sha256": "ea169ac67dcec17f36a88214b89cf1721d748f39b92b053570b54b266eb9bec8"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-13; promotion to tier 0 approved by Graham O'Neill 2026-10-13",
+        "verified_at": "2026-10-13"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-13; promotion to tier 0 approved by Graham O'Neill 2026-10-13",
+        "at": "2026-10-13",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Virginia: energy assistance qualifies a household for the utility standard only if a member is 60 or older or disabled",
+      "notes": "Authority: FEDERAL MANDATORY (7 U.S.C. 2014(e)(6)(C)(iv)(I), as amended by P.L. 119-21); this is a restatement, not an override. Transmittal 36 says P.L. 119-21 provisions are effective 2025-11-01 for Virginia, after FNS's 2025-07-04 date (the 120-day hold-harmless ended 2025-11-01). The manual words the first test as energy assistance 'at the current residence during the previous 12 months'; the federal test is a payment in the current month or the preceding 12 months, and the manual wording is narrower. Reviewer: confirm whether that residence condition is Virginia policy or stale wording."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-va.json",
+      "locator": "record 13, id snap.state.va.liheap_requires_elderly_disabled"
+    }
+  ]
+}

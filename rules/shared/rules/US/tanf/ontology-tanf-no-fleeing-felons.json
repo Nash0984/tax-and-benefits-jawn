@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-no-fleeing-felons",
+  "former_ids": [
+    "ontology.tanf_no_fleeing_felons"
+  ],
+  "title": "Assistance shall not be provided to any individual who is a fleeing felon or violating a condition of probation or parole",
+  "statement": "Assistance shall not be provided to any individual who is a fleeing felon or violating a condition of probation or parole",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fleeing_felon",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "probation_violation",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_felon_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "fleeing_felon"
+                    },
+                    {
+                      "fact": "probation_violation"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "tanf_felon_eligible"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 608(a)(9)",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0408.htm",
+          "quote": "(9) Denial of assistance for fugitive felons and probation and parole violators. - (A) In general. - A State to which a grant is made under section 403 shall not use any part of the grant to provide assistance to any individual who is - (i) fleeing to avoid prosecution, or custody or confinement after conviction ... (ii) violating a condition of probation or parole imposed under Federal or State law.",
+          "quote_sha256": "cd31b0d18221e2357dc69ee230ef1ea5d676fd65746acbdf81ec6499815a833b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Assistance shall not be provided to any individual who is a fleeing felon or violating a condition of probation or parole",
+      "notes": "Assistance shall not be provided to any individual who is a fleeing felon or violating a condition of probation or parole Decides: tanf_felon_eligible. Modality: prohibition; domain: eligibility. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 174, id ontology.tanf_no_fleeing_felons"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 54 (tanf_no_fleeing_felons)"
+    }
+  ]
+}

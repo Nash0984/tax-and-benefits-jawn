@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-state-md-tax-eitc-earned-income",
+  "former_ids": [
+    "fr_state_md_tax_eitc_earned_income"
+  ],
+  "title": "Maryland EITC - Positive Earned Income (Md. Tax-Gen. Sec. 10-704)",
+  "statement": "Maryland EITC - Positive Earned Income (Md. Tax-Gen. Sec. 10-704)",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earnedIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "gt",
+          "args": [
+            {
+              "fact": "earnedIncome"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Md. Tax-Gen. Sec. 10-704",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-704&enactments=false",
+          "quote": "(i) 50% of the earned income credit allowable for the taxable year under Sec. 32 of the Internal Revenue Code or that would have been allowable but for the limitation under Sec. 32(m) of the Internal Revenue Code; or",
+          "quote_sha256": "1c9d85f49896b56485ef550f8d4903907760c9df12223f87b15edddba383d6fd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland EITC - Positive Earned Income (Md. Tax-Gen. Sec. 10-704)",
+      "notes": "Maryland Earned Income Credit: 50% of the federal EITC amount, fully refundable. Filer must have at least $1 of earned income qualifying under IRC Sec. 32 and must be eligible for the federal EITC. State credit computation follows Md. Tax-Gen. Sec. 10-704; this rule anchors the independent state verification path. Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 7, id fr_state_md_tax_eitc_earned_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 356 (fr_state_md_tax_eitc_earned_income)"
+    }
+  ]
+}

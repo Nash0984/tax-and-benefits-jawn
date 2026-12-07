@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.disqualified-ipv-income-full",
+  "former_ids": [
+    "snap.income.disqualified_ipv_income_full"
+  ],
+  "title": "Income of a member disqualified for an intentional program violation or workfare sanction continues to be attributed in full to the remaining members",
+  "statement": "Income of a member disqualified for an intentional program violation or workfare sanction continues to be attributed in full to the remaining members",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "member_disqualified_ipv",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "member_sanctioned_workfare",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "member_disqualified_ipv"
+            },
+            {
+              "fact": "member_sanctioned_workfare"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(b)(3)",
+          "role": "sets",
+          "quote": "shall continue to be attributed in their entirety to the remaining household members",
+          "quote_sha256": "26698c5607878fab1fc603829ddfcdaa4f651eaa0e54bafb4aca3ac19de54586"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Income of a member disqualified for an intentional program violation or workfare sanction continues to be attributed in full to the remaining members",
+      "notes": "Members disqualified for SSN refusal or as ineligible aliens: income is counted less a pro rata share for that individual (273.11(c))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 162, id snap.income.disqualified_ipv_income_full"
+    }
+  ]
+}

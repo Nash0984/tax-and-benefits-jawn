@@ -1,0 +1,132 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.il-tanf-work-requirement",
+  "former_ids": [
+    "ontology.il_tanf_work_requirement"
+  ],
+  "title": "Illinois TANF requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week",
+  "statement": "Illinois TANF requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week",
+  "program": "tanf",
+  "jurisdiction": "IL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "combined_work_hours",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "single_parent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_il_work_requirement_met",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "two_parent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "work_hours",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "single_parent"
+                        },
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "work_hours"
+                            },
+                            30
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "two_parent"
+                        },
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "combined_work_hours"
+                            },
+                            35
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_il_work_requirement_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "89 Ill. Adm. Code Sec. 112.80; 42 USC 607",
+          "role": "sets",
+          "url": "https://www.ilga.gov/agencies/JCAR/EntirePart?titlepart=08900112",
+          "quote": "The State TANF Work Requirement is as follows: 1. For Category 06 (two parent) cases - 35 hours per week; 2. For Category 04 cases whose youngest child is age six or older - 30 hours per week; 3. For Category 04 cases whose youngest child is under age six - 20 hours per week.",
+          "quote_sha256": "ac356843c4dc652c1f68e8ea0645d0964520296df6146fbc18b38d984545ded6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Illinois TANF requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week",
+      "notes": "Illinois TANF requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week Decides: tanf_il_work_requirement_met. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 234, id ontology.il_tanf_work_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 294 (il_tanf_work_requirement)"
+    }
+  ]
+}

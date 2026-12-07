@@ -9,6 +9,7 @@ import { QC_CORRECTION_SCHEMA } from '../eligibility/qcCorrectionSchema.js';
 import { migrateBenefitInterviewSchema } from '../resident/benefitInterviewSchema.js';
 import { migrateResidentCaseLinkSchema } from '../resident/residentCaseLinkSchema.js';
 import { STAFF_PROGRAM_ACCESS_SCHEMA } from '../auth/staffProgramAccess.js';
+import { SHARED_POLICY_TEST_SCHEMA } from '../rules/shared/service.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS cases (
@@ -636,6 +637,7 @@ export function openDatabase(path) {
   db.exec(SCHEMA);
   runOnce(db, '0001_case_household_size_range', migrateCaseHouseholdSizeRange);
   db.exec(STAFF_PROGRAM_ACCESS_SCHEMA);
+  db.exec(SHARED_POLICY_TEST_SCHEMA);
   db.exec(SUPPORT_SCHEMA);
   db.exec(PARTNER_EVALUATION_SCHEMA);
   db.exec(PARTNER_MEMBERSHIP_SCHEMA);

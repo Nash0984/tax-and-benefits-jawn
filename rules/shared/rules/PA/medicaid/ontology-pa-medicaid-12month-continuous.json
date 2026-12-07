@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.pa-medicaid-12month-continuous",
+  "former_ids": [
+    "ontology.pa_medicaid_12month_continuous"
+  ],
+  "title": "Pennsylvania provides 12-month continuous eligibility for children enrolled in Medicaid and CHIP, preventing mid-year coverage loss due to income changes",
+  "statement": "Pennsylvania provides 12-month continuous eligibility for children enrolled in Medicaid and CHIP, preventing mid-year coverage loss due to income changes",
+  "program": "medicaid",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "medicaid_pa_continuous_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "months_since_enrollment",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "months_since_enrollment"
+                    },
+                    12
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_pa_continuous_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 141.21; 42 CFR 435.926",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.926",
+          "quote": "(b) The agency must provide continuous eligibility ... for an individual who is: (1) Under age 19 ... (c)(1) The length of the continuous eligibility period is 12 months.",
+          "quote_sha256": "35972fd7b4ad173b19b91e9593e7eb5c8f2ae8bd5f9903bb28eb1ef71db6c99c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania provides 12-month continuous eligibility for children enrolled in Medicaid and CHIP, preventing mid-year coverage loss due to income changes",
+      "notes": "Pennsylvania provides 12-month continuous eligibility for children enrolled in Medicaid and CHIP, preventing mid-year coverage loss due to income changes Decides: medicaid_pa_continuous_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 94, id ontology.pa_medicaid_12month_continuous"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 214 (pa_medicaid_12month_continuous)"
+    }
+  ]
+}

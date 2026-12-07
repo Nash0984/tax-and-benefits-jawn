@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.md-tanf-earned-income-disregard",
+  "former_ids": [
+    "ontology.md_tanf_earned_income_disregard"
+  ],
+  "title": "Maryland TCA earned income disregard: first $90 of earned income is disregarded, then 40% of the remainder is excluded from countable income",
+  "statement": "Maryland TCA earned income disregard: first $90 of earned income is disregarded, then 40% of the remainder is excluded from countable income",
+  "program": "tanf",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countable_earned_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "countable_earned_income"
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "earned_income"
+                    },
+                    90
+                  ]
+                },
+                0.6
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MD COMAR 07.03.03.07-1; 42 USC 602(a)(7)",
+          "role": "sets",
+          "url": "https://dsd.maryland.gov/regulations/Pages/07.03.03.13.aspx"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland TCA earned income disregard: first $90 of earned income is disregarded, then 40% of the remainder is excluded from countable income",
+      "notes": "Maryland TCA earned income disregard: first $90 of earned income is disregarded, then 40% of the remainder is excluded from countable income Decides: tanf_md_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No $90 disregard; 20% of gross earnings at application, 40% of gross earnings for recipients (COMAR 07.03.03.13E(3)). Quote: \"(a) 20 percent of the gross earned income or 50 percent of gross self-employment income to test for eligibility during the application process; (b) After eligibility has been established, 40 percent of the gross earned income or 50 percent of gross self-employment income for recipients who have obta\" (https://dsd.maryland.gov/regulations/Pages/07.03.03.13.aspx). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 179, id ontology.md_tanf_earned_income_disregard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 102 (md_tanf_earned_income_disregard)"
+    }
+  ]
+}

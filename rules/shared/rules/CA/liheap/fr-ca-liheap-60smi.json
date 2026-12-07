@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ca-liheap-60smi",
+  "former_ids": [
+    "fr_ca_liheap_60smi"
+  ],
+  "title": "CA LIHEAP Income Test - 60% State Median Income (Cal. Health & Safety Code Sec. 50710)",
+  "statement": "CA LIHEAP Income Test - 60% State Median Income (Cal. Health & Safety Code Sec. 50710)",
+  "program": "liheap",
+  "jurisdiction": "CA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "grossIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smiMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "grossIncomeCents"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "smiMonthlyCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Health & Safety Code Sec. 50710; CA CSD LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624",
+          "role": "sets",
+          "url": "https://csd.ca.gov/Shared%20Documents/2026-Final-LIHEAP-State-Plan.pdf",
+          "quote": "8.1.1.1 Assistance shall be available only to households with incomes that do not exceed an amount equal to 60% of the State median income; or",
+          "quote_sha256": "b32e52312ea22c5c6b2be455d4281b9334e9efdf3c6cca08d1beaceaee149fb3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CA LIHEAP Income Test - 60% State Median Income (Cal. Health & Safety Code Sec. 50710)",
+      "notes": "California Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 California State Median Income (SMI) for the household size. The CA Department of Community Services and Development (CSD) LIHEAP Income Eligibility page (csd.ca.gov, 2026 program year) confirms income limits at 60% SMI, cross-referenced against the HHS ACF FFY2026 CA 60% SMI table. California has adopted the 60% SMI alternative per Cal. Health & Safety Code Sec. 50710 and the CA CSD LIHEAP State Plan CY2025, consistent with 42 U.S.C. Sec. 8624(b)(2). California SMI runs approximately 26% above the national CCDF baseline (HH4 100% SMI: $10,679/month; see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_CA). Cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 26, id fr_ca_liheap_60smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 338 (fr_ca_liheap_60smi)"
+    }
+  ]
+}

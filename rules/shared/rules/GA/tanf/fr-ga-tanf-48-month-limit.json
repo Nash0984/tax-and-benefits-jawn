@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ga-tanf-48-month-limit",
+  "former_ids": [
+    "fr_ga_tanf_48_month_limit"
+  ],
+  "title": "Georgia TANF - 48-Month State Time Limit (O.C.G.A. Sec. 49-4-186)",
+  "statement": "Georgia TANF - 48-Month State Time Limit (O.C.G.A. Sec. 49-4-186)",
+  "program": "tanf",
+  "jurisdiction": "GA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "gaWorksCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "gaWorksCountableMonths"
+            },
+            48
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "O.C.G.A. Sec. 49-4-186; O.C.G.A. Sec. 49-4-183; 42 USC 608(a)(7)",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/1390/",
+          "quote": "Receipt of TANF is limited to 48 months in a lifetime for an assistance unit (AU) in which the grantee relative is subject to the lifetime limit.",
+          "quote_sha256": "dc5a948e5e648b9ef0fb70b0a2db04799f69d2028f876a4f511ecf781af0fa4f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Georgia TANF - 48-Month State Time Limit (O.C.G.A. Sec. 49-4-186)",
+      "notes": "Georgia imposes a 48-month cumulative state time limit on TANF-funded cash assistance, shorter than the federal 60-month lifetime limit (42 USC 608(a)(7)). Countable months include all months of Georgia Works TANF receipt. Adults who have exhausted 48 months are ineligible for GA TANF-funded assistance even if the federal 60-month ceiling has not been reached. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 140, id fr_ga_tanf_48_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 509 (fr_ga_tanf_48_month_limit)"
+    }
+  ]
+}

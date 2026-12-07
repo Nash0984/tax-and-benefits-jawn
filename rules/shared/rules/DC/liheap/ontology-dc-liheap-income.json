@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.dc-liheap-income",
+  "former_ids": [
+    "ontology.dc_liheap_income"
+  ],
+  "title": "DC LIHEAP income limit is 60% of state median income or 150% FPL - DC uses the more generous threshold to maximize coverage",
+  "statement": "DC LIHEAP income limit is 60% of state median income or 150% FPL - DC uses the more generous threshold to maximize coverage",
+  "program": "liheap",
+  "jurisdiction": "DC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_150_percent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liheap_dc_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "fact": "fpl_150_percent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "liheap_dc_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "29 DCMR Sec. 7000; 42 USC 8624",
+          "role": "sets",
+          "url": "https://doee.dc.gov/sites/default/files/dc/sites/doee/release_content/attachments/FY%2026%20LIHEAP%20StatePlan.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DC LIHEAP income limit is 60% of state median income or 150% FPL - DC uses the more generous threshold to maximize coverage",
+      "notes": "DC LIHEAP income limit is 60% of state median income or 150% FPL - DC uses the more generous threshold to maximize coverage Decides: liheap_dc_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 60% SMI for all household sizes (FY26 DC LIHEAP plan); logic tests 150% FPL only.. Quote: \"1 All Household Sizes State Median Income 60.00%\" (https://doee.dc.gov/sites/default/files/dc/sites/doee/release_content/attachments/FY%2026%20LIHEAP%20StatePlan.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 52, id ontology.dc_liheap_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 256 (dc_liheap_income)"
+    }
+  ]
+}

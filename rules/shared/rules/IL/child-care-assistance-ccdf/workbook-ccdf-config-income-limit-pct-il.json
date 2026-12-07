@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-config.income-limit-pct.il",
+  "former_ids": [
+    "workbook.ccdf_config.income_limit_pct.il"
+  ],
+  "title": "IL Child care assistance (CCDF) income limit (% of FPL)",
+  "statement": "IL Child care assistance (CCDF) income limit (% of FPL)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "IL",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 185,
+      "legal_basis": [
+        {
+          "citation": "IL IDHS CCDF State Plan FY2024-2025; 89 Ill. Adm. Code Sec. 50.400; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/Page.aspx?item=178315"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "IL Child care assistance (CCDF) income limit (% of FPL)",
+      "notes": "notes: Illinois CCAP (CCDF) uses 185% FPL. Child Care Resource and Referral Agencies administer locally. @source-cited - verify FY2026 IDHS schedule.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 225 percent. Quote: \"Families whose monthly non-exempt income that does not exceed 225% of the Federal Poverty Level (FPL) for their family size at the time of initial program application are eligible for the Child Care Assistance Program (CCAP).\" (https://www.dhs.state.il.us/Page.aspx?item=178315). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 111, id workbook.ccdf_config.income_limit_pct.il"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State CCDF Configs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_ccdf_configs",
+      "locator": "row 15, column incomeThresholdPercent"
+    }
+  ]
+}

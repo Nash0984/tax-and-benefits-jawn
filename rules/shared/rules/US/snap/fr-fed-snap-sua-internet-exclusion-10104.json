@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-snap-sua-internet-exclusion-10104",
+  "former_ids": [
+    "fr_fed_snap_sua_internet_exclusion_10104"
+  ],
+  "title": "SNAP SUA Internet-Cost Exclusion - H.R. 1 (P.L. 119-21 Sec. 10104, eff. July 4, 2025)",
+  "statement": "SNAP SUA Internet-Cost Exclusion - H.R. 1 (P.L. 119-21 Sec. 10104, eff. July 4, 2025)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "suaInternetFeeIncluded",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "suaInternetFeeIncluded"
+            },
+            false
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. Sec. 2014(e)(6) as amended; P.L. 119-21 Sec. 10104; 7 CFR 273.9(d)(6); FNS FY2026 SUA Guidance (Aug 2025, updated Feb 20, 2026)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "(E) Restrictions on internet expenses.--Any service fee associated with internet connection shall not be used in computing the excess shelter expense deduction under this paragraph.",
+          "quote_sha256": "0bdf4db7e5fd6e9f23cee17d7e37d1b27142219faa4ed164f7ecd311c404d86e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP SUA Internet-Cost Exclusion - H.R. 1 (P.L. 119-21 Sec. 10104, eff. July 4, 2025)",
+      "notes": "P.L. 119-21 Sec. 10104 (One Big Beautiful Bill Act, enacted July 4, 2025) amends 7 U.S.C. Sec. 2014(e)(6) to prohibit internet connection fees from the excess shelter expense deduction. Because the Standard Utility Allowance (SUA) is a standardised method for computing the utility component of that same shelter deduction under 7 CFR 273.9(d)(6), the Sec. 10104 prohibition applies to SUA amounts and SUA-triggering criteria by statutory construction. The Nov 2024 FNS Final Rule (89 FR 90812) had briefly designated internet as an allowable SUA component; Sec. 10104 reversed this before the Oct 1, 2025 compliance date. FNS FY2026 SUA guidance (Aug 2025) omits the internet allowance entirely. Z3 formal invariant: suaInternetFeeIncluded must equal false. Note: Prior docs incorrectly attributed this to Sec. 10106; the correct section is Sec. 10104. Citation: 7 U.S.C. Sec. 2014(e)(6) as amended; P.L. 119-21 Sec. 10104; 7 CFR 273.9(d)(6); FNS OBBBA Memo https://www.fns.usda.gov/snap/obbb-implementation (Sep 4, 2025, updated Feb 25, 2026); FNS FY2026 SUA guidance https://www.fns.usda.gov/snap/admin/sua-fy26. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 20, id fr_fed_snap_sua_internet_exclusion_10104"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 88 (fr_fed_snap_sua_internet_exclusion_10104)"
+    }
+  ]
+}

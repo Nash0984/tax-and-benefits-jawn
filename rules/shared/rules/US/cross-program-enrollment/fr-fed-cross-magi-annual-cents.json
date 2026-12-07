@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-cross-magi-annual-cents",
+  "former_ids": [
+    "fr_fed_cross_magi_annual_cents"
+  ],
+  "title": "CROSS_ENROLLMENT: MagiAnnualCents - MAGI Income in Annual Cents",
+  "statement": "CROSS_ENROLLMENT: MagiAnnualCents - MAGI Income in Annual Cents",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "magiAnnualCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "magiAnnualCents"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR Sec. 435.603(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "quote": "(1) General rule. Except as provided in paragraphs (d)(2) through (d)(4) of this section, household income is the sum of the MAGI-based income, as defined in paragraph (e) of this section, of every individual included in the individual's household.",
+          "quote_sha256": "15c3c8db1e90aef4e4cd27d6e1a25fb58469e88ec9b1323b5404fcb82288387b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CROSS_ENROLLMENT: MagiAnnualCents - MAGI Income in Annual Cents",
+      "notes": "Bounds check ensuring MAGI annual income (in integer cents) is non-negative. Prevents division-by-zero and negative-income anomalies in the routing computation. Statutory anchor: 42 CFR Sec. 435.603(b) (MAGI computation rules). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cross-program-enrollment.json",
+      "locator": "record 1, id fr_fed_cross_magi_annual_cents"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 55 (fr_fed_cross_magi_annual_cents)"
+    }
+  ]
+}

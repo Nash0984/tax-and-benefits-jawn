@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.il.liheap-route-without-elderly-disabled",
+  "former_ids": [
+    "snap.state.il.liheap_route_without_elderly_disabled"
+  ],
+  "title": "Illinois (stale against P.L. 119-21)",
+  "statement": "Illinois (stale against P.L. 119-21)",
+  "program": "snap",
+  "jurisdiction": "IL",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2020-02-05",
+        "to": "2025-07-03"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "89 Ill. Adm. Code 121.63(g)(6) (Utility costs)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+          "quote": "Households who receive a LIHEAP payment of $21 or more during the month of application or the preceding 12-month period shall be allowed the air conditioning/heating standard allowance",
+          "quote_sha256": "f4c400695dd72889692c277579738cc9c5c76478b0a5992ee9063b17f38043cf"
+        },
+        {
+          "citation": "89 Ill. Adm. Code 121",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "il-89-121",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Claude, primary-text read 2026-10-13; sign-off pending",
+          "role_note": "Illinois as the stored text is written",
+          "url": "https://www.law.cornell.edu/regulations/illinois/title-89/part-121",
+          "document_sha256": "c80ad1408a671aaededfd7b281ccf2b2ee068fdd6426347eccf367347f07a25c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "verified_at": "2026-10-13"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "at": "2026-10-13",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Illinois (stale against P.L. 119-21)",
+      "notes": "ACTIVE FOR THE PAST ONLY: the State text was the rule until 2025-07-03; from 2025-07-04 (P.L. 119-21 s. 10103) federal law governs and this rule ends, so it can never override the current federal rule. Since P.L. 119-21 s. 10103 (7 U.S.C. 2014(e)(6)(C)(iv)(I), stored source usc-7-2014), an energy-assistance payment qualifies a household for the heating/cooling allowance only if a member is elderly or disabled; FNS memo of 2025-08-29 says the change was effective on enactment, 2025-07-04, and CDSS ACL 25-68 (stored) quotes that date. The stored State text predates the change and still reads as if every household with the payment qualifies. Federal law governs: the resolver follows snap.sua.liheap_requires_elderly_disabled, not this rule. The State has not elected a separate allowance for these households in the stored text. The Part does not date each subsection; 2026-10-12 is the date the text was stored. Reviewer: confirm whether the State has since amended this provision. Start date 2020-02-05 is EARLIEST PROVEN, not the adoption date: it is the latest amendment date of the section (89 Ill. Adm. Code 121.63 as printed (latest amendment 2020-02-05)); the paragraph's own date is not visible in the stored text and may be earlier. "
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-il.json",
+      "locator": "record 25, id snap.state.il.liheap_route_without_elderly_disabled"
+    }
+  ]
+}

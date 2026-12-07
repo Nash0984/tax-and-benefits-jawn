@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-citykey-residency",
+  "former_ids": [
+    "fr_chi_citykey_residency"
+  ],
+  "title": "CHI CityKey - Chicago Residency Requirement (MCC Sec. 2-176-040, Ord. O2017-1950)",
+  "statement": "CHI CityKey - Chicago Residency Requirement (MCC Sec. 2-176-040, Ord. O2017-1950)",
+  "program": "chicago-citykey",
+  "jurisdiction": "CHI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "isChicagoResident",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "isChicagoResident"
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCC Sec. 2-176-040, Ord. O2017-1950",
+          "role": "sets",
+          "url": "https://www.chicityclerk.com/sites/default/files/EN_Document%20Guide%3AResidency.pdf",
+          "quote": "To qualify for a Chicago CityKey, you must be a resident of the City of Chicago and meet the following document criteria:",
+          "quote_sha256": "b4d07e893adb1c75d19d9c182bbd1f0c28a262a6ecac4691dcd30d410ad65ff0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CHI CityKey - Chicago Residency Requirement (MCC Sec. 2-176-040, Ord. O2017-1950)",
+      "notes": "Chicago CityKey: the applicant must be a current City of Chicago resident (isChicagoResident = true). CityKey is available to all residents regardless of immigration status, housing status, or criminal record history. MCC Sec. 2-176-040, Ord. O2017-1950 (Chicago City Council, April 19, 2017, p. 46765). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chicago-citykey.json",
+      "locator": "record 0, id fr_chi_citykey_residency"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 25 (fr_chi_citykey_residency)"
+    }
+  ]
+}

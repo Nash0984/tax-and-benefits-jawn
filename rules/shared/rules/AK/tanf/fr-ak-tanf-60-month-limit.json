@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ak-tanf-60-month-limit",
+  "former_ids": [
+    "fr_ak_tanf_60_month_limit"
+  ],
+  "title": "Alaska ATAP - Federal 60-Month Lifetime Limit (AS 47.27.005)",
+  "statement": "Alaska ATAP - Federal 60-Month Lifetime Limit (AS 47.27.005)",
+  "program": "tanf",
+  "jurisdiction": "AK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "akAtapCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "akAtapCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "AS 47.27.005; 7 AAC 45; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://www.akleg.gov/basis/statutes.asp#47.27.015",
+          "quote": "(a) A family is not eligible for cash assistance under the Alaska temporary assistance program if the family includes an adult who (1) has received cash assistance under the Alaska temporary assistance program, or a program of another state operated under a federal assistance grant program for needy families, for a total of 60 months as the caretaker or spouse of a caretaker of a dependent child or as a pregnant woman, unless ...",
+          "quote_sha256": "a194403e628e1ba55646a691ea4dded54e8f36d7f016d29a762b0ed55d76fa9c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Alaska ATAP - Federal 60-Month Lifetime Limit (AS 47.27.005)",
+      "notes": "Alaska Adult Public Assistance (ATAP/TANF) conforms to the federal 60-month lifetime limit. AS 47.27.005 applies the federal ceiling (42 USC 608(a)(7)). Alaska does not impose a shorter state time limit. Countable ATAP months tracked in ARIES (Alaska eligibility system). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 134, id fr_ak_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 496 (fr_ak_tanf_60_month_limit)"
+    }
+  ]
+}

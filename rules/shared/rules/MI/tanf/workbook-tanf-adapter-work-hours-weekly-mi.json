@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.tanf-adapter.work-hours-weekly.mi",
+  "former_ids": [
+    "workbook.tanf_adapter.work_hours_weekly.mi"
+  ],
+  "title": "MI TANF: workHoursRequired",
+  "statement": "MI TANF: workHoursRequired",
+  "program": "tanf",
+  "jurisdiction": "MI",
+  "kind": "parameter",
+  "unit": "count",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 20,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 7, column workHoursRequired (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Doing-Business-with-MDHHS/Boards-and-Commissions/Community-Action-and-Economic-Opportunity/State_of_Michigan_Work_Verification_Plan.pdf?rev=de8e98b950ca44b7a209d518a1d68a0e"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MI TANF: workHoursRequired",
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 30 hours for a single parent with no child under 6; 20 hours only with a child under 6. Quote: \"When there is only one Work Eligible Individual in the FIP group and any one child's age is less than six years old, required hours of participation will be set at 20 hours per week. When the youngest child's age is greater than six years old, then required hours of participation will be set at 30 h\" (https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Doing-Business-with-MDHHS/Boards-and-Commissions/Community-Action-and-Economic-Opportunity/State_of_Michigan_Work_Verification_Plan.pdf?rev=de8e98b950ca44b7a209d518a1d68a0e). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 801, id workbook.tanf_adapter.work_hours_weekly.mi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_adapter_multi_state_tanf_specs",
+      "locator": "row 7, column workHoursRequired"
+    }
+  ]
+}

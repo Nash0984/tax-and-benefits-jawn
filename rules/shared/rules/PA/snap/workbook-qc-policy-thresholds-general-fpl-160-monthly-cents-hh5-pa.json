@@ -1,0 +1,53 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.qc-policy-thresholds.general.fpl-160-monthly-cents-hh5.pa",
+  "former_ids": [
+    "workbook.qc_policy_thresholds.general.fpl_160_monthly_cents_hh5.pa"
+  ],
+  "title": "fpl_160_monthly_cents_hh5",
+  "statement": "fpl_160_monthly_cents_hh5",
+  "program": "snap",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 487800,
+      "legal_basis": [
+        {
+          "citation": "PA BBCE gross income override",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "fpl_160_monthly_cents_hh5",
+      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: PA BBCE limit is 200% FPIG: $6,276 (Oct 2025). Quote: \"Income Limits Effective: October 1, 2025 Household Size | Maximum Net Monthly Income (100% FPIG) | 130% FPIG Maximum Gross Monthly Income* | 165% FPIG | 200% FPIG | Maximum Thrifty Food Plan ... 5 | $3,138 | $4,079 | $5,177 | $6,276 | $1,183\" (http://services.dpw.state.pa.us/oimpolicymanuals/snap/568_Computing_Eligibility_and_Benefit_Amount/568_Appendix_A.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1173, id workbook.qc_policy_thresholds.general.fpl_160_monthly_cents_hh5.pa"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jawn_qc_policy_thresholds",
+      "locator": "row 30, column value_cents"
+    }
+  ]
+}

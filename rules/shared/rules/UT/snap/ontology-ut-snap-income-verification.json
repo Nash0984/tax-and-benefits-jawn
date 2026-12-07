@@ -1,0 +1,110 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-snap-income-verification",
+  "former_ids": [
+    "ontology.ut_snap_income_verification"
+  ],
+  "title": "Utah requires verification of income through pay stubs, employer statements, tax returns, or the state WICS wage match system for all SNAP applicants",
+  "statement": "Utah requires verification of income through pay stubs, employer statements, tax returns, or the state WICS wage match system for all SNAP applicants",
+  "program": "snap",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "has_employer_statement",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "has_pay_stubs",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "has_tax_return",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_ut_income_verified",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "wics_wage_match",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "has_pay_stubs"
+                    },
+                    {
+                      "fact": "has_employer_statement"
+                    },
+                    {
+                      "fact": "has_tax_return"
+                    },
+                    {
+                      "fact": "wics_wage_match"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_ut_income_verified"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R982-401-5; 7 CFR 273.2(f)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(1)(i)",
+          "quote": "(i) Gross nonexempt income. Gross nonexempt income shall be verified for all households prior to certification. ... Examples of documentary evidence include wage stubs, rent receipts, and utility bills.",
+          "quote_sha256": "1692d3b94f566f8fb7c4bca79ace60a9c7d2b272acbf8b11272296c1cb7f6613"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah requires verification of income through pay stubs, employer statements, tax returns, or the state WICS wage match system for all SNAP applicants",
+      "notes": "Utah requires verification of income through pay stubs, employer statements, tax returns, or the state WICS wage match system for all SNAP applicants Decides: snap_ut_income_verified. Modality: obligation; domain: process. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 183, id ontology.ut_snap_income_verification"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 114 (ut_snap_income_verification)"
+    }
+  ]
+}

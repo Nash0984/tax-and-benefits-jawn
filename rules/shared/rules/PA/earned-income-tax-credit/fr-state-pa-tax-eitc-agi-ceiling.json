@@ -1,0 +1,71 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-state-pa-tax-eitc-agi-ceiling",
+  "former_ids": [
+    "fr_state_pa_tax_eitc_agi_ceiling"
+  ],
+  "title": "Pennsylvania EITC - AGI Ceiling (72 P.S. Sec. 7308) - 3+ Children Single Filer",
+  "statement": "Pennsylvania EITC - AGI Ceiling (72 P.S. Sec. 7308) - 3+ Children Single Filer",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "adjustedGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "adjustedGrossIncome"
+            },
+            5989900
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "72 P.S. Sec. 7308; IRC Sec. 32(b)(2)(A)",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania EITC - AGI Ceiling (72 P.S. Sec. 7308) - 3+ Children Single Filer",
+      "notes": "Pennsylvania EITC: adjusted gross income must not exceed the applicable PA income ceiling, which follows the federal EITC limits per IRC Sec. 32(b)(2)(A). Highest single-filer ceiling for TY${JURISDICTION_EITC_TAX_YEAR}: $59,899 (3+ qualifying children). Credit is 15% of federal EITC amount; nonrefundable (excess credit is forfeited). Threshold: ${FEDERAL_EITC_AGI_CEILING_CENTS.toLocaleString()} cents. Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). The row names the constant FEDERAL_EITC_AGI_CEILING_CENTS; its value, 5989900 cents, comes from the workbook tab Superseded EITC TY2024 File, so this version covers tax year 2024. z3Logic uses a template-interpolated constant defined outside db.zip (config/jurisdictionEitcTables.ts) - numeric value not resolvable from this archive Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: PA credit starts TY2025, so the federal limit is $61,555 (TY2025) or $62,974 (TY2026); $59,899 (TY2024) never applied in PA. Quote: \"The Working Pennsylvanians Tax Credit (WPTC) is a new state-level tax credit modeled after the federal Earned Income Tax Credit (EITC). The state credit equals 10 percent of your federal credit.\" (https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 17, id fr_state_pa_tax_eitc_agi_ceiling"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 365 (fr_state_pa_tax_eitc_agi_ceiling)"
+    }
+  ]
+}

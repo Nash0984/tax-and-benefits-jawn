@@ -1,0 +1,158 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.l34",
+  "former_ids": [
+    "snap.l34"
+  ],
+  "title": "Line 34: allotment",
+  "description": "Line 34 after the minimum benefit for 1- and 2-person households (not in an initial month) and the initial-month rule (no benefits when the allotment would be under $10)",
+  "statement": "Line 34 after the minimum benefit for 1- and 2-person households (not in an initial month) and the initial-month rule (no benefits when the allotment would be under $10)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "initial",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "ref": "snap.eligible"
+                },
+                {
+                  "fact": "initial"
+                },
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "ref": "snap.l34_calc"
+                    },
+                    {
+                      "ref": "snap.param.initial_month_min"
+                    }
+                  ]
+                }
+              ]
+            },
+            0,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "ref": "snap.eligible"
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "initial"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "ref": "snap.hh"
+                        },
+                        2
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "ref": "snap.l34_calc"
+                        },
+                        {
+                          "ref": "snap.param.min_benefit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "ref": "snap.param.min_benefit"
+                },
+                {
+                  "ref": "snap.l34_calc"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
+          "role": "sets",
+          "quote": "34. Subtract line 33 from 32; (prorating or applying minimum allotment if required.)",
+          "quote_sha256": "d1a3644b23bac64c0474a94e52c0be4fc40c91e6dcc312f67e6d3e62d64ca30f"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Line 34: allotment)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR 273.10(e)(2)(ii)(B)-(C) set the initial-month and minimum-benefit conditions applied in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Line 34: allotment"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 61, id snap.l34"
+    }
+  ]
+}

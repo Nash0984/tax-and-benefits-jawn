@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-snap-ssi-exclusion",
+  "former_ids": [
+    "fr_fed_snap_ssi_exclusion"
+  ],
+  "title": "SNAP SSI Categorical Exclusion - Non-Pass-Through States (7 CFR Sec. 273.11(n))",
+  "statement": "SNAP SSI Categorical Exclusion - Non-Pass-Through States (7 CFR Sec. 273.11(n))",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "receivingSsiInNonPassThroughState",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "fact": "receivingSsiInNonPassThroughState"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR Sec. 273.11(n); 7 U.S.C. Sec. 2015(b)(2)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title7/html/USCODE-2023-title7-chap51-sec2015.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP SSI Categorical Exclusion - Non-Pass-Through States (7 CFR Sec. 273.11(n))",
+      "notes": "SSI recipients are categorically ineligible to participate in SNAP as a separate household in states that do not have a federally approved SSI pass-through arrangement. In pass-through states (primarily California), the state supplement is handled such that SSI recipients may still receive SNAP. The Boolean predicate Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Exclusion applies only where the State SSI supplement was increased to include the value of food stamps (cash-out States, formerly California); it does not apply to non-pass-through States. Quote: \"No individual who receives supplemental security income benefits under title XVI of the Social Security Act [42 U.S.C. 1381 et seq.], State supplementary payments described in section 1616 of such Act [42 U.S.C. 1382e], or payments of the type referred to in section 212(a) of Public Law 93-66, as am\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title7/html/USCODE-2023-title7-chap51-sec2015.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 23, id fr_fed_snap_ssi_exclusion"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 91 (fr_fed_snap_ssi_exclusion)"
+    }
+  ]
+}

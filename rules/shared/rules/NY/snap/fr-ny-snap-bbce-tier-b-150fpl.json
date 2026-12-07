@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ny-snap-bbce-tier-b-150fpl",
+  "former_ids": [
+    "fr_ny_snap_bbce_tier_b_150fpl"
+  ],
+  "title": "New York SNAP - BBCE Tier B Gross Income Test (150% FPL; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06)",
+  "statement": "New York SNAP - BBCE Tier B Gross Income Test (150% FPL; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06)",
+  "program": "snap",
+  "jurisdiction": "NY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                150,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2(j); 7 CFR 273.9; NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/gis/2026/26DC045.pdf",
+          "quote": "SNAP households with earned income that do not contain a household member that is sanctioned or disqualified for an IPV, failure to comply with work rules or voluntary job quit, that do not contain an aged or disabled member, and that do not pay out-of-pocket dependent care costs, must pass the 150% FPL gross income test.",
+          "quote_sha256": "30b4fff12d24103b7bfc8c888e42de9168b7ad23edc3b425b07c156c6e082120"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New York SNAP - BBCE Tier B Gross Income Test (150% FPL; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06)",
+      "notes": "New York SNAP BBCE Tier B: households with earned income but without an elderly member (60+), disabled member, or dependent child must not exceed 150% of the Federal Poverty Level in gross monthly income. NY statewide BBCE waiver (7 CFR 273.2(j); OTDA 16-ADM-06) covers all 62 counties. Tier B applies when any household member has earned income and no Tier A status markers are present. The resource test is waived under BBCE for Tier B households. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 150 x federalPovertyLevel. Workbook source file: ny.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 65, id fr_ny_snap_bbce_tier_b_150fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 268 (fr_ny_snap_bbce_tier_b_150fpl)"
+    }
+  ]
+}

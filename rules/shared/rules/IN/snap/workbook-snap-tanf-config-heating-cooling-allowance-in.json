@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.heating-cooling-allowance.in",
+  "former_ids": [
+    "workbook.snap_tanf_config.heating_cooling_allowance.in"
+  ],
+  "title": "Indiana heating cooling allowance",
+  "statement": "Indiana heating cooling allowance",
+  "program": "snap",
+  "jurisdiction": "IN",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 37500,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 4, column heatingCoolingAllowance (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Indiana heating cooling allowance",
+      "notes": "Indiana uses Broad-Based Cat-El at 130% FPL gross test. FSSA administers SNAP. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $486 (HCSUA column, FY 2026). Quote: \"FY 2026 Standard Utility Allowances (SUA) by State ... Effective October 1, 2025 - September 30, 2026 ... State | HCSUA | BUA/LUA | Electricity | Gas and Fuel | Water | Sewage | Trash | Phone | SMD Offset ... Indiana | 486 | 283 | 62 | 62 | 62 | 62 | 62 | 36 | 0\" (https://www.fna.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 825, id workbook.snap_tanf_config.heating_cooling_allowance.in"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 4, column heatingCoolingAllowance"
+    }
+  ]
+}

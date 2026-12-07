@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.tanf-adapter.max-benefit-monthly.ut",
+  "former_ids": [
+    "workbook.tanf_adapter.max_benefit_monthly.ut"
+  ],
+  "title": "UT TANF: benefitMax",
+  "statement": "UT TANF: benefitMax",
+  "program": "tanf",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 47400,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 5, column benefitMax (no citation in the source row)",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/customereducation/services/financialhelp/family/qualify.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "UT TANF: benefitMax",
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $662 for a household of 3. Quote: \"|3 |$1050 |$662.00 |\" (https://jobs.utah.gov/customereducation/services/financialhelp/family/qualify.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 792, id workbook.tanf_adapter.max_benefit_monthly.ut"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_adapter_multi_state_tanf_specs",
+      "locator": "row 5, column benefitMax"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ssi-redetermination",
+  "former_ids": [
+    "ontology.ssi_redetermination"
+  ],
+  "title": "SSA shall periodically redetermine eligibility and payment amounts for SSI recipients to ensure continued accuracy of income, resources, and living arrangements",
+  "statement": "SSA shall periodically redetermine eligibility and payment amounts for SSI recipients to ensure continued accuracy of income, resources, and living arrangements",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "redetermination_completed",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "redetermination_due",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ssi_redetermination_current",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "redetermination_due"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "redetermination_completed"
+                    }
+                  ]
+                },
+                {
+                  "fact": "ssi_redetermination_current"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.204",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.204#p-416.204(b)(1)",
+          "quote": "(1) We redetermine your eligibility on a scheduled basis at periodic intervals.",
+          "quote_sha256": "c862a3b904df6fefaa12843f31cb465911342c41e608bdf51d8dc7188ea0e7c3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSA shall periodically redetermine eligibility and payment amounts for SSI recipients to ensure continued accuracy of income, resources, and living arrangements",
+      "notes": "SSA shall periodically redetermine eligibility and payment amounts for SSI recipients to ensure continued accuracy of income, resources, and living arrangements Decides: ssi_redetermination_current. Modality: obligation; domain: process. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 22, id ontology.ssi_redetermination"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 69 (ssi_redetermination)"
+    }
+  ]
+}

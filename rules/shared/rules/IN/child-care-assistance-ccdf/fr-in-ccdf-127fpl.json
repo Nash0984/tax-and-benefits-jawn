@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-in-ccdf-127fpl",
+  "former_ids": [
+    "fr_in_ccdf_127fpl"
+  ],
+  "title": "IN CCDF Income Test - 127% FPL (Indiana CCDF State Plan; 470 IAC 3-4.7)",
+  "statement": "IN CCDF Income Test - 127% FPL (Indiana CCDF State Plan; 470 IAC 3-4.7)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "IN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                127,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "470 IAC 3-4.7; IC Sec. 12-17.2-2; Indiana CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://secure.in.gov/fssa/carefinder/child-care-vouchers"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "IN CCDF Income Test - 127% FPL (Indiana CCDF State Plan; 470 IAC 3-4.7)",
+      "notes": "Indiana Child Care Assistance Program (CCDF): household gross monthly income must not exceed 127% of the Federal Poverty Level for the household size. Indiana uses 127% FPL - among the more restrictive CCDF income thresholds nationally. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 127 x federalPovertyLevel. Activity requirement: employment, job search, school, or training (IC Sec. 12-17.2-4-1). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 135% FPL. Quote: \"A family's gross monthly income before taxes and deductions must be at or below 135% of the federal poverty level.\" (https://secure.in.gov/fssa/carefinder/child-care-vouchers). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 8, id fr_in_ccdf_127fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 179 (fr_in_ccdf_127fpl)"
+    }
+  ]
+}

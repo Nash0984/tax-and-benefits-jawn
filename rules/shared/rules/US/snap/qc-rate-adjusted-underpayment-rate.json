@@ -1,0 +1,133 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.rate.adjusted-underpayment-rate",
+  "former_ids": [
+    "qc.rate.adjusted_underpayment_rate"
+  ],
+  "title": "Adjusted regressed underpayment rate r2'' = r2' + 2(1 - C) S2 (r2'' = r2' if sample fully completed)",
+  "statement": "Adjusted regressed underpayment rate r2'' = r2' + 2(1 - C) S2 (r2'' = r2' if sample fully completed)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "percent",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.C_completion_decimal",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.S2_underpayment_std_error",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.r2_regressed_underpayment_rate",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.sample_completion_pct",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "v.sample_completion_pct"
+                },
+                {
+                  "ref": "qc.rate.completion_adjust_threshold"
+                }
+              ]
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "fact": "v.r2_regressed_underpayment_rate"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    2,
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            1,
+                            {
+                              "fact": "v.C_completion_decimal"
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "v.S2_underpayment_std_error"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "v.r2_regressed_underpayment_rate"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(b)(2)(iii)(B)",
+          "role": "sets",
+          "quote": "r 2 ″ = r 2 ′ + 2(1− C ) S 2",
+          "quote_sha256": "c8931d720813128be1e45002a4d447e887e33058656de08e15eccf79ed210d96"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Adjusted regressed underpayment rate r2'' = r2' + 2(1 - C) S2 (r2'' = r2' if sample fully completed)",
+      "notes": "Same conventions as the overpayment adjustment."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 12, id qc.rate.adjusted_underpayment_rate"
+    }
+  ]
+}

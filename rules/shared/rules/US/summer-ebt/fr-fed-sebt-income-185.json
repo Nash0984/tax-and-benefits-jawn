@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-sebt-income-185",
+  "former_ids": [
+    "fr_fed_sebt_income_185"
+  ],
+  "title": "Summer EBT (SUN Bucks) Income Test - 185% FPL",
+  "statement": "Summer EBT (SUN Bucks) Income Test - 185% FPL",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                185,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1762; Pub. L. 117-328 Sec. 502(c); 7 CFR 246.7(d)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-292.5",
+          "quote": "Summer EBT eligibility is based on the eligibility standards for the NSLP/SBP, which includes children who are income eligible for free or reduced-price school meals based on the Income Eligibility Guidelines published by the Department by notice in the Federal Register and in accordance with the household size and income standards for free and reduced price school meals, and children who are categorically eligible, as defined in Sec. 292.2.",
+          "quote_sha256": "f206afce442fc29ec5122218e143ca9f1798e157be5dd97b9dead0a0fb712268"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Summer EBT (SUN Bucks) Income Test - 185% FPL",
+      "notes": "Summer Electronic Benefits Transfer: household gross income must not exceed 185% FPL OR household participates in SNAP, Medicaid, or TANF (categorical eligibility). Benefit: $40/child per summer month (June-August). Eligibility includes school-age children ages 6-18 enrolled in NSLP-participating schools. Pub. L. 117-328 Sec. 502(c) (Consolidated Appropriations Act, 2023) made SEBT permanent; 42 U.S.C. Sec. 1762. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/summer-ebt.json",
+      "locator": "record 0, id fr_fed_sebt_income_185"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 123 (fr_fed_sebt_income_185)"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.variance-excl.save-verification",
+  "former_ids": [
+    "qc.variance_excl.save_verification"
+  ],
+  "title": "Variance excluded: alien documentation verified through SAVE with the required proof",
+  "statement": "Variance excluded: alien documentation verified through SAVE with the required proof",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.based_on_save_verification",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.state_gave_name_status_and_verification_number_or_g845",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.state_used_save_properly",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.based_on_save_verification"
+            },
+            {
+              "fact": "v.state_used_save_properly"
+            },
+            {
+              "fact": "v.state_gave_name_status_and_verification_number_or_g845"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.12(d)(2)(vi)(A)",
+          "role": "sets",
+          "quote": "A variance based on a verification of alien documentation by INS",
+          "quote_sha256": "363d50266705430150bc88e502e71a80fddca61342b6e4ac8a990bb8e1773d4c"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance excluded: alien documentation verified through SAVE with the required proof",
+      "notes": "Value is true when the variance is excluded from the error analysis."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 25, id qc.variance_excl.save_verification"
+    }
+  ]
+}

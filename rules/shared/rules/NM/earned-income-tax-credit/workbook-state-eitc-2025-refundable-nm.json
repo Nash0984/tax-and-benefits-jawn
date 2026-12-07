@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.state-eitc.2025.refundable.nm",
+  "former_ids": [
+    "workbook.state_eitc.2025.refundable.nm"
+  ],
+  "title": "NM EITC TY2025: isRefundable",
+  "statement": "NM EITC TY2025: isRefundable",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "NM",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "NMSA Sec. 7-2-18.15",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit",
+          "quote": "|New Mexico |Working Family Credit |TY 2025 |25 percent |Yes |",
+          "quote_sha256": "f66ac840f46dce96c50909c50dd867aee18b24c45558276f147b86f6db500105"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NM EITC TY2025: isRefundable",
+      "notes": "notes: New Mexico: 25% of federal EITC, fully refundable.. Workbook source file: stateEitcTables.ts."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 49, id workbook.state_eitc.2025.refundable.nm"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction EITC Table",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_eitc_table",
+      "locator": "row 10, column isRefundable"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ssi-disability-requirement",
+  "former_ids": [
+    "ontology.ssi_disability_requirement"
+  ],
+  "title": "SSI disability requires inability to engage in substantial gainful activity (SGA) due to a medically determinable physical or mental impairment expected to last at least 12 months or result in death",
+  "statement": "SSI disability requires inability to engage in substantial gainful activity (SGA) due to a medically determinable physical or mental impairment expected to last at least 12 months or result in death",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "impairment_duration",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medically_determinable_impairment",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "sga_earnings",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ssi_disability_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "terminal_prognosis",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "medically_determinable_impairment"
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "impairment_duration"
+                            },
+                            12
+                          ]
+                        },
+                        {
+                          "fact": "terminal_prognosis"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "sga_earnings"
+                        },
+                        159000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "ssi_disability_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.901; 42 USC 1382c(a)(3)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.905#p-416.905(a)",
+          "quote": "The law defines disability as the inability to do any substantial gainful activity by reason of any medically determinable physical or mental impairment which can be expected to result in death or which has lasted or can be expected to last for a continuous period of not less than 12 months.",
+          "quote_sha256": "60d5b3cb72d6accdf2b0e8b83a290d8f64dc745c7c194c6b31473fcc707738ef"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI disability requires inability to engage in substantial gainful activity (SGA) due to a medically determinable physical or mental impairment expected to last at least 12 months or result in death",
+      "notes": "SSI disability requires inability to engage in substantial gainful activity (SGA) due to a medically determinable physical or mental impairment expected to last at least 12 months or result in death Decides: ssi_disability_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 28, id ontology.ssi_disability_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 273 (ssi_disability_requirement)"
+    }
+  ]
+}

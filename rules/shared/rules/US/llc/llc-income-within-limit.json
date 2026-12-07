@@ -1,0 +1,282 @@
+{
+  "format": "rule-record/1",
+  "id": "llc.income-within-limit",
+  "former_ids": [
+    "llc.income_within_limit"
+  ],
+  "title": "Lifetime Learning Credit filing status and income limit",
+  "description": "Checks permitted filing status and the tax-year-specific upper income boundary; does not decide full credit eligibility or calculate credit amount.",
+  "statement": "Checks permitted filing status and the tax-year-specific upper income boundary; does not decide full credit eligibility or calculate credit amount.",
+  "program": "llc",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "annualMAGI",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "filingStatus",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filingStatus"
+                    },
+                    "single"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filingStatus"
+                    },
+                    "head_of_household"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filingStatus"
+                    },
+                    "qualifying_surviving_spouse"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filingStatus"
+                    },
+                    "married_joint"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "annualMAGI"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filingStatus"
+                        },
+                        "married_joint"
+                      ]
+                    },
+                    {
+                      "ref": "education_credit.income_phaseout.joint_end"
+                    },
+                    {
+                      "ref": "education_credit.income_phaseout.single_end"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Instructions for Form 8863 (2024), Who Can Take the Credit and Phaseout of MAGI; 26 U.S.C. § 25A(d)(2)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-prior/i8863--2024.pdf",
+          "quote": "The amount of your credit is gradually reduced (phased out) if your MAGI is between $80,000 and $90,000 ($160,000 and $180,000 if you file a joint return). You cannot claim a credit if your MAGI is $90,000 or more ($180,000 or more if you file a joint return).",
+          "quote_sha256": "430c3e0638384bd365e13918c9291334a2cdced3c7fb788c57d04a67275140bd"
+        },
+        {
+          "citation": "Internal Revenue Service, Instructions for Form 8863 (2024)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "irs-i8863-2024",
+          "document_type": "guidance",
+          "retrieved_at": "2026-12-05",
+          "reviewed_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session); text read from irs.gov 2026-12-05",
+          "role_note": "The IRS form instructions state the modified adjusted gross income range over which the education credits phase out.",
+          "url": "https://www.irs.gov/pub/irs-prior/i8863--2024.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session); text read from irs.gov 2026-12-05",
+        "verified_at": "2026-12-05"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session); text read from irs.gov 2026-12-05",
+        "at": "2026-12-05",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Lifetime Learning Credit filing status and income limit",
+      "notes": "Applies only to the income-limit element. Married filing separately is excluded; single, head of household, and qualifying surviving spouse use the non-joint threshold. The upper boundary is exclusive."
+    },
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filingStatus"
+                    },
+                    "single"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filingStatus"
+                    },
+                    "head_of_household"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filingStatus"
+                    },
+                    "qualifying_surviving_spouse"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filingStatus"
+                    },
+                    "married_joint"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "annualMAGI"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filingStatus"
+                        },
+                        "married_joint"
+                      ]
+                    },
+                    {
+                      "ref": "education_credit.income_phaseout.joint_end"
+                    },
+                    {
+                      "ref": "education_credit.income_phaseout.single_end"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Instructions for Form 8863 (2025), Who Can Take the Credit and Phaseout of MAGI; 26 U.S.C. § 25A(d)(2)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-prior/i8863--2025.pdf",
+          "quote": "The amount of your credit is gradually reduced (phased out) if your MAGI is between $80,000 and $90,000 ($160,000 and $180,000 if you file a joint return). You cannot claim a credit if your MAGI is $90,000 or more ($180,000 or more if you file a joint return).",
+          "quote_sha256": "430c3e0638384bd365e13918c9291334a2cdced3c7fb788c57d04a67275140bd"
+        },
+        {
+          "citation": "Internal Revenue Service, Instructions for Form 8863 (2025)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "irs-i8863-2025",
+          "document_type": "guidance",
+          "retrieved_at": "2026-12-05",
+          "reviewed_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session); text read from irs.gov 2026-12-05",
+          "role_note": "The IRS form instructions state the modified adjusted gross income range over which the education credits phase out.",
+          "url": "https://www.irs.gov/pub/irs-prior/i8863--2025.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session); text read from irs.gov 2026-12-05",
+        "verified_at": "2026-12-05"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session); text read from irs.gov 2026-12-05",
+        "at": "2026-12-05",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Lifetime Learning Credit filing status and income limit",
+      "notes": "Applies only to the income-limit element. Married filing separately is excluded; single, head of household, and qualifying surviving spouse use the non-joint threshold. The upper boundary is exclusive."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/education-credits.json",
+      "locator": "record 12, id llc.income_within_limit"
+    },
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/education-credits.json",
+      "locator": "record 14, id llc.income_within_limit"
+    },
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "seedEducationCreditConfig",
+      "locator": "artifacts/jawn-iee/source/api/db/seeds/seedEducationCreditConfig.ts#ROWS[TY2024]"
+    },
+    {
+      "repository": "Nash0984/jawnarch",
+      "path": "seedEducationCreditConfig",
+      "locator": "artifacts/jawn-iee/source/api/db/seeds/seedEducationCreditConfig.ts#ROWS[TY2025]"
+    }
+  ]
+}

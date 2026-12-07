@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.negative.not-subject-extra-reasons",
+  "former_ids": [
+    "qc.negative.not_subject_extra_reasons"
+  ],
+  "title": "Negative case not subject to review: dropped by oversampling correction or listed incorrectly in the negative frame",
+  "statement": "Negative case not subject to review: dropped by oversampling correction or listed incorrectly in the negative frame",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.dropped_oversampling_correction",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.listed_incorrectly_in_negative_frame",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "v.dropped_oversampling_correction"
+            },
+            {
+              "fact": "v.listed_incorrectly_in_negative_frame"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.13(e)(2)",
+          "role": "sets",
+          "quote": "A household which was dropped as a result of a correction for oversampling; (ii) A household which was listed incorrectly in the negative frame.",
+          "quote_sha256": "99f298cb6811fca03b1d45311afda6d0242e78d938c6a1d9de05b0a7716e15f2"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Negative case not subject to review: dropped by oversampling correction or listed incorrectly in the negative frame",
+      "notes": "These are in addition to the 275.11(f)(2) reasons."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 37, id qc.negative.not_subject_extra_reasons"
+    }
+  ]
+}

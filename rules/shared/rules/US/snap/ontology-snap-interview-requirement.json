@@ -1,0 +1,114 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.snap-interview-requirement",
+  "former_ids": [
+    "ontology.snap_interview_requirement"
+  ],
+  "title": "An interview shall be conducted for all initial applications and recertifications, either in-person, by telephone, or by video conferencing",
+  "statement": "An interview shall be conducted for all initial applications and recertifications, either in-person, by telephone, or by video conferencing",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "initial_application",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "interview_completed",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "recertification",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_interview_requirement_met",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "initial_application"
+                    },
+                    {
+                      "fact": "recertification"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "interview_completed"
+                    }
+                  ]
+                },
+                {
+                  "fact": "snap_interview_requirement_met"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2(e)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(e)",
+          "quote": "(e) Interviews. (1) Except for households certified for longer than 12 months, and except as provided in paragraph (e)(2) of this section, households must have a face-to-face interview with an eligibility worker at initial certification and at least once every 12 months thereafter. ... (2) The State agency may use a telephone interview instead of the face-to-face interview",
+          "quote_sha256": "94ad5bfbd1e6772d8970564a399c8dd1582f64ef48fe416d852f67b2199d4d21"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "An interview shall be conducted for all initial applications and recertifications, either in-person, by telephone, or by video conferencing",
+      "notes": "An interview shall be conducted for all initial applications and recertifications, either in-person, by telephone, or by video conferencing Decides: snap_interview_requirement_met. Modality: obligation; domain: process. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 165, id ontology.snap_interview_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 26 (snap_interview_requirement)"
+    }
+  ]
+}

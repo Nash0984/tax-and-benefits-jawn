@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ga-tanf-income-17fpl",
+  "former_ids": [
+    "fr_ga_tanf_income_17fpl"
+  ],
+  "title": "Georgia TANF - Gross Income Screen (17% FPL; Georgia DFCS Policy Manual Sec. 2400)",
+  "statement": "Georgia TANF - Gross Income Screen (17% FPL; Georgia DFCS Policy Manual Sec. 2400)",
+  "program": "tanf",
+  "jurisdiction": "GA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                17,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "OCGA Sec. 49-4-185; Georgia DFCS Policy Manual Sec. 2400; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/1605/"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Georgia TANF - Gross Income Screen (17% FPL; Georgia DFCS Policy Manual Sec. 2400)",
+      "notes": "Georgia TANF initial eligibility categorical screen: gross monthly income must not exceed 17% of the Federal Poverty Level - one of the most restrictive TANF income limits nationally. The need standard computation follows DFCS Policy Manual Chapter 2400. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 17 x federalPovertyLevel. Workbook source file: ga.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross countable income <= Gross Income Ceiling ($784 for 3, about 34% of 2026 FPL); net countable income < Standard of Need ($424 for 3, about 19% FPL); family maximum $280 (Appendix A, March 2026).. Quote: \"The AU's gross countable income must be equal to or less than the GIC for the AU size. ... The AU's net countable income must be less than the SON for the AU size.\" (https://pamms.dhs.ga.gov/dfcs/tanf/1605/). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 20, id fr_ga_tanf_income_17fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 148 (fr_ga_tanf_income_17fpl)"
+    }
+  ]
+}

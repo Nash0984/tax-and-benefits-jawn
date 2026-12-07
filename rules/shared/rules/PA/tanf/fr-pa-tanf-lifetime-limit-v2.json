@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-pa-tanf-lifetime-limit.v2",
+  "former_ids": [
+    "fr_pa_tanf_lifetime_limit.v2"
+  ],
+  "title": "Pennsylvania TANF - 60-Month Lifetime Limit (55 Pa. Code Sec. 153.44)",
+  "statement": "Pennsylvania TANF - 60-Month Lifetime Limit (55 Pa. Code Sec. 153.44)",
+  "program": "tanf",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 153.44; 62 Pa. Stat. Sec. 432.17; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter141/s141.41.html",
+          "quote": "An eligible family may receive TANF assistance for a maximum of 60 months subject to the following conditions and exceptions",
+          "quote_sha256": "2e5b22e9a1507e138c80cb75c671121e4002732587be64570953982331660177"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania TANF - 60-Month Lifetime Limit (55 Pa. Code Sec. 153.44)",
+      "notes": "Pennsylvania TANF (Cash Assistance) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling. Pennsylvania does not provide a state-funded extension beyond 60 months for TANF-funded families. Workbook source file: pa.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 58, id fr_pa_tanf_lifetime_limit.v2"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 302 (fr_pa_tanf_lifetime_limit)"
+    }
+  ]
+}

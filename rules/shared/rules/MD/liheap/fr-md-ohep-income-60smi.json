@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-md-ohep-income-60smi",
+  "former_ids": [
+    "fr_md_ohep_income_60smi"
+  ],
+  "title": "Maryland OHEP - 60% State Median Income Test (COMAR 07.01.10.07)",
+  "statement": "Maryland OHEP - 60% State Median Income Test (COMAR 07.01.10.07)",
+  "program": "liheap",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "grossIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smiMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "grossIncomeCents"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "smiMonthlyCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "COMAR 07.01.10.07; Md. Code, Human Services Sec. 5-514; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland OHEP - 60% State Median Income Test (COMAR 07.01.10.07)",
+      "notes": "Maryland OHEP gross monthly income must not exceed 60% of the CY2025 State Median Income (SMI) for the household size. The Z3 integer cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x grossIncomeCents <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider using the national CCDF CY2025 table (SMI_CY2025_MONTHLY_DOLLARS). Workbook source file: md.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 200% FPL for households of 1-10 (MEAP and EUSP, FY27); 60% SMI applies to MEAP only for households of 11+. Quote: \"FY27 OHEP Income Guidelines EUSP and MEAP Guidelines - 200% FPL ... 200 degrees /t the Federal Poverty Level exceeds 60% of state med income for households of 11 or more. Therefore ME eligibility for households of 11 or more is determim based on 60% State Median Income below.\" (http://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 18, id fr_md_ohep_income_60smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 231 (fr_md_ohep_income_60smi)"
+    }
+  ]
+}

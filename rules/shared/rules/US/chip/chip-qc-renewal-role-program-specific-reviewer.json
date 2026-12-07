@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.qc.renewal.role.program-specific-reviewer",
+  "former_ids": [
+    "chip.qc.renewal.role.program_specific_reviewer"
+  ],
+  "title": "Separate CHIP program-specific eligibility review conducted by an impartial reviewer",
+  "statement": "Separate CHIP program-specific eligibility review conducted by an impartial reviewer",
+  "program": "chip",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "independent_reviewer",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-06-03"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "independent_reviewer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR §§ 457.1120(a)(1), 457.1140(a), and 457.1150(a), June 3, 2024 edition",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-457.1150",
+          "quote": "must be conducted by a person or entity who has not been directly involved in the matter under review.",
+          "quote_sha256": "01bc40662f665302fb9be23f2aad9da9f2e0a1826298fac77b6c73f28d56cb00"
+        },
+        {
+          "citation": "42 CFR § 457.1150(a)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "ecfr-457-1150-2024-06-03",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Requires an impartial reviewer for program-specific eligibility or enrollment reviews.",
+          "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-457.1150",
+          "document_sha256": "23c83d460ca7e29bd33ad5c4a5846a8aab1146682cc4c9b47725e912af197453"
+        },
+        {
+          "citation": "42 CFR § 457.1120(a)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "ecfr-457-1120-2024-06-03",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Distinguishes the program-specific and statewide-standard review pathways.",
+          "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-457.1120",
+          "document_sha256": "5d0e9e7337ef350b60fbb999a393695a3544ee53e3c1bfc503fd30890cfb46ec"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Separate CHIP program-specific eligibility review conducted by an impartial reviewer",
+      "notes": "Applies only when the separate CHIP plan uses the program-specific review option. Does not apply this standard to statewide-standard review; that process requires its own governing authority. This encoded edition starts June 3, 2024; the requirement predates that date."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 19, id chip.qc.renewal.role.program_specific_reviewer"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ma-snap-gross-income-200fpl",
+  "former_ids": [
+    "fr_ma_snap_gross_income_200fpl"
+  ],
+  "title": "Massachusetts SNAP - Gross Income Test (200% FPL BBCE; 106 CMR 364.400)",
+  "statement": "Massachusetts SNAP - Gross Income Test (200% FPL BBCE; 106 CMR 364.400)",
+  "program": "snap",
+  "jurisdiction": "MA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                200,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "106 CMR 364.400; M.G.L. c. 18, Sec. 2; 7 CFR 273.10(e)(1)(i)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Massachusetts |All households are eligible (brochure) |No limit on assets |200%",
+          "quote_sha256": "3e730f0e9c301107c06bd059a0b836af0d03ac33526d81daaf03b4fc70b3a451"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Massachusetts SNAP - Gross Income Test (200% FPL BBCE; 106 CMR 364.400)",
+      "notes": "Massachusetts SNAP gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 200% of the Federal Poverty Level. Massachusetts expanded the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: ma.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 45, id fr_ma_snap_gross_income_200fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 216 (fr_ma_snap_gross_income_200fpl)"
+    }
+  ]
+}

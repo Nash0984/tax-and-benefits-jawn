@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.de.resource-limit-elderly-disabled",
+  "former_ids": [
+    "snap.state.de.resource_limit_elderly_disabled"
+  ],
+  "title": "Delaware regulation: resource limit, household with a member aged 60 or over or disabled",
+  "statement": "Delaware regulation: resource limit, household with a member aged 60 or over or disabled",
+  "program": "snap",
+  "jurisdiction": "DE",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "bounded_by": "snap.param.resource-limit-ed",
+  "versions": [
+    {
+      "effective": {
+        "from": "2008-10-01"
+      },
+      "status": "retired",
+      "value": 300000,
+      "legal_basis": [
+        {
+          "citation": "DSSM 9045",
+          "role": "sets",
+          "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+          "quote": "such resources will not exceed $3,000",
+          "quote_sha256": "15023f2a51138ddf96251b037b10336c0c4171d81593ef982668f77897c149fe"
+        },
+        {
+          "citation": "DSSM 9000",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "de-dssm-9000",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+          "role_note": "The State manual prints its own resource limit for households with an elderly or disabled member",
+          "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+          "document_sha256": "4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Delaware regulation: resource limit, household with a member aged 60 or over or disabled",
+      "notes": "The 2004-07-01 date used before was wrong: it came from an unrelated order (8 DE Reg 113, certification period length, effective 2004-07-10). NO PROVEN ADOPTION DATE. 2008-10-01 is the date federal indexing began (7 CFR 273.8(b)); used only as the date the printed figure stopped matching federal law, not as an adoption date. CONFLICT, not used by the engine (status draft); see the general-household rule. Retired 2026-12-05: Delaware uses the higher federal figure held in snap.param.resource_limit_ed, which the engine reads. The printed figure stays here as evidence of what the manual says. Approved by Graham O'Neill 2026-12-05 (rule-change approval given in session)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-de.json",
+      "locator": "record 6, id snap.state.de.resource_limit_elderly_disabled"
+    }
+  ]
+}

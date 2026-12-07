@@ -1,0 +1,97 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ssi-ism-one-third-reduction",
+  "former_ids": [
+    "ontology.ssi_ism_one_third_reduction"
+  ],
+  "title": "When an SSI recipient lives in another household and receives in-kind support and maintenance (ISM) for food AND shelter, the FBR is reduced by one-third (the Value of the One-Third Reduction rule, VT",
+  "statement": "When an SSI recipient lives in another household and receives in-kind support and maintenance (ISM) for food AND shelter, the FBR is reduced by one-third (the Value of the One-Third Reduction rule, VT",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "lives_in_another_household",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "receives_ism_food_shelter",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ssi_vtr_reduction_applies",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "lives_in_another_household"
+                    },
+                    {
+                      "fact": "receives_ism_food_shelter"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "ssi_vtr_reduction_applies"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.1131; 42 USC 1382a(a)(2)(A)",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title16b/1612.htm",
+          "quote": "in the case of any individual (and his eligible spouse, if any) living in another person's household and receiving support and maintenance in kind from such person, the dollar amounts otherwise applicable to such individual (and spouse) as specified in subsections (a) and (b) of section 1611 shall be reduced by 33 1/3 percent",
+          "quote_sha256": "49a5c14d58f2374528a05cd74a0be8ffc49b8b22cba9fd1ff7e29038d200c4f8"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "When an SSI recipient lives in another household and receives in-kind support and maintenance (ISM) for food AND shelter, the FBR is reduced by one-third (the Value of the One-Third Reduction rule, VT",
+      "notes": "When an SSI recipient lives in another household and receives in-kind support and maintenance (ISM) for food AND shelter, the FBR is reduced by one-third (the Value of the One-Third Reduction rule, VTR) Decides: ssi_vtr_applies. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 27, id ontology.ssi_ism_one_third_reduction"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 270 (ssi_ism_one_third_reduction)"
+    }
+  ]
+}

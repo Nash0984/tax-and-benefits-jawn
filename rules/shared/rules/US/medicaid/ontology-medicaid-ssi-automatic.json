@@ -1,0 +1,85 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.medicaid-ssi-automatic",
+  "former_ids": [
+    "ontology.medicaid_ssi_automatic"
+  ],
+  "title": "SSI recipients are automatically eligible for Medicaid in most states",
+  "statement": "SSI recipients are automatically eligible for Medicaid in most states",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "medicaid_ssi_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ssi_recipient",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "ssi_recipient"
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_ssi_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.120",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.120",
+          "quote": "Except as allowed under Sec. 435.121, the agency must provide Medicaid to aged, blind, and disabled individuals or couples who are receiving or are deemed to be receiving SSI.",
+          "quote_sha256": "d9d3cf8ff5b76015caa83cd29a8a52737da6cf882f613913c30f599f71429195"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI recipients are automatically eligible for Medicaid in most states",
+      "notes": "SSI recipients are automatically eligible for Medicaid in most states Decides: medicaid_ssi_eligible. Modality: obligation; domain: disability. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 51, id ontology.medicaid_ssi_automatic"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 31 (medicaid_ssi_automatic)"
+    }
+  ]
+}

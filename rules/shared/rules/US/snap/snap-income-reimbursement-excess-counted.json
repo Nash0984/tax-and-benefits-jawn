@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.reimbursement-excess-counted",
+  "former_ids": [
+    "snap.income.reimbursement_excess_counted"
+  ],
+  "title": "A reimbursement is excluded only up to actual expenses; the excess, and any reimbursement for normal living expenses, counts as income",
+  "statement": "A reimbursement is excluded only up to actual expenses; the excess, and any reimbursement for normal living expenses, counts as income",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "inc.for_identified_nonliving_expense",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "inc.is_reimbursement",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "inc.used_for_purpose",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "inc.is_reimbursement"
+            },
+            {
+              "fact": "inc.for_identified_nonliving_expense"
+            },
+            {
+              "fact": "inc.used_for_purpose"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(c)(5)",
+          "role": "sets",
+          "quote": "The amount by which a reimbursement exceeds the actual incurred expense shall be counted as income",
+          "quote_sha256": "0ebd799fbd9e8fe37b7c5a89585976bb6b86082224ad03257188e2828146e49f"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "A reimbursement is excluded only up to actual expenses; the excess, and any reimbursement for normal living expenses, counts as income",
+      "notes": "Value is true when the reimbursement is excludable (up to actual expense). Reimbursements for rent, mortgage, personal clothing or food eaten at home are a gain or benefit."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 120, id snap.income.reimbursement_excess_counted"
+    }
+  ]
+}

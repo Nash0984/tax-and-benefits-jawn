@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.eitc-ty2025-thresholds.married-filing-jointly.2.phase-out-start.us",
+  "former_ids": [
+    "workbook.eitc_ty2025_thresholds.married_filing_jointly.2.phase_out_start.us"
+  ],
+  "title": "Federal EITC TY2025, married_filing_jointly, 2 children: phase_out_start",
+  "statement": "Federal EITC TY2025, married_filing_jointly, 2 children: phase_out_start",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 3047000,
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 32(b) and (i); Rev. Proc. 2024-40, 2024-45 I.R.B. 1100, section 2.06",
+          "role": "sets",
+          "url": "https://www.irs.gov/irb/2024-45_IRB",
+          "quote": "For taxable years beginning in 2025, the following amounts are used to determine the earned income credit under Sec. 32(b).",
+          "quote_sha256": "d4b08da53c143ec043f283b5f121a796f0f4ffc7a564cebf57277e080c36dd99"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      },
+      "title": "Federal EITC TY2025, married_filing_jointly, 2 children: phase_out_start",
+      "notes": "Changed to the official tax year 2025 figure (official yearly figures 2026-12-06); the workbook row had $30,621. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. Proof task, 2026-12-06: the source differs. Source: $30,470 (column Two). Quote: \"...Number of Qualifying Children Item One Two Three or More None Threshold Phaseout Amount (Married Filing Jointly) $30,470 $30,470 $30,470 $17,730...\" (https://www.irs.gov/pub/irs-drop/rp-24-40.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 287, id workbook.eitc_ty2025_thresholds.married_filing_jointly.2.phase_out_start.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab EITC TY2025 Filing Thresholds",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_eitc_ty2025_filing_thresholds",
+      "locator": "row 16, column phase_out_start"
+    }
+  ]
+}

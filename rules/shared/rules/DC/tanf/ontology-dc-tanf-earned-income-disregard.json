@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.dc-tanf-earned-income-disregard",
+  "former_ids": [
+    "ontology.dc_tanf_earned_income_disregard"
+  ],
+  "title": "DC TANF earned income disregard: first $200 per month plus 50% of remaining earned income is excluded from countable income during initial eligibility period",
+  "statement": "DC TANF earned income disregard: first $200 per month plus 50% of remaining earned income is excluded from countable income during initial eligibility period",
+  "program": "tanf",
+  "jurisdiction": "DC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "countable_earned_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "countable_earned_income"
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "earned_income"
+                    },
+                    200
+                  ]
+                },
+                0.5
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "29 DCMR Sec. 5209; 42 USC 602(a)(7)",
+          "role": "sets",
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DC TANF earned income disregard: first $200 per month plus 50% of remaining earned income is excluded from countable income during initial eligibility period",
+      "notes": "DC TANF earned income disregard: first $200 per month plus 50% of remaining earned income is excluded from countable income during initial eligibility period Decides: tanf_dc_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $160 work expense deduction, then two-thirds of remaining earnings for recipients; applicants get the $160 only. Quote: \"When determining the eligibility of on-going recipients and the level of benefits to which a family is eligible to receive, a $160 work expense deduction is applied and then an additional two thirds of remaining earned income is deducted to compute countable earned income.\" (https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 212, id ontology.dc_tanf_earned_income_disregard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 255 (dc_tanf_earned_income_disregard)"
+    }
+  ]
+}

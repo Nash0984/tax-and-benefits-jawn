@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.l11",
+  "former_ids": [
+    "snap.l11"
+  ],
+  "title": "Line 11: earned income deduction",
+  "description": "Earned income deduction: rounded half up to a whole dollar under 7 CFR 273.10(e)(1)(ii)(A), or to the cent when the State keeps cents under (B)",
+  "statement": "Earned income deduction: rounded half up to a whole dollar under 7 CFR 273.10(e)(1)(ii)(A), or to the cent when the State keeps cents under (B)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "ref": "snap.opt.round_income_to_dollar"
+            },
+            {
+              "op": "pct",
+              "of": {
+                "ref": "snap.l1"
+              },
+              "rate": {
+                "ref": "snap.param.earned_ded_pct"
+              },
+              "mode": "half-up",
+              "step": 100
+            },
+            {
+              "op": "pct",
+              "of": {
+                "ref": "snap.l1"
+              },
+              "rate": {
+                "ref": "snap.param.earned_ded_pct"
+              },
+              "mode": "half-up",
+              "step": 1
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
+          "role": "sets",
+          "quote": "11. Multiply line 1 by 20% and enter result here.",
+          "quote_sha256": "4e7f2c1a4d4c73ed195eb9b1185a50df7f9d0674e1b053051b53ea4779fd6e7c"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Line 11: earned income deduction)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Line 11: earned income deduction",
+      "notes": "Follows snap.opt.round_income_to_dollar, the same option as line 30, so the deduction and net income use one rounding procedure."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 33, id snap.l11"
+    }
+  ]
+}

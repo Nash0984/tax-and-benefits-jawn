@@ -1,0 +1,94 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.liheap-elderly-disabled-priority",
+  "former_ids": [
+    "ontology.liheap_elderly_disabled_priority"
+  ],
+  "title": "Priority shall be given to households with elderly or disabled members",
+  "statement": "Priority shall be given to households with elderly or disabled members",
+  "program": "liheap",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "has_disabled_member",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "has_elderly_member",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liheap_vulnerability_priority",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "has_elderly_member"
+                    },
+                    {
+                      "fact": "has_disabled_member"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "liheap_vulnerability_priority"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 8624(b)(5)(B)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s8624"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Priority shall be given to households with elderly or disabled members",
+      "notes": "Priority shall be given to households with elderly or disabled members Decides: liheap_vulnerability_priority. Modality: permission; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Statute requires outreach to elderly and disabled households (8624(b)(3)); no priority mandate. 8624(b)(5) has no subparagraph (B).. Quote: \"conduct outreach activities designed to assure that eligible households, especially households with elderly individuals or disabled individuals, or both, and households with high home energy burdens, are made aware of the assistance available under this subchapter\" (https://uscode.house.gov/us/usc/t42/s8624). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 32, id ontology.liheap_elderly_disabled_priority"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 72 (liheap_elderly_disabled_priority)"
+    }
+  ]
+}

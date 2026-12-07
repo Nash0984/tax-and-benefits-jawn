@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.counts",
+  "former_ids": [
+    "qc.counts"
+  ],
+  "title": "Variance counts toward the error rate",
+  "description": "Ineligible always counts; otherwise only when strictly above the tolerance threshold",
+  "statement": "Ineligible always counts; otherwise only when strictly above the tolerance threshold",
+  "program": "snap-qc",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "qc.item8"
+                },
+                4
+              ]
+            },
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "ref": "qc.amount"
+                },
+                {
+                  "ref": "snap.param.tolerance"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNA Handbook 310, Section 1212.1 (stored copy; see governing sources)",
+          "role": "sets",
+          "quote": "Errors equal to or below the error threshold level will not be included in the final determination of a State's official error rate.",
+          "quote_sha256": "a0ee957966559c1567f237367b8bc818abb4ac45febdd3d350212d094ee31600"
+        },
+        {
+          "citation": "FNA Handbook 310 (QC PM 26-06, 2026-09-17)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fna-handbook-310-2026",
+          "document_type": "handbook",
+          "retrieved_at": "2026-10-10",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNA Handbook 310, Last Updated October 2026 (QC PM 26-06) sets the procedure recorded in this rule (Variance counts toward the error rate)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "a79af07026cc16d8b9cb52105101a6b7ddabbf045d23163658a906a6f39b1927"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance counts toward the error rate"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 66, id qc.counts"
+    }
+  ]
+}

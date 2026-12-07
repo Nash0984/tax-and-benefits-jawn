@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tx-tanf-work-exempt-disability",
+  "former_ids": [
+    "fr_tx_tanf_work_exempt_disability"
+  ],
+  "title": "Texas TANF - Work Exemption: Certified Disability (1 Tex. Admin. Code Sec. 372.321(c)(1))",
+  "statement": "Texas TANF - Work Exemption: Certified Disability (1 Tex. Admin. Code Sec. 372.321(c)(1))",
+  "program": "tanf",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hasCertifiedDisability",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "hasCertifiedDisability"
+                },
+                0
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "1 Tex. Admin. Code Sec. 372.321(c)(1); 42 USC 607(b)(5)(A)",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/book/export/html/4661",
+          "quote": "A member is exempt from participation if he is one of the following. ... Unable to work due to a mental or physical disability expected to last more than 180 days.",
+          "quote_sha256": "b0cd9336c8100471d42cad6dcb18083d01da510c00907d376c4d9f6155460ff1"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas TANF - Work Exemption: Certified Disability (1 Tex. Admin. Code Sec. 372.321(c)(1))",
+      "notes": "Texas TANF exempts an adult recipient from work-participation requirements when the household has a certified disability on file (documented by a licensed medical professional). Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0, the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 97, id fr_tx_tanf_work_exempt_disability"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 442 (fr_tx_tanf_work_exempt_disability)"
+    }
+  ]
+}

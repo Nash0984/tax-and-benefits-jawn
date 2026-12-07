@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-cross-chip-percent-of-fpl",
+  "former_ids": [
+    "fr_fed_cross_chip_percent_of_fpl"
+  ],
+  "title": "CROSS_ENROLLMENT_CHIP: PercentOfFpl - MAGI Income as % of FPL",
+  "statement": "CROSS_ENROLLMENT_CHIP: PercentOfFpl - MAGI Income as % of FPL",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "percentOfFpl",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "percentOfFpl"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1397bb(b)(1)(B)(i); 42 CFR Sec. 435.1200",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-C/section-457.310",
+          "quote": "(i) Has a household income, as determined in accordance with Sec. 457.315 of this subpart, at or below 200 percent of the Federal poverty level for a family of the size involved;",
+          "quote_sha256": "34e9bb7d5ed0e2eae7c53fafb67abb9b50de1364539bd610d88fdad1033c7a37"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CROSS_ENROLLMENT_CHIP: PercentOfFpl - MAGI Income as % of FPL",
+      "notes": "CHIP boundary: MAGI household income expressed as a percentage of FPL. The routing decision gates on percentOfFpl <= 200 (CHIP income ceiling). Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(B)(i). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cross-program-enrollment.json",
+      "locator": "record 9, id fr_fed_cross_chip_percent_of_fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 63 (fr_fed_cross_chip_percent_of_fpl)"
+    }
+  ]
+}

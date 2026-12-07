@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.liheap-crisis-assistance",
+  "former_ids": [
+    "ontology.liheap_crisis_assistance"
+  ],
+  "title": "States shall provide emergency or crisis assistance to households facing a life-threatening energy situation such as utility shutoff, fuel shortage, or equipment failure",
+  "statement": "States shall provide emergency or crisis assistance to households facing a life-threatening energy situation such as utility shutoff, fuel shortage, or equipment failure",
+  "program": "liheap",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "equipment_failure",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "fuel_shortage",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liheap_crisis_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liheap_income_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "utility_shutoff_pending",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "liheap_income_eligible"
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "fact": "utility_shutoff_pending"
+                        },
+                        {
+                          "fact": "fuel_shortage"
+                        },
+                        {
+                          "fact": "equipment_failure"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "liheap_crisis_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 8623(c)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s8623",
+          "quote": "Of the funds available to each State under subsection (a), a reasonable amount based on data from prior years shall be reserved until March 15 of each program year by each State for energy crisis intervention.",
+          "quote_sha256": "38266c88e93fa835c2442d96e410f48ec5480182dadb4813528be01dcb763e10"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "States shall provide emergency or crisis assistance to households facing a life-threatening energy situation such as utility shutoff, fuel shortage, or equipment failure",
+      "notes": "States shall provide emergency or crisis assistance to households facing a life-threatening energy situation such as utility shutoff, fuel shortage, or equipment failure Decides: liheap_crisis_eligible. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 34, id ontology.liheap_crisis_assistance"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 74 (liheap_crisis_assistance)"
+    }
+  ]
+}

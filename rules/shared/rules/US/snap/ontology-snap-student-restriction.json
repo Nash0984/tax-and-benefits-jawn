@@ -1,0 +1,110 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.snap-student-restriction",
+  "former_ids": [
+    "ontology.snap_student_restriction"
+  ],
+  "title": "An individual who is enrolled at least half-time in an institution of higher education is ineligible unless working at least 20 hours per week or meeting another student exemption",
+  "statement": "An individual who is enrolled at least half-time in an institution of higher education is ineligible unless working at least 20 hours per week or meeting another student exemption",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "has_student_exemption",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "higher_education_student",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_student_ineligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "work_hours",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "higher_education_student"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "work_hours"
+                    },
+                    20
+                  ]
+                },
+                {
+                  "fact": "has_student_exemption"
+                },
+                {
+                  "fact": "snap_student_ineligible"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.5",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.5",
+          "quote": "(a) Applicability. An individual who is enrolled at least half-time in an institution of higher education shall be ineligible to participate in SNAP unless the individual qualifies for one of the exemptions contained in paragraph (b) of this section. ... (5) Be employed for a minimum of 20 hours per week and be paid for such employment",
+          "quote_sha256": "84fac1648b54e945747967ec9e14c1ecc1bdc715e8e30e78016bb371962e7e27"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "An individual who is enrolled at least half-time in an institution of higher education is ineligible unless working at least 20 hours per week or meeting another student exemption",
+      "notes": "An individual who is enrolled at least half-time in an institution of higher education is ineligible unless working at least 20 hours per week or meeting another student exemption Decides: snap_student_eligible. Modality: prohibition; domain: student_status. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 161, id ontology.snap_student_restriction"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 19 (snap_student_restriction)"
+    }
+  ]
+}

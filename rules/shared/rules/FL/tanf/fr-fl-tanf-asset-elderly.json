@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fl-tanf-asset-elderly",
+  "former_ids": [
+    "fr_fl_tanf_asset_elderly"
+  ],
+  "title": "Florida TCA - Asset Test Elderly/Disabled Extension $3,000 (Fla. Stat. Sec. 414.0252(2)(b))",
+  "statement": "Florida TCA - Asset Test Elderly/Disabled Extension $3,000 (Fla. Stat. Sec. 414.0252(2)(b))",
+  "program": "tanf",
+  "jurisdiction": "FL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countableAssets",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "householdHasElderly",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "householdHasElderly"
+                },
+                0
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "countableAssets"
+                },
+                300000
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Stat. Sec. 414.0252(2)(b); Fla. Admin. Code Sec. 65A-4.210(2); 42 USC 608(a)(2)",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Florida TCA - Asset Test Elderly/Disabled Extension $3,000 (Fla. Stat. Sec. 414.0252(2)(b))",
+      "notes": "Florida TCA raises the countable-asset ceiling to $3,000 (300,000 cents) when the household includes an elderly (age 60+) or certified-disabled member. Z3 encodes: if householdHasElderly = 1 then countableAssets must be <= 300,000 cents. When householdHasElderly = 0 the first disjunct is satisfied and no asset constraint fires. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Single $2,000 limit for all families; no $3,000 elderly/disabled limit in Fla. Stat. 414.075.. Quote: \"(1) The maximum allowable resources, including liquid and nonliquid resources, of all members of the family may not exceed $2,000.\" (http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0414/Sections/0414.075.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 94, id fr_fl_tanf_asset_elderly"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 439 (fr_fl_tanf_asset_elderly)"
+    }
+  ]
+}

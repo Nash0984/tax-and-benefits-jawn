@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-pa-tanf-work-exempt-disability",
+  "former_ids": [
+    "fr_pa_tanf_work_exempt_disability"
+  ],
+  "title": "Pennsylvania Cash Assistance - Work Exemption: Certified Disability (55 Pa. Code Sec. 165.43(c)(1))",
+  "statement": "Pennsylvania Cash Assistance - Work Exemption: Certified Disability (55 Pa. Code Sec. 165.43(c)(1))",
+  "program": "tanf",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hasCertifiedDisability",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "hasCertifiedDisability"
+                },
+                0
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 165.43(c)(1); 62 Pa. Stat. Sec. 432.3(a); 42 USC 607(b)(5)(A)",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf",
+          "quote": "To be considered exempt from RESET requirements, recipients must be: ... An individual with a verified physical or mental disability",
+          "quote_sha256": "6b66e5978b71595952a2404c430a4eb721e2f27c4d1e85c92533c7530131244d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania Cash Assistance - Work Exemption: Certified Disability (55 Pa. Code Sec. 165.43(c)(1))",
+      "notes": "Pennsylvania Cash Assistance exempts an adult participant from RESET work requirements when a certified physical or mental disability is documented and verified by PA DHS (55 Pa. Code Sec. 165.43(c)(1)). Disability must be verified via DPW Form PA 1663. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0 the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 82, id fr_pa_tanf_work_exempt_disability"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 425 (fr_pa_tanf_work_exempt_disability)"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tx-tanf-child-only",
+  "former_ids": [
+    "ontology.tx_tanf_child_only"
+  ],
+  "title": "Texas TANF child-only cases provide benefits when the adult caretaker is excluded (ineligible non-citizen, SSI receipt, or sanctioned), and only the children receive assistance",
+  "statement": "Texas TANF child-only cases provide benefits when the adult caretaker is excluded (ineligible non-citizen, SSI receipt, or sanctioned), and only the children receive assistance",
+  "program": "tanf",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "child_members",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "parent_included_in_unit",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_tx_child_only_case",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "parent_included_in_unit"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "child_members"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_tx_child_only_case"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "1 Tex. Admin. Code Sec. 372.301; 42 USC 608(a)(1)",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-110-tanf",
+          "quote": "Temporary Assistance for Needy Families (TANF) Budgetary Allowances Effective Oct. 1, 2026 ... Family Size | Non-Caretaker Cases / Bud Needs (100%) | Non-Caretaker Cases / Rec Needs (25%) | Non-Caretaker Cases / Max Grant ... 3 | $518 | $130 | $267",
+          "quote_sha256": "f301eb6ecbceab7785797e21b77119342742f4db32d9833bf467a6d8ccc1d0c7"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas TANF child-only cases provide benefits when the adult caretaker is excluded (ineligible non-citizen, SSI receipt, or sanctioned), and only the children receive assistance",
+      "notes": "Texas TANF child-only cases provide benefits when the adult caretaker is excluded (ineligible non-citizen, SSI receipt, or sanctioned), and only the children receive assistance Decides: tanf_tx_child_only_case. Modality: permission; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 221, id ontology.tx_tanf_child_only"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 281 (tx_tanf_child_only)"
+    }
+  ]
+}

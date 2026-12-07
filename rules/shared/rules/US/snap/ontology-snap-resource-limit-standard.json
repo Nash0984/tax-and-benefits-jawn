@@ -1,0 +1,130 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.snap-resource-limit-standard",
+  "former_ids": [
+    "ontology.snap_resource_limit_standard"
+  ],
+  "title": "Households may have up to $3000 in countable resources, or $4500 if at least one member is age 60 or older, or is disabled",
+  "statement": "Households may have up to $3000 in countable resources, or $4500 if at least one member is age 60 or older, or is disabled",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "elderly_or_disabled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "resources",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_resource_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "fact": "elderly_or_disabled"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "resources"
+                            },
+                            3000
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "elderly_or_disabled"
+                        },
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "resources"
+                            },
+                            4500
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_resource_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.8(b)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf",
+          "quote": "Table 5: Maximum Asset Limits Household with at All other least 1 member households age 60+ or disabled $4,500 $3,000",
+          "quote_sha256": "441da40cf3b6dbd004444d11fdb1a7ed40c932defc07c2675afcbb42979f7a53"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Households may have up to $3000 in countable resources, or $4500 if at least one member is age 60 or older, or is disabled",
+      "notes": "Households may have up to $3000 in countable resources, or $4500 if at least one member is age 60 or older, or is disabled Decides: snap_resource_eligible. Modality: obligation; domain: resources. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 149, id ontology.snap_resource_limit_standard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 6 (snap_resource_limit_standard)"
+    }
+  ]
+}

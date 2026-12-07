@@ -1,0 +1,105 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.medicaid-magi-household-rules",
+  "former_ids": [
+    "ontology.medicaid_magi_household_rules"
+  ],
+  "title": "For MAGI-based eligibility determinations, household composition is determined using tax filing unit rules: taxpayer, spouse if filing jointly, and claimed dependents",
+  "statement": "For MAGI-based eligibility determinations, household composition is determined using tax filing unit rules: taxpayer, spouse if filing jointly, and claimed dependents",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "filing_jointly",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magi_household_size",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "number_of_dependents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "magi_household_size"
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    1,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "fact": "filing_jointly"
+                        },
+                        1,
+                        0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "fact": "number_of_dependents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.603",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "quote": "In the case of an individual who expects to file a tax return ... and who does not expect to be claimed as a tax dependent by another taxpayer, the household consists of the taxpayer and, subject to paragraph (f)(5) of this section, all persons whom such individual expects to claim as a tax dependent.",
+          "quote_sha256": "24cd80d28a1aa82e8c1da63719bbec72c862737655fb0e33d9d5f728ad412843"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "For MAGI-based eligibility determinations, household composition is determined using tax filing unit rules: taxpayer, spouse if filing jointly, and claimed dependents",
+      "notes": "For MAGI-based eligibility determinations, household composition is determined using tax filing unit rules: taxpayer, spouse if filing jointly, and claimed dependents Decides: medicaid_magi_household_size. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 58, id ontology.medicaid_magi_household_rules"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 38 (medicaid_magi_household_rules)"
+    }
+  ]
+}

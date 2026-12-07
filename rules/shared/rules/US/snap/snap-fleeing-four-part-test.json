@@ -1,0 +1,100 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.fleeing.four-part-test",
+  "former_ids": [
+    "snap.fleeing.four_part_test"
+  ],
+  "title": "Fleeing felon established: outstanding felony warrant, awareness, avoidance action, and law enforcement actively seeking",
+  "statement": "Fleeing felon established: outstanding felony warrant, awareness, avoidance action, and law enforcement actively seeking",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.acted_to_avoid_arrest",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.aware_or_should_expect_warrant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.law_enforcement_actively_seeking",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.outstanding_felony_warrant",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "m.outstanding_felony_warrant"
+            },
+            {
+              "fact": "m.aware_or_should_expect_warrant"
+            },
+            {
+              "fact": "m.acted_to_avoid_arrest"
+            },
+            {
+              "fact": "m.law_enforcement_actively_seeking"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.11(n)(1)(i)",
+          "role": "sets",
+          "quote": "To establish that an individual is a fleeing felon, the State agency must verify that",
+          "quote_sha256": "df395feed6bf7c106ffa4622cafb944605c3ae70752df2e0340fda37bc370711"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Fleeing felon established: outstanding felony warrant, awareness, avoidance action, and law enforcement actively seeking",
+      "notes": "Underlying crime must be a felony where the person is fleeing from (a high misdemeanor in New Jersey). Alternative test (n)(1)(ii): a warrant with NCIC code 4901, 4902 or 4999 presented by law enforcement. The State must say in its plan which test it uses."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 91, id snap.fleeing.four_part_test"
+    }
+  ]
+}

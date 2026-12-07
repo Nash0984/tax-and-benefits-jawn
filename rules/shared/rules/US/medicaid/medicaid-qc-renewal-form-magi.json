@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.form.magi",
+  "former_ids": [
+    "medicaid.qc.renewal.form.magi"
+  ],
+  "title": "MAGI Medicaid renewal form and response window",
+  "statement": "MAGI Medicaid renewal form and response window",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "closed_before_due",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "prepopulated",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "response_days",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-12-20"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "prepopulated"
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "response_days"
+                },
+                30
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "closed_before_due"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 435.916(a)(3)(i); CMS CIB, December 20, 2024",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "quote": "At least 30 days from the date of the renewal form to respond and provide any necessary information",
+          "quote_sha256": "5d988bffde0ee33044a0e59c7c9a87035537046320277a22fc57586d18487389"
+        },
+        {
+          "citation": "42 CFR § 435.916(a)(3)(i)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "42cfr435-916",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Requires prepopulated forms and time to respond for MAGI renewals.",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "document_sha256": "5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
+        },
+        {
+          "citation": "CMS CIB, December 20, 2024",
+          "role": "explains",
+          "role_detail": "interprets_requirement",
+          "document_id": "cms-2024-12-20",
+          "document_type": "memo",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Explains providing, prepopulating, and accepting renewal forms.",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib-12202024.pdf",
+          "document_sha256": "ba87e9cf932b32c419c5f89d401ca8007b8e81b1ca7f4427a2f964b9a7305b7e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "MAGI Medicaid renewal form and response window",
+      "notes": "MAGI renewal unable to complete using available information. Does not encode reconsideration, notice after expiration, or non-MAGI implementation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 2, id medicaid.qc.renewal.form.magi"
+    }
+  ]
+}

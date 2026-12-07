@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nm-ccdf-200fpl",
+  "former_ids": [
+    "fr_nm_ccdf_200fpl"
+  ],
+  "title": "NM CCDF Income Test - 200% FPL (8.15.2 NMAC)",
+  "statement": "NM CCDF Income Test - 200% FPL (8.15.2 NMAC)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "NM",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                200,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "8.15.2 NMAC; NMSA Sec. 9-2A-6; NM CYFD CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://nmececd.org/wp-content/uploads/2024/12/Parents-Guide-to-Child-Care_English.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NM CCDF Income Test - 200% FPL (8.15.2 NMAC)",
+      "notes": "New Mexico Child Care Assistance Program (CCAP/CCDF): household gross monthly income must not exceed 200% of the Federal Poverty Level for the household size. New Mexico Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 400% FPL. Quote: \"CCA subsidizes the cost of child care for families earning at or below 400% of the Federal Poverty Level (FPL)\" (https://nmececd.org/wp-content/uploads/2024/12/Parents-Guide-to-Child-Care_English.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 6, id fr_nm_ccdf_200fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 177 (fr_nm_ccdf_200fpl)"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ga-tanf-income-gross",
+  "former_ids": [
+    "fr_ga_tanf_income_gross"
+  ],
+  "title": "Georgia TANF - Gross Income Test Against Payment Standard (O.C.G.A. Sec. 49-4-183)",
+  "statement": "Georgia TANF - Gross Income Test Against Payment Standard (O.C.G.A. Sec. 49-4-183)",
+  "program": "tanf",
+  "jurisdiction": "GA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "O.C.G.A. Sec. 49-4-183; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/appendix-a/"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Georgia TANF - Gross Income Test Against Payment Standard (O.C.G.A. Sec. 49-4-183)",
+      "notes": "Georgia TANF gross monthly income must not exceed the Gross Income Ceiling for the household size, stored in tanf_income_limits (jurisdictionCode=GA). Source: GA DFCS TANF Policy Manual Appendix A (MT 82, eff. March 2026). Income limit ~ 18% FPL - among the most restrictive nationally. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross Income Ceiling for 3 is $784 (about 34% of 2026 FPL), not ~18%; ~18-19% matches the Standard of Need ($424, a net-income test); family maximum payment is $280.. Quote: \"| AU Size | Gross Income Ceiling | Standard of Need | Family Maximum | ... | 3 | 784 | 424 | 280 |\" (https://pamms.dhs.ga.gov/dfcs/tanf/appendix-a/). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 141, id fr_ga_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 510 (fr_ga_tanf_income_gross)"
+    }
+  ]
+}

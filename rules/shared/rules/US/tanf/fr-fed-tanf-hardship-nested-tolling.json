@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-tanf-hardship-nested-tolling",
+  "former_ids": [
+    "fr_fed_tanf_hardship_nested_tolling"
+  ],
+  "title": "TANF Hardship Exemption - Nested Time-Limit Tolling Chain (42 U.S.C. Sec. 608(a)(7)(C))",
+  "statement": "TANF Hardship Exemption - Nested Time-Limit Tolling Chain (42 U.S.C. Sec. 608(a)(7)(C))",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hardshipExemptionActive",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "timeLimitReached",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "timeLimitTolled",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "hardshipExemptionActive"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "timeLimitReached"
+                    }
+                  ]
+                },
+                {
+                  "fact": "timeLimitTolled"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 608(a)(7)(C); 45 CFR Sec. 264.0; 45 CFR Sec. 261.52",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partA-sec608.htm",
+          "quote": "The State may exempt a family from the application of subparagraph (A) by reason of hardship or if the family includes an individual who has been battered or subjected to extreme cruelty.",
+          "quote_sha256": "38323434b5f9e16ccc5a02f83afa9cf27fb4563b7d1c70f46a15fe22a3b4e3fd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TANF Hardship Exemption - Nested Time-Limit Tolling Chain (42 U.S.C. Sec. 608(a)(7)(C))",
+      "notes": "The TANF hardship exemption creates a two-level implication chain: when a hardship exemption is active (hardshipExemptionActive), any month in which the 60-month limit is reached (timeLimitReached) must have that month excluded from the federal clock (timeLimitTolled). States may exempt up to 20% of their caseload from the federal time limit via hardship provisions per 42 U.S.C. Sec. 608(a)(7)(C). Exercises nested implication: (=> condA (=> condB consequent)). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 16, id fr_fed_tanf_hardship_nested_tolling"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 93 (fr_fed_tanf_hardship_nested_tolling)"
+    }
+  ]
+}

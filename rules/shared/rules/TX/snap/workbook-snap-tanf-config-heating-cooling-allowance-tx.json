@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.heating-cooling-allowance.tx",
+  "former_ids": [
+    "workbook.snap_tanf_config.heating_cooling_allowance.tx"
+  ],
+  "title": "Texas heating cooling allowance",
+  "statement": "Texas heating cooling allowance",
+  "program": "snap",
+  "jurisdiction": "TX",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 39900,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 11, column heatingCoolingAllowance (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas heating cooling allowance",
+      "notes": "Texas does not use Broad-Based Cat-El. HHSC administers SNAP (Lone Star Card). TX TANF benefit levels are among the lowest nationally (17% FPL income limit per 1 Tex. Admin. Code Sec. 372.303). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: HCSUA $445; BUA/LUA $400. Quote: \"Texas | 445 | 400 | 0 | 0 | 0 | 0 | 0 | 62 | 4\" (https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 867, id workbook.snap_tanf_config.heating_cooling_allowance.tx"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 11, column heatingCoolingAllowance"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fl-tanf-work-exempt-disability",
+  "former_ids": [
+    "fr_fl_tanf_work_exempt_disability"
+  ],
+  "title": "Florida TCA - Work Exemption: Certified Disability (Fla. Stat. Sec. 414.045(2)(b))",
+  "statement": "Florida TCA - Work Exemption: Certified Disability (Fla. Stat. Sec. 414.045(2)(b))",
+  "program": "tanf",
+  "jurisdiction": "FL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hasCertifiedDisability",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "hasCertifiedDisability"
+                },
+                0
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Stat. Sec. 414.045(2)(b); Fla. Admin. Code Sec. 65A-4.205(3)(a); 42 USC 607(b)(5)(A)",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Florida TCA - Work Exemption: Certified Disability (Fla. Stat. Sec. 414.045(2)(b))",
+      "notes": "Florida TCA exempts an adult recipient from work-participation requirements when the participant has a certified physical or mental disability verified by Florida DCF. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Full exemption only for SSI/SSDI recipients (445.024(3)(a)); other verified medical incapacity is an exception 'for a specific period' with required treatment, and the person 'shall be assigned to work activities consistent with such limitations' (414.065(4)(d)).. Quote: \"(3) EXEMPTION FROM WORK ACTIVITY REQUIREMENTS. - The following individuals are exempt from work activity requirements: (a) An individual who receives benefits under the Supplemental Security Income program or the Social Security Disability Insurance program.\" (http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0445/Sections/0445.024.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 99, id fr_fl_tanf_work_exempt_disability"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 444 (fr_fl_tanf_work_exempt_disability)"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-snap-shelter-deduction",
+  "former_ids": [
+    "ontology.ut_snap_shelter_deduction"
+  ],
+  "title": "Utah applies the federal maximum shelter deduction cap of $624 for non-elderly/disabled households; no cap for elderly/disabled households",
+  "statement": "Utah applies the federal maximum shelter deduction cap of $624 for non-elderly/disabled households; no cap for elderly/disabled households",
+  "program": "snap",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "adjusted_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "elderly_disabled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "shelter_costs",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "shelter_deduction",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "shelter_deduction"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "elderly_disabled"
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "shelter_costs"
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "adjusted_income"
+                            },
+                            0.5
+                          ]
+                        }
+                      ]
+                    },
+                    0
+                  ]
+                },
+                {
+                  "op": "min",
+                  "args": [
+                    {
+                      "op": "max",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "shelter_costs"
+                            },
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "fact": "adjusted_income"
+                                },
+                                0.5
+                              ]
+                            }
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    624
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R982-401-6; 7 CFR 273.9(d)(6)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah applies the federal maximum shelter deduction cap of $624 for non-elderly/disabled households; no cap for elderly/disabled households",
+      "notes": "Utah applies the federal maximum shelter deduction cap of $624 for non-elderly/disabled households; no cap for elderly/disabled households Decides: snap_ut_shelter_deduction. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $744 (FY 2026). Quote: \"Table 3: Maximum Excess Shelter Deductions 48 States & Virgin District of Alaska Guam Hawaii Islands Columbia $744\" (https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 177, id ontology.ut_snap_shelter_deduction"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 108 (ut_snap_shelter_deduction)"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-income-limit-fpl-pct.az",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_income_limit_fpl_pct.az"
+  ],
+  "title": "Arizona tanf income limit fpl pct",
+  "statement": "Arizona tanf income limit fpl pct",
+  "program": "tanf",
+  "jurisdiction": "AZ",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 46,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 24, column tanfIncomePercent (no citation in the source row)",
+          "role": "sets",
+          "url": "https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Arizona tanf income limit fpl pct",
+      "notes": "Arizona uses Broad-Based Cat-El at 185% FPL. DES administers SNAP (EBT). No SSI state supplement. Medicaid expansion via AHCCCS. CCDF threshold 100% FPL - most restrictive in 24-jurisdiction set. AZ TANF (EMPOWER) income limit approx. 46% FPL per A.R.S. Sec. 46-292. Payment schedule @verified 2026-05-27 from AZ DES EMPOWER (with shelter, A.R.S. Sec. 46-292), confirmed via az.db101.org. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Needy-family test 100% FPL (130% for non-parent caretaker); assistance-unit income must also be below the payment standard (A1 $347 for 3). Quote: \"To be considered a needy family, the countable income of a family may not exceed: * 130% of the current federal poverty level for families in which the head-of-household is a non-parent relative requesting Cash Assistance only for the dependent children. ... * 100% of the current federal poverty lev\" (https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 560, id workbook.snap_tanf_config.tanf_income_limit_fpl_pct.az"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 24, column tanfIncomePercent"
+    }
+  ]
+}

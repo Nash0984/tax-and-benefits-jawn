@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nc-tanf-income-49fpl",
+  "former_ids": [
+    "fr_nc_tanf_income_49fpl"
+  ],
+  "title": "North Carolina Work First - Income Screen (~49% FPL; 10A NCAC 71A)",
+  "statement": "North Carolina Work First - Income Screen (~49% FPL; 10A NCAC 71A)",
+  "program": "tanf",
+  "jurisdiction": "NC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                49,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NCGS Sec. 108A-27; 10A NCAC 71A; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-27.01.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "North Carolina Work First - Income Screen (~49% FPL; 10A NCAC 71A)",
+      "notes": "North Carolina Work First payment standard income ceiling: gross monthly income must not exceed approximately 49% of the Federal Poverty Level (based on the Work First payment standard table per 10A NCAC 71A). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 49 x federalPovertyLevel. Workbook source file: nc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Net income limit $6,528 a year for 3 ($544 a month, about 24% of the 2025 FPL); payment is 50% of the standard of need. Quote: \"The maximum net family annual income eligibility standards for Work First Family Assistance are as provided in the table below. The payment level for Work First Family Assistance shall be fifty percent (50%) of the standard of need. ... 3 6,528\" (https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-27.01.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 41, id fr_nc_tanf_income_49fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 250 (fr_nc_tanf_income_49fpl)"
+    }
+  ]
+}

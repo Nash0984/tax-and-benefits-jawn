@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.qc.renewal.form",
+  "former_ids": [
+    "chip.qc.renewal.form"
+  ],
+  "title": "Separate CHIP renewal form and response window",
+  "statement": "Separate CHIP renewal form and response window",
+  "program": "chip",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "closed_before_due",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "prepopulated",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "response_days",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-12-20"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "prepopulated"
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "response_days"
+                },
+                30
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "closed_before_due"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR §§ 457.343, 435.916(a)(3)(i); CMS CIB, December 20, 2024",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "quote": "At least 30 days from the date of the renewal form to respond and provide any necessary information",
+          "quote_sha256": "5d988bffde0ee33044a0e59c7c9a87035537046320277a22fc57586d18487389"
+        },
+        {
+          "citation": "42 CFR § 457.343",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "42cfr457-343",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Incorporates the Medicaid renewal form procedures for separate CHIP.",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.343",
+          "document_sha256": "a0b4f8621de2acdb4d53d7bcfcf63c5da69d8170ff1e485d16026ec43abc5d04"
+        },
+        {
+          "citation": "42 CFR § 435.916(a)(3)(i)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "42cfr435-916",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Specifies the form and response period incorporated for CHIP.",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "document_sha256": "5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Separate CHIP renewal form and response window",
+      "notes": "The form check follows the incorporated renewal procedure. Separate CHIP verification, notice, and screening rules still apply."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 3, id chip.qc.renewal.form"
+    }
+  ]
+}

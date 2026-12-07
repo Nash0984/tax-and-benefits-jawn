@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-config.income-limit-pct.nyc",
+  "former_ids": [
+    "workbook.ccdf_config.income_limit_pct.nyc"
+  ],
+  "title": "NYC Child care assistance (CCDF) income limit (% of FPL)",
+  "statement": "NYC Child care assistance (CCDF) income limit (% of FPL)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "NYC",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 200,
+      "legal_basis": [
+        {
+          "citation": "Inherits NY: NY OCFS CCDF State Plan; 18 NYCRR Part 415; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://ocfs.ny.gov/main/policies/external/2026/inf/26-OCFS-INF-06.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NYC Child care assistance (CCDF) income limit (% of FPL)",
+      "notes": "notes: NYC inherits NY OCFS CCDF at 200% FPL. ACS administers subsidized child care locally. NYC also offers Universal Pre-K separate from CCDF.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 85 percent. Quote: \"Effective October 1, 2023, the income eligibility threshold for CCAP was set at 85% of the SMI, consistent with the maximum allowed under the federal Child Care and Development Block Grant Act of 2014.\" (https://ocfs.ny.gov/main/policies/external/2026/inf/26-OCFS-INF-06.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 115, id workbook.ccdf_config.income_limit_pct.nyc"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State CCDF Configs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_ccdf_configs",
+      "locator": "row 17, column incomeThresholdPercent"
+    }
+  ]
+}

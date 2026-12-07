@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-config.income-limit-pct.az",
+  "former_ids": [
+    "workbook.ccdf_config.income_limit_pct.az"
+  ],
+  "title": "AZ Child care assistance (CCDF) income limit (% of FPL)",
+  "statement": "AZ Child care assistance (CCDF) income limit (% of FPL)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "AZ",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 100,
+      "legal_basis": [
+        {
+          "citation": "AZ DES CCDF State Plan FY2024-2025; A.R.S. Sec. 46-803; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "AZ Child care assistance (CCDF) income limit (% of FPL)",
+      "notes": "notes: Arizona CCDF threshold at 100% FPL - the most restrictive in the 24-jurisdiction set, consistent with the note in JURISDICTION_SNAP_CONFIGS. Per AZ DES CCDF State Plan FY2024-2025 (A.R.S. Sec. 46-803). @source-cited - verify against FY2026 AZ DES rate schedule when published.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 165 percent. Quote: \"Initial Application: A family's gross monthly income must be at or below 165% of the Federal Poverty Level (FPL) / (L1-L6) .\" (https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 133, id workbook.ccdf_config.income_limit_pct.az"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State CCDF Configs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_ccdf_configs",
+      "locator": "row 26, column incomeThresholdPercent"
+    }
+  ]
+}

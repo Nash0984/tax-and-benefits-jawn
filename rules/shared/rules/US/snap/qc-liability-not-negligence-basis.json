@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.liability.not-negligence-basis",
+  "former_ids": [
+    "qc.liability.not_negligence_basis"
+  ],
+  "title": "QC results are never used to determine negligence under 7 CFR 276.3, and liability under QC and negligence is never billed twice for the same loss",
+  "statement": "QC results are never used to determine negligence under 7 CFR 276.3, and liability under QC and negligence is never billed twice for the same loss",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.billed_under_negligence_same_loss",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.billed_under_qc_liability",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "v.billed_under_qc_liability"
+                },
+                {
+                  "fact": "v.billed_under_negligence_same_loss"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(d)(4)",
+          "role": "sets",
+          "quote": "FNS shall not bill a State for the same dollar loss under both provisions.",
+          "quote_sha256": "bef8d25e3e623272fae412f18ad11af03d29ff8bb08051d211a854b0436506aa"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "QC results are never used to determine negligence under 7 CFR 276.3, and liability under QC and negligence is never billed twice for the same loss",
+      "notes": "True means the billing is permissible. QC liability is also not subject to the 276.4(d) warning process."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 21, id qc.liability.not_negligence_basis"
+    }
+  ]
+}

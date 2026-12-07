@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.constants.fpl-2025-monthly-base-amounts.us",
+  "former_ids": [
+    "workbook.constants.fpl_2025_monthly_base_amounts.us"
+  ],
+  "title": "FPL_2025_MONTHLY_BASE_AMOUNTS",
+  "statement": "FPL_2025_MONTHLY_BASE_AMOUNTS",
+  "program": "federal-poverty-guidelines",
+  "agency": "HHS Office of the Assistant Secretary for Planning and Evaluation",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "[ 1305, // 1 person (15,650 / 12, rounded up) 1763, // 2 persons (21,150 / 12, rounded up) 2221, // 3 persons (26,650 / 12, rounded up) 2680, // 4 persons (32,150 / 12, rounded up) 3138, // 5 persons (37,650 / 12, rounded up) 3596, // 6 persons (43,150 / 12, rounded up) 4055, // 7 persons (48,650 / 12, rounded up) 4513, // 8 persons (54,150 / 12, rounded up) ]",
+      "legal_basis": [
+        {
+          "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+          "quote": "DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+          "quote_sha256": "cd121442abb3421eeb335b6bff9216b31859880a2363c46dfa91fb9450642328"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      },
+      "title": "FPL_2025_MONTHLY_BASE_AMOUNTS",
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had [ 1255, // 1 person (15,060 / 12) 1703, // 2 persons (20,440 / 12) 2152, // 3 persons (25,820 / 12) 2600, // 4 persons (31,200 / 12) 3049, // 5 persons (36,580 / 12) 3497, // 6 persons (41,960 / 12) 3946, // 7 persons (47,340 / 12) 4394, // 8 persons (52,720 / 12) ]. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 2025 annual guidelines / 12: 1304, 1763, 2221, 2679, 3138, 3596, 4054, 4513 (approx.). Quote: \"2025 Poverty Guidelines for the 48 Contiguous States and the District of Columbia ... 1 ... $15,650 2 ... 21,150 3 ... 26,650 4 ... 32,150 5 ... 37,650 6 ... 43,150 7 ... 48,650 8 ... 54,150\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/federal-poverty-guidelines.json",
+      "locator": "record 12, id workbook.constants.fpl_2025_monthly_base_amounts.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+      "locator": "row 22"
+    }
+  ]
+}

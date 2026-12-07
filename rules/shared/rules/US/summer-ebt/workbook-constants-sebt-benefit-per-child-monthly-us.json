@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.constants.sebt-benefit-per-child-monthly.us",
+  "former_ids": [
+    "workbook.constants.sebt_benefit_per_child_monthly.us"
+  ],
+  "title": "SEBT_BENEFIT_PER_CHILD_MONTHLY",
+  "statement": "SEBT_BENEFIT_PER_CHILD_MONTHLY",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 40,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 94 (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sebt/fr-042226",
+          "quote": "The November 2024 to November 2025 percent change is .49 percent, which results in no change in monthly benefit levels for 2026. The benefits for 2026 remain at $40 (rounded down from $40.82) monthly and $120 total.",
+          "quote_sha256": "63721806368268df3a0090e943d759f18c13e13cb3046afc7d1433d5ab6acd8f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SEBT_BENEFIT_PER_CHILD_MONTHLY",
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/summer-ebt.json",
+      "locator": "record 9, id workbook.constants.sebt_benefit_per_child_monthly.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+      "locator": "row 94"
+    }
+  ]
+}

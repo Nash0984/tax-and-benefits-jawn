@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.program-parameters.tax-ctc.amount-per-child-dollars.cents.us",
+  "former_ids": [
+    "workbook.program_parameters.tax_ctc.amount_per_child_dollars.cents.us"
+  ],
+  "title": "TAX_CTC amount_per_child_dollars",
+  "statement": "TAX_CTC amount_per_child_dollars",
+  "program": "child-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2018-01-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": 200000,
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 24(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TAX_CTC amount_per_child_dollars",
+      "notes": "sourcePublication: IRS Publication 972; IRC Sec. 24. Workbook source file: seedProgramParameters.ts. Proof task, 2026-12-06: the source differs. Source: $2,200 (Pub. L. 119-21), indexed for taxable years beginning after 2025. Quote: \"(2) Credit amount. Subsection (a) shall be applied by substituting \"$2,200\" for \"$1,000\".\" (https://uscode.house.gov/us/usc/t26/s24). Value left as loaded until Graham decides. Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 200000,
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 24(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TAX_CTC amount_per_child_dollars",
+      "notes": "sourcePublication: IRS Rev. Proc. 2024-61 Sec. 3.8. Workbook source file: eitcPolicyConstants.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,200 (Pub. L. 119-21), indexed for taxable years beginning after 2025. Quote: \"(2) Credit amount. Subsection (a) shall be applied by substituting \"$2,200\" for \"$1,000\".\" (https://uscode.house.gov/us/usc/t26/s24). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-tax-credit.json",
+      "locator": "record 5, id workbook.program_parameters.tax_ctc.amount_per_child_dollars.cents.us"
+    },
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-tax-credit.json",
+      "locator": "record 9, id workbook.program_parameters.tax_ctc.amount_per_child_dollars.cents.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+      "locator": "row 30, column valueCents"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+      "locator": "row 51, column valueCents"
+    }
+  ]
+}

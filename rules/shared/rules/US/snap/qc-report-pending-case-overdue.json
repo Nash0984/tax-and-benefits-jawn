@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.report.pending-case-overdue",
+  "former_ids": [
+    "qc.report.pending_case_overdue"
+  ],
+  "title": "Pending case is overdue when it is pending past 115 days and FNS finds the pending-case report does not justify it",
+  "statement": "Pending case is overdue when it is pending past 115 days and FNS finds the pending-case report does not justify it",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.fns_accepts_pending_report",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.pending_past_disposal_deadline",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.pending_past_disposal_deadline"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.fns_accepts_pending_report"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.21(b)(4)",
+          "role": "sets",
+          "quote": "If FNS determines that the report in the first sentence of this paragraph (b)(4) does not sufficiently justify the case's pending status, the case shall be considered overdue.",
+          "quote_sha256": "5adf118ab75c073ddeb59123e237ae02ad453df6e2980afd303af9571d78afef"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Pending case is overdue when it is pending past 115 days and FNS finds the pending-case report does not justify it",
+      "notes": "Many overdue cases can lead FNS to find the QC system inefficient or ineffective and suspend or disallow federal administrative funds under 7 CFR 276.4."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 51, id qc.report.pending_case_overdue"
+    }
+  ]
+}

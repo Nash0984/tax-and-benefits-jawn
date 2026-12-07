@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.proration.standard-month-days",
+  "former_ids": [
+    "snap.proration.standard_month_days"
+  ],
+  "title": "Proration option A: standard 30-day month; an application on the 31st is treated as filed on the 30th",
+  "statement": "Proration option A: standard 30-day month; an application on the 31st is treated as filed on the 30th",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "days",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 30,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(a)(1)(ii)",
+          "role": "sets",
+          "quote": "The State agency shall use a standard 30-day calendar or fiscal month",
+          "quote_sha256": "0e3e81ad913f30ce1dde7061427fca6e567207e9ded9c5ff84b23fb73c1fdd22"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+          "role_note": "7 CFR 273.10(a)(1)(ii) and (iii) state the initial-month proration and its rounding and minimum recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+        "verified_at": "2026-12-05"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session)",
+        "at": "2026-12-05",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Proration option A: standard 30-day month; an application on the 31st is treated as filed on the 30th",
+      "notes": "Option B prorates over the exact length of the calendar or fiscal month. Which option applies is a State choice; the engine has no division operator yet, so proration is not computed."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 144, id snap.proration.standard_month_days"
+    }
+  ]
+}

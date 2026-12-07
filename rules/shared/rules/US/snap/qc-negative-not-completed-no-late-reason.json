@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.negative.not-completed-no-late-reason",
+  "former_ids": [
+    "qc.negative.not_completed_no_late_reason"
+  ],
+  "title": "Negative case may be reported not completed only when the record cannot be located after all reasonable efforts (lateness alone is not a basis without FNS approval)",
+  "statement": "Negative case may be reported not completed only when the record cannot be located after all reasonable efforts (lateness alone is not a basis without FNS approval)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.fns_prior_approval",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.late_only",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.record_not_located_after_reasonable_efforts",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "v.record_not_located_after_reasonable_efforts"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "v.late_only"
+                },
+                {
+                  "fact": "v.fns_prior_approval"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.13(e)(1)",
+          "role": "sets",
+          "quote": "Negative cases shall be reported as not completed if the reviewer, after all reasonable efforts, is unable to locate the case record.",
+          "quote_sha256": "a92080d7761a507888db09e47fdd2bc70689a003ff879d3b3a19fa2052727438"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Negative case may be reported not completed only when the record cannot be located after all reasonable efforts (lateness alone is not a basis without FNS approval)",
+      "notes": "Late processing alone does not make a case not completed unless FNS approved in advance."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 36, id qc.negative.not_completed_no_late_reason"
+    }
+  ]
+}

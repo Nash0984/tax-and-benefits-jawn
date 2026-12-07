@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.fl-tanf-time-limit-48",
+  "former_ids": [
+    "ontology.fl_tanf_time_limit_48"
+  ],
+  "title": "Florida imposes a 48-month cumulative state time limit for TCA cash assistance, shorter than the federal 60-month lifetime limit; the federal limit also applies separately",
+  "statement": "Florida imposes a 48-month cumulative state time limit for TCA cash assistance, shorter than the federal 60-month lifetime limit; the federal limit also applies separately",
+  "program": "tanf",
+  "jurisdiction": "FL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanf_fl_time_limit_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tca_months_received",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "total_tanf_months",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "tca_months_received"
+                        },
+                        48
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "total_tanf_months"
+                        },
+                        60
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_fl_time_limit_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Stat. Sec. 414.065; 42 USC 608(a)(7)",
+          "role": "sets",
+          "quote": "Except as otherwise provided in this section, an applicant or current participant shall receive temporary cash assistance for no more than a lifetime cumulative total of 48 months, unless otherwise provided by law.",
+          "quote_sha256": "06408599e7a5fa8f061caf772287e60a0bcd62447524a318eeb8ea8a7ef9f8bb"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Florida imposes a 48-month cumulative state time limit for TCA cash assistance, shorter than the federal 60-month lifetime limit; the federal limit also applies separately",
+      "notes": "Florida imposes a 48-month cumulative state time limit for TCA cash assistance, shorter than the federal 60-month lifetime limit; the federal limit also applies separately Decides: tanf_fl_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 223, id ontology.fl_tanf_time_limit_48"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 283 (fl_tanf_time_limit_48)"
+    }
+  ]
+}

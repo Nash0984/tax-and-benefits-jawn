@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-state-ca-tax-eitc-earned-income",
+  "former_ids": [
+    "fr_state_ca_tax_eitc_earned_income"
+  ],
+  "title": "California CalEITC - Positive Earned Income (Cal. Rev. & Tax. Code Sec. 17052)",
+  "statement": "California CalEITC - Positive Earned Income (Cal. Rev. & Tax. Code Sec. 17052)",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "CA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earnedIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "gt",
+          "args": [
+            {
+              "fact": "earnedIncome"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Rev. & Tax. Code Sec. 17052",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+          "quote": "Have earned income of at least $1 and not more than $32,900",
+          "quote_sha256": "1550daceabe99a55418f6ee92a947c27ca070a4388eba902cab8cf5c003a5df6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "California CalEITC - Positive Earned Income (Cal. Rev. & Tax. Code Sec. 17052)",
+      "notes": "California Earned Income Tax Credit (CalEITC): filer must have at least $1 of California earned income - wages, salaries, tips, and net self-employment income. Earned income from investment, pensions, or annuities does not qualify. CalEITC has its own income ceilings independent of federal EITC (Cal. Rev. & Tax. Code Sec. 17052(b)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 9, id fr_state_ca_tax_eitc_earned_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 358 (fr_state_ca_tax_eitc_earned_income)"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.trial-work-period-earnings-threshold-monthly-and-length.us",
+  "former_ids": [
+    "drive.fact_register.trial_work_period_earnings_threshold_monthly_and_length.us"
+  ],
+  "title": "Trial work period earnings threshold (monthly) and length",
+  "statement": "Trial work period earnings threshold (monthly) and length",
+  "program": "social-security-oasdi-and-ssdi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": "2026: $1,210; 2027: $1,270; 9 months within a rolling 60-month window",
+      "legal_basis": [
+        {
+          "citation": "FR Doc. 2026-21796; 20 CFR 404.1592",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+          "quote": "During a trial work period of 9 months in a rolling 60-month period ... In 2027, any month in which earnings exceed $1,270 is considered a month of services ... Because $1,270 exceeds the current amount of $1,210, the monthly earnings threshold is $1,270 for 2027.",
+          "quote_sha256": "8da740e26967fdaba20eefe9780d66456f7582846a99672a4b73fdf72d0e6caa"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Trial work period earnings threshold (monthly) and length",
+      "notes": "Rolling-window length is from 404.1592 as commonly applied; the 60-month text was not individually read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027; eCFR 404.1592."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/social-security-oasdi-and-ssdi.json",
+      "locator": "record 7, id drive.fact_register.trial_work_period_earnings_threshold_monthly_and_length.us"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 77"
+    }
+  ]
+}

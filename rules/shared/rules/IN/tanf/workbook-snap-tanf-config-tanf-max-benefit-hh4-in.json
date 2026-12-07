@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-max-benefit.hh4.in",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_max_benefit.hh4.in"
+  ],
+  "title": "Indiana TANF maximum benefit, household of 4",
+  "statement": "Indiana TANF maximum benefit, household of 4",
+  "program": "tanf",
+  "jurisdiction": "IN",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 41600,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 4, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Indiana TANF maximum benefit, household of 4",
+      "notes": "Indiana uses Broad-Based Cat-El at 130% FPL gross test. FSSA administers SNAP. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $617 maximum payment (eff. July 1, 2025). Quote: \"Assistance Group Size | Recipient Parent and/or Caretaker | Children Only ... 4 | $617 | $617\" (https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 424, id workbook.snap_tanf_config.tanf_max_benefit.hh4.in"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 4, column tanfBenefitOverrides_by_hh_size"
+    }
+  ]
+}

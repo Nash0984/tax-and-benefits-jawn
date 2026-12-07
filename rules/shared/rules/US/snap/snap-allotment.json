@@ -1,0 +1,78 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.allotment",
+  "former_ids": [
+    "snap.allotment"
+  ],
+  "title": "Allotment issued",
+  "description": "Allotment, or 0 when ineligible",
+  "statement": "Allotment, or 0 when ineligible",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "ref": "snap.eligible"
+            },
+            {
+              "ref": "snap.l34"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 computation sheet, Handbook 310 (lines 1-34)",
+          "role": "sets",
+          "quote": "ALLOTMENT LEVEL 32. Enter Thrifty Food Plan for household size. 33 Multiply line 30 by 30% and enter result here. 34. Subtract line 33 from 32;",
+          "quote_sha256": "d0134c686bd3d9a7a2d4d6c15fa33e143695ae061542d93db52d4c6109d7cd3f"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-30",
+          "role_note": "The FNS-380 lines 32 to 34 state how the allotment is computed from the Thrifty Food Plan and net monthly income.",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
+        "verified_at": "2026-11-30"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
+        "at": "2026-11-30",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Allotment issued",
+      "notes": "Tier 2: Implementation helper (allotment is 0 when ineligible). No single source passage states it; the FNS-380 computation sheet stops at the income line for an ineligible household."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 62, id snap.allotment"
+    }
+  ]
+}

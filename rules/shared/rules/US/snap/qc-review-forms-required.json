@@ -1,0 +1,105 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.review.forms-required",
+  "former_ids": [
+    "qc.review.forms_required"
+  ],
+  "title": "Review forms: active cases on FNS-380 / FNS-380-1; negative cases on FNS-245",
+  "statement": "Review forms: active cases on FNS-380 / FNS-380-1; negative cases on FNS-245",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.form_245_completed",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.form_380_1_completed",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.form_380_completed",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.is_negative_case",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "v.is_negative_case"
+            },
+            {
+              "fact": "v.form_245_completed"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "v.form_380_completed"
+                },
+                {
+                  "fact": "v.form_380_1_completed"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.14(c)-(d)",
+          "role": "sets",
+          "quote": "Decisions reached by the reviewer in active case reviews shall be coded and recorded on the Integrated Review Worksheet, Form FNS-380-1.",
+          "quote_sha256": "b720c1da8512327fc3e21041b9b3bf05c1d648bbdb77687b44b8dfb272b1078f"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Review forms: active cases on FNS-380 / FNS-380-1; negative cases on FNS-245",
+      "notes": "Findings on 380-1 must be substantiated by information recorded on 380."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 38, id qc.review.forms_required"
+    }
+  ]
+}

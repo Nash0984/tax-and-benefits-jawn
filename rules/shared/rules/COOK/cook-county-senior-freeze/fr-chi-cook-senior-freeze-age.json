@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-cook-senior-freeze-age",
+  "former_ids": [
+    "fr_chi_cook_senior_freeze_age"
+  ],
+  "title": "Cook County Senior Freeze - Age Test (35 ILCS 200/15-172(a))",
+  "statement": "Cook County Senior Freeze - Age Test (35 ILCS 200/15-172(a))",
+  "program": "cook-county-senior-freeze",
+  "jurisdiction": "COOK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "age"
+            },
+            65
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-172(a)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+          "quote": "(c) Beginning in taxable year 1994, a low-income senior citizens assessment freeze homestead exemption is granted for real property that is improved with a permanent structure that is occupied as a residence by an applicant who (i) is 65 years of age or older during the taxable year, (ii) has a household income that does not exceed the maximum income limitation, (iii) is liable for paying real property taxes on the property...",
+          "quote_sha256": "f1e86d38552047e675435ad0ab2a7560de6deae98d718eaefebe3e60f4d800d7"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Cook County Senior Freeze - Age Test (35 ILCS 200/15-172(a))",
+      "notes": "Cook County Senior Freeze Exemption: the applicant must be age 65 or older as of January 1 of the assessment year (age >= 65). The Freeze locks the EAV at the prior Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cook-county-senior-freeze.json",
+      "locator": "record 0, id fr_chi_cook_senior_freeze_age"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 33 (fr_chi_cook_senior_freeze_age)"
+    }
+  ]
+}

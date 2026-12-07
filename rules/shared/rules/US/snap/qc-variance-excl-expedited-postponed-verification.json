@@ -1,0 +1,134 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.variance-excl.expedited-postponed-verification",
+  "former_ids": [
+    "qc.variance_excl.expedited_postponed_verification"
+  ],
+  "title": "Variance excluded: expedited case with postponed verification, in the first month of participation (or the second month when the household applied after the 15th)",
+  "statement": "Variance excluded: expedited case with postponed verification, in the first month of participation (or the second month when the household applied after the 15th)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.applied_after_15th",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.expedited_first_month",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.expedited_second_month",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.from_postponed_verification",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.is_residency_or_boi_or_identity_or_expedited_income_error",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "v.expedited_first_month"
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "v.expedited_second_month"
+                    },
+                    {
+                      "fact": "v.applied_after_15th"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "v.from_postponed_verification"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.is_residency_or_boi_or_identity_or_expedited_income_error"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.12(d)(2)(ii)",
+          "role": "sets",
+          "quote": "Any variance in cases certified under expedited certification procedures resulting from postponed verification of an element of eligibility",
+          "quote_sha256": "a448853821a051dfadc036a7ca61e3b5e2188250577c5221cf069f59d3616972"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        },
+        {
+          "citation": "FNA Handbook 310 (QC PM 26-06, 2026-09-17) s.753.2",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fna-handbook-310-2026",
+          "document_type": "handbook",
+          "retrieved_at": "2026-10-10",
+          "reviewed_by": "Graham O'Neill, decided 2026-11-08 to follow s.753.2 for a household that applied after the 15th",
+          "role_note": "Handbook 310 s.753.2 extends the exclusion to the second month's issuance when the household applied after the 15th and was entitled to expedited service and waived verification for both months",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "a79af07026cc16d8b9cb52105101a6b7ddabbf045d23163658a906a6f39b1927"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance excluded: expedited case with postponed verification, in the first month of participation (or the second month when the household applied after the 15th)",
+      "notes": "Value is true when the variance is excluded from the error analysis. A residency deficiency, basis-of-issuance computation mistake, participant identification mistake or incorrect expedited income accounting is still included. 7 CFR 275.12(d)(2)(ii) limits the exclusion to the first month; Handbook 310 s.753.2 also applies it to the second month when the household applied after the 15th and got waived verification for both months. The owner decided on 2026-11-08 to follow s.753.2 for that case only."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 21, id qc.variance_excl.expedited_postponed_verification"
+    }
+  ]
+}

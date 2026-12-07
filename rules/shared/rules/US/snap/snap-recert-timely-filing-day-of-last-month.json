@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.recert.timely-filing-day-of-last-month",
+  "former_ids": [
+    "snap.recert.timely_filing_day_of_last_month"
+  ],
+  "title": "Recertification application is timely if submitted by this day of the last certification month",
+  "statement": "Recertification application is timely if submitted by this day of the last certification month",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "count",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 15,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.14(c)(2)",
+          "role": "sets",
+          "quote": "submit applications by the 15th day of the last month of the certification period shall be considered to have made a timely application for recertification",
+          "quote_sha256": "b612a91181e122729ff59241cd4e5136345ba8bb6a3ea9ee155a665374c2b11a"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Recertification application is timely if submitted by this day of the last certification month",
+      "notes": "Households certified for one month, or in the second month of a two-month period, have 15 days from receipt of the notice of expiration (273.14(c)(1))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 31, id snap.recert.timely_filing_day_of_last_month"
+    }
+  ]
+}

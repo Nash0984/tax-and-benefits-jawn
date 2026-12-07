@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.eitc-screening-ty2025.note.income-limit-single-hoh.us",
+  "former_ids": [
+    "workbook.eitc_screening_ty2025.note.income_limit_single_hoh.us"
+  ],
+  "title": "EITC TY2025 screening, NOTE children: income_limit_dollars_single_hoh",
+  "statement": "EITC TY2025 screening, NOTE children: income_limit_dollars_single_hoh",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": "Pre-filing screening estimates only (drives VITA referral priority, not IRS-authoritative amounts). Single/HOH only -- MFJ values live in a separate uncaptured file, api/config/eitcLimits.ts (EITC_TY2025_ROWS).",
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab EITC TY2025 Screening Tables, row 6, column income_limit_dollars_single_hoh (no citation in the source row)",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "EITC TY2025 screening, NOTE children: income_limit_dollars_single_hoh",
+      "notes": "Workbook source file: eitcPolicyConstants.ts."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 406, id workbook.eitc_screening_ty2025.note.income_limit_single_hoh.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab EITC TY2025 Screening Tables",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_eitc_ty2025_screening_tables",
+      "locator": "row 6, column income_limit_dollars_single_hoh"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.bbce-gross-income-limit-pct.ar",
+  "former_ids": [
+    "workbook.snap_tanf_config.bbce_gross_income_limit_pct.ar"
+  ],
+  "title": "Arkansas bbce gross income limit pct",
+  "statement": "Arkansas bbce gross income limit pct",
+  "program": "snap",
+  "jurisdiction": "AR",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 130,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 34, column broadBasedCatElGrossLimit (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-BBCEstatesChart-Nov2026.pdf",
+          "quote": "The chart below shows which States implement BBCE, the programs that confer BBCE, the asset limit of the TANF/MOE program, and the gross income limit of the TANF/MOE program. ... States (44) ... Arkansas | All elderly or disabled households are eligible (brochure) | $5,5002 | 165% ... Arkansas | All non-elderly or disabled households are eligible (brochure) | $5,5002 | 130%",
+          "quote_sha256": "56c437390bf5c645c0e3237b8c14703db8d57dc516212b99e83b1ae2293044ed"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Arkansas bbce gross income limit pct",
+      "notes": "Arkansas does not use Broad-Based Cat-El (standard 130% FPL). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1008, id workbook.snap_tanf_config.bbce_gross_income_limit_pct.ar"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 34, column broadBasedCatElGrossLimit"
+    }
+  ]
+}

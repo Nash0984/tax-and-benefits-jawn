@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-de-ccdf-185fpl-full",
+  "former_ids": [
+    "fr_de_ccdf_185fpl_full"
+  ],
+  "title": "DE CCDF Income Test - 185% FPL (Del. Code tit. 31 Sec. 509; DE DHSS CCDF State Plan FY2024-2025)",
+  "statement": "DE CCDF Income Test - 185% FPL (Del. Code tit. 31 Sec. 509; DE DHSS CCDF State Plan FY2024-2025)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "DE",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                185,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Del. Code tit. 31 Sec. 509; DE DHSS Child Care Assistance CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/dss/division-of-social-services/child-care-assistance/"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DE CCDF Income Test - 185% FPL (Del. Code tit. 31 Sec. 509; DE DHSS CCDF State Plan FY2024-2025)",
+      "notes": "Delaware Child Care Assistance (CCDF): household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size. Source-verified against Del. Code tit. 31 Sec. 509 and the DE DHSS CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). DE DHSS administers through the Division of Social Services; a relatively small program given state population. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_de_ccdf_185fpl) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 225% FPL. Quote: \"a family's gross monthly income must be at or below 225% of the federal poverty level for the family size.\" (https://dhss.delaware.gov/dss/division-of-social-services/child-care-assistance/). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 28, id fr_de_ccdf_185fpl_full"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 199 (fr_de_ccdf_185fpl_full)"
+    }
+  ]
+}

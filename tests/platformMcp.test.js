@@ -9,7 +9,7 @@ test('platform MCP uses authenticated agency scope, exact tools and the same aud
     body: { jsonrpc: '2.0', id: 1, method, params }, ...options });
   assert.equal((await rpc('tools/list', {}, { anonymous: true })).status, 401);
   const tools = (await rpc('tools/list')).json.result.tools;
-  assert.equal(tools.length, 4);
+  assert.equal(tools.length, 8);
   assert.ok(!tools.some((tool) => /submit|decision/.test(tool.name)));
   assert.equal((await rpc('tools/call', { name: 'make_decision', arguments: {} })).json.error.code, -32602);
   assert.equal((await rpc('tools/call', { name: 'list_program_packages', arguments: { limit: 99999 } })).json.result.isError, true);

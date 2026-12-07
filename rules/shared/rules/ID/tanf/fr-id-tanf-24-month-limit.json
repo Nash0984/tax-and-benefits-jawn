@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-id-tanf-24-month-limit",
+  "former_ids": [
+    "fr_id_tanf_24_month_limit"
+  ],
+  "title": "Idaho TANF - 24-Month State Time Limit (IDAPA 16.06.01)",
+  "statement": "Idaho TANF - 24-Month State Time Limit (IDAPA 16.06.01)",
+  "program": "tanf",
+  "jurisdiction": "ID",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "idTanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "idTanfCountableMonths"
+            },
+            24
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IDAPA 16.06.01; I.C. Sec. 56-201; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://healthandwelfare.idaho.gov/services-programs/financial-assistance/about-tafi",
+          "quote": "The TAFI Program pays up to a maximum of $309 per month for eligible families - up to the lifetime limit of 24 months.",
+          "quote_sha256": "bc0a459a0bfe2baf4e6f8414389f0098155bba4208cb09087c1550de2fc7f4e4"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Idaho TANF - 24-Month State Time Limit (IDAPA 16.06.01)",
+      "notes": "Idaho TANF imposes a 24-month cumulative state time limit within any 60-month period, shorter than the federal 60-month lifetime limit (42 USC 608(a)(7)). Source: IDAPA 16.06.01 (Idaho Health and Welfare). Countable Idaho TANF months include all months of Cash Assistance receipt. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 120, id fr_id_tanf_24_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 468 (fr_id_tanf_24_month_limit)"
+    }
+  ]
+}

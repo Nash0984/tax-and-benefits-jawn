@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-sc-medicaid-children-208fpl",
+  "former_ids": [
+    "fr_sc_medicaid_children_208fpl"
+  ],
+  "title": "South Carolina Healthy Connections - Children Income Test (208% FPL; S.C. Code Sec. 44-6-5)",
+  "statement": "South Carolina Healthy Connections - Children Income Test (208% FPL; S.C. Code Sec. 44-6-5)",
+  "program": "medicaid",
+  "jurisdiction": "SC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "magiIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                208,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "S.C. Code Sec. 44-6-5; S.C. Code Ann. Regs. 126-300; 42 CFR 435.4",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "|South Carolina |208% |208% |208% |N/A |194% |N/A |62% |No 9 |",
+          "quote_sha256": "ad2e5bc14a921a4815a9546753457e85429da78bb78a64aa4cb6b1407bda8058"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "South Carolina Healthy Connections - Children Income Test (208% FPL; S.C. Code Sec. 44-6-5)",
+      "notes": "South Carolina Healthy Connections (Medicaid) for children: MAGI must not exceed 208% of the Federal Poverty Level. South Carolina has NOT adopted ACA Medicaid expansion. Non-disabled adults without children are generally NOT eligible for SC Medicaid. This axiom covers the children category (CHIP / Healthy Connections Kids). Integer cross-multiply per ADR-006: 100 x magiIncome <= 208 x federalPovertyLevel. Workbook source file: sc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 35, id fr_sc_medicaid_children_208fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 331 (fr_sc_medicaid_children_208fpl)"
+    }
+  ]
+}

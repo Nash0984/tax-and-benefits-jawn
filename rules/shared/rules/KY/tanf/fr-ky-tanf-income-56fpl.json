@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ky-tanf-income-56fpl",
+  "former_ids": [
+    "fr_ky_tanf_income_56fpl"
+  ],
+  "title": "Kentucky KTAP - Income Screen (~56% FPL; 921 KAR 2:016)",
+  "statement": "Kentucky KTAP - Income Screen (~56% FPL; 921 KAR 2:016)",
+  "program": "tanf",
+  "jurisdiction": "KY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                56,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "KRS Sec. 205.2005; 921 KAR 2:016; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/kar/titles/921/002/016"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Kentucky KTAP - Income Screen (~56% FPL; 921 KAR 2:016)",
+      "notes": "Kentucky KTAP income ceiling: gross monthly income must not exceed approximately 56% of the Federal Poverty Level per the KTAP benefit standard (921 KAR 2:016). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 56 x federalPovertyLevel. Workbook source file: ky.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income limit = 185% of the standard of need: $1,169 for 3 persons (about 53% of the 2025 FPL); countable income must also be under the standard of need ($631 for 3). Quote: \"(b) The gross income limit shall be as follows for the appropriate family size: ... 1 Person $890; 2 Persons $1,021; 3 Persons $1,169; 4 Persons $1,315; 5 Persons $1,462; 6 Persons $1,608; 7 or more Persons $1,754\" (https://apps.legislature.ky.gov/law/kar/titles/921/002/016). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 26, id fr_ky_tanf_income_56fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 163 (fr_ky_tanf_income_56fpl)"
+    }
+  ]
+}

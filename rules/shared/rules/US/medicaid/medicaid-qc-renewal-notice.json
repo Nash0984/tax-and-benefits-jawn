@@ -1,0 +1,126 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.notice",
+  "former_ids": [
+    "medicaid.qc.renewal.notice"
+  ],
+  "title": "Standard Medicaid termination notice",
+  "statement": "Standard Medicaid termination notice",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "notice_authority",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "notice_basis",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "notice_continuation",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "notice_days",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "notice_rights",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "notice_days"
+                },
+                10
+              ]
+            },
+            {
+              "fact": "notice_basis"
+            },
+            {
+              "fact": "notice_rights"
+            },
+            {
+              "fact": "notice_authority"
+            },
+            {
+              "fact": "notice_continuation"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR §§ 431.210 and 431.211",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-431.211",
+          "quote": "The State or local agency must send a notice at least 10 days before the date of action, except as permitted under §§ 431.213 and 431.214.",
+          "quote_sha256": "3893b4492cea9ecea04d90a5152c66197abe3debc9a9f048940e1772026d9264"
+        },
+        {
+          "citation": "42 CFR § 431.211",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "42cfr431-211",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Sets minimum advance days for the ordinary notice path.",
+          "url": "https://www.ecfr.gov/current/title-42/section-431.211",
+          "document_sha256": "5081cca1d6303c748172534f15b64d3ebac7e0425e818c649a770f7c306afd54"
+        },
+        {
+          "citation": "42 CFR § 431.210",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "42cfr431-210",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Defines the required content of a Medicaid adverse action notice.",
+          "url": "https://www.ecfr.gov/current/title-42/section-431.210",
+          "document_sha256": "8bc59aa2d06efed8cc580ed1d8f7b09e8149e30cfab51db3053c88f30fce9a70"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Standard Medicaid termination notice",
+      "notes": "Checks standard advance notice only; shorter notice or changes in law require separate review. The effective date must be stated in the notice."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 4, id medicaid.qc.renewal.notice"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.hh.state-resident",
+  "former_ids": [
+    "snap.elig.hh.state_resident"
+  ],
+  "title": "Household lives in the State where it applied",
+  "statement": "Household lives in the State where it applied",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh.lives_in_state",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "hh.lives_in_state"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.3(a)",
+          "role": "sets",
+          "quote": "A household shall live in the State in which it files an application for participation.",
+          "quote_sha256": "6373a0658d90c523a84ccd95642b6e0b953146dba34f331448167e5c43526e17"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Household lives in the State where it applied",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation. Earliest eCFR version available is 2016-12-22. Fact hh.lives_in_state is true when the household lives in the State where it filed."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 0, id snap.elig.hh.state_resident"
+    }
+  ]
+}

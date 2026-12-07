@@ -1,0 +1,80 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-ssi-countable-income",
+  "former_ids": [
+    "fr_fed_ssi_countable_income"
+  ],
+  "title": "SSI Countable Income Test - Federal Benefit Rate",
+  "statement": "SSI Countable Income Test - Federal Benefit Rate",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countableMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "federalBenefitRate",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "fact": "countableMonthlyIncome"
+            },
+            {
+              "fact": "federalBenefitRate"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.1100; 42 U.S.C. Sec. 1382(a)(1)(A)",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OACT/ssir/SSI25/ssi2025.pdf",
+          "quote": "If an individual's income or resources go above the limit, the person may not qualify for SSI assistance. The countable income limits for individuals and couples are equal to their respective Federal benefit rates (FBR) and generally increase annually according to changes in the cost of living.",
+          "quote_sha256": "7da51235a57a7f92044bf6b3aea557a2a56787050616d012c9dfcd6b0abdfea3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI Countable Income Test - Federal Benefit Rate",
+      "notes": "Supplemental Security Income: countable income must be less than the Federal Benefit Rate ($967/month for an individual, $1,450 for a couple - FY2025 rates effective January 2025 per SSA 2.5% COLA announcement, 20 CFR Sec. 416.410-416.414). Countable income = gross income minus applicable exclusions (first $20 general exclusion, $65 earned income exclusion, one-half of remaining earned income). 20 CFR 416.1100-416.1124 governs income counting. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 0, id fr_fed_ssi_countable_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 100 (fr_fed_ssi_countable_income)"
+    }
+  ]
+}

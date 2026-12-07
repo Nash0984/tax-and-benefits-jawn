@@ -1,0 +1,89 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-section8-payment-standard",
+  "former_ids": [
+    "fr_fed_section8_payment_standard"
+  ],
+  "title": "Section 8 HCV Payment Standard - 90-110% of HUD Fair Market Rent",
+  "statement": "Section 8 HCV Payment Standard - 90-110% of HUD Fair Market Rent",
+  "program": "section-8-housing-choice-voucher",
+  "agency": "Department of Housing and Urban Development",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "actualRent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "paymentStandard",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "voucher",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "voucher"
+            },
+            {
+              "op": "min",
+              "args": [
+                {
+                  "fact": "paymentStandard"
+                },
+                {
+                  "fact": "actualRent"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "24 CFR 982.505; 42 U.S.C. Sec. 1437f(o)(1)(B)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-24/section-982.505"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Section 8 HCV Payment Standard - 90-110% of HUD Fair Market Rent",
+      "notes": "The Section 8 voucher subsidy equals the lesser of the PHA payment standard or the actual rent. PHAs set payment standards at 90-110% of HUD Fair Market Rents (FMRs), published annually by HUD (24 CFR Sec. 982.505(b)). PHAs may request HUD approval for exception rents up to 120% of FMR in tight housing markets. The family contribution is 30% of adjusted monthly income (the \"minimum rent\"). Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: HAP = lower of (payment standard minus total tenant payment) or (gross rent minus total tenant payment); the 90 to 110% of FMR basic range is in 24 CFR 982.503(c). Quote: \"The PHA shall pay a monthly housing assistance payment on behalf of the family that is equal to the lower of: (1) The payment standard for the family minus the total tenant payment; or (2) The gross rent minus the total tenant payment.\" (https://www.ecfr.gov/current/title-24/section-982.505). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/section-8-housing-choice-voucher.json",
+      "locator": "record 2, id fr_fed_section8_payment_standard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 408 (fr_fed_section8_payment_standard)"
+    }
+  ]
+}

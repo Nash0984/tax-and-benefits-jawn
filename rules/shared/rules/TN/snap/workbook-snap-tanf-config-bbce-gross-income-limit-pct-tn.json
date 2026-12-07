@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.bbce-gross-income-limit-pct.tn",
+  "former_ids": [
+    "workbook.snap_tanf_config.bbce_gross_income_limit_pct.tn"
+  ],
+  "title": "Tennessee bbce gross income limit pct",
+  "statement": "Tennessee bbce gross income limit pct",
+  "program": "snap",
+  "jurisdiction": "TN",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 130,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 23, column broadBasedCatElGrossLimit (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)(1)(i)",
+          "quote": "(i) The income eligibility standards for the 48 contiguous States and the District of Columbia, Guam and the Virgin Islands shall be 130 percent of the Federal income poverty levels for the 48 contiguous States and the District of Columbia.",
+          "quote_sha256": "978a42c9c71a8f699694e0afd611a744ddfffffea37f1d93c34134b94cc67794"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Tennessee bbce gross income limit pct",
+      "notes": "Tennessee does not use Broad-Based Cat-El (standard 130% FPL). DHS administers SNAP. No SSI state supplement. No Medicaid expansion (categorically eligible only). TN TANF (Families First) income limit 17% FPL per Tenn. Code Ann. Sec. 71-3-124. Payment schedule @verified 2026-05-27 from TN DHS Families First Income Standards & Allotments PDF, FF Grant column, eff. 7/1/2021. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 942, id workbook.snap_tanf_config.bbce_gross_income_limit_pct.tn"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 23, column broadBasedCatElGrossLimit"
+    }
+  ]
+}

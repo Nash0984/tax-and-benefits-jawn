@@ -1,0 +1,114 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.va-medicaid-work-req-exemption-4001",
+  "former_ids": [
+    "ontology.va_medicaid_work_req_exemption_4001"
+  ],
+  "title": "Virginia Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
+  "statement": "Virginia Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
+  "program": "medicaid",
+  "jurisdiction": "VA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "caretaker_child_under_6",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "disability_verified",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "full_time_student",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_pregnant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_va_work_req_exempt",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medically_frail",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "is_pregnant"
+                    },
+                    {
+                      "fact": "disability_verified"
+                    },
+                    {
+                      "fact": "full_time_student"
+                    },
+                    {
+                      "fact": "caretaker_child_under_6"
+                    },
+                    {
+                      "fact": "medically_frail"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_va_work_req_exempt"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "12 VAC 30-20 (as amended per P.L. 119-21 Sec.4001); 42 U.S.C. Sec.1396o-1(b) as amended; 42 CFR 440.315",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Virginia Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
+      "notes": "Virginia Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification Decides: medicaid_va_work_req_exempt. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Statute excludes parents/caretakers of a child 13 and under (not under 6), pregnant/postpartum, medically frail (incl. blind or disabled), totally disabled veterans, inmates and others; half-time education counts as meeting the requirement (not a full-time student exemption).. Quote: \"(9)(A)(ii) ... specified excluded individual means an individual ... (III) who is the parent, guardian, caretaker relative, or family caregiver ... of a dependent child 13 years of age and under or a disabled individual; ... (V) who is medically frail ... (IX) who is pregnant or entitled to postpart\" (https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 101, id ontology.va_medicaid_work_req_exemption_4001"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 228 (va_medicaid_work_req_exemption_4001)"
+    }
+  ]
+}

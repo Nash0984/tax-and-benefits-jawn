@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ga-tanf-dependent-child",
+  "former_ids": [
+    "ontology.ga_tanf_dependent_child"
+  ],
+  "title": "Georgia TANF assistance requires the household to include a dependent child under 18 or a pregnant woman.",
+  "statement": "Georgia TANF assistance requires the household to include a dependent child under 18 or a pregnant woman.",
+  "program": "tanf",
+  "jurisdiction": "GA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "childrenUnder18",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "isPregnant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_ga_categorical_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "childrenUnder18"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "fact": "isPregnant"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_ga_categorical_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "O.C.G.A. Sec. 49-4-183; 42 U.S.C. Sec. 608(a)(1)",
+          "role": "sets",
+          "url": "https://dfcs.georgia.gov/services/temporary-assistance-needy-families/tanf-eligibility-requirements",
+          "quote": "Assistance Unit : The assistance unit (AU) includes a dependent child and a pregnant woman. or pregnant minor and her unborn child/children.",
+          "quote_sha256": "9fc4e9706e5c87119362c56fb485eba8962ac2a60431d8d4939c167422ddf47b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Georgia TANF assistance requires the household to include a dependent child under 18 or a pregnant woman.",
+      "notes": "Georgia TANF assistance requires the household to include a dependent child under 18 or a pregnant woman. Decides: tanf_ga_categorical_eligible. Modality: obligation; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 239, id ontology.ga_tanf_dependent_child"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 304 (ga_tanf_dependent_child)"
+    }
+  ]
+}

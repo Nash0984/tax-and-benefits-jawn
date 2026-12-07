@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-max-benefit.hh2.ky",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_max_benefit.hh2.ky"
+  ],
+  "title": "Kentucky TANF maximum benefit, household of 2",
+  "statement": "Kentucky TANF maximum benefit, household of 2",
+  "program": "tanf",
+  "jurisdiction": "KY",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 27500,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 29, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.chfs.ky.gov/agencies/dcbs/dfs/fssb/Documents/Income%20and%20Resource%20Limits.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Kentucky TANF maximum benefit, household of 2",
+      "notes": "Kentucky does not use Broad-Based Cat-El (standard 130% FPL). CHFS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $293 maximum payment (chart revised 11/1/2025). Quote: \"Family Members Monthly Gross Income Limits Maximum Payment Amounts ... 2 persons $1,021 $293\" (https://www.chfs.ky.gov/agencies/dcbs/dfs/fssb/Documents/Income%20and%20Resource%20Limits.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 607, id workbook.snap_tanf_config.tanf_max_benefit.hh2.ky"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 29, column tanfBenefitOverrides_by_hh_size"
+    }
+  ]
+}

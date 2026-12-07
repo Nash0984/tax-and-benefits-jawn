@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tn-snap-resource-limit",
+  "former_ids": [
+    "fr_tn_snap_resource_limit"
+  ],
+  "title": "Tennessee SNAP - Resource Limit ($2,750)",
+  "statement": "Tennessee SNAP - Resource Limit ($2,750)",
+  "program": "snap",
+  "jurisdiction": "TN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "resourceCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "resourceCents"
+            },
+            275000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Tenn. Code Ann. Sec. 71-5-101; 7 CFR 273.8(b)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/allotment/COLA"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Tennessee SNAP - Resource Limit ($2,750)",
+      "notes": "Tennessee SNAP liquid and countable resources must not exceed $2,750 for standard households (integer cents: 275000). Households with an elderly (>=60) or disabled member qualify for the $4,250 limit. TN does not operate BBCE, so the resource test applies. Value encoded as integer cents per ADR-006. Workbook source file: tn.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: $3,000 for regular households; $4,750 with a member 60+ or disabled (FY 2027, effective Oct. 1, 2026). Quote: \"Household with at least one member age 60+ or disabled | All other households $4,750 | $3,000\" (https://www.fns.usda.gov/snap/allotment/COLA). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 91, id fr_tn_snap_resource_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 375 (fr_tn_snap_resource_limit)"
+    }
+  ]
+}

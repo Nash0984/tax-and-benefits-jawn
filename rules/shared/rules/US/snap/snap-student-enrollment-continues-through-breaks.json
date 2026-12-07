@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.student.enrollment-continues-through-breaks",
+  "former_ids": [
+    "snap.student.enrollment_continues_through_breaks"
+  ],
+  "title": "Student enrollment status continues through normal attendance, vacation and recess unless the student graduates, is suspended or expelled, drops out, or will not register for the next term",
+  "statement": "Student enrollment status continues through normal attendance, vacation and recess unless the student graduates, is suspended or expelled, drops out, or will not register for the next term",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.5(c)",
+          "role": "sets",
+          "quote": "Such enrollment shall be deemed to continue through normal periods of class attendance, vacation and recess",
+          "quote_sha256": "6315820deef2a0d66cbfaad5a984f366726d12f042bcfaf7a9f44e4b6e9eed28"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Student enrollment status continues through normal attendance, vacation and recess unless the student graduates, is suspended or expelled, drops out, or will not register for the next term",
+      "notes": "Summer school is excluded when judging whether the student will register for the next term."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 73, id snap.student.enrollment_continues_through_breaks"
+    }
+  ]
+}

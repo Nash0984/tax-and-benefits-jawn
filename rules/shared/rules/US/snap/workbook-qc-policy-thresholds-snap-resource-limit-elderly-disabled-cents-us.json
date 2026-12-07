@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.qc-policy-thresholds.snap.resource-limit-elderly-disabled-cents.us",
+  "former_ids": [
+    "workbook.qc_policy_thresholds.snap.resource_limit_elderly_disabled_cents.us"
+  ],
+  "title": "resource_limit_elderly_disabled_cents",
+  "statement": "resource_limit_elderly_disabled_cents",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 450000,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.8",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "quote": "Households with at least one member who is age 60 or older or is disabled* $4,500",
+          "quote_sha256": "a52768cb0f3e3668c7bd790ac0aa9320bb287ab312e4894fa84189681f889183"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "resource_limit_elderly_disabled_cents",
+      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1186, id workbook.qc_policy_thresholds.snap.resource_limit_elderly_disabled_cents.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jawn_qc_policy_thresholds",
+      "locator": "row 43, column value_cents"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.in-snap-income-verification",
+  "former_ids": [
+    "ontology.in_snap_income_verification"
+  ],
+  "title": "Indiana verifies SNAP income through the IEVS (Income Eligibility Verification System), crossmatching with state wage records, unemployment insurance, and Social Security data",
+  "statement": "Indiana verifies SNAP income through the IEVS (Income Eligibility Verification System), crossmatching with state wage records, unemployment insurance, and Social Security data",
+  "program": "snap",
+  "jurisdiction": "IN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "has_employer_statement",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "has_pay_stubs",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ievs_wage_match",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_in_income_verified",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "has_pay_stubs"
+                    },
+                    {
+                      "fact": "ievs_wage_match"
+                    },
+                    {
+                      "fact": "has_employer_statement"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_in_income_verified"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "470 IAC 6.3-2-3; 7 CFR 273.2(f)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(9)(i)",
+          "quote": "The State agency must obtain information through IEVS in accordance with procedures specified in Sec. 272.8 of this chapter and use it to verify the eligibility and benefit levels of applicants and participating households.",
+          "quote_sha256": "c92071182a9ea2223d7c90df5de66dd00b73c5041d8eef55741e153b16f3beeb"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Indiana verifies SNAP income through the IEVS (Income Eligibility Verification System), crossmatching with state wage records, unemployment insurance, and Social Security data",
+      "notes": "Indiana verifies SNAP income through the IEVS (Income Eligibility Verification System), crossmatching with state wage records, unemployment insurance, and Social Security data Decides: snap_in_income_verified. Modality: obligation; domain: process. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 194, id ontology.in_snap_income_verification"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 132 (in_snap_income_verification)"
+    }
+  ]
+}

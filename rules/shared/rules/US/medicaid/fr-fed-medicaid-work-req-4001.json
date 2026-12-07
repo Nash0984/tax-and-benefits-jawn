@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-medicaid-work-req-4001",
+  "former_ids": [
+    "fr_fed_medicaid_work_req_4001"
+  ],
+  "title": "Medicaid Community Engagement / Work Requirement - 80 Hours/Month (H.R. 1 Sec.4001, eff. 2027-01-01)",
+  "statement": "Medicaid Community Engagement / Work Requirement - 80 Hours/Month (H.R. 1 Sec.4001, eff. 2027-01-01)",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "medicaidWorkHoursCurrentMonth",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaidWorkRequirementEnabled",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "medicaidWorkRequirementEnabled"
+                }
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "medicaidWorkHoursCurrentMonth"
+                },
+                80
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec.1396o-1 as amended; P.L. 119-21 Sec.4001; 42 CFR 435.603; CMS CMCS Informational Bulletin Jan 2027",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "an applicable individual demonstrates community engagement under this paragraph for a month if such individual meets 1 or more of the following conditions with respect to such month... ``(A) The individual works not less than 80 hours.",
+          "quote_sha256": "cce60a2e10587b2b8a267d83c7120beae97421714a3ed162f86b5f88826247f4"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Medicaid Community Engagement / Work Requirement - 80 Hours/Month (H.R. 1 Sec.4001, eff. 2027-01-01)",
+      "notes": "H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 Sec.4001, eff. January 1, 2027) enacts the first federal Medicaid work requirement. Non-exempt adults aged 19-64 must complete 80 hours per month of qualifying community engagement activities (employment, job training, education, or volunteer service) to remain eligible. The 55-64 age cohort is explicitly within scope - they were previously exempt from the SNAP ABAWD ceiling of 54 (pre-P.L. 119-21 Sec.10102) but carry no age-based exemption under Sec.4001. Z3 encoding: the 80-hour floor is asserted only when medicaidWorkRequirementEnabled is true (state-level activation flag - default false until CMS approves state plan amendment). This gates the formal rule on actual state activation, preventing false non-compliance outcomes in states that have not yet implemented Sec.4001. Governing statute: 42 U.S.C. Sec.1396o-1 as amended by Sec.4001. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 8, id fr_fed_medicaid_work_req_4001"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 82 (fr_fed_medicaid_work_req_4001)"
+    }
+  ]
+}

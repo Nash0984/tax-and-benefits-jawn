@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-co-tanf-income-need-standard",
+  "former_ids": [
+    "fr_co_tanf_income_need_standard"
+  ],
+  "title": "Colorado Works - Gross Income Test Against Need Standard (9 CCR 2503-6)",
+  "statement": "Colorado Works - Gross Income Test Against Need Standard (9 CCR 2503-6)",
+  "program": "tanf",
+  "jurisdiction": "CO",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "9 CCR 2503-6; C.R.S. Sec. 26-2-703; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://training.colorado.gov/sites/training/files/documents/CDHSProgramsGuide_Dec2025.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Colorado Works - Gross Income Test Against Need Standard (9 CCR 2503-6)",
+      "notes": "Colorado Works gross monthly income must not exceed the Need Standard for the household size, stored as maxGrossIncome in tanf_income_limits (jurisdictionCode=CO). Source: 9 CCR 2503-6 (CDHS); confirmed via CO DB101. CO income limit = Need Standard (~130% FPL) - among the most generous nationally. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Income after application disregards must be less than the need standard; need standard for 1 caretaker + 2 children is $510 (9 CCR 2503-6 3.606.1.F), about 22% FPL, not ~130% FPL.. Quote: \"The household income must be less than the need standard with application income disregards.\" (https://training.colorado.gov/sites/training/files/documents/CDHSProgramsGuide_Dec2025.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 145, id fr_co_tanf_income_need_standard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 518 (fr_co_tanf_income_need_standard)"
+    }
+  ]
+}

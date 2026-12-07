@@ -1,0 +1,77 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-medicaid-reasonable-compat",
+  "former_ids": [
+    "fr_fed_medicaid_reasonable_compat"
+  ],
+  "title": "Medicaid MAGI Reasonable Compatibility - 10% Federal Floor (42 CFR 435.952)",
+  "statement": "Medicaid MAGI Reasonable Compatibility - 10% Federal Floor (42 CFR 435.952)",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "compatThresholdPercent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "incomeDiscrepancyPercent",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "incomeDiscrepancyPercent"
+            },
+            {
+              "fact": "compatThresholdPercent"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.952; 42 CFR 435.945(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/section-435.952"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Medicaid MAGI Reasonable Compatibility - 10% Federal Floor (42 CFR 435.952)",
+      "notes": "When self-attested income and electronically-verified income differ by at most 10%, the agency MUST accept the self-attested income without requiring further verification documentation (42 CFR 435.952 \"reasonably compatible\" standard). This is the federal floor; states may set a higher (more lenient) threshold via jurisdiction configuration. When the discrepancy exceeds the threshold the agency must issue a Request for Information (RFI) caseworker task rather than auto-denying - the applicant must have an opportunity to explain or provide documentation (42 CFR 435.945(a); APA Sec. 554 due-process notice). Applies only to MAGI Medicaid pathways; non-MAGI (ABD, medically needy) use separate rules. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No 10% figure; federal test is that both amounts fall on the same side of the income standard; states set any percentage tolerance in their verification plan (435.945(j)). Quote: \"Income information obtained through an electronic data match shall be considered reasonably compatible with income information provided by or on behalf of an individual... if both the information obtained electronically and the information provided by or on behalf of the individual are either above \" (https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/section-435.952). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 11, id fr_fed_medicaid_reasonable_compat"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 130 (fr_fed_medicaid_reasonable_compat)"
+    }
+  ]
+}

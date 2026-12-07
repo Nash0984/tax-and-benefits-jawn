@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ct-tanf-state-21month-limit",
+  "former_ids": [
+    "fr_ct_tanf_state_21month_limit"
+  ],
+  "title": "Connecticut TFA - 21-Month State Time Limit for Adults (CGS Sec. 17b-112)",
+  "statement": "Connecticut TFA - 21-Month State Time Limit for Adults (CGS Sec. 17b-112)",
+  "program": "tanf",
+  "jurisdiction": "CT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            21
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CGS Sec. 17b-112; CGS Sec. 17b-112b; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/knowledge-base/articles/cash-assistance/temporary-family-assistance"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Connecticut TFA - 21-Month State Time Limit for Adults (CGS Sec. 17b-112)",
+      "notes": "Connecticut Temporary Family Assistance (TFA) imposes a 21-month cumulative state time limit on TFA benefits for adults (caretaker relatives). This state limit is more restrictive than the federal 60-month ceiling (45 CFR 264.0(b)(1)). Months in which adults are exempt (disabled, caring for a disabled child, age 60+) are not counted. After 21 months, adults may receive child-only TFA grants if children remain eligible. Authority: CGS Sec. 17b-112(b); CT DSS TFA Policy Manual. Workbook source file: ct.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 36 months (plus up to two six-month extensions; 60-month federal lifetime cap). Quote: \"Connecticut has a 36-month time limit for benefits issued here, unless an exemption from the time limit is granted.\" (https://portal.ct.gov/dss/knowledge-base/articles/cash-assistance/temporary-family-assistance). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 10, id fr_ct_tanf_state_21month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 68 (fr_ct_tanf_state_21month_limit)"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.income.magi.young-adults-19-to-20",
+  "former_ids": [
+    "medicaid.qc.renewal.income.magi.young_adults_19_to_20"
+  ],
+  "title": "Ages 19 through 20 — published Medicaid income screen",
+  "statement": "Ages 19 through 20 — published Medicaid income screen",
+  "program": "medicaid",
+  "jurisdiction": "MN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countable_income_fpl_percent",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "countable_income_fpl_percent"
+            },
+            133
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Minnesota DHS Eligibility Policy Manual § 2.2.3.3 and DHS-3461A, July 2026–June 2027 MA income guideline edition",
+          "role": "sets",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+          "quote": "Children 19 and 20: less than or equal to133% FPG",
+          "quote_sha256": "272762b0bb0cf70e490486c87cab970177a7e497a60ee7d8aa51941761db3460"
+        },
+        {
+          "citation": "Minnesota DHS Eligibility Policy Manual § 2.2.3.3",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "mn-epm-2-2-3-3",
+          "document_type": "manual",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Specifies the base percentage for each group and the five-point disregard procedure.",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_2_3_3.htm",
+          "document_sha256": "30e607f4219225228eb8186f0dee7e07485b1366c4adc343cf26766c356dca4d"
+        },
+        {
+          "citation": "Minnesota DHS-3461A, MA income guidelines effective July 1, 2026 through June 30, 2027",
+          "role": "explains",
+          "role_detail": "interprets_requirement",
+          "document_id": "mn-dhs-3461a",
+          "document_type": "manual",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Corroborates the published group percentages and guideline period. Its approximate dollar amounts are not used.",
+          "url": "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-3461A-ENG",
+          "document_sha256": "df0fbeff5cb01797bea934709cdbc40a4c51d38631a0d7a5b6801ebb653e514d"
+        },
+        {
+          "citation": "42 CFR § 435.603(d)(4)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "42cfr435-603",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Sets the federal MAGI disregard and limits when it applies; an unadjusted percentage is not interchangeable with the verified countable percentage.",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "document_sha256": "5a9a6de00621bac2e9ef580b213e31ea2bd04b2de87c22d6cb9f12230751ba33"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Ages 19 through 20 — published Medicaid income screen",
+      "notes": "Checks only the published MA-FCA base income standard for an established coverage group. Compare the verified countable percentage after any applicable five-point disregard, using the required income period. This does not determine household composition, disregard applicability, continuous eligibility, spenddown, or the safety net. CHIP-funded Medical Assistance for some infants remains Medicaid in review. Minnesota's separate CHIP coverage for the from-conception-to-end-of-pregnancy population is a different group and is not encoded here."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 24, id medicaid.qc.renewal.income.magi.young_adults_19_to_20"
+    }
+  ]
+}

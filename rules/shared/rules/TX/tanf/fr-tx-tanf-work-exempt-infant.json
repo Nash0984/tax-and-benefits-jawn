@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tx-tanf-work-exempt-infant",
+  "former_ids": [
+    "fr_tx_tanf_work_exempt_infant"
+  ],
+  "title": "Texas TANF - Work Exemption: Caretaker of Child Under 12 Months (1 Tex. Admin. Code Sec. 372.321(c)(4))",
+  "statement": "Texas TANF - Work Exemption: Caretaker of Child Under 12 Months (1 Tex. Admin. Code Sec. 372.321(c)(4))",
+  "program": "tanf",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "infantAgeMonths",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "infantAgeMonths"
+                },
+                11
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "1 Tex. Admin. Code Sec. 372.321(c)(4); 42 USC 607(b)(5)(B)",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/book/export/html/4661",
+          "quote": "A member is exempt from participation if he is one of the following. ... A single parent or single caretaker relative caring for a child under age one at initial application.",
+          "quote_sha256": "d6eea2a638ab55bb0dbf357c64a9487441ec680f98e4d53a8204d4f26f6795e0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas TANF - Work Exemption: Caretaker of Child Under 12 Months (1 Tex. Admin. Code Sec. 372.321(c)(4))",
+      "notes": "Texas TANF exempts a single caretaker from work-participation requirements when the youngest child in the household is under 12 months of age (infantAgeMonths <= 11). Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 98, id fr_tx_tanf_work_exempt_infant"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 443 (fr_tx_tanf_work_exempt_infant)"
+    }
+  ]
+}

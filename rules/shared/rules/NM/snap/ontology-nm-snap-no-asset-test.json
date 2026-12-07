@@ -1,0 +1,84 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nm-snap-no-asset-test",
+  "former_ids": [
+    "ontology.nm_snap_no_asset_test"
+  ],
+  "title": "New Mexico eliminates the asset test for SNAP households through BBCE; no resource limit applies to categorically eligible households",
+  "statement": "New Mexico eliminates the asset test for SNAP households through BBCE; no resource limit applies to categorically eligible households",
+  "program": "snap",
+  "jurisdiction": "NM",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "bbce_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_nm_asset_exempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "bbce_eligible"
+                }
+              ]
+            },
+            {
+              "fact": "snap_nm_asset_exempt"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New Mexico Code Sec. 27-1-2.1; 7 CFR 273.2(j)(2)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "New Mexico | All households are eligible (brochure) | No limit on assets | 200%",
+          "quote_sha256": "8662a9354ed0dc31be30c8d17345bd589733597e3d07bd5392b7bd2b690313f6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Mexico eliminates the asset test for SNAP households through BBCE; no resource limit applies to categorically eligible households",
+      "notes": "New Mexico eliminates the asset test for SNAP households through BBCE; no resource limit applies to categorically eligible households Decides: snap_nm_asset_exempt. Modality: permission; domain: assets. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 227, id ontology.nm_snap_no_asset_test"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 208 (nm_snap_no_asset_test)"
+    }
+  ]
+}

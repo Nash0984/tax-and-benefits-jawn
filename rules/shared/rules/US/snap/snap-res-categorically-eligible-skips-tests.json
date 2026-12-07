@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.res.categorically-eligible-skips-tests",
+  "former_ids": [
+    "snap.res.categorically_eligible_skips_tests"
+  ],
+  "title": "Categorically eligible households do not have to meet the resource limits or definitions",
+  "statement": "Categorically eligible households do not have to meet the resource limits or definitions",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh.categorically_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "hh.categorically_eligible"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.8(a)",
+          "role": "sets",
+          "quote": "Households which are categorically eligible as defined in § 273.2(j)(2) or 273.2(j)(4) do not have to meet the resource limits or definitions in this section",
+          "quote_sha256": "9de914a3cc2c5a1fea90bedb7eb856d9936057ce66d4a9a75e1f45941b0e96a0"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Categorically eligible households do not have to meet the resource limits or definitions",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 51, id snap.res.categorically_eligible_skips_tests"
+    }
+  ]
+}

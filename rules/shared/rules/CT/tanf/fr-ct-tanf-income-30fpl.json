@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ct-tanf-income-30fpl",
+  "former_ids": [
+    "fr_ct_tanf_income_30fpl"
+  ],
+  "title": "Connecticut TFA - Gross Income Screen (~30% FPL; CT DSS TFA Payment Standard; CGS Sec. 17b-112)",
+  "statement": "Connecticut TFA - Gross Income Screen (~30% FPL; CT DSS TFA Payment Standard; CGS Sec. 17b-112)",
+  "program": "tanf",
+  "jurisdiction": "CT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                30,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CGS Sec. 17b-112; CGS Secs. 17b-112 through 17b-112b; CT DSS TFA Policy Manual; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/knowledge-base/articles/cash-assistance/temporary-family-assistance"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Connecticut TFA - Gross Income Screen (~30% FPL; CT DSS TFA Payment Standard; CGS Sec. 17b-112)",
+      "notes": "Connecticut TFA gross income ceiling: gross monthly income must not exceed the CT DSS TFA payment standard, which for a family of three is approximately $628/month (CT DSS FY2025 TFA payment schedule). This corresponds to approximately 30% of the Federal Poverty Level for a 3-person household ($2,072/month at 100% FPL in 2025). TFA grants are differential payments: benefit = payment_standard - income. Income at or above the payment standard produces zero benefit and categorical ineligibility. Actual standard is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 30 x federalPovertyLevel. Workbook source file: ct.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Applicant earnings under 55% FPL; recipient earnings excluded up to 100% FPL; unearned income reduces the benefit dollar for dollar against the payment standard.. Quote: \"New applicants must have earnings under 55% of the Federal Poverty Level (FPL). ... Unearned income such as unemployment or Social Security benefits are counted dollar for dollar against the TFA benefit amount. ... Earned income of TFA recipients is entirely excluded up to 100% FPL.\" (https://portal.ct.gov/dss/knowledge-base/articles/cash-assistance/temporary-family-assistance). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 11, id fr_ct_tanf_income_30fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 69 (fr_ct_tanf_income_30fpl)"
+    }
+  ]
+}

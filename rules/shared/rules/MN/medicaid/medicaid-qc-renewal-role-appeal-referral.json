@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.role.appeal-referral",
+  "former_ids": [
+    "medicaid.qc.renewal.role.appeal_referral"
+  ],
+  "title": "Minnesota servicing agency forwarded the appeal to the DHS Appeals Office",
+  "statement": "Minnesota servicing agency forwarded the appeal to the DHS Appeals Office",
+  "program": "medicaid",
+  "jurisdiction": "MN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "referred_to_hearing_office",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-11-20"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "referred_to_hearing_office"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Minnesota DHS Eligibility Policy Manual § 1.3.1.1 and Minn. Stat. § 256B.05, subd. 1",
+          "role": "sets",
+          "url": "https://hcopub.dhs.state.mn.us/epm/1_3_1_1.htm",
+          "quote": "County, tribal and state servicing agencies must forward appeals for MHCP coverage to the DHS Appeals Office.",
+          "quote_sha256": "3ca54f32012b617526e6f3363a6e49e95856738d8369089d9bd68c6a7d5e8ac8"
+        },
+        {
+          "citation": "Minnesota DHS Eligibility Policy Manual § 1.3.1.1",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "mn-epm-1-3-1-1",
+          "document_type": "manual",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Assigns the responsibility for forwarding appeals to the servicing agency.",
+          "url": "https://hcopub.dhs.state.mn.us/epm/1_3_1_1.htm",
+          "document_sha256": "375d3ad97a257bd203a3383f16657290069f7d06cfe2b638d46b31eae696cc30"
+        },
+        {
+          "citation": "Minn. Stat. § 256B.05, subd. 1 (2026)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "mn-256b-05-2026",
+          "document_type": "statute",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Provides that county agencies administer Medical Assistance under state supervision.",
+          "url": "https://www.revisor.mn.gov/statutes/2026/cite/256B.05",
+          "document_sha256": "414322ead976e245072ea21ed7841801045637cfcc5628cb49d9efd094aaff3f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Minnesota servicing agency forwarded the appeal to the DHS Appeals Office",
+      "notes": "Covers only referral of a Medicaid appeal received by a servicing agency, not forwarding timeliness, a directly filed appeal, or local conference. The start is the verified current edition used for this check; older cases need a separately confirmed edition."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 20, id medicaid.qc.renewal.role.appeal_referral"
+    }
+  ]
+}

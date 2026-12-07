@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nh-tanf-60-month-limit",
+  "former_ids": [
+    "ontology.nh_tanf_60_month_limit"
+  ],
+  "title": "New Hampshire Family Assistance TANF conforms to the federal 60-month lifetime limit; New Hampshire does not impose a shorter state time limit.",
+  "statement": "New Hampshire Family Assistance TANF conforms to the federal 60-month lifetime limit; New Hampshire does not impose a shorter state time limit.",
+  "program": "tanf",
+  "jurisdiction": "NH",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "nhFamilyAssistCountableMonths",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_nh_time_limit_met",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "nhFamilyAssistCountableMonths"
+                    },
+                    60
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_nh_time_limit_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.H. Rev. Stat. Sec. 167:82; 42 U.S.C. Sec. 608(a)(7)",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/temporary-assistance-needy-families-tanf",
+          "quote": "You can get FANF cash assistance for a maximum of 60 months.",
+          "quote_sha256": "1cf401b529badd7182208913f2d22bad86578b3e0f138f4e2be80e0f5c1b4f99"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Hampshire Family Assistance TANF conforms to the federal 60-month lifetime limit; New Hampshire does not impose a shorter state time limit.",
+      "notes": "New Hampshire Family Assistance TANF conforms to the federal 60-month lifetime limit; New Hampshire does not impose a shorter state time limit. Decides: tanf_nh_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 282, id ontology.nh_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 422 (nh_tanf_60_month_limit)"
+    }
+  ]
+}

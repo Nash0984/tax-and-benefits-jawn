@@ -1,0 +1,110 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.rate.regressed-underissued-avg",
+  "former_ids": [
+    "qc.rate.regressed_underissued_avg"
+  ],
+  "title": "Regressed average underissuance y2' = y2 + b2 (X2 - x2)",
+  "statement": "Regressed average underissuance y2' = y2 + b2 (X2 - x2)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.X2_state_full_sample_avg_underissued",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.b2_regression_coef",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.x2_state_rereview_avg_underissued",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.y2_fed_avg_underissued",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "fact": "v.y2_fed_avg_underissued"
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "fact": "v.b2_regression_coef"
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "v.X2_state_full_sample_avg_underissued"
+                    },
+                    {
+                      "fact": "v.x2_state_rereview_avg_underissued"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(b)(2)(i)(B)",
+          "role": "sets",
+          "quote": "y 2 ′ = y 2 + b 2 ( X 2 − x 2",
+          "quote_sha256": "17dd34358feb8ecc57769d58c4623ca0813901ea86cb27018de79ea674ffd48c"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Regressed average underissuance y2' = y2 + b2 (X2 - x2)",
+      "notes": "r2' = y2'/u needs division (open item). The paragraph quotes an unclosed parenthesis in the printed regulation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 8, id qc.rate.regressed_underissued_avg"
+    }
+  ]
+}

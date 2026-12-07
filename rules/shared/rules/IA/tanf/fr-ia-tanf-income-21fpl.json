@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ia-tanf-income-21fpl",
+  "former_ids": [
+    "fr_ia_tanf_income_21fpl"
+  ],
+  "title": "Iowa FIP - Gross Income Screen (~21% FPL; Iowa HHS FIP Payment Standard; Iowa Code Sec. 239B.2)",
+  "statement": "Iowa FIP - Gross Income Screen (~21% FPL; Iowa HHS FIP Payment Standard; Iowa Code Sec. 239B.2)",
+  "program": "tanf",
+  "jurisdiction": "IA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                21,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa Code Sec. 239B.2; Iowa Admin. Code r. 441-41.22; Iowa HHS FIP Policy Manual; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/rule/06-10-2026.441.41.27.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Iowa FIP - Gross Income Screen (~21% FPL; Iowa HHS FIP Payment Standard; Iowa Code Sec. 239B.2)",
+      "notes": "Iowa Family Investment Program (FIP) gross income ceiling: gross monthly income must not exceed the Iowa HHS FIP payment standard, which for a family of three is approximately $426/month (Iowa HHS FY2025 FIP payment schedule). This corresponds to approximately 21% of the Federal Poverty Level for a 3-person household ($2,072/month at 100% FPL in 2025). FIP grants are differential payments: benefit = payment_standard - income. Income at or above the payment standard produces zero benefit and categorical ineligibility. Actual standard is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 21 x federalPovertyLevel. Workbook source file: ia.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Three tests: gross <= 185% of standard of need; net < standard of need; net after disregards < payment standard. Gross income is not compared to the payment standard.. Quote: \"Initial eligibility will be granted only when (1) the countable gross nonexempt unearned and earned income ... is no more than 185 percent of the standard of need for the eligible group; (2) the countable net unearned and earned income is less than the standard of need for the eligible group; and (3\" (https://www.legis.iowa.gov/docs/iac/rule/06-10-2026.441.41.27.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 22, id fr_ia_tanf_income_21fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 153 (fr_ia_tanf_income_21fpl)"
+    }
+  ]
+}

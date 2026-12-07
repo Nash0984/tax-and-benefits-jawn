@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-minor-parent-living",
+  "former_ids": [
+    "ontology.tanf_minor_parent_living"
+  ],
+  "title": "A minor parent who has not attained age 18 must reside with a parent, legal guardian, or other adult relative or in an adult-supervised supportive living arrangement",
+  "statement": "A minor parent who has not attained age 18 must reside with a parent, legal guardian, or other adult relative or in an adult-supervised supportive living arrangement",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "in_supervised_setting",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "lives_with_parent_guardian",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "parent_age",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "parent_age"
+                    },
+                    18
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "lives_with_parent_guardian"
+                },
+                {
+                  "fact": "in_supervised_setting"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 608(a)(5)",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0408.htm",
+          "quote": "(5) No assistance for teenage parents not living in adult-supervised settings ... (ii) ... an individual who - (I) has not attained 18 years of age; and (II) is not married, and has a minor child in his or her care.",
+          "quote_sha256": "ee0a32ec4441e9390d073382561b23af9f2e78348da7096476ecbcdd71f22035"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "A minor parent who has not attained age 18 must reside with a parent, legal guardian, or other adult relative or in an adult-supervised supportive living arrangement",
+      "notes": "A minor parent who has not attained age 18 must reside with a parent, legal guardian, or other adult relative or in an adult-supervised supportive living arrangement Decides: tanf_minor_parent_living_met. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 171, id ontology.tanf_minor_parent_living"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 51 (tanf_minor_parent_living)"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-max-benefit.hh3.ny",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_max_benefit.hh3.ny"
+  ],
+  "title": "New York TANF maximum benefit, household of 3",
+  "statement": "New York TANF maximum benefit, household of 3",
+  "program": "tanf",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 55200,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 12, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/131-A"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New York TANF maximum benefit, household of 3",
+      "notes": "New York uses Broad-Based Cat-El at 200% FPL. High SUA reflects upstate heating costs. SSI state supplement (SSP) applies. FA grant amounts are upstate-region estimates (18 NYCRR Sec. 370.2); NYC rates are higher under local DSS schedules. TANF runtime path: NYRulesEngine.calculateTANFEligibility() -> loadTANFMaxBenefitFromDB() (ADR-010). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No single statewide maximum: basic allowance $336 + home energy $30.00 + supplemental energy $23 = $389.00, plus a district shelter allowance up to the district maximum. Quote: \"(a-4) For the period beginning October first, two thousand twelve and thereafter, the following shall be the standard of monthly need for determining eligibility for all categories of assistance in and by all social services districts: Number of Persons in Household One Two Three Four Five Six $158 \" (https://www.nysenate.gov/legislation/laws/SOS/131-A). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 455, id workbook.snap_tanf_config.tanf_max_benefit.hh3.ny"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 12, column tanfBenefitOverrides_by_hh_size"
+    }
+  ]
+}

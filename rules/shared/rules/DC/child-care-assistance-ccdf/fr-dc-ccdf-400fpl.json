@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-dc-ccdf-400fpl",
+  "former_ids": [
+    "fr_dc_ccdf_400fpl"
+  ],
+  "title": "DC CCDF Income Test - 400% FPL (D.C. Mun. Regs. 29 Sec. 5801)",
+  "statement": "DC CCDF Income Test - 400% FPL (D.C. Mun. Regs. 29 Sec. 5801)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "DC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                400,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "D.C. Mun. Regs. 29 Sec. 5801; D.C. Code Sec. 4-410; DC OSSE CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://osse.dc.gov/childcaresubsidyfaq"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DC CCDF Income Test - 400% FPL (D.C. Mun. Regs. 29 Sec. 5801)",
+      "notes": "District of Columbia Child Care Subsidy Program (CCDF): household gross monthly income must not exceed 400% of the Federal Poverty Level for the household size. DC uses 400% FPL - far above the 85% SMI federal ceiling and reflecting very high DC cost of living. This is the highest income threshold among all 24 JAWN-configured jurisdictions. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 400 x federalPovertyLevel. Activity requirement applies per D.C. Mun. Regs. 29 Sec. 5801.4. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 300% FPL. Quote: \"Families with incomes up to 300 percent of the federal poverty level (FPL)\" (https://osse.dc.gov/childcaresubsidyfaq). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 5, id fr_dc_ccdf_400fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 176 (fr_dc_ccdf_400fpl)"
+    }
+  ]
+}

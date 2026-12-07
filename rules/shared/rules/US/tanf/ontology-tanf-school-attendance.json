@@ -1,0 +1,119 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-school-attendance",
+  "former_ids": [
+    "ontology.tanf_school_attendance"
+  ],
+  "title": "Assistance shall not be provided to a family with a child who has attained age 6 and has not attained age 18 if the child does not attend school",
+  "statement": "Assistance shall not be provided to a family with a child who has attained age 6 and has not attained age 18 if the child does not attend school",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "child_age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "school_attendance",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_school_requirement_met",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "child_age"
+                        },
+                        6
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "child_age"
+                        },
+                        18
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "school_attendance"
+                    }
+                  ]
+                },
+                {
+                  "fact": "tanf_school_requirement_met"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 608(a)(4)",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0408.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Assistance shall not be provided to a family with a child who has attained age 6 and has not attained age 18 if the child does not attend school",
+      "notes": "Assistance shall not be provided to a family with a child who has attained age 6 and has not attained age 18 if the child does not attend school Decides: tanf_school_requirement_met. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 608(a)(4) applies to unmarried teen parents under 18 without a diploma who do not attend high school or equivalent training; there is no federal school-attendance rule for children age 6 to 17. Quote: \"A State to which a grant is made under section 403 shall not use any part of the grant to provide assistance to an individual who has not attained 18 years of age, is not married, has a minor child at least 12 weeks of age in his or her care, and has not successfully completed a high-school educatio\" (https://www.ssa.gov/OP_Home/ssact/title04/0408.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 172, id ontology.tanf_school_attendance"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 52 (tanf_school_attendance)"
+    }
+  ]
+}

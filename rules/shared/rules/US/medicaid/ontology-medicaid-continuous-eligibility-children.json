@@ -1,0 +1,109 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.medicaid-continuous-eligibility-children",
+  "former_ids": [
+    "ontology.medicaid_continuous_eligibility_children"
+  ],
+  "title": "Children determined eligible for Medicaid shall remain eligible for 12 continuous months regardless of changes in income during that period",
+  "statement": "Children determined eligible for Medicaid shall remain eligible for 12 continuous months regardless of changes in income during that period",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_continuous_eligibility",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "months_since_determination",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "months_since_determination"
+                        },
+                        12
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_continuous_eligibility"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.926",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.926",
+          "quote": "(c) Continuous eligibility period. (1) The length of the continuous eligibility period is 12 months. ... (d) ... A child's eligibility may not be terminated during a continuous eligibility period, regardless of any changes in circumstances ...",
+          "quote_sha256": "0fe8a2b3d258a489dfdbb981ea6f2e04c797851a13948aa68c51149265508491"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Children determined eligible for Medicaid shall remain eligible for 12 continuous months regardless of changes in income during that period",
+      "notes": "Children determined eligible for Medicaid shall remain eligible for 12 continuous months regardless of changes in income during that period Decides: medicaid_continuous_eligibility. Modality: obligation; domain: process. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 57, id ontology.medicaid_continuous_eligibility_children"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 37 (medicaid_continuous_eligibility_children)"
+    }
+  ]
+}

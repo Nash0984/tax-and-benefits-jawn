@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.smi-cy2025.3.monthly.dc",
+  "former_ids": [
+    "workbook.smi_cy2025.3.monthly.dc"
+  ],
+  "title": "DC state median income, household of 3 (monthly)",
+  "statement": "DC state median income, household of 3 (monthly)",
+  "program": "state-median-income",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 1321700,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 28, column monthlyDollars (no citation in the source row)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DC state median income, household of 3 (monthly)",
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $13,875/month (4-person SMI $198,211/yr x 84%). Quote: \"District of Columbia $198,211 $61,841 $80,869 $99,897 $118,926 $137,954 $156,982 ... 84 percent for three persons\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/state-median-income.json",
+      "locator": "record 26, id workbook.smi_cy2025.3.monthly.dc"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+      "locator": "row 28, column monthlyDollars"
+    }
+  ]
+}

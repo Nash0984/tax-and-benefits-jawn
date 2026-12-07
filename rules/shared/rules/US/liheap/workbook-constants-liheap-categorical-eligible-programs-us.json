@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.constants.liheap-categorical-eligible-programs.us",
+  "former_ids": [
+    "workbook.constants.liheap_categorical_eligible_programs.us"
+  ],
+  "title": "LIHEAP_CATEGORICAL_ELIGIBLE_PROGRAMS",
+  "statement": "LIHEAP_CATEGORICAL_ELIGIBLE_PROGRAMS",
+  "program": "liheap",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "['SSI', 'SNAP', 'TANF', 'Medicaid']",
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 44 (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap94-subchapII-sec8624.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "LIHEAP_CATEGORICAL_ELIGIBLE_PROGRAMS",
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: TANF, SSI, SNAP (clause iii) and certain needs-tested veterans payments; Medicaid is not listed. Quote: \"(A) households in which 1 or more individuals are receiving - (i) assistance under the State program funded under part A of title IV of the Social Security Act; (ii) supplemental security income payments under title XVI ... (iv) payments under section 1315, 1521, 1541, or 1542 of title 38...\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap94-subchapII-sec8624.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 148, id workbook.constants.liheap_categorical_eligible_programs.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+      "locator": "row 44"
+    }
+  ]
+}

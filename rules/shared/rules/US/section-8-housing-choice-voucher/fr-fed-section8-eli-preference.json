@@ -1,0 +1,89 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-section8-eli-preference",
+  "former_ids": [
+    "fr_fed_section8_eli_preference"
+  ],
+  "title": "Section 8 HCV Extremely Low Income Admission Preference - 30% AMI",
+  "statement": "Section 8 HCV Extremely Low Income Admission Preference - 30% AMI",
+  "program": "section-8-housing-choice-voucher",
+  "agency": "Department of Housing and Urban Development",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "annualGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "areaMedianIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "annualGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                30,
+                {
+                  "fact": "areaMedianIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "24 CFR 982.201(b)(2); 42 U.S.C. Sec. 1437f(o)(4)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-24/section-5.603"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Section 8 HCV Extremely Low Income Admission Preference - 30% AMI",
+      "notes": "HUD requires that PHAs admit at least 75% of new HCV participants from extremely low income households (<=30% AMI). This creates a de facto priority preference. Households at 30-50% AMI (\"very low income\") remain eligible but may face longer wait times as PHAs fulfill the 75% ELI requirement. 24 CFR Sec. 982.201(b)(2) requires PHAs to maintain the 75% ELI threshold annually. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: ELI ceiling is the higher of the HHS poverty guideline or 30% AMI; 982.201(b)(2)(i) requires not less than 75% of admissions from the waiting list each PHA fiscal year to be ELI families. Quote: \"Extremely low-income family. A very low-income family whose annual income does not exceed the higher of: (1) The poverty guidelines established by the Department of Health and Human Services applicable to the family of the size involved ...; or (2) Thirty (30) percent of the median income for the ar\" (https://www.ecfr.gov/current/title-24/section-5.603). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/section-8-housing-choice-voucher.json",
+      "locator": "record 1, id fr_fed_section8_eli_preference"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 407 (fr_fed_section8_eli_preference)"
+    }
+  ]
+}

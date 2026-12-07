@@ -1,0 +1,84 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.limit.children",
+  "former_ids": [
+    "medicaid.qc.renewal.limit.children"
+  ],
+  "title": "Alabama Medicaid children’s maximum monthly income, whole dollars",
+  "statement": "Alabama Medicaid children’s maximum monthly income, whole dollars",
+  "program": "medicaid",
+  "jurisdiction": "AL",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-02-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "1": 1942,
+        "2": 2633,
+        "3": 3324,
+        "4": 4015,
+        "5": 4707,
+        "6": 5398,
+        "7": 6089,
+        "8": 6780
+      },
+      "legal_basis": [
+        {
+          "citation": "Alabama Medicaid Agency, Medicaid Income Limits for 2026; ADPH ALL Kids Monthly Income Guidelines, effective February 1, 2026",
+          "role": "sets",
+          "url": "https://medicaid.alabama.gov/documents/3.0_Apply/3.2_Qualifying_Medicaid/3.2_Medicaid_Income_Limits_2026_3-11-26.pdf",
+          "quote": "Income after deductions cannot exceed $1,942 per month for a family of 1.",
+          "quote_sha256": "82f53a798a0fdcf04e5a16e063f1bd6e9c20da602e1bd477fa8d3834c01f9adc"
+        },
+        {
+          "citation": "Alabama Medicaid Agency, Medicaid Income Limits for 2026",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "al-medicaid-2026",
+          "document_type": "manual",
+          "retrieved_at": "2026-11-20",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Publishes the state’s children’s MAGI income guideline for February 2026.",
+          "url": "https://medicaid.alabama.gov/documents/3.0_Apply/3.2_Qualifying_Medicaid/3.2_Medicaid_Income_Limits_2026_3-11-26.pdf"
+        },
+        {
+          "citation": "ADPH ALL Kids Monthly Income Guidelines, effective February 1, 2026",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "al-all-kids-2026",
+          "document_type": "manual",
+          "retrieved_at": "2026-11-20",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Publishes the Medicaid and separate CHIP dollar bands by family size.",
+          "url": "https://www.alabamapublichealth.gov/ALLKIDS/income.html"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Alabama Medicaid children’s maximum monthly income, whole dollars",
+      "notes": "Reviewed only for the published 2026 chart and listed family sizes; do not clamp a larger household or assume that the policy ends on the last supported date. No stored copy of the Alabama Medicaid income limits PDF: medicaid.alabama.gov did not answer on 2026-11-29 (503, then no connection). The owner approved the figures from the earlier online read."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 8, id medicaid.qc.renewal.limit.children"
+    }
+  ]
+}

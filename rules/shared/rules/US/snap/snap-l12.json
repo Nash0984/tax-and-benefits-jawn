@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.l12",
+  "former_ids": [
+    "snap.l12"
+  ],
+  "title": "Line 12: income after earned income deduction",
+  "description": "Line 9 minus line 11",
+  "statement": "Line 9 minus line 11",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "sub",
+          "args": [
+            {
+              "ref": "snap.l9"
+            },
+            {
+              "ref": "snap.l11"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
+          "role": "sets",
+          "quote": "12. Subtract 11 from 9.",
+          "quote_sha256": "03d9ac4d135db2fdb7f8a53f35cd9357aee0562b77149d4a316eae221d282dca"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Line 12: income after earned income deduction)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Line 12: income after earned income deduction"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 34, id snap.l12"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.de.resource-limit-general",
+  "former_ids": [
+    "snap.state.de.resource_limit_general"
+  ],
+  "title": "Delaware regulation: resource limit, general household",
+  "statement": "Delaware regulation: resource limit, general household",
+  "program": "snap",
+  "jurisdiction": "DE",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "bounded_by": "snap.param.resource-limit",
+  "versions": [
+    {
+      "effective": {
+        "from": "2008-10-01"
+      },
+      "status": "retired",
+      "value": 200000,
+      "legal_basis": [
+        {
+          "citation": "DSSM 9045",
+          "role": "sets",
+          "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+          "quote": "may not exceed $2,000, except that, for households including a member(s) age 60 or over or disabled",
+          "quote_sha256": "20c4f5ccac5acfb9b1a7acc5f4390f0966b33b8408f99fb39e6f4e60204e6e71"
+        },
+        {
+          "citation": "DSSM 9000",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "de-dssm-9000",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+          "role_note": "The State manual prints its own resource limit",
+          "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+          "document_sha256": "4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Delaware regulation: resource limit, general household",
+      "notes": "The 2004-07-01 date used before was wrong: it came from an unrelated order (8 DE Reg 113, certification period length, effective 2004-07-10). NO PROVEN ADOPTION DATE. 2008-10-01 is the date federal indexing of the resource limit began (7 CFR 273.8(b)); it is used only as the date from which the printed figure stopped matching federal law, not as an adoption date. About eight Register orders from 2004 to 2014 were checked and none amends DSSM 9045. CONFLICT, not used by the engine (status draft). The printed $2,000 is the older federal figure; the federal limit is indexed (7 U.S.C. 2014(g), stored). The section itself exempts categorically eligible households from the resource test. Retired 2026-12-05: Delaware uses the higher federal figure held in snap.param.resource_limit, which the engine reads. The printed figure stays here as evidence of what the manual says. Approved by Graham O'Neill 2026-12-05 (rule-change approval given in session)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-de.json",
+      "locator": "record 5, id snap.state.de.resource_limit_general"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.hh.shelter-resident-separate",
+  "former_ids": [
+    "snap.hh.shelter_resident_separate"
+  ],
+  "title": "Battered-women shelter resident may be certified as a separate household even if included in the former abuser's certified household",
+  "statement": "Battered-women shelter resident may be certified as a separate household even if included in the former abuser's certified household",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "former_household_contains_abuser",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "shelter_meets_271_2_definition",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "shelter_meets_271_2_definition"
+            },
+            {
+              "fact": "former_household_contains_abuser"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.11(g)(2)",
+          "role": "sets",
+          "quote": "Shelter residents who are included in such certified households may nevertheless apply for and (if otherwise eligible) participate in the Program as separate households if such certified household which includes them is the household containing the person who subjected them to abuse.",
+          "quote_sha256": "5d47f6086558b087e1a4a7c6b6b39bf0690ea574ac8b1be4fa430533c095ba5c"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Battered-women shelter resident may be certified as a separate household even if included in the former abuser's certified household",
+      "notes": "Certified on own income, resources and responsible expenses without the former household's; jointly held resources are inaccessible (273.8); room payments to the shelter are shelter expenses. The State documents that the shelter meets the 271.2 definition; shelters FNS-authorized to redeem at wholesalers are treated as meeting it."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 116, id snap.hh.shelter_resident_separate"
+    }
+  ]
+}

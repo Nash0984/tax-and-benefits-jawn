@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nh-tanf-60-month-limit",
+  "former_ids": [
+    "fr_nh_tanf_60_month_limit"
+  ],
+  "title": "New Hampshire Family Assistance - Federal 60-Month Lifetime Limit (N.H. Rev. Stat. Sec. 167:82)",
+  "statement": "New Hampshire Family Assistance - Federal 60-Month Lifetime Limit (N.H. Rev. Stat. Sec. 167:82)",
+  "program": "tanf",
+  "jurisdiction": "NH",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "nhFamilyAssistCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "nhFamilyAssistCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.H. Rev. Stat. Sec. 167:82; He-W 600; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/temporary-assistance-needy-families-tanf",
+          "quote": "You can get FANF cash assistance for a maximum of 60 months.",
+          "quote_sha256": "1cf401b529badd7182208913f2d22bad86578b3e0f138f4e2be80e0f5c1b4f99"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Hampshire Family Assistance - Federal 60-Month Lifetime Limit (N.H. Rev. Stat. Sec. 167:82)",
+      "notes": "New Hampshire Family Assistance (TANF) conforms to the federal 60-month lifetime limit. N.H. Rev. Stat. Sec. 167:82 applies the federal ceiling (42 USC 608(a)(7)). New Hampshire does not impose a shorter state time limit. Countable months tracked in NH DHHS EASY system. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 130, id fr_nh_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 488 (fr_nh_tanf_60_month_limit)"
+    }
+  ]
+}

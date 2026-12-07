@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ky-medicaid-magi-138fpl",
+  "former_ids": [
+    "fr_ky_medicaid_magi_138fpl"
+  ],
+  "title": "Kentucky Medicaid - MAGI Income Test (138% FPL; KRS Sec. 205.520)",
+  "statement": "Kentucky Medicaid - MAGI Income Test (138% FPL; KRS Sec. 205.520)",
+  "program": "medicaid",
+  "jurisdiction": "KY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "magiIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                138,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "KRS Sec. 205.520; 907 KAR 17:015; 42 CFR 435.603(d)(3)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "The MAGI-based rules generally include adjusting an individual's income by an amount equivalent to a 5% FPL disregard. ... |Kentucky |213% |213% |213% |N/A |195% |213% |19%($) |133% |",
+          "quote_sha256": "9519ee6b6792f83d792fcda7cf39abfc79a12450023f7bd26d0f03b2ee8739e5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Kentucky Medicaid - MAGI Income Test (138% FPL; KRS Sec. 205.520)",
+      "notes": "Kentucky Medicaid ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults 19-64. Kentucky adopted full ACA Medicaid expansion in 2014. The 5% income disregard is folded into the 138% threshold per CMS guidance. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: ky.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 16, id fr_ky_medicaid_magi_138fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 164 (fr_ky_medicaid_magi_138fpl)"
+    }
+  ]
+}

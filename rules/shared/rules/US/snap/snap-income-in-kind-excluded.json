@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.in-kind-excluded",
+  "former_ids": [
+    "snap.income.in_kind_excluded"
+  ],
+  "title": "Gain or benefit not in the form of money payable directly to the household (meals, clothing, housing, garden produce) is excluded",
+  "statement": "Gain or benefit not in the form of money payable directly to the household (meals, clothing, housing, garden produce) is excluded",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "payable_in_money_directly_to_household",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "fact": "payable_in_money_directly_to_household"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(c)(1)",
+          "role": "sets",
+          "quote": "In-kind benefits are those for which no monetary payment is made on behalf of the household and include meals, clothing, housing, or produce from a garden.",
+          "quote_sha256": "4f89747138fc71336baa9856a66d41c29ac1ee5533d651741dca64830953cfc1"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Gain or benefit not in the form of money payable directly to the household (meals, clothing, housing, garden produce) is excluded",
+      "notes": "Vendor payments are counted or excluded by type; PA vendor payments count unless for medical, child care, energy, migrant emergency, housing authority, or emergency and special assistance."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 166, id snap.income.in_kind_excluded"
+    }
+  ]
+}

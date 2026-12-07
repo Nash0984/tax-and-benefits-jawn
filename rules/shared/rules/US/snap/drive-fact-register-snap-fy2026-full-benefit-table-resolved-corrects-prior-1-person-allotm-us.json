@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.snap-fy2026-full-benefit-table-resolved-corrects-prior-1-person-allotm.us",
+  "former_ids": [
+    "drive.fact_register.snap_fy2026_full_benefit_table_resolved_corrects_prior_1_person_allotm.us"
+  ],
+  "title": "SNAP FY2026 full benefit table - RESOLVED, corrects prior 1-person allotment error",
+  "statement": "SNAP FY2026 full benefit table - RESOLVED, corrects prior 1-person allotment error",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": "Max allotment 1-person: $298 (POLICY_CODEX-sourced fact previously said $292 - wrong) | 2: $546 | 3: $785 | 4: $994 | 5: $1,183 | 6: $1,421 | 7: $1,571 | 8: $1,789 | +$218/additional. Minimum benefit (1-2 person): $24. Shelter cap: $744 (48 states+DC). Max homeless shelter deduction: $198.99.",
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10 (allotment calc); 7 CFR 273.9(d)(6) (shelter cap)",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "quote": "Maximum Monthly Allotments (48 States and D.C.): 1 $298; 2 $546; 3 $785; 4 $994; 5 $1,183; 6 $1,421; 7 $1,571; 8 $1,789; Each additional person $218 ... Minimum Benefit $24 ... Excess Shelter Deduction Cap $744 ... Homeless Shelter Deduction $198.99",
+          "quote_sha256": "542348013968c13333aef1558c91c843820274433902f94dda929f8b341e6b90"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP FY2026 full benefit table - RESOLVED, corrects prior 1-person allotment error",
+      "notes": "Full table also includes AK/HI/Guam/USVI-specific figures, not reproduced here - see source memo. This is now the single authoritative FY2026 benefit-table fact, replacing 3 earlier partial/conflicting entries. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly (usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1366, id drive.fact_register.snap_fy2026_full_benefit_table_resolved_corrects_prior_1_person_allotm.us"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 35"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.noncompliance.other-bases",
+  "former_ids": [
+    "medicaid.qc.renewal.noncompliance.other_bases"
+  ],
+  "title": "Consider all other bases of eligibility before a work requirement denial",
+  "statement": "Consider all other bases of eligibility before a work requirement denial",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "denied_for_noncompliance",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "other_bases_considered",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "denied_for_noncompliance"
+                }
+              ]
+            },
+            {
+              "fact": "other_bases_considered"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 435.558(d)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+          "quote": "Consider all other bases of eligibility for medical assistance under the State plan (or waiver of such plan) in accordance with §§ 435.911 and 435.916(f) prior to denying coverage at application or determining that an individual is ineligible",
+          "quote_sha256": "f4f535f2522477a1f68c44a35df65ebdf537f5908d4ca7ae89ccefed4dd8cb9a"
+        },
+        {
+          "citation": "42 CFR § 435.558",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "42cfr435-558",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-06",
+          "reviewed_by": "Claude Code (not yet approved by the owner)",
+          "role_note": "Sets the noncompliance notice, the 30 calendar day response period and the duties after no satisfactory showing.",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+          "document_sha256": "b279c11d570f0fcd86aedffad1b523b9d087b402e615a6e19fb55fa3af7fc298"
+        },
+        {
+          "citation": "42 CFR § 435.916(f)",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "42cfr435-916",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-06",
+          "reviewed_by": "Claude Code (not yet approved by the owner)",
+          "role_note": "Named by 42 CFR 435.558(d)(1) as the section that governs the check of other bases of eligibility.",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "document_sha256": "5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
+        }
+      ],
+      "evidence": {
+        "tier": 0
+      },
+      "change": {
+        "by": "Imported",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Consider all other bases of eligibility before a work requirement denial",
+      "notes": "Passes when the application was not denied and coverage was not ended for noncompliance, or when the agency considered all other bases first. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approval by the owner is pending."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 16, id medicaid.qc.renewal.noncompliance.other_bases"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-cross-marketplace-eligible",
+  "former_ids": [
+    "fr_fed_cross_marketplace_eligible"
+  ],
+  "title": "CROSS_ENROLLMENT: MarketplaceEligible - ACA Marketplace Routing Decision",
+  "statement": "CROSS_ENROLLMENT: MarketplaceEligible - ACA Marketplace Routing Decision",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "marketplaceEligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "marketplaceMaxPct",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "marketplaceMinPct",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "percentOfFpl",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "marketplaceEligible"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "percentOfFpl"
+                    },
+                    {
+                      "fact": "marketplaceMinPct"
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "percentOfFpl"
+                    },
+                    {
+                      "fact": "marketplaceMaxPct"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. Sec. 36B; 42 CFR Sec. 435.1200",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CROSS_ENROLLMENT: MarketplaceEligible - ACA Marketplace Routing Decision",
+      "notes": "Encodes the ACA marketplace referral routing decision: a household is marketplace-eligible when income falls between 138% and 400% FPL (inclusive). Satisfying this predicate creates an affirmative referral duty under 42 CFR Sec. 435.1200. Statutory anchor: 26 U.S.C. Sec. 36B; 42 CFR Sec. 435.1200 (no-wrong-door mandate). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 36B applicable taxpayer band is 100% to 400% FPL. Quote: \"The term \"applicable taxpayer\" means, with respect to any taxable year, a taxpayer whose household income for the taxable year equals or exceeds 100 percent but does not exceed 400 percent of an amount equal to the poverty line for a family of the size involved.\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec36B.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cross-program-enrollment.json",
+      "locator": "record 8, id fr_fed_cross_marketplace_eligible"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 62 (fr_fed_cross_marketplace_eligible)"
+    }
+  ]
+}

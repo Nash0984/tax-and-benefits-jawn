@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-max-benefit.hh1.wi",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_max_benefit.hh1.wi"
+  ],
+  "title": "Wisconsin TANF maximum benefit, household of 1",
+  "statement": "Wisconsin TANF maximum benefit, household of 1",
+  "program": "tanf",
+  "jurisdiction": "WI",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 41000,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 26, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "role": "sets",
+          "url": "https://dcf.wisconsin.gov/manuals/w-2-manual/Production/assets/pdf/W2ManualRelease2504.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Wisconsin TANF maximum benefit, household of 1",
+      "notes": "Wisconsin uses Broad-Based Cat-El at 200% FPL (Wis. Admin. Code DHS Sec. 37.18). DHS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: W-2 pays a flat amount by placement ($653 CSJ, $608 W-2 T, $673 CMC/ARP), not by household size. Quote: \"W-2 participants in the following W-2 placement types receive payments: Placement Type Monthly Payment Full CSJ $653 ... W-2 T $608 CMC $673 ARP $673\" (https://dcf.wisconsin.gov/manuals/w-2-manual/Production/assets/pdf/W2ManualRelease2504.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 579, id workbook.snap_tanf_config.tanf_max_benefit.hh1.wi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 26, column tanfBenefitOverrides_by_hh_size"
+    }
+  ]
+}

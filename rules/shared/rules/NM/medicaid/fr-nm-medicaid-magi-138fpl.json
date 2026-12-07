@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nm-medicaid-magi-138fpl",
+  "former_ids": [
+    "fr_nm_medicaid_magi_138fpl"
+  ],
+  "title": "New Mexico Medicaid - MAGI Income Test (138% FPL; NMAC 8.200.400.11)",
+  "statement": "New Mexico Medicaid - MAGI Income Test (138% FPL; NMAC 8.200.400.11)",
+  "program": "medicaid",
+  "jurisdiction": "NM",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "magiIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                138,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NMAC 8.200.400.11; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "The MAGI-based rules generally include adjusting an individual's income by an amount equivalent to a 5% FPL disregard. ... |New Mexico |300% |300% |240% |N/A |250% |N/A |37%($) |133% |",
+          "quote_sha256": "7c23ae5bf48ca01a7d7a1369e92b097d013ee9ec406ab80ab6971cd4886432dd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Mexico Medicaid - MAGI Income Test (138% FPL; NMAC 8.200.400.11)",
+      "notes": "New Mexico Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome <= 138 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 41, id fr_nm_medicaid_magi_138fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 353 (fr_nm_medicaid_magi_138fpl)"
+    }
+  ]
+}

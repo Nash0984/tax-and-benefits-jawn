@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.sample.active-min-certified",
+  "former_ids": [
+    "qc.sample.active_min_certified"
+  ],
+  "title": "Minimum annual active-case sample size (with reliability certification)",
+  "statement": "Minimum annual active-case sample size (with reliability certification)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "count",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qc.avg_monthly_active_caseload",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "qc.avg_monthly_active_caseload"
+                },
+                60000
+              ]
+            },
+            1020,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "qc.avg_monthly_active_caseload"
+                    },
+                    12942
+                  ]
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    300,
+                    {
+                      "op": "pct",
+                      "of": {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "fact": "qc.avg_monthly_active_caseload"
+                          },
+                          12941
+                        ]
+                      },
+                      "rate": 1.53,
+                      "mode": "ceil"
+                    }
+                  ]
+                },
+                300
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.11(b)",
+          "role": "sets",
+          "quote": "12,942 to 59,999 n = 300 + [0.0153(N−12,941)]",
+          "quote_sha256": "346e98e4f66d805b9930681a9e7dfedd0eaf9fdefd5cd47fc95545a4c71bb919"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Minimum annual active-case sample size (with reliability certification)",
+      "notes": "Requires the sampling-plan statement in 275.11(a)(2)(iii). The quoted text does not say how the bracketed amount is rounded; ceil is used so the sample is never short. Confirm with FNS."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 7, id qc.sample.active_min_certified"
+    }
+  ]
+}

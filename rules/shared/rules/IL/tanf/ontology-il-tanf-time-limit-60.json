@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.il-tanf-time-limit-60",
+  "former_ids": [
+    "ontology.il_tanf_time_limit_60"
+  ],
+  "title": "Illinois conforms to the federal 60-month lifetime limit for TANF cash assistance; Illinois does not impose a shorter state time limit",
+  "statement": "Illinois conforms to the federal 60-month lifetime limit for TANF cash assistance; Illinois does not impose a shorter state time limit",
+  "program": "tanf",
+  "jurisdiction": "IL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanf_il_time_limit_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_months_received",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_months_received"
+                    },
+                    60
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_il_time_limit_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "305 ILCS 5/4-17; 42 USC 608(a)(7)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/agencies/JCAR/EntirePart?titlepart=08900112",
+          "quote": "Clients are limited to 60 months of benefits as an adult. This is a lifetime limit and includes cash benefits received both in Illinois and other states.",
+          "quote_sha256": "aa2bd1cbc626a437f9efec7b546601cec1c86a9aa30ab4aaa33dda80d44e4e54"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Illinois conforms to the federal 60-month lifetime limit for TANF cash assistance; Illinois does not impose a shorter state time limit",
+      "notes": "Illinois conforms to the federal 60-month lifetime limit for TANF cash assistance; Illinois does not impose a shorter state time limit Decides: tanf_il_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 233, id ontology.il_tanf_time_limit_60"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 293 (il_tanf_time_limit_60)"
+    }
+  ]
+}

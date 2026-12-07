@@ -1,0 +1,116 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-hardship-extension",
+  "former_ids": [
+    "ontology.tanf_hardship_extension"
+  ],
+  "title": "A state may exempt up to 20 percent of its average monthly caseload from the 60-month time limit by reason of hardship or domestic violence",
+  "statement": "A state may exempt up to 20 percent of its average monthly caseload from the 60-month time limit by reason of hardship or domestic violence",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "hardship_determination",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "state_exemption_rate",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_hardship_extension_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_months_received",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "tanf_months_received"
+                        },
+                        60
+                      ]
+                    },
+                    {
+                      "fact": "hardship_determination"
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "state_exemption_rate"
+                        },
+                        0.2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_hardship_extension_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 608(a)(7)(C)",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0408.htm",
+          "quote": "The State may exempt a family from the application of subparagraph (A) by reason of hardship or if the family includes an individual who has been battered or subjected to extreme cruelty. ... shall not exceed 20 percent of the average monthly number of families to which assistance is provided",
+          "quote_sha256": "1631320466aa688f2cfb9a59015f98cde48ad4f909405ed852207cab42436ef2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "A state may exempt up to 20 percent of its average monthly caseload from the 60-month time limit by reason of hardship or domestic violence",
+      "notes": "A state may exempt up to 20 percent of its average monthly caseload from the 60-month time limit by reason of hardship or domestic violence Decides: tanf_hardship_extension_eligible. Modality: permission; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 170, id ontology.tanf_hardship_extension"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 50 (tanf_hardship_extension)"
+    }
+  ]
+}

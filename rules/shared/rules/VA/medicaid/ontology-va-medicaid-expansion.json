@@ -1,0 +1,123 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.va-medicaid-expansion",
+  "former_ids": [
+    "ontology.va_medicaid_expansion"
+  ],
+  "title": "Virginia Medicaid covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion (effective January 2019)",
+  "statement": "Virginia Medicaid covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion (effective January 2019)",
+  "program": "medicaid",
+  "jurisdiction": "VA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "fpl_138_percent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_va_adult_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        65
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "magi_income"
+                        },
+                        {
+                          "fact": "fpl_138_percent"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_va_adult_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "12 VAC 30-20-10; 42 USC 1396a(a)(10)(A)(i)(VIII)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Virginia | 143% | 143% | 143% | 200% | 143% | 200% | 49%($) | 133%",
+          "quote_sha256": "e15048235720081cdc72e17b78b9b02ba7bb4f86c08bbbcbac0816925c7b7a2f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Virginia Medicaid covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion (effective January 2019)",
+      "notes": "Virginia Medicaid covers adults aged 19-64 with MAGI income at or below 138% FPL under the ACA expansion (effective January 2019) Decides: medicaid_va_adult_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 97, id ontology.va_medicaid_expansion"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 224 (va_medicaid_expansion)"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.opt.round-income-to-dollar",
+  "former_ids": [
+    "snap.opt.round_income_to_dollar"
+  ],
+  "title": "State option: round net income to the nearest dollar (otherwise cents are kept)",
+  "statement": "State option: round net income to the nearest dollar (otherwise cents are kept)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(e)(1)(ii)(A)-(B) (eCFR, https://www.ecfr.gov/current/title-7/part-273)",
+          "role": "sets",
+          "quote": "Round down each income and allotment calculation that ends in 1 through 49 cents and round up each calculation that ends in 50 through 99 cents",
+          "quote_sha256": "a09506249cc1f87221b73d0d20b05e0a71c777f6f4ba46236ef6570def31e974"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273 states the requirement recorded in this rule (income rounding)",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "State option: round net income to the nearest dollar (otherwise cents are kept)",
+      "notes": "Each State uses either (A) whole-dollar rounding, half up, or (B) the rounding procedure of its TANF program, which may keep cents. Federal baseline is true: (A) is the procedure the regulation states, and (B) is the TANF alternative a State takes by a State rule with the same id set to false (cents kept). Line 11 and net income (line 30) follow this option; the regulation says 'each income and allotment calculation', and how far (A) reaches into intermediate lines is not modelled. Allotment rounding is handled separately and is the same under both options. Effective date follows the other long-standing 273.10 rules (2000-01-01) and has not been traced further."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 48, id snap.opt.round_income_to_dollar"
+    }
+  ]
+}

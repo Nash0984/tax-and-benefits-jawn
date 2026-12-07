@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-snap-net-income",
+  "former_ids": [
+    "ontology.ut_snap_net_income"
+  ],
+  "title": "Utah SNAP net income must be at or below 100% FPL after allowable deductions are applied",
+  "statement": "Utah SNAP net income must be at or below 100% FPL after allowable deductions are applied",
+  "program": "snap",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_100_percent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "net_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_ut_net_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "net_income"
+                    },
+                    {
+                      "fact": "fpl_100_percent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_ut_net_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R982-401-3; 7 CFR 273.9(a)(2)",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/customereducation/services/foodstamps/deductions.html",
+          "quote": "Net Income Test: This is your gross income minus the allowed deductions.",
+          "quote_sha256": "b54ce96087f1e60f9552497e1835682f09802ca55f06ecfd4f7a7c5f8b13090f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah SNAP net income must be at or below 100% FPL after allowable deductions are applied",
+      "notes": "Utah SNAP net income must be at or below 100% FPL after allowable deductions are applied Decides: snap_ut_net_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 174, id ontology.ut_snap_net_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 105 (ut_snap_net_income)"
+    }
+  ]
+}

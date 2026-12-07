@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.snap-minimum-benefit-cents-hh1-2.us",
+  "former_ids": [
+    "workbook.yaml.snap_minimum_benefit_cents_hh1_2.us"
+  ],
+  "title": "SNAP minimum monthly benefit, 1-2 person households, 48 contiguous states + DC",
+  "statement": "SNAP minimum monthly benefit, 1-2 person households, 48 contiguous states + DC",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": 2400,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(e)(2)(ii)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-cola-fy26memo.pdf",
+          "quote": "MINIMUM SNAP ALLOTMENTS OCTOBER 1, 2025, TO SEPTEMBER 30, 2026 ... 1 - 2 $24",
+          "quote_sha256": "3b402038dd90788c87ac9e523835a12060892b6c5fbe04d7e3b152d38e5b5636"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP minimum monthly benefit, 1-2 person households, 48 contiguous states + DC",
+      "notes": "ADDED 2026-09-06: this value was confirmed COMPLETELY ABSENT from the superset. Format 12's snap_minimum_benefit_cents variable was correctly defined (threshold variable, correct citation) but carried no actual dollar value anywhere in the 4,353-row superset. This is the third confirmed missing-or-wrong load-bearing value found in this fact-check pass, following the same pattern already flagged in this project's own prior audits as one of five known cross-fiscal-year staleness risk areas. Does not cover AK/HI/Guam/USVI, which have different figures not yet independently verified this pass. Source publication: USDA FNA FY2026 SNAP COLA memo; corroborated by CBPP and Propel FY2026 SNAP guidance - $24/month, up $1 from FY2025 $23/month.."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 811, id workbook.yaml.snap_minimum_benefit_cents_hh1_2.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Factcheck Additions",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_factcheck_additions",
+      "locator": "row 5"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-copay.75.copay-rate-pct.ut",
+  "former_ids": [
+    "workbook.ccdf_copay.75.copay_rate_pct.ut"
+  ],
+  "title": "CCDF copay rate for income up to 75%",
+  "statement": "CCDF copay rate for income up to 75%",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 6,
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R986-700-709 - DWS CCAP sliding fee schedule FY2026",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/public/rule/R986-700/Current%20Rules"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CCDF copay rate for income up to 75%",
+      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Monthly dollar co-pay by income group and household size (Table 4), none at or below 100% FPL; not a percent of income. Quote: \"(1) \"Copayment\" means a dollar amount which is deducted by the Department from the standard CC subsidy for ES CC. ... (5) The following clients are not subject to the copayment requirement: (a) clients at or below 100% of the poverty level\" (https://adminrules.utah.gov/public/rule/R986-700/Current%20Rules). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 77, id workbook.ccdf_copay.75.copay_rate_pct.ut"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CCDF Copay Schedule",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ccdf_copay_schedule",
+      "locator": "row 37, column copayRatePercent"
+    }
+  ]
+}

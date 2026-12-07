@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.md-tanf-child-only",
+  "former_ids": [
+    "ontology.md_tanf_child_only"
+  ],
+  "title": "Child-only TCA cases in Maryland where the adult caretaker relative is not included in the assistance unit and only the children receive benefits",
+  "statement": "Child-only TCA cases in Maryland where the adult caretaker relative is not included in the assistance unit and only the children receive benefits",
+  "program": "tanf",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "caretaker_included_in_unit",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "child_members",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_md_child_only_case",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "caretaker_included_in_unit"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "child_members"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_md_child_only_case"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MD COMAR 07.03.03.02; 42 USC 608(a)(1)",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/local-offices/baltimore-city/what-is-kinship-care/frequently-asked-questions-faq",
+          "quote": "As a kinship caregiver, you may be eligible for a TCA \"Child-only\" grant, which is a cash benefit that is not based on your income. Legal custody of your relative is not required.",
+          "quote_sha256": "d1ac7173fcaef8ad13249a43a9389d20f831ec69de39459e9b5fe4d7fa80f3bd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Child-only TCA cases in Maryland where the adult caretaker relative is not included in the assistance unit and only the children receive benefits",
+      "notes": "Child-only TCA cases in Maryland where the adult caretaker relative is not included in the assistance unit and only the children receive benefits Decides: tanf_md_child_only_case. Modality: permission; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 180, id ontology.md_tanf_child_only"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 103 (md_tanf_child_only)"
+    }
+  ]
+}

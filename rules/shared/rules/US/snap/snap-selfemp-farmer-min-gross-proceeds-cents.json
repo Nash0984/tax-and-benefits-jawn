@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.selfemp.farmer-min-gross-proceeds-cents",
+  "former_ids": [
+    "snap.selfemp.farmer_min_gross_proceeds_cents"
+  ],
+  "title": "Annual gross farm proceeds at or above which a self-employed person is a farmer for loss offsets",
+  "statement": "Annual gross farm proceeds at or above which a self-employed person is a farmer for loss offsets",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 100000,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.11(a)(2)(ii)",
+          "role": "sets",
+          "quote": "receives or anticipates receiving annual gross proceeds of $1,000 or more from the farming enterprise",
+          "quote_sha256": "08453a01baa06a201ad1bb0f7376a19dd24b683d69d78ad6a7d4def7c6d0ec54"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Annual gross farm proceeds at or above which a self-employed person is a farmer for loss offsets",
+      "notes": "Farm losses are prorated and offset first against other self-employment income, then against total earned and unearned income after the earned income deduction. Offsetting needs the engine to prorate; not encoded as a computation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 88, id snap.selfemp.farmer_min_gross_proceeds_cents"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.variance-excl.federal-source-info",
+  "former_ids": [
+    "qc.variance_excl.federal_source_info"
+  ],
+  "title": "Variance excluded: information from an appropriate Federal source that the State correctly processed",
+  "statement": "Variance excluded: information from an appropriate Federal source that the State correctly processed",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.correctly_processed_timely",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.info_from_appropriate_federal_source",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.info_from_appropriate_federal_source"
+            },
+            {
+              "fact": "v.correctly_processed_timely"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.12(d)(2)(v)",
+          "role": "sets",
+          "quote": "Any variance resulting from use by the State agency of information concerning households or individuals from an appropriate Federal source",
+          "quote_sha256": "3aa52569888bdbf7f8395272c550609032eddb3ebf350be2a0e7f94a1e3dac51"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance excluded: information from an appropriate Federal source that the State correctly processed",
+      "notes": "Value is true when the variance is excluded from the error analysis. An appropriate Federal source verifies income it pays directly, expenses it bills directly, or circumstances it defines. Timely means the most current information available at the worker's action."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 24, id qc.variance_excl.federal_source_info"
+    }
+  ]
+}

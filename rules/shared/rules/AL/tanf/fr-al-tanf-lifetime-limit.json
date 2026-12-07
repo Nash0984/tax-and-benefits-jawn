@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-al-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_al_tanf_lifetime_limit"
+  ],
+  "title": "Alabama TANF - 60-Month Federal Lifetime Limit (Ala. Admin. Code r. 660-X-2-.16)",
+  "statement": "Alabama TANF - 60-Month Federal Lifetime Limit (Ala. Admin. Code r. 660-X-2-.16)",
+  "program": "tanf",
+  "jurisdiction": "AL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Ala. Code Sec. 38-2-6; Ala. Admin. Code r. 660-X-2-.16; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://admincode.legislature.state.al.us/api/rule/660-2-2-.40",
+          "quote": "(1) Funds provided by the Federal Government under the TANF block grant cannot be used to provide assistance to a family in which the grantee or spouse of the grantee has received assistance for more than 60 months (whether or not consecutive).",
+          "quote_sha256": "f2d96d52362d4278240bda27a9e577e94b9a40a9443131e08ac9ace6515036c2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Alabama TANF - 60-Month Federal Lifetime Limit (Ala. Admin. Code r. 660-X-2-.16)",
+      "notes": "Alabama TANF (Works First) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). Alabama does not impose a shorter state-funded time limit beyond the 60-month ceiling. Workbook source file: al.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 0, id fr_al_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 4 (fr_al_tanf_lifetime_limit)"
+    }
+  ]
+}

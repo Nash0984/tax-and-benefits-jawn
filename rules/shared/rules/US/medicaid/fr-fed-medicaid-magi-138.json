@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-medicaid-magi-138",
+  "former_ids": [
+    "fr_fed_medicaid_magi_138"
+  ],
+  "title": "Medicaid MAGI Income Test - 138% FPL (ACA Expansion)",
+  "statement": "Medicaid MAGI Income Test - 138% FPL (ACA Expansion)",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "magiIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                138,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "45 CFR 155.305(b); 42 CFR 435.603; 26 U.S.C. Sec. 36B(d)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "quote": "Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level for the applicable family size only to determine the eligibility of an individual for medical assistance under the eligibility group with the highest income standard...",
+          "quote_sha256": "ae9e48d8e573550c34a8f073a72e7599d298aa8fc97b4b2c0506ef2a1173d278"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Medicaid MAGI Income Test - 138% FPL (ACA Expansion)",
+      "notes": "Modified Adjusted Gross Income (MAGI) must not exceed 138% of the federal poverty level (133% statutory threshold + 5% income disregard per 42 CFR 435.603(d)(4)) for adults aged 19-64 in ACA expansion states. Non-MAGI pathways (SSI, ABD, medically needy) are governed by separate rules. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 7, id fr_fed_medicaid_magi_138"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 81 (fr_fed_medicaid_magi_138)"
+    }
+  ]
+}

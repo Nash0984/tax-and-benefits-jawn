@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fl-ccdf-150fpl",
+  "former_ids": [
+    "fr_fl_ccdf_150fpl"
+  ],
+  "title": "FL CCDF Income Test - 150% FPL @source-cited (Fla. Stat. Sec. 1002.87)",
+  "statement": "FL CCDF Income Test - 150% FPL @source-cited (Fla. Stat. Sec. 1002.87)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "FL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                150,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Stat. Sec. 1002.87; FL FDOE CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://m.flsenate.gov/Statutes/1002.81"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "FL CCDF Income Test - 150% FPL @source-cited (Fla. Stat. Sec. 1002.87)",
+      "notes": "Florida School Readiness Program (CCDF): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. @source-cited - derived from Fla. Stat. Sec. 1002.87 and the FL FDOE CCDF State Plan FY2024-2025. Early learning coalitions administer locally. Verify FY2026 FDOE schedule. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 150 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 55% SMI (Fla. Stat. 1002.81(6), 2026 Florida Statutes). Quote: \"\"Economically disadvantaged\" means having a family income that does not exceed 55 percent of the state median income\" (https://m.flsenate.gov/Statutes/1002.81). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 12, id fr_fl_ccdf_150fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 183 (fr_fl_ccdf_150fpl)"
+    }
+  ]
+}

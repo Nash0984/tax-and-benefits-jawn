@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.hh.ineligible-member-excluded-from-size",
+  "former_ids": [
+    "snap.hh.ineligible_member_excluded_from_size"
+  ],
+  "title": "A member disqualified for IPV, felony drug conviction, fleeing felon status, or work sanction is not counted in household size",
+  "statement": "A member disqualified for IPV, felony drug conviction, fleeing felon status, or work sanction is not counted in household size",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.11(c)(1)(ii)",
+          "role": "sets",
+          "quote": "The ineligible member shall not be included when determining the household's size",
+          "quote_sha256": "b1d321c8b300ffa7f28b4fd767f9184014af0fa1a52587fd9e2627493b2325f9"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "A member disqualified for IPV, felony drug conviction, fleeing felon status, or work sanction is not counted in household size",
+      "notes": "Applies to benefit level, standard deduction, income standards and resource limits. The member's income and resources still count in full and all household deductions still apply (273.11(c)(1)(i)). For SSN, ABAWD and similar disqualifications only a pro rata share of income is counted (273.11(c)(2)); that needs division the engine does not have and is not encoded."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 93, id snap.hh.ineligible_member_excluded_from_size"
+    }
+  ]
+}

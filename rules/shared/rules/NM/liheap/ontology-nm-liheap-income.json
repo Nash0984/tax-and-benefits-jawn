@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nm-liheap-income",
+  "former_ids": [
+    "ontology.nm_liheap_income"
+  ],
+  "title": "New Mexico LIHEAP income limit is 60% of state median income or 150% FPL, whichever is greater; the program prioritizes elderly, disabled, and households with young children",
+  "statement": "New Mexico LIHEAP income limit is 60% of state median income or 150% FPL, whichever is greater; the program prioritizes elderly, disabled, and households with young children",
+  "program": "liheap",
+  "jurisdiction": "NM",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_150_percent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liheap_nm_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "fact": "fpl_150_percent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "liheap_nm_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NMAC 10.8.2.11; 42 USC 8624",
+          "role": "sets",
+          "url": "https://www.hca.nm.gov/wp-content/uploads/Heating-and-Cooling-Point-and-Income-Guide-2026.pdf",
+          "quote": "Income no more than 150% of Poverty",
+          "quote_sha256": "1c39ecfeae483b20f9e04dc2baddff7730a95c5b772e8b3e384f691d6c003953"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Mexico LIHEAP income limit is 60% of state median income or 150% FPL, whichever is greater; the program prioritizes elderly, disabled, and households with young children",
+      "notes": "New Mexico LIHEAP income limit is 60% of state median income or 150% FPL, whichever is greater; the program prioritizes elderly, disabled, and households with young children Decides: liheap_nm_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 53, id ontology.nm_liheap_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 266 (nm_liheap_income)"
+    }
+  ]
+}

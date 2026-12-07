@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-md-ccdf-60smi",
+  "former_ids": [
+    "fr_md_ccdf_60smi"
+  ],
+  "title": "MD CCDF Income Test - 60% State Median Income (COMAR 07.04.03)",
+  "statement": "MD CCDF Income Test - 60% State Median Income (COMAR 07.04.03)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "stateMedianIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "stateMedianIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "COMAR 07.04.03; Md. Code, Education Sec. 9.5-401; 45 CFR 98.20(a)(1); 42 U.S.C. Sec. 9858c(c)(2)(F)",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MD CCDF Income Test - 60% State Median Income (COMAR 07.04.03)",
+      "notes": "Maryland Child Care Subsidy Program (CCDF): household gross monthly income must not exceed 60% of the CY2025 Maryland State Median Income (SMI) for the household size. Maryland uses 60% SMI - stricter than the 85% SMI federal ceiling (45 CFR 98.20). The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x stateMedianIncome. Activity requirement: parent/caretaker must be employed, in training, or in an education program (COMAR 07.04.03.03). Sliding-fee copay applies by income tier. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 75% SMI at initial application (MSDE Child Care Scholarship). Quote: \"Income eligibility thresholds at initial application are set at 75% of SMI.\" (https://mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 1, id fr_md_ccdf_60smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 172 (fr_md_ccdf_60smi)"
+    }
+  ]
+}

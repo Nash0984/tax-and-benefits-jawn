@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.res.inaccessible-excluded",
+  "former_ids": [
+    "snap.res.inaccessible_excluded"
+  ],
+  "title": "Resources whose cash value is not accessible to the household are excluded",
+  "statement": "Resources whose cash value is not accessible to the household are excluded",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "res.cash_value_inaccessible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "res.cash_value_inaccessible"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.8(e)(8)",
+          "role": "sets",
+          "quote": "Resources having a cash value which is not accessible to the household, such as but not limited to, irrevocable trust funds",
+          "quote_sha256": "3918b2294cee185f0e2c4abbd3b6608dd6948535b9aee237bd78c6d7e42b7e9e"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Resources whose cash value is not accessible to the household are excluded",
+      "notes": "Examples: irrevocable trusts meeting (e)(8)(i)-(iv), security deposits, property in probate, real property under a good-faith effort to sell at a reasonable price."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 59, id snap.res.inaccessible_excluded"
+    }
+  ]
+}

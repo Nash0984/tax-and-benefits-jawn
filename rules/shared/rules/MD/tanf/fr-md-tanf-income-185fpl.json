@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-md-tanf-income-185fpl",
+  "former_ids": [
+    "fr_md_tanf_income_185fpl"
+  ],
+  "title": "Maryland TCA - Gross Income Screen (185% FPL; COMAR 07.03.03.09B)",
+  "statement": "Maryland TCA - Gross Income Screen (185% FPL; COMAR 07.03.03.09B)",
+  "program": "tanf",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                185,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "COMAR 07.03.03.09B; Md. Code, Human Services Sec. 5-304; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://regs.maryland.gov/us/md/exec/comar/07.03.03/index.full.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland TCA - Gross Income Screen (185% FPL; COMAR 07.03.03.09B)",
+      "notes": "Maryland TCA initial eligibility categorical screen: gross monthly income must not exceed 185% of the Federal Poverty Level before the need-standard computation in COMAR 07.03.03.09D is applied. Matches the registry adapter MarylandRulesEngine.calculateTANFEligibility() at getMonthlyFPLPercent(size, 185) (COMAR 07.03.03, 185% FPL income test). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. Workbook source file: md.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: No 185% FPL gross screen; net income must not exceed the allowable payment amount (COMAR 07.03.03.11A). Quote: \"A. The assistance unit is not eligible for TCA if the total net income of the case calculated as described in Regulation .13 of this chapter is more than the allowable payment amount for the unit size as described in Regulation .17 of this chapter.\" (https://regs.maryland.gov/us/md/exec/comar/07.03.03/index.full.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 33, id fr_md_tanf_income_185fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 229 (fr_md_tanf_income_185fpl)"
+    }
+  ]
+}

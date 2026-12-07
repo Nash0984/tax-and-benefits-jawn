@@ -7,6 +7,7 @@ import { compilePartnerMonth } from './partnerMonthConstraints.js';
 import { compilePortfolio } from './portfolioExpressions.js';
 import { checkArchivedPortfolioResult } from './archivedPortfolioReplay.js';
 import { checkArchivedPartnerMonthResult } from './archivedPartnerMonthReplay.js';
+import { solveSharedRuleConstraints } from './shared/evaluator.js';
 
 const api = await init();
 try {
@@ -16,7 +17,11 @@ try {
   const c = new api.Context('benefits');
   const solver = new c.Solver();
   solver.set('timeout', 5000);
-  if (workerData.kind === 'archived_portfolio_replay') {
+  if (workerData.kind === 'shared_records') {
+    parentPort.postMessage(await solveSharedRuleConstraints({
+      c, solver, compiled: workerData.compiled, solverVersion: api.getFullVersion(),
+    }));
+  } else if (workerData.kind === 'archived_portfolio_replay') {
     parentPort.postMessage(await checkArchivedPortfolioResult({
       c, solver, replaySolverVersion: api.getFullVersion(), evidence: workerData.evidence, ruleCount: workerData.ruleCount,
     }));

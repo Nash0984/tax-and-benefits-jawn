@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nc-tanf-income-gross",
+  "former_ids": [
+    "ontology.nc_tanf_income_gross"
+  ],
+  "title": "North Carolina Work First gross monthly income must not exceed the maximum allotment for the household size (income limit ~ 49% FPL).",
+  "statement": "North Carolina Work First gross monthly income must not exceed the maximum allotment for the household size (income limit ~ 49% FPL).",
+  "program": "tanf",
+  "jurisdiction": "NC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "grossMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_nc_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "grossMonthlyIncome"
+                    },
+                    {
+                      "fact": "tanfPaymentStandard"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_nc_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "10A NCAC 71W .0501; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_108A/GS_108A-27.01.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "North Carolina Work First gross monthly income must not exceed the maximum allotment for the household size (income limit ~ 49% FPL).",
+      "notes": "North Carolina Work First gross monthly income must not exceed the maximum allotment for the household size (income limit ~ 49% FPL). Decides: tanf_nc_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Net (not gross) family income tested against the G.S. 108A-27.01 standards ($6,528 a year for 3); payment is 50% of the gap below the Need Standard ($544 for 3) after a 27.5% earned income exclusion, and no payment under $25. Quote: \"The maximum net family annual income eligibility standards for Work First Family Assistance are as provided in the table below. The payment level for Work First Family Assistance shall be fifty percent (50%) of the standard of need. ... 3 6,528\" (https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_108A/GS_108A-27.01.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 256, id ontology.nc_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 351 (nc_tanf_income_gross)"
+    }
+  ]
+}

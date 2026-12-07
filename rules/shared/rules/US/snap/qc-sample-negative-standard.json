@@ -1,0 +1,84 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.sample.negative.standard",
+  "former_ids": [
+    "qc.sample.negative.standard"
+  ],
+  "title": "Minimum annual negative-case sample size, standard formula (7 CFR 275.11(b)(2)(i))",
+  "statement": "Minimum annual negative-case sample size, standard formula (7 CFR 275.11(b)(2)(i))",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "value": {
+        "bands": [
+          {
+            "from": 0,
+            "to": 499,
+            "fixed": 150
+          },
+          {
+            "from": 500,
+            "to": 4999,
+            "base": 150,
+            "slope": 0.144,
+            "offset": 500
+          },
+          {
+            "from": 5000,
+            "fixed": 800
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.11(b), stored text settings/sources/ecfr-7cfr-275.xml (eCFR, retrieved 2026-10-07). Read from the stored text; not yet signed off by a person.",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "quote": "5,000 and over n = 800 500 to 4,999 n = 150 + [0.144(N−500)] under 500 n = 150",
+          "quote_sha256": "09b2491338d0449e60f27e974003835de903a69d9d3571e86625b7c3533ca237"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-30",
+          "role_note": "The regulation sets the sampling requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-30",
+        "verified_at": "2026-11-30"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-30",
+        "at": "2026-11-30",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Minimum annual negative-case sample size, standard formula (7 CFR 275.11(b)(2)(i))",
+      "notes": "n is the average monthly reviewable negative caseload. Effective date is not stated in the stored text; set to the earliest date and to be confirmed. Result is rounded up, since the rule states a minimum number of cases. Effective date 2000-01-01 is a placeholder: 7 CFR 272.1(g)(68)(ii) says the 275.11(b) sample sizes took effect at the start of fiscal year 1984."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-sampling.json",
+      "locator": "record 2, id qc.sample.negative.standard"
+    }
+  ]
+}

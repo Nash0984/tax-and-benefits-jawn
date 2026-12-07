@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-state-ca-tax-ctc-yctc-qualifying-child",
+  "former_ids": [
+    "fr_state_ca_tax_ctc_yctc_qualifying_child"
+  ],
+  "title": "California Young Child Tax Credit - Qualifying Child Count > 0 (Cal. Rev. & Tax. Code Sec. 17052.1)",
+  "statement": "California Young Child Tax Credit - Qualifying Child Count > 0 (Cal. Rev. & Tax. Code Sec. 17052.1)",
+  "program": "child-tax-credit",
+  "jurisdiction": "CA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "numberOfQualifyingChildren",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "gt",
+          "args": [
+            {
+              "fact": "numberOfQualifyingChildren"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Rev. & Tax. Code Sec. 17052.1",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
+          "quote": "You have at least one qualifying child for the California EITC. Your qualifying child is younger than six years old as of the last day of the taxable year.",
+          "quote_sha256": "1c369441ef77feda5540507e30aadd70c8264ec916f078a3ef1130014ece8fbc"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "California Young Child Tax Credit - Qualifying Child Count > 0 (Cal. Rev. & Tax. Code Sec. 17052.1)",
+      "notes": "California Young Child Tax Credit (CalYCTC): filer must have at least one qualifying child under age 6 at the end of the tax year who qualifies for the CalEITC. Credit amount: $1,117 per qualifying young child (TY${JURISDICTION_EITC_TAX_YEAR}), fully refundable. Filer must also be eligible for CalEITC (earned income > 0, AGI <= $${(CA_YCTC_AGI_CEILING_CENTS / 100).toLocaleString()}). Independent state credit - NOT derived from or linked to the federal CTC (IRC Sec. 24). Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-tax-credit.json",
+      "locator": "record 2, id fr_state_ca_tax_ctc_yctc_qualifying_child"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 372 (fr_state_ca_tax_ctc_yctc_qualifying_child)"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.noncompliance.data-check",
+  "former_ids": [
+    "medicaid.qc.renewal.noncompliance.data_check"
+  ],
+  "title": "Check all reliable data before a work requirement notice notice",
+  "statement": "Check all reliable data before a work requirement notice notice",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "all_reliable_data_checked",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "noncompliance_notice_sent",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "noncompliance_notice_sent"
+                }
+              ]
+            },
+            {
+              "fact": "all_reliable_data_checked"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 435.557(c)(1)(i)(A)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.557",
+          "quote": "Only after checking all reliable information available to the State without successfully verifying compliance, deemed compliance, or specified excluded individual status may the agency request additional information from the individual and initiate the noncompliance procedures under § 435.558, as appropriate.",
+          "quote_sha256": "1ffb43b278b88981c87a342d93cfd2456b43afc0d80018b7d764ea855aef2ae5"
+        },
+        {
+          "citation": "42 CFR § 435.557(b), (c)(1)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "42cfr435-557",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-06",
+          "reviewed_by": "Claude Code (not yet approved by the owner)",
+          "role_note": "Requires the agency to check all reliable data before it asks the individual for more information or starts noncompliance steps.",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.557",
+          "document_sha256": "fee3d3649353e426979cd6a4811236069d0a9214d926a80078748becc103aed2"
+        },
+        {
+          "citation": "42 CFR § 435.558",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "42cfr435-558",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-06",
+          "reviewed_by": "Claude Code (not yet approved by the owner)",
+          "role_note": "Sets the noncompliance notice, the 30 calendar day response period and the duties after no satisfactory showing.",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+          "document_sha256": "b279c11d570f0fcd86aedffad1b523b9d087b402e615a6e19fb55fa3af7fc298"
+        }
+      ],
+      "evidence": {
+        "tier": 0
+      },
+      "change": {
+        "by": "Imported",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Check all reliable data before a work requirement notice notice",
+      "notes": "Passes when no noncompliance notice was sent, or when the agency checked all reliable information for all relevant months first. Does not test whether the data check was complete, only that the agency recorded one. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approval by the owner is pending."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 14, id medicaid.qc.renewal.noncompliance.data_check"
+    }
+  ]
+}

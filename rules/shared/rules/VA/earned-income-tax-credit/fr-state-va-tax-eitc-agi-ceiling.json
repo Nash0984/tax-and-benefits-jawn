@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-state-va-tax-eitc-agi-ceiling",
+  "former_ids": [
+    "fr_state_va_tax_eitc_agi_ceiling"
+  ],
+  "title": "Virginia EITC - AGI Ceiling (Va. Code Sec. 58.1-339.8) - 3+ Children Single Filer",
+  "statement": "Virginia EITC - AGI Ceiling (Va. Code Sec. 58.1-339.8) - 3+ Children Single Filer",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "VA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "adjustedGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "adjustedGrossIncome"
+            },
+            5989900
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Va. Code Sec. 58.1-339.8(D); IRC Sec. 32(b)(2)(A)",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-339.8/",
+          "quote": "b. For taxable years beginning on and after January 1, 2025 but before January 1, 2027, any individual or married individuals filing jointly may, for the taxable year, in lieu of the credit authorized under subdivision 1 or 2, claim a refundable credit against the tax imposed pursuant to Sec. 58.1-320 in an amount equal to 20 percent of the credit claimed by the individual or married individuals for federal individual income taxes pursuant to Sec. 32 of the Internal Revenue Code for the taxable year.",
+          "quote_sha256": "fba1bce7b028012a2db692cea718d6c149e3e5060ad48b4da005d7adfd5c0965"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Virginia EITC - AGI Ceiling (Va. Code Sec. 58.1-339.8) - 3+ Children Single Filer",
+      "notes": "Virginia EITC: adjusted gross income must not exceed the applicable Virginia income ceiling, which follows the federal EITC limits per IRC Sec. 32(b)(2)(A). Highest single-filer ceiling for TY${JURISDICTION_EITC_TAX_YEAR}: $59,899 (3+ qualifying children). Credit is 15% of federal EITC amount; nonrefundable (excess credit is lost). Threshold: ${FEDERAL_EITC_AGI_CEILING_CENTS.toLocaleString()} cents. Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). The row names the constant FEDERAL_EITC_AGI_CEILING_CENTS; its value, 5989900 cents, comes from the workbook tab Superseded EITC TY2024 File, so this version covers tax year 2024. z3Logic uses a template-interpolated constant defined outside db.zip (config/jurisdictionEitcTables.ts) - numeric value not resolvable from this archive Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 15, id fr_state_va_tax_eitc_agi_ceiling"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 363 (fr_state_va_tax_eitc_agi_ceiling)"
+    }
+  ]
+}

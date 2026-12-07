@@ -1,0 +1,118 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.phl-wage-tax-refund-income",
+  "former_ids": [
+    "ontology.phl_wage_tax_refund_income"
+  ],
+  "title": "Philadelphia residents who paid City Wage Tax during the calendar year and have net income below the poverty threshold may claim a partial refund of City Wage Tax paid. Gross household income (all sou",
+  "statement": "Philadelphia residents who paid City Wage Tax during the calendar year and have net income below the poverty threshold may claim a partial refund of City Wage Tax paid. Gross household income (all sou",
+  "program": "philadelphia-wage-tax-refund",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federal_poverty_level_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_phl_resident",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "phl_wage_tax_refund_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "wage_tax_paid_cents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "is_phl_resident"
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_income_cents"
+                        },
+                        {
+                          "fact": "federal_poverty_level_cents"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "wage_tax_paid_cents"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "phl_wage_tax_refund_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Code Sec. 19-509(3)(a)",
+          "role": "sets",
+          "url": "https://www.phila.gov/2025-04-07-qualifying-taxpayers-can-request-a-city-wage-tax-refund"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Philadelphia residents who paid City Wage Tax during the calendar year and have net income below the poverty threshold may claim a partial refund of City Wage Tax paid. Gross household income (all sou",
+      "notes": "Philadelphia residents who paid City Wage Tax during the calendar year and have net income below the poverty threshold may claim a partial refund of City Wage Tax paid. Gross household income (all sources) must be at or below the federal poverty level for the household size (100% FPL). Non-residents who work in Philadelphia and whose employer erroneously withheld Wage Tax may file a separate employer-initiated refund regardless of income. Decides: phl_wage_tax_refund_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Eligibility follows PA Special Tax Forgiveness (Schedule SP) income limits, not FPL; approved filers pay a 1.5% rate. Quote: \"To qualify for the refund, applicants must: Be approved for Pennsylvania Tax Forgiveness by filing a PA Schedule SP when filing their PA Personal Income Tax returns, Have an income below the limit set by Pennsylvania for the relevant tax year and family size.\" (https://www.phila.gov/2025-04-07-qualifying-taxpayers-can-request-a-city-wage-tax-refund). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-wage-tax-refund.json",
+      "locator": "record 3, id ontology.phl_wage_tax_refund_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 204 (phl_wage_tax_refund_income)"
+    }
+  ]
+}

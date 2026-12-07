@@ -2,6 +2,10 @@ import { AppError } from '../../errors.js';
 import { sameCode } from '../../identifiers/codeIdentity.js';
 import { exactProgramInput } from '../../programs/programCaseStore.js';
 
+const sharedScope = { type: 'object', properties: {
+  program: { type: 'string' }, jurisdiction: { type: 'string' }, on: { type: 'string', format: 'date' },
+  jurisdictions: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 16 },
+}, required: ['program', 'jurisdiction', 'on'], additionalProperties: false };
 const tools = [
   { name: 'list_program_packages', description: 'Inspect source-pinned policy packages, citations, required inputs and mapping status. Counts are not verified legal coverage.',
     inputSchema: { type: 'object', properties: { programCode: { type: 'string' }, jurisdictionCode: { type: 'string' }, offset: { type: 'integer', minimum: 0 }, limit: { type: 'integer', minimum: 1, maximum: 50 } }, additionalProperties: false } },
@@ -12,6 +16,24 @@ const tools = [
   { name: 'evaluate_program_case', description: 'Explicitly reevaluate saved case facts with the shared Z3 engine and agency-controlled audited LLM assistance. Writes evaluation evidence, increments the case version and invalidates prior approval. Never makes a human decision or submits an application.',
     inputSchema: { type: 'object', properties: { caseId: { type: 'string' }, version: { type: 'integer', minimum: 1 } }, required: ['caseId', 'version'], additionalProperties: false },
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false } },
+  { name: 'list_shared_rules', description: 'Inspect the complete locally installed first-party rule material for an assigned program. Catalog presence is not verified legal coverage.',
+    inputSchema: { type: 'object', properties: { program: { type: 'string' }, jurisdiction: { type: 'string' },
+      offset: { type: 'integer', minimum: 0 }, limit: { type: 'integer', minimum: 1, maximum: 100 } },
+    required: ['program'], additionalProperties: false }, annotations: { readOnlyHint: true, openWorldHint: false } },
+  { name: 'read_shared_rule', description: 'Read the full source rule, dated version, legal material and recorded authority relationships. Identifiers alone do not establish applicability.',
+    inputSchema: { type: 'object', properties: { ruleId: { type: 'string' }, scope: sharedScope },
+      required: ['ruleId', 'scope'], additionalProperties: false }, annotations: { readOnlyHint: true, openWorldHint: false } },
+  { name: 'test_shared_rules', description: 'Run an explicit policy test with typed fictional facts against the installed rules and retain the exact inputs, sources and proof. Does not evaluate a case, change policy, decide eligibility or submit anything.',
+    inputSchema: { type: 'object', properties: {
+      scope: sharedScope, targets: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 30 },
+      facts: { type: 'object', additionalProperties: { type: 'object', properties: {
+        value: { type: ['number', 'boolean', 'string', 'null'] }, unit: { type: 'string' }, period: { type: 'string' },
+      }, required: ['value', 'unit', 'period'], additionalProperties: false } },
+    }, required: ['scope', 'targets', 'facts'], additionalProperties: false },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false } },
+  { name: 'read_shared_rule_test', description: 'Read a retained policy-test input, release, source material and solver evidence within the same agency and assigned program.',
+    inputSchema: { type: 'object', properties: { runId: { type: 'string' } }, required: ['runId'], additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false } },
 ];
 const validCaseId = (value) => typeof value === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value);
 const result = (id, value) => ({ jsonrpc: '2.0', id, result: value });
@@ -47,7 +69,13 @@ export function registerPlatformMcpRoutes({ route, cases, readJson }) {
       tool = params.name; args = params.arguments ?? {};
       cases.recordMcpAction(tool, args, user, 'started'); started = true;
       let value;
-      if (params.name === 'list_program_packages') {
+      if (params.name === 'list_shared_rules') value = cases.listSharedRules(args, user);
+      else if (params.name === 'read_shared_rule') value = cases.readSharedRule(args, user);
+      else if (params.name === 'test_shared_rules') value = await cases.evaluateSharedRules(args, user);
+      else if (params.name === 'read_shared_rule_test') {
+        exactProgramInput(args, ['runId']);
+        value = cases.readSharedRuleTest(args.runId, user);
+      } else if (params.name === 'list_program_packages') {
         exactProgramInput(args, ['programCode', 'jurisdictionCode', 'offset', 'limit']);
         if (['programCode', 'jurisdictionCode'].some((key) => args[key] !== undefined && (typeof args[key] !== 'string'
           || !/^[A-Za-z0-9_ -]{1,80}$/.test(args[key]))) || args.offset !== undefined && (!Number.isSafeInteger(args.offset) || args.offset < 0)
@@ -71,7 +99,7 @@ export function registerPlatformMcpRoutes({ route, cases, readJson }) {
       }
       cases.recordMcpAction(tool, args, user, 'completed');
       return { status: 200, body: result(id, { content: [{ type: 'text', text: 'Program operation completed. Inspect structured evidence; final decisions require authorized human staff.' }],
-        structuredContent: value, isError: false }) };
+        structuredContent: value, isError: value?.status === 'needs_attention' || value?.status === 'failed' }) };
     } catch (error) {
       if (started) cases.recordMcpAction(tool, args, user, 'failed', error instanceof AppError ? error.code : 'operation_failed');
       if (!(error instanceof AppError)) throw error;

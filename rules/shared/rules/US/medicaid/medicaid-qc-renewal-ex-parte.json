@@ -1,0 +1,111 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.ex-parte",
+  "former_ids": [
+    "medicaid.qc.renewal.ex_parte"
+  ],
+  "title": "Review available data before Medicaid renewal contact",
+  "statement": "Review available data before Medicaid renewal contact",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "could_renew_from_data",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "reliable_data_checked",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "renewed_without_contact",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "reliable_data_checked"
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "could_renew_from_data"
+                },
+                {
+                  "fact": "renewed_without_contact"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 435.916(a)(2), (b); CMS CIB, November 26, 2024",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "quote": "The agency must make a redetermination of eligibility without requiring information from the individual if able to do so based on reliable information contained in the individual's account or other more current information available to the agency",
+          "quote_sha256": "55c48254029b759d6fc540cc2c9c2cc281744e266c4a98a5e77791be5852b9b0"
+        },
+        {
+          "citation": "42 CFR § 435.916(a)(2), (b)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "42cfr435-916",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Establishes the use of reliable available data for renewal.",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "document_sha256": "5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
+        },
+        {
+          "citation": "CMS CIB, November 26, 2024",
+          "role": "explains",
+          "role_detail": "interprets_requirement",
+          "document_id": "cms-2024-11-26",
+          "document_type": "memo",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Explains applying the renewal check to each beneficiary.",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11262024.pdf",
+          "document_sha256": "5d7f8f32647d7b079e2a980b78dcfd1d8083185f0544443ee7dcb72833d9c11b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Review available data before Medicaid renewal contact",
+      "notes": "A limited renewal process check. Could renew means verified information was sufficient to support continued eligibility, not merely that a data source responded. The review version starts with the CMS guidance date, not the first date of the underlying obligation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 0, id medicaid.qc.renewal.ex_parte"
+    }
+  ]
+}

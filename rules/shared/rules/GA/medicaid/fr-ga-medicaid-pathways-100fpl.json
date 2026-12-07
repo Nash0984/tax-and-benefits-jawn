@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ga-medicaid-pathways-100fpl",
+  "former_ids": [
+    "fr_ga_medicaid_pathways_100fpl"
+  ],
+  "title": "Georgia Pathways Medicaid - MAGI Income Test (100% FPL; SPA GA-23-0002)",
+  "statement": "Georgia Pathways Medicaid - MAGI Income Test (100% FPL; SPA GA-23-0002)",
+  "program": "medicaid",
+  "jurisdiction": "GA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "magiIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "OCGA Sec. 49-4-159; SPA GA-23-0002 (CMS approval Jul 2023); 42 CFR 435.603(d)(3)",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/medicaid/2195/",
+          "quote": "For Pathways the household income can be up to 100% of the FPL, which includes a 5% of the FPL income disregard. After the 5% disregard and all applicable 1040 and Pre-tax deductions the A/R income must be equal to or less than 95% of the FPL.",
+          "quote_sha256": "f0005b5075441b0e29e842c59c32d80aaf42d5b4cc515e99307562d3764d3752"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Georgia Pathways Medicaid - MAGI Income Test (100% FPL; SPA GA-23-0002)",
+      "notes": "Georgia Pathways to Coverage (partial Medicaid expansion, CMS SPA GA-23-0002, effective July 1 2023): adults 19-64 are eligible at <=100% FPL MAGI with a community engagement / work requirement (80 hours/month). Children and pregnant women are covered at higher FPL thresholds via separate PeachCare and standard Medicaid categories. This axiom encodes the adult Pathways income ceiling. Integer cross-multiply per ADR-006: 100 x magiIncome <= 100 x federalPovertyLevel. Workbook source file: ga.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 13, id fr_ga_medicaid_pathways_100fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 149 (fr_ga_medicaid_pathways_100fpl)"
+    }
+  ]
+}

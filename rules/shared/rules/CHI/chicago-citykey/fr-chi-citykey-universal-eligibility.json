@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-citykey-universal-eligibility",
+  "former_ids": [
+    "fr_chi_citykey_universal_eligibility"
+  ],
+  "title": "CHI CityKey - Universal Eligibility (No Income Test; MCC Sec. 2-8-130; City of Chicago Ord. O2019-2819)",
+  "statement": "CHI CityKey - Universal Eligibility (No Income Test; MCC Sec. 2-8-130; City of Chicago Ord. O2019-2819)",
+  "program": "chicago-citykey",
+  "jurisdiction": "CHI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            0,
+            999999999
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCC Sec. 2-8-130; City of Chicago Ord. O2019-2819",
+          "role": "sets",
+          "url": "https://www.chicityclerk.com/about-citykey/citykey-faq",
+          "quote": "The CityKey is an optional, valid, government-issued photo identification card available to all Chicago residents regardless of a resident's age, housing status, criminal record, immigration status, or gender identity.",
+          "quote_sha256": "a4fc4b500cf8f8b1722715505f45e37e62fb2f412053f0ffc18030d3e280beb3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CHI CityKey - Universal Eligibility (No Income Test; MCC Sec. 2-8-130; City of Chicago Ord. O2019-2819)",
+      "notes": "Chicago CityKey municipal identification card is available to all Chicago residents regardless of age, immigration status, housing status, or involvement in the criminal justice system. No income test, resource test, or categorical requirement applies. Administered by the Chicago City Clerk. The Z3 assertion is trivially satisfied (always SAT) for audit trail completeness - a formal proof record is required for every screener determination even when eligibility is unconditional. Encoded per ADR-006 (integer-math maintained; 0 <= 999999999). Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chicago-citykey.json",
+      "locator": "record 2, id fr_chi_citykey_universal_eligibility"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 40 (fr_chi_citykey_universal_eligibility)"
+    }
+  ]
+}

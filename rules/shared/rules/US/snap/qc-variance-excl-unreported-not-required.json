@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.variance-excl.unreported-not-required",
+  "former_ids": [
+    "qc.variance_excl.unreported_not_required"
+  ],
+  "title": "Variance excluded: change after certification that was not reported and was not required to be reported by the review date",
+  "statement": "Variance excluded: change after certification that was not reported and was not required to be reported by the review date",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.change_after_certification",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.required_to_be_reported_by_review_date",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.was_reported",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.change_after_certification"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.was_reported"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.required_to_be_reported_by_review_date"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.12(d)(2)(iii)",
+          "role": "sets",
+          "quote": "Any variance subsequent to certification in an element of eligibility or basis of issuance which was not reported and was not required to have been reported as of the review date",
+          "quote_sha256": "c67f32f81b8332df0e7f2504f21c8c7378f7928091f3c0881f3e47cf77cdb6b0"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance excluded: change after certification that was not reported and was not required to be reported by the review date",
+      "notes": "Value is true when the variance is excluded from the error analysis. If the change was reported and the State did not act under 273.12(c) or 273.21(j), the variance is included."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 22, id qc.variance_excl.unreported_not_required"
+    }
+  ]
+}

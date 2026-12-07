@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.minor-student-earnings-excluded",
+  "former_ids": [
+    "snap.income.minor_student_earnings_excluded"
+  ],
+  "title": "Earned income of a household member under 18 who is an elementary or secondary school student living with a parent or under parental control is excluded",
+  "statement": "Earned income of a household member under 18 who is an elementary or secondary school student living with a parent or under parental control is excluded",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.age_under_18",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.elementary_or_secondary_student",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.lives_with_parent_or_under_parental_control",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "m.age_under_18"
+            },
+            {
+              "fact": "m.elementary_or_secondary_student"
+            },
+            {
+              "fact": "m.lives_with_parent_or_under_parental_control"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(c)(7)",
+          "role": "sets",
+          "quote": "The earned income (as defined in paragraph (b)(1) of this section) of any household member who is under age 18, who is an elementary or secondary school student",
+          "quote_sha256": "ccc468f8db35624797de911ea4134e0e4c68c69d61a8c370b9ef98b88624d262"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Earned income of a household member under 18 who is an elementary or secondary school student living with a parent or under parental control is excluded",
+      "notes": "Exclusion continues through semester and vacation breaks if enrollment will resume. If the child's earnings cannot be separated, total earnings are prorated equally among working members."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 121, id snap.income.minor_student_earnings_excluded"
+    }
+  ]
+}

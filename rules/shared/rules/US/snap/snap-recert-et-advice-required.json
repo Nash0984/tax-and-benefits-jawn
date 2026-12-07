@@ -1,0 +1,110 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.recert.et-advice-required",
+  "former_ids": [
+    "snap.recert.et_advice_required"
+  ],
+  "title": "At recertification, households with a work-registration member, an adult, no elderly or disabled member and no earned income are advised of available E&T services",
+  "statement": "At recertification, households with a work-registration member, an adult, no elderly or disabled member and no earned income are advised of available E&T services",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh_has_adult",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh_has_earned_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh_has_elderly_or_disabled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh_has_member_subject_to_work_requirement",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "hh_has_member_subject_to_work_requirement"
+            },
+            {
+              "fact": "hh_has_adult"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "hh_has_elderly_or_disabled"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "hh_has_earned_income"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.14(b)(5)",
+          "role": "sets",
+          "quote": "Contain a household member subject to the work requirements",
+          "quote_sha256": "39e21a1897e573b0ff8017677640bcbf1a183e65e0e326e6cff45008f71cad75"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "At recertification, households with a work-registration member, an adult, no elderly or disabled member and no earned income are advised of available E&T services",
+      "notes": "Advice includes at minimum a list of available E&T services, electronic or printed. Criteria use the most recently reported household information."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 164, id snap.recert.et_advice_required"
+    }
+  ]
+}

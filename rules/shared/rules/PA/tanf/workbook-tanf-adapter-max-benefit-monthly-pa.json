@@ -1,0 +1,53 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.tanf-adapter.max-benefit-monthly.pa",
+  "former_ids": [
+    "workbook.tanf_adapter.max_benefit_monthly.pa"
+  ],
+  "title": "PA TANF: benefitMax",
+  "statement": "PA TANF: benefitMax",
+  "program": "tanf",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 49700,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 3, column benefitMax (no citation in the source row)",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PA TANF: benefitMax",
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $421 for a family of 3 (Group 1, highest); $497 is the Group 2 amount for a family of 4. Quote: \"Appendix B: Family Size Allowance (Effective January 1, 1990) Group 1 ... 1 | 2 | 3 | 4 ... $215 | $330 | $421 | $514\" (http://services.dpw.state.pa.us/oimpolicymanuals/cash/168_Determining_Eligibility_and_Payment_Amount/168_Appendix_B.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 782, id workbook.tanf_adapter.max_benefit_monthly.pa"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_adapter_multi_state_tanf_specs",
+      "locator": "row 3, column benefitMax"
+    }
+  ]
+}

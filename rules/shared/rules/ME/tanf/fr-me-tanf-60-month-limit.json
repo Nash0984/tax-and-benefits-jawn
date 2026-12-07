@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-me-tanf-60-month-limit",
+  "former_ids": [
+    "fr_me_tanf_60_month_limit"
+  ],
+  "title": "Maine ASPIRE - Federal 60-Month Lifetime Limit (22 M.R.S. Sec. 3769)",
+  "statement": "Maine ASPIRE - Federal 60-Month Lifetime Limit (22 M.R.S. Sec. 3769)",
+  "program": "tanf",
+  "jurisdiction": "ME",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "meAspireCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "meAspireCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "22 M.R.S. Sec. 3769; 10-144 CMR 601; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/22/title22sec3762.html",
+          "quote": "18. Lifetime limit on assistance. Beginning January 1, 2012, a family may not receive TANF assistance for longer than 60 months except in those cases in which the department has determined that the family qualifies for an exemption or extension under rules adopted by the department.",
+          "quote_sha256": "9971b3751ef7ca0e96e190aac586f206b54942e42c4f14fc02c76b92d271da8c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maine ASPIRE - Federal 60-Month Lifetime Limit (22 M.R.S. Sec. 3769)",
+      "notes": "Maine ASPIRE/TANF conforms to the federal 60-month lifetime limit. 22 M.R.S. Sec. 3769 applies the federal ceiling (42 USC 608(a)(7)). Maine does not impose a shorter state time limit. Countable months tracked in Maine DHHS ACES. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 132, id fr_me_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 492 (fr_me_tanf_60_month_limit)"
+    }
+  ]
+}

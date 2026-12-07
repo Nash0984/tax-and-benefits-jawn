@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-hi-tanf-income-gross",
+  "former_ids": [
+    "fr_hi_tanf_income_gross"
+  ],
+  "title": "Hawaii FAM - Gross Income Test Against Payment Standard (HAR Sec. 17-641)",
+  "statement": "Hawaii FAM - Gross Income Test Against Payment Standard (HAR Sec. 17-641)",
+  "program": "tanf",
+  "jurisdiction": "HI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "HAR Sec. 17-641; HRS Sec. 346-53; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2025/12/Hawaii_TANF_State_Plan_Effective_2025Oct01_Certified-2025Dec23.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Hawaii FAM - Gross Income Test Against Payment Standard (HAR Sec. 17-641)",
+      "notes": "Hawaii FAM gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=HI). Source: HAR Sec. 17-641 (Hawaii DHS). Income limit ~ 45% FPL (Hawaii FPL levels are higher per 48 U.S.C. Sec. 1469a). Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income <= 185% of the standard of need; net income (after deductions) compared to the standard of assistance (SOA, 62% of SON).. Quote: \"The monthly gross income standard is 185% of the standard of need (SON). ... The sum of the household's unearned income and adjusted earned income (i.e., after deductions) is then compared to SOA.\" (https://humanservices.hawaii.gov/wp-content/uploads/2025/12/Hawaii_TANF_State_Plan_Effective_2025Oct01_Certified-2025Dec23.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 137, id fr_hi_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 501 (fr_hi_tanf_income_gross)"
+    }
+  ]
+}

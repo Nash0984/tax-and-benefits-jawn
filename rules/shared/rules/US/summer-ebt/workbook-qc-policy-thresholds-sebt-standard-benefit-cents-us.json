@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.qc-policy-thresholds.sebt.standard-benefit-cents.us",
+  "former_ids": [
+    "workbook.qc_policy_thresholds.sebt.standard_benefit_cents.us"
+  ],
+  "title": "standard_benefit_cents",
+  "statement": "standard_benefit_cents",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 12000,
+      "legal_basis": [
+        {
+          "citation": "QC heuristic signal, $120/mo -- does not match the $40/child/mo SEBT figure elsewhere; may be a different unit/purpose, worth checking if used",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03760/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20252026-income-eligibility-guidelines",
+          "quote": "| | 2024 Monthly | 2025 Monthly | 2024 Summer | 2025 Summer | ... | 48 States and the District of Columbia | $40 | $40 | $120 | $120 |",
+          "quote_sha256": "c3427a909020a6c962f3523c9f5b2b0da098130409a0499b059e7dc17bd76dc0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "standard_benefit_cents",
+      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/summer-ebt.json",
+      "locator": "record 16, id workbook.qc_policy_thresholds.sebt.standard_benefit_cents.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jawn_qc_policy_thresholds",
+      "locator": "row 86, column value_cents"
+    }
+  ]
+}

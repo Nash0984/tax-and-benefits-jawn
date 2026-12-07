@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-ssi-resource-asset-eligible-limit",
+  "former_ids": [
+    "fr_us_ssi_resource_asset_eligible_limit"
+  ],
+  "title": "SSI Resource Asset Eligible Limit Test (20 CFR Sec. 416.1205)",
+  "statement": "SSI Resource Asset Eligible Limit Test (20 CFR Sec. 416.1205)",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "resourceCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "resourceCents"
+            },
+            200000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR Sec. 416.1205; 42 U.S.C. Sec. 1382b",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1205#p-416.1205(c)",
+          "quote": "(c) Effective January 1, 1985 and later. The resources limits and effective dates for January 1, 1985 and later are as follows: ... Jan. 1, 1989 | 2,000 | $3,000",
+          "quote_sha256": "d61fd8f6ae35b5a448e6e4b6768d23395340541cf4d95ef144193e92cf92d83f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI Resource Asset Eligible Limit Test (20 CFR Sec. 416.1205)",
+      "notes": "Federal SSI resource/asset limit test: countable resources must not exceed $2,000 for an individual or $3,000 for a couple (20 CFR Sec. 416.1205). Excluded resources include the home used as the principal residence, one automobile, and household goods up to defined limits (20 CFR Sec. 416.1210-416.1230). ABLE accounts excluded per 26 U.S.C. Sec. 529A. Integer cents encoding per ADR-006: resourceCents <= 200000 (individual) or <= 300000 (couple). The resourceEligible predicate is pre-computed by the Hybrid Gateway. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 5, id fr_us_ssi_resource_asset_eligible_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 105 (fr_us_ssi_resource_asset_eligible_limit)"
+    }
+  ]
+}

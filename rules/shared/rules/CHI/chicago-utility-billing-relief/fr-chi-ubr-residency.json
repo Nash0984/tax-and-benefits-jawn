@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-ubr-residency",
+  "former_ids": [
+    "fr_chi_ubr_residency"
+  ],
+  "title": "CHI UBR - Chicago Residency Requirement (MCC Sec. 11-12-545(d)(1))",
+  "statement": "CHI UBR - Chicago Residency Requirement (MCC Sec. 11-12-545(d)(1))",
+  "program": "chicago-utility-billing-relief",
+  "jurisdiction": "CHI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "isChicagoResident",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "isChicagoResident"
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCC Sec. 11-12-545(d)(1)",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656985",
+          "quote": "In order to become a Participant, a Homeowner must own and occupy the single-family, two-unit, or three-unit residence in the City of Chicago for which participation in the UBR is sought, and must meet the eligibility criteria to participate in the LIHEAP...",
+          "quote_sha256": "cda1de2009421fff37001ffb250ba757e121a60203e5286384cecb7564b17c5a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CHI UBR - Chicago Residency Requirement (MCC Sec. 11-12-545(d)(1))",
+      "notes": "Chicago Utility Billing Relief (UBR): the applicant must be a current City of Chicago resident (isChicagoResident = true). Residency is verified against City of Chicago utility billing records and DWM account data. MCC Sec. 11-12-545(d)(1). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chicago-utility-billing-relief.json",
+      "locator": "record 0, id fr_chi_ubr_residency"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 23 (fr_chi_ubr_residency)"
+    }
+  ]
+}

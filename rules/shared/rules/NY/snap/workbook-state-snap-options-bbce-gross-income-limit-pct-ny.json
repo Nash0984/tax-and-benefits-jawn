@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.state-snap-options.bbce-gross-income-limit-pct.ny",
+  "former_ids": [
+    "workbook.state_snap_options.bbce_gross_income_limit_pct.ny"
+  ],
+  "title": "New York SNAP bbceGrossLimitPct",
+  "statement": "New York SNAP bbceGrossLimitPct",
+  "program": "snap",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 200,
+      "legal_basis": [
+        {
+          "citation": "18 NYCRR Sec. 387.12; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "|New York |Households with dependent care expenses are eligible (\"Helping Hands\" brochure mailed yearly) |No limit on assets |200% | ; |New York |Households with earned income are eligible (\"Helping Hands\" brochure mailed yearly) |No limit on assets |150% |",
+          "quote_sha256": "7ffb9750ed59aa93736b336a499512023d8647fab014312cd9833b179ebfcfab"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New York SNAP bbceGrossLimitPct",
+      "notes": "notes: New York uses Broad-Based Cat-El with a three-tier gross income test (18 NYCRR Sec. 387.14; OTDA 16-ADM-06): Tier A 200% FPL (elderly/disabled/dependent child), Tier B 150% FPL (earned income, no Tier A markers), Tier C 130% FPL (all other). bbce_gross_limit_pct stores the highest-tier primary threshold (200%). Resource test waived for all tiers. NY SUA varies by county: Rest-of-NY HC=$877, Nassau/Suffolk HC=$988, NYC HC=$1062 (see NYC row). SUA/HC/Phone updated to FY2026 rest-of-NY tier (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 457, id workbook.state_snap_options.bbce_gross_income_limit_pct.ny"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State SNAP Options",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_snap_options",
+      "locator": "row 37, column bbceGrossLimitPct"
+    }
+  ]
+}

@@ -28,6 +28,7 @@ import { createQcCorrectionService } from '../eligibility/qcCorrectionService.js
 import { createQcReleaseWorkflow } from '../eligibility/qcReleaseWorkflow.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
+import { registerSharedRuleRoutes } from './routes/sharedRuleRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
 import { registerResidentRoutes } from './routes/residentRoutes.js';
 import { registerResidentVitaScreeningRoutes } from './routes/residentVitaScreeningRoutes.js';
@@ -680,6 +681,7 @@ export function createServer({
   registerQcCorrectionRoutes({ route, corrections: qcCorrections, readJson });
   registerQcReleaseRoutes({ route, adminRoute, releases: proxyService('qcReleases'), readJson });
   registerPlatformMcpRoutes({ route, cases: programCases, readJson });
+  registerSharedRuleRoutes({ route, cases: programCases, readJson });
   registerPersonSessionRoutes({
     publicRoute, personRoute, personAuth, residentAccounts, readCookie, readJson, cookieName: PERSON_COOKIE, sessionCookie,
     identityForRequest: (request) => request.staffClerkId,

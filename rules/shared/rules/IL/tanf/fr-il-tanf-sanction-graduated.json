@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-il-tanf-sanction-graduated",
+  "former_ids": [
+    "fr_il_tanf_sanction_graduated"
+  ],
+  "title": "Illinois TANF - Graduated Sanction: Minimum 3-Month Sanction Duration (89 Ill. Adm. Code Sec. 112.105)",
+  "statement": "Illinois TANF - Graduated Sanction: Minimum 3-Month Sanction Duration (89 Ill. Adm. Code Sec. 112.105)",
+  "program": "tanf",
+  "jurisdiction": "IL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfSanctionApplied",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfSanctionDurationMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "tanfSanctionApplied"
+                },
+                0
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "tanfSanctionDurationMonths"
+                },
+                3
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "89 Ill. Adm. Code Sec. 112.105; 305 ILCS 5/4-17.3(a); 42 USC 607(e)(1)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120C00790R.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Illinois TANF - Graduated Sanction: Minimum 3-Month Sanction Duration (89 Ill. Adm. Code Sec. 112.105)",
+      "notes": "Illinois TANF applies graduated sanctions for work non-compliance. A first violation results in a minimum 3-month sanction period before reinstatement can be requested. Z3 encodes: tanfSanctionApplied = 1 -> tanfSanctionDurationMonths must be >= 3. When tanfSanctionApplied = 0, no minimum duration constraint fires. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 30% reduction of adult portion, restored when in compliance; no minimum duration. Quote: \"Participants who are sanctioned shall have their cash assistance payment reduced by 30 percent of the TANF grant amount designated to the adult member or members of the assistance unit. The full TANF grant amount is to be restored when an adult member or members are determined to be in compliance wi\" (https://www.ilga.gov/commission/jcar/admincode/089/089001120C00790R.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 108, id fr_il_tanf_sanction_graduated"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 453 (fr_il_tanf_sanction_graduated)"
+    }
+  ]
+}

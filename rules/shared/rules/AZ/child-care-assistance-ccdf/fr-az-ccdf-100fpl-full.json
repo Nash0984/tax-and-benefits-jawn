@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-az-ccdf-100fpl-full",
+  "former_ids": [
+    "fr_az_ccdf_100fpl_full"
+  ],
+  "title": "AZ CCDF Income Test - 100% FPL [MOST RESTRICTIVE] (A.R.S. Sec. 46-803; AZ DES CCDF State Plan FY2024-2025)",
+  "statement": "AZ CCDF Income Test - 100% FPL [MOST RESTRICTIVE] (A.R.S. Sec. 46-803; AZ DES CCDF State Plan FY2024-2025)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "AZ",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "A.R.S. Sec. 46-803; AZ DES Child Care Assistance CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "AZ CCDF Income Test - 100% FPL [MOST RESTRICTIVE] (A.R.S. Sec. 46-803; AZ DES CCDF State Plan FY2024-2025)",
+      "notes": "Arizona Child Care Assistance (CCDF): household gross monthly income must not exceed 100% of the Federal Poverty Level for the household size. AZ has the most restrictive CCDF income threshold among all 24 JAWN-configured jurisdictions - significantly below the 85% SMI federal ceiling (45 CFR 98.20). Source-verified against A.R.S. Sec. 46-803 and the AZ DES CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). AZ DES administers through local DES offices; tribal CCDF plans are separate. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 100 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_az_ccdf_100fpl) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 165% FPL at initial eligibility (DES Child Care Assistance Gross Monthly Income Eligibility Chart and Fee Schedule FFY 2026). Quote: \"A family's gross monthly income must be at or below 165% of the Federal Poverty Level (FPL)\" (https://des.az.gov/sites/default/files/dl/CCA-0229AFY26.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 32, id fr_az_ccdf_100fpl_full"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 203 (fr_az_ccdf_100fpl_full)"
+    }
+  ]
+}

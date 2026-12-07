@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.constants.sebt-income-limit-pct.us",
+  "former_ids": [
+    "workbook.constants.sebt_income_limit_pct.us"
+  ],
+  "title": "SEBT_INCOME_LIMIT_PCT",
+  "statement": "SEBT_INCOME_LIMIT_PCT",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 1.85,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 93 (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income",
+          "quote": "Under section 9(b), the income limit for reduced-price school meals is 185 percent of the Federal poverty guidelines, as adjusted.",
+          "quote_sha256": "3d03ae2b16ae33b724863e39eb69789d781c92e94d29166fe87c57a06d590c65"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SEBT_INCOME_LIMIT_PCT",
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/summer-ebt.json",
+      "locator": "record 8, id workbook.constants.sebt_income_limit_pct.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+      "locator": "row 93"
+    }
+  ]
+}

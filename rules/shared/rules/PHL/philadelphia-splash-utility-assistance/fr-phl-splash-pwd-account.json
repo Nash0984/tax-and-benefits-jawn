@@ -1,0 +1,69 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-phl-splash-pwd-account",
+  "former_ids": [
+    "fr_phl_splash_pwd_account"
+  ],
+  "title": "PHL SPLASH - PWD Account Holder Requirement (Philadelphia Water Revenue Code Sec. 19-1602)",
+  "statement": "PHL SPLASH - PWD Account Holder Requirement (Philadelphia Water Revenue Code Sec. 19-1602)",
+  "program": "philadelphia-splash-utility-assistance",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "isPwdAccountHolder",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "isPwdAccountHolder"
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Water Revenue Code Sec. 19-1602",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PHL SPLASH - PWD Account Holder Requirement (Philadelphia Water Revenue Code Sec. 19-1602)",
+      "notes": "SPLASH: the applicant must be the Philadelphia Water Department (PWD) account holder for the service address (isPwdAccountHolder = true). Assistance is applied as a credit to the PWD bill; applicants who are not the account holder cannot receive the credit. Philadelphia Water Revenue Code Sec. 19-1602. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-splash-utility-assistance.json",
+      "locator": "record 1, id fr_phl_splash_pwd_account"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 321 (fr_phl_splash_pwd_account)"
+    }
+  ]
+}

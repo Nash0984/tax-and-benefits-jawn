@@ -1,0 +1,174 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tax-eitc-agi-ceiling",
+  "former_ids": [
+    "fr_tax_eitc_agi_ceiling"
+  ],
+  "title": "EITC AGI Income Ceiling (IRC Sec. 32(b)(2)(A)) - 3+ Children Single Filer, tax year 2026",
+  "statement": "EITC AGI Income Ceiling (IRC Sec. 32(b)(2)(A)) - 3+ Children Single Filer, tax year 2026",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "adjustedGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "adjustedGrossIncome"
+            },
+            5989900
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 32(b) and (i); Rev. Proc. 2023-34, 2023-48 I.R.B. 1287, section 3.06",
+          "role": "sets",
+          "url": "https://www.irs.gov/irb/2023-48_IRB",
+          "quote": "| Completed Phaseout Amount (All other filing statuses) | $49,084 | $55,768 | $59,899 | $18,591 |",
+          "quote_sha256": "f4f6ba186d53ddce372ecbe53b1b7098daea99656ac8164f74b8ffa89271392d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      },
+      "title": "EITC AGI Income Ceiling (IRC Sec. 32(b)(2)(A)) - 3+ Children Single Filer, tax year 2024",
+      "notes": "Version for tax year 2024: $59,899. The workbook figure, kept for tax year 2024. The workbook row had $59,899 (tax year 2024), dated from 2025-10-01. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). Earned Income Tax Credit: adjusted gross income must not exceed the program limit Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: TY2025 maximum AGI with 3+ children: $61,555 (single/HoH/MFS/QSS), $68,675 (MFJ). Quote: \"Three | $61,555 | $68,675\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables). Value left as loaded until Graham decides."
+    },
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "adjustedGrossIncome"
+            },
+            6155500
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 32(b) and (i); Rev. Proc. 2024-40, 2024-45 I.R.B. 1100, section 2.06",
+          "role": "sets",
+          "url": "https://www.irs.gov/irb/2024-45_IRB",
+          "quote": "| Completed Phaseout Amount (All other filing statuses) | $50,434 | $57,310 | $61,555 | $19,104 |",
+          "quote_sha256": "fc5f8cf1ebb495d77a4223b0368dff58bb0c3e654f18ca5c6d6c717c584d11e3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      },
+      "title": "EITC AGI Income Ceiling (IRC Sec. 32(b)(2)(A)) - 3+ Children Single Filer, tax year 2025",
+      "notes": "Version for tax year 2025: $61,555. The workbook row had $59,899 (tax year 2024), dated from 2025-10-01. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). Earned Income Tax Credit: adjusted gross income must not exceed the program limit Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: TY2025 maximum AGI with 3+ children: $61,555 (single/HoH/MFS/QSS), $68,675 (MFJ). Quote: \"Three | $61,555 | $68,675\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables). Value left as loaded until Graham decides."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "adjustedGrossIncome"
+            },
+            6297400
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 32(b) and (i); Rev. Proc. 2025-32, 2025-45 I.R.B. 695, section 4.06",
+          "role": "sets",
+          "url": "https://www.irs.gov/irb/2025-45_IRB",
+          "quote": "| Completed Phaseout Amount (All other filing statuses) | $51,593 | $58,629 | $62,974 | $19,540 |",
+          "quote_sha256": "c238885774fc9b03a6b8e3accd8f01c73927443c02e506a2dbcb0c15cac5c5b8"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      },
+      "title": "EITC AGI Income Ceiling (IRC Sec. 32(b)(2)(A)) - 3+ Children Single Filer, tax year 2026",
+      "notes": "Version for tax year 2026: $62,974. The workbook row had $59,899 (tax year 2024), dated from 2025-10-01. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06). Earned Income Tax Credit: adjusted gross income must not exceed the program limit Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: TY2025 maximum AGI with 3+ children: $61,555 (single/HoH/MFS/QSS), $68,675 (MFJ). Quote: \"Three | $61,555 | $68,675\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 2, id fr_tax_eitc_agi_ceiling"
+    },
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 3, id fr_tax_eitc_agi_ceiling"
+    },
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 4, id fr_tax_eitc_agi_ceiling"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 111 (fr_tax_eitc_agi_ceiling)"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 111 (fr_tax_eitc_agi_ceiling)"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 111 (fr_tax_eitc_agi_ceiling)"
+    }
+  ]
+}

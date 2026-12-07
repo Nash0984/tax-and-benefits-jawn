@@ -1,0 +1,109 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.medicaid-pregnant-women",
+  "former_ids": [
+    "ontology.medicaid_pregnant_women"
+  ],
+  "title": "Pregnant women are eligible for Medicaid with income at or below 138% FPL",
+  "statement": "Pregnant women are eligible for Medicaid with income at or below 138% FPL",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_138_percent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_pregnant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_pregnancy_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "is_pregnant"
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "magi_income"
+                        },
+                        {
+                          "fact": "fpl_138_percent"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_pregnancy_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.116",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.116",
+          "quote": "(1) The minimum income standard is the higher of: (i) 133 percent FPL for the applicable family size ...",
+          "quote_sha256": "69af17f64095740bffbb6e01b5ef08bb0bb4e1a306c9632b8af750d1cdf5596d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pregnant women are eligible for Medicaid with income at or below 138% FPL",
+      "notes": "Pregnant women are eligible for Medicaid with income at or below 138% FPL Decides: medicaid_pregnancy_eligible. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 50, id ontology.medicaid_pregnant_women"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 30 (medicaid_pregnant_women)"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-doc-id-not-expired",
+  "former_ids": [
+    "fr_fed_doc_id_not_expired"
+  ],
+  "title": "Identity Document Expiry Check - Not Expired at Verification",
+  "statement": "Identity Document Expiry Check - Not Expired at Verification",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "expiryDate",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "verificationDate",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "verificationDate"
+            },
+            {
+              "fact": "expiryDate"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2(f)(1)(i); 42 CFR 435.952",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(1)(vii)"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Identity Document Expiry Check - Not Expired at Verification",
+      "notes": "Photo identity documents (driver license, state ID, passport) must not be expired at the time of identity verification. The verification date must be on or before the document expiry date. Applies to all programs requiring identity proof per 7 CFR 273.2(f)(1)(i) and 42 CFR 435.952. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Identity must be verified by documentary evidence or a collateral contact; no unexpired-document requirement in 7 CFR 273.2(f)(1)(vii). Quote: \"(vii) Identity. The identity of the person making application shall be verified. Where an authorized representative applies on behalf of a household, the identity of both the authorized representative and the head of household shall be verified. Identity may be verified through readily available doc\" (https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(1)(vii)). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 29, id fr_fed_doc_id_not_expired"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 135 (fr_fed_doc_id_not_expired)"
+    }
+  ]
+}

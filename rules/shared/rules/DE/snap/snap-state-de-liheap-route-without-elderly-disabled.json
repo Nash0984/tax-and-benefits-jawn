@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.de.liheap-route-without-elderly-disabled",
+  "former_ids": [
+    "snap.state.de.liheap_route_without_elderly_disabled"
+  ],
+  "title": "Delaware (stale against P.L. 119-21)",
+  "statement": "Delaware (stale against P.L. 119-21)",
+  "program": "snap",
+  "jurisdiction": "DE",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-07-01",
+        "to": "2025-07-03"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "DSSM 9060 G.1 (Determining the mandatory utility and phone allowance)",
+          "role": "sets",
+          "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+          "quote": "Households receiving energy payments under the Low Income Home Energy Assistance Program (LIHEAP) in the current month or in the immediately preceding twelve (12) months of an amount greater than twenty dollars ($20.00)",
+          "quote_sha256": "57c28b3ca24cecea051718cd88c50485a6d61cc19101babcc9e2e5c859a8020c"
+        },
+        {
+          "citation": "DSSM 9000",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "de-dssm-9000",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Claude, primary-text read 2026-10-13; sign-off pending",
+          "role_note": "Delaware as the stored text is written",
+          "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+          "document_sha256": "4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "verified_at": "2026-10-13"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "at": "2026-10-13",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Delaware (stale against P.L. 119-21)",
+      "notes": "ACTIVE FOR THE PAST ONLY: the State text was the rule until 2025-07-03; from 2025-07-04 (P.L. 119-21 s. 10103) federal law governs and this rule ends, so it can never override the current federal rule. START DATE APPROXIMATE (2004-07-01), not proven: set by instruction as a plausible past date from the only dated entry in the stored DSSM 9000 history (the 9068.1 note, effective 2004-07-01). Replace it when the real adoption date is found. Since P.L. 119-21 s. 10103 (7 U.S.C. 2014(e)(6)(C)(iv)(I), stored source usc-7-2014), an energy-assistance payment qualifies a household for the heating/cooling allowance only if a member is elderly or disabled; FNS memo of 2025-08-29 says the change was effective on enactment, 2025-07-04, and CDSS ACL 25-68 (stored) quotes that date. The stored State text predates the change and still reads as if every household with the payment qualifies. Federal law governs: the resolver follows snap.sua.liheap_requires_elderly_disabled, not this rule. The State has not elected a separate allowance for these households in the stored text. The manual does not date each paragraph; 2026-10-12 is the date the text was stored. Reviewer: confirm whether the State has since amended this provision."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-de.json",
+      "locator": "record 8, id snap.state.de.liheap_route_without_elderly_disabled"
+    }
+  ]
+}

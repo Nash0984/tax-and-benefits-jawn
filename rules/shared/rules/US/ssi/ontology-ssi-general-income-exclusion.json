@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ssi-general-income-exclusion",
+  "former_ids": [
+    "ontology.ssi_general_income_exclusion"
+  ],
+  "title": "The first $20 of any income received in a month, whether earned or unearned, is excluded from countable income for SSI purposes",
+  "statement": "The first $20 of any income received in a month, whether earned or unearned, is excluded from countable income for SSI purposes",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "general_income_exclusion",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "total_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "general_income_exclusion"
+            },
+            {
+              "op": "min",
+              "args": [
+                {
+                  "fact": "total_income"
+                },
+                20
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.1124",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1124#p-416.1124(c)(12)",
+          "quote": "(12) The first $20 of any unearned income in a month other than income in the form of in-kind support and maintenance received in the household of another (see Sec. 416.1131) and income based on need. ... If you have less than $20 of unearned income in a month and you have earned income in that month, we will use the rest of the $20 exclusion to reduce the amount of your countable earned income;",
+          "quote_sha256": "f246f316c719e9f10e89846498ffdd7120643da6a140a8ddb325a1fb9e1259e1"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "The first $20 of any income received in a month, whether earned or unearned, is excluded from countable income for SSI purposes",
+      "notes": "The first $20 of any income received in a month, whether earned or unearned, is excluded from countable income for SSI purposes Decides: ssi_general_exclusion_amount. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 15, id ontology.ssi_general_income_exclusion"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 63 (ssi_general_income_exclusion)"
+    }
+  ]
+}

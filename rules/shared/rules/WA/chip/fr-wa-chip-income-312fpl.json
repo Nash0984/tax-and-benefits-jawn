@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-wa-chip-income-312fpl",
+  "former_ids": [
+    "fr_wa_chip_income_312fpl"
+  ],
+  "title": "Washington Apple Health for Kids - CHIP Income Test (312% FPL; RCW Sec. 74.09.470)",
+  "statement": "Washington Apple Health for Kids - CHIP Income Test (312% FPL; RCW Sec. 74.09.470)",
+  "program": "chip",
+  "jurisdiction": "WA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                312,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "RCW Sec. 74.09.470; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "|Washington |210% |210% |210% |312% |193% |N/A |33%($) |133% |",
+          "quote_sha256": "b073d7780b7d58394d8b841132221f5a0ff5c6c0984a65a523e4114d17350adc"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Washington Apple Health for Kids - CHIP Income Test (312% FPL; RCW Sec. 74.09.470)",
+      "notes": "Washington Apple Health for Kids (CHIP) covers children under 19 in households with income up to 312% of the Federal Poverty Level per the Washington CHIP State Plan. This is among the most generous CHIP ceilings nationally. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 312 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chip.json",
+      "locator": "record 3, id fr_wa_chip_income_312fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 546 (fr_wa_chip_income_312fpl)"
+    }
+  ]
+}

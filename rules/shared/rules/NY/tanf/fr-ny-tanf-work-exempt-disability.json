@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ny-tanf-work-exempt-disability",
+  "former_ids": [
+    "fr_ny_tanf_work_exempt_disability"
+  ],
+  "title": "New York Family Assistance - Work Exemption: Certified Disability (NY SSL Sec. 341(2)(a))",
+  "statement": "New York Family Assistance - Work Exemption: Certified Disability (NY SSL Sec. 341(2)(a))",
+  "program": "tanf",
+  "jurisdiction": "NY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hasCertifiedDisability",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "hasCertifiedDisability"
+                },
+                0
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NY SSL Sec. 341(2)(a); 18 NYCRR Sec. 385.2(d)(1); 42 USC 607(b)(5)(A)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/332",
+          "quote": "...an applicant for or a recipient of public assistance shall not be required to participate in work activities if such individual is determined by the social services district to be exempt because he or she is: (a) a person who is ill, incapacitated or sixty years of age or older or deemed to be disabled pursuant to section three hundred thirty-two-b of this title;",
+          "quote_sha256": "37d523984bafe7952b5b4eb4086eeddcb44a6b3677f8ef3fbe555f73bd5e8944"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New York Family Assistance - Work Exemption: Certified Disability (NY SSL Sec. 341(2)(a))",
+      "notes": "New York Family Assistance exempts an adult from work-activity requirements when the individual has a certified physical or mental disability (NY SSL Sec. 341(2)(a)), documented via DSS-3452 medical form and verified by the local district. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0 the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 78, id fr_ny_tanf_work_exempt_disability"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 421 (fr_ny_tanf_work_exempt_disability)"
+    }
+  ]
+}

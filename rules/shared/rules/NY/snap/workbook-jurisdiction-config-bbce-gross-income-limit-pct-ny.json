@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.jurisdiction-config.bbce-gross-income-limit-pct.ny",
+  "former_ids": [
+    "workbook.jurisdiction_config.bbce_gross_income_limit_pct.ny"
+  ],
+  "title": "NY SNAP bbce gross income limit pct",
+  "statement": "NY SNAP bbce gross income limit pct",
+  "program": "snap",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 200,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Config Detail, row 9, column bbcePercent (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NY SNAP bbce gross income limit pct",
+      "notes": "Workbook source file: seedTier2Jurisdictions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 200% only for households with dependent care expenses; 150% for households with earned income.. Quote: \"New York | Households with dependent care expenses are eligible (\"Helping Hands\" brochure mailed yearly) | No limit on assets | 200% ... New York | Households with earned income are eligible (\"Helping Hands\" brochure mailed yearly) | No limit on assets | 150%\" (https://www.fna.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 588, id workbook.jurisdiction_config.bbce_gross_income_limit_pct.ny"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Config Detail",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_config_detail",
+      "locator": "row 9, column bbcePercent"
+    }
+  ]
+}

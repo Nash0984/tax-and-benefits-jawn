@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.mi-medicaid-hmp-cost-sharing",
+  "former_ids": [
+    "ontology.mi_medicaid_hmp_cost_sharing"
+  ],
+  "title": "Healthy Michigan Plan requires cost-sharing contributions for members above 100% FPL through MI Health Account; members below 100% FPL have no cost-sharing requirements",
+  "statement": "Healthy Michigan Plan requires cost-sharing contributions for members above 100% FPL through MI Health Account; members below 100% FPL have no cost-sharing requirements",
+  "program": "medicaid",
+  "jurisdiction": "MI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_100_percent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_mi_cost_sharing_required",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "magi_income"
+                    },
+                    {
+                      "fact": "fpl_100_percent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_mi_cost_sharing_required"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mich Admin Code R 400.3401(5); 42 USC 1396a Section 1115 Waiver",
+          "role": "sets",
+          "url": "https://www.michigan.gov/mdhhs/assistance-programs/healthcare/healthymichigan"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Healthy Michigan Plan requires cost-sharing contributions for members above 100% FPL through MI Health Account; members below 100% FPL have no cost-sharing requirements",
+      "notes": "Healthy Michigan Plan requires cost-sharing contributions for members above 100% FPL through MI Health Account; members below 100% FPL have no cost-sharing requirements Decides: medicaid_mi_cost_sharing_required. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: MI Health Account ended; last payments due Jan 15, 2024; only point-of-service copays remain. Quote: \"The MI Health Account has gone away. The last payments were due on January 15, 2024.\" (https://www.michigan.gov/mdhhs/assistance-programs/healthcare/healthymichigan). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 87, id ontology.mi_medicaid_hmp_cost_sharing"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 156 (mi_medicaid_hmp_cost_sharing)"
+    }
+  ]
+}

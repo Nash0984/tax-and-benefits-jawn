@@ -1,0 +1,95 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-income-disregard",
+  "former_ids": [
+    "ontology.tanf_income_disregard"
+  ],
+  "title": "States shall set earned income disregards to incentivize work, allowing recipients to keep a portion of earned income without reducing benefits",
+  "statement": "States shall set earned income disregards to incentivize work, allowing recipients to keep a portion of earned income without reducing benefits",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earned_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "state_disregard_amount",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_countable_earned_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "tanf_countable_earned_income"
+            },
+            {
+              "op": "max",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "earned_income"
+                    },
+                    {
+                      "fact": "state_disregard_amount"
+                    }
+                  ]
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "45 CFR 261.10",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/part-261/section-261.10"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "States shall set earned income disregards to incentivize work, allowing recipients to keep a portion of earned income without reducing benefits",
+      "notes": "States shall set earned income disregards to incentivize work, allowing recipients to keep a portion of earned income without reducing benefits Decides: tanf_countable_earned_income. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 45 CFR 261.10 sets individual work requirements; it says nothing about earned income disregards, which are a State option with no federal mandate. Quote: \"(a)(1) A parent or caretaker receiving assistance must engage in work activities when the State has determined that the individual is ready to engage in work or when he or she has received assistance for a total of 24 months, whichever is earlier\" (https://www.ecfr.gov/current/title-45/part-261/section-261.10). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 175, id ontology.tanf_income_disregard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 55 (tanf_income_disregard)"
+    }
+  ]
+}

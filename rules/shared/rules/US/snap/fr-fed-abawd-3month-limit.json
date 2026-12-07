@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-abawd-3month-limit",
+  "former_ids": [
+    "fr_fed_abawd_3month_limit"
+  ],
+  "title": "ABAWD 3-Month Time Limit in 36-Month Period",
+  "statement": "ABAWD 3-Month Time Limit in 36-Month Period",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "abawdCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "abawdCountableMonths"
+            },
+            3
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.24(a); 7 U.S.C. Sec. 2015(o); P.L. 119-21 Sec. 10102",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24#p-273.24(b)",
+          "quote": "(b) General Rule. Individuals are not eligible to participate in SNAP as a member of any household if the individual received SNAP benefits for more than three countable months during any three-year period, except that individuals may be eligible for up to three additional countable months in accordance with paragraph (e) of this section.",
+          "quote_sha256": "36c8a21505852f899fb306d61b54e817840bf78e560faf6ecb5e16ac5acad757"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "ABAWD 3-Month Time Limit in 36-Month Period",
+      "notes": "Able-bodied adults without dependents (ABAWDs) aged 18-64 who do not meet a work requirement (80 hours/month, workfare, or E&T participation) are limited to 3 countable months of SNAP benefits in any 36-month period. Age ceiling extended from 54 to 64 by H.R. 1 (One Big Beautiful Bill Act, P.L. 119-21 Sec. 10102), effective July 4, 2025. Exempt populations and areas with ABAWD waivers are not subject to this limit. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 17, id fr_fed_abawd_3month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 84 (fr_fed_abawd_3month_limit)"
+    }
+  ]
+}

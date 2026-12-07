@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-wv-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_wv_tanf_lifetime_limit"
+  ],
+  "title": "WV WORKS - 60-Month Federal Lifetime Limit (W. Va. Code Sec. 9-9-1)",
+  "statement": "WV WORKS - 60-Month Federal Lifetime Limit (W. Va. Code Sec. 9-9-1)",
+  "program": "tanf",
+  "jurisdiction": "WV",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "W. Va. Code Sec. 9-9-1; W. Va. Code R. Sec. 78-6-2; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://code.wvlegislature.gov/9-9-10/",
+          "quote": "The length of time a participant may receive cash assistance through the WV works program may not exceed a period longer than sixty months, except in circumstances as defined by the secretary.",
+          "quote_sha256": "7811f6e3fdf380900b9c4738e1b21bf60e42143688eddc6453a4971574ecc854"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "WV WORKS - 60-Month Federal Lifetime Limit (W. Va. Code Sec. 9-9-1)",
+      "notes": "WV WORKS (TANF) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). West Virginia does not impose a shorter state-funded time limit beyond the 60-month ceiling. Workbook source file: wv.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 71, id fr_wv_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 397 (fr_wv_tanf_lifetime_limit)"
+    }
+  ]
+}

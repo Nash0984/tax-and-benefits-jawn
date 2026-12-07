@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.ded.expense-deducted-in-month-billed",
+  "former_ids": [
+    "snap.ded.expense_deducted_in_month_billed"
+  ],
+  "title": "A deduction is allowed only in the month the expense is billed or due, and an expense may be deducted only once",
+  "statement": "A deduction is allowed only in the month the expense is billed or due, and an expense may be deducted only once",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "exp.already_deducted",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "exp.billed_or_due_this_month",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "exp.carried_forward",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "exp.billed_or_due_this_month"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "exp.carried_forward"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "exp.already_deducted"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(d)(2)",
+          "role": "sets",
+          "quote": "a deduction shall be allowed only in the month the expense is billed or otherwise becomes due, regardless of when the household intends to pay the expense",
+          "quote_sha256": "8dc4d8883b5ccab6b585f193669375760e65e39ab54a3258abbeda9fad16feec"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "A deduction is allowed only in the month the expense is billed or due, and an expense may be deducted only once",
+      "notes": "Household may elect to average fluctuating or less-than-monthly expenses (273.10(d)(3))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 139, id snap.ded.expense_deducted_in_month_billed"
+    }
+  ]
+}

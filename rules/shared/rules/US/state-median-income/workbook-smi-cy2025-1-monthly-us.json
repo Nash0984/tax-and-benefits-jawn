@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.smi-cy2025.1.monthly.us",
+  "former_ids": [
+    "workbook.smi_cy2025.1.monthly.us"
+  ],
+  "title": "US_NATIONAL state median income, household of 1 (monthly)",
+  "statement": "US_NATIONAL state median income, household of 1 (monthly)",
+  "program": "state-median-income",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 442000,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025, row 2, column monthlyDollars (no citation in the source row)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "US_NATIONAL state median income, household of 1 (monthly)",
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- fallback/seed/Z3-ABox use only per ADR-010; runtime reads DB via regulationCache.getSMIThreshold(). Workbook source file: smiThresholds.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,182/month (4-person SMI $119,584/yr x 52%). Quote: \"The estimated U.S. median income for 4-person families is $119,584 for the period of October 1, 2025, through September 30, 2026.\" (https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/state-median-income.json",
+      "locator": "record 0, id workbook.smi_cy2025.1.monthly.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab SMI Thresholds CY2025",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_smi_thresholds_cy2025",
+      "locator": "row 2, column monthlyDollars"
+    }
+  ]
+}

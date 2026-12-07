@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tn-chip-income-250fpl",
+  "former_ids": [
+    "fr_tn_chip_income_250fpl"
+  ],
+  "title": "Tennessee CoverKids - CHIP Income Test (250% FPL; T.C.A. Sec. 71-3-154)",
+  "statement": "Tennessee CoverKids - CHIP Income Test (250% FPL; T.C.A. Sec. 71-3-154)",
+  "program": "chip",
+  "jurisdiction": "TN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                250,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "T.C.A. Sec. 71-3-154; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "|Tennessee |195% |142% |133% |250% |195% |N/A |84%($) |No |",
+          "quote_sha256": "da4d524c843bdf644e75308f9a14371279362bc7d25e2b6ca2cba9eccd7e1991"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Tennessee CoverKids - CHIP Income Test (250% FPL; T.C.A. Sec. 71-3-154)",
+      "notes": "Tennessee CoverKids (CHIP) covers children under 19 in households with income up to 250% of the Federal Poverty Level per the Tennessee CHIP State Plan. TN has not expanded Medicaid; CoverKids fills the gap for children above 195% FPL. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 250 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chip.json",
+      "locator": "record 9, id fr_tn_chip_income_250fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 552 (fr_tn_chip_income_250fpl)"
+    }
+  ]
+}

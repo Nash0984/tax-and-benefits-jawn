@@ -1,0 +1,128 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.cap.plan-content-complete",
+  "former_ids": [
+    "qc.cap.plan_content_complete"
+  ],
+  "title": "State corrective action plan: required content",
+  "statement": "State corrective action plan: required content",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "validation",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.cap_causes",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.cap_completed_actions",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.cap_description",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.cap_geographic_extent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.cap_magnitude",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.cap_monitoring_method",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.cap_planned_actions_with_dates",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.cap_source",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.cap_description"
+            },
+            {
+              "fact": "v.cap_source"
+            },
+            {
+              "fact": "v.cap_magnitude"
+            },
+            {
+              "fact": "v.cap_geographic_extent"
+            },
+            {
+              "fact": "v.cap_causes"
+            },
+            {
+              "fact": "v.cap_completed_actions"
+            },
+            {
+              "fact": "v.cap_planned_actions_with_dates"
+            },
+            {
+              "fact": "v.cap_monitoring_method"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.17(b)",
+          "role": "sets",
+          "quote": "an outline of actions to be taken, the expected outcome of each action, the target date for each action, and the date by which each deficiency will have been eliminated",
+          "quote_sha256": "57e723d40dda38dafa0414c77f289892e27921edecd50482904cc475f8b368a2"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "State corrective action plan: required content",
+      "notes": "Plan is open-ended and stays in effect until deficiencies are substantially reduced or eliminated. Inclusion of a deficiency in the plan does not prevent an FNS warning under Part 276 (275.17(d))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 62, id qc.cap.plan_content_complete"
+    }
+  ]
+}

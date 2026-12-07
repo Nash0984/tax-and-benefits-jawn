@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.variance-excl.incorrect-written-federal-policy",
+  "former_ids": [
+    "qc.variance_excl.incorrect_written_federal_policy"
+  ],
+  "title": "Variance excluded: State correctly followed incorrect written policy from an authorized Departmental employee",
+  "statement": "Variance excluded: State correctly followed incorrect written policy from an authorized Departmental employee",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.from_incorrect_written_federal_policy",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.state_applied_it_correctly",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.from_incorrect_written_federal_policy"
+            },
+            {
+              "fact": "v.state_applied_it_correctly"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.12(d)(2)(viii)",
+          "role": "sets",
+          "quote": "Any variance resulting from incorrect written policy that a State agency acts on that is provided by a Departmental employee authorized to issue SNAP policy",
+          "quote_sha256": "147f6047c111d331e826275a686d1896a0d90f372b2599c0d238946e79a2f98c"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance excluded: State correctly followed incorrect written policy from an authorized Departmental employee",
+      "notes": "Value is true when the variance is excluded from the error analysis. Written Federal policy includes regulations, notices, handbooks, category three and four Policy Interpretation Response System memoranda, regional memoranda issued under them, and FNS letters commenting on the State manual."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 28, id qc.variance_excl.incorrect_written_federal_policy"
+    }
+  ]
+}

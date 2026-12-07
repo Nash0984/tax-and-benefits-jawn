@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.state-eitc.2025.refundable.mt",
+  "former_ids": [
+    "workbook.state_eitc.2025.refundable.mt"
+  ],
+  "title": "MT EITC TY2025: isRefundable",
+  "statement": "MT EITC TY2025: isRefundable",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "MT",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "MCA Sec. 15-30-2320",
+          "role": "sets",
+          "url": "https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf",
+          "quote": "You are allowed a Montana earned income tax credit (EITC) of 10 percent of the federal EITC claimed on your federal return. Your Montana EITC is refundable.",
+          "quote_sha256": "473fd385eb0f8bbe0423baf481d01c76f5ae276b9c03e73ec4c247de5fc5b15a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MT EITC TY2025: isRefundable",
+      "notes": "notes: Montana: 3% of federal EITC, fully refundable (lowest rate in nation).. Workbook source file: stateEitcTables.ts."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 81, id workbook.state_eitc.2025.refundable.mt"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction EITC Table",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_eitc_table",
+      "locator": "row 26, column isRefundable"
+    }
+  ]
+}

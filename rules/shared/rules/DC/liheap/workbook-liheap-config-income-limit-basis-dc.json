@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.liheap-config.income-limit-basis.dc",
+  "former_ids": [
+    "workbook.liheap_config.income_limit_basis.dc"
+  ],
+  "title": "DC LIHEAP income limit basis",
+  "statement": "DC LIHEAP income limit basis",
+  "program": "liheap",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "SMI",
+      "legal_basis": [
+        {
+          "citation": "D.C. Code Sec. 8-1771.01; DC DHCD LIHEAP State Plan CY2025; DC Mun. Regs. Title 29 Ch. 37",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "quote": "| Dist. of Columbia | 60 SMI | 60 SMI | 60 SMI | 60 SMI | |",
+          "quote_sha256": "ae9666993a8de5bd6f5e44733f3f038ee43105dee3f5ee8107c9460883ce6b7e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DC LIHEAP income limit basis",
+      "notes": "notes: DC uses 60% SMI. DC SMI is the highest of all JAWN-configured jurisdictions (~85% above national baseline). Generous benefit caps reflect high energy costs.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 104, id workbook.liheap_config.income_limit_basis.dc"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State LIHEAP Configs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_liheap_configs",
+      "locator": "row 6, column incomeThresholdType"
+    }
+  ]
+}

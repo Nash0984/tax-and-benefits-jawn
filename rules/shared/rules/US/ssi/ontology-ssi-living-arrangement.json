@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ssi-living-arrangement",
+  "former_ids": [
+    "ontology.ssi_living_arrangement"
+  ],
+  "title": "If an individual lives in another person's household and receives both food and shelter from that person, the federal benefit rate is reduced by one-third",
+  "statement": "If an individual lives in another person's household and receives both food and shelter from that person, the federal benefit rate is reduced by one-third",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federal_benefit_rate",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "lives_in_others_household",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "receives_food_and_shelter",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ssi_adjusted_benefit",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "lives_in_others_household"
+                    },
+                    {
+                      "fact": "receives_food_and_shelter"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "fact": "ssi_adjusted_benefit"
+                    },
+                    3
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "fact": "federal_benefit_rate"
+                    },
+                    2
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.1131",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1131",
+          "quote": "Instead of determining the actual dollar value of in-kind support and maintenance, we count one-third of the Federal benefit rate as additional income if you (or you and your eligible spouse) - (1) Live in another person's household (see Sec. 416.1132) for a full calendar month except for temporary absences (see Sec. 416.1149); and (2) Receive shelter from others living in the household. ... and (3) Others within the household pay for or provide you with all of your meals.",
+          "quote_sha256": "92bf28e2c0faf1cbbffeb6ffa685f91819e18054e639f035623afb1671d3bcc4"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "If an individual lives in another person's household and receives both food and shelter from that person, the federal benefit rate is reduced by one-third",
+      "notes": "If an individual lives in another person's household and receives both food and shelter from that person, the federal benefit rate is reduced by one-third The source divides; the engine divides whole numbers only, so this comparison is written with both sides multiplied by the divisor, which assumes the divisor is above zero. Decides: ssi_adjusted_benefit_rate. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 20, id ontology.ssi_living_arrangement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 67 (ssi_living_arrangement)"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-ccdf-income-85smi",
+  "former_ids": [
+    "fr_fed_ccdf_income_85smi"
+  ],
+  "title": "CCDF Income Test - 85% State Median Income",
+  "statement": "CCDF Income Test - 85% State Median Income",
+  "program": "child-care-assistance-ccdf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "stateMedianIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                85,
+                {
+                  "fact": "stateMedianIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "45 CFR 98.20(a)(1); 42 U.S.C. Sec. 9858c(c)(2)(F)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/part-98/section-98.20#p-98.20(a)(2)(i)",
+          "quote": "(i) Reside with a family whose income does not exceed 85 percent of the State's median income (SMI), which must be based on the most recent SMI data that is published by the Bureau of the Census, for a family of the same size; and",
+          "quote_sha256": "4b04115243aa71f3551eae4b92528662fc1631f182a6b425485fcd8c3374c1d0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CCDF Income Test - 85% State Median Income",
+      "notes": "Child Care and Development Fund: household income must not exceed 85% of the state median income for the family size. All families receiving CCDF subsidies must meet work, training, or education requirements. 45 CFR 98.20 sets the federal ceiling; states may set lower eligibility thresholds. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 0, id fr_fed_ccdf_income_85smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 99 (fr_fed_ccdf_income_85smi)"
+    }
+  ]
+}

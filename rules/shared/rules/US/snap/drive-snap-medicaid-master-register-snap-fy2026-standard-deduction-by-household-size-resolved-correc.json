@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.snap-medicaid-master-register.snap-fy2026-standard-deduction-by-household-size-resolved-correc",
+  "former_ids": [
+    "drive.snap_medicaid_master_register.snap_fy2026_standard_deduction_by_household_size_resolved_correc"
+  ],
+  "title": "SNAP FY2026 standard deduction by household size - RESOLVED, corrects 2 prior errors",
+  "statement": "SNAP FY2026 standard deduction by household size - RESOLVED, corrects 2 prior errors",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": "$209 (sizes 1-3) / $223 (4) / $261 (5) / $299 (6+) - 48 states and DC",
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(d)(1)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf",
+          "quote": "Table 2: Standard Deductions ... 48 States & District of Columbia $209 $209 $209 $223 $261 $299",
+          "quote_sha256": "cb9a1b0f1518caee8976c4fd6191ea96502dd4f8928072f86fe4c2d12e6a013a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP FY2026 standard deduction by household size - RESOLVED, corrects 2 prior errors",
+      "notes": "RESOLVES conflict in favor of $209 (matches the uploaded PDF figure, NOT POLICY_CODEX's $198). ALSO CORRECTS the sizes-4/5/6+ figures this register previously had wrong ($208/$244/$279 - none of those were right; actual is $223/$261/$299). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: n/a - actually fetched USDA FNS FY2026 COLA Memo directly."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1431, id drive.snap_medicaid_master_register.snap_fy2026_standard_deduction_by_household_size_resolved_correc"
+    },
+    {
+      "repository": "SNAP_Medicaid_Master_Register, sheet facts",
+      "path": "snap_medicaid_master_register_sheet_facts",
+      "locator": "row 34"
+    }
+  ]
+}

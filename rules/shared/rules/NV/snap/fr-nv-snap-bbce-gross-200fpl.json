@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nv-snap-bbce-gross-200fpl",
+  "former_ids": [
+    "fr_nv_snap_bbce_gross_200fpl"
+  ],
+  "title": "Nevada SNAP - BBCE Gross Income Test (200% FPL; NAC 422A.540; 7 CFR 273.2(j))",
+  "statement": "Nevada SNAP - BBCE Gross Income Test (200% FPL; NAC 422A.540; 7 CFR 273.2(j))",
+  "program": "snap",
+  "jurisdiction": "NV",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                200,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2(j); NAC 422A.540; 7 CFR 273.9; Nevada DWSS SNAP Manual",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Nevada | All households are eligible (pregnancy prevention information on application) | No limit on assets | 200%",
+          "quote_sha256": "20f0d657e8168f97e0ee0df398f3ea8e1cc8da25f0014f493f8f15d576f22379"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Nevada SNAP - BBCE Gross Income Test (200% FPL; NAC 422A.540; 7 CFR 273.2(j))",
+      "notes": "Nevada SNAP Broad-Based Categorical Eligibility: households must not exceed 200% of the Federal Poverty Level in gross monthly income. Nevada holds a statewide USDA FNS BBCE waiver (7 CFR 273.2(j); NAC 422A.540) administered by DWSS. The asset test is eliminated for all BBCE-eligible households (see fr_nv_snap_resource_waived_bbce). Confirmed by state SNAP options registry (hasBbce: true, bbceGrossLimitPct: 200). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: nv.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 62, id fr_nv_snap_bbce_gross_200fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 262 (fr_nv_snap_bbce_gross_200fpl)"
+    }
+  ]
+}

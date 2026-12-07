@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.medicaid-5-percent-fpl-disregard",
+  "former_ids": [
+    "ontology.medicaid_5_percent_fpl_disregard"
+  ],
+  "title": "A 5 percentage point FPL income disregard is applied to MAGI income when determining Medicaid eligibility, effectively raising thresholds by 5% FPL",
+  "statement": "A 5 percentage point FPL income disregard is applied to MAGI income when determining Medicaid eligibility, effectively raising thresholds by 5% FPL",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_5_percent_disregard",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_magi_effective_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "medicaid_magi_effective_income"
+            },
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "fact": "magi_income"
+                },
+                {
+                  "fact": "fpl_5_percent_disregard"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.603(d)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "quote": "(4) Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level for the applicable family size only to determine the eligibility of an individual for medical assistance under the eligibility group with the highest income standard ...",
+          "quote_sha256": "af8018001e8fb747b27d3bb470c2209ffb07f07e6affc08fa17006ea75408ba4"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "A 5 percentage point FPL income disregard is applied to MAGI income when determining Medicaid eligibility, effectively raising thresholds by 5% FPL",
+      "notes": "A 5 percentage point FPL income disregard is applied to MAGI income when determining Medicaid eligibility, effectively raising thresholds by 5% FPL Decides: medicaid_magi_effective_threshold. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 59, id ontology.medicaid_5_percent_fpl_disregard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 39 (medicaid_5_percent_fpl_disregard)"
+    }
+  ]
+}

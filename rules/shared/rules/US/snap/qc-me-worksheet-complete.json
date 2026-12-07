@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.me.worksheet-complete",
+  "former_ids": [
+    "qc.me.worksheet_complete"
+  ],
+  "title": "ME review worksheet records, per sub-unit, requirements reviewed, method, deficiencies and causes, records sampled with selection method and share not subject to review, and extent of deficiency",
+  "statement": "ME review worksheet records, per sub-unit, requirements reviewed, method, deficiencies and causes, records sampled with selection method and share not subject to review, and extent of deficiency",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "validation",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.ws_deficiency_and_cause",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.ws_method",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.ws_numerical_extent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.ws_sample_description",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.ws_subunit_and_requirements",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.ws_subunit_and_requirements"
+            },
+            {
+              "fact": "v.ws_method"
+            },
+            {
+              "fact": "v.ws_deficiency_and_cause"
+            },
+            {
+              "fact": "v.ws_sample_description"
+            },
+            {
+              "fact": "v.ws_numerical_extent"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.9(d)(1)",
+          "role": "sets",
+          "quote": "State agencies shall use a review worksheet to record all review findings.",
+          "quote_sha256": "048721c9dd3a3ed2d5ca009a96e2f7180692104fcba635ada730a0a01b646ec3"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "ME review worksheet records, per sub-unit, requirements reviewed, method, deficiencies and causes, records sampled with selection method and share not subject to review, and extent of deficiency",
+      "notes": "Findings go promptly to the State office for analysis and corrective action planning."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 72, id qc.me.worksheet_complete"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.il-tanf-earned-income-disregard",
+  "former_ids": [
+    "ontology.il_tanf_earned_income_disregard"
+  ],
+  "title": "Illinois TANF earned income disregard: first $200 per month plus one-third of the remaining earned income is excluded from countable income",
+  "statement": "Illinois TANF earned income disregard: first $200 per month plus one-third of the remaining earned income is excluded from countable income",
+  "program": "tanf",
+  "jurisdiction": "IL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "countable_earned_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "countable_earned_income"
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        200
+                      ]
+                    }
+                  ]
+                },
+                0.667
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "89 Ill. Adm. Code Sec. 112.90; 42 USC 602(a)(7)",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/PAGE.ASPX?item=175579"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Illinois TANF earned income disregard: first $200 per month plus one-third of the remaining earned income is excluded from countable income",
+      "notes": "Illinois TANF earned income disregard: first $200 per month plus one-third of the remaining earned income is excluded from countable income Decides: tanf_il_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Three of every four dollars earned (75%) disregarded for recipients. Quote: \"The earned income disregard is three of every four dollars earned, i.e., only one-fourth of the gross earnings are considered when determining eligibility and assistance payment amounts.\" (https://www.dhs.state.il.us/PAGE.ASPX?item=175579). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 235, id ontology.il_tanf_earned_income_disregard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 295 (il_tanf_earned_income_disregard)"
+    }
+  ]
+}

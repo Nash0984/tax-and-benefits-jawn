@@ -1,0 +1,98 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.in-snap-recertification",
+  "former_ids": [
+    "ontology.in_snap_recertification"
+  ],
+  "title": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income",
+  "statement": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income",
+  "program": "snap",
+  "jurisdiction": "IN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "cert_period",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "elderly_disabled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "fixed_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "cert_period"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "elderly_disabled"
+                    },
+                    {
+                      "fact": "fixed_income"
+                    }
+                  ]
+                },
+                24,
+                12
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "470 IAC 6.3-6-1; 7 CFR 273.10(f)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(f)(1)",
+          "quote": "The certification period cannot exceed 12 months except to accommodate a household's transitional benefit period and as specified in paragraphs (f)(1) and (f)(2) of this section. (1) Households in which all adult members are elderly or disabled. The State agency may certify for up to 24 months households in which all adult members are elderly or disabled.",
+          "quote_sha256": "a84e38251e3221f16d84d5aa65d937a9536ec454b7ad6d12f4098f695c514329"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income",
+      "notes": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income Decides: snap_in_cert_period. Modality: obligation; domain: process. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 191, id ontology.in_snap_recertification"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 129 (in_snap_recertification)"
+    }
+  ]
+}

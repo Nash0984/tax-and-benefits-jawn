@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-in-eap-60smi",
+  "former_ids": [
+    "fr_in_eap_60smi"
+  ],
+  "title": "IN EAP Income Test - 60% State Median Income (470 IAC 1-1-1)",
+  "statement": "IN EAP Income Test - 60% State Median Income (470 IAC 1-1-1)",
+  "program": "liheap",
+  "jurisdiction": "IN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "grossIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smiMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "grossIncomeCents"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "smiMonthlyCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "470 IAC 1-1-1; 42 U.S.C. Sec. 8624",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "quote": "The Percent of Poverty Table below shows the percent of federal poverty guidelines (FPG) or state's median income (SMI) used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... Indiana | 60 SMI | | 60 SMI | 200 FPG |",
+          "quote_sha256": "405f336cb66fab102b37cd5ab71788ea43e4d265f3dd1a4b40e56197ad23d99f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "IN EAP Income Test - 60% State Median Income (470 IAC 1-1-1)",
+      "notes": "Indiana Energy Assistance Program (EAP): household gross income must not exceed 60% of the CY2025 State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. Sec. 8624(b)(2)); Indiana has set a 60% SMI threshold per 470 IAC 1-1-1. The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Benefit amounts are tiered by household income as a percentage of SMI. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 21, id fr_in_eap_60smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 333 (fr_in_eap_60smi)"
+    }
+  ]
+}

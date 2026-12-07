@@ -1,0 +1,80 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-nslp-school-enrollment",
+  "former_ids": [
+    "fr_fed_nslp_school_enrollment"
+  ],
+  "title": "NSLP School Enrollment in Participating Institution",
+  "statement": "NSLP School Enrollment in Participating Institution",
+  "program": "national-school-lunch-program",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "enrolledInParticipatingSchool",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "schoolAgeChildrenCount",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "schoolAgeChildrenCount"
+            },
+            {
+              "fact": "enrolledInParticipatingSchool"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 245.2; 42 U.S.C. Sec. 1751",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-245.1",
+          "quote": "Section 9 of the National School Lunch Act, as amended, and sections 3 and 4 of the Child Nutrition Act of 1966, as amended, require schools participating in any of the programs and commodity schools to make available, as applicable, free and reduced price lunches, breakfasts, and at the option of the School Food Authority for schools participating only in the Special Milk Program free milk to eligible children.",
+          "quote_sha256": "35712af5c7b5ab4f31692125ac2ef889859f973b916163daf030d91c0fa6747d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NSLP School Enrollment in Participating Institution",
+      "notes": "NSLP benefits are available only to children enrolled in schools that participate in the program. Over 95% of public schools and many private non-profit schools participate. Home-schooled children are not eligible. Residential child care institutions (RCCIs) may also participate under separate provisions. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/national-school-lunch-program.json",
+      "locator": "record 3, id fr_fed_nslp_school_enrollment"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 413 (fr_fed_nslp_school_enrollment)"
+    }
+  ]
+}

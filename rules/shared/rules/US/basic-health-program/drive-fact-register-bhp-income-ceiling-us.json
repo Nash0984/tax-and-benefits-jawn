@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.bhp-income-ceiling.us",
+  "former_ids": [
+    "drive.fact_register.bhp_income_ceiling.us"
+  ],
+  "title": "BHP income ceiling",
+  "statement": "BHP income ceiling",
+  "program": "basic-health-program",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-31"
+      },
+      "status": "active",
+      "value": "200 percent of FPL for people not eligible for Medicaid or CHIP",
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 18051(e); 42 CFR 600.305",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-600/subpart-D/section-600.305",
+          "quote": "(2) Have household income which exceeds 133 percent but does not exceed 200 percent of the FPL for the applicable family size, or, in the case of an individual who is a lawfully present non-citizen, ineligible for Medicaid or CHIP due to such immigration status, whose household income is between zero and 200 percent of the FPL",
+          "quote_sha256": "38c9b76c4b7ce44805fd3ea2f1e0a5960207844587d28c380cbe93e9616d27c8"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "BHP income ceiling",
+      "notes": "Statutory ceiling as a percent of FPL. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: April 2026 Medicaid and CHIP Eligibility Operations and Enrollment Snapshot."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/basic-health-program.json",
+      "locator": "record 1, id drive.fact_register.bhp_income_ceiling.us"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 519"
+    }
+  ]
+}

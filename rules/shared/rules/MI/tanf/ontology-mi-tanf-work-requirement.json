@@ -1,0 +1,133 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.mi-tanf-work-requirement",
+  "former_ids": [
+    "ontology.mi_tanf_work_requirement"
+  ],
+  "title": "Michigan FIP requires single parents with children over 6 to participate in work activities for 40 hours per week; parents with children under 6 require 20 hours per week",
+  "statement": "Michigan FIP requires single parents with children over 6 to participate in work activities for 40 hours per week; parents with children under 6 require 20 hours per week",
+  "program": "tanf",
+  "jurisdiction": "MI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanf_mi_work_requirement_met",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "work_hours",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "youngest_child",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "gt",
+                          "args": [
+                            {
+                              "fact": "youngest_child"
+                            },
+                            6
+                          ]
+                        },
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "work_hours"
+                            },
+                            40
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "youngest_child"
+                            },
+                            6
+                          ]
+                        },
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "work_hours"
+                            },
+                            20
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_mi_work_requirement_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mich Admin Code R 400.3118; 42 USC 607",
+          "role": "sets",
+          "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Doing-Business-with-MDHHS/Boards-and-Commissions/Community-Action-and-Economic-Opportunity/State_of_Michigan_Work_Verification_Plan.pdf?rev=de8e98b950ca44b7a209d518a1d68a0e"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Michigan FIP requires single parents with children over 6 to participate in work activities for 40 hours per week; parents with children under 6 require 20 hours per week",
+      "notes": "Michigan FIP requires single parents with children over 6 to participate in work activities for 40 hours per week; parents with children under 6 require 20 hours per week Decides: tanf_mi_work_requirement_met. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 30 hours a week when the youngest child is over 6; 20 hours with a child under 6. Quote: \"When there is only one Work Eligible Individual in the FIP group and any one child's age is less than six years old, required hours of participation will be set at 20 hours per week. When the youngest child's age is greater than six years old, then required hours of participation will be set at 30 h\" (https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Doing-Business-with-MDHHS/Boards-and-Commissions/Community-Action-and-Economic-Opportunity/State_of_Michigan_Work_Verification_Plan.pdf?rev=de8e98b950ca44b7a209d518a1d68a0e). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 193, id ontology.mi_tanf_work_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 172 (mi_tanf_work_requirement)"
+    }
+  ]
+}

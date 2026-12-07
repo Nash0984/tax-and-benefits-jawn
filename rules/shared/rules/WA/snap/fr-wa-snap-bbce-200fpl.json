@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-wa-snap-bbce-200fpl",
+  "former_ids": [
+    "fr_wa_snap_bbce_200fpl"
+  ],
+  "title": "Washington SNAP - BBCE Gross Income Test (200% FPL; WAC 388-408-0060)",
+  "statement": "Washington SNAP - BBCE Gross Income Test (200% FPL; WAC 388-408-0060)",
+  "program": "snap",
+  "jurisdiction": "WA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                200,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "WAC 388-408-0060; 7 CFR 273.2(j)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Washington | All households are eligible (Info and Referral Services provided on approval letter) | No limit on assets | 200%",
+          "quote_sha256": "cd4962945a793ed56844da63ec493cd84d91736d0c210fa358ef15cb95756c99"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Washington SNAP - BBCE Gross Income Test (200% FPL; WAC 388-408-0060)",
+      "notes": "Washington SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level - higher than the federal 130% FPL standard. BBCE eliminates the asset test for qualifying households (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 128, id fr_wa_snap_bbce_200fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 515 (fr_wa_snap_bbce_200fpl)"
+    }
+  ]
+}

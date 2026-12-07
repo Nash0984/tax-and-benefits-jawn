@@ -1,0 +1,95 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.chosen-allot",
+  "former_ids": [
+    "qc.chosen_allot"
+  ],
+  "title": "Reviewer allotment used for the variance",
+  "description": "Comparison II allotment when Item 71 is 3; otherwise the Comparison I allotment",
+  "statement": "Comparison II allotment when Item 71 is 3; otherwise the Comparison I allotment",
+  "program": "snap-qc",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "b_allot",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "c_allot",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "qc.item71"
+                },
+                3
+              ]
+            },
+            {
+              "fact": "c_allot"
+            },
+            {
+              "fact": "b_allot"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNA Handbook 310, Section 1220 (stored copy; see governing sources)",
+          "role": "sets",
+          "quote": "The figures used in Column (2) must be from the allotment test resulting in the least quantitative error or Comparison I if both allotment test results are equal.",
+          "quote_sha256": "4d34ce70b0969b6e6eaef98f853873987085b19a84111587996e570f05a34058"
+        },
+        {
+          "citation": "FNA Handbook 310 (QC PM 26-06, 2026-09-17)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fna-handbook-310-2026",
+          "document_type": "handbook",
+          "retrieved_at": "2026-10-10",
+          "reviewed_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+          "role_note": "FNA Handbook 310, Last Updated October 2026 (QC PM 26-06) sets the procedure recorded in this rule (Reviewer allotment used for the variance)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "a79af07026cc16d8b9cb52105101a6b7ddabbf045d23163658a906a6f39b1927"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Reviewer allotment used for the variance"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 72, id qc.chosen_allot"
+    }
+  ]
+}

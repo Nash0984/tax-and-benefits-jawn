@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ma-tanf-24-month-limit",
+  "former_ids": [
+    "ontology.ma_tanf_24_month_limit"
+  ],
+  "title": "Massachusetts TAFDC imposes a 24-month cumulative state time limit within any 60-month period, significantly shorter than the federal 60-month lifetime limit.",
+  "statement": "Massachusetts TAFDC imposes a 24-month cumulative state time limit within any 60-month period, significantly shorter than the federal 60-month lifetime limit.",
+  "program": "tanf",
+  "jurisdiction": "MA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tafdcCountableMonths",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_ma_time_limit_met",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "tafdcCountableMonths"
+                    },
+                    24
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_ma_time_limit_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 18 Sec. 2; 42 U.S.C. Sec. 608(a)(7)",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/tanf-massachusetts-state-plan-2024-pdf/download",
+          "quote": "Non-exempt parents and caregivers, including each parent in a two parent family, are limited to 24 months of assistance in any continuous 60-month period.",
+          "quote_sha256": "c73b2ca1b7d56e73bbe5683e6529bc2625392d5747548ac21935a5d9a90769df"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Massachusetts TAFDC imposes a 24-month cumulative state time limit within any 60-month period, significantly shorter than the federal 60-month lifetime limit.",
+      "notes": "Massachusetts TAFDC imposes a 24-month cumulative state time limit within any 60-month period, significantly shorter than the federal 60-month lifetime limit. Decides: tanf_ma_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 252, id ontology.ma_tanf_24_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 342 (ma_tanf_24_month_limit)"
+    }
+  ]
+}

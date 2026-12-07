@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-sc-tanf-state-time-limit",
+  "former_ids": [
+    "fr_sc_tanf_state_time_limit"
+  ],
+  "title": "South Carolina Family Independence - 24-Month State Time Limit (S.C. Code Ann. Sec. 43-5-380)",
+  "statement": "South Carolina Family Independence - 24-Month State Time Limit (S.C. Code Ann. Sec. 43-5-380)",
+  "program": "tanf",
+  "jurisdiction": "SC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            24
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "S.C. Code Ann. Sec. 43-5-380; S.C. Code Ann. Regs. 114-4710; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://dss.sc.gov/media/ebfb3wuo/sc-tanf-state-plan-12-2025.pdf",
+          "quote": "Under State Law, a family may receive TANF benefits for no more than 24 months out of 120 months.",
+          "quote_sha256": "b844ddf46f4e59091b9486ceceaccb014df175f2b3d153115062c1143ca2e8a7"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "South Carolina Family Independence - 24-Month State Time Limit (S.C. Code Ann. Sec. 43-5-380)",
+      "notes": "South Carolina Family Independence (TANF) state-funded time limit is 24 months within any 10-year period. S.C. Code Ann. Sec. 43-5-380 sets the 24-month state limit (within the federal 60-month ceiling at 45 CFR 264.0(b)(1)). Workbook source file: sc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 60, id fr_sc_tanf_state_time_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 329 (fr_sc_tanf_state_time_limit)"
+    }
+  ]
+}

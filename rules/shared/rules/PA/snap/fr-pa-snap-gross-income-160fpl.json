@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-pa-snap-gross-income-160fpl",
+  "former_ids": [
+    "fr_pa_snap_gross_income_160fpl"
+  ],
+  "title": "PA SNAP Gross Income Test - 160% FPL (BBCE, 55 Pa. Code Sec. 501)",
+  "statement": "PA SNAP Gross Income Test - 160% FPL (BBCE, 55 Pa. Code Sec. 501)",
+  "program": "snap",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                160,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 501.1; 7 CFR 273.2(j); 7 U.S.C. Sec. 2014(c)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PA SNAP Gross Income Test - 160% FPL (BBCE, 55 Pa. Code Sec. 501)",
+      "notes": "Pennsylvania SNAP: under Broad-Based Categorical Eligibility (BBCE), gross monthly income must not exceed 160% of the Federal Poverty Level for the household size. Pennsylvania has elected BBCE per 7 CFR 273.2(j), raising the federal 130% FPL gross income limit to 160% FPL. Cross-multiplication: 100 * monthlyGrossIncome <= 160 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Policy authority: 55 Pa. Code Sec. 501.1; DHS SNAP Bulletin FY2025; 7 CFR 273.2(j). Workbook source file: pa-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 200% FPL (FNS BBCE chart, November 2026). Quote: \"Pennsylvania | All households are eligible (pamphlet) | No limit on assets | 200%\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 78, id fr_pa_snap_gross_income_160fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 294 (fr_pa_snap_gross_income_160fpl)"
+    }
+  ]
+}

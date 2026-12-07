@@ -1,0 +1,111 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.ny.resource-limit-general",
+  "former_ids": [
+    "snap.state.ny.resource_limit_general"
+  ],
+  "title": "New York resource limit, general households (FFY2026)",
+  "statement": "New York resource limit, general households (FFY2026)",
+  "program": "snap",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2022-04-13"
+      },
+      "status": "draft",
+      "value": 200000,
+      "legal_basis": [
+        {
+          "citation": "18 NYCRR 387.9(b)(1)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+          "quote": "Liquid and nonliquid resources of all members of the household cannot exceed $2,000 for the household",
+          "quote_sha256": "2852725321fa23404422295ec63f14353858fcd525e9c9775f413ada8836742a"
+        },
+        {
+          "citation": "18 NYCRR Part 387",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ny-18-nycrr-387",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+          "role_note": "The New York rule sets this SNAP requirement",
+          "url": "https://www.law.cornell.edu/regulations/new-york/title-18/chapter-II/subchapter-B/article-4/part-387",
+          "document_sha256": "b3acd4181158898f17d9c5989fab55d1c8bd1d14851d161ff5b204098ef6e808"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29; text read from Cornell LII 2026-10-12; not compared with the official NYCRR on Westlaw (blocked)",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "New York: resource limit, households without a member age 60 or over, as printed",
+      "notes": "CONFLICT, not used by the engine (status draft). Printed $2,000 is the pre-2008 federal limit; the current federal limit is higher (7 CFR 273.8(b)) and New York applies broad-based categorical eligibility, so the resource test is not applied to categorically eligible households. Printed text only: New York applies the indexed federal limit (see the 2025-10-01 rule of the same id)."
+    },
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": 300000,
+      "legal_basis": [
+        {
+          "citation": "NY OTDA GIS 25DC059 (effective 2025-10-01), SNAP FFY2026 resource limits",
+          "role": "sets",
+          "url": "https://www.otda.ny.gov/policy/gis/2025/25DC059.pdf",
+          "quote": "For standard households: $3,000",
+          "quote_sha256": "da8ab897e5d021f80d92e59957550db24a49eeae4ed74423afa82035cb8c8db7"
+        },
+        {
+          "citation": "NY OTDA GIS 25 DC059",
+          "role": "changes",
+          "role_detail": "adds_or_changes_requirement",
+          "document_id": "ny-otda-gis-25dc059",
+          "document_type": "notice",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-30",
+          "role_note": "The OTDA notice sets the New York SNAP resource limit for FFY2026",
+          "url": "https://www.warrencountyny.gov/sites/default/files/25DC059%20-%20Upstate%20and%20NYC%20%20Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)%20Standards%20for%20FFY%202026%20(October%202025).pdf",
+          "document_sha256": "93eb6530907b312fefb494311a340f761e345685dfcf37a4c8b7e7932d2a8c2b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-30",
+        "verified_at": "2026-11-30"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-30",
+        "at": "2026-11-30",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "New York resource limit, general households (FFY2026)",
+      "notes": "OTDA's notice sets the FFY2026 limits at $3,000 and $4,500 effective 2025-10-01 and says a resource test applies only where the household is not categorically eligible. The notice gives no end date: 2026-09-30 is the end of the federal fiscal year. It does not define the age for an aged household. The stored copy is the Warren County posting of the notice (otda.ny.gov did not answer). FFY2027: federal $3,000 and $4,750; no OTDA notice found yet."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-ny.json",
+      "locator": "record 12, id snap.state.ny.resource_limit_general"
+    },
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-ny.json",
+      "locator": "record 13, id snap.state.ny.resource_limit_general"
+    }
+  ]
+}

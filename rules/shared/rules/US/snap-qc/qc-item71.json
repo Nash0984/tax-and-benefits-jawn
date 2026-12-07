@@ -1,0 +1,189 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.item71",
+  "former_ids": [
+    "qc.item71"
+  ],
+  "title": "Item 71 allotment test code",
+  "description": "1 Comparison I recorded, II not needed; 2 did II, recorded I; 3 did II, recorded II; 4 I equaled II; 5 ineligible. 0 means it cannot be determined from the facts given (threshold not published, or Comparison II required but not supplied or ineligible); it is never guessed.",
+  "statement": "1 Comparison I recorded, II not needed; 2 did II, recorded I; 3 did II, recorded II; 4 I equaled II; 5 ineligible. 0 means it cannot be determined from the facts given (threshold not published, or Comparison II required but not supplied or ineligible); it is never guessed.",
+  "program": "snap-qc",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "b_elig",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "c_elig",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "c_given",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tol_known",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "b_elig"
+                }
+              ]
+            },
+            5,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "tol_known"
+                    }
+                  ]
+                },
+                0,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "ref": "qc.cmp2_required"
+                        }
+                      ]
+                    },
+                    1,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "fact": "c_given"
+                            }
+                          ]
+                        },
+                        0,
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "not",
+                              "args": [
+                                {
+                                  "fact": "c_elig"
+                                }
+                              ]
+                            },
+                            0,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "ref": "qc.cmp1_diff"
+                                    },
+                                    {
+                                      "ref": "qc.cmp2_diff"
+                                    }
+                                  ]
+                                },
+                                4,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "lt",
+                                      "args": [
+                                        {
+                                          "ref": "qc.cmp2_diff"
+                                        },
+                                        {
+                                          "ref": "qc.cmp1_diff"
+                                        }
+                                      ]
+                                    },
+                                    3,
+                                    2
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380-1 (OMB 0584-0299), Item 71 (stored copy; see governing sources)",
+          "role": "sets",
+          "quote": "1 - Comparison I recorded, Comparison II was not needed 2 - Did Comparison II, recorded Comparison I 3 - Did Comparison II, recorded Comparison II 4 - Comparison I equaled Comparison II 5 - Case ineligible, no Comparison I or Comparison II needed",
+          "quote_sha256": "bdf0383d3dd524cc6d7ad0cbe1731b1413d02ef6277b11ab610c4e1fc4601992"
+        },
+        {
+          "citation": "FNS-380-1 (OMB 0584-0299)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-1-schedule",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-10",
+          "reviewed_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+          "role_note": "FNS-380-1 Quality Control Review Schedule with instructions sets the procedure recorded in this rule (Item 71 allotment test code)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "93f611bd5d871dd2ed2d9552f5f5445b5fd6a7fa45eb26bbd7fb7c3ae3b9902e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Item 71 allotment test code",
+      "notes": "Selection follows Handbook 310 s.622.4: the figures with the least quantitative error, and Comparison I if both results are equal (s.1220). Comparison II when it is done and the household is ineligible on the budget-month facts is not covered by the Handbook text we hold, so it is left undetermined (0)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 70, id qc.item71"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-income-limit.5.smi-pct.ny",
+  "former_ids": [
+    "workbook.ccdf_income_limit.5.smi_pct.ny"
+  ],
+  "title": "NY child care income limit, household of 5 (% of SMI)",
+  "statement": "NY child care income limit, household of 5 (% of SMI)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 85,
+      "legal_basis": [
+        {
+          "citation": "45 CFR Section 98.20",
+          "role": "sets",
+          "url": "https://ocfs.ny.gov/main/policies/external/2026/inf/26-OCFS-INF-06.pdf",
+          "quote": "Effective October 1, 2023, the income eligibility threshold for CCAP was set at 85% of the SMI, consistent with the maximum allowed under the federal Child Care and Development Block Grant Act of 2014.",
+          "quote_sha256": "d88951cbdc9502353755a1ebfbd7cb6fd9d2cf5650c906f0a965360ee5c6b41d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NY child care income limit, household of 5 (% of SMI)",
+      "notes": "policyReference: NY OTDA CCAP State Plan FY2026 (85% NY SMI) -- N.Y. Soc. Serv. Law Section 410-w; 18 NYCRR Section 415.4. formula_note: monthly_income_limit_cents = floor(SMI_CY2025_MONTHLY_DOLLARS_NY[size] * 0.85) * 100 -- value depends on NY-specific SMI table not in this file (config/smiThresholds.ts). Workbook source file: seedCcdfCopaySchedule.ts."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 83, id workbook.ccdf_income_limit.5.smi_pct.ny"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CCDF NY Income Limits",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ccdf_ny_income_limits",
+      "locator": "row 6, column thresholdPercent"
+    }
+  ]
+}

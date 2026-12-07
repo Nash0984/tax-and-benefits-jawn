@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ny-tanf-no-asset-test",
+  "former_ids": [
+    "fr_ny_tanf_no_asset_test"
+  ],
+  "title": "New York Family Assistance - No Resource / Asset Test (NY SSL Sec. 349-e)",
+  "statement": "New York Family Assistance - No Resource / Asset Test (NY SSL Sec. 349-e)",
+  "program": "tanf",
+  "jurisdiction": "NY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "nyFaAssetTestApplies",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "nyFaAssetTestApplies"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NY SSL Sec. 349-e; 18 NYCRR Sec. 370.1; 42 USC 608(a)(2)",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New York Family Assistance - No Resource / Asset Test (NY SSL Sec. 349-e)",
+      "notes": "New York Family Assistance (FA) does not impose a separate countable-resource or asset test on TANF-funded cash-assistance households. NY SSL Sec. 349-e explicitly waives the resource test for FA applicants and recipients. The solver asserts nyFaAssetTestApplies = 0 to confirm that no asset test is applied - consistent with 42 USC 608(a)(2). ADR-006 integer pattern: boolean flag encoded as 0 (false) / 1 (true). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: NY applies a resource limit: $2,500 for applicants ($3,750 if a member is 60+ or disabled), $10,000 for recipients (18 NYCRR 352.23(b), eff. Oct 1, 2022).. Quote: \"Increase the PA resource limit for applicant households to $2,500, or $3,750 when any member of the PA household is age 60 years or older or is disabled; and - Increase the resource limit to $10,000 for all PA recipient households.\" (https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 77, id fr_ny_tanf_no_asset_test"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 420 (fr_ny_tanf_no_asset_test)"
+    }
+  ]
+}

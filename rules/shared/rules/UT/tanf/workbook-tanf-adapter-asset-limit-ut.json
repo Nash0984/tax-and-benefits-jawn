@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.tanf-adapter.asset-limit.ut",
+  "former_ids": [
+    "workbook.tanf_adapter.asset_limit.ut"
+  ],
+  "title": "UT TANF: assetLimit",
+  "statement": "UT TANF: assetLimit",
+  "program": "tanf",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 200000,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 5, column assetLimit (no citation in the source row)",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/department/092126tanf.pdf",
+          "quote": "Their countable assets do not exceed $2,000 in value - with the equity value of all motorized vehicles exempt",
+          "quote_sha256": "3db6ea82e8da578b9953900e34ede855cfee0530bdeb9d252a7d3278017a7096"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "UT TANF: assetLimit",
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 789, id workbook.tanf_adapter.asset_limit.ut"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_adapter_multi_state_tanf_specs",
+      "locator": "row 5, column assetLimit"
+    }
+  ]
+}

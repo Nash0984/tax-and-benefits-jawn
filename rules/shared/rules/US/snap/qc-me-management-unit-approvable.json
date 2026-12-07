@@ -1,0 +1,98 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.me.management-unit-approvable",
+  "former_ids": [
+    "qc.me.management_unit_approvable"
+  ],
+  "title": "Management unit: when it may be proposed to FNS",
+  "statement": "Management unit: when it may be proposed to FNS",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.mu_created_solely_to_reduce_frequency",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.mu_matches_state_structure",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.mu_supervisory_control_and_cap_authority",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.mu_matches_state_structure"
+            },
+            {
+              "fact": "v.mu_supervisory_control_and_cap_authority"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.mu_created_solely_to_reduce_frequency"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.6",
+          "role": "sets",
+          "quote": "establishment of management units solely for the purpose of reducing the frequency of review will not be approved by FNS",
+          "quote_sha256": "168be3dd774929c016cfe71f37e11b019db4a400cc21757d4411e330ff1f1e25"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Management unit: when it may be proposed to FNS",
+      "notes": "FNS has final authority over approval and changes. The request lists geographic coverage, participation (persons and households), certification offices, issuance units, allotment dollars and other relevant information."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 69, id qc.me.management_unit_approvable"
+    }
+  ]
+}

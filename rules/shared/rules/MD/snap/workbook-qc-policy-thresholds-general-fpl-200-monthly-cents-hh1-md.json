@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.qc-policy-thresholds.general.fpl-200-monthly-cents-hh1.md",
+  "former_ids": [
+    "workbook.qc_policy_thresholds.general.fpl_200_monthly_cents_hh1.md"
+  ],
+  "title": "fpl_200_monthly_cents_hh1",
+  "statement": "fpl_200_monthly_cents_hh1",
+  "program": "snap",
+  "jurisdiction": "MD",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 251000,
+      "legal_basis": [
+        {
+          "citation": "MD BBCE gross income override",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/documents/Supplemental%20Nutrition%20Assistance%20Program%20%28SNAP%29/October-2025-Income-Guidelines-revised-8.2025-1.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "fpl_200_monthly_cents_hh1",
+      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $2,610 (MD 200% FPL Cat Elig, Oct 2025). Quote: \"Income Guidelines as of October 2025 ... 200% FPL Cat Elig* ... 1 $339 $1,696 $1,305 $2,610\" (https://dhs.maryland.gov/documents/Supplemental%20Nutrition%20Assistance%20Program%20%28SNAP%29/October-2025-Income-Guidelines-revised-8.2025-1.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1177, id workbook.qc_policy_thresholds.general.fpl_200_monthly_cents_hh1.md"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jawn_qc_policy_thresholds",
+      "locator": "row 34, column value_cents"
+    }
+  ]
+}

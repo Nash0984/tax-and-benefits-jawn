@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-tanf-time-limit-36",
+  "former_ids": [
+    "ontology.ut_tanf_time_limit_36"
+  ],
+  "title": "Utah imposes a 36-month state time limit for FEP cash assistance, shorter than the federal 60-month limit, with hardship extensions available",
+  "statement": "Utah imposes a 36-month state time limit for FEP cash assistance, shorter than the federal 60-month limit, with hardship extensions available",
+  "program": "tanf",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fep_months_received",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hardship_extension_approved",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_ut_time_limit_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "fep_months_received"
+                        },
+                        36
+                      ]
+                    },
+                    {
+                      "fact": "hardship_extension_approved"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_ut_time_limit_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R986-200-205; 42 USC 608(a)(7)",
+          "role": "sets",
+          "url": "https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules",
+          "quote": "Except as provided in R986-200-218 and in Section 35A-3-306, a family cannot receive financial assistance under the FEP or FEPTP for more than 36 months.",
+          "quote_sha256": "daead9ba6288194eea2288927142089015e326c8a76ea63e566f9f95f8200172"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah imposes a 36-month state time limit for FEP cash assistance, shorter than the federal 60-month limit, with hardship extensions available",
+      "notes": "Utah imposes a 36-month state time limit for FEP cash assistance, shorter than the federal 60-month limit, with hardship extensions available Decides: tanf_ut_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 182, id ontology.ut_tanf_time_limit_36"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 161 (ut_tanf_time_limit_36)"
+    }
+  ]
+}

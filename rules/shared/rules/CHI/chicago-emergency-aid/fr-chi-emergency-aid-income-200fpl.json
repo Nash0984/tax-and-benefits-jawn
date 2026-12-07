@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-emergency-aid-income-200fpl",
+  "former_ids": [
+    "fr_chi_emergency_aid_income_200fpl"
+  ],
+  "title": "CHI DFSS Emergency Aid - Gross Income Test (200% FPL; MCC Sec. 2-200-010)",
+  "statement": "CHI DFSS Emergency Aid - Gross Income Test (200% FPL; MCC Sec. 2-200-010)",
+  "program": "chicago-emergency-aid",
+  "jurisdiction": "CHI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                200,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCC Sec. 2-200-010 (DFSS enabling ordinance)",
+          "role": "sets",
+          "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CHI DFSS Emergency Aid - Gross Income Test (200% FPL; MCC Sec. 2-200-010)",
+      "notes": "Chicago DFSS Emergency Assistance one-time payment: household gross monthly income must not exceed 200% of the Federal Poverty Level. Program covers rent arrears, utility shutoff prevention, and basic needs for households facing an acute crisis. Administered by the Chicago Department of Family and Support Services (DFSS). Both the income test (this axiom) and the documented-emergency flag (fr_chi_emergency_aid_documented_emergency) must be satisfied for eligibility. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: DFSS Rental Assistance Program: household income at or below 30% AMI. Quote: \"Your household income is at or below 30% of Area Median Income (AMI), as defined by the U.S. Department of Housing and Urban Development (HUD)\" (https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chicago-emergency-aid.json",
+      "locator": "record 1, id fr_chi_emergency_aid_income_200fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 41 (fr_chi_emergency_aid_income_200fpl)"
+    }
+  ]
+}

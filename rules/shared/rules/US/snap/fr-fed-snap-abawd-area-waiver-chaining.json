@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-snap-abawd-area-waiver-chaining",
+  "former_ids": [
+    "fr_fed_snap_abawd_area_waiver_chaining"
+  ],
+  "title": "SNAP ABAWD Area Waiver Chaining - Waived Area + ABAWD Definition -> Time-Limit Exempt (7 CFR 273.24(f))",
+  "statement": "SNAP ABAWD Area Waiver Chaining - Waived Area + ABAWD Definition -> Time-Limit Exempt (7 CFR 273.24(f))",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "abawdTimeExempt",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "areaWaiverActive",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "meetsAbawdDefinition",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "areaWaiverActive"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "meetsAbawdDefinition"
+                    }
+                  ]
+                },
+                {
+                  "fact": "abawdTimeExempt"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.24(f)(1); 7 U.S.C. Sec. 2015(o)(4)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24#p-273.24(f)(1)",
+          "quote": "(1) General. On the request of a State agency, FNS may waive the time limit for a group of individuals in the State if we determine that the area in which the individuals reside:",
+          "quote_sha256": "e38691ac7da43e0ef364b28f9c6a0c29805d2ad03f9825e1b7c390652001c185"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP ABAWD Area Waiver Chaining - Waived Area + ABAWD Definition -> Time-Limit Exempt (7 CFR 273.24(f))",
+      "notes": "When FNS has approved an ABAWD area waiver for the jurisdiction (areaWaiverActive) and the individual meets the ABAWD definition (age 18-64, no dependent children, physically and mentally fit for employment - meetsAbawdDefinition), the individual is automatically exempt from the 3-month time limit in any 36-month period (abawdTimeExempt). The waiver applies to all ABAWD-definition individuals in the area; individuals who do not meet the ABAWD definition are not subject to the time limit in the first place and fall outside this chain. Exercises nested implication: (=> areaWaiverActive (=> meetsAbawdDefinition abawdTimeExempt)). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 25, id fr_fed_snap_abawd_area_waiver_chaining"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 94 (fr_fed_snap_abawd_area_waiver_chaining)"
+    }
+  ]
+}

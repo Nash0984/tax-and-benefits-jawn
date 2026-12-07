@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.va-liheap-income",
+  "former_ids": [
+    "ontology.va_liheap_income"
+  ],
+  "title": "Virginia LIHEAP (Energy Assistance Program) income limit is 130% of Federal Poverty Level for heating and cooling assistance",
+  "statement": "Virginia LIHEAP (Energy Assistance Program) income limit is 130% of Federal Poverty Level for heating and cooling assistance",
+  "program": "liheap",
+  "jurisdiction": "VA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_130_percent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liheap_va_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "fact": "fpl_130_percent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "liheap_va_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "22 VAC 40-151-10; 42 USC 8624",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/profiles/Virginia.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Virginia LIHEAP (Energy Assistance Program) income limit is 130% of Federal Poverty Level for heating and cooling assistance",
+      "notes": "Virginia LIHEAP (Energy Assistance Program) income limit is 130% of Federal Poverty Level for heating and cooling assistance Decides: liheap_va_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% FPL (FY 2026). Quote: \"LIHEAP Income Eligibility Level 150% Federal Poverty Level Weatherization: 60% State Median Income\" (https://liheapch.acf.gov/profiles/Virginia.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 48, id ontology.va_liheap_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 233 (va_liheap_income)"
+    }
+  ]
+}

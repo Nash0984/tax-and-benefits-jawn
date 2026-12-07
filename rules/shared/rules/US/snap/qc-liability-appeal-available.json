@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.liability.appeal-available",
+  "former_ids": [
+    "qc.liability.appeal_available"
+  ],
+  "title": "Payment error rate and the 105 percent trigger are reviewable only if a liability amount is established; the national performance measure and prior-year rates are never appealable",
+  "statement": "Payment error rate and the 105 percent trigger are reviewable only if a liability amount is established; the national performance measure and prior-year rates are never appealable",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.appeal_targets_national_measure_or_prior_year_rate",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.liability_amount_established",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.liability_amount_established"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.appeal_targets_national_measure_or_prior_year_rate"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(d)(3)",
+          "role": "sets",
+          "quote": "shall be subject to administrative or judicial review only if a liability amount is established for that fiscal year",
+          "quote_sha256": "a24a2636e5d2acb4ee89caeb0ab1c391d4a4718cff0e104bb9023b51896b398c"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Payment error rate and the 105 percent trigger are reviewable only if a liability amount is established; the national performance measure and prior-year rates are never appealable",
+      "notes": "Appeals follow Part 283. A State may still raise good-cause matters from the immediately prior fiscal year that affected the current year."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 22, id qc.liability.appeal_available"
+    }
+  ]
+}

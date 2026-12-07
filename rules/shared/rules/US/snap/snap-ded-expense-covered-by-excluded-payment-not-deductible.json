@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.ded.expense-covered-by-excluded-payment-not-deductible",
+  "former_ids": [
+    "snap.ded.expense_covered_by_excluded_payment_not_deductible"
+  ],
+  "title": "An expense covered by educational income, an excluded vendor payment or an excluded utility reimbursement is not deductible",
+  "statement": "An expense covered by educational income, an excluded vendor payment or an excluded utility reimbursement is not deductible",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "exp.covered_by_excluded_payment",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "fact": "exp.covered_by_excluded_payment"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(d)(1)(i)",
+          "role": "sets",
+          "quote": "Any expense, in whole or part, covered by educational income which has been excluded pursuant to the provisions of § 273.9(c)(3) shall not be deductible",
+          "quote_sha256": "485c36092f55c6fdf656d2c370bf4ae22839a2d8a0381f72169a51cc594edf1c"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "An expense covered by educational income, an excluded vendor payment or an excluded utility reimbursement is not deductible",
+      "notes": "True means deductible. The non-reimbursable part of a medical expense is deductible. Dependent care paid by JOBS or Transitional Child Care is not deductible."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 138, id snap.ded.expense_covered_by_excluded_payment_not_deductible"
+    }
+  ]
+}

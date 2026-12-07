@@ -1,0 +1,101 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.cmp2-required",
+  "former_ids": [
+    "qc.cmp2_required"
+  ],
+  "title": "Comparison II is required",
+  "description": "An eligible case needs Comparison II only when the Comparison I difference is greater than the error threshold. False when the threshold is not published (the answer is then unknown, not no).",
+  "statement": "An eligible case needs Comparison II only when the Comparison I difference is greater than the error threshold. False when the threshold is not published (the answer is then unknown, not no).",
+  "program": "snap-qc",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "b_elig",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tol",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tol_known",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "b_elig"
+            },
+            {
+              "fact": "tol_known"
+            },
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "ref": "qc.cmp1_diff"
+                },
+                {
+                  "fact": "tol"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNA Handbook 310, Section 621.4 (stored copy; see governing sources)",
+          "role": "sets",
+          "quote": "If the difference between these two allotment amounts is greater than the current FY error threshold, the reviewer must attempt to complete Comparison II.",
+          "quote_sha256": "6f9b6e66917fb81edbf1d63ff8e9c503fda7bb0fecbdb5223ccaa03fccaa4262"
+        },
+        {
+          "citation": "FNA Handbook 310 (QC PM 26-06, 2026-09-17)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fna-handbook-310-2026",
+          "document_type": "handbook",
+          "retrieved_at": "2026-10-10",
+          "reviewed_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+          "role_note": "FNA Handbook 310, Last Updated October 2026 (QC PM 26-06) sets the procedure recorded in this rule (Comparison II is required)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "a79af07026cc16d8b9cb52105101a6b7ddabbf045d23163658a906a6f39b1927"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Comparison II is required"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 69, id qc.cmp2_required"
+    }
+  ]
+}

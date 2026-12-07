@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-nslp-direct-cert",
+  "former_ids": [
+    "fr_fed_nslp_direct_cert"
+  ],
+  "title": "NSLP Direct Certification - SNAP/TANF/FDPIR Enrollment",
+  "statement": "NSLP Direct Certification - SNAP/TANF/FDPIR Enrollment",
+  "program": "national-school-lunch-program",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fdpirEnrolled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snapEnrolled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfEnrolled",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "snapEnrolled"
+            },
+            {
+              "fact": "tanfEnrolled"
+            },
+            {
+              "fact": "fdpirEnrolled"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 245.6(b)(4); 42 U.S.C. Sec. 1758(b)(3)(F)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-245.2",
+          "quote": "Categorically eligible means considered income eligible for free meals or free milk, as applicable, based on documentation that a child is a member of a Family, as defined in this section, and one or more children in that family are receiving assistance under SNAP, FDPIR or the TANF program, as defined in this section.",
+          "quote_sha256": "8246ca1d0a26b0020ef6f473f7721637e1d4a9dd31fba6151a9ac29e261429d0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NSLP Direct Certification - SNAP/TANF/FDPIR Enrollment",
+      "notes": "Children in households receiving SNAP, TANF, or FDPIR (Food Distribution Program on Indian Reservations) are directly certified for free meals without a separate income application. Schools match enrollment data against state agency records. Medicaid matching for direct certification is available in states that have implemented the Community Eligibility Provision (CEP) option. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: nslpRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/national-school-lunch-program.json",
+      "locator": "record 2, id fr_fed_nslp_direct_cert"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 412 (fr_fed_nslp_direct_cert)"
+    }
+  ]
+}

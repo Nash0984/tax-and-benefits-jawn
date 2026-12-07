@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.medicaid-and-chip-income-eligibility-levels-children-and-pregnant-wome.nm",
+  "former_ids": [
+    "drive.fact_register.medicaid_and_chip_income_eligibility_levels_children_and_pregnant_wome.nm"
+  ],
+  "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
+  "statement": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
+  "program": "chip",
+  "jurisdiction": "NM",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-01-01",
+        "to": "2023-12-31"
+      },
+      "status": "active",
+      "value": "Medicaid children 0-1: 300%; 1-5: 300%; 6-18: 240%; separate CHIP children: N/A; pregnant women Medicaid: 250%; pregnant women CHIP: N/A; parents and caretakers: 37%($); expansion adults: 133%",
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1397bb; 42 CFR 457.310",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "State Medicaid, CHIP and BHP Income Eligibility Standards (For selected MAGI Groups, based on state decisions as of December 1, 2023) ... | New Mexico | 300% | 300% | 240% | N/A | 250% | N/A | 37%($) | 133% |",
+          "quote_sha256": "2357e257f90d949f27647ea1a7f921d555758a4aecde6899792eaa644c0ea5ef"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Medicaid and CHIP income eligibility levels, children and pregnant women (percent of FPL)",
+      "notes": "Latest table found on medicaid.gov; its stated date is December 1, 2023, so later state changes are not reflected. ($) marks dollar-based parent limits converted by CMS. MAGI rules add a 5 percent FPL disregard. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Medicaid.gov, Medicaid, CHIP & Basic Health Program Eligibility Levels (table as of December 1, 2023)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chip.json",
+      "locator": "record 76, id drive.fact_register.medicaid_and_chip_income_eligibility_levels_children_and_pregnant_wome.nm"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 664"
+    }
+  ]
+}

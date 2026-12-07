@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-phl-city-id-residency",
+  "former_ids": [
+    "fr_phl_city_id_residency"
+  ],
+  "title": "PHL City ID - Residency Test (Philadelphia Code Sec. 9-3201)",
+  "statement": "PHL City ID - Residency Test (Philadelphia Code Sec. 9-3201)",
+  "program": "philadelphia-city-id",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "isPhiladelphiaResident",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "isPhiladelphiaResident"
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Code Sec. 9-3201(3)",
+          "role": "sets",
+          "url": "https://www.phila.gov/programs/phl-city-id/",
+          "quote": "To qualify for a PHL City ID, you must: Live in Philadelphia. Be age 13 or older. Be able to prove your identity and address.",
+          "quote_sha256": "697da5438a8bac0e70b0a90c07ce26c6c47cd88194a0a486a4ae27b989b68e06"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PHL City ID - Residency Test (Philadelphia Code Sec. 9-3201)",
+      "notes": "Philadelphia Municipal Identification Card (City ID): the sole eligibility requirement is current Philadelphia residency (isPhiladelphiaResident = true). No income test. No immigration or citizenship documentation may be required or collected per Philadelphia Code Sec. 9-3201(3). This Z3 axiom encodes the boolean residency pre-condition. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-city-id.json",
+      "locator": "record 0, id fr_phl_city_id_residency"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 315 (fr_phl_city_id_residency)"
+    }
+  ]
+}

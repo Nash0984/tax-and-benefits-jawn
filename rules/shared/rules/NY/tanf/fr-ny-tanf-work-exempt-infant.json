@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ny-tanf-work-exempt-infant",
+  "former_ids": [
+    "fr_ny_tanf_work_exempt_infant"
+  ],
+  "title": "New York Family Assistance - Work Exemption: Caretaker of Child Under 12 Months (NY SSL Sec. 341(2)(b))",
+  "statement": "New York Family Assistance - Work Exemption: Caretaker of Child Under 12 Months (NY SSL Sec. 341(2)(b))",
+  "program": "tanf",
+  "jurisdiction": "NY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "infantAgeMonths",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "infantAgeMonths"
+                },
+                11
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NY SSL Sec. 341(2)(b); 18 NYCRR Sec. 385.2(d)(2); 42 USC 607(b)(5)(B)",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/332"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New York Family Assistance - Work Exemption: Caretaker of Child Under 12 Months (NY SSL Sec. 341(2)(b))",
+      "notes": "New York Family Assistance exempts a parent or caretaker from work-activity requirements when the youngest child in the household is under 12 months of age (NY SSL Sec. 341(2)(b)). Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Exempt for a child under 1 year, but capped at 12 months per caretaker lifetime and only 3 months per child unless the district extends it (SSL Sec. 332(1)(d); 18 NYCRR 385.2).. Quote: \"(d) a parent or other relative of a child who is personally providing care for such child under one year of age for a maximum period of twelve months, only three months of which shall be attributable to any one child, except as otherwise extended up to the twelve month period by the social services \" (https://www.nysenate.gov/legislation/laws/SOS/332). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 79, id fr_ny_tanf_work_exempt_infant"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 422 (fr_ny_tanf_work_exempt_infant)"
+    }
+  ]
+}

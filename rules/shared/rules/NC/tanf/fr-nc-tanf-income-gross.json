@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nc-tanf-income-gross",
+  "former_ids": [
+    "fr_nc_tanf_income_gross"
+  ],
+  "title": "North Carolina Work First - Gross Income Test Against Payment Standard (10A NCAC 71W)",
+  "statement": "North Carolina Work First - Gross Income Test Against Payment Standard (10A NCAC 71W)",
+  "program": "tanf",
+  "jurisdiction": "NC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "10A NCAC 71W .0501; NCGS Sec. 108A-27; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.ncdhhs.gov/2026-2028-tanf-state-plan/download?attachment="
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "North Carolina Work First - Gross Income Test Against Payment Standard (10A NCAC 71W)",
+      "notes": "North Carolina Work First gross monthly income must not exceed the maximum allotment for the household size, stored in tanf_income_limits (jurisdictionCode=NC). Source: NCDHHS Work First Maximum Allotment table (ncdhhs.gov). Income limit ~ 49% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Countable income (after 27.5% earned income exclusion) is compared with the need standard ($544 for 3); the $272 maximum allotment is the maximum payment, not the income limit. Quote: \"The Work First monthly payment is 50% of the difference between the total countable income and the need standard. The need standard is based on the number of eligible family members: ... 3 ... $544\" (https://www.ncdhhs.gov/2026-2028-tanf-state-plan/download?attachment=). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 153, id fr_nc_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 534 (fr_nc_tanf_income_gross)"
+    }
+  ]
+}

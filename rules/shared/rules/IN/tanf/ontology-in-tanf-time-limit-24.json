@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.in-tanf-time-limit-24",
+  "former_ids": [
+    "ontology.in_tanf_time_limit_24"
+  ],
+  "title": "Indiana imposes a 24-month state time limit for TANF cash assistance within any 60-month period, significantly shorter than the federal 60-month lifetime limit",
+  "statement": "Indiana imposes a 24-month state time limit for TANF cash assistance within any 60-month period, significantly shorter than the federal 60-month lifetime limit",
+  "program": "tanf",
+  "jurisdiction": "IN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hardship_extension_approved",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_in_time_limit_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_months_in_window",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "tanf_months_in_window"
+                        },
+                        24
+                      ]
+                    },
+                    {
+                      "fact": "hardship_extension_approved"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_in_time_limit_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "405 IAC 2-4-1; 42 USC 608(a)(7)",
+          "role": "sets",
+          "url": "https://www.in.gov/dA/fa847027a6/2400.pdf?language_id=1",
+          "quote": "Cash assistance received in Indiana is limited to twenty-four (24) months for adults in the Two- Parent TANF and Regular TANF categories of assistance who are mandatory for IMPACT.",
+          "quote_sha256": "2a60562b12858d564c5d088f2f389b6539915387b5ebb0bb79bf173c950fa9eb"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Indiana imposes a 24-month state time limit for TANF cash assistance within any 60-month period, significantly shorter than the federal 60-month lifetime limit",
+      "notes": "Indiana imposes a 24-month state time limit for TANF cash assistance within any 60-month period, significantly shorter than the federal 60-month lifetime limit Decides: tanf_in_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 187, id ontology.in_tanf_time_limit_24"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 166 (in_tanf_time_limit_24)"
+    }
+  ]
+}

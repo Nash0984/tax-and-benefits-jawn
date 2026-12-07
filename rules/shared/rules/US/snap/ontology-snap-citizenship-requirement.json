@@ -1,0 +1,97 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.snap-citizenship-requirement",
+  "former_ids": [
+    "ontology.snap_citizenship_requirement"
+  ],
+  "title": "To be eligible for SNAP benefits, a person must be a U.S. citizen or a qualified alien who meets additional criteria",
+  "statement": "To be eligible for SNAP benefits, a person must be a U.S. citizen or a qualified alien who meets additional criteria",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "qualified_alien",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_citizenship_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "us_citizen",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "us_citizen"
+                    },
+                    {
+                      "fact": "qualified_alien"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_citizenship_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.4",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.4#p-273.4(a)",
+          "quote": "(a) Household members meeting citizenship or alien status requirements. No person is eligible to participate in the Program unless that person is: (1) A U.S. citizen",
+          "quote_sha256": "d71575cdc3ce6e11152d2ded1812c42e726baef52c1d5b2c17b521f9bddea71b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "To be eligible for SNAP benefits, a person must be a U.S. citizen or a qualified alien who meets additional criteria",
+      "notes": "To be eligible for SNAP benefits, a person must be a U.S. citizen or a qualified alien who meets additional criteria Decides: snap_citizenship_eligible. Modality: obligation; domain: citizenship. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 150, id ontology.snap_citizenship_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 7 (snap_citizenship_requirement)"
+    }
+  ]
+}

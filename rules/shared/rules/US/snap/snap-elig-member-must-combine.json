@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.member.must-combine",
+  "former_ids": [
+    "snap.elig.member.must_combine"
+  ],
+  "title": "Individual must be in the same household as another member",
+  "statement": "Individual must be in the same household as another member",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.child_under18_under_parental_control_of_member",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.is_spouse_of_member",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.under22_with_parent_or_stepparent",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "m.is_spouse_of_member"
+            },
+            {
+              "fact": "m.under22_with_parent_or_stepparent"
+            },
+            {
+              "fact": "m.child_under18_under_parental_control_of_member"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.1(b)(1)",
+          "role": "sets",
+          "quote": "A person under 22 years of age who is living with his or her natural or adoptive parent(s) or step-parent(s)",
+          "quote_sha256": "3972d64c8a96e3b8ac772b74ad86c648baa261fee43d1ed027ea5bb4f920f16d"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Individual must be in the same household as another member",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation. True means the individual cannot be split into a separate household. Exceptions in 273.1(b)(1) are not modelled."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 2, id snap.elig.member.must_combine"
+    }
+  ]
+}

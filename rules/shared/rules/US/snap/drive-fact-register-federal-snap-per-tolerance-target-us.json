@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.federal-snap-per-tolerance-target.us",
+  "former_ids": [
+    "drive.fact_register.federal_snap_per_tolerance_target.us"
+  ],
+  "title": "Federal SNAP PER tolerance target",
+  "statement": "Federal SNAP PER tolerance target",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "6.0% weighted average payment error rate; states >=105% of national average trigger enhanced federal review",
+      "legal_basis": [
+        {
+          "citation": "7 CFR S 275.16/275.17",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-275.23"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Federal SNAP PER tolerance target",
+      "notes": "Kind of fact in the source: not_FY_specific (fixed regulatory threshold, not COLA-indexed). Source document: SNAP_QC_GUIDE.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 6% is the corrective action plan trigger (275.16(b)(1)), not a weighted average; the national performance measure is the issuance-weighted average of State error rates; exceeding 105% of it in a second consecutive year triggers liability (275.23(d)), not enhanced review. Quote: \"(2) Liability. For fiscal year 2003 and subsequent years, liability for payment shall be established whenever there is a 95 percent statistical probability that, for the second or subsequent consecutive fiscal year, a State agency's payment error rate exceeds 105 percent of the national performance \" (https://www.ecfr.gov/current/title-7/section-275.23). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1348, id drive.fact_register.federal_snap_per_tolerance_target.us"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 10"
+    }
+  ]
+}

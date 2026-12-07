@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tn-medicaid-children-250fpl",
+  "former_ids": [
+    "fr_tn_medicaid_children_250fpl"
+  ],
+  "title": "Tennessee TennCare - Children Income Test (250% FPL; TennCare Medicaid Plan)",
+  "statement": "Tennessee TennCare - Children Income Test (250% FPL; TennCare Medicaid Plan)",
+  "program": "medicaid",
+  "jurisdiction": "TN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "magiIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                250,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Tenn. Code Ann. Sec. 71-5-101; TennCare Medicaid Plan Sec. 1902(a); 42 CFR 435.4",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Tennessee TennCare - Children Income Test (250% FPL; TennCare Medicaid Plan)",
+      "notes": "Tennessee TennCare (Medicaid) for children: MAGI must not exceed 250% of the Federal Poverty Level. Tennessee has NOT expanded Medicaid under the ACA for adults. Children and pregnant women are covered at higher thresholds. This axiom covers the children category. The engine applies the 195% FPL limit for pregnant women via program logic. Integer cross-multiply per ADR-006: 100 x magiIncome <= 250 x federalPovertyLevel. Workbook source file: tn.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Children's Medicaid: 195% (age 0-1), 142% (1-5), 133% (6-18); 250% is the separate CHIP (CoverKids) limit. Quote: \"|Tennessee |195% |142% |133% |250% |195% |N/A |84%($) |No |\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 43, id fr_tn_medicaid_children_250fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 378 (fr_tn_medicaid_children_250fpl)"
+    }
+  ]
+}

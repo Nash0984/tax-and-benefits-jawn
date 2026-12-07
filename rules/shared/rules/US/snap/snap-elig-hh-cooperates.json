@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.hh.cooperates",
+  "former_ids": [
+    "snap.elig.hh.cooperates"
+  ],
+  "title": "Household cooperates in providing information",
+  "statement": "Household cooperates in providing information",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh.refuses_to_cooperate",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "fact": "hh.refuses_to_cooperate"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2015(c)",
+          "role": "sets",
+          "quote": "no household shall be eligible to participate in the supplemental nutrition assistance program if it refuses to cooperate in providing information",
+          "quote_sha256": "350444f31fc41abb40bdfb7b35a6a8b701ed5ba8feb0b96b24d17c4484257124"
+        },
+        {
+          "citation": "7 U.S.C. 2015",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2015",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2015, Eligibility disqualifications sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+          "document_sha256": "f7fdf210a04d340ec21c906329818aad60c4b5f829270c94e6661297774fd17a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Household cooperates in providing information",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation. Does not apply to households receiving transitional benefits."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 22, id snap.elig.hh.cooperates"
+    }
+  ]
+}

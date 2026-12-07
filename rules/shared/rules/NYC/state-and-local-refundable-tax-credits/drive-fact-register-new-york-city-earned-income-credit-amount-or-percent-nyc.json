@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.new-york-city-earned-income-credit-amount-or-percent.nyc",
+  "former_ids": [
+    "drive.fact_register.new_york_city_earned_income_credit_amount_or_percent.nyc"
+  ],
+  "title": "New York City Earned Income Credit: amount or percent",
+  "statement": "New York City Earned Income Credit: amount or percent",
+  "program": "state-and-local-refundable-tax-credits",
+  "jurisdiction": "NYC",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": "10% to 30% of federal EITC by NY AGI",
+      "legal_basis": [
+        {
+          "citation": "not confirmed (claimed on Form IT-215 under N.Y. Tax Law 606(d))",
+          "role": "sets",
+          "url": "https://www.tax.ny.gov/pit/credits/new_york_city_credits.htm",
+          "quote": "The credit ranges from 10% to 30% of the federal earned income credit based on a taxpayer's New York adjusted gross income.",
+          "quote_sha256": "39a850aa37e473838c040c269aa9d52333dd4201430e99a6096cafb4ae55101e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New York City Earned Income Credit: amount or percent",
+      "notes": "Refundability: Refundable. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Revenue agency page or statute (https://www.tax.ny.gov/pit/credits/new_york_city_credits.htm)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/state-and-local-refundable-tax-credits.json",
+      "locator": "record 38, id drive.fact_register.new_york_city_earned_income_credit_amount_or_percent.nyc"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 1001"
+    }
+  ]
+}

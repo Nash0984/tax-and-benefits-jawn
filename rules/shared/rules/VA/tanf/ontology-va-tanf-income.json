@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.va-tanf-income",
+  "former_ids": [
+    "ontology.va_tanf_income"
+  ],
+  "title": "Virginia VIEW (TANF) income limit is based on the payment standard for household size; gross income must not exceed the payment standard",
+  "statement": "Virginia VIEW (TANF) income limit is based on the payment standard for household size; gross income must not exceed the payment standard",
+  "program": "tanf",
+  "jurisdiction": "VA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_va_income_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "va_tanf_income_limit",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "fact": "va_tanf_income_limit"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_va_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "22 VAC 40-295-60; 42 USC 602",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Virginia VIEW (TANF) income limit is based on the payment standard for household size; gross income must not exceed the payment standard",
+      "notes": "Virginia VIEW (TANF) income limit is based on the payment standard for household size; gross income must not exceed the payment standard Decides: tanf_va_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross countable income is screened against the Maximum Income Chart ($966 Group II, $1,175 Group III for 3), then net income against the standard of assistance ($482 Group II for 3); VIEW participants are screened at 100% FPL. Quote: \"Once the total gross countable income of the assistance unit is determined to be less than or equal to maximum allowable income, income must then be screened at the standard of assistance in order to allow earned income disregards where applicable.\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 201, id ontology.va_tanf_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 229 (va_tanf_income)"
+    }
+  ]
+}

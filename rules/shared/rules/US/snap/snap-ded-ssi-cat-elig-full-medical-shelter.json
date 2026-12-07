@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.ded.ssi-cat-elig-full-medical-shelter",
+  "former_ids": [
+    "snap.ded.ssi_cat_elig_full_medical_shelter"
+  ],
+  "title": "Categorically eligible household with a disabled SSI recipient: medical and uncapped shelter deductions",
+  "statement": "Categorically eligible household with a disabled SSI recipient: medical and uncapped shelter deductions",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh.categorically_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.has_disabled_ssi_recipient",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "hh.has_disabled_ssi_recipient"
+            },
+            {
+              "fact": "hh.categorically_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(d)(7)",
+          "role": "sets",
+          "quote": "shall be entitled to the excess medical deduction of § 273.9(d)(3) and the uncapped excess shelter expense deduction",
+          "quote_sha256": "77cd86deb242a14dc469aff1e60a0225e7dfa13deb88bc6738eeee7d4b470e32"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Categorically eligible household with a disabled SSI recipient: medical and uncapped shelter deductions",
+      "notes": "Applies if the household incurs the expenses. Restored benefits use the earlier of the SSI payment start, original application date or 1985-12-23 (later of those)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 141, id snap.ded.ssi_cat_elig_full_medical_shelter"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-vt-tanf-60-month-limit",
+  "former_ids": [
+    "fr_vt_tanf_60_month_limit"
+  ],
+  "title": "Vermont Reach Up - Federal 60-Month Lifetime Limit (33 V.S.A. Sec. 1124)",
+  "statement": "Vermont Reach Up - Federal 60-Month Lifetime Limit (33 V.S.A. Sec. 1124)",
+  "program": "tanf",
+  "jurisdiction": "VT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "vtReachUpCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "vtReachUpCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "33 V.S.A. Sec. 1124; 12-000 Code of Vermont Rules; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://legislature.vermont.gov/statutes/section/33/011/01108",
+          "quote": "(a) Except for grants to children in the care of persons other than their parents, only participating families who have received fewer than 60 cumulative months of financial assistance in which the family was not granted a deferment, including those months in which any type of cash assistance funded by a TANF block grant was received in other states or territories of the United States, shall be eligible for benefits under the Reach Up program.",
+          "quote_sha256": "e20221e3c7ed8ca6878c671095503f973edf8eb0fc19dcb71f20a93da8a5a86e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Vermont Reach Up - Federal 60-Month Lifetime Limit (33 V.S.A. Sec. 1124)",
+      "notes": "Vermont Reach Up (TANF) conforms to the federal 60-month lifetime limit. 33 V.S.A. Sec. 1124 applies the federal ceiling (42 USC 608(a)(7)). Vermont does not impose a shorter state time limit. Countable Reach Up months tracked in BEACON. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 128, id fr_vt_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 484 (fr_vt_tanf_60_month_limit)"
+    }
+  ]
+}

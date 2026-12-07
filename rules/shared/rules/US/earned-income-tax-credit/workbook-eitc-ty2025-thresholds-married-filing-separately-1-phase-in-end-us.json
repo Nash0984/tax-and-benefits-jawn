@@ -1,0 +1,56 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.eitc-ty2025-thresholds.married-filing-separately.1.phase-in-end.us",
+  "former_ids": [
+    "workbook.eitc_ty2025_thresholds.married_filing_separately.1.phase_in_end.us"
+  ],
+  "title": "Federal EITC TY2025, married_filing_separately, 1 children: phase_in_end",
+  "statement": "Federal EITC TY2025, married_filing_separately, 1 children: phase_in_end",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 0,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab EITC TY2025 Filing Thresholds, row 7, column phase_in_end (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Federal EITC TY2025, married_filing_separately, 1 children: phase_in_end",
+      "notes": "Workbook source file: regulatory.ts. Proof task, 2026-12-06: the source differs. Source: $12,730 (column One) for a married filer not filing jointly who meets the separated-spouse rules of Sec. 32(d); $0 only for other MFS filers. Quote: \"...The threshold phaseout amounts and the completed phaseout amounts shown in the table below for taxpayers with all other filing statuses also apply to married taxpayers who are not filing a joint return and satisfy the special rules for separated spouses in Sec. 32(d).... Earned Income Amount $12,\" (https://www.irs.gov/pub/irs-drop/rp-24-40.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 250, id workbook.eitc_ty2025_thresholds.married_filing_separately.1.phase_in_end.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab EITC TY2025 Filing Thresholds",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_eitc_ty2025_filing_thresholds",
+      "locator": "row 7, column phase_in_end"
+    }
+  ]
+}

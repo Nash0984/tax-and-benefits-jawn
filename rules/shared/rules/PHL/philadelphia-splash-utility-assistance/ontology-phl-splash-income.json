@@ -1,0 +1,111 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.phl-splash-income",
+  "former_ids": [
+    "ontology.phl_splash_income"
+  ],
+  "title": "SPLASH (Stormwater, Property, Lateral, And Sewer Household) low-income assistance program provides discounts on Philadelphia Water Department (PWD) bills. Household gross income must not exceed 150% o",
+  "statement": "SPLASH (Stormwater, Property, Lateral, And Sewer Household) low-income assistance program provides discounts on Philadelphia Water Department (PWD) bills. Household gross income must not exceed 150% o",
+  "program": "philadelphia-splash-utility-assistance",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_150_pct_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_phl_resident",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_pwd_account_holder",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "phl_splash_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_income_cents"
+                        },
+                        {
+                          "fact": "fpl_150_pct_cents"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "is_pwd_account_holder"
+                    },
+                    {
+                      "fact": "is_phl_resident"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "phl_splash_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Code Sec. 14-306; Philadelphia Water Revenue Code Sec. 19-1602",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SPLASH (Stormwater, Property, Lateral, And Sewer Household) low-income assistance program provides discounts on Philadelphia Water Department (PWD) bills. Household gross income must not exceed 150% o",
+      "notes": "SPLASH (Stormwater, Property, Lateral, And Sewer Household) low-income assistance program provides discounts on Philadelphia Water Department (PWD) bills. Household gross income must not exceed 150% of the federal poverty level. Applicant must be the PWD account holder and a Philadelphia resident. Renters with separate PWD accounts are eligible. Maximum discount is 25% on the water/sewer fixed charge. Decides: phl_splash_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-splash-utility-assistance.json",
+      "locator": "record 3, id ontology.phl_splash_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 205 (phl_splash_income)"
+    }
+  ]
+}

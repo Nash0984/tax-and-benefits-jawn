@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-ubr-income-400fpl",
+  "former_ids": [
+    "fr_chi_ubr_income_400fpl"
+  ],
+  "title": "CHI UBR - Gross Income Test (400% FPL; MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604)",
+  "statement": "CHI UBR - Gross Income Test (400% FPL; MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604)",
+  "program": "chicago-utility-billing-relief",
+  "jurisdiction": "CHI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                400,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656960"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CHI UBR - Gross Income Test (400% FPL; MCC Sec. 11-12-565; City of Chicago Ord. O2019-4604)",
+      "notes": "Chicago Utility Billing Relief (UBR): household gross monthly income must not exceed 400% of the Federal Poverty Level to qualify for the 50% water and sewer bill discount. Administered by the Chicago Department of Finance. Program is open to all Chicago residents with a City water/sewer account who meet the income test. No resource test applies. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 400 x federalPovertyLevel. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: LIHEAP income criteria (MCC 11-12-545(d)(1)); the City UBR portal lists $3,990 per 30 days for 1 person and $8,250 for 4, about 300% of the 2026 poverty guideline. Quote: \"In order to become a Participant, a Homeowner must own and occupy the single-family, two-unit, or three-unit residence in the City of Chicago for which participation in the UBR is sought, and must meet the eligibility criteria to participate in the LIHEAP with the exception of any United States citi\" (https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656960). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chicago-utility-billing-relief.json",
+      "locator": "record 2, id fr_chi_ubr_income_400fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 39 (fr_chi_ubr_income_400fpl)"
+    }
+  ]
+}

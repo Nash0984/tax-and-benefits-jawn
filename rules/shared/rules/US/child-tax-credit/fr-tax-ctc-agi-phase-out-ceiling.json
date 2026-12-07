@@ -1,0 +1,71 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tax-ctc-agi-phase-out-ceiling",
+  "former_ids": [
+    "fr_tax_ctc_agi_phase_out_ceiling"
+  ],
+  "title": "CTC AGI Phase-Out Ceiling (IRC Sec. 24(b)(1)) - MFJ $400,000",
+  "statement": "CTC AGI Phase-Out Ceiling (IRC Sec. 24(b)(1)) - MFJ $400,000",
+  "program": "child-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "adjustedGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "adjustedGrossIncome"
+            },
+            40000000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 24(b)(1); Rev. Proc. 2024-40, Sec. 3.08",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CTC AGI Phase-Out Ceiling (IRC Sec. 24(b)(1)) - MFJ $400,000",
+      "notes": "Child Tax Credit: the credit phases out by $50 for each $1,000 of AGI above $200,000 (single) or $400,000 (married filing jointly). At the MFJ ceiling of $400,000 the credit is fully phased out. This rule encodes the widest federal ceiling (MFJ); per-filing-status sub-limits are applied in the calculator layer. Threshold is in integer cents (40,000,000). Variable: adjustedGrossIncome (cents integer, lowercased from AdjustedGrossIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $400,000 (MFJ) is where the phase-out begins, not where the credit is fully phased out. Quote: \"In lieu of the amount determined under subsection (b)(2), the threshold amount shall be $400,000 in the case of a joint return ($200,000 in any other case).\" (https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-tax-credit.json",
+      "locator": "record 1, id fr_tax_ctc_agi_phase_out_ceiling"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 114 (fr_tax_ctc_agi_phase_out_ceiling)"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-ssi-age-aged-eligibility-gate",
+  "former_ids": [
+    "fr_us_ssi_age_aged_eligibility_gate"
+  ],
+  "title": "SSI Age Aged Eligibility Gate (42 U.S.C. Sec. 1382c(a)(1))",
+  "statement": "SSI Age Aged Eligibility Gate (42 U.S.C. Sec. 1382c(a)(1))",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ageYears",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "ageYears"
+            },
+            65
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1382c(a)(1); 20 CFR Sec. 416.202(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.202",
+          "quote": "You are eligible for SSI benefits if you meet all of the following requirements: (a) You are - (1) Aged 65 or older (subpart H);",
+          "quote_sha256": "fd4caf486299f9ba0fb9f2f2dc23430e6e7228c4bce73f05084ad4193d494f23"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI Age Aged Eligibility Gate (42 U.S.C. Sec. 1382c(a)(1))",
+      "notes": "Federal SSI age-based categorical eligibility: an individual aged 65 or older is categorically eligible for SSI on the aged basis without requiring a disability or blindness determination (42 U.S.C. Sec. 1382c(a)(1); 20 CFR Sec. 416.202(a)). The individual must still satisfy the resource and income tests. Age is verified via SSA records or birth certificate. The integer predicate ageYears >= 65 is enforced in the Z3 assertion. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 8, id fr_us_ssi_age_aged_eligibility_gate"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 108 (fr_us_ssi_age_aged_eligibility_gate)"
+    }
+  ]
+}

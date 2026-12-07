@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.liability.established",
+  "former_ids": [
+    "qc.liability.established"
+  ],
+  "title": "Liability established: rate exceeds 105 percent of the national performance measure with 95 percent probability for the second or subsequent consecutive year",
+  "statement": "Liability established: rate exceeds 105 percent of the national performance measure with 95 percent probability for the second or subsequent consecutive year",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.consecutive_years_over",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.probability_over_trigger_pct",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "v.consecutive_years_over"
+                },
+                {
+                  "ref": "snap.qc.liability.consecutive_years"
+                }
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "v.probability_over_trigger_pct"
+                },
+                {
+                  "ref": "qc.liability.confidence_pct"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(d)(2)",
+          "role": "sets",
+          "quote": "for the second or subsequent consecutive fiscal year, a State agency's payment error rate exceeds 105 percent of the national performance measure",
+          "quote_sha256": "29b5fe7242ac3d52e8ff07cd689b9f8247fa1b26a3aedfd2ec9c7c4c39bcdee2"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Liability established: rate exceeds 105 percent of the national performance measure with 95 percent probability for the second or subsequent consecutive year",
+      "notes": "consecutive_years_over counts consecutive fiscal years in which the 95 percent probability of exceeding 105 percent of the national performance measure holds. Whether the probability condition holds is a statistical test on the state rate and its standard error and is supplied as a fact."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 18, id qc.liability.established"
+    }
+  ]
+}

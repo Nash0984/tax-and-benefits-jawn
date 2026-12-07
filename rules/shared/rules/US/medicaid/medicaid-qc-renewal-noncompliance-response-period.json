@@ -1,0 +1,140 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.noncompliance.response-period",
+  "former_ids": [
+    "medicaid.qc.renewal.noncompliance.response_period"
+  ],
+  "title": "Give 30 calendar days after a work requirement notice before ending coverage",
+  "statement": "Give 30 calendar days after a work requirement notice before ending coverage",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "coverage_ended",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "days_from_notice_to_action",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "days_from_notice_to_deadline",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "days_from_notice_to_deadline"
+                        },
+                        {
+                          "ref": "medicaid.qc.renewal.noncompliance.receipt_days"
+                        }
+                      ]
+                    },
+                    1
+                  ]
+                },
+                {
+                  "ref": "medicaid.qc.renewal.noncompliance.response_days"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "coverage_ended"
+                    }
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "days_from_notice_to_action"
+                        },
+                        {
+                          "ref": "medicaid.qc.renewal.noncompliance.receipt_days"
+                        }
+                      ]
+                    },
+                    {
+                      "ref": "medicaid.qc.renewal.noncompliance.response_days"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 435.558(a)(2), (c)(4), (d)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+          "quote": "Provide such individual with a period of 30 calendar days beginning on the date on which such notice of noncompliance is received by the individual",
+          "quote_sha256": "097bcaf6f9831cc9e5b5d1e9f95d199d297b9ca8f9f77159547cb37fd933346d"
+        },
+        {
+          "citation": "42 CFR § 435.558",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "42cfr435-558",
+          "document_type": "regulation",
+          "retrieved_at": "2026-12-06",
+          "reviewed_by": "Claude Code (not yet approved by the owner)",
+          "role_note": "Sets the noncompliance notice, the 30 calendar day response period and the duties after no satisfactory showing.",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+          "document_sha256": "b279c11d570f0fcd86aedffad1b523b9d087b402e615a6e19fb55fa3af7fc298"
+        }
+      ],
+      "evidence": {
+        "tier": 0
+      },
+      "change": {
+        "by": "Imported",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Give 30 calendar days after a work requirement notice before ending coverage",
+      "notes": "The 30 days begin on the day the notice is received, which is the notice date plus 5 days, so the deadline is at least notice date plus 34 days. Coverage may not end until after the 30th day (435.558(d)). When the individual shows the notice came later, the period runs from that date, so a short result needs a reviewer. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approval by the owner is pending."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 15, id medicaid.qc.renewal.noncompliance.response_period"
+    }
+  ]
+}

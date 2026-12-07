@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-la-tanf-state-time-limit",
+  "former_ids": [
+    "fr_la_tanf_state_time_limit"
+  ],
+  "title": "Louisiana FITAP - 24-Month State Time Limit (La. R.S. Sec. 46:231)",
+  "statement": "Louisiana FITAP - 24-Month State Time Limit (La. R.S. Sec. 46:231)",
+  "program": "tanf",
+  "jurisdiction": "LA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            24
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "La. R.S. Sec. 46:231; La. Admin. Code tit. 67 Sec. 3365; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://legis.la.gov/legis/Law.aspx?d=100603",
+          "quote": "A. A family shall be ineligible for FITAP benefits, including automatic eligibility for medical assistance under Title XIX of the Social Security Act (Medicaid), if any one of the following applies: (1) The parent has received FITAP for at least twenty-four months, whether consecutive or not, out of the previous sixty months after January 1, 1997.",
+          "quote_sha256": "c8d4710dd3d1a3aa5e37ea18e850ddfe0253287dcf19f482a0ca808952c134bd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Louisiana FITAP - 24-Month State Time Limit (La. R.S. Sec. 46:231)",
+      "notes": "Louisiana FITAP (TANF) state-funded time limit is 24 months within a 60-month period. La. R.S. Sec. 46:231 and La. Admin. Code tit. 67 Sec. 3365 set the 24-month state limit for FITAP benefits (within the federal 60-month ceiling at 45 CFR 264.0(b)(1)). Workbook source file: la.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 27, id fr_la_tanf_state_time_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 167 (fr_la_tanf_state_time_limit)"
+    }
+  ]
+}

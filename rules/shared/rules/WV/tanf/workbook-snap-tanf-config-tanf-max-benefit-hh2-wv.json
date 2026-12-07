@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-max-benefit.hh2.wv",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_max_benefit.hh2.wv"
+  ],
+  "title": "West Virginia TANF maximum benefit, household of 2",
+  "statement": "West Virginia TANF maximum benefit, household of 2",
+  "program": "tanf",
+  "jurisdiction": "WV",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 26900,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 28, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/40005/download"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "West Virginia TANF maximum benefit, household of 2",
+      "notes": "West Virginia does not use Broad-Based Cat-El (standard 130% FPL). DHHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $480/month maximum WV WORKS payment (IMM Chapter 4 Appendix A). Quote: \"Number of Persons 100% FPL ... P/C MEDICAID LIMIT WV WORKS PAYMENT 100 % SON ... 2 1804 2164 2399 2543 2750 2850 3337 3607 3806 3968 4509 5410 5861 252 480 786\" (https://bfa.wv.gov/media/40005/download). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 598, id workbook.snap_tanf_config.tanf_max_benefit.hh2.wv"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 28, column tanfBenefitOverrides_by_hh_size"
+    }
+  ]
+}

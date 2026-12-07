@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.me-tanf-income-gross",
+  "former_ids": [
+    "ontology.me_tanf_income_gross"
+  ],
+  "title": "Maine ASPIRE gross monthly income must not exceed the payment standard for the household size per 10-144 CMR 601 (~46% FPL).",
+  "statement": "Maine ASPIRE gross monthly income must not exceed the payment standard for the household size per 10-144 CMR 601 (~46% FPL).",
+  "program": "tanf",
+  "jurisdiction": "ME",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "grossMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_me_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "grossMonthlyIncome"
+                    },
+                    {
+                      "fact": "tanfPaymentStandard"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_me_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "10-144 CMR 601; 22 M.R.S. Sec. 3769; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2024-10/TANF%20120A%20Rule%20Pages%20%28TC%29.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maine ASPIRE gross monthly income must not exceed the payment standard for the household size per 10-144 CMR 601 (~46% FPL).",
+      "notes": "Maine ASPIRE gross monthly income must not exceed the payment standard for the household size per 10-144 CMR 601 (~46% FPL). Decides: tanf_me_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Income after the earned income disregard, dependent allocation, support and care deductions must not exceed the Standard of Need (FFY2026 SON $1,052 for 3, adult included); the payment standard (max grant $917) is not the test. Quote: \"a) When the assistance group's initial income determination, E (5)(a) above, exceeds the Standard of Need there is no eligibility for TANF/PaS.\" (https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2024-10/TANF%20120A%20Rule%20Pages%20%28TC%29.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 286, id ontology.me_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 431 (me_tanf_income_gross)"
+    }
+  ]
+}

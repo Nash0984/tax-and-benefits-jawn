@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.va.medical-opt-out-threshold",
+  "former_ids": [
+    "snap.state.va.medical_opt_out_threshold"
+  ],
+  "title": "Virginia medical expenses above which a household may opt out of the standard deduction",
+  "statement": "Virginia medical expenses above which a household may opt out of the standard deduction",
+  "program": "snap",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "status": "active",
+      "value": 23500,
+      "legal_basis": [
+        {
+          "citation": "Virginia SNAP Manual Part X, Medical Expenses",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+          "quote": "Households that incur more than $235 in allowable medical expenses per month may opt out of using the medical standard deduction",
+          "quote_sha256": "12d6e0497120e4933a21de93646461d0dc7ccdc5c64a5d5f2b705278d2c31707"
+        },
+        {
+          "citation": "Virginia DSS SNAP Manual, Vol. V, Part X (10/24)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "va-snap-part-x-2024-10",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+          "role_note": "Part X (10/24) sets the threshold",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Part_x.pdf",
+          "document_sha256": "c798c4cf312717faa0880ea313ffb9f9d3d7b464c940bc3d32f3c0ee6e3d6173"
+        },
+        {
+          "citation": "Virginia DSS SNAP Manual, Vol. V (eff. 10/1/2025)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "va-snap-manual-2025-10",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+          "role_note": "The entire manual effective 10/1/2025 repeats the same threshold",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf",
+          "document_sha256": "03928e2be13bb542cfea24d54d0c47a4d58be9d1bc824c96a143acf4f8f579df"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Virginia medical expenses above which a household may opt out of the standard deduction",
+      "notes": "Same sentence in the 10/24 Part X and the 10/1/2025 manual."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-va.json",
+      "locator": "record 8, id snap.state.va.medical_opt_out_threshold"
+    }
+  ]
+}

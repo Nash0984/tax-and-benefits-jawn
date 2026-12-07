@@ -1,0 +1,99 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.md-tanf-tca-income",
+  "former_ids": [
+    "ontology.md_tanf_tca_income"
+  ],
+  "title": "Maryland TCA income limit is 61% of the standard of need for the assistance unit size",
+  "statement": "Maryland TCA income limit is 61% of the standard of need for the assistance unit size",
+  "program": "tanf",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "md_standard_of_need",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_md_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "fact": "md_standard_of_need"
+                        },
+                        0.61
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_md_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MD COMAR 07.03.03.07; 42 USC 602",
+          "role": "sets",
+          "url": "https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland TCA income limit is 61% of the standard of need for the assistance unit size",
+      "notes": "Maryland TCA income limit is 61% of the standard of need for the assistance unit size Decides: tanf_md_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Net countable income must be below the TCA benefit amount for the unit size (COMAR 07.03.03.13E); no 61% of standard of need test. Quote: \"Earned and unearned income cannot exceed the benefit level paid for the assistance unit size\" (https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 177, id ontology.md_tanf_tca_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 100 (md_tanf_tca_income)"
+    }
+  ]
+}

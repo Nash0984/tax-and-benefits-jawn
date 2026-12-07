@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.liheap-config.income-limit-pct.fl",
+  "former_ids": [
+    "workbook.liheap_config.income_limit_pct.fl"
+  ],
+  "title": "FL LIHEAP income limit (% of FPL)",
+  "statement": "FL LIHEAP income limit (% of FPL)",
+  "program": "liheap",
+  "jurisdiction": "FL",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 150,
+      "legal_basis": [
+        {
+          "citation": "FL DCF LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624(b)(2); 45 CFR 96.85",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "FL LIHEAP income limit (% of FPL)",
+      "notes": "notes: Florida LIHEAP uses 150% FPL (federal ceiling approach). Cooling assistance more prominent due to climate. County-level administration through Community Action Agencies.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 60 percent of SMI. Quote: \"| Florida | 60 SMI | 60 SMI | 60 SMI | | For Cooling and Crisis: 150 FPG for households with 10+ members. |\" (https://liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 117, id workbook.liheap_config.income_limit_pct.fl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State LIHEAP Configs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_liheap_configs",
+      "locator": "row 13, column incomeThresholdPercent"
+    }
+  ]
+}

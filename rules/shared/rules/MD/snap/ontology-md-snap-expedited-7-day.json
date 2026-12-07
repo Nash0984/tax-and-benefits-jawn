@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.md-snap-expedited-7-day",
+  "former_ids": [
+    "ontology.md_snap_expedited_7_day"
+  ],
+  "title": "Maryland must process expedited SNAP applications within 7 calendar days of the application date for eligible households",
+  "statement": "Maryland must process expedited SNAP applications within 7 calendar days of the application date for eligible households",
+  "program": "snap",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "expedited_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "processing_days",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "expedited_eligible"
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "processing_days"
+                },
+                7
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MD COMAR 07.03.17.02; 7 CFR 273.2(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)",
+          "quote": "For households entitled to expedited service, the State agency shall post benefits to the household's EBT card and make them available to the household not later than the seventh calendar day following the date an application was filed.",
+          "quote_sha256": "14d4794f9a9482134fc39802dbe12d7b9293aa93c4492b687cc82802b3bde4dc"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland must process expedited SNAP applications within 7 calendar days of the application date for eligible households",
+      "notes": "Maryland must process expedited SNAP applications within 7 calendar days of the application date for eligible households Decides: snap_md_expedited_processing. Modality: obligation; domain: process. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 171, id ontology.md_snap_expedited_7_day"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 91 (md_snap_expedited_7_day)"
+    }
+  ]
+}

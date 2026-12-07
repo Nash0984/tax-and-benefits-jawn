@@ -1,0 +1,97 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ssi-citizenship-requirement",
+  "former_ids": [
+    "ontology.ssi_citizenship_requirement"
+  ],
+  "title": "SSI requires U.S. citizenship or qualified alien status",
+  "statement": "SSI requires U.S. citizenship or qualified alien status",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "qualified_alien",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ssi_citizenship_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "us_citizen",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "us_citizen"
+                    },
+                    {
+                      "fact": "qualified_alien"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "ssi_citizenship_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 1382c(a)(1)(B)",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title16b/1614.htm",
+          "quote": "(B) (i) is a resident of the United States, and is either (I) a citizen or (II) an alien lawfully admitted for permanent residence or otherwise permanently residing in the United States under color of law",
+          "quote_sha256": "46db8b7bf30637967785f5de272599d9dbec9c217a097d55322ef30fc81a1446"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI requires U.S. citizenship or qualified alien status",
+      "notes": "SSI requires U.S. citizenship or qualified alien status Decides: ssi_citizenship_eligible. Modality: obligation; domain: citizenship. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 13, id ontology.ssi_citizenship_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 61 (ssi_citizenship_requirement)"
+    }
+  ]
+}

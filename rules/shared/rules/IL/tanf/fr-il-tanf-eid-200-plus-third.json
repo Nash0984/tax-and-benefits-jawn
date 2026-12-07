@@ -1,0 +1,101 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-il-tanf-eid-200-plus-third",
+  "former_ids": [
+    "fr_il_tanf_eid_200_plus_third"
+  ],
+  "title": "Illinois TANF - Earned Income Disregard: $200 Flat + 1/3 of Earned Income (89 Ill. Adm. Code Sec. 112.90)",
+  "statement": "Illinois TANF - Earned Income Disregard: $200 Flat + 1/3 of Earned Income (89 Ill. Adm. Code Sec. 112.90)",
+  "program": "tanf",
+  "jurisdiction": "IL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countableIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyEarnedIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    3,
+                    {
+                      "fact": "countableIncome"
+                    }
+                  ]
+                },
+                {
+                  "fact": "monthlyEarnedIncome"
+                },
+                60000
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                3,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "89 Ill. Adm. Code Sec. 112.90; 305 ILCS 5/4-1.2(b); 42 USC 608(a)(11); 45 CFR 261.61",
+          "role": "sets",
+          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120G01410R.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Illinois TANF - Earned Income Disregard: $200 Flat + 1/3 of Earned Income (89 Ill. Adm. Code Sec. 112.90)",
+      "notes": "Illinois TANF disregards the first $200 (20,000 cents) of monthly earned income plus 1/3 of any additional earned income when calculating countable income for the IDHS payment standard test. disregard = 20,000 cents + earnedIncome/3. Cross-multiply by 3 to avoid integer division per ADR-006: 3-countableIncome + monthlyEarnedIncome + 60,000 <= 3-monthlyGrossIncome. All monetary variables in cents. @source-cited - The $200 flat disregard amount is confirmed stable per 89 Ill. Adm. Code Sec. 112.90; updated per IDHS MR #25.39 IED schedule (eff. Oct 1, 2025). @verified 2026-07-24. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Recipients: 3/4 of earnings disregarded (only 1/4 counted). Applicants: deduction equal to the difference between the payment level and 50% FPL. Quote: \"c) For employed recipients, one-fourth of each individual's earnings and all other nonexempt income will be deducted from the family's payment level.\" (https://www.ilga.gov/commission/jcar/admincode/089/089001120G01410R.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 113, id fr_il_tanf_eid_200_plus_third"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 458 (fr_il_tanf_eid_200_plus_third)"
+    }
+  ]
+}

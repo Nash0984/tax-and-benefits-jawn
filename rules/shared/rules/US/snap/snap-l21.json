@@ -1,0 +1,101 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.l21",
+  "former_ids": [
+    "snap.l21"
+  ],
+  "title": "Line 21: homeless shelter deduction",
+  "description": "7 CFR 273.9(d)(6)(i): standard homeless shelter deduction, subtracted from net income; excludes excess shelter",
+  "statement": "7 CFR 273.9(d)(6)(i): standard homeless shelter deduction, subtracted from net income; excludes excess shelter",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "homeless",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "homeless_actual",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "homeless"
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "homeless_actual"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ref": "snap.param.homeless_ded"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
+          "role": "sets",
+          "quote": "21. Enter homeless shelter deduction, if applicable.",
+          "quote_sha256": "3f1a7a3b3e425508e5bbbc83d868aa25ed218a4093b8b3f5f6545aa7bdb86653"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Line 21: homeless shelter deduction)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Line 21: homeless shelter deduction",
+      "notes": "A homeless household may instead choose its actual verified shelter costs (Handbook 310 s.1157.1); the input homeless_actual records that choice, and then this line is 0 and lines 23-29 apply."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 40, id snap.l21"
+    }
+  ]
+}

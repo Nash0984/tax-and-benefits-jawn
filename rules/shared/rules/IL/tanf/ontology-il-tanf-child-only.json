@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.il-tanf-child-only",
+  "former_ids": [
+    "ontology.il_tanf_child_only"
+  ],
+  "title": "Illinois TANF child-only cases provide benefits when the adult caretaker is excluded from the assistance unit; only the children receive cash assistance",
+  "statement": "Illinois TANF child-only cases provide benefits when the adult caretaker is excluded from the assistance unit; only the children receive cash assistance",
+  "program": "tanf",
+  "jurisdiction": "IL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "child_members",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "parent_included_in_unit",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_il_child_only_case",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "parent_included_in_unit"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "child_members"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_il_child_only_case"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "89 Ill. Adm. Code Sec. 112.64; 42 USC 608(a)(1)",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/PAGE.ASPX?item=175579",
+          "quote": "* * Size of Unit | Adult and Child(ren) | Child(ren) Only * 1 | $456 | $342 * 2 | 617 | 463 * 3 | 777 | 583",
+          "quote_sha256": "1ac903b52028bfeee3b98f13f4c5182248de06d99f5012fe4f8fac7068235904"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Illinois TANF child-only cases provide benefits when the adult caretaker is excluded from the assistance unit; only the children receive cash assistance",
+      "notes": "Illinois TANF child-only cases provide benefits when the adult caretaker is excluded from the assistance unit; only the children receive cash assistance Decides: tanf_il_child_only_case. Modality: permission; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 236, id ontology.il_tanf_child_only"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 296 (il_tanf_child_only)"
+    }
+  ]
+}

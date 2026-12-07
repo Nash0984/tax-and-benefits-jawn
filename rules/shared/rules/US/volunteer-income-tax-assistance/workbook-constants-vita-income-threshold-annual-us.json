@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.constants.vita-income-threshold-annual.us",
+  "former_ids": [
+    "workbook.constants.vita_income_threshold_annual.us"
+  ],
+  "title": "VITA_INCOME_THRESHOLD_ANNUAL",
+  "statement": "VITA_INCOME_THRESHOLD_ANNUAL",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 67000,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 96 (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "VITA_INCOME_THRESHOLD_ANNUAL",
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: about $70,244 (IRS no longer sets a program-wide limit). Quote: \"Many sites offer free tax help to people who need assistance in preparing their own tax returns, including: People who generally make about $70,244 or less\" (https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/volunteer-income-tax-assistance.json",
+      "locator": "record 5, id workbook.constants.vita_income_threshold_annual.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+      "locator": "row 96"
+    }
+  ]
+}

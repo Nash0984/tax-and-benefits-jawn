@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.document-retention.tanf.retention-years.us",
+  "former_ids": [
+    "workbook.document_retention.tanf.retention_years.us"
+  ],
+  "title": "TANF document retention (years)",
+  "statement": "TANF document retention (years)",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "count",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 3,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program, row 4, column retentionYears (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-2/section-200.334"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TANF document retention (years)",
+      "notes": "Workbook source file: documentStateMachine.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: supports, quoting \"The recipient and subrecipient must retain all Federal award records for three years from the date of submission of their final financial report.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 803, id workbook.document_retention.tanf.retention_years.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Document Retention by Program",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_document_retention_by_program",
+      "locator": "row 4, column retentionYears"
+    }
+  ]
+}

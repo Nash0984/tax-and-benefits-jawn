@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.case-transitions.medicaid.redetermination-due.begin-ex-parte.us",
+  "former_ids": [
+    "workbook.case_transitions.medicaid.redetermination_due.begin_ex_parte.us"
+  ],
+  "title": "Case moves from redetermination_due to ex_parte_renewal on BEGIN_EX_PARTE",
+  "statement": "Case moves from redetermination_due to ex_parte_renewal on BEGIN_EX_PARTE",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "redetermination_due -> BEGIN_EX_PARTE -> ex_parte_renewal",
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 92 (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/section-435.916",
+          "quote": "The agency must make a redetermination of eligibility without requiring information from the individual if able to do so based on reliable information contained in the individual's account or other more current information available to the agency...",
+          "quote_sha256": "da1d737ca6a05d72512cbbfbb35dda25d0a687d7d0e11dcde655ffad4030f762"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Case moves from redetermination_due to ex_parte_renewal on BEGIN_EX_PARTE",
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 362, id workbook.case_transitions.medicaid.redetermination_due.begin_ex_parte.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+      "locator": "row 92"
+    }
+  ]
+}

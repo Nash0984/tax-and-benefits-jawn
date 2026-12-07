@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-section8-citizenship",
+  "former_ids": [
+    "fr_fed_section8_citizenship"
+  ],
+  "title": "Section 8 HCV Citizenship/Eligible Non-Citizen Requirement",
+  "statement": "Section 8 HCV Citizenship/Eligible Non-Citizen Requirement",
+  "program": "section-8-housing-choice-voucher",
+  "agency": "Department of Housing and Urban Development",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "eligibleMemberCount",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "eligibleMemberCount"
+            },
+            1
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "24 CFR 982.201(b)(3); 42 U.S.C. Sec. 1436a",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-24/section-982.201",
+          "quote": "To be eligible, an applicant must be a \"family;\" must be income-eligible in accordance with paragraph (b) of this section and 24 CFR part 5, subpart F; and must be a citizen or a noncitizen who has eligible immigration status as determined in accordance with 24 CFR part 5, subpart E.",
+          "quote_sha256": "1dd9be4569b463d3e1fb21a885096fad291a9c13704246aee031a71f0f86ba8a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Section 8 HCV Citizenship/Eligible Non-Citizen Requirement",
+      "notes": "At least one household member must be a U.S. citizen or eligible non-citizen (24 CFR Sec. 982.201(b)(3)(i)). For mixed-status families, HCV assistance is pro-rated based on the number of eligible members. Non-citizen students on F-1 visas are not eligible; refugees, asylees, and certain other immigration categories qualify. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/section-8-housing-choice-voucher.json",
+      "locator": "record 3, id fr_fed_section8_citizenship"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 409 (fr_fed_section8_citizenship)"
+    }
+  ]
+}

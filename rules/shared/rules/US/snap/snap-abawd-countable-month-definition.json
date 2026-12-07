@@ -1,0 +1,139 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.abawd.countable-month-definition",
+  "former_ids": [
+    "snap.abawd.countable_month_definition"
+  ],
+  "title": "Countable month: full benefit month of benefits while not exempt, not under waiver, not meeting the work requirement, not prorated, and not the month of a provider determination notice",
+  "statement": "Countable month: full benefit month of benefits while not exempt, not under waiver, not meeting the work requirement, not prorated, and not the month of a provider determination notice",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "abawd_area_waived_in_month",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "abawd_benefits_prorated",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "abawd_exempt_in_month",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "abawd_met_work_requirement_in_month",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "abawd_provider_determination_notice_month",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "abawd_received_full_month",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "abawd_received_full_month"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "abawd_exempt_in_month"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "abawd_area_waived_in_month"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "abawd_met_work_requirement_in_month"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "abawd_benefits_prorated"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "abawd_provider_determination_notice_month"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.24(b)(1)",
+          "role": "sets",
+          "quote": "Countable months are months during which an individual receives SNAP benefits for the full benefit month while not",
+          "quote_sha256": "83e37efc7973c78d73812ee31f6c9a1fdf55a9e3fd0815c0244cbe07b4433221"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Countable month: full benefit month of benefits while not exempt, not under waiver, not meeting the work requirement, not prorated, and not the month of a provider determination notice",
+      "notes": "Exemption categories are superseded by P.L. 119-21 (see snap.elig.member.abawd_exempt). The State may track the three-year period on a fixed or rolling clock, consistently for similarly situated individuals; it cannot include any period before the earlier of 1996-11-22 or the date the State notified recipients of PRWORA section 824."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 125, id snap.abawd.countable_month_definition"
+    }
+  ]
+}

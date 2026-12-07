@@ -1,0 +1,114 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.hh.resources-ok",
+  "former_ids": [
+    "snap.elig.hh.resources_ok"
+  ],
+  "title": "Household resources are within the limit",
+  "statement": "Household resources are within the limit",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ed",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.countable_resources",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "ref": "snap.elig.hh.categorically_eligible"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "fact": "ed"
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "hh.countable_resources"
+                    },
+                    {
+                      "ref": "snap.param.resource_limit_ed"
+                    }
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "hh.countable_resources"
+                    },
+                    {
+                      "ref": "snap.param.resource_limit"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2014(g)(1)",
+          "role": "sets",
+          "quote": "will not be eligible to participate if its resources exceed $2,000",
+          "quote_sha256": "bf2396ebf46c17c5e1992ba439b2f9642e2ba8c2c46d79e5ed652bb6c46051a0"
+        },
+        {
+          "citation": "7 U.S.C. 2014",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2014",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2014, Eligible households sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2014",
+          "document_sha256": "f25793de5dca558d9f67f0ab71e4fabe14f3412160d7c13ed758dcbd57d31f9a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Household resources are within the limit",
+      "notes": "Limited to the fiscal year the limit parameters are stored for. Resources are in cents."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 31, id snap.elig.hh.resources_ok"
+    }
+  ]
+}

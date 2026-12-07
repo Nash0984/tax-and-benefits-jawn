@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nh-tanf-income-gross",
+  "former_ids": [
+    "fr_nh_tanf_income_gross"
+  ],
+  "title": "New Hampshire Family Assistance - Gross Income Test Against Payment Standard (He-W 600)",
+  "statement": "New Hampshire Family Assistance - Gross Income Test Against Payment Standard (He-W 600)",
+  "program": "tanf",
+  "jurisdiction": "NH",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "He-W 600; N.H. Rev. Stat. Sec. 167:82; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.gc.nh.gov/rsa/html/xii/167/167-mrg.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Hampshire Family Assistance - Gross Income Test Against Payment Standard (He-W 600)",
+      "notes": "New Hampshire Family Assistance gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=NH). Source: He-W 600 (NH DHHS). Income limit ~ 39% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Net income must be less than the payment standard, which equals 60% of the federal poverty guidelines (RSA 167:79 III(e); RSA 167:77-g; He-W 658.02). Quote: \"(e) The assistance group's net income shall be less than the payment standard for the assistance group size. ... 167:77-g Adjustment of TANF Financial Assistance. - The maximum monthly cash benefit under this subdivision shall be equal to 60 percent of the federal poverty guidelines\" (https://www.gc.nh.gov/rsa/html/xii/167/167-mrg.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 131, id fr_nh_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 489 (fr_nh_tanf_income_gross)"
+    }
+  ]
+}

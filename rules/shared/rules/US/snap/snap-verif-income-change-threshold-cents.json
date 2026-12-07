@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.verif.income-change-threshold-cents",
+  "former_ids": [
+    "snap.verif.income_change_threshold_cents"
+  ],
+  "title": "Income change that must be verified at recertification or mid-certification when the source is unchanged: more than this amount",
+  "statement": "Income change that must be verified at recertification or mid-certification when the source is unchanged: more than this amount",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 5000,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2",
+          "role": "sets",
+          "quote": "At recertification the State agency shall verify a change in income if the source has changed or the amount has changed by more than $50.",
+          "quote_sha256": "3fb4a14a3d997285ab4f043fbdb4811d25ef22e29543487d90dac2b59ff3e3ad"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Income change that must be verified at recertification or mid-certification when the source is unchanged: more than this amount",
+      "notes": "The State does not verify income if the source is unchanged and the amount is unchanged or changed by $50 or less, unless the information is incomplete, inaccurate, inconsistent or outdated. Same $50 for changes reported during the certification period (273.2(f)(8)(ii)). Pinpoint paragraph not confirmed; section-level cite."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 139, id snap.verif.income_change_threshold_cents"
+    }
+  ]
+}

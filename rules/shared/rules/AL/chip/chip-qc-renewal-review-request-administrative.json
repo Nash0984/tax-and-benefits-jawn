@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.qc.renewal.review-request.administrative",
+  "former_ids": [
+    "chip.qc.renewal.review_request.administrative"
+  ],
+  "title": "Written administrative review request received within 10 days of the informal decision",
+  "statement": "Written administrative review request received within 10 days of the informal decision",
+  "program": "chip",
+  "jurisdiction": "AL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "chip_review_path",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "days_since_prior_decision",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "written_request",
+      "unit": "see facts.json"
+    }
+  ],
+  "authority": {
+    "type": "option"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-06-03"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "chip_review_path"
+                },
+                "program_specific"
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "days_since_prior_decision"
+                },
+                0
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "days_since_prior_decision"
+                },
+                10
+              ]
+            },
+            {
+              "fact": "written_request"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS-approved Alabama CHIP State Plan, AL-25-0033-NPP / AL-25-0033-NPPR, § 12.1",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+          "quote": "A written request for Administrative Review must be received within ten days of the final decision from the Informal Review.",
+          "quote_sha256": "7e401e3f234db0966b65e2ed5f71dedf4526befcd4041dae57c6d0ff55d87c69"
+        },
+        {
+          "citation": "AL-25-0033-NPP / AL-25-0033-NPPR, Alabama CHIP State Plan § 12.1, pp. 12–13",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "cms-chip-al-25-0033-npp-section-12-1",
+          "document_type": "state_plan",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Selects program-specific review and sets the sequence and deadlines for ALL Kids eligibility and enrollment review requests.",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+          "document_sha256": "80446b5ca7c675b576a52ae84edbbbf84d57fd2816db90661b6b02f78bd1ac0d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Written administrative review request received within 10 days of the informal decision",
+      "notes": "Standard request only. Use the actual decision date from the immediately preceding stage and the request date specified in the source. Does not rule on exceptions, expedited review, the merits, or whether coverage must continue."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 31, id chip.qc.renewal.review_request.administrative"
+    }
+  ]
+}

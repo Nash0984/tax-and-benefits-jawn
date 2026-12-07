@@ -1,0 +1,133 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.rate.adjusted-overpayment-rate",
+  "former_ids": [
+    "qc.rate.adjusted_overpayment_rate"
+  ],
+  "title": "Adjusted regressed overpayment rate r1'' = r1' + 2(1 - C) S1 (r1'' = r1' if sample fully completed)",
+  "statement": "Adjusted regressed overpayment rate r1'' = r1' + 2(1 - C) S1 (r1'' = r1' if sample fully completed)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "percent",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.C_completion_decimal",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.S1_overpayment_std_error",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.r1_regressed_overpayment_rate",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.sample_completion_pct",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "v.sample_completion_pct"
+                },
+                {
+                  "ref": "qc.rate.completion_adjust_threshold"
+                }
+              ]
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "fact": "v.r1_regressed_overpayment_rate"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    2,
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            1,
+                            {
+                              "fact": "v.C_completion_decimal"
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "v.S1_overpayment_std_error"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "v.r1_regressed_overpayment_rate"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(b)(2)(iii)(A)",
+          "role": "sets",
+          "quote": "r 1 ″ = r 1 ′ + 2(1− C ) S 1",
+          "quote_sha256": "859844043950ef378323ccd882beb255c9d53a4b57ef66cfa7f64e04dd135ff4"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Adjusted regressed overpayment rate r1'' = r1' + 2(1 - C) S1 (r1'' = r1' if sample fully completed)",
+      "notes": "Rates and standard error in percent units (6 = 6%, consistent with snap.qc.liability.*); C as a decimal fraction. The adjustment applies only when completion is below 98 percent; at full completion the regressed rate is used unchanged."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 11, id qc.rate.adjusted_overpayment_rate"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.va-tanf-earned-income-disregard",
+  "former_ids": [
+    "ontology.va_tanf_earned_income_disregard"
+  ],
+  "title": "Virginia VIEW earned income disregard: $90 plus 30% of earned income is disregarded for households with earned income during the first 12 months of employment",
+  "statement": "Virginia VIEW earned income disregard: $90 plus 30% of earned income is disregarded for households with earned income during the first 12 months of employment",
+  "program": "tanf",
+  "jurisdiction": "VA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countable_earned_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "countable_earned_income"
+            },
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "earned_income"
+                    },
+                    90
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "fact": "earned_income"
+                    },
+                    0.3
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "22 VAC 40-295-70; 42 USC 602(a)(7)",
+          "role": "sets",
+          "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Virginia VIEW earned income disregard: $90 plus 30% of earned income is disregarded for households with earned income during the first 12 months of employment",
+      "notes": "Virginia VIEW earned income disregard: $90 plus 30% of earned income is disregarded for households with earned income during the first 12 months of employment Decides: tanf_va_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Standard deduction by unit size ($198 for 2) plus 20% of the remainder; VIEW participants keep eligibility up to 100% FPL for 24 months (enhanced disregard). Quote: \"3. Standard Deduction - A standard deduction is subtracted from the gross earned income for the assistance unit whose income is not otherwise exempt. ... 4. 20% Deduction of the Remaining Earned Income - After applying the disregards in items 1-3, deduct 20% of the remaining earned income\" (https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 204, id ontology.va_tanf_earned_income_disregard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 232 (va_tanf_earned_income_disregard)"
+    }
+  ]
+}

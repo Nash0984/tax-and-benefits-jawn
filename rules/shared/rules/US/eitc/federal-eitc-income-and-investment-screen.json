@@ -1,0 +1,583 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.eitc.income-and-investment-screen",
+  "former_ids": [
+    "federal.eitc.income_and_investment_screen"
+  ],
+  "title": "EITC income and investment limits, tax year 2027",
+  "description": "Checks only the IRS adjusted-gross-income and investment-income limits. It does not decide full EITC eligibility or calculate the credit.",
+  "statement": "Checks only the IRS adjusted-gross-income and investment-income limits. It does not decide full EITC eligibility or calculate the credit.",
+  "program": "eitc",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "adjustedGrossIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "investmentIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "marriedFilingJointly",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "qualifyingChildrenCount",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-01-01",
+        "to": "2023-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "qualifyingChildrenCount"
+                },
+                0
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "adjustedGrossIncomeCents"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "fact": "marriedFilingJointly"
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "federal.eitc.agi_limit.joint",
+                      "key": {
+                        "fact": "qualifyingChildrenCount"
+                      },
+                      "clamp": 3
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "federal.eitc.agi_limit.nonjoint",
+                      "key": {
+                        "fact": "qualifyingChildrenCount"
+                      },
+                      "clamp": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "investmentIncomeCents"
+                },
+                {
+                  "ref": "federal.eitc.investment_income_limit"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2023",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables",
+          "quote": "Tax year 2023 EITC table values. This check covers only adjusted gross income and investment income limits.",
+          "quote_sha256": "53f25ead517b9c3dd474632f47d6597fe41c78c5dd052e883fe18497f9d4630b"
+        },
+        {
+          "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2023",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "irs-eitc-table-ty2023",
+          "document_type": "table",
+          "retrieved_at": "2026-12-04",
+          "reviewed_by": "Graham O'Neill, approved 2026-12-05",
+          "role_note": "The IRS table publishes the annual federal EITC income and investment limits.",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05",
+        "verified_at": "2026-12-04"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-12-05",
+        "at": "2026-12-04",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "EITC income and investment limits, tax year 2023",
+      "notes": "A threshold screen only. Filing status selection, earned income, qualifying-child tests, age, residency, SSN, and other statutory requirements remain separate."
+    },
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "qualifyingChildrenCount"
+                },
+                0
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "adjustedGrossIncomeCents"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "fact": "marriedFilingJointly"
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "federal.eitc.agi_limit.joint",
+                      "key": {
+                        "fact": "qualifyingChildrenCount"
+                      },
+                      "clamp": 3
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "federal.eitc.agi_limit.nonjoint",
+                      "key": {
+                        "fact": "qualifyingChildrenCount"
+                      },
+                      "clamp": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "investmentIncomeCents"
+                },
+                {
+                  "ref": "federal.eitc.investment_income_limit"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2024",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables",
+          "quote": "Tax year 2024 EITC table values. This check covers only adjusted gross income and investment income limits.",
+          "quote_sha256": "56fdc3126ac0c8ed91e730bbfcb1ce88b1ffe7d540f75f7d2876dfc5ed9421f6"
+        },
+        {
+          "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2024",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "irs-eitc-table-ty2024",
+          "document_type": "table",
+          "retrieved_at": "2026-12-04",
+          "reviewed_by": "Graham O'Neill, approved 2026-12-05",
+          "role_note": "The IRS table publishes the annual federal EITC income and investment limits.",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05",
+        "verified_at": "2026-12-04"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-12-05",
+        "at": "2026-12-04",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "EITC income and investment limits, tax year 2024",
+      "notes": "A threshold screen only. Filing status selection, earned income, qualifying-child tests, age, residency, SSN, and other statutory requirements remain separate."
+    },
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "qualifyingChildrenCount"
+                },
+                0
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "adjustedGrossIncomeCents"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "fact": "marriedFilingJointly"
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "federal.eitc.agi_limit.joint",
+                      "key": {
+                        "fact": "qualifyingChildrenCount"
+                      },
+                      "clamp": 3
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "federal.eitc.agi_limit.nonjoint",
+                      "key": {
+                        "fact": "qualifyingChildrenCount"
+                      },
+                      "clamp": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "investmentIncomeCents"
+                },
+                {
+                  "ref": "federal.eitc.investment_income_limit"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2025",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables",
+          "quote": "Tax year 2025 EITC table values. This check covers only adjusted gross income and investment income limits.",
+          "quote_sha256": "6343b17b8d7b203373ab7676511e337c628d265ae03127664dbd0e9f6bb0765e"
+        },
+        {
+          "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2025",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "irs-eitc-table-ty2025",
+          "document_type": "table",
+          "retrieved_at": "2026-12-04",
+          "reviewed_by": "Graham O'Neill, approved 2026-12-05",
+          "role_note": "The IRS table publishes the annual federal EITC income and investment limits.",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05",
+        "verified_at": "2026-12-04"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-12-05",
+        "at": "2026-12-04",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "EITC income and investment limits, tax year 2025",
+      "notes": "A threshold screen only. Filing status selection, earned income, qualifying-child tests, age, residency, SSN, and other statutory requirements remain separate."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "qualifyingChildrenCount"
+                },
+                0
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "adjustedGrossIncomeCents"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "fact": "marriedFilingJointly"
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "federal.eitc.agi_limit.joint",
+                      "key": {
+                        "fact": "qualifyingChildrenCount"
+                      },
+                      "clamp": 3
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "federal.eitc.agi_limit.nonjoint",
+                      "key": {
+                        "fact": "qualifyingChildrenCount"
+                      },
+                      "clamp": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "investmentIncomeCents"
+                },
+                {
+                  "ref": "federal.eitc.investment_income_limit"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2026",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables",
+          "quote": "Tax year 2026 EITC table values. This check covers only adjusted gross income and investment income limits.",
+          "quote_sha256": "87854a6c08ef2d77fc88bf0c52a250c5c86ee1a39a930a6827de48ad777d7bd6"
+        },
+        {
+          "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2026",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "irs-eitc-table-ty2026",
+          "document_type": "table",
+          "retrieved_at": "2026-12-04",
+          "reviewed_by": "Graham O'Neill, approved 2026-12-05",
+          "role_note": "The IRS table publishes the annual federal EITC income and investment limits.",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05",
+        "verified_at": "2026-12-04"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-12-05",
+        "at": "2026-12-04",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "EITC income and investment limits, tax year 2026",
+      "notes": "A threshold screen only. Filing status selection, earned income, qualifying-child tests, age, residency, SSN, and other statutory requirements remain separate."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "qualifyingChildrenCount"
+                },
+                0
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "adjustedGrossIncomeCents"
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "fact": "marriedFilingJointly"
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "federal.eitc.agi_limit.joint",
+                      "key": {
+                        "fact": "qualifyingChildrenCount"
+                      },
+                      "clamp": 3
+                    },
+                    {
+                      "op": "lookup",
+                      "table": "federal.eitc.agi_limit.nonjoint",
+                      "key": {
+                        "fact": "qualifyingChildrenCount"
+                      },
+                      "clamp": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "investmentIncomeCents"
+                },
+                {
+                  "ref": "federal.eitc.investment_income_limit"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Internal Revenue Service, Revenue Procedure 2026-35, section 3.06 (Earned Income Credit), tax year 2027",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "quote": "Tax year 2027 EITC table values. This check covers only adjusted gross income and investment income limits.",
+          "quote_sha256": "b082b5add10799409d74ec38dfa367b0e5703c8814c401f661c6c472ba99445f"
+        },
+        {
+          "citation": "Internal Revenue Service, Revenue Procedure 2026-35, section 3.06 (Earned Income Credit), tax year 2027",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "irs-eitc-table-ty2027",
+          "document_type": "table",
+          "retrieved_at": "2026-12-05",
+          "reviewed_by": "Graham O'Neill, approved 2026-12-05",
+          "role_note": "The IRS table publishes the annual federal EITC income and investment limits.",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05",
+        "verified_at": "2026-12-05"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-12-05",
+        "at": "2026-12-05",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "EITC income and investment limits, tax year 2027",
+      "notes": "A threshold screen only. Filing status selection, earned income, qualifying-child tests, age, residency, SSN, and other statutory requirements remain separate."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/federal-eitc.json",
+      "locator": "record 4, id federal.eitc.income_and_investment_screen"
+    },
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/federal-eitc.json",
+      "locator": "record 9, id federal.eitc.income_and_investment_screen"
+    },
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/federal-eitc.json",
+      "locator": "record 14, id federal.eitc.income_and_investment_screen"
+    },
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/federal-eitc.json",
+      "locator": "record 19, id federal.eitc.income_and_investment_screen"
+    },
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/federal-eitc.json",
+      "locator": "record 24, id federal.eitc.income_and_investment_screen"
+    },
+    {
+      "repository": "Internal Revenue Service",
+      "path": "irs.eitc.tables",
+      "locator": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+    },
+    {
+      "repository": "Internal Revenue Service",
+      "path": "irs.eitc.tables",
+      "locator": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+    },
+    {
+      "repository": "Internal Revenue Service",
+      "path": "irs.eitc.tables",
+      "locator": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+    },
+    {
+      "repository": "Internal Revenue Service",
+      "path": "irs.eitc.tables",
+      "locator": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+    },
+    {
+      "repository": "Internal Revenue Service",
+      "path": "irs.revproc.2026-35",
+      "locator": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+    }
+  ]
+}

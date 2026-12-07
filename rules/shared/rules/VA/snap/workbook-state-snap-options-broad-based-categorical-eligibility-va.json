@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.state-snap-options.broad-based-categorical-eligibility.va",
+  "former_ids": [
+    "workbook.state_snap_options.broad_based_categorical_eligibility.va"
+  ],
+  "title": "Virginia SNAP hasBbce",
+  "statement": "Virginia SNAP hasBbce",
+  "program": "snap",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "22VAC40-295-40; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Virginia | All households are eligible (brochure) | No limit on assets | 200%",
+          "quote_sha256": "9dbc8dfa177cc7aa1b0c5af4c1b6a8ab25e05570d231646b9eb32a10886cb821"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Virginia SNAP hasBbce",
+      "notes": "notes: Virginia uses Broad-Based Cat-El at 200% FPL. DSS administers SNAP. HC varies by HH size ($375/1-3p, $476/4+p); heatingCoolingCents uses 4+ tier. No basic SUA tier (suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 306, id workbook.state_snap_options.broad_based_categorical_eligibility.va"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State SNAP Options",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_snap_options",
+      "locator": "row 7, column hasBbce"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.amount",
+  "former_ids": [
+    "qc.amount"
+  ],
+  "title": "Variance amount",
+  "description": "Absolute difference, or the full allotment when one side is ineligible",
+  "statement": "Absolute difference, or the full allotment when one side is ineligible",
+  "program": "snap-qc",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "a_allot",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "a_elig",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "b_allot",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "b_elig",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "a_elig"
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "b_elig"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "a_allot"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "a_elig"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "b_elig"
+                    }
+                  ]
+                },
+                {
+                  "fact": "b_allot"
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "a_allot"
+                        },
+                        {
+                          "fact": "b_allot"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "b_allot"
+                        },
+                        {
+                          "fact": "a_allot"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380-1 (OMB 0584-0299), Item 10 (stored copy; see governing sources)",
+          "role": "sets",
+          "quote": "For ineligible errors, enter the full amount of the error.",
+          "quote_sha256": "0ee2e036eebb0cea9903564ed20abf1b9b8ab14a3d03b4fd9e184b9226672009"
+        },
+        {
+          "citation": "FNS-380-1 (OMB 0584-0299)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-1-schedule",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-10",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380-1 Quality Control Review Schedule with instructions sets the procedure recorded in this rule (Variance amount)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "93f611bd5d871dd2ed2d9552f5f5445b5fd6a7fa45eb26bbd7fb7c3ae3b9902e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance amount"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 65, id qc.amount"
+    }
+  ]
+}

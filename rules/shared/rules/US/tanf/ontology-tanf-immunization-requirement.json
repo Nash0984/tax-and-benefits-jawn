@@ -1,0 +1,99 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-immunization-requirement",
+  "former_ids": [
+    "ontology.tanf_immunization_requirement"
+  ],
+  "title": "A state may require that children in TANF families be appropriately immunized as a condition of receiving assistance",
+  "statement": "A state may require that children in TANF families be appropriately immunized as a condition of receiving assistance",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "child_immunized",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "state_requires_immunization",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_immunization_met",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "state_requires_immunization"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "child_immunized"
+                    }
+                  ]
+                },
+                {
+                  "fact": "tanf_immunization_met"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 608(a)(3)",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0408.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "A state may require that children in TANF families be appropriately immunized as a condition of receiving assistance",
+      "notes": "A state may require that children in TANF families be appropriately immunized as a condition of receiving assistance Decides: tanf_immunization_met. Modality: permission; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 42 USC 608(a)(3) is the assignment of child support rights; immunization appears only in 608(b)(2)(A)(ii) as an optional item in an individual responsibility plan. Quote: \"No assistance for families not assigning certain support rights to the state. - A State to which a grant is made under section 403 shall require, as a condition of paying assistance to a family ...\" (https://www.ssa.gov/OP_Home/ssact/title04/0408.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 173, id ontology.tanf_immunization_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 53 (tanf_immunization_requirement)"
+    }
+  ]
+}

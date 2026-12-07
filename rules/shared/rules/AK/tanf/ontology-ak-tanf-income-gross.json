@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ak-tanf-income-gross",
+  "former_ids": [
+    "ontology.ak_tanf_income_gross"
+  ],
+  "title": "Alaska ATAP gross monthly income must not exceed the payment standard for the household size per 7 AAC 45.010. Alaska FPL thresholds are higher than continental U.S.",
+  "statement": "Alaska ATAP gross monthly income must not exceed the payment standard for the household size per 7 AAC 45.010. Alaska FPL thresholds are higher than continental U.S.",
+  "program": "tanf",
+  "jurisdiction": "AK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "grossMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_ak_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "grossMonthlyIncome"
+                    },
+                    {
+                      "fact": "tanfPaymentStandard"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_ak_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 AAC 45.010; AS 47.27.005; 45 CFR 260.30",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Alaska ATAP gross monthly income must not exceed the payment standard for the household size per 7 AAC 45.010. Alaska FPL thresholds are higher than continental U.S.",
+      "notes": "Alaska ATAP gross monthly income must not exceed the payment standard for the household size per 7 AAC 45.010. Alaska FPL thresholds are higher than continental U.S. Decides: tanf_ak_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross income at or below the 185% standard; countable income at or below the need standard (e.g., $3,975 gross, $2,149 need, $923 max payment for 3). Quote: \"* Assistance Unit Size | | 185% Standard | Need Standard | Maximum Payment * One Caretaker Relative | Two-Parent Family * 2 | 3 | $ 3,529 | $ 1,908 | $ 821 * 3 | 4 | 3,975 | 2,149 | 923\" (http://dpaweb.hss.state.ak.us/manuals/ta/addenda/addendum_2_-_program_standards.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 289, id ontology.ak_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 439 (ak_tanf_income_gross)"
+    }
+  ]
+}

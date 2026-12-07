@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.abawd.good-cause-temporary-absence",
+  "former_ids": [
+    "snap.abawd.good_cause_temporary_absence"
+  ],
+  "title": "Hours missed for good cause (illness, ill household member, household emergency, no transportation) count as met when the absence is temporary",
+  "statement": "Hours missed for good cause (illness, ill household member, household emergency, no transportation) count as met when the absence is temporary",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "abawd_absence_temporary",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "abawd_missed_hours_good_cause",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "abawd_would_have_met_requirement",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "abawd_would_have_met_requirement"
+            },
+            {
+              "fact": "abawd_missed_hours_good_cause"
+            },
+            {
+              "fact": "abawd_absence_temporary"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.24(b)(2)",
+          "role": "sets",
+          "quote": "the individual shall be considered to have fulfilled the work requirement if the absence from work, the work program, or the workfare program is temporary",
+          "quote_sha256": "67072287a9ad26cf49bfc1e882baf7cce3342c20759025f783a89ba1e3c2de10"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Hours missed for good cause (illness, ill household member, household emergency, no transportation) count as met when the absence is temporary",
+      "notes": "Good cause under 273.7(i) for mandatory E&T carries over, except 273.7(i)(4) good cause, which excuses only E&T participation and not the work requirement."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 121, id snap.abawd.good_cause_temporary_absence"
+    }
+  ]
+}

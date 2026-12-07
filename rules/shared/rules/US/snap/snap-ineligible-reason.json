@@ -1,0 +1,99 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.ineligible-reason",
+  "former_ids": [
+    "snap.ineligible_reason"
+  ],
+  "title": "Reason ineligible",
+  "description": "First failing test, in order",
+  "statement": "First failing test, in order",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "ref": "snap.gross_fail"
+            },
+            "Gross income (line 9) exceeds limit (line 10)",
+            {
+              "op": "if",
+              "args": [
+                {
+                  "ref": "snap.net_fail"
+                },
+                "Net income (line 30) exceeds limit (line 31)",
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "ref": "snap.eligible"
+                        }
+                      ]
+                    },
+                    "Allotment computes to $0",
+                    ""
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 computation sheet, Handbook 310 (lines 1-34)",
+          "role": "sets",
+          "quote": "10. Enter appropriate gross income eligibility limit. Go to line 11 only if: - line 9 is less than or equal to line 10",
+          "quote_sha256": "0bbb89dc7583bc76462758fc753a7638c687aa54b30d57bab64faab7783d4e64"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-30",
+          "role_note": "The FNS-380 lines 9 and 10 set the gross income test, and lines 30 and 31 set the net income test, that the reason text names.",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
+        "verified_at": "2026-11-30"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
+        "at": "2026-11-30",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Reason ineligible",
+      "notes": "Tier 2: Display text naming the first failing test. Not a quoted rule."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 63, id snap.ineligible_reason"
+    }
+  ]
+}

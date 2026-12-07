@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-dc-liheap-60smi",
+  "former_ids": [
+    "fr_dc_liheap_60smi"
+  ],
+  "title": "DC LIHEAP Income Test - 60% State Median Income (D.C. Code Sec. 8-1771.01)",
+  "statement": "DC LIHEAP Income Test - 60% State Median Income (D.C. Code Sec. 8-1771.01)",
+  "program": "liheap",
+  "jurisdiction": "DC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "grossIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smiMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "grossIncomeCents"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "smiMonthlyCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "D.C. Code Sec. 8-1771.01; DC DHCD LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/profiles/DC.htm",
+          "quote": "LIHEAP Income Eligibility Level Heating, Cooling, Crisis, & Weatherization: 60% State Median Income",
+          "quote_sha256": "5d93b888a087f494ea357bfabfae1e7b0e680de11015545df0512696116c6235"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DC LIHEAP Income Test - 60% State Median Income (D.C. Code Sec. 8-1771.01)",
+      "notes": "District of Columbia Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 DC State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. Sec. 8624(b)(2)); DC has adopted the 60% SMI alternative per D.C. Code Sec. 8-1771.01 and the DC DHCD LIHEAP State Plan CY2025. DC SMI is the highest of all JAWN-configured jurisdictions - approximately 85% above the national CCDF baseline (see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_DC). The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 24, id fr_dc_liheap_60smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 336 (fr_dc_liheap_60smi)"
+    }
+  ]
+}

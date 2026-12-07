@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.tax-yctc-agi-ceiling-cents.ca",
+  "former_ids": [
+    "workbook.yaml.tax_yctc_agi_ceiling_cents.ca"
+  ],
+  "title": "California Young Child Tax Credit AGI ceiling, tax year 2024",
+  "statement": "California Young Child Tax Credit AGI ceiling, tax year 2024",
+  "program": "policy-parameters",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "value": 3113700,
+      "legal_basis": [
+        {
+          "citation": "jurisdictionEitcTables.ts",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "California Young Child Tax Credit AGI ceiling, tax year 2024",
+      "notes": "Depends on the CalEITC value (Q-042). Labeled as statutory constants in source; no evidence captured. Detail: Set equal to the CalEITC ceiling in code.. Proof task, 2026-12-06: the source differs. Source: $31,950. Quote: \"If your federal AGI exceeds $31,950, check the box on line 23b and stop here, you do not qualify for the credit. ... the credit amount phases out as earned income exceeds the threshold amount of $26,626, and completely phases out at $31,951.\" (https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/policy-parameters.json",
+      "locator": "record 256, id workbook.yaml.tax_yctc_agi_ceiling_cents.ca"
+    },
+    {
+      "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+      "path": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+      "locator": "row 39 (ca.tax_yctc.agi_ceiling_cents)"
+    }
+  ]
+}

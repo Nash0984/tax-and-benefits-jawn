@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.de.homeless-shelter-deduction",
+  "former_ids": [
+    "snap.state.de.homeless_shelter_deduction"
+  ],
+  "title": "Delaware regulation: homeless shelter deduction as printed",
+  "statement": "Delaware regulation: homeless shelter deduction as printed",
+  "program": "snap",
+  "jurisdiction": "DE",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "bounded_by": "snap.param.homeless-ded",
+  "versions": [
+    {
+      "effective": {
+        "from": "2010-05-10"
+      },
+      "status": "retired",
+      "value": 14300,
+      "legal_basis": [
+        {
+          "citation": "DSSM 9060(E)",
+          "role": "sets",
+          "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+          "quote": "homeless shelter deduction of one hundred forty-three dollars ($143.00)",
+          "quote_sha256": "2f82a201515024b5e03b33cd1ca2068594ac98568953948f73d98d5221861aed"
+        },
+        {
+          "citation": "DSSM 9000",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "de-dssm-9000",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+          "role_note": "The State manual prints a fixed homeless shelter deduction",
+          "url": "https://regulations.delaware.gov/AdminCode/title16/Department%20of%20Health%20and%20Social%20Services/Division%20of%20Social%20Services/Delaware%20Social%20Services%20Manual/9000.shtml",
+          "document_sha256": "4c4a8d517aba0b1df906cf0f73dda99401038ece727f2a328bd58c0ebd6d8927"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29; text read from regulations.delaware.gov 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Delaware regulation: homeless shelter deduction as printed",
+      "notes": "The 2004-07-01 date used before was wrong: it came from an unrelated order (8 DE Reg 113, certification period length, effective 2004-07-10). Adopted as new policy by Final Order #10-12, 13 DE Reg 1464, 'final effective May 10, 2010', and re-adopted unchanged by Final Order #14-36, 18 DE Reg 231, effective 2014-09-10. The printed $143 is below the FNS-indexed amount ($198.99 FFY2026), so which figure Delaware pays is unverified. CONFLICT, not used by the engine (status draft). The federal homeless shelter deduction is held separately (snap.param.homeless_ded) and is adjusted each year. Retired 2026-12-05: Delaware uses the higher federal figure held in snap.param.homeless_ded, which the engine reads. The printed figure stays here as evidence of what the manual says. Approved by Graham O'Neill 2026-12-05 (rule-change approval given in session)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-de.json",
+      "locator": "record 7, id snap.state.de.homeless_shelter_deduction"
+    }
+  ]
+}

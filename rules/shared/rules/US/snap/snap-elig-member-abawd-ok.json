@@ -1,0 +1,97 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.member.abawd-ok",
+  "former_ids": [
+    "snap.elig.member.abawd_ok"
+  ],
+  "title": "Individual has not used up the ABAWD time limit",
+  "statement": "Individual has not used up the ABAWD time limit",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.countable_months_in_window",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.meets_abawd_work_or_program",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "ref": "snap.elig.member.abawd_exempt"
+            },
+            {
+              "fact": "m.meets_abawd_work_or_program"
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "m.countable_months_in_window"
+                },
+                {
+                  "ref": "snap.abawd.countable_months"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2015(o)(2)",
+          "role": "sets",
+          "quote": "during the preceding 36-month period, the individual received supplemental nutrition assistance program benefits for not less than 3 months",
+          "quote_sha256": "3c044e2fa9b283375a83d8962db933a41c35730be2496ab23d2a62604144ec56"
+        },
+        {
+          "citation": "7 U.S.C. 2015",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2015",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2015, Eligibility disqualifications sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+          "document_sha256": "f7fdf210a04d340ec21c906329818aad60c4b5f829270c94e6661297774fd17a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Individual has not used up the ABAWD time limit",
+      "notes": "countable_months_in_window is the count of months in the preceding 36 where benefits were received without working or participating 20 hours, without an exception, and not under a (o)(2)(D) month. Start date is enactment because the exceptions changed then; the 3-in-36 rule itself is older."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 17, id snap.elig.member.abawd_ok"
+    }
+  ]
+}

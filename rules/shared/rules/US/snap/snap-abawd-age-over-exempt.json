@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.abawd.age-over-exempt",
+  "former_ids": [
+    "snap.abawd.age_over_exempt"
+  ],
+  "title": "ABAWD work requirement does not apply above this age",
+  "statement": "ABAWD work requirement does not apply above this age",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "count",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "status": "active",
+      "value": 64,
+      "legal_basis": [
+        {
+          "citation": "FNS SNAP Provisions of the OBBB Act of 2025: ABAWD Exceptions - Implementation Memorandum (2025-10-03)",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-abawd-exceptions-implementation.pdf",
+          "quote": "The OBBB increases the age of those subject to the time limit to age 64.",
+          "quote_sha256": "920f2aaf81d1d7c18ff6c8913f5aa728974c5fd0e0f3c023e6a4c2bd75235a5f"
+        },
+        {
+          "citation": "FNS SNAP Provisions of the OBBB Act of 2025: ABAWD Exceptions - Implementation Memorandum (2025-10-03)",
+          "role": "changes",
+          "role_detail": "adds_or_changes_requirement",
+          "document_id": "fna-snap-obbb-abawd-exceptions-memo-2025-10-03",
+          "document_type": "memo",
+          "retrieved_at": "2026-11-08",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on an online read; the stored copy with this sha256 was added 2026-11-08",
+          "role_note": "The FNS implementation memo states the changed ABAWD exceptions recorded in this rule",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-abawd-exceptions-implementation.pdf",
+          "document_sha256": "76be3ef5148bca0ced113e1bb3d96d5ef928840de97ce45ea63f70b33510e427"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on an online read; the stored copy with this sha256 was added 2026-11-08",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on an online read; the stored copy with this sha256 was added 2026-11-08",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "ABAWD work requirement does not apply above this age",
+      "notes": "Changed from 65 after reading the FNS implementation memo (through a fetch summary, not a stored copy): the time limit applies to ages 18-64, so a 65-year-old is excepted. The statute text stored in usc-7-2015 reads \"over 65\"; the two disagree for age 65 only. Tier 3 until the memo is stored; the earlier tier 1 version followed the statute text. An individual is exempt when age is greater than this value. Corroborated independently by the Axiom Foundation corpus changelog (18-64 subject, 65+ excepted). Read online 2026-10-12 through a fetch tool; no stored copy of the document, so the quoted passage is not matched against a file."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 14, id snap.abawd.age_over_exempt"
+    }
+  ]
+}

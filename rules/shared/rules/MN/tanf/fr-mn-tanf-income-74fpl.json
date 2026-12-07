@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-mn-tanf-income-74fpl",
+  "former_ids": [
+    "fr_mn_tanf_income_74fpl"
+  ],
+  "title": "Minnesota MFIP - Income Screen (~74% FPL; Minn. Stat. Sec. 256J.24)",
+  "statement": "Minnesota MFIP - Income Screen (~74% FPL; Minn. Stat. Sec. 256J.24)",
+  "program": "tanf",
+  "jurisdiction": "MN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                74,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Minn. Stat. Sec. 256J.24 subd. 5; Minn. R. 9500.1010; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.revisor.mn.gov/statutes/2023/cite/256J/pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Minnesota MFIP - Income Screen (~74% FPL; Minn. Stat. Sec. 256J.24)",
+      "notes": "Minnesota MFIP income ceiling: gross monthly income must not exceed approximately 74% of the Federal Poverty Level per the Transitional Standard (Minn. Stat. Sec. 256J.24, subd. 5). MFIP is among the most generous TANF programs in the 35-jurisdiction set. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 74 x federalPovertyLevel. Workbook source file: mn.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Countable income minus earned income disregards must be below the family wage level (110% of the transitional standard; transitional standard for 3 is $1,430 cash plus food as of 1/1/2026, so about $1,573). Quote: \"To be eligible for MFIP, the assistance unit's countable income minus the earned income disregards in paragraph (a) and section 256P.03 must be below the family wage level according to section 256J.24, subdivision 7, for that size assistance unit. ... Subd. 7. Family wage level. The family wage leve\" (https://www.revisor.mn.gov/statutes/2023/cite/256J/pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 35, id fr_mn_tanf_income_74fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 235 (fr_mn_tanf_income_74fpl)"
+    }
+  ]
+}

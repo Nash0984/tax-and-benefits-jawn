@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-section8-income-50ami",
+  "former_ids": [
+    "fr_fed_section8_income_50ami"
+  ],
+  "title": "Section 8 HCV Income Test - 50% Area Median Income",
+  "statement": "Section 8 HCV Income Test - 50% Area Median Income",
+  "program": "section-8-housing-choice-voucher",
+  "agency": "Department of Housing and Urban Development",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "annualGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "areaMedianIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "annualGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                50,
+                {
+                  "fact": "areaMedianIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "24 CFR 982.201(b)(1)(ii); 42 U.S.C. Sec. 1437f(o)(4)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+          "quote": "Very low income family. A family whose annual income does not exceed 50 percent of the median family income for the area, as determined by HUD with adjustments for smaller and larger families...",
+          "quote_sha256": "b2f09627a5978793fde6e7940cb9711866f3505688d133992544eb063ac18a20"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Section 8 HCV Income Test - 50% Area Median Income",
+      "notes": "Housing Choice Voucher Program: household income must not exceed 50% of the area median income (AMI). HUD requires that 75% of all new admissions must be \"extremely low income\" (<=30% AMI) per 24 CFR 982.201(b)(2). Income limits are established annually by HUD and adjusted for household size. Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: section8Rules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/section-8-housing-choice-voucher.json",
+      "locator": "record 0, id fr_fed_section8_income_50ami"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 406 (fr_fed_section8_income_50ami)"
+    }
+  ]
+}

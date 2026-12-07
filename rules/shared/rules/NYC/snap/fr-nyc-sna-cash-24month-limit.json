@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nyc-sna-cash-24month-limit",
+  "former_ids": [
+    "fr_nyc_sna_cash_24month_limit"
+  ],
+  "title": "NYC Safety Net Assistance - 24-Month Cash Benefit Limit (NY SSL Secs. 157-165; 18 NYCRR Sec. 352.2)",
+  "statement": "NYC Safety Net Assistance - 24-Month Cash Benefit Limit (NY SSL Secs. 157-165; 18 NYCRR Sec. 352.2)",
+  "program": "snap",
+  "jurisdiction": "NYC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "snaCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "snaCountableMonths"
+            },
+            24
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NY SSL Secs. 157-165; NY SSL Sec. 62; 18 NYCRR Sec. 352.2; 18 NYCRR Part 352; OTDA 09-ADM-14",
+          "role": "sets",
+          "url": "https://www.nysenate.gov/legislation/laws/SOS/159",
+          "quote": "Persons eligible for safety net assistance because they are persons described in paragraph (b) or (d) of subdivision one of section one hundred fifty-eight of this title shall receive cash assistance, as defined in subdivision one of this section, for two years in a lifetime, whether or not consecutive...",
+          "quote_sha256": "bb3cd0b520bf8760e29b1a04e0c4092c41eac32893be563cc4243a25a18ba7e5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NYC Safety Net Assistance - 24-Month Cash Benefit Limit (NY SSL Secs. 157-165; 18 NYCRR Sec. 352.2)",
+      "notes": "NYC Safety Net Assistance (SNA) cash benefits are limited to 24 countable months over a lifetime, per 18 NYCRR Sec. 352.2. After exhausting the 24-month cash SNA limit, households transition to non-cash SNA - direct vendor payments for rent and utilities administered by NYC HRA - with no further time limit. SNA is 100% state-funded (NY SSL Sec. 157) and is NOT subject to the 60-month federal TANF lifetime limit (42 U.S.C. Sec. 608(a)(7)), which applies only to federally- funded assistance. NYC SNA replaces the TANF Family Assistance category for adults without dependent children and for families who have exhausted their 60-month Family Assistance (FA) entitlement. NYC HRA is the administering district; OTDA sets statewide SNA policy and hears fair hearings (OTDA 09-ADM-14). The Z3 assertion: snaCountableMonths <= 24 (integer comparison; dimensionless). Workbook source file: nyc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 70, id fr_nyc_sna_cash_24month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 276 (fr_nyc_sna_cash_24month_limit)"
+    }
+  ]
+}

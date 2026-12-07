@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-copay.50.copay-rate-pct.in",
+  "former_ids": [
+    "workbook.ccdf_copay.50.copay_rate_pct.in"
+  ],
+  "title": "CCDF copay rate for income up to 50%",
+  "statement": "CCDF copay rate for income up to 50%",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "IN",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 7,
+      "legal_basis": [
+        {
+          "citation": "470 IAC 3-4.7-6 - FSSA Carefinder sliding fee schedule FY2026",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CCDF copay rate for income up to 50%",
+      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 0% at or below 100% FPL; 5% to 19% of income above that (years 1-3). Quote: \"A copayment is defined as a weekly fee for child care based on the household's income, size, and the number of years on the program. The fee is determined using a sliding fee scale and applies to all families with household income over 100% of Federal Poverty Level (FPL).\" (https://www.in.gov/fssa/carefinder/files/CCDF-Policy-Manual.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 72, id workbook.ccdf_copay.50.copay_rate_pct.in"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CCDF Copay Schedule",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ccdf_copay_schedule",
+      "locator": "row 32, column copayRatePercent"
+    }
+  ]
+}

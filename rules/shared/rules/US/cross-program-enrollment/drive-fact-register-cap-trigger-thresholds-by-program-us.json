@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.cap-trigger-thresholds-by-program.us",
+  "former_ids": [
+    "drive.fact_register.cap_trigger_thresholds_by_program.us"
+  ],
+  "title": "CAP trigger thresholds by program",
+  "statement": "CAP trigger thresholds by program",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "SNAP: PER>=6.0% (7 CFR 275.16, $10k/case sanction) | Medicaid/CHIP: >3% eligibility error rate (CMS recoupment, SSA S1903(u)) | TANF: WPR below 50%/90% (45 CFR 261.50, penalty up to 5% of TANF grant) | LIHEAP: LPIWG targets, no statutory penalty threshold",
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.16; SSA S1903(u); 45 CFR 261.50",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-275.16"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CAP trigger thresholds by program",
+      "notes": "First place all four programs' CAP triggers compared side by side Kind of fact in the source: not_FY_specific (fixed regulatory thresholds, not COLA-indexed). Source document: PROGRAM_QC_GUIDE.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 7 CFR 275.16 sets corrective action at PER of 6 percent or greater and names no $10k per-case sanction; 45 CFR 261.50 TANF penalty is 5 percent base, rising 2 points per consecutive year, capped at 21 percent of adjusted SFAG (not \"up to 5%\").. Quote: \"(b) ... (1) Result from a payment error rate of 6 percent or greater ... || 45 CFR 261.50: (b)(1) If there was no penalty for the preceding fiscal year, the base penalty for the current fiscal year is five percent of the adjusted SFAG. (2) For each consecutive year that the State is subject to a pen\" (https://www.ecfr.gov/current/title-7/section-275.16). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cross-program-enrollment.json",
+      "locator": "record 36, id drive.fact_register.cap_trigger_thresholds_by_program.us"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 13"
+    }
+  ]
+}

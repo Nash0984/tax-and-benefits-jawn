@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nv-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_nv_tanf_lifetime_limit"
+  ],
+  "title": "Nevada POWER - 60-Month Federal Lifetime Limit (NRS Sec. 422.3965; 45 CFR 264.0(b)(1))",
+  "statement": "Nevada POWER - 60-Month Federal Lifetime Limit (NRS Sec. 422.3965; 45 CFR 264.0(b)(1))",
+  "program": "tanf",
+  "jurisdiction": "NV",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NRS Sec. 422.3965; NAC 422.350; 45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)",
+          "role": "sets",
+          "url": "https://dss.nv.gov/uploadedfiles/dwssnvgov/content/Home/Features/Eligibility_and_Payments/Chapter_A-2400.pdf",
+          "quote": "A household may not receive from Nevada or any other state more than 60 months of TANF cash benefits.",
+          "quote_sha256": "cbd6260b7b6af50f1e28b63ceadea08c40da9d8faf9cc6a4fd2fd55273860b66"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Nevada POWER - 60-Month Federal Lifetime Limit (NRS Sec. 422.3965; 45 CFR 264.0(b)(1))",
+      "notes": "Nevada POWER (Putting Opportunities and Work for Everyone to Reality) countable months of TANF-funded assistance must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)). NRS Sec. 422.3965 governs POWER eligibility and work requirements. Nevada DHHS/DWSS administers POWER under NAC 422.350. Nevada does not impose a shorter state-specific time limit beyond the federal 60-month ceiling. Workbook source file: nv.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 46, id fr_nv_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 264 (fr_nv_tanf_lifetime_limit)"
+    }
+  ]
+}

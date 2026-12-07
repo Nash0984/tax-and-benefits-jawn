@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.claims.lookback-months",
+  "former_ids": [
+    "snap.claims.lookback_months"
+  ],
+  "title": "Claim calculation lookback, non-IPV claims",
+  "statement": "Claim calculation lookback, non-IPV claims",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "months",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "value": 12,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.18 (Cornell LII mirror, read 2026-10-10: https://www.law.cornell.edu/cfr/text/7/273.18)",
+          "role": "sets",
+          "quote": "back to at least twelve months prior to when you become aware of the overpayment",
+          "quote_sha256": "b0f6d6b365afa09a7ee6bf0166cdd050a27c000ff091c3be2ef2e94c230367a8"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households states the requirement recorded in this rule (Claim calculation lookback, non-IPV claims)",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Claim calculation lookback, non-IPV claims",
+      "notes": "IPV claims go back to the month the act first occurred. JAWN's 3-year lookback is not in this text. Start date of the rule was not checked; the text was read as of 2026-10-10."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 0, id snap.claims.lookback_months"
+    }
+  ]
+}

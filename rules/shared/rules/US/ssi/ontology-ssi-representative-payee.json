@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ssi-representative-payee",
+  "former_ids": [
+    "ontology.ssi_representative_payee"
+  ],
+  "title": "If SSA determines that a beneficiary is incapable of managing or directing the management of benefits, a representative payee must be appointed to receive and manage benefits on behalf of the benefici",
+  "statement": "If SSA determines that a beneficiary is incapable of managing or directing the management of benefits, a representative payee must be appointed to receive and manage benefits on behalf of the benefici",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "capable_of_managing_benefits",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "representative_payee_assigned",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ssi_payee_requirement_met",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "capable_of_managing_benefits"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "representative_payee_assigned"
+                    }
+                  ]
+                },
+                {
+                  "fact": "ssi_payee_requirement_met"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.601",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.601",
+          "quote": "Generally, we appoint a representative payee if we have determined that the beneficiary is not able to manage or direct the management of benefit payments in his or her own interest.",
+          "quote_sha256": "aa3e78872e510482da6b2075adb087e178cb31c096bdf09dc1525e5d0e8e7442"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "If SSA determines that a beneficiary is incapable of managing or directing the management of benefits, a representative payee must be appointed to receive and manage benefits on behalf of the benefici",
+      "notes": "If SSA determines that a beneficiary is incapable of managing or directing the management of benefits, a representative payee must be appointed to receive and manage benefits on behalf of the beneficiary Decides: ssi_payee_requirement_met. Modality: obligation; domain: process. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 21, id ontology.ssi_representative_payee"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 68 (ssi_representative_payee)"
+    }
+  ]
+}

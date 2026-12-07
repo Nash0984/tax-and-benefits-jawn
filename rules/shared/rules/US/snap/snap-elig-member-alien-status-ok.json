@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.member.alien-status-ok",
+  "former_ids": [
+    "snap.elig.member.alien_status_ok"
+  ],
+  "title": "Individual is a citizen, national, or in a listed immigration status",
+  "statement": "Individual is a citizen, national, or in a listed immigration status",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.citizen_or_national",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.cofa_resident",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.cuban_haitian_entrant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.lawful_permanent_resident",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "m.citizen_or_national"
+            },
+            {
+              "fact": "m.lawful_permanent_resident"
+            },
+            {
+              "fact": "m.cuban_haitian_entrant"
+            },
+            {
+              "fact": "m.cofa_resident"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2015(f)(2), as amended by P.L. 119-21 sec. 10108",
+          "role": "sets",
+          "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association",
+          "quote_sha256": "0e3978ec016766f089af9cb25b8165124fffd75d4f02a1ec3f5eaeff259e56e6"
+        },
+        {
+          "citation": "7 U.S.C. 2015",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2015",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2015, Eligibility disqualifications sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+          "document_sha256": "f7fdf210a04d340ec21c906329818aad60c4b5f829270c94e6661297774fd17a"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR 273.4(a) still lists refugees, asylees and other qualified aliens; the statute as amended controls where it is narrower",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Individual is a citizen, national, or in a listed immigration status",
+      "notes": "The statute as amended by P.L. 119-21 limits eligibility to citizens or nationals, lawful permanent residents, Cuban and Haitian entrants, and Compact of Free Association residents. The stored 7 CFR 273.4 text lists more categories and has not been amended to match, so this rule follows the statute. The 5-year bar and 40-quarter rules in 273.4 are not modelled. Start date is enactment; FNS operative-date guidance is not stored."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 5, id snap.elig.member.alien_status_ok"
+    }
+  ]
+}

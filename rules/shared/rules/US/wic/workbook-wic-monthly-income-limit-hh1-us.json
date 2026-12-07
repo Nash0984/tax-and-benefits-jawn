@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.wic.monthly-income-limit.hh1.us",
+  "former_ids": [
+    "workbook.wic.monthly_income_limit.hh1.us"
+  ],
+  "title": "WIC monthly income limit, household of 1 (185% FPL), July 1, 2026 to June 30, 2027",
+  "statement": "WIC monthly income limit, household of 1 (185% FPL), July 1, 2026 to June 30, 2027",
+  "program": "wic",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-06-30"
+      },
+      "status": "active",
+      "value": 241300,
+      "legal_basis": [
+        {
+          "citation": "7 CFR Sec. 246.7(d)(1)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "WIC monthly income limit, household of 1 (185% FPL)",
+      "notes": "Formula: ceil(annualFPL x 1.85 / 12). Workbook source file: seedWicStateIncomeLimits.ts. Ends June 30, 2026, when the 2026-2027 WIC income guidelines take effect. Proof task, 2026-12-06: supports, quoting \"These guidelines are effective July 1, 2026.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": 246100,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, WIC Income Eligibility Guidelines 2026-2027, 91 FR 23050 (FR Doc. 2026-08323)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income",
+          "quote": "These guidelines are effective July 1, 2026.",
+          "quote_sha256": "7ee4d417e79f2dde8f1d1a6ace620dc06a7fcbc0cd01c83b8e6a26ed73ee0e0d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05",
+        "verified_at": "2026-12-05"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-05",
+        "reason": "FNS published the 2026-2027 WIC income eligibility guidelines, effective July 1, 2026."
+      },
+      "title": "WIC monthly income limit, household of 1 (185% FPL), July 1, 2026 to June 30, 2027",
+      "notes": "Changed on Graham's yes, 2026-12-05: the workbook has the 2025-2026 figure, $2,413. 91 FR 23050, income eligibility guidelines table, 48 contiguous States, household of 1, monthly, 185 percent: $2,461. Proof task, 2026-12-06: supports; also quoted at https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/wic.json",
+      "locator": "record 11, id workbook.wic.monthly_income_limit.hh1.us"
+    },
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/wic.json",
+      "locator": "record 12, id workbook.wic.monthly_income_limit.hh1.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+      "locator": "row 2"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+      "locator": "row 2"
+    }
+  ]
+}

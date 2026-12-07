@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.program-parameters.snap.income-variance-threshold-cents.cents.us",
+  "former_ids": [
+    "workbook.program_parameters.snap.income_variance_threshold_cents.cents.us"
+  ],
+  "title": "SNAP income_variance_threshold_cents",
+  "statement": "SNAP income_variance_threshold_cents",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-10-01"
+      },
+      "status": "active",
+      "value": 5000,
+      "legal_basis": [
+        {
+          "citation": "7 CFR Sec. 273.12(a)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.12"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP income_variance_threshold_cents",
+      "notes": "sourcePublication: FNS SNAP Certification Policy. Workbook source file: seedProgramParameters.ts. Proof task, 2026-12-06: the source differs. Source: $100 for unearned income and for earned income changes; $50 appears only for decreases that raise benefits (273.12(c)(1)(ii)). Quote: \"(A) A change of more than $100 in the amount of unearned income, except changes relating to public assistance (PA) or general assistance (GA)...\" (https://www.ecfr.gov/current/title-7/section-273.12). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 273, id workbook.program_parameters.snap.income_variance_threshold_cents.cents.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Parameters",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_parameters",
+      "locator": "row 5, column valueCents"
+    }
+  ]
+}

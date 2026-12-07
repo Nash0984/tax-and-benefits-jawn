@@ -1,0 +1,123 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.qc.renewal.ex-parte",
+  "former_ids": [
+    "chip.qc.renewal.ex_parte"
+  ],
+  "title": "Review available data before separate CHIP renewal contact",
+  "statement": "Review available data before separate CHIP renewal contact",
+  "program": "chip",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "could_renew_from_data",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "reliable_data_checked",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "renewed_without_contact",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "reliable_data_checked"
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "could_renew_from_data"
+                },
+                {
+                  "fact": "renewed_without_contact"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR §§ 457.343, 435.916(a)(2); CMS CIB, November 26, 2024",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.343",
+          "quote": "The renewal procedures described in § 435.916 of this chapter apply equally to the State in administering a separate CHIP",
+          "quote_sha256": "8eeb16442b25522d8d40511b5856268bd8d5ee59f487eb5a92622e71c6fd3c0e"
+        },
+        {
+          "citation": "42 CFR § 457.343",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "42cfr457-343",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Applies Medicaid renewal procedures with separate CHIP verification and notice provisions.",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.343",
+          "document_sha256": "a0b4f8621de2acdb4d53d7bcfcf63c5da69d8170ff1e485d16026ec43abc5d04"
+        },
+        {
+          "citation": "42 CFR § 435.916(a)(2)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "42cfr435-916",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Specifies the available-information renewal requirement incorporated by CHIP.",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "document_sha256": "5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
+        },
+        {
+          "citation": "CMS CIB, November 26, 2024",
+          "role": "explains",
+          "role_detail": "interprets_requirement",
+          "document_id": "cms-2024-11-26",
+          "document_type": "memo",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Explains individual-level ex parte renewal across both programs.",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11262024.pdf",
+          "document_sha256": "5d7f8f32647d7b079e2a980b78dcfd1d8083185f0544443ee7dcb72833d9c11b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Review available data before separate CHIP renewal contact",
+      "notes": "Applies to separate CHIP. Verification must follow CHIP's own rules. Not a check of cross-program screening or eligibility."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 1, id chip.qc.renewal.ex_parte"
+    }
+  ]
+}

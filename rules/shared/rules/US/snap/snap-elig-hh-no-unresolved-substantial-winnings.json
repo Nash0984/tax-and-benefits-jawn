@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.hh.no-unresolved-substantial-winnings",
+  "former_ids": [
+    "snap.elig.hh.no_unresolved_substantial_winnings"
+  ],
+  "title": "Household has not received substantial lottery or gambling winnings that still bar eligibility",
+  "statement": "Household has not received substantial lottery or gambling winnings that still bar eligibility",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh.substantial_winnings_bar_active",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "fact": "hh.substantial_winnings_bar_active"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2015(s)(1)",
+          "role": "sets",
+          "quote": "shall lose eligibility for benefits immediately upon receipt of the winnings",
+          "quote_sha256": "ab13e75c7e407025a173456be4d8ef4e715d2597d4958e7e8ec53f7df9717c5b"
+        },
+        {
+          "citation": "7 U.S.C. 2015",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2015",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2015, Eligibility disqualifications sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+          "document_sha256": "f7fdf210a04d340ec21c906329818aad60c4b5f829270c94e6661297774fd17a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Household has not received substantial lottery or gambling winnings that still bar eligibility",
+      "notes": "The bar lasts until the household meets the resource and income tests again (2015(s)(2)). The Secretary defines 'substantial'; the fact is supplied by the State's determination."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 49, id snap.elig.hh.no_unresolved_substantial_winnings"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-al-tanf-income-20fpl",
+  "former_ids": [
+    "fr_al_tanf_income_20fpl"
+  ],
+  "title": "Alabama TANF - Income Screen (~20% FPL; Ala. Admin. Code r. 660-X-2-.16)",
+  "statement": "Alabama TANF - Income Screen (~20% FPL; Ala. Admin. Code r. 660-X-2-.16)",
+  "program": "tanf",
+  "jurisdiction": "AL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                20,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Ala. Code Sec. 38-2-6; Ala. Admin. Code r. 660-X-2-.16; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://dhr.alabama.gov/wp-content/uploads/2022/04/Appendix-N-Sec-2-Public-Assistance-Payment-Manual.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Alabama TANF - Income Screen (~20% FPL; Ala. Admin. Code r. 660-X-2-.16)",
+      "notes": "Alabama TANF income ceiling: gross monthly income must not exceed approximately 20% of the Federal Poverty Level - among the most restrictive TANF income limits nationally. Payment amounts have been largely frozen since the 1990s. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 20 x federalPovertyLevel. Workbook source file: al.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Income after disregards (30% work expense, child care) must not exceed the payment standard; payment standard for 3 is $344/month (2024 TANF State Plan Attachment E), about 15% of the 2026 FPL for 3 ($2,277).. Quote: \"A family with income applying for or receiving assistance may receive and/or continue to receive aid if otherwise eligible only if the total family gross income of the assistance unit after allowable disregards and deductions does not exceed the payment standard for the applicable family size and th\" (https://dhr.alabama.gov/wp-content/uploads/2022/04/Appendix-N-Sec-2-Public-Assistance-Payment-Manual.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 1, id fr_al_tanf_income_20fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 5 (fr_al_tanf_income_20fpl)"
+    }
+  ]
+}

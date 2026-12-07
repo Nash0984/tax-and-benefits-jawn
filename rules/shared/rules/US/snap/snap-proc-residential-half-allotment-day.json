@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.proc.residential-half-allotment-day",
+  "former_ids": [
+    "snap.proc.residential_half_allotment_day"
+  ],
+  "title": "A DAA center or GLA may not obtain more than one-half of the household's allotment before this day of the month; a household leaving earlier keeps half",
+  "statement": "A DAA center or GLA may not obtain more than one-half of the household's allotment before this day of the month; a household leaving earlier keeps half",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "count",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 16,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.11(e)(5)",
+          "role": "sets",
+          "quote": "prohibit the DAA treatment center from obtaining more than one-half of the household's allotment prior to the 16th of the month",
+          "quote_sha256": "32fc45fb75813d6731ecf03c90975b33ccbe8ab71ae27af748191ae3ea78bc99"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "A DAA center or GLA may not obtain more than one-half of the household's allotment before this day of the month; a household leaving earlier keeps half",
+      "notes": "Household leaving before the 16th: center ensures half the monthly allotment is in the EBT account (unless semi-monthly issuance has not posted the second half). On or after the 16th: DAA State option to require a portion back; GLA household gets nothing if benefits were already debited and used. If nothing was spent, the full debited value is returned at any time of the month."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 115, id snap.proc.residential_half_allotment_day"
+    }
+  ]
+}

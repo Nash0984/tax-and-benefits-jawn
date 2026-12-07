@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-mt-tanf-income-gross",
+  "former_ids": [
+    "fr_mt_tanf_income_gross"
+  ],
+  "title": "Montana TANF - Gross Income Test Against Payment Standard (ARM 37.78.418)",
+  "statement": "Montana TANF - Gross Income Test Against Payment Standard (ARM 37.78.418)",
+  "program": "tanf",
+  "jurisdiction": "MT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ARM 37.78.418; ARM 37.78.101; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF001.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Montana TANF - Gross Income Test Against Payment Standard (ARM 37.78.418)",
+      "notes": "Montana TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=MT). Source: ARM 37.78.418 (DPHHS). Income limit ~ 46% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income is tested against the GMI standard ($1,465 for 3, 185% of the net standard); countable income must be under the benefit standard ($622 for 3); payment standard is $725 for 3. Quote: \"GROSS MONTHLY INCOME STANDARDS: (Based on 30% of 2023 FPL) ... 3 | 1465 ... BENEFIT STANDARDS: (Based on 30% 2023 FPL) ... 3 | 622 ... PAYMENT STANDARDS: (Based on 35% of 2023 FPL) ... 3 | 725\" (https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF001.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 119, id fr_mt_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 465 (fr_mt_tanf_income_gross)"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.hh.categorically-eligible",
+  "former_ids": [
+    "snap.elig.hh.categorically_eligible"
+  ],
+  "title": "Household is categorically eligible",
+  "statement": "Household is categorically eligible",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh.all_members_receive_qualifying_tanf_services",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.all_members_receive_ssi",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.all_members_receive_tanf_cash",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.entire_household_institutionalized_or_disqualified",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "hh.entire_household_institutionalized_or_disqualified"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "hh.all_members_receive_tanf_cash"
+                },
+                {
+                  "fact": "hh.all_members_receive_ssi"
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "ref": "snap.opt.broad_based_categorical_eligibility"
+                    },
+                    {
+                      "fact": "hh.all_members_receive_qualifying_tanf_services"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2(j)(2)(i); 7 U.S.C. 2014(a)",
+          "role": "sets",
+          "quote": "The following households are categorically eligible for SNAP benefits unless the entire household is institutionalized",
+          "quote_sha256": "758451a88093a31ee255c9d37a03a912431a07a439edf050b90b8429a99d190a"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        },
+        {
+          "citation": "7 U.S.C. 2014",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2014",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2014, Eligible households sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2014",
+          "document_sha256": "f25793de5dca558d9f67f0ab71e4fabe14f3412160d7c13ed758dcbd57d31f9a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Household is categorically eligible",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation. General assistance households (7 U.S.C. 2014(a)) are eligible only where the program meets the standards the Secretary set; model that through hh.all_members_receive_qualifying_tanf_services or a State rule."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 30, id snap.elig.hh.categorically_eligible"
+    }
+  ]
+}

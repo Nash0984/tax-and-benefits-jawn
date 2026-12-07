@@ -1,0 +1,101 @@
+# Installed shared rule material and evaluator
+
+The complete first-party `Nash0984/benefit-and-tax-rules` source release is
+installed under `rules/shared/`. `release-lock.json` identifies the source
+revision and expected manifest hash; the manifest identifies every original
+record and its byte hash. Startup consumers verify these hashes before using
+the records. There is no runtime GitHub access.
+
+## One implementation, two entry points
+
+`src/rules/shared/index.js` exports the local engine contract:
+
+- `installedSharedRules()` loads the immutable local release.
+- `compileSharedRules({ release, scope, targets, facts })` compiles source
+  expressions, their referenced rules and typed inputs to SMT constraints.
+- `evaluateSharedRules(request)` uses the existing bounded Z3 worker pool.
+
+The HTTP and existing platform MCP service call the same implementation.
+No separate solver, MCP server, hosted dependency or distribution registry is
+introduced. A separately distributed package or evaluator deployment remains
+an owner decision.
+
+Scope contains `program`, `jurisdiction`, `on`, and optionally ordered
+`jurisdictions` ending at the requested jurisdiction. A more specific replacement
+requires an explicit authority type and a link to the replaced record.
+Historical retired versions require a closed effective interval. Drafts do not
+produce outcomes. Overlapping applicable records remain ambiguous.
+
+Facts are explicit `{ value, unit, period }` objects. The compiler does not infer
+units from fact names or execute source strings. Annotation text such as
+`see facts.json` is preserved as source material, not treated as an executable
+type declaration. Units declared by a rule and the operations themselves are
+checked against the supplied typed values. A source constant without a recurring
+period may acquire its period from its use; this does not convert amounts between
+monthly, yearly or daily values. Explicitly different input periods are rejected.
+
+Rounding uses exact rational SMT arithmetic. `pct` requires a supported explicit
+rounding mode and preserves the amount's unit. Integer division floors with a
+positive whole-number divisor. Lookup keys must match an actual table key unless
+the source explicitly specifies a clamp or additional-member extension.
+Unsupported shapes, missing facts, type conflicts, ambiguous versions, unknown
+references and inconclusive solver results return `needs_attention` with no
+value. They never become a failed eligibility test or denial.
+
+Identifiers are pointers, not policy authority. Only former identifiers actually
+referenced by source material are indexed. Original source records remain intact
+for lineage, including their original annotations and identifier history.
+
+## Available service operations
+
+All routes require staff authentication and an assignment to the requested
+program. Retained tests are also scoped to the current agency.
+
+- `GET /api/shared-rules?program=SNAP&offset=0&limit=50`
+- `POST /api/shared-rules/resolve` with `{ ruleId, scope }`
+- `POST /api/shared-rules/policy-tests` with `{ scope, targets, facts }`
+- `GET /api/shared-rules/policy-tests/:id`
+
+The same operations are available through `/api/mcp` as `list_shared_rules`,
+`read_shared_rule`, `test_shared_rules`, and `read_shared_rule_test`.
+Policy tests retain inputs, source revision, complete used records and dated
+versions, hashes, constraints and the solver's uniqueness proof. Failed attempts
+retain their input and release identity as well. Audit events do not contain
+fact values.
+
+These are **policy-authoring tests**, not case evaluations or determinations.
+They do not change a case, activate policy, create a human decision or submit an
+application. Do not put personal information in fictional test inputs.
+
+## Remaining integration work
+
+The existing case evaluation workflow still uses its existing package adapters.
+This installation does not claim that every imported record has been compiled
+or that legal coverage has been verified. Work remaining within the platform
+rebuild includes reviewed fact bindings and rule applicability, case-history
+integration, replacing overlapping adapters, policy-authoring UI and release
+activation, and verification in the consuming JAWN products.
+
+## Reproduce the installation and checks
+
+From a clean first-party checkout, the import command is:
+
+```
+node scripts/import-shared-rules.js SOURCE_DIRECTORY FULL_COMMIT
+```
+
+The importer requires the exact unchanged source revision and refuses to
+overwrite an installed release. It is a development/import operation, not an
+application startup task. Updating a release requires a reviewed replacement,
+not a startup download or silent refresh.
+
+Run focused behavior checks with:
+
+```
+node --test tests/sharedRules.test.js tests/platformMcp.test.js
+```
+
+These use the installed real rule records and fictional inputs. Both sides of
+the dated SNAP gross-income boundary are checked, alongside typing, rounding,
+lookup gaps, authority, immutable source records, agency isolation and retained
+evidence.

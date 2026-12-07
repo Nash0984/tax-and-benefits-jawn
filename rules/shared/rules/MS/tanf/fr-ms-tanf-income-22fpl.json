@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ms-tanf-income-22fpl",
+  "former_ids": [
+    "fr_ms_tanf_income_22fpl"
+  ],
+  "title": "Mississippi TANF - Gross Income Screen (~22% FPL; MDHS TANF Payment Standard; Miss. Code Ann. Sec. 43-17-1)",
+  "statement": "Mississippi TANF - Gross Income Screen (~22% FPL; MDHS TANF Payment Standard; Miss. Code Ann. Sec. 43-17-1)",
+  "program": "tanf",
+  "jurisdiction": "MS",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                22,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Miss. Code Ann. Sec. 43-17-1; Miss. Admin. Code Sec. 23-101; Mississippi MDHS TANF Manual; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.mdhs.ms.gov/help/tanf/"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Mississippi TANF - Gross Income Screen (~22% FPL; MDHS TANF Payment Standard; Miss. Code Ann. Sec. 43-17-1)",
+      "notes": "Mississippi TANF gross income ceiling: gross monthly income must not exceed the MDHS TANF payment standard, which for a family of three corresponds to approximately 22% of the Federal Poverty Level ($2,072/month at 100% FPL for a 3-person household in 2025) - one of the most restrictive TANF income limits nationally. TANF grants are differential payments: benefit = standard - income. Income at or above the standard produces zero benefit and categorical ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 22 x federalPovertyLevel. Workbook source file: ms.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income limit $1,074 for 3 persons (185% of the $581 need standard; about 48% of the 2025 FPL); maximum benefit $260 for 3. Quote: \"Have a monthly income that is at or below the gross monthly income limit for their household size (see table below). ... 3 | $1074\" (https://www.mdhs.ms.gov/help/tanf/). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 39, id fr_ms_tanf_income_22fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 245 (fr_ms_tanf_income_22fpl)"
+    }
+  ]
+}

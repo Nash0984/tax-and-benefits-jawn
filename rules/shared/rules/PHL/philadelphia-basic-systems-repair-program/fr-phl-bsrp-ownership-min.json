@@ -1,0 +1,69 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-phl-bsrp-ownership-min",
+  "former_ids": [
+    "fr_phl_bsrp_ownership_min"
+  ],
+  "title": "PHL BSRP - Minimum Ownership Duration (Philadelphia Code Sec. 9-1703)",
+  "statement": "PHL BSRP - Minimum Ownership Duration (Philadelphia Code Sec. 9-1703)",
+  "program": "philadelphia-basic-systems-repair-program",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "yearsOwned",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "yearsOwned"
+            },
+            1
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Code Sec. 9-1703",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PHL BSRP - Minimum Ownership Duration (Philadelphia Code Sec. 9-1703)",
+      "notes": "Basic Systems Repair Program (BSRP): the applicant must have owned the property for at least 1 year (yearsOwned >= 1). This prevents recently-purchased properties from receiving BSRP grants intended for established low-income homeowners. Integer-math: yearsOwned is a whole-number count. Philadelphia Code Sec. 9-1703. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-basic-systems-repair-program.json",
+      "locator": "record 1, id fr_phl_bsrp_ownership_min"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 313 (fr_phl_bsrp_ownership_min)"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-de-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_de_tanf_lifetime_limit"
+  ],
+  "title": "Delaware TANF - 48-Month State Lifetime Limit (31 Del. C. Sec. 503)",
+  "statement": "Delaware TANF - 48-Month State Lifetime Limit (31 Del. C. Sec. 503)",
+  "program": "tanf",
+  "jurisdiction": "DE",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            48
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "31 Del. C. Sec. 503; DE DHSS DSS TANF Policy Manual; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/dss/homepage-2/temporary-assistance-for-needy-families-tanf/"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Delaware TANF - 48-Month State Lifetime Limit (31 Del. C. Sec. 503)",
+      "notes": "Delaware TANF state lifetime limit is 48 months - more restrictive than the federal 60-month ceiling. 31 Del. C. Sec. 503 and the DE DHSS DSS TANF Policy Manual establish this state limit. Workbook source file: de.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 36 months. Quote: \"Most eligible individuals can receive TANF for up to 36 months.\" (https://dhss.delaware.gov/dss/homepage-2/temporary-assistance-for-needy-families-tanf/). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 12, id fr_de_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 73 (fr_de_tanf_lifetime_limit)"
+    }
+  ]
+}

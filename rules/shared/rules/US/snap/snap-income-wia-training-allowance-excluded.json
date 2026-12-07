@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.wia-training-allowance-excluded",
+  "former_ids": [
+    "snap.income.wia_training_allowance_excluded"
+  ],
+  "title": "Training allowances under the Workforce Investment Act (other than OJT earnings) are excluded from income",
+  "statement": "Training allowances under the Workforce Investment Act (other than OJT earnings) are excluded from income",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "is_ojt_earnings",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "training_allowance_under_wia",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "training_allowance_under_wia"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "is_ojt_earnings"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(b)(1)(iii)",
+          "role": "sets",
+          "quote": "Training allowances under Workforce Investment Act of 1998, other than earnings as specified in paragraph (b)(1)(v) of this section, are excluded from consideration as income.",
+          "quote_sha256": "bba9f42ce025a7c49566160b1d3685dd4f2f4d46c4a8c791d6d116e9bfebfa27"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Training allowances under the Workforce Investment Act (other than OJT earnings) are excluded from income",
+      "notes": "Other government vocational and rehabilitative training allowances count as earned income to the extent they are not a reimbursement. WIA is the pre-2014 name; successor programs are under WIOA."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 157, id snap.income.wia_training_allowance_excluded"
+    }
+  ]
+}

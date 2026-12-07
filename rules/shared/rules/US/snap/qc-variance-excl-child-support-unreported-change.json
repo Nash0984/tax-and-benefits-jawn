@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.variance-excl.child-support-unreported-change",
+  "former_ids": [
+    "qc.variance_excl.child_support_unreported_change"
+  ],
+  "title": "Variance excluded: child support deduction variance from an unreported change since the last certification",
+  "statement": "Variance excluded: child support deduction variance from an unreported change since the last certification",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.element_is_child_support_deduction",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.from_unreported_change_after_certification",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.element_is_child_support_deduction"
+            },
+            {
+              "fact": "v.from_unreported_change_after_certification"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.12(d)(2)(ix)",
+          "role": "sets",
+          "quote": "Any variance in a child support deduction which was the result of an unreported change subsequent to the most recent certification action shall be excluded from the error determination",
+          "quote_sha256": "6fe3c01b784bea601aea37ade67812af58e74ae8e4844085152279d6247f9690"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance excluded: child support deduction variance from an unreported change since the last certification",
+      "notes": "Value is true when the variance is excluded from the error analysis."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 29, id qc.variance_excl.child_support_unreported_change"
+    }
+  ]
+}

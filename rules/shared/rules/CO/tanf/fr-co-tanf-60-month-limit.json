@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-co-tanf-60-month-limit",
+  "former_ids": [
+    "fr_co_tanf_60_month_limit"
+  ],
+  "title": "Colorado Works - Federal 60-Month Lifetime Limit (C.R.S. Sec. 26-2-706)",
+  "statement": "Colorado Works - Federal 60-Month Lifetime Limit (C.R.S. Sec. 26-2-706)",
+  "program": "tanf",
+  "jurisdiction": "CO",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "coWorksCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "coWorksCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "C.R.S. Sec. 26-2-706; 9 CCR 2503-6; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://leg.colorado.gov/laws/session-laws/SB26-181/313/download",
+          "quote": "26-2-706.5. Restrictions on length of participation - rules. (4) ... The state board shall ... ADOPT rules: (a) Establishing statewide standards and procedures that ... PERMIT counties to offer extensions beyond the sixty-month lifetime maximum for all households that demonstrate good cause ...",
+          "quote_sha256": "0daad650606358cd8ac98efcbe64f25633f0b4bfad7181d2e7bd867df5ba6f76"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Colorado Works - Federal 60-Month Lifetime Limit (C.R.S. Sec. 26-2-706)",
+      "notes": "Colorado Works (TANF) conforms to the federal 60-month lifetime limit. C.R.S. Sec. 26-2-706 imposes the federal ceiling (42 USC 608(a)(7)); county human services departments may impose shorter county-level limits under local discretion. Countable months tracked in CBMS (Colorado Benefits Management System). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 144, id fr_co_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 517 (fr_co_tanf_60_month_limit)"
+    }
+  ]
+}

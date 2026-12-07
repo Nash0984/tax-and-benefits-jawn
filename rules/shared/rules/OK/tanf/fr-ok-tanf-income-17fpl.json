@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ok-tanf-income-17fpl",
+  "former_ids": [
+    "fr_ok_tanf_income_17fpl"
+  ],
+  "title": "Oklahoma TANF - Gross Income Screen (~17% FPL; Oklahoma DHS Payment Standard; OAC 340:10-3-1)",
+  "statement": "Oklahoma TANF - Gross Income Screen (~17% FPL; Oklahoma DHS Payment Standard; OAC 340:10-3-1)",
+  "program": "tanf",
+  "jurisdiction": "OK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                17,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "63 O.S. Sec. 5006; OAC 340:10-3-1; Oklahoma DHS TANF Policy Manual; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://aem-prod.oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-1.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Oklahoma TANF - Gross Income Screen (~17% FPL; Oklahoma DHS Payment Standard; OAC 340:10-3-1)",
+      "notes": "Oklahoma TANF gross income ceiling: gross monthly income must not exceed the Oklahoma DHS TANF payment standard, which for a family of three corresponds to approximately 17% of the Federal Poverty Level ($2,072/month at 100% FPL for a 3-person household in 2025) - one of the most restrictive TANF income limits nationally. TANF grants are differential payments: benefit = standard - income. Income at or above the standard produces zero benefit and categorical ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 17 x federalPovertyLevel. Workbook source file: ok.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: OKDHS Appendix C-1 Schedule IX: maximum gross income $1,193/month for 3 (about 54% of 2025 FPL); payment standard $292 for 3 (about 13%).. Quote: \"Monthly maximum gross income cannot exceed ... $1,193 [household of 3] ... Payment standard (45% need standard) ... $292 [household of 3]\" (https://aem-prod.oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-1.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 53, id fr_ok_tanf_income_17fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 287 (fr_ok_tanf_income_17fpl)"
+    }
+  ]
+}

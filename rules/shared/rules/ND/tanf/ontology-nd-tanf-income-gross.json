@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nd-tanf-income-gross",
+  "former_ids": [
+    "ontology.nd_tanf_income_gross"
+  ],
+  "title": "North Dakota TANF gross monthly income must not exceed the payment standard for the household size per N.D. Admin. Code 75-02-01.2-65.",
+  "statement": "North Dakota TANF gross monthly income must not exceed the payment standard for the household size per N.D. Admin. Code 75-02-01.2-65.",
+  "program": "tanf",
+  "jurisdiction": "ND",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "grossMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_nd_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "grossMonthlyIncome"
+                    },
+                    {
+                      "fact": "tanfPaymentStandard"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_nd_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.D. Admin. Code 75-02-01.2-65; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/PD/Release%2025.1%20Effective%20October.1.2025.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "North Dakota TANF gross monthly income must not exceed the payment standard for the household size per N.D. Admin. Code 75-02-01.2-65.",
+      "notes": "North Dakota TANF gross monthly income must not exceed the payment standard for the household size per N.D. Admin. Code 75-02-01.2-65. Decides: tanf_nd_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Adjusted net income must be below the Total TANF Standard of Need (N.D. Admin. Code 75-02-01.2-48), not gross income vs a payment standard. Quote: \"Households must meet the net income test in order to be eligible for TANF. This test compares the adjusted net income to the Total TANF Standard of Need ... If the adjusted net income is greater than or equal to the Total TANF Standard of Need, the household does not meet the financial eligibility c\" (https://www.nd.gov/dhs/policymanuals/40019/PD/Release%2025.1%20Effective%20October.1.2025.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 274, id ontology.nd_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 399 (nd_tanf_income_gross)"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.phl-loop-ownership-residency",
+  "former_ids": [
+    "ontology.phl_loop_ownership_residency"
+  ],
+  "title": "LOOP eligibility requires the applicant to have owned and occupied the property as a primary residence for at least 10 consecutive years. Assessed value must have increased by at least 300% in the mos",
+  "statement": "LOOP eligibility requires the applicant to have owned and occupied the property as a primary residence for at least 10 consecutive years. Assessed value must have increased by at least 300% in the mos",
+  "program": "philadelphia-longtime-owner-occupants-program",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "assessed_value_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "assessed_value_increase_pct",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "assessed_value_increase_pct_3yr",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_primary_residence",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "phl_loop_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "years_owned",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "years_owned"
+                        },
+                        10
+                      ]
+                    },
+                    {
+                      "fact": "is_primary_residence"
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "assessed_value_increase_pct"
+                            },
+                            300
+                          ]
+                        },
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "assessed_value_increase_pct_3yr"
+                            },
+                            100
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "assessed_value_cents"
+                        },
+                        3500000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "phl_loop_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Code Sec. 19-1303.8(2)",
+          "role": "sets",
+          "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "LOOP eligibility requires the applicant to have owned and occupied the property as a primary residence for at least 10 consecutive years. Assessed value must have increased by at least 300% in the mos",
+      "notes": "LOOP eligibility requires the applicant to have owned and occupied the property as a primary residence for at least 10 consecutive years. Assessed value must have increased by at least 300% in the most recent year or 100% in one of the three most recent reassessments (Philadelphia Code Sec. 19-1303.8(2)(a)(ii)). Property must be a single-family residential property with taxable assessed value not exceeding $350,000. Decides: phl_loop_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 10+ years matches; assessment increase of 50% from last year or 75% in five years; income limit 120% AMI (150% for pre-2023 enrollees); no $350,000 value cap listed. Quote: \"Have a primary residence with a property assessment that increased by: 50% from last year, or 75% in the last five years. Have been living in your home for at least 10 years.\" (https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-longtime-owner-occupants-program.json",
+      "locator": "record 4, id ontology.phl_loop_ownership_residency"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 200 (phl_loop_ownership_residency)"
+    }
+  ]
+}

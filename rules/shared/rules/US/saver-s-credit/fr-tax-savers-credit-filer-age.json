@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tax-savers-credit-filer-age",
+  "former_ids": [
+    "fr_tax_savers_credit_filer_age"
+  ],
+  "title": "Retirement Savings Contributions Credit Filer Age >= 18 (IRC Sec. 25B(c))",
+  "statement": "Retirement Savings Contributions Credit Filer Age >= 18 (IRC Sec. 25B(c))",
+  "program": "saver-s-credit",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "filerAge",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "filerAge"
+            },
+            18
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 25B(c)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25B.htm",
+          "quote": "The term \"eligible individual\" means any individual if such individual has attained the age of 18 as of the close of the taxable year.",
+          "quote_sha256": "9b117b65b03e793e7e9b2adf0255adf947aca7283f51aa00642eae0b68a55cdb"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Retirement Savings Contributions Credit Filer Age >= 18 (IRC Sec. 25B(c))",
+      "notes": "Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/saver-s-credit.json",
+      "locator": "record 1, id fr_tax_savers_credit_filer_age"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 120 (fr_tax_savers_credit_filer_age)"
+    }
+  ]
+}

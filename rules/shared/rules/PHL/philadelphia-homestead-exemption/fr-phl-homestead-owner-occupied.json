@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-phl-homestead-owner-occupied",
+  "former_ids": [
+    "fr_phl_homestead_owner_occupied"
+  ],
+  "title": "PHL Homestead Exemption - Owner-Occupied Primary Residence (Phila. Code Sec. 19-1301.1)",
+  "statement": "PHL Homestead Exemption - Owner-Occupied Primary Residence (Phila. Code Sec. 19-1301.1)",
+  "program": "philadelphia-homestead-exemption",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "isOwnerOccupied",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "isOwnerOccupied"
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Phila. Code Sec. 19-1301.1(2)(a); PA Act 72 of 2004",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-305215",
+          "quote": "(a) Homestead property shall mean a dwelling, including the parcel of land on which the dwelling is located and the other improvements located on the parcel, for which any of the following apply, as determined by the OPA upon application of the property owner: (.1) The dwelling is primarily used as the domicile of an owner who is a natural person.",
+          "quote_sha256": "abcd69dbca66f3013f22c324617afcdc543966d0363d646f66fbc737d6d90fe5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PHL Homestead Exemption - Owner-Occupied Primary Residence (Phila. Code Sec. 19-1301.1)",
+      "notes": "Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-homestead-exemption.json",
+      "locator": "record 0, id fr_phl_homestead_owner_occupied"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 325 (fr_phl_homestead_owner_occupied)"
+    }
+  ]
+}

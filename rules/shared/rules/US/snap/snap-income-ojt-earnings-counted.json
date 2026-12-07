@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.ojt-earnings-counted",
+  "former_ids": [
+    "snap.income.ojt_earnings_counted"
+  ],
+  "title": "Earnings from on-the-job training under WIA title I count as earned income, except for members under 19 under parental control",
+  "statement": "Earnings from on-the-job training under WIA title I count as earned income, except for members under 19 under parental control",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ojt_earnings_wia_title_i",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "under_19_under_parental_control",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "ojt_earnings_wia_title_i"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "under_19_under_parental_control"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(b)(1)(v)",
+          "role": "sets",
+          "quote": "This provision does not apply to household members under 19 years of age who are under the parental control of another adult member",
+          "quote_sha256": "31d863a53e1a0c09715ff089a35b6a519e95758ba09291294b92136bfa47d038"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Earnings from on-the-job training under WIA title I count as earned income, except for members under 19 under parental control",
+      "notes": "Earnings include monies paid under the Act and monies paid by the employer."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 158, id snap.income.ojt_earnings_counted"
+    }
+  ]
+}

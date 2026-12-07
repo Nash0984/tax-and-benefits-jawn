@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.negative.save-variance-excluded",
+  "former_ids": [
+    "qc.negative.save_variance_excluded"
+  ],
+  "title": "Negative case: variance excluded when the erroneous action rested on an erroneous SAVE alien-status verification and the State supplied the three items",
+  "statement": "Negative case: variance excluded when the erroneous action rested on an erroneous SAVE alien-status verification and the State supplied the three items",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.alien_name_provided",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.alien_status_provided",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.asvi_or_g845_provided",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.neg_action_based_on_erroneous_save",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.save_properly_used",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.neg_action_based_on_erroneous_save"
+            },
+            {
+              "fact": "v.save_properly_used"
+            },
+            {
+              "fact": "v.alien_name_provided"
+            },
+            {
+              "fact": "v.alien_status_provided"
+            },
+            {
+              "fact": "v.asvi_or_g845_provided"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.13(c)(2)",
+          "role": "sets",
+          "quote": "The reviewer shall exclude the variance only if the State agency properly used SAVE",
+          "quote_sha256": "2577e36fc78e0ac6b0338809108ff4d54bea519dd9aa49fa4386440dc3e77138"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Negative case: variance excluded when the erroneous action rested on an erroneous SAVE alien-status verification and the State supplied the three items",
+      "notes": "Needs the alien name, alien status, and either the ASVI Query Verification Number or the annotated INS Form G-845. Value true means the variance is excluded."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 35, id qc.negative.save_variance_excluded"
+    }
+  ]
+}

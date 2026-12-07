@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.ks.sample.reselected-case-reviewed-each-time",
+  "former_ids": [
+    "snap.state.ks.sample.reselected_case_reviewed_each_time"
+  ],
+  "title": "Kansas: a household selected more than once in the year is reviewed each time (active cases)",
+  "statement": "Kansas: a household selected more than once in the year is reviewed each time (active cases)",
+  "program": "snap",
+  "jurisdiction": "KS",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "bounded_by": "qc.sample.reselected-case-reviewed-each-time",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-07-01"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025 (header: Updated 07/01/2024), p. 3",
+          "role": "sets",
+          "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+          "quote": "Households selected more than once during the year will be reviewed in each instance",
+          "quote_sha256": "1c185de2c955acb0a3bb6d5f48f24a0d8eb2a2965df519fb9a097d58eb265ac0"
+        },
+        {
+          "citation": "Kansas DCF Food Assistance QC Sampling Plan, FFY2025",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "ks-dcf-fy2025-qc-plan",
+          "document_type": "state-plan",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "The plan states this under its active cases and cites Section 3221 of FNS Handbook 311. It is silent on negative actions.",
+          "url": "https://www.dcf.ks.gov/services/ees/Documents/Reports/Food%20Assistance%20FY%202025%20State%20Plan/FY25%20KS%204%20QC%20Sample%20Plan.pdf",
+          "document_sha256": "2165cd38a80fad8fc3a0c0cc66147142723182c5534b6982145af91d52365964"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Kansas: a household selected more than once in the year is reviewed each time (active cases)",
+      "notes": "State sampling plan fact. Kansas FFY2025 plan, the only Kansas plan found; no FY2026 plan seen. Start date 2024-07-01 is the plan header date (earliest proven). Quote read through the fetch tool on 2026-10-13 and checked against the PDF text there; recheck against the PDF itself. FNS approval of the plan was not seen."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-sampling-ks.json",
+      "locator": "record 9, id snap.state.ks.sample.reselected_case_reviewed_each_time"
+    }
+  ]
+}

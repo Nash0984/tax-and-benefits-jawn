@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.policy-snapshot.eitc-earned-income.us",
+  "former_ids": [
+    "workbook.policy_snapshot.eitc_earned_income.us"
+  ],
+  "title": "EITC-EARNED-INCOME: earnedIncome gt",
+  "statement": "EITC-EARNED-INCOME: earnedIncome gt",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": "earnedIncome gt",
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. Sec. 32(c)(2)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "quote": "In the case of an eligible individual, there shall be allowed as a credit against the tax imposed by this subtitle for the taxable year an amount equal to the credit percentage of so much of the taxpayer's earned income for the taxable year as does not exceed the earned income amount.",
+          "quote_sha256": "1dcc1273ce0e1752c75b3cc875be95b8c99b65759a1f2ca13700fe6cdb7fb313"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "EITC-EARNED-INCOME: earnedIncome gt",
+      "notes": "The source row names the field and the comparison but not the amount."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 26, id workbook.policy_snapshot.eitc_earned_income.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_policy_snapshot_rules",
+      "locator": "row 20"
+    }
+  ]
+}

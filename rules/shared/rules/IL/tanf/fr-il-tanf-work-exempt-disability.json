@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-il-tanf-work-exempt-disability",
+  "former_ids": [
+    "fr_il_tanf_work_exempt_disability"
+  ],
+  "title": "Illinois TANF - Work Exemption: Certified Disability (89 Ill. Adm. Code Sec. 112.80(c)(1))",
+  "statement": "Illinois TANF - Work Exemption: Certified Disability (89 Ill. Adm. Code Sec. 112.80(c)(1))",
+  "program": "tanf",
+  "jurisdiction": "IL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hasCertifiedDisability",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "hasCertifiedDisability"
+                },
+                0
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "89 Ill. Adm. Code Sec. 112.80(c)(1); 305 ILCS 5/4-14(a)(1); 42 USC 607(b)(5)(A)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120C00710R.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Illinois TANF - Work Exemption: Certified Disability (89 Ill. Adm. Code Sec. 112.80(c)(1))",
+      "notes": "Illinois TANF exempts an adult recipient from work-participation requirements when a certified disability is documented and verified by Illinois IDHS. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 89 Ill. Adm. Code 112.71 exemption list has no exemption for the adult's own disability; it exempts a parent caring for a disabled family member (a)(8). Quote: \"a) An individual shall be exempt from TANF Employment and Work Activity Requirements when that individual: ... 3) Is 60 years of age or older. ... 8) Is a parent providing care for a disabled family member living in the home who does not attend school on a full-time basis.\" (https://www.ilga.gov/commission/jcar/admincode/089/089001120C00710R.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 103, id fr_il_tanf_work_exempt_disability"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 448 (fr_il_tanf_work_exempt_disability)"
+    }
+  ]
+}

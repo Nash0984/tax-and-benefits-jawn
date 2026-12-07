@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-il-tanf-benefit-cap",
+  "former_ids": [
+    "fr_il_tanf_benefit_cap"
+  ],
+  "title": "Illinois TANF - Monthly Benefit Cap: Amount Must Not Exceed IDHS Payment Standard (89 Ill. Adm. Code Sec. 112.251)",
+  "statement": "Illinois TANF - Monthly Benefit Cap: Amount Must Not Exceed IDHS Payment Standard (89 Ill. Adm. Code Sec. 112.251)",
+  "program": "tanf",
+  "jurisdiction": "IL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanfMaxBenefitCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfMonthlyCents"
+            },
+            {
+              "fact": "tanfMaxBenefitCents"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "89 Ill. Adm. Code Sec. 112.251; 305 ILCS 5/4-1; 42 USC 608(a)(1); 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.ilga.gov/commission/jcar/admincode/089/089001120H02510R.html",
+          "quote": "The Payment Levels are flat, monthly standard amounts. The TANF Payment Levels are indexed annually so that the maximum TANF Payment Level for each family size is no less than 35% of the most current Federal Poverty Level (FPL).",
+          "quote_sha256": "ab424b36451508b7639adce1e3aa47fcb8dcf6b3a0e6b5e7976066bbdda65960"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Illinois TANF - Monthly Benefit Cap: Amount Must Not Exceed IDHS Payment Standard (89 Ill. Adm. Code Sec. 112.251)",
+      "notes": "Illinois TANF monthly cash benefit (tanfMonthlyCents) must not exceed the IDHS payment standard for the assistance unit size (tanfMaxBenefitCents). tanfMaxBenefitCents is loaded from tanf_income_limits (jurisdictionCode=IL) at runtime; verified amounts per IDHS MR #25.39 (35% of 2025 FPL, eff. Oct 1, 2025): HH-1=$456, HH-2=$617, HH-3=$777, HH-4=$938, HH-5=$1,098, HH-6=$1,259, HH-7=$1,419, HH-8=$1,580. Z3 encodes: tanfMonthlyCents <= tanfMaxBenefitCents. Values stored in cents per ADR-006. @verified 2026-07-24. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 117, id fr_il_tanf_benefit_cap"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 462 (fr_il_tanf_benefit_cap)"
+    }
+  ]
+}

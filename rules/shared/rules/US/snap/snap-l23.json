@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.l23",
+  "former_ids": [
+    "snap.l23"
+  ],
+  "title": "Line 23: shelter threshold",
+  "description": "Share of line 22 that shelter costs must exceed",
+  "statement": "Share of line 22 that shelter costs must exceed",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "ref": "snap.l24"
+                },
+                0
+              ]
+            },
+            {
+              "op": "pct",
+              "of": {
+                "ref": "snap.l22"
+              },
+              "rate": {
+                "ref": "snap.param.shelter_threshold_pct"
+              },
+              "mode": "half-up"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
+          "role": "sets",
+          "quote": "23. If household had shelter costs, and did not receive a homeless shelter deduction divide line 22 by 2.",
+          "quote_sha256": "6499f10983d10e98138a685395f13f09fb28de9ea92f60afc4cffd60ad040ebb"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Line 23: shelter threshold)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Line 23: shelter threshold",
+      "notes": "Rounded half-up to the cent. The previous implementation kept an exact half-dollar; the two differ only when line 22 has an odd number of cents."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 43, id snap.l23"
+    }
+  ]
+}

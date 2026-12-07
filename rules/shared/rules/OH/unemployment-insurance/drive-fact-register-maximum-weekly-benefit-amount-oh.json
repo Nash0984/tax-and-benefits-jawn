@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.maximum-weekly-benefit-amount.oh",
+  "former_ids": [
+    "drive.fact_register.maximum_weekly_benefit_amount.oh"
+  ],
+  "title": "Maximum weekly benefit amount",
+  "statement": "Maximum weekly benefit amount",
+  "program": "unemployment-insurance",
+  "jurisdiction": "OH",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": "July 2026: $624 - $842; July 2025: $600 - $810",
+      "legal_basis": [
+        {
+          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "July 2026 table, OH row: \"$176 $624 - $842 1/5 WBA\" | July 2025 table: \"$169 $600 - $810 1/5 WBA\"",
+          "quote_sha256": "00c09c186a6473999d983eb1a4157cbf6fa8bca8e6497ecbc070babeea1ca688"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maximum weekly benefit amount",
+      "notes": "Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $176. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/unemployment-insurance.json",
+      "locator": "record 105, id drive.fact_register.maximum_weekly_benefit_amount.oh"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 187"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ny-liheap-60smi",
+  "former_ids": [
+    "fr_ny_liheap_60smi"
+  ],
+  "title": "NY HEAP Income Test - 60% State Median Income (N.Y. Soc. Serv. Law Sec. 97)",
+  "statement": "NY HEAP Income Test - 60% State Median Income (N.Y. Soc. Serv. Law Sec. 97)",
+  "program": "liheap",
+  "jurisdiction": "NY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "grossIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smiMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "grossIncomeCents"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "smiMonthlyCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Soc. Serv. Law Sec. 97; 18 NYCRR Part 393; NY OTDA HEAP State Plan CY2025; 42 U.S.C. Sec. 8624",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "quote": "The Percent of Poverty Table below shows the percent of federal poverty guidelines (FPG) or state's median income (SMI) used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... New York i | 60 SMI | 60 SMI | 60 SMI | |",
+          "quote_sha256": "5abb45edb1e0cc37e80e78351aa3630adad46c93705ec7b17b188bc0877d3d53"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NY HEAP Income Test - 60% State Median Income (N.Y. Soc. Serv. Law Sec. 97)",
+      "notes": "New York Home Energy Assistance Program (HEAP/LIHEAP): household gross income must not exceed 60% of the CY2025 New York State Median Income (SMI) for the household size. The NY Office of Temporary and Disability Assistance (OTDA) HEAP 2025-2026 Monthly Income Limits page (otda.ny.gov/programs/heap) publishes official income caps equal to 60% SMI. The LIHEAP Clearinghouse profile for NY confirms \"60% State Median Income\" as Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 28, id fr_ny_liheap_60smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 340 (fr_ny_liheap_60smi)"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-state-in-tax-eitc-earned-income",
+  "former_ids": [
+    "fr_state_in_tax_eitc_earned_income"
+  ],
+  "title": "Indiana EITC - Positive Earned Income (IC 6-3.1-21-6)",
+  "statement": "Indiana EITC - Positive Earned Income (IC 6-3.1-21-6)",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "IN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earnedIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "gt",
+          "args": [
+            {
+              "fact": "earnedIncome"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IC 6-3.1-21-6",
+          "role": "sets",
+          "url": "https://www.in.gov/dor/files/ib92.pdf",
+          "quote": "Beginning with the 2023 tax year, the Indiana EITC is to be calculated based on Section 32 of the Internal Revenue Code as in effect on January 1, 2023.",
+          "quote_sha256": "b75a5c7bd14112685ac50edafcf43b0b5868f83ea0ecda0acd50af9e8d1d1b81"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Indiana EITC - Positive Earned Income (IC 6-3.1-21-6)",
+      "notes": "Indiana Earned Income Tax Credit: 9% of the federal EITC amount, nonrefundable. Filer must have at least $1 of qualifying earned income under IRC Sec. 32 and must be eligible for the federal EITC. Credit reduces Indiana adjusted gross income tax liability; excess credit is not refunded (IC 6-3.1-21-6(a)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 22, id fr_state_in_tax_eitc_earned_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 370 (fr_state_in_tax_eitc_earned_income)"
+    }
+  ]
+}

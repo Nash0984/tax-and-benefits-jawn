@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.maximum-weekly-benefit-amount.ny",
+  "former_ids": [
+    "drive.fact_register.maximum_weekly_benefit_amount.ny"
+  ],
+  "title": "Maximum weekly benefit amount",
+  "statement": "Maximum weekly benefit amount",
+  "program": "unemployment-insurance",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": "July 2026: $869; July 2025: $504",
+      "legal_basis": [
+        {
+          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "July 2026 table, NY row: \"1/25 to 1/26 HQW $140 $869\" | July 2025 table: \"1/25 to 1/26 HQW $136 $504\"",
+          "quote_sha256": "a5e77ce33e41ceff86d072362be18a486387d329704cdf4e2d18b93d7b5ef2bd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maximum weekly benefit amount",
+      "notes": "Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $140. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/unemployment-insurance.json",
+      "locator": "record 96, id drive.fact_register.maximum_weekly_benefit_amount.ny"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 178"
+    }
+  ]
+}

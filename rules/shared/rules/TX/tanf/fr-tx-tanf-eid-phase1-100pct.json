@@ -1,0 +1,106 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tx-tanf-eid-phase1-100pct",
+  "former_ids": [
+    "fr_tx_tanf_eid_phase1_100pct"
+  ],
+  "title": "Texas TANF - EID Phase 1: 100% Earned Income Disregard, Months 1-12 (1 Tex. Admin. Code Sec. 372.311)",
+  "statement": "Texas TANF - EID Phase 1: 100% Earned Income Disregard, Months 1-12 (1 Tex. Admin. Code Sec. 372.311)",
+  "program": "tanf",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countableIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyEarnedIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "txEidPhase",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "txEidPhase"
+                },
+                2
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "countableIncome"
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "monthlyGrossIncome"
+                    },
+                    {
+                      "fact": "monthlyEarnedIncome"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "1 Tex. Admin. Code Sec. 372.311; 42 USC 608(a)(11); 45 CFR 261.61",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/node/285181"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas TANF - EID Phase 1: 100% Earned Income Disregard, Months 1-12 (1 Tex. Admin. Code Sec. 372.311)",
+      "notes": "Texas TANF disregards 100% of earned income during the first 12 months of employment (Phase 1 of the transitional EID period). countableIncome may not exceed gross income minus all earned income. Z3 encodes: txEidPhase = 1 -> countableIncome <= (monthlyGrossIncome - monthlyEarnedIncome). When txEidPhase = 2 the first disjunct is satisfied and this constraint does not fire. Integer arithmetic per ADR-006; all monetary variables in cents. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Texas disregard is 90% of remaining earnings (cap $1,400) for 4 months in a 12-month period, after the $120 work deduction; no 100%/12-month or 50%/months 13-18 phases.. Quote: \"Subtract 90 percent of the remaining earnings (up to a cap of $1,400). ... The person can receive this deduction for four months in a 12-month period.\" (https://fhb.hhs.texas.gov/node/285181). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 109, id fr_tx_tanf_eid_phase1_100pct"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 454 (fr_tx_tanf_eid_phase1_100pct)"
+    }
+  ]
+}

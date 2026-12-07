@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-sd-tanf-60-month-limit",
+  "former_ids": [
+    "fr_sd_tanf_60_month_limit"
+  ],
+  "title": "South Dakota TANF - Federal 60-Month Lifetime Limit (S.D. Admin. R. 67:46:01)",
+  "statement": "South Dakota TANF - Federal 60-Month Lifetime Limit (S.D. Admin. R. 67:46:01)",
+  "program": "tanf",
+  "jurisdiction": "SD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "sdTanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "sdTanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "S.D. Admin. R. 67:46:01; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://dss.sd.gov/economicassistance/tanf.aspx",
+          "quote": "An adult TANF recipient may not receive TANF benefits for more than 60 months (five years).",
+          "quote_sha256": "7f6719c0320e0a13f00c46a8f0aba15e1c0538afae964b2d246dd34e124434dd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "South Dakota TANF - Federal 60-Month Lifetime Limit (S.D. Admin. R. 67:46:01)",
+      "notes": "South Dakota TANF conforms to the federal 60-month lifetime limit. S.D. Admin. R. 67:46:01 applies the federal ceiling (42 USC 608(a)(7)). South Dakota does not impose a shorter state time limit. Countable TANF months tracked in SD DSS. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 126, id fr_sd_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 480 (fr_sd_tanf_60_month_limit)"
+    }
+  ]
+}

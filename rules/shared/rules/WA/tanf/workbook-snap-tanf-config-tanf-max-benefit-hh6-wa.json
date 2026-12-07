@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-max-benefit.hh6.wa",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_max_benefit.hh6.wa"
+  ],
+  "title": "Washington TANF maximum benefit, household of 6",
+  "statement": "Washington TANF maximum benefit, household of 6",
+  "program": "tanf",
+  "jurisdiction": "WA",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 114500,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 17, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0020"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Washington TANF maximum benefit, household of 6",
+      "notes": "Washington uses Broad-Based Cat-El at 200% FPL. DSHS administers SNAP (EBT). SSP supplement $88/month (WAC 388-835-0030). WA TANF (WorkFirst) income limit approx. 30% FPL per WAC 388-478-0020. Payment schedule @verified 2026-05-27 from WAC 388-478-0020, WSR 23-23-054 eff. 1/1/2024. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $1,090/month payment standard (WSR 23-23-054, eff. 1/1/2024). Quote: \"The maximum monthly payment standards for temporary assistance for needy families (TANF), state family assistance (SFA), and refugee cash assistance (RCA) assistance units are: | Assistance unit size | Payment standard | ... 5 | 959 ... 6 | $1,090 ... 7 | 1,258 ... 8 | 1,392\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-478-0020). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 503, id workbook.snap_tanf_config.tanf_max_benefit.hh6.wa"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 17, column tanfBenefitOverrides_by_hh_size"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-il-liheap-60smi",
+  "former_ids": [
+    "fr_il_liheap_60smi"
+  ],
+  "title": "IL LIHEAP Income Test - 60% State Median Income (305 ILCS 20/4)",
+  "statement": "IL LIHEAP Income Test - 60% State Median Income (305 ILCS 20/4)",
+  "program": "liheap",
+  "jurisdiction": "IL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "grossIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smiMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "grossIncomeCents"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "smiMonthlyCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "305 ILCS 20/4; IL DCEO LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/profiles/Illinois.htm",
+          "quote": "LIHEAP Income Eligibility Level Heating: 60% State Median Income Crisis: 60% State Median Income (15+ households at 150% Federal Poverty Level)",
+          "quote_sha256": "43b27ae138624d73e6479bc73328230f751418eec54238a8b5ceede1c1d567cb"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "IL LIHEAP Income Test - 60% State Median Income (305 ILCS 20/4)",
+      "notes": "Illinois Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 Illinois State Median Income (SMI) for the household size. The IL Department of Commerce and Economic Opportunity (DCEO) LIHEAP page explicitly states eligibility at \"at or below the 60% state median income.\" Illinois has adopted the 60% SMI alternative per 305 ILCS 20/4 (Energy Assistance Act Sec. 4) and the IL DCEO LIHEAP State Plan CY2025, consistent with 42 U.S.C. Sec. 8624(b)(2). SMI values from the HHS ACF FFY2026 IL 60% SMI table (liheapch.acf.gov). Illinois SMI runs approximately 26% above the national CCDF baseline (HH4 100% SMI: $10,678/month; see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_IL). Cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 27, id fr_il_liheap_60smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 339 (fr_il_liheap_60smi)"
+    }
+  ]
+}

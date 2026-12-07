@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.param.initial-month-min",
+  "former_ids": [
+    "snap.param.initial_month_min"
+  ],
+  "title": "Initial month: no benefits issued when the allotment would be below this amount",
+  "statement": "Initial month: no benefits issued when the allotment would be below this amount",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "value": 1000,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(e)(2)(ii)(B) (eCFR, https://www.ecfr.gov/current/title-7/part-273)",
+          "role": "sets",
+          "quote": "would yield an allotment of less than $10 for the household, no benefits shall be issued to the household for the initial month",
+          "quote_sha256": "ececa0b98abe836b24bcafce296c59b7d55d48b32f10e29b5fdaacbdb3776369"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273 states the requirement recorded in this rule (initial month minimum)",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Initial month: no benefits issued when the allotment would be below this amount",
+      "notes": "Applies in an initial month only. Effective date follows the other long-standing 273.10 rules (2000-01-01) and has not been traced to an earlier or later date. Proration of an initial month under 273.10(a)(1) is not modelled."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 57, id snap.param.initial_month_min"
+    }
+  ]
+}

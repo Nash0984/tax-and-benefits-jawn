@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-md-ccap-income-300fpl",
+  "former_ids": [
+    "fr_md_ccap_income_300fpl"
+  ],
+  "title": "MD CCAP Initial Eligibility - 300% FPL (COMAR 07.02.25.04)",
+  "statement": "MD CCAP Initial Eligibility - 300% FPL (COMAR 07.02.25.04)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                300,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "COMAR 07.02.25.04; 42 U.S.C. Sec. 9858; 45 CFR Sec. 98.20",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MD CCAP Initial Eligibility - 300% FPL (COMAR 07.02.25.04)",
+      "notes": "Maryland Child Care Assistance Program (CCAP/CCDF): gross monthly income must not exceed 300% of the Federal Poverty Level for initial application. Continued eligibility extends to 400% FPL (COMAR 07.02.25.04(B)), but this axiom encodes the initial eligibility gate. Cross-multiplication: 100 * monthlyGrossIncome <= 300 * federalPovertyLevel. Both variables are in integer dollars/month (ADR-006). Authority: COMAR 07.02.25.04; 42 U.S.C. Sec. 9858; 45 CFR Sec. 98.20. Workbook source file: md-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 75% SMI at initial application (MSDE Child Care Scholarship). Quote: \"Income eligibility thresholds at initial application are set at 75% of SMI.\" (https://mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 33, id fr_md_ccap_income_300fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 225 (fr_md_ccap_income_300fpl)"
+    }
+  ]
+}

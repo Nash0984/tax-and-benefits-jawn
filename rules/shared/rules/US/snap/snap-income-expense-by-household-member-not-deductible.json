@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.expense-by-household-member-not-deductible",
+  "former_ids": [
+    "snap.income.expense_by_household_member_not_deductible"
+  ],
+  "title": "An expense is deductible only if the service is provided by someone outside the household and paid in money",
+  "statement": "An expense is deductible only if the service is provided by someone outside the household and paid in money",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "exp.paid_in_money",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "exp.provider_outside_household",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "exp.provider_outside_household"
+            },
+            {
+              "fact": "exp.paid_in_money"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(d)(1)(ii)",
+          "role": "sets",
+          "quote": "Expenses shall only be deductible if the service is provided by someone outside of the household and the household makes a money payment for the service",
+          "quote_sha256": "92ac0de6daa2b9a4307f85bb0aa189f9c9991bb710752dbdd72328054f42f0f2"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "An expense is deductible only if the service is provided by someone outside the household and paid in money",
+      "notes": "No dependent care deduction when a household member provides the care or compensation is in kind."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 137, id snap.income.expense_by_household_member_not_deductible"
+    }
+  ]
+}

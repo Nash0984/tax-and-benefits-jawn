@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-in-tanf-60-month-limit",
+  "former_ids": [
+    "fr_in_tanf_60_month_limit"
+  ],
+  "title": "Indiana TANF - Federal 60-Month Lifetime Limit (IC 12-14-28-7; 42 USC 608(a)(7))",
+  "statement": "Indiana TANF - Federal 60-Month Lifetime Limit (IC 12-14-28-7; 42 USC 608(a)(7))",
+  "program": "tanf",
+  "jurisdiction": "IN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IC 12-14-28-7; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://iar.iga.in.gov/code/current/470/10.3",
+          "quote": "(a) The receipt of TANF assistance shall be limited to a total of sixty (60) months as defined in Section 408(a)(7) of the Social Security Act. (b) The receipt of TANF assistance shall be limited to a total of twenty-four (24) months for adults who are not exempt from the IMPACT program.",
+          "quote_sha256": "a4a8c380a64a9f998a48d7be5a3151f115da1d7c62fd732d11b103ce67ce54d2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Indiana TANF - Federal 60-Month Lifetime Limit (IC 12-14-28-7; 42 USC 608(a)(7))",
+      "notes": "Indiana Transitional Assistance conforms to the federal 60-month lifetime limit for TANF-funded cash assistance. Indiana does not impose a shorter state time limit. IC 12-14-28-7 mirrors the federal ceiling at 42 USC 608(a)(7). Countable TANF months are tracked in FSSA Indiana Client Eligibility System (ICES). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedInZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 158, id fr_in_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 554 (fr_in_tanf_60_month_limit)"
+    }
+  ]
+}

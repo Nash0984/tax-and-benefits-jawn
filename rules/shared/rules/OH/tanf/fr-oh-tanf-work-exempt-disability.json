@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-oh-tanf-work-exempt-disability",
+  "former_ids": [
+    "fr_oh_tanf_work_exempt_disability"
+  ],
+  "title": "Ohio Works First - Work Exemption: Certified Disability (OAC Sec. 5101:1-3-04(B)(1))",
+  "statement": "Ohio Works First - Work Exemption: Certified Disability (OAC Sec. 5101:1-3-04(B)(1))",
+  "program": "tanf",
+  "jurisdiction": "OH",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hasCertifiedDisability",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "hasCertifiedDisability"
+                },
+                0
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "OAC Sec. 5101:1-3-04(B)(1); ORC Sec. 5107.14(B)(1); 42 USC 607(b)(5)(A)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5101:1-3-12"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Ohio Works First - Work Exemption: Certified Disability (OAC Sec. 5101:1-3-04(B)(1))",
+      "notes": "Ohio Works First exempts an adult participant from work-participation requirements when a certified physical or mental disability is documented and verified by Ohio ODJFS. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Ohio removes only SSI or SSDI recipients (and parents caring for a disabled household member) from work-eligible status; other disabled adults remain work eligible, with hours possibly reduced (OAC 5101:1-3-12).. Quote: \"A WEI means an adult or minor head of household receiving Ohio works first (OWF) or a non-recipient parent living with a child who is in receipt of OWF unless the parent is: ... (c) A recipient of supplemental security income (SSI) benefits; (d) A recipient of social security disability insurance (S\" (https://codes.ohio.gov/ohio-administrative-code/rule-5101:1-3-12). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 101, id fr_oh_tanf_work_exempt_disability"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 446 (fr_oh_tanf_work_exempt_disability)"
+    }
+  ]
+}

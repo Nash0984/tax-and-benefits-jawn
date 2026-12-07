@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-cook-senior-exemption-age",
+  "former_ids": [
+    "fr_chi_cook_senior_exemption_age"
+  ],
+  "title": "Cook County Senior Exemption - Age Test (35 ILCS 200/15-170(a))",
+  "statement": "Cook County Senior Exemption - Age Test (35 ILCS 200/15-170(a))",
+  "program": "cook-county-senior-exemption",
+  "jurisdiction": "COOK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "age"
+            },
+            65
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-170(a)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-170",
+          "quote": "...is granted for property that is occupied as a residence by a person 65 years of age or older who is liable for paying real estate taxes on the property and is an owner of record of the property or has a legal or equitable interest therein as evidenced by a written instrument...",
+          "quote_sha256": "7b00468bc84f99f4f7ceb3fd98b85e53a3d6bc36ccbfb20667f8e6f268fd8c1a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Cook County Senior Exemption - Age Test (35 ILCS 200/15-170(a))",
+      "notes": "Cook County Senior Exemption: the applicant must be age 65 or older as of January 1 of the assessment year (age >= 65). This exemption reduces the EAV by $8,000. Surviving spouses under 65 are not eligible for the Senior Exemption; they may qualify for the Surviving Spouse Exemption (35 ILCS 200/15-175). 35 ILCS 200/15-170(a). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cook-county-senior-exemption.json",
+      "locator": "record 0, id fr_chi_cook_senior_exemption_age"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 30 (fr_chi_cook_senior_exemption_age)"
+    }
+  ]
+}

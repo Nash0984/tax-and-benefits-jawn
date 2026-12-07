@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-work-participation-rate",
+  "former_ids": [
+    "ontology.tanf_work_participation_rate"
+  ],
+  "title": "Each state must achieve an overall work participation rate of 50 percent for all families receiving TANF assistance",
+  "statement": "Each state must achieve an overall work participation rate of 50 percent for all families receiving TANF assistance",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "participating_families",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_state_participation_rate_met",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "total_tanf_families",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "participating_families"
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        0.5,
+                        {
+                          "fact": "total_tanf_families"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_state_participation_rate_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "45 CFR 261.21",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0407.htm",
+          "quote": "A State ... shall achieve the minimum participation rate specified in the following table for the fiscal year with respect to all families receiving assistance ... | 2002 or thereafter | 50.",
+          "quote_sha256": "c39f49d73f9f5e45fa5d17806a74bf5a265a307ee84847e8379b1c16208d6dab"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Each state must achieve an overall work participation rate of 50 percent for all families receiving TANF assistance",
+      "notes": "Each state must achieve an overall work participation rate of 50 percent for all families receiving TANF assistance The source divides; the engine divides whole numbers only, so this comparison is written with both sides multiplied by the divisor, which assumes the divisor is above zero. Decides: tanf_state_participation_rate_met. Modality: obligation; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 167, id ontology.tanf_work_participation_rate"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 47 (tanf_work_participation_rate)"
+    }
+  ]
+}

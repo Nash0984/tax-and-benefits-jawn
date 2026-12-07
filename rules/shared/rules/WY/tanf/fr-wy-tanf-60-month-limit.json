@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-wy-tanf-60-month-limit",
+  "former_ids": [
+    "fr_wy_tanf_60_month_limit"
+  ],
+  "title": "Wyoming TANF - Federal 60-Month Lifetime Limit (W.S. Sec. 42-2-103)",
+  "statement": "Wyoming TANF - Federal 60-Month Lifetime Limit (W.S. Sec. 42-2-103)",
+  "program": "tanf",
+  "jurisdiction": "WY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "wyTanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "wyTanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "W.S. Sec. 42-2-103; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://wyoleg.gov/statutes/compress/title42.pdf",
+          "quote": "(i) Limit assistance payable under W.S. 42-2-104 to five (5) years for any assistance unit within a lifetime, regardless of location.",
+          "quote_sha256": "d91eddb12bd17c77ff39474e6ac18fd517d46178b4e9ed9ba9322064c005a098"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Wyoming TANF - Federal 60-Month Lifetime Limit (W.S. Sec. 42-2-103)",
+      "notes": "Wyoming TANF conforms to the federal 60-month lifetime limit. W.S. Sec. 42-2-103 applies the federal ceiling (42 USC 608(a)(7)); Wyoming does not impose a shorter state time limit. Countable months tracked via Wyoming DFS case management system. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 122, id fr_wy_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 472 (fr_wy_tanf_60_month_limit)"
+    }
+  ]
+}

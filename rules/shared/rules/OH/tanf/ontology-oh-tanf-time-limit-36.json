@@ -1,0 +1,108 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.oh-tanf-time-limit-36",
+  "former_ids": [
+    "ontology.oh_tanf_time_limit_36"
+  ],
+  "title": "Ohio imposes a 36-month cumulative state time limit for Ohio Works First cash assistance within any 60-month period; the federal 60-month lifetime limit also applies",
+  "statement": "Ohio imposes a 36-month cumulative state time limit for Ohio Works First cash assistance within any 60-month period; the federal 60-month lifetime limit also applies",
+  "program": "tanf",
+  "jurisdiction": "OH",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "owf_months_in_window",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_oh_time_limit_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "total_tanf_months",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "owf_months_in_window"
+                        },
+                        36
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "total_tanf_months"
+                        },
+                        60
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_oh_time_limit_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ORC Sec. 5107.161; 42 USC 608(a)(7)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.18",
+          "quote": "an assistance group is ineligible to participate in Ohio works first if the assistance group includes an individual who has participated in the program for thirty-six months as any of the following: an adult head of household, minor head of household, or spouse ... The time limit applies regardless of whether the thirty-six months are consecutive.",
+          "quote_sha256": "f4b2a09c405822c544a863b5b24a1782f25ccc5f7ea14d44cd80e2c6cb432b2b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Ohio imposes a 36-month cumulative state time limit for Ohio Works First cash assistance within any 60-month period; the federal 60-month lifetime limit also applies",
+      "notes": "Ohio imposes a 36-month cumulative state time limit for Ohio Works First cash assistance within any 60-month period; the federal 60-month lifetime limit also applies Decides: tanf_oh_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 228, id ontology.oh_tanf_time_limit_36"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 288 (oh_tanf_time_limit_36)"
+    }
+  ]
+}

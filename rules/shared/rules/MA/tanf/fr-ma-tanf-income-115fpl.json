@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ma-tanf-income-115fpl",
+  "former_ids": [
+    "fr_ma_tanf_income_115fpl"
+  ],
+  "title": "Massachusetts TAFDC - Income Screen (~115% FPL; 106 CMR 204.000)",
+  "statement": "Massachusetts TAFDC - Income Screen (~115% FPL; 106 CMR 204.000)",
+  "program": "tanf",
+  "jurisdiction": "MA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                115,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "106 CMR 204.000; M.G.L. c. 18, Sec. 2; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Massachusetts TAFDC - Income Screen (~115% FPL; 106 CMR 204.000)",
+      "notes": "Massachusetts TAFDC income ceiling: gross monthly income must not exceed approximately 115% of the Federal Poverty Level (based on the TAFDC income-to-need standard per 106 CMR 204.000 - among the most generous nationally). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 115 x federalPovertyLevel. Workbook source file: ma.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Countable income <= Need Standard: $861 for 3 persons with no rent allowance, $901 with rent allowance (about 39% to 41% of the 2025 FPL). Quote: \"Filing units whose total countable income as defined in 106 CMR 704.210 does not exceed the applicable Need Standard for the exempt or nonexempt assistance unit found at 106 CMR 704.400 and 106 CMR 704.405, respectively, are eligible.\" (https://www.mass.gov/doc/106-cmr-704-transitional-cash-assistance-program-financial-eligibility/download). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 30, id fr_ma_tanf_income_115fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 219 (fr_ma_tanf_income_115fpl)"
+    }
+  ]
+}

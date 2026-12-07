@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.qc.renewal.notice",
+  "former_ids": [
+    "chip.qc.renewal.notice"
+  ],
+  "title": "Separate CHIP termination notice content",
+  "statement": "Separate CHIP termination notice content",
+  "program": "chip",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "notice_basis",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "notice_days",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "notice_rights",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "notice_days"
+                },
+                0
+              ]
+            },
+            {
+              "fact": "notice_basis"
+            },
+            {
+              "fact": "notice_rights"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 457.340(e)(1)(ii)(A)–(B)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.340",
+          "quote": "The basis supporting the action and the effective date,",
+          "quote_sha256": "ae9706e9279daf0138af3e6b700d65a16751e42486b300a6e00dc96ba6e357e9"
+        },
+        {
+          "citation": "42 CFR § 457.340(e)(1)(ii)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "42cfr457-340",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Requires a separate CHIP notice with the basis, date, and review rights.",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.340",
+          "document_sha256": "3c735aed99ef43bb0c505f0a8472b846e3f710912e1df51cce0ec01f58c173fd"
+        },
+        {
+          "citation": "42 CFR § 457.1180",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "42cfr457-1180",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Defines information about the right to a separate CHIP review.",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.1180",
+          "document_sha256": "99c45c15224816ac31d623d60a7de5f92de4716ed9b7353d8b27893dbfd7cdeb"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Separate CHIP termination notice content",
+      "notes": "Checks the action date, reason, and review information, and flags notice sent after action. A match does not establish timeliness, accessibility, or jurisdiction-specific language requirements."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 5, id chip.qc.renewal.notice"
+    }
+  ]
+}

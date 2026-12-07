@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.snap-medicaid-master-register.cap-trigger-thresholds-by-program.us",
+  "former_ids": [
+    "drive.snap_medicaid_master_register.cap_trigger_thresholds_by_program.us"
+  ],
+  "title": "CAP trigger thresholds by program",
+  "statement": "CAP trigger thresholds by program",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "SNAP: PER>=6.0% (7 CFR 275.16, $10k/case sanction) | Medicaid/CHIP: >3% eligibility error rate (CMS recoupment, SSA S1903(u)) | TANF: WPR below 50%/90% (45 CFR 261.50, penalty up to 5% of TANF grant) | LIHEAP: LPIWG targets, no statutory penalty threshold",
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.16; SSA S1903(u); 45 CFR 261.50",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-275.16",
+          "quote": "(1) Result from a payment error rate of 6 percent or greater ... | 45 CFR 261.50(b)(1): If there was no penalty for the preceding fiscal year, the base penalty for the current fiscal year is five percent of the adjusted SFAG.",
+          "quote_sha256": "f86529f397284e4e5244f2d1845a50b2c89c60ac4a95a62ffaef15506a310e5f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CAP trigger thresholds by program",
+      "notes": "First place all four programs' CAP triggers compared side by side Kind of fact in the source: not_FY_specific (fixed regulatory thresholds, not COLA-indexed). Source document: PROGRAM_QC_GUIDE.md (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cross-program-enrollment.json",
+      "locator": "record 40, id drive.snap_medicaid_master_register.cap_trigger_thresholds_by_program.us"
+    },
+    {
+      "repository": "SNAP_Medicaid_Master_Register, sheet facts",
+      "path": "snap_medicaid_master_register_sheet_facts",
+      "locator": "row 14"
+    }
+  ]
+}

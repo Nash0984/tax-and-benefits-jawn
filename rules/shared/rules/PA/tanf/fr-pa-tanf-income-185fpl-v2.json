@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-pa-tanf-income-185fpl.v2",
+  "former_ids": [
+    "fr_pa_tanf_income_185fpl.v2"
+  ],
+  "title": "Pennsylvania TANF - Gross Income Screen (185% FPL; 55 Pa. Code Sec. 153.44)",
+  "statement": "Pennsylvania TANF - Gross Income Screen (185% FPL; 55 Pa. Code Sec. 153.44)",
+  "program": "tanf",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                185,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 153.44; Pennsylvania DHS TANF State Plan (FY2024); 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania TANF - Gross Income Screen (185% FPL; 55 Pa. Code Sec. 153.44)",
+      "notes": "Pennsylvania TANF initial eligibility categorical screen: gross monthly income must not exceed 185% of the Federal Poverty Level before the standard-of-need computation in 55 Pa. Code Sec. 183.94. This is the intake threshold per the Pennsylvania DHS TANF State Plan FY2024. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. Workbook source file: pa.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Net income test against the Family Size Allowance, not 185% FPL. Quote: \"Financial eligibility for TANF, Time-Out and Extended TANF cash assistance is determined by comparing the net countable income for a calendar month to the budget group's Family Size Allowance (FSA), plus any special need allowances.\" (https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 59, id fr_pa_tanf_income_185fpl.v2"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 303 (fr_pa_tanf_income_185fpl)"
+    }
+  ]
+}

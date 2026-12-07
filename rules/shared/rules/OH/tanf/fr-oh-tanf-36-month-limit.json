@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-oh-tanf-36-month-limit",
+  "former_ids": [
+    "fr_oh_tanf_36_month_limit"
+  ],
+  "title": "Ohio Works First - 36-Month Cumulative State Time Limit (ORC Sec. 5107.161)",
+  "statement": "Ohio Works First - 36-Month Cumulative State Time Limit (ORC Sec. 5107.161)",
+  "program": "tanf",
+  "jurisdiction": "OH",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "owfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "owfCountableMonths"
+            },
+            36
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ORC Sec. 5107.161; OAC Sec. 5101:1-23-20; 42 USC 608(a)(7)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-5107.18",
+          "quote": "...an assistance group is ineligible to participate in Ohio works first if the assistance group includes an individual who has participated in the program for thirty-six months as any of the following: an adult head of household, minor head of household, or spouse of an adult head of household or minor head of household. The time limit applies regardless of whether the thirty-six months are consecutive.",
+          "quote_sha256": "3fa546122e582b3b65ef7c6578e2b858963b6dc948ff78d42fd0bd269b7ad95e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Ohio Works First - 36-Month Cumulative State Time Limit (ORC Sec. 5107.161)",
+      "notes": "Ohio Works First (OWF) imposes a 36-month cumulative time limit on cash assistance within any 60-month period - shorter than the federal 60-month lifetime limit. The federal ceiling (42 USC 608(a)(7)) also applies. Countable OWF months are tracked via CRIS-E (Ohio ODJFS eligibility system). Workbook source file: oh.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 50, id fr_oh_tanf_36_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 281 (fr_oh_tanf_36_month_limit)"
+    }
+  ]
+}

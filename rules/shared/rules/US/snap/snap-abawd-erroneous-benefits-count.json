@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.abawd.erroneous-benefits-count",
+  "former_ids": [
+    "snap.abawd.erroneous_benefits_count"
+  ],
+  "title": "Benefits received erroneously count as received for the time limit until repaid in full",
+  "statement": "Benefits received erroneously count as received for the time limit until repaid in full",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "abawd_received_benefits_erroneously",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "abawd_repaid_in_full",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "abawd_received_benefits_erroneously"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "abawd_repaid_in_full"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.24(b)(5)",
+          "role": "sets",
+          "quote": "the State agency shall consider the benefits to have been received for purposes of this provision unless or until the individual pays it back in full",
+          "quote_sha256": "ed817dd756a4cd2db0185594d8efaf94ebd5a983bed027a74d31e621c693f940"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Benefits received erroneously count as received for the time limit until repaid in full",
+      "notes": "True means the month counts."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 124, id snap.abawd.erroneous_benefits_count"
+    }
+  ]
+}

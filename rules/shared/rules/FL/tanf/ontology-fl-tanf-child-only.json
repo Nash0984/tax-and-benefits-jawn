@@ -1,0 +1,106 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.fl-tanf-child-only",
+  "former_ids": [
+    "ontology.fl_tanf_child_only"
+  ],
+  "title": "Florida TCA child-only cases provide benefits when the adult caretaker is ineligible or excluded from the assistance unit, and only the children receive cash assistance",
+  "statement": "Florida TCA child-only cases provide benefits when the adult caretaker is ineligible or excluded from the assistance unit, and only the children receive cash assistance",
+  "program": "tanf",
+  "jurisdiction": "FL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "child_members",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "parent_included_in_unit",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_fl_child_only_case",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "parent_included_in_unit"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "child_members"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_fl_child_only_case"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Admin. Code Sec. 65A-4.201; 42 USC 608(a)(1)",
+          "role": "sets",
+          "quote": "(b) Child-only cases. - Child-only cases include cases that do not have an adult or teen head of household as defined in federal law. Such cases include: 1. Children in the care of caretaker relatives, if the caretaker relatives choose to have their needs excluded in the calculation of the amount of cash assistance.",
+          "quote_sha256": "3fa0788b6e5db06bad1fb0fdf0caf413a5582d74663119398607e623af862b82"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Florida TCA child-only cases provide benefits when the adult caretaker is ineligible or excluded from the assistance unit, and only the children receive cash assistance",
+      "notes": "Florida TCA child-only cases provide benefits when the adult caretaker is ineligible or excluded from the assistance unit, and only the children receive cash assistance Decides: tanf_fl_child_only_case. Modality: permission; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 226, id ontology.fl_tanf_child_only"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 286 (fl_tanf_child_only)"
+    }
+  ]
+}

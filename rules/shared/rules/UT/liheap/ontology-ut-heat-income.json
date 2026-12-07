@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-heat-income",
+  "former_ids": [
+    "ontology.ut_heat_income"
+  ],
+  "title": "Utah HEAT program income limit is 150% of Federal Poverty Level",
+  "statement": "Utah HEAT program income limit is 150% of Federal Poverty Level",
+  "program": "liheap",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_150_percent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liheap_ut_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "fact": "fpl_150_percent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "liheap_ut_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R986-500; 42 USC 8624",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/heat",
+          "quote": "The total household income is at or below 150% of the Federal Poverty Level.",
+          "quote_sha256": "e61281a8ca8c4efae5b27634a24cb8423d34c85c07b6540c48e0b233b489e725"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah HEAT program income limit is 150% of Federal Poverty Level",
+      "notes": "Utah HEAT program income limit is 150% of Federal Poverty Level Decides: liheap_ut_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 43, id ontology.ut_heat_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 179 (ut_heat_income)"
+    }
+  ]
+}

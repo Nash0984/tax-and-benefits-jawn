@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.snap-application-processing-timeliness-apt-standard.us",
+  "former_ids": [
+    "drive.fact_register.snap_application_processing_timeliness_apt_standard.us"
+  ],
+  "title": "SNAP application processing timeliness (APT) standard",
+  "statement": "SNAP application processing timeliness (APT) standard",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "95% of applications processed timely; FNS escalation begins below 90% (upper bound of confidence interval)",
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2(g); FNS APT escalation memo",
+          "role": "sets",
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/updated_apt_escalation_procedures.pdf",
+          "quote": "FNS considers an APT rate of 95 percent and above acceptable performance. ... State agencies are subject to the escalation procedures, described below, when their FNS APT rates fall below 90 percent. ... The upper bound of the confidence interval, rather than the point estimate, is used to identify and monitor timeliness.",
+          "quote_sha256": "4fc5f84aad2116703045a1df51ba2a1c776532cb4339858b6bad3287373364f5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP application processing timeliness (APT) standard",
+      "notes": "Settles 90% (Master Compendium) vs 95% (Access vs. Verification): 95% is the standard, 90% the escalation trigger. Kind of fact in the source: not_FY_specific (fixed federal standard). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1367, id drive.fact_register.snap_application_processing_timeliness_apt_standard.us"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 41"
+    }
+  ]
+}

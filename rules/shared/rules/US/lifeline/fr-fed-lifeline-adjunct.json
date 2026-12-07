@@ -1,0 +1,118 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-lifeline-adjunct",
+  "former_ids": [
+    "fr_fed_lifeline_adjunct"
+  ],
+  "title": "Lifeline Adjunct Eligibility - Program Enrollment",
+  "statement": "Lifeline Adjunct Eligibility - Program Enrollment",
+  "program": "lifeline",
+  "agency": "Federal Communications Commission",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fphaEnrolled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "isEligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaidEnrolled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snapEnrolled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ssiEnrolled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "veteransPensionEnrolled",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "snapEnrolled"
+                    },
+                    {
+                      "fact": "medicaidEnrolled"
+                    },
+                    {
+                      "fact": "ssiEnrolled"
+                    },
+                    {
+                      "fact": "fphaEnrolled"
+                    },
+                    {
+                      "fact": "veteransPensionEnrolled"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "isEligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "47 CFR 54.409(a)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-47/section-54.409",
+          "quote": "(2) The consumer, one or more of the consumer's dependents, or the consumer's household must receive benefits from one of the following federal assistance programs: Medicaid; Supplemental Nutrition Assistance Program; Supplemental Security Income; Federal Public Housing Assistance; or Veterans and Survivors Pension Benefit.",
+          "quote_sha256": "32ee5eb7a4df45661e10f6faad3f5e6fdb8656f36e4b7a8dae98c65fa3a5b139"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Lifeline Adjunct Eligibility - Program Enrollment",
+      "notes": "A household enrolled in SNAP, Medicaid, SSI, Federal Public Housing Assistance (FPHA), or Veterans Pension is automatically eligible for the Lifeline broadband/phone subsidy regardless of income. The adjunct path is represented as a boolean disjunction: if any enrollment flag is true, isEligible must be true. This rule is evaluated independently of fr_fed_lifeline_income_135 - either rule passing is sufficient. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/lifeline.json",
+      "locator": "record 1, id fr_fed_lifeline_adjunct"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 127 (fr_fed_lifeline_adjunct)"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.qc.renewal.income.children",
+  "former_ids": [
+    "chip.qc.renewal.income.children"
+  ],
+  "title": "Alabama ALL Kids published income screen",
+  "statement": "Alabama ALL Kids published income screen",
+  "program": "chip",
+  "jurisdiction": "AL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "household_size",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthly_income_dollars",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-02-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "monthly_income_dollars"
+                },
+                {
+                  "op": "lookup",
+                  "table": "medicaid.qc.renewal.limit.children",
+                  "key": {
+                    "fact": "household_size"
+                  }
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "monthly_income_dollars"
+                },
+                {
+                  "op": "lookup",
+                  "table": "chip.qc.renewal.limit.children",
+                  "key": {
+                    "fact": "household_size"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ADPH ALL Kids Monthly Income Guidelines, effective February 1, 2026",
+          "role": "sets",
+          "url": "https://www.alabamapublichealth.gov/ALLKIDS/income.html",
+          "quote": "ALL Kids Monthly Income Guidelines Effective 2/1/2026",
+          "quote_sha256": "6fb6aba36311bf545bb51cf75b89ecc77a00566893beb08e2564d0bdd387223c"
+        },
+        {
+          "citation": "ADPH ALL Kids Monthly Income Guidelines, effective February 1, 2026",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "al-all-kids-2026",
+          "document_type": "manual",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Publishes distinct Medicaid and ALL Kids bands for the same family sizes.",
+          "url": "https://www.alabamapublichealth.gov/ALLKIDS/income.html",
+          "document_sha256": "a7a434d991b63159e2147b9fd93ded61b253e919ff6084ebb16f599f6588e596"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Alabama ALL Kids published income screen",
+      "notes": "Uses the separate CHIP income band for listed family sizes. Income alone cannot determine Medicaid or CHIP eligibility or routing."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 11, id chip.qc.renewal.income.children"
+    }
+  ]
+}

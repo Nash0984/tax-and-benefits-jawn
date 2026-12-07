@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.mi-snap-transitional-benefits",
+  "former_ids": [
+    "ontology.mi_snap_transitional_benefits"
+  ],
+  "title": "Michigan provides transitional SNAP benefits for 5 months to households leaving FIP/TANF, maintaining the same benefit level without requiring a new application",
+  "statement": "Michigan provides transitional SNAP benefits for 5 months to households leaving FIP/TANF, maintaining the same benefit level without requiring a new application",
+  "program": "snap",
+  "jurisdiction": "MI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fip_closure",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_mi_transitional_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "transitional_months",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "fip_closure"
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "transitional_months"
+                        },
+                        5
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_mi_transitional_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mich Admin Code R 400.3131; 7 CFR 273.12(f)(4)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.27#p-273.27(a)",
+          "quote": "When a household leaves TANF, MOE, or a SFCA program, a State agency that has elected this option shall freeze the household's benefit allotment for up to 5 months after making an adjustment for the loss of TANF, MOE, or the SFCA.",
+          "quote_sha256": "6f4598ff87e6ffa1313511ce448c8e886844de8141baadf9538457920511afd3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Michigan provides transitional SNAP benefits for 5 months to households leaving FIP/TANF, maintaining the same benefit level without requiring a new application",
+      "notes": "Michigan provides transitional SNAP benefits for 5 months to households leaving FIP/TANF, maintaining the same benefit level without requiring a new application Decides: snap_mi_transitional_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 207, id ontology.mi_snap_transitional_benefits"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 152 (mi_snap_transitional_benefits)"
+    }
+  ]
+}

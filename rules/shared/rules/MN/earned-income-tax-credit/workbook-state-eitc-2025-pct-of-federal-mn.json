@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.state-eitc.2025.pct-of-federal.mn",
+  "former_ids": [
+    "workbook.state_eitc.2025.pct_of_federal.mn"
+  ],
+  "title": "MN EITC TY2025: rateAsFraction",
+  "statement": "MN EITC TY2025: rateAsFraction",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "MN",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 0,
+      "legal_basis": [
+        {
+          "citation": "Minn. Stat. Sec. 290.0661",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MN EITC TY2025: rateAsFraction",
+      "notes": "notes: Minnesota Working Family Credit - uses its own income-based formula, NOT a percentage . Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: supports, quoting \"|Minnesota |Working Family Credit |TY 2025 |4% of earned income (up to maximum credit of $379) |Yes |\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 76, id workbook.state_eitc.2025.pct_of_federal.mn"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction EITC Table",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_eitc_table",
+      "locator": "row 24, column rateAsFraction"
+    }
+  ]
+}

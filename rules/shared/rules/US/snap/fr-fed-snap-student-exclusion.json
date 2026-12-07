@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-snap-student-exclusion",
+  "former_ids": [
+    "fr_fed_snap_student_exclusion"
+  ],
+  "title": "SNAP Student Exclusion - Enrolled Students Aged 18-49 (7 CFR Sec. 273.5(a))",
+  "statement": "SNAP Student Exclusion - Enrolled Students Aged 18-49 (7 CFR Sec. 273.5(a))",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "studentEnrolled",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "fact": "studentEnrolled"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR Sec. 273.5(a); 7 U.S.C. Sec. 2015(e)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.5#p-273.5(a)",
+          "quote": "(a) Applicability. An individual who is enrolled at least half-time in an institution of higher education shall be ineligible to participate in SNAP unless the individual qualifies for one of the exemptions contained in paragraph (b) of this section.",
+          "quote_sha256": "d3c5015fdb07f135130770ead4467d917a271b9519600af41759c69588193ac5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP Student Exclusion - Enrolled Students Aged 18-49 (7 CFR Sec. 273.5(a))",
+      "notes": "Students enrolled at least half-time in an institution of higher education are ineligible for SNAP unless they qualify for a statutory exemption under 7 CFR Sec. 273.5(b) (e.g., working >=20 hours/week, caring for a dependent child under age 6, receiving TANF or general assistance, or physically or mentally unfit for employment). The Boolean predicate Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 22, id fr_fed_snap_student_exclusion"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 90 (fr_fed_snap_student_exclusion)"
+    }
+  ]
+}

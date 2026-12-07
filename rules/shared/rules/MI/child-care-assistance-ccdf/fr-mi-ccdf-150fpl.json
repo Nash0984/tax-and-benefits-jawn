@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-mi-ccdf-150fpl",
+  "former_ids": [
+    "fr_mi_ccdf_150fpl"
+  ],
+  "title": "MI CCDF Income Test - 150% FPL (Michigan CCDF State Plan; Mich. Admin. Code R400.5001)",
+  "statement": "MI CCDF Income Test - 150% FPL (Michigan CCDF State Plan; Mich. Admin. Code R400.5001)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "MI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                150,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mich. Admin. Code R400.5001; MCL Sec. 722.11a; Michigan CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/270.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MI CCDF Income Test - 150% FPL (Michigan CCDF State Plan; Mich. Admin. Code R400.5001)",
+      "notes": "Michigan Great Start Scholarship (CCDF): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. Michigan uses 150% FPL. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 150 x federalPovertyLevel. Activity requirement: employment, job search, school, or training (MCL Sec. 722.11a(2)). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 200% FPL entry ($5,500/month for 4 = 200% of the 2026 HHS guideline). Quote: \"CDC INCOME ELIGIBILITY SCALE: EFFECTIVE JANUARY 13, 2026 ... Family Size ... Maximum Monthly Gross Income ... Entry ... Exit ... 4 $2,750 $5,500\" (https://mdhhs-pres-prod.michigan.gov/olmweb/EX/RF/Public/RFT/270.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 9, id fr_mi_ccdf_150fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 180 (fr_mi_ccdf_150fpl)"
+    }
+  ]
+}

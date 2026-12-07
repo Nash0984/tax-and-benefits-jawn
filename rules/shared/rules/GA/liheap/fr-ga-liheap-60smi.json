@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ga-liheap-60smi",
+  "former_ids": [
+    "fr_ga_liheap_60smi"
+  ],
+  "title": "GA LIHEAP Income Test - 60% State Median Income (GA DHS LIHEAP State Plan CY2025; OCGA Sec. 49-4-19)",
+  "statement": "GA LIHEAP Income Test - 60% State Median Income (GA DHS LIHEAP State Plan CY2025; OCGA Sec. 49-4-19)",
+  "program": "liheap",
+  "jurisdiction": "GA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smiMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "smiMonthlyCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "GA DHS LIHEAP State Plan CY2025; OCGA Sec. 49-4-19; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/profiles/Georgia.htm",
+          "quote": "LIHEAP Income Eligibility Level Heating, Cooling, & Crisis: 60% State Median Income Weatherization: 200% Federal Poverty Guideline",
+          "quote_sha256": "f5961bfcfdd06a5e450b8a723308528229cc3c42d3fc45622bed62f341fe41cc"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "GA LIHEAP Income Test - 60% State Median Income (GA DHS LIHEAP State Plan CY2025; OCGA Sec. 49-4-19)",
+      "notes": "Georgia Low Income Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 60% of the CY2025 Georgia State Median Income (SMI) for the household size. Georgia DFCS adopted the 60% SMI alternative per GA DHS LIHEAP State Plan CY2025 and OCGA Sec. 49-4-19, consistent with 42 U.S.C. Sec. 8624(b)(2). Cooling assistance is more relevant than heating given the Georgia climate. County-level Community Action Agencies administer locally. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 8, id fr_ga_liheap_60smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 207 (fr_ga_liheap_60smi)"
+    }
+  ]
+}

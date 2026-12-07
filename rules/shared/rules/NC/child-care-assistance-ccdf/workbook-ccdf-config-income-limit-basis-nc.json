@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-config.income-limit-basis.nc",
+  "former_ids": [
+    "workbook.ccdf_config.income_limit_basis.nc"
+  ],
+  "title": "NC Child care assistance (CCDF) income limit basis",
+  "statement": "NC Child care assistance (CCDF) income limit basis",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "NC",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "SMI",
+      "legal_basis": [
+        {
+          "citation": "NC DCDEE CCDF State Plan FY2024-2025; NCGS Sec. 110-85; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-BLACK-CN-04-26-Family-definition-and-determining-income-eligibility.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NC Child care assistance (CCDF) income limit basis",
+      "notes": "notes: North Carolina CCDF threshold at 75% SMI (below federal 85% ceiling) per NC DCDEE CCDF State Plan FY2024-2025 (NCGS Sec. 110-85). Activity requirement applies. @source-cited - verify against FY2026 DCDEE rate schedule when published.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: FPL. Quote: \"At the time of initial application, income eligibility for children served in the SCCA program must be compared to: 1. 200% of the federal poverty level (FPL) for children ages 0-5 and for all children with special needs. 2. 133% of the federal poverty level (FPL) for all children ages 6-12 who do n\" (https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-BLACK-CN-04-26-Family-definition-and-determining-income-eligibility.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 130, id workbook.ccdf_config.income_limit_basis.nc"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State CCDF Configs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_ccdf_configs",
+      "locator": "row 24, column incomeThresholdType"
+    }
+  ]
+}

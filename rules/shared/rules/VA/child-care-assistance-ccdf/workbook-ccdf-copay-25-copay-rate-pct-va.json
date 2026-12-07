@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-copay.25.copay-rate-pct.va",
+  "former_ids": [
+    "workbook.ccdf_copay.25.copay_rate_pct.va"
+  ],
+  "title": "CCDF copay rate for income up to 25%",
+  "statement": "CCDF copay rate for income up to 25%",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 1,
+      "legal_basis": [
+        {
+          "citation": "22 VAC 40-880-140 - CCSP sliding fee scale FY2026",
+          "role": "sets",
+          "url": "https://www.childcare.virginia.gov/home/showpublisheddocument/65775/638937831784030000"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CCDF copay rate for income up to 25%",
+      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Flat monthly per-child fee ($5 to $375 by FPG band), total capped at 5% of income. Quote: \"0-100% FPG $5 ... 101-150% FPG $125 ... 151-200% FPG $175 ... 201-250% FPG $225 ... 251-300% FPG $275 ... 301-350% FPG $325 ... 351% FPG - 85% SMI $375 ... Maximum total copayment ... 5% of family income\" (https://www.childcare.virginia.gov/home/showpublisheddocument/65775/638937831784030000). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 54, id workbook.ccdf_copay.25.copay_rate_pct.va"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CCDF Copay Schedule",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ccdf_copay_schedule",
+      "locator": "row 14, column copayRatePercent"
+    }
+  ]
+}

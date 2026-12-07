@@ -1,0 +1,82 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.abawd.change-report-below-20",
+  "former_ids": [
+    "snap.abawd.change_report_below_20"
+  ],
+  "title": "A drop in work hours below 20 per week averaged monthly is a reportable change",
+  "statement": "A drop in work hours below 20 per week averaged monthly is a reportable change",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "abawd_avg_weekly_hours",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "fact": "abawd_avg_weekly_hours"
+            },
+            {
+              "ref": "snap.abawd.hours_per_week"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.24(b)(7)",
+          "role": "sets",
+          "quote": "A change in work hours below 20 hours per week, averaged monthly, is a reportable change in accordance with",
+          "quote_sha256": "b0a33c76df30e71ebeff457427e653df49ffa9a0d0f0b121ae9661e5fb69e460"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "A drop in work hours below 20 per week averaged monthly is a reportable change",
+      "notes": "273.12(a)(1)(viii). The State may count unreported work as work. All ABAWDs are told of the requirement and time limit in writing and orally (273.7(c)(1)(ii)-(iii))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 128, id snap.abawd.change_report_below_20"
+    }
+  ]
+}

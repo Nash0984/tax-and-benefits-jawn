@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-wa-tanf-work-exempt-infant",
+  "former_ids": [
+    "fr_wa_tanf_work_exempt_infant"
+  ],
+  "title": "Washington WorkFirst - Work Exemption: Caretaker of Child Under 12 Months (WAC 388-310-1600(1)(c))",
+  "statement": "Washington WorkFirst - Work Exemption: Caretaker of Child Under 12 Months (WAC 388-310-1600(1)(c))",
+  "program": "tanf",
+  "jurisdiction": "WA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "infantAgeMonths",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "infantAgeMonths"
+                },
+                11
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "WAC 388-310-1600(1)(c); RCW 74.08A.010; 42 USC 607(b)(5)(B)",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-310-0300"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Washington WorkFirst - Work Exemption: Caretaker of Child Under 12 Months (WAC 388-310-1600(1)(c))",
+      "notes": "Washington WorkFirst exempts a parent or caretaker relative from WorkFirst participation requirements when the youngest child in the household is under 12 months of age (WAC 388-310-1600(1)(c)). This exemption may be used for a maximum of 12 months total. Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Child under 2 years; 24-month lifetime infant exemption; child under 12 weeks after the 24 months are used (WAC 388-310-0300(1), eff. 9/6/24).. Quote: \"(a) Have a child under two years of age; (b) Choose to not fully participate in the WorkFirst program (see WAC 388-310-0400); and (c) Have not used up your lifetime 24 month infant care exemption; or (d) You have used your lifetime 24 month infant care exemption, but have a child under the age of 12\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-310-0300). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 88, id fr_wa_tanf_work_exempt_infant"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 431 (fr_wa_tanf_work_exempt_infant)"
+    }
+  ]
+}

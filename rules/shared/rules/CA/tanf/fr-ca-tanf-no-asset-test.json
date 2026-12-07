@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ca-tanf-no-asset-test",
+  "former_ids": [
+    "fr_ca_tanf_no_asset_test"
+  ],
+  "title": "California CalWORKs - No Asset / Resource Test (Welf. & Inst. Code Sec. 11155.2)",
+  "statement": "California CalWORKs - No Asset / Resource Test (Welf. & Inst. Code Sec. 11155.2)",
+  "program": "tanf",
+  "jurisdiction": "CA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "calWorksAssetTestApplies",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "calWorksAssetTestApplies"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Welf. & Inst. Code Sec. 11155.2 (ABX2 8, Stats. 2016); 42 USC 608(a)(2); MPP Sec. 44-111.1",
+          "role": "sets",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-56.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "California CalWORKs - No Asset / Resource Test (Welf. & Inst. Code Sec. 11155.2)",
+      "notes": "California CalWORKs eliminated the asset/resource test effective January 1, 2017 under Welf. & Inst. Code Sec. 11155.2 (ABX2 8, Stats. 2016). No countable-resource limit applies to CalWORKs households. The solver asserts calWorksAssetTestApplies = 0 to confirm that no asset test is applied - consistent with 42 USC 608(a)(2) which permits states to waive. ADR-006 integer pattern: boolean flag encoded as 0 (false) / 1 (true). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: CalWORKs has a resource limit under WIC 11155 and 11257: $13,003, or $19,505 with a disabled or 60+ member, from Jan 1, 2027 (ACL 26-56).. Quote: \"Effective January 1, 2027, the maximum resource limit will increase by 3.59 percent, based on the CNI for the most recent fiscal year. The new maximum resource limit for CalWORKs applicants and recipients will be $13,003, or $19,505 for Assistance Units (AUs) that include at least one member who is \" (https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-56.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 73, id fr_ca_tanf_no_asset_test"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 416 (fr_ca_tanf_no_asset_test)"
+    }
+  ]
+}

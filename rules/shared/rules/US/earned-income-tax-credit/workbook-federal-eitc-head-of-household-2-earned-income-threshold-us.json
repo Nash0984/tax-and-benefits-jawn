@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.federal-eitc.head-of-household.2.earned-income-threshold.us",
+  "former_ids": [
+    "workbook.federal_eitc.head_of_household.2.earned_income_threshold.us"
+  ],
+  "title": "Federal EITC TY2025, head_of_household, 2 children: earnedIncomeThreshold",
+  "statement": "Federal EITC TY2025, head_of_household, 2 children: earnedIncomeThreshold",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 1788000,
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 32(b) and (i); Rev. Proc. 2024-40, 2024-45 I.R.B. 1100, section 2.06",
+          "role": "sets",
+          "url": "https://www.irs.gov/irb/2024-45_IRB",
+          "quote": "For taxable years beginning in 2025, the following amounts are used to determine the earned income credit under Sec. 32(b).",
+          "quote_sha256": "d4b08da53c143ec043f283b5f121a796f0f4ffc7a564cebf57277e080c36dd99"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      },
+      "title": "Federal EITC TY2025, head_of_household, 2 children: earnedIncomeThreshold",
+      "notes": "Changed to the official tax year 2025 figure (official yearly figures 2026-12-06); the workbook row had $17,927. Graham approved this on 2026-12-06. evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- IRS Rev. Proc. 2024-61 Section 3.10 Table 1; canonical single source per file header. Workbook source file: eitcLimits.ts. Proof task, 2026-12-06: the source differs. Source: $17,880. Quote: \"Earned Income Amount $12,730 $17,880 $17,880 $8,490\" (https://www.irs.gov/pub/irs-drop/rp-24-40.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 160, id workbook.federal_eitc.head_of_household.2.earned_income_threshold.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Federal EITC TY2025 Rows",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_federal_eitc_ty2025_rows",
+      "locator": "row 10, column earnedIncomeThreshold"
+    }
+  ]
+}

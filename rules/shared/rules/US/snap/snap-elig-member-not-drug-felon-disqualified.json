@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.member.not-drug-felon-disqualified",
+  "former_ids": [
+    "snap.elig.member.not_drug_felon_disqualified"
+  ],
+  "title": "Individual is not barred by a drug-related felony conviction",
+  "statement": "Individual is not barred by a drug-related felony conviction",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.conduct_after_1996_08_22",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.drug_felony_conviction",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.state_exempts_or_limits_period_elapsed",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "not",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "m.drug_felony_conviction"
+                },
+                {
+                  "fact": "m.conduct_after_1996_08_22"
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "m.state_exempts_or_limits_period_elapsed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.11(m)",
+          "role": "sets",
+          "quote": "shall not be considered an eligible household member unless the State legislature of the State where the individual is domiciled has enacted legislation exempting",
+          "quote_sha256": "97854735ad3918e4bd15cd355bffdcc90ea4acd7e186acce41f15d1cf095fb66"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Individual is not barred by a drug-related felony conviction",
+      "notes": "Felony with possession, use or distribution of a controlled substance as an element. If the State legislature limited the period, ineligibility lasts that long. Income and resources are treated under 273.11(c)(1)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 88, id snap.elig.member.not_drug_felon_disqualified"
+    }
+  ]
+}

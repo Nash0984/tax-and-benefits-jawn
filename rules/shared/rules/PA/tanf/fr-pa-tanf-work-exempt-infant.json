@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-pa-tanf-work-exempt-infant",
+  "former_ids": [
+    "fr_pa_tanf_work_exempt_infant"
+  ],
+  "title": "Pennsylvania Cash Assistance - Work Exemption: Caretaker of Child Under 12 Months (55 Pa. Code Sec. 165.43(c)(4))",
+  "statement": "Pennsylvania Cash Assistance - Work Exemption: Caretaker of Child Under 12 Months (55 Pa. Code Sec. 165.43(c)(4))",
+  "program": "tanf",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "infantAgeMonths",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "infantAgeMonths"
+                },
+                11
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 165.43(c)(4); 62 Pa. Stat. Sec. 432.3(a); 42 USC 607(b)(5)(B)",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf",
+          "quote": "To be considered exempt from RESET requirements, recipients must be: ... The custodial parent in a one-parent household who is caring for a child under the age of 12 months.",
+          "quote_sha256": "7cd90a070c77a7bfe7d9b00c3b17438b62af3997208be30631f17608fb28a465"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania Cash Assistance - Work Exemption: Caretaker of Child Under 12 Months (55 Pa. Code Sec. 165.43(c)(4))",
+      "notes": "Pennsylvania Cash Assistance exempts a parent or caretaker from RESET work requirements when caring for a child under 12 months of age (55 Pa. Code Sec. 165.43(c)(4)). PA allows this exemption for no more than 12 cumulative months per child. Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 83, id fr_pa_tanf_work_exempt_infant"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 426 (fr_pa_tanf_work_exempt_infant)"
+    }
+  ]
+}

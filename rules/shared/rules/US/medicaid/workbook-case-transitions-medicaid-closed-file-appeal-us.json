@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.case-transitions.medicaid.closed.file-appeal.us",
+  "former_ids": [
+    "workbook.case_transitions.medicaid.closed.file_appeal.us"
+  ],
+  "title": "Case moves from closed to appeal on FILE_APPEAL",
+  "statement": "Case moves from closed to appeal on FILE_APPEAL",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "closed -> FILE_APPEAL -> appeal",
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 98 (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-431/subpart-E/section-431.220",
+          "quote": "The State agency must grant an opportunity for a hearing to the following: (1) Any individual who requests it because he or she believes the agency has taken an action erroneously, denied his or her claim for eligibility or for covered benefits or services...",
+          "quote_sha256": "fc3c5fd448e803c8c06d387c056dcc71e2dd05fe5da64fae4babf66132f63010"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Case moves from closed to appeal on FILE_APPEAL",
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 368, id workbook.case_transitions.medicaid.closed.file_appeal.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+      "locator": "row 98"
+    }
+  ]
+}

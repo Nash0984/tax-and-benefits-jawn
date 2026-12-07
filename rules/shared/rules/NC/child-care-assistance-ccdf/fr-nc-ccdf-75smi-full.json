@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nc-ccdf-75smi-full",
+  "former_ids": [
+    "fr_nc_ccdf_75smi_full"
+  ],
+  "title": "NC CCDF Income Test - 75% SMI (NCGS Sec. 110-85; NC DCDEE CCDF State Plan FY2024-2025)",
+  "statement": "NC CCDF Income Test - 75% SMI (NCGS Sec. 110-85; NC DCDEE CCDF State Plan FY2024-2025)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "NC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "stateMedianIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                75,
+                {
+                  "fact": "stateMedianIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NCGS Sec. 110-85; NC DCDEE Child Care Subsidy CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-CN5-25-Family-definition-and-determining-income-eligibility-BLACK.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NC CCDF Income Test - 75% SMI (NCGS Sec. 110-85; NC DCDEE CCDF State Plan FY2024-2025)",
+      "notes": "North Carolina Child Care Subsidy (CCDF): household gross monthly income must not exceed 75% of the CY2025 North Carolina State Median Income (SMI) for the household size. Source-verified against NCGS Sec. 110-85 and the NC DCDEE CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). NC sets 75% SMI - below the 85% SMI federal ceiling (45 CFR 98.20). NC DCDEE administers at the county level. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 75 x stateMedianIncome. stateMedianIncome is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_nc_ccdf_75smi) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 200% FPL (ages 0-5 and special needs) or 133% FPL (ages 6-12) at initial application; 85% SMI only at recertification. Quote: \"At the time of initial application, income eligibility for children served in the SCCA program must be compared to: ... 200% of the federal poverty level (FPL) for children ages 0-5 and for all children with special needs. ... 133% of the federal poverty level (FPL) for all children ages 6-12 who do\" (https://policies.ncdhhs.gov/wp-content/uploads/Chapter-7-CN5-25-Family-definition-and-determining-income-eligibility-BLACK.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 30, id fr_nc_ccdf_75smi_full"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 201 (fr_nc_ccdf_75smi_full)"
+    }
+  ]
+}

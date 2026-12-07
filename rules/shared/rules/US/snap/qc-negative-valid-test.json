@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.negative.valid-test",
+  "former_ids": [
+    "qc.negative.valid_test"
+  ],
+  "title": "Negative case valid: record documents that denial, suspension or termination was correct for the reason in the notice",
+  "statement": "Negative case valid: record documents that denial, suspension or termination was correct for the reason in the notice",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.neg_verified_by_contact",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.neg_verified_in_record",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "v.neg_verified_in_record"
+            },
+            {
+              "fact": "v.neg_verified_by_contact"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.13(c)(1)",
+          "role": "sets",
+          "quote": "A negative case shall be considered valid if the reviewer is able to verify through documentation in the household case record that a household was correctly denied, suspended, or terminated",
+          "quote_sha256": "dad69ebe156514e88891117217d9e34ed16af7a11d9587e555ddbff42a4601d6"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Negative case valid: record documents that denial, suspension or termination was correct for the reason in the notice",
+      "notes": "Contact with the household or a collateral is permitted only when the record cannot verify the action. Unverifiable for the specific reason given means invalid."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 34, id qc.negative.valid_test"
+    }
+  ]
+}

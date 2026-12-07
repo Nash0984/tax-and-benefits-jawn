@@ -1,0 +1,129 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.invest.plan-conditions-met",
+  "former_ids": [
+    "qc.invest.plan_conditions_met"
+  ],
+  "title": "New investment plan is acceptable: directly tied to error reduction with specific objectives, new or increased spending beyond required administration, and funded in full by the State",
+  "statement": "New investment plan is acceptable: directly tied to error reduction with specific objectives, new or increased spending beyond required administration, and funded in full by the State",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "validation",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.invest_error_reduction_objectives",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.invest_funded_fully_by_state",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.invest_includes_waiver_request",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.invest_is_basic_training_or_ongoing_cap",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.invest_is_demo_research_or_evaluation",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.invest_new_or_increased_spend",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.invest_error_reduction_objectives"
+            },
+            {
+              "fact": "v.invest_new_or_increased_spend"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.invest_is_basic_training_or_ongoing_cap"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.invest_is_demo_research_or_evaluation"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.invest_includes_waiver_request"
+                }
+              ]
+            },
+            {
+              "fact": "v.invest_funded_fully_by_state"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(h)(1)",
+          "role": "sets",
+          "quote": "The activity or activities must be directly related to error reduction in the ongoing program, with specific objectives regarding the amount of error reduction, and type of errors that will be reduced.",
+          "quote_sha256": "5927cd6d311b5e3c77ec6851b09e38719e2adba6f5405bf3b37fdc84fb691323"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "New investment plan is acceptable: directly tied to error reduction with specific objectives, new or increased spending beyond required administration, and funded in full by the State",
+      "notes": "Demonstration, research and evaluation projects under Act sections 17(a)-(c) are excluded; a waiver request cannot be a plan component. A previous initiative qualifies only if entirely State funded, an increase in spending, and with no remaining Federal funds earmarked. Spending above the settled amount may be matched."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 36, id qc.invest.plan_conditions_met"
+    }
+  ]
+}

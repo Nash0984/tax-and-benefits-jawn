@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.liability.national-performance-measure",
+  "former_ids": [
+    "qc.liability.national_performance_measure"
+  ],
+  "title": "National performance measure = sum over States of (State error rate x State share of total national allotments issued)",
+  "statement": "National performance measure = sum over States of (State error rate x State share of total national allotments issued)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "percent",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.weighted_sum_state_rate_x_allotment_share",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "v.weighted_sum_state_rate_x_allotment_share"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(d)(1)",
+          "role": "sets",
+          "quote": "The national performance measure is the sum of the products of each State agency's error rate multiplied by that State agency's proportion of the total value of national allotments issued for the fiscal year",
+          "quote_sha256": "338c3c08fb3839c6b76e8c07e9632a8516d19a1e22fec2b93ffc2e00ad12499b"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "National performance measure = sum over States of (State error rate x State share of total national allotments issued)",
+      "notes": "Uses the most recent issuance data available when the State is notified. Announced by June 30 after the fiscal year; not subject to administrative or judicial appeal. The weighted sum is supplied as a fact because the engine has no per-State aggregation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 20, id qc.liability.national_performance_measure"
+    }
+  ]
+}

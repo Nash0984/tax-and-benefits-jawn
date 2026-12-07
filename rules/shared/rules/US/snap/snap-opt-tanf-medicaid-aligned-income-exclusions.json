@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.opt.tanf-medicaid-aligned-income-exclusions",
+  "former_ids": [
+    "snap.opt.tanf_medicaid_aligned_income_exclusions"
+  ],
+  "title": "State option: exclude the same income it excludes for TANF cash assistance or Medicaid section 1931",
+  "statement": "State option: exclude the same income it excludes for TANF cash assistance or Medicaid section 1931",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(c)(19)",
+          "role": "sets",
+          "quote": "The State agency must exclude for SNAP purposes the same amount of income it excludes for TANF or Medicaid purposes",
+          "quote_sha256": "c41e68622c7792a99d7904d1d65757dd7ffcada6019c8cecbf5917dbfb56d058"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "State option: exclude the same income it excludes for TANF cash assistance or Medicaid section 1931",
+      "notes": "Federal default false. Cannot exclude wages, self-employment gross income, SSA or SSI or TANF benefits, regular government payments, workers compensation, support or alimony received, pensions, disability or survivor benefits, or trust withdrawals."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 131, id snap.opt.tanf_medicaid_aligned_income_exclusions"
+    }
+  ]
+}

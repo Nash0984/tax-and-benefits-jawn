@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ca-tanf-60-month-limit",
+  "former_ids": [
+    "fr_ca_tanf_60_month_limit"
+  ],
+  "title": "California CalWORKs - Federal 60-Month Lifetime Limit (Welf. & Inst. Code Sec. 11454)",
+  "statement": "California CalWORKs - Federal 60-Month Lifetime Limit (Welf. & Inst. Code Sec. 11454)",
+  "program": "tanf",
+  "jurisdiction": "CA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "caWorksCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "caWorksCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Welf. & Inst. Code Sec. 11454; CDSS ACIN I-68-22; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11454.",
+          "quote": "(a) A parent or caretaker relative shall not be eligible for aid under this chapter when the parent or caretaker relative has received aid under this chapter or from any state under the Temporary Assistance for Needy Families program (Part A (commencing with Section 401) of Title IV of the federal Social Security Act (42 U.S.C. Sec. 601 et seq.)) for a cumulative total of 60 months.",
+          "quote_sha256": "c295b2619671433c0abb21ec2262ed16dd08452859f97e6c46b19136f8da65d5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "California CalWORKs - Federal 60-Month Lifetime Limit (Welf. & Inst. Code Sec. 11454)",
+      "notes": "California CalWORKs conforms to the federal 60-month lifetime limit for TANF-funded cash assistance. Welf. & Inst. Code Sec. 11454 incorporates 42 USC 608(a)(7). California does not impose a shorter state TANF time limit; state-funded Safety Net continuation exists for children only (Sec. 11453.1) after adults exhaust 60 months but is not TANF-funded. Countable CalWORKs months are tracked in CalSAWS (California Statewide Automated Welfare System). Workbook source file: ca.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 6, id fr_ca_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 20 (fr_ca_tanf_60_month_limit)"
+    }
+  ]
+}

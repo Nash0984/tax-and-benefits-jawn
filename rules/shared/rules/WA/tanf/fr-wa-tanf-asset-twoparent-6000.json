@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-wa-tanf-asset-twoparent-6000",
+  "former_ids": [
+    "fr_wa_tanf_asset_twoparent_6000"
+  ],
+  "title": "Washington WorkFirst - Two-Parent Household Resource Limit $6,000 (WAC 388-470-0055(2))",
+  "statement": "Washington WorkFirst - Two-Parent Household Resource Limit $6,000 (WAC 388-470-0055(2))",
+  "program": "tanf",
+  "jurisdiction": "WA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "waHhIsTwoParentFt",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workFirstCountableResources",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "waHhIsTwoParentFt"
+                },
+                0
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "workFirstCountableResources"
+                },
+                600000
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "WAC 388-470-0055(2); RCW 74.08A.010; 42 USC 608(a)(2)",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0005"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Washington WorkFirst - Two-Parent Household Resource Limit $6,000 (WAC 388-470-0055(2))",
+      "notes": "Washington WorkFirst raises the countable-resource ceiling to $6,000 (600,000 cents) when the household is a two-parent unit and at least one parent is employed full-time. WAC 388-470-0055(2) provides the enhanced resource limit for qualifying two-parent cases. Z3 encodes: if waHhIsTwoParentFt = 1 then workFirstCountableResources <= 600,000 cents. When waHhIsTwoParentFt = 0 the first disjunct is satisfied and this limit does not fire (the standard $3,000 limit applies via fr_wa_tanf_asset_standard_3000). ADR-006 integer mandate: 600,000 cents = $6,000. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: One $12,000 equity value limit for all cash assistance units; no separate two-parent $6,000 limit found in WAC 388-470-0005 or 388-470-0055(2).. Quote: \"(6) For cash assistance, there is an equity value resource limit of $12,000.\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0005). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 86, id fr_wa_tanf_asset_twoparent_6000"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 429 (fr_wa_tanf_asset_twoparent_6000)"
+    }
+  ]
+}

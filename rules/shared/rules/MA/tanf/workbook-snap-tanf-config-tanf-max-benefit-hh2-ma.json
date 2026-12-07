@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-max-benefit.hh2.ma",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_max_benefit.hh2.ma"
+  ],
+  "title": "Massachusetts TANF maximum benefit, household of 2",
+  "statement": "Massachusetts TANF maximum benefit, household of 2",
+  "program": "tanf",
+  "jurisdiction": "MA",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 74900,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 21, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/while-getting-tafdc"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Massachusetts TANF maximum benefit, household of 2",
+      "notes": "Massachusetts uses Broad-Based Cat-El at 200% FPL. DTA administers SNAP (EBT). SSI supplement $174/month (highest in 24-jurisdiction set). MA TANF (TAFDC) income limit approx. 115% FPL per 106 CMR 704.410. Payment schedule @verified 2026-05-27 from mass.gov TAFDC table, Column A (No Rent), after 10% FY25 increase eff. April 2025. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $713 (no rent allowance, eff. April 1, 2025; $753 with rent allowance). Quote: \"Family size | Public or subsidized housing | Private housing ... 2 | $713 | $753\" (https://www.mass.gov/info-details/while-getting-tafdc). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 535, id workbook.snap_tanf_config.tanf_max_benefit.hh2.ma"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 21, column tanfBenefitOverrides_by_hh_size"
+    }
+  ]
+}

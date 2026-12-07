@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.case-deadlines.ssi.renewalperioddays.us",
+  "former_ids": [
+    "workbook.case_deadlines.ssi.renewalperioddays.us"
+  ],
+  "title": "SSI: renewalPeriodDays",
+  "statement": "SSI: renewalPeriodDays",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "days",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 365,
+      "legal_basis": [
+        {
+          "citation": "20 CFR Sec. 416.204",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.204"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI: renewalPeriodDays",
+      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed interval; varies by case. Quote: \"(1) We redetermine your eligibility on a scheduled basis at periodic intervals. The length of time between scheduled redeterminations varies depending on the likelihood that your situation may change ...\" (https://www.ecfr.gov/current/title-20/section-416.204). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 107, id workbook.case_deadlines.ssi.renewalperioddays.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
+      "locator": "row 7, column renewalPeriodDays"
+    }
+  ]
+}

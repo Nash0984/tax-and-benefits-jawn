@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-pa-tanf-sanction-graduated",
+  "former_ids": [
+    "fr_pa_tanf_sanction_graduated"
+  ],
+  "title": "Pennsylvania Cash Assistance - Graduated Sanction: Minimum 2-Month Duration (55 Pa. Code Sec. 165.53)",
+  "statement": "Pennsylvania Cash Assistance - Graduated Sanction: Minimum 2-Month Duration (55 Pa. Code Sec. 165.53)",
+  "program": "tanf",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "paCaSanctionApplied",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "paCaSanctionDurationMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "paCaSanctionApplied"
+                },
+                0
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "paCaSanctionDurationMonths"
+                },
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 165.53; 62 Pa. Stat. Sec. 432.3(g); 42 USC 607(e)(1); 45 CFR 261.54",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania Cash Assistance - Graduated Sanction: Minimum 2-Month Duration (55 Pa. Code Sec. 165.53)",
+      "notes": "Pennsylvania Cash Assistance applies a graduated sanction for RESET work non-compliance. A first violation results in a minimum 2-month sanction period before the participant may re-engage (55 Pa. Code Sec. 165.53). Subsequent violations carry longer minimum durations. Z3 encodes: paCaSanctionApplied = 1 -> paCaSanctionDurationMonths must be >= 2. When paCaSanctionApplied = 0, no minimum duration constraint fires. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: First sanction 30 days or until compliance (whichever longer); second 60 days; third permanent.. Quote: \"First occurrence: 30 days or until the individual is willing to comply with RESET, whichever is longer. Second occurrence: 60 days or until the individual is willing to comply with RESET, whichever is longer. Third occurrence: Permanently.\" (https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/tanf/tanf-state-plan-effective-october-1-2024.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 84, id fr_pa_tanf_sanction_graduated"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 427 (fr_pa_tanf_sanction_graduated)"
+    }
+  ]
+}

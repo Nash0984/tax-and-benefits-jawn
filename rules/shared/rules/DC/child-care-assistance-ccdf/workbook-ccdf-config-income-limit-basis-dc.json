@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-config.income-limit-basis.dc",
+  "former_ids": [
+    "workbook.ccdf_config.income_limit_basis.dc"
+  ],
+  "title": "DC Child care assistance (CCDF) income limit basis",
+  "statement": "DC Child care assistance (CCDF) income limit basis",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "FPL",
+      "legal_basis": [
+        {
+          "citation": "D.C. Mun. Regs. 29 Sec. 5801; DC OSSE CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/DC%20Child%20Care%20Subsidy%20Program%20Data%20FY26%20Q3.pdf",
+          "quote": "Initial income eligibility for the program is 300 percent FPL. Income eligibility at redetermination is 85 percent state median income (approximately 442 percent FPL for a family of three).",
+          "quote_sha256": "b362528aaa5dac2d69568bb6049d52c4676550473fc9ec9f03ffa45752243e81"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DC Child care assistance (CCDF) income limit basis",
+      "notes": "notes: DC CCDF uses 400% FPL - by far the most generous threshold nationally, reflecting very high DC cost of living. Activity requirement applies.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 94, id workbook.ccdf_config.income_limit_basis.dc"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State CCDF Configs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_ccdf_configs",
+      "locator": "row 6, column incomeThresholdType"
+    }
+  ]
+}

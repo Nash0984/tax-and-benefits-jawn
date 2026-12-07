@@ -1,0 +1,78 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fl-tanf-benefit-cap",
+  "former_ids": [
+    "fr_fl_tanf_benefit_cap"
+  ],
+  "title": "Florida TCA - Monthly Benefit Cap: Amount Must Not Exceed Payment Standard (Fla. Admin. Code Sec. 65A-4.201)",
+  "statement": "Florida TCA - Monthly Benefit Cap: Amount Must Not Exceed Payment Standard (Fla. Admin. Code Sec. 65A-4.201)",
+  "program": "tanf",
+  "jurisdiction": "FL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanfMaxBenefitCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfMonthlyCents"
+            },
+            {
+              "fact": "tanfMaxBenefitCents"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Admin. Code Sec. 65A-4.201; Fla. Stat. Sec. 414.105; 42 USC 608(a)(1); 45 CFR 260.30",
+          "role": "sets",
+          "quote": "(a) Temporary cash assistance shall be calculated based on average monthly gross family income, earned and unearned, less any applicable disregards. The resulting monthly net income amount shall be subtracted from the applicable payment standard to determine the monthly amount of temporary cash assistance.",
+          "quote_sha256": "bfa3d31bb84d76a55bd0b0ca7e5d652fb33ff2c3c1bff52db62e034265514979"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Florida TCA - Monthly Benefit Cap: Amount Must Not Exceed Payment Standard (Fla. Admin. Code Sec. 65A-4.201)",
+      "notes": "Florida Temporary Cash Assistance monthly benefit (tanfMonthlyCents) must not exceed the DCF payment standard for the household size (tanfMaxBenefitCents). The payment standard is derived from the FY1996-frozen DCF schedule. Z3 encodes: tanfMonthlyCents <= tanfMaxBenefitCents. Values stored in cents per ADR-006. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 115, id fr_fl_tanf_benefit_cap"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 460 (fr_fl_tanf_benefit_cap)"
+    }
+  ]
+}

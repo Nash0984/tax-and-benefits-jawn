@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tx-tanf-benefit-cap",
+  "former_ids": [
+    "fr_tx_tanf_benefit_cap"
+  ],
+  "title": "Texas TANF - Monthly Benefit Cap: Amount Must Not Exceed Payment Standard (1 Tex. Admin. Code Sec. 372.323)",
+  "statement": "Texas TANF - Monthly Benefit Cap: Amount Must Not Exceed Payment Standard (1 Tex. Admin. Code Sec. 372.323)",
+  "program": "tanf",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "tanfMaxBenefitCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfMonthlyCents"
+            },
+            {
+              "fact": "tanfMaxBenefitCents"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "1 Tex. Admin. Code Sec. 372.323; 42 USC 608(a)(1); 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/node/306311",
+          "quote": "Temporary Assistance for Needy Families (TANF) Budgetary Allowances Effective Oct. 1, 2026 ... Family Size | Bud Needs (100%) | Rec Needs (25%) | Max Grant ... 3 | ... $751 | $188 | $388",
+          "quote_sha256": "8edd4f1b0a16d89f510b49ace3cc0a639df9564aae2bb013a662b368875fae19"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas TANF - Monthly Benefit Cap: Amount Must Not Exceed Payment Standard (1 Tex. Admin. Code Sec. 372.323)",
+      "notes": "Texas TANF monthly cash benefit (tanfMonthlyCents) must not exceed the maximum payment standard for the household size (tanfMaxBenefitCents). The payment standard is derived from the FY1996-frozen HHSC schedule. Z3 encodes: tanfMonthlyCents <= tanfMaxBenefitCents. Values stored in cents per ADR-006. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 114, id fr_tx_tanf_benefit_cap"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 459 (fr_tx_tanf_benefit_cap)"
+    }
+  ]
+}

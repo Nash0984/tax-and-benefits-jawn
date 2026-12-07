@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.wy-tanf-dependent-child",
+  "former_ids": [
+    "ontology.wy_tanf_dependent_child"
+  ],
+  "title": "Wyoming TANF requires the household to include a dependent child under 18 or a pregnant woman.",
+  "statement": "Wyoming TANF requires the household to include a dependent child under 18 or a pregnant woman.",
+  "program": "tanf",
+  "jurisdiction": "WY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "childrenUnder18",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "isPregnant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_wy_categorical_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "childrenUnder18"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "fact": "isPregnant"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_wy_categorical_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "W.S. Sec. 42-2-103; 42 U.S.C. Sec. 608(a)(1)",
+          "role": "sets",
+          "url": "https://dfs.wyo.gov/assistance-programs/cash-assistance/cash-assistance-eligibility",
+          "quote": "Wyoming resident who are: Responsible for daily care of a child under the age of 18.",
+          "quote_sha256": "6822efb876cc93a49afe00a7d6d91637a30653689d66ea960875f9b00c5b5bf4"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Wyoming TANF requires the household to include a dependent child under 18 or a pregnant woman.",
+      "notes": "Wyoming TANF requires the household to include a dependent child under 18 or a pregnant woman. Decides: tanf_wy_categorical_eligible. Modality: obligation; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 272, id ontology.wy_tanf_dependent_child"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 392 (wy_tanf_dependent_child)"
+    }
+  ]
+}

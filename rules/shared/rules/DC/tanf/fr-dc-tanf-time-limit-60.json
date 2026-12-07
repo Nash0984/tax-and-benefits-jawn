@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-dc-tanf-time-limit-60",
+  "former_ids": [
+    "fr_dc_tanf_time_limit_60"
+  ],
+  "title": "District of Columbia TANF - 60-Month Lifetime Time Limit (DCMR 29 Sec. 5204; D.C. Code Sec. 4-205.19)",
+  "statement": "District of Columbia TANF - 60-Month Lifetime Time Limit (DCMR 29 Sec. 5204; D.C. Code Sec. 4-205.19)",
+  "program": "tanf",
+  "jurisdiction": "DC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "totalTanfMonthsReceived",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "fact": "totalTanfMonthsReceived"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DCMR 29 Sec. 5204; D.C. Code Sec. 4-205.19; 42 U.S.C. Sec. 608(a)(7)(A)",
+          "role": "sets",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.11a",
+          "quote": "(a) Federally-funded TANF benefits shall not be provided to any assistance unit that includes an adult who has received federally-funded TANF benefits for 60 months (whether or not consecutive) after February 28, 1997.",
+          "quote_sha256": "25996719b24444ed989a97fc294d344067ab5873b49e2fae118a28ad8ba8b150"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "District of Columbia TANF - 60-Month Lifetime Time Limit (DCMR 29 Sec. 5204; D.C. Code Sec. 4-205.19)",
+      "notes": "DC TANF follows the federal 60-month lifetime limit per D.C. Code Sec. 4-205.19 and DCMR Title 29 Sec. 5204. DC does not impose a shorter state-level time limit. Households that have received TANF cash assistance (DC POWER) for 60 or more cumulative months are ineligible for further federally-funded TANF unless a hardship extension applies. Months during which a Family Violence Option (FVO) waiver was active are tolled per 29 DCMR Sec. 5207.2. Axiom: totalTanfMonthsReceived < 60 is required for continued eligibility. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 62, id fr_dc_tanf_time_limit_60"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 351 (fr_dc_tanf_time_limit_60)"
+    }
+  ]
+}

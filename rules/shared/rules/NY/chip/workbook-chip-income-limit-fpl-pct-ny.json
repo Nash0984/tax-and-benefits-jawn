@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.chip-income-limit.fpl-pct.ny",
+  "former_ids": [
+    "workbook.chip_income_limit.fpl_pct.ny"
+  ],
+  "title": "NY CHIP income limit (% FPL)",
+  "statement": "NY CHIP income limit (% FPL)",
+  "program": "chip",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 405,
+      "legal_basis": [
+        {
+          "citation": "New York Child Health Plus - NYS DOH eligibility standards (405% FPL eff. 2025) - N.Y. Soc. Serv. Law Sec. 369-ee",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/child_health_plus/eligibility_and_cost"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NY CHIP income limit (% FPL)",
+      "notes": "Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 400% FPL subsidy limit (405% only with the 5-point MAGI disregard). Quote: \"If the family's income is more than 4 times the poverty level, they pay the full monthly premium charged by the health plan.\" (https://www.health.ny.gov/health_care/child_health_plus/eligibility_and_cost). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chip.json",
+      "locator": "record 20, id workbook.chip_income_limit.fpl_pct.ny"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chip_income_limits",
+      "locator": "row 8, column fplPercent"
+    }
+  ]
+}

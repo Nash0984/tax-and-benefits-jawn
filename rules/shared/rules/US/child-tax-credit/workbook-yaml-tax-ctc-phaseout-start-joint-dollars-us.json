@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.tax-ctc-phaseout-start-joint-dollars.us",
+  "former_ids": [
+    "workbook.yaml.tax_ctc_phaseout_start_joint_dollars.us"
+  ],
+  "title": "TAX_CTC phaseout_start_joint_dollars",
+  "statement": "TAX_CTC phaseout_start_joint_dollars",
+  "program": "child-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 40000000,
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 24(b)(1)(A); IRS Rev. Proc. 2024-61 Sec. 3.8",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+          "quote": "You qualify for the full amount of the Child Tax Credit for each qualifying child if you meet all eligibility factors and your annual income is not more than $200,000 ($400,000 if filing a joint return).",
+          "quote_sha256": "be5238e5267b9e25ea6da01b641e4de96bee579e97b1c8f43fe20f1a929ac3dc"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TAX_CTC phaseout_start_joint_dollars",
+      "notes": "Source publication: IRS Rev. Proc. 2024-61 (irs.gov/pub/irs-drop/rp-24-61.pdf) Sec. 3.8 - TY2025 CTC phaseout start MFJ: $400,000. Status in the source: approved."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-tax-credit.json",
+      "locator": "record 19, id workbook.yaml.tax_ctc_phaseout_start_joint_dollars.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+      "locator": "row 316, column value_cents"
+    }
+  ]
+}

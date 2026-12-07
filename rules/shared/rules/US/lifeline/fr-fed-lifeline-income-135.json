@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-lifeline-income-135",
+  "former_ids": [
+    "fr_fed_lifeline_income_135"
+  ],
+  "title": "Lifeline Income Test - 135% FPL",
+  "statement": "Lifeline Income Test - 135% FPL",
+  "program": "lifeline",
+  "agency": "Federal Communications Commission",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "annualFederalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "annualHouseholdIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "annualHouseholdIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                135,
+                {
+                  "fact": "annualFederalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "47 CFR 54.409(a)(1); FCC WC Docket No. 11-42",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-47/section-54.409",
+          "quote": "(1) A consumer's household income as defined in Sec. 54.400(f) must be at or below 135% of the Federal Poverty Guidelines for a household of that size; or",
+          "quote_sha256": "76a0aebf9cec5edd0d1d6290b2ac204423992a38df8e2ebedce0a07b9e5437db"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Lifeline Income Test - 135% FPL",
+      "notes": "Lifeline broadband/phone subsidy ($9.25/month): household income must not exceed 135% of the federal poverty level. Adjunct eligibility: households already receiving SNAP, Medicaid, SSI, Federal Public Housing Assistance, Veterans Pension, or Survivors Benefit are automatically eligible regardless of income. ACP (Affordable Connectivity Program) ended June 1, 2024; Lifeline continues. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/lifeline.json",
+      "locator": "record 0, id fr_fed_lifeline_income_135"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 126 (fr_fed_lifeline_income_135)"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.constants.fpl-2025-monthly-additional-person.us",
+  "former_ids": [
+    "workbook.constants.fpl_2025_monthly_additional_person.us"
+  ],
+  "title": "FPL_2025_MONTHLY_ADDITIONAL_PERSON",
+  "statement": "FPL_2025_MONTHLY_ADDITIONAL_PERSON",
+  "program": "federal-poverty-guidelines",
+  "agency": "HHS Office of the Assistant Secretary for Planning and Evaluation",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 459,
+      "legal_basis": [
+        {
+          "citation": "HHS poverty guidelines 2025, 90 FR 5917 (2025-01-17), 48 contiguous States and DC",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+          "quote": "DATES: January 15, 2025 unless an office administering a program using the guidelines specifies a different effective date for that particular program.",
+          "quote_sha256": "cd121442abb3421eeb335b6bff9216b31859880a2363c46dfa91fb9450642328"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      },
+      "title": "FPL_2025_MONTHLY_ADDITIONAL_PERSON",
+      "notes": "Changed to the official 2025 poverty guideline figure (official yearly figures 2026-12-06); the workbook row had 449. Graham approved this on 2026-12-06. Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $5,500/12 = about $458 for 2025; $449 is $5,380/12 (2024) rounded up. Quote: \"For families/households with more than 8 persons, add $5,500 for each additional person.\" (https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/federal-poverty-guidelines.json",
+      "locator": "record 13, id workbook.constants.fpl_2025_monthly_additional_person.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+      "locator": "row 23"
+    }
+  ]
+}

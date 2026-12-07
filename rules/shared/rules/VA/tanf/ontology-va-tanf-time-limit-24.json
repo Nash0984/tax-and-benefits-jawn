@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.va-tanf-time-limit-24",
+  "former_ids": [
+    "ontology.va_tanf_time_limit_24"
+  ],
+  "title": "Virginia imposes a 24-month state time limit for VIEW cash assistance within any 60-month period, shorter than the federal 60-month lifetime limit; hardship extensions may apply",
+  "statement": "Virginia imposes a 24-month state time limit for VIEW cash assistance within any 60-month period, shorter than the federal 60-month lifetime limit; hardship extensions may apply",
+  "program": "tanf",
+  "jurisdiction": "VA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hardship_extension_approved",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_va_time_limit_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "view_months_in_window",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "view_months_in_window"
+                        },
+                        24
+                      ]
+                    },
+                    {
+                      "fact": "hardship_extension_approved"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_va_time_limit_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "22 VAC 40-295-130; 42 USC 608(a)(7)",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/vacode/63.2-612",
+          "quote": "Unless otherwise exempt, VIEW participants and their families may receive TANF financial assistance for a maximum of 24 months only, subject to Sec. 63.2-613.",
+          "quote_sha256": "fdb4b4751067e27327e0fb972eb7a1221c8237739a8389c96ad1796322e095a9"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Virginia imposes a 24-month state time limit for VIEW cash assistance within any 60-month period, shorter than the federal 60-month lifetime limit; hardship extensions may apply",
+      "notes": "Virginia imposes a 24-month state time limit for VIEW cash assistance within any 60-month period, shorter than the federal 60-month lifetime limit; hardship extensions may apply Decides: tanf_va_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 202, id ontology.va_tanf_time_limit_24"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 230 (va_tanf_time_limit_24)"
+    }
+  ]
+}

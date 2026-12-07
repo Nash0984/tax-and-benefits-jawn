@@ -1,0 +1,114 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-medicaid-presumptive-elig",
+  "former_ids": [
+    "ontology.ut_medicaid_presumptive_elig"
+  ],
+  "title": "Utah allows hospital-based presumptive eligibility for pregnant women and children, granting temporary Medicaid coverage while full application is processed",
+  "statement": "Utah allows hospital-based presumptive eligibility for pregnant women and children, granting temporary Medicaid coverage while full application is processed",
+  "program": "medicaid",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hospital_qualified_entity",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_pregnant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_ut_presumptive_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "hospital_qualified_entity"
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "fact": "is_pregnant"
+                        },
+                        {
+                          "op": "lt",
+                          "args": [
+                            {
+                              "fact": "age"
+                            },
+                            19
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_ut_presumptive_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R414-303-3; 42 CFR 435.1110",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.1110",
+          "quote": "The agency must provide Medicaid during a presumptive eligibility period to individuals who are determined by a qualified hospital, on the basis of preliminary information, to be presumptively eligible subject to the same requirements as apply to the State options under Secs. 435.1102 and 435.1103 ...",
+          "quote_sha256": "166a40c5c29b29d6a665fd32f1e42fe723387c20231f65d4d40828d60667e34b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah allows hospital-based presumptive eligibility for pregnant women and children, granting temporary Medicaid coverage while full application is processed",
+      "notes": "Utah allows hospital-based presumptive eligibility for pregnant women and children, granting temporary Medicaid coverage while full application is processed Decides: medicaid_ut_presumptive_eligible. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 74, id ontology.ut_medicaid_presumptive_elig"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 119 (ut_medicaid_presumptive_elig)"
+    }
+  ]
+}

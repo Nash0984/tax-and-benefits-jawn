@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.variance-excl.questionable-expense-not-provided-for",
+  "former_ids": [
+    "qc.variance_excl.questionable_expense_not_provided_for"
+  ],
+  "title": "Variance excluded: a questionable claimed deduction left out of the benefit level so certification would not be delayed",
+  "statement": "Variance excluded: a questionable claimed deduction left out of the benefit level so certification would not be delayed",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.deduction_not_provided_for_questionable_expense",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.verification_later_provided_state_did_not_redetermine",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.deduction_not_provided_for_questionable_expense"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.verification_later_provided_state_did_not_redetermine"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.12(d)(2)(iv)",
+          "role": "sets",
+          "quote": "Any variance in deductible expenses which was not provided for in determining a household's benefit level in accordance with",
+          "quote_sha256": "ab4de1c51b07cecb024e06f7b8870af4de250dd4a5d39323a3eee6d522df6688"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance excluded: a questionable claimed deduction left out of the benefit level so certification would not be delayed",
+      "notes": "Value is true when the variance is excluded from the error analysis. If the household later gives the verification and the State does not redetermine benefits under 273.12(c), the variance is included."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 23, id qc.variance_excl.questionable_expense_not_provided_for"
+    }
+  ]
+}

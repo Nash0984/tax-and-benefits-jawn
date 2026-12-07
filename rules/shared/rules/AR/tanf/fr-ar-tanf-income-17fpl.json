@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ar-tanf-income-17fpl",
+  "former_ids": [
+    "fr_ar_tanf_income_17fpl"
+  ],
+  "title": "Arkansas TEA - Income Screen (~17% FPL; Ark. Admin. Code 016.06.4-3400)",
+  "statement": "Arkansas TEA - Income Screen (~17% FPL; Ark. Admin. Code 016.06.4-3400)",
+  "program": "tanf",
+  "jurisdiction": "AR",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                17,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Ark. Code Ann. Sec. 20-76-401; Ark. Admin. Code 016.06.4-3400; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=186&levelType=section&partID=792&sectionID=52677&subChapterID=230&subPartID=7993&titleID=20"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Arkansas TEA - Income Screen (~17% FPL; Ark. Admin. Code 016.06.4-3400)",
+      "notes": "Arkansas TEA (TANF) income ceiling: gross monthly income must not exceed approximately 17% of the Federal Poverty Level - one of the most restrictive nationally. Payment amounts have been frozen near FY1996 levels. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 17 x federalPovertyLevel. Workbook source file: ar.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Net countable income <= flat $513/month for every family size (about 23% of the 2026 FPL for 3); gross income over $1,026 halves the payment.. Quote: \"(a) The income eligibility standard is the same amount for all family sizes and is used to determine both initial and ongoing income eligibility. (b)(1) Countable unearned income plus net earned income (gross minus certain deductions specified in 20 CAR Sec. 502-516) is compared to the income eligib\" (https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=186&levelType=section&partID=792&sectionID=52677&subChapterID=230&subPartID=7993&titleID=20). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 3, id fr_ar_tanf_income_17fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 10 (fr_ar_tanf_income_17fpl)"
+    }
+  ]
+}

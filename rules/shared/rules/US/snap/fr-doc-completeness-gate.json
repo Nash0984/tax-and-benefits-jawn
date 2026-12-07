@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-doc-completeness-gate",
+  "former_ids": [
+    "fr_doc_completeness_gate"
+  ],
+  "title": "Document Completeness Gate - Required Proofs Must Be Current Before Eligibility Determination",
+  "statement": "Document Completeness Gate - Required Proofs Must Be Current Before Eligibility Determination",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "docCompletenessVerified",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "docCompletenessVerified"
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2(f)(1)-(4); 45 CFR 205.46; 42 CFR 435.952; 20 CFR 416.704",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(1)",
+          "quote": "(1) Mandatory verification. State agencies shall verify the following information prior to certification for households initially applying: (i) Gross nonexempt income. Gross nonexempt income shall be verified for all households prior to certification.",
+          "quote_sha256": "e5529689ecc5a543233f89b0e8655e41dd567318eb46530edca5b232c7d62bf4"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Document Completeness Gate - Required Proofs Must Be Current Before Eligibility Determination",
+      "notes": "All required proof documents (income verification, identity, residence, citizenship, utility expense) must be present and within their staleness windows before a formal eligibility determination may be auto-approved. Stale or missing required documents require supervisor review under 7 CFR 273.2(f)(1)-(4) before the determination takes effect. The Hybrid Gateway enforces this gate before the Z3 solve step; this axiom provides the formal legal anchor. The boolean predicate Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 21, id fr_doc_completeness_gate"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 89 (fr_doc_completeness_gate)"
+    }
+  ]
+}

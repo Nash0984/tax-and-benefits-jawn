@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-wa-tanf-work-exempt-disability",
+  "former_ids": [
+    "fr_wa_tanf_work_exempt_disability"
+  ],
+  "title": "Washington WorkFirst - Work Exemption: Certified Disability (WAC 388-310-1600(1)(a))",
+  "statement": "Washington WorkFirst - Work Exemption: Certified Disability (WAC 388-310-1600(1)(a))",
+  "program": "tanf",
+  "jurisdiction": "WA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hasCertifiedDisability",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "hasCertifiedDisability"
+                },
+                0
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "WAC 388-310-1600(1)(a); RCW 74.08A.010; 42 USC 607(b)(5)(A)",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-310-0350",
+          "quote": "(ii) Your disability is a severe and chronic mental, physical, emotional, or cognitive impairment that prevents you from participating in work activities for more than 10 hours a week and is expected to last at least 12 months.",
+          "quote_sha256": "d95d6f2920202d3c6eb5e9549bd4d3623920bbb44a934fdc444df05032cbc83e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Washington WorkFirst - Work Exemption: Certified Disability (WAC 388-310-1600(1)(a))",
+      "notes": "Washington WorkFirst exempts an adult participant from WorkFirst activity requirements when a certified physical or mental disability is documented by a licensed medical professional and verified by DSHS (WAC 388-310-1600(1)(a)). Verification may include Social Security disability determinations or DSHS-approved medical assessments. Z3 encodes: hasCertifiedDisability = 1 -> workParticipationExempt must be 1. When hasCertifiedDisability = 0 the first disjunct is satisfied and no exemption is required. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 87, id fr_wa_tanf_work_exempt_disability"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 430 (fr_wa_tanf_work_exempt_disability)"
+    }
+  ]
+}

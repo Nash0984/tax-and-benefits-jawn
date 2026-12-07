@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-az-tanf-state-lifetime-limit",
+  "former_ids": [
+    "fr_az_tanf_state_lifetime_limit"
+  ],
+  "title": "Arizona EMPOWER - 12-Month State Lifetime Limit (A.R.S. Sec. 46-292(C))",
+  "statement": "Arizona EMPOWER - 12-Month State Lifetime Limit (A.R.S. Sec. 46-292(C))",
+  "program": "tanf",
+  "jurisdiction": "AZ",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            12
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "A.R.S. Sec. 46-292(C); AZ DES TANF State Plan; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/46/00294.htm",
+          "quote": "A. A needy family is ineligible for a cash assistance grant awarded under this article, except in case of hardship or as provided in subsection G of this section, if any of the following applies: 1. The needy family includes a head of household or the spouse of the head of household who has received cash assistance for himself for a total of twelve months.",
+          "quote_sha256": "917eed246efeb173b8146afed4e6628c3982eb04b14ba9c7feac07006bee9426"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Arizona EMPOWER - 12-Month State Lifetime Limit (A.R.S. Sec. 46-292(C))",
+      "notes": "Arizona EMPOWER (TANF) state lifetime limit is 12 months - the most restrictive in the 24-jurisdiction set. A.R.S. Sec. 46-292(C) sets the state-funded TANF limit at 12 countable months. Federally-funded months may continue to the 60-month federal ceiling (45 CFR 264.0(b)(1)) under the federal TANF program. This axiom encodes the state-funded limit applicable to EMPOWER benefits. Workbook source file: az.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 4, id fr_az_tanf_state_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 14 (fr_az_tanf_state_lifetime_limit)"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tax-eitc-investment-income-cap",
+  "former_ids": [
+    "fr_tax_eitc_investment_income_cap"
+  ],
+  "title": "EITC Investment Income Cap (IRC Sec. 32(i))",
+  "statement": "EITC Investment Income Cap (IRC Sec. 32(i))",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "investmentIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "investmentIncome"
+            },
+            1195000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 32(i); Rev. Proc. 2024-40, Sec. 3.12",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables",
+          "quote": "Investment income limit: $11,950 or less",
+          "quote_sha256": "76330fad00f178f1e7e8f7ebff203e44b68526e9736f72181db4c610dc7a81ff"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "EITC Investment Income Cap (IRC Sec. 32(i))",
+      "notes": "Earned Income Tax Credit: a filer is not eligible if investment income exceeds $11,950 for tax year 2025 (Rev. Proc. 2024-40, Sec. 3.12). Investment income includes taxable interest, dividends, capital gains, and passive income. Threshold is in integer cents (1,195,000). Variable: investmentIncome (cents integer, lowercased from InvestmentIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 0, id fr_tax_eitc_investment_income_cap"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 109 (fr_tax_eitc_investment_income_cap)"
+    }
+  ]
+}

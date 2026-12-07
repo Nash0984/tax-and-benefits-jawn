@@ -1,0 +1,114 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-wic-income-185fpl-standard",
+  "former_ids": [
+    "fr_fed_wic_income_185fpl_standard"
+  ],
+  "title": "WIC Federal Standard Income Test - 185% FPL (7 CFR 246.7(d)(1))",
+  "statement": "WIC Federal Standard Income Test - 185% FPL (7 CFR 246.7(d)(1))",
+  "program": "wic",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "wic_adjunct_ok",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "wic_adjunct_ok"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "monthlyGrossIncome"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    185,
+                    {
+                      "fact": "federalPovertyLevel"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 246.7(d)(1); 42 U.S.C. Sec. 1786(b)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(iii)",
+          "quote": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits. The exception to this requirement is persons who are also income eligible under other programs (see paragraph (d)(2)(vi) of this section).",
+          "quote_sha256": "8123b92509896b48656a507472191efa3c134b0cc8dfa595165a7c1453eb0880"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "WIC Federal Standard Income Test - 185% FPL (7 CFR 246.7(d)(1))",
+      "notes": "When no qualifying adjunct enrollment (SNAP, TANF, Medicaid) is active, household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size (7 CFR 246.7(d)(1)). Encoded as a conditional implication: when wic_adjunct_ok is false, the 185% FPL cross-multiply constraint applies (ADR-006 integer arithmetic): 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. wic_adjunct_ok is set by the eligibility engine from active enrollment data. Nutritional risk (7 CFR 246.7(e)) and categorical eligibility (7 CFR 246.7(b)) remain required regardless of which income path applies. Workbook source file: fed.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/wic.json",
+      "locator": "record 1, id fr_fed_wic_income_185fpl_standard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 77 (fr_fed_wic_income_185fpl_standard)"
+    }
+  ]
+}

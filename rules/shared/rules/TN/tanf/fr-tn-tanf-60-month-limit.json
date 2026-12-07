@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tn-tanf-60-month-limit",
+  "former_ids": [
+    "fr_tn_tanf_60_month_limit"
+  ],
+  "title": "Tennessee Families First - Federal 60-Month Lifetime Limit (T.C.A. Sec. 71-3-154)",
+  "statement": "Tennessee Families First - Federal 60-Month Lifetime Limit (T.C.A. Sec. 71-3-154)",
+  "program": "tanf",
+  "jurisdiction": "TN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "familiesFirstCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "familiesFirstCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "T.C.A. Sec. 71-3-154; T.C.A. Sec. 71-3-124; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://www.tn.gov/content/dam/tn/human-services/documents/23.21%20Families%20First%20Time%20Limits.pdf",
+          "quote": "All AUs are limited to sixty (60) months of Families First assistance in a lifetime.",
+          "quote_sha256": "d059a616ebfa985c8dc3cb45fc91ab1120cf7837c30ea6c24c9e363d3a2b08f4"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Tennessee Families First - Federal 60-Month Lifetime Limit (T.C.A. Sec. 71-3-154)",
+      "notes": "Tennessee Families First (TANF) conforms to the federal 60-month lifetime limit. T.C.A. Sec. 71-3-154 applies the federal ceiling (42 USC 608(a)(7)); Tennessee does not impose a shorter state time limit for the Families First program. Countable months tracked in TN DHS eligibility system. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 154, id fr_tn_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 537 (fr_tn_tanf_60_month_limit)"
+    }
+  ]
+}

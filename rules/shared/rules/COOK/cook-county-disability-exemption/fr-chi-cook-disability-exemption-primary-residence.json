@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-cook-disability-exemption-primary-residence",
+  "former_ids": [
+    "fr_chi_cook_disability_exemption_primary_residence"
+  ],
+  "title": "Cook County Disability Exemption - Primary Residence Test (35 ILCS 200/15-168(b))",
+  "statement": "Cook County Disability Exemption - Primary Residence Test (35 ILCS 200/15-168(b))",
+  "program": "cook-county-disability-exemption",
+  "jurisdiction": "COOK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "isPrimaryResidence",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "isPrimaryResidence"
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-168(b)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-168",
+          "quote": "The person with a disability shall receive the homestead exemption upon meeting the following requirements: (1) The property must be occupied as the primary residence by the person with a disability. (2) The person with a disability must be liable for paying the real estate taxes on the property. (3) The person with a disability must be an owner of record of the property or have a legal or equitable interest in the property as evidenced by a written instrument.",
+          "quote_sha256": "d9ce90ea4047c2d94ebe132ccc6054a417fe7f7897ef76eaaa725ecb3fd423cd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Cook County Disability Exemption - Primary Residence Test (35 ILCS 200/15-168(b))",
+      "notes": "Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cook-county-disability-exemption.json",
+      "locator": "record 1, id fr_chi_cook_disability_exemption_primary_residence"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 38 (fr_chi_cook_disability_exemption_primary_residence)"
+    }
+  ]
+}

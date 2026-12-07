@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ca-tanf-work-exempt-infant",
+  "former_ids": [
+    "fr_ca_tanf_work_exempt_infant"
+  ],
+  "title": "California CalWORKs - Work Exemption: Caretaker of Child Under 12 Months (Welf. & Inst. Code Sec. 11320.3(b)(5))",
+  "statement": "California CalWORKs - Work Exemption: Caretaker of Child Under 12 Months (Welf. & Inst. Code Sec. 11320.3(b)(5))",
+  "program": "tanf",
+  "jurisdiction": "CA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "infantAgeMonths",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "infantAgeMonths"
+                },
+                11
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Welf. & Inst. Code Sec. 11320.3(b)(5); MPP Sec. 42-721.2; 42 USC 607(b)(5)(B)",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11320.3."
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "California CalWORKs - Work Exemption: Caretaker of Child Under 12 Months (Welf. & Inst. Code Sec. 11320.3(b)(5))",
+      "notes": "California CalWORKs exempts a parent or caretaker relative from Welfare-to-Work participation requirements when caring for a child under 12 months of age. A household may use this exemption for a maximum of 12 months across all children (Welf. & Inst. Code Sec. 11320.3(b)(5)). Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Encoded as: (or (> infantAgeMonths 11) (= workParticipationExempt 1)). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Base exemption is for a child 6 months or under (county may shorten to 12 weeks or extend to 12 months; once); 12 weeks for later children; plus a separate one-time exemption for one child from birth to 23 months.. Quote: \"(A) (i) The parent or other relative has primary responsibility for personally providing care to a child six months of age or under, except that, on a case-by-case basis, and based on criteria developed by the county, this period may be reduced to the first 12 weeks after the birth or adoption of th\" (https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=11320.3.). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 75, id fr_ca_tanf_work_exempt_infant"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 418 (fr_ca_tanf_work_exempt_infant)"
+    }
+  ]
+}

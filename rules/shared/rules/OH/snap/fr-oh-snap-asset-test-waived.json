@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-oh-snap-asset-test-waived",
+  "former_ids": [
+    "fr_oh_snap_asset_test_waived"
+  ],
+  "title": "Ohio SNAP - Asset Test Waived Under BBCE (OAC Sec. 5101:4-2-07; 7 CFR 273.2(j))",
+  "statement": "Ohio SNAP - Asset Test Waived Under BBCE (OAC Sec. 5101:4-2-07; 7 CFR 273.2(j))",
+  "program": "snap",
+  "jurisdiction": "OH",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ohSnapAssetTestApplies",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "ohSnapAssetTestApplies"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "OAC Sec. 5101:4-2-07; 7 CFR 273.2(j); 7 CFR 273.8; 7 U.S.C. Sec. 2014(g)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Ohio | All households are eligible (Ohio Benefit Bank info on approval notice) | No limit on assets | 130%",
+          "quote_sha256": "2e802a6e7894739b6d79b53cab1b32a526ceea3c25754e8e527b7b57c2601c08"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Ohio SNAP - Asset Test Waived Under BBCE (OAC Sec. 5101:4-2-07; 7 CFR 273.2(j))",
+      "notes": "Ohio waives the SNAP asset (resource) test for BBCE households via OAC Sec. 5101:4-2-07. BBCE eliminates the standard federal asset test ($2,750 / $4,250 for elderly or disabled households) for qualifying households linked to the Ohio SNAP education and training service. Z3 encodes: ohSnapAssetTestApplies = 0 to confirm no asset test fires for BBCE households. 7 CFR 273.8 and 7 CFR 273.2(j) permit states to waive the SNAP asset test via BBCE. Workbook source file: oh.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 73, id fr_oh_snap_asset_test_waived"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 280 (fr_oh_snap_asset_test_waived)"
+    }
+  ]
+}

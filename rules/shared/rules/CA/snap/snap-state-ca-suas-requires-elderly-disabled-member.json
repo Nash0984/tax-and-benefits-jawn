@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.ca.suas-requires-elderly-disabled-member",
+  "former_ids": [
+    "snap.state.ca.suas_requires_elderly_disabled_member"
+  ],
+  "title": "California SUAS payment is limited to households with an elderly or disabled member (and not already at the maximum allotment or otherwise eligible for the SUA)",
+  "statement": "California SUAS payment is limited to households with an elderly or disabled member (and not already at the maximum allotment or otherwise eligible for the SUA)",
+  "program": "snap",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-11-01"
+      },
+      "status": "draft",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "CDSS ACL 25-68, New SUAS Guidance",
+          "role": "sets",
+          "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-68.pdf",
+          "quote": "SUAS payments will be limited to households who meet the following criteria",
+          "quote_sha256": "4f7f8f6380a7dbc0c9774f8433999165f226ce6e55656b4413d44f95d98a920e"
+        },
+        {
+          "citation": "CDSS ACL 25-68",
+          "role": "changes",
+          "role_detail": "adds_or_changes_requirement",
+          "document_id": "cdss-acl-25-68",
+          "document_type": "notice",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+          "role_note": "The letter implements the federal limit (P.L. 119-21, 7 U.S.C. 2014(e)(6)(C)(iv)(I)) in California's SUAS program",
+          "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-68.pdf",
+          "document_sha256": "de611c9ce915b22be341aecb935384bf9583d46f3c45ce1c5ac786622f298a88"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "California SUAS payment is limited to households with an elderly or disabled member (and not already at the maximum allotment or otherwise eligible for the SUA)",
+      "notes": "DRAFT, effective date not fixed by the State: ACL 25-68 says the limit applies 'upon completion of automation' at initial certification and at the next recertification for ongoing cases, and does not give a date. 2025-11-01 is the date FNS's 120-day hold-harmless for the federal change ended (named in the letter), used here only as a placeholder. The engine does not apply energy assistance rules. An ongoing household keeps the SUA during the certification period even if its only elderly or disabled member leaves."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-ca.json",
+      "locator": "record 10, id snap.state.ca.suas_requires_elderly_disabled_member"
+    }
+  ]
+}

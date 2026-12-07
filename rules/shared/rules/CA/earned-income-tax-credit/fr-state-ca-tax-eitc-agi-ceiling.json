@@ -1,0 +1,124 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-state-ca-tax-eitc-agi-ceiling",
+  "former_ids": [
+    "fr_state_ca_tax_eitc_agi_ceiling"
+  ],
+  "title": "California CalEITC - AGI Ceiling $32,900, tax year 2025 (Cal. Rev. & Tax. Code Sec. 17052(b))",
+  "statement": "California CalEITC - AGI Ceiling $32,900, tax year 2025 (Cal. Rev. & Tax. Code Sec. 17052(b))",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "CA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "adjustedGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "adjustedGrossIncome"
+            },
+            3195000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Rev. & Tax. Code Sec. 17052 and 17052.1; FTB CalEITC eligibility page, tax year 2024",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+          "quote": "| None | $31,950 | $294 | $0 | $1,154 | $632 |",
+          "quote_sha256": "37b211a8dc43cabe31cd30c737af0a06101fbf4f2c553cee39c62ead3c96a5f2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      },
+      "title": "California CalEITC - AGI Ceiling $31,950, tax year 2024 (Cal. Rev. & Tax. Code Sec. 17052(b))",
+      "notes": "Version for tax year 2024: $31,950, the FTB maximum income shared by CalEITC, YCTC and FYTC. The workbook row named the limit with unfilled template text and held $31,137 for tax year 2024. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06)."
+    },
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "adjustedGrossIncome"
+            },
+            3290000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Rev. & Tax. Code Sec. 17052 and 17052.1; FTB CalEITC eligibility page, tax year 2025",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+          "quote": "Have earned income of at least $1 and not more than $32,900.",
+          "quote_sha256": "5f5f579625ffaf6009237116407c066f5acbdb7eaca05c92af7a8fa292d6bb76"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      },
+      "title": "California CalEITC - AGI Ceiling $32,900, tax year 2025 (Cal. Rev. & Tax. Code Sec. 17052(b))",
+      "notes": "Version for tax year 2025: $32,900, the FTB maximum income shared by CalEITC, YCTC and FYTC. The workbook row named the limit with unfilled template text and held $31,137 for tax year 2024. Graham approved the official yearly figures on 2026-12-06 (official yearly figures 2026-12-06)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 10, id fr_state_ca_tax_eitc_agi_ceiling"
+    },
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 11, id fr_state_ca_tax_eitc_agi_ceiling"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 359 (fr_state_ca_tax_eitc_agi_ceiling)"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 359 (fr_state_ca_tax_eitc_agi_ceiling)"
+    }
+  ]
+}

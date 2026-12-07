@@ -1,0 +1,109 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-cross-chip-eligible",
+  "former_ids": [
+    "fr_fed_cross_chip_eligible"
+  ],
+  "title": "CROSS_ENROLLMENT: ChipEligible - CHIP Routing Decision",
+  "statement": "CROSS_ENROLLMENT: ChipEligible - CHIP Routing Decision",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "childrenUnder19",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "chipEligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "chipFplThresholdPct",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "percentOfFpl",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "chipEligible"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "childrenUnder19"
+                    },
+                    1
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "percentOfFpl"
+                    },
+                    {
+                      "fact": "chipFplThresholdPct"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1397bb; 42 CFR Sec. 435.1200",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-C/section-457.310",
+          "quote": "(i) Has a household income, as determined in accordance with Sec. 457.315 of this subpart, at or below 200 percent of the Federal poverty level for a family of the size involved;",
+          "quote_sha256": "34e9bb7d5ed0e2eae7c53fafb67abb9b50de1364539bd610d88fdad1033c7a37"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CROSS_ENROLLMENT: ChipEligible - CHIP Routing Decision",
+      "notes": "Encodes the CHIP referral routing decision: a household is CHIP-eligible when it contains at least one child under 19 AND household income is at or below 200% FPL. Satisfying this predicate creates an affirmative referral duty under 42 CFR Sec. 435.1200. Statutory anchor: 42 U.S.C. Sec. 1397bb; 42 CFR Sec. 435.1200 (no-wrong-door mandate). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cross-program-enrollment.json",
+      "locator": "record 7, id fr_fed_cross_chip_eligible"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 61 (fr_fed_cross_chip_eligible)"
+    }
+  ]
+}

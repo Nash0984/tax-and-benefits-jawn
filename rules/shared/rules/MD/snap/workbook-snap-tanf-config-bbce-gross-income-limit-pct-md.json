@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.bbce-gross-income-limit-pct.md",
+  "former_ids": [
+    "workbook.snap_tanf_config.bbce_gross_income_limit_pct.md"
+  ],
+  "title": "Maryland bbce gross income limit pct",
+  "statement": "Maryland bbce gross income limit pct",
+  "program": "snap",
+  "jurisdiction": "MD",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 200,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 2, column broadBasedCatElGrossLimit (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+          "quote": "Maryland | All households are eligible (referral to services on application) | No limit on assets | 200%",
+          "quote_sha256": "06c8b0d3fbc260994bad8b8a0ba1143115aeb6291e01f17dac2c392131b4c8d2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland bbce gross income limit pct",
+      "notes": "Maryland uses Broad-Based Categorical Eligibility (200% FPL gross test). SUA updated annually by DHS. MD SSP varies by living arrangement. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 816, id workbook.snap_tanf_config.bbce_gross_income_limit_pct.md"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 2, column broadBasedCatElGrossLimit"
+    }
+  ]
+}

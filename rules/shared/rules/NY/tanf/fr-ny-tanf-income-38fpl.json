@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ny-tanf-income-38fpl",
+  "former_ids": [
+    "fr_ny_tanf_income_38fpl"
+  ],
+  "title": "New York Family Assistance - Gross Income Screen (~38% FPL; NY OTDA Payment Standard; 18 NYCRR Sec. 370)",
+  "statement": "New York Family Assistance - Gross Income Screen (~38% FPL; NY OTDA Payment Standard; 18 NYCRR Sec. 370)",
+  "program": "tanf",
+  "jurisdiction": "NY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                38,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NY SSL Secs. 349-358; 18 NYCRR Sec. 370; NY OTDA FY2025 Payment Standard Table; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New York Family Assistance - Gross Income Screen (~38% FPL; NY OTDA Payment Standard; 18 NYCRR Sec. 370)",
+      "notes": "New York Family Assistance income ceiling: gross monthly income must not exceed the NY OTDA-published payment standard, which for the \"Rest of State\" (upstate social services districts, excluding NYC) is approximately $789/month for a household of 3 (NY OTDA FY2025 payment standard table). This corresponds to approximately 38% of the Federal Poverty Level for a household of 3 ($2,072/month at 100% FPL for a 3-person household in 2025). NY Family Assistance grants are differential payments: benefit = payment_standard - income. Income at or above the payment standard produces zero benefit and categorical ineligibility. DB-backed at runtime (ADR-010 fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 38 x federalPovertyLevel. Workbook source file: ny.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: NY eliminated the gross income test effective Oct 1, 2022 (22-ADM-11). Eligibility is net income vs the county standard of need, which varies by county (e.g. Albany $698/month for 3 per OTDA TA FAQ).. Quote: \"Eliminate the Gross Income Test (GIT) and the Poverty Level Income Test (PLT);\" (https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 49, id fr_ny_tanf_income_38fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 272 (fr_ny_tanf_income_38fpl)"
+    }
+  ]
+}

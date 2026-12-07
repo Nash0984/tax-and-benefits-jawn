@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "tax-vita-002",
+  "former_ids": [
+    "tax_vita_002"
+  ],
+  "title": "TAX_VITA_002",
+  "statement": "TAX_VITA_002",
+  "program": "volunteer-income-tax-assistance",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "cert_tier_level",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_quality_reviewer",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "is_quality_reviewer"
+                }
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "cert_tier_level"
+                },
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS Pub 5101 Sec.3",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-access/p5325_accessible.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TAX_VITA_002",
+      "notes": "Quality reviewers at VITA sites must hold Advanced certification or higher. IRS Pub 5101 Sec.3. Genuinely new: uses ruleId prefix TAX_VITA_* (different ID convention than fr_* axioms), not caught by earlier ID-overlap checks. Real SMT-LIB logic for VITA preparer certification tier gating. Workbook source file: seedVitaCertZ3Rules.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Basic or higher, matched to the returns reviewed. Quote: \"Quality Reviewers Quality reviewers must certify at the Basic level or higher, depending on the complexity of the tax returns prepared at the site.\" (https://www.irs.gov/pub/irs-access/p5325_accessible.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/volunteer-income-tax-assistance.json",
+      "locator": "record 1, id tax_vita_002"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 561 (TAX_VITA_002)"
+    }
+  ]
+}

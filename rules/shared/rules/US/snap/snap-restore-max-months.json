@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.restore.max-months",
+  "former_ids": [
+    "snap.restore.max_months"
+  ],
+  "title": "Lost benefits are restored for no more than this many months before the request or discovery",
+  "statement": "Lost benefits are restored for no more than this many months before the request or discovery",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "months",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 12,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.17(a)(1)",
+          "role": "sets",
+          "quote": "benefits shall be restored for not more than twelve months prior to whichever of the following occurred first",
+          "quote_sha256": "5921061b753be3664b2d56ec2556c76f2a7f8931f71fcc9110ba43c288e95a16"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Lost benefits are restored for no more than this many months before the request or discovery",
+      "notes": "Measured back from the earlier of the household's request or the date the State agency is notified or discovers the loss. Restoration applies even if the household is now ineligible (273.17(a)(3))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 35, id snap.restore.max_months"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.qc.renewal.review-path",
+  "former_ids": [
+    "chip.qc.renewal.review_path"
+  ],
+  "title": "Separate CHIP review process selected in the state plan",
+  "statement": "Separate CHIP review process selected in the state plan",
+  "program": "chip",
+  "jurisdiction": "AL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "chip_review_path",
+      "unit": "see facts.json"
+    }
+  ],
+  "authority": {
+    "type": "option"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-06-03"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "chip_review_path"
+            },
+            "program_specific"
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS-approved Alabama CHIP State Plan, AL-25-0033-NPP / AL-25-0033-NPPR, § 12.1",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+          "quote": "Alabama’s review process meets the requirements of the Program Specific Review as outlined in CFR.457.1120 – 457.1180. The review process for children enrolled in a CHIP Medicaid expansion is the same as the review process for children enrolled in other Medicaid full service children’s programs.",
+          "quote_sha256": "cd1cf6df6c42fc527e6b43afadeee831491ce96bd515dcd792f31545ab2f8af6"
+        },
+        {
+          "citation": "AL-25-0033-NPP / AL-25-0033-NPPR, Alabama CHIP State Plan § 12.1, pp. 12–13",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "cms-chip-al-25-0033-npp-section-12-1",
+          "document_type": "state_plan",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Selects program-specific review and sets the sequence and deadlines for ALL Kids eligibility and enrollment review requests.",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/AL-25-0033-NPP-NPPR.pdf",
+          "document_sha256": "80446b5ca7c675b576a52ae84edbbbf84d57fd2816db90661b6b02f78bd1ac0d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Separate CHIP review process selected in the state plan",
+      "notes": "Applies to separate CHIP only, not CHIP-funded Medicaid."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 29, id chip.qc.renewal.review_path"
+    }
+  ]
+}

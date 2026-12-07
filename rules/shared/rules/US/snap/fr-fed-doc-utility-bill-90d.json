@@ -1,0 +1,71 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-doc-utility-bill-90d",
+  "former_ids": [
+    "fr_fed_doc_utility_bill_90d"
+  ],
+  "title": "Federal Utility Bill Recency - 90-Day Window (Federal Fallback)",
+  "statement": "Federal Utility Bill Recency - 90-Day Window (Federal Fallback)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "documentAgeDays",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "documentAgeDays"
+            },
+            90
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(d)(6)(ii)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(6)(ii)"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Federal Utility Bill Recency - 90-Day Window (Federal Fallback)",
+      "notes": "Utility bills submitted for shelter expense deduction or residence verification must be no more than 90 calendar days old (federal fallback where no state-specific window applies). States may impose stricter windows. See fr_md_doc_utility_bill_30d and fr_pa_doc_utility_bill_60d for state overrides. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 7 CFR 273.9(d)(6)(ii) sets the excess shelter deduction; it sets no age limit for utility bills. Quote: \"(ii) Excess shelter deduction. Monthly shelter expenses in excess of 50 percent of the household's income after all other deductions in paragraphs (d)(1) through (d)(5) of this section have been allowed.\" (https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(6)(ii)). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 28, id fr_fed_doc_utility_bill_90d"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 132 (fr_fed_doc_utility_bill_90d)"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.medicaid-no-asset-test-magi",
+  "former_ids": [
+    "ontology.medicaid_no_asset_test_magi"
+  ],
+  "title": "No asset or resource test shall be applied to individuals whose eligibility is determined using MAGI-based methods",
+  "statement": "No asset or resource test shall be applied to individuals whose eligibility is determined using MAGI-based methods",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "magi_based_group",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_asset_test_exempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "magi_based_group"
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_asset_test_exempt"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.603(g)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+          "quote": "(g) No resource test or income disregards. In the case of individuals whose financial eligibility for Medicaid is determined in accordance with this section, the agency must not - (1) Apply any assets or resources test ...",
+          "quote_sha256": "0c0ae54d36ed7813943963abc633de9879c2edbb6397d1b8736d43b5f453114a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "No asset or resource test shall be applied to individuals whose eligibility is determined using MAGI-based methods",
+      "notes": "No asset or resource test shall be applied to individuals whose eligibility is determined using MAGI-based methods Decides: medicaid_asset_test_exempt. Modality: prohibition; domain: resources. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 60, id ontology.medicaid_no_asset_test_magi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 40 (medicaid_no_asset_test_magi)"
+    }
+  ]
+}

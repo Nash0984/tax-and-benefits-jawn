@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.income.magi.children",
+  "former_ids": [
+    "medicaid.qc.renewal.income.magi.children"
+  ],
+  "title": "Alabama Medicaid children’s published income screen",
+  "statement": "Alabama Medicaid children’s published income screen",
+  "program": "medicaid",
+  "jurisdiction": "AL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "household_size",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthly_income_dollars",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-02-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthly_income_dollars"
+            },
+            {
+              "op": "lookup",
+              "table": "medicaid.qc.renewal.limit.children",
+              "key": {
+                "fact": "household_size"
+              }
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Alabama Medicaid Agency, Medicaid Income Limits for 2026",
+          "role": "sets",
+          "url": "https://medicaid.alabama.gov/documents/3.0_Apply/3.2_Qualifying_Medicaid/3.2_Medicaid_Income_Limits_2026_3-11-26.pdf",
+          "quote": "Income after deductions cannot exceed $1,942 per month for a family of 1.",
+          "quote_sha256": "82f53a798a0fdcf04e5a16e063f1bd6e9c20da602e1bd477fa8d3834c01f9adc"
+        },
+        {
+          "citation": "Alabama Medicaid Agency, Medicaid Income Limits for 2026",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "al-medicaid-2026",
+          "document_type": "manual",
+          "retrieved_at": "2026-11-20",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Publishes that the child’s countable income cannot exceed the applicable guideline.",
+          "url": "https://medicaid.alabama.gov/documents/3.0_Apply/3.2_Qualifying_Medicaid/3.2_Medicaid_Income_Limits_2026_3-11-26.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Alabama Medicaid children’s published income screen",
+      "notes": "Use verified countable monthly income, after applicable deductions, in the whole-dollar units of the published guide. This is not a MAGI calculation, a determination, or an age/household-composition check. No stored copy of the Alabama Medicaid income limits PDF: medicaid.alabama.gov did not answer on 2026-11-29 (503, then no connection). The owner approved the figures from the earlier online read."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 9, id medicaid.qc.renewal.income.magi.children"
+    }
+  ]
+}

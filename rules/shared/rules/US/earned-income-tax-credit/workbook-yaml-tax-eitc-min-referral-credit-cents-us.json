@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.tax-eitc-min-referral-credit-cents.us",
+  "former_ids": [
+    "workbook.yaml.tax_eitc_min_referral_credit_cents.us"
+  ],
+  "title": "TAX_EITC min_referral_credit_cents",
+  "statement": "TAX_EITC min_referral_credit_cents",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-01-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": 20000,
+      "legal_basis": [
+        {
+          "citation": "IRS EITC Outreach Guidelines",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TAX_EITC: min_referral_credit_cents",
+      "notes": "Labeled approved in source but no evidence (Q-010). Ends the day before the next version starts (2025-10-01); it had no end date."
+    },
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 20000,
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 32; 26 U.S.C. Sec. 32(b)",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TAX_EITC min_referral_credit_cents",
+      "notes": "Source publication: JAWN EITC cross-enrollment policy - $200 minimum referral threshold (operational; ADR-028). Status in the source: approved."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 485, id workbook.yaml.tax_eitc_min_referral_credit_cents.us"
+    },
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 31, id workbook.yaml.tax_eitc_min_referral_credit_cents.us"
+    },
+    {
+      "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+      "path": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+      "locator": "row 11 (us.tax_eitc.min_referral_credit_cents)"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+      "locator": "row 319, column value_cents"
+    }
+  ]
+}

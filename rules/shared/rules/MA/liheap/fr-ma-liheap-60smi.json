@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ma-liheap-60smi",
+  "former_ids": [
+    "fr_ma_liheap_60smi"
+  ],
+  "title": "MA Fuel Assistance Income Test - 60% State Median Income (MA EOHHS LIHEAP State Plan CY2025; M.G.L. c. 23B Sec. 30)",
+  "statement": "MA Fuel Assistance Income Test - 60% State Median Income (MA EOHHS LIHEAP State Plan CY2025; M.G.L. c. 23B Sec. 30)",
+  "program": "liheap",
+  "jurisdiction": "MA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smiMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "smiMonthlyCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MA EOHHS LIHEAP State Plan CY2025; M.G.L. c. 23B Sec. 30; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "quote": "The Percent of Poverty Table below shows the percent of federal poverty guidelines (FPG) or state's median income (SMI) used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... Massachusetts | 60 SMI | | 60 SMI | 60 SMI |",
+          "quote_sha256": "e9036d57afe6a760a64541a311445f35d31d8c81e52fab7465157e8736f2c528"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MA Fuel Assistance Income Test - 60% State Median Income (MA EOHHS LIHEAP State Plan CY2025; M.G.L. c. 23B Sec. 30)",
+      "notes": "Massachusetts Fuel Assistance / LIHEAP: household gross monthly income must not exceed 60% of the CY2025 Massachusetts State Median Income (SMI) for the household size. EOHHS adopted the 60% SMI alternative per MA EOHHS LIHEAP State Plan CY2025 and M.G.L. c. 23B Sec. 30, consistent with 42 U.S.C. Sec. 8624(b)(2). Massachusetts Fuel Assistance is among the most generous nationally reflecting high New England energy costs. Community Action Agencies administer locally. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 60 x smiMonthlyCents. smiMonthlyCents is injected at runtime by DerivedAssertionProvider. Promoted from L1 -> FULL by Task #6294. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 13, id fr_ma_liheap_60smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 212 (fr_ma_liheap_60smi)"
+    }
+  ]
+}

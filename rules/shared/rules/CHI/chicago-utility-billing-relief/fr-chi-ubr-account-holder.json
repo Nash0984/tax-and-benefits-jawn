@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-ubr-account-holder",
+  "former_ids": [
+    "fr_chi_ubr_account_holder"
+  ],
+  "title": "CHI UBR - Water/Sewer Account Holder Requirement (MCC Sec. 11-12-545(d)(1))",
+  "statement": "CHI UBR - Water/Sewer Account Holder Requirement (MCC Sec. 11-12-545(d)(1))",
+  "program": "chicago-utility-billing-relief",
+  "jurisdiction": "CHI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hasWaterSewerAccount",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "hasWaterSewerAccount"
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCC Sec. 11-12-545(d)(1)",
+          "role": "sets",
+          "url": "https://www.chicago.gov/content/dam/city/depts/fin/Utility/UBR%20Annual%20Report%202025.pdf",
+          "quote": "To qualify for UBR, residents must be the owner of a single-family home, two-flat, or three-flat, reside in the property, and be responsible for their City utility bill.",
+          "quote_sha256": "fe0c298dd01e151de7a4ce2b683e46e10087460430be661eb8af7577658bb504"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CHI UBR - Water/Sewer Account Holder Requirement (MCC Sec. 11-12-545(d)(1))",
+      "notes": "Chicago Utility Billing Relief (UBR): the applicant must be the City of Chicago Department of Water Management water/sewer account holder or co-applicant of record (hasWaterSewerAccount = true). Third-party payers not on the account are ineligible. MCC Sec. 11-12-545(d)(1). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chicago-utility-billing-relief.json",
+      "locator": "record 1, id fr_chi_ubr_account_holder"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 24 (fr_chi_ubr_account_holder)"
+    }
+  ]
+}

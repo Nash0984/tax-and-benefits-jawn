@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tx-tanf-income",
+  "former_ids": [
+    "ontology.tx_tanf_income"
+  ],
+  "title": "Texas TANF (Texas Works / Choices) income limit equals the payment standard for the household size; the standard is the most restrictive nationally (~17% FPL), frozen at FY1996 levels per HHSC policy",
+  "statement": "Texas TANF (Texas Works / Choices) income limit equals the payment standard for the household size; the standard is the most restrictive nationally (~17% FPL), frozen at FY1996 levels per HHSC policy",
+  "program": "tanf",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_tx_income_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tx_tanf_income_limit",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "fact": "tx_tanf_income_limit"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_tx_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "1 Tex. Admin. Code Sec. 372.303 (HHSC); 42 USC 602",
+          "role": "sets",
+          "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-1340-income-limits"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas TANF (Texas Works / Choices) income limit equals the payment standard for the household size; the standard is the most restrictive nationally (~17% FPL), frozen at FY1996 levels per HHSC policy",
+      "notes": "Texas TANF (Texas Works / Choices) income limit equals the payment standard for the household size; the standard is the most restrictive nationally (~17% FPL), frozen at FY1996 levels per HHSC policy Decides: tanf_tx_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Net income must pass the budgetary needs test ($751 for single caretaker of 2) and the 25% recognizable needs test ($188); maximum grants are updated yearly ($388 from Oct 1, 2026, C-111). Quote: \"There are two eligibility tests for TANF. Budgetary Needs Test ... Recognizable Needs Test ... Compare the net income to the budgetary needs amount.\" (https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-1340-income-limits). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 217, id ontology.tx_tanf_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 277 (tx_tanf_income)"
+    }
+  ]
+}

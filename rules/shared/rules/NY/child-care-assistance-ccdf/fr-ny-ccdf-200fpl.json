@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ny-ccdf-200fpl",
+  "former_ids": [
+    "fr_ny_ccdf_200fpl"
+  ],
+  "title": "NY CCDF Income Test - 200% FPL @source-cited (18 NYCRR Part 415)",
+  "statement": "NY CCDF Income Test - 200% FPL @source-cited (18 NYCRR Part 415)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "NY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                200,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "18 NYCRR Part 415; NY OCFS CCDF State Plan FY2024-2025 @source-cited; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://ocfs.ny.gov/programs/childcare/stateplan/assets/2025-plan/FFY2025-2027-CCDF-Plan-Amended.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NY CCDF Income Test - 200% FPL @source-cited (18 NYCRR Part 415)",
+      "notes": "New York Subsidized Child Care (CCDF): household gross monthly income must not exceed 200% of the Federal Poverty Level for the household size. @source-cited - derived from 18 NYCRR Part 415 and the NY OCFS CCDF State Plan FY2024-2025. Administered through local social services districts. Verify FY2026 OCFS rate schedule annually. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 200 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 85% SMI initial eligibility (NY FFY 2025-2027 CCDF Plan, Amendment 1). Quote: \"Family Size 100% of SMI ($/Month) Maximum Initial Eligibility Limit (or Threshold) % Maximum Initial Eligibility Limit (or Threshold) $ 1 5538.00 85.00 4707.00 2 7242.00 85.00 6156.00 3 8946.00 85.00 7604.00 4 10650.00 85.00 9053.00\" (https://ocfs.ny.gov/programs/childcare/stateplan/assets/2025-plan/FFY2025-2027-CCDF-Plan-Amended.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 11, id fr_ny_ccdf_200fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 182 (fr_ny_ccdf_200fpl)"
+    }
+  ]
+}

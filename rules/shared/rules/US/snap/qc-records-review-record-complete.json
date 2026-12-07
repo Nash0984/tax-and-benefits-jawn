@@ -1,0 +1,100 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.records.review-record-complete",
+  "former_ids": [
+    "qc.records.review_record_complete"
+  ],
+  "title": "QC review record is complete: forms, supporting materials, household correspondence and case notes, sample lists, frames, tabulations, results reports",
+  "statement": "QC review record is complete: forms, supporting materials, household correspondence and case notes, sample lists, frames, tabulations, results reports",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.rec_correspondence_and_case_notes_present",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.rec_forms_present",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.rec_sample_lists_and_frames_present",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.rec_tabulations_and_reports_present",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.rec_forms_present"
+            },
+            {
+              "fact": "v.rec_correspondence_and_case_notes_present"
+            },
+            {
+              "fact": "v.rec_sample_lists_and_frames_present"
+            },
+            {
+              "fact": "v.rec_tabulations_and_reports_present"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.4(c)",
+          "role": "sets",
+          "quote": "including all correspondence with the household and all case notes, digital or otherwise, taken or used by the eligibility worker that are applicable to the review period",
+          "quote_sha256": "9fb2b5bbbc6204eab36f2d65c7ebc2a787f849669b363ef35ab6481da34f8b65"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "QC review record is complete: forms, supporting materials, household correspondence and case notes, sample lists, frames, tabulations, results reports",
+      "notes": "Forms are FNS-380, FNS-380-1 and FNS-245."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 48, id qc.records.review_record_complete"
+    }
+  ]
+}

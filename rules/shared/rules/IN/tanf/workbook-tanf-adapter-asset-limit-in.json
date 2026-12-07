@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.tanf-adapter.asset-limit.in",
+  "former_ids": [
+    "workbook.tanf_adapter.asset_limit.in"
+  ],
+  "title": "IN TANF: assetLimit",
+  "statement": "IN TANF: assetLimit",
+  "program": "tanf",
+  "jurisdiction": "IN",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 100000,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 6, column assetLimit (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
+          "quote": "3005.10.00 RESOURCE LIMITS (C) As of 7/1/2022: The resource limit is $1000 for applicants. For recipients, the resource limit is $10,000.",
+          "quote_sha256": "79876a9bf53c27d667dc4e230567622589a25148670d7f36975ae04eb849a2fd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "IN TANF: assetLimit",
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 794, id workbook.tanf_adapter.asset_limit.in"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_adapter_multi_state_tanf_specs",
+      "locator": "row 6, column assetLimit"
+    }
+  ]
+}

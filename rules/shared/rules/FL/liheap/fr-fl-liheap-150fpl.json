@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fl-liheap-150fpl",
+  "former_ids": [
+    "fr_fl_liheap_150fpl"
+  ],
+  "title": "FL LIHEAP Income Test - 150% FPL (FL DCF LIHEAP State Plan CY2025)",
+  "statement": "FL LIHEAP Income Test - 150% FPL (FL DCF LIHEAP State Plan CY2025)",
+  "program": "liheap",
+  "jurisdiction": "FL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                150,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FL DCF LIHEAP State Plan CY2025; 45 CFR 96.85; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/profiles/Florida.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "FL LIHEAP Income Test - 150% FPL (FL DCF LIHEAP State Plan CY2025)",
+      "notes": "Florida Low Income Home Energy Assistance Program (LIHEAP): household gross monthly income must not exceed 150% of the Federal Poverty Level for the household size. Florida uses the federal-ceiling approach (150% FPL per 42 U.S.C. Sec. 8624(b)(2)) rather than 60% SMI. DCF administers the program through county-level Community Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 60% SMI (150% FPL only for households of 10 or more). Quote: \"LIHEAP Income Eligibility Level Heating, Cooling, Crisis: 60% State Median Income (10+ household members at 150% Federal Poverty Guideline)\" (https://liheapch.acf.gov/profiles/Florida.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 6, id fr_fl_liheap_150fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 205 (fr_fl_liheap_150fpl)"
+    }
+  ]
+}

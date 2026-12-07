@@ -1,0 +1,105 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-snap-expedited",
+  "former_ids": [
+    "ontology.ut_snap_expedited"
+  ],
+  "title": "Utah must process expedited SNAP applications within 7 calendar days for households with gross monthly income below $150, liquid assets under $100, or combined income/assets less than rent/utilities",
+  "statement": "Utah must process expedited SNAP applications within 7 calendar days for households with gross monthly income below $150, liquid assets under $100, or combined income/assets less than rent/utilities",
+  "program": "snap",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "expedited_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liquid_assets",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "gross_income"
+                        },
+                        150
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "liquid_assets"
+                        },
+                        100
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "expedited_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R982-401-2; 7 CFR 273.2(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)(1)"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah must process expedited SNAP applications within 7 calendar days for households with gross monthly income below $150, liquid assets under $100, or combined income/assets less than rent/utilities",
+      "notes": "Utah must process expedited SNAP applications within 7 calendar days for households with gross monthly income below $150, liquid assets under $100, or combined income/assets less than rent/utilities Decides: snap_ut_expedited_processing. Modality: obligation; domain: process. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Expedited if gross income under $150 AND liquid resources not over $100, or income plus liquid resources below rent/mortgage and utilities. Quote: \"(i) Households with less than $150 in monthly gross income, as computed in Sec. 273.10 provided their liquid resources (i.e., cash on hand, checking or savings accounts, savings certificates, and lump sum payments as specified in Sec. 273.9(c)(8)) do not exceed $100; ... (iii) Households whose combi\" (https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)(1)). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 181, id ontology.ut_snap_expedited"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 112 (ut_snap_expedited)"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.state-eitc.2025.refundable.dc",
+  "former_ids": [
+    "workbook.state_eitc.2025.refundable.dc"
+  ],
+  "title": "DC EITC TY2025: isRefundable",
+  "statement": "DC EITC TY2025: isRefundable",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "DC",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "D.C. Code Sec. 47-1806.04",
+          "role": "sets",
+          "url": "https://ora-cfo.dc.gov/sites/default/files/dc/sites/ora-cfo/publication/attachments/2026%20Tax%20Expenditure%20Report.pdf",
+          "quote": "The credit is refundable, meaning that if the taxpayer's credit exceeds their DC income tax liability, they receive the balance as a refund.",
+          "quote_sha256": "47bdd24f1c1db9f261ff29e0a7a55793d38f8bb634a514861aa4fb226d2eb531"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DC EITC TY2025: isRefundable",
+      "notes": "notes: DC: 70% of federal EITC, fully refundable.. Workbook source file: stateEitcTables.ts."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 37, id workbook.state_eitc.2025.refundable.dc"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction EITC Table",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_eitc_table",
+      "locator": "row 4, column isRefundable"
+    }
+  ]
+}

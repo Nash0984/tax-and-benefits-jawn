@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.federal-energy-assistance-excluded",
+  "former_ids": [
+    "snap.income.federal_energy_assistance_excluded"
+  ],
+  "title": "Energy assistance under a Federal law other than TANF is excluded from income",
+  "statement": "Energy assistance under a Federal law other than TANF is excluded from income",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "inc.is_federal_energy_assistance",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "inc.is_tanf",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "inc.is_federal_energy_assistance"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "inc.is_tanf"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(c)(11)",
+          "role": "sets",
+          "quote": "Any payments or allowances made for the purpose of providing energy assistance under any Federal law other than part A of Title IV of the Social Security Act",
+          "quote_sha256": "1ca3c4e7feb6d8cffa68447aa4ffd99aeef0f5427237501811de730605a6518c"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Energy assistance under a Federal law other than TANF is excluded from income",
+      "notes": "Also excluded: a one-time weatherization or emergency furnace repair payment applied for on an as-needed basis (a down payment plus final payment counts as one)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 126, id snap.income.federal_energy_assistance_excluded"
+    }
+  ]
+}

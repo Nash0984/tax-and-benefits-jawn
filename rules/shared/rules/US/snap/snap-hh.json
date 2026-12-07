@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.hh",
+  "former_ids": [
+    "snap.hh"
+  ],
+  "title": "Household size",
+  "description": "Household size, at least 1",
+  "statement": "Household size, at least 1",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "count",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            1,
+            {
+              "fact": "hh"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 computation sheet, Handbook 310 (lines 1-34)",
+          "role": "sets"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-30",
+          "role_note": "The FNS-380 computation sheet sets the worksheet this implementation helper completes. It states no passage for the helper itself",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 2,
+        "verified_by": "Graham O'Neill, approved 2026-11-30",
+        "verified_at": "2026-11-30"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-30",
+        "at": "2026-11-30",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Household size",
+      "notes": "Tier 2: Implementation helper (household size is at least 1). No source text states it, so it is not a quoted rule."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 28, id snap.hh"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-copay.75.copay-rate-pct.pa",
+  "former_ids": [
+    "workbook.ccdf_copay.75.copay_rate_pct.pa"
+  ],
+  "title": "CCDF copay rate for income up to 75%",
+  "statement": "CCDF copay rate for income up to 75%",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 8,
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 3041.14 - Child Care Works sliding fee schedule FY2026",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?d=.&file=/secure/pacode/data/055/chapter3042/s3042.98.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CCDF copay rate for income up to 75%",
+      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Weekly dollar co-pay from the Appendix B chart; capped at 7% of income (5% at or below 100% FPIG). Quote: \"(2) A copayment shall be at least $5 ... (3) Except as provided under paragraph (2), the family's annual copayment may not exceed 7% of the family's annual income. (4) If the family's annual income is 100% of FPIG or less, the annual copayment may not exceed 5% of the family's annual income.\" (https://www.pacodeandbulletin.gov/Display/pacode?d=.&file=/secure/pacode/data/055/chapter3042/s3042.98.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 48, id workbook.ccdf_copay.75.copay_rate_pct.pa"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CCDF Copay Schedule",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ccdf_copay_schedule",
+      "locator": "row 8, column copayRatePercent"
+    }
+  ]
+}

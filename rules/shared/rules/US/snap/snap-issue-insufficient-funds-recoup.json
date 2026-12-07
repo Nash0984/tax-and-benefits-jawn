@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.issue.insufficient-funds-recoup",
+  "former_ids": [
+    "snap.issue.insufficient_funds_recoup"
+  ],
+  "title": "Recoupment after an insufficient-funds transaction: either at least $10 or up to 10 percent of the transaction, or $50 in the first month and then the greater of $10 or 10 percent of the allotment",
+  "statement": "Recoupment after an insufficient-funds transaction: either at least $10 or up to 10 percent of the transaction, or $50 in the first month and then the greater of $10 or 10 percent of the allotment",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": {
+        "optionA": {
+          "minCents": 1000,
+          "maxPctOfTransaction": 10
+        },
+        "optionB": {
+          "firstMonthCents": 5000,
+          "thenGreaterOfCents": 1000,
+          "thenGreaterOfPctOfAllotment": 10,
+          "lowAllotmentThresholdCents": 5000,
+          "lowAllotmentDebitCents": 1000
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR Part 274",
+          "role": "sets",
+          "quote": "The State agency may debit the benefit allotment of a household following the insufficient funds transaction in either of two ways",
+          "quote_sha256": "1b7adbf6b23a1f875783bca8b32db37b8416235ec7373dea725bd58b2b42463d"
+        },
+        {
+          "citation": "7 CFR Part 274",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-274",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 274, Issuance and Use of Program Benefits implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-274",
+          "document_sha256": "dcdb33017eb4ddd445af391c5fdf9786b0567ae16a517da9f5e6b91af9b22103"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Recoupment after an insufficient-funds transaction: either at least $10 or up to 10 percent of the transaction, or $50 in the first month and then the greater of $10 or 10 percent of the allotment",
+      "notes": "A lesser re-presentment amount must be applied to all households. Pinpoint paragraph not confirmed; Part-level cite."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 199, id snap.issue.insufficient_funds_recoup"
+    }
+  ]
+}

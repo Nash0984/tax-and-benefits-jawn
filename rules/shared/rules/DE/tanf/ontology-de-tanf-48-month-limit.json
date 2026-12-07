@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.de-tanf-48-month-limit",
+  "former_ids": [
+    "ontology.de_tanf_48_month_limit"
+  ],
+  "title": "Delaware TANF imposes a 48-month cumulative state time limit on cash assistance, shorter than the federal 60-month lifetime limit.",
+  "statement": "Delaware TANF imposes a 48-month cumulative state time limit on cash assistance, shorter than the federal 60-month lifetime limit.",
+  "program": "tanf",
+  "jurisdiction": "DE",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "deTanfCountableMonths",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_de_time_limit_met",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "deTanfCountableMonths"
+                    },
+                    48
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_de_time_limit_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "31 Del. C. Sec. 508; 42 U.S.C. Sec. 608(a)(7)",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Delaware TANF imposes a 48-month cumulative state time limit on cash assistance, shorter than the federal 60-month lifetime limit.",
+      "notes": "Delaware TANF imposes a 48-month cumulative state time limit on cash assistance, shorter than the federal 60-month lifetime limit. Decides: tanf_de_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 36 cumulative months. Quote: \"Effective January 1, 2000, the time limit for receipt of TANF cash benefits is thirty-six (36) cumulative months.\" (https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 249, id ontology.de_tanf_48_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 334 (de_tanf_48_month_limit)"
+    }
+  ]
+}

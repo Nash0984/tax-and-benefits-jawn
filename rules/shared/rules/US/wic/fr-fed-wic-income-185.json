@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-wic-income-185",
+  "former_ids": [
+    "fr_fed_wic_income_185"
+  ],
+  "title": "WIC Gross Income Test - 185% FPL",
+  "statement": "WIC Gross Income Test - 185% FPL",
+  "program": "wic",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                185,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 246.7(d)(1); 7 U.S.C. Sec. 1786(b)(1)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(iii)",
+          "quote": "This ensures that households with a gross income in excess of 185 percent of the Federal income guidelines (see paragraph (d)(1) of this section) are not eligible for Program benefits. The exception to this requirement is persons who are also income eligible under other programs (see paragraph (d)(2)(vi) of this section).",
+          "quote_sha256": "8123b92509896b48656a507472191efa3c134b0cc8dfa595165a7c1453eb0880"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "WIC Gross Income Test - 185% FPL",
+      "notes": "Household gross income must not exceed 185% of the federal poverty level. Program covers pregnant women, breastfeeding women up to 1 year postpartum, non-breastfeeding women up to 6 months postpartum, infants, and children up to age 5. Households enrolled in SNAP, TANF, or Medicaid bypass this income test entirely under the adjunct eligibility rule - see fr_fed_wic_adjunct_eligibility (7 CFR 246.7(d)(2)(vi)(A)(1)-(3)); gap W-1 resolved by Task #3743. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/wic.json",
+      "locator": "record 2, id fr_fed_wic_income_185"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 97 (fr_fed_wic_income_185)"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.at-risk.payment-due-trigger",
+  "former_ids": [
+    "qc.at_risk.payment_due_trigger"
+  ],
+  "title": "At-risk money for the prior year is payable when the subsequent year's liability is established and not reduced to $0",
+  "statement": "At-risk money for the prior year is payable when the subsequent year's liability is established and not reduced to $0",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.subsequent_liability_reduced_to_zero",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.subsequent_year_liability_established",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.subsequent_year_liability_established"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.subsequent_liability_reduced_to_zero"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(i)",
+          "role": "sets",
+          "quote": "If the subsequent year's liability is reduced to $0, the at-risk money from for the prior fiscal year will not be required to be paid.",
+          "quote_sha256": "9b99aec5669616dbe9d784547dec5d0f9c205747f002249f71f72856d3d4653a"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "At-risk money for the prior year is payable when the subsequent year's liability is established and not reduced to $0",
+      "notes": "Due within 30 days of the final billing (see qc.liability.at_risk_payment_days) or, where the subsequent liability is appealed, within 30 days of the appeal decision. Payment is held in abeyance during the appeal. Collection by letter-of-credit offset (277.16(c)), direct bill or Debt Collection Improvement Act mechanisms."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 40, id qc.at_risk.payment_due_trigger"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-id-tanf-income-gross",
+  "former_ids": [
+    "fr_id_tanf_income_gross"
+  ],
+  "title": "Idaho TANF - Gross Income Test Against Payment Standard (IDAPA 16.06.01.100)",
+  "statement": "Idaho TANF - Gross Income Test Against Payment Standard (IDAPA 16.06.01.100)",
+  "program": "tanf",
+  "jurisdiction": "ID",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IDAPA 16.06.01.100; I.C. Sec. 56-201; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://healthandwelfare.idaho.gov/services-programs/financial-assistance/apply-tafi"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Idaho TANF - Gross Income Test Against Payment Standard (IDAPA 16.06.01.100)",
+      "notes": "Idaho TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=ID). Source: IDAPA 16.06.01.100 (IDHW). Income limit ~ 26% FPL - among the most restrictive nationally. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Income limit $389 for 3 (about 17% of 2026 FPL); maximum grant $309 for any size. Page does not say gross or countable; IDAPA 16.03.08.102 bases eligibility on countable income.. Quote: \"Monthly household income limits for TAFI are listed below: ... Effective July 2002 | Household size | maximum monthly income limits | 1 | $309 | 2 | $309 | 3 | $389 | 4 | $469 |\" (https://healthandwelfare.idaho.gov/services-programs/financial-assistance/apply-tafi). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 121, id fr_id_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 469 (fr_id_tanf_income_gross)"
+    }
+  ]
+}

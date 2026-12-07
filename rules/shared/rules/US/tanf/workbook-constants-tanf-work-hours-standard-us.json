@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.constants.tanf-work-hours-standard.us",
+  "former_ids": [
+    "workbook.constants.tanf_work_hours_standard.us"
+  ],
+  "title": "TANF_WORK_HOURS_STANDARD",
+  "statement": "TANF_WORK_HOURS_STANDARD",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 30,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 48 (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0407.htm",
+          "quote": "| If the month is in fiscal year: | The minimum average number of hours per week is: | ... | 2000 or thereafter | 30. |",
+          "quote_sha256": "5daa2a3f1765cac41e820b37ebf743850e3f02c241502ad17da1e96e65e35419"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TANF_WORK_HOURS_STANDARD",
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 681, id workbook.constants.tanf_work_hours_standard.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+      "locator": "row 48"
+    }
+  ]
+}

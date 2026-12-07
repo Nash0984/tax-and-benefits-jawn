@@ -1,0 +1,81 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-md-wic-chip-adjunct-eligibility",
+  "former_ids": [
+    "fr_md_wic_chip_adjunct_eligibility"
+  ],
+  "title": "Maryland WIC CHIP Adjunct Eligibility - CHIP/MCHP Enrollment Bypasses Income Test",
+  "statement": "Maryland WIC CHIP Adjunct Eligibility - CHIP/MCHP Enrollment Bypasses Income Test",
+  "program": "wic",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "chipEnrolled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "wicIncomeEligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "chipEnrolled"
+                }
+              ]
+            },
+            {
+              "fact": "wicIncomeEligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "COMAR 10.09.05; MD WIC State Plan; 7 CFR 246.7(d)(2)(vi)",
+          "role": "sets",
+          "url": "https://dlslibrary.state.md.us/publications/Exec/MDH/SB970Ch477HB506Ch478_2020.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland WIC CHIP Adjunct Eligibility - CHIP/MCHP Enrollment Bypasses Income Test",
+      "notes": "Maryland WIC State Plan and COMAR 10.09.05 extend adjunct WIC income eligibility Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Only Title XIX Medicaid gives adjunct WIC eligibility; Title XXI-funded children (CHIP/MCHP) do not. Quote: \"This guidance clarified that only individuals receiving medical assistance under Title XIX of the Social Security Act, the federal Medicaid program, are adjunctively income eligible for WIC.\" (https://dlslibrary.state.md.us/publications/Exec/MDH/SB970Ch477HB506Ch478_2020.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/wic.json",
+      "locator": "record 4, id fr_md_wic_chip_adjunct_eligibility"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 401 (fr_md_wic_chip_adjunct_eligibility)"
+    }
+  ]
+}

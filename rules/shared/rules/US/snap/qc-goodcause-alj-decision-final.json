@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.goodcause.alj-decision-final",
+  "former_ids": [
+    "qc.goodcause.alj_decision_final"
+  ],
+  "title": "The ALJ's initial good-cause decision is the final determination for judicial review",
+  "statement": "The ALJ's initial good-cause decision is the final determination for judicial review",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.alj_initial_decision_issued",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "v.alj_initial_decision_issued"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(f)(8)",
+          "role": "sets",
+          "quote": "The initial decision of the ALJ concerning good cause shall constitute the final determination for purposes of judicial review",
+          "quote_sha256": "f7e816ac7685e4958c2c9dbbc2e6f1a88ab1924f1ecd84af512b96a979a5351e"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "The ALJ's initial good-cause decision is the final determination for judicial review",
+      "notes": "Judicial review per 7 CFR 283.17 and 283.20."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 34, id qc.goodcause.alj_decision_final"
+    }
+  ]
+}

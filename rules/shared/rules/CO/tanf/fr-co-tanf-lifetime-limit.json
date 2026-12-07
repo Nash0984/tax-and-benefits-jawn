@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-co-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_co_tanf_lifetime_limit"
+  ],
+  "title": "Colorado Works - 48-Month State Lifetime Limit (CRS Sec. 26-2-714(4))",
+  "statement": "Colorado Works - 48-Month State Lifetime Limit (CRS Sec. 26-2-714(4))",
+  "program": "tanf",
+  "jurisdiction": "CO",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            48
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CRS Sec. 26-2-714(4); 9 CCR 2503-6 Sec. 3.400; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://leg.colorado.gov/laws/session-laws/SB26-181/313/download"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Colorado Works - 48-Month State Lifetime Limit (CRS Sec. 26-2-714(4))",
+      "notes": "Colorado Works (TANF) state lifetime limit is 48 months - more restrictive than the federal 60-month ceiling. CRS Sec. 26-2-714(4) sets the Colorado limit at 48 countable months. Workbook source file: co.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 60-month lifetime maximum (C.R.S. 26-2-706.5, as amended by SB 26-181); CDHS: '60-month cumulative, lifetime limit on the receipt of Basic Cash Assistance and services.' No 48-month state limit found.. Quote: \"(4) ... The state board shall ... ADOPT rules: (a) Establishing statewide standards and procedures that ... PERMIT counties to offer extensions beyond the sixty-month lifetime maximum for all households that demonstrate good cause ...\" (https://leg.colorado.gov/laws/session-laws/SB26-181/313/download). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 8, id fr_co_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 51 (fr_co_tanf_lifetime_limit)"
+    }
+  ]
+}

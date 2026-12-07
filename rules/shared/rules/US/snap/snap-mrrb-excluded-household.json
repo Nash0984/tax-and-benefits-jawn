@@ -1,0 +1,110 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.mrrb.excluded-household",
+  "former_ids": [
+    "snap.mrrb.excluded_household"
+  ],
+  "title": "Household is excluded from both monthly reporting and retrospective budgeting",
+  "statement": "Household is excluded from both monthly reporting and retrospective budgeting",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "hh.all_adults_elderly_or_disabled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.all_members_homeless",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.has_earned_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.migrant_or_seasonal_farmworker",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "hh.migrant_or_seasonal_farmworker"
+            },
+            {
+              "fact": "hh.all_members_homeless"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "hh.has_earned_income"
+                    }
+                  ]
+                },
+                {
+                  "fact": "hh.all_adults_elderly_or_disabled"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.21(b)(1)",
+          "role": "sets",
+          "quote": "Households with no earned income in which all adult members are elderly or disabled",
+          "quote_sha256": "bd676938e93388c12c8d16c87be9258021d7fedd64c11a0b2bacb09fabe9948e"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Household is excluded from both monthly reporting and retrospective budgeting",
+      "notes": "Also excluded from monthly reporting only: households on an Indian reservation with no monthly reporting system on 1994-03-25 (273.21(b)(2)). Establishing MRRB is a State option."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 36, id snap.mrrb.excluded_household"
+    }
+  ]
+}

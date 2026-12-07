@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.qc-policy-thresholds.ssi.resource-limit-couple-cents.us",
+  "former_ids": [
+    "workbook.qc_policy_thresholds.ssi.resource_limit_couple_cents.us"
+  ],
+  "title": "resource_limit_couple_cents",
+  "statement": "resource_limit_couple_cents",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 300000,
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416, correct/stable value ($3,000)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
+          "quote": "| Effective date | Individual | Individual and spouse | ... | Jan. 1, 1989 | 2,000 | $3,000 |",
+          "quote_sha256": "2fae99be5a037d8db30c51cff67dc97393c252b07a98f2b752fcc18d23b60cf3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "resource_limit_couple_cents",
+      "notes": "Workbook source file: 0003_qc_policy_control_thresholds.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 115, id workbook.qc_policy_thresholds.ssi.resource_limit_couple_cents.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab jawn qc Policy Thresholds",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jawn_qc_policy_thresholds",
+      "locator": "row 85, column value_cents"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.holiday-rules",
+  "former_ids": [
+    "qc.holiday_rules"
+  ],
+  "title": "Federal legal public holidays used to extend a deadline",
+  "statement": "Federal legal public holidays used to extend a deadline",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2021-06-17"
+      },
+      "status": "active",
+      "value": {
+        "fixed": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            19
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "nth": [
+          {
+            "m": 1,
+            "dow": 1,
+            "n": 3
+          },
+          {
+            "m": 2,
+            "dow": 1,
+            "n": 3
+          },
+          {
+            "m": 5,
+            "dow": 1,
+            "n": -1
+          },
+          {
+            "m": 9,
+            "dow": 1,
+            "n": 1
+          },
+          {
+            "m": 10,
+            "dow": 1,
+            "n": 2
+          },
+          {
+            "m": 11,
+            "dow": 4,
+            "n": 4
+          }
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "5 U.S.C. 6103(a),(b) (Cornell LII mirror, read 2026-10-10: https://law.cornell.edu/uscode/text/5/6103)",
+          "role": "sets",
+          "quote": "Juneteenth National Independence Day, June 19. Independence Day, July 4. Labor Day, the first Monday in September. Columbus Day, the second Monday in October.",
+          "quote_sha256": "c9c5b82d74a58365265e9ab04b7b132898669b81b7f1e94626f17d4e07875a59"
+        },
+        {
+          "citation": "5 U.S.C. 6103",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-5-6103",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "5 U.S.C. 6103, Holidays states the requirement recorded in this rule (Federal legal public holidays used to extend a deadline)",
+          "url": "https://www.law.cornell.edu/uscode/text/5/6103",
+          "document_sha256": "1012187caad462f84b5efbd15c6b2730b0f0a9e35ba5f4f12c2defda0a3bcfd0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Federal legal public holidays used to extend a deadline",
+      "notes": "fixed = [month, day]; nth = month, weekday (0=Sunday), n-th occurrence (-1 = last). Saturday holidays are also observed on the Friday before (6103(b)(1)); Sunday observed on Monday is applied by the code and is not stated in 6103(b)(1) as read. Juneteenth in force since 2021-06-17; this rule applies it to all dates, which only matters for sample months before 2021."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 2, id qc.holiday_rules"
+    }
+  ]
+}

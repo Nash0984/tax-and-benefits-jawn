@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ar-tanf-state-time-limit",
+  "former_ids": [
+    "fr_ar_tanf_state_time_limit"
+  ],
+  "title": "Arkansas TEA - 12-Month State Time Limit (Act 266 of 2023)",
+  "statement": "Arkansas TEA - 12-Month State Time Limit (Act 266 of 2023)",
+  "program": "tanf",
+  "jurisdiction": "AR",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-04-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            12
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Ark. Act 266 of 2023; Arkansas DHS, TEA Work Pays time limit page",
+          "role": "sets",
+          "url": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/temporary-assistance-for-needy-families/transitional-employment-assistance-tea-work-pays/tea-work-pays-time-limit/",
+          "quote": "The 12-month time limits will go into effect on April 1, 2024.",
+          "quote_sha256": "914c34e897f8ca4fd6de0dd7e96670d0006758604bc213880c1268ee9601df2a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05",
+        "verified_at": "2026-12-05"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-05",
+        "reason": "Act 266 of 2023 cut the state time limit to 12 months from April 1, 2024."
+      },
+      "title": "Arkansas TEA - 12-Month State Time Limit (Act 266 of 2023)",
+      "notes": "Changed on Graham's yes, 2026-12-05: the workbook row said 24 months (Ark. Code Ann. Sec. 20-76-401). Act 266 of 2023 cut the TEA and Work Pays limits from 24 to 12 months, effective April 1, 2024. Arkansas TEA (Transitional Employment Assistance / TANF) state-funded time limit is 24 months within any 5-year period. Ark. Code Ann. Sec. 20-76-401 sets the 24-month state limit for TEA benefits (within the federal 60-month ceiling at 45 CFR 264.0(b)(1)). Workbook source file: ar.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: supports; also quoted at https://humanservices.arkansas.gov/divisions-shared-services/county-operations/temporary-assistance-for-needy-families/transitional-employment-assistance-tea-work-pays/tea-work-pays-time-limit/."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 2, id fr_ar_tanf_state_time_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 9 (fr_ar_tanf_state_time_limit)"
+    }
+  ]
+}

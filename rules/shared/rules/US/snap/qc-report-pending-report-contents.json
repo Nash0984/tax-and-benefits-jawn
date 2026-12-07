@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.report.pending-report-contents",
+  "former_ids": [
+    "qc.report.pending_report_contents"
+  ],
+  "title": "Pending-case report must contain reason not disposed, progress documentation and target completion date",
+  "statement": "Pending-case report must contain reason not disposed, progress documentation and target completion date",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "validation",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.pending_completion_date_given",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.pending_progress_documented",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.pending_reason_given",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.pending_reason_given"
+            },
+            {
+              "fact": "v.pending_progress_documented"
+            },
+            {
+              "fact": "v.pending_completion_date_given"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.21(b)(4)",
+          "role": "sets",
+          "quote": "a report that includes an explanation of why the case has not been disposed of, documentation describing the progress of the review to date, and the date by which it will be completed",
+          "quote_sha256": "07d3e0d0e2e5746592e5932f105c3d3e8d9e34487d7cda5f9b10c1278104f984"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Pending-case report must contain reason not disposed, progress documentation and target completion date",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 52, id qc.report.pending_report_contents"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-az-tanf-24-month-limit",
+  "former_ids": [
+    "fr_az_tanf_24_month_limit"
+  ],
+  "title": "Arizona EMPOWER - 24-Month State Time Limit (A.R.S. Sec. 46-297)",
+  "statement": "Arizona EMPOWER - 24-Month State Time Limit (A.R.S. Sec. 46-297)",
+  "program": "tanf",
+  "jurisdiction": "AZ",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "azEmpowerCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "azEmpowerCountableMonths"
+            },
+            24
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "A.R.S. Sec. 46-297; A.R.S. Sec. 46-292; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/46/00294.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Arizona EMPOWER - 24-Month State Time Limit (A.R.S. Sec. 46-297)",
+      "notes": "Arizona EMPOWER (TANF) imposes a 24-month cumulative time limit within any 60-month period. Federal 60-month lifetime limit (42 USC 608(a)(7)) also applies as the outer ceiling. A.R.S. Sec. 46-297 establishes the 24-month state limit. Countable Arizona EMPOWER months tracked in HEAplus (AZ DES eligibility system). Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 12-month state limit (A.R.S. 46-294(A)); one additional 12 months only if work-compliant and school attendance met (46-294(G)) or hardship.. Quote: \"A. A needy family is ineligible for a cash assistance grant awarded under this article, except in case of hardship or as provided in subsection G of this section, if any of the following applies: 1. The needy family includes a head of household or the spouse of the head of household who has received\" (https://www.azleg.gov/ars/46/00294.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 156, id fr_az_tanf_24_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 541 (fr_az_tanf_24_month_limit)"
+    }
+  ]
+}

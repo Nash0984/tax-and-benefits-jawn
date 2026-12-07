@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.energy-programs.income-limit-pct.pa",
+  "former_ids": [
+    "workbook.energy_programs.income_limit_pct.pa"
+  ],
+  "title": "Low-Income Home Energy Assistance Program (LIHEAP): income limit (% of FPL)",
+  "statement": "Low-Income Home Energy Assistance Program (LIHEAP): income limit (% of FPL)",
+  "program": "liheap",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 150,
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Chapter 601",
+          "role": "sets",
+          "url": "https://stage.liheapch.acf.gov/delivery/income_eligibility.htm",
+          "quote": "Percent of Poverty Table ... in FY 2026 ... State | Heat | Cool | Crisis | Wx ... Pennsylvania | 150 FPG | | 150 FPG | 200 FPG",
+          "quote_sha256": "3af50828143ad75b7149bfe14cc9315c277282bf6ff05a7d4830f6f23e64fd3f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Low-Income Home Energy Assistance Program (LIHEAP): income limit (% of FPL)",
+      "notes": "stateDisplayName: Low-Income Home Energy Assistance Program (LIHEAP). applicationSeason: November - April (crisis year-round). components: LIHEAP Cash Grant; LIHEAP Crisis Grant; Weatherization. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 158, id workbook.energy_programs.income_limit_pct.pa"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Energy Programs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_energy_programs",
+      "locator": "row 6, column incomeLimitValue"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-medicaid-12month-continuous",
+  "former_ids": [
+    "ontology.ut_medicaid_12month_continuous"
+  ],
+  "title": "Utah provides 12-month continuous eligibility for children enrolled in Medicaid or CHIP, preventing coverage loss due to income fluctuations during the eligibility period",
+  "statement": "Utah provides 12-month continuous eligibility for children enrolled in Medicaid or CHIP, preventing coverage loss due to income fluctuations during the eligibility period",
+  "program": "medicaid",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_ut_continuous_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "months_since_enrollment",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "months_since_enrollment"
+                        },
+                        12
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_ut_continuous_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R414-303-5; 42 CFR 435.926",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.926",
+          "quote": "(c) Continuous eligibility period. (1) The length of the continuous eligibility period is 12 months.",
+          "quote_sha256": "f7df8dd5e07c878cd14f4d72efc2b6251bc608665a43f1f10fdf5f4aa87b41fe"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah provides 12-month continuous eligibility for children enrolled in Medicaid or CHIP, preventing coverage loss due to income fluctuations during the eligibility period",
+      "notes": "Utah provides 12-month continuous eligibility for children enrolled in Medicaid or CHIP, preventing coverage loss due to income fluctuations during the eligibility period Decides: medicaid_ut_continuous_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 73, id ontology.ut_medicaid_12month_continuous"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 118 (ut_medicaid_12month_continuous)"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.fns-state-options.vehicle-exclusion.us",
+  "former_ids": [
+    "workbook.fns_state_options.vehicle_exclusion.us"
+  ],
+  "title": "Vehicle Value Exclusion",
+  "statement": "Vehicle Value Exclusion",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "States may exclude the value of all vehicles from the SNAP asset test, or use the IRS fair market value rule rather than the equity value rule.",
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab FNS State Options Detail, row 13, column value_description (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.8#p-273.8(f)(4)"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Vehicle Value Exclusion",
+      "notes": "option_name: Vehicle Value Exclusion. eligibility_impact: Expands eligibility for households with vehicles as primary assets. benefit_impact: No direct impact on benefit amount. Workbook source file: seedFnsStateOptions.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: States may substitute TANF vehicle rules (which can exclude all vehicles); federal rule counts the greater of fair market value over $4,650 or equity value, with state-set FMV methods. No IRS fair market value rule appears.. Quote: \"(v) Exclude any vehicle owned by any household in the State if it selects TANF vehicle rules that exclude all vehicles completely or contain no resource provisions at all.\" (https://www.ecfr.gov/current/title-7/section-273.8#p-273.8(f)(4)). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 644, id workbook.fns_state_options.vehicle_exclusion.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab FNS State Options Detail",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_fns_state_options_detail",
+      "locator": "row 13, column value_description"
+    }
+  ]
+}

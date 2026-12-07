@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fl-medicaid-non-expansion-parents-26fpl",
+  "former_ids": [
+    "fr_fl_medicaid_non_expansion_parents_26fpl"
+  ],
+  "title": "Florida Medicaid - Non-Expansion; Parents Income Test (~26% FPL; Fla. Stat. Sec. 409.906)",
+  "statement": "Florida Medicaid - Non-Expansion; Parents Income Test (~26% FPL; Fla. Stat. Sec. 409.906)",
+  "program": "medicaid",
+  "jurisdiction": "FL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "magiIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                26,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Stat. Sec. 409.906; Fla. Admin. Code Sec. 65A-1.714; 42 CFR 435.110; 42 U.S.C. Sec. 1396a",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Florida Medicaid - Non-Expansion; Parents Income Test (~26% FPL; Fla. Stat. Sec. 409.906)",
+      "notes": "Florida has NOT adopted ACA Medicaid expansion (42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)). Florida Medicaid covers parents and caretaker relatives with dependent children at approximately 26% of the Federal Poverty Level MAGI - set by the Florida Legislature under Fla. Stat. Sec. 409.906 and administered by the Agency for Health Care Administration (AHCA). Pregnant women are covered at 191% FPL (Fla. Admin. Code Sec. 65A-1.714(2)); children are covered at higher thresholds via Florida KidCare CHIP (<=200% FPL; 42 U.S.C. Sec. 1397bb). Childless adults are generally ineligible for full Medicaid benefits absent disability, aged, or blind status (42 CFR 435.110). This axiom encodes the binding adult-parent income ceiling. Integer cross-multiply per ADR-006: 100 x magiIncome <= 26 x federalPovertyLevel. Workbook source file: fl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 24% FPL, dollar-based standard ($). Quote: \"|Florida |206% |140% |133% |210% (1 up to 19) |191% |N/A |24%($) |No 8 |\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 12, id fr_fl_medicaid_non_expansion_parents_26fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 144 (fr_fl_medicaid_non_expansion_parents_26fpl)"
+    }
+  ]
+}

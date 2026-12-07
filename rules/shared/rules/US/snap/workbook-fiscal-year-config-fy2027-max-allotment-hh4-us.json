@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.fiscal-year-config.fy2027.max-allotment.hh4.us",
+  "former_ids": [
+    "workbook.fiscal_year_config.fy2027.max_allotment.hh4.us"
+  ],
+  "title": "SNAP maximum allotment FY2027, household of 4",
+  "statement": "SNAP maximum allotment FY2027, household of 4",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 102300,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, SNAP FY2027 Cost-of-Living Adjustments memo (48 States and DC)",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "quote": "the COLAs are effective as of October 1, 2026.",
+          "quote_sha256": "6620078e0defa17c203cd581a106061342b4e62bfff12a10e4bf4b39fd96e492"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      },
+      "title": "SNAP maximum allotment FY2027, household of 4",
+      "notes": "Changed to the official FY2027 figure (official yearly figures 2026-12-06); the workbook row had $0. Graham approved this on 2026-12-06. Source note: EXPLICIT STUB per file comment: getFiscalYearConfig() detects maxAllotments[0]===0 and falls back to FY2026 until USDA FNS publishes (expected August 2026). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: the source differs. Source: $1,023 (FY2027, 48 states and DC). Quote: \"Maximum Allotments | Household Size | 48 States and District of Columbia ... 1 | $306 ... 2 | $562 ... 3 | $808 ... 4 | $1,023 ... 5 | $1,217 ... 6 | $1,463 ... 7 | $1,616 ... 8 | $1,841\" (https://www.fns.usda.gov/snap/allotment/cola). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1043, id workbook.fiscal_year_config.fy2027.max_allotment.hh4.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_fiscal_year_configs_fy25_27",
+      "locator": "row 4, column snap_maxAllotments"
+    }
+  ]
+}

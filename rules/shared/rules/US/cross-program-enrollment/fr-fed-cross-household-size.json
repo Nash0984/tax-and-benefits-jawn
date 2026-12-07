@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-cross-household-size",
+  "former_ids": [
+    "fr_fed_cross_household_size"
+  ],
+  "title": "CROSS_ENROLLMENT: HouseholdSize - MAGI Household Member Count",
+  "statement": "CROSS_ENROLLMENT: HouseholdSize - MAGI Household Member Count",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "householdSize",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "householdSize"
+            },
+            1
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR Sec. 435.603(f)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "quote": "(1) Basic rule for taxpayers not claimed as a tax dependent. In the case of an individual who expects to file a tax return for the taxable year in which an initial determination or renewal of eligibility is being made, and who does not expect to be claimed as a tax dependent by another taxpayer, the household consists of the taxpayer and, subject to paragraph (f)(5) of this section, all persons whom such individual expects to claim as a tax dependent.",
+          "quote_sha256": "e57f0d8052892bfbb7bb049ec5e8324c172ca6781e50fa084080cea58f517d0a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CROSS_ENROLLMENT: HouseholdSize - MAGI Household Member Count",
+      "notes": "Bounds check ensuring the MAGI household size is at least 1. Household size determines the FPL table row used for all percentage computations. Statutory anchor: 42 CFR Sec. 435.603(f) (MAGI household composition rules). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cross-program-enrollment.json",
+      "locator": "record 2, id fr_fed_cross_household_size"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 56 (fr_fed_cross_household_size)"
+    }
+  ]
+}

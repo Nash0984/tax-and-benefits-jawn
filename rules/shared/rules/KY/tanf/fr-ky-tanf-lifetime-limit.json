@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ky-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_ky_tanf_lifetime_limit"
+  ],
+  "title": "Kentucky KTAP - 60-Month Federal Lifetime Limit (KRS Sec. 205.2005)",
+  "statement": "Kentucky KTAP - 60-Month Federal Lifetime Limit (KRS Sec. 205.2005)",
+  "program": "tanf",
+  "jurisdiction": "KY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "KRS Sec. 205.2005; 921 KAR 2:016; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://apps.legislature.ky.gov/law/kar/downloads/docs/10140/document.engrossed.pdf",
+          "quote": "(1) K-TAP, or any other assistance from a federally-funded program pursuant to 42 U.S.C. 601 to 619, shall not be provided for more than sixty (60) cumulative months to a benefit group that includes: (a) An adult; (b) A minor teenage parent who is head of household;",
+          "quote_sha256": "2fe9484a6564bdaa2976e62b63383e3db0b3a2b8055cf2255ddca5fe934aca75"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Kentucky KTAP - 60-Month Federal Lifetime Limit (KRS Sec. 205.2005)",
+      "notes": "Kentucky KTAP (Transitional Assistance Program) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). Kentucky does not impose a shorter state-funded time limit. Workbook source file: ky.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 25, id fr_ky_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 162 (fr_ky_tanf_lifetime_limit)"
+    }
+  ]
+}

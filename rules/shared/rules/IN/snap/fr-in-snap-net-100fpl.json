@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-in-snap-net-100fpl",
+  "former_ids": [
+    "fr_in_snap_net_100fpl"
+  ],
+  "title": "Indiana SNAP - Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+  "statement": "Indiana SNAP - Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+  "program": "snap",
+  "jurisdiction": "IN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyNetIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyNetIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(e)(1)(ii); 7 U.S.C. Sec. 2014(e)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)(2)(i)",
+          "quote": "(2) The net income eligibility standards for SNAP shall be as follows: (i) The income eligibility standards for the 48 contiguous States and the District of Columbia, Guam and the Virgin Islands shall be the Federal income poverty levels for the 48 contiguous States and the District of Columbia.",
+          "quote_sha256": "049d6ec49ec48284815f3d20554ff9e54fd8eec2097947e8ceac33c2e0016df0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Indiana SNAP - Net Income Test (100% FPL; 7 CFR 273.10(e)(1)(ii))",
+      "notes": "Indiana SNAP net monthly income (after all allowable deductions) must not exceed 100% of the Federal Poverty Level. Indiana applies the standard federal net income test. Integer cross-multiply per ADR-006: 100 x monthlyNetIncome <= 100 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedInZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 144, id fr_in_snap_net_100fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 559 (fr_in_snap_net_100fpl)"
+    }
+  ]
+}

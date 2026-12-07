@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.co-tanf-income-need-standard",
+  "former_ids": [
+    "ontology.co_tanf_income_need_standard"
+  ],
+  "title": "Colorado Works gross monthly income must not exceed the Need Standard for the household size (among the most generous income limits nationally at ~130% FPL).",
+  "statement": "Colorado Works gross monthly income must not exceed the Need Standard for the household size (among the most generous income limits nationally at ~130% FPL).",
+  "program": "tanf",
+  "jurisdiction": "CO",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "grossMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_co_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "grossMonthlyIncome"
+                    },
+                    {
+                      "fact": "tanfPaymentStandard"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_co_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "9 CCR 2503-6; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030",
+          "quote": "To be eligible for Colorado Works basic cash assistance, the countable gross earned and unearned income together shall not exceed the need standard for the household size after disregards have been applied in accordance with section 3.606.2.",
+          "quote_sha256": "8abab436c53ec6e49280d77f068e26ad6e2a9b0a1f8267a5f19aacef2fae0b57"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Colorado Works gross monthly income must not exceed the Need Standard for the household size (among the most generous income limits nationally at ~130% FPL).",
+      "notes": "Colorado Works gross monthly income must not exceed the Need Standard for the household size (among the most generous income limits nationally at ~130% FPL). Decides: tanf_co_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 244, id ontology.co_tanf_income_need_standard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 319 (co_tanf_income_need_standard)"
+    }
+  ]
+}

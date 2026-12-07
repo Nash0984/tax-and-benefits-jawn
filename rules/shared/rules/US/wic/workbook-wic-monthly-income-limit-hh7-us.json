@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.wic.monthly-income-limit.hh7.us",
+  "former_ids": [
+    "workbook.wic.monthly_income_limit.hh7.us"
+  ],
+  "title": "WIC monthly income limit, household of 7 (185% FPL)",
+  "statement": "WIC monthly income limit, household of 7 (185% FPL)",
+  "program": "wic",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 750100,
+      "legal_basis": [
+        {
+          "citation": "7 CFR Sec. 246.7(d)(1)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2025/03/10/2025-03576/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20252026-income",
+          "quote": "Income Eligibility Guidelines [Effective from July 1, 2025, to June 30, 2026] ... 48 Contiguous States, DC, Guam and Territories ... 7 | 48,650 | 4,055 | 2,028 | 1,872 | 936 | 90,003 | 7,501 | 3,751 | 3,462 | 1,731",
+          "quote_sha256": "78f5fa8d744f7a96df634a5c54d70d6b53843287a3a4c82a9404f19cd1b2d1d1"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "WIC monthly income limit, household of 7 (185% FPL)",
+      "notes": "Formula: ceil(annualFPL x 1.85 / 12). Workbook source file: seedWicStateIncomeLimits.ts."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/wic.json",
+      "locator": "record 18, id workbook.wic.monthly_income_limit.hh7.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab WIC Income Limits Formula",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_wic_income_limits_formula",
+      "locator": "row 8"
+    }
+  ]
+}

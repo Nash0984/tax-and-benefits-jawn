@@ -1,0 +1,115 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.medicaid-citizenship-requirement",
+  "former_ids": [
+    "ontology.medicaid_citizenship_requirement"
+  ],
+  "title": "Medicaid requires U.S. citizenship or qualified alien status with 5-year bar for most non-citizens",
+  "statement": "Medicaid requires U.S. citizenship or qualified alien status with 5-year bar for most non-citizens",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "medicaid_citizenship_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "qualified_alien",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "qualified_alien_years",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "us_citizen",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "us_citizen"
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "qualified_alien"
+                        },
+                        {
+                          "op": "ge",
+                          "args": [
+                            {
+                              "fact": "qualified_alien_years"
+                            },
+                            5
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_citizenship_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.406",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.406",
+          "quote": "The agency must provide payment for the services described in Sec. 440.255(c) of this chapter to residents of the State who ... are qualified noncitizens subject to the 5-year bar or who are non-qualified noncitizens ...",
+          "quote_sha256": "da3d610bfe311d3676655e8c0a42a8e2664ea1707179749f5f77b829cd6dac41"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Medicaid requires U.S. citizenship or qualified alien status with 5-year bar for most non-citizens",
+      "notes": "Medicaid requires U.S. citizenship or qualified alien status with 5-year bar for most non-citizens Decides: medicaid_citizenship_eligible. Modality: obligation; domain: citizenship. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 52, id ontology.medicaid_citizenship_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 32 (medicaid_citizenship_requirement)"
+    }
+  ]
+}

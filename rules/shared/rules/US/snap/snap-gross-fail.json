@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.gross-fail",
+  "former_ids": [
+    "snap.gross_fail"
+  ],
+  "title": "Gross income test failed",
+  "description": "Gross income exceeds the limit and the household is neither elderly/disabled nor categorically eligible",
+  "statement": "Gross income exceeds the limit and the household is neither elderly/disabled nor categorically eligible",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "cat",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ed",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "ref": "snap.l9"
+                },
+                {
+                  "ref": "snap.l10"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "ed"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "cat"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380 Quality Control Computation Sheet (printed OMB expiration 04/30/2023)",
+          "role": "sets",
+          "quote": "Go to line 11 only if: - line 9 is less than or equal to line 10; or - household contains an elderly/disabled member; or - household is categorically eligible for SNAP Benefits.",
+          "quote_sha256": "813c8251d34b7dd84d8134925872e4f6304c055b0cd26870d1b128c7474e8c05"
+        },
+        {
+          "citation": "FNS-380 (OMB 0584-0074)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-worksheet",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380 Worksheet for Quality Control Reviews with instructions sets the procedure recorded in this rule (Gross income test failed)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "f601982f906abac916865633388544196e419f5e9d75e32d9571ad4fdecfd260"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Gross income test failed"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 32, id snap.gross_fail"
+    }
+  ]
+}

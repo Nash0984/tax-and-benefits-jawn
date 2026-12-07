@@ -1,0 +1,132 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.goodcause.caseload-growth-waiver-cents",
+  "former_ids": [
+    "qc.goodcause.caseload_growth_waiver_cents"
+  ],
+  "title": "Fallback caseload-growth waiver = (caseload growth percent / percent by which error rate exceeds national measure) x liability, capped at the liability",
+  "statement": "Fallback caseload-growth waiver = (caseload growth percent / percent by which error rate exceeds national measure) x liability, capped at the liability",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.caseload_growth_pct",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.growth_in_final_three_months",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.growth_over_excess_quotient",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.liability_cents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "v.caseload_growth_pct"
+                    },
+                    {
+                      "ref": "qc.goodcause.caseload_growth_min_pct"
+                    }
+                  ]
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "v.growth_in_final_three_months"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "min",
+              "args": [
+                {
+                  "fact": "v.liability_cents"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "fact": "v.growth_over_excess_quotient"
+                    },
+                    {
+                      "fact": "v.liability_cents"
+                    }
+                  ]
+                }
+              ]
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(f)(3)(iii)",
+          "role": "sets",
+          "quote": "divide the percentage of caseload growth increase arrived at in step 2 by the percentage the error rate for the subject fiscal year exceeds the national performance measure",
+          "quote_sha256": "4c5b1ec90d5e61cc42c0c4dba1cd18557f546539f21bacc6db3a3a646e4287e4"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Fallback caseload-growth waiver = (caseload growth percent / percent by which error rate exceeds national measure) x liability, capped at the liability",
+      "notes": "Five steps: base-period average households; percent increase over the comparison period; percent by which the State error rate exceeds the national performance measure; quotient of steps 2 and 3 (supplied as growth_over_excess_quotient since the engine has no division); multiply by the fiscal year liability. No more than 100 percent of the liability is waived."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 33, id qc.goodcause.caseload_growth_waiver_cents"
+    }
+  ]
+}

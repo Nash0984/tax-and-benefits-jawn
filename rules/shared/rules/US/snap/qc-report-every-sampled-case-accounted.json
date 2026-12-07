@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.report.every-sampled-case-accounted",
+  "former_ids": [
+    "qc.report.every_sampled_case_accounted"
+  ],
+  "title": "Every case selected in the sample month is accounted for and reflected in the appropriate report",
+  "statement": "Every case selected in the sample month is accounted for and reflected in the appropriate report",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "validation",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.cases_reported",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.cases_selected",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "v.cases_selected"
+            },
+            {
+              "fact": "v.cases_reported"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.21(a)",
+          "role": "sets",
+          "quote": "Every case selected for review during the sample month must be accounted for and reflected in the appropriate report(s).",
+          "quote_sha256": "717b7362c3059d46ad46fe4802cfadfa6a034d3b69b91ccf23bd66a005184f56"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Every case selected in the sample month is accounted for and reflected in the appropriate report",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 54, id qc.report.every_sampled_case_accounted"
+    }
+  ]
+}

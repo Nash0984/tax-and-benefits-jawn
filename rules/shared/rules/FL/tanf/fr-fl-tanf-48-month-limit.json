@@ -1,0 +1,72 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fl-tanf-48-month-limit",
+  "former_ids": [
+    "fr_fl_tanf_48_month_limit"
+  ],
+  "title": "Florida TCA - 48-Month Cumulative State Time Limit (Fla. Stat. Sec. 414.065)",
+  "statement": "Florida TCA - 48-Month Cumulative State Time Limit (Fla. Stat. Sec. 414.065)",
+  "program": "tanf",
+  "jurisdiction": "FL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tcaCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tcaCountableMonths"
+            },
+            48
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Stat. Sec. 414.065; Fla. Admin. Code Sec. 65A-4.201; 42 USC 608(a)(7)",
+          "role": "sets",
+          "quote": "Except as otherwise provided in this section, an applicant or current participant shall receive temporary cash assistance for no more than a lifetime cumulative total of 48 months, unless otherwise provided by law.",
+          "quote_sha256": "06408599e7a5fa8f061caf772287e60a0bcd62447524a318eeb8ea8a7ef9f8bb"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Florida TCA - 48-Month Cumulative State Time Limit (Fla. Stat. Sec. 414.065)",
+      "notes": "Florida Temporary Cash Assistance (TCA) imposes a 48-month cumulative time limit on state-funded cash assistance, which is shorter than the federal 60-month lifetime limit. The federal ceiling (42 USC 608(a)(7)) applies separately as an additional constraint. Cumulative months are counted across all prior periods of FL TCA receipt. Workbook source file: fl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 17, id fr_fl_tanf_48_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 142 (fr_fl_tanf_48_month_limit)"
+    }
+  ]
+}

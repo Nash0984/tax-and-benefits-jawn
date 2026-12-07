@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ne-snap-resource-limit",
+  "former_ids": [
+    "fr_ne_snap_resource_limit"
+  ],
+  "title": "Nebraska SNAP - Resource Limit ($2,750; Neb. Admin. Code Title 477; 7 CFR 273.8(b)(1))",
+  "statement": "Nebraska SNAP - Resource Limit ($2,750; Neb. Admin. Code Title 477; 7 CFR 273.8(b)(1))",
+  "program": "snap",
+  "jurisdiction": "NE",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "resourceCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "resourceCents"
+            },
+            275000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Neb. Admin. Code Title 477; 7 CFR 273.8(b)(1)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Nebraska SNAP - Resource Limit ($2,750; Neb. Admin. Code Title 477; 7 CFR 273.8(b)(1))",
+      "notes": "Nebraska SNAP countable liquid and non-liquid resources must not exceed $2,750 for standard households (integer cents: 275000). Households with an elderly (>=60) or disabled member qualify for the $4,250 limit (425000 cents) per 7 CFR 273.8(b)(2). Nebraska does not operate BBCE, so the federal resource test applies. Value encoded as integer cents per ADR-006. Workbook source file: ne.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Nebraska BBCE asset limit is $25,000 for liquid assets; federal regular-rule limit is now $3,000 / $4,750. Quote: \"Nebraska |All households are eligible (pamphlet, statement on notices and applications) |$25,000 for liquid assets |165%\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 59, id fr_ne_snap_resource_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 253 (fr_ne_snap_resource_limit)"
+    }
+  ]
+}

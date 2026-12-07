@@ -1,0 +1,115 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ssi-resource-limit-individual",
+  "former_ids": [
+    "ontology.ssi_resource_limit_individual"
+  ],
+  "title": "An individual cannot have more than $2,000 in countable resources",
+  "statement": "An individual cannot have more than $2,000 in countable resources",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countable_resources",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "individual",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ssi_resource_individual_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "fact": "filing_status"
+                        },
+                        {
+                          "fact": "individual"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "countable_resources"
+                        },
+                        2000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "ssi_resource_individual_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.1205",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1205",
+          "quote": "| Effective date | Individual | Individual and spouse | ... | Jan. 1, 1989 | 2,000 | $3,000 |",
+          "quote_sha256": "2fae99be5a037d8db30c51cff67dc97393c252b07a98f2b752fcc18d23b60cf3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "An individual cannot have more than $2,000 in countable resources",
+      "notes": "An individual cannot have more than $2,000 in countable resources Decides: ssi_resource_eligible. Modality: obligation; domain: resources. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 11, id ontology.ssi_resource_limit_individual"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 59 (ssi_resource_limit_individual)"
+    }
+  ]
+}

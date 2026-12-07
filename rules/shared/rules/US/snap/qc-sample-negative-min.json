@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.sample.negative-min",
+  "former_ids": [
+    "qc.sample.negative_min"
+  ],
+  "title": "Minimum annual negative-case sample size (standard formula)",
+  "statement": "Minimum annual negative-case sample size (standard formula)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "count",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qc.avg_monthly_negative_caseload",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "qc.avg_monthly_negative_caseload"
+                },
+                5000
+              ]
+            },
+            800,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "qc.avg_monthly_negative_caseload"
+                    },
+                    500
+                  ]
+                },
+                {
+                  "op": "add",
+                  "args": [
+                    150,
+                    {
+                      "op": "pct",
+                      "of": {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "fact": "qc.avg_monthly_negative_caseload"
+                          },
+                          500
+                        ]
+                      },
+                      "rate": 14.4,
+                      "mode": "ceil"
+                    }
+                  ]
+                },
+                150
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.11(b)",
+          "role": "sets",
+          "quote": "500 to 4,999 n = 150 + [0.144(N−500)]",
+          "quote_sha256": "847e8c2da8adad871794c9d0f4d8bb4aee6a33fa0dd26f4aa79179b81604bd16"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Minimum annual negative-case sample size (standard formula)",
+      "notes": "N is the average monthly negative caseload. The quoted text does not say how the bracketed amount is rounded; ceil is used so the sample is never short. Confirm with FNS."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 8, id qc.sample.negative_min"
+    }
+  ]
+}

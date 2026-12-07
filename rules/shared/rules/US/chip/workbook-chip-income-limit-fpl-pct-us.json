@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.chip-income-limit.fpl-pct.us",
+  "former_ids": [
+    "workbook.chip_income_limit.fpl_pct.us"
+  ],
+  "title": "US CHIP income limit (% FPL)",
+  "statement": "US CHIP income limit (% FPL)",
+  "program": "chip",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 200,
+      "legal_basis": [
+        {
+          "citation": "42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B) (federal floor)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.310",
+          "quote": "A targeted low-income child: (i) Has a household income, as determined in accordance with Sec. 457.315 of this subpart, at or below 200 percent of the Federal poverty level for a family of the size involved;",
+          "quote_sha256": "30f4993fc3f9f956f03010762915731d9cc1d2662271751b8b512d385f4cccfa"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "US CHIP income limit (% FPL)",
+      "notes": "notes: Federal floor - applies to all jurisdictions without a state-specific override. Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chip.json",
+      "locator": "record 14, id workbook.chip_income_limit.fpl_pct.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chip_income_limits",
+      "locator": "row 2, column fplPercent"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.maximum-benefit-weeks-payable.nm",
+  "former_ids": [
+    "drive.fact_register.maximum_benefit_weeks_payable.nm"
+  ],
+  "title": "Maximum benefit weeks payable",
+  "statement": "Maximum benefit weeks payable",
+  "program": "unemployment-insurance",
+  "jurisdiction": "NM",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": "July 2026: 14-26; July 2025: 14-26",
+      "legal_basis": [
+        {
+          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "July 2026 table, NM row: \"14-26 20 weeks or $450 in any qtr $34,800\" | July 2025 table: \"14-26 20 weeks or $450 in any qtr $33,200\"",
+          "quote_sha256": "9383ea12072bdc5caad83bf768669d47e5f4fd1908d563a71d82296cdccf4592"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maximum benefit weeks payable",
+      "notes": "Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/unemployment-insurance.json",
+      "locator": "record 94, id drive.fact_register.maximum_benefit_weeks_payable.nm"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 176"
+    }
+  ]
+}

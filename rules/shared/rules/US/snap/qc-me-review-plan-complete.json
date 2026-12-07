@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.me.review-plan-complete",
+  "former_ids": [
+    "qc.me.review_plan_complete"
+  ],
+  "title": "ME review plan: required content",
+  "statement": "ME review plan: required content",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "validation",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.plan_caseload_info",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.plan_methods_per_area",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.plan_project_area_and_dates",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.plan_size_class",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.plan_subunits_and_technique",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.plan_project_area_and_dates"
+            },
+            {
+              "fact": "v.plan_size_class"
+            },
+            {
+              "fact": "v.plan_caseload_info"
+            },
+            {
+              "fact": "v.plan_subunits_and_technique"
+            },
+            {
+              "fact": "v.plan_methods_per_area"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.9(b)(1)",
+          "role": "sets",
+          "quote": "State agencies shall develop a review plan prior to each ME review.",
+          "quote_sha256": "3df8a492ed8e681c4652644be9b0c26c809657cc1ab8deaa8d06b34c3b01598f"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "ME review plan: required content",
+      "notes": "Non-discrimination review indication is optional. Plans are kept in order and given to FNS on request."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 71, id qc.me.review_plan_complete"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nm-snap-abawd",
+  "former_ids": [
+    "ontology.nm_snap_abawd"
+  ],
+  "title": "New Mexico enforces ABAWD time limits: able-bodied adults without dependents ages 18-64 limited to 3 months of SNAP in a 36-month period unless meeting work requirements of 80 hours/month (P.L. 119-21",
+  "statement": "New Mexico enforces ABAWD time limits: able-bodied adults without dependents ages 18-64 limited to 3 months of SNAP in a 36-month period unless meeting work requirements of 80 hours/month (P.L. 119-21",
+  "program": "snap",
+  "jurisdiction": "NM",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "abawd_months_used",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "has_dependents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_disabled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_nm_abawd_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "work_hours",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        18
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        64
+                      ]
+                    },
+                    {
+                      "fact": "has_dependents"
+                    },
+                    {
+                      "fact": "is_disabled"
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "work_hours"
+                        },
+                        80
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "abawd_months_used"
+                        },
+                        3
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_nm_abawd_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NMAC 8.139.410.10; 7 CFR 273.24(b)(1)",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf",
+          "quote": "The OBBB increases the age of those subject to the time limit to age 64. Therefore, individuals aged 18 to 64 are now subject to the time limit, unless they meet another exception.",
+          "quote_sha256": "095facb40b814ee94fcbbd6166fe06ea2dcc7ec0460a06b3011d9479778ffc5d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Mexico enforces ABAWD time limits: able-bodied adults without dependents ages 18-64 limited to 3 months of SNAP in a 36-month period unless meeting work requirements of 80 hours/month (P.L. 119-21",
+      "notes": "New Mexico enforces ABAWD time limits: able-bodied adults without dependents ages 18-64 limited to 3 months of SNAP in a 36-month period unless meeting work requirements of 80 hours/month (P.L. 119-21 Sec.10102, eff. July 4, 2025: age 65+ are exempt). New Mexico follows federal ABAWD rules without state-level deviation. Decides: snap_nm_abawd_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 228, id ontology.nm_snap_abawd"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 209 (nm_snap_abawd)"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.rate.completion-adjust-applies",
+  "former_ids": [
+    "qc.rate.completion_adjust_applies"
+  ],
+  "title": "Completion adjustment applies: completion rate below 98 percent",
+  "statement": "Completion adjustment applies: completion rate below 98 percent",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.sample_completion_pct",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "lt",
+          "args": [
+            {
+              "fact": "v.sample_completion_pct"
+            },
+            {
+              "ref": "qc.rate.completion_adjust_threshold"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(b)(2)(iii)",
+          "role": "sets",
+          "quote": "Should a State agency fail to complete 98 percent of its required sample size",
+          "quote_sha256": "33f4d22675972905ccfda8c2c72bdbaa2070e55bbe8c9d4c592f18aaf9aade05"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Completion adjustment applies: completion rate below 98 percent",
+      "notes": "sample_completion_pct is C expressed as a percent (C=0.97 is 97)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 10, id qc.rate.completion_adjust_applies"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.policy-snapshot.ccdf-copay-cap.us",
+  "former_ids": [
+    "workbook.policy_snapshot.ccdf_copay_cap.us"
+  ],
+  "title": "CCDF-COPAY-CAP: copaymentPercent lte",
+  "statement": "CCDF-COPAY-CAP: copaymentPercent lte",
+  "program": "child-care-assistance-ccdf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-10-01"
+      },
+      "status": "active",
+      "value": "copaymentPercent lte",
+      "legal_basis": [
+        {
+          "citation": "45 CFR Sec. 98.45(l)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/section-98.45"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CCDF-COPAY-CAP: copaymentPercent lte",
+      "notes": "The source row names the field and the comparison but not the amount. Proof task, 2026-12-06: the source differs. Source: 98.45(l) as amended May 12, 2026 (91 FR 25807) sets no 7% cap; it requires only affordable co-payments that are not a barrier. Quote: \"(3) Provides for affordable family co-payments that are not a barrier to families receiving assistance under this part; and\" (https://www.ecfr.gov/current/title-45/section-98.45). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 40, id workbook.policy_snapshot.ccdf_copay_cap.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_policy_snapshot_rules",
+      "locator": "row 32"
+    }
+  ]
+}

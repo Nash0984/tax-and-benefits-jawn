@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.energy-programs.income-limit-pct.oh",
+  "former_ids": [
+    "workbook.energy_programs.income_limit_pct.oh"
+  ],
+  "title": "Home Energy Assistance Program (HEAP): income limit (% of FPL)",
+  "statement": "Home Energy Assistance Program (HEAP): income limit (% of FPL)",
+  "program": "liheap",
+  "jurisdiction": "OH",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 175,
+      "legal_basis": [
+        {
+          "citation": "Ohio Admin. Code Sec. 5101:1-18-01",
+          "role": "sets",
+          "url": "https://stage.liheapch.acf.gov/delivery/income_eligibility.htm",
+          "quote": "Percent of Poverty Table ... in FY 2026 ... State | Heat | Cool | Crisis | Wx ... Ohio i | 175 FPG | | 60 SMI | 200 FPG",
+          "quote_sha256": "283d7ce39c7fac1c9bb19f050d184bf6fa989eb5cb08518e9cf7b3c7e16be692"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Home Energy Assistance Program (HEAP): income limit (% of FPL)",
+      "notes": "stateDisplayName: Home Energy Assistance Program (HEAP). applicationSeason: November - March (PIPP+ year-round). components: HEAP Regular Benefit; HEAP Percentage of Income Payment Plan Plus (PIPP+); Crisis Assistance. Workbook source file: jurisdictionStaticData.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 192, id workbook.energy_programs.income_limit_pct.oh"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction Energy Programs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_energy_programs",
+      "locator": "row 23, column incomeLimitValue"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.snap-verification-requirements",
+  "former_ids": [
+    "ontology.snap_verification_requirements"
+  ],
+  "title": "The eligibility worker must verify the identity of the applicant, income, residency, and other factors relevant to eligibility prior to certification",
+  "statement": "The eligibility worker must verify the identity of the applicant, income, residency, and other factors relevant to eligibility prior to certification",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "identity_verified",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "income_verified",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "residency_verified",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_verification_complete",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "identity_verified"
+                    },
+                    {
+                      "fact": "income_verified"
+                    },
+                    {
+                      "fact": "residency_verified"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_verification_complete"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2(f)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(1)",
+          "quote": "(1) Mandatory verification. State agencies shall verify the following information prior to certification for households initially applying: (i) Gross nonexempt income. Gross nonexempt income shall be verified for all households prior to certification. ... (vii) Identity. The identity of the person making application shall be verified.",
+          "quote_sha256": "ff161ffce13b8a70d3239fc2bece2f5d3829105e44ba9388e9b0bb9c199e5e42"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "The eligibility worker must verify the identity of the applicant, income, residency, and other factors relevant to eligibility prior to certification",
+      "notes": "The eligibility worker must verify the identity of the applicant, income, residency, and other factors relevant to eligibility prior to certification Decides: snap_verification_complete. Modality: obligation; domain: verification. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 166, id ontology.snap_verification_requirements"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 27 (snap_verification_requirements)"
+    }
+  ]
+}

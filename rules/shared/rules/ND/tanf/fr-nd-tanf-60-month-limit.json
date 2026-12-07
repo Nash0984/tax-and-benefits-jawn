@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nd-tanf-60-month-limit",
+  "former_ids": [
+    "fr_nd_tanf_60_month_limit"
+  ],
+  "title": "North Dakota TANF - Federal 60-Month Lifetime Limit (N.D. Admin. Code 75-02-01.2)",
+  "statement": "North Dakota TANF - Federal 60-Month Lifetime Limit (N.D. Admin. Code 75-02-01.2)",
+  "program": "tanf",
+  "jurisdiction": "ND",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ndTanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "ndTanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.D. Admin. Code ch. 75-02-01.2; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://www.hhs.nd.gov/applyforhelp/tanf/temporary-assistance-needy-families-program-faqs",
+          "quote": "The state is prohibited from providing TANF benefits to households that include an adult who has received TANF assistance for a total of 60 months.",
+          "quote_sha256": "cac379da529593cf251d913daddd6400f4516255e43587c418fc5234947aa01c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "North Dakota TANF - Federal 60-Month Lifetime Limit (N.D. Admin. Code 75-02-01.2)",
+      "notes": "North Dakota TANF conforms to the federal 60-month lifetime limit. N.D. Admin. Code ch. 75-02-01.2 applies the federal ceiling (42 USC 608(a)(7)). North Dakota does not impose a shorter state time limit. Countable TANF months tracked in TEEM. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 124, id fr_nd_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 476 (fr_nd_tanf_60_month_limit)"
+    }
+  ]
+}

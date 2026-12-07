@@ -1,0 +1,85 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-sebt-age-6to18",
+  "former_ids": [
+    "fr_fed_sebt_age_6to18"
+  ],
+  "title": "Summer EBT Age Requirement - School-Age Child (6-18)",
+  "statement": "Summer EBT Age Requirement - School-Age Child (6-18)",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "childAge",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "childAge"
+                },
+                6
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "childAge"
+                },
+                18
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1762 (age band is USDA FNS guidance, not a codified statutory age test); Pub. L. 117-328 Sec. 502(c)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-292.2"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Summer EBT Age Requirement - School-Age Child (6-18)",
+      "notes": "Summer EBT (SUN Bucks) covers school-age children ages 6 through 18. Children must be enrolled or recently enrolled in NSLP-participating schools. Age is determined as of the first day of the summer benefit period (June 1). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No fixed federal age band. 'School aged' is the State or Tribal compulsory education age, and 292.6(b) also covers any child enrolled in an NSLP/SBP school who is certified free or reduced price, without an age test. Quote: \"School aged means the years in which a child is required to attend school, or an equivalent program as defined by State or Tribal law. Also known as the age requirement for compulsory education.\" (https://www.ecfr.gov/current/title-7/section-292.2). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/summer-ebt.json",
+      "locator": "record 2, id fr_fed_sebt_age_6to18"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 125 (fr_fed_sebt_age_6to18)"
+    }
+  ]
+}

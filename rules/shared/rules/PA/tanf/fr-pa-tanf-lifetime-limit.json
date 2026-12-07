@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-pa-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_pa_tanf_lifetime_limit"
+  ],
+  "title": "PA TANF Federal Lifetime Limit - 60 Months (42 U.S.C. Sec. 608(a)(7))",
+  "statement": "PA TANF Federal Lifetime Limit - 60 Months (42 U.S.C. Sec. 608(a)(7))",
+  "program": "tanf",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 608(a)(7); 45 CFR Sec. 264.1; 55 Pa. Code Sec. 141.71",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter141/s141.41.html",
+          "quote": "(d) Time limits. An eligible family may receive TANF assistance for a maximum of 60 months subject to the following conditions and exceptions: (1) A family is ineligible for TANF assistance if it includes an adult head of household or spouse of head of household who has received 60 months of TANF assistance.",
+          "quote_sha256": "142e45262a389eef2331e21ad97fcaf2dab59de437e78d11483d783c116b13a2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PA TANF Federal Lifetime Limit - 60 Months (42 U.S.C. Sec. 608(a)(7))",
+      "notes": "Pennsylvania TANF: no adult may receive federally funded TANF assistance for more than 60 cumulative months. Pennsylvania does not operate a state-funded extension beyond the federal 60-month limit. Variable: tanfCountableMonths (dimensionless integer counting months of federal TANF receipt across all states). Authority: 42 U.S.C. Sec. 608(a)(7); 45 CFR Sec. 264.1; 55 Pa. Code Sec. 141.71. Workbook source file: pa-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 57, id fr_pa_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 296 (fr_pa_tanf_lifetime_limit)"
+    }
+  ]
+}

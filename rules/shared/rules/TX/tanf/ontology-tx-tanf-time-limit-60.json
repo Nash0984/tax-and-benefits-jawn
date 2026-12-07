@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tx-tanf-time-limit-60",
+  "former_ids": [
+    "ontology.tx_tanf_time_limit_60"
+  ],
+  "title": "Texas conforms to the federal 60-month lifetime limit for TANF cash assistance and does not impose a shorter state time limit",
+  "statement": "Texas conforms to the federal 60-month lifetime limit for TANF cash assistance and does not impose a shorter state time limit",
+  "program": "tanf",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanf_months_received",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_tx_time_limit_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "tanf_months_received"
+                    },
+                    60
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_tx_time_limit_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "1 Tex. Admin. Code Sec. 372.314; 42 USC 608(a)(7)",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-2510-general-policy"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas conforms to the federal 60-month lifetime limit for TANF cash assistance and does not impose a shorter state time limit",
+      "notes": "Texas conforms to the federal 60-month lifetime limit for TANF cash assistance and does not impose a shorter state time limit Decides: tanf_tx_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: State time limits of 12, 24 or 36 months (by tier) apply to caretakers and second parents, with a five-year freeze-out, on top of the 60-month lifetime limit. Quote: \"Caretakers and second parents are also subject to a state time limit of 12, 24 or 36 months of benefits based on their work history and education.\" (https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-2510-general-policy). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 218, id ontology.tx_tanf_time_limit_60"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 278 (tx_tanf_time_limit_60)"
+    }
+  ]
+}

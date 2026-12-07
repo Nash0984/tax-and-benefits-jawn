@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tax-dependent-care-earned-income",
+  "former_ids": [
+    "fr_tax_dependent_care_earned_income"
+  ],
+  "title": "Child and Dependent Care Credit Positive Earned Income (IRC Sec. 21(d)(1))",
+  "statement": "Child and Dependent Care Credit Positive Earned Income (IRC Sec. 21(d)(1))",
+  "program": "child-and-dependent-care-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earnedIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "gt",
+          "args": [
+            {
+              "fact": "earnedIncome"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 21(d)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec21.htm",
+          "quote": "...the amount of the employment-related expenses incurred during any taxable year which may be taken into account under subsection (a) shall not exceed - (A) in the case of an individual who is not married at the close of such year, such individual's earned income for such year, or (B) in the case of an individual who is married at the close of such year, the lesser of such individual's earned income or the earned income of his spouse for such year.",
+          "quote_sha256": "df8668fad297cd8d1ecb9e49d3328e3d780de232fba6899cfcb5b64a06d254f3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Child and Dependent Care Credit Positive Earned Income (IRC Sec. 21(d)(1))",
+      "notes": "Child and Dependent Care Credit: the filer must have earned income during the tax year. For married filers, both spouses must have earned income unless one is a full-time student or incapable of self-care (IRC Sec. 21(d)(2)). Threshold: at least 1 cent of earned income. Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-and-dependent-care-credit.json",
+      "locator": "record 1, id fr_tax_dependent_care_earned_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 122 (fr_tax_dependent_care_earned_income)"
+    }
+  ]
+}

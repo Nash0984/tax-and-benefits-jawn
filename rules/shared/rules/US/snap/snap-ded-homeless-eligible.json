@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.ded.homeless-eligible",
+  "former_ids": [
+    "snap.ded.homeless_eligible"
+  ],
+  "title": "Standard homeless shelter deduction: all members homeless and not receiving free shelter throughout the month",
+  "statement": "Standard homeless shelter deduction: all members homeless and not receiving free shelter throughout the month",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh.all_members_homeless",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.free_shelter_throughout_month",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "hh.all_members_homeless"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "hh.free_shelter_throughout_month"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(d)(6)(i)",
+          "role": "sets",
+          "quote": "to households in which all members are homeless individuals but are not receiving free shelter throughout the month",
+          "quote_sha256": "d093f3ba29b3c7a956559a8cdb03a0f47727f4b54a154ac9f8295a67d8e516a9"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Standard homeless shelter deduction: all members homeless and not receiving free shelter throughout the month",
+      "notes": "A State option (State plan entry). Household receiving it cannot also claim (d)(6)(ii) or (iii) costs, but may claim verified actual costs instead if higher."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 112, id snap.ded.homeless_eligible"
+    }
+  ]
+}

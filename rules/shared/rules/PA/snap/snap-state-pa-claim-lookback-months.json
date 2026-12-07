@@ -1,0 +1,67 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.pa.claim-lookback-months",
+  "former_ids": [
+    "snap.state.pa.claim_lookback_months"
+  ],
+  "title": "Pennsylvania: claim lookback months, inadvertent household error and administrative error",
+  "statement": "Pennsylvania: claim lookback months, inadvertent household error and administrative error",
+  "program": "snap",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "1992-01-04"
+      },
+      "status": "draft",
+      "value": {
+        "inadvertent_household": 24,
+        "administrative": 12
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code § 501.12(b)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+          "quote": "during the 24 and 12 months, respectively, preceding the date the overissuance was discovered",
+          "quote_sha256": "6ad22f56c900afce15e36aa9cebb39b7b228d20909ed2ebd3ae2aedd119473d8"
+        },
+        {
+          "citation": "55 Pa. Code ch. 501",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "pa-55-501",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+          "role_note": "The chapter ties the claim amount to months before discovery of the overissuance",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+          "document_sha256": "74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29; text read from pacodeandbulletin.gov 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Pennsylvania: claim lookback months, inadvertent household error and administrative error",
+      "notes": "Not a true conflict. 7 CFR 273.18(c)(1)(i) calculates back at least twelve months (for an intentional program violation, back to the month it began, not beyond six years); the chapter's 24 months (inadvertent household error) and 12 (administrative error) are at or above that floor. The chapter says nothing on intentional program violations. The chapter has not been amended since 1992. Kept inert as a record."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-pa.json",
+      "locator": "record 3, id snap.state.pa.claim_lookback_months"
+    }
+  ]
+}

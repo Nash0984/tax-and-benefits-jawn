@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-income-limit-fpl-pct.co",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_income_limit_fpl_pct.co"
+  ],
+  "title": "Colorado tanf income limit fpl pct",
+  "statement": "Colorado tanf income limit fpl pct",
+  "program": "tanf",
+  "jurisdiction": "CO",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 130,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 18, column tanfIncomePercent (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Colorado tanf income limit fpl pct",
+      "notes": "Colorado uses Broad-Based Cat-El at 200% FPL. CDHS administers SNAP. No SSI state supplement. CO TANF (Colorado Works) income limit 130% FPL (Need Standard) per 9 CCR 2503-6. Payment schedule @verified 2026-05-27 from 9 CCR 2503-6, confirmed via co.db101.org. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Income test is the need standard in dollars ($421 for one caretaker and two children, about 19% FPL); no 130% FPL limit in the rule. Quote: \"To be eligible for Colorado Works basic cash assistance, the countable gross earned and unearned income together shall not exceed the need standard for the household size after disregards have been applied in accordance with section 3.606.2.\" (https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=9%20CCR%202503-6&ruleVersionId=12030). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 506, id workbook.snap_tanf_config.tanf_income_limit_fpl_pct.co"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 18, column tanfIncomePercent"
+    }
+  ]
+}

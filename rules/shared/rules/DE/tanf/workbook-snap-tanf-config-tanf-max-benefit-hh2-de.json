@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-max-benefit.hh2.de",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_max_benefit.hh2.de"
+  ],
+  "title": "Delaware TANF maximum benefit, household of 2",
+  "statement": "Delaware TANF maximum benefit, household of 2",
+  "program": "tanf",
+  "jurisdiction": "DE",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 28400,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 20, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Delaware TANF maximum benefit, household of 2",
+      "notes": "Delaware uses Broad-Based Cat-El at 200% FPL. DHSS DSS administers SNAP. No SSI state supplement. DE TANF income limit 17% FPL per DE DHSS DSS TANF policy. Payment schedule @verified 2026-05-27 from DE DHSS DSS TANF Policy Manual (TANF State Plan FY2023-2026). Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $270 payment standard (FY2023-2026 state plan; DHSS table for Oct 1, 2025 to Sep 30, 2026 gives the same $270). Quote: \"Family Size Payment Standard ... 2 $270\" (https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/Delaware-TANF-State-Plan-2023-2026.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 526, id workbook.snap_tanf_config.tanf_max_benefit.hh2.de"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 20, column tanfBenefitOverrides_by_hh_size"
+    }
+  ]
+}

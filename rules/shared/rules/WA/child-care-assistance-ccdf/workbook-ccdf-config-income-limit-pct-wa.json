@@ -1,0 +1,56 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-config.income-limit-pct.wa",
+  "former_ids": [
+    "workbook.ccdf_config.income_limit_pct.wa"
+  ],
+  "title": "WA Child care assistance (CCDF) income limit (% of SMI)",
+  "statement": "WA Child care assistance (CCDF) income limit (% of SMI)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "WA",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 60,
+      "legal_basis": [
+        {
+          "citation": "WA DCYF CCDF State Plan FY2024-2025; WAC 110-15-0001; 45 CFR 98.20",
+          "role": "sets",
+          "quote": "The total household income must be below 60% of the State Median Income (SMI) at the time of application.",
+          "quote_sha256": "585c8a273cda3801494415e263a15bab2081a41e6067b55208fa3801b5c86c35"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "WA Child care assistance (CCDF) income limit (% of SMI)",
+      "notes": "notes: Washington CCDF (Working Connections Child Care) threshold at 60% SMI per WA DCYF CCDF State Plan FY2024-2025 (WAC 110-15-0001). Activity requirement: employment, training, or education. @source-cited - verify against FY2026 DCYF rate schedule when published.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 119, id workbook.ccdf_config.income_limit_pct.wa"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab State CCDF Configs",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_state_ccdf_configs",
+      "locator": "row 19, column incomeThresholdPercent"
+    }
+  ]
+}

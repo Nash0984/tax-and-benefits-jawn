@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tx-tanf-sanction-full",
+  "former_ids": [
+    "fr_tx_tanf_sanction_full"
+  ],
+  "title": "Texas TANF - Full-Family Sanction for Non-Compliance (1 Tex. Admin. Code Sec. 372.361)",
+  "statement": "Texas TANF - Full-Family Sanction for Non-Compliance (1 Tex. Admin. Code Sec. 372.361)",
+  "program": "tanf",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfGrantCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfSanctionApplied",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "tanfSanctionApplied"
+                },
+                0
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "tanfGrantCents"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "1 Tex. Admin. Code Sec. 372.361; 42 USC 607(e)(1); 45 CFR 261.54",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/book/export/html/4661",
+          "quote": "Failure to cooperate with Choices requirements results in: a full-family sanction for one month or until cooperation, whichever is longer;",
+          "quote_sha256": "08931a86ebce7c7c936c63ea228cca02334e4071fc08285c79d0609612766ef8"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas TANF - Full-Family Sanction for Non-Compliance (1 Tex. Admin. Code Sec. 372.361)",
+      "notes": "Texas applies a full-family sanction when any adult member fails to comply with work-participation requirements without good cause - the entire household loses TANF-funded cash assistance. Z3 encodes: tanfSanctionApplied = 1 -> tanfGrantCents must be 0. When tanfSanctionApplied = 0 the grant may be any positive amount. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 105, id fr_tx_tanf_sanction_full"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 450 (fr_tx_tanf_sanction_full)"
+    }
+  ]
+}

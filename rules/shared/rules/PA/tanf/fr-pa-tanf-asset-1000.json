@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-pa-tanf-asset-1000",
+  "former_ids": [
+    "fr_pa_tanf_asset_1000"
+  ],
+  "title": "Pennsylvania Cash Assistance - Countable Resource Limit $1,000 (55 Pa. Code Sec. 177.23)",
+  "statement": "Pennsylvania Cash Assistance - Countable Resource Limit $1,000 (55 Pa. Code Sec. 177.23)",
+  "program": "tanf",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "paCaCountableResources",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "paCaCountableResources"
+            },
+            100000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 177.23; 62 Pa. Stat. Sec. 432.2; 42 USC 608(a)(2)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter177/s177.31.html",
+          "quote": "The resource limit is $1,000 for TANF budget groups and GA budget groups of two or more persons.",
+          "quote_sha256": "5355cbe94612a666cbbd0634ef7f834c70dc8aabc5ffe91124f5db8b7d5ad9f5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania Cash Assistance - Countable Resource Limit $1,000 (55 Pa. Code Sec. 177.23)",
+      "notes": "Pennsylvania Cash Assistance (TANF) limits countable resources to $1,000 (100,000 cents) per assistance unit. Countable resources include liquid assets (checking, savings) and non-exempt personal property; one vehicle is excluded; real property used as primary residence is excluded. Source: 55 Pa. Code Sec. 177.23 (PA DHS resource policy). ADR-006 integer mandate: 100,000 cents = $1,000. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 81, id fr_pa_tanf_asset_1000"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 424 (fr_pa_tanf_asset_1000)"
+    }
+  ]
+}

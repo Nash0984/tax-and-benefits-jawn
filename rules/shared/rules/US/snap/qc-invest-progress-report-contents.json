@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.invest.progress-report-contents",
+  "former_ids": [
+    "qc.invest.progress_report_contents"
+  ],
+  "title": "Periodic investment report details the funds spent and their source, the actual activity, and its effect on errors with any planned-versus-actual discrepancy",
+  "statement": "Periodic investment report details the funds spent and their source, the actual activity, and its effect on errors with any planned-versus-actual discrepancy",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "validation",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.rep_activity_description",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.rep_effect_on_errors",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.rep_expenditure_detail",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.rep_expenditure_detail"
+            },
+            {
+              "fact": "v.rep_activity_description"
+            },
+            {
+              "fact": "v.rep_effect_on_errors"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(h)(4)",
+          "role": "sets",
+          "quote": "A detailed description of the expenditure of funds, including the source of funds and the actual goods and services purchased or rented with the funds",
+          "quote_sha256": "24298512278cc44244e22719690d00340a1a0009b6f9fd5d0acd380bef7069ab"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Periodic investment report details the funds spent and their source, the actual activity, and its effect on errors with any planned-versus-actual discrepancy",
+      "notes": "Reports follow the schedule in the approved plan. Plan modifications need prior Department approval. Undocumented funds may be recovered after the State is given a chance to supply documentation; interest applies under 275.23(j)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 38, id qc.invest.progress_report_contents"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.variance-excl.unverifiable-income",
+  "former_ids": [
+    "qc.variance_excl.unverifiable_income"
+  ],
+  "title": "Variance excluded: gross nonexempt income that could not be verified because the source would not cooperate and no other source existed",
+  "statement": "Variance excluded: gross nonexempt income that could not be verified because the source would not cooperate and no other source existed",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.conclusive_documentation_of_attempts",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.income_source_refused_verification",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.no_other_verification_source",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.income_source_refused_verification"
+            },
+            {
+              "fact": "v.no_other_verification_source"
+            },
+            {
+              "fact": "v.conclusive_documentation_of_attempts"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.12(d)(2)(i)",
+          "role": "sets",
+          "quote": "Any variance resulting from the nonverified portion of a household's gross nonexempt income where there is conclusive documentation",
+          "quote_sha256": "734b50e82905f72539667ec41c65822d5e18d45a2dd3ee3cf52be150013a4d77"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance excluded: gross nonexempt income that could not be verified because the source would not cooperate and no other source existed",
+      "notes": "Value is true when the variance is excluded from the error analysis. Without conclusive documentation (a list of attempts and why they failed) nothing is excluded."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 20, id qc.variance_excl.unverifiable_income"
+    }
+  ]
+}

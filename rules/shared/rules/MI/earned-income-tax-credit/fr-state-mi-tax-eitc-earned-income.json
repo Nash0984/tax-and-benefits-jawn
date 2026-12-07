@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-state-mi-tax-eitc-earned-income",
+  "former_ids": [
+    "fr_state_mi_tax_eitc_earned_income"
+  ],
+  "title": "Michigan EITC - Positive Earned Income (MCL Sec. 206.254)",
+  "statement": "Michigan EITC - Positive Earned Income (MCL Sec. 206.254)",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "MI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earnedIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "gt",
+          "args": [
+            {
+              "fact": "earnedIncome"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCL Sec. 206.254; 2023 PA 4",
+          "role": "sets",
+          "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-272",
+          "quote": "(1) A taxpayer may credit against the tax imposed by this act an amount equal to the specified percentages of the credit the taxpayer is allowed to claim as a credit under section 32 of the internal revenue code for a tax year on a return filed under this act for the same tax year: (a) For tax years that begin after December 31, 2007 and before January 1, 2009, 10%. (b) For tax years that begin after December 31, 2008 and before January 1, 2012, 20%. (c) For tax years that begin after December 31, 2011 and before January 1, 2023, 6%. (d) For tax years that begin after December 31, 2022, 30%.",
+          "quote_sha256": "ece2a99a30abfea85f72c44029e737e0d6eccc32d8119af98ef53ec49ad4f1f1"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Michigan EITC - Positive Earned Income (MCL Sec. 206.254)",
+      "notes": "Michigan Earned Income Tax Credit: 30% of the federal EITC amount, fully refundable (raised from 6% to 30% by Public Act 4 of 2023, effective TY2022). Filer must have at least $1 of qualifying earned income under IRC Sec. 32 and must be eligible for the federal EITC. Credit is computed as a percentage of the federally determined EITC (MCL Sec. 206.254(1)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 18, id fr_state_mi_tax_eitc_earned_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 366 (fr_state_mi_tax_eitc_earned_income)"
+    }
+  ]
+}

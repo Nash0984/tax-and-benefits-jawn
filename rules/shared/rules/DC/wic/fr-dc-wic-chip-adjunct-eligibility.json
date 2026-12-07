@@ -1,0 +1,84 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-dc-wic-chip-adjunct-eligibility",
+  "former_ids": [
+    "fr_dc_wic_chip_adjunct_eligibility"
+  ],
+  "title": "DC WIC CHIP Adjunct Eligibility - DC Healthy Families Enrollment Bypasses Income Test",
+  "statement": "DC WIC CHIP Adjunct Eligibility - DC Healthy Families Enrollment Bypasses Income Test",
+  "program": "wic",
+  "jurisdiction": "DC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "chipEnrolled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "wicIncomeEligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "chipEnrolled"
+                }
+              ]
+            },
+            {
+              "fact": "wicIncomeEligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DCMR Title 29 Sec. 6200; DC WIC State Plan; 7 CFR 246.7(d)(2)(vi); 42 U.S.C. Sec. 1397aa",
+          "role": "sets",
+          "url": "https://dchealth.dc.gov/service/apply-wic",
+          "quote": "Proof of total family income (last two check stubs or Medicaid, DC Healthy Families, School Lunch Program, TANF, or Food Stamp notice)",
+          "quote_sha256": "19dd272b2150e231f508432c4db43730994f6c96f0fe950ed9fc18ae3dd4c297"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DC WIC CHIP Adjunct Eligibility - DC Healthy Families Enrollment Bypasses Income Test",
+      "notes": "DC WIC State Plan and DCMR Title 29 Sec. 6200 extend adjunct WIC income eligibility to households with an active DC Healthy Families enrollment. DC Healthy Families is Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/wic.json",
+      "locator": "record 6, id fr_dc_wic_chip_adjunct_eligibility"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 403 (fr_dc_wic_chip_adjunct_eligibility)"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.member.not-institution-resident-without-exception",
+  "former_ids": [
+    "snap.elig.member.not_institution_resident_without_exception"
+  ],
+  "title": "Individual is not an institution resident, or qualifies for an institution exception",
+  "statement": "Individual is not an institution resident, or qualifies for an institution exception",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.disabled_or_blind_in_group_living_arrangement",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.in_battered_women_shelter",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.in_drug_alcohol_treatment_facility",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.in_federally_subsidized_elderly_housing",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.in_homeless_shelter",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.institution_provides_majority_of_meals",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "m.institution_provides_majority_of_meals"
+                }
+              ]
+            },
+            {
+              "fact": "m.in_federally_subsidized_elderly_housing"
+            },
+            {
+              "fact": "m.in_drug_alcohol_treatment_facility"
+            },
+            {
+              "fact": "m.disabled_or_blind_in_group_living_arrangement"
+            },
+            {
+              "fact": "m.in_battered_women_shelter"
+            },
+            {
+              "fact": "m.in_homeless_shelter"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.1(b)(7)",
+          "role": "sets",
+          "quote": "Exceptions to this requirement include only the individuals listed in paragraphs",
+          "quote_sha256": "d7d71e84ff31d720ff6be07684e7011da3f6272d3c3788e694adb460cdb7f906"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Individual is not an institution resident, or qualifies for an institution exception",
+      "notes": "Exceptions (A)-(E): subsidized elderly housing, drug or alcohol treatment, disabled or blind group living, battered women shelter (temporary), nonprofit homeless shelters. Treatment-center exception covers the children but not the spouse."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 83, id snap.elig.member.not_institution_resident_without_exception"
+    }
+  ]
+}

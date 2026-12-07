@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.member.ssn-ok",
+  "former_ids": [
+    "snap.elig.member.ssn_ok"
+  ],
+  "title": "Individual gave or applied for a Social Security number, or has good cause",
+  "statement": "Individual gave or applied for a Social Security number, or has good cause",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.ssn_applied",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.ssn_good_cause",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.ssn_provided",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "m.ssn_provided"
+            },
+            {
+              "fact": "m.ssn_applied"
+            },
+            {
+              "fact": "m.ssn_good_cause"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.6(a), (c), (d)",
+          "role": "sets",
+          "quote": "provide the State agency with the social security number (SSN) of each household member or apply for one before certification",
+          "quote_sha256": "1cb38deddd3796e20675f54b4ea2d4ddb38d442829b44e76fd425e9aca97eefb"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Individual gave or applied for a Social Security number, or has good cause",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation. Disqualification applies to the individual, not the household; their income and resources still count under 273.11(c)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 6, id snap.elig.member.ssn_ok"
+    }
+  ]
+}

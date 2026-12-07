@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-snap-vehicle-exclusion",
+  "former_ids": [
+    "ontology.ut_snap_vehicle_exclusion"
+  ],
+  "title": "Utah excludes the fair market value of one vehicle per adult household member from SNAP asset calculations",
+  "statement": "Utah excludes the fair market value of one vehicle per adult household member from SNAP asset calculations",
+  "program": "snap",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "adult_members",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_ut_vehicle_excluded",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "vehicle_count",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "vehicle_count"
+                    },
+                    {
+                      "fact": "adult_members"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_ut_vehicle_excluded"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R982-401-4(3); 7 CFR 273.8(f)(1)",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/customereducation/services/foodstamps/deductions.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah excludes the fair market value of one vehicle per adult household member from SNAP asset calculations",
+      "notes": "Utah excludes the fair market value of one vehicle per adult household member from SNAP asset calculations Decides: snap_ut_vehicle_exclusion. Modality: permission; domain: assets. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Utah usually excludes all motorized vehicles. Quote: \"For example, your car and any other motorized vehicles you own are usually not counted toward the resource limit.\" (https://jobs.utah.gov/customereducation/services/foodstamps/deductions.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 176, id ontology.ut_snap_vehicle_exclusion"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 107 (ut_snap_vehicle_exclusion)"
+    }
+  ]
+}

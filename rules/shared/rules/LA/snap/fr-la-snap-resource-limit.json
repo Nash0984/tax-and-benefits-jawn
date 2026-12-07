@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-la-snap-resource-limit",
+  "former_ids": [
+    "fr_la_snap_resource_limit"
+  ],
+  "title": "Louisiana SNAP - Resource Limit ($2,750)",
+  "statement": "Louisiana SNAP - Resource Limit ($2,750)",
+  "program": "snap",
+  "jurisdiction": "LA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "resourceCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "resourceCents"
+            },
+            275000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "La. R.S. Sec. 46:321; 7 CFR 273.8(b)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Louisiana SNAP - Resource Limit ($2,750)",
+      "notes": "Louisiana SNAP liquid and countable resources must not exceed $2,750 for standard households (integer cents: 275000). Households with an elderly (>=60) or disabled member qualify for the $4,250 limit. LA does not operate BBCE, so the resource test applies. Value encoded as integer cents per ADR-006. Workbook source file: la.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: $3,000 standard / $4,750 elderly or disabled (SNAP asset limit retained under Louisiana BBCE). Quote: \"Louisiana |All households are eligible (notice) |SNAP asset limit 3 |200% ... 3 The asset limit is $3,000 for households without an elderly or disabled member. The asset limit is $4,750 if at least one member of the household is age 60 or older or is disabled.\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 44, id fr_la_snap_resource_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 166 (fr_la_snap_resource_limit)"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.msfw.destitute-terminated-source",
+  "former_ids": [
+    "snap.msfw.destitute_terminated_source"
+  ],
+  "title": "Migrant or seasonal farmworker household whose only income this month came before application from a terminated source is destitute",
+  "statement": "Migrant or seasonal farmworker household whose only income this month came before application from a terminated source is destitute",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh.migrant_or_seasonal_farmworker",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.only_income_before_application_from_terminated_source",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "hh.migrant_or_seasonal_farmworker"
+            },
+            {
+              "fact": "hh.only_income_before_application_from_terminated_source"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(e)(3)(i)",
+          "role": "sets",
+          "quote": "Households whose only income for the month of application was received prior to the date of application, and was from a terminated source, shall be considered destitute households",
+          "quote_sha256": "3a41c90a685b131acbc856983db45b03ac393ed61c68a66bbf1b2a627e60c8b2"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Migrant or seasonal farmworker household whose only income this month came before application from a terminated source is destitute",
+      "notes": "Destitute households get expedited service and are budgeted using only income received between the first of the month and the date of application (273.10(e)(3)(iv)). Applies at initial application and recertification, first month only."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 150, id snap.msfw.destitute_terminated_source"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.case-transitions.medicaid.appeal.appeal-grant.us",
+  "former_ids": [
+    "workbook.case_transitions.medicaid.appeal.appeal_grant.us"
+  ],
+  "title": "Case moves from appeal to active on APPEAL_GRANT",
+  "statement": "Case moves from appeal to active on APPEAL_GRANT",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "appeal -> APPEAL_GRANT -> active",
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules, row 96 (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-431/subpart-E/section-431.246",
+          "quote": "The agency must promptly make corrective payments, retroactive to the date an incorrect action was taken, and, if appropriate, provide for admission or readmission of an individual to a facility if - (a) The hearing decision is favorable to the applicant or beneficiary",
+          "quote_sha256": "b4731a8c4b925823f8720aa71171186caf924bc446e58124dfc159793c686f94"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Case moves from appeal to active on APPEAL_GRANT",
+      "notes": "Workbook source file: 0005_lifecycle_authority.sql. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 366, id workbook.case_transitions.medicaid.appeal.appeal_grant.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Case Transition Rules",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_case_transition_rules",
+      "locator": "row 96"
+    }
+  ]
+}

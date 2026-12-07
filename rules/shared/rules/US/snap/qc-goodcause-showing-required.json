@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.goodcause.showing-required",
+  "former_ids": [
+    "qc.goodcause.showing_required"
+  ],
+  "title": "Good cause relief: what the State must show",
+  "statement": "Good cause relief: what the State must show",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.event_adverse_uncontrollable_impact",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.event_caused_uncontrollable_rate_increase",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.otherwise_effective_administration",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.event_adverse_uncontrollable_impact"
+            },
+            {
+              "fact": "v.event_caused_uncontrollable_rate_increase"
+            },
+            {
+              "fact": "v.otherwise_effective_administration"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(f)",
+          "role": "sets",
+          "quote": "The State agency must demonstrate that the event had an adverse and uncontrollable impact on program operations during the relevant period, and the event caused an uncontrollable increase in the error rate.",
+          "quote_sha256": "d6ece8837faa997bf76b317717a8dfc87085fd78ca471729c7a2660bfec4fd79"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Good cause relief: what the State must show",
+      "notes": "Relief is only for the portion of the error rate or liability attributable to the event. Occurrence of an event alone does not establish good cause. File an appeal with the ALJ under Part 283."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 25, id qc.goodcause.showing_required"
+    }
+  ]
+}

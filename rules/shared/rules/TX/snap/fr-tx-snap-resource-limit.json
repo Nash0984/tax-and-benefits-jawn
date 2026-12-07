@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tx-snap-resource-limit",
+  "former_ids": [
+    "fr_tx_snap_resource_limit"
+  ],
+  "title": "Texas SNAP - Standard Resource Test ($2,750 / $4,250; 7 CFR 273.8(b))",
+  "statement": "Texas SNAP - Standard Resource Test ($2,750 / $4,250; 7 CFR 273.8(b))",
+  "program": "snap",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "resourceCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "resourceCents"
+            },
+            275000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.8(b); 7 U.S.C. Sec. 2014(g)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Texas SNAP - Standard Resource Test ($2,750 / $4,250; 7 CFR 273.8(b))",
+      "notes": "Texas SNAP does not operate BBCE; the federal resource test applies. Countable liquid and non-liquid resources must not exceed $2,750 for standard households or $4,250 for households with an elderly (60+) or disabled member (7 CFR 273.8(b); 7 U.S.C. Sec. 2014(g)). Z3 encodes the standard limit in cents per ADR-006: resourceCents <= 275000 (the $4,250 elderly/disabled threshold is handled via a separate conditional axiom if needed). Workbook source file: tx.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Texas BBCE asset limit is $5,000; federal regular-rules limit is now $3,000 / $4,750. Quote: \"Texas | All households are eligible (info on various services provided on application) | Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) | 165%\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 94, id fr_tx_snap_resource_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 381 (fr_tx_snap_resource_limit)"
+    }
+  ]
+}

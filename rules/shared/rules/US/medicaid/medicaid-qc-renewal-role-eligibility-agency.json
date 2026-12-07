@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.role.eligibility-agency",
+  "former_ids": [
+    "medicaid.qc.renewal.role.eligibility_agency"
+  ],
+  "title": "Medicaid eligibility decision made by state agency or under documented delegation",
+  "statement": "Medicaid eligibility decision made by state agency or under documented delegation",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "delegation_documented",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "state_medicaid_agency",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-06-03"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "state_medicaid_agency"
+            },
+            true,
+            {
+              "fact": "delegation_documented"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 431.10(c)(1)(i), (d), (e), June 3, 2024 edition",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-431.10",
+          "quote": "The plan must provide for written agreements between the Medicaid agency and the Exchange or any other State or local agency that has been delegated authority under paragraph (c)(1)(i) of this section to determine Medicaid eligibility",
+          "quote_sha256": "8b5bf632820812ab3720232a92f72cdd4872b758d5433c6e3d024e644ea79bc0"
+        },
+        {
+          "citation": "42 CFR § 431.10(c), (d), (e)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "ecfr-431-10-2024-06-03",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Requires eligibility delegation and its scope to be set in the approved state plan and supported by an agreement; reserves policy authority to the state Medicaid agency.",
+          "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-431.10",
+          "document_sha256": "9418fb0299b5882ddaa7bf915ca496dfb06ac43b4d43497ead9f9ad6ac2bcdce"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Medicaid eligibility decision made by state agency or under documented delegation",
+      "notes": "Partial evidence check: a recorded delegation must be supported by the approved state plan and written agreement for this agency and eligibility group. Does not establish that the delegation satisfies all federal conditions, does not cover hearing delegation, and does not authorize a local agency to issue Medicaid policy. June 3, 2024 is the start of this encoded edition, not the first day of federal delegation authority."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 17, id medicaid.qc.renewal.role.eligibility_agency"
+    }
+  ]
+}

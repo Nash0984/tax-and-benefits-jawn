@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-mo-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_mo_tanf_lifetime_limit"
+  ],
+  "title": "Missouri MWA - 60-Month Federal Lifetime Limit (Mo. Rev. Stat. Sec. 208.040)",
+  "statement": "Missouri MWA - 60-Month Federal Lifetime Limit (Mo. Rev. Stat. Sec. 208.040)",
+  "program": "tanf",
+  "jurisdiction": "MO",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mo. Rev. Stat. Sec. 208.040; 13 CSR 40-26.010; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=208.040"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Missouri MWA - 60-Month Federal Lifetime Limit (Mo. Rev. Stat. Sec. 208.040)",
+      "notes": "Missouri Work Assistance (TANF) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). Missouri does not impose a shorter state-funded time limit beyond the 60-month ceiling. Workbook source file: mo.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 45-month lifetime limit since January 1, 2016 (RSMo 208.040.5(5); 13 CSR 40-2.350). Quote: \"(5) Beginning January 1, 2016, the lifetime limit for temporary assistance for needy families shall be forty-five months.\" (https://revisor.mo.gov/main/OneSection.aspx?section=208.040). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 36, id fr_mo_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 239 (fr_mo_tanf_lifetime_limit)"
+    }
+  ]
+}

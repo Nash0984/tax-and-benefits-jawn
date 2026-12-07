@@ -1,0 +1,114 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.member.work-exempt",
+  "former_ids": [
+    "snap.elig.member.work_exempt"
+  ],
+  "title": "Individual is exempt from the general work requirements",
+  "statement": "Individual is exempt from the general work requirements",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.age_16_17_not_head_or_in_school",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.bona_fide_student_half_time",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.cares_for_child_under_6_or_incapacitated_person",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.complying_with_tanf_or_ui_work_registration",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.in_drug_alcohol_treatment",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.works_30_hours_or_equivalent",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "m.complying_with_tanf_or_ui_work_registration"
+            },
+            {
+              "fact": "m.cares_for_child_under_6_or_incapacitated_person"
+            },
+            {
+              "fact": "m.bona_fide_student_half_time"
+            },
+            {
+              "fact": "m.in_drug_alcohol_treatment"
+            },
+            {
+              "fact": "m.works_30_hours_or_equivalent"
+            },
+            {
+              "fact": "m.age_16_17_not_head_or_in_school"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2015(d)(2)",
+          "role": "sets",
+          "quote": "shall be exempt from such requirements if he or she is",
+          "quote_sha256": "2c468d1d0f54e3e41f9962581fd12374970edd0a236a7ed2caee7d212284fd1b"
+        },
+        {
+          "citation": "7 U.S.C. 2015",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2015",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2015, Eligibility disqualifications sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+          "document_sha256": "f7fdf210a04d340ec21c906329818aad60c4b5f829270c94e6661297774fd17a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Individual is exempt from the general work requirements",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation. Statute exemptions (A)-(F) only. The additional exemptions in 7 CFR 273.7(b) are not yet modelled."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 8, id snap.elig.member.work_exempt"
+    }
+  ]
+}

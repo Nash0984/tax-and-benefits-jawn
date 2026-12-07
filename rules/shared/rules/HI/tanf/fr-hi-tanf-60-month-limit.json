@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-hi-tanf-60-month-limit",
+  "former_ids": [
+    "fr_hi_tanf_60_month_limit"
+  ],
+  "title": "Hawaii FAM - Federal 60-Month Lifetime Limit (HRS Sec. 346-53)",
+  "statement": "Hawaii FAM - Federal 60-Month Lifetime Limit (HRS Sec. 346-53)",
+  "program": "tanf",
+  "jurisdiction": "HI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hiFamCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "hiFamCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "HRS Sec. 346-53; HAR Sec. 17-641; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://humanservices.hawaii.gov/wp-content/uploads/2025/12/Hawaii_TANF_State_Plan_Effective_2025Oct01_Certified-2025Dec23.pdf",
+          "quote": "Receipt of TANF assistance is limited to 60 months in the lifetime ...",
+          "quote_sha256": "db83bc73a594fecb4902918c953a1b6129e2adf60f0adf565dd82601c309fe1b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Hawaii FAM - Federal 60-Month Lifetime Limit (HRS Sec. 346-53)",
+      "notes": "Hawaii Financial Assistance (FAM/TANF) conforms to the federal 60-month lifetime limit. HRS Sec. 346-53 applies the federal ceiling (42 USC 608(a)(7)). Hawaii does not impose a shorter state time limit. Countable FAM months tracked in Hawaii DHS HAWI system. Hawaii FPL thresholds are higher than continental U.S. per 48 U.S.C. Sec. 1469a. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 136, id fr_hi_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 500 (fr_hi_tanf_60_month_limit)"
+    }
+  ]
+}

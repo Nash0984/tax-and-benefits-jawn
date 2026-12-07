@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.report.pending-case-report-days",
+  "former_ids": [
+    "qc.report.pending_case_report_days"
+  ],
+  "title": "A case still pending this many days after the sample month ends requires an immediate pending-case report",
+  "statement": "A case still pending this many days after the sample month ends requires an immediate pending-case report",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "days",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 115,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.21(b)(4)",
+          "role": "sets",
+          "quote": "For each case that remains pending 115 days after the end of the sample month, the State agency shall immediately submit a report",
+          "quote_sha256": "f4cec5ab50998fe48a23bdc0e3feb517ee98c8e25363bd85f5cf90697d39fa13"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "A case still pending this many days after the sample month ends requires an immediate pending-case report",
+      "notes": "Report gives the reason, progress to date and the completion date. Extended with any FNS extension of (b)(2)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 50, id qc.report.pending_case_report_days"
+    }
+  ]
+}

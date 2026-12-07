@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-cross-children-under-19",
+  "former_ids": [
+    "fr_fed_cross_children_under_19"
+  ],
+  "title": "CROSS_ENROLLMENT: ChildrenUnder19 - CHIP-Eligible Household Members",
+  "statement": "CROSS_ENROLLMENT: ChildrenUnder19 - CHIP-Eligible Household Members",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "childrenUnder19",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "childrenUnder19"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1397bb(b)(1)(A)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXXI-sec1397jj.htm",
+          "quote": "(1) Child The term \"child\" means an individual under 19 years of age.",
+          "quote_sha256": "2db5f96a98d5609a8fe61890170703a9ded22dc7b99bcf26c5febc696f91dcbd"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CROSS_ENROLLMENT: ChildrenUnder19 - CHIP-Eligible Household Members",
+      "notes": "Bounds check ensuring the count of children under age 19 in the MAGI household is non-negative. CHIP referral is triggered only when childrenUnder19 >= 1. Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(A) (CHIP eligible-child definition: under 19). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cross-program-enrollment.json",
+      "locator": "record 3, id fr_fed_cross_children_under_19"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 57 (fr_fed_cross_children_under_19)"
+    }
+  ]
+}

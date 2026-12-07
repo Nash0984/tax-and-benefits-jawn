@@ -1,0 +1,97 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-cross-percent-of-fpl",
+  "former_ids": [
+    "fr_fed_cross_percent_of_fpl"
+  ],
+  "title": "CROSS_ENROLLMENT: PercentOfFpl - MAGI Income as % of FPL",
+  "statement": "CROSS_ENROLLMENT: PercentOfFpl - MAGI Income as % of FPL",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "annualFplCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiAnnualCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "percentOfFpl",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "percentOfFpl"
+            },
+            {
+              "op": "div",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "magiAnnualCents"
+                    }
+                  ]
+                },
+                {
+                  "fact": "annualFplCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR Sec. 435.603; 42 CFR Sec. 435.1200",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-G/section-435.603",
+          "quote": "(4) Effective January 1, 2014, in determining the eligibility of an individual using MAGI-based income, a state must subtract an amount equivalent to 5 percentage points of the Federal poverty level for the applicable family size...",
+          "quote_sha256": "6fcf906dc474bd2119a15391877e3f6220d564082ace47628ab79ba5bbbcf5ea"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CROSS_ENROLLMENT: PercentOfFpl - MAGI Income as % of FPL",
+      "notes": "Encodes the MAGI household income as a percentage of the federal poverty level. Derived from magiAnnualCents / annualFplCents x 100. Used as the routing pivot for Medicaid (<=138%), CHIP (<=200%), and ACA marketplace (138-400%). Statutory anchor: 42 CFR Sec. 435.603 (MAGI income methodology). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cross-program-enrollment.json",
+      "locator": "record 0, id fr_fed_cross_percent_of_fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 54 (fr_fed_cross_percent_of_fpl)"
+    }
+  ]
+}

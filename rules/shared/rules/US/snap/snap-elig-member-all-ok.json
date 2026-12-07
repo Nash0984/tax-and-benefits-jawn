@@ -1,0 +1,100 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.member.all-ok",
+  "former_ids": [
+    "snap.elig.member.all_ok"
+  ],
+  "title": "Individual meets every individual eligibility requirement",
+  "statement": "Individual meets every individual eligibility requirement",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-04"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "ref": "snap.elig.member.one_household_only"
+            },
+            {
+              "ref": "snap.elig.member.not_commercial_boarder"
+            },
+            {
+              "ref": "snap.elig.member.us_resident"
+            },
+            {
+              "ref": "snap.elig.member.alien_status_ok"
+            },
+            {
+              "ref": "snap.elig.member.ssn_ok"
+            },
+            {
+              "ref": "snap.elig.member.student_ok"
+            },
+            {
+              "ref": "snap.elig.member.work_requirements_ok"
+            },
+            {
+              "ref": "snap.elig.member.abawd_ok"
+            },
+            {
+              "ref": "snap.elig.member.not_ipv_disqualified"
+            },
+            {
+              "ref": "snap.elig.member.not_fleeing_felon"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2015(a)",
+          "role": "sets",
+          "quote": "households and individuals who are members of eligible households must also meet and comply with the specific requirements of this section to be eligible for participation",
+          "quote_sha256": "fb099b1f65f890ff3952f5961057daf47d443e1dd1698d3622102b31f8cd2669"
+        },
+        {
+          "citation": "7 U.S.C. 2015",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2015",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2015, Eligibility disqualifications sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+          "document_sha256": "f7fdf210a04d340ec21c906329818aad60c4b5f829270c94e6661297774fd17a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Individual meets every individual eligibility requirement",
+      "notes": "Start date is the latest start date among the rules it combines."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 41, id snap.elig.member.all_ok"
+    }
+  ]
+}

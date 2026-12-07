@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fl-tanf-work-exempt-infant",
+  "former_ids": [
+    "fr_fl_tanf_work_exempt_infant"
+  ],
+  "title": "Florida TCA - Work Exemption: Caretaker of Child Under 12 Months (Fla. Stat. Sec. 414.045(2)(c))",
+  "statement": "Florida TCA - Work Exemption: Caretaker of Child Under 12 Months (Fla. Stat. Sec. 414.045(2)(c))",
+  "program": "tanf",
+  "jurisdiction": "FL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "infantAgeMonths",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workParticipationExempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "infantAgeMonths"
+                },
+                11
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workParticipationExempt"
+                },
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Fla. Stat. Sec. 414.045(2)(c); Fla. Admin. Code Sec. 65A-4.205(3)(b); 42 USC 607(b)(5)(B)",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Florida TCA - Work Exemption: Caretaker of Child Under 12 Months (Fla. Stat. Sec. 414.045(2)(c))",
+      "notes": "Florida TCA exempts a single caretaker from work-participation requirements when caring for a child under 12 months of age. Florida DCF allows up to 12 months of infant-exemption per child. Z3 encodes: (infantAgeMonths <= 11) -> workParticipationExempt must be 1. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedTxFlOhIlZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Single parent of a child under 3 months is exempt (Fla. Stat. 445.024(3)(c)).. Quote: \"(c) A single parent of a child under 3 months of age, except that the parent may be required to attend parenting classes or other activities to better prepare for the responsibilities of raising a child.\" (http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0445/Sections/0445.024.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 100, id fr_fl_tanf_work_exempt_infant"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 445 (fr_fl_tanf_work_exempt_infant)"
+    }
+  ]
+}

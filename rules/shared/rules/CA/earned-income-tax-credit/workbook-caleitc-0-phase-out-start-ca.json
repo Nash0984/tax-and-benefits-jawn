@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.caleitc.0.phase-out-start.ca",
+  "former_ids": [
+    "workbook.caleitc.0.phase_out_start.ca"
+  ],
+  "title": "CalEITC TY2025, 0 children: phaseOutStartCents",
+  "statement": "CalEITC TY2025, 0 children: phaseOutStartCents",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": 849000,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CalEITC TY2025 Breakpoints, row 2, column phaseOutStartCents (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CalEITC TY2025, 0 children: phaseOutStartCents",
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- FTB Form 3514 TY2025 piecewise-linear schedule; Cal. Rev. & Tax. Code Section 17052. Workbook source file: calEitcTable.ts. Proof task, 2026-12-06: the source differs. Source: Credit peaks and begins falling just after about $4,661 earned income (TY2025 table). Quote: \"4,651 4,700 302 1,351 1,590 1,788 / 4,701 4,750 299 1,366 1,607 1,808\" (https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 187, id workbook.caleitc.0.phase_out_start.ca"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CalEITC TY2025 Breakpoints",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_caleitc_ty2025_breakpoints",
+      "locator": "row 2, column phaseOutStartCents"
+    }
+  ]
+}

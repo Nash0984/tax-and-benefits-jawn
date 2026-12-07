@@ -1,0 +1,110 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ssi-aged-blind-disabled",
+  "former_ids": [
+    "ontology.ssi_aged_blind_disabled"
+  ],
+  "title": "Every aged, blind, or disabled individual who is a resident of the United States shall be eligible for SSI benefits",
+  "statement": "Every aged, blind, or disabled individual who is a resident of the United States shall be eligible for SSI benefits",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_blind",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_disabled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "ssi_category_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        65
+                      ]
+                    },
+                    {
+                      "fact": "is_blind"
+                    },
+                    {
+                      "fact": "is_disabled"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "ssi_category_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 1382",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title16b/1611.htm",
+          "quote": "(a) (1) Each aged, blind, or disabled individual who does not have an eligible spouse and - (A) whose income, other than income excluded pursuant to section 1612(b), is at a rate of not more than $1,752 (or, if greater, the amount determined under section 1617) ... shall be an eligible individual for purposes of this title.",
+          "quote_sha256": "fb38988732e09d91114ec2567efd8331fa67561cd2b476139b4d071287dca6f0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Every aged, blind, or disabled individual who is a resident of the United States shall be eligible for SSI benefits",
+      "notes": "Every aged, blind, or disabled individual who is a resident of the United States shall be eligible for SSI benefits Decides: ssi_category_eligible. Modality: obligation; domain: disability. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 9, id ontology.ssi_aged_blind_disabled"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 57 (ssi_aged_blind_disabled)"
+    }
+  ]
+}

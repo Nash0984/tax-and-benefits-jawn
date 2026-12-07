@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.snap-gross-income-bbce-threshold-by-state-4-state-sample.ut",
+  "former_ids": [
+    "drive.fact_register.snap_gross_income_bbce_threshold_by_state_4_state_sample.ut"
+  ],
+  "title": "SNAP gross income BBCE threshold by state (4-state sample)",
+  "statement": "SNAP gross income BBCE threshold by state (4-state sample)",
+  "program": "snap",
+  "jurisdiction": "UT",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "Maryland 200% FPL | Utah 130% FPL (no BBCE) | Indiana 130% FPL (BBCE, same as federal) | Michigan 200% FPL",
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2(j)(2) + respective state admin codes",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP gross income BBCE threshold by state (4-state sample)",
+      "notes": "Confirms MD's 200% FPL BBCE threshold already in register Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline) - UNDATED. Source document: POLICY_CODEX.md v9.0.0 (Drive). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Indiana is not on the FNS list of 44 BBCE States (row says Indiana has BBCE at 130%); Utah also not listed (matches no BBCE). Quote: \"| Maryland | All households are eligible (referral to services on application) | No limit on assets | 200% | ... | Michigan | All households are eligible (language on application and notice) | No limit on assets | 200% |\" (https://www.fns.usda.gov/snap/broad-based-categorical-eligibility). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1355, id drive.fact_register.snap_gross_income_bbce_threshold_by_state_4_state_sample.ut"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 22"
+    }
+  ]
+}

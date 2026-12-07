@@ -1,0 +1,129 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.medicaid-medically-needy",
+  "former_ids": [
+    "ontology.medicaid_medically_needy"
+  ],
+  "title": "States may provide Medicaid to medically needy individuals whose income exceeds eligibility limits but who have high medical expenses reducing income to the medically needy income level",
+  "statement": "States may provide Medicaid to medically needy individuals whose income exceeds eligibility limits but who have high medical expenses reducing income to the medically needy income level",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_threshold",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_medically_needy_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medical_expenses",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medically_needy_income_level",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "gross_income"
+                        },
+                        {
+                          "fact": "fpl_threshold"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "gross_income"
+                            },
+                            {
+                              "fact": "medical_expenses"
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "medically_needy_income_level"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_medically_needy_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.300",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.301",
+          "quote": "(a) An agency may provide Medicaid to individuals specified in this subpart who: (1) Either: (i) Have income that meets the applicable standards ...; or (ii) If their income is more than allowed under the standard, have incurred medical expenses at least equal to the difference between their income and the applicable income standard ...",
+          "quote_sha256": "112dd71f107aa00c7039375b8500dc01b3045dd8ad150af1edd625b9eca42190"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "States may provide Medicaid to medically needy individuals whose income exceeds eligibility limits but who have high medical expenses reducing income to the medically needy income level",
+      "notes": "States may provide Medicaid to medically needy individuals whose income exceeds eligibility limits but who have high medical expenses reducing income to the medically needy income level Decides: medicaid_medically_needy_eligible. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 56, id ontology.medicaid_medically_needy"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 36 (medicaid_medically_needy)"
+    }
+  ]
+}

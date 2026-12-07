@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nv-tanf-income-37fpl",
+  "former_ids": [
+    "fr_nv_tanf_income_37fpl"
+  ],
+  "title": "Nevada POWER - Gross Income Screen (~37% FPL; Nevada DWSS Payment Standard; NRS Sec. 422.3965)",
+  "statement": "Nevada POWER - Gross Income Screen (~37% FPL; Nevada DWSS Payment Standard; NRS Sec. 422.3965)",
+  "program": "tanf",
+  "jurisdiction": "NV",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                37,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NRS Sec. 422.3965; NAC 422.350; Nevada DWSS POWER Policy Manual; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/tanf/FFY24_Nevada_TANF_State_Plan._effective_12.31.23_FINAL.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Nevada POWER - Gross Income Screen (~37% FPL; Nevada DWSS Payment Standard; NRS Sec. 422.3965)",
+      "notes": "Nevada POWER gross income ceiling: gross monthly income must not exceed the Nevada DWSS POWER payment standard, which for a family of three corresponds to approximately 37% of the Federal Poverty Level ($2,072/month at 100% FPL for a 3-person household in 2025). POWER grants are differential payments: benefit = standard - income. Income at or above the standard produces zero benefit and categorical ineligibility. Actual amount is DB-backed at runtime per ADR-010 (fail-closed). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 37 x federalPovertyLevel. Workbook source file: nv.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income test is 130% FPL ($2,960/month for 3, eff. 4/1/2025, DSS manual C-140); payment allowance for 3 is $386/month; need standard 75% FPL ($1,708 for 3).. Quote: \"To determine initial eligibility, the household's gross income is compared to 130% of the federal poverty level. If the income exceeds this amount the household is not eligible.\" (https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/tanf/FFY24_Nevada_TANF_State_Plan._effective_12.31.23_FINAL.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 47, id fr_nv_tanf_income_37fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 265 (fr_nv_tanf_income_37fpl)"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.medicaid-children-income-limit-fpl-pct.us",
+  "former_ids": [
+    "workbook.yaml.medicaid_children_income_limit_fpl_pct.us"
+  ],
+  "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
+  "statement": "MEDICAID medicaid.children_income_limit_fpl_pct",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 200,
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VI)-(VII); 42 CFR 435.118",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.118"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MEDICAID medicaid.children_income_limit_fpl_pct",
+      "notes": "Source publication: CMS Medicaid & CHIP Eligibility Levels FY2026 - Federal Baseline. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: 133% FPL federal minimum (138% with 5% disregard). Quote: \"(c) Income standard. (1) The minimum income standard is the higher of - (i) 133 percent FPL for the applicable family size; or ...\" (https://www.ecfr.gov/current/title-42/section-435.118). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 315, id workbook.yaml.medicaid_children_income_limit_fpl_pct.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+      "locator": "row 165, column value_percent"
+    }
+  ]
+}

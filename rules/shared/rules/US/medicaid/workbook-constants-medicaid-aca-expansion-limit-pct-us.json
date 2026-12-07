@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.constants.medicaid-aca-expansion-limit-pct.us",
+  "former_ids": [
+    "workbook.constants.medicaid_aca_expansion_limit_pct.us"
+  ],
+  "title": "MEDICAID_ACA_EXPANSION_LIMIT_PCT",
+  "statement": "MEDICAID_ACA_EXPANSION_LIMIT_PCT",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 1.38,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry, row 51 (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXIX-sec1396a.htm",
+          "quote": "(VIII) beginning January 1, 2014, who are under 65 years of age, not pregnant ... and whose income (as determined under subsection (e)(14)) does not exceed 133 percent of the poverty line ... (i) determine the dollar equivalent of the difference between the upper income limit on eligibility ... and such upper income limit increased by 5 percentage points;",
+          "quote_sha256": "e1ed36c9ea74128b40ce84371f7da502e3900527cf691720a5874a4f2b687b34"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MEDICAID_ACA_EXPANSION_LIMIT_PCT",
+      "notes": "Workbook source file: regulatory.ts. The source gives the value without a unit; it is kept as written. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 321, id workbook.constants.medicaid_aca_expansion_limit_pct.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Regulatory Constants Registry",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_regulatory_constants_registry",
+      "locator": "row 51"
+    }
+  ]
+}

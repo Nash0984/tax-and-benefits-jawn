@@ -1,0 +1,126 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-snap-asset-limit",
+  "former_ids": [
+    "ontology.ut_snap_asset_limit"
+  ],
+  "title": "Utah enforces federal SNAP asset limits: $2,750 for most households, $4,250 for households with elderly or disabled members",
+  "statement": "Utah enforces federal SNAP asset limits: $2,750 for most households, $4,250 for households with elderly or disabled members",
+  "program": "snap",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countable_assets",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "elderly_disabled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_ut_asset_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "fact": "elderly_disabled"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "countable_assets"
+                            },
+                            2750
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "fact": "elderly_disabled"
+                        },
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "countable_assets"
+                            },
+                            4250
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_ut_asset_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R982-401-4; 7 CFR 273.8(a)",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/customereducation/services/foodstamps/deductions.html"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah enforces federal SNAP asset limits: $2,750 for most households, $4,250 for households with elderly or disabled members",
+      "notes": "Utah enforces federal SNAP asset limits: $2,750 for most households, $4,250 for households with elderly or disabled members Decides: snap_ut_asset_eligible. Modality: obligation; domain: assets. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $3,000; $4,500 elderly/disabled (FY 2026). Quote: \"Most households can have up to $3,000 in countable resources (like money in the bank) and still qualify for SNAP. Households that have at least one person who is age 60 or older or disabled can have up to $4,500 in countable resources.\" (https://jobs.utah.gov/customereducation/services/foodstamps/deductions.html). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 175, id ontology.ut_snap_asset_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 106 (ut_snap_asset_limit)"
+    }
+  ]
+}

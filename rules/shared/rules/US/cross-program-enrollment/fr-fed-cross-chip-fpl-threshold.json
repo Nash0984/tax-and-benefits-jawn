@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-cross-chip-fpl-threshold",
+  "former_ids": [
+    "fr_fed_cross_chip_fpl_threshold"
+  ],
+  "title": "CROSS_ENROLLMENT: ChipFplThresholdPct - CHIP Income Ceiling (200% FPL)",
+  "statement": "CROSS_ENROLLMENT: ChipFplThresholdPct - CHIP Income Ceiling (200% FPL)",
+  "program": "cross-program-enrollment",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "chipFplThresholdPct",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "chipFplThresholdPct"
+            },
+            200
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1397bb(b)(1)(B)(i)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-C/section-457.310",
+          "quote": "(i) Has a household income, as determined in accordance with Sec. 457.315 of this subpart, at or below 200 percent of the Federal poverty level for a family of the size involved;",
+          "quote_sha256": "34e9bb7d5ed0e2eae7c53fafb67abb9b50de1364539bd610d88fdad1033c7a37"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CROSS_ENROLLMENT: ChipFplThresholdPct - CHIP Income Ceiling (200% FPL)",
+      "notes": "Federal floor CHIP FPL threshold constant: 200%. States may adopt higher thresholds; this encodes the statutory minimum. A household with percentOfFpl <= 200 and childrenUnder19 >= 1 must be referred to CHIP. Statutory anchor: 42 U.S.C. Sec. 1397bb(b)(1)(B)(i) (minimum CHIP income level). Workbook source file: cross-enrollment.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cross-program-enrollment.json",
+      "locator": "record 4, id fr_fed_cross_chip_fpl_threshold"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 58 (fr_fed_cross_chip_fpl_threshold)"
+    }
+  ]
+}

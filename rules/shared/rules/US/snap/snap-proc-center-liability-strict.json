@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.proc.center-liability-strict",
+  "former_ids": [
+    "snap.proc.center_liability_strict"
+  ],
+  "title": "DAA center or GLA acting as authorized representative is strictly liable for losses, misuse and overissuances while households reside there",
+  "statement": "DAA center or GLA acting as authorized representative is strictly liable for losses, misuse and overissuances while households reside there",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "center_acts_as_authorized_representative",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "center_acts_as_authorized_representative"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.11(e)(7)",
+          "role": "sets",
+          "quote": "The DAA treatment center shall be strictly liable for all losses or misuse of benefits and/or EBT cards held on behalf of resident households and for all overissuances which occur while the households are residents",
+          "quote_sha256": "2b4d4170460fe5739207a5b4d3594b910fd71e459f0e53bd2fe0662f00fded69"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "DAA center or GLA acting as authorized representative is strictly liable for losses, misuse and overissuances while households reside there",
+      "notes": "Not applicable to GLA residents who applied on their own behalf (they are responsible under 273.18). If FNS disqualifies the center as a retailer the State suspends its authorized representative status for the same period."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 118, id snap.proc.center_liability_strict"
+    }
+  ]
+}

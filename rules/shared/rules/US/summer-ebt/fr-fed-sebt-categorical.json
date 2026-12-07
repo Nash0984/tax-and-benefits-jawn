@@ -1,0 +1,94 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-sebt-categorical",
+  "former_ids": [
+    "fr_fed_sebt_categorical"
+  ],
+  "title": "Summer EBT Categorical Eligibility - NSLP/SNAP/TANF Enrollment",
+  "statement": "Summer EBT Categorical Eligibility - NSLP/SNAP/TANF Enrollment",
+  "program": "summer-ebt",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "nslpFreeEligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "nslpReducedEligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snapEnrolled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfEnrolled",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "nslpFreeEligible"
+            },
+            {
+              "fact": "nslpReducedEligible"
+            },
+            {
+              "fact": "snapEnrolled"
+            },
+            {
+              "fact": "tanfEnrolled"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1762(c)(1)(A); Pub. L. 117-328 Sec. 502(c)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-292.6",
+          "quote": "Children eligible for Summer EBT include those who, at any time during the period of eligibility, are: (a) School-aged and categorically eligible. (b) Enrolled in an NSLP/SBP-participating school, except for special provision schools, and: (1) Categorically eligible; (2) Meet the requirements to receive free or reduced price meals at Sec. 292.5(a), as determined through an NSLP/SBP application...",
+          "quote_sha256": "40c96b3b6cc5f29b618d9e86cb0ad714318414441dcd9bf3e3dfd08848667e01"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Summer EBT Categorical Eligibility - NSLP/SNAP/TANF Enrollment",
+      "notes": "Children who are directly certified for NSLP free meals through SNAP or TANF, or who are approved for free or reduced-price meals under NSLP, are automatically eligible for Summer EBT without submitting a separate Summer EBT application. States issue benefits directly to eligible households by matching NSLP enrollment data against SNAP/TANF records. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/summer-ebt.json",
+      "locator": "record 1, id fr_fed_sebt_categorical"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 124 (fr_fed_sebt_categorical)"
+    }
+  ]
+}

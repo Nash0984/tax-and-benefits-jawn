@@ -1,0 +1,82 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.rental-is-earned",
+  "former_ids": [
+    "snap.income.rental_is_earned"
+  ],
+  "title": "Rental income is earned income when a household member actively manages the property for at least 20 hours a week",
+  "statement": "Rental income is earned income when a household member actively manages the property for at least 20 hours a week",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "rental_mgmt_hours_per_week",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "rental_mgmt_hours_per_week"
+            },
+            {
+              "ref": "snap.income.rental_active_mgmt_hours"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(b)(1)(ii)",
+          "role": "sets",
+          "quote": "income derived from the rental property shall be considered earned income only if a member of the household is actively engaged in the management of the property at least an average of 20 hours a week",
+          "quote_sha256": "5e20a2f23dc76e3b82444d27d7f0f67e9b5c2213c8bc2baaa81b8ca130ff3031"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Rental income is earned income when a household member actively manages the property for at least 20 hours a week",
+      "notes": "Ownership of rental property is a self-employment enterprise either way."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 155, id snap.income.rental_is_earned"
+    }
+  ]
+}

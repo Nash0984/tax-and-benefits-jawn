@@ -1,0 +1,99 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.me.migrant-monitoring-required",
+  "former_ids": [
+    "qc.me.migrant_monitoring_required"
+  ],
+  "title": "Project areas with a significant influx of migratory workers are monitored during migrations, with contact to local migrant councils or advocacy organizations",
+  "statement": "Project areas with a significant influx of migratory workers are monitored during migrations, with contact to local migrant councils or advocacy organizations",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.migrant_orgs_contacted",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.review_timed_to_migration_or_special_review",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.significant_migrant_influx",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "v.significant_migrant_influx"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "v.review_timed_to_migration_or_special_review"
+                },
+                {
+                  "fact": "v.migrant_orgs_contacted"
+                }
+              ]
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.5(b)(4)",
+          "role": "sets",
+          "quote": "State agencies shall also establish a system for monitoring those project areas' operations which experience a significant influx of migratory workers during such migrations.",
+          "quote_sha256": "9795b5ca1ace4fdcf637b04eeee3e0fcbe846acc00d06a061aca5e7c32cf8977"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Project areas with a significant influx of migratory workers are monitored during migrations, with contact to local migrant councils or advocacy organizations",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 70, id qc.me.migrant_monitoring_required"
+    }
+  ]
+}

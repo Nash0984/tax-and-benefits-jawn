@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.variance-exclusion.new-provision-days",
+  "former_ids": [
+    "qc.variance_exclusion.new_provision_days"
+  ],
+  "title": "Variance from a new regulation or implementing memo for a Federal law change is excluded for this many days from the required implementation date",
+  "statement": "Variance from a new regulation or implementing memo for a Federal law change is excluded for this many days from the required implementation date",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "days",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 120,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.12(d)(2)(vii)",
+          "role": "sets",
+          "quote": "any variance resulting from application of a new Program regulation or implementing memorandum of a mandatory or optional change in Federal law that occurs during the first 120 days from the required implementation date",
+          "quote_sha256": "97a627c101eba0b1bbd480eecf5e3fa75dc34375421c1529214424cb89745afb"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Variance from a new regulation or implementing memo for a Federal law change is excluded for this many days from the required implementation date",
+      "notes": "The variance exclusion check reads it: the window for qc.variance_excl.new_provision_120_days ends this many days after the required implementation date, or after the State's early start date when the agency setting qcVarianceExclusion.earlyImplementation records the State's written notice to the FNA Regional Office before it started (7 CFR 275.12(d)(2)(vii)(A) and (D))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 18, id qc.variance_exclusion.new_provision_days"
+    }
+  ]
+}

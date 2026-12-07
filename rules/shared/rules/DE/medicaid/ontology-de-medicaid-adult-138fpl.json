@@ -1,0 +1,126 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.de-medicaid-adult-138fpl",
+  "former_ids": [
+    "ontology.de_medicaid_adult_138fpl"
+  ],
+  "title": "Delaware Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion.",
+  "statement": "Delaware Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion.",
+  "program": "medicaid",
+  "jurisdiction": "DE",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_de_adult_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "magiMonthlyIncome"
+                            },
+                            100
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "federalPovertyLevel"
+                            },
+                            138
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_de_adult_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "16 Del. C. Sec. 9801; 42 U.S.C. Sec. 1396a; 42 CFR Sec. 435.119",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Delaware | 212% | 142% | 133% | 212% (1 up to 19) | 212% | N/A | 87% | 133%",
+          "quote_sha256": "cac8b36fbc8cbc3e02b4cf40977b161bafc09206c05ccfa60f2d8aacf69d696a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Delaware Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion.",
+      "notes": "Delaware Medicaid covers adults 19-64 at up to 138% FPL under ACA expansion. Decides: medicaid_de_adult_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 130, id ontology.de_medicaid_adult_138fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 331 (de_medicaid_adult_138fpl)"
+    }
+  ]
+}

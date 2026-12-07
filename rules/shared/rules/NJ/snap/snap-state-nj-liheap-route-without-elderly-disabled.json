@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.nj.liheap-route-without-elderly-disabled",
+  "former_ids": [
+    "snap.state.nj.liheap_route_without_elderly_disabled"
+  ],
+  "title": "New Jersey (stale against P.L. 119-21)",
+  "statement": "New Jersey (stale against P.L. 119-21)",
+  "program": "snap",
+  "jurisdiction": "NJ",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-05-20",
+        "to": "2025-07-03"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "N.J.A.C. 10:87-5.10(a), para. iv(1) (Income deductions)",
+          "role": "sets",
+          "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+          "quote": "to households that have received a Low Income Home Energy Assistance Program (LIHEAP) benefit of greater than $ 20.00 in the past 12 months",
+          "quote_sha256": "f1c5e1ee68985440dcf378bc0c5b19e13636ea994b43a03c891f8f391bce3945"
+        },
+        {
+          "citation": "N.J.A.C. 10:87",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "njac-10-87",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Claude, primary-text read 2026-10-13; sign-off pending",
+          "role_note": "New Jersey as the stored text is written",
+          "url": "https://nj.gov/humanservices/notices/documents/rules-and-regulations/SNAPManual_10.14.25.pdf",
+          "document_sha256": "59d489abcb990fb5107d64a41440d05c6fe8a8d993ee4191deddd08e5416282b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "verified_at": "2026-10-13"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "at": "2026-10-13",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "New Jersey (stale against P.L. 119-21)",
+      "notes": "ACTIVE FOR THE PAST ONLY: the State text was the rule until 2025-07-03; from 2025-07-04 (P.L. 119-21 s. 10103) federal law governs and this rule ends, so it can never override the current federal rule. Since P.L. 119-21 s. 10103 (7 U.S.C. 2014(e)(6)(C)(iv)(I), stored source usc-7-2014), an energy-assistance payment qualifies a household for the heating/cooling allowance only if a member is elderly or disabled; FNS memo of 2025-08-29 says the change was effective on enactment, 2025-07-04, and CDSS ACL 25-68 (stored) quotes that date. The stored State text predates the change and still reads as if every household with the payment qualifies. Federal law governs: the resolver follows snap.sua.liheap_requires_elderly_disabled, not this rule. The State has not elected a separate allowance for these households in the stored text. The stored manual is the 10.14.25 edition and does not date each paragraph; 2026-10-12 is the date the text was stored. Reviewer: confirm whether the State has since amended this provision. Start date 2024-05-20 is EARLIEST PROVEN, not the adoption date: it is the latest amendment date of the section (N.J.A.C. 10:87-5.10 as printed (latest amendment, R.2024 d.045, effective 2024-05-20)); the paragraph's own date is not visible in the stored text and may be earlier. "
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-nj.json",
+      "locator": "record 9, id snap.state.nj.liheap_route_without_elderly_disabled"
+    }
+  ]
+}

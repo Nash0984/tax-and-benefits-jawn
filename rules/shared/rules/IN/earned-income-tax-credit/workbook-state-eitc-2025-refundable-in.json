@@ -1,0 +1,55 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.state-eitc.2025.refundable.in",
+  "former_ids": [
+    "workbook.state_eitc.2025.refundable.in"
+  ],
+  "title": "IN EITC TY2025: isRefundable",
+  "statement": "IN EITC TY2025: isRefundable",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "IN",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": false,
+      "legal_basis": [
+        {
+          "citation": "IC 6-3.1-21",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "IN EITC TY2025: isRefundable",
+      "notes": "notes: Indiana: 9% of federal EITC, nonrefundable.. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: Refundable. Quote: \"|Indiana |Earned Income Tax Credit |TY 2025 |10 percent |Yes |\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 51, id workbook.state_eitc.2025.refundable.in"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction EITC Table",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_eitc_table",
+      "locator": "row 11, column isRefundable"
+    }
+  ]
+}

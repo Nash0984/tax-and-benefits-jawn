@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.ssi-federal-benefit-rate-2025-prior-year.us",
+  "former_ids": [
+    "drive.fact_register.ssi_federal_benefit_rate_2025_prior_year.us"
+  ],
+  "title": "SSI federal benefit rate, 2025 (prior year)",
+  "statement": "SSI federal benefit rate, 2025 (prior year)",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": "Individual $967 per month; couple $1,450 per month",
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1382(b)",
+          "role": "sets",
+          "url": "https://www.ssa.gov/oact/cola/SSIamts.html",
+          "quote": "| 2025 | 2.5% | 967.00 | 1,450.00 |",
+          "quote_sha256": "4eab34988319543d28cb910f6e137c98d8b78edf397dbc9bc721e7cca6b448db"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI federal benefit rate, 2025 (prior year)",
+      "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: SSA SSI Federal Payment Amounts table (ssa.gov/oact/cola/SSIamts.html); CMCS Informational Bulletin, May 28, 2025: Updated 2025 SSI and Spousal Impoverishment Standards."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 442, id drive.fact_register.ssi_federal_benefit_rate_2025_prior_year.us"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 430"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-sd-tanf-income-gross",
+  "former_ids": [
+    "fr_sd_tanf_income_gross"
+  ],
+  "title": "South Dakota TANF - Gross Income Test Against Payment Standard (S.D. Admin. R. 67:46:01)",
+  "statement": "South Dakota TANF - Gross Income Test Against Payment Standard (S.D. Admin. R. 67:46:01)",
+  "program": "tanf",
+  "jurisdiction": "SD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "S.D. Admin. R. 67:46:01; SDCL Sec. 28-7A-1; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://dss.sd.gov/economicassistance/tanf.aspx"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "South Dakota TANF - Gross Income Test Against Payment Standard (S.D. Admin. R. 67:46:01)",
+      "notes": "South Dakota TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=SD). Source: S.D. Admin. R. 67:46:01 (DSS). Income limit ~ 52% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: SD maximum payment for 3 is $672/month (independent living), about 30% of 2025 FPL, not ~52%. Whether gross or net income is compared was not confirmed: ARSD 67:10 pages on sdlegislature.gov did not load and the DSS State Plan PDF has no machine-readable text.. Quote: \"Figure shown is the monthly maximum; the actual benefit amount may differ depending on your family situation. [Household of 3, independent living arrangement: $672]\" (https://dss.sd.gov/economicassistance/tanf.aspx). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 127, id fr_sd_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 481 (fr_sd_tanf_income_gross)"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.ccdf-copay.85.copay-rate-pct.ny",
+  "former_ids": [
+    "workbook.ccdf_copay.85.copay_rate_pct.ny"
+  ],
+  "title": "CCDF copay rate for income up to 85%",
+  "statement": "CCDF copay rate for income up to 85%",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "NY",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 6,
+      "legal_basis": [
+        {
+          "citation": "18 NYCRR Sec. 415.5 - NY CCAP sliding fee schedule FY2026",
+          "role": "sets",
+          "url": "https://ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CCDF copay rate for income up to 85%",
+      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 1% of income above the State income standard (under 1% of total income); $1 weekly minimum. Quote: \"(3) The sliding fee scale developed by the social services district must be calculated by subtracting the state income standard ... from the annual gross income of the eligible family, multiplying the remaining income by a factor of one (1) percent, and dividing the product by 52 to determine a week\" (https://ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 69, id workbook.ccdf_copay.85.copay_rate_pct.ny"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CCDF Copay Schedule",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ccdf_copay_schedule",
+      "locator": "row 29, column copayRatePercent"
+    }
+  ]
+}

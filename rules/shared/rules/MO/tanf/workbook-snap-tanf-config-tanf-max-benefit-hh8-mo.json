@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.tanf-max-benefit.hh8.mo",
+  "former_ids": [
+    "workbook.snap_tanf_config.tanf_max_benefit.hh8.mo"
+  ],
+  "title": "Missouri TANF maximum benefit, household of 8",
+  "statement": "Missouri TANF maximum benefit, household of 8",
+  "program": "tanf",
+  "jurisdiction": "MO",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 65100,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 30, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
+          "role": "sets",
+          "url": "https://dssmanuals.mo.gov/wp-content/uploads/2024/09/TA-AppendixC.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Missouri TANF maximum benefit, household of 8",
+      "notes": "Missouri does not use Broad-Based Cat-El (standard 130% FPL). FSD administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $514/month maximum TA grant (chart dated 08/2024). Quote: \"Temporary Assistance Maximum Grant Amounts and Maximum Cash Diversion Amounts Persons in Household Maximum Monthly TA Grant Amount ... 8 514 1028 1542\" (https://dssmanuals.mo.gov/wp-content/uploads/2024/09/TA-AppendixC.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 622, id workbook.snap_tanf_config.tanf_max_benefit.hh8.mo"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 30, column tanfBenefitOverrides_by_hh_size"
+    }
+  ]
+}

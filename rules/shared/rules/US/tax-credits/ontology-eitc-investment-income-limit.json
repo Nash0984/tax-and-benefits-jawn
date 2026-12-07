@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.eitc-investment-income-limit",
+  "former_ids": [
+    "ontology.eitc_investment_income_limit"
+  ],
+  "title": "The EITC is disallowed if the taxpayer has investment income exceeding $11,600 for the taxable year",
+  "statement": "The EITC is disallowed if the taxpayer has investment income exceeding $11,600 for the taxable year",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "eitc_investment_income_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "investment_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "investment_income"
+                    },
+                    11600
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "eitc_investment_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 USC 32(i)",
+          "role": "sets",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "The EITC is disallowed if the taxpayer has investment income exceeding $11,600 for the taxable year",
+      "notes": "The EITC is disallowed if the taxpayer has investment income exceeding $11,600 for the taxable year Decides: eitc_investment_income_eligible. Modality: prohibition; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $11,600 is the TY2024 limit; TY2025 is $11,950 and TY2026 is $12,200. Quote: \"Tax year 2025 ... Investment income limit: $11,950 or less ... Tax year 2024 ... Investment income limit: $11,600 or less\" (https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tax-credits.json",
+      "locator": "record 1, id ontology.eitc_investment_income_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 81 (eitc_investment_income_limit)"
+    }
+  ]
+}

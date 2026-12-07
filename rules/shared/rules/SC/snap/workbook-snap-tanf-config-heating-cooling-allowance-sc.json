@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.heating-cooling-allowance.sc",
+  "former_ids": [
+    "workbook.snap_tanf_config.heating_cooling_allowance.sc"
+  ],
+  "title": "South Carolina heating cooling allowance",
+  "statement": "South Carolina heating cooling allowance",
+  "program": "snap",
+  "jurisdiction": "SC",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 30700,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 32, column heatingCoolingAllowance (no citation in the source row)",
+          "role": "sets",
+          "url": "https://dss.sc.gov/media/w2tb1y0b/snap-manual-volume-72-final.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "South Carolina heating cooling allowance",
+      "notes": "South Carolina does not use Broad-Based Cat-El (standard 130% FPL). DSS administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $388/month. Quote: \"(C) $744 Maximum excess shelter deduction ... (D) $388 Mandatory utility allowance (MUA). ... (E) $265 Basic utility allowance (BUA). ... (F) $27 Telephone allowance\" (https://dss.sc.gov/media/w2tb1y0b/snap-manual-volume-72-final.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 993, id workbook.snap_tanf_config.heating_cooling_allowance.sc"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 32, column heatingCoolingAllowance"
+    }
+  ]
+}

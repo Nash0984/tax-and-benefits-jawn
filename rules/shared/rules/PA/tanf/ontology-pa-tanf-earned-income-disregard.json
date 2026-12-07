@@ -1,0 +1,114 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.pa-tanf-earned-income-disregard",
+  "former_ids": [
+    "ontology.pa_tanf_earned_income_disregard"
+  ],
+  "title": "Pennsylvania TANF earned income disregard: first $90 of earned income plus one-third of the remainder is disregarded for the first 12 months of employment",
+  "statement": "Pennsylvania TANF earned income disregard: first $90 of earned income plus one-third of the remainder is disregarded for the first 12 months of employment",
+  "program": "tanf",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "countable_earned_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "earned_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "employment_months",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "countable_earned_income"
+            },
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "employment_months"
+                    },
+                    12
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "earned_income"
+                        },
+                        90
+                      ]
+                    },
+                    0.667
+                  ]
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "earned_income"
+                    },
+                    90
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 183.97; 42 USC 602(a)(7)",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania TANF earned income disregard: first $90 of earned income plus one-third of the remainder is disregarded for the first 12 months of employment",
+      "notes": "Pennsylvania TANF earned income disregard: first $90 of earned income plus one-third of the remainder is disregarded for the first 12 months of employment Decides: tanf_pa_countable_earned_income. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Continuous 50% earned income disregard with no time limit; $90 is used only in the applicant eligibility test. Quote: \"The CAO will apply a continuous 50 percent EID to each eligible employed client's earned income.\" (http://services.dpw.state.pa.us/oimpolicymanuals/cash/160_Income_Deductions/160_2_TANF_Earned_Income_Deductions.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 199, id ontology.pa_tanf_earned_income_disregard"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 220 (pa_tanf_earned_income_disregard)"
+    }
+  ]
+}

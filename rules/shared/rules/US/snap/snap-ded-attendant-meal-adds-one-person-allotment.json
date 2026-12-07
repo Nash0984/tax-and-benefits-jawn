@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.ded.attendant-meal-adds-one-person-allotment",
+  "former_ids": [
+    "snap.ded.attendant_meal_adds_one_person_allotment"
+  ],
+  "title": "Medical deduction adds the one-person allotment when the household furnishes the majority of an attendant's meals",
+  "statement": "Medical deduction adds the one-person allotment when the household furnishes the majority of an attendant's meals",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "hh.furnishes_majority_of_attendant_meals",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "hh.has_attendant_medical_cost",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "hh.has_attendant_medical_cost"
+            },
+            {
+              "fact": "hh.furnishes_majority_of_attendant_meals"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(d)(3)(x)",
+          "role": "sets",
+          "quote": "an amount equal to the one person benefit allotment shall be deducted if the household furnishes the majority of the attendant's meals",
+          "quote_sha256": "64c4b1e8443c757ec2b3ac41449856afc476c5021e72b45d09e23b94e057dfaa"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Medical deduction adds the one-person allotment when the household furnishes the majority of an attendant's meals",
+      "notes": "The allotment used is the one in effect at initial certification; updating at recertification is required, earlier at State option. Attendant costs that fit both medical and dependent care are deducted once, under either, not both."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 108, id snap.ded.attendant_meal_adds_one_person_allotment"
+    }
+  ]
+}

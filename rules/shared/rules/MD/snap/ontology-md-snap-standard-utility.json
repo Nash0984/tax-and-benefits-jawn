@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.md-snap-standard-utility",
+  "former_ids": [
+    "ontology.md_snap_standard_utility"
+  ],
+  "title": "Maryland Standard Utility Allowance (SUA) of $431 for households with heating/cooling costs, used in lieu of actual utility expenses for shelter deduction calculation",
+  "statement": "Maryland Standard Utility Allowance (SUA) of $431 for households with heating/cooling costs, used in lieu of actual utility expenses for shelter deduction calculation",
+  "program": "snap",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "has_heating_cooling_costs",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "utility_allowance",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "has_heating_cooling_costs"
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "utility_allowance"
+                },
+                431
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MD COMAR 07.03.17.05; 7 CFR 273.9(d)(6)(iii)",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland Standard Utility Allowance (SUA) of $431 for households with heating/cooling costs, used in lieu of actual utility expenses for shelter deduction calculation",
+      "notes": "Maryland Standard Utility Allowance (SUA) of $431 for households with heating/cooling costs, used in lieu of actual utility expenses for shelter deduction calculation Decides: snap_md_sua_deduction. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: FY 2026 HCSUA $572 (Maryland SUA effective January 1). Quote: \"Maryland** | 572 | 350 | 0 | 0 | 0 | 0 | 0 | 41 | 0\" (https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 169, id ontology.md_snap_standard_utility"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 89 (md_snap_standard_utility)"
+    }
+  ]
+}

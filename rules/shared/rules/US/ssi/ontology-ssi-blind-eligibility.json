@@ -1,0 +1,109 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ssi-blind-eligibility",
+  "former_ids": [
+    "ontology.ssi_blind_eligibility"
+  ],
+  "title": "SSI blindness is central visual acuity of 20/200 or less in the better eye with correcting lenses, or visual field of 20 degrees or less. Blind recipients have a higher SGA threshold ($2,590/month in",
+  "statement": "SSI blindness is central visual acuity of 20/200 or less in the better eye with correcting lenses, or visual field of 20 degrees or less. Blind recipients have a higher SGA threshold ($2,590/month in",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "ssi_blind_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "visual_acuity",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "visual_field_degrees",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "visual_acuity"
+                        },
+                        20200
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "visual_field_degrees"
+                        },
+                        20
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "ssi_blind_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR 416.981; 42 USC 1382c(a)(2)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.981",
+          "quote": "Statutory blindness is central visual acuity of 20/200 or less in the better eye with the use of a correcting lens. An eye which has a limitation in the field of vision so that the widest diameter of the visual field subtends an angle no greater than 20 degrees is considered to have a central visual acuity of 20/200 or less.",
+          "quote_sha256": "b55928f6abb842b317726b20253be611f4b6a2aed8c7c2bf4b8710c0aba4527c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI blindness is central visual acuity of 20/200 or less in the better eye with correcting lenses, or visual field of 20 degrees or less. Blind recipients have a higher SGA threshold ($2,590/month in",
+      "notes": "SSI blindness is central visual acuity of 20/200 or less in the better eye with correcting lenses, or visual field of 20 degrees or less. Blind recipients have a higher SGA threshold ($2,590/month in 2024) Decides: ssi_blind_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 31, id ontology.ssi_blind_eligibility"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 276 (ssi_blind_eligibility)"
+    }
+  ]
+}

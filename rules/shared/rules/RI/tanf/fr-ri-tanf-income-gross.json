@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ri-tanf-income-gross",
+  "former_ids": [
+    "fr_ri_tanf_income_gross"
+  ],
+  "title": "Rhode Island FIP - Gross Income Test Against Payment Standard (RI 218 RICR)",
+  "statement": "Rhode Island FIP - Gross Income Test Against Payment Standard (RI 218 RICR)",
+  "program": "tanf",
+  "jurisdiction": "RI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "RI 218 RICR; R.I. Gen. Laws Sec. 40-5.2-12; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-11.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Rhode Island FIP - Gross Income Test Against Payment Standard (RI 218 RICR)",
+      "notes": "Rhode Island FIP gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=RI). Source: RI 218 RICR (Rhode Island DHS). Income limit ~ 115% FPL - among the most generous TANF thresholds in the set after Vermont. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Benefit = payment standard minus countable income, where earnings exclude the first $525 plus 50% of the rest (Sec. 40-5.2-10(g)(2)). Payment standard for 3 is $865 ($510+$191+$164), about 39% of 2025 FPL, not ~115%.. Quote: \"The monthly amount of cash assistance shall be equal to the payment standard for the family ... [minus] the countable income of the family in that month.\" (https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-11.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 139, id fr_ri_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 505 (fr_ri_tanf_income_gross)"
+    }
+  ]
+}

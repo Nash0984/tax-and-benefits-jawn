@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-cook-senior-freeze-years",
+  "former_ids": [
+    "fr_chi_cook_senior_freeze_years"
+  ],
+  "title": "Cook County Senior Freeze - Residency Duration Test (35 ILCS 200/15-172(c))",
+  "statement": "Cook County Senior Freeze - Residency Duration Test (35 ILCS 200/15-172(c))",
+  "program": "cook-county-senior-freeze",
+  "jurisdiction": "COOK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "yearsAtResidence",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "ge",
+          "args": [
+            {
+              "fact": "yearsAtResidence"
+            },
+            1
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-172(c)",
+          "role": "sets",
+          "url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003502000K15-172",
+          "quote": "\"Base year\" means the taxable year prior to the taxable year for which the applicant first qualifies and applies for the exemption provided that in the prior taxable year the property was improved with a permanent structure that was occupied as a residence by the applicant who was liable for paying real property taxes on the property...",
+          "quote_sha256": "7695ec3e0ec73efe5832bcaee66f668c527a44e3b4c5ab7ca48c2c59dc4d5552"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Cook County Senior Freeze - Residency Duration Test (35 ILCS 200/15-172(c))",
+      "notes": "Cook County Senior Freeze Exemption: the applicant must have owned and occupied the property as a primary residence for at least one consecutive year (yearsAtResidence >= 1). First-year owners do not qualify. Integer-math: yearsAtResidence is a whole-number count. 35 ILCS 200/15-172(c). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cook-county-senior-freeze.json",
+      "locator": "record 2, id fr_chi_cook_senior_freeze_years"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 35 (fr_chi_cook_senior_freeze_years)"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nd-tanf-income-gross",
+  "former_ids": [
+    "fr_nd_tanf_income_gross"
+  ],
+  "title": "North Dakota TANF - Gross Income Test Against Payment Standard (N.D. Admin. Code 75-02-01.2-65)",
+  "statement": "North Dakota TANF - Gross Income Test Against Payment Standard (N.D. Admin. Code 75-02-01.2-65)",
+  "program": "tanf",
+  "jurisdiction": "ND",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.D. Admin. Code 75-02-01.2-65; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/40019/MLs/2025/TANF%20Release%2025.1%20October%201.2025.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "North Dakota TANF - Gross Income Test Against Payment Standard (N.D. Admin. Code 75-02-01.2-65)",
+      "notes": "North Dakota TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=ND). Source: N.D. Admin. Code 75-02-01.2-65 (NDDHS). Income limit ~ 40% FPL. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: No gross income test (N.D.A.C. 75-02-01.2-46 repealed); countable income must be below the Total TANF Standard of Need ($1,175 for 1 caretaker and 2 children, eff. 10/1/2025). Quote: \"The Total Countable Income (sum of countable unearned and earned income) and the Sanction Penalty Deduction are subtracted from the Total TANF Standard of Need. If the remaining amount is zero or less, the TANF household fails the TANF Financial Eligibility Determination and the application must be \" (https://www.nd.gov/dhs/policymanuals/40019/MLs/2025/TANF%20Release%2025.1%20October%201.2025.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 125, id fr_nd_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 477 (fr_nd_tanf_income_gross)"
+    }
+  ]
+}

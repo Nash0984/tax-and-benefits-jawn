@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.tax-ctc-phaseout-rate-dollars-per-1k.us",
+  "former_ids": [
+    "workbook.yaml.tax_ctc_phaseout_rate_dollars_per_1k.us"
+  ],
+  "title": "TAX_CTC phaseout_rate_dollars_per_1k",
+  "statement": "TAX_CTC phaseout_rate_dollars_per_1k",
+  "program": "child-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": "50",
+      "legal_basis": [
+        {
+          "citation": "IRC Sec. 24(b)(1); IRS Rev. Proc. 2024-61 Sec. 3.8",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm",
+          "quote": "The amount of the credit allowable under subsection (a) shall be reduced (but not below zero) by $50 for each $1,000 (or fraction thereof) by which the taxpayer's modified adjusted gross income exceeds the threshold amount.",
+          "quote_sha256": "eec62f44cfa8027121e90d010ef8ae47afbc25a39107f4e2a587745c79df643e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TAX_CTC phaseout_rate_dollars_per_1k",
+      "notes": "Source publication: IRS Rev. Proc. 2024-61 (irs.gov/pub/irs-drop/rp-24-61.pdf) Sec. 3.8 - TY2025 CTC phaseout rate: $50 per $1,000 AGI over threshold. Status in the source: approved."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-tax-credit.json",
+      "locator": "record 18, id workbook.yaml.tax_ctc_phaseout_rate_dollars_per_1k.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+      "locator": "row 315, column value_text"
+    }
+  ]
+}

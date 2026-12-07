@@ -1,0 +1,83 @@
+{
+  "format": "rule-record/1",
+  "id": "chip.mn.income-limit-percent.fcep",
+  "former_ids": [
+    "chip.mn.income_limit_percent.fcep"
+  ],
+  "title": "MN CHIP income ceiling: From conception to end of pregnancy",
+  "description": "Maximum countable income as a percentage of the federal poverty guideline for From conception to end of pregnancy.",
+  "statement": "Maximum countable income as a percentage of the federal poverty guideline for From conception to end of pregnancy.",
+  "program": "chip",
+  "jurisdiction": "MN",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-11-21",
+        "to": "2026-12-31"
+      },
+      "status": "draft",
+      "value": 278,
+      "legal_basis": [
+        {
+          "citation": "Minnesota DHS Eligibility Policy Manual § 2.2.2.1.2 and CMS-approved MN-24-0026",
+          "role": "sets",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+          "quote": "Has income at or below 278% FPG. There is no spenddown eligibility under CHIP-funded MA.",
+          "quote_sha256": "b3fdb297ca5b7237dce2cc758552e340db028d41908037d83f273f36c9373eda"
+        },
+        {
+          "citation": "Minnesota DHS Eligibility Policy Manual § 2.2.2.1.2, published February 6, 2026",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "mn-epm-2-2-2-1-2",
+          "document_type": "manual",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Specifies the 278% income standard and no spenddown for the CHIP-funded pregnancy group.",
+          "url": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm",
+          "document_sha256": "01e3ecabe64fff2430c18b8f778cee0a50c5c6aadc5bb21de1a8a64168ea1bb2"
+        },
+        {
+          "citation": "CMS-approved Minnesota CHIP State Plan Amendment MN-24-0026",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "cms-mn-24-0026",
+          "document_type": "state_plan_amendment",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Identifies the population as Minnesota's separate CHIP from-conception-to-end-of-pregnancy group and establishes its continuous eligibility protections; does not establish the income figure.",
+          "url": "https://www.medicaid.gov/CHIP/Downloads/MN-24-0026.pdf",
+          "document_sha256": "9b0e0613fa2baecb2a0b534f8dcdcf501a07e6f67eb40018c3468265d9254da2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "MN CHIP income ceiling: From conception to end of pregnancy",
+      "notes": "Checks only the base income ceiling for Minnesota's separate CHIP from-conception-to-end-of-pregnancy population. Minnesota administers this coverage as CHIP-funded Medical Assistance. This does not apply to the Title XIX MA pregnancy group, CHIP-funded Medicaid infant category, other insurance exclusions, spenddown, or termination during a continuous-eligibility period. The dates delimit this checked edition rather than establishing when Minnesota first adopted the standard. The source dates identify the checked edition, not when Minnesota first adopted the standard."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/state-income-policy.json",
+      "locator": "record 2, id chip.mn.income_limit_percent.fcep"
+    },
+    {
+      "repository": "qc_platform",
+      "path": "portal/assets/minnesota-chip-fcep-renewal-income.json",
+      "locator": "https://hcopub.dhs.state.mn.us/epm/2_2_2_1_2.htm"
+    }
+  ]
+}

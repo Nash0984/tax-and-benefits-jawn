@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.weekly-to-monthly-factor",
+  "former_ids": [
+    "snap.income.weekly_to_monthly_factor"
+  ],
+  "title": "Weekly income converts to monthly by multiplying by this factor (percent of the weekly amount)",
+  "statement": "Weekly income converts to monthly by multiplying by this factor (percent of the weekly amount)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 430,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(c)(2)(i)",
+          "role": "sets",
+          "quote": "multiplying weekly amounts by 4.3 and biweekly amounts by 2.15",
+          "quote_sha256": "e166e2ca180ce552ec170a0e1c4da68918d7f2ca18b1f9548fe09004d048e7c1"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Weekly income converts to monthly by multiplying by this factor (percent of the weekly amount)",
+      "notes": "4.3 expressed as 430 percent. State may instead use its PA conversion standard or the exact monthly figure. Also applies to expenses billed weekly or biweekly (273.10(d)(5))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 133, id snap.income.weekly_to_monthly_factor"
+    }
+  ]
+}

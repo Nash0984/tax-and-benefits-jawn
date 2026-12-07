@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.goodcause.prior-year-effects-excluded",
+  "former_ids": [
+    "qc.goodcause.prior_year_effects_excluded"
+  ],
+  "title": "Effects of an event that ended before the second half (April-September) of the prior fiscal year are not considered, unless a direct uncontrollable impact on the error rate is shown",
+  "statement": "Effects of an event that ended before the second half (April-September) of the prior fiscal year are not considered, unless a direct uncontrollable impact on the error rate is shown",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.direct_uncontrollable_impact_shown",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.event_ended_before_prior_year_second_half",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "v.event_ended_before_prior_year_second_half"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "v.direct_uncontrollable_impact_shown"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(f)(1)(iii)",
+          "role": "sets",
+          "quote": "unless the State agency can demonstrate a direct uncontrollable impact on the error rate, the effects of disasters or civil disorders that ended prior to the second half of the prior fiscal year will not be considered",
+          "quote_sha256": "abaa437a59e7b0f93ed6876ea3d85786ee4009aecc5cafcafc6efedddf308610"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Effects of an event that ended before the second half (April-September) of the prior fiscal year are not considered, unless a direct uncontrollable impact on the error rate is shown",
+      "notes": "True means the event is not considered. Same limit for strikes ((f)(2)(iii)) and caseload growth ((f)(3)(ii))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 28, id qc.goodcause.prior_year_effects_excluded"
+    }
+  ]
+}

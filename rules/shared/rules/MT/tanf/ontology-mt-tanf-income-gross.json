@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.mt-tanf-income-gross",
+  "former_ids": [
+    "ontology.mt_tanf_income_gross"
+  ],
+  "title": "Montana TANF gross monthly income must not exceed the payment standard for the household size per ARM 37.78.418.",
+  "statement": "Montana TANF gross monthly income must not exceed the payment standard for the household size per ARM 37.78.418.",
+  "program": "tanf",
+  "jurisdiction": "MT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "grossMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_mt_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "grossMonthlyIncome"
+                    },
+                    {
+                      "fact": "tanfPaymentStandard"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_mt_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ARM 37.78.418; 45 CFR 260.30",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Montana TANF gross monthly income must not exceed the payment standard for the household size per ARM 37.78.418.",
+      "notes": "Montana TANF gross monthly income must not exceed the payment standard for the household size per ARM 37.78.418. Decides: tanf_mt_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross income must be below the GMI standard ($1,465 for 3) and countable income below the Benefit Standard ($622 for 3); the payment standard ($725 for 3) only sets the grant. Quote: \"Countable earned and unearned income is tested prospectively against the Gross Monthly Income Standard (GMI) and the Benefit Standard for the household size and circumstances. ... If the family's income is less than the Benefit Standard, the cash assistance grant amount is determined by subtracting \" (http://www.dphhs.mt.gov/assets/hcsd/TANF/TANFStatePlan.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 265, id ontology.mt_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 375 (mt_tanf_income_gross)"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.md-medicaid-work-req-4001",
+  "former_ids": [
+    "ontology.md_medicaid_work_req_4001"
+  ],
+  "title": "Maryland Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001",
+  "statement": "Maryland Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001",
+  "program": "medicaid",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaidWorkRequirementEnabled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_md_work_req_exempt",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "work_hours_monthly",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "medicaidWorkRequirementEnabled"
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        65
+                      ]
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "medicaid_md_work_req_exempt"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "work_hours_monthly"
+                },
+                80
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MD COMAR 10.09.24 (as amended per P.L. 119-21 Sec.4001); 42 U.S.C. Sec.1396o-1 as amended; P.L. 119-21 Sec.4001",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "(xx)(1) ... beginning not later than the first day of the first quarter that begins after December 31, 2026 ... a State shall provide, as a condition of eligibility for medical assistance for an applicable individual, that such individual is required to demonstrate community engagement ... (2)(A) The individual works not less than 80 hours.",
+          "quote_sha256": "13b90519fb91ce10b27e25719b09044701dd7628e91deecb19a9d385eef19223"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maryland Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001",
+      "notes": "Maryland Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001 Decides: medicaid_md_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 68, id ontology.md_medicaid_work_req_4001"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 98 (md_medicaid_work_req_4001)"
+    }
+  ]
+}

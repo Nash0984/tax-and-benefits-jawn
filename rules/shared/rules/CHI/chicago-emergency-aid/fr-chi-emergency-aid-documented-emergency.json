@@ -1,0 +1,67 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-emergency-aid-documented-emergency",
+  "former_ids": [
+    "fr_chi_emergency_aid_documented_emergency"
+  ],
+  "title": "CHI DFSS Emergency Aid - Documented Emergency Required (MCC Sec. 2-200-010)",
+  "statement": "CHI DFSS Emergency Aid - Documented Emergency Required (MCC Sec. 2-200-010)",
+  "program": "chicago-emergency-aid",
+  "jurisdiction": "CHI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "documentedEmergency",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "documentedEmergency"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCC Sec. 2-200-010 (DFSS enabling ordinance)",
+          "role": "sets",
+          "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html",
+          "quote": "Proof of loss of income or proof of another qualifying emergency that led to the inability to pay rent",
+          "quote_sha256": "c6a0a3bb7e83ba0d2d00e516afe5c46534488b0a9c576d437ce90fddfc738601"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CHI DFSS Emergency Aid - Documented Emergency Required (MCC Sec. 2-200-010)",
+      "notes": "Chicago DFSS Emergency Assistance requires documentation of an acute emergency condition (risk of eviction, imminent utility shutoff, or inability to meet basic needs). The boolean flag documentedEmergency must be true. Screener collects emergency type and supporting documentation before the Z3 solver is invoked. This axiom enforces the documented-emergency precondition as a formal boolean constraint alongside the income test (fr_chi_emergency_aid_income_200fpl). Both axioms must be simultaneously satisfied (SAT) for eligibility. Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chicago-emergency-aid.json",
+      "locator": "record 2, id fr_chi_emergency_aid_documented_emergency"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 42 (fr_chi_emergency_aid_documented_emergency)"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tn-ccdf-85smi",
+  "former_ids": [
+    "fr_tn_ccdf_85smi"
+  ],
+  "title": "TN CCDF Income Test - 85% SMI @needs-research (Tenn. Code Ann. Sec. 71-3-501)",
+  "statement": "TN CCDF Income Test - 85% SMI @needs-research (Tenn. Code Ann. Sec. 71-3-501)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "TN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "stateMedianIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                85,
+                {
+                  "fact": "stateMedianIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Tenn. Code Ann. Sec. 71-3-501; TN DHS CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://www.tn.gov/content/dam/tn/human-services/documents/CCDF%20State%20Plan%20FFY%202025-2027%20Tennessee.pdf",
+          "quote": "Smart Steps Child Care Payment Assistance provides child care support to working families and those pursuing post- secondary education goals and income does not exceed 85% of the SMI guidelines.",
+          "quote_sha256": "e51e157a1fb89ec2b94971d9c71916ace231597c95e45ab5f7529eb06fa4f5b0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TN CCDF Income Test - 85% SMI @needs-research (Tenn. Code Ann. Sec. 71-3-501)",
+      "notes": "Tennessee Child Care Certificate Program (CCDF): household gross monthly income estimated at not exceeding 85% of the CY2025 Tennessee State Median Income (SMI) for the household size (federal ceiling). @needs-research - verify against direct TN DHS CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 85 x stateMedianIncome (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 22, id fr_tn_ccdf_85smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 193 (fr_tn_ccdf_85smi)"
+    }
+  ]
+}

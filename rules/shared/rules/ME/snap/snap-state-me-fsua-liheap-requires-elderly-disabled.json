@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.me.fsua-liheap-requires-elderly-disabled",
+  "former_ids": [
+    "snap.state.me.fsua_liheap_requires_elderly_disabled"
+  ],
+  "title": "Maine: the LIHEAP payment of more than $20 qualifies a household for the Full Standard Utility Allowance only if a member is elderly or has a disability",
+  "statement": "Maine: the LIHEAP payment of more than $20 qualifies a household for the Full Standard Utility Allowance only if a member is elderly or has a disability",
+  "program": "snap",
+  "jurisdiction": "ME",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2020-01-01"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "10-144 CMR ch. 301 s. 555-5 (Deductions), para. 7.B(1)(a)",
+          "role": "sets",
+          "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+          "quote": "is eligible for the FSUA if at least one household member is elderly or has a disabling condition",
+          "quote_sha256": "4cfd791f4b855367951d81d44d579dc5e56ce22b5145f3046710bed4a0b1f61c"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 301 (filing 2026-217)",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "me-snap-ch301-2026-217",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+          "role_note": "Maine's rule mirrors the federal limit on the energy-assistance route to the heating/cooling allowance",
+          "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+          "document_sha256": "6d8cfd7414d5cd54c195be9e20de4ca3678c4d51f6241d2af282655a17cc61c5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Maine: the LIHEAP payment of more than $20 qualifies a household for the Full Standard Utility Allowance only if a member is elderly or has a disability",
+      "notes": "START DATE APPROXIMATE (2020-01-01), not proven: set by instruction as a plausible past date from a round date chosen by Graham's instruction; nothing in the stored text dates the paragraph. Replace it when the real adoption date is found. Authority: FEDERAL MANDATORY (7 U.S.C. 2014(e)(6)(C)(iv)(I), as amended by P.L. 119-21); the State has no option to widen it. This is a restatement. It matters for QC because a household with a LIHEAP payment and no elderly or disabled member cannot use the FSUA by that route, and may still qualify on its actual heating or cooling costs (para. 7.B(1)(b)).  Effective date is the date of the stored chapter text (amended 2026-10-10, filing 2026-217); the chapter does not date each section, so the provision may be older. "
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-me.json",
+      "locator": "record 17, id snap.state.me.fsua_liheap_requires_elderly_disabled"
+    }
+  ]
+}

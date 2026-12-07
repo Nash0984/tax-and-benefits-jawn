@@ -1,0 +1,99 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.cap.reevaluate-ineffective-action",
+  "former_ids": [
+    "qc.cap.reevaluate_ineffective_action"
+  ],
+  "title": "State or project area promptly re-evaluates and replaces a corrective action found ineffective",
+  "statement": "State or project area promptly re-evaluates and replaces a corrective action found ineffective",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.action_found_ineffective",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.new_action_implemented",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.reevaluated",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "v.action_found_ineffective"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "v.reevaluated"
+                },
+                {
+                  "fact": "v.new_action_implemented"
+                }
+              ]
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.19(c)",
+          "role": "sets",
+          "quote": "shall promptly reevaluate the deficiency, causes, and the corrective action taken, and develop and implement new corrective actions",
+          "quote_sha256": "381477453cb4cae13728f9713fbb4b20cc6c3be456ad50be80713c2a9c562fdf"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "State or project area promptly re-evaluates and replaces a corrective action found ineffective",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 65, id qc.cap.reevaluate_ineffective_action"
+    }
+  ]
+}

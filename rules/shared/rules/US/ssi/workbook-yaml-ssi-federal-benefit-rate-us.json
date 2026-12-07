@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.ssi-federal-benefit-rate.us",
+  "former_ids": [
+    "workbook.yaml.ssi_federal_benefit_rate.us"
+  ],
+  "title": "SSI federal_benefit_rate",
+  "statement": "SSI federal_benefit_rate",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": 99400,
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1382(b); 20 CFR Sec. 416.410",
+          "role": "sets",
+          "url": "https://www.ssa.gov/oact/cola/SSIamts.html",
+          "quote": "| 2026 | 2.8% | 994.00 | 1,491.00 |",
+          "quote_sha256": "c11887afcb2cb9901309eff87793de688e9da98cdbeb26aede0f89522c67a506"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI federal_benefit_rate",
+      "notes": "Source publication: SSA COLA Notice CY2026 (ssa.gov/cola/automatic.htm) - 2.8% COLA effective Jan 1, 2026. Status in the source: approved."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 37, id workbook.yaml.ssi_federal_benefit_rate.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M YAML Parameters",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_yaml_parameters",
+      "locator": "row 216, column value_cents"
+    }
+  ]
+}

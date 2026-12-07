@@ -1,0 +1,109 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.medicaid-presumptive-eligibility",
+  "former_ids": [
+    "ontology.medicaid_presumptive_eligibility"
+  ],
+  "title": "Qualified entities may determine presumptive eligibility for pregnant women, allowing temporary Medicaid coverage pending full application",
+  "statement": "Qualified entities may determine presumptive eligibility for pregnant women, allowing temporary Medicaid coverage pending full application",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_presumptive_threshold",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_pregnant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_presumptive_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "preliminary_income",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "is_pregnant"
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "preliminary_income"
+                        },
+                        {
+                          "fact": "fpl_presumptive_threshold"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_presumptive_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.1110",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.1103",
+          "quote": "... the agency may provide Medicaid to pregnant women during a presumptive eligibility period following a determination by a qualified entity that the pregnant woman has income at or below the income standard established by the State under Sec. 435.116(c) ...",
+          "quote_sha256": "ac0dcba75ad4bf523caca0684375022af5fc2c71ed7229105300ae16d23d0eef"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Qualified entities may determine presumptive eligibility for pregnant women, allowing temporary Medicaid coverage pending full application",
+      "notes": "Qualified entities may determine presumptive eligibility for pregnant women, allowing temporary Medicaid coverage pending full application Decides: medicaid_presumptive_eligible. Modality: permission; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 54, id ontology.medicaid_presumptive_eligibility"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 34 (medicaid_presumptive_eligibility)"
+    }
+  ]
+}

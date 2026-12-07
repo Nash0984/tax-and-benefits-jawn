@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.param.medical-threshold",
+  "former_ids": [
+    "snap.param.medical_threshold"
+  ],
+  "title": "Medical expense amount not deductible",
+  "description": "FNS-380 line 15; only the excess over this amount is deducted for an elderly or disabled member",
+  "statement": "FNS-380 line 15; only the excess over this amount is deducted for an elderly or disabled member",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "value": 3500,
+      "legal_basis": [
+        {
+          "citation": "FNS Handbook 310 s.1170, element 365",
+          "role": "sets",
+          "quote": "A household may deduct the reported medical expenses (in excess of $35) of any household member who is elderly or disabled provided the expenses are not being reimbursed.",
+          "quote_sha256": "d0e63c8fe5d82bb82b95167943c300924b640778b37de225d8489534ed7cbaff"
+        },
+        {
+          "citation": "FNA Handbook 310 (QC PM 26-06, 2026-09-17)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fna-handbook-310-2026",
+          "document_type": "handbook",
+          "retrieved_at": "2026-10-10",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNA Handbook 310, Last Updated October 2026 (QC PM 26-06) sets the procedure recorded in this rule (Medical expense amount not deductible)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "a79af07026cc16d8b9cb52105101a6b7ddabbf045d23163658a906a6f39b1927"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Medical expense amount not deductible",
+      "notes": "Tier 1: the quoted source was found in the uploaded primary text, but the start date is not yet verified from version history and the change has not been approved through the rule-change flow."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 25, id snap.param.medical_threshold"
+    }
+  ]
+}

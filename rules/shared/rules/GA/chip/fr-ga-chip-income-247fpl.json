@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ga-chip-income-247fpl",
+  "former_ids": [
+    "fr_ga_chip_income_247fpl"
+  ],
+  "title": "Georgia PeachCare for Kids - CHIP Income Test (247% FPL; O.C.G.A. Sec. 49-4-153)",
+  "statement": "Georgia PeachCare for Kids - CHIP Income Test (247% FPL; O.C.G.A. Sec. 49-4-153)",
+  "program": "chip",
+  "jurisdiction": "GA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                247,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "O.C.G.A. Sec. 49-4-153; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "|Georgia |205% |149% |133% |247% |220% |N/A |28%($) |No |",
+          "quote_sha256": "5784e28ad29c9616fbfceedaa1baa96f8b3b7e75a30a268ff730900756efa73d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Georgia PeachCare for Kids - CHIP Income Test (247% FPL; O.C.G.A. Sec. 49-4-153)",
+      "notes": "Georgia PeachCare for Kids (CHIP) covers children under 19 in households with income up to 247% of the Federal Poverty Level. This exceeds the federal floor of 200% FPL (42 CFR Sec. 457.310) per the Georgia CHIP State Plan approved by CMS. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 247 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chip.json",
+      "locator": "record 2, id fr_ga_chip_income_247fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 545 (fr_ga_chip_income_247fpl)"
+    }
+  ]
+}

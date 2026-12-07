@@ -1,0 +1,81 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-va-wic-chip-adjunct-eligibility",
+  "former_ids": [
+    "fr_va_wic_chip_adjunct_eligibility"
+  ],
+  "title": "Virginia WIC CHIP Adjunct Eligibility - FAMIS Enrollment Bypasses Income Test",
+  "statement": "Virginia WIC CHIP Adjunct Eligibility - FAMIS Enrollment Bypasses Income Test",
+  "program": "wic",
+  "jurisdiction": "VA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "chipEnrolled",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "wicIncomeEligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "chipEnrolled"
+                }
+              ]
+            },
+            {
+              "fact": "wicIncomeEligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "12VAC5-195; VA WIC State Plan; 7 CFR 246.7(d)(2)(vi); 42 U.S.C. Sec. 1397aa",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/admincode/title12/agency5/chapter195/section70/"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Virginia WIC CHIP Adjunct Eligibility - FAMIS Enrollment Bypasses Income Test",
+      "notes": "Virginia WIC program regulations (12VAC5-195) extend adjunct WIC income eligibility to households with an active FAMIS (Family Access to Medical Insurance Security) Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Only FAMIS enrollees at the $2.00 co-pay level are adjunctively eligible (12VAC5-195-70 A); other FAMIS enrollees need an income screen. Quote: \"The state agency also allows Family Access to Medical Insurance Security Plan (FAMIS) and a $2.00 co-pay level to be used in determining adjunctive financial eligibility.\" (https://law.lis.virginia.gov/admincode/title12/agency5/chapter195/section70/). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/wic.json",
+      "locator": "record 8, id fr_va_wic_chip_adjunct_eligibility"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 405 (fr_va_wic_chip_adjunct_eligibility)"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nm-medicaid-children",
+  "former_ids": [
+    "ontology.nm_medicaid_children"
+  ],
+  "title": "New Mexico Medicaid covers children under 19 with family income up to 240% FPL; children 0-5 qualify up to 305% FPL",
+  "statement": "New Mexico Medicaid covers children under 19 with family income up to 240% FPL; children 0-5 qualify up to 305% FPL",
+  "program": "medicaid",
+  "jurisdiction": "NM",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "fpl_240_percent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_nm_child_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "magi_income"
+                        },
+                        {
+                          "fact": "fpl_240_percent"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_nm_child_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NMAC 8.200.400.9; 42 CFR 435.118",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Mexico Medicaid covers children under 19 with family income up to 240% FPL; children 0-5 qualify up to 305% FPL",
+      "notes": "New Mexico Medicaid covers children under 19 with family income up to 240% FPL; children 0-5 qualify up to 305% FPL Decides: medicaid_nm_child_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 0-5: 300%; 6-18: 240% (305 equals 300 plus 5% disregard, 240 has no disregard). Quote: \"State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: New Mexico | 300% | 300% | 240% | N/A | 250% | N/A | 37%($) | 133%\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 114, id ontology.nm_medicaid_children"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 258 (nm_medicaid_children)"
+    }
+  ]
+}

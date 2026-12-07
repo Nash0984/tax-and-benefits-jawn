@@ -1,0 +1,97 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-snap-expedited-service-compound",
+  "former_ids": [
+    "fr_fed_snap_expedited_service_compound"
+  ],
+  "title": "SNAP Expedited Service - Low Income + Minimal Liquid Resources -> 7-Day Issuance (7 CFR 273.2(i)(1))",
+  "statement": "SNAP Expedited Service - Low Income + Minimal Liquid Resources -> 7-Day Issuance (7 CFR 273.2(i)(1))",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "expeditedServiceGranted",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "grossIncomeBelowExpedited",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liquidResourcesBelowExpedited",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "grossIncomeBelowExpedited"
+                    },
+                    {
+                      "fact": "liquidResourcesBelowExpedited"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "expeditedServiceGranted"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2(i)(1)(i); 7 U.S.C. Sec. 2020(e)(9)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)(1)(i)",
+          "quote": "(i) Households with less than $150 in monthly gross income, as computed in Sec. 273.10 provided their liquid resources (i.e., cash on hand, checking or savings accounts, savings certificates, and lump sum payments as specified in Sec. 273.9(c)(8)) do not exceed $100;",
+          "quote_sha256": "05ad156bfc6cb157a67509b606997e74f27e79a3effa1b02f22c18283c14b25f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SNAP Expedited Service - Low Income + Minimal Liquid Resources -> 7-Day Issuance (7 CFR 273.2(i)(1))",
+      "notes": "Expedited SNAP service (benefits issued within 7 calendar days) is mandatory when the household meets both: (1) monthly gross income is less than $150 (grossIncomeBelowExpedited - Hybrid Gateway sets this boolean when monthlyGrossIncomeCents < 15000); and (2) liquid resources (cash, checking/savings accounts) total $100 or less (liquidResourcesBelowExpedited - set when liquidResourcesCents <= 10000). Both conditions must be satisfied simultaneously; either condition alone is insufficient to trigger the 7-day mandate. When expeditedServiceGranted is asserted, the case must bypass the standard 30-day eligibility timeline. Exercises compound-antecedent implication: (=> (and condA condB) consequent). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 26, id fr_fed_snap_expedited_service_compound"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 96 (fr_fed_snap_expedited_service_compound)"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-phl-uesf-income-175fpl",
+  "former_ids": [
+    "fr_phl_uesf_income_175fpl"
+  ],
+  "title": "PHL UESF - 175% FPL Income Test OR Categorical Eligibility (UESF Operating Agreement; 52 Pa. Code Sec. 56)",
+  "statement": "PHL UESF - 175% FPL Income Test OR Categorical Eligibility (UESF Operating Agreement; 52 Pa. Code Sec. 56)",
+  "program": "philadelphia-utility-emergency-services-fund",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fplMonthlyCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "grossMonthlyIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "receivesSnapTanfSsi",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "receivesSnapTanfSsi"
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "grossMonthlyIncomeCents"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    175,
+                    {
+                      "fact": "fplMonthlyCents"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "UESF Operating Agreement (PECO/PGW/PURA); 52 Pa. Code Sec. 56.1 et seq.",
+          "role": "sets",
+          "url": "https://uesfacts.org/our-programs/utility-grant-program/"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PHL UESF - 175% FPL Income Test OR Categorical Eligibility (UESF Operating Agreement; 52 Pa. Code Sec. 56)",
+      "notes": "Utility Emergency Services Fund (UESF): household is income-eligible if gross monthly income does not exceed 175% of the federal poverty level, OR if the household is categorically eligible via receipt of SNAP, TANF, or SSI (receivesSnapTanfSsi = true). Z3 disjunction: (or receivesSnapTanfSsi (<= (* 100 grossMonthlyIncomeCents) (* 175 fplMonthlyCents))). Cross-multiplication form (ADR-006) used for the income branch. UESF is administered under the PECO/PGW/PURA operating agreement; 52 Pa. Code Sec. 56.1 governs the utility shutoff protections underpinning the program. Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% FPL for PECO grants, 300% FPL for PWD grants; no SNAP/TANF/SSI categorical path stated. Quote: \"To be eligible for a utility grant, your total household income must be at or below 150% percent for Peco assistance and 300% percent of the current federal poverty guidelines for PWD assistance.\" (https://uesfacts.org/our-programs/utility-grant-program/). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-utility-emergency-services-fund.json",
+      "locator": "record 0, id fr_phl_uesf_income_175fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 323 (fr_phl_uesf_income_175fpl)"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.param.resource-limit",
+  "former_ids": [
+    "snap.param.resource_limit"
+  ],
+  "title": "Resource limit, households without an elderly or disabled member",
+  "statement": "Resource limit, households without an elderly or disabled member",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "limit": "min",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 300000,
+      "legal_basis": [
+        {
+          "citation": "FNA SNAP COLA FY 2027, Maximum Allotments and Deductions, Table 5; 7 U.S.C. 2014(g)(1)",
+          "role": "sets",
+          "quote": "Table 5. Maximum Asset Limits Household with at least one member age 60+ or disabled All other households $4,750 $3,000",
+          "quote_sha256": "93cda4441e341325735576099315c0aa6c9d848cb9c880784ad3c655029f9dc5"
+        },
+        {
+          "citation": "FNA SNAP COLA page, FY 2027",
+          "role": "changes",
+          "role_detail": "adds_or_changes_requirement",
+          "document_id": "fna-snap-cola-fy2027",
+          "document_type": "notice",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "SNAP Cost-of-Living Adjustment (COLA) Information, FY 2027 standards, allotments and deductions changes the requirement recorded in this rule",
+          "url": "https://www.fna.usda.gov/snap/allotment/cola",
+          "document_sha256": "f14a7126bc5ec41dbb543fdb453ed88c5ef88b8017807f776f1529133b5e6e4a"
+        },
+        {
+          "citation": "7 U.S.C. 2014",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2014",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "Sets the base $2,000 limit and the annual inflation adjustment rounded down to the nearest $250",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2014",
+          "document_sha256": "f25793de5dca558d9f67f0ab71e4fabe14f3412160d7c13ed758dcbd57d31f9a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Resource limit, households without an elderly or disabled member",
+      "notes": "Fiscal year 2027 only. Earlier years need the FNS COLA notices for those years, which are not stored."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 25, id snap.param.resource_limit"
+    }
+  ]
+}

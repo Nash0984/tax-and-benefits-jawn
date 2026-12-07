@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-phl-bsrp-income-ami80",
+  "former_ids": [
+    "fr_phl_bsrp_income_ami80"
+  ],
+  "title": "PHL BSRP - 80% AMI Income Test (Philadelphia Code Sec. 9-1703; 24 CFR Sec. 570)",
+  "statement": "PHL BSRP - 80% AMI Income Test (Philadelphia Code Sec. 9-1703; 24 CFR Sec. 570)",
+  "program": "philadelphia-basic-systems-repair-program",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ami100PctCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "grossAnnualIncomeCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "grossAnnualIncomeCents"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                80,
+                {
+                  "fact": "ami100PctCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Code Sec. 9-1703; 24 CFR Sec. 570.208(a)(3)",
+          "role": "sets",
+          "url": "https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PHL BSRP - 80% AMI Income Test (Philadelphia Code Sec. 9-1703; 24 CFR Sec. 570)",
+      "notes": "Basic Systems Repair Program (BSRP): gross household income must not exceed 80% of the HUD Area Median Income (AMI) for the Philadelphia MSA. Cross-multiplication form: 100 * grossAnnualIncomeCents <= 80 * ami100PctCents. Both values are integer cents (ADR-006). HUD publishes updated AMI limits annually (typically April). The 80% AMI threshold is a CDBG low-moderate income targeting requirement per 24 CFR Sec. 570.208(a)(3). Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: BSRP limit is 100% AMI ($85,900 for 1 person, $122,700 for 4). Quote: \"Basic Systems Repair Program, Philly First Home Program, Turn the Key Program (100% AMI), | $85,900 | $98,200 | $110,500 | $122,700 | $132,600 | $142,400 | $152,200 | $162,000 | $9,800\" (https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-basic-systems-repair-program.json",
+      "locator": "record 0, id fr_phl_bsrp_income_ami80"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 312 (fr_phl_bsrp_income_ami80)"
+    }
+  ]
+}

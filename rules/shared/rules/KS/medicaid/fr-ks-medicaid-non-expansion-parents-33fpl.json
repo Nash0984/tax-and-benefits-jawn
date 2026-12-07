@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ks-medicaid-non-expansion-parents-33fpl",
+  "former_ids": [
+    "fr_ks_medicaid_non_expansion_parents_33fpl"
+  ],
+  "title": "Kansas KanCare Medicaid - Non-Expansion; Parents Income Test (33% FPL; K.S.A. Sec. 39-709; 42 CFR 435.110)",
+  "statement": "Kansas KanCare Medicaid - Non-Expansion; Parents Income Test (33% FPL; K.S.A. Sec. 39-709; 42 CFR 435.110)",
+  "program": "medicaid",
+  "jurisdiction": "KS",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "magiIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                33,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "K.S.A. Sec. 39-709; K.A.R. 30-6-27; 42 CFR 435.110; 42 U.S.C. Sec. 1396a",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "|Kansas |166% |149% |133% |250% |166% |N/A |33% |No |",
+          "quote_sha256": "690bcc9f202f5d06b684ca44b0a79868fb4eb410a6b6d48d73c453c57d7fcf91"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Kansas KanCare Medicaid - Non-Expansion; Parents Income Test (33% FPL; K.S.A. Sec. 39-709; 42 CFR 435.110)",
+      "notes": "Kansas has NOT adopted ACA Medicaid expansion (42 U.S.C. Sec. 1396a(a)(10)(A)(i)(VIII)). KanCare (managed care Medicaid) covers parents with dependent children at approximately 33% of the Federal Poverty Level MAGI - one of the lowest parent thresholds nationally. Childless adults are generally ineligible for full Medicaid benefits absent a disability. Children are covered at higher thresholds via KanCare CHIP (<=206% FPL under K.S.A. Sec. 38-2001 and 42 U.S.C. Sec. 1397bb(b)(1)). This axiom encodes the binding adult-parent income ceiling; confirmed by seedProgramParameters Medicaid state parameters (KS: 33% FPL). Integer cross-multiply per ADR-006: 100 x magiIncome <= 33 x federalPovertyLevel. Workbook source file: ks.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 15, id fr_ks_medicaid_non_expansion_parents_33fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 159 (fr_ks_medicaid_non_expansion_parents_33fpl)"
+    }
+  ]
+}

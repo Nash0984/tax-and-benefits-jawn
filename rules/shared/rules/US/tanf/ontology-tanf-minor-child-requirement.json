@@ -1,0 +1,97 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-minor-child-requirement",
+  "former_ids": [
+    "ontology.tanf_minor_child_requirement"
+  ],
+  "title": "TANF assistance shall be provided only to families that include a minor child or a pregnant woman",
+  "statement": "TANF assistance shall be provided only to families that include a minor child or a pregnant woman",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "has_minor_child",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_pregnant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_family_composition_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "has_minor_child"
+                    },
+                    {
+                      "fact": "is_pregnant"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_family_composition_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 608",
+          "role": "sets",
+          "url": "https://www.ssa.gov/OP_Home/ssact/title04/0408.htm",
+          "quote": "A State to which a grant is made under section 403 shall not use any part of the grant to provide assistance to a family unless the family includes a minor child who resides with the family (consistent with paragraph (10)) or a pregnant individual.",
+          "quote_sha256": "6f896bc14f2749ac5c8d82ed278b119683db4d9193236ba01cd5bff85f53c10f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TANF assistance shall be provided only to families that include a minor child or a pregnant woman",
+      "notes": "TANF assistance shall be provided only to families that include a minor child or a pregnant woman Decides: tanf_family_composition_eligible. Modality: obligation; domain: household_composition. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 163, id ontology.tanf_minor_child_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 43 (tanf_minor_child_requirement)"
+    }
+  ]
+}

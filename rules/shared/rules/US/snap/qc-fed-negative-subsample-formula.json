@@ -1,0 +1,72 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.fed.negative-subsample-formula",
+  "former_ids": [
+    "qc.fed.negative_subsample_formula"
+  ],
+  "title": "Federal negative-case validation subsample: 160 at N 5,000 and over; n' = .0188 N + 65.7 for 501 to 4,999; 75 under 500",
+  "statement": "Federal negative-case validation subsample: 160 at N 5,000 and over; n' = .0188 N + 65.7 for 501 to 4,999; 75 under 500",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": {
+        "slope": 0.0188,
+        "intercept": 65.7,
+        "minN": 501,
+        "maxN": 4999,
+        "cap": 160,
+        "capFrom": 5000,
+        "floor": 75
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.3(d)(3)(i)",
+          "role": "sets",
+          "quote": "501 to 4,999 n′ = .0188 N + 65.7",
+          "quote_sha256": "abfd7cab20df98d7ba060c67496ad66483a01efcc52ece17b4e932f4b5f01c14"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Federal negative-case validation subsample: 160 at N 5,000 and over; n' = .0188 N + 65.7 for 501 to 4,999; 75 under 500",
+      "notes": "Regulation leaves N = 500 unaddressed (gap between 'Under 500' and '501 to'); implement as the floor and flag for FNS clarification."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-procedure.json",
+      "locator": "record 46, id qc.fed.negative_subsample_formula"
+    }
+  ]
+}

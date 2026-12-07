@@ -1,0 +1,56 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.fiscal-year-config.fy2026.medicaid-expansionfplpercent.us",
+  "former_ids": [
+    "workbook.fiscal_year_config.fy2026.medicaid_expansionfplpercent.us"
+  ],
+  "title": "medicaid_expansionFPLPercent FY2026",
+  "statement": "medicaid_expansionFPLPercent FY2026",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": 138,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27, row 3, column medicaid_expansionFPLPercent (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.119"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "medicaid_expansionFPLPercent FY2026",
+      "notes": "Source note: FPL: 2025 HHS Poverty Guidelines (90 FR 8824); SSI FBR: 2.8% COLA eff Jan 1 2026 -- RESOLVES prior stale-value finding (was recorded as hardcoded at FY2025 967/1450, correct FY2026 994/1491 confirmed here). Workbook source file: federalBenefitTables.ts. Proof task, 2026-12-06: supports, quoting \"(5) Have household income that is at or below 133 percent FPL for the applicable family size.\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 317, id workbook.fiscal_year_config.fy2026.medicaid_expansionfplpercent.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Fiscal Year Configs FY25 27",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_fiscal_year_configs_fy25_27",
+      "locator": "row 3, column medicaid_expansionFPLPercent"
+    }
+  ]
+}

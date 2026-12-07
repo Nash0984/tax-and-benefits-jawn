@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-az-tanf-income-gross",
+  "former_ids": [
+    "fr_az_tanf_income_gross"
+  ],
+  "title": "Arizona EMPOWER - Gross Income Test Against Payment Standard (A.R.S. Sec. 46-292)",
+  "statement": "Arizona EMPOWER - Gross Income Test Against Payment Standard (A.R.S. Sec. 46-292)",
+  "program": "tanf",
+  "jurisdiction": "AZ",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "A.R.S. Sec. 46-292; A.R.S. Sec. 46-297; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Arizona EMPOWER - Gross Income Test Against Payment Standard (A.R.S. Sec. 46-292)",
+      "notes": "Arizona EMPOWER gross monthly income must not exceed the eligibility threshold for the household size, stored as maxGrossIncome in tanf_income_limits (jurisdictionCode=AZ). Source: AZ DES EMPOWER (A.R.S. Sec. 46-292), confirmed via az.db101.org. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Countable income (after $90 + 30% earned income disregard, A.R.S. 46-292(P)(1)) <= payment standard (A1 $347 / A2 $218 for 3); also family countable income <= 100% FPL.. Quote: \"When it is determined that a family is needy, the countable income of the assistance unit residing in the family may not exceed the applicable payment standard in order for the assistance unit to be eligible for Cash Assistance.\" (https://des.az.gov/services/child-and-family/cash-assistance/cash-assistance-ca-income-eligibility-guidelines). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 157, id fr_az_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 542 (fr_az_tanf_income_gross)"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-emergency-aid-residency",
+  "former_ids": [
+    "fr_chi_emergency_aid_residency"
+  ],
+  "title": "CHI Emergency Aid - Chicago Residency Requirement (MCC Sec. 2-50-040)",
+  "statement": "CHI Emergency Aid - Chicago Residency Requirement (MCC Sec. 2-50-040)",
+  "program": "chicago-emergency-aid",
+  "jurisdiction": "CHI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "isChicagoResident",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "isChicagoResident"
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCC Sec. 2-50-040",
+          "role": "sets",
+          "url": "https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html",
+          "quote": "You live in the City of Chicago",
+          "quote_sha256": "9b7a8e497cd8e99220a4caff164ef9fa3bf0766b1880cbcac527d4dc982644d0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CHI Emergency Aid - Chicago Residency Requirement (MCC Sec. 2-50-040)",
+      "notes": "DFSS Emergency Assistance: the applicant must be a current City of Chicago resident (isChicagoResident = true). Emergency funds are city-appropriated and restricted to Chicago residents experiencing an acute crisis. Administered under the Commissioner Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chicago-emergency-aid.json",
+      "locator": "record 0, id fr_chi_emergency_aid_residency"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 27 (fr_chi_emergency_aid_residency)"
+    }
+  ]
+}

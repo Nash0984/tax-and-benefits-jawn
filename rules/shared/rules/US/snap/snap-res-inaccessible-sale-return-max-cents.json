@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.res.inaccessible-sale-return-max-cents",
+  "former_ids": [
+    "snap.res.inaccessible_sale_return_max_cents"
+  ],
+  "title": "A resource is excluded when selling it would yield no more than this significant return",
+  "statement": "A resource is excluded when selling it would yield no more than this significant return",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 150000,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.8(e)(18)",
+          "role": "sets",
+          "quote": "“Significant return” means any return, after estimating costs of sale or disposition, and taking into account the ownership interest of the household, that the State agency determines are more than $1,500",
+          "quote_sha256": "88d51e48e26f551995a26578f386e1cee8240a891f07376bf4713c4ebc9e2b14"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "A resource is excluded when selling it would yield no more than this significant return",
+      "notes": "Does not apply to stocks, bonds and negotiable financial instruments. Also applies to vehicles (273.8(e)(3)(i)(G))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 63, id snap.res.inaccessible_sale_return_max_cents"
+    }
+  ]
+}

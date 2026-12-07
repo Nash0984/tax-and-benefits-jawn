@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.chip-income-limit.fpl-pct.phl",
+  "former_ids": [
+    "workbook.chip_income_limit.fpl_pct.phl"
+  ],
+  "title": "PHL CHIP income limit (% FPL)",
+  "statement": "PHL CHIP income limit (% FPL)",
+  "program": "chip",
+  "jurisdiction": "PHL",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 319,
+      "legal_basis": [
+        {
+          "citation": "Pennsylvania CHIP - DHS CHIP Income Guidelines eff. Mar 1 2025 (319% FPL, applies statewide including Philadelphia)",
+          "role": "sets",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PHL CHIP income limit (% FPL)",
+      "notes": "notes: Philadelphia (PHL) uses Pennsylvania statewide CHIP limit (319% FPL, Mar 2025). Workbook source file: seedChipIncomeLimits.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 314% FPL separate CHIP upper limit (319% only with the 5-point MAGI disregard). Quote: \"Pennsylvania 215 - 157 - 133 119-133 314 - 215\" (https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-35.-Medicaid-and-CHIP-Income-Eligibility-Levels-as-a-Percentage-of-the-Federal-Poverty-Level-for-Children-and-Pregnant-Women-by-State-2025.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chip.json",
+      "locator": "record 27, id workbook.chip_income_limit.fpl_pct.phl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CHIP Income Limits",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_chip_income_limits",
+      "locator": "row 15, column fplPercent"
+    }
+  ]
+}

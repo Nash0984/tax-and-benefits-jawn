@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-md-ohep-60smi-md-program",
+  "former_ids": [
+    "fr_md_ohep_60smi_md_program"
+  ],
+  "title": "MD OHEP Income Test - 60% SMI (COMAR 07.01.10.07) [Z3 gateway path]",
+  "statement": "MD OHEP Income Test - 60% SMI (COMAR 07.01.10.07) [Z3 gateway path]",
+  "program": "liheap",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "grossIncomeCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smiMonthlyCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "grossIncomeCents"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "smiMonthlyCents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "COMAR 07.01.10.07; 42 U.S.C. Sec. 8624",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "MD OHEP Income Test - 60% SMI (COMAR 07.01.10.07) [Z3 gateway path]",
+      "notes": "Maryland Office of Home Energy Programs (OHEP/LIHEAP): household gross income must not exceed 60% of the CY2025 State Median Income (SMI) for the household size. This axiom is keyed on programCode=MD_OHEP for the NeuroSymbolicHybridGateway Z3 routing path (ADR-010). Identical policy rule to fr_md_ohep_60smi (programCode=LIHEAP); the programCode differs only by routing convention. Cross-multiplication: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Authority: COMAR 07.01.10.07; PA DHS LIHEAP State Plan CY2025; 42 U.S.C. Sec. 8624. Workbook source file: md-programs.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 200% FPL for households of 1-10 (MEAP and EUSP, FY27); 60% SMI applies to MEAP only for households of 11+. Quote: \"FY27 OHEP Income Guidelines EUSP and MEAP Guidelines - 200% FPL ... 200 degrees /t the Federal Poverty Level exceeds 60% of state med income for households of 11 or more. Therefore ME eligibility for households of 11 or more is determim based on 60% State Median Income below.\" (http://dhs.maryland.gov/documents/OHEP/FY27-OHEP-Income-Guidelines.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 17, id fr_md_ohep_60smi_md_program"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 224 (fr_md_ohep_60smi_md_program)"
+    }
+  ]
+}

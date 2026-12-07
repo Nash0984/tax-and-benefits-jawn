@@ -1,0 +1,115 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-medicaid-work-req-exemption-4001",
+  "former_ids": [
+    "fr_fed_medicaid_work_req_exemption_4001"
+  ],
+  "title": "Medicaid Work Requirement - Five Categorical Exemptions (H.R. 1 Sec.4001, 42 U.S.C. Sec.1396o-1(b))",
+  "statement": "Medicaid Work Requirement - Five Categorical Exemptions (H.R. 1 Sec.4001, 42 U.S.C. Sec.1396o-1(b))",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "caretakerChildUnder6",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "disabilityVerified",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "fullTimeStudent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "isPregnant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaidWorkRequirementExempt",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicallyFrail",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "isPregnant"
+                    },
+                    {
+                      "fact": "disabilityVerified"
+                    },
+                    {
+                      "fact": "fullTimeStudent"
+                    },
+                    {
+                      "fact": "caretakerChildUnder6"
+                    },
+                    {
+                      "fact": "medicallyFrail"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaidWorkRequirementExempt"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec.1396o-1(b) as amended; P.L. 119-21 Sec.4001; 42 CFR 435.603; 42 CFR 440.315",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Medicaid Work Requirement - Five Categorical Exemptions (H.R. 1 Sec.4001, 42 U.S.C. Sec.1396o-1(b))",
+      "notes": "An individual is exempt from the Sec.4001 Medicaid 80-hour/month community engagement requirement when ANY one of five federally-defined conditions holds: (1) isPregnant - pregnancy (any trimester, including 60-day postpartum window); (2) disabilityVerified - certified physical or mental disability (SSI/SSDI-linked or state-certified via qualifying medical documentation); (3) fullTimeStudent - enrolled full-time in an accredited educational institution; (4) caretakerChildUnder6 - primary caretaker of a dependent child under age 6; (5) medicallyFrail - certified medically frail by a qualified clinician per 42 CFR 440.315. When any exemption applies, medicaidWorkRequirementExempt is asserted true and the 80-hour floor (fr_fed_medicaid_work_req_4001) is not applied. Z3 pattern: compound-antecedent disjunction (=> (or isPregnant disabilityVerified fullTimeStudent caretakerChildUnder6 medicallyFrail) medicaidWorkRequirementExempt). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Caretaker exclusion covers a dependent child 13 and under (or a disabled individual); education is a compliance activity at half-time enrollment, not an exclusion; statute adds Indians, totally disabled veterans, SNAP/TANF work-compliant, SUD treatment, inmates, postpartum. Quote: \"who is the parent, guardian, caretaker relative, or family caregiver (as defined in section 2 of the RAISE Family Caregivers Act) of a dependent child 13 years of age and under or a disabled individual;\" (https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 9, id fr_fed_medicaid_work_req_exemption_4001"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 83 (fr_fed_medicaid_work_req_exemption_4001)"
+    }
+  ]
+}

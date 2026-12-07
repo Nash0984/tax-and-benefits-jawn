@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.qc.liability.base-error-rate-pct",
+  "former_ids": [
+    "snap.qc.liability.base_error_rate_pct"
+  ],
+  "title": "QC liability: error rate floor subtracted from the state rate",
+  "statement": "QC liability: error rate floor subtracted from the state rate",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "value": 6,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(d) (Cornell LII mirror, read 2026-10-10: https://www.law.cornell.edu/cfr/text/7/275.23); 7 USC 2025(c)(1)(C) (Cornell LII, https://www.law.cornell.edu/uscode/text/7/2025)",
+          "role": "sets",
+          "quote": "the difference between the State agency's payment error rate and 6 percent",
+          "quote_sha256": "21991db2514ec7cd9a5a409242133dfff33cfd621ea72391ce2b123d9065e1de"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System states the requirement recorded in this rule (QC liability: error rate floor subtracted from the state rate)",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "QC liability: error rate floor subtracted from the state rate",
+      "notes": "Amount = value of all allotments issued x (state PER - 6%) x 10%. Pre-2025 sanction framework (7 USC 2025(c)); separate from the P.L. 119-21 state cost-share."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 2, id snap.qc.liability.base_error_rate_pct"
+    }
+  ]
+}

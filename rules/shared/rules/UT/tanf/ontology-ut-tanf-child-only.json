@@ -1,0 +1,107 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ut-tanf-child-only",
+  "former_ids": [
+    "ontology.ut_tanf_child_only"
+  ],
+  "title": "Utah FEP child-only cases provide benefits to children when the parent or caretaker relative is not included in the assistance unit due to SSI receipt or non-parent caretaker status",
+  "statement": "Utah FEP child-only cases provide benefits to children when the parent or caretaker relative is not included in the assistance unit due to SSI receipt or non-parent caretaker status",
+  "program": "tanf",
+  "jurisdiction": "UT",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "caretaker_included_in_unit",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "child_members",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_ut_child_only_case",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "caretaker_included_in_unit"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "child_members"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_ut_child_only_case"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Utah Admin Code R986-200-201; 42 USC 608(a)(1)",
+          "role": "sets",
+          "url": "https://jobs.utah.gov/department/092126tanf.pdf",
+          "quote": "The Family Employment Program began applying a 36-month lifetime limit January 1, 1997 to all families receiving cash assistance from the program with the following three exceptions: Specified relative families where the specified relative is not included in the Family Employment Program cash assistance payment. Families where all parents residing in the home are SSI participants.",
+          "quote_sha256": "f62f0bf96dafc7d625a86216c3a91455af8b8923e5370d41151399fbae9cb54d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Utah FEP child-only cases provide benefits to children when the parent or caretaker relative is not included in the assistance unit due to SSI receipt or non-parent caretaker status",
+      "notes": "Utah FEP child-only cases provide benefits to children when the parent or caretaker relative is not included in the assistance unit due to SSI receipt or non-parent caretaker status Decides: tanf_ut_child_only_case. Modality: permission; domain: household_composition. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 185, id ontology.ut_tanf_child_only"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 164 (ut_tanf_child_only)"
+    }
+  ]
+}

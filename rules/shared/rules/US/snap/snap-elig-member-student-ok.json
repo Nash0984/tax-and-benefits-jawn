@@ -1,0 +1,174 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.elig.member.student-ok",
+  "former_ids": [
+    "snap.elig.member.student_ok"
+  ],
+  "title": "Higher-education student is eligible or exempt",
+  "statement": "Higher-education student is eligible or exempt",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "m.age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.employed_20_hours_or_work_study",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.enrolled_half_time_higher_ed",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.enrolled_through_work_incentive_program",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.not_physically_mentally_fit",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.parent_of_child_6_to_11_without_child_care",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.parent_of_child_under_6",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.placed_in_school_by_qualifying_program",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.receives_tanf",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "m.single_parent_full_time_student_child_under_12",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "m.enrolled_half_time_higher_ed"
+                }
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "m.age"
+                },
+                18
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "m.age"
+                },
+                50
+              ]
+            },
+            {
+              "fact": "m.not_physically_mentally_fit"
+            },
+            {
+              "fact": "m.placed_in_school_by_qualifying_program"
+            },
+            {
+              "fact": "m.employed_20_hours_or_work_study"
+            },
+            {
+              "fact": "m.parent_of_child_under_6"
+            },
+            {
+              "fact": "m.parent_of_child_6_to_11_without_child_care"
+            },
+            {
+              "fact": "m.receives_tanf"
+            },
+            {
+              "fact": "m.enrolled_through_work_incentive_program"
+            },
+            {
+              "fact": "m.single_parent_full_time_student_child_under_12"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 U.S.C. 2015(e); 7 CFR 273.5",
+          "role": "sets",
+          "quote": "if the individual is enrolled at least half-time in an institution of higher education, unless the individual",
+          "quote_sha256": "622a1eb7076448d85e01b11b88d05b56acd8c4e2a6dad1e2885999c223f3a19b"
+        },
+        {
+          "citation": "7 U.S.C. 2015",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "usc-7-2015",
+          "document_type": "statute",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 U.S.C. 2015, Eligibility disqualifications sets the requirement recorded in this rule",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+          "document_sha256": "f7fdf210a04d340ec21c906329818aad60c4b5f829270c94e6661297774fd17a"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Higher-education student is eligible or exempt",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation. The student exemptions listed are those in 7 U.S.C. 2015(e)(1)-(8). Facts are true when the exemption applies."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 7, id snap.elig.member.student_ok"
+    }
+  ]
+}

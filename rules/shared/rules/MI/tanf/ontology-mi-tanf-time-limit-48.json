@@ -1,0 +1,105 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.mi-tanf-time-limit-48",
+  "former_ids": [
+    "ontology.mi_tanf_time_limit_48"
+  ],
+  "title": "Michigan imposes a 48-month state time limit for FIP cash assistance within any 120-month period; the federal 60-month lifetime limit also applies",
+  "statement": "Michigan imposes a 48-month state time limit for FIP cash assistance within any 120-month period; the federal 60-month lifetime limit also applies",
+  "program": "tanf",
+  "jurisdiction": "MI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fip_months_in_window",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_mi_time_limit_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "total_months",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "fip_months_in_window"
+                        },
+                        48
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "total_months"
+                        },
+                        60
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_mi_time_limit_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mich Admin Code R 400.3117; 42 USC 608(a)(7)",
+          "role": "sets",
+          "url": "https://www.michigan.gov/mdhhs/assistance-programs/cash/fip"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Michigan imposes a 48-month state time limit for FIP cash assistance within any 120-month period; the federal 60-month lifetime limit also applies",
+      "notes": "Michigan imposes a 48-month state time limit for FIP cash assistance within any 120-month period; the federal 60-month lifetime limit also applies Decides: tanf_mi_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 60 months since April 1, 2025. Quote: \"Effective April 1, 2025, the maximum number of months an adult recipient can receive cash assistance under the Family Independence Program (FIP) will increase from 48 months to 60 months.\" (https://www.michigan.gov/mdhhs/assistance-programs/cash/fip). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 192, id ontology.mi_tanf_time_limit_48"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 171 (mi_tanf_time_limit_48)"
+    }
+  ]
+}

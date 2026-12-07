@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.title-ivd-transfer-excluded",
+  "former_ids": [
+    "snap.income.title_ivd_transfer_excluded"
+  ],
+  "title": "Child support received by TANF recipients that must be transferred to the IV-D agency to maintain TANF eligibility is not income",
+  "statement": "Child support received by TANF recipients that must be transferred to the IV-D agency to maintain TANF eligibility is not income",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanf_child_support_must_transfer",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "tanf_child_support_must_transfer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(b)(5)(ii)",
+          "role": "sets",
+          "quote": "Child support payments received by TANF recipients which must be transferred to the agency administering title IV-D",
+          "quote_sha256": "9792df1ff614c134f19d16a3dc35e80b42471485b858d0596cc1a34f73e61ae1"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Child support received by TANF recipients that must be transferred to the IV-D agency to maintain TANF eligibility is not income",
+      "notes": "Start date: the earliest date proven by a stored source; see the citation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 165, id snap.income.title_ivd_transfer_excluded"
+    }
+  ]
+}

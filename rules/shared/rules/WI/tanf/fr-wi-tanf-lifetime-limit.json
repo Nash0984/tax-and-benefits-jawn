@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-wi-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_wi_tanf_lifetime_limit"
+  ],
+  "title": "Wisconsin Works - 60-Month Federal Lifetime Limit (Wis. Stat. Sec. 49.141)",
+  "statement": "Wisconsin Works - 60-Month Federal Lifetime Limit (Wis. Stat. Sec. 49.141)",
+  "program": "tanf",
+  "jurisdiction": "WI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Wis. Stat. Sec. 49.141; Wis. Admin. Code DWD Sec. 12.20; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/document/statutes/49.145"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Wisconsin Works - 60-Month Federal Lifetime Limit (Wis. Stat. Sec. 49.141)",
+      "notes": "Wisconsin Works (W-2) countable months must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1)). Wisconsin does not impose a shorter state-funded time limit beyond the 60-month ceiling. Workbook source file: wi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 48 months (Wis. Stat. 49.145(2)(n)1.). Quote: \"1. Except as provided in subd. 4., beginning on the date on which the individual has attained the age of 18, the total number of months in which the individual or any adult member of the individual's Wisconsin Works group has participated in, or has received benefits under, any of the following or a\" (https://docs.legis.wisconsin.gov/document/statutes/49.145). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 69, id fr_wi_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 392 (fr_wi_tanf_lifetime_limit)"
+    }
+  ]
+}

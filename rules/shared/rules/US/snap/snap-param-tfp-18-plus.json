@@ -1,0 +1,67 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.param.tfp-18-plus",
+  "former_ids": [
+    "snap.param.tfp_18_plus"
+  ],
+  "title": "Maximum allotment for a household of 18 or more",
+  "description": "FNS-380 line 32",
+  "statement": "FNS-380 line 32",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 388700,
+      "legal_basis": [
+        {
+          "citation": "SNAP FY 2027 COLA information, Food and Nutrition Administration (eff. 2026-10-01 through 2027-09-30)",
+          "role": "sets",
+          "url": "https://www.fna.usda.gov/snap/allotment/cola",
+          "quote": "18+ $3,887 $4,965 $6,331 $7,705 $5,729 $6,289 $4,997",
+          "quote_sha256": "3b8aeb028bb6b93662aaf3af34c4d395824835c6c0df8a874dfbe593910ce3a0"
+        },
+        {
+          "citation": "FNA SNAP COLA page, FY 2027",
+          "role": "changes",
+          "role_detail": "adds_or_changes_requirement",
+          "document_id": "fna-snap-cola-fy2027",
+          "document_type": "notice",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, approved 2026-12-05; Claude Sonnet 5.5 read the stored copy on 2026-10-25",
+          "role_note": "SNAP Cost-of-Living Adjustment (COLA) Information, FY 2027 standards, allotments and deductions publishes the figure recorded in this rule (Maximum allotment for a household of 18 or more)",
+          "url": "https://www.fna.usda.gov/snap/allotment/cola",
+          "document_sha256": "f14a7126bc5ec41dbb543fdb453ed88c5ef88b8017807f776f1529133b5e6e4a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-05; checked against official FY 2027 FNA table",
+        "verified_at": "2026-11-10"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-12-05; checked against official FY 2027 FNA table",
+        "at": "2026-11-10",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Maximum allotment for a household of 18 or more",
+      "notes": "Figure for the 48 contiguous states and DC, the first column of the 18+ row on the FNA COLA page. A household of 18 or more gets this flat amount; sizes 9 to 17 add $225 a person (snap.param.tfp_addl). Tier 2 until a person signs it off: only a person's check makes it tier 0."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 12, id snap.param.tfp_18_plus"
+    }
+  ]
+}

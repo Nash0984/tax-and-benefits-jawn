@@ -1,0 +1,94 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.abawd.work-requirement-met",
+  "former_ids": [
+    "snap.abawd.work_requirement_met"
+  ],
+  "title": "ABAWD fulfills the work requirement: 20 hours a week averaged monthly (80 hours a month) by work, a work program, a combination, or a workfare program",
+  "statement": "ABAWD fulfills the work requirement: 20 hours a week averaged monthly (80 hours a month) by work, a work program, a combination, or a workfare program",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "abawd_combined_work_and_program_hours_month",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "abawd_complying_with_workfare",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "abawd_combined_work_and_program_hours_month"
+                },
+                {
+                  "ref": "snap.abawd.hours_per_month"
+                }
+              ]
+            },
+            {
+              "fact": "abawd_complying_with_workfare"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.24(a)(1)",
+          "role": "sets",
+          "quote": "Working 20 hours per week, averaged monthly; for purposes of this provision, 20 hours a week averaged monthly means 80 hours a month",
+          "quote_sha256": "2b655a07c67d20d8454db316b76355d46b83bd3dbbb5ca73262cce3cf9b04124"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "ABAWD fulfills the work requirement: 20 hours a week averaged monthly (80 hours a month) by work, a work program, a combination, or a workfare program",
+      "notes": "Work includes paid work, in-kind work and unpaid work verified under State standards. Work programs: WIOA title I, Trade Act section 236, qualifying E&T (job search under half the requirement), veterans programs of DOL or VA, and workforce partnerships. Workfare under 273.7(m) or a comparable program."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 119, id snap.abawd.work_requirement_met"
+    }
+  ]
+}

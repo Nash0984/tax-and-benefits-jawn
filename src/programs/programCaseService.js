@@ -12,10 +12,13 @@ import { appendAudit } from '../audit/auditLog.js';
 import { createProgramCaseLifecycle, programRequests } from './programCaseLifecycle.js';
 import { createProgramCaseRenewals } from './programCaseRenewals.js';
 import { createProgramNoticeAppealService } from './programNoticeAppeals.js';
+import { createSharedPolicyService } from '../rules/shared/service.js';
 
 export function createProgramCaseService({ db, agencyId, agencyStateCode, referenceStore, environment, providerRegistry, providerSettings,
   personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy, partnerRules, access }) {
   const portfolio = loadPortfolioCatalog();
+  const sharedRules = createSharedPolicyService({ db, agencyId, clock,
+    requireProgram: (program, user) => access.requireProgram(program, user) });
   const catalog = {
     ...portfolio,
     get: (id) => snapInterviewPolicy && id === snapInterviewPolicy.packageValue.id ? snapInterviewPolicy.packageValue : portfolio.get(id),
@@ -123,6 +126,8 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     return row;
   }
   return {
+    listSharedRules: sharedRules.list, readSharedRule: sharedRules.read,
+    evaluateSharedRules: sharedRules.evaluate, readSharedRuleTest: sharedRules.history,
     recordMcpAction: (tool, args, user, status, code = null) => appendAudit(db, { actor: staffActor(user),
       event: `mcp.operation_${status}`, at: store.now(), details: { tool, argumentsHash: evidenceHash(args), code } }),
     policyList: policies.list, policyStage: policies.stage, policyTest: policies.test, policyActivate: policies.activate,

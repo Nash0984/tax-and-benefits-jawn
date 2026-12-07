@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.liheap-income-limit",
+  "former_ids": [
+    "ontology.liheap_income_limit"
+  ],
+  "title": "LIHEAP household income shall not exceed the greater of 150% FPL or 60% of state median income",
+  "statement": "LIHEAP household income shall not exceed the greater of 150% FPL or 60% of state median income",
+  "program": "liheap",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_150_percent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "liheap_income_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "smi_60_percent",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_income"
+                        },
+                        {
+                          "fact": "fpl_150_percent"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "gross_income"
+                        },
+                        {
+                          "fact": "smi_60_percent"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "liheap_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 USC 8624(b)(2)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s8624",
+          "quote": "(B) households with incomes which do not exceed the greater of - (i) an amount equal to 150 percent of the poverty level for such State; or (ii) an amount equal to 60 percent of the State median income;",
+          "quote_sha256": "5c969e3e2c82ada4badafd563ccf8484252f1cb29712750c0c497bbccd44e1a4"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "LIHEAP household income shall not exceed the greater of 150% FPL or 60% of state median income",
+      "notes": "LIHEAP household income shall not exceed the greater of 150% FPL or 60% of state median income Decides: liheap_income_eligible. Modality: obligation; domain: income. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 30, id ontology.liheap_income_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 70 (liheap_income_limit)"
+    }
+  ]
+}

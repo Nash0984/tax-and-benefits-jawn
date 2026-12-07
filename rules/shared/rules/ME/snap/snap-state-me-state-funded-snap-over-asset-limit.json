@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.me.state-funded-snap-over-asset-limit",
+  "former_ids": [
+    "snap.state.me.state_funded_snap_over_asset_limit"
+  ],
+  "title": "Maine: households that fail only the asset limit are eligible for State-funded SNAP",
+  "statement": "Maine: households that fail only the asset limit are eligible for State-funded SNAP",
+  "program": "snap",
+  "jurisdiction": "ME",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2020-01-01"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "10-144 CMR ch. 301 s. 333-1 (Maximum Allowable Assets), para. D",
+          "role": "sets",
+          "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+          "quote": "Households that do not qualify as Categorically Eligible Households and would be eligible for federally funded SNAP except that their countable assets exceed the limit are eligible for state funded SNAP.",
+          "quote_sha256": "c241c1b7a2604dab1d9e744c961724c513937f2890d6c05687761482f8b851fb"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 301 (filing 2026-217)",
+          "role": "changes",
+          "role_detail": "adds_or_changes_requirement",
+          "document_id": "me-snap-ch301-2026-217",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+          "role_note": "Maine pays for the benefit from State money when the only barrier is the federal asset limit",
+          "url": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c301-2026-217-AMD.docx",
+          "document_sha256": "6d8cfd7414d5cd54c195be9e20de4ca3678c4d51f6241d2af282655a17cc61c5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Maine: households that fail only the asset limit are eligible for State-funded SNAP",
+      "notes": "START DATE APPROXIMATE (2020-01-01), not proven: set by instruction as a plausible past date from a round date chosen by Graham's instruction; nothing in the stored text dates the paragraph. Replace it when the real adoption date is found. Authority: STATE-ONLY (State-funded benefit outside federal SNAP). The federal asset limits and the federal rules for a federally funded case do not change; only who pays does. Federal QC covers the federally funded caseload, so a State-funded case should not be in the federal QC universe: needs a check against how the case file marks funding.  Effective date is the date of the stored chapter text (amended 2026-10-10, filing 2026-217); the chapter does not date each section, so the provision may be older. "
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-me.json",
+      "locator": "record 16, id snap.state.me.state_funded_snap_over_asset_limit"
+    }
+  ]
+}

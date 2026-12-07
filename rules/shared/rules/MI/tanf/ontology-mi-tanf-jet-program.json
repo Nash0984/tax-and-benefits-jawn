@@ -1,0 +1,81 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.mi-tanf-jet-program",
+  "former_ids": [
+    "ontology.mi_tanf_jet_program"
+  ],
+  "title": "Michigan Jobs, Education, and Training (JET) program is mandatory for FIP recipients; provides employment services, job search assistance, education, and training to help families achieve self-suffici",
+  "statement": "Michigan Jobs, Education, and Training (JET) program is mandatory for FIP recipients; provides employment services, job search assistance, education, and training to help families achieve self-suffici",
+  "program": "tanf",
+  "jurisdiction": "MI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "jet_participation",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_mi_jet_compliant",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "jet_participation"
+                }
+              ]
+            },
+            {
+              "fact": "tanf_mi_jet_compliant"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mich Admin Code R 400.3120; 42 USC 607(d)",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/230A.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Michigan Jobs, Education, and Training (JET) program is mandatory for FIP recipients; provides employment services, job search assistance, education, and training to help families achieve self-suffici",
+      "notes": "Michigan Jobs, Education, and Training (JET) program is mandatory for FIP recipients; provides employment services, job search assistance, education, and training to help families achieve self-sufficiency Decides: tanf_mi_jet_compliant. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: JET was replaced by PATH (Partnership. Accountability. Training. Hope.) on January 1, 2013; participation in PATH is mandatory. Quote: \"Federal and state laws require each work eligible individual (WEI) in the FIP group to participate in Partnership. Accountability. Training. Hope. (PATH) or other employment-related activity unless temporarily deferred\" (https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/230A.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 195, id ontology.mi_tanf_jet_program"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 174 (mi_tanf_jet_program)"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-wa-tanf-sanction-partial",
+  "former_ids": [
+    "fr_wa_tanf_sanction_partial"
+  ],
+  "title": "Washington WorkFirst - Partial Sanction: Non-Compliant Adult Share Removed (WAC 388-310-1700)",
+  "statement": "Washington WorkFirst - Partial Sanction: Non-Compliant Adult Share Removed (WAC 388-310-1700)",
+  "program": "tanf",
+  "jurisdiction": "WA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "workFirstAdultShareCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workFirstSanctionApplied",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workFirstSanctionApplied"
+                },
+                0
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "workFirstAdultShareCents"
+                },
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "WAC 388-310-1700; WAC 388-478-0020; RCW 74.08A.010; 42 USC 607(e)(1); 45 CFR 261.54",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-310-1600"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Washington WorkFirst - Partial Sanction: Non-Compliant Adult Share Removed (WAC 388-310-1700)",
+      "notes": "Washington WorkFirst removes the non-compliant adult from the assistance unit when WorkFirst participation requirements are violated without good cause (WAC 388-310-1700). Children in the household continue to receive a child-only WorkFirst grant. Z3 encodes: workFirstSanctionApplied = 1 -> workFirstAdultShareCents must be 0. When workFirstSanctionApplied = 0 the adult share may be any positive amount. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedCaNyPaWaZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Grant reduced by one person's share or 40%, whichever is more, after two months of noncompliance; case may close after 10 months in sanction (WAC 388-310-1600(7)).. Quote: \"(a) You will receive a grant reduction sanction penalty following two months of noncompliance; (b) Your grant is reduced by one person's share or 40%, whichever is more;\" (https://app.leg.wa.gov/wac/default.aspx?cite=388-310-1600). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 89, id fr_wa_tanf_sanction_partial"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 432 (fr_wa_tanf_sanction_partial)"
+    }
+  ]
+}

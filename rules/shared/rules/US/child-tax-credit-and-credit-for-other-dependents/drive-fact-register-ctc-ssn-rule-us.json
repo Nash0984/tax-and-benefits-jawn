@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.ctc-ssn-rule.us",
+  "former_ids": [
+    "drive.fact_register.ctc_ssn_rule.us"
+  ],
+  "title": "CTC SSN rule",
+  "statement": "CTC SSN rule",
+  "program": "child-tax-credit-and-credit-for-other-dependents",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "status": "active",
+      "value": "SSN for taxpayer (one spouse if joint) and each child, issued before return due date",
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 24(h)(7)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "(7) Social security number required.--(A) In general.--No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year--(i) the taxpayer's social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child. ... but only if the social security number is issued-- ... (ii) before the due date for such return.",
+          "quote_sha256": "360f30a73b717c4cac7267000c15c5e2b32ce1a31c1925c903380287bbccca1a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CTC SSN rule",
+      "notes": "P.L. 119-21 sec. 70104(b). Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: U.S. Code title 26."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-tax-credit-and-credit-for-other-dependents.json",
+      "locator": "record 7, id drive.fact_register.ctc_ssn_rule.us"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 952"
+    }
+  ]
+}

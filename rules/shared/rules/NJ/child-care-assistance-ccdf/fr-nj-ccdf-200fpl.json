@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-nj-ccdf-200fpl",
+  "former_ids": [
+    "fr_nj_ccdf_200fpl"
+  ],
+  "title": "NJ CCDF Income Test - 200% FPL @needs-research (N.J.A.C. 10:15)",
+  "statement": "NJ CCDF Income Test - 200% FPL @needs-research (N.J.A.C. 10:15)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "NJ",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                200,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.J.A.C. 10:15; NJ DHS CCDF State Plan FY2024-2025 @needs-research; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf",
+          "quote": "The data in Table 1 is based on FY 2025-2027 State CCDF Plans submitted to the Office of Child Care in 2024. ... Table 1. Initial Income eligibility limit in dollars and as percentage of State Median Income (SMI) ... New Jersey | 42% | $4,303 | 40% | $5,200 |",
+          "quote_sha256": "3d4850324e3c0cb724ce3060d910b58c85196c9f986ec1af25b3679114f3aa1e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "NJ CCDF Income Test - 200% FPL @needs-research (N.J.A.C. 10:15)",
+      "notes": "New Jersey Child Care Assistance (CCDF): household gross monthly income estimated at not exceeding 200% of the Federal Poverty Level for the household size. @needs-research - verify against direct NJ DHS CCDF State Plan FY2024-2025 before production use. This axiom provides L1 SCREEN-level coverage; full Z3 adapter pending. 100 x monthlyGrossIncome <= 200 x federalPovertyLevel (ADR-006 integer cross-multiply). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 18, id fr_nj_ccdf_200fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 189 (fr_nj_ccdf_200fpl)"
+    }
+  ]
+}

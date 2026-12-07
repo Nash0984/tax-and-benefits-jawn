@@ -1,0 +1,89 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-ievs-discrepancy-threshold",
+  "former_ids": [
+    "fr_fed_ievs_discrepancy_threshold"
+  ],
+  "title": "IEVS Income Discrepancy Threshold - FR_IEVS_DISCREPANCY_THRESHOLD",
+  "statement": "IEVS Income Discrepancy Threshold - FR_IEVS_DISCREPANCY_THRESHOLD",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "discrepancyCents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "discrepancyPct",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "discrepancyPct"
+                },
+                1000
+              ]
+            },
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "discrepancyCents"
+                },
+                10000
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. Sec. 1320b-7; 7 CFR 272.8; 7 CFR 273.12(c)(1); 42 CFR 435.940; 45 CFR 205.56",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.12"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "IEVS Income Discrepancy Threshold - FR_IEVS_DISCREPANCY_THRESHOLD",
+      "notes": "Federal IEVS cross-match discrepancy threshold per 42 U.S.C. Sec. 1320b-7 and 7 CFR 272.8. Adverse action is required when the IEVS-verified income discrepancy exceeds the jurisdiction-configurable threshold (default 10.00%, encoded as 1000 per ADR-006) AND exceeds the $100/month absolute materiality floor (10_000 cents, 7 CFR 273.12(c)(1)). Cross-match sources: SSA wages, IRS unearned income, UC benefits, state wage records, and new hire registry (42 U.S.C. Sec. 1320b-7(a)(1)-(4)). Applies federally to SNAP, TANF, Medicaid, and OHEP across all jurisdictions. Due process: adverse action triggers 10-day advance notice (7 CFR 273.12(c)(3)) and fair hearing rights (7 CFR 273.15; Goldberg v. Kelly, 397 U.S. 254). Implementation: ievsCrossMatch.adapter.ts, routes: /api/ievs/cross-match. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 7 CFR 272.8 and 273.2(f)(9) set no percent or dollar discrepancy threshold for IEVS action; $100 is a household change-reporting threshold in 273.12(a) (FY2026 FNS memo: $125), not an adverse-action floor.. Quote: \"(A) A change of more than $100 in the amount of unearned income, except changes relating to public assistance (PA) or general assistance (GA) in project areas in which GA and SNAP cases are jointly processed.\" (https://www.ecfr.gov/current/title-7/section-273.12). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 31, id fr_fed_ievs_discrepancy_threshold"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 138 (fr_fed_ievs_discrepancy_threshold)"
+    }
+  ]
+}

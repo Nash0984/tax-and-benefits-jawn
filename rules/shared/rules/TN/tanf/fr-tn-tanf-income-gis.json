@@ -1,0 +1,79 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tn-tanf-income-gis",
+  "former_ids": [
+    "fr_tn_tanf_income_gis"
+  ],
+  "title": "Tennessee Families First - Gross Income Standard (GIS) Test (T.C.A. Sec. 71-3-154)",
+  "statement": "Tennessee Families First - Gross Income Standard (GIS) Test (T.C.A. Sec. 71-3-154)",
+  "program": "tanf",
+  "jurisdiction": "TN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "T.C.A. Sec. 71-3-154; T.C.A. Sec. 71-3-124; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://www.tn.gov/humanservices/for-families/families-first-tanf/families-first-eligibility-information.html",
+          "quote": "Families First applicants must pass two income tests ... the Families First Gross Income Standard and a net income test called the Consolidated Need Standard.",
+          "quote_sha256": "803a38e8ab26a40b6d772e4e883da39c612f96ed4e058e8f373c6dab5c198115"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Tennessee Families First - Gross Income Standard (GIS) Test (T.C.A. Sec. 71-3-154)",
+      "notes": "Tennessee Families First gross monthly income must not exceed the Gross Income Standard (GIS) for the household size, stored as maxGrossIncome in tanf_income_limits (jurisdictionCode=TN). Source: TN DHS Families First Income Standards and Allotments PDF (FF Gross column, eff. 7/1/2021). Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 155, id fr_tn_tanf_income_gis"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 538 (fr_tn_tanf_income_gis)"
+    }
+  ]
+}

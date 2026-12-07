@@ -1,0 +1,88 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-or-tanf-income-60fpl",
+  "former_ids": [
+    "fr_or_tanf_income_60fpl"
+  ],
+  "title": "Oregon Works - Income Screen (~60% FPL; OAR 461-135-0070)",
+  "statement": "Oregon Works - Income Screen (~60% FPL; OAR 461-135-0070)",
+  "program": "tanf",
+  "jurisdiction": "OR",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                60,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ORS 412.006; OAR 461-135-0070; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://ch461rules.odhs.oregon.gov/rules/461-155-0030.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Oregon Works - Income Screen (~60% FPL; OAR 461-135-0070)",
+      "notes": "Oregon Works (TANF) income ceiling: gross monthly income must not exceed approximately 60% of the Federal Poverty Level per the Oregon DHS benefit need standard (OAR 461-135-0070). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 60 x federalPovertyLevel. Workbook source file: or.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: OAR 461-155-0030: countable income limit $616/month for 3 (about 28% of 2025 FPL); adjusted income limit $485; payment standard $506; exit limit increase $1,012 for working families.. Quote: \"(2) The Countable Income Limit Standards in this section apply to all individuals applying for or receiving REF or TANF benefits who are not eligible for the Exit Limit Increase (ELI) Standards in section (3) of this rule. (a) For each need group (see OAR 461-110-0630) containing an adult, the follo\" (https://ch461rules.odhs.oregon.gov/rules/461-155-0030.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 55, id fr_or_tanf_income_60fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 292 (fr_or_tanf_income_60fpl)"
+    }
+  ]
+}

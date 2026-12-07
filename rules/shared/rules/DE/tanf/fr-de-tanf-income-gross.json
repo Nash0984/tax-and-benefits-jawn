@@ -1,0 +1,76 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-de-tanf-income-gross",
+  "former_ids": [
+    "fr_de_tanf_income_gross"
+  ],
+  "title": "Delaware TANF - Gross Income Test Against Payment Standard (31 Del. C. Sec. 508)",
+  "statement": "Delaware TANF - Gross Income Test Against Payment Standard (31 Del. C. Sec. 508)",
+  "program": "tanf",
+  "jurisdiction": "DE",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "monthlyGrossIncome"
+            },
+            {
+              "fact": "tanfPaymentStandard"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "31 Del. C. Sec. 508; 45 CFR 260.30",
+          "role": "sets",
+          "url": "https://dhss.delaware.gov/dss/homepage-2/temporary-assistance-for-needy-families-tanf/"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Delaware TANF - Gross Income Test Against Payment Standard (31 Del. C. Sec. 508)",
+      "notes": "Delaware TANF gross monthly income must not exceed the payment standard for the household size, stored in tanf_income_limits (jurisdictionCode=DE). Source: DE DHSS DSS TANF Policy Manual; income limit 17% FPL - most restrictive tier. Integer direct comparison per ADR-006: monthlyGrossIncome <= tanfPaymentStandard. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Gross income limit is separate and higher ($3,160 for 3); only applicant net income (after deductions) is capped at the payment amount ($405 for 3).. Quote: \"| Number of People in the Budget Group | Maximum Gross Monthly Income | Recipient Maximum Net Monthly Income | Applicant Maximum Net Monthly Income | Payment Amount | ... | 3 | $3,160 | $1,708 | $405 | $405 | ... We subtract $90 for work expenses, up to $200 for child care expenses, and the first $5\" (https://dhss.delaware.gov/dss/homepage-2/temporary-assistance-for-needy-families-tanf/). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 149, id fr_de_tanf_income_gross"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 526 (fr_de_tanf_income_gross)"
+    }
+  ]
+}

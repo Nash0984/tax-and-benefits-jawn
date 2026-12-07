@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ia-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_ia_tanf_lifetime_limit"
+  ],
+  "title": "Iowa FIP - 60-Month Federal Lifetime Limit (Iowa Code Sec. 239B.2; 45 CFR 264.0(b)(1))",
+  "statement": "Iowa FIP - 60-Month Federal Lifetime Limit (Iowa Code Sec. 239B.2; 45 CFR 264.0(b)(1))",
+  "program": "tanf",
+  "jurisdiction": "IA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Iowa Code Sec. 239B.2; Iowa Admin. Code r. 441-41; 45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)",
+          "role": "sets",
+          "url": "https://www.legis.iowa.gov/docs/iac/rule/06-10-2026.441.41.30.pdf",
+          "quote": "41.30(1) Sixty-month limit. Assistance will not be provided to an FIP applicant or recipient family that includes an adult who has received assistance for 60 calendar months under FIP or under any program in another state that is funded by the federal Temporary Assistance for Needy Families (TANF) block grant unless the applicant or recipient family is eligible for a hardship as defined in subrule 41.30(3).",
+          "quote_sha256": "67fd74f6825f001bb7303ee09cc4690c5fe09110829e212163d4a3608355f7d6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Iowa FIP - 60-Month Federal Lifetime Limit (Iowa Code Sec. 239B.2; 45 CFR 264.0(b)(1))",
+      "notes": "Iowa Family Investment Program (FIP) countable months of TANF-funded assistance must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)). Iowa Code Sec. 239B.2 governs FIP eligibility and work requirements. Iowa does not impose a shorter state-specific time limit beyond the federal 60-month ceiling. Months of safety-net-only assistance (e.g., child-only grants) may not count toward the federal limit under state policy. Workbook source file: ia.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 21, id fr_ia_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 152 (fr_ia_tanf_lifetime_limit)"
+    }
+  ]
+}

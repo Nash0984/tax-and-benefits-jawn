@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.me-tanf-60-month-limit",
+  "former_ids": [
+    "ontology.me_tanf_60_month_limit"
+  ],
+  "title": "Maine ASPIRE TANF conforms to the federal 60-month lifetime limit; Maine does not impose a shorter state time limit.",
+  "statement": "Maine ASPIRE TANF conforms to the federal 60-month lifetime limit; Maine does not impose a shorter state time limit.",
+  "program": "tanf",
+  "jurisdiction": "ME",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "meAspireCountableMonths",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_me_time_limit_met",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "meAspireCountableMonths"
+                    },
+                    60
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_me_time_limit_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "22 M.R.S. Sec. 3769; 42 U.S.C. Sec. 608(a)(7)",
+          "role": "sets",
+          "url": "https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2025-04/ASPIRE%2029P%20Rule%20Pages%20(TC).pdf",
+          "quote": "Summary : Under federal and state law, most families can receive TANF cash assistance for a maximum of 60 months in their lifetime.",
+          "quote_sha256": "5171000fdcd317f3c1c843c04d74d868a3b74aae4d786eb2c5358bd3827b498a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Maine ASPIRE TANF conforms to the federal 60-month lifetime limit; Maine does not impose a shorter state time limit.",
+      "notes": "Maine ASPIRE TANF conforms to the federal 60-month lifetime limit; Maine does not impose a shorter state time limit. Decides: tanf_me_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 285, id ontology.me_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 430 (me_tanf_60_month_limit)"
+    }
+  ]
+}

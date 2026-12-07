@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.interest.rate-basis",
+  "former_ids": [
+    "qc.interest.rate_basis"
+  ],
+  "title": "Interest rate basis: average bond-equivalent of weekly 90-day Treasury bill auction rates over the accrual period; simple interest; billed quarterly",
+  "statement": "Interest rate basis: average bond-equivalent of weekly 90-day Treasury bill auction rates over the accrual period; simple interest; billed quarterly",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "value": "avg_weekly_90day_tbill_bond_equivalent_simple_interest_quarterly_billing",
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(j)(3)",
+          "role": "sets",
+          "quote": "computed at a rate determined by the Secretary based on the average of the bond equivalent of the weekly 90-day Treasury bill auction rates during the period such interest accrues",
+          "quote_sha256": "18f27d5912cd17829a5a9d6d7bff5ac3999b10b31a92dbea0bd59fb1589ec605"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Interest rate basis: average bond-equivalent of weekly 90-day Treasury bill auction rates over the accrual period; simple interest; billed quarterly",
+      "notes": "Secretary uses the 365-day investment rate in simple interest. The rate is a time series from Treasury data, not a constant. A State paying early and later winning gets a refund with interest from the date received until returned ((j)(2))."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 42, id qc.interest.rate_basis"
+    }
+  ]
+}

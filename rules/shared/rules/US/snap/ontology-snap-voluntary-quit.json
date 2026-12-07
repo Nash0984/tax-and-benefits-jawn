@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.snap-voluntary-quit",
+  "former_ids": [
+    "ontology.snap_voluntary_quit"
+  ],
+  "title": "Any work-eligible individual who voluntarily quits a job without good cause or reduces work effort below 30 hours per week shall be disqualified",
+  "statement": "Any work-eligible individual who voluntarily quits a job without good cause or reduces work effort below 30 hours per week shall be disqualified",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "good_cause",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_voluntary_quit_disqualified",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "voluntary_quit",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "voluntary_quit"
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "good_cause"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_voluntary_quit_disqualified"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.7(j)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.7#p-273.7(j)(2)",
+          "quote": "(2) Individual ineligibility. An individual is ineligible to participate in SNAP if, in a period established by the State agency between 30 and 60 day before applying for SNAP benefits or at any time thereafter, the individual: (i) Voluntarily and without good cause quits a job of 30 hours a week or more; or (ii) Reduces his or her work effort voluntarily and without good cause and, after the reduction, is working less than 30 hours per week.",
+          "quote_sha256": "ed254a26ea37118ff119119cf05b4f3e9ac00fc3f575ebd6c27a507f7477ba3d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Any work-eligible individual who voluntarily quits a job without good cause or reduces work effort below 30 hours per week shall be disqualified",
+      "notes": "Any work-eligible individual who voluntarily quits a job without good cause or reduces work effort below 30 hours per week shall be disqualified Decides: snap_voluntary_quit_disqualified. Modality: prohibition; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 163, id ontology.snap_voluntary_quit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 22 (snap_voluntary_quit)"
+    }
+  ]
+}

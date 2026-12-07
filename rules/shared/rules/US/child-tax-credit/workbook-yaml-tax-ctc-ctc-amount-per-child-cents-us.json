@@ -1,0 +1,95 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.yaml.tax-ctc-ctc-amount-per-child-cents.us",
+  "former_ids": [
+    "workbook.yaml.tax_ctc_ctc_amount_per_child_cents.us"
+  ],
+  "title": "TAX_CTC: ctc_amount_per_child_cents",
+  "statement": "TAX_CTC: ctc_amount_per_child_cents",
+  "program": "child-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2018-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "active",
+      "value": 200000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. Sec. 24",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TAX_CTC: ctc_amount_per_child_cents",
+      "notes": "End date set from primary sources (V-008): $2,200 starts with tax year 2025. Labeled approved in source but no evidence (Q-010). Proof task, 2026-12-06: supports, quoting \"Subsection (a) shall be applied by substituting \"$2,200\" for \"$1,000\". ... \"The amendments made by this section ... shall apply to taxable years beginning after December 31, 2024.\"\"; the quote does not show the stored figure, so the rule keeps its evidence tier."
+    },
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": 220000,
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. Sec. 24(h)(2); P.L. 119-21 Sec. 70104",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s24",
+          "quote": "Subsection (a) shall be applied by substituting \"$2,200\" for \"$1,000\". ... \"The amendments made by this section ... shall apply to taxable years beginning after December 31, 2024.\"",
+          "quote_sha256": "6ae732426443ad1213c9f5af9b4250617fe359f524bd4bf322ed542079883236"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TAX_CTC: ctc_amount_per_child_cents",
+      "notes": "Start date corrected from 2026-01-01 (V-008). Indexed for taxable years beginning after 2025 (26 U.S.C. 24(i)(2)); the 2026 amount was not confirmed here. Labeled approved in source but no evidence (Q-010)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-tax-credit.json",
+      "locator": "record 35, id workbook.yaml.tax_ctc_ctc_amount_per_child_cents.us"
+    },
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-tax-credit.json",
+      "locator": "record 39, id workbook.yaml.tax_ctc_ctc_amount_per_child_cents.us"
+    },
+    {
+      "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+      "path": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+      "locator": "row 6 (us.tax_ctc.ctc_amount_per_child_cents)"
+    },
+    {
+      "repository": "jawn-business-rules-workbook.xlsx, sheet parameters",
+      "path": "jawn_business_rules_workbook_xlsx_sheet_parameters",
+      "locator": "row 10 (us.tax_ctc.ctc_amount_per_child_cents)"
+    }
+  ]
+}

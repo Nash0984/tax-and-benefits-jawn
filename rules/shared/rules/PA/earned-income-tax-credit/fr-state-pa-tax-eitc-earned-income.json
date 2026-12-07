@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-state-pa-tax-eitc-earned-income",
+  "former_ids": [
+    "fr_state_pa_tax_eitc_earned_income"
+  ],
+  "title": "Pennsylvania EITC - Positive Earned Income (72 P.S. Sec. 7308)",
+  "statement": "Pennsylvania EITC - Positive Earned Income (72 P.S. Sec. 7308)",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earnedIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "gt",
+          "args": [
+            {
+              "fact": "earnedIncome"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "72 P.S. Sec. 7308",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit",
+          "quote": "You may qualify if you: Have earned income in Pennsylvania; Qualify for the federal EITC; File both your federal Form 1040 and PA-40 state tax return",
+          "quote_sha256": "b857226bb4f9a943fdcc4eeddc8206111fad2a96e19eeb05b6ce6c9f21c9fba8"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania EITC - Positive Earned Income (72 P.S. Sec. 7308)",
+      "notes": "Pennsylvania Earned Income Tax Credit: 15% of the federal EITC amount, nonrefundable. Filer must have at least $1 of qualifying earned income under IRC Sec. 32 and must be eligible for the federal EITC. Credit reduces PA personal income tax liability; excess credit is not refunded (72 P.S. Sec. 7308). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 16, id fr_state_pa_tax_eitc_earned_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 364 (fr_state_pa_tax_eitc_earned_income)"
+    }
+  ]
+}

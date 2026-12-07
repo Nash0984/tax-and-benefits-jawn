@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.res.eitc-any-level-exclusion-months",
+  "former_ids": [
+    "snap.res.eitc_any_level_exclusion_months"
+  ],
+  "title": "Any Federal, State or local EITC is excluded for this many months if the household was in SNAP when received and participates continuously",
+  "statement": "Any Federal, State or local EITC is excluded for this many months if the household was in SNAP when received and participates continuously",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "months",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 12,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.8(e)(12)(ii)",
+          "role": "sets",
+          "quote": "shall be excluded for 12 months, provided the household was participating in SNAP at the time of receipt",
+          "quote_sha256": "15c8378acb4530c64732319dd63a27377e71c2c0a8145732d8d00735d4cab385"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Any Federal, State or local EITC is excluded for this many months if the household was in SNAP when received and participates continuously",
+      "notes": "A break of one month or less for administrative reasons, such as a late recertification or missing monthly report, does not count as nonparticipation."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 61, id snap.res.eitc_any_level_exclusion_months"
+    }
+  ]
+}

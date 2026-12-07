@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-va-ccdf-85smi",
+  "former_ids": [
+    "fr_va_ccdf_85smi"
+  ],
+  "title": "VA CCDF Income Test - 85% State Median Income (22 VAC 40-880)",
+  "statement": "VA CCDF Income Test - 85% State Median Income (22 VAC 40-880)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "VA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "stateMedianIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                85,
+                {
+                  "fact": "stateMedianIncome"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "22 VAC 40-880; Va. Code Ann. Sec. 63.2-1509; VA DSS CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://law.lis.virginia.gov/admincode/title8/agency20/chapter790/section40/",
+          "quote": "3. At initial eligibility determination, income eligibility shall be determined by measuring the family's countable income and size against the percentage of the federal poverty guidelines for the family's locality. The family's income cannot exceed 85% of the state median income.",
+          "quote_sha256": "ffd2951c44639f9900ed255c06551eb47295bfcf1c3ed6f0c94f7d57045b4530"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "VA CCDF Income Test - 85% State Median Income (22 VAC 40-880)",
+      "notes": "Virginia Child Care Subsidy Program (CCDF): household gross monthly income must not exceed 85% of the CY2025 Virginia State Median Income (SMI) for the household size. Virginia uses the federal ceiling (85% SMI per 45 CFR 98.20). Virginia SMI is approximately 19% above the national CCDF baseline (see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_VA). The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 85 x stateMedianIncome. Activity requirement: employment, job search, education, or training (22 VAC 40-880-70). Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 3, id fr_va_ccdf_85smi"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 174 (fr_va_ccdf_85smi)"
+    }
+  ]
+}

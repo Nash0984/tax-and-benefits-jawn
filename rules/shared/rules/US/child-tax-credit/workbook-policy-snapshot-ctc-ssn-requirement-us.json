@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.policy-snapshot.ctc-ssn-requirement.us",
+  "former_ids": [
+    "workbook.policy_snapshot.ctc_ssn_requirement.us"
+  ],
+  "title": "CTC-SSN-REQUIREMENT: childHasSSN eq",
+  "statement": "CTC-SSN-REQUIREMENT: childHasSSN eq",
+  "program": "child-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": "childHasSSN eq",
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. Sec. 24(h)(7)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year-- ... (ii) the social security number of such qualifying child.",
+          "quote_sha256": "67cd1fd7eecd6f0fb0011f1dadac64156e90fb7976f0e36eee5a537cbcda9e65"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CTC-SSN-REQUIREMENT: childHasSSN eq",
+      "notes": "The source row names the field and the comparison but not the amount."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-tax-credit.json",
+      "locator": "record 15, id workbook.policy_snapshot.ctc_ssn_requirement.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Policy Snapshot Rules",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_pre_m_policy_snapshot_rules",
+      "locator": "row 26"
+    }
+  ]
+}

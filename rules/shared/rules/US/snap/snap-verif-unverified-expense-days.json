@@ -1,0 +1,64 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.verif.unverified-expense-days",
+  "former_ids": [
+    "snap.verif.unverified_expense_days"
+  ],
+  "title": "Expense not verified within this many days of the application date is dropped from the deduction for the eligibility and benefit determination",
+  "statement": "Expense not verified within this many days of the application date is dropped from the deduction for the eligibility and benefit determination",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "days",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 30,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.2",
+          "role": "sets",
+          "quote": "If the expense cannot be verified within 30 days of the date of application, the State agency shall determine the household's eligibility and benefit level without providing a deduction of the unverified expense.",
+          "quote_sha256": "7b39f33c344b757d6cd2f465d189bff1333f3cc39e7afaf056fe3cdb7b7d3904"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Expense not verified within this many days of the application date is dropped from the deduction for the eligibility and benefit determination",
+      "notes": "If the State failed to give the household sufficient time (at least 10 days) the household is entitled to restoration of benefits back to the month of application. A standard utility allowance is used when actual utility costs cannot be verified in 30 days and the household is entitled to the standard. Pinpoint paragraph not confirmed; section-level cite."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-procedure.json",
+      "locator": "record 138, id snap.verif.unverified_expense_days"
+    }
+  ]
+}

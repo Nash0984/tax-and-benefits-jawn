@@ -1,0 +1,75 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.continuation",
+  "former_ids": [
+    "medicaid.qc.renewal.continuation"
+  ],
+  "title": "Medicaid coverage while a pre-action hearing is pending",
+  "statement": "Medicaid coverage while a pre-action hearing is pending",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "coverage_continued",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-11-26"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "coverage_continued"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 431.230(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-431.230",
+          "quote": "the agency may not terminate or reduce services until a decision is rendered after the hearing unless—",
+          "quote_sha256": "488ab1564f29141ac88eb450e9cdfaa6e8624acf9609c47c925592707d98cdd1"
+        },
+        {
+          "citation": "42 CFR § 431.230(a)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "42cfr431-230",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Requires continued services for the specified pre-action hearing path, with exceptions.",
+          "url": "https://www.ecfr.gov/current/title-42/section-431.230",
+          "document_sha256": "5090524a94924aa0a8c4e501cfb393c507d6b6f40fe0b43566df6cbc2d65a8b9"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Medicaid coverage while a pre-action hearing is pending",
+      "notes": "Run only for standard notice and a request before the effective date, when no exception applies. Not a check of reinstatement, fair hearing filing limits, or a hearing decision."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 6, id medicaid.qc.renewal.continuation"
+    }
+  ]
+}

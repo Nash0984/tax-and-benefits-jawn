@@ -1,0 +1,75 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.qc.renewal.role.hearing-official",
+  "former_ids": [
+    "medicaid.qc.renewal.role.hearing_official"
+  ],
+  "title": "Medicaid fair hearing conducted by an impartial official",
+  "statement": "Medicaid fair hearing conducted by an impartial official",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "independent_reviewer",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-06-03"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "fact": "independent_reviewer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 431.240(a)(3), June 3, 2024 edition",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-431.240",
+          "quote": "By one or more impartial officials or other individuals who have not been directly involved in the initial determination of the action in question.",
+          "quote_sha256": "900482ed3e69cf67c07b8f65bce3a48859551e3b50ce98ad672dfa86ef1f285a"
+        },
+        {
+          "citation": "42 CFR § 431.240(a)(3)",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "ecfr-431-240-2024-06-03",
+          "document_type": "regulation",
+          "retrieved_at": "2026-11-29",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
+          "role_note": "Requires an impartial hearing official without direct participation in the action under review.",
+          "url": "https://www.ecfr.gov/on/2024-06-03/title-42/section-431.240",
+          "document_sha256": "0dc4cf5e7c217a4612e0b7f2e40e586955989d00c2bb27fcbb3f5ffacb19c411"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-29",
+        "verified_at": "2026-11-29"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-29",
+        "at": "2026-11-29",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Medicaid fair hearing conducted by an impartial official",
+      "notes": "Checks independence only, not the hearing official’s appointment, delegation, hearing procedures, timing, or merits. This encoded edition starts June 3, 2024; the requirement predates that date."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/medicaid-chip-renewal.json",
+      "locator": "record 18, id medicaid.qc.renewal.role.hearing_official"
+    }
+  ]
+}

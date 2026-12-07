@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nm-tanf-time-limit-60",
+  "former_ids": [
+    "ontology.nm_tanf_time_limit_60"
+  ],
+  "title": "New Mexico follows the federal 60-month lifetime limit for NMW cash assistance; the state does not impose a shorter state-level time limit",
+  "statement": "New Mexico follows the federal 60-month lifetime limit for NMW cash assistance; the state does not impose a shorter state-level time limit",
+  "program": "tanf",
+  "jurisdiction": "NM",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanf_nm_time_limit_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "total_tanf_months",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "lt",
+                  "args": [
+                    {
+                      "fact": "total_tanf_months"
+                    },
+                    60
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_nm_time_limit_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NMAC 8.102.430.13; 42 USC 608(a)(7)",
+          "role": "sets",
+          "url": "https://www.srca.nm.gov/parts/title08/08.102.0410.html",
+          "quote": "(1) NMW/TANF cash assistance shall not be provided to or for an adult or a minor head of household for more than 60 months during the individual's lifetime.",
+          "quote_sha256": "04cc0971b649f637113e8d9b9cc8501c3b19cd50ddee7572af0a98dfd0467c33"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Mexico follows the federal 60-month lifetime limit for NMW cash assistance; the state does not impose a shorter state-level time limit",
+      "notes": "New Mexico follows the federal 60-month lifetime limit for NMW cash assistance; the state does not impose a shorter state-level time limit Decides: tanf_nm_time_limit_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 214, id ontology.nm_tanf_time_limit_60"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 263 (nm_tanf_time_limit_60)"
+    }
+  ]
+}

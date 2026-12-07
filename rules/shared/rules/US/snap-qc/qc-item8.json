@@ -1,0 +1,162 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.item8",
+  "former_ids": [
+    "qc.item8"
+  ],
+  "title": "Item 8 code",
+  "description": "1 correct, 2 overissuance, 3 underissuance, 4 ineligible",
+  "statement": "1 correct, 2 overissuance, 3 underissuance, 4 ineligible",
+  "program": "snap-qc",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "a_allot",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "a_elig",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "b_allot",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "b_elig",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "fact": "a_elig"
+                },
+                {
+                  "op": "not",
+                  "args": [
+                    {
+                      "fact": "b_elig"
+                    }
+                  ]
+                }
+              ]
+            },
+            4,
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "a_elig"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "b_elig"
+                    }
+                  ]
+                },
+                3,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "a_allot"
+                        },
+                        {
+                          "fact": "b_allot"
+                        }
+                      ]
+                    },
+                    2,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "lt",
+                          "args": [
+                            {
+                              "fact": "a_allot"
+                            },
+                            {
+                              "fact": "b_allot"
+                            }
+                          ]
+                        },
+                        3,
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380-1 (OMB 0584-0299), Item 8 (stored copy; see governing sources)",
+          "role": "sets",
+          "quote": "1 - Amount correct 2 - Overissuance 3 - Underissuance 4 - Ineligible for not meeting conditions of eligibility (gross/net income tests, resources, citizenship, ineligible ABAWD, etc.)",
+          "quote_sha256": "2f5aca5b6a0c278cb7ce1d0c09b7999e7b6ebf601101ebb8b896feed98f44405"
+        },
+        {
+          "citation": "FNS-380-1 (OMB 0584-0299)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fns-380-1-schedule",
+          "document_type": "manual",
+          "retrieved_at": "2026-10-10",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "FNS-380-1 Quality Control Review Schedule with instructions sets the procedure recorded in this rule (Item 8 code)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "93f611bd5d871dd2ed2d9552f5f5445b5fd6a7fa45eb26bbd7fb7c3ae3b9902e"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Item 8 code"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 64, id qc.item8"
+    }
+  ]
+}

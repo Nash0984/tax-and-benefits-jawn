@@ -1,0 +1,90 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.wy-tanf-60-month-limit",
+  "former_ids": [
+    "ontology.wy_tanf_60_month_limit"
+  ],
+  "title": "Wyoming TANF conforms to the federal 60-month lifetime limit; Wyoming does not impose a shorter state time limit.",
+  "statement": "Wyoming TANF conforms to the federal 60-month lifetime limit; Wyoming does not impose a shorter state time limit.",
+  "program": "tanf",
+  "jurisdiction": "WY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanf_wy_time_limit_met",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "wyTanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "wyTanfCountableMonths"
+                    },
+                    60
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_wy_time_limit_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "W.S. Sec. 42-2-103; 42 U.S.C. Sec. 608(a)(7)",
+          "role": "sets",
+          "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML",
+          "quote": "(j) When the assistance unit requests an additional year beyond the five (5) year benefit limit due to abandonment or desertion, they shall report the abandonment or desertion to law enforcement.",
+          "quote_sha256": "b69cc98d77970623394a2289e7282b0ee19c7e3f738eaaeb15198293a5793b75"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Wyoming TANF conforms to the federal 60-month lifetime limit; Wyoming does not impose a shorter state time limit.",
+      "notes": "Wyoming TANF conforms to the federal 60-month lifetime limit; Wyoming does not impose a shorter state time limit. Decides: tanf_wy_time_limit_met. Modality: prohibition; domain: time_limits. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 270, id ontology.wy_tanf_60_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 390 (wy_tanf_60_month_limit)"
+    }
+  ]
+}

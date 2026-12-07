@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-state-nm-tax-eitc-earned-income",
+  "former_ids": [
+    "fr_state_nm_tax_eitc_earned_income"
+  ],
+  "title": "New Mexico EITC - Positive Earned Income (NMSA Sec. 7-2-18.15)",
+  "statement": "New Mexico EITC - Positive Earned Income (NMSA Sec. 7-2-18.15)",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "NM",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earnedIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "gt",
+          "args": [
+            {
+              "fact": "earnedIncome"
+            },
+            0
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NMSA Sec. 7-2-18.15",
+          "role": "sets",
+          "url": "https://realfile.tax.newmexico.gov/Income%20Tax%20Act.pdf",
+          "quote": "A. A taxpayer who is a resident and who files an individual New Mexico income tax return may claim a credit in an amount equal to twenty percent for taxable years beginning on or after January 1, 2021, and twenty-five percent for taxable years beginning on or after January 1, 2023, of the federal earned income tax credit for which that taxpayer is eligible for the same taxable year",
+          "quote_sha256": "10e19d0777358cb1d17c6be5c1389aa4746398c92084cc005b17773fb824e32f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Mexico EITC - Positive Earned Income (NMSA Sec. 7-2-18.15)",
+      "notes": "New Mexico Earned Income Tax Credit: 25% of the federal EITC amount, fully refundable. Filer must have at least $1 of qualifying earned income under IRC Sec. 32 and must be eligible for the federal EITC. Refundable portion paid as a credit against NM personal income tax with excess refunded (NMSA Sec. 7-2-18.15(B)). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: state-tax-credits.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 20, id fr_state_nm_tax_eitc_earned_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 368 (fr_state_nm_tax_eitc_earned_income)"
+    }
+  ]
+}

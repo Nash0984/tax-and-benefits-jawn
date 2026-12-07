@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ok-tanf-lifetime-limit",
+  "former_ids": [
+    "fr_ok_tanf_lifetime_limit"
+  ],
+  "title": "Oklahoma TANF - 60-Month Federal Lifetime Limit (63 O.S. Sec. 5006; OAC 340:10-3-1; 45 CFR 264.0(b)(1))",
+  "statement": "Oklahoma TANF - 60-Month Federal Lifetime Limit (63 O.S. Sec. 5006; OAC 340:10-3-1; 45 CFR 264.0(b)(1))",
+  "program": "tanf",
+  "jurisdiction": "OK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "63 O.S. Sec. 5006; OAC 340:10-3-1; 45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)",
+          "role": "sets",
+          "url": "https://aem-prod.oklahoma.gov/okdhs/library/policy/current/oac-340/chapter-10/subchapter-1/state-plan-for-temporary-assistance-for-needy-families-tanf.html",
+          "quote": "TANF cash assistance receipt is restricted to a lifetime limit of 60-calendar months, whether consecutive or not.",
+          "quote_sha256": "1cdde64d85ebf8de9f458c79601d92fd0c3f441eb8e222bf8c1f615aa4c66326"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Oklahoma TANF - 60-Month Federal Lifetime Limit (63 O.S. Sec. 5006; OAC 340:10-3-1; 45 CFR 264.0(b)(1))",
+      "notes": "Oklahoma TANF countable months of TANF-funded assistance must not exceed 60 months over a lifetime, conforming to the federal ceiling (45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)). 63 O.S. Sec. 5006 and OAC 340:10-3-1 govern TANF eligibility in Oklahoma. Oklahoma DHS administers TANF benefits. Oklahoma does not provide a state-funded extension beyond the federal 60-month limit. Workbook source file: ok.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 52, id fr_ok_tanf_lifetime_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 286 (fr_ok_tanf_lifetime_limit)"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.rate.regressed-overissued-avg",
+  "former_ids": [
+    "qc.rate.regressed_overissued_avg"
+  ],
+  "title": "Regressed average overissuance y1' = y1 + b1 (X1 - x1)",
+  "statement": "Regressed average overissuance y1' = y1 + b1 (X1 - x1)",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.X1_state_full_sample_avg_overissued",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.b1_regression_coef",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.x1_state_rereview_avg_overissued",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.y1_fed_avg_overissued",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "fact": "v.y1_fed_avg_overissued"
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "fact": "v.b1_regression_coef"
+                },
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "v.X1_state_full_sample_avg_overissued"
+                    },
+                    {
+                      "fact": "v.x1_state_rereview_avg_overissued"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(b)(2)(i)(A)",
+          "role": "sets",
+          "quote": "y 1 ′ = y 1 + b 1 ( X 1 − x 1 )",
+          "quote_sha256": "90812d5e5a536224bcf0686ddd88eaf88574cc644482292247a8baf2f6a82bda"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Regressed average overissuance y1' = y1 + b1 (X1 - x1)",
+      "notes": "Stratified designs use stratum-weighted averages and a combined coefficient with weights summing to 1.0 proportional to estimated stratum caseloads. r1' = y1'/u needs a division operator the engine lacks (open item)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 7, id qc.rate.regressed_overissued_avg"
+    }
+  ]
+}

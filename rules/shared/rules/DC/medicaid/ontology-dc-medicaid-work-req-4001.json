@@ -1,0 +1,126 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.dc-medicaid-work-req-4001",
+  "former_ids": [
+    "ontology.dc_medicaid_work_req_4001"
+  ],
+  "title": "DC Medicaid federally-matched adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001",
+  "statement": "DC Medicaid federally-matched adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001",
+  "program": "medicaid",
+  "jurisdiction": "DC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "federally_funded",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_dc_work_req_exempt",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "work_hours_monthly",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        65
+                      ]
+                    },
+                    {
+                      "fact": "federally_funded"
+                    },
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "medicaid_dc_work_req_exempt"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "work_hours_monthly"
+                },
+                80
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "29 DCMR Sec. 9033 (as amended per P.L. 119-21 Sec.4001); 42 U.S.C. Sec.1396o-1 as amended; P.L. 119-21 Sec.4001",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t42/s1396a"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "DC Medicaid federally-matched adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001",
+      "notes": "DC Medicaid federally-matched adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001 Decides: medicaid_dc_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Requirement starts no later than the first quarter after Dec 31, 2026 (Jan 1, 2027) unless the State elects earlier; row effective.from is 2025-10-01. 80 hours (1396a(xx)(2)) and ages 19-64 match.. Quote: \"Except as provided in paragraph (11), beginning not later than the first day of the first quarter that begins after December 31, 2026, or, at the option of the State under a waiver or demonstration project under section 1315 of this title or the State plan, such earlier date as the State may specify\" (https://uscode.house.gov/us/usc/t42/s1396a). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 111, id ontology.dc_medicaid_work_req_4001"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 250 (dc_medicaid_work_req_4001)"
+    }
+  ]
+}

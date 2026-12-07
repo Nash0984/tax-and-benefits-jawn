@@ -1,0 +1,92 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.pa-tanf-income",
+  "former_ids": [
+    "ontology.pa_tanf_income"
+  ],
+  "title": "Pennsylvania TANF (TANF) income limit is based on the standard of need for household size; gross income must fall below the payment level",
+  "statement": "Pennsylvania TANF (TANF) income limit is based on the standard of need for household size; gross income must fall below the payment level",
+  "program": "tanf",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "gross_income",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "pa_tanf_income_limit",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_pa_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "gross_income"
+                    },
+                    {
+                      "fact": "pa_tanf_income_limit"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_pa_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 183.91; 42 USC 602",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Pennsylvania TANF (TANF) income limit is based on the standard of need for household size; gross income must fall below the payment level",
+      "notes": "Pennsylvania TANF (TANF) income limit is based on the standard of need for household size; gross income must fall below the payment level Decides: tanf_pa_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Net income (after $90 and personal expense deductions) must be below the Standard of Need; payment then uses the Family Size Allowance against net countable income. Quote: \"Compare the budget group's total net income to the Standard of Need in Chapter 168, Determining Eligibility and Payment Amount, Appendix A . If the income is greater than or equal to the Standard of Need for the budget group , the whole budget group is ineligible.\" (http://services.dpw.state.pa.us/oimpolicymanuals/cash/160_Income_Deductions/160_2_TANF_Earned_Income_Deductions.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 196, id ontology.pa_tanf_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 217 (pa_tanf_income)"
+    }
+  ]
+}

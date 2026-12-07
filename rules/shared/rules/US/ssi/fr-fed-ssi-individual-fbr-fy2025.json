@@ -1,0 +1,74 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-fed-ssi-individual-fbr-fy2025",
+  "former_ids": [
+    "fr_fed_ssi_individual_fbr_fy2025"
+  ],
+  "title": "SSI Individual Federal Benefit Rate - FY2025 Literal ($967/month)",
+  "statement": "SSI Individual Federal Benefit Rate - FY2025 Literal ($967/month)",
+  "program": "ssi",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "countableMonthlyIncomeCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "countableMonthlyIncomeCents"
+            },
+            96700
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "20 CFR Sec. 416.410; SSA COLA Notice, 89 FR 88130 (Nov 7, 2024)",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2024/10/25/2024-24871/cost-of-living-increase-and-other-determinations-for-2025",
+          "quote": "(1) The maximum Federal Supplemental Security Income (SSI) monthly payment amounts for 2025 under title XVI of the Act will be $967 for an eligible individual; $1,450 for an eligible individual with an eligible spouse; and $484 for an essential person.",
+          "quote_sha256": "291c1311cd7d6006ef86272b82d83d81d08bdd2697cc7440be9d8ce223d69203"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "SSI Individual Federal Benefit Rate - FY2025 Literal ($967/month)",
+      "notes": "SSI Federal Benefit Rate (FBR) for individuals: $967/month effective January 2025 per SSA 2.5% COLA announcement (20 CFR Sec. 416.410). Prior FY2024 rate was $943/month. This axiom encodes the FY2025 literal in integer cents (96700) so the Z3 solver can formally verify that countableMonthlyIncomeCents satisfies the FY2025 FBR ceiling. Composes with fr_fed_ssi_countable_income (symbolic) and fr_fed_ssi_earned_income_exclusion. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/ssi.json",
+      "locator": "record 1, id fr_fed_ssi_individual_fbr_fy2025"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 101 (fr_fed_ssi_individual_fbr_fy2025)"
+    }
+  ]
+}

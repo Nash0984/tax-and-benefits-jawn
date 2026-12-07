@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-citizenship-requirement",
+  "former_ids": [
+    "ontology.tanf_citizenship_requirement"
+  ],
+  "title": "Qualified aliens are not eligible for TANF for 5 years after entry",
+  "statement": "Qualified aliens are not eligible for TANF for 5 years after entry",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanf_citizenship_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "us_citizen",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "years_since_entry",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "us_citizen"
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "years_since_entry"
+                        },
+                        5
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_citizenship_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "8 USC 1612",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title8/html/USCODE-2023-title8-chap14-subchapI-sec1613.htm",
+          "quote": "an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien's entry into the United States",
+          "quote_sha256": "f8fffaf894bec63def24d3ee4cec2b137acbeb90238a713541fdc201a193483c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Qualified aliens are not eligible for TANF for 5 years after entry",
+      "notes": "Qualified aliens are not eligible for TANF for 5 years after entry Decides: tanf_citizenship_eligible. Modality: obligation; domain: citizenship. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 166, id ontology.tanf_citizenship_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 46 (tanf_citizenship_requirement)"
+    }
+  ]
+}

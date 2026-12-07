@@ -24,3 +24,14 @@ workspace discrepancy; it is not a replacement for a normal CI run.
 For a solver-upgrade regression, capture a real completed synthetic run with the older solver binding in an isolated scratch copy, then freeze its evidence and audit chain. Do not simulate an upgrade by editing a version string or regenerate the archive when a check fails.
 
 **Why:** A changed label can exercise version reporting but cannot reveal changes in how different Z3 builds serialize or parse constraints. A scratch copy can use an older published binding without changing the application lockfile or installed runtime.
+
+Z3's JavaScript string accessor can return escaped Unicode notation rather than
+the original text, including changing literal backslash sequences. Solver
+integer display notation is also not a reliable integer parser.
+
+**Why:** Actual solver output changed a literal backslash sequence and a
+non-BMP character when read through the string accessor.
+
+**How to apply:** Use numeric value accessors for integers and character-code
+evaluation for exact text. Include literal backslashes, quotes, non-BMP text
+and negative numbers when checking a binding upgrade.

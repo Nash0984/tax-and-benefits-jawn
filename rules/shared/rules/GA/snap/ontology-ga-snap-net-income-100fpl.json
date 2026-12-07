@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ga-snap-net-income-100fpl",
+  "former_ids": [
+    "ontology.ga_snap_net_income_100fpl"
+  ],
+  "title": "Georgia SNAP net monthly income (after all deductions) must not exceed 100% of the Federal Poverty Level.",
+  "statement": "Georgia SNAP net monthly income (after all deductions) must not exceed 100% of the Federal Poverty Level.",
+  "program": "snap",
+  "jurisdiction": "GA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "netMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_ga_net_income_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "netMonthlyIncome"
+                    },
+                    {
+                      "fact": "federalPovertyLevel"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_ga_net_income_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(e)(1)(ii); 7 U.S.C. Sec. 2014(e)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)(2)(i)",
+          "quote": "(2) The net income eligibility standards for SNAP shall be as follows: (i) The income eligibility standards for the 48 contiguous States and the District of Columbia, Guam and the Virgin Islands shall be the Federal income poverty levels for the 48 contiguous States and the District of Columbia.",
+          "quote_sha256": "049d6ec49ec48284815f3d20554ff9e54fd8eec2097947e8ceac33c2e0016df0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Georgia SNAP net monthly income (after all deductions) must not exceed 100% of the Federal Poverty Level.",
+      "notes": "Georgia SNAP net monthly income (after all deductions) must not exceed 100% of the Federal Poverty Level. Decides: snap_ga_net_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 231, id ontology.ga_snap_net_income_100fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 298 (ga_snap_net_income_100fpl)"
+    }
+  ]
+}

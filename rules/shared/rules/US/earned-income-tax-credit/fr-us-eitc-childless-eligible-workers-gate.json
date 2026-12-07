@@ -1,0 +1,132 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-eitc-childless-eligible-workers-gate",
+  "former_ids": [
+    "fr_us_eitc_childless_eligible_workers_gate"
+  ],
+  "title": "EITC Childless Eligible Workers Gate (26 U.S.C. Sec. 32(c)(1)(A)(ii))",
+  "statement": "EITC Childless Eligible Workers Gate (26 U.S.C. Sec. 32(c)(1)(A)(ii))",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "agi_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "childless_agi_phaseout_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "earned_income_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "eitc_childless_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "taxpayer_age",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "eitc_childless_eligible"
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "fact": "taxpayer_age"
+                    },
+                    25
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "taxpayer_age"
+                    },
+                    64
+                  ]
+                },
+                {
+                  "op": "gt",
+                  "args": [
+                    {
+                      "fact": "earned_income_cents"
+                    },
+                    0
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "agi_cents"
+                    },
+                    {
+                      "fact": "childless_agi_phaseout_cents"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. Sec. 32(c)(1)(A)(ii); Rev. Proc. 2023-34",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartC-sec32.htm",
+          "quote": "...such individual (or, if the individual is married, either the individual or the individual's spouse) has attained age 25 but not attained age 65 before the close of the taxable year...",
+          "quote_sha256": "e2842a8ef28f6798f258a44bfa129028ad2d64a07c88c7c3388b109d5fd05410"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "EITC Childless Eligible Workers Gate (26 U.S.C. Sec. 32(c)(1)(A)(ii))",
+      "notes": "Federal EITC eligibility for childless workers: a taxpayer without qualifying children is EITC-eligible when they are between ages 25 and 64 (inclusive) per pre-H.R.1 rules (26 U.S.C. Sec. 32(c)(1)(A)(ii)), have earned income, and meet the AGI phaseout limits (TY2024: single $18,591, MFJ $25,511). The American Rescue Plan Act temporarily expanded the age range to 19-24 and 65+ for TY2021 only; this axiom reflects the permanent pre-expansion rules unless a later tax year override is seeded. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedHighGapAxioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 24, id fr_us_eitc_childless_eligible_workers_gate"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 415 (fr_us_eitc_childless_eligible_workers_gate)"
+    }
+  ]
+}

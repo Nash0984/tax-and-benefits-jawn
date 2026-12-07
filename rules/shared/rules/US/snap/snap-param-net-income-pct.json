@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.param.net-income-pct",
+  "former_ids": [
+    "snap.param.net_income_pct"
+  ],
+  "title": "Household contribution rate",
+  "description": "FNS-380 line 33: share of net income subtracted from the maximum allotment",
+  "statement": "FNS-380 line 33: share of net income subtracted from the maximum allotment",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "percent",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "value": 30,
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(e)(2)(ii)(A); FNS-380 worksheet",
+          "role": "sets",
+          "quote": "the household's monthly allotment shall be equal to the maximum SNAP allotment for the household's size reduced by 30 percent of the household's net monthly income as calculated in paragraph (e)(1) of this section.",
+          "quote_sha256": "2f4579606f4a59b23066079763b41ca249770db67fee3ce447e498c82216f5ea"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Household contribution rate",
+      "notes": "Start date: the same quoted text is in the earliest eCFR version available (2016-12-22), checked 2026-10-11. The rate itself is older; earlier text is not stored."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 27, id snap.param.net_income_pct"
+    }
+  ]
+}

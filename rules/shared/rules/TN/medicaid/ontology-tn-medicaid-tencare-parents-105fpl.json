@@ -1,0 +1,117 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tn-medicaid-tencare-parents-105fpl",
+  "former_ids": [
+    "ontology.tn_medicaid_tencare_parents_105fpl"
+  ],
+  "title": "Tennessee TennCare (Section 1115 waiver) covers parents and caretaker relatives at up to approximately 105% FPL. Tennessee has not expanded Medicaid under the ACA; childless adults are not covered unl",
+  "statement": "Tennessee TennCare (Section 1115 waiver) covers parents and caretaker relatives at up to approximately 105% FPL. Tennessee has not expanded Medicaid under the ACA; childless adults are not covered unl",
+  "program": "medicaid",
+  "jurisdiction": "TN",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "isParent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_tn_parents_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "magiMonthlyIncome"
+                            },
+                            100
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "federalPovertyLevel"
+                            },
+                            105
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "isParent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_tn_parents_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "T.C.A. Sec. 71-5-101; 42 U.S.C. Sec. 1396a; Section 1115 waiver TN-0042",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Tennessee TennCare (Section 1115 waiver) covers parents and caretaker relatives at up to approximately 105% FPL. Tennessee has not expanded Medicaid under the ACA; childless adults are not covered unl",
+      "notes": "Tennessee TennCare (Section 1115 waiver) covers parents and caretaker relatives at up to approximately 105% FPL. Tennessee has not expanded Medicaid under the ACA; childless adults are not covered unless disabled. Decides: medicaid_tn_parents_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 84%($). Quote: \"State | Children Medicaid 0-1 | 1-5 | 6-18 | Separate CHIP | Pregnant Medicaid | Pregnant CHIP | Parent/Caretaker | Expansion Adults: Tennessee | 195% | 142% | 133% | 250% | 195% | N/A | 84%($) | No\" (https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 139, id ontology.tn_medicaid_tencare_parents_105fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 355 (tn_medicaid_tencare_parents_105fpl)"
+    }
+  ]
+}

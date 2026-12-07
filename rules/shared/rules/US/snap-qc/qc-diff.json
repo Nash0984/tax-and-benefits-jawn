@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.diff",
+  "former_ids": [
+    "qc.diff"
+  ],
+  "title": "Signed difference",
+  "description": "Reviewer-computed minus state-computed allotment",
+  "statement": "Reviewer-computed minus state-computed allotment",
+  "program": "snap-qc",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "a_allot",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "b_allot",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "sub",
+          "args": [
+            {
+              "fact": "a_allot"
+            },
+            {
+              "fact": "b_allot"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNS-380-1 Item 10; Handbook 310 s.621.2, s.621.3, s.1220",
+          "role": "sets",
+          "quote": "The dollar amount of the error is the difference between the benefits the State authorized and the benefits the State should have authorized",
+          "quote_sha256": "70853953fc5fc7370f7943df96631d5f7479ca0e731bdc8cb7d64e49859da89b"
+        },
+        {
+          "citation": "FNS-380-1",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "fns-380-1-with-instructions",
+          "document_type": "handbook",
+          "retrieved_at": "2026-10-11",
+          "reviewed_by": "Graham O'Neill, approved 2026-11-30",
+          "role_note": "FNS-380-1 Item 10 defines the dollar amount of the error as the difference between the benefits the State authorized and should have authorized.",
+          "url": "https://www.fns.usda.gov/snap/quality-control",
+          "document_sha256": "d17d3b4f49039a2647bd20ab4420289375d17fad911e64207e117dd36817824a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
+        "verified_at": "2026-11-30"
+      },
+      "change": {
+        "by": "Graham O'Neill, approved 2026-11-30; tier 0 by owner decision 2026-12-05 on the quoted passage",
+        "at": "2026-11-30",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Signed difference",
+      "notes": "Tier 2: The sign (reviewer minus state) is this platform's choice, opposite to the word order of FNS-380-1 Item 10 (state minus reviewer). The Handbook defines the comparison only as the difference between the allotments."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 73, id qc.diff"
+    }
+  ]
+}

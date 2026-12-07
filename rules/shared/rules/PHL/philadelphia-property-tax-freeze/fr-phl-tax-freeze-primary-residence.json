@@ -1,0 +1,73 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-phl-tax-freeze-primary-residence",
+  "former_ids": [
+    "fr_phl_tax_freeze_primary_residence"
+  ],
+  "title": "PHL Senior Tax Freeze - Primary Residence Test (Philadelphia Code Sec. 19-1306)",
+  "statement": "PHL Senior Tax Freeze - Primary Residence Test (Philadelphia Code Sec. 19-1306)",
+  "program": "philadelphia-property-tax-freeze",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "isPrimaryResidence",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "isPrimaryResidence"
+            },
+            true
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Philadelphia Code Sec. 19-1306(2)(a)",
+          "role": "sets",
+          "url": "https://www.phila.gov/2026-09-24-philly-seniors-heres-how-to-permanently-freeze-your-property-taxes/",
+          "quote": "You must meet the program's income limit. You also have to own and live in the Philadelphia property as your primary residence.",
+          "quote_sha256": "4027c48304464b24397ed9fb4b25efbb95071948bcf34d31616904e7dff05944"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PHL Senior Tax Freeze - Primary Residence Test (Philadelphia Code Sec. 19-1306)",
+      "notes": "Workbook source file: phl.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-property-tax-freeze.json",
+      "locator": "record 1, id fr_phl_tax_freeze_primary_residence"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 310 (fr_phl_tax_freeze_primary_residence)"
+    }
+  ]
+}

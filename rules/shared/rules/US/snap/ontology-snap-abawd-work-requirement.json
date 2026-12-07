@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.snap-abawd-work-requirement",
+  "former_ids": [
+    "ontology.snap_abawd_work_requirement"
+  ],
+  "title": "ABAWDs may receive SNAP benefits for only 3 months in a 36-month period unless meeting work requirements",
+  "statement": "ABAWDs may receive SNAP benefits for only 3 months in a 36-month period unless meeting work requirements",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "abawd_months_used",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_abawd",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_abawd_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "work_hours",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "is_abawd"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "work_hours"
+                        },
+                        80
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "abawd_months_used"
+                        },
+                        3
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_abawd_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.24",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.24#p-273.24(b)",
+          "quote": "(b) General Rule. Individuals are not eligible to participate in SNAP as a member of any household if the individual received SNAP benefits for more than three countable months during any three-year period",
+          "quote_sha256": "0d988651ed46acc94c2b282719af9b6b5c739bb97d89901c5a2ca8c8c9e69afe"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "ABAWDs may receive SNAP benefits for only 3 months in a 36-month period unless meeting work requirements",
+      "notes": "ABAWDs may receive SNAP benefits for only 3 months in a 36-month period unless meeting work requirements Decides: snap_abawd_eligible. Modality: obligation; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 152, id ontology.snap_abawd_work_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 9 (snap_abawd_work_requirement)"
+    }
+  ]
+}

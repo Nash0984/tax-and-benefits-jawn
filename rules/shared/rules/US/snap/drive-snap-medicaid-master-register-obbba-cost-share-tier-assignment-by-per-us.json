@@ -1,0 +1,59 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.snap-medicaid-master-register.obbba-cost-share-tier-assignment-by-per.us",
+  "former_ids": [
+    "drive.snap_medicaid_master_register.obbba_cost_share_tier_assignment_by_per.us"
+  ],
+  "title": "OBBBA cost-share tier assignment by PER",
+  "statement": "OBBBA cost-share tier assignment by PER",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": "<6% PER = 0% cost-share / 8-10% = 10% / >=10% = 15% (per P.L.119-21 S10103, already in citation register)",
+      "legal_basis": [
+        {
+          "citation": "USDA FNS Press Release FNS-0003.25; P.L. 119-21 S10103",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "(IV) equal to or greater than 10 percent, the Federal share of the cost of the allotment ... shall be 85 percent, and the State share shall be 15 percent.",
+          "quote_sha256": "906b6dde91524208ffbc24c917d4fc556134f27b6eb82389b72a80466e1fa993"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "OBBBA cost-share tier assignment by PER",
+      "notes": "The tier THRESHOLDS are law (S10103, in citation register); which STATE falls in which tier is a fact derived from the FY2024 PER measurement Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: snap-medicaid-tanf-rules.md (Drive)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 1393, id drive.snap_medicaid_master_register.obbba_cost_share_tier_assignment_by_per.us"
+    },
+    {
+      "repository": "SNAP_Medicaid_Master_Register, sheet facts",
+      "path": "snap_medicaid_master_register_sheet_facts",
+      "locator": "row 7"
+    }
+  ]
+}

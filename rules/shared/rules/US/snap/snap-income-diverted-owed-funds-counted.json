@@ -1,0 +1,86 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.income.diverted-owed-funds-counted",
+  "former_ids": [
+    "snap.income.diverted_owed_funds_counted"
+  ],
+  "title": "Money legally owed to the household that is diverted to a third party for a household expense still counts as income",
+  "statement": "Money legally owed to the household that is diverted to a third party for a household expense still counts as income",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "inc.diverted_to_third_party",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "inc.legally_payable_to_household",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "inc.legally_payable_to_household"
+            },
+            {
+              "fact": "inc.diverted_to_third_party"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.9(c)(1)(vii)",
+          "role": "sets",
+          "quote": "moneys legally obligated and otherwise payable to the household which are diverted by the provider of the payment to a third party for a household expense shall be counted as income",
+          "quote_sha256": "bea01eac3278af39dc1429160d9d15953cde590fc6ff396fb53821dc65082513"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Money legally owed to the household that is diverted to a third party for a household expense still counts as income",
+      "notes": "Payments a court order or binding agreement directs to a third party rather than the household are excluded."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 124, id snap.income.diverted_owed_funds_counted"
+    }
+  ]
+}

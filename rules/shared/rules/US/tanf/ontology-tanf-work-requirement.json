@@ -1,0 +1,109 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-work-requirement",
+  "former_ids": [
+    "ontology.tanf_work_requirement"
+  ],
+  "title": "Work-eligible individuals must participate in work activities for required number of hours",
+  "statement": "Work-eligible individuals must participate in work activities for required number of hours",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "exempt_from_work",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "required_work_hours",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "tanf_work_requirement_met",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "work_hours",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "exempt_from_work"
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "work_hours"
+                        },
+                        {
+                          "fact": "required_work_hours"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "tanf_work_requirement_met"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "45 CFR 261.30",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/part-261/section-261.10",
+          "quote": "(a)(1) A parent or caretaker receiving assistance must engage in work activities when the State has determined that the individual is ready to engage in work or when he or she has received assistance for a total of 24 months, whichever is earlier, consistent with section 407(e)(2) of the Act.",
+          "quote_sha256": "8ca8df2311c3ebbfb034f6a9ff7a3c2aa85fad48d5e6a170edfda0332d53abde"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Work-eligible individuals must participate in work activities for required number of hours",
+      "notes": "Work-eligible individuals must participate in work activities for required number of hours Decides: tanf_work_requirement_met. Modality: obligation; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 165, id ontology.tanf_work_requirement"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 45 (tanf_work_requirement)"
+    }
+  ]
+}

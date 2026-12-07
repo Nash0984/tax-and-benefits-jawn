@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.national-state-eitc.pct-of-federal.ca",
+  "former_ids": [
+    "workbook.national_state_eitc.pct_of_federal.ca"
+  ],
+  "title": "California EITC (% of federal)",
+  "statement": "California EITC (% of federal)",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": "Own formula",
+      "legal_basis": [
+        {
+          "citation": "Cal. Rev. & Tax. Code Sec.17052",
+          "role": "sets",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052",
+          "quote": "(b) (1) In lieu of the table prescribed in Section 32(b)(1) of the Internal Revenue Code, relating to percentages, the credit percentage and the phaseout percentage shall be determined as follows:",
+          "quote_sha256": "bb03cac576d561bdcd142af3b46e87a985802c8811cb4b93bfc62c54ee73199f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "California EITC (% of federal)",
+      "notes": "CalEITC - own bracket structure; not a % of federal. Approx. $285-$3,529 depending on income/children. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/earned-income-tax-credit.json",
+      "locator": "record 330, id workbook.national_state_eitc.pct_of_federal.ca"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab National Jurisdiction EITC Data",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_national_jurisdiction_eitc_data",
+      "locator": "row 2, column rate"
+    }
+  ]
+}

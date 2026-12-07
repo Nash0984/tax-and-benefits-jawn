@@ -1,0 +1,148 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ga-medicaid-pathways-adult-100fpl",
+  "former_ids": [
+    "ontology.ga_medicaid_pathways_adult_100fpl"
+  ],
+  "title": "Georgia Medicaid Pathways (limited expansion waiver, eff. July 2023) covers adults 19-64 at up to 100% FPL with documented work/community engagement requirement. Not a full ACA expansion.",
+  "statement": "Georgia Medicaid Pathways (limited expansion waiver, eff. July 2023) covers adults 19-64 at up to 100% FPL with documented work/community engagement requirement. Not a full ACA expansion.",
+  "program": "medicaid",
+  "jurisdiction": "GA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_ga_pathways_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "workEngagementHours",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "magiMonthlyIncome"
+                            },
+                            100
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "federalPovertyLevel"
+                            },
+                            100
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        64
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "workEngagementHours"
+                        },
+                        80
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_ga_pathways_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "O.C.G.A. Sec. 49-4-152; GA SPA 23-0009 (Pathways waiver); 42 U.S.C. Sec. 1396a; 42 CFR Sec. 435.1005",
+          "role": "sets",
+          "url": "https://pathways.georgia.gov/about-pathways",
+          "quote": "Georgia Pathways to Coverage offers Medicaid coverage to Georgians ages 19-64 who have a household income of up to 100% of the FPL. ... To maintain coverage, you are required to complete one or more qualifying activities for at least 80 hours each month.",
+          "quote_sha256": "f7b54bcf35e5d7aea675e6b30326fefab4cd20f658c3cade4e8838e0dffbcfb3"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Georgia Medicaid Pathways (limited expansion waiver, eff. July 2023) covers adults 19-64 at up to 100% FPL with documented work/community engagement requirement. Not a full ACA expansion.",
+      "notes": "Georgia Medicaid Pathways (limited expansion waiver, eff. July 2023) covers adults 19-64 at up to 100% FPL with documented work/community engagement requirement. Not a full ACA expansion. Decides: medicaid_ga_pathways_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 118, id ontology.ga_medicaid_pathways_adult_100fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 299 (ga_medicaid_pathways_adult_100fpl)"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-tx-liheap-150fpig",
+  "former_ids": [
+    "fr_tx_liheap_150fpig"
+  ],
+  "title": "TX CEAP Income Test - 150% FPIG (TX TDHCA Community Affairs Income Guidelines PY2026)",
+  "statement": "TX CEAP Income Test - 150% FPIG (TX TDHCA Community Affairs Income Guidelines PY2026)",
+  "program": "liheap",
+  "jurisdiction": "TX",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                150,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "TX TDHCA Community Affairs Income Guidelines PY2026; 42 U.S.C. Sec. 8624(b)(2); 45 CFR 96.85",
+          "role": "sets",
+          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm",
+          "quote": "The Percent of Poverty Table below shows the percent of federal poverty guidelines (FPG) or state's median income (SMI) used by grant recipients in determining eligibility for LIHEAP components in FY 2027. ... Texas | 150 FPG | 150 FPG | 150 FPG | 150 FPG |",
+          "quote_sha256": "975c8da1d97f13f25b0af90ef366cec26be494b3eb50f6fbe46491ff453cee2d"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "TX CEAP Income Test - 150% FPIG (TX TDHCA Community Affairs Income Guidelines PY2026)",
+      "notes": "Texas Comprehensive Energy Assistance Program (CEAP/LIHEAP): household gross monthly income must not exceed 150% of the Federal Poverty Income Guidelines (FPIG) for the household size. Texas uses the federal-ceiling approach (150% FPIG = 150% FPL per 42 U.S.C. Sec. 8624(b)(2)) rather than 60% SMI. FPIG is the Texas-regulatory term for the HHS Federal Poverty Level for the 48 contiguous states + DC (same numeric value). County-level Community Action Agencies administer CEAP on behalf of TDHCA. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 150 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider using the HHS poverty guideline table effective for the program year. Promoted from L1 -> FULL by Task #6231. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 5, id fr_tx_liheap_150fpig"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 204 (fr_tx_liheap_150fpig)"
+    }
+  ]
+}

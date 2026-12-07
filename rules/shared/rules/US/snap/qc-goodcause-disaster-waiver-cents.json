@@ -1,0 +1,106 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.goodcause.disaster-waiver-cents",
+  "former_ids": [
+    "qc.goodcause.disaster_waiver_cents"
+  ],
+  "title": "Fallback waiver for disasters, civil disorders and strikes: W = (Ia/Ib) x (M/12 or Mp/18) x L, capped at L",
+  "statement": "Fallback waiver for disasters, civil disorders and strikes: W = (Ia/Ib) x (M/12 or Mp/18) x L, capped at L",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "v.affected_county_issuance_share",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.duration_fraction",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "v.liability_cents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2004-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "min",
+          "args": [
+            {
+              "fact": "v.liability_cents"
+            },
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "fact": "v.affected_county_issuance_share"
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "fact": "v.duration_fraction"
+                    },
+                    {
+                      "fact": "v.liability_cents"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 275.23(f)(1)(iii)",
+          "role": "sets",
+          "quote": "W = Ia/Ib × [M/12 or Mp/18] × L",
+          "quote_sha256": "b8db4c13535f7d11e3e93eb9559ac59e899c7fb0a613da523113b8bcb28117b2"
+        },
+        {
+          "citation": "7 CFR Part 275",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-275",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 275, Performance Reporting System implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-275",
+          "document_sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Fallback waiver for disasters, civil disorders and strikes: W = (Ia/Ib) x (M/12 or Mp/18) x L, capped at L",
+      "notes": "affected_county_issuance_share is Ia/Ib: affected counties' issuance over State total issuance for the first full month before the event (excluding FNS-authorized disaster-certification issuances). duration_fraction is M/12 (months in the subject fiscal year with adverse impact), or Mp/18 (months in April-September of the prior year) when the event carried over. Used only when the State gave insufficient information for factual analysis; strikes use the same formula per (f)(2)(iii). No more than 100 percent of the liability is waived. Ratios are supplied as facts because the engine has no division operator. Effects ending before the second half of the prior fiscal year are ignored unless a direct uncontrollable impact is shown."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-qc-liability.json",
+      "locator": "record 27, id qc.goodcause.disaster_waiver_cents"
+    }
+  ]
+}

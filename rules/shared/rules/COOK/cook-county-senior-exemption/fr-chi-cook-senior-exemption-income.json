@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-cook-senior-exemption-income",
+  "former_ids": [
+    "fr_chi_cook_senior_exemption_income"
+  ],
+  "title": "Cook County Senior Exemption - Income Limit $65,000 (35 ILCS 200/15-170(c))",
+  "statement": "Cook County Senior Exemption - Income Limit $65,000 (35 ILCS 200/15-170(c))",
+  "program": "cook-county-senior-exemption",
+  "jurisdiction": "COOK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "grossAnnualIncomeCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "grossAnnualIncomeCents"
+            },
+            6500000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-170(c)",
+          "role": "sets",
+          "url": "https://www.cookcountyassessoril.gov/senior-citizen-exemption"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Cook County Senior Exemption - Income Limit $65,000 (35 ILCS 200/15-170(c))",
+      "notes": "Cook County Senior Exemption: total gross annual household income must not exceed $65,000 (grossAnnualIncomeCents <= 6500000). This is the same statutory dollar threshold as the Senior Freeze (35 ILCS 200/15-172(d)) but encoded as a separate axiom (fr_chi_cook_senior_exemption_income) with its own solver_runs entry so that income violations are attributed to the correct program in the audit trail. Integer-cent convention per ADR-006. 35 ILCS 200/15-170(c). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: No income limit for the Senior Exemption; 35 ILCS 200/15-170 contains no income test. $65,000 applies only to the Senior Freeze (15-172).. Quote: \"Most senior homeowners are eligible for this exemption if they are 65 years of age or older (born in 1960 or prior) and own and occupy their property as their principal place of residence.\" (https://www.cookcountyassessoril.gov/senior-citizen-exemption). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cook-county-senior-exemption.json",
+      "locator": "record 2, id fr_chi_cook_senior_exemption_income"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 32 (fr_chi_cook_senior_exemption_income)"
+    }
+  ]
+}

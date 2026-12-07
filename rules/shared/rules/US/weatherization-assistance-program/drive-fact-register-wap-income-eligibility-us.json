@@ -1,0 +1,58 @@
+{
+  "format": "rule-record/1",
+  "id": "drive.fact-register.wap-income-eligibility.us",
+  "former_ids": [
+    "drive.fact_register.wap_income_eligibility.us"
+  ],
+  "title": "WAP income eligibility",
+  "statement": "WAP income eligibility",
+  "program": "weatherization-assistance-program",
+  "agency": "Social Security Administration",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "text",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-25"
+      },
+      "status": "active",
+      "value": "At or below 200% of the poverty level; or a member received SSI or cash assistance in the past 12 months; or (state option) LIHEAP eligibility at 200% of poverty or more",
+      "legal_basis": [
+        {
+          "citation": "10 CFR 440.22; 42 U.S.C. 6862(7)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-10/section-440.22",
+          "quote": "(1) Whose income is at or below 200 percent of the poverty level ... (2) Which contains a member who has received cash assistance payments under Title IV or XVI of the Social Security Act ... during the 12-month period preceding the determination ... or (3) If the State elects, is eligible for assistance under the Low-Income Home Energy Assistance Act of 1981, provided that such basis is at least 200 percent of the poverty level...",
+          "quote_sha256": "869afe33add0fa90eeb3cc3906ece3b4cf16ec822260dbf31b125cc5dcc7887c"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "WAP income eligibility",
+      "notes": "DOE page also describes a state option to use 60% of state median income; regulation text read does not use that wording. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 10 CFR 440.22."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/weatherization-assistance-program.json",
+      "locator": "record 0, id drive.fact_register.wap_income_eligibility.us"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 893"
+    }
+  ]
+}

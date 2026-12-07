@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-mo-medicaid-magi-138fpl",
+  "former_ids": [
+    "fr_mo_medicaid_magi_138fpl"
+  ],
+  "title": "Missouri MO HealthNet - MAGI Income Test (138% FPL; Mo. Const. Art. IV Sec. 36b)",
+  "statement": "Missouri MO HealthNet - MAGI Income Test (138% FPL; Mo. Const. Art. IV Sec. 36b)",
+  "program": "medicaid",
+  "jurisdiction": "MO",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "magiIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                138,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Mo. Const. Art. IV Sec. 36b; 13 CSR 70-10.010; 42 CFR 435.603(d)(3)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "The MAGI-based rules generally include adjusting an individual's income by an amount equivalent to a 5% FPL disregard. ... |Missouri |196% |150% |150% |300% |196% |300% |15%($) |133% |",
+          "quote_sha256": "a235ae48987b131960af111ecbbe6c246e1b35125284a6b4257cad58ad448327"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Missouri MO HealthNet - MAGI Income Test (138% FPL; Mo. Const. Art. IV Sec. 36b)",
+      "notes": "Missouri MO HealthNet (Medicaid) ACA expansion: MAGI must not exceed 138% of the Federal Poverty Level for adults 19-64. Missouri expanded Medicaid in August 2021 per voter-approved Mo. Const. Art. IV Sec. 36b. The 5% income disregard is folded into the 138% threshold. Integer cross-multiply per ADR-006: 100 x magiIncome <= 138 x federalPovertyLevel. Workbook source file: mo.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 22, id fr_mo_medicaid_magi_138fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 241 (fr_mo_medicaid_magi_138fpl)"
+    }
+  ]
+}

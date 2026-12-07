@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ri-tanf-48-month-limit",
+  "former_ids": [
+    "fr_ri_tanf_48_month_limit"
+  ],
+  "title": "Rhode Island FIP - 48-Month State Time Limit (R.I. Gen. Laws Sec. 40-5.2-12)",
+  "statement": "Rhode Island FIP - 48-Month State Time Limit (R.I. Gen. Laws Sec. 40-5.2-12)",
+  "program": "tanf",
+  "jurisdiction": "RI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "riFipCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "riFipCountableMonths"
+            },
+            48
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "R.I. Gen. Laws Sec. 40-5.2-12; RI 218 RICR; 42 USC 608(a)(7); 45 CFR 264.0",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Rhode Island FIP - 48-Month State Time Limit (R.I. Gen. Laws Sec. 40-5.2-12)",
+      "notes": "Rhode Island Family Independence Program (FIP/TANF) imposes a 48-month cumulative time limit on cash assistance, shorter than the federal 60-month lifetime limit (42 USC 608(a)(7)). Source: R.I. Gen. Laws Sec. 40-5.2-12; RI 218 RICR (Rhode Island Code of Regulations). Countable Rhode Island FIP months include all months of RI cash assistance receipt. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 60-month lifetime limit since January 1, 2020 (R.I. Gen. Laws Sec. 40-5.2-10(h)(1)); the 48-month limit no longer applies.. Quote: \"(1) On or after January 1, 2020, no cash assistance shall be provided, pursuant to this chapter, to a family or assistance unit that includes an adult member who has received cash assistance for a total of sixty (60) months (whether or not consecutive)...\" (https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 138, id fr_ri_tanf_48_month_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 504 (fr_ri_tanf_48_month_limit)"
+    }
+  ]
+}

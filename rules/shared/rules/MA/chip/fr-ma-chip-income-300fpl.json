@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ma-chip-income-300fpl",
+  "former_ids": [
+    "fr_ma_chip_income_300fpl"
+  ],
+  "title": "Massachusetts MassHealth - CHIP Income Test (300% FPL; M.G.L. c. 118E Sec. 9B)",
+  "statement": "Massachusetts MassHealth - CHIP Income Test (300% FPL; M.G.L. c. 118E Sec. 9B)",
+  "program": "chip",
+  "jurisdiction": "MA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                300,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 118E Sec. 9B; 42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "|Massachusetts |200% |150% |150% |300% |200% |N/A |133% |133% 7 |",
+          "quote_sha256": "352f715c237bd4b69d71733f6cd952c0122ed8a3137fcfd43fa495a8bba85e5f"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Massachusetts MassHealth - CHIP Income Test (300% FPL; M.G.L. c. 118E Sec. 9B)",
+      "notes": "Massachusetts MassHealth (CHIP) covers children under 19 in households with income up to 300% of the Federal Poverty Level per the Massachusetts CHIP State Plan. MassHealth integrates Medicaid and CHIP as a unified program. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 300 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chip.json",
+      "locator": "record 7, id fr_ma_chip_income_300fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 550 (fr_ma_chip_income_300fpl)"
+    }
+  ]
+}

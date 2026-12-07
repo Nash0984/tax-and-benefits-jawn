@@ -1,0 +1,126 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nj-medicaid-children-355fpl",
+  "former_ids": [
+    "ontology.nj_medicaid_children_355fpl"
+  ],
+  "title": "New Jersey FamilyCare covers children under 19 at up to 355% of the Federal Poverty Level.",
+  "statement": "New Jersey FamilyCare covers children under 19 at up to 355% of the Federal Poverty Level.",
+  "program": "medicaid",
+  "jurisdiction": "NJ",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "magiMonthlyIncome",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medicaid_nj_children_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "magiMonthlyIncome"
+                            },
+                            100
+                          ]
+                        },
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "federalPovertyLevel"
+                            },
+                            355
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        19
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "medicaid_nj_children_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.J.A.C. 10:72-3.3; 42 U.S.C. Sec. 1396a(a)(10)",
+          "role": "sets",
+          "url": "https://www.nj.gov/humanservices/dmahs/individuals-families/familycare/children/",
+          "quote": "NJ FamilyCare /Medicaid provides health care coverage to New Jersey children under age 19 whose family income is at or below 355% of the Federal Poverty Level.",
+          "quote_sha256": "6490582777c13454c23a96ab066921a777d05866f0e066eaff938e5e58e619d5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Jersey FamilyCare covers children under 19 at up to 355% of the Federal Poverty Level.",
+      "notes": "New Jersey FamilyCare covers children under 19 at up to 355% of the Federal Poverty Level. Decides: medicaid_nj_children_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/medicaid.json",
+      "locator": "record 128, id ontology.nj_medicaid_children_355fpl"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 324 (nj_medicaid_children_355fpl)"
+    }
+  ]
+}

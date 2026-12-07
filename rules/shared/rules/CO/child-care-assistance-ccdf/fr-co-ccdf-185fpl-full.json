@@ -1,0 +1,91 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-co-ccdf-185fpl-full",
+  "former_ids": [
+    "fr_co_ccdf_185fpl_full"
+  ],
+  "title": "CO CCAP Income Test - 185% FPL (9 CCR 2503-9; CO CDHS CCDF State Plan FY2024-2025)",
+  "statement": "CO CCAP Income Test - 185% FPL (9 CCR 2503-9; CO CDHS CCDF State Plan FY2024-2025)",
+  "program": "child-care-assistance-ccdf",
+  "jurisdiction": "CO",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "monthlyGrossIncome",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "monthlyGrossIncome"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                185,
+                {
+                  "fact": "federalPovertyLevel"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "9 CCR 2503-9; CO CDHS Child Care Assistance Program CCDF State Plan FY2024-2025; 45 CFR 98.20",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Income-Eligibility-Levels-by-State.pdf",
+          "quote": "The data in Table 1 is based on FY 2025-2027 State CCDF Plans submitted to the Office of Child Care in 2024. ... Table 1. Initial Income eligibility limit in dollars and as percentage of State Median Income (SMI) ... Colorado* | 46% | $3,833 | 47% | $4,625 | ... *OCC calculated Colorado's initial eligibility levels based on data the state provided for most populous county.",
+          "quote_sha256": "80a240280011cf036d5a2ab8c257cb2c0aaf7cf57176dac8ec2121355e03d394"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CO CCAP Income Test - 185% FPL (9 CCR 2503-9; CO CDHS CCDF State Plan FY2024-2025)",
+      "notes": "Colorado Child Care Assistance Program (CCAP/CCDF): household gross monthly income must not exceed 185% of the Federal Poverty Level for the household size. Source-verified against 9 CCR 2503-9 and the CO CDHS CCDF State Plan FY2024-2025 (ACF approval date 2024-09-30). CO CDHS administers; county departments handle local intake. The Z3 cross-multiply pattern avoids floating-point arithmetic (ADR-006): 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. federalPovertyLevel is injected at runtime by DerivedAssertionProvider. Promoted from L1 (fr_co_ccdf_185fpl) -> FULL by Task #6303. Workbook source file: liheap-ccdf.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/child-care-ccdf.json",
+      "locator": "record 26, id fr_co_ccdf_185fpl_full"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 197 (fr_co_ccdf_185fpl_full)"
+    }
+  ]
+}

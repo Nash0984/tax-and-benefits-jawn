@@ -1,0 +1,57 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.energy-assistance-ranges.benefitmax.pa",
+  "former_ids": [
+    "workbook.energy_assistance_ranges.benefitmax.pa"
+  ],
+  "title": "PA energy assistance benefitMax",
+  "statement": "PA energy assistance benefitMax",
+  "program": "liheap",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 100000,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Energy Assist Ranges, row 3, column value (no citation in the source row)",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2026-liheap-state-plan.pdf",
+          "quote": "Cash component ... Minimum benefit amount of $200; Maximum benefit amount of $1,000.",
+          "quote_sha256": "180651a9118b34df8a5de4f820d3f0cde7bb58a3b27c9423d6c3654e33ea73f6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PA energy assistance benefitMax",
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 251, id workbook.energy_assistance_ranges.benefitmax.pa"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Energy Assist Ranges",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_adapter_energy_assist_ranges",
+      "locator": "row 3, column value"
+    }
+  ]
+}

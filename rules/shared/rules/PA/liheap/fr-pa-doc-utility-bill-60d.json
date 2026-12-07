@@ -1,0 +1,72 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-pa-doc-utility-bill-60d",
+  "former_ids": [
+    "fr_pa_doc_utility_bill_60d"
+  ],
+  "title": "PA/PHL LIHEAP Utility Bill Recency - 60-Day Window",
+  "statement": "PA/PHL LIHEAP Utility Bill Recency - 60-Day Window",
+  "program": "liheap",
+  "jurisdiction": "PA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "documentAgeDays",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "documentAgeDays"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 601.31; PA DHS LIHEAP Manual",
+          "role": "sets",
+          "quote": "Deliverable-fuel bills from January of the previous heating season and forward, utility bills dated two months or less from the date of application to verify heating responsibility, or a landlord statement (HSEA-36) to verify heat is included in the rent.",
+          "quote_sha256": "a14c18e4fcfadc7a0b9037af68c49848c14aa2752bd00bc4aa7294a91b8a9d5b"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "PA/PHL LIHEAP Utility Bill Recency - 60-Day Window",
+      "notes": "Pennsylvania and Philadelphia LIHEAP program requires utility bills to be no more than 60 calendar days old at time of application. This stricter window overrides the 90-day federal fallback (fr_fed_doc_utility_bill_90d) for PA/PHL jurisdictions. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/liheap.json",
+      "locator": "record 1, id fr_pa_doc_utility_bill_60d"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 133 (fr_pa_doc_utility_bill_60d)"
+    }
+  ]
+}

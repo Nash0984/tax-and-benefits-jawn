@@ -1,0 +1,102 @@
+{
+  "format": "rule-record/1",
+  "id": "qc.cmp2-diff",
+  "former_ids": [
+    "qc.cmp2_diff"
+  ],
+  "title": "Comparison II difference",
+  "description": "Absolute difference between the allotment authorized and the allotment computed from verified budget-month circumstances, excluding variances as appropriate",
+  "statement": "Absolute difference between the allotment authorized and the allotment computed from verified budget-month circumstances, excluding variances as appropriate",
+  "program": "snap-qc",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "a_allot",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "c_allot",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2000-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "max",
+          "args": [
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "fact": "a_allot"
+                },
+                {
+                  "fact": "c_allot"
+                }
+              ]
+            },
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "fact": "c_allot"
+                },
+                {
+                  "fact": "a_allot"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "FNA Handbook 310, Section 622.2 (stored copy; see governing sources)",
+          "role": "sets",
+          "quote": "The reviewer must compare the allotment amount computed in 622.1 to the amount the eligibility worker authorized for the sample month.",
+          "quote_sha256": "e5b29d8d8b9fed2cafdcd6f1978ee3887a74b19420d6a10371d47272491b01c8"
+        },
+        {
+          "citation": "FNA Handbook 310 (QC PM 26-06, 2026-09-17)",
+          "role": "implements",
+          "role_detail": "defines_procedure",
+          "document_id": "fna-handbook-310-2026",
+          "document_type": "handbook",
+          "retrieved_at": "2026-10-10",
+          "reviewed_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+          "role_note": "FNA Handbook 310, Last Updated October 2026 (QC PM 26-06) sets the procedure recorded in this rule (Comparison II difference)",
+          "url": "https://www.fns.usda.gov/taxonomy/term/142",
+          "document_sha256": "a79af07026cc16d8b9cb52105101a6b7ddabbf045d23163658a906a6f39b1927"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Comparison II difference"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 68, id qc.cmp2_diff"
+    }
+  ]
+}

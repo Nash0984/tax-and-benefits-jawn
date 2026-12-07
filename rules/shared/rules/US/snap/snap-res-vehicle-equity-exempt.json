@@ -1,0 +1,93 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.res.vehicle-equity-exempt",
+  "former_ids": [
+    "snap.res.vehicle_equity_exempt"
+  ],
+  "title": "Vehicle is exempt from the equity value test",
+  "statement": "Vehicle is exempt from the equity value test",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "veh.driven_by_minor_for_work_or_training",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "veh.excluded_under_e3",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "veh.is_one_licensed_per_adult",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2016-12-22"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "fact": "veh.excluded_under_e3"
+            },
+            {
+              "fact": "veh.is_one_licensed_per_adult"
+            },
+            {
+              "fact": "veh.driven_by_minor_for_work_or_training"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.8(f)(2)",
+          "role": "sets",
+          "quote": "Only the following vehicles are exempt from the equity value test outlined in paragraph (f)(1)(iii) of this section",
+          "quote_sha256": "8e45be8573f36dac5c5d04bbfd706dcf6c41e53913352472766f6db518b80541"
+        },
+        {
+          "citation": "7 CFR Part 273",
+          "role": "implements",
+          "role_detail": "implements_requirement",
+          "document_id": "ecfr-7cfr-273",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-07",
+          "reviewed_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+          "role_note": "7 CFR Part 273, Certification of Eligible Households implements the requirement recorded in this rule",
+          "url": "https://www.ecfr.gov/current/title-7/part-273",
+          "document_sha256": "92d5f3baba66e0f7f8ba2a2887a2a664166fcc0deb275b1b143a7ca23a4114a6"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "verified_at": "2026-10-12"
+      },
+      "change": {
+        "by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
+        "at": "2026-10-12",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Vehicle is exempt from the equity value test",
+      "notes": "One licensed vehicle per adult household member (or ineligible alien or disqualified member whose resources count), regardless of use. Also a vehicle a member under 18 drives to commute to work, training or education, or to seek employment, including during temporary unemployment."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 65, id snap.res.vehicle_equity_exempt"
+    }
+  ]
+}

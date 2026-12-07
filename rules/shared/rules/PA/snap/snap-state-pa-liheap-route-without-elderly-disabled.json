@@ -1,0 +1,65 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.state.pa.liheap-route-without-elderly-disabled",
+  "former_ids": [
+    "snap.state.pa.liheap_route_without_elderly_disabled"
+  ],
+  "title": "Pennsylvania (stale against P.L. 119-21)",
+  "statement": "Pennsylvania (stale against P.L. 119-21)",
+  "program": "snap",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "bool",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2001-10-01",
+        "to": "2025-07-03"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code s. 501.7(a)(1) (Income deductions)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+          "quote": "A household that receives energy assistance payments made under the Low Income Home Energy Assistance Program (LIHEAP) is entitled to the heating SUA even if it does not incur out-of-pocket costs",
+          "quote_sha256": "5cf0dd9e51d4c9cef78ec9af78842a40bbff67e654f555d75d967d967e849256"
+        },
+        {
+          "citation": "55 Pa. Code ch. 501",
+          "role": "sets",
+          "role_detail": "establishes_requirement",
+          "document_id": "pa-55-501",
+          "document_type": "regulation",
+          "retrieved_at": "2026-10-12",
+          "reviewed_by": "Claude, primary-text read 2026-10-13; sign-off pending",
+          "role_note": "Pennsylvania as the stored text is written",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter501/chap501toc.html",
+          "document_sha256": "74b1c04cfa7f5c6f149666b120a73d0eb8fcd22c4da661024b6c346063c0f498"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "verified_at": "2026-10-13"
+      },
+      "change": {
+        "by": "Claude, primary-text read 2026-10-13; sign-off pending",
+        "at": "2026-10-13",
+        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+      },
+      "title": "Pennsylvania (stale against P.L. 119-21)",
+      "notes": "ACTIVE FOR THE PAST ONLY: the State text was the rule until 2025-07-03; from 2025-07-04 (P.L. 119-21 s. 10103) federal law governs and this rule ends, so it can never override the current federal rule. Since P.L. 119-21 s. 10103 (7 U.S.C. 2014(e)(6)(C)(iv)(I), stored source usc-7-2014), an energy-assistance payment qualifies a household for the heating/cooling allowance only if a member is elderly or disabled; FNS memo of 2025-08-29 says the change was effective on enactment, 2025-07-04, and CDSS ACL 25-68 (stored) quotes that date. The stored State text predates the change and still reads as if every household with the payment qualifies. Federal law governs: the resolver follows snap.sua.liheap_requires_elderly_disabled, not this rule. The State has not elected a separate allowance for these households in the stored text. The chapter does not date each paragraph; 2026-10-12 is the date the text was stored. Reviewer: confirm whether the State has since amended this provision. Start date 2001-10-01 is EARLIEST PROVEN, not the adoption date: it is the latest amendment date of the section (55 Pa. Code s. 501.7 as printed (latest amendment 2001-10-01)); the paragraph's own date is not visible in the stored text and may be earlier. "
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-state-regs-pa.json",
+      "locator": "record 12, id snap.state.pa.liheap_route_without_elderly_disabled"
+    }
+  ]
+}

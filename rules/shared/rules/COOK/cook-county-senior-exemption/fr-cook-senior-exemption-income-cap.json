@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-cook-senior-exemption-income-cap",
+  "former_ids": [
+    "fr_cook_senior_exemption_income_cap"
+  ],
+  "title": "Cook County Senior Exemption - Annual Household Income Cap ($65,000; 35 ILCS 200/15-170(c))",
+  "statement": "Cook County Senior Exemption - Annual Household Income Cap ($65,000; 35 ILCS 200/15-170(c))",
+  "program": "cook-county-senior-exemption",
+  "jurisdiction": "COOK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "annualHouseholdIncomeCents",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "annualHouseholdIncomeCents"
+            },
+            6500000
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "35 ILCS 200/15-170(c)",
+          "role": "sets",
+          "url": "https://www.cookcountyassessoril.gov/senior-citizen-exemption"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Cook County Senior Exemption - Annual Household Income Cap ($65,000; 35 ILCS 200/15-170(c))",
+      "notes": "Cook County Senior Exemption income test: annual household income must not exceed $65,000. This is a flat dollar cap per 35 ILCS 200/15-170(c) - NOT an FPL percentage. Encoded in cents per ADR-006 integer-math mandate (6,500,000 cents = $65,000.00). Both this income-cap axiom (fr_cook_senior_exemption_income_cap) and the categorical axiom (fr_cook_senior_exemption_eligibility) must be simultaneously satisfied (SAT). Z3 assertion: annualHouseholdIncomeCents <= 6,500,000 (integer comparison; cents). Workbook source file: chi.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: No income limit for the Senior Exemption; 15-170 has no income test. $65,000 is the Senior Freeze limit (15-172).. Quote: \"Most senior homeowners are eligible for this exemption if they are 65 years of age or older (born in 1960 or prior) and own and occupy their property as their principal place of residence.\" (https://www.cookcountyassessoril.gov/senior-citizen-exemption). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/cook-county-senior-exemption.json",
+      "locator": "record 4, id fr_cook_senior_exemption_income_cap"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 45 (fr_cook_senior_exemption_income_cap)"
+    }
+  ]
+}

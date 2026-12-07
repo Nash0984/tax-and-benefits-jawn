@@ -1,0 +1,132 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.nm-snap-work-exemptions",
+  "former_ids": [
+    "ontology.nm_snap_work_exemptions"
+  ],
+  "title": "New Mexico SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, medically certified as unfit for employment, or participating in",
+  "statement": "New Mexico SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, medically certified as unfit for employment, or participating in",
+  "program": "snap",
+  "jurisdiction": "NM",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "caring_child_under_6",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "in_approved_training",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "is_pregnant",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "medically_unfit",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "snap_nm_work_exempt",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        18
+                      ]
+                    },
+                    {
+                      "op": "gt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        64
+                      ]
+                    },
+                    {
+                      "fact": "is_pregnant"
+                    },
+                    {
+                      "fact": "caring_child_under_6"
+                    },
+                    {
+                      "fact": "medically_unfit"
+                    },
+                    {
+                      "fact": "in_approved_training"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "snap_nm_work_exempt"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NMAC 8.139.410.11; 7 CFR 273.24(b)(1)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm",
+          "quote": "Paragraph (2) shall not apply to an individual if the individual is - (A) under 18, or over 65, years of age; (B) medically certified as physically or mentally unfit for employment; (C) a parent or other member of a household with responsibility for a dependent child under 14 years of age; (D) otherwise exempt under subsection (d)(2); (E) a pregnant woman;",
+          "quote_sha256": "7bce32dca020dcf93aab08ce59e621b5c55db32511d3708c449e66f87a2ca67a"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "New Mexico SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, medically certified as unfit for employment, or participating in",
+      "notes": "New Mexico SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, medically certified as unfit for employment, or participating in an approved employment or training program (7 CFR 273.24(b)(1): age exemption raised from 55+ to 65+ by P.L. 119-21 Sec.10102, eff. July 4, 2025) Decides: snap_nm_work_exempt. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 229, id ontology.nm_snap_work_exemptions"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 210 (nm_snap_work_exemptions)"
+    }
+  ]
+}

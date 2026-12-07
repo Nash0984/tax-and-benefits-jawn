@@ -1,0 +1,54 @@
+{
+  "format": "rule-record/1",
+  "id": "workbook.snap-tanf-config.standard-utility-allowance.nc",
+  "former_ids": [
+    "workbook.snap_tanf_config.standard_utility_allowance.nc"
+  ],
+  "title": "North Carolina standard utility allowance",
+  "statement": "North Carolina standard utility allowance",
+  "program": "snap",
+  "jurisdiction": "NC",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "value": 39000,
+      "legal_basis": [
+        {
+          "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 22, column standardUtilityAllowance (no citation in the source row)",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/FNS-360-Determining-Benefit-Levels_09.30.2025.pdf"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "North Carolina standard utility allowance",
+      "notes": "North Carolina does not use Broad-Based Cat-El (standard 130% FPL). DHHS administers SNAP. No SSI state supplement. NC Medicaid expanded October 2023. NC TANF (Work First Family Assistance) income limit approx. 49% FPL per NCGS Sec. 108A-27. Payment schedule @verified 2026-05-27 from NCDHHS Work First Maximum Allotment table. Task #6210. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: SUA $637 (1 person) to $912 (5 or more)/month. Quote: \"Food and Nutrition Services Unit Size | SUA | BUA | TUA: 1 | $637 | $392 | $42; 2 | $699 | $431 | $42; 3 | $768 | $474 | $42; 4 | $837 | $518 | $42; 5 or more | $912 | $564 | $42\" (https://policies.ncdhhs.gov/wp-content/uploads/FNS-360-Determining-Benefit-Levels_09.30.2025.pdf). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "record 932, id workbook.snap_tanf_config.standard_utility_allowance.nc"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_jurisdiction_snap_tanf_config",
+      "locator": "row 22, column standardUtilityAllowance"
+    }
+  ]
+}

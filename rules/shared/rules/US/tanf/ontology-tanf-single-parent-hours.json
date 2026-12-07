@@ -1,0 +1,137 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.tanf-single-parent-hours",
+  "former_ids": [
+    "ontology.tanf_single_parent_hours"
+  ],
+  "title": "A single custodial parent must participate in work activities for at least 30 hours per week, or 20 hours per week if the parent has a child under age 6",
+  "statement": "A single custodial parent must participate in work activities for at least 30 hours per week, or 20 hours per week if the parent has a child under age 6",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "single_parent",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "work_hours",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "youngest_child_age",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "single_parent"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "youngest_child_age"
+                        },
+                        6
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "work_hours"
+                        },
+                        20
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "youngest_child_age"
+                        },
+                        6
+                      ]
+                    },
+                    {
+                      "op": "ge",
+                      "args": [
+                        {
+                          "fact": "work_hours"
+                        },
+                        30
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "45 CFR 261.31",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-45/section-261.35",
+          "quote": "Yes. A single custodial parent or caretaker relative with a child under age six will count as engaged in work if he or she participates for at least an average of 20 hours per week.",
+          "quote_sha256": "e74e3793af45930351a2850f4550e69dd387e135d6376e47bcfac39c339f9291"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "A single custodial parent must participate in work activities for at least 30 hours per week, or 20 hours per week if the parent has a child under age 6",
+      "notes": "A single custodial parent must participate in work activities for at least 30 hours per week, or 20 hours per week if the parent has a child under age 6 Decides: tanf_single_parent_work_met. Modality: obligation; domain: work_requirements. Workbook source file: baseRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 168, id ontology.tanf_single_parent_hours"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 48 (tanf_single_parent_hours)"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ma-tanf-state-time-limit",
+  "former_ids": [
+    "fr_ma_tanf_state_time_limit"
+  ],
+  "title": "Massachusetts TAFDC - 24-Month State Time Limit (106 CMR 204.120)",
+  "statement": "Massachusetts TAFDC - 24-Month State Time Limit (106 CMR 204.120)",
+  "program": "tanf",
+  "jurisdiction": "MA",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "tanfCountableMonths",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "fact": "tanfCountableMonths"
+            },
+            60
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "106 CMR 204.120; M.G.L. c. 18, Sec. 2; 45 CFR 264.0(b)(1)",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/106-cmr-703-transitional-cash-assistance-program-nonfinancial-eligibility/download"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "Massachusetts TAFDC - 24-Month State Time Limit (106 CMR 204.120)",
+      "notes": "Massachusetts TAFDC state-funded assistance has a 24-month time limit (106 CMR 204.120). After 24 months, federally-funded assistance may continue up to the 60-month federal ceiling. This axiom encodes the state funding phase lifetime limit. Workbook source file: ma.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: 24 months in a continuous 60-month period for nonexempt grantees. Quote: \"(A) A nonexempt grantee, including each grantee in a two-parent family, who is receiving TAFDC or who would be receiving TAFDC but for a TAFDC sanction, may only receive TAFDC for a maximum of a cumulative 24 months in a continuous 60-month period.\" (https://www.mass.gov/doc/106-cmr-703-transitional-cash-assistance-program-nonfinancial-eligibility/download). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 29, id fr_ma_tanf_state_time_limit"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 218 (fr_ma_tanf_state_time_limit)"
+    }
+  ]
+}

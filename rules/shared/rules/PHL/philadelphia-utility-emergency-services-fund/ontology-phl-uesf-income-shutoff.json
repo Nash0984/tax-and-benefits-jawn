@@ -1,0 +1,129 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.phl-uesf-income-shutoff",
+  "former_ids": [
+    "ontology.phl_uesf_income_shutoff"
+  ],
+  "title": "UESF provides one-time emergency grants to Philadelphia households facing utility shutoff or service termination. Household gross income must not exceed 175% FPL. Household must face a documented immi",
+  "statement": "UESF provides one-time emergency grants to Philadelphia households facing utility shutoff or service termination. Household gross income must not exceed 175% FPL. Household must face a documented immi",
+  "program": "philadelphia-utility-emergency-services-fund",
+  "jurisdiction": "PHL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "fpl_175_pct_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "gross_income_cents",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "has_shutoff_notice",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "phl_uesf_eligible",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "receives_snap_tanf_ssi",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "utility_service_terminated",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "le",
+                          "args": [
+                            {
+                              "fact": "gross_income_cents"
+                            },
+                            {
+                              "fact": "fpl_175_pct_cents"
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "receives_snap_tanf_ssi"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "fact": "has_shutoff_notice"
+                        },
+                        {
+                          "fact": "utility_service_terminated"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "phl_uesf_eligible"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "UESF Operating Agreement (PECO/PGW/PURA); 52 Pa. Code Sec. 56.1 et seq.; 42 U.S.C. Sec. 8624 (LIHEAP - UESF administered as a sub-fund)",
+          "role": "sets",
+          "url": "https://uesfacts.org/our-programs/utility-grant-program"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "UESF provides one-time emergency grants to Philadelphia households facing utility shutoff or service termination. Household gross income must not exceed 175% FPL. Household must face a documented immi",
+      "notes": "UESF provides one-time emergency grants to Philadelphia households facing utility shutoff or service termination. Household gross income must not exceed 175% FPL. Household must face a documented imminent shutoff threat or have service already terminated. Grants are limited to once per 12-month period per household. Income test uses the same LIHEAP categorical eligibility pathway (55 Pa. Code Sec. 153.44): households receiving SNAP, TANF, or SSI are categorically eligible. Decides: phl_uesf_eligible. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% FPL for PECO grants, 300% FPL for PWD grants; PECO MEAF 200% FPL. Quote: \"To be eligible for a utility grant, your total household income must be at or below 150% percent for Peco assistance and 300% percent of the current federal poverty guidelines for PWD assistance.\" (https://uesfacts.org/our-programs/utility-grant-program). Value left as loaded until Graham decides."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-utility-emergency-services-fund.json",
+      "locator": "record 2, id ontology.phl_uesf_income_shutoff"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Ontology Rules Logic Layer",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_ontology_rules_logic_layer",
+      "locator": "row 206 (phl_uesf_income_shutoff)"
+    }
+  ]
+}

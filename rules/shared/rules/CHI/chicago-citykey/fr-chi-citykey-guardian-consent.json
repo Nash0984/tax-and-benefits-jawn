@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-chi-citykey-guardian-consent",
+  "former_ids": [
+    "fr_chi_citykey_guardian_consent"
+  ],
+  "title": "CHI CityKey - Guardian Consent for Applicants Under Age 14 (MCC Sec. 2-176-040, Ord. O2017-1950)",
+  "statement": "CHI CityKey - Guardian Consent for Applicants Under Age 14 (MCC Sec. 2-176-040, Ord. O2017-1950)",
+  "program": "chicago-citykey",
+  "jurisdiction": "CHI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "guardianConsentPresent",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "age"
+                },
+                14
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "guardianConsentPresent"
+                },
+                true
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MCC Sec. 2-176-040, Ord. O2017-1950",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3,
+        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+      },
+      "change": {
+        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "CHI CityKey - Guardian Consent for Applicants Under Age 14 (MCC Sec. 2-176-040, Ord. O2017-1950)",
+      "notes": "Chicago CityKey: for applicants under age 14 (age < 14), a parent or legal guardian must provide notarized written consent (guardianConsentPresent = true OR age >= 14). Z3 encodes the implication: age < 14 -> guardianConsentPresent = true. Applicants aged 14 and older may apply independently. MCC Sec. 2-176-040, Ord. O2017-1950 (Chicago City Council, April 19, 2017, p. 46765). Workbook source file: chi-supplemental.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/chicago-citykey.json",
+      "locator": "record 1, id fr_chi_citykey_guardian_consent"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 26 (fr_chi_citykey_guardian_consent)"
+    }
+  ]
+}

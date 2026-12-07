@@ -1,0 +1,99 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-wic-adjunct-eligible-categorical",
+  "former_ids": [
+    "fr_us_wic_adjunct_eligible_categorical"
+  ],
+  "title": "WIC Adjunct Eligible Categorical Income Bypass (7 CFR Sec. 246.7(d)(2))",
+  "statement": "WIC Adjunct Eligible Categorical Income Bypass (7 CFR Sec. 246.7(d)(2))",
+  "program": "wic",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "receives_medicaid",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "receives_snap",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "receives_tanf",
+      "unit": "see facts.json"
+    },
+    {
+      "fact": "wic_adjunct_eligible",
+      "unit": "see facts.json"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "eq",
+          "args": [
+            {
+              "fact": "wic_adjunct_eligible"
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "fact": "receives_snap"
+                },
+                {
+                  "fact": "receives_medicaid"
+                },
+                {
+                  "fact": "receives_tanf"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR Sec. 246.7(d)(2); 42 U.S.C. Sec. 1786(b)(7)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-246.7#p-246.7(d)(2)(vi)(A)",
+          "quote": "(A) The State agency shall accept as income-eligible for the Program any applicant who documents that he/she is: (1) Certified as fully eligible to receive SNAP benefits under the Food and Nutrition Act of 2008, or certified as fully eligible, or presumptively eligible pending completion of the eligibility determination process, to receive Temporary Assistance for Needy Families (TANF) under Part A of Title IV of the Social Security Act or Medical Assistance (i.e., Medicaid) under Title XIX of the Social Security Act; or",
+          "quote_sha256": "3088d79994d822ec1f4f2710a16306f9fc5314539209dd46b9ee08e21568e614"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "at": "2026-12-06",
+        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+      },
+      "title": "WIC Adjunct Eligible Categorical Income Bypass (7 CFR Sec. 246.7(d)(2))",
+      "notes": "Federal WIC adjunct eligibility: an applicant who participates in or is certified for SNAP, Medicaid, or TANF/Temporary Assistance is automatically income-eligible for WIC without a separate income test (7 CFR Sec. 246.7(d)(2)). The nutritional risk determination by a competent professional authority still applies (7 CFR Sec. 246.7(e)). This categorical income bypass mirrors the SNAP adjunct categorical eligibility concept. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedHighGapAxioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10)."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/wic.json",
+      "locator": "record 9, id fr_us_wic_adjunct_eligible_categorical"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Rules Z3 Axioms",
+      "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_rules_z3_axioms",
+      "locator": "row 414 (fr_us_wic_adjunct_eligible_categorical)"
+    }
+  ]
+}
