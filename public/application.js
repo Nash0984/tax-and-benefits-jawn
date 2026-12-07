@@ -5,7 +5,10 @@ import {
   programOptions,
   reviewPanel,
   showReceipt,
+  unavailablePrograms,
 } from './application-view.js';
+import { interviewFieldsAtStep, nextInterviewStep } from './application-navigation.js';
+import { applicationConflict } from './application-conflict.js';
 
 const root = document.querySelector('#application-content');
 const status = document.querySelector('#application-status');
@@ -15,35 +18,100 @@ let draft;
 let errorMessage = '';
 let saving = false;
 let focusApplicationHeading = false;
+let pendingSave = null;
+let signing = { typedSignature: '', confirmed: false };
+let saveConflict = null;
+
+function currentFields() {
+  const fields = new Map();
+  for (const field of interviewFieldsAtStep(settings, draft.step, draft.programs ?? [])) {
+    const input = document.getElementById(`application-${field.key}`);
+    if (input) fields.set(field.key, input);
+  }
+  return fields;
+}
 
 function showError(message) {
   errorMessage = message;
-  const error = element('p', message, 'application-error');
+  const error = element('div', undefined, 'application-error');
+  error.append(element('p', message));
   error.setAttribute('role', 'alert');
+  error.tabIndex = -1;
+  if (saveConflict && !saving) {
+    error.append(applicationConflict(settings, draft, saveConflict, {
+      keepLocal: () => {
+        const pending = pendingSave;
+        const fields = currentFields();
+        const programs = draft.step === settings.programSelectionStep ? checkedPrograms(root.querySelector('form')) : draft.programs;
+        draft = { ...draft, version: saveConflict.version };
+        saveConflict = null;
+        void saveDraft(pending.step, fields, programs, pending.exit);
+      },
+      useSaved: () => {
+        draft = saveConflict;
+        saveConflict = null;
+        pendingSave = null;
+        errorMessage = '';
+        signing = { typedSignature: '', confirmed: false };
+        focusApplicationHeading = true;
+        render();
+      },
+    }));
+  } else if (pendingSave && draft && !draft.receipt && !saving) {
+    const retry = element('button', 'Retry save', 'application-retry');
+    retry.type = 'button';
+    retry.addEventListener('click', () => {
+      const pending = pendingSave;
+      if (pending) {
+        const fields = new Map();
+        for (const field of settings.fields ?? []) {
+          if (field.step === pending.sourceStep) {
+            const input = document.getElementById(`application-${field.key}`);
+            if (input) fields.set(field.key, input);
+          }
+        }
+        const programs = pending.sourceStep === settings.programSelectionStep
+          ? checkedPrograms(root.querySelector('form'))
+          : pending.programs;
+        saveDraft(pending.step, fields, programs, pending.exit);
+      }
+      else saveDraft(draft.step);
+    });
+    error.append(document.createElement('br'), retry);
+  }
   root.prepend(error);
+  error.focus();
 }
 
 function render() {
   root.replaceChildren();
   status.textContent = '';
   if (errorMessage) showError(errorMessage);
-  if (!settings.availablePrograms.length) {
-    root.append(element('p', 'Applications are not configured for this agency. Use the directory for program information and official next steps.'));
-    return;
-  }
   if (draft?.receipt) {
     showReceipt(root, draft.receipt, startApplication, focusApplicationHeading);
     focusApplicationHeading = false;
     return;
   }
-  if (!draft) {
+  if (!settings.availablePrograms.length && !(draft && !draft.receipt)) {
+    root.append(element('p', 'Applications are not configured for this agency. Use the directory for program information and official next steps.'));
+    const unresolved = unavailablePrograms(settings);
+    if (unresolved) root.append(unresolved);
+    return;
+  }
+  if (!draft || draft.exited) {
     const card = element('section', undefined, 'application-card');
-    card.append(element('h2', 'Begin without signing in'));
-    card.append(element('p', 'No account is created. Your progress can be resumed in this browser for up to 30 days.'));
-    const button = element('button', 'Start application', 'application-start');
+    card.append(element('h2', draft ? 'Return to your saved application' : 'Begin without signing in'));
+    card.append(element('p', 'Your progress is saved in this browser for up to 30 days. Continue later from this browser; no account is created.'));
+    const button = element('button', draft ? 'Return to application' : 'Start application', 'application-start');
     button.type = 'button';
     button.disabled = saving;
-    button.addEventListener('click', () => startApplication());
+    button.addEventListener('click', () => {
+      if (draft) {
+        draft.exited = false;
+        focusApplicationHeading = true;
+        render();
+      } else startApplication();
+    });
     card.append(button);
     root.append(card);
     return;
@@ -67,20 +135,20 @@ function render() {
   const fields = new Map();
   let signature;
   let confirmed;
-  if (step === 5) {
-    card.append(element('p', 'Choose every program you want this agency to review.'));
+  if (step === settings.programSelectionStep) {
+    card.append(element('p', 'Choose the programs you want this agency to review. Each selection is a separate program and jurisdiction boundary.'));
     card.append(programOptions(settings, draft));
   } else if (step === steps.length - 1) {
-    const review = reviewPanel(settings, draft);
+    const review = reviewPanel(settings, draft, signing);
     card.append(review.panel);
     signature = review.signature;
     confirmed = review.confirmed;
   } else {
     const grid = element('div', undefined, 'application-fields-grid');
-    const visible = settings.fields.filter((field) => field.step === step
-      && (!field.programs || field.programs.some((code) => draft.programs.includes(code))));
+    const visible = interviewFieldsAtStep(settings, step, draft.programs ?? []);
+    if (!visible.length) grid.append(element('p', 'No additional questions are configured for the selected programs.'));
     for (const field of visible) {
-      const control = fieldControl(field, draft.answers[field.key]);
+      const control = fieldControl(field, draft.answers?.[field.key]);
       fields.set(field.key, control.input);
       grid.append(control.wrapper);
     }
@@ -91,11 +159,16 @@ function render() {
   const back = element('button', 'Back', 'secondary');
   back.type = 'button';
   back.disabled = step === 0 || saving;
-  back.addEventListener('click', () => saveDraft(step - 1));
+  back.addEventListener('click', () => saveDraft(nextInterviewStep(settings, step, draft.programs ?? [], -1), fields));
   const next = element('button', step === steps.length - 1 ? 'Submit for staff review' : 'Save and continue');
   next.type = 'submit';
   next.disabled = saving;
   actions.append(back, next);
+  const exit = element('button', 'Save and exit', 'secondary');
+  exit.type = 'button';
+  exit.disabled = saving;
+  exit.addEventListener('click', () => saveDraft(step, fields, step === settings.programSelectionStep ? checkedPrograms(form) : undefined, true));
+  actions.append(exit);
   card.append(actions);
 
   const form = element('form');
@@ -103,18 +176,20 @@ function render() {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    if (step === 5) {
-      const chosen = [...form.querySelectorAll('input[name="programs"]:checked')].map((input) => input.value);
+    if (step === settings.programSelectionStep) {
+      const chosen = checkedPrograms(form);
       if (!chosen.length) {
         showError('Choose at least one program to continue.');
         return;
       }
-      draft.programs = chosen;
+      saveDraft(nextInterviewStep(settings, step, chosen), fields, chosen);
+      return;
     }
     if (step === steps.length - 1) submitApplication(signature.value, confirmed.checked);
-    else saveDraft(Math.min(step + 1, steps.length - 1), fields);
+    else saveDraft(nextInterviewStep(settings, step, draft.programs ?? []), fields);
   });
   form.append(card);
+  for (const input of form.querySelectorAll('input,select')) input.disabled = saving;
   root.append(form);
   if (focusApplicationHeading) {
     focusApplicationHeading = false;
@@ -122,9 +197,14 @@ function render() {
   }
 }
 
+function checkedPrograms(form) {
+  return [...form.querySelectorAll('input[name="programs"]:checked')].map((input) => input.value);
+}
+
 async function startApplication() {
   saving = true;
   errorMessage = '';
+  saveConflict = null;
   render();
   try {
     const result = await request('/api/public-applications', {
@@ -132,6 +212,7 @@ async function startApplication() {
       body: JSON.stringify({}),
     });
     draft = result.interview;
+    signing = { typedSignature: '', confirmed: false };
     focusApplicationHeading = true;
   } catch (error) {
     errorMessage = error.message;
@@ -141,16 +222,28 @@ async function startApplication() {
   }
 }
 
-async function saveDraft(step, fields = new Map()) {
+function collectAnswers(fields) {
+  const answers = { ...(draft.answers ?? {}) };
+  for (const [key, input] of fields) {
+    const value = input.value.trim();
+    if (value !== '') answers[key] = value;
+    else delete answers[key];
+  }
+  return answers;
+}
+
+async function saveDraft(step, fields = new Map(), selectedPrograms, exit = false) {
   if (saving) return;
   saving = true;
   errorMessage = '';
-  const answers = { ...draft.answers };
-  for (const [key, input] of fields) {
-    if (input.value.trim()) answers[key] = input.value.trim();
-    else delete answers[key];
-  }
-  const programs = draft.programs;
+  saveConflict = null;
+  const answers = collectAnswers(fields);
+  signing = { typedSignature: '', confirmed: false };
+  const programs = selectedPrograms ?? draft.programs ?? [];
+  // Keep every current edit in memory before the request. A failed save can be retried
+  // without resetting controls or losing zero-valued answers.
+  draft = { ...draft, answers, programs };
+  pendingSave = { step, sourceStep: draft.step, programs, exit };
   render();
   try {
     const result = await request(`/api/public-applications/${encodeURIComponent(draft.id)}`, {
@@ -164,9 +257,22 @@ async function saveDraft(step, fields = new Map()) {
       }),
     });
     draft = result.interview;
-    focusApplicationHeading = true;
+    pendingSave = null;
+    if (exit) {
+      draft.exited = true;
+      focusApplicationHeading = false;
+    } else {
+      focusApplicationHeading = true;
+    }
   } catch (error) {
-    errorMessage = error.message;
+    if (error.code === 'benefit_interview_changed') {
+      try {
+        const latest = (await request('/api/public-applications')).interview;
+        if (latest?.id === draft.id) saveConflict = latest;
+      } catch { /* Keep local answers; checking the saved version can be retried. */ }
+    }
+    errorMessage = saveConflict ? 'Your answers were not overwritten.'
+      : error.code ? error.message : 'Your latest answers could not be saved. Keep this page open and try again.';
   } finally {
     saving = false;
     render();
@@ -175,6 +281,7 @@ async function saveDraft(step, fields = new Map()) {
 
 async function submitApplication(typedSignature, confirmed) {
   if (saving) return;
+  signing = { typedSignature, confirmed };
   saving = true;
   errorMessage = '';
   render();

@@ -1,5 +1,6 @@
 import { AppError } from '../errors.js';
 import { INTERVIEW_FIELDS, INTERVIEW_STEPS, fieldsForPrograms } from './benefitInterviewFields.js';
+import { reportedQuestionValue } from '../applications/reportedQuestionValues.js';
 
 export const invalidInterview = (message) => new AppError(400, 'invalid_benefit_interview', message);
 export const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -15,7 +16,7 @@ export function validInterviewVersion(version) {
   if (!Number.isSafeInteger(version) || version < 1) throw invalidInterview('Reload the application before continuing.');
 }
 
-export function normalizeDraft(body, availablePrograms) {
+export function normalizeDraft(body, availablePrograms, fields = INTERVIEW_FIELDS) {
   requireInterviewKeys(body, ['version', 'step', 'answers', 'programs', 'identityProofCaseId']);
   validInterviewVersion(body.version);
   if (body.identityProofCaseId !== null
@@ -30,25 +31,26 @@ export function normalizeDraft(body, availablePrograms) {
   }
   const answers = {};
   for (const [key, value] of Object.entries(body.answers)) {
-    const field = INTERVIEW_FIELDS.find((item) => item.key === key);
+    const field = fields.find((item) => item.key === key);
     if (!field || typeof value !== 'string' || value.length > 80 || controls.test(value)) {
       throw invalidInterview('An answer is missing or uses an unsupported format.');
     }
     const trimmed = value.trim();
     if (!trimmed || (field.programs && !field.programs.some((code) => body.programs.includes(code)))) continue;
+    if (field.type === 'currency') reportedQuestionValue(field, trimmed);
     if (field.type === 'choice' && !field.options.includes(trimmed)) {
       throw invalidInterview(`Choose a listed answer for ${field.label.toLowerCase()}.`);
     }
-    if (['count', 'amount'].includes(field.type)
-      && (!/^\d+$/.test(trimmed) || !Number.isSafeInteger(Number(trimmed))
-        || Number(trimmed) < (field.min ?? 0)
+    if (['count', 'amount', 'integer'].includes(field.type)
+      && (!(field.type === 'integer' ? /^-?\d+$/ : /^\d+$/).test(trimmed) || !Number.isSafeInteger(Number(trimmed))
+        || Number(trimmed) < (field.min ?? (field.type === 'integer' ? -Number.MAX_SAFE_INTEGER : 0))
         || (Number.isSafeInteger(field.max) && Number(trimmed) > field.max))) {
       throw invalidInterview(`Enter a valid whole number for ${field.label.toLowerCase()}.`);
     }
     answers[key] = trimmed;
   }
   if (Object.hasOwn(answers, 'children') && Object.hasOwn(answers, 'householdSize')
-    && Number(answers.children) >= Number(answers.householdSize)) {
+    && Number(answers.children) > Number(answers.householdSize)) {
     throw invalidInterview('The number of children cannot exceed the total number of people in the household.');
   }
   return { ...body, answers, programs: availablePrograms.map(({ code }) => code).filter((code) => body.programs.includes(code)) };

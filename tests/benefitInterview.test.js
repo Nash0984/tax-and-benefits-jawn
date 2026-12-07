@@ -51,9 +51,9 @@ test('resident can resume and sign a Pennsylvania interview; retry does not dupl
   assert.equal((await resident(route, 'POST', {})).status, 403);
   for (const request of [resident, neighbor, california]) assertOK(await request('/api/resident/account', 'POST', {}), 201);
   const options = assertOK(await resident(route));
-  assert.deepEqual(options.availablePrograms.map((item) => item.code), ['SNAP', 'TANF', 'LIHEAP', 'CHIP']);
+  assert.deepEqual(options.availablePrograms.map((item) => item.code), ['SNAP', 'TANF', 'LIHEAP', 'CHIP', 'CCDF']);
   assert.deepEqual(assertOK(await california(route)).availablePrograms.map((item) => item.name),
-    ['CalFresh food assistance', 'CalWORKs cash assistance']);
+    ['CalFresh food assistance', 'CalWORKs cash assistance', 'Home energy assistance (LIHEAP)', 'Child-care assistance']);
   const { interview: draft } = assertOK(await resident(route, 'POST', {}));
   assert.equal(assertOK(await resident(route, 'POST', {})).interview.id, draft.id);
   const draftUrl = `${route}/${draft.id}`;
@@ -298,7 +298,7 @@ test('each new SNAP interview files and reviews against its own exact, immutable
     for (const request of [resident, secondResident]) assertOK(await request('/api/resident/account', 'POST', {}), 201);
     const config = assertOK(await resident(route));
     assert.equal(config.stateCode, state);
-    assert.deepEqual(config.availablePrograms.map(({ code }) => code), ['SNAP']);
+    assert.ok(config.availablePrograms.some(({ code }) => code === 'SNAP'));
     assert.ok(config.availablePrograms[0].authority.name.startsWith(authority));
     const draft = assertOK(await resident(route, 'POST', {})).interview;
     const url = `${route}/${draft.id}`;
@@ -427,7 +427,7 @@ test('each new SNAP interview files and reviews against its own exact, immutable
   const { id, url, version, receipt } = filedCases.at(-1);
   // This is still February 28 in Oregon, though March 1 UTC and in Delaware.
   instant = '2027-03-01T06:00:00Z';
-  assert.equal(assertOK(await oregon(route)).availablePrograms.length, 1);
+  assert.ok(assertOK(await oregon(route)).availablePrograms.some(({ code }) => code === 'SNAP'));
   const otherOregon = residentRequest(app, other, 'oregon-demo.localhost');
   const orphan = assertOK(await otherOregon(route, 'POST', {})).interview;
   const saved = assertOK(await otherOregon(`${route}/${orphan.id}`, 'PUT', {
@@ -435,11 +435,13 @@ test('each new SNAP interview files and reviews against its own exact, immutable
   })).interview;
   instant = '2027-03-01T08:00:00Z';
   const afterExpiry = assertOK(await oregon(route));
-  assert.deepEqual(afterExpiry.availablePrograms, []);
+  assert.equal(afterExpiry.availablePrograms.some(({ code }) => code === 'SNAP'), false);
+  assert.ok(afterExpiry.unavailablePrograms.some(({ programCode }) => programCode === 'SNAP'));
   assert.deepEqual(afterExpiry.interview.receipt, receipt);
   assert.deepEqual(assertOK(await oregon(`${url}/submit`, 'POST', sign(version))).interview.receipt, receipt);
   assert.equal(assertOK(await oregon(`/api/person/program-cases/${id}`)).intakePolicy.jurisdiction.id, 'or-snap-income-2026-mar');
-  assert.equal((await oregon(route, 'POST', {})).status, 409);
+  assert.equal((await oregon(route, 'POST', {})).status, 200,
+    'missing SNAP references must not disable other programs');
   assert.deepEqual(assertOK(await otherOregon(route)).interview, saved);
   const expiredSubmit = await otherOregon(`${route}/${orphan.id}/submit`, 'POST', sign(saved.version));
   assert.equal(expiredSubmit.status, 409);

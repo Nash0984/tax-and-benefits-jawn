@@ -1,5 +1,5 @@
-import { sameCode } from '../identifiers/codeIdentity.js';
 import { fieldsForPrograms } from './benefitInterviewFields.js';
+import { reportedQuestionValue } from '../applications/reportedQuestionValues.js';
 
 export function interviewView(row) {
   return row ? {
@@ -14,9 +14,13 @@ export function interviewView(row) {
   } : null;
 }
 
-export function caseAnswers(answers, programCode) {
-  return fieldsForPrograms([programCode])
-    .filter(({ key, step }) => Object.hasOwn(answers, key)
-      && (step !== 4 || sameCode(programCode, 'CHIP')))
-    .map(({ key, label }) => ({ key, label, value: answers[key] }));
+export function caseAnswers(answers, programCode, fields = fieldsForPrograms([programCode])) {
+  return fields.filter((field) => !field.programs || field.programs.includes(programCode))
+    .filter(({ key }) => Object.hasOwn(answers, key))
+    .map((field) => {
+      const { key, label, source } = field;
+      const reportedValue = reportedQuestionValue(field, answers[key]);
+      return { key, label, value: answers[key], ...(source ? { source } : {}),
+        ...(reportedValue ? { reportedValue } : {}) };
+    });
 }

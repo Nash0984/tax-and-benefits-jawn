@@ -1,13 +1,15 @@
+import { fieldApplies } from './application-navigation.js';
+
 export function element(tag, text, className) {
   const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
+  if (text !== undefined) node.textContent = String(text);
   if (className) node.className = className;
   return node;
 }
 
-export function fieldControl(field, value) {
+export function fieldControl(field, value, prefix = 'application') {
   const wrapper = element('div', undefined, 'application-field');
-  const id = `application-${field.key}`;
+  const id = `${prefix}-${field.key}`;
   const label = element('label', `${field.label}${field.required ? ' (required)' : ''}`);
   label.htmlFor = id;
   wrapper.append(label);
@@ -16,65 +18,101 @@ export function fieldControl(field, value) {
   if (field.type === 'choice') {
     input = element('select');
     input.append(new Option('Choose an answer', ''));
-    for (const choice of field.options) input.append(new Option(choice, choice));
+    for (const choice of field.options ?? []) input.append(new Option(choice, choice));
   } else {
     input = element('input');
     input.type = field.type === 'text' ? 'text' : 'number';
     if (field.type === 'text') input.maxLength = 80;
     else {
-      input.inputMode = 'numeric';
-      input.step = '1';
-      input.min = String(field.min ?? 0);
-      if (Number.isSafeInteger(field.max)) input.max = String(field.max);
+      input.inputMode = field.type === 'currency' ? 'decimal' : 'numeric';
+      input.step = field.type === 'currency' ? '0.01' : '1';
+      if (field.min !== undefined && field.min !== null) input.min = String(field.min);
+      else if (!['integer', 'currency'].includes(field.type)) input.min = '0';
+      if (field.max !== undefined && field.max !== null) input.max = String(field.max);
     }
   }
   input.id = id;
   input.name = field.key;
   input.required = Boolean(field.required);
   input.value = value ?? '';
-  wrapper.append(input);
+  const helpId = `${id}-help`;
+  const helpParts = [];
+  if (field.source?.jurisdictionCode) helpParts.push(`Applies to ${field.source.jurisdictionCode}.`);
+  if (field.helpText) helpParts.push(field.helpText);
+  if (helpParts.length) {
+    const help = element('span', helpParts.join(' '), 'application-help');
+    help.id = helpId;
+    input.setAttribute('aria-describedby', helpId);
+    wrapper.append(input, help);
+  } else {
+    wrapper.append(input);
+  }
   return { wrapper, input };
 }
 
 export function programOptions(settings, draft) {
-  const list = element('div', undefined, 'application-program-list');
-  for (const program of settings.availablePrograms) {
+  const section = element('div', undefined, 'application-program-list');
+  for (const program of settings.availablePrograms ?? []) {
     const label = element('label', undefined, 'application-program-option');
     const checkbox = element('input');
     checkbox.type = 'checkbox';
     checkbox.name = 'programs';
     checkbox.value = program.code;
-    checkbox.checked = draft.programs.includes(program.code);
-    const copy = element('span');
+    checkbox.checked = (draft.programs ?? []).includes(program.code);
+    const copy = element('span', undefined, 'application-program-copy');
     copy.append(element('strong', program.name));
-    if (program.authority?.name) copy.append(element('span', ` — ${program.authority.name}`));
+    const boundary = program.jurisdictionCode ? `Applies in ${program.jurisdictionCode}` : '';
+    if (boundary) copy.append(element('span', boundary, 'application-program-boundary'));
+    if (program.authority?.name) copy.append(element('span', `Responsible public agency: ${program.authority.name}`));
+    if (program.sourceSummary) copy.append(element('span', program.sourceSummary, 'application-help'));
     label.append(checkbox, copy);
-    list.append(label);
+    section.append(label);
   }
-  return list;
+  const unresolved = unavailablePrograms(settings);
+  if (unresolved) section.append(unresolved);
+  return section;
 }
 
-function selectedPrograms(settings, draft) {
-  return settings.availablePrograms.filter((program) => draft.programs.includes(program.code));
+export function unavailablePrograms(settings) {
+  const items = settings.unavailablePrograms ?? [];
+  if (!items.length) return null;
+  const notice = element('section', undefined, 'application-unresolved');
+  notice.append(element('h3', 'Programs not available to select'));
+  notice.append(element('p', 'These program and jurisdiction configurations are unresolved. This does not indicate eligibility or ineligibility.'));
+  const list = element('ul');
+  for (const item of items) {
+    const li = element('li');
+    li.append(element('strong', item.name || item.programCode));
+    li.append(element('span', ` · ${item.jurisdictionCode}: ${item.reason}`));
+    list.append(li);
+  }
+  notice.append(list);
+  return notice;
 }
 
-export function reviewPanel(settings, draft) {
+export function reviewPanel(settings, draft, signing = {}) {
   const panel = element('section', undefined, 'application-review');
   panel.setAttribute('aria-labelledby', 'application-review-heading');
   const heading = element('h3', 'Review your answers');
   heading.id = 'application-review-heading';
   panel.append(heading);
   const list = element('dl');
-  const programs = selectedPrograms(settings, draft).map(({ name }) => name).join(', ');
-  const entries = [
-    ['Programs', programs],
-    ...settings.fields
-      .filter((field) => Object.hasOwn(draft.answers, field.key)
-        && (!field.programs || field.programs.some((code) => draft.programs.includes(code))))
-      .map((field) => [field.label, draft.answers[field.key]]),
-  ];
-  for (const [labelText, value] of entries) {
-    list.append(element('dt', labelText), element('dd', value || 'Not provided'));
+  const selected = (settings.availablePrograms ?? []).filter(({ code }) => (draft.programs ?? []).includes(code));
+  list.append(element('dt', 'Selected program boundaries'));
+  const boundaries = selected.map((program) => {
+    const jurisdiction = program.jurisdictionCode || 'Jurisdiction not specified';
+    return `${program.name} — ${jurisdiction}`;
+  }).join('; ');
+  list.append(element('dd', boundaries || 'No programs selected'));
+  for (const field of (settings.fields ?? []).filter((item) => fieldApplies(item, draft.programs ?? [])
+    && Object.hasOwn(draft.answers ?? {}, item.key)
+    && draft.answers[item.key] !== ''
+    && draft.answers[item.key] !== null
+    && draft.answers[item.key] !== undefined)) {
+    const labelText = field.source?.jurisdictionCode
+      ? `${field.label} (${field.source.jurisdictionCode})`
+      : field.label;
+    list.append(element('dt', labelText), element('dd', draft.answers[field.key]));
   }
   panel.append(list);
 
@@ -83,9 +121,10 @@ export function reviewPanel(settings, draft) {
     label: 'Type the applicant’s first and last name to sign',
     type: 'text',
     required: true,
-  }, '');
+  }, '', 'application-review');
   signature.input.autocomplete = 'name';
   signature.input.maxLength = 161;
+  signature.input.value = signing.typedSignature ?? '';
   panel.append(signature.wrapper);
 
   const check = element('label', undefined, 'application-check');
@@ -93,6 +132,7 @@ export function reviewPanel(settings, draft) {
   checkbox.type = 'checkbox';
   checkbox.name = 'confirmed';
   checkbox.required = true;
+  checkbox.checked = signing.confirmed === true;
   check.append(checkbox, element('span', 'I used fictional information and want to file this application for local agency staff review.'));
   panel.append(check);
   return { panel, signature: signature.input, confirmed: checkbox };

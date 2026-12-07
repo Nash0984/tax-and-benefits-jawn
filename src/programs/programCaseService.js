@@ -13,6 +13,7 @@ import { createProgramCaseLifecycle, programRequests } from './programCaseLifecy
 import { createProgramCaseRenewals } from './programCaseRenewals.js';
 import { createProgramNoticeAppealService } from './programNoticeAppeals.js';
 import { createSharedPolicyService } from '../rules/shared/service.js';
+import { applicationReportedFacts } from '../applications/applicationReportedFacts.js';
 
 export function createProgramCaseService({ db, agencyId, agencyStateCode, referenceStore, environment, providerRegistry, providerSettings,
   personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy, partnerRules, access }) {
@@ -172,7 +173,7 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
         'The selected program is not available for this test filing.');
       const intakePolicy = source.caseWorkflow === 'snap-benefit' ? snapInterviewPolicy.forFiling(policyDate,
         Number(residentInterview.answers.find(({ key }) => key === 'householdSize').value)) : null;
-      const initialReportedFacts = source.caseWorkflow === 'snap-benefit'
+      const mappedReportedFacts = source.caseWorkflow === 'snap-benefit'
         ? {
           householdSize: Number(residentInterview.answers.find(({ key }) => key === 'householdSize').value),
           monthlyGrossIncome: Number(residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value),
@@ -180,6 +181,7 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
         : source.requiredFacts.some(({ name, editableByApplicant, type }) =>
           name === 'monthlyGrossIncome' && editableByApplicant && type === 'Int')
           ? { monthlyGrossIncome: Number(residentInterview.answers.find(({ key }) => key === 'grossMonthlyIncome').value) } : {};
+      const initialReportedFacts = { ...mappedReportedFacts, ...applicationReportedFacts(source, residentInterview) };
       const existing = store.findResidentCase(personId, source.programCode, source.jurisdictionCode);
       if (existing) {
         const reopened = store.reopenForResidentFiling(existing.id, {

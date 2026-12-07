@@ -28,3 +28,4 @@
 - [Contributor and authorship boundaries](contributor-authorship.md) — The owner authors code by directing AI agents; Git attribution alone cannot identify which agent produced or reviewed changes.
 - [Drive evidence uploads](drive-evidence-uploads.md) — Verify inheritance and bytes before treating an uploaded task artifact as preserved.
 - [Reviewed reference coverage](reviewed-reference-coverage.md) — Compare executable release snapshots, not the retained archive; a deliberate date exclusion applies only to the reviewed change.
+- [Application question roles](application-question-roles.md) — Rule inputs can be applicant reports, staff facts, or agency settings; similar identifiers do not establish equivalence.

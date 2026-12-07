@@ -2,7 +2,8 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
-import { INTERVIEW_FIELDS, INTERVIEW_STEPS } from '../resident/benefitInterviewFields.js';
+import { applicationSteps } from './applicationFormCatalog.js';
+import { INTERVIEW_PROGRAM_STEP } from '../resident/benefitInterviewFields.js';
 import { caseAnswers, interviewView } from '../resident/benefitInterviewRecords.js';
 import {
   invalidInterview,
@@ -27,6 +28,8 @@ export function createPublicBenefitApplicationService({
   programCases,
   publicPrograms,
   filingDate,
+  formFields,
+  unavailablePrograms,
 }) {
   const now = () => clock().toISOString();
   const availablePrograms = (policyDate) => {
@@ -43,7 +46,8 @@ export function createPublicBenefitApplicationService({
   const view = (row) => interviewView(row);
 
   function read(token) {
-    const configuredPrograms = publicPrograms();
+    const policyDate = filingDate(now());
+    const configuredPrograms = publicPrograms(policyDate);
     const tokenHash = typeof token === 'string' && /^[A-Za-z0-9_-]{43}$/.test(token)
       ? hashPublicToken(token) : null;
     const row = tokenHash
@@ -52,10 +56,11 @@ export function createPublicBenefitApplicationService({
       : null;
     return {
       stateCode,
-      availablePrograms: configuredPrograms.map(({ code, name, authority, programCode, jurisdictionCode }) =>
-        ({ code, name, authority, programCode, jurisdictionCode })),
-      steps: INTERVIEW_STEPS,
-      fields: INTERVIEW_FIELDS,
+      availablePrograms: configuredPrograms.map(({ packageId, ...program }) => program),
+      steps: applicationSteps,
+      programSelectionStep: INTERVIEW_PROGRAM_STEP,
+      fields: formFields(configuredPrograms),
+      unavailablePrograms: unavailablePrograms(policyDate),
       interview: view(row),
     };
   }
@@ -88,7 +93,7 @@ export function createPublicBenefitApplicationService({
     if (typeof token !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(token)) {
       throw new AppError(401, 'public_application_session_required', 'Start a new application to continue.');
     }
-    const draft = normalizeDraft(body, programs);
+    const draft = normalizeDraft(body, programs, formFields(programs));
     if (draft.identityProofCaseId !== null) {
       throw invalidInterview('A public application cannot reuse another person identity without proof.');
     }
@@ -127,7 +132,7 @@ export function createPublicBenefitApplicationService({
       const submittedAt = now();
       const policyDate = filingDate(submittedAt);
       const programs = publicPrograms(policyDate);
-      if (!programs.length) {
+      if (draft.programs.some((code) => !programs.some((program) => program.code === code))) {
         throw new AppError(409, 'benefit_interview_policy_unavailable',
           'Your draft is saved. The dated policy records required for this application are unavailable.');
       }
@@ -141,7 +146,7 @@ export function createPublicBenefitApplicationService({
           policyDate,
           personId,
           residentInterview: {
-            answers: caseAnswers(draft.answers, code),
+            answers: caseAnswers(draft.answers, code, formFields(programs)),
             signedName,
             signedAt: submittedAt,
           },

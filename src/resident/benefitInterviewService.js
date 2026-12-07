@@ -5,7 +5,9 @@ import { withTransaction } from '../database/openDatabase.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { loadPortfolioCatalog } from '../rules/portfolioCatalog.js';
 import { createPublicBenefitApplicationService } from '../applications/publicBenefitApplicationService.js';
-import { interviewPrograms } from './benefitInterviewPrograms.js';
+import { applicationProgramCatalog } from '../applications/applicationProgramCatalog.js';
+import { applicationFormFields, applicationSteps } from '../applications/applicationFormCatalog.js';
+import { INTERVIEW_PROGRAM_STEP } from './benefitInterviewFields.js';
 import { caseAnswers, interviewView } from './benefitInterviewRecords.js';
 import {
   invalidInterview,
@@ -27,11 +29,15 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
   const now = () => clock().toISOString();
   const filingDate = (instant) => snapInterviewPolicy?.policyDate(new Date(instant)) ?? instant.slice(0, 10);
   const programs = (policyDate = filingDate(now())) => environment === 'synthetic'
-    ? interviewPrograms({ stateCode, catalog, policyDate, snapInterviewPolicy }) : [];
-  const publicPrograms = (policyDate = filingDate(now())) => environment === 'synthetic' && snapInterviewPolicy
-    ? [snapInterviewPolicy.forDate(policyDate)].filter(Boolean) : [];
+    ? applicationProgramCatalog({ stateCode, catalog, policyDate, snapInterviewPolicy }).availablePrograms : [];
+  const publicPrograms = programs;
+  const formFields = (availablePrograms) => applicationFormFields(availablePrograms, {
+    get: (id) => snapInterviewPolicy?.packageValue.id === id ? snapInterviewPolicy.packageValue : catalog.get(id),
+  });
+  const unavailablePrograms = (policyDate = filingDate(now())) => environment === 'synthetic'
+    ? applicationProgramCatalog({ stateCode, catalog, policyDate, snapInterviewPolicy }).unavailablePrograms : [];
   const publicApplication = createPublicBenefitApplicationService({
-    db, agencyId, stateCode, clock, programCases, publicPrograms, filingDate,
+    db, agencyId, stateCode, clock, programCases, publicPrograms, filingDate, formFields, unavailablePrograms,
   });
   const requireAvailable = () => {
     const result = programs();
@@ -104,13 +110,15 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
   const view = interviewView;
 
   function read(identity) {
-    const availablePrograms = programs();
+    const policyDate = filingDate(now());
+    const availablePrograms = programs(policyDate);
     const owner = member(identity);
     return {
-      stateCode, availablePrograms: availablePrograms.map(({ code, name, authority, programCode, jurisdictionCode }) =>
-        ({ code, name, authority, programCode, jurisdictionCode })),
+      stateCode, availablePrograms: availablePrograms.map(({ packageId, ...program }) => program),
+      steps: applicationSteps, programSelectionStep: INTERVIEW_PROGRAM_STEP,
+      fields: formFields(availablePrograms), unavailablePrograms: unavailablePrograms(policyDate),
       verifiedIdentities: verifiedIdentities(owner),
-      interview: availablePrograms.length || snapInterviewPolicy ? view(current(owner)) : null,
+      interview: view(current(owner)),
     };
   }
   function begin(identity, body) {
@@ -127,7 +135,8 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
     });
   }
   function save(identity, id, body) {
-    const draft = normalizeDraft(body, requireAvailable());
+    const availablePrograms = requireAvailable();
+    const draft = normalizeDraft(body, availablePrograms, formFields(availablePrograms));
     const owner = member(identity);
     return withTransaction(db, () => {
       const existing = find(id, owner);
@@ -160,8 +169,10 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
       const submittedAt = now();
       const policyDate = filingDate(submittedAt);
       const availablePrograms = programs(policyDate);
-      if (!availablePrograms.length && snapInterviewPolicy) throw new AppError(409, 'benefit_interview_policy_unavailable',
-        'Your draft is still saved. Both dated SNAP income tables are required before this test application can be filed.');
+      if (draft.programs.some((code) => !availablePrograms.some((program) => program.code === code))) {
+        throw new AppError(409, 'benefit_interview_policy_unavailable',
+          'Your draft is saved. A selected program no longer has the dated filing sources it requires.');
+      }
       const actor = `resident:${identity}`;
       const personId = resolveVerifiedIdentity(owner, row.identity_proof_case_id, true) ?? `pc-${randomUUID()}`;
       const cases = draft.programs.map((code) => {
@@ -169,7 +180,7 @@ export function createBenefitInterviewService({ db, agencyId, stateCode, environ
         if (!program) throw conflict();
         const filed = programCases.fileResidentInterview({
           program, actor, policyDate, personId,
-          residentInterview: { answers: caseAnswers(draft.answers, code), signedName, signedAt: submittedAt },
+          residentInterview: { answers: caseAnswers(draft.answers, code, formFields(availablePrograms)), signedName, signedAt: submittedAt },
         });
         ensureResidentCaseLink(owner, filed.id, submittedAt);
         return {
