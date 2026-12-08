@@ -125,7 +125,7 @@ test('tax and Medicaid policies stage, activate, and resolve only within their p
   assert.equal(cannotReplaceSnapLifecycle.status, 400);
 });
 
-test('retention lookup refuses competing active policies across federal and state scopes', async (t) => {
+test('retention lookup reports missing jurisdiction relationships instead of calling layers a conflict', async (t) => {
   const app = await startTestServer();
   t.after(() => app.close());
   const policyService = createDocumentRetentionPolicyService({
@@ -154,7 +154,7 @@ test('retention lookup refuses competing active policies across federal and stat
   activate(federal.id);
   activate(state.id);
   assert.throws(() => policyService.policyForDate('MEDICAID', '2026-11-06', 'MD'), {
-    code: 'document_retention_scope_ambiguous',
+    code: 'document_retention_authority_required',
   });
 });
 

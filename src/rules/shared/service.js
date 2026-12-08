@@ -57,11 +57,14 @@ export function createSharedPolicyService({ db, agencyId, clock, requireProgram 
     exact(body, ['ruleId', 'scope']);
     scope(body.scope, user);
     if (typeof body.ruleId !== 'string' || body.ruleId.length > 200) throw new AppError(400, 'invalid_shared_rule_request', 'Choose a bounded rule identifier.');
+    const installed = release();
+    const inspection = installed.inspect(body.ruleId, body.scope);
     try {
-      return { release: release().identity, ...release().resolve(body.ruleId, body.scope), legalCoverageVerified: false };
+      return { release: installed.identity, ...installed.resolve(body.ruleId, body.scope), legalCoverageVerified: false };
     } catch (error) {
       if (!(error instanceof SharedRuleError)) throw error;
-      return { status: 'needs_attention', code: error.code, message: error.message, details: error.details };
+      return { status: 'needs_attention', code: error.code, message: error.message, details: error.details,
+        sourceCandidates: inspection.candidates, legalCoverageVerified: false };
     }
   }
   function history(id, user) {

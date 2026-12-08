@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { clerkMiddleware, getAuth } from '@clerk/express';
 import { publishableKeyFromHost } from '@clerk/shared/keys';
 import { CLERK_PROXY_PATH, clerkProxyMiddleware, getClerkProxyHost } from './clerkProxyMiddleware.js';
-import { normalizeHostHeader } from './agencyRouter.js';
+import { isLoopbackHostname, normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
 
 export function createClerkGateway({ router, tenants, neutralHostnames = [], publicDirectory, preview }) {
@@ -15,7 +15,8 @@ export function createClerkGateway({ router, tenants, neutralHostnames = [], pub
   const app = express();
   app.disable('x-powered-by');
   app.use((req, res, next) => {
-    if (!hosts.has(normalizeHostHeader(req.headers.host))) {
+    const hostname = normalizeHostHeader(req.headers.host);
+    if (!hosts.has(hostname) && !isLoopbackHostname(hostname)) {
       router.emit('request', req, res);
       return;
     }

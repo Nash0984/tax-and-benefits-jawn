@@ -134,8 +134,8 @@ export function createIncomePolicyControlService({ db, agencyId, jurisdictionCod
       }
     }
     if (selectedByJurisdiction.size > 1) {
-      throw new AppError(409, 'income_policy_scope_ambiguous',
-        'More than one active income policy applies across this jurisdiction hierarchy. Resolve the policy relationship before evaluation.');
+      throw new AppError(409, 'income_policy_authority_required',
+        'The income-policy store does not encode how these applicable jurisdiction scopes relate. No policy was selected.');
     }
     return selectedByJurisdiction.values().next().value
       ?? { ...clone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY), jurisdictionCode: scopeJurisdiction };

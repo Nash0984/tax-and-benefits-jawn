@@ -176,6 +176,18 @@ Jurisdiction policy must compose all applicable parameter layers, including fede
 
 **How to apply:** Resolve dated policy by scope and include every applicable layer; do not replace a federal-plus-state model with a single jurisdiction choice or assume every program has the same layering.
 
+Every rule version must retain its geographic jurisdiction and separately identify its issuer and administrator with source references. A legacy `agency` value cannot establish which role it means.
+
+**Why:** The owner clarified that each rule has geographic authority and that issuing and administering authority are separate.
+
+**How to apply:** Keep geography, issuer, administrator, and each role's source reference explicit on the dated rule version. Map older fields only when source evidence establishes the role; otherwise show the source record for review without producing a policy outcome.
+
+The owner states that New York City administers benefit programs that many states usually administer.
+
+**Why:** The owner clarified NYC's administering role when its geographic SNAP parameters were mistaken for conflicting state policies.
+
+**How to apply:** Treat NYC as a distinct jurisdictional administrator where its governing rules and service structure say so. Preserve NYC-specific parameters and roles alongside applicable New York and federal rules; do not infer that all NYC programs share the same authority structure.
+
 **Why:** The owner clarified that jurisdiction policy parameters can differ from the federal base and that the existing durable records should be reused.
 
 **How to apply:** Find the dated federal and jurisdiction source records in the durable evidence, distinguish usable values from citations, and resolve versioned parameters from governed data at runtime. An unverified jurisdiction value is not a federal default or proof that the jurisdiction lacks a workflow.

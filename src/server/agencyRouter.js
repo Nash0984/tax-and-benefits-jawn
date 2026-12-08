@@ -22,6 +22,11 @@ export function normalizeHostHeader(header) {
   }
 }
 
+export function isLoopbackHostname(hostname) {
+  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]'
+    || typeof hostname === 'string' && hostname.endsWith('.localhost') && HOSTNAME.test(hostname);
+}
+
 function sendJson(response, status, body, requestId) {
   const text = JSON.stringify(body);
   response.writeHead(status, {
@@ -33,7 +38,7 @@ function sendJson(response, status, body, requestId) {
 }
 
 /**
- * Routes each exact, configured hostname to its registered application dispatcher.
+ * Routes configured agency hosts to their dispatcher and unassigned localhost names to neutral entry.
  * Ordinary tenant selection never trusts a path, query, body, or forwarding header.
  * Platform-owner casework is checked separately inside the selected dispatcher.
  */
@@ -71,13 +76,13 @@ export function createAgencyRouter({ tenants, aliases = {}, healthCheck, neutral
   return createHttpServer((request, response) => {
     const hostname = normalizeHostHeader(request.headers.host);
     const tenant = hostname ? byHostname.get(hostname) : null;
-    const neutral = neutralHostnames.includes(hostname);
+    const neutral = neutralHostnames.includes(hostname) || isLoopbackHostname(hostname) && !tenant;
     const requestId = randomUUID();
     if (!tenant && !neutral) {
       sendJson(response, 421, {
         error: 'agency_host_not_configured',
         message: 'No agency site is mapped to this hostname.',
-        nextStep: 'Return to the neutral preview to choose an agency, or ask the platform owner to verify the agency hostname and configure ingress.',
+        nextStep: 'Return to the home page to choose an agency, or ask the platform owner to verify the agency hostname and configure ingress.',
         requestId,
       }, requestId);
       return;

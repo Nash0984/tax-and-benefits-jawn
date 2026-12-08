@@ -69,8 +69,8 @@ export function createDocumentRetentionPolicyService({
       }
     }
     if (selectedByJurisdiction.size > 1) {
-      throw new AppError(409, 'document_retention_scope_ambiguous',
-        'More than one active retention policy applies across this jurisdiction hierarchy. Resolve the policy relationship before storing documents.');
+      throw new AppError(409, 'document_retention_authority_required',
+        'The retention-policy store does not encode how these applicable jurisdiction scopes relate. No policy was selected.');
     }
     return selectedByJurisdiction.values().next().value ?? null;
   }

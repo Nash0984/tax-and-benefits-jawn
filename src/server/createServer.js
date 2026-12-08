@@ -52,7 +52,7 @@ import { callTool, toolList } from '../mcp/tools.js';
 import { checkAbawdRulePeriods } from '../partners/abawdRules.js';
 import { createAgencyProfile } from '../eligibility/agencyProfile.js';
 import { createAgencyBranding } from '../branding/agencyBranding.js';
-import { normalizeHostHeader } from './agencyRouter.js';
+import { isLoopbackHostname, normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
 import { createCodeDelivery } from '../messaging/codeDelivery.js';
 import { verifyTelnyxInboundWebhook } from '../messaging/telnyxInboundWebhook.js';
@@ -80,7 +80,6 @@ import { registerEntryRoutes } from './routes/entryRoutes.js';
 import { registerPartnerMembershipRoutes } from './routes/partnerMembershipRoutes.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
-const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
 const CONTENT_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -175,8 +174,10 @@ async function readJson(request) {
 
 function checkRequestOrigin(request, allowedHostnames) {
   const host = request.headers.host ?? '';
-  const hostname = host.startsWith('[') ? host.slice(0, host.indexOf(']') + 1) : host.split(':')[0];
-  if (!LOCAL_HOSTNAMES.has(hostname) && !allowedHostnames.has(hostname)) throw new AppError(403, 'host_not_allowed', 'This host is not allowed.');
+  const hostname = normalizeHostHeader(host);
+  if (!hostname || !isLoopbackHostname(hostname) && !allowedHostnames.has(hostname)) {
+    throw new AppError(403, 'host_not_allowed', 'This host is not allowed.');
+  }
   const origin = request.headers.origin;
   if (origin && request.method !== 'GET' && request.method !== 'HEAD') {
     let originHost;
@@ -209,7 +210,7 @@ export function createServer({
   ruleSets, snapJurisdictionDeductions = [], abawdRules, abawdEarlierRules = [], partnerApiSpec,
   medicaidCommunityEngagementRules = null,
   options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {},
-  partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode,
+  partnerLimits = {}, preview = false, staffAuthMode,
   communicationProviderStatus = createCommunicationProviderStatus(), aiProviderAdapters = [], platformOwner = null,
   identityDirectory = null,
   sendStaffInvite = null, canApproveInvitationSender = () => false, getVerifiedClerkEmail = null,
@@ -492,7 +493,7 @@ export function createServer({
     agencies.set(profile.agencyId, runtime);
     for (const host of input.hostnames) {
       const hostname = String(host).toLowerCase().replace(/\.$/, '');
-      if (!LOCAL_HOSTNAMES.has(hostname) && !/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/.test(hostname)) {
+      if (!isLoopbackHostname(hostname) && !/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/.test(hostname)) {
         throw new TypeError(`Agency ${profile.agencyId} has an invalid hostname.`);
       }
       if (agencyByHostname.has(hostname)) throw new TypeError(`Hostname ${hostname} is assigned to multiple agencies.`);
@@ -571,6 +572,8 @@ export function createServer({
     throw new TypeError('Neutral hosts must be exact and cannot belong to an agency.');
   }
   const trustedHostnames = new Set([...agencyByHostname.keys(), ...neutralHostnames]);
+  const isNeutralHost = (hostname) => neutralHostnames.includes(hostname)
+    || isLoopbackHostname(hostname) && !agencyByHostname.has(hostname);
   const neutralSignIns = createRateLimiter({ limit: rateLimits.signInsPerMinute ?? DEFAULT_RATE_LIMITS.signInsPerMinute, windowMs: 60000, clock });
   const neutralPosts = createRateLimiter({ limit: rateLimits.publicPostsPerMinute ?? DEFAULT_RATE_LIMITS.publicPostsPerMinute, windowMs: 60000, clock });
   const pageSecurityHeaders = { ...SECURITY_HEADERS };
@@ -931,9 +934,9 @@ export function createServer({
     const withoutOwner = runtimes.filter((runtime) => !runtime.staffAuth.hasOwner());
     const checks = [
       { id: 'agencies', ok: runtimes.length > 0,
-        label: 'Agency workspaces are configured',
+        label: 'Agencies are configured',
         detail: runtimes.length
-          ? `${runtimes.length} agency workspaces are configured.`
+          ? `${runtimes.length} agencies are configured.`
           : 'No agency is configured; no agency data store is open.' },
       { id: 'database', ok: answering.length === runtimes.length,
         label: 'Agency data stores answer',
@@ -949,7 +952,7 @@ export function createServer({
     ];
     const nextSteps = runtimes.length === 0 ? [{
       id: 'agency-onboarding',
-      title: 'No agency workspaces are configured',
+      title: 'No agencies are configured',
       detail: 'Agency-specific services are unavailable until the platform owner provisions an agency.',
     }] : withoutOwner.length ? [{
       id: 'agency-owners',
@@ -1504,7 +1507,7 @@ export function createServer({
             throw new AppError(409, 'agency_context_required', 'Choose an agency from the platform-owner console before opening casework.');
           }
         }
-        if (!runtime && !(neutralHostnames.includes(hostname) && neutralAllowed)) {
+        if (!runtime && !(isNeutralHost(hostname) && neutralAllowed)) {
           throw new AppError(403, 'agency_scope_required', 'Choose an agency from the home page, then open its configured site.');
         }
         await requestScope.run(runtime, async () => {
@@ -1556,7 +1559,7 @@ export function createServer({
         response.end();
         return;
       }
-      if (neutralHostnames.includes(normalizeHostHeader(request.headers.host))
+      if (isNeutralHost(normalizeHostHeader(request.headers.host))
         && pathname.endsWith('.html') && !['/home.html', '/staff-auth.html', '/platform-owner.html', '/platform-reference-publication.html', '/programs/index.html', '/rule-evidence-guide.html'].includes(pathname)
         && !ownerPageAccess) {
         const query = new URLSearchParams({ entry: 'choose-agency' });

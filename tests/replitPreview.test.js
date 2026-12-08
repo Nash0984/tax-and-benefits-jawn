@@ -20,16 +20,20 @@ function callHost(port, host, origin, method = 'GET') {
 
 test('preview allows only the configured host and still rejects cross-site writes', async () => {
   const hostname = 'example.replit.dev';
-  const app = await startTestServer({ signedIn: false, allowedHostnames: [hostname], preview: true });
+  const app = await startTestServer({
+    signedIn: false, neutralEntry: true, neutralHostnames: [hostname], preview: true,
+  });
   try {
     assert.equal(await callHost(app.port, hostname), 200);
     assert.equal(await callHost(app.port, 'untrusted.example'), 403);
     assert.equal(await callHost(app.port, hostname, 'https://untrusted.example', 'POST'), 403);
-    const page = await app.call('/signin.html');
+    const page = await app.call('/staff-auth.html', { headers: { host: hostname } });
     assert.equal(page.status, 200);
     assert.match(page.headers.get('content-security-policy'), /frame-ancestors 'self' https:\/\/replit.com/);
     assert.equal(page.headers.get('x-frame-options'), null);
-    assert.equal((await app.call('/api/cases')).status, 401);
+    const cases = await app.call('/api/cases', { headers: { host: hostname } });
+    assert.equal(cases.status, 403);
+    assert.equal(cases.json.error, 'agency_scope_required');
   } finally {
     await app.close();
   }

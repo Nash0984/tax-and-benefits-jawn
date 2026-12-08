@@ -132,8 +132,8 @@ function updateAgencyControls() {
 function updateRouteGuidance() {
   if (!entryData?.agencies?.some(canOpenForEntry)) {
     routeGuidance.textContent = entryData?.agencies?.length
-      ? 'Agency workspaces exist, but none have an available website from this address.'
-      : 'Browse the public directory; no agency workspace is configured.';
+      ? 'Agency sites are set up, but none are reachable from this address.'
+      : 'Browse the public directory; no agency is set up yet.';
     return;
   }
   const guidance = {
@@ -181,10 +181,10 @@ function renderAgencies(entry) {
     residentSectionHeading.querySelector('p:last-child').textContent = `The public directory is available. ${agencyUnavailableCopy}`;
     agencyRouteTitle.textContent = entry.agencies?.length
       ? 'No agency website is available here.'
-      : 'No agency workspace is configured.';
+      : 'No agency is set up yet.';
     routeStatus.textContent = entry.agencies?.length
       ? 'Configured agencies do not have an available website from this address. You can still browse public program listings.'
-      : 'No agency workspace is configured. You can still browse public program listings.';
+      : 'No agency is set up yet. You can still browse public program listings.';
     document.querySelector('meta[name="description"]')?.setAttribute(
       'content',
       'Browse public benefits and local service information. Agency-specific services are not available from this address.',

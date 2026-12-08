@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { JurisdictionTree, parseJurisdictionTree } from './jurisdictionTree.js';
 import { SharedRuleError, ruleCode } from './errors.js';
+import { inspectRuleAuthorities } from './authority.js';
 
 export const sharedRuleHash = (value) => createHash('sha256')
   .update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
@@ -104,7 +105,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       names.get(name).push(entry);
     }
   }
-  function resolveRule(id, scope) {
+  function applicableVersions(id, scope) {
     if (!scope || typeof scope !== 'object' || Array.isArray(scope)
       || Object.keys(scope).some((key) => !['program', 'jurisdiction', 'on'].includes(key))
       || !validRuleDate(scope.on) || !ruleCode(scope.program) || !ruleCode(scope.jurisdiction)) {
@@ -112,19 +113,45 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
     }
     const layers = jurisdictionTree.chain(scope.jurisdiction);
     const entries = byProgram.get(ruleCode(scope.program))?.get(ruleCode(id)) ?? [];
-    let selected = null;
-    let prior = null;
-    const history = [];
-    const applicable = [];
-    for (const { id: jurisdiction, distance } of layers) {
+    return layers.map(({ id: jurisdiction, distance }) => {
       const candidates = entries.filter(({ record }) => ruleCode(record.jurisdiction) === ruleCode(jurisdiction))
         .flatMap((entry) => entry.record.versions.map((version, versionIndex) => ({ ...entry, version, versionIndex })))
         .filter(({ version }) => (version.status === 'active' || version.status === 'retired' && validRuleDate(version.effective?.to))
           && validRuleDate(version.effective?.from)
           && version.effective.from <= scope.on && (!version.effective.to
             || validRuleDate(version.effective.to) && version.effective.to >= scope.on));
+      return { distance, candidates };
+    }).filter(({ candidates }) => candidates.length);
+  }
+  function inspectRule(id, scope) {
+    const candidates = applicableVersions(id, scope).flatMap(({ distance, candidates }) => candidates.map((candidate) => ({
+      ...candidate,
+      distance,
+      authorityStatus: inspectRuleAuthorities(candidate.record, candidate.version, jurisdictionTree),
+    })));
+    return { release: structuredClone(identity), scope: structuredClone(scope), candidates: structuredClone(candidates) };
+  }
+  function resolveRule(id, scope) {
+    const candidateGroups = applicableVersions(id, scope);
+    let selected = null;
+    let prior = null;
+    const history = [];
+    const applicable = [];
+    for (const { distance, candidates } of candidateGroups) {
       if (candidates.length > 1) fail('ambiguous_rule', 'Multiple active rule versions cover this scope and date.', { ruleId: id });
-      if (candidates.length) applicable.push({ candidate: candidates[0], distance });
+      if (candidates.length) {
+        const candidate = candidates[0];
+        const authorities = inspectRuleAuthorities(candidate.record, candidate.version, jurisdictionTree);
+        if (authorities.invalidEntries) {
+          fail('rule_authority_invalid', 'A rule authority entry has an invalid role, source or geographic scope.',
+            { ruleId: id, jurisdiction: candidate.record.jurisdiction, invalidEntries: authorities.invalidEntries });
+        }
+        if (authorities.missingRoles.length) {
+          fail('rule_authority_missing', 'The rule cannot resolve until its issuer and administrator are recorded with source references.',
+            { ruleId: id, jurisdiction: candidate.record.jurisdiction, missingRoles: authorities.missingRoles });
+        }
+        applicable.push({ candidate, distance });
+      }
     }
     for (let index = 0; index < applicable.length;) {
       const distance = applicable[index].distance;
@@ -138,11 +165,16 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
         const authority = prior.record.authority;
         const allowed = ['option', 'demonstration', 'waiver', 'jurisdiction_only', 'jurisdiction_set_fna_approved'];
         const priorNames = [next.record.id, ...(next.record.former_ids ?? [])].map(ruleCode);
-        if (!allowed.includes(authority?.type) || !priorNames.includes(ruleCode(authority.replaces))) {
+        const approvedGeographicParameter = authority?.type === 'jurisdiction_set_fna_approved'
+          && prior.record.kind === 'parameter' && next.record.kind === 'parameter'
+          && ruleCode(prior.record.id) === ruleCode(next.record.id);
+        if (!allowed.includes(authority?.type)
+          || (!approvedGeographicParameter && !priorNames.includes(ruleCode(authority.replaces)))) {
           fail('authority_required', 'A jurisdiction replacement needs an explicit authority and replacement link.', { ruleId: id });
         }
       }
-      history.push({ id: next.record.id, jurisdiction: next.record.jurisdiction, authority: next.record.authority ?? null });
+      history.push({ id: next.record.id, jurisdiction: next.record.jurisdiction,
+        authorities: structuredClone(next.version.authorities), authority: next.record.authority ?? null });
       if (!selected) selected = next;
       prior = next;
       index = end;
@@ -152,6 +184,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
   }
   return {
     identity,
+    inspect: inspectRule,
     resolve: resolveRule,
     jurisdictionChain: (id) => jurisdictionTree.chain(id),
     isJurisdictionWithin: (descendant, ancestor) => jurisdictionTree.isWithin(descendant, ancestor),
@@ -159,10 +192,16 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       const filtered = records.filter(({ record }) => (!program || ruleCode(record.program) === ruleCode(program))
         && (!jurisdiction || ruleCode(record.jurisdiction) === ruleCode(jurisdiction)));
       return { release: structuredClone(identity), total: filtered.length, offset,
-        records: filtered.slice(offset, offset + limit).map(({ record, source }) => ({
-          id: record.id, title: record.title, program: record.program, jurisdiction: record.jurisdiction,
-          kind: record.kind, unit: record.unit, period: record.period, versions: record.versions.length, source,
-        })) };
+        records: filtered.slice(offset, offset + limit).map(({ record, source }) => {
+          const authorityChecks = record.versions.map((version) => inspectRuleAuthorities(record, version, jurisdictionTree));
+          return {
+            id: record.id, title: record.title, program: record.program, jurisdiction: record.jurisdiction,
+            kind: record.kind, unit: record.unit, period: record.period, versions: record.versions.length, source,
+            authorityStatus: authorityChecks.every((check) => check.complete) ? 'complete' : 'incomplete',
+            missingAuthorityRoles: [...new Set(authorityChecks.flatMap((check) => check.missingRoles))].sort(),
+            invalidAuthorityEntries: authorityChecks.reduce((count, check) => count + check.invalidEntries, 0),
+          };
+        }) };
     },
   };
 }

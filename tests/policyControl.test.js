@@ -82,7 +82,7 @@ test('income policy scope follows the installed jurisdiction hierarchy, not exac
     .some((error) => /service area/i.test(error)));
 });
 
-test('activating a state income policy preserves the federal policy and exposes their unresolved overlap', async (t) => {
+test('activating a state income policy preserves the federal policy and exposes the missing relationship', async (t) => {
   const app = await startTestServer({ seedDocumentRetentionPolicy: false });
   t.after(() => app.close());
   const policyService = createIncomePolicyControlService({
@@ -128,7 +128,7 @@ test('activating a state income policy preserves the federal policy and exposes 
   assert.equal(app.db.prepare('SELECT status FROM income_policy_revisions WHERE id=?')
     .get('federal-revision').status, 'activated');
   assert.throws(() => policyService.policyForDate('2026-11-06'), {
-    code: 'income_policy_scope_ambiguous',
+    code: 'income_policy_authority_required',
   });
 });
 

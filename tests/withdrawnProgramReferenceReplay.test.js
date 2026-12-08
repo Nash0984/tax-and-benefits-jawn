@@ -16,7 +16,7 @@ import { createProgramReferenceStore } from '../src/rules/programReferenceStore.
 import { replayArchivedPortfolioResult, runZ3 } from '../src/rules/z3Engine.js';
 
 const agencyId = 'test-md';
-const staff = { id: 'reference-test-staff' };
+const staff = { id: 1 };
 const policyDate = '2026-11-21';
 const facts = { programHouseholdSize: 1, grossMonthlyIncomeCents: 266000 };
 // Freeze the reviewed records used by these release fixtures, independent of the live release list.

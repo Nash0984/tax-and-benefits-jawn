@@ -10,7 +10,7 @@ import { startTestServer } from './helpers/startTestServer.js';
 import { createAiProviderSettings } from '../src/ai/providerSettings.js';
 import { createAiProviderRegistry } from '../src/ai/providerRegistry.js';
 
-const staff = { id: 'reference-test-staff' };
+const staff = { id: 1 };
 const packageFor = (program, jurisdiction) => loadPortfolioCatalog().list().find((item) =>
   item.usesVerifiedReferences && item.programCode === program && item.jurisdictionCode === jurisdiction);
 const energy = (jurisdiction, cents, size = 1) => ({

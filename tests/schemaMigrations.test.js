@@ -21,6 +21,7 @@ const EXPECTED_IDS = [
   '0013_partner_keys',
   '0014_partner_record_program',
   '0015_public_benefit_interview_schema',
+  '0016_remove_platform_owner_shadow_accounts',
 ];
 
 function databasePath() {

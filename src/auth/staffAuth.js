@@ -376,7 +376,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
 
   function changePassword(user, { currentPassword, newPassword }) {
     const row = db.prepare('SELECT * FROM staff_users WHERE id = ?').get(user.id);
-    protectPlatformAccount(row);
+    if (!row || row.disabled_at !== null) throw reject(401, 'sign_in_required', 'Sign in to continue.');
     if (typeof currentPassword !== 'string' || !checkPassword(currentPassword.slice(0, 200), row.password_hash)) throw reject(403, 'wrong_password', 'The current password is wrong.');
     checkNewPassword(newPassword, row.username);
     if (newPassword === currentPassword) throw reject(400, 'weak_password', 'Choose a password you have not used just now.');
