@@ -136,7 +136,7 @@ function agencyRecord(agency, catalog, openCasework, onChanged) {
   if (workspace && agency.status === 'recorded') {
     actions.append(h('button', {
       type: 'button', class: 'button button-secondary',
-      onclick: () => openCasework(agency),
+      onclick: (event) => openCasework(agency, event.currentTarget),
     }, 'Open casework'));
   } else {
     actions.append(h('span', { class: 'owner-agency-workspace-state' },

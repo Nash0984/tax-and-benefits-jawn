@@ -927,24 +927,27 @@ export function createServer({
   // One owner page answer to "is the app working, and what is left to set up?"
   // Each check reads state the app already holds; nothing here changes data.
   publicRoute('GET', '/api/platform/overview', async (_match, request) => {
-    requirePlatformService().requireOwner(request.staffClerkId);
+    const platform = requirePlatformService();
+    platform.requireOwner(request.staffClerkId);
+    const registry = platform.agencyRegistryWorkspaceSummary(request.staffClerkId, agencies);
     const today = clock().toISOString().slice(0, 10);
     const runtimes = [...agencies.values()];
+    const registeredWorkspaceIds = new Set(registry.configuredWorkspaceIds);
+    const registeredRuntimes = runtimes.filter((runtime) => registeredWorkspaceIds.has(runtime.agencyId));
     const answering = runtimes.filter((runtime) => {
       try { return Boolean(runtime.db.prepare('SELECT 1 AS ok').get()); } catch { return false; }
     });
+    const registeredAnswering = registeredRuntimes.filter((runtime) => answering.includes(runtime));
     const snapRules = (ruleSets ?? []).filter((rule) => sameCode(rule.program, 'SNAP')
       && rule.effective?.from <= today && rule.effective?.to >= today);
-    const withoutOwner = runtimes.filter((runtime) => !runtime.staffAuth.hasOwner());
+    const hasUnregisteredWorkspaces = registry.unregisteredWorkspaceCount > 0;
     const checks = [
-      { id: 'agencies', ok: runtimes.length > 0,
-        label: 'Agencies are configured',
-        detail: runtimes.length
-          ? `${runtimes.length} agencies are configured.`
-          : 'No agency is configured; no agency data store is open.' },
-      { id: 'database', ok: answering.length === runtimes.length,
-        label: 'Agency data stores answer',
-        detail: `${answering.length} of ${runtimes.length} agency data stores answer.` },
+      { id: 'agencies', ok: registry.registeredCount > 0 && !hasUnregisteredWorkspaces,
+        label: 'Agency registry and workspaces',
+        detail: `${registry.registeredCount} authority records; ${registry.configuredWorkspaceCount} registered workspaces; ${registry.unregisteredWorkspaceCount} workspaces without registry records.` },
+      { id: 'database', ok: registeredAnswering.length === registeredRuntimes.length && !hasUnregisteredWorkspaces,
+        label: 'Registered agency data stores answer',
+        detail: `${registeredAnswering.length} of ${registeredRuntimes.length} registered agency data stores answer.` },
       { id: 'rules', ok: snapRules.length > 0,
         label: 'SNAP rules cover today',
         detail: snapRules.length
@@ -954,18 +957,24 @@ export function createServer({
         label: 'Staff sign-in works',
         detail: staffAuthMode === 'clerk' ? 'You are signed in through Clerk as the platform owner.' : 'Clerk sign-in is not configured.' },
     ];
-    const nextSteps = runtimes.length === 0 ? [{
-      id: 'agency-onboarding',
-      title: 'No agencies are configured',
-      detail: 'Agency-specific services are unavailable until the platform owner provisions an agency.',
-    }] : withoutOwner.length ? [{
+    const nextSteps = registry.registeredCount === 0 ? [{
+      id: 'agency-registry',
+      title: 'Record the real administering agencies',
+      detail: 'Add source-backed agency identities and their issuer or administrator relationships. This does not create accounts, client records, or workspaces.',
+    }] : hasUnregisteredWorkspaces ? [{
+      id: 'agency-registry-link',
+      title: 'Resolve workspaces outside the agency registry',
+      detail: 'Some runtime workspaces are not connected to a registered authority identity. They are not shown as enrolled agencies.',
+    }] : registry.configuredWorkspaceCount === 0 ? [{
+      id: 'agency-workspace',
+      title: 'No agency workspaces are configured',
+      detail: 'Authority records do not activate an agency workspace. Workspace provisioning must attach to the same registered agency.',
+    }] : registry.configuredWithoutOwner.length ? [{
       id: 'agency-owners',
-      title: `${withoutOwner.length} of ${runtimes.length} agencies have no manager yet`,
+      title: `${registry.configuredWithoutOwner.length} of ${registry.configuredWorkspaceCount} registered workspaces have no manager yet`,
       detail: 'An agency manager signs staff in and runs that agency. Until one is set up, nobody can use that agency.',
       command: 'node scripts/staff-admin.js setup-owner --agency <agency ID>',
-      agencies: withoutOwner.map((runtime) => ({
-        agencyId: runtime.agencyId, displayName: runtime.agencyBranding.get().agencyDisplayName,
-      })),
+      agencies: registry.configuredWithoutOwner,
     }] : [];
     return { status: 200, body: { asOf: today, checks, nextSteps } };
   });

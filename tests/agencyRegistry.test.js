@@ -68,7 +68,10 @@ test('agency registry stores issuer and administrator roles with source lineage'
     assert.deepEqual(agency.relationships.map((item) => item.authorityRole).sort(), ['administrator', 'issuer']);
     assert.ok(agency.relationships.every((item) => item.programCode === programCode
       && item.jurisdictionCode === jurisdictionCode));
-    assert.equal(agency.relationships[0].sourceQuoteSha256, sha256(input.relationships[0].quote));
+    const administrator = agency.relationships.find((item) => item.authorityRole === 'administrator');
+    const issuer = agency.relationships.find((item) => item.authorityRole === 'issuer');
+    assert.equal(administrator.sourceQuoteSha256, sha256(input.relationships[0].quote));
+    assert.equal(issuer.sourceQuoteSha256, sha256(input.relationships[1].quote));
     assert.equal(agency.identityEvidence.quoteSha256, sha256(input.identityQuote));
     assert.equal(platform.listAgencyRegistry(OWNER).total, 1);
     assert.equal(verifyAuditLog(db).ok, true);
@@ -78,7 +81,7 @@ test('agency registry stores issuer and administrator roles with source lineage'
   }
 });
 
-test('agency registry rejects ambiguous scopes, invalid authority roles, dates, and unsafe source links', () => {
+test('agency registry validates authority evidence without blocking overlapping roles or historical sources', () => {
   const db = openPlatformDatabase(':memory:');
   try {
     const platform = createPlatformOwner({ db });
@@ -99,7 +102,45 @@ test('agency registry rejects ambiguous scopes, invalid authority roles, dates, 
     assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog, {
       relationships: [relationship(catalog, 'issuer', { effectiveTo: '2026-01-01' })],
     }), OWNER), { code: 'invalid_agency_effective_dates' });
-    assert.equal(platform.listAgencyRegistry(OWNER).total, 0);
+
+    const administrator = platform.createAgencyRegistryRecord(agencyInput(catalog), OWNER);
+    assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog), OWNER), {
+      code: 'agency_registry_record_exists',
+    });
+    const issuer = platform.createAgencyRegistryRecord(agencyInput(catalog, {
+      legalName: 'Fixture Federal Rule Issuer',
+      displayName: 'Fixture Issuer',
+      identitySourceUrl: 'https://example.invalid/issuer-identity',
+      identityCitation: 'Issuer identity fixture citation',
+      identityQuote: 'Fixture Federal Rule Issuer.',
+      relationships: [relationship(catalog, 'issuer', {
+        sourceUrl: 'https://example.invalid/issuer-authority',
+      })],
+    }), OWNER);
+    const otherAdministrator = platform.createAgencyRegistryRecord(agencyInput(catalog, {
+      legalName: 'Fixture Local Benefits Office',
+      displayName: 'Fixture Local Office',
+      identitySourceUrl: 'https://example.invalid/local-identity',
+      identityCitation: 'Local office fixture citation',
+      identityQuote: 'Fixture Local Benefits Office.',
+    }), OWNER);
+    const historical = platform.createAgencyRegistryRecord(agencyInput(catalog, {
+      legalName: 'Fixture Historical Benefits Office',
+      displayName: 'Fixture Historical Office',
+      identitySourceUrl: 'https://example.invalid/historical-identity',
+      identityCitation: 'Historical office fixture citation',
+      identityQuote: 'Fixture Historical Benefits Office.',
+      relationships: [relationship(catalog, 'administrator', {
+        effectiveFrom: '2020-01-01',
+        effectiveTo: '2025-12-31',
+        sourceCheckedOn: '2026-12-08',
+      })],
+    }), OWNER);
+    assert.equal(administrator.relationships[0].authorityRole, 'administrator');
+    assert.equal(issuer.relationships[0].authorityRole, 'issuer');
+    assert.equal(otherAdministrator.relationships[0].jurisdictionCode, administrator.relationships[0].jurisdictionCode);
+    assert.equal(historical.relationships[0].effectiveTo, '2025-12-31');
+    assert.equal(platform.listAgencyRegistry(OWNER).total, 4);
   } finally {
     db.close();
   }

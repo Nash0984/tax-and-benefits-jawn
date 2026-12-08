@@ -138,10 +138,8 @@ function validateRelationship(input, catalog) {
   const effectiveTo = input.effectiveTo ?? null;
   if (effectiveFrom !== null && !validDate(effectiveFrom)
     || effectiveTo !== null && !validDate(effectiveTo)
-    || effectiveTo && (!effectiveFrom || effectiveTo < effectiveFrom)
-    || effectiveFrom && source.sourceCheckedOn < effectiveFrom
-    || effectiveTo && source.sourceCheckedOn > effectiveTo) {
-    fail(400, 'invalid_agency_effective_dates', 'Effective dates must be valid, and an end date requires a start date no earlier than it.');
+    || effectiveTo && (!effectiveFrom || effectiveTo < effectiveFrom)) {
+    fail(400, 'invalid_agency_effective_dates', 'Effective dates must be valid; provide a start date and an end date on or after it.');
   }
   return {
     relationshipId: randomUUID(),
@@ -260,6 +258,7 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
       configuredWorkspaceCount: configured.length,
       unconfiguredRecordCount: recorded.length - configured.length,
       unregisteredWorkspaceCount: unregisteredWorkspaces.length,
+      configuredWorkspaceIds: configured.map((runtime) => runtime.agencyId),
       configuredWithoutOwner,
     };
   }
@@ -290,17 +289,10 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
     const at = now();
     return withTransaction(db, () => {
       requireHealthyAudit();
-      const existing = db.prepare(`SELECT agency.agency_id, agency.identity_source_url,
-        relationship.program_code, relationship.jurisdiction_code
-        FROM platform_agency_registry AS agency
-        LEFT JOIN platform_agency_authority_relationships AS relationship
-          ON relationship.agency_id=agency.agency_id AND relationship.status='recorded'
-        WHERE agency.status='recorded' AND agency.legal_name=? COLLATE NOCASE`).all(input.legalName.trim());
-      const requestedScopes = new Set(relationships.map((relationship) =>
-        `${relationship.programCode.toLocaleLowerCase('en-US')}\u0000${relationship.jurisdictionCode.toLocaleLowerCase('en-US')}`));
-      const duplicate = existing.find((row) => row.identity_source_url === identity.sourceUrl
-        || row.program_code && requestedScopes.has(
-          `${row.program_code.toLocaleLowerCase('en-US')}\u0000${row.jurisdiction_code.toLocaleLowerCase('en-US')}`));
+      const existing = db.prepare(`SELECT agency_id, identity_source_url
+        FROM platform_agency_registry
+        WHERE status='recorded' AND legal_name=? COLLATE NOCASE`).all(input.legalName.trim());
+      const duplicate = existing.find((row) => row.identity_source_url === identity.sourceUrl);
       if (duplicate) fail(409, 'agency_registry_record_exists', 'That agency identity or scope is already recorded. Open the existing agency and add the relationship there.');
       db.prepare(`INSERT INTO platform_agency_registry
         (agency_id,legal_name,display_name,identity_source_url,identity_citation,identity_quote,

@@ -256,6 +256,7 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
     authorityImport: authorityRegistry.imported,
     agencyRegistry,
     listAgencyRegistry: agencyRegistry.list,
+    agencyRegistryWorkspaceSummary: agencyRegistry.workspaceSummary,
     agencyRegistryOptions: agencyRegistry.options,
     createAgencyRegistryRecord: agencyRegistry.create,
     addAgencyAuthorityRelationship: agencyRegistry.addRelationship,

@@ -264,7 +264,7 @@ test('broken audit trails deny owner casework without disabling platform ownersh
   assert.equal((await app.call('/api/cases', { as: healthy.cookie })).status, 200);
 });
 
-test('owner overview reports app checks and agencies still missing a manager', async (t) => {
+test('owner overview compares runtime workspaces with the single agency registry', async (t) => {
   const app = await fixture(t);
   for (const [identity, expected] of [[null, 401], ['user_Stranger', 403]]) {
     app.identity(identity);
@@ -276,12 +276,14 @@ test('owner overview reports app checks and agencies still missing a manager', a
   const { asOf, checks, nextSteps } = response.json;
   assert.equal(asOf, '2026-11-06');
   assert.deepEqual(checks.map((check) => check.id), ['agencies', 'database', 'rules', 'sign-in']);
-  assert.equal(checks.every((check) => check.ok && typeof check.detail === 'string'), true, JSON.stringify(checks));
+  assert.equal(checks.every((check) => typeof check.detail === 'string'), true, JSON.stringify(checks));
+  assert.equal(checks.find((check) => check.id === 'agencies').ok, false);
+  assert.match(checks.find((check) => check.id === 'agencies').detail, /10 workspaces without registry records/);
+  assert.equal(checks.find((check) => check.id === 'database').ok, false);
+  assert.equal(checks.find((check) => check.id === 'rules').ok, true);
+  assert.equal(checks.find((check) => check.id === 'sign-in').ok, true);
   assert.match(checks.find((check) => check.id === 'rules').detail, /snap-fy2027/);
-  const session = (await app.call('/api/platform/session')).json;
-  const missing = session.agencies.filter((agency) => !agency.ownerConfigured).map((agency) => agency.agencyId).sort();
-  const listed = (nextSteps[0]?.agencies ?? []).map((agency) => agency.agencyId).sort();
-  assert.deepEqual(listed, missing);
-  if (missing.length) assert.match(nextSteps[0].command, /setup-owner --agency/);
+  assert.equal(nextSteps[0]?.id, 'agency-registry');
+  assert.match(nextSteps[0]?.detail ?? '', /does not create accounts/);
   assert.equal(JSON.stringify(response.json).includes(OWNER), false, 'The overview never echoes the owner identity');
 });

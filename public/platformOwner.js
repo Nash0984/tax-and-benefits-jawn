@@ -199,10 +199,9 @@ async function loadHistory(container, button) {
 function renderOwner(session) {
   setHeader({ signOut: true, signedInLabel: 'Platform owner' });
   const agencyActionStatus = h('div', { class: 'owner-form-status', id: 'owner-agency-status', role: 'status', 'aria-live': 'polite' });
-  async function openAgency(agency) {
+  async function openAgency(agency, button) {
     agencyActionStatus.replaceChildren();
-    const buttons = [...document.querySelectorAll('.owner-agency-choose')];
-    buttons.forEach((button) => { button.disabled = true; });
+    if (button) button.disabled = true;
     try {
       await api('/api/platform/agency-context', {
         method: 'POST',
@@ -211,7 +210,7 @@ function renderOwner(session) {
       window.location.assign('/caseworker.html');
     } catch (error) {
       agencyActionStatus.append(notice(error.message || 'Agency casework could not be opened.'));
-      buttons.forEach((button) => { button.disabled = false; });
+      if (button) button.disabled = false;
     }
   }
   const currentAgency = session.selectedAgency;
@@ -236,7 +235,7 @@ function renderOwner(session) {
     h('h2', { id: 'owner-current-agency-title' }, currentAgency ? text(currentAgency.displayName) : 'No agency selected'),
     h('p', { class: 'owner-section-copy' }, currentAgency
       ? 'Your platform-owner identity is using this agency as its casework context. It is not an agency staff account.'
-      : 'Select an agency below to open its casework with your platform-owner identity.'),
+      : 'An agency record must have a configured workspace before platform-owner casework can be opened.'),
     contextAction,
     agencyActionStatus);
 
