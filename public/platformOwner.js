@@ -235,7 +235,7 @@ function renderOwner(session) {
     h('h2', { id: 'owner-current-agency-title' }, currentAgency ? text(currentAgency.displayName) : 'No agency selected'),
     h('p', { class: 'owner-section-copy' }, currentAgency
       ? 'Your platform-owner identity is using this agency as its casework context. It is not an agency staff account.'
-      : 'An agency record must have a configured workspace before platform-owner casework can be opened.'),
+      : 'An agency must have active services before platform-owner casework can be opened.'),
     contextAction,
     agencyActionStatus);
 

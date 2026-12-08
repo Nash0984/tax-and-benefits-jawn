@@ -16,10 +16,9 @@ function catalogScope(catalog) {
   return { programCode, jurisdictionCode };
 }
 
-function relationship(catalog, authorityRole = 'administrator', overrides = {}) {
+function programAdministration(catalog, overrides = {}) {
   const { programCode, jurisdictionCode } = catalogScope(catalog);
   return {
-    authorityRole,
     programCode,
     jurisdictionCode,
     sourceUrl: 'https://example.invalid/program-authority',
@@ -38,40 +37,44 @@ function agencyInput(catalog, overrides = {}) {
     identityCitation: 'Fixture agency identity citation',
     identityQuote: 'Fixture Benefits Department.',
     identityCheckedOn: '2026-12-08',
-    relationships: [relationship(catalog)],
+    programAdministrations: [programAdministration(catalog)],
     ...overrides,
   };
 }
 
-test('agency registry stores issuer and administrator roles with source lineage', () => {
+test('agency registry stores program-administrator scopes with source lineage', () => {
   const db = openPlatformDatabase(':memory:');
   try {
     const platform = createPlatformOwner({ db });
     const setup = platform.issueSetup();
     platform.claim({ code: setup.code }, OWNER);
     const catalog = platform.agencyRegistryOptions(OWNER);
-    const { programCode, jurisdictionCode } = catalogScope(catalog);
+    const first = programAdministration(catalog);
+    const secondProgram = catalog.programs.find((value) => value.toLocaleLowerCase('en-US') !== first.programCode.toLocaleLowerCase('en-US'));
+    const secondJurisdiction = catalog.jurisdictions.find((value) => value.toLocaleLowerCase('en-US') !== first.jurisdictionCode.toLocaleLowerCase('en-US'));
+    assert.ok(secondProgram);
+    assert.ok(secondJurisdiction);
     const input = agencyInput(catalog, {
-      relationships: [
-        relationship(catalog, 'administrator'),
-        relationship(catalog, 'issuer', {
-          sourceUrl: 'https://example.invalid/issuer-authority',
-          citation: 'Fixture issuer citation',
-          quote: 'The fixture agency issues the program authority.',
+      programAdministrations: [
+        first,
+        programAdministration(catalog, {
+          programCode: secondProgram,
+          jurisdictionCode: secondJurisdiction,
+          sourceUrl: 'https://example.invalid/second-administration',
+          citation: 'Second program-administration fixture citation',
+          quote: 'The fixture agency administers another program in this jurisdiction.',
         }),
       ],
     });
 
     const agency = platform.createAgencyRegistryRecord(input, OWNER);
     assert.equal(agency.status, 'recorded');
-    assert.equal(agency.relationships.length, 2);
-    assert.deepEqual(agency.relationships.map((item) => item.authorityRole).sort(), ['administrator', 'issuer']);
-    assert.ok(agency.relationships.every((item) => item.programCode === programCode
-      && item.jurisdictionCode === jurisdictionCode));
-    const administrator = agency.relationships.find((item) => item.authorityRole === 'administrator');
-    const issuer = agency.relationships.find((item) => item.authorityRole === 'issuer');
-    assert.equal(administrator.sourceQuoteSha256, sha256(input.relationships[0].quote));
-    assert.equal(issuer.sourceQuoteSha256, sha256(input.relationships[1].quote));
+    assert.equal(agency.programAdministrations.length, 2);
+    assert.ok(agency.programAdministrations.every((item) => item.agencyRole === 'program_administrator'));
+    for (const submitted of input.programAdministrations) {
+      const stored = agency.programAdministrations.find((item) => item.sourceQuote === submitted.quote);
+      assert.equal(stored.sourceQuoteSha256, sha256(submitted.quote));
+    }
     assert.equal(agency.identityEvidence.quoteSha256, sha256(input.identityQuote));
     assert.equal(platform.listAgencyRegistry(OWNER).total, 1);
     assert.equal(verifyAuditLog(db).ok, true);
@@ -81,42 +84,32 @@ test('agency registry stores issuer and administrator roles with source lineage'
   }
 });
 
-test('agency registry validates authority evidence without blocking overlapping roles or historical sources', () => {
+test('agency registry validates program-administrator evidence without treating rule issuers as roles', () => {
   const db = openPlatformDatabase(':memory:');
   try {
     const platform = createPlatformOwner({ db });
     const setup = platform.issueSetup();
     platform.claim({ code: setup.code }, OWNER);
     const catalog = platform.agencyRegistryOptions(OWNER);
-    const duplicate = relationship(catalog);
+    const scope = programAdministration(catalog);
 
     assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      relationships: [duplicate, { ...duplicate, authorityRole: 'ADMINISTRATOR' }],
+      programAdministrations: [scope, { ...scope, sourceUrl: 'https://example.invalid/duplicate-scope' }],
     }), OWNER), { code: 'duplicate_agency_scope' });
     assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      relationships: [relationship(catalog, 'decision-maker')],
-    }), OWNER), { code: 'invalid_agency_authority_role' });
+      programAdministrations: [{ ...scope, agencyRole: 'rule_issuer' }],
+    }), OWNER), { code: 'invalid_agency_registry_input' });
     assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      relationships: [relationship(catalog, 'issuer', { sourceUrl: 'http://example.invalid/source' })],
+      programAdministrations: [programAdministration(catalog, { sourceUrl: 'http://example.invalid/source' })],
     }), OWNER), { code: 'invalid_agency_source' });
     assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      relationships: [relationship(catalog, 'issuer', { effectiveTo: '2026-01-01' })],
+      programAdministrations: [programAdministration(catalog, { effectiveTo: '2026-01-01' })],
     }), OWNER), { code: 'invalid_agency_effective_dates' });
 
     const administrator = platform.createAgencyRegistryRecord(agencyInput(catalog), OWNER);
     assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog), OWNER), {
       code: 'agency_registry_record_exists',
     });
-    const issuer = platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      legalName: 'Fixture Federal Rule Issuer',
-      displayName: 'Fixture Issuer',
-      identitySourceUrl: 'https://example.invalid/issuer-identity',
-      identityCitation: 'Issuer identity fixture citation',
-      identityQuote: 'Fixture Federal Rule Issuer.',
-      relationships: [relationship(catalog, 'issuer', {
-        sourceUrl: 'https://example.invalid/issuer-authority',
-      })],
-    }), OWNER);
     const otherAdministrator = platform.createAgencyRegistryRecord(agencyInput(catalog, {
       legalName: 'Fixture Local Benefits Office',
       displayName: 'Fixture Local Office',
@@ -130,23 +123,22 @@ test('agency registry validates authority evidence without blocking overlapping 
       identitySourceUrl: 'https://example.invalid/historical-identity',
       identityCitation: 'Historical office fixture citation',
       identityQuote: 'Fixture Historical Benefits Office.',
-      relationships: [relationship(catalog, 'administrator', {
+      programAdministrations: [programAdministration(catalog, {
         effectiveFrom: '2020-01-01',
         effectiveTo: '2025-12-31',
         sourceCheckedOn: '2026-12-08',
       })],
     }), OWNER);
-    assert.equal(administrator.relationships[0].authorityRole, 'administrator');
-    assert.equal(issuer.relationships[0].authorityRole, 'issuer');
-    assert.equal(otherAdministrator.relationships[0].jurisdictionCode, administrator.relationships[0].jurisdictionCode);
-    assert.equal(historical.relationships[0].effectiveTo, '2025-12-31');
-    assert.equal(platform.listAgencyRegistry(OWNER).total, 4);
+    assert.equal(administrator.programAdministrations[0].agencyRole, 'program_administrator');
+    assert.equal(otherAdministrator.programAdministrations[0].jurisdictionCode, administrator.programAdministrations[0].jurisdictionCode);
+    assert.equal(historical.programAdministrations[0].effectiveTo, '2025-12-31');
+    assert.equal(platform.listAgencyRegistry(OWNER).total, 3);
   } finally {
     db.close();
   }
 });
 
-test('agency registry updates append authority relationships and retires without deleting history', () => {
+test('agency registry appends program-administration scopes and retires without deleting history', () => {
   const db = openPlatformDatabase(':memory:');
   try {
     const platform = createPlatformOwner({ db });
@@ -154,25 +146,33 @@ test('agency registry updates append authority relationships and retires without
     platform.claim({ code: setup.code }, OWNER);
     const catalog = platform.agencyRegistryOptions(OWNER);
     const agency = platform.createAgencyRegistryRecord(agencyInput(catalog), OWNER);
-    const issuer = relationship(catalog, 'issuer');
+    const firstScope = catalogScope(catalog);
+    const secondProgram = catalog.programs.find((value) => value.toLocaleLowerCase('en-US') !== firstScope.programCode.toLocaleLowerCase('en-US'));
+    assert.ok(secondProgram);
+    const nextScope = programAdministration(catalog, {
+      programCode: secondProgram,
+      sourceUrl: 'https://example.invalid/second-program',
+      citation: 'Second program fixture citation',
+      quote: 'The fixture agency administers the second program.',
+    });
 
-    const updated = platform.addAgencyAuthorityRelationship(agency.agencyId, issuer, OWNER);
-    assert.equal(updated.relationships.length, 2);
-    assert.throws(() => platform.addAgencyAuthorityRelationship(agency.agencyId, issuer, OWNER), {
-      code: 'agency_relationship_exists',
+    const updated = platform.addAgencyProgramAdministration(agency.agencyId, nextScope, OWNER);
+    assert.equal(updated.programAdministrations.length, 2);
+    assert.throws(() => platform.addAgencyProgramAdministration(agency.agencyId, nextScope, OWNER), {
+      code: 'agency_program_administration_exists',
     });
     const retired = platform.retireAgencyRegistryRecord(agency.agencyId, OWNER);
     assert.equal(retired.status, 'retired');
-    assert.ok(retired.relationships.every((item) => item.status === 'retired'));
+    assert.ok(retired.programAdministrations.every((item) => item.status === 'retired'));
     assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_registry').get().count, 1);
-    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_authority_relationships').get().count, 2);
+    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_program_administrations').get().count, 2);
     assert.equal(verifyAuditLog(db).ok, true);
   } finally {
     db.close();
   }
 });
 
-test('agency registry routes enforce owner access and report workspace status without inventing workspaces', async (t) => {
+test('agency registry routes enforce owner access and do not invent agency services', async (t) => {
   const db = openPlatformDatabase(':memory:');
   const platform = createPlatformOwner({ db });
   const app = await startTestServer({
@@ -205,6 +205,6 @@ test('agency registry routes enforce owner access and report workspace status wi
   const listed = await app.call('/api/platform/agencies?status=all');
   assert.equal(listed.status, 200, listed.text);
   assert.equal(listed.json.total, 1);
-  assert.equal(listed.json.records[0].workspaceConfigured, false);
+  assert.equal(listed.json.records[0].agencyServiceConfigured, false);
   assert.equal((await app.call('/api/platform/agencies?unknown=true')).status, 400);
 });

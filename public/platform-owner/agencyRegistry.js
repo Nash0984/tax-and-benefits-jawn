@@ -26,9 +26,8 @@ function selectControl(id, values, prompt) {
     ...values.map((value) => h('option', { value }, value)));
 }
 
-function relationshipFields(catalog) {
+function administrationFields(catalog) {
   const suffix = ++nextFieldId;
-  const role = selectControl(`agency-role-${suffix}`, ['issuer', 'administrator'], 'Choose the agency role');
   const program = selectControl(`agency-program-${suffix}`, catalog.programs, 'Choose a program');
   const jurisdiction = selectControl(`agency-jurisdiction-${suffix}`, catalog.jurisdictions, 'Choose a jurisdiction');
   const sourceUrl = h('input', {
@@ -55,7 +54,9 @@ function relationshipFields(catalog) {
   });
   return {
     container: h('div', { class: 'owner-agency-form-grid' },
-      labelledField('Agency role', role, 'Record issuer and administrator relationships separately.', role.id),
+      h('div', { class: 'field owner-source-field owner-agency-static-role' },
+        h('span', {}, 'Agency role'),
+        h('p', {}, 'Program administrator')),
       labelledField('Program', program, 'Choose the exact code used by the installed rule release.', program.id),
       labelledField('Jurisdiction', jurisdiction, 'Select the legal geography supported by the source.', jurisdiction.id),
       labelledField('Official source URL', sourceUrl, 'The app records this link but does not fetch it.', sourceUrl.id),
@@ -65,7 +66,6 @@ function relationshipFields(catalog) {
       labelledField('Effective from', effectiveFrom, 'Leave blank when the source does not state a start date.', effectiveFrom.id),
       labelledField('Effective through', effectiveTo, 'Leave blank when the source does not state an end date.', effectiveTo.id)),
     values: () => ({
-      authorityRole: role.value,
       programCode: program.value,
       jurisdictionCode: jurisdiction.value,
       sourceUrl: sourceUrl.value,
@@ -78,8 +78,8 @@ function relationshipFields(catalog) {
   };
 }
 
-function relationshipForm(catalog, { submitLabel, onSubmit }) {
-  const fields = relationshipFields(catalog);
+function administrationForm(catalog, { submitLabel, onSubmit }) {
+  const fields = administrationFields(catalog);
   const status = h('div', { class: 'owner-form-status', role: 'status', 'aria-live': 'polite' });
   const submit = h('button', { type: 'submit', class: 'button' }, submitLabel);
   const form = h('form', {
@@ -91,9 +91,9 @@ function relationshipForm(catalog, { submitLabel, onSubmit }) {
       try {
         await onSubmit(fields.values());
         form.reset();
-        status.append(notice('Authority relationship recorded.', 'success'));
+        status.append(notice('Program-administration relationship recorded.', 'success'));
       } catch (error) {
-        status.append(notice(error.message || 'The authority relationship could not be recorded.'));
+        status.append(notice(error.message || 'The program-administration relationship could not be recorded.'));
       } finally {
         submit.disabled = false;
       }
@@ -114,41 +114,41 @@ function agencyRecord(agency, catalog, openCasework, onChanged) {
 
   const status = h('div', { class: 'owner-form-status', role: 'status', 'aria-live': 'polite' });
   const identity = agency.identityEvidence || {};
-  const workspace = agency.workspaceConfigured === true;
-  const relationships = Array.isArray(agency.relationships) ? agency.relationships : [];
-  const relationshipList = relationships.length
-    ? h('ul', { class: 'owner-agency-relationship-list' }, ...relationships.map((relationship) => h('li', {},
-      h('strong', {}, relationship.authorityRole === 'issuer' ? 'Issuer' : 'Administrator'),
-      h('span', {}, `${text(relationship.programCode)} · ${text(relationship.jurisdictionCode)}`),
-      h('span', { class: 'owner-agency-status' }, relationship.status === 'recorded' ? 'Current record' : 'Retired'),
+  const serviceConfigured = agency.agencyServiceConfigured === true;
+  const administrations = Array.isArray(agency.programAdministrations) ? agency.programAdministrations : [];
+  const administrationList = administrations.length
+    ? h('ul', { class: 'owner-agency-relationship-list' }, ...administrations.map((administration) => h('li', {},
+      h('strong', {}, 'Program administrator'),
+      h('span', {}, `${text(administration.programCode)} · ${text(administration.jurisdictionCode)}`),
+      h('span', { class: 'owner-agency-status' }, administration.status === 'recorded' ? 'Current record' : 'Retired'),
       h('dl', { class: 'owner-agency-evidence' },
-        h('div', {}, h('dt', {}, 'Source'), h('dd', {}, sourceLink(relationship.sourceUrl))),
-        h('div', {}, h('dt', {}, 'Citation'), h('dd', {}, text(relationship.citation))),
-        h('div', {}, h('dt', {}, 'Date checked'), h('dd', {}, text(relationship.sourceCheckedOn))),
+        h('div', {}, h('dt', {}, 'Source'), h('dd', {}, sourceLink(administration.sourceUrl))),
+        h('div', {}, h('dt', {}, 'Citation'), h('dd', {}, text(administration.citation))),
+        h('div', {}, h('dt', {}, 'Date checked'), h('dd', {}, text(administration.sourceCheckedOn))),
         h('div', {}, h('dt', {}, 'Effective dates'), h('dd', {},
-          relationship.effectiveFrom || relationship.effectiveTo
-            ? `${relationship.effectiveFrom || 'Start not stated'} to ${relationship.effectiveTo || 'No end stated'}`
+          administration.effectiveFrom || administration.effectiveTo
+            ? `${administration.effectiveFrom || 'Start not stated'} to ${administration.effectiveTo || 'No end stated'}`
             : 'Not stated by source'))),
-      h('blockquote', { class: 'owner-agency-quote' }, text(relationship.sourceQuote)))) )
-    : h('p', {}, 'No authority relationships are recorded.');
+      h('blockquote', { class: 'owner-agency-quote' }, text(administration.sourceQuote)))) )
+    : h('p', {}, 'No program-administration relationships are recorded.');
 
   const actions = h('div', { class: 'owner-form-actions owner-agency-record-actions' });
-  if (workspace && agency.status === 'recorded') {
+  if (serviceConfigured && agency.status === 'recorded') {
     actions.append(h('button', {
       type: 'button', class: 'button button-secondary',
       onclick: (event) => openCasework(agency, event.currentTarget),
     }, 'Open casework'));
   } else {
-    actions.append(h('span', { class: 'owner-agency-workspace-state' },
-      workspace ? 'Workspace configured; this record is retired.' : 'No agency workspace is configured.'));
+    actions.append(h('span', { class: 'owner-agency-service-state' },
+      serviceConfigured ? 'Agency service configured; this record is retired.' : 'No agency service is configured.'));
   }
   if (agency.status === 'recorded') {
     const add = h('details', { class: 'owner-agency-add-relationship' });
-    add.append(h('summary', {}, 'Add program or jurisdiction relationship'),
-      relationshipForm(catalog, {
-        submitLabel: 'Record relationship',
+    add.append(h('summary', {}, 'Add program-administration scope'),
+      administrationForm(catalog, {
+        submitLabel: 'Record administration',
         onSubmit: async (input) => {
-          await api(`/api/platform/agencies/${encodeURIComponent(agency.agencyId)}/relationships`, {
+          await api(`/api/platform/agencies/${encodeURIComponent(agency.agencyId)}/program-administrations`, {
             method: 'POST',
             body: input,
           });
@@ -160,7 +160,7 @@ function agencyRecord(agency, catalog, openCasework, onChanged) {
     const retire = h('button', {
       type: 'button',
       class: 'button button-secondary',
-      disabled: workspace,
+      disabled: serviceConfigured,
       onclick: async () => {
         if (!window.confirm('Retire this agency registry record? Its source and audit history will remain.')) return;
         retire.disabled = true;
@@ -182,16 +182,16 @@ function agencyRecord(agency, catalog, openCasework, onChanged) {
 
   details.append(h('div', { class: 'owner-agency-record-body' },
     h('p', { class: 'owner-agency-identity' }, text(agency.legalName)),
-    h('span', { class: `owner-owner-state ${workspace ? 'is-configured' : 'is-missing'}` },
+    h('span', { class: `owner-owner-state ${serviceConfigured ? 'is-configured' : 'is-missing'}` },
       h('span', { class: 'owner-state-dot', 'aria-hidden': 'true' }),
-      workspace ? 'Workspace configured' : 'Registry entry only; no account or client record created'),
+      serviceConfigured ? 'Agency service configured' : 'No agency account or client record; casework is not configured'),
     h('dl', { class: 'owner-agency-evidence' },
       h('div', {}, h('dt', {}, 'Agency identity source'), h('dd', {}, sourceLink(identity.sourceUrl))),
       h('div', {}, h('dt', {}, 'Citation'), h('dd', {}, text(identity.citation))),
       h('div', {}, h('dt', {}, 'Date checked'), h('dd', {}, text(identity.checkedOn))),
       h('div', {}, h('dt', {}, 'Exact source excerpt'),
         h('dd', {}, h('blockquote', { class: 'owner-agency-quote' }, text(identity.quote))))),
-    relationshipList,
+    administrationList,
     actions,
     status));
   return details;
@@ -234,7 +234,7 @@ export function agencyRegistrySection(openCasework) {
   const registration = h('details', { class: 'owner-agency-registration' },
     h('summary', {}, 'Record an administering agency'),
     h('p', { class: 'owner-section-copy' },
-      'This records public agency identity and authority relationships. It does not create an agency account, client record, application, or workspace.'),
+      'This records public agency identity and program-administrator scopes. It does not create an agency account, client record, application, or casework access.'),
     registrationContent);
 
   function renderRegistration() {
@@ -262,7 +262,7 @@ export function agencyRegistrySection(openCasework) {
       class: 'input input-wide', id: 'owner-agency-identity-checked',
       type: 'date', required: true,
     });
-    const firstRelationship = relationshipFields(catalog);
+    const firstAdministration = administrationFields(catalog);
     const createStatus = h('div', { class: 'owner-form-status', role: 'status', 'aria-live': 'polite' });
     const createButton = h('button', { type: 'submit', class: 'button' }, 'Record agency');
     const createForm = h('form', {
@@ -281,11 +281,11 @@ export function agencyRegistrySection(openCasework) {
               identityCitation: identityCitation.value,
               identityQuote: identityQuote.value,
               identityCheckedOn: identityChecked.value,
-              relationships: [firstRelationship.values()],
+              programAdministrations: [firstAdministration.values()],
             },
           });
           createForm.reset();
-          createStatus.append(notice('Agency and its first authority relationship were recorded.', 'success'));
+          createStatus.append(notice('Agency and its program-administrator scope were recorded.', 'success'));
           offset = 0;
           statusFilter = 'recorded';
           status.value = statusFilter;
@@ -305,10 +305,10 @@ export function agencyRegistrySection(openCasework) {
       labelledField('Exact identity excerpt', identityQuote, 'Copy text that identifies the agency.', identityQuote.id),
       labelledField('Identity source checked', identityChecked, 'Record when the cited source was checked.', identityChecked.id)),
     h('fieldset', { class: 'owner-agency-relationship-form' },
-      h('legend', {}, 'First program and jurisdiction relationship'),
+      h('legend', {}, 'First program-administrator scope'),
       h('p', { class: 'owner-section-copy' },
-        'Issuer and administrator are separate roles. Add other programs and jurisdiction layers to this same agency record after saving.'),
-      firstRelationship.container),
+        'Add other program and jurisdiction scopes to this same agency record after saving. Rule-issuer information stays with the rule and its source record.'),
+      firstAdministration.container),
     h('div', { class: 'owner-form-actions' }, createButton),
     createStatus);
     registrationContent.replaceChildren(createForm);
@@ -343,7 +343,7 @@ export function agencyRegistrySection(openCasework) {
           h('strong', {}, search.value.trim() ? 'No matching agency records' : 'No agency records yet'),
           h('span', {}, search.value.trim()
             ? 'Change the search or record status.'
-            : 'Record an administering authority from source material. This does not create an account, client record, or workspace.')));
+            : 'Record an administering agency from source material. This does not create an account, client record, or casework access.')));
     } catch (error) {
       count.textContent = 'Unavailable';
       content.replaceChildren(h('div', { class: 'owner-history-error' },
@@ -376,7 +376,7 @@ export function agencyRegistrySection(openCasework) {
         h('span', { class: 'owner-kicker' }, 'ONE AGENCY REGISTRY'),
         h('h2', { id: 'owner-agencies-title' }, 'Agency registry'),
         h('p', { class: 'owner-section-copy' },
-          'One authority identity can have multiple issuer and administrator relationships across program and jurisdiction layers. An agency registry entry is not a client or a workspace.')),
+          'One agency can have multiple program-administrator scopes across jurisdiction layers. Rule-issuer information belongs to the rule and its source record. An agency record is not a client account or active casework service.')),
       count),
     registration,
     searchForm,

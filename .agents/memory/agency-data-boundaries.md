@@ -33,11 +33,11 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Keep agency authorization separate from program authority mapping. Preserve each program’s jurisdiction and rule layers when selecting a case workflow; never use a program mapping to widen staff or cross-agency access.
 
-**Rule:** Use one agency registry for real agency identities and their program/jurisdiction administrative relationships. The project has no clients yet. Agency names in authority material are not client records, and a future application workspace belongs on the same agency record rather than in a second registry.
+**Rule:** Use one agency registry for real agency identities and their program/jurisdiction administration relationships. The project has no clients yet. Agency names in authority material are not client records, and future agency-service configuration belongs on the same agency record rather than in a second registry. “Program administrator” is an agency role; “rule issuer” is rule/source information, not an agency role. An agency is an issuer only when it promulgates a rule under that jurisdiction.
 
 **Why:** The owner clarified that agency names are present through the jurisdictions and programs they administer, rejected searching for a separate signed-up-agency tag or splitting agencies into registry types, and stated that this new project must be built before it has clients.
 
-**How to apply:** Trace agency names and issuer/administrator roles through the relevant rule, jurisdiction, and authority records. Preserve those agency identities in the single registry; do not label them as clients, and attach any future application-workspace configuration to the same agency instead of creating a parallel list.
+**How to apply:** Trace agency names, program-administration duties, and geographic scope through the relevant rule, jurisdiction, and authority records. Preserve those agency identities in the single registry; keep issuer information with the applicable rule/source record and tie it to an agency only when evidence establishes promulgation. Do not label agencies as clients or create a parallel service list.
 
 **Rule:** Platform administrator and platform owner are distinct access levels; agency administrator is also a separate, agency-scoped role.
 

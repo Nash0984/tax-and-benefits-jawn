@@ -40,10 +40,10 @@ CREATE TABLE IF NOT EXISTS platform_agency_registry (
 CREATE INDEX IF NOT EXISTS platform_agency_registry_name
   ON platform_agency_registry(status, legal_name, agency_id);
 
-CREATE TABLE IF NOT EXISTS platform_agency_authority_relationships (
-  relationship_id TEXT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS platform_agency_program_administrations (
+  administration_id TEXT PRIMARY KEY,
   agency_id TEXT NOT NULL REFERENCES platform_agency_registry(agency_id),
-  authority_role TEXT NOT NULL CHECK(authority_role IN ('issuer','administrator')),
+  agency_role TEXT NOT NULL CHECK(agency_role='program_administrator'),
   program_code TEXT NOT NULL,
   jurisdiction_code TEXT NOT NULL,
   source_checked_on TEXT NOT NULL,
@@ -59,10 +59,10 @@ CREATE TABLE IF NOT EXISTS platform_agency_authority_relationships (
   retired_by TEXT,
   retired_at TEXT
 );
-CREATE INDEX IF NOT EXISTS platform_agency_relationships_scope
-  ON platform_agency_authority_relationships(status, program_code, jurisdiction_code);
-CREATE INDEX IF NOT EXISTS platform_agency_relationships_agency
-  ON platform_agency_authority_relationships(agency_id, status, created_at);
+CREATE INDEX IF NOT EXISTS platform_agency_program_administrations_scope
+  ON platform_agency_program_administrations(status, program_code, jurisdiction_code);
+CREATE INDEX IF NOT EXISTS platform_agency_program_administrations_agency
+  ON platform_agency_program_administrations(agency_id, status, created_at);
 `;
 
 function httpsUrl(value, fieldName) {
@@ -117,16 +117,12 @@ function canonicalCode(value, options, label) {
 }
 
 function validateRelationship(input, catalog) {
-  const fields = ['authorityRole', 'programCode', 'jurisdictionCode', 'sourceUrl', 'citation', 'quote', 'sourceCheckedOn'];
+  const fields = ['programCode', 'jurisdictionCode', 'sourceUrl', 'citation', 'quote', 'sourceCheckedOn'];
   const allowed = [...fields, 'effectiveFrom', 'effectiveTo'];
   if (!input || Array.isArray(input) || typeof input !== 'object'
     || Object.keys(input).some((key) => !allowed.includes(key))
     || fields.some((key) => !Object.hasOwn(input, key))) {
-    fail(400, 'invalid_agency_registry_input', 'Each relationship needs program, jurisdiction, dated source evidence, and optional effective dates.');
-  }
-  if (typeof input.authorityRole !== 'string'
-    || !['issuer', 'administrator'].includes(input.authorityRole.trim().toLocaleLowerCase('en-US'))) {
-    fail(400, 'invalid_agency_authority_role', 'Choose whether this agency issues the authority or administers the program.');
+    fail(400, 'invalid_agency_registry_input', 'Each program-administration entry needs a program, jurisdiction, dated source evidence, and optional effective dates.');
   }
   const source = evidence({
     sourceUrl: input.sourceUrl,
@@ -142,8 +138,8 @@ function validateRelationship(input, catalog) {
     fail(400, 'invalid_agency_effective_dates', 'Effective dates must be valid; provide a start date and an end date on or after it.');
   }
   return {
-    relationshipId: randomUUID(),
-    authorityRole: input.authorityRole.trim().toLocaleLowerCase('en-US'),
+    administrationId: randomUUID(),
+    agencyRole: 'program_administrator',
     programCode: canonicalCode(input.programCode, catalog.programs, 'Program'),
     jurisdictionCode: canonicalCode(input.jurisdictionCode, catalog.jurisdictions, 'Jurisdiction'),
     sourceCheckedOn: source.sourceCheckedOn,
@@ -156,7 +152,7 @@ function validateRelationship(input, catalog) {
   };
 }
 
-function rowToAgency(row, relationships) {
+function rowToAgency(row, administrations) {
   return {
     agencyId: row.agency_id,
     legalName: row.legal_name,
@@ -171,9 +167,9 @@ function rowToAgency(row, relationships) {
     status: row.status,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
-    relationships: relationships.map((entry) => ({
-      relationshipId: entry.relationship_id,
-      authorityRole: entry.authority_role,
+    programAdministrations: administrations.map((entry) => ({
+      administrationId: entry.administration_id,
+      agencyRole: entry.agency_role,
       programCode: entry.program_code,
       jurisdictionCode: entry.jurisdiction_code,
       sourceCheckedOn: entry.source_checked_on,
@@ -201,9 +197,9 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
   function getRecord(agencyId) {
     const row = db.prepare('SELECT * FROM platform_agency_registry WHERE agency_id=?').get(agencyId);
     if (!row) return null;
-    const relationships = db.prepare(`SELECT * FROM platform_agency_authority_relationships
-      WHERE agency_id=? ORDER BY created_at,relationship_id`).all(agencyId);
-    return rowToAgency(row, relationships);
+    const administrations = db.prepare(`SELECT * FROM platform_agency_program_administrations
+      WHERE agency_id=? ORDER BY created_at,administration_id`).all(agencyId);
+    return rowToAgency(row, administrations);
   }
 
   function options(clerkId) {
@@ -240,36 +236,36 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
     };
   }
 
-  function workspaceSummary(clerkId, runtimes) {
+  function agencyServiceSummary(clerkId, runtimes) {
     requireOwner(clerkId);
-    if (!(runtimes instanceof Map)) fail(500, 'agency_registry_runtime_unavailable', 'The configured agency workspaces could not be checked.');
+    if (!(runtimes instanceof Map)) fail(500, 'agency_registry_runtime_unavailable', 'Configured agency services could not be checked.');
     const rows = db.prepare(`SELECT agency_id AS agencyId, legal_name AS legalName,
       display_name AS displayName, status FROM platform_agency_registry
       ORDER BY legal_name COLLATE NOCASE, agency_id`).all();
     const recorded = rows.filter((row) => row.status === 'recorded');
     const recordedIds = new Set(recorded.map((row) => row.agencyId));
     const configured = [...runtimes.values()].filter((runtime) => recordedIds.has(runtime.agencyId));
-    const unregisteredWorkspaces = [...runtimes.values()].filter((runtime) => !recordedIds.has(runtime.agencyId));
-    const configuredWithoutOwner = configured.filter((runtime) => !runtime.staffAuth.hasOwner())
+    const servicesWithoutAgencyRecord = [...runtimes.values()].filter((runtime) => !recordedIds.has(runtime.agencyId));
+    const configuredWithoutManager = configured.filter((runtime) => !runtime.staffAuth.hasOwner())
       .map((runtime) => ({ agencyId: runtime.agencyId, displayName: runtime.agencyBranding.get().agencyDisplayName }));
     return {
       registeredCount: recorded.length,
       retiredCount: rows.length - recorded.length,
-      configuredWorkspaceCount: configured.length,
-      unconfiguredRecordCount: recorded.length - configured.length,
-      unregisteredWorkspaceCount: unregisteredWorkspaces.length,
-      configuredWorkspaceIds: configured.map((runtime) => runtime.agencyId),
-      configuredWithoutOwner,
+      configuredAgencyServiceCount: configured.length,
+      agencyRecordsWithoutService: recorded.length - configured.length,
+      servicesWithoutAgencyRecord: servicesWithoutAgencyRecord.length,
+      configuredAgencyIds: configured.map((runtime) => runtime.agencyId),
+      configuredWithoutManager,
     };
   }
 
   function create(input, clerkId) {
     const owner = requireOwner(clerkId);
     exact(input, ['legalName', 'displayName', 'identitySourceUrl', 'identityCitation',
-      'identityQuote', 'identityCheckedOn', 'relationships']);
+      'identityQuote', 'identityCheckedOn', 'programAdministrations']);
     if (!nonempty(input.legalName, 200) || !nonempty(input.displayName, 120)
-      || !Array.isArray(input.relationships) || input.relationships.length < 1 || input.relationships.length > 64) {
-      fail(400, 'invalid_agency_registry_input', 'Provide the agency’s legal name, display name, identity evidence, and at least one authority relationship.');
+      || !Array.isArray(input.programAdministrations) || input.programAdministrations.length < 1 || input.programAdministrations.length > 64) {
+      fail(400, 'invalid_agency_registry_input', 'Provide the agency’s legal name, display name, identity evidence, and at least one program-administrator relationship.');
     }
     const identity = evidence({
       sourceUrl: input.identitySourceUrl,
@@ -278,10 +274,10 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
       sourceCheckedOn: input.identityCheckedOn,
     }, ['sourceUrl', 'citation', 'quote', 'sourceCheckedOn']);
     const catalog = sharedCatalog();
-    const relationships = input.relationships.map((item) => validateRelationship(item, catalog));
+    const administrations = input.programAdministrations.map((item) => validateRelationship(item, catalog));
     const uniqueScopes = new Set();
-    for (const relationship of relationships) {
-      const scope = `${relationship.authorityRole}\u0000${relationship.programCode.toLocaleLowerCase('en-US')}\u0000${relationship.jurisdictionCode.toLocaleLowerCase('en-US')}`;
+    for (const administration of administrations) {
+      const scope = `${administration.agencyRole}\u0000${administration.programCode.toLocaleLowerCase('en-US')}\u0000${administration.jurisdictionCode.toLocaleLowerCase('en-US')}`;
       if (uniqueScopes.has(scope)) fail(400, 'duplicate_agency_scope', 'Enter each program and jurisdiction relationship once.');
       uniqueScopes.add(scope);
     }
@@ -293,7 +289,7 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
         FROM platform_agency_registry
         WHERE status='recorded' AND legal_name=? COLLATE NOCASE`).all(input.legalName.trim());
       const duplicate = existing.find((row) => row.identity_source_url === identity.sourceUrl);
-      if (duplicate) fail(409, 'agency_registry_record_exists', 'That agency identity or scope is already recorded. Open the existing agency and add the relationship there.');
+      if (duplicate) fail(409, 'agency_registry_record_exists', 'That agency identity is already recorded. Open the existing agency and add the program-administration scope there.');
       db.prepare(`INSERT INTO platform_agency_registry
         (agency_id,legal_name,display_name,identity_source_url,identity_citation,identity_quote,
          identity_quote_sha256,identity_checked_on,status,created_by,created_at,updated_by,updated_at)
@@ -301,58 +297,58 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
         .run(agencyId, input.legalName.trim(), input.displayName.trim(), identity.sourceUrl,
           identity.citation, identity.quote, identity.quoteSha256, identity.sourceCheckedOn,
           owner.id, at, owner.id, at);
-      const insertRelationship = db.prepare(`INSERT INTO platform_agency_authority_relationships
-        (relationship_id,agency_id,authority_role,program_code,jurisdiction_code,source_checked_on,effective_from,effective_to,
+      const insertAdministration = db.prepare(`INSERT INTO platform_agency_program_administrations
+        (administration_id,agency_id,agency_role,program_code,jurisdiction_code,source_checked_on,effective_from,effective_to,
          source_url,citation,source_quote,source_quote_sha256,status,created_by,created_at)
         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'recorded',?,?)`);
-      for (const relationship of relationships) {
-        insertRelationship.run(relationship.relationshipId, agencyId, relationship.authorityRole, relationship.programCode,
-          relationship.jurisdictionCode, relationship.sourceCheckedOn, relationship.effectiveFrom,
-          relationship.effectiveTo, relationship.sourceUrl, relationship.citation,
-          relationship.sourceQuote, relationship.sourceQuoteSha256, owner.id, at);
+      for (const administration of administrations) {
+        insertAdministration.run(administration.administrationId, agencyId, administration.agencyRole, administration.programCode,
+          administration.jurisdictionCode, administration.sourceCheckedOn, administration.effectiveFrom,
+          administration.effectiveTo, administration.sourceUrl, administration.citation,
+          administration.sourceQuote, administration.sourceQuoteSha256, owner.id, at);
       }
       appendAudit(db, {
         actor: `platform-owner:${owner.id}`,
         event: 'platform.agency_registry.recorded',
-        details: { agencyId, relationshipCount: relationships.length },
+        details: { agencyId, administrationCount: administrations.length },
         at,
       });
       return getRecord(agencyId);
     });
   }
 
-  function addRelationship(agencyId, input, clerkId) {
+  function addProgramAdministration(agencyId, input, clerkId) {
     const owner = requireOwner(clerkId);
     if (typeof agencyId !== 'string' || !UUID.test(agencyId)) {
       fail(400, 'invalid_agency_id', 'Choose a valid agency registry record.');
     }
-    const relationship = validateRelationship(input, sharedCatalog());
+      const administration = validateRelationship(input, sharedCatalog());
     const at = now();
     return withTransaction(db, () => {
       requireHealthyAudit();
       const agency = db.prepare('SELECT status FROM platform_agency_registry WHERE agency_id=?').get(agencyId);
       if (!agency || agency.status !== 'recorded') fail(404, 'agency_registry_record_not_found', 'That active agency registry record was not found.');
-      const duplicate = db.prepare(`SELECT 1 FROM platform_agency_authority_relationships
-        WHERE agency_id=? AND authority_role=? AND program_code=? COLLATE NOCASE AND jurisdiction_code=? COLLATE NOCASE
-          AND status='recorded'`).get(agencyId, relationship.authorityRole,
-        relationship.programCode, relationship.jurisdictionCode);
-      if (duplicate) fail(409, 'agency_relationship_exists', 'That program and jurisdiction is already recorded. Retire it before adding a replacement.');
-      db.prepare(`INSERT INTO platform_agency_authority_relationships
-        (relationship_id,agency_id,authority_role,program_code,jurisdiction_code,source_checked_on,effective_from,effective_to,
+      const duplicate = db.prepare(`SELECT 1 FROM platform_agency_program_administrations
+        WHERE agency_id=? AND agency_role=? AND program_code=? COLLATE NOCASE AND jurisdiction_code=? COLLATE NOCASE
+          AND status='recorded'`).get(agencyId, administration.agencyRole,
+        administration.programCode, administration.jurisdictionCode);
+      if (duplicate) fail(409, 'agency_program_administration_exists', 'That agency already has a recorded program-administrator relationship for this scope.');
+      db.prepare(`INSERT INTO platform_agency_program_administrations
+        (administration_id,agency_id,agency_role,program_code,jurisdiction_code,source_checked_on,effective_from,effective_to,
          source_url,citation,source_quote,source_quote_sha256,status,created_by,created_at)
         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'recorded',?,?)`)
-        .run(relationship.relationshipId, agencyId, relationship.authorityRole, relationship.programCode,
-          relationship.jurisdictionCode, relationship.sourceCheckedOn, relationship.effectiveFrom,
-          relationship.effectiveTo, relationship.sourceUrl, relationship.citation,
-          relationship.sourceQuote, relationship.sourceQuoteSha256, owner.id, at);
+        .run(administration.administrationId, agencyId, administration.agencyRole, administration.programCode,
+          administration.jurisdictionCode, administration.sourceCheckedOn, administration.effectiveFrom,
+          administration.effectiveTo, administration.sourceUrl, administration.citation,
+          administration.sourceQuote, administration.sourceQuoteSha256, owner.id, at);
       db.prepare('UPDATE platform_agency_registry SET updated_by=?,updated_at=? WHERE agency_id=?')
         .run(owner.id, at, agencyId);
       appendAudit(db, {
         actor: `platform-owner:${owner.id}`,
-        event: 'platform.agency_registry.relationship_recorded',
-        details: { agencyId, relationshipId: relationship.relationshipId,
-          authorityRole: relationship.authorityRole,
-          programCode: relationship.programCode, jurisdictionCode: relationship.jurisdictionCode },
+        event: 'platform.agency_registry.program_administration_recorded',
+        details: { agencyId, administrationId: administration.administrationId,
+          agencyRole: administration.agencyRole,
+          programCode: administration.programCode, jurisdictionCode: administration.jurisdictionCode },
         at,
       });
       return getRecord(agencyId);
@@ -372,7 +368,7 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
       if (record.status === 'retired') fail(409, 'agency_registry_record_retired', 'That agency registry record is already retired.');
       db.prepare(`UPDATE platform_agency_registry SET status='retired',retired_by=?,retired_at=?,updated_by=?,updated_at=?
         WHERE agency_id=?`).run(owner.id, at, owner.id, at, agencyId);
-      db.prepare(`UPDATE platform_agency_authority_relationships SET status='retired',retired_by=?,retired_at=?
+      db.prepare(`UPDATE platform_agency_program_administrations SET status='retired',retired_by=?,retired_at=?
         WHERE agency_id=? AND status='recorded'`).run(owner.id, at, agencyId);
       appendAudit(db, {
         actor: `platform-owner:${owner.id}`,
@@ -384,5 +380,5 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
     });
   }
 
-  return { options, list, workspaceSummary, create, addRelationship, retire };
+  return { options, list, agencyServiceSummary, create, addProgramAdministration, retire };
 }

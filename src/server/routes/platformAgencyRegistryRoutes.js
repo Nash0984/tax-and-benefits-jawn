@@ -46,7 +46,7 @@ export function registerPlatformAgencyRegistryRoutes({
         ...result,
         records: result.records.map((agency) => ({
           ...agency,
-          workspaceConfigured: agencies.has(agency.agencyId),
+          agencyServiceConfigured: agencies.has(agency.agencyId),
         })),
       },
     };
@@ -57,9 +57,9 @@ export function registerPlatformAgencyRegistryRoutes({
     body: registry(request).create(await readJson(request), request.staffClerkId),
   }));
 
-  publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{36})/relationships', async (match, request) => ({
+  publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{36})/program-administrations', async (match, request) => ({
     status: 201,
-    body: registry(request).addRelationship(match[1], await readJson(request), request.staffClerkId),
+    body: registry(request).addProgramAdministration(match[1], await readJson(request), request.staffClerkId),
   }));
 
   publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{36})/retire', async (match, request) => {
@@ -68,7 +68,7 @@ export function registerPlatformAgencyRegistryRoutes({
       throw new AppError(400, 'invalid_agency_registry_input', 'No fields are needed to retire an agency registry record.');
     }
     if (agencies.has(match[1])) {
-      throw new AppError(409, 'agency_workspace_configured', 'An agency with a configured workspace cannot be retired from the authority registry.');
+      throw new AppError(409, 'agency_service_configured', 'An agency with active services cannot be retired from the registry.');
     }
     return {
       status: 200,

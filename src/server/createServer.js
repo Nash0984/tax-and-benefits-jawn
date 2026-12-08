@@ -929,23 +929,23 @@ export function createServer({
   publicRoute('GET', '/api/platform/overview', async (_match, request) => {
     const platform = requirePlatformService();
     platform.requireOwner(request.staffClerkId);
-    const registry = platform.agencyRegistryWorkspaceSummary(request.staffClerkId, agencies);
+    const registry = platform.agencyRegistryServiceSummary(request.staffClerkId, agencies);
     const today = clock().toISOString().slice(0, 10);
     const runtimes = [...agencies.values()];
-    const registeredWorkspaceIds = new Set(registry.configuredWorkspaceIds);
-    const registeredRuntimes = runtimes.filter((runtime) => registeredWorkspaceIds.has(runtime.agencyId));
+    const registeredAgencyIds = new Set(registry.configuredAgencyIds);
+    const registeredRuntimes = runtimes.filter((runtime) => registeredAgencyIds.has(runtime.agencyId));
     const answering = runtimes.filter((runtime) => {
       try { return Boolean(runtime.db.prepare('SELECT 1 AS ok').get()); } catch { return false; }
     });
     const registeredAnswering = registeredRuntimes.filter((runtime) => answering.includes(runtime));
     const snapRules = (ruleSets ?? []).filter((rule) => sameCode(rule.program, 'SNAP')
       && rule.effective?.from <= today && rule.effective?.to >= today);
-    const hasUnregisteredWorkspaces = registry.unregisteredWorkspaceCount > 0;
+    const hasUnregisteredServices = registry.servicesWithoutAgencyRecord > 0;
     const checks = [
-      { id: 'agencies', ok: registry.registeredCount > 0 && !hasUnregisteredWorkspaces,
-        label: 'Agency registry and workspaces',
-        detail: `${registry.registeredCount} authority records; ${registry.configuredWorkspaceCount} registered workspaces; ${registry.unregisteredWorkspaceCount} workspaces without registry records.` },
-      { id: 'database', ok: registeredAnswering.length === registeredRuntimes.length && !hasUnregisteredWorkspaces,
+      { id: 'agencies', ok: registry.registeredCount > 0 && !hasUnregisteredServices,
+        label: 'Agency registry and services',
+        detail: `${registry.registeredCount} authority records; ${registry.configuredAgencyServiceCount} registered agency services; ${registry.servicesWithoutAgencyRecord} services without registry records.` },
+      { id: 'database', ok: registeredAnswering.length === registeredRuntimes.length && !hasUnregisteredServices,
         label: 'Registered agency data stores answer',
         detail: `${registeredAnswering.length} of ${registeredRuntimes.length} registered agency data stores answer.` },
       { id: 'rules', ok: snapRules.length > 0,
@@ -960,21 +960,21 @@ export function createServer({
     const nextSteps = registry.registeredCount === 0 ? [{
       id: 'agency-registry',
       title: 'Record the real administering agencies',
-      detail: 'Add source-backed agency identities and their issuer or administrator relationships. This does not create accounts, client records, or workspaces.',
-    }] : hasUnregisteredWorkspaces ? [{
+      detail: 'Add source-backed agency identities and their program-administrator scopes. This does not create accounts, client records, or enable casework.',
+    }] : hasUnregisteredServices ? [{
       id: 'agency-registry-link',
-      title: 'Resolve workspaces outside the agency registry',
-      detail: 'Some runtime workspaces are not connected to a registered authority identity. They are not shown as enrolled agencies.',
-    }] : registry.configuredWorkspaceCount === 0 ? [{
-      id: 'agency-workspace',
-      title: 'No agency workspaces are configured',
-      detail: 'Authority records do not activate an agency workspace. Workspace provisioning must attach to the same registered agency.',
-    }] : registry.configuredWithoutOwner.length ? [{
+      title: 'Resolve services outside the agency registry',
+      detail: 'Some agency services are not connected to a registered authority identity. They are not shown as enrolled agencies.',
+    }] : registry.configuredAgencyServiceCount === 0 ? [{
+      id: 'agency-service',
+      title: 'No agency services are configured',
+      detail: 'Authority records do not activate agency services. Service setup must attach to the same registered agency.',
+    }] : registry.configuredWithoutManager.length ? [{
       id: 'agency-owners',
-      title: `${registry.configuredWithoutOwner.length} of ${registry.configuredWorkspaceCount} registered workspaces have no manager yet`,
+      title: `${registry.configuredWithoutManager.length} of ${registry.configuredAgencyServiceCount} registered agency services have no manager yet`,
       detail: 'An agency manager signs staff in and runs that agency. Until one is set up, nobody can use that agency.',
       command: 'node scripts/staff-admin.js setup-owner --agency <agency ID>',
-      agencies: registry.configuredWithoutOwner,
+      agencies: registry.configuredWithoutManager,
     }] : [];
     return { status: 200, body: { asOf: today, checks, nextSteps } };
   });
@@ -1568,7 +1568,7 @@ export function createServer({
         && !['/home.html', '/staff-auth.html', '/platform-owner.html', '/platform-reference-publication.html',
           '/programs/index.html', '/rule-evidence-guide.html'].includes(pathname);
       if (ownerNeedsAgency) {
-        response.writeHead(303, { ...SECURITY_HEADERS, location: '/platform-owner.html#workspaces', 'cache-control': 'no-store' });
+        response.writeHead(303, { ...SECURITY_HEADERS, location: '/platform-owner.html#agencies', 'cache-control': 'no-store' });
         response.end();
         return;
       }

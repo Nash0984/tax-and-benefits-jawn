@@ -206,6 +206,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
+.owner-agency-static-role { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.owner-agency-static-role > span { color: var(--ink); font-weight: 700; }
+.owner-agency-static-role > p { min-height: 44px; margin: 0; padding: 10px 12px; border: 1px solid var(--line); background: var(--ground); }
 .owner-agency-form textarea { min-height: 96px; resize: vertical; }
 .owner-agency-relationship-form {
   min-width: 0;
@@ -252,7 +255,7 @@
 .owner-agency-relationship-list > li { display: grid; gap: 8px; padding: 13px; border: 1px solid var(--line); }
 .owner-agency-relationship-list > li > strong { color: var(--primary-dark); }
 .owner-agency-record-actions { align-items: flex-start; }
-.owner-agency-workspace-state { align-self: center; color: var(--ink-soft); font-size: 13px; }
+.owner-agency-service-state { align-self: center; color: var(--ink-soft); font-size: 13px; }
 .owner-agency-add-relationship { min-width: min(100%, 440px); }
 .owner-agency-add-relationship > form { border-top: 1px solid var(--line); }
 .owner-agency-filter-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .6fr) auto; gap: 14px; align-items: end; }
