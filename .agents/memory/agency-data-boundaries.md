@@ -3,11 +3,11 @@ name: Agency data boundaries
 description: Decisions for isolating synthetic agency records and assigning each request to one agency.
 ---
 
-**Rule:** The platform owner configures actual agencies; the application must not preload demo agencies, accounts, or cases. Keep one isolated data store per configured agency and a separate platform-control store. Agency access remains bound to server-verified identity, current agency membership, and program-specific authorization; platform-owner selection is not agency membership or permission.
+**Rule:** The platform owner configures all agencies through one agency registry; do not create separate registry types or preload agencies, accounts, or cases. Keep one isolated data store per configured agency and a separate platform-control store. Agency access remains bound to server-verified identity, current agency membership, and program-specific authorization; platform-owner selection is not agency membership or permission.
 
 **Why:** The owner selected isolated storage for each configured agency and rejected the ten preloaded profile/file setup as misleading. Local SQLite files do not establish independent security boundaries by themselves; the separate-store decision is the product model, while production provider, access, backup, and recovery controls must still be verified before regulated data is used. Dated applications still need the appropriate historical rule family.
 
-**How to apply:** Provision an agency store only through the owner-configured agency workflow. Verify identity, agency membership, and program permissions on the server and at the data-access boundary. Assess host routing, storage, and recovery against the actual deployment instead of assuming local SQLite files are production-ready. Keep platform-owner access independent of agency/provider settings and auditable. Before protected data, verify trusted ingress, audit retention, recovery, and agency-approved legal/security requirements.
+**How to apply:** Provision an agency store only through the single agency registry workflow, using the same registry model for every agency. Verify identity, agency membership, and program permissions on the server and at the data-access boundary. Assess host routing, storage, and recovery against the actual deployment instead of assuming local SQLite files are production-ready. Keep platform-owner access independent of agency/provider settings and auditable. Before protected data, verify trusted ingress, audit retention, recovery, and agency-approved legal/security requirements.
 
 **Rule:** Resolve filing-day rules in the responsible jurisdiction's timezone and retain each independently dated government reference with the signed filing. Do not use the federal fiscal-year dates to extend local tables.
 
@@ -57,11 +57,11 @@ Legal and operational actor roles, including community-partner categories, are r
 
 **How to apply:** Bind remembered selections to the current authenticated identity and recheck authorization. Never carry the previous browser user's account into another person's session, infer authentication from a saved selection, or restore an expired owner elevation grant.
 
-Do not prepopulate fixed jurisdiction agencies, agency stores, startup accounts, or cases. The owner selected one isolated store per owner-configured agency; static demo profiles and local file copies are not agency onboarding.
+Do not prepopulate fixed jurisdiction agencies, agency stores, startup accounts, or cases. The owner selected one isolated store per configured agency in a single registry; static profiles and local file copies are not agency onboarding.
 
 **Why:** The owner later directed removal of the preloaded agency profiles, their separate files, generated accounts/cases, and startup sample setup because they obscured the actual product state. This supersedes the earlier direction to keep at least ten jurisdiction-based sample agencies. The owner also corrected the framing when code only confirmed a previously established boundary.
 
-**How to apply:** Do not recreate those fixtures without renewed owner approval. Preserve correct agency and program access while implementing owner-managed configuration and isolated stores. Do not treat a profile count, local database file, or startup seed as customer onboarding or proof of working agency service. Treat documented boundary decisions as established context; source-code confirmation is verification, not a new discovery, and report it that way.
+**How to apply:** Do not recreate those fixtures without renewed owner approval. Preserve correct agency and program access while implementing the single registry and isolated stores. Do not treat a profile count, local database file, or startup seed as customer onboarding or proof of working agency service. Treat documented boundary decisions as established context; source-code confirmation is verification, not a new discovery, and report it that way.
 
 Do not derive state categorical-income tables from rounded federal limits or assume state tables follow the October federal fiscal-year clock. Distinguish exact source effective dates from a conservative source-review boundary when an end date is unstated.
 

@@ -8,7 +8,7 @@ The owner console cannot create an agency or provision its store yet. The applic
 
 ## Selected product boundary
 
-The platform owner is a platform-wide role, not an agency and not an agency administrator. Every agency is an ordinary tenant. Each configured agency must have its own isolated data store, separate from the platform-control store and other agencies.
+The platform owner is a platform-wide role, not an agency and not an agency administrator. One registry contains every configured agency under the same agency model. Each configured agency has its own isolated data store, separate from the platform-control store and other agencies.
 
 Agency identity, staff membership, program authorization, and jurisdiction policy are separate controls. Hostname or other tenant selection identifies the requested workspace; it does not grant permission. Every protected operation must still verify the signed-in identity, current agency membership, and program authorization on the server. Platform-owner access to agency casework remains a separately authenticated and audited context; it does not create agency membership.
 
@@ -20,6 +20,6 @@ Before accepting protected records, verify the selected production database, enc
 
 ## Verification
 
-The runtime starts with an empty agency registry and does not create agency stores. Automated tenant tests use in-memory stores and explicit fixtures; those tests verify application behavior but do not establish production isolation. The former fixed profile files are still referenced by some tests, scripts, and historical documentation and remain cleanup work, not runtime onboarding.
+The runtime starts with zero configured agencies and does not create agency stores. The single agency registry and its provisioning path are not implemented yet. Automated tenant tests use in-memory stores and explicit fixtures; those tests verify application behavior but do not establish production isolation. The former fixed profile files are still referenced by some tests, scripts, and historical documentation and remain cleanup work, not runtime onboarding.
 
 Until agency registration, isolated-store provisioning, and runtime activation are implemented, agency-specific routes are unavailable. Do not use old agency IDs with recovery, staff administration, messaging, or policy commands.

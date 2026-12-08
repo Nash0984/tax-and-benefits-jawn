@@ -8,13 +8,13 @@ The old local agency stores and empty upload directories were removed after thei
 
 ## Approved storage boundary
 
-The platform owner will configure agencies. Each configured agency receives its own isolated data store, separate from the platform-control store and from every other agency. This is a product boundary, not a claim that the current local SQLite setup is an independent production security boundary. No production database provider or production-data authorization is established here.
+The platform owner will configure agencies through one registry, and every agency will use the same registry model. Each configured agency receives its own isolated data store, separate from the platform-control store and from every other agency. The registry does not combine agency data stores. This is a product boundary, not a claim that the current local SQLite setup is an independent production security boundary. No production database provider or production-data authorization is established here.
 
 Agency identity, staff membership, program access, and jurisdiction policy are distinct. A jurisdiction or program identifier does not grant agency access. Platform-owner agency context is separately authenticated and audited; it does not create agency membership or administrator permissions. See [platform-owner access](platform-owner.md).
 
 ## Routing and provisioning still to implement
 
-The current router supports exact configured agency hostnames and a neutral entry host. Request input, cookies, and forwarding headers never grant data access. The owner-managed agency registry, store provisioning, and runtime activation path are not yet implemented; the owner console therefore cannot create an agency today.
+The current router supports exact configured agency hostnames and a neutral entry host. Request input, cookies, and forwarding headers never grant data access. The single agency registry, store provisioning, and runtime activation path are not yet implemented; the owner console therefore cannot create an agency today.
 
 Until that provisioning path exists, no agency host is active and no agency-specific journey should be presented as available. Before protected data is accepted, verify the production storage provider, ingress, authentication, authorization, backups, recovery, audit retention, and the agency's approved operating requirements.
 
