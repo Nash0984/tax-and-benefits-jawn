@@ -11,6 +11,7 @@ Keep app runtime dependencies portable; do not add Replit-only packages to appli
 - Use `skillSearch()` when the right skill is unclear, then read and follow the relevant primary or secondary `SKILL.md`. Load skills because their triggers match the work, not just to claim every skill was used.
 - Preserve existing capabilities by extending their current workflows. Do not remove, disable, or replace a working feature unless the user explicitly requests it.
 - For user-facing web changes, follow `make-ui-responsive-across-devices` and `meet-an-accessibility-baseline`; verify phone, tablet, and desktop layouts and keyboard focus.
+- For platform-wide UX work, inspect every reachable page, its copy, navigation, role boundary, and real workflow. Treat screen inventories and existing design as leads; do not stop at the page named in the latest request.
 - For uploads, account data, consent, logs, or other personal information, follow `handle-personal-and-sensitive-data` and `validate-and-encode-untrusted-input`. Keep all test fixtures synthetic.
 - For server/API changes, follow `instrument-observability-and-graceful-errors`; use safe errors and avoid logging payloads, credentials, or personal data.
 - For Clerk changes, follow `clerk-auth`. For a third-party service, read `integrations` and that provider's integration skill before use. Agent-side MCP tools are not application runtime dependencies; connect an integration to the product only when a defined user workflow needs it.
@@ -23,7 +24,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 
 ## Pages
 
-- `/`: neutral start page; the active identity is displayed and continuation is deliberate.
+- `/`: public benefits-and-services entry for visitors who have not signed in; the public program directory is the primary available path. Role-specific access is separate and requires the appropriate verified identity and agency relationship.
 - `/caseworker.html`: caseworker page on an explicitly configured agency host (requires staff sign-in).
 - `/sign-in` and `/sign-up`: branded Clerk staff identity screens, including callback subpaths.
 - `/signin.html`: compatibility redirect to Clerk sign-in.
@@ -84,7 +85,7 @@ Startup opens the platform-control store only. It no longer loads fixed example 
 
 See the [tentative PostgreSQL decision for client resident records](docs/engineering/2026-11-20-tentative-resident-storage-decision.md).
 
-Tenant selection for agency journeys is based on an exact configured hostname. Local loopback and Replit preview hosts provide neutral entry, not Maryland or another implicit agency. Named `.localhost` hosts support local checks; they are not public agency destinations. The selector fails explicitly when an agency has no reachable configured public host. Platform owners can select a casework context from the owner console; the server validates that choice and never uses caller-supplied agency IDs or forwarded-host headers to select tenant data. See `docs/agency-tenancy.md` for the current data layout and staff-admin commands.
+Tenant selection for agency journeys is based on an exact configured hostname. An unauthenticated visitor at `/` receives the public entry and is not assigned Maryland or another implicit agency. Named `.localhost` hosts support local checks; they are not public agency destinations. The selector fails explicitly when an agency has no reachable configured public host. Platform owners can select a casework context from the owner console; the server validates that choice and never uses caller-supplied agency IDs or forwarded-host headers to select tenant data. See `docs/agency-tenancy.md` for the current data layout and staff-admin commands.
 
 Authenticated staff may explicitly remember their own current authorized agency. The central preference stores only a hashed identity key and agency ID, never credentials or case details. Every resume offer rechecks active agency membership and a validated destination. Entry never signs in a remembered user or auto-redirects into their workspace. Revoked or missing membership discards the preference. Sign-out clears host-local applicant, person, and staff sessions and clears any selected platform-owner agency context before Clerk sign-out. Each agency host has its own cookies; a person must sign out of each separately opened applicant/person session before sharing a device.
 

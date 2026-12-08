@@ -242,14 +242,14 @@ async function initialize() {
     void initializeEntryContinuation(entry).catch(() => {
       const status = document.getElementById('entry-continuation-status');
       if (status) {
-        status.textContent = 'We could not check for current application sessions. Public listings and the account-free application remain available below.';
+        status.textContent = 'We could not check for current application sessions. You can still browse public program listings.';
         status.hidden = false;
       }
     });
   } catch {
     agencyChoice.replaceChildren(option('Agency options unavailable', '', true));
     continueButton.disabled = true;
-    routeStatus.textContent = 'Agency options could not be loaded. The public program directory remains available.';
+    jurisdictionContext.textContent = 'Agency services could not be checked right now. The public program directory remains available.';
   }
 
   const requestedNext = safeAgencyDestination(new URLSearchParams(location.search).get('next'));
