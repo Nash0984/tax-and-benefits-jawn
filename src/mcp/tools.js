@@ -53,7 +53,10 @@ function whole(args, name, low, high, fallback) {
   const value = given === undefined ? fallback : given;
   if (value === undefined) throw new InputError(`${name} is required.`);
   if (!Number.isSafeInteger(value) || value < low || value > high) {
-    throw new InputError(`${name} must be a whole number ${high === Number.MAX_SAFE_INTEGER ? `of ${low} or more` : `from ${low} to ${high}`}.`);
+    const range = high === Number.MAX_SAFE_INTEGER
+      ? `from ${low} through ${high} (the supported exact-integer range)`
+      : `from ${low} to ${high}`;
+    throw new InputError(`${name} must be a whole number ${range}.`);
   }
   return value;
 }
@@ -479,7 +482,12 @@ function medicaidCommunityEngagementStatus(rawArgs, context) {
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const moneyProp = { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER, description: 'Whole dollars per month. Default 0.' };
-const householdSizeProp = { type: 'integer', minimum: 1 };
+const householdSizeProp = {
+  type: 'integer',
+  minimum: 1,
+  maximum: Number.MAX_SAFE_INTEGER,
+  description: 'Positive household member count; no policy-specific maximum is defined. Values must fit the exact-integer range supported by this runtime.',
+};
 const MONTH_SCHEMA = '^\\d{4}-(0[1-9]|1[0-2])$';
 const JURISDICTION_PROP = { type: 'string', pattern: '^[A-Za-z]{2}$', description: 'Two-letter code of the state or the District of Columbia, for example MD. Alaska, Hawaii, Guam and the U.S. Virgin Islands are refused until their tables are loaded.' };
 const dateProp = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$', description: 'YYYY-MM-DD. Default: today.' };

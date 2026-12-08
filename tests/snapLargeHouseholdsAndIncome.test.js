@@ -1,5 +1,4 @@
-// No regulation caps SNAP household size or income. Large real values are evaluated against the dated policy:
-// households of 18 or more reach the capped maximum allotment, and high income fails the income tests.
+// The application imposes no policy-specific input ceiling. Dated rules still set income limits and allotment caps.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { convertIncomeToMonthly } from '../src/income/convertIncomeToMonthly.js';
@@ -26,11 +25,11 @@ test('a household of 1,000 gets the capped amount, not a per-person increase', (
   assert.equal(benefit.structuredContent.benefit, 3887);
 });
 
-test('the MCP schemas set no upper limit on household size or dollar amounts', () => {
+test('MCP schemas distinguish policy limits from the runtime exact-integer input bound', () => {
   const tools = handler.handleMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' }).result.tools;
   const properties = (name) => tools.find((tool) => tool.name === name).inputSchema.properties;
-  assert.equal(properties('snap_limits').householdSize.maximum, undefined);
-  assert.equal(properties('snap_benefit').householdSize.maximum, undefined);
+  assert.equal(properties('snap_limits').householdSize.maximum, Number.MAX_SAFE_INTEGER);
+  assert.equal(properties('snap_benefit').householdSize.maximum, Number.MAX_SAFE_INTEGER);
   assert.equal(properties('snap_benefit').earnedIncome.maximum, Number.MAX_SAFE_INTEGER);
   assert.equal(properties('snap_benefit').earnedIncomePay.properties.amountCents.maximum, Number.MAX_SAFE_INTEGER);
 });

@@ -51,6 +51,7 @@ function checkCaps(table) {
   if (!Array.isArray(caps)) return ['maximumAllotment.caps must be an array'];
   const problems = [];
   let previousSize = 0;
+  let previousCapAmount = null;
   const firstUnlistedSize = Object.keys(table?.bySize ?? {}).length + 1;
   for (const cap of caps) {
     const baseAmount = table?.bySize?.[String(firstUnlistedSize - 1)];
@@ -64,7 +65,15 @@ function checkCaps(table) {
       problems.push('maximumAllotment.caps must contain ordered, valid household-size thresholds and whole-dollar amounts');
       break;
     }
+    const amountBeforeCap = previousCapAmount === null
+      ? BigInt(baseAmount) + BigInt(cap.minimumHouseholdSize - firstUnlistedSize) * BigInt(table.eachAdditionalMember)
+      : BigInt(previousCapAmount);
+    if (BigInt(cap.maximumAmount) < amountBeforeCap) {
+      problems.push('maximumAllotment.caps must not reduce the allotment as household size increases');
+      break;
+    }
     previousSize = cap.minimumHouseholdSize;
+    previousCapAmount = cap.maximumAmount;
   }
   return problems;
 }

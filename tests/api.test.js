@@ -202,7 +202,7 @@ describe('caseworker API', () => {
     assert.ok(changed.json.history.some((entry) => entry.event === 'household.updated'));
     const bad = await app.call(`/api/cases/${id}/household`, { method: 'PATCH', body: { size: 0 } });
     assert.equal(bad.status, 400);
-    // No regulation caps household size or income: large real values are calculated against the dated policy.
+    // The application has no policy-specific input ceiling; dated policy still evaluates large values.
     for (const body of [{ size: 31 }, { size: 1000 }, { size: 3, shelterCosts: 1000001 }]) {
       const large = await app.call(`/api/cases/${id}/household`, { method: 'PATCH', body });
       assert.equal(large.status, 200, JSON.stringify(body));

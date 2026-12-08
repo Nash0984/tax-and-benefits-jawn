@@ -120,6 +120,14 @@ test('allotment caps and additional-person amounts come from the dated policy da
   assert.throws(() => valueForSize(fy2027.grossMonthlyIncomeLimit, Number.MAX_SAFE_INTEGER), RangeError);
 });
 
+test('policy validation rejects an allotment cap that lowers benefits for larger households', () => {
+  const fy2027 = findRuleSet(ruleSets, 'SNAP', '2026-10-01');
+  const invalid = structuredClone(fy2027);
+  invalid.maximumAllotment.caps[0].maximumAmount = 3865;
+
+  assert.ok(validateRuleSet(invalid).some((problem) => problem.includes('must not reduce the allotment')));
+});
+
 test('the minimum-benefit household threshold is read from policy parameters', () => {
   const fy2027 = findRuleSet(ruleSets, 'SNAP', '2026-10-01');
   const facts = { ...baseFacts, householdSize: 2, earnedIncome: 3000,

@@ -36,9 +36,9 @@ test('a rule file with no value for the household size is "I cannot confirm that
   assert.match(result.text, /^I cannot confirm that: The dated policy does not cover household size 9/);
 });
 
-test('whole-number messages with no upper limit do not print the safe integer limit', () => {
+test('whole-number messages state the supported exact-integer range', () => {
   const reply = call('snap_limits', { householdSize: 0 });
-  assert.match(reply.result.content[0].text, /householdSize must be a whole number of 1 or more\./);
+  assert.match(reply.result.content[0].text, /householdSize must be a whole number from 1 through 9007199254740991 \(the supported exact-integer range\)\./);
 });
 
 describe('case page routes', () => {
