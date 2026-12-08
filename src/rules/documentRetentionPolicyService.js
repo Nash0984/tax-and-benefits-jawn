@@ -5,6 +5,7 @@ import { AppError } from '../errors.js';
 import { canonicalJson } from '../partners/canonicalJson.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 import { validateDocumentRetentionPolicy } from './policyValidation.js';
+import { installedSharedRules } from './shared/release.js';
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const digest = (value) => createHash('sha256')
@@ -17,6 +18,7 @@ const dateValid = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.
 export function createDocumentRetentionPolicyService({
   db, agencyId, jurisdictionCode = 'US', clock = () => new Date(), legacySnapPolicyForDate = () => null,
 }) {
+  const sharedRules = installedSharedRules();
   const now = () => clock().toISOString();
 
   function requireHealthyAudit() {
@@ -26,7 +28,10 @@ export function createDocumentRetentionPolicyService({
   }
 
   function validate(policy) {
-    const errors = validateDocumentRetentionPolicy(policy, { jurisdictionCode });
+    const errors = validateDocumentRetentionPolicy(policy, {
+      jurisdictionCode,
+      isJurisdictionWithin: sharedRules.isJurisdictionWithin,
+    });
     if (errors.length) throw new AppError(400, 'invalid_document_retention_policy', errors.join(' '));
     if (Buffer.byteLength(canonicalJson(policy)) > 64 * 1024) {
       fail(413, 'document_retention_policy_too_large', 'The retention policy package exceeds the supported size.');
@@ -41,16 +46,33 @@ export function createDocumentRetentionPolicyService({
     if (!dateValid(asOf)) {
       throw new AppError(400, 'invalid_policy_date', 'Retention policy lookup needs a valid YYYY-MM-DD date.');
     }
-    if (scopeJurisdiction !== jurisdictionCode) return null;
-    const row = db.prepare(`SELECT policy_json FROM document_retention_policy_revisions
+    let scopeLinks;
+    try {
+      if (!sharedRules.isJurisdictionWithin(scopeJurisdiction, jurisdictionCode)) return null;
+      scopeLinks = new Set(sharedRules.jurisdictionChain(scopeJurisdiction).map(({ id }) => id.toLowerCase()));
+    } catch {
+      return null;
+    }
+    const rows = db.prepare(`SELECT policy_json, status, activated_at, id FROM document_retention_policy_revisions
       WHERE agency_id=? AND program=? AND status IN ('activated','superseded')
         AND activated_at IS NOT NULL
-        AND json_extract(policy_json, '$.jurisdictionCode')=?
         AND json_extract(policy_json, '$.effective.from') <= ?
         AND json_extract(policy_json, '$.effective.to') >= ?
-      ORDER BY (status='activated') DESC, activated_at DESC, id DESC LIMIT 1`)
-      .get(agencyId, program, scopeJurisdiction, asOf, asOf);
-    return row ? JSON.parse(row.policy_json) : null;
+      ORDER BY (status='activated') DESC, activated_at DESC, id DESC`)
+      .all(agencyId, program, asOf, asOf);
+    const selectedByJurisdiction = new Map();
+    for (const row of rows) {
+      const policy = JSON.parse(row.policy_json);
+      const scope = policy.jurisdictionCode?.toLowerCase();
+      if (scope && scopeLinks.has(scope) && !selectedByJurisdiction.has(scope)) {
+        selectedByJurisdiction.set(scope, policy);
+      }
+    }
+    if (selectedByJurisdiction.size > 1) {
+      throw new AppError(409, 'document_retention_scope_ambiguous',
+        'More than one active retention policy applies across this jurisdiction hierarchy. Resolve the policy relationship before storing documents.');
+    }
+    return selectedByJurisdiction.values().next().value ?? null;
   }
 
   function activePolicyForDate(program, date) {

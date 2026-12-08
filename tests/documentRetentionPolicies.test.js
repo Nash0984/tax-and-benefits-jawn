@@ -99,20 +99,63 @@ test('tax and Medicaid policies stage, activate, and resolve only within their p
   assert.equal(active.SNAP.id, 'snap-income-evidence-v1');
   assert.equal((await app.call('/api/admin/document-retention-policies')).json.revisions.length, 2);
 
+  const medicaidActivated = await app.call(`/api/admin/document-retention-policies/${medicaid.json.id}/activate`, {
+    method: 'POST',
+    body: {
+      sourceReviewed: true,
+      reason: 'Reviewed the federal state-agency record rule and its effective period.',
+    },
+  });
+  assert.equal(medicaidActivated.status, 200, medicaidActivated.text);
+
   const outsideEffectiveDates = await app.call('/api/admin/document-retention-policies');
   assert.equal(outsideEffectiveDates.json.activePolicies.TAX.id, 'tax-preparer-return-record-v1');
   const policyService = createDocumentRetentionPolicyService({
-    db: app.db, agencyId: 'synthetic-demo', jurisdictionCode: 'US',
+    db: app.db, agencyId: 'synthetic-demo', jurisdictionCode: 'MD',
   });
   assert.equal(policyService.policyForDate('TAX', '2025-12-31'), null);
   assert.equal(policyService.policyForDate('TAX', '2028-01-01'), null);
-  assert.equal(policyService.policyForDate('MEDICAID', '2026-11-06'), null);
+  assert.equal(policyService.policyForDate('MEDICAID', '2026-11-06').jurisdictionCode, 'US');
+  assert.equal(policyService.policyForDate('MEDICAID', '2026-11-06', 'NY'), null);
   assert.equal(policyService.policyForDate('SNAP', '2026-11-06'), null);
   const cannotReplaceSnapLifecycle = await app.call('/api/admin/document-retention-policies', {
     method: 'POST',
     body: { policy: federalTaxPolicy({ id: 'snap-bypass-v1', program: 'SNAP' }) },
   });
   assert.equal(cannotReplaceSnapLifecycle.status, 400);
+});
+
+test('retention lookup refuses competing active policies across federal and state scopes', async (t) => {
+  const app = await startTestServer();
+  t.after(() => app.close());
+  const policyService = createDocumentRetentionPolicyService({
+    db: app.db, agencyId: 'synthetic-demo', jurisdictionCode: 'MD',
+  });
+  const federal = policyService.stage({ policy: federalMedicaidPolicy() }, 'test-operator');
+  const statePolicy = federalMedicaidPolicy({
+    id: 'medicaid-md-case-records-v1',
+    jurisdictionCode: 'MD',
+  });
+  statePolicy.documentRetention.sources.push({
+    title: 'Maryland state records authority',
+    url: 'https://www.maryland.gov/',
+    level: 'state',
+    scopeNote: 'State authority included for the Maryland jurisdiction test.',
+  });
+  statePolicy.sources.push({
+    title: 'Maryland state records authority',
+    url: 'https://www.maryland.gov/',
+  });
+  const state = policyService.stage({ policy: statePolicy }, 'test-operator');
+  const activate = (id) => policyService.activate(id, {
+    sourceReviewed: true,
+    reason: 'Reviewed this test authority and its jurisdictional scope.',
+  }, 'test-operator');
+  activate(federal.id);
+  activate(state.id);
+  assert.throws(() => policyService.policyForDate('MEDICAID', '2026-11-06', 'MD'), {
+    code: 'document_retention_scope_ambiguous',
+  });
 });
 
 test('state-scoped policies need a state/local source and official host citations', async (t) => {

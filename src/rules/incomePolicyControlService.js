@@ -6,6 +6,7 @@ import { AppError } from '../errors.js';
 import { canonicalJson } from '../partners/canonicalJson.js';
 import { runZ3 } from './z3Engine.js';
 import { validateEditableIncomePolicy } from './policyValidation.js';
+import { installedSharedRules } from './shared/release.js';
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const digest = (value) => createHash('sha256')
@@ -69,6 +70,7 @@ function verifyResult(policy, facts) {
 }
 
 export function createIncomePolicyControlService({ db, agencyId, jurisdictionCode = 'US', clock = () => new Date() }) {
+  const sharedRules = installedSharedRules();
   const now = () => clock().toISOString();
 
   function requireHealthyAudit() {
@@ -76,7 +78,10 @@ export function createIncomePolicyControlService({ db, agencyId, jurisdictionCod
   }
 
   function validate(policy, { requireScope = false } = {}) {
-    const errors = validateEditableIncomePolicy(policy, { jurisdictionCode });
+    const errors = validateEditableIncomePolicy(policy, {
+      jurisdictionCode,
+      isJurisdictionWithin: sharedRules.isJurisdictionWithin,
+    });
     if (requireScope && (!Object.hasOwn(policy, 'jurisdictionCode') || !Object.hasOwn(policy, 'documentRetention'))) {
       errors.push('New income policies must explicitly declare jurisdictionCode and documentRetention (use null when no retention rule is approved).');
     }
@@ -106,18 +111,34 @@ export function createIncomePolicyControlService({ db, agencyId, jurisdictionCod
   function policyForDate(date, scopeJurisdiction = jurisdictionCode) {
     const asOf = date ?? now().slice(0, 10);
     if (!dateValid(asOf)) throw new AppError(400, 'invalid_policy_date', 'Income policy lookup needs a valid YYYY-MM-DD date.');
-    if (scopeJurisdiction !== jurisdictionCode) {
-      return { ...clone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY), jurisdictionCode: scopeJurisdiction };
+    let scopeLinks;
+    try {
+      if (!sharedRules.isJurisdictionWithin(scopeJurisdiction, jurisdictionCode)) return null;
+      scopeLinks = new Set(sharedRules.jurisdictionChain(scopeJurisdiction).map(({ id }) => id.toLowerCase()));
+    } catch {
+      return null;
     }
-    const row = db.prepare(`SELECT policy_json FROM income_policy_revisions
+    const rows = db.prepare(`SELECT policy_json, status, activated_at, id FROM income_policy_revisions
       WHERE agency_id=? AND program='SNAP' AND status IN ('activated','superseded')
         AND activated_at IS NOT NULL
-        AND (json_extract(policy_json, '$.jurisdictionCode') = ?
-          OR json_type(policy_json, '$.jurisdictionCode') IS NULL)
         AND json_extract(policy_json, '$.effective.from') <= ?
         AND json_extract(policy_json, '$.effective.to') >= ?
-      ORDER BY activated_at DESC, id DESC LIMIT 1`).get(agencyId, scopeJurisdiction, asOf, asOf);
-    return row ? JSON.parse(row.policy_json) : { ...clone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY), jurisdictionCode: scopeJurisdiction };
+      ORDER BY (status='activated') DESC, activated_at DESC, id DESC`)
+      .all(agencyId, asOf, asOf);
+    const selectedByJurisdiction = new Map();
+    for (const row of rows) {
+      const policy = JSON.parse(row.policy_json);
+      const scope = policy.jurisdictionCode?.toLowerCase();
+      if (scope && scopeLinks.has(scope) && !selectedByJurisdiction.has(scope)) {
+        selectedByJurisdiction.set(scope, policy);
+      }
+    }
+    if (selectedByJurisdiction.size > 1) {
+      throw new AppError(409, 'income_policy_scope_ambiguous',
+        'More than one active income policy applies across this jurisdiction hierarchy. Resolve the policy relationship before evaluation.');
+    }
+    return selectedByJurisdiction.values().next().value
+      ?? { ...clone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY), jurisdictionCode: scopeJurisdiction };
   }
 
   function stage(input, actor) {
@@ -253,9 +274,10 @@ export function createIncomePolicyControlService({ db, agencyId, jurisdictionCod
     withTransaction(db, () => {
       db.prepare(`UPDATE income_policy_revisions SET status='superseded'
         WHERE agency_id=? AND program='SNAP' AND status='activated'
+          AND json_extract(policy_json, '$.jurisdictionCode')=?
           AND json_extract(policy_json, '$.effective.from')=?
           AND json_extract(policy_json, '$.effective.to')=?`)
-        .run(agencyId, policy.effective.from, policy.effective.to);
+        .run(agencyId, policy.jurisdictionCode, policy.effective.from, policy.effective.to);
       db.prepare(`UPDATE income_policy_revisions SET status='activated', activated_by=?, activated_at=?, source_review_note=?
         WHERE agency_id=? AND id=? AND status='tested'`)
         .run(actor, at, input.reason.trim(), agencyId, id);

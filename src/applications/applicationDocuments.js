@@ -3,6 +3,7 @@ import { withTransaction } from '../database/openDatabase.js';
 import { detectDocumentType, MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { AppError } from '../errors.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
+import { installedSharedRules } from '../rules/shared/release.js';
 
 const MAXIMUM_DOCUMENTS = 10;
 const SNAP = 'SNAP';
@@ -26,17 +27,24 @@ export function createApplicationDocumentService({
   db, loadApplication, requireAwaiting, requireConsent, extractionDisclosure, documentStore, now,
   incomePolicyForDate, documentRetentionPolicyForDate, jurisdictionCode,
 }) {
+  const sharedRules = installedSharedRules();
   function policyForRetention(at = now(), program = SNAP) {
     const date = at.slice(0, 10);
     const explicitPolicy = documentRetentionPolicyForDate?.(program, date, jurisdictionCode) ?? null;
     let policy = explicitPolicy?.documentRetention ? explicitPolicy : null;
     if (policy === null && sameCode(program, SNAP)) {
-      const incomePolicy = incomePolicyForDate(date);
+      const incomePolicy = incomePolicyForDate(date, jurisdictionCode);
       policy = incomePolicy?.documentRetention ? incomePolicy : null;
     }
     if (policy !== null) {
       const retention = policy.documentRetention;
-      if (!retention || policy.program !== program || policy.jurisdictionCode !== jurisdictionCode) {
+      let policyApplies = false;
+      try {
+        policyApplies = sharedRules.isJurisdictionWithin(jurisdictionCode, policy.jurisdictionCode);
+      } catch {
+        policyApplies = false;
+      }
+      if (!retention || !sameCode(policy.program, program) || !policyApplies) {
         throw new AppError(409, 'document_retention_policy_required',
           `The agency must activate a reviewed ${program} retention rule for this jurisdiction before documents can be uploaded.`);
       }

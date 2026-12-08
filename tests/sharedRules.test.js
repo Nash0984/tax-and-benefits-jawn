@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createSharedRuleRelease, installedSharedRules, compileSharedRules, evaluateSharedRules } from '../src/rules/shared/index.js';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { createSharedRuleRelease, installedSharedRules, compileSharedRules, evaluateSharedRules,
+  JurisdictionTree, parseJurisdictionTree, SharedRuleError } from '../src/rules/shared/index.js';
 import { startTestServer } from './helpers/startTestServer.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
+import { join } from 'node:path';
 
 const scope = { program: 'snap', jurisdiction: 'US', on: '2026-11-01' };
 const facts = (earned = 172900) => ({
@@ -13,10 +17,12 @@ const facts = (earned = 172900) => ({
   cat: { value: false, unit: 'bool', period: 'none' },
 });
 const request = (earned) => ({ scope, targets: ['snap.gross-fail'], facts: facts(earned) });
+const jurisdictionTree = parseJurisdictionTree(readFileSync(new URL('../rules/shared/jurisdictions.json', import.meta.url), 'utf8'));
+const sharedRulesDirectory = fileURLToPath(new URL('../rules/shared/', import.meta.url));
 function fixtureRelease(records) {
   return createSharedRuleRelease(records.map((record, i) => ({
     record, source: { repository: 'test', revision: 'test', path: `rules/US/snap/fixture-${i}.json`, sha256: String(i) },
-  })), { revision: 'fictional-rule-shapes' });
+  })), { revision: 'fictional-rule-shapes' }, jurisdictionTree);
 }
 const record = (id, expr, unit = 'cents', period = 'month') => ({
   format: 'rule-record/1', id, program: 'snap', jurisdiction: 'US', unit, period, kind: 'computation',
@@ -30,11 +36,36 @@ test('the entire installed first-party source release is locally available and e
   assert.equal(release.identity.recordCount, 6564);
   assert.equal(release.identity.versionCount, 7188);
   assert.equal(release.identity.revision, '6a3c5216879a3ef01fe4bd63d64441a5882d20c7');
+  assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const selected = release.resolve('snap.param.gross-limit', scope);
   assert.equal(selected.record.versions.length, 2);
   assert.equal(selected.version.value['1'], 172900);
   assert.equal(release.resolve('snap.param.gross-limit', { ...scope, on: '2026-09-30' }).version.value['1'], 169600);
   assert.equal(release.resolve('SNAP.PARAM.GROSS-LIMIT', { ...scope, program: 'SNAP', jurisdiction: 'us' }).version.value['1'], 172900);
+});
+
+test('every dated first-party rule version resolves or returns an explicit rule error', () => {
+  const release = installedSharedRules();
+  const manifest = JSON.parse(readFileSync(new URL('../rules/shared/manifest.json', import.meta.url), 'utf8'));
+  const explicitErrors = new Set(['ambiguous_jurisdiction', 'ambiguous_rule', 'authority_required', 'rule_not_available']);
+  let tested = 0;
+  for (const entry of manifest.records) {
+    const record = JSON.parse(readFileSync(join(sharedRulesDirectory, entry.path), 'utf8'));
+    for (const version of record.versions) {
+      if (!['active', 'retired'].includes(version.status)
+        || typeof version.effective?.from !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(version.effective.from)) continue;
+      tested++;
+      try {
+        release.resolve(record.id, {
+          program: record.program, jurisdiction: record.jurisdiction, on: version.effective.from,
+        });
+      } catch (error) {
+        assert.ok(error instanceof SharedRuleError, `${record.id} must fail as a typed rule error`);
+        assert.ok(explicitErrors.has(error.code), `${record.id} produced an unclassified error: ${error.code}`);
+      }
+    }
+  }
+  assert.ok(tested > 0, 'The installed release must contain dated rule versions.');
 });
 
 test('the real SNAP expression graph uses material despite annotation text and proves both sides of its actual dated boundary', async () => {
@@ -96,13 +127,61 @@ test('ambiguous versions, cycles, replacement authority and bounds are checked f
     versions: [{ status: 'active', effective: { from: '2020-01-01' }, value: 100 }] };
   const state = { ...record('limit', null), jurisdiction: 'MD',
     versions: [{ status: 'active', effective: { from: '2020-01-01' }, value: 101 }] };
-  const layered = { ...scope, jurisdiction: 'MD', jurisdictions: ['US', 'MD'] };
+  const layered = { ...scope, jurisdiction: 'MD' };
   assert.throws(() => fixtureRelease([federal, state]).resolve('limit', layered), { code: 'authority_required' });
   const bounded = { ...record('state-value', null), jurisdiction: 'MD', bounded_by: 'limit',
     versions: [{ status: 'active', effective: { from: '2020-01-01' }, value: 101 }] };
   const result = await evaluateSharedRules({ scope: layered, targets: ['state-value'], facts: {} },
     { release: fixtureRelease([federal, bounded]) });
   assert.equal(result.status, 'needs_attention'); assert.equal(result.values, null);
+});
+
+test('the pinned jurisdiction graph supplies federal, state and local precedence without caller-selected layers', () => {
+  const installed = installedSharedRules();
+  assert.equal(installed.isJurisdictionWithin('PHL', 'PA'), true);
+  assert.equal(installed.isJurisdictionWithin('PHL', 'US'), true);
+  assert.equal(installed.isJurisdictionWithin('NY', 'PA'), false);
+  const parameter = (jurisdiction, value, authority) => ({
+    ...record('limit', null), jurisdiction, kind: 'parameter', limit: 'max',
+    ...(authority ? { authority } : {}),
+    versions: [{ status: 'active', effective: { from: '2020-01-01' }, value }],
+  });
+  const release = fixtureRelease([
+    parameter('US', 100),
+    parameter('PA', 101, { type: 'option', replaces: 'limit' }),
+    parameter('PHL', 102, { type: 'option', replaces: 'limit' }),
+  ]);
+  const selected = release.resolve('limit', { program: 'snap', jurisdiction: 'phl', on: '2026-11-01' });
+  assert.equal(selected.record.jurisdiction, 'PHL');
+  assert.equal(selected.version.value, 102);
+  assert.deepEqual(selected.history.map((item) => item.jurisdiction), ['PHL', 'PA', 'US']);
+  assert.throws(() => release.resolve('limit', { program: 'snap', jurisdiction: 'PHL',
+    jurisdictions: ['US', 'NY'], on: '2026-11-01' }), { code: 'invalid_scope' });
+  assert.throws(() => release.resolve('limit', { program: 'snap', jurisdiction: 'unknown',
+    on: '2026-11-01' }), { code: 'jurisdiction_not_available' });
+});
+
+test('the jurisdiction graph rejects competing same-level rules instead of choosing by list order', () => {
+  const tree = new JurisdictionTree([
+    { id: 'root', name: 'Root', type: 'federal', parents: [] },
+    { id: 'left', name: 'Left', type: 'state', parents: ['root'] },
+    { id: 'right', name: 'Right', type: 'state', parents: ['root'] },
+    { id: 'child', name: 'Child', type: 'local', parents: ['left', 'right'] },
+  ]);
+  const release = createSharedRuleRelease([
+    { record: { ...record('limit', null), jurisdiction: 'left', kind: 'parameter',
+      versions: [{ status: 'active', effective: { from: '2020-01-01' }, value: 1 }] },
+    source: { repository: 'test', revision: 'test', path: 'left.json', sha256: 'left' } },
+    { record: { ...record('limit', null), jurisdiction: 'right', kind: 'parameter',
+      versions: [{ status: 'active', effective: { from: '2020-01-01' }, value: 2 }] },
+    source: { repository: 'test', revision: 'test', path: 'right.json', sha256: 'right' } },
+  ], { revision: 'fictional-multiple-parents' }, tree);
+  assert.throws(() => release.resolve('limit', { program: 'snap', jurisdiction: 'child', on: '2026-11-01' }),
+    { code: 'ambiguous_jurisdiction' });
+  assert.throws(() => new JurisdictionTree([
+    { id: 'one', name: 'One', type: 'state', parents: ['two'] },
+    { id: 'two', name: 'Two', type: 'state', parents: ['one'] },
+  ]), { code: 'invalid_jurisdiction_tree' });
 });
 
 test('unused former identifiers are not an active compatibility layer', () => {
@@ -147,6 +226,9 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal(evaluated.status, 201, evaluated.text);
   assert.equal(evaluated.json.result.values['snap.gross-fail'], false);
   assert.equal(evaluated.json.purpose, 'policy-test');
+  assert.equal(evaluated.json.result.evidence.release.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
+  assert.equal((await call('/api/shared-rules/policy-tests', { method: 'POST',
+    body: { ...request(), scope: { ...scope, jurisdictions: ['US', 'MD'] } } })).status, 400);
   const id = evaluated.json.id;
   assert.equal((await call(`/api/shared-rules/policy-tests/${id}`)).json.result.evidence.ruleHash,
     evaluated.json.result.evidence.ruleHash);

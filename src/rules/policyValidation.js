@@ -32,6 +32,15 @@ const DEDUCTION_CITATION_KEYS = [...CITATION_KEYS, 'homelessShelterDeduction', '
 const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const matchesKeys = (value, keys) => record(value)
   && Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+function jurisdictionsRelated(scope, agency, isJurisdictionWithin) {
+  if (sameCode(scope, agency)) return true;
+  if (typeof isJurisdictionWithin !== 'function') return false;
+  try {
+    return isJurisdictionWithin(scope, agency) || isJurisdictionWithin(agency, scope);
+  } catch {
+    return false;
+  }
+}
 const isoDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
   && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
@@ -127,7 +136,9 @@ export function validateEditableSnapPolicy(value, { area, stateCodes }) {
 }
 
 /** Validates a SNAP income-evidence policy, independently of benefit calculations. */
-export function validateEditableIncomePolicy(value, { jurisdictionCode = 'US' } = {}) {
+export function validateEditableIncomePolicy(value, {
+  jurisdictionCode = 'US', isJurisdictionWithin,
+} = {}) {
   if (!matchesKeys(value, INCOME_POLICY_KEYS) && !matchesKeys(value, LEGACY_INCOME_POLICY_KEYS)) {
     return ['Income policy must contain the supported SNAP evidence fields only.'];
   }
@@ -137,8 +148,8 @@ export function validateEditableIncomePolicy(value, { jurisdictionCode = 'US' } 
   }
   if (!sameCode(value.program, 'SNAP')) errors.push('Income evidence policy is restricted to SNAP.');
   if (Object.hasOwn(value, 'jurisdictionCode')
-    && !sameCode(value.jurisdictionCode, jurisdictionCode)) {
-    errors.push(`Jurisdiction must match this agency’s configured ${jurisdictionCode} scope.`);
+    && !jurisdictionsRelated(value.jurisdictionCode, jurisdictionCode, isJurisdictionWithin)) {
+    errors.push(`Jurisdiction must fall within or above this agency’s configured ${jurisdictionCode} service area.`);
   }
   if (Object.hasOwn(value, 'documentRetention') && value.documentRetention !== null) {
     const retention = value.documentRetention;
@@ -162,7 +173,8 @@ export function validateEditableIncomePolicy(value, { jurisdictionCode = 'US' } 
       } else {
         const levels = new Set(retention.sources.map((source) => source.level));
         if (!levels.has('federal')) errors.push('Include a federal authority for SNAP document retention.');
-        if (!sameCode(jurisdictionCode, 'US') && !levels.has('state') && !levels.has('local')) {
+        const policyJurisdiction = value.jurisdictionCode ?? jurisdictionCode;
+        if (!sameCode(policyJurisdiction, 'US') && !levels.has('state') && !levels.has('local')) {
           errors.push('Include an applicable state or local retention authority for this agency’s jurisdiction.');
         }
       }
@@ -187,7 +199,9 @@ export function validateEditableIncomePolicy(value, { jurisdictionCode = 'US' } 
 /** Validate the structure and scope of a standalone retention policy.
  * Citation relevance and legal interpretation still require human review.
  */
-export function validateDocumentRetentionPolicy(value, { jurisdictionCode = 'US' } = {}) {
+export function validateDocumentRetentionPolicy(value, {
+  jurisdictionCode = 'US', isJurisdictionWithin,
+} = {}) {
   const keys = ['id', 'program', 'jurisdictionCode', 'recordCategory', 'effective', 'documentRetention', 'sources'];
   if (!matchesKeys(value, keys)) return ['Retention policy package must contain the supported program, scope, dates, and authority fields only.'];
   const errors = [];
@@ -199,9 +213,10 @@ export function validateDocumentRetentionPolicy(value, { jurisdictionCode = 'US'
   } else if (sameCode(value.program, 'SNAP')) {
     errors.push('SNAP retention remains managed by its SNAP-specific income-policy lifecycle.');
   }
-  if (!sameCode(value.jurisdictionCode, jurisdictionCode)
-    || (!sameCode(value.jurisdictionCode, 'US') && !STATE_CODES.has(value.jurisdictionCode?.toUpperCase()))) {
-    errors.push(`Jurisdiction must match this agency’s configured ${jurisdictionCode} scope.`);
+  if (!jurisdictionsRelated(value.jurisdictionCode, jurisdictionCode, isJurisdictionWithin)
+    || (!sameCode(value.jurisdictionCode, 'US') && !STATE_CODES.has(value.jurisdictionCode?.toUpperCase())
+      && typeof isJurisdictionWithin !== 'function')) {
+    errors.push(`Jurisdiction must fall within or above this agency’s configured ${jurisdictionCode} service area.`);
   }
   if (typeof value.recordCategory !== 'string'
     || !/^[a-z][a-z0-9_]{1,63}$/.test(value.recordCategory)) {
@@ -235,7 +250,7 @@ export function validateDocumentRetentionPolicy(value, { jurisdictionCode = 'US'
     } else {
       const levels = new Set(retention.sources.map((source) => source.level));
       if (!levels.has('federal')) errors.push('Include an applicable federal authority for the record category.');
-      if (jurisdictionCode !== 'US' && !levels.has('state') && !levels.has('local')) {
+      if (!sameCode(value.jurisdictionCode, 'US') && !levels.has('state') && !levels.has('local')) {
         errors.push('Include an applicable state or local authority for this agency’s jurisdiction.');
       }
     }

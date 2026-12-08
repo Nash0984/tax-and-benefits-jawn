@@ -35,12 +35,9 @@ export function createSharedPolicyService({ db, agencyId, clock, requireProgram 
     }
   };
   function scope(input, user) {
-    exact(input, ['program', 'jurisdiction', 'jurisdictions', 'on']);
+    exact(input, ['program', 'jurisdiction', 'on']);
     if (!validRuleDate(input.on) || [input.program, input.jurisdiction].some((value) =>
-      typeof value !== 'string' || !/^[A-Za-z0-9_. -]{1,80}$/.test(value))
-      || input.jurisdictions !== undefined && (!Array.isArray(input.jurisdictions)
-        || input.jurisdictions.length > 16 || input.jurisdictions.some((value) =>
-          typeof value !== 'string' || !/^[A-Za-z0-9_. -]{1,80}$/.test(value)))) {
+      typeof value !== 'string' || !/^[A-Za-z0-9_. -]{1,80}$/.test(value))) {
       throw new AppError(400, 'invalid_shared_rule_scope', 'Choose bounded program and jurisdiction codes and a valid date.');
     }
     requireProgram(input.program, user);

@@ -2,18 +2,12 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { JurisdictionTree, parseJurisdictionTree } from './jurisdictionTree.js';
+import { SharedRuleError, ruleCode } from './errors.js';
 
 export const sharedRuleHash = (value) => createHash('sha256')
   .update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
-export class SharedRuleError extends Error {
-  constructor(code, message, details = {}) {
-    super(message);
-    this.name = 'SharedRuleError';
-    this.code = code;
-    this.details = details;
-  }
-}
-export const ruleCode = (value) => typeof value === 'string' ? value.trim().toLowerCase() : '';
+export { SharedRuleError, ruleCode };
 export const validRuleDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
   && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
@@ -43,6 +37,25 @@ export function loadSharedRuleRelease(directory) {
     || manifest.repository !== lock.repository || !Array.isArray(manifest.records) || !manifest.records.length) {
     fail('release_integrity', 'The installed rules release has an invalid identity.');
   }
+  const source = lock.jurisdictionSource;
+  if (!source || typeof source !== 'object' || Array.isArray(source)
+    || Object.keys(source).some((key) => !['repository', 'revision', 'path', 'sha256'].includes(key))
+    || typeof source.repository !== 'string' || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(source.repository)
+    || !/^[a-f0-9]{40}$/.test(source.revision ?? '')
+    || source.path !== 'reference_data/jurisdictions.json'
+    || !/^[a-f0-9]{64}$/.test(source.sha256 ?? '')) {
+    fail('release_integrity', 'The jurisdiction hierarchy has no valid pinned source.');
+  }
+  const jurisdictionText = readFileSync(join(directory, 'jurisdictions.json'), 'utf8');
+  if (sharedRuleHash(jurisdictionText) !== source.sha256) {
+    fail('release_integrity', 'The installed jurisdiction hierarchy does not match its source hash.');
+  }
+  let jurisdictionTree;
+  try {
+    jurisdictionTree = parseJurisdictionTree(jurisdictionText);
+  } catch {
+    fail('release_integrity', 'The installed jurisdiction hierarchy is invalid.');
+  }
   const records = manifest.records.map((entry) => {
     if (!/^rules\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\.json$/.test(entry.path)
       || entry.path.split('/').some((part) => ['.', '..'].includes(part))) {
@@ -55,15 +68,20 @@ export function loadSharedRuleRelease(directory) {
       || record.jurisdiction !== entry.jurisdiction || record.versions?.length !== entry.versions) {
       fail('release_integrity', 'An installed record differs from its manifest.');
     }
+    if (!jurisdictionTree.has(record.jurisdiction)) {
+      fail('release_integrity', 'An installed rule uses a jurisdiction missing from the pinned hierarchy.');
+    }
     return { record, source: { repository: lock.repository, revision: lock.revision,
       path: entry.path, sha256: entry.sha256 } };
   });
   return createSharedRuleRelease(records, { ...lock, recordCount: records.length,
-    versionCount: records.reduce((n, { record }) => n + record.versions.length, 0) });
+    versionCount: records.reduce((n, { record }) => n + record.versions.length, 0) }, jurisdictionTree);
 }
 
-// Parents are an explicit request/release contract, never guessed from code spelling.
-export function createSharedRuleRelease(records, identity) {
+export function createSharedRuleRelease(records, identity, jurisdictionTree) {
+  if (!(jurisdictionTree instanceof JurisdictionTree)) {
+    fail('release_integrity', 'A validated jurisdiction hierarchy is required to resolve rules.');
+  }
   records = records.map((entry) => freeze(structuredClone(entry)));
   identity = freeze(structuredClone(identity));
   const referenced = new Set();
@@ -87,20 +105,18 @@ export function createSharedRuleRelease(records, identity) {
     }
   }
   function resolveRule(id, scope) {
-    if (!scope || !validRuleDate(scope.on) || !ruleCode(scope.program) || !ruleCode(scope.jurisdiction)) {
+    if (!scope || typeof scope !== 'object' || Array.isArray(scope)
+      || Object.keys(scope).some((key) => !['program', 'jurisdiction', 'on'].includes(key))
+      || !validRuleDate(scope.on) || !ruleCode(scope.program) || !ruleCode(scope.jurisdiction)) {
       fail('invalid_scope', 'Choose a program, jurisdiction and valid effective date.');
     }
-    const layers = scope.jurisdictions ?? [scope.jurisdiction];
-    if (!Array.isArray(layers) || layers.length < 1 || layers.length > 16
-      || layers.some((code) => typeof code !== 'string' || !code.trim())
-      || ruleCode(layers.at(-1)) !== ruleCode(scope.jurisdiction)
-      || new Set(layers.map(ruleCode)).size !== layers.length) {
-      fail('invalid_scope', 'Supply distinct ordered jurisdiction layers ending at the requested jurisdiction.');
-    }
+    const layers = jurisdictionTree.chain(scope.jurisdiction);
     const entries = byProgram.get(ruleCode(scope.program))?.get(ruleCode(id)) ?? [];
-    let selected;
+    let selected = null;
+    let prior = null;
     const history = [];
-    for (const jurisdiction of layers) {
+    const applicable = [];
+    for (const { id: jurisdiction, distance } of layers) {
       const candidates = entries.filter(({ record }) => ruleCode(record.jurisdiction) === ruleCode(jurisdiction))
         .flatMap((entry) => entry.record.versions.map((version, versionIndex) => ({ ...entry, version, versionIndex })))
         .filter(({ version }) => (version.status === 'active' || version.status === 'retired' && validRuleDate(version.effective?.to))
@@ -108,18 +124,28 @@ export function createSharedRuleRelease(records, identity) {
           && version.effective.from <= scope.on && (!version.effective.to
             || validRuleDate(version.effective.to) && version.effective.to >= scope.on));
       if (candidates.length > 1) fail('ambiguous_rule', 'Multiple active rule versions cover this scope and date.', { ruleId: id });
-      if (!candidates.length) continue;
-      const next = candidates[0];
-      if (selected) {
-        const authority = next.record.authority;
+      if (candidates.length) applicable.push({ candidate: candidates[0], distance });
+    }
+    for (let index = 0; index < applicable.length;) {
+      const distance = applicable[index].distance;
+      let end = index + 1;
+      while (end < applicable.length && applicable[end].distance === distance) end++;
+      if (end - index > 1) {
+        fail('ambiguous_jurisdiction', 'Multiple equally close jurisdictions supply this rule.', { ruleId: id });
+      }
+      const next = applicable[index].candidate;
+      if (prior) {
+        const authority = prior.record.authority;
         const allowed = ['option', 'demonstration', 'waiver', 'jurisdiction_only', 'jurisdiction_set_fna_approved'];
-        const priorNames = [selected.record.id, ...(selected.record.former_ids ?? [])].map(ruleCode);
+        const priorNames = [next.record.id, ...(next.record.former_ids ?? [])].map(ruleCode);
         if (!allowed.includes(authority?.type) || !priorNames.includes(ruleCode(authority.replaces))) {
           fail('authority_required', 'A jurisdiction replacement needs an explicit authority and replacement link.', { ruleId: id });
         }
       }
       history.push({ id: next.record.id, jurisdiction: next.record.jurisdiction, authority: next.record.authority ?? null });
-      selected = next;
+      if (!selected) selected = next;
+      prior = next;
+      index = end;
     }
     if (!selected) fail('rule_not_available', 'No active rule covers the requested program, jurisdiction and date.', { ruleId: id });
     return { ...selected, history };
@@ -127,6 +153,8 @@ export function createSharedRuleRelease(records, identity) {
   return {
     identity,
     resolve: resolveRule,
+    jurisdictionChain: (id) => jurisdictionTree.chain(id),
+    isJurisdictionWithin: (descendant, ancestor) => jurisdictionTree.isWithin(descendant, ancestor),
     list({ program, jurisdiction, offset = 0, limit = 50 } = {}) {
       const filtered = records.filter(({ record }) => (!program || ruleCode(record.program) === ruleCode(program))
         && (!jurisdiction || ruleCode(record.jurisdiction) === ruleCode(jurisdiction)));

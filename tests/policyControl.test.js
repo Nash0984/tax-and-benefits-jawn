@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findRuleSet, loadRuleSets } from '../src/calculation/snapRules.js';
 import { createPolicyControlService } from '../src/rules/policyControlService.js';
+import { createIncomePolicyControlService } from '../src/rules/incomePolicyControlService.js';
 import { DEFAULT_SNAP_INCOME_EVIDENCE_POLICY } from '../src/income/incomeEvidence.js';
 import { validateEditableIncomePolicy } from '../src/rules/policyValidation.js';
+import { installedSharedRules } from '../src/rules/shared/release.js';
+import { canonicalJson } from '../src/partners/canonicalJson.js';
 import { startTestServer, TEST_PASSWORD } from './helpers/startTestServer.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -61,6 +65,71 @@ test('state-scoped document retention requires both federal and state or local s
     level: 'state',
   });
   assert.deepEqual(validateEditableIncomePolicy(policy, { jurisdictionCode: 'PA' }), []);
+});
+
+test('income policy scope follows the installed jurisdiction hierarchy, not exact code equality', () => {
+  const hierarchy = installedSharedRules();
+  const policy = {
+    ...structuredClone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY),
+    jurisdictionCode: 'US',
+  };
+  const options = {
+    jurisdictionCode: 'PA',
+    isJurisdictionWithin: hierarchy.isJurisdictionWithin,
+  };
+  assert.deepEqual(validateEditableIncomePolicy(policy, options), []);
+  assert.ok(validateEditableIncomePolicy({ ...policy, jurisdictionCode: 'NY' }, options)
+    .some((error) => /service area/i.test(error)));
+});
+
+test('activating a state income policy preserves the federal policy and exposes their unresolved overlap', async (t) => {
+  const app = await startTestServer({ seedDocumentRetentionPolicy: false });
+  t.after(() => app.close());
+  const policyService = createIncomePolicyControlService({
+    db: app.db, agencyId: 'synthetic-demo', jurisdictionCode: 'MD',
+    clock: () => new Date('2026-11-06T15:00:00Z'),
+  });
+  const federal = {
+    ...structuredClone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY),
+    id: 'snap-income-federal-test',
+    jurisdictionCode: 'US',
+    effective: { from: '2026-01-01', to: '2027-12-31' },
+  };
+  const state = {
+    ...structuredClone(DEFAULT_SNAP_INCOME_EVIDENCE_POLICY),
+    id: 'snap-income-state-test',
+    jurisdictionCode: 'MD',
+    effective: { from: '2026-01-01', to: '2027-12-31' },
+  };
+  const federalJson = canonicalJson(federal);
+  const stateJson = canonicalJson(state);
+  const federalHash = createHash('sha256').update(federalJson).digest('hex');
+  const stateHash = createHash('sha256').update(stateJson).digest('hex');
+  app.db.prepare(`INSERT INTO income_policy_revisions
+    (id, agency_id, program, policy_id, policy_json, policy_hash, status, created_by, created_at, activated_by, activated_at)
+    VALUES (?, ?, 'SNAP', ?, ?, ?, 'activated', ?, ?, ?, ?)`)
+    .run('federal-revision', 'synthetic-demo', federal.id, federalJson, federalHash,
+      'test-operator', '2026-01-01T00:00:00.000Z', 'test-operator', '2026-01-01T00:00:00.000Z');
+  app.db.prepare(`INSERT INTO income_policy_revisions
+    (id, agency_id, program, policy_id, policy_json, policy_hash, status, latest_test_id, created_by, created_at)
+    VALUES (?, ?, 'SNAP', ?, ?, ?, 'tested', ?, ?, ?)`)
+    .run('state-revision', 'synthetic-demo', state.id, stateJson, stateHash, 'completed-test',
+      'test-operator', '2026-01-02T00:00:00.000Z');
+  app.db.prepare(`INSERT INTO income_policy_test_runs
+    (id, agency_id, policy_revision_id, policy_hash, status, artifact_json, artifact_hash, actor, started_at, completed_at)
+    VALUES (?, ?, ?, ?, 'completed', '{}', ?, ?, ?, ?)`)
+    .run('completed-test', 'synthetic-demo', 'state-revision', stateHash, createHash('sha256').update('{}').digest('hex'),
+      'test-operator', '2026-01-02T00:00:00.000Z', '2026-01-02T00:00:01.000Z');
+
+  policyService.activate('state-revision', {
+    sourceReviewed: true,
+    reason: 'Reviewed the state policy scope and its effective dates.',
+  }, 'test-operator');
+  assert.equal(app.db.prepare('SELECT status FROM income_policy_revisions WHERE id=?')
+    .get('federal-revision').status, 'activated');
+  assert.throws(() => policyService.policyForDate('2026-11-06'), {
+    code: 'income_policy_scope_ambiguous',
+  });
 });
 
 test('an administrator stages, tests and activates a SNAP policy with actual Z3 evidence and restart-safe history', async (t) => {
@@ -176,11 +245,15 @@ test('income evidence policies have their own synthetic solver evidence and huma
   const wrongProgram = { ...structuredClone(policy), program: 'Medicaid' };
   const tooShort = { ...structuredClone(policy), documentRetention: { ...policy.documentRetention, retentionMonths: 12 } };
   const wrongJurisdiction = { ...structuredClone(policy), jurisdictionCode: 'PA' };
-  const genericJurisdiction = { ...structuredClone(policy), jurisdictionCode: 'US' };
+  const genericJurisdiction = {
+    ...structuredClone(policy),
+    id: 'snap-income-evidence-federal-test-v2',
+    jurisdictionCode: 'US',
+  };
   assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: wrongProgram } })).status, 400);
   assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: tooShort } })).status, 400);
   assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: wrongJurisdiction } })).status, 400);
-  assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: genericJurisdiction } })).status, 400);
+  assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { policy: genericJurisdiction } })).status, 201);
   assert.equal((await app.call('/api/admin/income-policies', { method: 'POST', body: { ruleSet: policy } })).status, 400);
   const worker = await app.signIn('worker', TEST_PASSWORD);
   assert.equal((await app.call('/api/admin/income-policies', { as: worker.cookie })).status, 403);
