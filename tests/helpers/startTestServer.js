@@ -103,6 +103,20 @@ export async function startTestServer({
       };
     });
     defaultAgencyId = runtimeConfig.defaultAgencyId;
+  } else {
+    const profile = readJson('config', 'iee-agency-profiles.json').profiles[0];
+    const hostnames = [...profile.hostnames];
+    if (!neutralEntry) hostnames.push('localhost', '127.0.0.1', '[::1]');
+    tenants = [{
+      agencyId: profile.agencyId,
+      profile,
+      hostnames: [...new Set(hostnames)],
+      options: { agencyName: profile.displayName, helpPhone: '555-0100' },
+      db,
+      documentStore: createDocumentStore(uploads),
+      partnerRules,
+      medicaidCommunityEngagementRules: null,
+    }];
   }
   if (tenants && vitaStoreForAgency) {
     for (const tenant of tenants) Object.assign(tenant, vitaStoreForAgency(tenant.agencyId));
@@ -111,7 +125,8 @@ export async function startTestServer({
     staffAuthMode,
     ...(neutralEntry ? { neutralHostnames } : {}),
     workspacePreferences,
-    ...(multiAgency ? { tenants, defaultAgencyId } : { db }),
+    tenants,
+    ...(multiAgency ? { defaultAgencyId } : {}),
     ruleSets: rules,
     snapJurisdictionDeductions: loadJurisdictionDeductions(join(root, 'rules', 'snap-jurisdiction-deductions'), rules),
     abawdRules: partnerRules,

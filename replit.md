@@ -32,12 +32,12 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 - `/ai-provider-settings.html`: owners and active administrators configure agency-scoped provider profiles and assign registered adapters to explanation, document-assistance, or translation tasks.
 - `/setup.html`: agency owner setup after Clerk sign-in, protected by a private Shell code.
 - `/platform-owner.html`: private platform-owner setup and console, including app checks, agency directory, owner-account roster, rule-source history, and platform activity history. Owners enter casework through an explicitly selected agency context.
-- `/apply.html`: applicant page; staff must issue a one-time code for sample application 4826 from the caseworker screen.
-- `/application.html`: public account-free application flow. It records a local case for staff review and does not submit to a public authority; use fictional information only.
+- `/apply.html`: requires an agency workspace and an agency-issued one-time code; there is no sample application.
+- `/application.html`: account-free application capability for a configured agency. It records a local case for staff review and does not submit to a public authority; no agency workspace is currently configured.
 - `/programs/index.html`: public directory of program families and jurisdiction-specific listings, including Pennsylvania/Philadelphia entries. It shows verified next steps for listings; directory coverage alone does not imply local application availability or eligibility.
 - `/partner.html`: partner portal.
 - `/rules.html`: cited rules.
-- `/program-cases.html`: source-bound program intake, evidence, evaluation, human decisions and synthetic submission history. See [dated program references](docs/engineering/dated-program-references.md) for coverage and [rules engine standards](docs/engineering/rules-engine-standards.md) for the architecture and live-use boundaries.
+- `/program-cases.html`: source-bound program intake, evidence, evaluation, human decisions and submission history for a configured agency. No agency workspace is currently configured. See [dated program references](docs/engineering/dated-program-references.md) for coverage and [rules engine standards](docs/engineering/rules-engine-standards.md) for the architecture and live-use boundaries.
 - `/eligibility-qc-corrections.html`: assigned eligibility staff follow up on released SNAP QC underissuances, reconcile agency issuance evidence, and retain it on the existing case. See the [QC adapter and operating guide](docs/eligibility-qc-corrections.md).
 - `/program-policy.html`: administrator policy parameters, boundary tests, optional model review and explicit activation/correction.
 
@@ -45,25 +45,7 @@ Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PO
 
 For the **platform-wide owner**, run `node scripts/platform-owner.js setup-owner` in your private Shell, sign in with your own Clerk identity, and open `/platform-owner.html` to enter the one-time code. This role is separate from agency ownership. Setup closes once claimed. The initial owner may grant existing Clerk identities platform-owner access, up to three owner accounts total. Agency administrators cannot change the platform-owner roster. Owners select an agency before entering casework; this does not create an agency staff account or grant agency-administrator permissions. The selection remains until the owner clears it. Casework requests are recorded in the platform and agency audit logs. See `docs/platform-owner.md` for the trust, backup, and verification boundaries. Never paste the code into chat.
 
-The instructions below establish an **agency owner only**.
-
-New agency stores do not create a default staff account. In the project's private Shell, generate a one-time owner setup code:
-
-```
-node scripts/staff-admin.js setup-owner --agency synthetic-demo
-```
-
-Create or sign in to your Clerk identity at `/sign-in`, then open `/setup.html`. Enter the private code and choose your agency username and display name. Clerk manages your credentials; the app grants this identity owner/administrator access only to this agency. The code expires after 30 minutes, works once, and is replaced by a newly issued code. Only a hash is stored. Do not paste codes or passwords in chat, put them in URLs, or save them in source. Workflow logs never print credentials. Signing up with Clerk alone grants no case access or ownership.
-
-If you already have an administrator account from an earlier version, keep that account and its password:
-
-```
-node scripts/staff-admin.js assign-owner admin --agency synthetic-demo
-```
-
-Replace `admin` with your actual administrator username. This command preserves the existing account and case history, but does not link it to Clerk. An already authorized administrator can invite that person once sending is approved. If no agency owner is linked to Clerk and owner approval is required, resolve the owner bootstrap with authorized operations before turning on invitations; do not use another agency’s sender. Linking ends legacy staff sessions without changing the local ID, role, or case history.
-
-Ownership is exclusive per agency; once established, setup cannot replace it. The owner cannot be disabled. Normal administrator creation cannot grant ownership. Staff passwords and recovery now belong to Clerk; the app no longer accepts legacy staff passwords/cookies or its old staff password-reset endpoint. Applicant and person/consent sessions are unchanged.
+The agency owner setup commands below are not currently usable: this project has no configured agency, and the application no longer loads the fixed example agencies. Do not create a staff account or agency store from an old example ID. Owner-managed agency registration and isolated-store provisioning still need to be implemented before agency owner setup can be used.
 
 After owner setup, use **Staff management** in the caseworker header for routine staff administration on the selected agency hostname. Both owners and active administrators may grant the administrator or caseworker role. Verify the work email belongs to the intended staff member before sending an invitation. The app sends the address to Resend only for delivery, does not retain it, and binds the 30-minute one-time code to the recipient's verified primary Clerk email. Codes are not returned by the app, displayed in the browser, or written to application logs. Reissuing replaces the old code. Disabling ends local access on the next request and invalidates pending codes; enabling does not restore them. No email is sent during development tests.
 
@@ -94,11 +76,11 @@ administration. Historical free-form actors that cannot be resolved safely are l
 **Agency operator (legacy record)**, and missing accounts are explicitly unavailable.
 The original audit records and hash chain are not modified by viewing history.
 
-For a configured agency, pass its ID explicitly (for example `--agency synthetic-alt`) and open that agency's hostname. Neutral hosts do not choose an agency. Agency-owner access never spans stores; a platform owner may explicitly select an agency context for casework. This context is not an agency staff membership or administrator role and can be cleared from the casework banner.
+Neutral hosts do not choose an agency. Agency-owner access never spans stores; a platform owner may explicitly select an agency context for casework. This context is not an agency staff membership or administrator role and can be cleared from the casework banner.
 
 ## Agency routing, storage and safety
 
-Startup does not seed fictional cases. It reads the configured agency profiles and runtime settings, then opens local SQLite files and upload folders for those configured profiles. These are project-local files, not independently provisioned agency databases. The existing `data/app.db` is assigned to `synthetic-demo`; other profiles use `data/agencies/<agencyId>/app.db`. The entire `data/` folder is ignored by Git. No agency is selected as an implicit request default.
+Startup opens the platform-control store only. It no longer loads fixed agency profiles or creates agency data files. There are currently no agency workspaces, so agency-specific sign-in, applications, partner submissions, and casework are unavailable. The platform owner console reports this state instead of treating zero stores as a successful check. The remaining configuration, scripts, and tests that still reference the removed examples must be replaced as the owner-managed agency registry is built.
 
 See the [tentative PostgreSQL decision for client resident records](docs/engineering/2026-11-20-tentative-resident-storage-decision.md).
 

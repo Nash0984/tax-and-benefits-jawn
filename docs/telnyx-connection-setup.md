@@ -60,12 +60,12 @@ change outbound delivery or calling.
 
 ## Inbound SMS webhook
 
-The application has a server-side Telnyx inbound SMS endpoint at
-`POST /api/provider/telnyx/inbound`. It is disabled unless both
-`inboundSmsEnabled` is explicitly set for an agency and that agency has one or
-more unique E.164 destinations in `inboundPhoneNumbers` in
-`config/agency-runtime.json`. Both sample agencies are disabled and have no
-numbers configured. The app continues to reject live agency profiles.
+The application code contains a server-side Telnyx inbound SMS endpoint at
+`POST /api/provider/telnyx/inbound`, but it cannot currently be enabled:
+startup no longer loads `config/agency-runtime.json`, and no agency workspace
+or destination is configured. Do not use the former file configuration to
+activate this endpoint. Tenant registry and provisioning must replace that
+configuration before an agency can bind an inbound destination.
 
 Before enabling this route for a real agency, complete that agency's contact
 collection, consent, retention, identity, security, and operations approvals.

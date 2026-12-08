@@ -38,7 +38,7 @@ function sendJson(response, status, body, requestId) {
  * Platform-owner casework is checked separately inside the selected dispatcher.
  */
 export function createAgencyRouter({ tenants, aliases = {}, healthCheck, neutralHostnames = [], entryServer = null }) {
-  if (!Array.isArray(tenants) || tenants.length === 0) throw new TypeError('At least one agency server is required.');
+  if (!Array.isArray(tenants)) throw new TypeError('Agency servers must be provided as a list.');
   const byAgencyId = new Map();
   const byHostname = new Map();
   for (const tenant of tenants) {
@@ -62,7 +62,9 @@ export function createAgencyRouter({ tenants, aliases = {}, healthCheck, neutral
     }
     byHostname.set(hostname, tenant);
   }
-  if (neutralHostnames.some((host) => normalizeHostHeader(host) !== host || byHostname.has(host)) || (neutralHostnames.length && !entryServer)) {
+  if (neutralHostnames.some((host) => normalizeHostHeader(host) !== host || byHostname.has(host))
+    || ((neutralHostnames.length || tenants.length === 0) && !entryServer)
+    || (tenants.length === 0 && neutralHostnames.length === 0)) {
     throw new TypeError('Neutral hosts must be exact, unassigned, and have an entry server.');
   }
 

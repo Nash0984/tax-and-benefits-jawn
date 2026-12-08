@@ -271,7 +271,7 @@ test('owner overview reports app checks and agencies still missing a manager', a
   assert.equal(response.status, 200, response.text);
   const { asOf, checks, nextSteps } = response.json;
   assert.equal(asOf, '2026-11-06');
-  assert.deepEqual(checks.map((check) => check.id), ['database', 'rules', 'sign-in']);
+  assert.deepEqual(checks.map((check) => check.id), ['agencies', 'database', 'rules', 'sign-in']);
   assert.equal(checks.every((check) => check.ok && typeof check.detail === 'string'), true, JSON.stringify(checks));
   assert.match(checks.find((check) => check.id === 'rules').detail, /snap-fy2027/);
   const session = (await app.call('/api/platform/session')).json;

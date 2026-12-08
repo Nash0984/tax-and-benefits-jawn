@@ -51,7 +51,6 @@ import { createRateLimiter } from './rateLimiter.js';
 import { callTool, toolList } from '../mcp/tools.js';
 import { checkAbawdRulePeriods } from '../partners/abawdRules.js';
 import { createAgencyProfile } from '../eligibility/agencyProfile.js';
-import { createLegacyAgencyProfile } from '../eligibility/agencyRuntime.js';
 import { createAgencyBranding } from '../branding/agencyBranding.js';
 import { normalizeHostHeader } from './agencyRouter.js';
 import { clerkContentSecurityPolicy } from './clerkSecurity.js';
@@ -225,18 +224,8 @@ export function createServer({
   }
   const requestScope = new AsyncLocalStorage();
   const ownerIdentityDirectory = identityDirectory ?? createClerkIdentityDirectory();
-  const legacyProfile = createLegacyAgencyProfile(options?.agencyName);
-  const tenantInputs = configuredTenants ?? [{
-    agencyId: legacyProfile.agencyId,
-    profile: legacyProfile,
-    hostnames: [...LOCAL_HOSTNAMES, ...allowedHostnames],
-    options,
-    db,
-    documentStore,
-    partnerRules: abawdRules,
-    medicaidCommunityEngagementRules,
-  }];
-  if (!Array.isArray(tenantInputs) || tenantInputs.length === 0) throw new TypeError('At least one agency data store is required.');
+  const tenantInputs = configuredTenants ?? [];
+  if (!Array.isArray(tenantInputs)) throw new TypeError('Agency data stores must be provided as a list.');
 
   const agencies = new Map();
   const agencyByHostname = new Map();
@@ -941,6 +930,11 @@ export function createServer({
       && rule.effective?.from <= today && rule.effective?.to >= today);
     const withoutOwner = runtimes.filter((runtime) => !runtime.staffAuth.hasOwner());
     const checks = [
+      { id: 'agencies', ok: runtimes.length > 0,
+        label: 'Agency workspaces are configured',
+        detail: runtimes.length
+          ? `${runtimes.length} agency workspaces are configured.`
+          : 'No agency is configured; no agency data store is open.' },
       { id: 'database', ok: answering.length === runtimes.length,
         label: 'Agency data stores answer',
         detail: `${answering.length} of ${runtimes.length} agency data stores answer.` },
@@ -953,7 +947,11 @@ export function createServer({
         label: 'Staff sign-in works',
         detail: staffAuthMode === 'clerk' ? 'You are signed in through Clerk as the platform owner.' : 'Clerk sign-in is not configured.' },
     ];
-    const nextSteps = withoutOwner.length ? [{
+    const nextSteps = runtimes.length === 0 ? [{
+      id: 'agency-onboarding',
+      title: 'No agency workspaces are configured',
+      detail: 'Agency-specific services are unavailable until the platform owner provisions an agency.',
+    }] : withoutOwner.length ? [{
       id: 'agency-owners',
       title: `${withoutOwner.length} of ${runtimes.length} agencies have no manager yet`,
       detail: 'An agency manager signs staff in and runs that agency. Until one is set up, nobody can use that agency.',

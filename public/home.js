@@ -10,6 +10,11 @@ const routeStatus = document.getElementById('agency-route-status');
 const routeGuidance = document.getElementById('agency-route-guidance');
 const jurisdictionContext = document.getElementById('jurisdiction-context');
 const brandName = document.getElementById('home-brand-name');
+const heroEyebrow = document.getElementById('hero-eyebrow');
+const heroTitle = document.getElementById('hero-title');
+const heroLede = document.getElementById('hero-lede');
+const residentSectionHeading = document.getElementById('resident-section-heading');
+const agencyRouteTitle = document.getElementById('agency-route-title');
 let entryData = null;
 
 async function getJson(path, options = {}) {
@@ -125,6 +130,12 @@ function updateAgencyControls() {
 }
 
 function updateRouteGuidance() {
+  if (!entryData?.agencies?.some(canOpenForEntry)) {
+    routeGuidance.textContent = entryData?.agencies?.length
+      ? 'Agency workspaces exist, but none have an available website from this address.'
+      : 'Browse the public directory; no agency workspace is configured.';
+    return;
+  }
   const guidance = {
     '/partner.html': 'Choose the agency that invited you. Sign in with your individual partner account, then enter the organization’s one-time invitation code.',
     '/program-cases.html?applicant=1': 'Choose the agency named in your message. Have your person ID and one-time case access code ready.',
@@ -155,8 +166,29 @@ function renderAgencies(entry) {
   }
   if (typeof entry.currentAgencyId === 'string') agencyChoice.value = entry.currentAgencyId;
   updateAgencyControls();
+  const hasAvailableAgency = available.length > 0;
+  document.querySelectorAll('[data-requires-agency]').forEach((element) => {
+    element.hidden = !hasAvailableAgency;
+  });
   if (!available.length) {
-    routeStatus.textContent = 'No agency website is configured here yet. You can still browse the public program directory.';
+    const agencyUnavailableCopy = agencies.length
+      ? 'Agency-specific services are not available from this address.'
+      : 'Agency-specific services are not available because no agency is configured.';
+    heroEyebrow.textContent = 'Public program directory';
+    heroTitle.querySelector('em').textContent = 'Explore programs.';
+    heroLede.textContent = `Browse public program listings and local service information. ${agencyUnavailableCopy}`;
+    residentSectionHeading.querySelector('h2').textContent = 'Browse programs and local services.';
+    residentSectionHeading.querySelector('p:last-child').textContent = `The public directory is available. ${agencyUnavailableCopy}`;
+    agencyRouteTitle.textContent = entry.agencies?.length
+      ? 'No agency website is available here.'
+      : 'No agency workspace is configured.';
+    routeStatus.textContent = entry.agencies?.length
+      ? 'Configured agencies do not have an available website from this address. You can still browse public program listings.'
+      : 'No agency workspace is configured. You can still browse public program listings.';
+    document.querySelector('meta[name="description"]')?.setAttribute(
+      'content',
+      'Browse public benefits and local service information. Agency-specific services are not available from this address.',
+    );
   } else {
     routeStatus.textContent = 'Choose the agency that provided your access details. Its website opens in this tab.';
   }
