@@ -31,7 +31,14 @@ export async function inspectFiles(root) {
         strictFormatting: classification.strictFormatting,
       });
       const absolute = resolve(root, path);
-      if (!lstatSync(absolute).isFile())
+      let metadata;
+      try {
+        metadata = lstatSync(absolute);
+      } catch (error) {
+        if (error.code === 'ENOENT') continue;
+        throw error;
+      }
+      if (!metadata.isFile())
         throw new Error('Non-regular tracked file needs an explicit standard');
       await validateContent(readFileSync(absolute), path, classification, options);
     } catch (error) {

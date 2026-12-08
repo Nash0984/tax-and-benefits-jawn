@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { JurisdictionTree, parseJurisdictionTree } from './jurisdictionTree.js';
 import { SharedRuleError, ruleCode } from './errors.js';
-import { inspectRuleAuthorities } from './authority.js';
+import { inspectRuleSources } from './sourceEvidence.js';
 
 export const sharedRuleHash = (value) => createHash('sha256')
   .update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
@@ -127,7 +127,7 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
     const candidates = applicableVersions(id, scope).flatMap(({ distance, candidates }) => candidates.map((candidate) => ({
       ...candidate,
       distance,
-      authorityStatus: inspectRuleAuthorities(candidate.record, candidate.version, jurisdictionTree),
+      sourceEvidence: inspectRuleSources(candidate.record, candidate.version),
     })));
     return { release: structuredClone(identity), scope: structuredClone(scope), candidates: structuredClone(candidates) };
   }
@@ -141,14 +141,14 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
       if (candidates.length > 1) fail('ambiguous_rule', 'Multiple active rule versions cover this scope and date.', { ruleId: id });
       if (candidates.length) {
         const candidate = candidates[0];
-        const authorities = inspectRuleAuthorities(candidate.record, candidate.version, jurisdictionTree);
-        if (authorities.invalidEntries) {
-          fail('rule_authority_invalid', 'A rule authority entry has an invalid role, source or geographic scope.',
-            { ruleId: id, jurisdiction: candidate.record.jurisdiction, invalidEntries: authorities.invalidEntries });
+        const sourceEvidence = inspectRuleSources(candidate.record, candidate.version);
+        if (sourceEvidence.status === 'invalid') {
+          fail('rule_source_invalid', 'The rule has invalid source or evidence fields.',
+            { ruleId: id, jurisdiction: candidate.record.jurisdiction, sourceEvidence });
         }
-        if (authorities.missingRoles.length) {
-          fail('rule_authority_missing', 'The rule cannot resolve until its issuer and administrator are recorded with source references.',
-            { ruleId: id, jurisdiction: candidate.record.jurisdiction, missingRoles: authorities.missingRoles });
+        if (sourceEvidence.status === 'incomplete') {
+          fail('rule_source_incomplete', 'The rule needs its required legal source evidence before it can be evaluated.',
+            { ruleId: id, jurisdiction: candidate.record.jurisdiction, sourceEvidence });
         }
         applicable.push({ candidate, distance });
       }
@@ -174,7 +174,8 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
         }
       }
       history.push({ id: next.record.id, jurisdiction: next.record.jurisdiction,
-        authorities: structuredClone(next.version.authorities), authority: next.record.authority ?? null });
+        agency: next.record.agency ?? null, legalBasis: structuredClone(next.version.legal_basis),
+        authority: next.record.authority ?? null });
       if (!selected) selected = next;
       prior = next;
       index = end;
@@ -193,13 +194,14 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
         && (!jurisdiction || ruleCode(record.jurisdiction) === ruleCode(jurisdiction)));
       return { release: structuredClone(identity), total: filtered.length, offset,
         records: filtered.slice(offset, offset + limit).map(({ record, source }) => {
-          const authorityChecks = record.versions.map((version) => inspectRuleAuthorities(record, version, jurisdictionTree));
+          const sourceChecks = record.versions.map((version) => inspectRuleSources(record, version));
           return {
             id: record.id, title: record.title, program: record.program, jurisdiction: record.jurisdiction,
             kind: record.kind, unit: record.unit, period: record.period, versions: record.versions.length, source,
-            authorityStatus: authorityChecks.every((check) => check.complete) ? 'complete' : 'incomplete',
-            missingAuthorityRoles: [...new Set(authorityChecks.flatMap((check) => check.missingRoles))].sort(),
-            invalidAuthorityEntries: authorityChecks.reduce((count, check) => count + check.invalidEntries, 0),
+            agency: record.agency ?? null, authority: record.authority ?? null,
+            sourceStatus: sourceChecks.every((check) => check.status === 'valid') ? 'valid' : 'incomplete',
+            sourceRoles: [...new Set(sourceChecks.flatMap((check) => check.sourceRoles))].sort(),
+            incompleteSourceVersions: sourceChecks.filter((check) => check.status !== 'valid').length,
           };
         }) };
     },

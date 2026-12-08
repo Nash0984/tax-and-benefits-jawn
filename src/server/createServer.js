@@ -30,6 +30,7 @@ import { createQcReleaseWorkflow } from '../eligibility/qcReleaseWorkflow.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerPlatformOwnerAccountRoutes } from './routes/platformOwnerAccountRoutes.js';
+import { registerPlatformAgencyRegistryRoutes } from './routes/platformAgencyRegistryRoutes.js';
 import { registerSharedRuleRoutes } from './routes/sharedRuleRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
 import { registerResidentRoutes } from './routes/residentRoutes.js';
@@ -888,11 +889,7 @@ export function createServer({
       isInitialPlatformOwner: Boolean(owner?.isInitialOwner),
       selectedAgency: selected ? {
         agencyId: selected.agencyId, displayName: selected.agencyBranding.get().agencyDisplayName,
-      } : null,
-      agencies: owner ? [...agencies.values()].map((agency) => ({
-        agencyId: agency.agencyId, displayName: agency.agencyBranding.get().agencyDisplayName,
-        ownerConfigured: agency.staffAuth.hasOwner(),
-      })) : [],
+       } : null,
     } };
   });
   publicRoute('POST', '/api/platform/claim-owner', async (_match, request) => {
@@ -916,6 +913,13 @@ export function createServer({
   publicRoute('DELETE', '/api/platform/agency-context', async (_match, request) => {
     requirePlatformService().requireOwner(request.staffClerkId);
     return { status: 200, body: { cleared: true }, headers: { 'set-cookie': clearPlatformAgencyCookie } };
+  });
+  registerPlatformAgencyRegistryRoutes({
+    publicRoute,
+    getPlatformOwner: requirePlatformService,
+    readJson,
+    limitSignIn: (request) => limitRequest(signIns, request),
+    agencies,
   });
   publicRoute('GET', '/api/platform/history', async (_match, request) => ({
     status: 200, body: requirePlatformService().history(request.staffClerkId),

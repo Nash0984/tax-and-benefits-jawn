@@ -7,6 +7,7 @@ import { AppError } from '../errors.js';
 import { createAuthorityRegistry } from './authorityRegistry.js';
 import { createRuleSourceRegistry } from './ruleSourceRegistry.js';
 import { createContactCenterProviderSettings } from './contactCenterProviderSettings.js';
+import { createAgencyRegistry } from './agencyRegistry.js';
 import { ensureContactCenterProviderSchema } from './contactCenterProviderSchema.js';
 
 export const MAX_PLATFORM_OWNERS = 3;
@@ -122,6 +123,7 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
   const ruleSourceRegistry = createRuleSourceRegistry({ db, requireOwner, clock });
   const authorityRegistry = createAuthorityRegistry({ db, requireOwner, clock });
   const contactCenterProviderSettings = createContactCenterProviderSettings({ db, requireOwner, clock });
+  const agencyRegistry = createAgencyRegistry({ db, requireOwner, clock });
   function issueSetup() {
     return withTransaction(db, () => {
       if (hasOwner()) fail(409, 'platform_owner_already_set', 'Platform ownership is already established. Use the existing Clerk identity.');
@@ -252,6 +254,12 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
     ruleSourceRepositories: ruleSourceRegistry.repositories,
     listAuthorityRecords: authorityRegistry.list,
     authorityImport: authorityRegistry.imported,
+    agencyRegistry,
+    listAgencyRegistry: agencyRegistry.list,
+    agencyRegistryOptions: agencyRegistry.options,
+    createAgencyRegistryRecord: agencyRegistry.create,
+    addAgencyAuthorityRelationship: agencyRegistry.addRelationship,
+    retireAgencyRegistryRecord: agencyRegistry.retire,
     listContactCenterProviders: contactCenterProviderSettings.list,
     updateContactCenterProvider: contactCenterProviderSettings.update,
   };

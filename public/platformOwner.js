@@ -6,6 +6,7 @@ import { ruleSourceRegistrySection } from './platform-owner/ruleSourceRegistry.j
 import { overviewSection } from './platform-owner/overview.js';
 import { createOwnerTaskNavigation } from './platform-owner/viewNavigation.js';
 import { ownerAccountsSection } from './platform-owner/ownerAccounts.js';
+import { agencyRegistrySection } from './platform-owner/agencyRegistry.js';
 
 const app = document.querySelector('#platform-owner-app');
 const headerTools = document.querySelector('#owner-header-tools');
@@ -123,22 +124,6 @@ function renderDenied() {
   );
 }
 
-function agencyRecord(agency, onChoose) {
-  const configured = Boolean(agency.ownerConfigured);
-  const id = text(agency.agencyId);
-  const row = h('li', { class: 'owner-agency-row' },
-    h('div', { class: 'owner-agency-name' },
-      h('span', { class: 'owner-agency-display' }, text(agency.displayName, id)),
-      h('span', { class: 'owner-agency-id' }, id)),
-    h('div', { class: 'owner-agency-actions' },
-      h('span', { class: `owner-owner-state ${configured ? 'is-configured' : 'is-missing'}` },
-        h('span', { class: 'owner-state-dot', 'aria-hidden': 'true' }),
-        configured ? 'Agency owner configured' : 'No agency owner configured'),
-      h('button', { type: 'button', class: 'button button-secondary owner-agency-choose', onclick: () => onChoose(agency) }, 'Open casework')));
-  row.dataset.search = `${text(agency.displayName, id)} ${id}`.toLocaleLowerCase();
-  return row;
-}
-
 function historyField(label, value, className = '') {
   return h('div', { class: 'owner-history-field' },
     h('span', { class: 'owner-history-label' }, label),
@@ -213,8 +198,6 @@ async function loadHistory(container, button) {
 
 function renderOwner(session) {
   setHeader({ signOut: true, signedInLabel: 'Platform owner' });
-  const agencies = Array.isArray(session.agencies)
-    ? [...session.agencies].sort((a, b) => String(a.displayName).localeCompare(String(b.displayName))) : [];
   const agencyActionStatus = h('div', { class: 'owner-form-status', id: 'owner-agency-status', role: 'status', 'aria-live': 'polite' });
   async function openAgency(agency) {
     agencyActionStatus.replaceChildren();
@@ -231,12 +214,6 @@ function renderOwner(session) {
       buttons.forEach((button) => { button.disabled = false; });
     }
   }
-  const agencyList = h('ul', { class: 'owner-agency-list', 'aria-label': 'Agencies and owner status' });
-  if (agencies.length) agencies.forEach((agency) => agencyList.append(agencyRecord(agency, openAgency)));
-  else agencyList.append(h('li', { class: 'owner-empty-agencies' },
-    h('strong', {}, 'No agencies are available'),
-    h('span', {}, 'There are currently no agencies to enter.')));
-
   const currentAgency = session.selectedAgency;
   const contextAction = currentAgency ? h('button', {
     type: 'button',
@@ -263,31 +240,6 @@ function renderOwner(session) {
     contextAction,
     agencyActionStatus);
 
-  const agencySearch = h('input', {
-    class: 'input input-wide',
-    id: 'owner-agency-search',
-    type: 'search',
-    autocomplete: 'off',
-    placeholder: 'Search by agency name or ID',
-    'aria-describedby': 'owner-agency-search-hint',
-  });
-  const agencySearchStatus = h('p', { class: 'owner-directory-result-count', role: 'status', 'aria-live': 'polite' });
-  agencySearchStatus.textContent = agencies.length
-    ? `${agencies.length} ${agencies.length === 1 ? 'agency' : 'agencies'} available`
-    : '0 agencies available. No agencies available.';
-  agencySearch.addEventListener('input', () => {
-    const query = agencySearch.value.trim().toLocaleLowerCase();
-    let shown = 0;
-    agencyList.querySelectorAll('.owner-agency-row').forEach((row) => {
-      const matches = row.dataset.search.includes(query);
-      row.hidden = !matches;
-      if (matches) shown += 1;
-    });
-    agencySearchStatus.textContent = shown
-      ? `${shown} ${shown === 1 ? 'agency' : 'agencies'} shown`
-      : '0 agencies shown. No agencies match this search.';
-  });
-
   const historyContainer = h('div', {
     class: 'owner-history',
     id: 'owner-history',
@@ -312,17 +264,7 @@ function renderOwner(session) {
   },
     h('h2', { class: 'visually-hidden', id: 'owner-agencies-view-title' }, 'Agencies'),
     currentAgencyPanel,
-    h('section', { class: 'owner-card owner-agencies-card', 'aria-labelledby': 'owner-agencies-title' },
-      h('div', { class: 'owner-section-heading' },
-        h('div', {}, h('span', { class: 'owner-kicker' }, 'DIRECTORY'), h('h2', { id: 'owner-agencies-title' }, 'Agency directory')),
-        h('span', { class: 'owner-count' }, `${agencies.length} ${agencies.length === 1 ? 'agency' : 'agencies'}`)),
-      h('p', { class: 'owner-section-copy' }, 'Open an agency’s casework with your platform-owner identity. Agency staff accounts and permissions remain unchanged.'),
-      h('div', { class: 'field owner-agency-search-field' },
-        h('label', { for: 'owner-agency-search' }, 'Search agencies'),
-        agencySearch,
-        h('span', { class: 'hint', id: 'owner-agency-search-hint' }, 'Search by name or agency ID.')),
-      agencySearchStatus,
-      agencyList));
+    agencyRegistrySection(openAgency));
   const communicationsView = h('section', {
     class: 'owner-task-view',
     id: 'owner-view-communications',

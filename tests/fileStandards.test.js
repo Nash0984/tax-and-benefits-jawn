@@ -75,12 +75,16 @@ test('Git inventory includes hidden tracked files, rejects unknowns and never re
   writeFileSync(join(root, '.prettierrc.json'), `${JSON.stringify(options, null, 2)}\n`);
   writeFileSync(join(root, '.replit'), 'modules = []\n');
   writeFileSync(join(root, 'unexplained.json'), '{}\n');
+  mkdirSync(join(root, 'src'));
+  writeFileSync(join(root, 'src/deleted.js'), 'export const deleted = true;\n');
   git('add', '.');
+  rmSync(join(root, 'src/deleted.js'));
   writeFileSync(join(root, 'untracked-secret.txt'), 'synthetic-not-for-inventory');
   const report = await inspectFiles(root);
   assert.equal(report.total, 4);
   assert.ok(report.files.some((file) => file.path === '.replit'));
   assert.ok(report.files.find((file) => file.path === 'unexplained.json').errors.length);
+  assert.ok(!report.files.some((file) => file.path === 'src/deleted.js'));
   assert.ok(report.files.every((file) => !file.path.includes('untracked')));
   assert.ok(!JSON.stringify(report).includes('synthetic-not-for-inventory'));
 });

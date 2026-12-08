@@ -67,7 +67,7 @@ test('platform bootstrap requires a private, expiring, replaced, once-only code 
   assert.equal((await app.call('/api/platform/claim-owner', { method: 'POST', body: { code: setup.code }, headers: { 'x-clerk-user-id': OWNER } })).status, 401);
   app.identity(OWNER);
   assert.equal((await app.call('/api/platform/session')).json.isPlatformOwner, false);
-  assert.deepEqual((await app.call('/api/platform/session')).json.agencies, []);
+  assert.equal(Object.hasOwn((await app.call('/api/platform/session')).json, 'agencies'), false);
   assert.equal((await app.call('/api/platform/claim-owner', { method: 'POST', body: { code: old.code } })).status, 401);
   assert.equal((await app.call('/api/platform/claim-owner', { method: 'POST', body: { code: setup.code, role: 'admin' } })).status, 400);
   app.advance(30 * 60000);
@@ -91,12 +91,16 @@ test('only platform owners can list agencies, inspect history, or select an agen
     app.identity(identity);
     const session = await app.call('/api/platform/session');
     assert.equal(session.json.isPlatformOwner, false);
-    assert.deepEqual(session.json.agencies, []);
+    assert.equal(Object.hasOwn(session.json, 'agencies'), false);
+    assert.equal((await app.call('/api/platform/agencies')).status, expected);
     assert.equal((await app.call('/api/platform/history')).status, expected);
     assert.equal((await app.call('/api/platform/agency-context', { method: 'POST', body: { agencyId: 'synthetic-alt' } })).status, expected);
   }
   app.identity(OWNER);
-  assert.equal((await app.call('/api/platform/session')).json.agencies.length, 10);
+  assert.equal(Object.hasOwn((await app.call('/api/platform/session')).json, 'agencies'), false);
+  const registry = await app.call('/api/platform/agencies');
+  assert.equal(registry.status, 200);
+  assert.equal(registry.json.total, 0, 'the owner console must not treat unregistered test workspaces as agency records');
   assert.equal((await app.call('/api/cases')).status, 200, 'the configured host already supplies agency context');
   for (const body of [{}, { agencyId: '../outside' }, { agencyId: 'synthetic-alt', note: 'not accepted' }]) {
     assert.equal((await app.call('/api/platform/agency-context', { method: 'POST', body })).status, body.agencyId === '../outside' ? 404 : 400);
