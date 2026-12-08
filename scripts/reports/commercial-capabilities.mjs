@@ -16,7 +16,7 @@ export const capabilitySections = [
       ['Tax-return preparation and filing', 'Not established as end-to-end functionality here', 'Program/tax-relief rules and related portfolio work do not establish a complete return engine, tax-year forms, signatures, transmission, rejection correction, amendments or IRS/state acceptance.'],
       ['Renewals, appeals and financial operations', 'Full lifecycle parity not established', 'Do not infer complete ex parte renewal, hearings, adverse-action notice delivery, issuance, recoupment or reconciliation from case status, a human decision or a contact log.'],
     ],
-    evidence: ['src/programs/programCaseEvaluation.js', 'src/programs/syntheticSubmissionSimulator.js', 'src/programs/programCaseService.js', 'src/programs/programCaseEvidence.js', 'src/programs/programDirectory.js', 'src/calculation/snapRules.js', 'tests/roleWorkflows.test.js'],
+    evidence: ['src/programs/programCaseEvaluation.js', 'src/programs/programCaseService.js', 'src/programs/programCaseStore.js', 'src/programs/programCaseEvidence.js', 'src/programs/programDirectory.js', 'src/calculation/snapRules.js', 'tests/roleWorkflows.test.js'],
   },
   {
     id: 'intelligence', title: 'Neurosymbolic AI, machine learning and predictive analytics',
@@ -43,6 +43,6 @@ export const capabilitySections = [
       'Recommended acceptance exercise, not a claim of completed research: representative users independently complete access, consent, upload/correction, evidence review, explanation, human decision and status recovery. Observe completion without coaching, misinterpretations, time, repeat entry, accessibility barriers and the ability to distinguish pending, verified and officially accepted states.',
       'Combined federal/state/local navigation remains the product direction. The owner requires separate program data, evidence, rules and decisions; a unified experience must not silently copy household data across those boundaries. This differs from some competitors’ cross-program evidence-reuse models and must be explained in demonstrations and integration design.',
     ],
-    evidence: ['scripts/check-program-cases-browser.js', 'scripts/check-income-evidence-browser.js', 'scripts/check-partner-evaluations-browser.js', 'scripts/check-platform-owner-browser.js', 'scripts/check-safe-entry-role-browser.js', 'scripts/check-staff-management-browser.js', 'scripts/check-ai-provider-settings-browser.js', 'scripts/check-program-policy-browser.js'],
+    evidence: ['scripts/check-program-cases-browser.js', 'scripts/check-public-application-browser.js', 'scripts/check-program-directory-browser.js', 'scripts/check-applicant-consent-mobile-browser.js', 'scripts/check-income-evidence-browser.js', 'scripts/check-partner-evaluations-browser.js', 'scripts/check-platform-owner-browser.js', 'scripts/check-staff-management-browser.js', 'scripts/check-ai-provider-settings-browser.js', 'scripts/check-program-policy-browser.js'],
   },
 ];

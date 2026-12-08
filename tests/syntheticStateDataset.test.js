@@ -10,7 +10,6 @@ import { snapGoldenCases } from '../scripts/synthetic-dataset/snap-golden.mjs';
 import { calculateSnapBenefit } from '../src/calculation/calculateSnapBenefit.js';
 import { loadRuleSets, findRuleSet } from '../src/calculation/snapRules.js';
 import { scenarios } from '../scripts/synthetic-dataset/scenarios.mjs';
-import { createSyntheticSubmissionSimulator, SYNTHETIC_ROUTE_FIXTURE_ID } from '../src/programs/syntheticSubmissionSimulator.js';
 
 test('synthetic platform dataset is scoped, internally checked and usable by current SNAP seeder', () => {
   mkdirSync('generated-artifacts', { recursive: true });
@@ -27,17 +26,6 @@ test('synthetic platform dataset is scoped, internally checked and usable by cur
     const directory = JSON.parse(readFileSync(join(output, 'platform/program-directory-snapshot.json')));
     const localCases = readFileSync(join(output, 'platform/local-program-cases.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
     assert.equal(localCases.length, directory.length * 3);
-    const simulator = createSyntheticSubmissionSimulator();
-    for (const program of directory) {
-      const request = { programId: program.id, fixtureId: SYNTHETIC_ROUTE_FIXTURE_ID };
-      if (program.workflowStatus === 'source-review') {
-        assert.throws(() => simulator.run(request, directory), { code: 'program_source_unverified' });
-      } else {
-        const result = simulator.run(request, directory);
-        assert.equal(result.applicationDataSent, false);
-        assert.equal(result.fullApplicationComplete, false);
-      }
-    }
     assert.equal(built.counts.roleFixtures, 81);
     assert.equal(built.counts.operationalFixtures, 230);
     for (const agency of agencies) {

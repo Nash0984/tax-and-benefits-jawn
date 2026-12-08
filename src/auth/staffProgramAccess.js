@@ -18,12 +18,12 @@ const codeOf = (value) => typeof value === 'string' && /^[A-Za-z0-9_ -]{1,80}$/.
 export function createStaffProgramAccess({ db, agencyId, clock, platformProgramCodes = () => [] }) {
   const staffRequest = new AsyncLocalStorage();
   const list = db.prepare(`SELECT a.program_code FROM staff_program_assignments a
-    JOIN staff_users u ON u.id=a.staff_id AND u.disabled_at IS NULL AND u.platform_owner_id IS NULL
+    JOIN staff_users u ON u.id=a.staff_id AND u.disabled_at IS NULL
     WHERE a.agency_id=? AND a.staff_id=? ORDER BY a.program_code`);
   const has = db.prepare(`SELECT 1 FROM staff_program_assignments a
-    JOIN staff_users u ON u.id=a.staff_id AND u.disabled_at IS NULL AND u.platform_owner_id IS NULL
+    JOIN staff_users u ON u.id=a.staff_id AND u.disabled_at IS NULL
     WHERE a.agency_id=? AND a.staff_id=? AND a.program_code=?`);
-  const member = db.prepare(`SELECT id FROM staff_users WHERE username=? AND platform_owner_id IS NULL`);
+  const member = db.prepare('SELECT id FROM staff_users WHERE username=?');
   const programsByPerson = db.prepare('SELECT DISTINCT program_code FROM program_cases WHERE agency_id=? AND person_id=? ORDER BY program_code');
   const byPerson = db.prepare('SELECT 1 FROM program_cases WHERE agency_id=? AND person_id=? LIMIT 1');
   const byCase = db.prepare('SELECT program_code FROM program_cases WHERE agency_id=? AND id=?');

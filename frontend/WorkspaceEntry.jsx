@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth, useClerk, useUser } from '@clerk/react';
-import OwnerAgencyAccess from './OwnerAgencyAccess.jsx';
-import OwnerDevelopmentAccounts from './OwnerDevelopmentAccounts.jsx';
+import OwnerAgencyContext from './OwnerAgencyContext.jsx';
 import EntryAgencySelection from './EntryAgencySelection.jsx';
 import EntryIdentity from './EntryIdentity.jsx';
 import EntryTasks from './EntryTasks.jsx';
@@ -110,18 +109,6 @@ export default function WorkspaceEntry() {
 
   async function openSelectedAgency() {
     if (!selectedAgency) return;
-    if (selectedAgency.previewEntry) {
-      setBusy('agency');
-      setActionMessage('');
-      try {
-        await entryRequest('/api/development/agency', { agencyId: selectedAgency.agencyId });
-        window.location.assign('/staff-auth.html');
-      } catch (requestError) {
-        setActionMessage(requestError.message || 'The agency could not be opened. Try again.');
-        setBusy('');
-      }
-      return;
-    }
     const base = supportedUrl(selectedAgency.url);
     if (base) window.location.assign(new URL('/staff-auth.html', base).href);
   }
@@ -196,11 +183,6 @@ export default function WorkspaceEntry() {
         </p>
         <h1>{experience?.title || 'Benefits and services'}</h1>
         <p className="workspace-lead">{experience?.description || 'Choose a service to continue.'}</p>
-        {entry?.sharedPreview && !entry?.currentAgencyId && (
-          <p className="section-note">
-            Choose your agency to continue. Agency records and access remain separate.
-          </p>
-        )}
         {experience?.primaryDestination && (
           <button className="usa-button button entry-primary" type="button" onClick={openPrimary} disabled={Boolean(busy)}>
             {busy.startsWith('destination:') ? 'Opening service…' : experience.primaryDestination.title}
@@ -208,8 +190,7 @@ export default function WorkspaceEntry() {
         )}
       </header>
 
-      {entry?.isPlatformOwner && <OwnerAgencyAccess publicAgencies={agencies} />}
-      {entry?.isPlatformOwner && entry?.sharedPreview && <OwnerDevelopmentAccounts />}
+      {entry?.isPlatformOwner && <OwnerAgencyContext />}
 
       {entry?.canPublishSharedPolicy && (
         <section className="workspace-entry box entry-owner-control" aria-labelledby="shared-policy-heading">
@@ -246,7 +227,7 @@ export default function WorkspaceEntry() {
         <EntryAgencySelection
           agencies={agencies}
           selectedAgency={selectedAgency}
-          selectedAgencyCanOpen={Boolean(selectedAgency?.previewEntry || supportedUrl(selectedAgency?.url))}
+          selectedAgencyCanOpen={Boolean(supportedUrl(selectedAgency?.url))}
           value={agencyChoice}
           onChange={setAgencyChoice}
           onOpen={openSelectedAgency}

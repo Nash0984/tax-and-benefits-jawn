@@ -320,7 +320,7 @@ export function createSupportWorkspace({
       replyContentPolicy: replyContentPolicy(user),
       liveContactApprovals: liveContactApprovals(),
       canManageGuidance: user.role === 'admin', guidance: listGuidance(user),
-      staff: db.prepare('SELECT id, display_name AS displayName, role FROM staff_users WHERE disabled_at IS NULL AND platform_owner_id IS NULL ORDER BY display_name').all(),
+      staff: db.prepare('SELECT id, display_name AS displayName, role FROM staff_users WHERE disabled_at IS NULL ORDER BY display_name').all(),
       contactCenterStats: contactCenterStats(),
       interactions: db.prepare('SELECT * FROM support_interactions ORDER BY updated_at DESC, rowid DESC LIMIT 200').all().map((item) => summary(item, user)),
     };

@@ -27,7 +27,6 @@ import { createCommunicationProviderStatus } from './messaging/communicationProv
 import { clerkClient } from '@clerk/express';
 import { createWorkspacePreferences } from './auth/workspacePreferences.js';
 import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
-import { createDevelopmentPreviewStorage } from './server/developmentPreview.js';
 import { createFederalSnapScreeningReferenceStore } from './rules/snapScreeningReferenceStore.js';
 import { createProgramReferenceStore } from './rules/programReferenceStore.js';
 import { sameCode } from './identifiers/codeIdentity.js';
@@ -137,15 +136,14 @@ const tenants = agencyRuntime.agencies.map((agency) => {
     ownerSetupRequired,
   };
 });
-// Shared request dispatcher; tenant databases/uploads and ordinary exact-host
-// selection remain separate. Only audited platform grants can select another store.
+// Request routing uses exact configured agency hosts. Platform owners must select
+// an agency context before opening casework; that does not create staff membership.
 const sendStaffInvite = createResendStaffInviteSender();
 const application = createServer({
   jurisdictionIncomeSources,
   programReferenceStore,
   platformReferenceDb: platformDb,
   tenants, defaultAgencyId, neutralHostnames, workspacePreferences,
-  developmentPreviewStorage: createDevelopmentPreviewStorage({ db: platformDb }),
   vitaScreening,
   ruleSets, snapJurisdictionDeductions, abawdRules: partnerRuleSet, abawdEarlierRules,
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'), options,

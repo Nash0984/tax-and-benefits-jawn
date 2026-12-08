@@ -7,7 +7,6 @@ import { Switch, Route, useLocation, Router as WouterRouter } from 'wouter';
 import './staffAuth.css';
 import { agencyDemoNotice } from '../public/agencyDemo.js';
 import WorkspaceEntry from './WorkspaceEntry.jsx';
-import DevelopmentSignIn from './DevelopmentSignIn.jsx';
 import ResidentWorkspace from './ResidentWorkspace.jsx';
 import VitaPractice from './vita/VitaPractice.jsx';
 import PartnerAccess from './PartnerAccess.jsx';
@@ -144,7 +143,10 @@ function Access({ setup = false }) {
     <p>Setting up or operating the whole platform? <a href="/platform-owner.html">Open platform-owner setup and console</a>.</p>
     {error && <div className="message message-error" role="alert">{error} <button type="button" className="usa-button usa-button--outline button button-secondary" onClick={() => { setError(''); api('/api/session').then(setSession).catch((e) => setError(e.message)); }}>Retry access check</button></div>}
     {!session && !error && <p className="message message-info auth-state" role="status">Checking agency access…</p>}
-    {session?.isPlatformOwner && <p><a className="usa-button button" href="/platform-owner.html">Continue to platform console</a>. Agency access requires an explicit reason and expires after 15 minutes.</p>}
+    {session?.isPlatformOwner && <p>
+      <a className="usa-button button" href="/platform-owner.html">Continue to platform console</a>.
+      Select an agency there before opening its casework.
+    </p>}
     {session?.user && <div><p>Your agency account is connected{session.user.isOwner ? ' as owner' : ''}.</p>
       <button className="usa-button button" disabled={busy} onClick={async () => {
         setBusy(true); setError('');
@@ -312,7 +314,7 @@ function ClerkProviderWithRoutes({ renderPages }) {
       {agencyDemoNotice(agency) && <p className="agency-demo-notice" role="note">{agencyDemoNotice(agency)} {agency?.jurisdictionIncomeRulesAvailable && <a href="/jurisdiction-rules.html">View jurisdiction rules.</a>}</p>}
       <main className="applicant auth-main content-shell">
         <Switch>
-          <Route path="/sign-in/*?"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /><DevelopmentSignIn /></Route>
+          <Route path="/sign-in/*?"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /></Route>
           <Route path="/sign-up/*?"><SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} /></Route>
           <Route path="/resident/account" component={ResidentWorkspace} />
           <Route path="/resident" component={ResidentWorkspace} />

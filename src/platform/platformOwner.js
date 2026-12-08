@@ -7,6 +7,7 @@ import { AppError } from '../errors.js';
 import { createAuthorityRegistry } from './authorityRegistry.js';
 import { createRuleSourceRegistry } from './ruleSourceRegistry.js';
 import { createContactCenterProviderSettings } from './contactCenterProviderSettings.js';
+import { ensureContactCenterProviderSchema } from './contactCenterProviderSchema.js';
 
 export const MAX_PLATFORM_OWNERS = 3;
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
@@ -23,66 +24,84 @@ function exact(input, keys) {
 
 export function openPlatformDatabase(path) {
   const db = new DatabaseSync(path);
-  if (path !== ':memory:') chmodSync(path, 0o600);
-  db.exec(`PRAGMA foreign_keys = ON;
-    CREATE TABLE IF NOT EXISTS platform_owner (id TEXT PRIMARY KEY, singleton INTEGER NOT NULL UNIQUE CHECK(singleton=1), clerk_id TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS platform_owner_accounts (
-      id TEXT PRIMARY KEY,
-      clerk_id TEXT NOT NULL UNIQUE,
-      owner_type TEXT NOT NULL CHECK(owner_type IN ('initial','additional')),
-      created_at TEXT NOT NULL,
-      created_by TEXT REFERENCES platform_owner_accounts(id),
-      revoked_at TEXT
-    );
-    CREATE TABLE IF NOT EXISTS platform_setup (id INTEGER PRIMARY KEY CHECK(id=1), code_hash TEXT NOT NULL, expires_at TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS audit_log (
-      seq INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, actor TEXT NOT NULL, event TEXT NOT NULL,
-      case_id INTEGER, details_json TEXT NOT NULL, previous_hash TEXT NOT NULL, hash TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS platform_rule_source (
-      id TEXT PRIMARY KEY,
-      catalog_key TEXT NOT NULL,
-      repository TEXT NOT NULL,
-      branch TEXT NOT NULL,
-      commit_sha TEXT NOT NULL,
-      title TEXT NOT NULL,
-      category TEXT NOT NULL,
-      programs_json TEXT NOT NULL,
-      jurisdiction_scope TEXT NOT NULL,
-      paths_json TEXT NOT NULL,
-      notes TEXT NOT NULL,
-      source_review_status TEXT NOT NULL CHECK(source_review_status IN ('unreviewed','primary_source_checked','candidate_only','do_not_use')),
-      transfer_status TEXT NOT NULL CHECK(transfer_status IN ('not_started','selected','ported','deferred')),
-      primary_source_url TEXT NOT NULL DEFAULT '',
-      citation TEXT NOT NULL DEFAULT '',
-      review_note TEXT NOT NULL DEFAULT '',
-      transfer_reference TEXT NOT NULL DEFAULT '',
-      source_reviewed_by TEXT,
-      source_reviewed_at TEXT,
-      updated_at TEXT NOT NULL,
-      is_current INTEGER NOT NULL DEFAULT 1 CHECK(is_current IN (0,1))
-    );
-    CREATE INDEX IF NOT EXISTS platform_rule_source_current
-      ON platform_rule_source(is_current, repository, title);
-    CREATE INDEX IF NOT EXISTS platform_rule_source_catalog_key
-      ON platform_rule_source(catalog_key, commit_sha);`);
-  const legacyOwner = db.prepare('SELECT id, clerk_id, created_at FROM platform_owner WHERE singleton=1').get();
-  if (legacyOwner) {
-    db.prepare(`INSERT OR IGNORE INTO platform_owner_accounts (id, clerk_id, owner_type, created_at, created_by)
-      VALUES (?, ?, 'initial', ?, NULL)`).run(legacyOwner.id, legacyOwner.clerk_id, legacyOwner.created_at);
+  try {
+    if (path !== ':memory:') chmodSync(path, 0o600);
+    db.exec(`PRAGMA foreign_keys = ON;
+      CREATE TABLE IF NOT EXISTS platform_owner_accounts (
+        id TEXT PRIMARY KEY,
+        clerk_id TEXT NOT NULL UNIQUE,
+        owner_type TEXT NOT NULL CHECK(owner_type IN ('initial','additional')),
+        created_at TEXT NOT NULL,
+        created_by TEXT REFERENCES platform_owner_accounts(id),
+        revoked_at TEXT
+      );
+      CREATE TABLE IF NOT EXISTS platform_setup (id INTEGER PRIMARY KEY CHECK(id=1), code_hash TEXT NOT NULL, expires_at TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS audit_log (
+        seq INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, actor TEXT NOT NULL, event TEXT NOT NULL,
+        case_id INTEGER, details_json TEXT NOT NULL, previous_hash TEXT NOT NULL, hash TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS platform_rule_source (
+        id TEXT PRIMARY KEY,
+        catalog_key TEXT NOT NULL,
+        repository TEXT NOT NULL,
+        branch TEXT NOT NULL,
+        commit_sha TEXT NOT NULL,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        programs_json TEXT NOT NULL,
+        jurisdiction_scope TEXT NOT NULL,
+        paths_json TEXT NOT NULL,
+        notes TEXT NOT NULL,
+        source_review_status TEXT NOT NULL CHECK(source_review_status IN ('unreviewed','primary_source_checked','candidate_only','do_not_use')),
+        transfer_status TEXT NOT NULL CHECK(transfer_status IN ('not_started','selected','ported','deferred')),
+        primary_source_url TEXT NOT NULL DEFAULT '',
+        citation TEXT NOT NULL DEFAULT '',
+        review_note TEXT NOT NULL DEFAULT '',
+        transfer_reference TEXT NOT NULL DEFAULT '',
+        source_reviewed_by TEXT,
+        source_reviewed_at TEXT,
+        updated_at TEXT NOT NULL,
+        is_current INTEGER NOT NULL DEFAULT 1 CHECK(is_current IN (0,1))
+      );
+      CREATE INDEX IF NOT EXISTS platform_rule_source_current
+        ON platform_rule_source(is_current, repository, title);
+      CREATE INDEX IF NOT EXISTS platform_rule_source_catalog_key
+        ON platform_rule_source(catalog_key, commit_sha);`);
+    const ownerAccountColumns = db.prepare('PRAGMA table_info(platform_owner_accounts)').all().map(({ name }) => name);
+    if (!ownerAccountColumns.includes('revoked_at')) {
+      db.exec('ALTER TABLE platform_owner_accounts ADD COLUMN revoked_at TEXT');
+    }
+    const legacyOwnerTable = db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='platform_owner'").get();
+    if (legacyOwnerTable) {
+      const legacyOwner = db.prepare('SELECT id, clerk_id, created_at FROM platform_owner WHERE singleton=1').get();
+      if (legacyOwner) {
+        const conflictingAccount = db.prepare(`SELECT id, clerk_id FROM platform_owner_accounts
+          WHERE id=? OR clerk_id=?`).get(legacyOwner.id, legacyOwner.clerk_id);
+        if (conflictingAccount && (conflictingAccount.id !== legacyOwner.id || conflictingAccount.clerk_id !== legacyOwner.clerk_id)) {
+          throw new Error('The stored platform owner conflicts with the account roster; resolve the identity before removing the duplicate owner record.');
+        }
+        db.prepare(`INSERT OR IGNORE INTO platform_owner_accounts (id, clerk_id, owner_type, created_at, created_by, revoked_at)
+          VALUES (?, ?, 'initial', ?, NULL, NULL)`).run(legacyOwner.id, legacyOwner.clerk_id, legacyOwner.created_at);
+      }
+      ensureContactCenterProviderSchema(db);
+      db.exec('DROP TABLE platform_owner');
+    } else {
+      ensureContactCenterProviderSchema(db);
+    }
+    if (db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='platform_access'").get()) {
+      db.exec('DROP TABLE platform_access');
+    }
+    if (path !== ':memory:') db.exec('PRAGMA journal_mode=WAL');
+    return db;
+  } catch (error) {
+    db.close();
+    throw error;
   }
-  const ownerAccountColumns = db.prepare('PRAGMA table_info(platform_owner_accounts)').all().map(({ name }) => name);
-  if (!ownerAccountColumns.includes('revoked_at')) {
-    db.exec('ALTER TABLE platform_owner_accounts ADD COLUMN revoked_at TEXT');
-  }
-  db.exec('DROP TABLE IF EXISTS platform_access');
-  if (path !== ':memory:') db.exec('PRAGMA journal_mode=WAL');
-  return db;
 }
 
 export function createPlatformOwner({ db, clock = () => new Date() }) {
   const now = () => clock().toISOString();
-  const hasOwner = () => Boolean(db.prepare('SELECT 1 FROM platform_owner').get());
+  const hasOwner = () => Boolean(db.prepare("SELECT 1 FROM platform_owner_accounts WHERE owner_type='initial' AND revoked_at IS NULL").get());
   const ownerForClerk = (clerkId) => {
     if (!clerkIdValid(clerkId)) return null;
     const owner = db.prepare(`SELECT id, clerk_id AS clerkId, owner_type AS ownerType, created_at AS createdAt
@@ -124,7 +143,6 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
         fail(401, 'invalid_platform_setup', 'The setup code is invalid or expired. Generate a new code in the private Shell.');
       }
       const id = randomUUID();
-      db.prepare('INSERT INTO platform_owner VALUES (?, 1, ?, ?)').run(id, clerkId, now());
       db.prepare(`INSERT INTO platform_owner_accounts (id, clerk_id, owner_type, created_at, created_by)
         VALUES (?, ?, 'initial', ?, NULL)`).run(id, clerkId, now());
       db.prepare('DELETE FROM platform_setup').run();
@@ -203,7 +221,7 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
       details: { agencyId: tenant.agencyId },
       at: now(),
     });
-    return { agencyId: tenant.agencyId, agencyName: tenant.profile.displayName };
+    return { agencyId: tenant.agencyId, agencyName: tenant.agencyBranding.get().agencyDisplayName };
   }
   function recordCaseworkRequest(context, tenantDb, details) {
     if (!context || !ownerAccountIdValid(context.ownerId) || typeof context.agencyId !== 'string') {

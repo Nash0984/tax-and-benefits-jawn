@@ -36,7 +36,7 @@ describe('person sign-in and consent', () => {
     assert.equal(issued.json.expiresAt, new Date(now + CODE_LIFETIME_MS).toISOString());
     const rows = app.db.prepare('SELECT code_hash, issued_by FROM person_codes').all();
     assert.ok(rows.every((row) => !row.code_hash.includes(issued.json.code.replaceAll('-', '')) && /^[0-9a-f]{64}$/.test(row.code_hash)));
-    assert.equal(rows[0].issued_by, 'Test Caseworker');
+    assert.equal(rows[0].issued_by, 'staff:1');
     assert.equal((await app.call('/api/admin/people/a/access-code', body({}))).status, 400, 'a short person ID is refused');
   });
 
@@ -136,7 +136,7 @@ describe('person sign-in and consent', () => {
     const recorded = await app.call('/api/consents', { ...body({ personId: 'person-11', partnerId: 'pantry-a' }), as: (await app.signIn('tester')).cookie });
     assert.equal(recorded.status, 201);
     const row = app.db.prepare("SELECT actor, details_json FROM audit_log WHERE event = 'consent.granted' AND details_json LIKE '%person-11%'").get();
-    assert.equal(row.actor, 'Test Caseworker');
+    assert.equal(row.actor, 'staff:1');
     assert.equal(JSON.parse(row.details_json).via, 'staff');
   });
 

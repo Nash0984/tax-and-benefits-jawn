@@ -84,10 +84,13 @@ try {
   await wait("document.querySelectorAll('.family-card').length===1");
   assert.match(await evaluate("document.querySelector('.family-card').textContent"), /Child-care assistance/);
   assert.equal(await evaluate("document.querySelector('.family-card .action-link')===null"), true, 'A source workflow is not an official authority filing endpoint');
-  assert.equal(await evaluate("document.querySelector('#workflow-scope-CCDF').value"), '', 'No default state is silently selected');
-  assert.equal(await evaluate("document.querySelector('.family-source-link').getAttribute('aria-disabled')"), 'true');
+  assert.equal(await evaluate("document.querySelector('#workflow-scope-CCDF')===null"), true,
+    'Staff case workflow controls do not appear in the public directory');
+  assert.equal(await evaluate("document.querySelector('.family-source-link')===null"), true,
+    'The public directory does not expose a staff case workflow action');
   assert.equal(await evaluate("document.querySelectorAll('.program-card').length"), 0);
-  assert.equal(await evaluate("Array.from(document.querySelector('#simulation-program').options).some(o=>o.value==='CCDF')"), false);
+  assert.equal(await evaluate("document.querySelector('#routing-diagnostics')===null"), true,
+    'The public directory has no fake route-check control');
   await evaluate("document.querySelector('#clear-filters').click();document.querySelector('#category-filter').value='Housing';document.querySelector('#category-filter').dispatchEvent(new Event('change',{bubbles:true}))");
   await wait("document.querySelectorAll('.family-card').length===1");
   assert.match(await evaluate("document.querySelector('.family-card').textContent"), /Section 8/);
@@ -111,13 +114,6 @@ try {
   assert.equal(await evaluate("document.querySelector('.program-card.source-review .action-link')===null"), true);
   await evaluate("document.querySelector('#clear-filters').click()");
 
-  await evaluate("document.querySelector('#routing-diagnostics').open=true;document.querySelector('#simulation-program').value='phl-homestead';document.querySelector('#simulation-form').requestSubmit()");
-  await wait("!document.querySelector('#simulation-result').hidden");
-  const simulated = await evaluate("document.querySelector('#simulation-result').textContent");
-  assert.match(simulated, /synthetic test only/i);
-  assert.match(simulated, /Not evaluated|not evaluated/i);
-   assert.match(simulated, /Authority receiptNot part of this test/);
-
   await evaluate("document.querySelector('#program-search').focus()");
   assert.equal(await evaluate("document.activeElement.id==='program-search'"), true);
   assert.equal(await evaluate("parseFloat(getComputedStyle(document.activeElement).outlineWidth)>0"), true);
@@ -130,44 +126,52 @@ try {
   await send('Network.setBlockedURLs', { urls: [`${app.baseUrl}/api/programs`] });
   await send('Page.reload');
   await wait("document.querySelector('#result-count')?.textContent==='Directory unavailable'");
-  assert.equal(await evaluate("document.querySelector('#simulation-button').disabled"), true);
+  assert.equal(await evaluate("document.querySelector('#routing-diagnostics')===null"), true);
   await send('Network.setBlockedURLs', { urls: [] });
   await evaluate("document.querySelector('#directory-state button').click()");
   await wait("document.querySelectorAll('.program-card').length===27");
   assert.equal(await evaluate("document.querySelectorAll('.family-card').length"), 28);
   for (const path of ['/apply.html', '/partner.html']) {
     await send('Page.navigate', { url: `http://maryland-demo.localhost:${new URL(app.baseUrl).port}${path}` });
-    const notice = 'Test information only';
-    await wait(`!!document.body && document.body.textContent.includes(${JSON.stringify(notice)})`);
     if (path === '/apply.html') {
+      await wait("document.body.textContent.includes('Test information only')");
       await wait("document.querySelector('#application-number')");
-       assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /official filing use agency-approved connections/i);
+      assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /not connected to an employer or an official filing system/i);
       assert.doesNotMatch(await evaluate("document.querySelector('#help-line').textContent"), /\[PHONE NUMBER\]/);
       await evaluate("document.querySelector('#application-number').focus()");
       await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
       await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
       assert.equal(await evaluate("document.activeElement.id"), 'applicant-code');
     } else {
-      await wait("document.querySelector('#partner-id')");
-      assert.match(await evaluate('document.body.textContent'), /official state reporting follows the agency.s configured state-system workflow/i);
+      await wait("document.body.textContent.includes('Sign in to your partner account')");
+      assert.equal(await evaluate("document.querySelector('#partner-id')===null"), true,
+        'Visitors cannot choose an organization before partner sign-in');
+      assert.match(await evaluate('document.body.textContent'), /organization’s signing key separately verifies evidence submissions/i);
+      assert.match(await evaluate('document.body.textContent'), /agency records consented evidence for authorized staff review/i);
     }
     for (const width of [390, 768, 1280]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
       assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, `${path}: no horizontal overflow at ${width}px`);
     }
   }
-  for (const [hostname, jurisdiction, name, primary] of [
-    ['maryland-demo.localhost', 'MD', 'Maryland Benefits Network (Synthetic Demo)', '#005ea8'],
-    ['pennsylvania-demo.localhost', 'PA', 'Pennsylvania Benefits Network (Synthetic Demo)', '#303b52'],
+  for (const [hostname, jurisdiction] of [
+    ['maryland-demo.localhost', 'MD'],
+    ['pennsylvania-demo.localhost', 'PA'],
   ]) {
     const port = new URL(app.baseUrl).port;
     await send('Page.navigate', { url: `http://${hostname}:${port}/apply.html` });
     await wait("Boolean(document.querySelector('#agency-demo-notice')) && Boolean(document.querySelector('#application-number'))");
-    assert.match(await evaluate("document.querySelector('#agency-title').textContent"), new RegExp(name.replace(/[()]/g, '\\$&')));
+    const applySession = await evaluate("fetch('/api/session').then(response=>response.json())");
+    const configuredName = applySession.agencyName;
+    const configuredColor = applySession.branding.primaryColor.toLowerCase();
+    assert.ok((await evaluate("document.querySelector('#agency-title').textContent")).startsWith(configuredName));
     const disclaimer = await evaluate("document.querySelector('#agency-demo-notice').textContent");
     assert.ok(disclaimer.includes(`${jurisdiction} jurisdiction`));
-    assert.match(disclaimer, /Test records only.*kept separate for each agency.*not an official government website/);
-    assert.equal(await evaluate("getComputedStyle(document.documentElement).getPropertyValue('--agency-primary').trim().toLowerCase()"), primary);
+    assert.match(disclaimer, /Test information only.*Do not enter real applicant information.*not an official government website/);
+    assert.equal(
+      await evaluate("getComputedStyle(document.documentElement).getPropertyValue('--agency-primary').trim().toLowerCase()"),
+      configuredColor,
+    );
     await evaluate("document.querySelector('#application-number').focus()");
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
@@ -178,11 +182,14 @@ try {
     }
     await send('Page.navigate', { url: `http://${hostname}:${port}/programs/` });
     await wait(`document.querySelector('#directory-context')?.dataset.jurisdiction === ${JSON.stringify(jurisdiction)}`);
-    assert.ok((await evaluate("document.querySelector('#agency-title').textContent")).includes(name));
-    assert.ok((await evaluate('document.title')).includes(name));
-    assert.equal(await evaluate("getComputedStyle(document.documentElement).getPropertyValue('--agency-primary').trim().toLowerCase()"), primary);
+    const directorySession = await evaluate("fetch('/api/session').then(response=>response.json())");
+    assert.ok((await evaluate("document.querySelector('#agency-title').textContent")).startsWith(directorySession.agencyName));
+    assert.ok((await evaluate('document.title')).includes(directorySession.agencyName));
+    assert.equal(await evaluate("getComputedStyle(document.documentElement).getPropertyValue('--agency-primary').trim().toLowerCase()"),
+      directorySession.branding.primaryColor.toLowerCase());
     assert.equal(await evaluate("document.querySelector('#jurisdiction-filter').value"), jurisdiction);
-    assert.equal(await evaluate("document.querySelector('meta[name=\"theme-color\"]').content.toLowerCase()"), primary);
+     assert.equal(await evaluate("document.querySelector('meta[name=\"theme-color\"]').content.toLowerCase()"),
+       directorySession.branding.primaryColor.toLowerCase());
     if (jurisdiction === 'MD') {
       assert.equal(await evaluate("document.querySelectorAll('.program-card').length"), 0, 'PA listings must not be presented as MD listings');
       await evaluate("document.querySelector('#jurisdiction-filter').value='PA';document.querySelector('#jurisdiction-filter').dispatchEvent(new Event('change',{bubbles:true}))");
@@ -190,7 +197,8 @@ try {
       await evaluate("document.querySelector('#clear-filters').click()");
       assert.equal(await evaluate("document.querySelector('#jurisdiction-filter').value"), 'PA', 'Clearing search must not silently change discovery jurisdiction');
       assert.equal(await evaluate("document.querySelector('#directory-context').dataset.agencyJurisdiction"), 'MD');
-      assert.ok((await evaluate("document.querySelector('#agency-title').textContent")).includes(name), 'Discovery must not switch the agency');
+       assert.ok((await evaluate("document.querySelector('#agency-title').textContent")).startsWith(directorySession.agencyName),
+         'Discovery must not switch the agency');
     }
     for (const width of [390, 768, 1280]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
@@ -207,7 +215,7 @@ try {
     await send('Page.navigate', { url: `http://${hostname}:${new URL(app.baseUrl).port}/jurisdiction-rules.html?date=2026-11-03` });
     await wait("Boolean(document.querySelector('#rule-context h3'))");
     assert.match(await evaluate("document.querySelector('#rule-context h3').textContent"), new RegExp(`^${stateCode} ·`));
-    assert.match(await evaluate("document.querySelector('#jurisdiction-count').textContent"), /10 synthetic jurisdictions/);
+    assert.match(await evaluate("document.querySelector('#jurisdiction-count').textContent"), /10 test jurisdiction profiles/);
     assert.equal(await evaluate("document.querySelectorAll('#network-list tbody tr').length"), 10);
     await evaluate("document.querySelector('#household-size').focus()");
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });

@@ -24,14 +24,7 @@ function target(workspace, environment = 'development') {
   const db = openPlatformDatabase(databasePath);
   const service = createPlatformOwner({ db });
   service.claim({ code: service.issueSetup().code }, ownerClerkId);
-  const owner = db.prepare('SELECT id FROM platform_owner').get();
-  db.exec(`CREATE TABLE platform_access (
-    token_hash TEXT PRIMARY KEY, id TEXT NOT NULL UNIQUE, owner_id TEXT NOT NULL,
-    agency_id TEXT NOT NULL, hostname TEXT NOT NULL, reason_code TEXT NOT NULL, expires_at TEXT NOT NULL
-  )`);
-  db.prepare('INSERT INTO platform_access VALUES (?, ?, ?, ?, ?, ?, ?)')
-    .run('a'.repeat(64), 'retired-access', owner.id, 'synthetic-demo', 'test.example', 'audit_review',
-      new Date(Date.now() + 60 * 60 * 1000).toISOString());
+  const owner = db.prepare("SELECT id FROM platform_owner_accounts WHERE owner_type='initial'").get();
   db.prepare('INSERT INTO platform_setup VALUES (1, ?, ?)')
     .run('b'.repeat(64), new Date(Date.now() + 60 * 60 * 1000).toISOString());
   db.prepare('CREATE TABLE synthetic_marker (value TEXT NOT NULL)').run();
@@ -77,7 +70,7 @@ function prepareRecovery(workspace, environment = 'development') {
   return { ...current, keyDirectory, profilePath };
 }
 
-test('encrypted platform backup restores the pinned owner and audit then removes retired access and setup proofs', (t) => {
+test('encrypted platform backup restores the pinned owner and audit and revokes setup proofs', (t) => {
   const workspace = mkdtempSync(join(tmpdir(), 'platform-recovery-roundtrip-'));
   const agencyBefore = createAgencyMarkers(workspace);
   const current = prepareRecovery(workspace);
@@ -187,7 +180,8 @@ test('a damaged store needs explicit repair approval while a readable different 
     keyDirectory: current.keyDirectory, backupPath, passphrase: recoveryPassphrase,
   });
   const wrong = openPlatformDatabase(current.databasePath);
-  wrong.prepare('UPDATE platform_owner SET clerk_id = ?').run('user_DifferentSyntheticOwner');
+  wrong.prepare(`UPDATE platform_owner_accounts SET clerk_id = ?
+    WHERE owner_type='initial'`).run('user_DifferentSyntheticOwner');
   wrong.close();
   assert.throws(() => restorePlatformBackup({
     dataDirectory: current.dataDirectory, profilePath: current.profilePath,

@@ -150,7 +150,7 @@ function renderHistoryEvents(events) {
   const labels = {
     'platform.setup_issued': 'Owner setup code issued',
     'platform.owner_established': 'Platform owner established',
-    'platform.agency_context.selected': 'Agency workspace selected',
+    'platform.agency_context.selected': 'Agency selected for casework',
     'platform.agency_casework.request': 'Owner casework activity recorded',
     'platform.agency_access.started': 'Historical temporary access started',
     'platform.agency_access.ended': 'Historical temporary access ended',
@@ -195,7 +195,7 @@ async function loadHistory(container, button) {
       ? renderHistoryEvents(events)
       : h('div', { class: 'owner-history-empty' },
         h('strong', {}, 'No platform activity yet'),
-        h('span', {}, 'Owner actions and agency-workspace selections will appear here when recorded.')));
+        h('span', {}, 'Owner actions and agency selections will appear here when recorded.')));
     container.dataset.loadState = 'loaded';
   } catch (error) {
     container.replaceChildren(
@@ -246,7 +246,7 @@ function renderOwner(session) {
       const button = event.currentTarget;
       button.disabled = true;
       try {
-        await api('/api/platform/agency-context', { method: 'DELETE', body: {} });
+        await api('/api/platform/agency-context', { method: 'DELETE' });
         window.location.reload();
       } catch (error) {
         agencyActionStatus.append(notice(error.message || 'Agency context could not be cleared.'));
@@ -255,7 +255,7 @@ function renderOwner(session) {
     },
   }, 'Clear current agency') : null;
   const currentAgencyPanel = h('section', { class: 'owner-card owner-current-context', 'aria-labelledby': 'owner-current-agency-title' },
-    h('span', { class: 'owner-kicker' }, 'CURRENT WORKSPACE'),
+    h('span', { class: 'owner-kicker' }, 'CURRENT AGENCY'),
     h('h2', { id: 'owner-current-agency-title' }, currentAgency ? text(currentAgency.displayName) : 'No agency selected'),
     h('p', { class: 'owner-section-copy' }, currentAgency
       ? 'Your platform-owner identity is using this agency as its casework context. It is not an agency staff account.'
@@ -303,14 +303,14 @@ function renderOwner(session) {
     'aria-label': 'Overview',
     'data-owner-view': 'overview',
   }, overviewSection());
-  const workspaceView = h('section', {
-    class: 'owner-task-view owner-workspaces-view',
-    id: 'owner-view-workspaces',
-    'aria-labelledby': 'owner-workspaces-title',
-    'data-owner-view': 'workspaces',
+  const agencyContextView = h('section', {
+    class: 'owner-task-view owner-agencies-view',
+    id: 'owner-view-agencies',
+    'aria-labelledby': 'owner-agencies-view-title',
+    'data-owner-view': 'agencies',
     hidden: true,
   },
-    h('h2', { class: 'visually-hidden', id: 'owner-workspaces-title' }, 'Agency workspaces'),
+    h('h2', { class: 'visually-hidden', id: 'owner-agencies-view-title' }, 'Agencies'),
     currentAgencyPanel,
     h('section', { class: 'owner-card owner-agencies-card', 'aria-labelledby': 'owner-agencies-title' },
       h('div', { class: 'owner-section-heading' },
@@ -359,7 +359,7 @@ function renderOwner(session) {
     pageIntro('Platform owner', 'Platform administration', 'See whether the app is working, then manage agencies, communication defaults and policy sources.'),
     navigation,
     overviewView,
-    workspaceView,
+    agencyContextView,
     communicationsView,
     sourcesView,
     historyView,

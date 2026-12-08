@@ -41,7 +41,7 @@ try {
     throw new AppError(404, 'qc_agency_store_missing', 'The selected agency store does not exist.');
   }
   db = openDatabase(location);
-  const staff = values.staff && db.prepare('SELECT id FROM staff_users WHERE username=? AND platform_owner_id IS NULL').get(values.staff);
+  const staff = values.staff && db.prepare('SELECT id FROM staff_users WHERE username=?').get(values.staff);
   if (values.staff && !staff) throw new AppError(404, 'qc_staff_not_found', 'No agency staff account matches that username.');
   const service = createQcCorrectionService({ db, agencyId: values.agency, stateCode: profile.stateCode, enabled: true });
   if (command === 'bind-source') {

@@ -35,7 +35,7 @@ function sendJson(response, status, body, requestId) {
 /**
  * Routes each exact, configured hostname to its registered application dispatcher.
  * Ordinary tenant selection never trusts a path, query, body, or forwarding header.
- * Audited platform-owner elevation is validated separately inside the dispatcher.
+ * Platform-owner casework is checked separately inside the selected dispatcher.
  */
 export function createAgencyRouter({ tenants, aliases = {}, healthCheck, neutralHostnames = [], entryServer = null }) {
   if (!Array.isArray(tenants) || tenants.length === 0) throw new TypeError('At least one agency server is required.');

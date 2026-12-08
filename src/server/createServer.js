@@ -61,7 +61,6 @@ import { createCommunicationProviderStatus } from '../messaging/communicationPro
 import { contactCenterProviderReport } from '../messaging/contactCenterProviderCatalog.js';
 import { createSupportWorkspace } from '../support/supportWorkspace.js';
 import { getProgramCatalog } from '../programs/programCatalog.js';
-import { createSyntheticSubmissionSimulator } from '../programs/syntheticSubmissionSimulator.js';
 import { createAiProviderRegistry } from '../ai/providerRegistry.js';
 import { createAiProviderSettings } from '../ai/providerSettings.js';
 import { createIncomeExtractionService } from '../ai/incomeExtraction.js';
@@ -80,7 +79,6 @@ import { registerCaseRoutes } from './routes/caseRoutes.js';
 import { createJurisdictionIncomeRules } from '../rules/jurisdictionIncomeRules.js';
 import { registerEntryRoutes } from './routes/entryRoutes.js';
 import { registerPartnerMembershipRoutes } from './routes/partnerMembershipRoutes.js';
-import { registerDevelopmentPreview } from './developmentPreview.js';
 
 const JSON_BODY_LIMIT = 64 * 1024;
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -209,7 +207,7 @@ export const DEFAULT_RATE_LIMITS = { publicPostsPerMinute: 300, signInsPerMinute
 
 export function createServer({
   db, tenants: configuredTenants, defaultAgencyId, neutralHostnames = [], workspacePreferences = null,
-  developmentPreviewStorage = null, ruleSets, snapJurisdictionDeductions = [], abawdRules, abawdEarlierRules = [], partnerApiSpec,
+  ruleSets, snapJurisdictionDeductions = [], abawdRules, abawdEarlierRules = [], partnerApiSpec,
   medicaidCommunityEngagementRules = null,
   options, employerRecords, documentStore, publicDirectory, clock = () => new Date(), rateLimits = {},
   partnerLimits = {}, allowedHostnames = [], preview = false, staffAuthMode,
@@ -644,7 +642,6 @@ export function createServer({
   const rulesEngine = proxyService('rulesEngine');
   const codeDelivery = proxyService('codeDelivery');
   const support = proxyService('support');
-  const syntheticSubmissionSimulator = createSyntheticSubmissionSimulator({ clock });
   const rulesContext = proxyObject('rulesContext');
   const platformIdentity = (request) => staffAuthMode === 'clerk' && platformOwner
     ? platformOwner.ownerForClerk(request.staffClerkId) : null;
@@ -698,10 +695,10 @@ export function createServer({
     if (access === 'staff' || access === 'admin') currentRuntime().programAccess.requireProgram('SNAP');
     return handler(match, request, user);
   }, access);
-  const snapCaseworkRoute = (method, pattern, handler) => caseworkRoute(method, pattern, (match, request, user) => {
+  const snapCaseworkRoute = (method, pattern, handler, access = 'casework') => route(method, pattern, (match, request, user) => {
     currentRuntime().programAccess.requireProgram('SNAP');
     return handler(match, request, user);
-  });
+  }, access);
   const idOf = (match) => Number(match[1]);
   registerProgramCaseRoutes({ route: caseworkRoute, adminRoute, publicRoute, personRoute, cases: programCases, qcCorrections, agencyRuntime: currentRuntime, readJson,
     readBody, maximumDocumentBytes: MAXIMUM_DOCUMENT_BYTES });
@@ -757,16 +754,10 @@ export function createServer({
   registerVitaPracticeRoutes({
     clerkRoute, currentRuntime, readJson, limitLink: (request) => limitRequest(publicPosts, request),
   });
-  const developmentPreview = registerDevelopmentPreview({
-    storage: developmentPreviewStorage, preview, agencies, neutralHostnames, publicRoute,
-    readJson, readCookie, sessionCookie, platformIdentity,
-    sessionCookies: [SESSION_COOKIE, PERSON_COOKIE, APPLICANT_COOKIE, PLATFORM_AGENCY_COOKIE],
-  });
   registerEntryRoutes({
     publicRoute, agencies, runtimeForRequest: () => requestScope.getStore(), workspacePreferences, platformIdentity,
     readJson, readCookie, sessionCookie, staffAuthMode, platformAgencyCookie: PLATFORM_AGENCY_COOKIE,
     personCookie: PERSON_COOKIE, applicantCookie: APPLICANT_COOKIE, staffCookie: SESSION_COOKIE,
-    sharedPreview: developmentPreview.isShared,
     sharedPolicyPublisher: (identity) => platformReferenceGrants?.find(identity),
   });
   registerPartnerMembershipRoutes({
@@ -811,10 +802,6 @@ export function createServer({
     status: 200,
     body: getProgramCatalog(),
   }));
-  publicRoute('POST', '/api/programs/simulate', async (_match, request) => ({
-    status: 200,
-    body: syntheticSubmissionSimulator.run(await readJson(request), getProgramCatalog().programs),
-  }));
 
   registerApplicantRoutes({
     route: snapRoute,
@@ -851,7 +838,6 @@ export function createServer({
     status: 200, body: {
       agencyId: null, agencyName: 'Benefits and Services', user: null, ownerSetupRequired: false,
       isPlatformOwner: Boolean(platformIdentity(request)), platformAgencyContext: null,
-      sharedPreview: developmentPreview.isShared(request),
       staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
     },
   }) : (() => {
@@ -862,7 +848,6 @@ export function createServer({
       agencyName: currentRuntime().agencyBranding.get().agencyDisplayName,
       stateCode: currentRuntime().profile.stateCode,
       environment: currentRuntime().profile.environment,
-      sharedPreview: developmentPreview.isShared(request),
       jurisdictionIncomeRulesAvailable: Boolean(currentRuntime().jurisdictionIncomeRules),
       helpPhone: optionsForRequest.helpPhone ?? '',
       branding: currentRuntime().agencyBranding.get(),
@@ -874,7 +859,7 @@ export function createServer({
       isPlatformOwner: Boolean(platformIdentity(request)),
       platformAgencyContext: request.platformAgencyContext ? {
         agencyId: request.platformAgencyContext.agencyId,
-        agencyName: currentRuntime().profile.displayName,
+        agencyName: currentRuntime().agencyBranding.get().agencyDisplayName,
       } : null,
       ownerSetupRequired: owner ? false : !staffAuth.hasOwner(),
       staffAuthProvider: staffAuthMode,
@@ -909,9 +894,12 @@ export function createServer({
       ownerSetupRequired: Boolean(platformOwner && !platformOwner.hasOwner()),
       isPlatformOwner: Boolean(owner),
       isInitialPlatformOwner: Boolean(owner?.isInitialOwner),
-      selectedAgency: selected ? { agencyId: selected.agencyId, displayName: selected.profile.displayName } : null,
+      selectedAgency: selected ? {
+        agencyId: selected.agencyId, displayName: selected.agencyBranding.get().agencyDisplayName,
+      } : null,
       agencies: owner ? [...agencies.values()].map((agency) => ({
-        agencyId: agency.agencyId, displayName: agency.profile.displayName, ownerConfigured: agency.staffAuth.hasOwner(),
+        agencyId: agency.agencyId, displayName: agency.agencyBranding.get().agencyDisplayName,
+        ownerConfigured: agency.staffAuth.hasOwner(),
       })) : [],
     } };
   });
@@ -929,14 +917,12 @@ export function createServer({
     const selected = requirePlatformService().selectAgency(input.agencyId, request.staffClerkId, agencies);
     return {
       status: 200,
-      body: { ...selected, workspaceUrl: '/caseworker.html' },
+      body: { ...selected, caseworkUrl: '/caseworker.html' },
       headers: { 'set-cookie': platformAgencyCookie(selected.agencyId) },
     };
   });
   publicRoute('DELETE', '/api/platform/agency-context', async (_match, request) => {
     requirePlatformService().requireOwner(request.staffClerkId);
-    const input = await readJson(request);
-    if (Object.keys(input).length) throw new AppError(400, 'invalid_platform_input', 'Do not provide fields when clearing agency context.');
     return { status: 200, body: { cleared: true }, headers: { 'set-cookie': clearPlatformAgencyCookie } };
   });
   publicRoute('GET', '/api/platform/history', async (_match, request) => ({
@@ -972,7 +958,9 @@ export function createServer({
       title: `${withoutOwner.length} of ${runtimes.length} agencies have no manager yet`,
       detail: 'An agency manager signs staff in and runs that agency. Until one is set up, nobody can use that agency.',
       command: 'node scripts/staff-admin.js setup-owner --agency <agency ID>',
-      agencies: withoutOwner.map((runtime) => ({ agencyId: runtime.agencyId, displayName: runtime.profile.displayName })),
+      agencies: withoutOwner.map((runtime) => ({
+        agencyId: runtime.agencyId, displayName: runtime.agencyBranding.get().agencyDisplayName,
+      })),
     }] : [];
     return { status: 200, body: { asOf: today, checks, nextSteps } };
   });
@@ -1462,8 +1450,7 @@ export function createServer({
     const hostname = normalizeHostHeader(request.headers.host);
     const owner = platformIdentity(request);
     const ownerSelectedAgency = owner ? agencies.get(readPlatformAgencyId(request)) : null;
-    const staticRuntime = ownerSelectedAgency ?? (hostname ? agencyByHostname.get(hostname) : null)
-      ?? (owner ? null : developmentPreview.runtimeFor(request));
+    const staticRuntime = ownerSelectedAgency ?? (hostname ? agencyByHostname.get(hostname) : null);
     const staffMembership = staticRuntime && (staffAuthMode === 'clerk'
       ? staticRuntime.staffAuth.userForClerkId(request.staffClerkId)
       : staticRuntime.staffAuth.userForToken(readCookie(request, SESSION_COOKIE)));
@@ -1501,15 +1488,12 @@ export function createServer({
         const hostname = normalizeHostHeader(request.headers.host);
         const hostnameRuntime = hostname ? agencyByHostname.get(hostname) : null;
         const owner = platformIdentity(request);
-        let runtime = owner ? hostnameRuntime : hostnameRuntime ?? developmentPreview.runtimeFor(request);
+        let runtime = hostnameRuntime;
         request.platformAgencyContext = null;
         const neutralAllowed = pathname === '/api/session' || pathname === '/api/entry'
           || pathname === '/api/entry/signout' || pathname.startsWith('/api/platform/')
-          || developmentPreview.isSelection(request, pathname)
-          // Global catalog metadata and a fixed, no-applicant-data local route
-          // check are deliberately public. Never widen this to other APIs.
-          || (request.method === 'GET' && pathname === '/api/programs')
-          || (request.method === 'POST' && pathname === '/api/programs/simulate');
+          // Global catalog metadata is public. Never widen this to other APIs.
+          || (request.method === 'GET' && pathname === '/api/programs');
         const selectedRoute = routes.find((item) => item.method === request.method && item.pattern.test(pathname));
         const scopedStaffRoute = selectedRoute && ['staff', 'casework', 'admin', 'passwordChange'].includes(selectedRoute.access);
         if (owner && platformOwner) {
@@ -1574,10 +1558,9 @@ export function createServer({
         response.end();
         return;
       }
-      const previewRuntime = owner ? null : developmentPreview.runtimeFor(request);
       if (neutralHostnames.includes(normalizeHostHeader(request.headers.host))
         && pathname.endsWith('.html') && !['/home.html', '/staff-auth.html', '/platform-owner.html', '/platform-reference-publication.html', '/programs/index.html', '/rule-evidence-guide.html'].includes(pathname)
-        && !ownerPageAccess && !previewRuntime) {
+        && !ownerPageAccess) {
         const query = new URLSearchParams({ entry: 'choose-agency' });
         const safeResumePath = pathname === '/apply.html' ? '/apply.html'
           : pathname === '/application.html' ? '/application.html'

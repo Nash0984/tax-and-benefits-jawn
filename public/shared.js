@@ -83,7 +83,7 @@ export async function api(path, { method = 'GET', body, headers = {}, rawBody } 
   if (response.status === 403 && data?.error === 'staff_access_required') window.location.href = '/staff-access';
   if ((response.status === 409 && data?.error === 'agency_context_required')
     || (response.status === 403 && data?.error === 'platform_owner_agency_context_required')) {
-    window.location.href = '/platform-owner.html#workspaces';
+    window.location.href = '/platform-owner.html#agencies';
   }
   if (response.status === 403 && data?.error === 'agency_scope_required') window.location.href = '/?entry=choose-agency';
   if (!response.ok) {
@@ -228,7 +228,7 @@ export async function requireStaff() {
     const returnToConsole = h('button', { type: 'button', class: 'button button-secondary', onclick: async () => {
       returnToConsole.disabled = true;
       try {
-        await api('/api/platform/agency-context', { method: 'DELETE', body: {} });
+        await api('/api/platform/agency-context', { method: 'DELETE' });
         window.location.href = '/platform-owner.html';
       } catch (error) {
         status.textContent = error.message;
@@ -255,7 +255,7 @@ export function wireSignOut(button) {
     if (session.staffAuthProvider === 'clerk') {
       const client = await import('/auth-build/staff-auth.js');
       try {
-        if (session.isPlatformOwner) await api('/api/platform/agency-context', { method: 'DELETE', body: {} });
+        if (session.isPlatformOwner) await api('/api/platform/agency-context', { method: 'DELETE' });
       } finally {
         await client.signOutStaff();
       }

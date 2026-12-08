@@ -21,9 +21,6 @@ const DUMMY_HASH = hashPassword('not-a-real-password');
 
 const reject = (status, code, message) => new AppError(status, code, message);
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
-function protectPlatformAccount(row) {
-  if (row?.platform_owner_id) throw reject(409, 'platform_owner_protected', 'Platform-owner access cannot be changed or linked through agency administration.');
-}
 
 export function hashPassword(password) {
   const salt = randomBytes(16);
@@ -57,13 +54,12 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
   const now = () => clock().toISOString();
   db.prepare('DELETE FROM staff_clerk_links WHERE expires_at <= ?').run(now());
 
-  const countUsers = () => db.prepare('SELECT COUNT(*) AS n FROM staff_users WHERE platform_owner_id IS NULL').get().n;
+  const countUsers = () => db.prepare('SELECT COUNT(*) AS n FROM staff_users').get().n;
 
   // Makes an account. Without a password it makes a temporary one, returns it once, and forces a change at first sign-in.
   function insertUser({ username, displayName, role, password }, actor, { requirePasswordChange = false } = {}) {
     const name = typeof username === 'string' ? username.trim().toLowerCase() : '';
     if (!USERNAME_PATTERN.test(name)) throw reject(400, 'invalid_value', 'The username is 3 to 32 lowercase letters, digits, dots, dashes or underscores.');
-    if (name.startsWith('platform.')) throw reject(400, 'invalid_value', 'That username prefix is reserved for audited platform access.');
     if (typeof displayName !== 'string' || displayName.trim() === '' || displayName.length > 100) throw reject(400, 'invalid_value', 'The display name is 1 to 100 characters.');
     if (!ROLES.includes(role)) throw reject(400, 'invalid_value', `The role must be one of: ${ROLES.join(', ')}.`);
     if (db.prepare('SELECT 1 FROM staff_users WHERE username = ?').get(name)) throw reject(409, 'user_exists', 'That username is taken.');
@@ -113,7 +109,6 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
       const name = typeof username === 'string' ? username.trim().toLowerCase() : '';
       const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(name);
       if (!row || row.role !== 'admin' || row.disabled_at !== null) throw reject(400, 'owner_needs_admin', 'Choose an existing, active administrator account.');
-      protectPlatformAccount(row);
       return recordOwner(row.id, actor);
     });
   }
@@ -142,7 +137,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
 
   function userForClerkId(id) {
     if (typeof id !== 'string' || !/^user_[A-Za-z0-9]{1,100}$/.test(id)) return null;
-    const row = db.prepare('SELECT * FROM staff_users WHERE clerk_user_id = ? AND disabled_at IS NULL AND platform_owner_id IS NULL').get(id);
+    const row = db.prepare('SELECT * FROM staff_users WHERE clerk_user_id = ? AND disabled_at IS NULL').get(id);
     return row ? { ...publicUser(row), mustChangePassword: false } : null;
   }
 
@@ -169,7 +164,6 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
   function clerkLinkTarget(username) {
     const row = db.prepare('SELECT * FROM staff_users WHERE username = ? AND disabled_at IS NULL').get(String(username).trim().toLowerCase());
     if (!row) throw reject(404, 'user_not_found', 'Choose an active staff account.');
-    protectPlatformAccount(row);
     if (row.clerk_user_id) throw reject(409, 'staff_already_linked', 'This staff account is already linked to Clerk.');
     return row;
   }
@@ -224,7 +218,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
       db.prepare('DELETE FROM staff_clerk_links WHERE expires_at <= ?').run(now());
       if (db.prepare('SELECT 1 FROM staff_users WHERE clerk_user_id = ?').get(clerkId)) throw reject(409, 'staff_already_linked', 'This identity is already linked to an agency staff account.');
       const row = db.prepare(`SELECT u.*, l.email_hash FROM staff_clerk_links l JOIN staff_users u ON u.id = l.user_id
-        WHERE l.code_hash = ? AND l.expires_at > ? AND u.disabled_at IS NULL AND u.clerk_user_id IS NULL AND u.platform_owner_id IS NULL`).get(sha256(input.code), now());
+        WHERE l.code_hash = ? AND l.expires_at > ? AND u.disabled_at IS NULL AND u.clerk_user_id IS NULL`).get(sha256(input.code), now());
       if (!row) throw reject(401, 'invalid_staff_link', 'The link code is invalid or expired.');
       if (verifiedEmail !== undefined && !row.email_hash) throw reject(401, 'invalid_staff_link', 'The link code is invalid or expired.');
       if (row.email_hash) {
@@ -252,7 +246,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     db.prepare('DELETE FROM staff_clerk_links WHERE expires_at <= ?').run(now());
     return db.prepare(`SELECT u.id, u.username, u.display_name, u.role, u.is_owner, u.must_change_password,
       u.disabled_at, u.locked_until, u.clerk_user_id IS NOT NULL AS linked, l.expires_at AS link_expires_at
-      FROM staff_users u LEFT JOIN staff_clerk_links l ON l.user_id = u.id WHERE u.platform_owner_id IS NULL ORDER BY u.username`).all()
+      FROM staff_users u LEFT JOIN staff_clerk_links l ON l.user_id = u.id ORDER BY u.username`).all()
       .map((row) => ({
         ...publicUser(row), disabled: row.disabled_at !== null, lockedUntil: row.locked_until,
         linked: row.linked === 1,
@@ -271,12 +265,11 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     return withTransaction(db, () => {
       const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(String(username).toLowerCase());
       if (!row) throw reject(404, 'user_not_found', 'No such staff account.');
-      protectPlatformAccount(row);
       if (row.is_owner === 1 && input.role !== 'admin') {
         throw reject(409, 'owner_protected', 'The owner must remain an administrator. Ownership cannot be changed here.');
       }
       if (row.role === 'admin' && input.role !== 'admin' && row.disabled_at === null
-        && db.prepare("SELECT COUNT(*) AS n FROM staff_users WHERE role = 'admin' AND disabled_at IS NULL AND platform_owner_id IS NULL").get().n <= 1) {
+        && db.prepare("SELECT COUNT(*) AS n FROM staff_users WHERE role = 'admin' AND disabled_at IS NULL").get().n <= 1) {
         throw reject(409, 'last_admin', 'This is the only active admin. Make another active admin first.');
       }
       const displayName = input.displayName.trim();
@@ -299,9 +292,8 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
   function setDisabled(username, disabled, actor) {
     const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(String(username).toLowerCase());
     if (!row) throw reject(404, 'user_not_found', 'No such staff account.');
-    protectPlatformAccount(row);
     if (disabled && row.is_owner === 1) throw reject(409, 'owner_protected', 'The owner account cannot be disabled.');
-    if (disabled && row.role === 'admin' && db.prepare("SELECT COUNT(*) AS n FROM staff_users WHERE role = 'admin' AND disabled_at IS NULL AND platform_owner_id IS NULL").get().n <= 1) {
+    if (disabled && row.role === 'admin' && db.prepare("SELECT COUNT(*) AS n FROM staff_users WHERE role = 'admin' AND disabled_at IS NULL").get().n <= 1) {
       throw reject(409, 'last_admin', 'This is the only active admin. Make another admin first.');
     }
     return withTransaction(db, () => {
@@ -319,7 +311,6 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
   function resetPassword(username, actor, suppliedPassword) {
     const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(String(username).toLowerCase());
     if (!row) throw reject(404, 'user_not_found', 'No such staff account.');
-    protectPlatformAccount(row);
     const temporary = suppliedPassword === undefined ? generatePassword() : suppliedPassword;
     if (suppliedPassword !== undefined) checkNewPassword(temporary, row.username);
     return withTransaction(db, () => {
@@ -337,7 +328,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     const at = now();
     const locked = row?.locked_until && row.locked_until > at;
     const good = checkPassword(typeof password === 'string' ? password.slice(0, 200) : '', row?.password_hash ?? DUMMY_HASH);
-    if (!row || row.platform_owner_id || locked || row.disabled_at !== null || !good) {
+    if (!row || locked || row.disabled_at !== null || !good) {
       // The failure is saved first and the error thrown after, because an error inside the transaction would undo the count and the log entry.
       withTransaction(db, () => {
         if (row && !locked && row.disabled_at === null) {
@@ -372,7 +363,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
       return null;
     }
     const row = db.prepare('SELECT * FROM staff_users WHERE id = ?').get(session.user_id);
-    if (!row || row.platform_owner_id || row.disabled_at !== null) return null;
+    if (!row || row.disabled_at !== null) return null;
     db.prepare('UPDATE staff_sessions SET last_seen_at = ? WHERE token_hash = ?').run(now(), hash);
     return publicUser(row);
   }

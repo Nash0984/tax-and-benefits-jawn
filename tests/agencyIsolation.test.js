@@ -191,9 +191,12 @@ test('agency routing isolates staff, applicant, case, file, partner, consent, au
   });
   assert.equal(alphaSignIn.status, 200, alphaSignIn.text);
   assert.equal(betaSignIn.status, 200, betaSignIn.text);
+  assert.equal(alphaWorkerSignIn.status, 200, alphaWorkerSignIn.text);
+  assert.equal(alphaWorkerSignIn.json.user.role, 'caseworker');
   const alphaCookie = alphaSignIn.headers.get('set-cookie').split(';')[0];
   const betaCookie = betaSignIn.headers.get('set-cookie').split(';')[0];
   const alphaWorkerCookie = alphaWorkerSignIn.headers.get('set-cookie').split(';')[0];
+  assert.notEqual(alphaWorkerCookie, alphaCookie);
   const alphaCases = await call(alpha.hostname, '/api/cases?agencyId=agency-beta', { cookie: alphaCookie });
   const betaCases = await call(beta.hostname, '/api/cases', { cookie: betaCookie });
   assert.deepEqual(alphaCases.json.cases.map((item) => item.householdName), ['Alpha Synthetic Household']);

@@ -97,7 +97,7 @@ try {
         backupPath: option('--from'), confirmStopped: args.includes('--confirm-stopped'),
         acceptDamagedTarget: args.includes('--accept-damaged-target'), passphrase,
       });
-      console.log(`Restored ${result.environment} platform ownership and audit history. Temporary access and setup codes were revoked.`);
+      console.log(`Restored ${result.environment} platform ownership and audit history. Unused setup codes were removed.`);
     } finally { passphrase.fill(0); }
   } else {
     throw new Error('Use setup-owner; recovery-keygen --directory DIR; recovery-init --profile FILE --environment ENV --identity-realm LABEL --key-directory DIR; recovery-backup --profile FILE --key-directory DIR --output FILE; or recovery-restore --profile FILE --key-directory DIR --from FILE --confirm-stopped [--accept-damaged-target].');

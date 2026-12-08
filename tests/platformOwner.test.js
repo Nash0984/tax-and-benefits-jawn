@@ -97,7 +97,7 @@ test('only platform owners can list agencies, inspect history, or select an agen
   }
   app.identity(OWNER);
   assert.equal((await app.call('/api/platform/session')).json.agencies.length, 10);
-  assert.equal((await app.call('/api/cases')).json.error, 'agency_context_required');
+  assert.equal((await app.call('/api/cases')).status, 200, 'the configured host already supplies agency context');
   for (const body of [{}, { agencyId: '../outside' }, { agencyId: 'synthetic-alt', note: 'not accepted' }]) {
     assert.equal((await app.call('/api/platform/agency-context', { method: 'POST', body })).status, body.agencyId === '../outside' ? 404 : 400);
   }
@@ -145,19 +145,8 @@ test('platform owner can save auditable contact-provider preferences without ena
   assert.equal(refreshed.json.recordingEnabled, false);
   const agencyAccess = await app.selectAgency();
   const workspace = await app.call('/api/support', { as: agencyAccess.cookie });
-  assert.equal(workspace.json.liveEnabled, false);
-  assert.equal(workspace.json.communications.liveDeliveryEnabled, false);
-  assert.equal(workspace.json.communications.contactCenter.liveCallsEnabled, false);
-  assert.equal(workspace.json.liveContactApprovals.every((record) =>
-    Object.values(record.approvals).every((approval) => approval.status === 'disabled')), true);
-  const phone = await app.call('/api/support/interactions', {
-    method: 'POST', as: agencyAccess.cookie,
-    body: { channel: 'phone', category: 'general', language: 'en', accessibility: 'standard', contactFixture: 'phone_fixture' },
-  });
-  const practiceCall = await app.call(`/api/support/interactions/${phone.json.id}/calls`, {
-    method: 'POST', as: agencyAccess.cookie, body: { action: 'start' },
-  });
-  assert.equal(practiceCall.json.call.state, 'practice_connected');
+  assert.equal(workspace.status, 403);
+  assert.equal(workspace.json.error, 'platform_owner_casework_only');
   const events = app.control.prepare("SELECT event, details_json FROM audit_log WHERE event='platform.contact_provider.selected'").all();
   assert.equal(events.length, 1);
   assert.deepEqual(JSON.parse(events[0].details_json), { channel: 'voice', providerId: 'bandwidth' });
@@ -184,13 +173,13 @@ test('platform owner uses a distinct direct-casework identity in an explicitly s
   assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM ai_provider_policy').get().n, 0);
   assert.equal(app.agencyDbs.get('synthetic-alt').prepare('SELECT COUNT(*) AS n FROM ai_provider_policy').get().n, 0);
   assert.equal(app.agencyDbs.get('synthetic-alt')
-    .prepare('SELECT COUNT(*) AS n FROM staff_users WHERE platform_owner_id IS NOT NULL').get().n, 0);
+    .prepare('SELECT COUNT(*) AS n FROM staff_users WHERE clerk_user_id=?').get(OWNER).n, 0);
 
   const second = await app.selectAgency('synthetic-demo', access.cookie);
   assert.equal((await app.call('/api/session', { as: second.cookie })).json.agencyId, 'synthetic-demo');
   assert.equal((await app.call('/api/cases', { as: second.cookie })).status, 200);
   const cleared = await app.call('/api/platform/agency-context', {
-    method: 'DELETE', body: {}, as: second.cookie,
+    method: 'DELETE', as: second.cookie,
   });
   assert.equal(cleared.status, 200);
   assert.match(cleared.headers.get('set-cookie'), /Max-Age=0/);
@@ -213,7 +202,7 @@ test('platform owners do not acquire agency administrator or invitation-sender p
   assert.equal((await app.call('/api/admin/staff-invitation-sender', { as: context.cookie })).status, 403);
   assert.equal((await app.call('/api/admin/ai-provider-settings', { as: context.cookie })).status, 403);
   assert.equal(app.agencyDbs.get('synthetic-alt')
-    .prepare('SELECT COUNT(*) AS n FROM staff_users WHERE platform_owner_id IS NOT NULL').get().n, 0);
+    .prepare('SELECT COUNT(*) AS n FROM staff_users WHERE clerk_user_id=?').get(OWNER).n, 0);
   assert.equal(app.platform.ownerForClerk(OWNER) !== null, true);
 });
 
@@ -247,7 +236,7 @@ test('platform owner casework is audited centrally and in the selected agency wi
     assert.equal(events.some((row) => JSON.parse(row.details_json).status === 200), true);
     assert.equal(events.some((row) => JSON.parse(row.details_json).caseId === targetId), true);
     const text = JSON.stringify(events);
-    assert.equal(text.includes(access.cookie.split('=')[1]), false);
+    assert.equal(text.includes('__Host-ivs_platform_agency'), false);
     assert.equal(text.includes(OWNER), false);
     assert.equal(text.includes('platform-owner:'), true);
   }

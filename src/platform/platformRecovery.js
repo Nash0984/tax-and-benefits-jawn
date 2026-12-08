@@ -64,7 +64,8 @@ function writePrivateExclusive(path, data) {
   chmodSync(path, 0o600);
 }
 function readOwnerFingerprint(db) {
-  const owner = db.prepare('SELECT id, clerk_id, created_at FROM platform_owner WHERE singleton=1').get();
+  const owner = db.prepare(`SELECT id, clerk_id, created_at FROM platform_owner_accounts
+    WHERE owner_type='initial' AND revoked_at IS NULL`).get();
   if (!owner) throw new Error('Establish the platform owner before setting up recovery.');
   return sha256(canonicalJson([owner.id, owner.clerk_id, owner.created_at]));
 }
@@ -300,9 +301,6 @@ function validateRestoredSnapshot(snapshotPath, expectedOwnerFingerprint, enviro
     }
     const setupCodesRevoked = Number(db.prepare('SELECT COUNT(*) AS count FROM platform_setup').get().count);
     db.prepare('DELETE FROM platform_setup').run();
-    const hasRetiredAccessTable = Boolean(db.prepare(`SELECT 1 FROM sqlite_master
-      WHERE type='table' AND name='platform_access'`).get());
-    if (hasRetiredAccessTable) db.exec('DROP TABLE platform_access');
     appendAudit(db, {
       actor: 'private platform operator',
       event: 'platform.recovery.restored',

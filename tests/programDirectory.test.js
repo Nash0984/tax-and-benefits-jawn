@@ -3,7 +3,6 @@ import { test } from 'node:test';
 import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../src/programs/programDirectory.js';
 import { listProgramFamilies } from '../src/programs/programFamilies.js';
 import { getResidentNextStep } from '../public/programs/jurisdiction.js';
-import { createSyntheticSubmissionSimulator, SYNTHETIC_ROUTE_FIXTURE_ID } from '../src/programs/syntheticSubmissionSimulator.js';
 
 test('program directory has unique records, safe links, and a reviewed source date', () => {
   const programs = listProgramDirectory();
@@ -32,7 +31,6 @@ test('program directory has unique records, safe links, and a reviewed source da
     }
   }
 });
-
 test('resident next steps are scoped to a jurisdiction listing and unavailable routes stay unavailable', () => {
   const programs = listProgramDirectory();
   const available = programs.filter((program) => program.workflowStatus !== 'source-review');
@@ -85,35 +83,4 @@ test('the 13 Philadelphia codes found in JAWN remain explicitly inventoried', ()
     'PHL_WAGE_TAX_REFUND',
     'PHL_WRAP',
   ]);
-});
-
-test('synthetic submission simulation is only a routing check and never claims a completed application', () => {
-  const simulator = createSyntheticSubmissionSimulator({
-    clock: () => new Date('2026-11-11T12:00:00.000Z'),
-    createReceiptId: () => 'SIM-test-receipt',
-  });
-  const programs = listProgramDirectory();
-  const result = simulator.run({ programId: 'phl-homestead', fixtureId: SYNTHETIC_ROUTE_FIXTURE_ID }, programs);
-
-  assert.equal(result.simulation, true);
-  assert.equal(result.receiptId, 'SIM-test-receipt');
-  assert.equal(result.status, 'simulated_route_only');
-  assert.equal(result.fullApplicationComplete, false);
-  assert.equal(result.applicationDataSent, false);
-  assert.equal(result.eligibilityDecision, 'not_evaluated');
-  assert.equal(result.simulatedAt, '2026-11-11T12:00:00.000Z');
-  assert.match(result.message, /authority receipt/i);
-});
-
-test('synthetic route simulation rejects arbitrary payloads and unverified source candidates', () => {
-  const simulator = createSyntheticSubmissionSimulator();
-  const programs = listProgramDirectory();
-  assert.throws(
-    () => simulator.run({ programId: 'phl-homestead', fixtureId: SYNTHETIC_ROUTE_FIXTURE_ID, householdIncome: 1000 }, programs),
-    { code: 'invalid_simulation_request' },
-  );
-  assert.throws(
-    () => simulator.run({ programId: 'phl-wrap-candidate', fixtureId: SYNTHETIC_ROUTE_FIXTURE_ID }, programs),
-    { code: 'program_source_unverified' },
-  );
 });

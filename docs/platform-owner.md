@@ -1,6 +1,6 @@
 # Audited platform owner
 
-This is a separate application role above agency ownership. Clerk supplies the verified identity; the private platform database, not Clerk metadata or browser input, grants the role. One owner may be established per installation.
+This is a separate application role from agency ownership. Clerk supplies the verified identity; the private platform database, not Clerk metadata or browser input, grants the role. The initial owner may add existing Clerk identities, up to three active owner accounts total.
 
 ## Claim the first owner
 
@@ -15,21 +15,21 @@ This is a separate application role above agency ownership. Clerk supplies the v
 
 The code is a credential. Never paste it into chat, source, a URL, or a shared terminal. Only its hash is stored. The HTTP application cannot issue setup codes. Public Clerk signup never grants ownership. An existing agency staff identity can claim platform ownership with the separate private code without replacing its existing account.
 
-Once claimed, setup closes. No agency API can disable, demote, transfer, or relink the platform owner. Clerk still controls authentication and account recovery; this role is not a bypass for a lost or disabled Clerk identity. There is deliberately no public ownership-transfer endpoint.
+Once claimed, setup closes. Only the initial owner can add or remove additional platform-owner accounts. Agency APIs cannot change the platform-owner roster. Clerk still controls authentication and account recovery; this role is not a bypass for a lost or disabled Clerk identity.
 
 ## Use the console
 
 The console opens on **Overview**. It checks that every agency data store answers, that a SNAP rule file covers today's date, and that Clerk staff sign-in is configured. It also lists agencies that have no agency owner yet, with the `node scripts/staff-admin.js setup-owner --agency <agency ID>` command to run in the private Shell. The Overview only reads; it changes no data and grants no access.
 
-The console lists configured agencies and their agency-owner setup status. Choose an agency and a listed operational reason to enter its workspace. Each grant:
+The console lists configured agencies and their agency-owner setup status. Select an agency to open its casework. The selection:
 
-- lasts **15 minutes**, without sliding renewal;
-- is bound to the verified platform-owner identity and the exact entry hostname;
-- uses a random, host-only, Secure, HttpOnly, SameSite=Strict cookie, with only a hash persisted;
-- is invalidated when access on that hostname is replaced or explicitly ended;
-- exposes the selected agency's normal staff/admin screens with a visible access banner.
+- is checked against the verified platform-owner identity and configured agency list;
+- uses a host-only, Secure, HttpOnly, SameSite=Strict cookie containing the selected agency identifier;
+- remains selected until the owner clears it or signs out;
+- opens casework under the distinct platform-owner identity, with a visible context banner;
+- does not create or modify an agency staff account or grant agency-administrator permissions.
 
-Console access does not require an active agency staff grant. The owner can return to the console and request access again after expiry. Agency/provider settings do not determine the global owner role.
+The agency identifier is context, not a credential. Every casework request rechecks the platform-owner identity, applies the selected agency's data boundary, and records the request in the platform and agency audit logs. The owner can clear the context from the banner or console. Agency/provider settings do not determine the global owner role.
 
 ### Contact-center provider preferences
 
@@ -39,15 +39,15 @@ These defaults are configuration preferences only. They do not add provider cred
 
 ## Isolation and accountability
 
-Ordinary staff, applicants, persons, and partners retain exact-host routing and separate SQLite/upload stores. The sole exception is a protected staff request carrying a server-validated platform access grant. Only that grant can select another configured agency on the current host. Public/applicant/person endpoints never use this override. An arbitrary agency ID, forwarded header, Clerk metadata claim, or stolen cookie from another identity cannot select a store.
+Ordinary staff, applicants, persons, and partners retain exact-host routing and separate agency stores. A platform owner can select a configured agency only for casework, and the server revalidates that context on every request. Public, applicant, person, and partner endpoints do not use the owner context. An arbitrary agency ID, forwarded header, Clerk metadata claim, or cookie without a verified owner identity cannot select a store.
 
-An agency-local internal membership gives existing services a stable numeric actor ID. It has no usable password or Clerk link, is hidden from routine grant listings and assignment choices, and cannot be edited, disabled, reset, promoted to agency owner, or linked through agency administration. It does not count as an available agency administrator for last-admin protection. Existing agency accounts and ownership remain unchanged.
+Platform owners do not have shadow rows in agency staff tables. Agency staff membership, assignments, owner status, invitations, and administrator permissions remain unchanged.
 
-Entries and protected request attempts/outcomes are hash-chain audited both centrally and in the selected agency. Events carry a stable platform-owner actor, access ID, agency, enumerated reason, request ID, route template, method, status, and numeric case/document targets where applicable—never setup codes, access tokens, raw query values, payloads, or Clerk IDs. Audit failure blocks elevated operations. Existing consent, program, decision, and agency-owner safety checks still apply: the role is not permission to evade statutory safeguards.
+Owner selection and casework requests are hash-chain audited centrally; casework requests are also recorded in the selected agency. Events carry the platform-owner actor, agency, request identifier, route template, method, status, and numeric case/document targets where applicable—never setup codes, raw query values, payloads, or Clerk IDs. Audit failure blocks owner casework. Existing consent, program, decision, and agency-owner safety checks still apply: the role is not permission to evade statutory safeguards.
 
 ## Data and operations
 
-`DATA_DIRECTORY/platform.db` holds only the pseudonymous Clerk binding, hashed credentials, temporary grants, and platform audit events. It uses file mode 0600 and remains outside source control. Household, income, and medical records remain in agency stores. The existing health check includes platform-store connectivity.
+`DATA_DIRECTORY/platform.db` holds the platform-owner roster, hashed setup proofs, rule-source and authority review state, provider preferences, and platform audit events. It uses file mode 0600 and remains outside source control. It does not contain agency case records. The health check includes platform-store connectivity.
 
 The platform store is separate from agency backups. It now has a dedicated encrypted and signed recovery package. Use a target-specific private profile, encryption/signing keys, and identity-realm label. Environment, installation ID, pinned owner fingerprint, and key fingerprints must all match; a human-readable realm label alone is not proof of an identity-provider environment.
 
@@ -82,7 +82,7 @@ node scripts/platform-owner.js recovery-restore \
 
 Use separate profiles and recovery keys for development, staging, and production. Never copy development recovery configuration into production. Keep the profile and key directory **independent from the backup**, on encrypted, access-restricted storage, with a separately stored profile/key copy for disaster recovery. Keep files mode 0600, the private-key directory mode 0700, and the passphrase separate from the keys. Do not check in, upload publicly, or print private keys, profile files, backup contents, owner IDs, or passphrases. The `.pbak` content is encrypted with AES-256-GCM and an RSA-OAEP wrapped random key, and signed with Ed25519. The private key files are separately passphrase-encrypted. Backups are written as new files, not overwritten.
 
-Backup creation uses `VACUUM INTO` to capture SQLite consistently, including committed WAL records, without copying the live database sidecars. Restore refuses unless `--confirm-stopped` is given. That flag is an operator confirmation; it cannot detect every process that may hold the store open, so stop the app and scheduled/background processes first. Restore verifies the signature, authenticated encryption, SQLite integrity, foreign keys, audit chain, environment/install/realm/key profile, and the pinned Clerk identity fingerprint before replacing only `DATA_DIRECTORY/platform.db` and its SQLite sidecars. If the target database is unreadable, `--accept-damaged-target` is additionally required. A readable store linked to a different owner is always rejected, even with that option. Restore appends an audit event and revokes all included access grants and unused setup codes. Agency databases/uploads are not copied or changed. Existing setup-owner/agency recovery commands are separate.
+Backup creation uses `VACUUM INTO` to capture SQLite consistently, including committed WAL records, without copying the live database sidecars. Restore refuses unless `--confirm-stopped` is given. That flag is an operator confirmation; it cannot detect every process that may hold the store open, so stop the app and scheduled/background processes first. Restore verifies the signature, authenticated encryption, SQLite integrity, foreign keys, audit chain, environment/install/realm/key profile, and the pinned Clerk identity fingerprint before replacing only `DATA_DIRECTORY/platform.db` and its SQLite sidecars. If the target database is unreadable, `--accept-damaged-target` is additionally required. A readable store linked to a different owner is always rejected, even with that option. Restore appends an audit event and removes unused setup proofs. Agency databases/uploads are not copied or changed. Existing setup-owner/agency recovery commands are separate.
 
 The target profile is created once and must not be overwritten. Retain it independently: after losing the app data directory, restore requires that profile and the encrypted-key recovery material. A recovery returns to the selected backup point; subsequent audit entries need their own retained copy if they must remain available. Nothing here publishes the app or authorizes handling real applicant data.
 
@@ -91,5 +91,6 @@ Before production, verify real Clerk sign-in/recovery and the appropriate MFA po
 ## Checks
 
 - `node --test tests/platformOwner.test.js`
+- `node --test tests/platformOwnerMigration.test.js` (owner roster migration, shadow-account retirement, and retained-history safeguards)
 - `node --test tests/platformRecovery.test.js` (isolated synthetic stores, including SQLite WAL, cross-environment rejection, tamper rejection, damaged-store safeguards, owner/audit restart, and agency isolation)
-- `node scripts/check-platform-owner-browser.js` (isolated synthetic stores and a test-only Clerk identity/SDK boundary; does not test live Clerk sign-in)
+- `node scripts/check-platform-owner-browser.js` (isolated stores and a test-only Clerk identity/SDK boundary; does not test live Clerk sign-in)

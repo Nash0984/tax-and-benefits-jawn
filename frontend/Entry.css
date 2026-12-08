@@ -147,6 +147,34 @@
   text-underline-offset: 3px;
 }
 
+.entry-agency-directory {
+  display: grid;
+  gap: .65rem;
+  list-style: none;
+  margin: .35rem 0 0;
+  padding: 0;
+}
+.entry-agency-directory-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem 0;
+  border-top: 1px solid var(--entry-line);
+}
+.entry-agency-directory-row > div {
+  display: grid;
+  gap: .2rem;
+  min-width: 0;
+}
+.entry-agency-directory-row strong { overflow-wrap: anywhere; }
+.entry-agency-directory-row span {
+  color: var(--entry-soft);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.entry-agency-directory-row button { flex: 0 0 auto; min-height: 2.75rem; }
+
 .entry-error {
   display: grid;
   justify-items: start;
@@ -164,6 +192,8 @@
   .entry-intro { padding: 1.25rem; }
   .entry-identity { align-items: flex-start; }
   .entry-choice-links { display: grid; gap: .8rem; }
+  .entry-agency-directory-row { align-items: stretch; flex-direction: column; }
+  .entry-agency-directory-row button { width: 100%; }
   .entry-task .button,
   .entry-agency-choice .button,
   .entry-resume .button { max-width: 100%; }

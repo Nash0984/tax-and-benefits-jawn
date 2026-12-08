@@ -22,11 +22,10 @@ export function createQcReleaseWorkflow({
 }) {
   let linking = false;
   const memberIsActive = db.prepare(`SELECT 1 FROM staff_users WHERE id=?
-    AND disabled_at IS NULL AND must_change_password=0 AND platform_owner_id IS NULL`);
+    AND disabled_at IS NULL AND must_change_password=0`);
   const agencyAdministrator = db.prepare("SELECT 1 FROM staff_users WHERE id=? AND role='admin'");
   const eligible = (user) => Boolean(user?.id && memberIsActive.get(user.id) && programAccess.canAccess(user, 'SNAP'));
-  const members = () => db.prepare(`SELECT id, display_name AS displayName FROM staff_users
-    WHERE platform_owner_id IS NULL ORDER BY display_name,id`).all();
+  const members = () => db.prepare('SELECT id, display_name AS displayName FROM staff_users ORDER BY display_name,id').all();
   const binding = () => corrections.sourceFor(source);
   const settings = () => {
     const row = db.prepare(`SELECT display_label AS label, paused, version

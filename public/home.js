@@ -8,7 +8,6 @@ const destinationChoice = document.getElementById('agency-destination');
 const continueButton = document.getElementById('agency-continue');
 const routeStatus = document.getElementById('agency-route-status');
 const routeGuidance = document.getElementById('agency-route-guidance');
-const previewNote = document.getElementById('agency-preview-note');
 const jurisdictionContext = document.getElementById('jurisdiction-context');
 const brandName = document.getElementById('home-brand-name');
 let entryData = null;
@@ -117,10 +116,7 @@ function selectedAgency() {
 }
 
 function canOpen(agency) {
-  return Boolean(agency && (
-    (entryData?.sharedPreview === true && agency.previewEntry === true)
-    || supportedAgencyUrl(agency.url)
-  ));
+  return Boolean(agency && supportedAgencyUrl(agency.url));
 }
 
 function updateAgencyControls() {
@@ -148,7 +144,7 @@ function renderAgencies(entry) {
   const agencies = Array.isArray(entry.agencies) ? entry.agencies : [];
   const available = agencies.filter((agency) =>
     typeof agency.agencyId === 'string' && /^[a-z0-9][a-z0-9-]{1,62}$/.test(agency.agencyId)
-    && canOpenForEntry(agency, entry));
+    && canOpenForEntry(agency));
   agencyChoice.replaceChildren(option('Select an agency or service area', ''));
   for (const agency of agencies) {
     const availableAgency = available.includes(agency);
@@ -161,16 +157,13 @@ function renderAgencies(entry) {
   updateAgencyControls();
   if (!available.length) {
     routeStatus.textContent = 'No agency website is configured here yet. You can still browse the public program directory.';
-  } else if (entry.sharedPreview) {
-    routeStatus.textContent = 'Select the agency that issued your access details. The records available at this address are for testing only.';
-    previewNote.hidden = false;
   } else {
     routeStatus.textContent = 'Choose the agency that provided your access details. Its website opens in this tab.';
   }
 }
 
-function canOpenForEntry(agency, entry) {
-  return (entry.sharedPreview === true && agency.previewEntry === true) || Boolean(supportedAgencyUrl(agency.url));
+function canOpenForEntry(agency) {
+  return Boolean(supportedAgencyUrl(agency.url));
 }
 
 async function openAgency(event) {
@@ -185,14 +178,6 @@ async function openAgency(event) {
   continueButton.disabled = true;
   routeStatus.textContent = 'Opening the selected agency…';
   try {
-    if (entryData.sharedPreview === true && agency.previewEntry === true) {
-      await getJson('/api/development/agency', {
-        method: 'POST',
-        body: JSON.stringify({ agencyId: agency.agencyId }),
-      });
-      window.location.assign(destination);
-      return;
-    }
     const base = supportedAgencyUrl(agency.url);
     if (!base) throw new Error('That agency website is not available.');
     const target = new URL(destination, base.origin);

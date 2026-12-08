@@ -48,7 +48,7 @@ describe('staff review queue and case ledger', () => {
   test('approving makes the record count and is written to the audit log', async () => {
     const result = await review('pantry-9', 'rec-a', { decision: 'approve', note: 'Matches the sign-in sheet.' });
     assert.equal(result.status, 200);
-    assert.equal(result.json.reviewedBy, 'Test Caseworker');
+    assert.equal(result.json.reviewedBy, 'staff:1');
     assert.equal((await months('2026-05', '2026-05')).json.months[0].status, 'met');
     const audit = app.db.prepare("SELECT details_json FROM audit_log WHERE event = 'partner.record_approved'").all();
     assert.equal(JSON.parse(audit[0].details_json).recordId, 'rec-a');

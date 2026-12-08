@@ -62,34 +62,12 @@ describe('caseworker API', () => {
       assert.equal(page.status, 200, path);
       assert.match(page.text, /id="page-title"/);
       assert.match(page.text, /family-filter/);
-      assert.match(page.text, /simulation-form/);
       assert.match(page.text, /Provide SNAP pay information/);
       assert.match(page.text, /State or service area/);
       assert.match(page.text, /Listings by state or service area/);
       assert.doesNotMatch(page.text, /SNAP income review/);
-      assert.match(page.text, /Technical route check/);
+      assert.doesNotMatch(page.text, /Technical route check|simulation-form|Run route check/);
     }
-  });
-
-  test('simulates only a no-data local routing check, never an authority submission', async () => {
-    const { status, json } = await app.call('/api/programs/simulate', {
-      method: 'POST',
-      anonymous: true,
-      body: { programId: 'phl-homestead', fixtureId: 'synthetic-route-test-v1' },
-    });
-    assert.equal(status, 200);
-    assert.equal(json.simulation, true);
-    assert.equal(json.programId, 'phl-homestead');
-    assert.equal(json.fullApplicationComplete, false);
-    assert.equal(json.applicationDataSent, false);
-    assert.equal(json.eligibilityDecision, 'not_evaluated');
-    const refused = await app.call('/api/programs/simulate', {
-      method: 'POST',
-      anonymous: true,
-      body: { programId: 'phl-wrap-candidate', fixtureId: 'synthetic-route-test-v1' },
-    });
-    assert.equal(refused.status, 409);
-    assert.equal(refused.json.error, 'program_source_unverified');
   });
 
   test('a ready case comes with a server-side calculation and the rule set it used', async () => {

@@ -31,6 +31,20 @@ async function fixture(t) {
   };
 }
 
+test('agency casework cannot be selected through a shared neutral-host session', async (t) => {
+  const f = await fixture(t);
+  const entry = await f.call('/api/entry');
+  assert.equal(Object.hasOwn(entry.json, 'sharedPreview'), false);
+  assert.equal(entry.json.agencies.some((agency) => Object.hasOwn(agency, 'previewEntry')), false);
+
+  const removedRoute = await f.call('/api/development/agency', {
+    method: 'POST', headers: { host: f.host }, body: { agencyId: 'synthetic-demo' },
+  });
+  assert.equal(removedRoute.status, 404);
+  assert.equal(removedRoute.headers['set-cookie'], undefined);
+  assert.equal((await f.call('/api/cases')).status, 403);
+});
+
 test('neutral entry is public, routes residents safely, and separates platform administrator from owner access', async (t) => {
   const f = await fixture(t);
   const home = await f.call('/');
@@ -145,7 +159,7 @@ test('fresh entry is neutral; query, cookies and forwarded hosts cannot select M
   assert.equal((await f.call('/api/session', { headers: { host: f.altHost } })).json.agencyId, 'synthetic-alt');
 });
 
-test('hosted preview does not publish agency URLs without verified hostnames', async (t) => {
+test('a neutral hosted origin does not publish agency URLs without verified hostnames', async (t) => {
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
@@ -228,11 +242,13 @@ test('neutral owner entry requires an explicit agency context without becoming a
   f.advance(60 * 60 * 1000);
   assert.equal((await f.call('/caseworker.html', { as: cookie })).status, 200, 'Agency context is not an expiring access grant');
   assert.equal((await f.call('/api/cases', { as: cookie })).status, 200);
-  assert.equal((await f.call('/api/platform/agency-context', { method: 'DELETE', body: {}, as: cookie })).status, 200);
-  assert.equal((await f.call('/caseworker.html', { as: cookie })).status, 303, 'Casework requires a selected agency after context is cleared');
-  assert.equal((await f.call('/api/cases', { as: cookie })).status, 409);
-  assert.equal((await f.call('/api/entry', { as: cookie })).json.resume, null);
-  assert.equal((await f.call('/api/session', { as: cookie })).json.agencyId, null);
+  const cleared = await f.call('/api/platform/agency-context', { method: 'DELETE', as: cookie });
+  assert.equal(cleared.status, 200);
+  const clearedCookie = cleared.headers.get('set-cookie').split(';')[0];
+  assert.equal((await f.call('/caseworker.html', { as: clearedCookie })).status, 303, 'Casework requires a selected agency after context is cleared');
+  assert.equal((await f.call('/api/cases', { as: clearedCookie })).status, 409);
+  assert.equal((await f.call('/api/entry', { as: clearedCookie })).json.resume, null);
+  assert.equal((await f.call('/api/session', { as: clearedCookie })).json.agencyId, null);
 });
 
 test('resident Clerk identity remains on the public root without staff or owner access', async (t) => {

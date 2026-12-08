@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
+import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
 import { SUPPORT_SCHEMA } from '../support/supportSchema.js';
 import { PARTNER_EVALUATION_SCHEMA } from '../rules/partnerEvaluationSchema.js';
 import { PARTNER_MEMBERSHIP_SCHEMA } from '../partners/partnerMembershipSchema.js';
@@ -616,8 +617,48 @@ function addStaffIdentityColumns(db) {
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_single_owner ON staff_users(is_owner) WHERE is_owner = 1');
   if (!staffColumns.includes('clerk_user_id')) db.exec('ALTER TABLE staff_users ADD COLUMN clerk_user_id TEXT');
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_clerk_identity ON staff_users(clerk_user_id) WHERE clerk_user_id IS NOT NULL');
-  if (!staffColumns.includes('platform_owner_id')) db.exec('ALTER TABLE staff_users ADD COLUMN platform_owner_id TEXT');
-  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_platform_identity ON staff_users(platform_owner_id) WHERE platform_owner_id IS NOT NULL');
+}
+
+function removePlatformOwnerShadowAccounts(db) {
+  const columns = new Set(db.prepare('PRAGMA table_info(staff_users)').all().map((column) => column.name));
+  if (!columns.has('platform_owner_id')) return;
+
+  const shadows = db.prepare('SELECT id, platform_owner_id FROM staff_users WHERE platform_owner_id IS NOT NULL ORDER BY id').all();
+  const ownerIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (shadows.some(({ platform_owner_id: ownerId }) => !ownerIdPattern.test(ownerId))) {
+    throw new Error('An obsolete platform-owner staff record has no valid owner identity; resolve it before removing the shadow-account schema.');
+  }
+  if (shadows.length && !verifyAuditLog(db).ok) {
+    throw new Error('The agency audit history must verify before obsolete platform-owner staff records can be retired.');
+  }
+
+  const removableReferences = new Set(['staff_sessions', 'staff_clerk_links', 'staff_program_assignments']);
+  const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all();
+  for (const { id } of shadows) {
+    for (const { name } of tables) {
+      const table = `"${name.replaceAll('"', '""')}"`;
+      for (const foreignKey of db.prepare(`PRAGMA foreign_key_list(${table})`).all()) {
+        if (foreignKey.table !== 'staff_users') continue;
+        const column = `"${foreignKey.from.replaceAll('"', '""')}"`;
+        const referenceCount = db.prepare(`SELECT COUNT(*) AS count FROM ${table} WHERE ${column}=?`).get(id).count;
+        if (referenceCount && !removableReferences.has(name)) {
+          throw new Error(`An obsolete platform-owner staff record is still referenced by ${name}; preserve its case history before upgrading.`);
+        }
+      }
+    }
+  }
+
+  withTransaction(db, () => {
+    for (const { id, platform_owner_id: ownerId } of shadows) {
+      db.prepare('DELETE FROM staff_users WHERE id=? AND platform_owner_id=?').run(id, ownerId);
+      appendAudit(db, {
+        actor: `platform-owner:${ownerId}`,
+        event: 'platform.agency_shadow_account.retired',
+        details: { legacyStaffUserId: id },
+      });
+    }
+    db.exec('DROP INDEX IF EXISTS staff_platform_identity; ALTER TABLE staff_users DROP COLUMN platform_owner_id;');
+  });
 }
 
 function addCodeRevocationAndEmailHashColumns(db) {
@@ -631,32 +672,38 @@ function addCodeRevocationAndEmailHashColumns(db) {
 
 export function openDatabase(path) {
   const db = new DatabaseSync(path);
-  db.exec('PRAGMA foreign_keys = ON');
-  if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
-  db.exec(SCHEMA_MIGRATIONS_TABLE);
-  db.exec(SCHEMA);
-  runOnce(db, '0001_case_household_size_range', migrateCaseHouseholdSizeRange);
-  db.exec(STAFF_PROGRAM_ACCESS_SCHEMA);
-  db.exec(SHARED_POLICY_TEST_SCHEMA);
-  db.exec(SUPPORT_SCHEMA);
-  db.exec(PARTNER_EVALUATION_SCHEMA);
-  db.exec(PARTNER_MEMBERSHIP_SCHEMA);
-  runOnce(db, '0002_program_case_schema', migrateProgramCaseSchema);
-  db.exec(QC_CORRECTION_SCHEMA);
-  runOnce(db, '0003_resident_case_link_schema', migrateResidentCaseLinkSchema);
-  runOnce(db, '0004_benefit_interview_schema', migrateBenefitInterviewSchema);
-  runOnce(db, '0005_partner_record_review_columns', addReviewColumns);
-  runOnce(db, '0006_partner_consent_expiry', addConsentExpiry);
-  runOnce(db, '0007_partner_consent_references', addPartnerConsentReferences);
-  runOnce(db, '0008_income_consent_provider_columns', addIncomeConsentProviderColumns);
-  runOnce(db, '0009_support_inbound_columns', addSupportInboundColumns);
-  runOnce(db, '0010_document_retention_columns', addDocumentRetentionColumns);
-  runOnce(db, '0011_staff_identity_columns', addStaffIdentityColumns);
-  runOnce(db, '0012_code_revocation_and_email_hash_columns', addCodeRevocationAndEmailHashColumns);
-  runOnce(db, '0013_partner_keys', migratePartnerKeySchema);
-  runOnce(db, '0014_partner_record_program', addPartnerRecordProgram);
-  runOnce(db, '0015_public_benefit_interview_schema', migratePublicBenefitInterviewSchema);
-  return db;
+  try {
+    db.exec('PRAGMA foreign_keys = ON');
+    if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
+    db.exec(SCHEMA_MIGRATIONS_TABLE);
+    db.exec(SCHEMA);
+    runOnce(db, '0001_case_household_size_range', migrateCaseHouseholdSizeRange);
+    db.exec(STAFF_PROGRAM_ACCESS_SCHEMA);
+    db.exec(SHARED_POLICY_TEST_SCHEMA);
+    db.exec(SUPPORT_SCHEMA);
+    db.exec(PARTNER_EVALUATION_SCHEMA);
+    db.exec(PARTNER_MEMBERSHIP_SCHEMA);
+    runOnce(db, '0002_program_case_schema', migrateProgramCaseSchema);
+    db.exec(QC_CORRECTION_SCHEMA);
+    runOnce(db, '0003_resident_case_link_schema', migrateResidentCaseLinkSchema);
+    runOnce(db, '0004_benefit_interview_schema', migrateBenefitInterviewSchema);
+    runOnce(db, '0005_partner_record_review_columns', addReviewColumns);
+    runOnce(db, '0006_partner_consent_expiry', addConsentExpiry);
+    runOnce(db, '0007_partner_consent_references', addPartnerConsentReferences);
+    runOnce(db, '0008_income_consent_provider_columns', addIncomeConsentProviderColumns);
+    runOnce(db, '0009_support_inbound_columns', addSupportInboundColumns);
+    runOnce(db, '0010_document_retention_columns', addDocumentRetentionColumns);
+    runOnce(db, '0011_staff_identity_columns', addStaffIdentityColumns);
+    runOnce(db, '0012_code_revocation_and_email_hash_columns', addCodeRevocationAndEmailHashColumns);
+    runOnce(db, '0013_partner_keys', migratePartnerKeySchema);
+    runOnce(db, '0014_partner_record_program', addPartnerRecordProgram);
+    runOnce(db, '0015_public_benefit_interview_schema', migratePublicBenefitInterviewSchema);
+    runOnce(db, '0016_remove_platform_owner_shadow_accounts', removePlatformOwnerShadowAccounts);
+    return db;
+  } catch (error) {
+    db.close();
+    throw error;
+  }
 }
 
 function migrateCaseHouseholdSizeRange(db) {

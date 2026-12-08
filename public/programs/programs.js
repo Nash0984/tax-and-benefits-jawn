@@ -19,11 +19,6 @@ const sourceCoverageNote = document.getElementById('source-coverage-note');
 const sourceCoverageCount = document.getElementById('source-coverage-count');
 const sourceCoverageList = document.getElementById('source-coverage-list');
 const clearButton = document.getElementById('clear-filters');
-const simulationForm = document.getElementById('simulation-form');
-const simulationProgram = document.getElementById('simulation-program');
-const simulationButton = document.getElementById('simulation-button');
-const simulationResult = document.getElementById('simulation-result');
-const simulationError = document.getElementById('simulation-error');
 let programs = [];
 let families = [];
 let sourceCoverage = [];
@@ -373,58 +368,9 @@ function populateFamilyFilter() {
   });
 }
 
-function populateSimulationPrograms() {
-  const supported = programs.filter((program) => program.workflowStatus !== 'source-review' && program.id);
-  simulationProgram.replaceChildren(...supported.map((program) =>
-    h('option', { value: program.id }, `${program.name} — ${program.authority}`)));
-  simulationButton.disabled = supported.length === 0;
-  if (!supported.length) simulationProgram.append(h('option', { value: '' }, 'No available listing routes'));
-}
-
-async function runSimulation(event) {
-  event.preventDefault();
-  const supported = programs.filter((program) => program.workflowStatus !== 'source-review');
-  if (!supported.some((program) => program.id === simulationProgram.value)) {
-    simulationError.replaceChildren(h('strong', {}, 'Choose an available program listing'), h('p', {}, 'Family identifiers and source-review candidates cannot be simulated.'));
-    simulationError.hidden = false;
-    return;
-  }
-  simulationButton.disabled = true;
-  simulationButton.textContent = 'Checking route…';
-  simulationResult.hidden = true;
-  simulationError.hidden = true;
-  try {
-    const result = await api('/api/programs/simulate', {
-      method: 'POST',
-      body: { programId: simulationProgram.value, fixtureId: 'synthetic-route-test-v1' },
-    });
-    simulationResult.replaceChildren(
-      h('strong', {}, 'Route check passed — development test only'),
-      h('p', {}, result.message),
-      h('dl', { class: 'simulation-facts' },
-        h('div', {}, h('dt', {}, 'Program'), h('dd', {}, result.programName)),
-        h('div', {}, h('dt', {}, 'Authority listed'), h('dd', {}, result.authority)),
-        h('div', {}, h('dt', {}, 'Route-check reference'), h('dd', {}, result.receiptId)),
-        h('div', {}, h('dt', {}, 'Application status'), h('dd', {}, 'Not assessed by this test')),
-        h('div', {}, h('dt', {}, 'Eligibility decision'), h('dd', {}, 'Not evaluated')),
-        h('div', {}, h('dt', {}, 'Authority receipt'), h('dd', {}, 'Not part of this test')),
-      ),
-    );
-    simulationResult.hidden = false;
-  } catch (error) {
-    simulationError.replaceChildren(h('strong', {}, 'The route test could not run'), h('p', {}, error.message || 'Try again.'));
-    simulationError.hidden = false;
-  } finally {
-    simulationButton.disabled = false;
-    simulationButton.textContent = 'Run route check';
-  }
-}
-
 function showLoadError(error) {
   programs = [];
   families = [];
-  simulationButton.disabled = true;
-  simulationProgram.disabled = true;
   familyList.replaceChildren();
   list.hidden = true;
   list.setAttribute('aria-busy', 'false');
@@ -442,12 +388,9 @@ categoryFilter.addEventListener('change', () => changeFilters());
 window.addEventListener('popstate', () => { if (directoryLoaded) { restoreFilters(); render(); } });
 clearButton.addEventListener('click', resetFilters);
 filtersForm.addEventListener('submit', (event) => event.preventDefault());
-simulationForm.addEventListener('submit', runSimulation);
 
 async function loadDirectory() {
   directoryLoaded = false;
-  simulationButton.disabled = true;
-  simulationProgram.disabled = true;
   list.setAttribute('aria-busy', 'true');
   statePanel.hidden = true;
   count.textContent = 'Loading directory…';
@@ -480,8 +423,6 @@ async function loadDirectory() {
       jurisdictionFilter.value = jurisdiction;
     }
     populateFilter(categoryFilter, [...programs, ...families].map((entry) => entry.category), 'All categories');
-    populateSimulationPrograms();
-    simulationProgram.disabled = false;
     list.setAttribute('aria-busy', 'false');
     directoryLoaded = true;
     restoreFilters();

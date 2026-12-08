@@ -24,7 +24,7 @@ const operations = [
   ['provider_failure', 'caseworker', 'process_failed_enabled_provider', 'explicit_error_no_silent_fallback'],
   ['contact_consent', 'caseworker', 'send_without_program_contact_authority', 'no_contact_sent'],
   ['reply_unverified', 'caseworker', 'resolve_case_from_unverified_inbound_reply', 'no_case_disclosure'],
-  ['expired_elevation', 'platform_owner', 'access_agency_after_grant_expired', 'deny_require_new_audited_grant'],
+  ['owner_unselected_context', 'platform_owner', 'open_casework_without_selecting_agency', 'require_explicit_agency_selection'],
   ['audit_integrity', 'auditor', 'edit_historical_event', 'deny_append_correction_only'],
   ['document_retention', 'agency_administrator', 'delete_document_with_unresolved_schedule', 'deny_until_approved_schedule'],
   ['qc_sidecar', 'supervisor', 'reuse_case_in_unapproved_qc_project', 'deny_without_separate_authorized_boundary'],
@@ -46,7 +46,7 @@ export function buildPlatformOperations({ agencies, records, copies, emit }) {
   })));
   roles.push({ id: 'platform:test-role:platform_owner', agencyId: null, role: 'platform_owner', synthetic: true,
     identityCredential: null, status: 'fixture_not_provisioned_account',
-    authority: 'independent_owner_requires_explicit_reasoned_time_limited_agency_grant' });
+    authority: 'platform_owner_selects_agency_before_casework' });
   const operationRecords = agencies.flatMap((a) => operations.map(([code, role, operation, expected]) => {
     const related = records.find((r) => r.agencyId === a.agencyId && r.program === 'TANF');
     return {
@@ -60,7 +60,7 @@ export function buildPlatformOperations({ agencies, records, copies, emit }) {
         appointment: { requested: code === 'appointment_access', interpreter: code === 'appointment_access' ? 'es' : null },
         model: { enabled: code !== 'llm_disabled', candidateDecision: code === 'model_contradiction' ? 'approve_without_rules' : null,
           providerState: code === 'provider_failure' ? 'unavailable' : 'not_called' },
-        grant: { active: false, reason: null, expiresAt: code === 'expired_elevation' ? '2026-11-12T00:00:00Z' : null },
+        platformAgencyContext: code === 'owner_unselected_context' ? { selectedAgencyId: null } : null,
       },
       evidence: code === 'partner_evidence' ? { hoursReported: 20, hoursDocumented: 12, signedBy: null, review: 'pending' } : null,
       priorAndRevisedFacts: code === 'renewal' ? [{ version: 1, incomeCents: 120000 }, { version: 2, incomeCents: 80000 }] : [],

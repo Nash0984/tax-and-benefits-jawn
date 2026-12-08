@@ -1,6 +1,5 @@
 import { AppError } from '../../errors.js';
 import { normalizeHostHeader } from '../agencyRouter.js';
-import { DEVELOPMENT_SCOPE_COOKIE } from '../developmentPreview.js';
 
 // Destinations come exclusively from exact configured hosts, never a returnTo,
 // forwarded host, or agency identifier supplied by the caller.
@@ -17,7 +16,7 @@ export function agencyEntryUrl(agency, request) {
 
 export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, workspacePreferences, platformIdentity,
   readJson, readCookie, sessionCookie, staffAuthMode, platformAgencyCookie, personCookie, applicantCookie, staffCookie,
-  sharedPreview = () => false, sharedPolicyPublisher = () => false }) {
+  sharedPolicyPublisher = () => false }) {
   publicRoute('GET', '/api/entry', async (_match, request) => {
     const identity = staffAuthMode === 'clerk' ? request.staffClerkId : null;
     const owner = Boolean(platformIdentity(request));
@@ -37,7 +36,6 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     return { status: 200, body: {
       staffAuthProvider: staffAuthMode, clerkSignedIn: Boolean(identity), isPlatformOwner: owner,
       canPublishSharedPolicy: owner || Boolean(identity && sharedPolicyPublisher(identity)),
-      sharedPreview: sharedPreview(request),
       currentAgencyId: runtimeForRequest()?.agencyId ?? null,
       membership: membership ? { role: membership.role, isOwner: Boolean(membership.isOwner) } : null,
       partnerMemberships,
@@ -60,7 +58,6 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
         displayName: item.agencyBranding?.get().agencyDisplayName ?? item.profile.displayName,
         stateCode: item.profile.stateCode,
         url: agencyEntryUrl(item, request),
-        previewEntry: sharedPreview(request) && item.profile.environment === 'synthetic',
       })),
     } };
   });
@@ -88,7 +85,7 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     runtime?.personAuth.signOut(readCookie(request, personCookie));
     runtime?.applicantAuth.signOut(readCookie(request, applicantCookie));
     return { status: 200, body: { signedOut: true }, headers: { 'set-cookie':
-      [staffCookie, personCookie, applicantCookie, platformAgencyCookie,
-        ...(sharedPreview(request) ? [DEVELOPMENT_SCOPE_COOKIE] : [])].map((name) => sessionCookie('', 0, name)) } };
+      [staffCookie, personCookie, applicantCookie, platformAgencyCookie]
+        .map((name) => sessionCookie('', 0, name)) } };
   });
 }
