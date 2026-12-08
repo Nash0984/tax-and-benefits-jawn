@@ -98,7 +98,7 @@ For a configured agency, pass its ID explicitly (for example `--agency synthetic
 
 ## Agency routing, storage and safety
 
-The first start seeds fictional cases into each configured synthetic agency's SQLite database. No agency is a startup default. Each configured agency uses a separate database and upload folder. The existing `data/app.db` stays assigned to `synthetic-demo`; other agencies use `data/agencies/<agencyId>/`. The entire `data/` folder is ignored by Git. Do not move or migrate the existing database as part of setup.
+Startup does not seed fictional cases. It reads the configured agency profiles and runtime settings, then opens local SQLite files and upload folders for those configured profiles. These are project-local files, not independently provisioned agency databases. The existing `data/app.db` is assigned to `synthetic-demo`; other profiles use `data/agencies/<agencyId>/app.db`. The entire `data/` folder is ignored by Git. No agency is selected as an implicit request default.
 
 See the [tentative PostgreSQL decision for client resident records](docs/engineering/2026-11-20-tentative-resident-storage-decision.md).
 
