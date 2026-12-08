@@ -33,6 +33,12 @@ description: Decisions for isolating synthetic agency records and assigning each
 
 **How to apply:** Keep agency authorization separate from program authority mapping. Preserve each program’s jurisdiction and rule layers when selecting a case workflow; never use a program mapping to widen staff or cross-agency access.
 
+**Rule:** Use one agency registry for real agency identities and their program/jurisdiction administrative relationships. The project has no clients yet. Agency names in authority material are not client records, and a future application workspace belongs on the same agency record rather than in a second registry.
+
+**Why:** The owner clarified that agency names are present through the jurisdictions and programs they administer, rejected searching for a separate signed-up-agency tag or splitting agencies into registry types, and stated that this new project must be built before it has clients.
+
+**How to apply:** Trace agency names and issuer/administrator roles through the relevant rule, jurisdiction, and authority records. Preserve those agency identities in the single registry; do not label them as clients, and attach any future application-workspace configuration to the same agency instead of creating a parallel list.
+
 **Rule:** Platform administrator and platform owner are distinct access levels; agency administrator is also a separate, agency-scoped role.
 
 **Why:** The user explicitly clarified that platform administrator and platform owner are not interchangeable and have very different permissions.
@@ -57,11 +63,11 @@ Legal and operational actor roles, including community-partner categories, are r
 
 **How to apply:** Bind remembered selections to the current authenticated identity and recheck authorization. Never carry the previous browser user's account into another person's session, infer authentication from a saved selection, or restore an expired owner elevation grant.
 
-Do not prepopulate fixed jurisdiction agencies, agency stores, startup accounts, or cases. The owner selected one isolated store per configured agency in a single registry; static profiles and local file copies are not agency onboarding.
+Do not recreate the removed example profiles, stores, startup accounts, or cases. Build the single agency registry from actual agency identities and program/jurisdiction relationships in the source material; do not infer agency existence or administration from whether an example store was provisioned.
 
 **Why:** The owner later directed removal of the preloaded agency profiles, their separate files, generated accounts/cases, and startup sample setup because they obscured the actual product state. This supersedes the earlier direction to keep at least ten jurisdiction-based sample agencies. The owner also corrected the framing when code only confirmed a previously established boundary.
 
-**How to apply:** Do not recreate those fixtures without renewed owner approval. Preserve correct agency and program access while implementing the single registry and isolated stores. Do not treat a profile count, local database file, or startup seed as customer onboarding or proof of working agency service. Treat documented boundary decisions as established context; source-code confirmation is verification, not a new discovery, and report it that way.
+**How to apply:** Do not recreate those fixtures without renewed owner approval. Preserve the agency identity and authority relationships in the single registry, while treating workspace/store provisioning as future configuration on that agency. Do not treat a profile count, local database file, or startup seed as proof of a client or working agency service. Treat documented boundary decisions as established context; source-code confirmation is verification, not a new discovery, and report it that way.
 
 Do not derive state categorical-income tables from rounded federal limits or assume state tables follow the October federal fiscal-year clock. Distinguish exact source effective dates from a conservative source-review boundary when an end date is unstated.
 
