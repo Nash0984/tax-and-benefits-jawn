@@ -5,21 +5,15 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { openDatabase } from '../src/database/openDatabase.js';
 
-function databasePath() {
-  return join(mkdtempSync(join(tmpdir(), 'database-bootstrap-')), 'agency.db');
-}
-
-test('one current database bootstrap creates the complete schema without migration history', (t) => {
+test('one current agency schema creates the complete tables without migration history', (t) => {
   const db = openDatabase(':memory:');
   t.after(() => db.close());
 
   const tables = new Set(db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(({ name }) => name));
-  assert.ok(tables.has('cases'));
-  assert.ok(tables.has('program_cases'));
-  assert.ok(tables.has('program_case_lifecycle_events'));
-  assert.ok(tables.has('resident_benefit_interviews'));
-  assert.ok(tables.has('public_benefit_interviews'));
-  assert.ok(tables.has('partner_keys'));
+  for (const table of [
+    'cases', 'program_cases', 'program_case_lifecycle_events', 'resident_benefit_interviews',
+    'public_benefit_interviews', 'partner_keys',
+  ]) assert.ok(tables.has(table), `missing current agency table: ${table}`);
   assert.ok(!tables.has('schema_migrations'));
 
   const fields = (table) => new Set(db.prepare(`PRAGMA table_info(${table})`).all().map(({ name }) => name));
@@ -30,10 +24,12 @@ test('one current database bootstrap creates the complete schema without migrati
   assert.ok(fields('resident_case_links').has('proof_method'));
   assert.ok(fields('resident_benefit_interviews').has('identity_proof_case_id'));
   assert.ok(fields('program_policy_tests').has('evidence_json'));
+  assert.ok(fields('program_policy_versions').has('reference_json'));
+  assert.ok(fields('rules_engine_runs').has('assistance_error_code'));
 });
 
-test('reopening applies the same idempotent schema and preserves development records', (t) => {
-  const directory = mkdtempSync(join(tmpdir(), 'database-bootstrap-data-'));
+test('reopening applies the same agency schema and preserves development records', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'database-initialization-data-'));
   const path = join(directory, 'agency.db');
   t.after(() => rmSync(directory, { recursive: true, force: true }));
 

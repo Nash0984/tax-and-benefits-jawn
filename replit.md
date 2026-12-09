@@ -101,7 +101,7 @@ Clerk's managed environment supplies its secret and publishable keys; never copy
 
 ## Post-merge setup
 
-`.replit` points to `scripts/post-merge.sh`. The hook checks Node's SQLite runtime, runs `npm ci`, builds the staff UI, and runs the isolated tests before workflow reconciliation. Generated `public/auth-build/` files are excluded from source; `npm start` regenerates them. The hook never resets, reseeds, moves, or relocates agency stores; additive schema initialization remains part of application startup.
+`.replit` points to `scripts/post-merge.sh`. The hook checks Node's SQLite runtime, runs `npm ci`, builds the staff UI, and runs the isolated tests before workflow reconciliation. Generated `public/auth-build/` files are excluded from source; `npm start` regenerates them. The hook never resets, reseeds, moves, or relocates agency stores. One central schema initializer applies the current platform or agency schema; domain services only use tables that initializer creates.
 
 See `docs/agency-isolation.md` for the storage and identity boundary and checks required before any production data or live integration is used. `docs/agency-tenancy.md` describes the current routing and staff account commands. Local stores and automated checks use fictional records only. The application does not submit public applications or partner evidence to an authority unless an explicitly approved integration is configured. Do not enter real personal information.
 
@@ -132,4 +132,4 @@ Run `node scripts/check-ai-provider-settings-browser.js` when Chromium is availa
 
 Platform ownership has its own encrypted recovery workflow, separate from `scripts/agency-recovery.js`; see `docs/platform-owner.md`. Run `node --test tests/platformRecovery.test.js` for its isolated WAL, tamper, environment, owner-restart, access-revocation, and agency-boundary checks.
 
-Run `node --test tests/platformOwnerMigration.test.js` for isolated owner-storage and agency shadow-account migrations. Run `node scripts/check-platform-owner-browser.js` for isolated platform-owner setup, agency context selection/clear, casework-only permissions, activity-history error/retry/empty states, labels, keyboard focus, and phone/tablet/desktop widths. Its test-only gateway supplies a verified Clerk identity boundary; live Clerk sign-in is not tested.
+Run `node --test tests/platformDatabaseInitialization.test.js` for the current platform schema and idempotent registry seed. Run `node scripts/check-platform-owner-browser.js` for isolated platform-owner setup, agency context selection/clear, casework-only permissions, activity-history error/retry/empty states, labels, keyboard focus, and phone/tablet/desktop widths. Its test-only gateway supplies a verified Clerk identity boundary; live Clerk sign-in is not tested.

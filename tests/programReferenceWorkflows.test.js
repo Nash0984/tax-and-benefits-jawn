@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DatabaseSync } from 'node:sqlite';
 import { openDatabase } from '../src/database/openDatabase.js';
+import { openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 import { PROGRAM_REFERENCES } from '../src/rules/programReferenceData.js';
 import { createProgramCaseService } from '../src/programs/programCaseService.js';
@@ -17,7 +17,7 @@ const energy = (jurisdiction, cents, size = 1) => ({
   [jurisdiction === 'md' ? 'grossMonthlyIncomeCents' : 'grossIncomeLast30DaysCents']: cents, programHouseholdSize: size,
 });
 function setup(t, { references } = {}) {
-  const platformDb = new DatabaseSync(':memory:');
+  const platformDb = openPlatformDatabase(':memory:');
   const referenceStore = createProgramReferenceStore(platformDb, { references });
   t.after(() => platformDb.close());
   function agency(state) {
@@ -222,7 +222,7 @@ test('the staff API runs and exposes the pinned reference', async (t) => {
 });
 
 test('staff can compare a newly applicable release, bind it explicitly, and recheck without rewriting the old decision', async (t) => {
-  const platformDb = new DatabaseSync(':memory:');
+  const platformDb = openPlatformDatabase(':memory:');
   t.after(() => platformDb.close());
   const original = PROGRAM_REFERENCES.find(({ id }) => id === 'liheap-md-fy27-v1');
   const otherReferences = PROGRAM_REFERENCES.filter(({ id }) => id !== original.id);
@@ -316,7 +316,7 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
 });
 
 test('staff queue filters on the saved case date, before the display limit, without exposing flags to other agencies or applicants', async (t) => {
-  const platformDb = new DatabaseSync(':memory:');
+  const platformDb = openPlatformDatabase(':memory:');
   t.after(() => platformDb.close());
   const published = (references) => createProgramReferenceStore(platformDb, { candidates: [], references });
   let release = published(PROGRAM_REFERENCES);
@@ -391,7 +391,7 @@ test('staff queue filters on the saved case date, before the display limit, with
 });
 
 test('bound case detail diagnoses each missing or overlapping reference at the saved date without a fallback or a write', async (t) => {
-  const platformDb = new DatabaseSync(':memory:');
+  const platformDb = openPlatformDatabase(':memory:');
   t.after(() => platformDb.close());
   const published = (references) => createProgramReferenceStore(platformDb, { candidates: [], references });
   let release = published(PROGRAM_REFERENCES);

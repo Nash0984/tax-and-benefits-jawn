@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
+import { openDatabase } from '../src/database/openDatabase.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
@@ -103,18 +103,18 @@ test('a selector release survives reopening the store, leaves another agency unc
   const dir = mkdtempSync(join(tmpdir(), 'program-reference-release-'));
   t.after(() => rmSync(dir, { force: true, recursive: true }));
   const path = join(dir, 'agency.sqlite');
-  const sharedDb = new DatabaseSync(':memory:');
-  const otherDb = new DatabaseSync(':memory:');
+  const sharedDb = openPlatformDatabase(':memory:');
+  const otherDb = openDatabase(':memory:');
   t.after(() => { sharedDb.close(); otherDb.close(); });
   const shared = createProgramReferenceStore(sharedDb, { candidates: [] });
   const previous = shared.reviewedReferences().find(({ id }) => id === 'liheap-md-fy27-v1');
   const scope = scopeForReference(previous);
   const records = shared.reviewedReferences().filter((row) => scopeForReference(row) === scope)
     .map((row) => row.id === previous.id ? { ...row, id: 'synthetic-reviewed-version', values: row.values.map((v) => v - 50) } : row);
-  const writeDb = new DatabaseSync(path);
+  const writeDb = openDatabase(path);
   try { createProgramReferenceReleaseJournal(writeDb, 'first-agency').record({ id: 'synthetic-release', scope, records }); }
   finally { writeDb.close(); }
-  const reopened = new DatabaseSync(path);
+  const reopened = openDatabase(path);
   t.after(() => reopened.close());
   const resolve = (store) => store.resolve(previous.program, templateSelector(previous), date);
   const local = withProgramReferenceReleases(shared, createProgramReferenceReleaseJournal(reopened, 'first-agency'));

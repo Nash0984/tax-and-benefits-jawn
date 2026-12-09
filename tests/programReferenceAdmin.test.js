@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
+import { openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
 import { createProgramReferenceReleaseJournal, scopeForReference } from '../src/rules/programReferenceReleaseJournal.js';
@@ -13,7 +13,7 @@ const suggestionsPath = '/api/program-reference-suggestions';
 const myGapsPath = `${suggestionsPath}/coverage-gap/mine`;
 
 test('program policy staff see exact agency references and administrators can preview date loss without publishing', async (t) => {
-  const platform = new DatabaseSync(':memory:');
+  const platform = openPlatformDatabase(':memory:');
   t.after(() => platform.close());
   const referenceStore = createProgramReferenceStore(platform, { candidates: [] });
   const app = await startTestServer({ multiAgency: true, programReferenceStore: referenceStore });
@@ -40,7 +40,7 @@ test('program policy staff see exact agency references and administrators can pr
 });
 
 test('caseworkers can report a rule concern, and only their agency administrator can mark it reviewed', async (t) => {
-  const platform = new DatabaseSync(':memory:');
+  const platform = openPlatformDatabase(':memory:');
   t.after(() => platform.close());
   const app = await startTestServer({ multiAgency: true, programReferenceStore: createProgramReferenceStore(platform, { candidates: [] }) });
   t.after(() => app.close());
@@ -81,7 +81,7 @@ test('caseworkers can report a rule concern, and only their agency administrator
 });
 
 test('staff report a fully withdrawn scope without case data or a publication, under the existing agency review permissions', async (t) => {
-  const platform = new DatabaseSync(':memory:');
+  const platform = openPlatformDatabase(':memory:');
   const store = createProgramReferenceStore(platform, { candidates: [] });
   const app = await startTestServer({ multiAgency: true, programReferenceStore: store, platformReferenceDb: platform });
   t.after(async () => { await app.close(); platform.close(); });

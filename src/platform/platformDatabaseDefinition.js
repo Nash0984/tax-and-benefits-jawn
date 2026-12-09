@@ -65,27 +65,18 @@ CREATE INDEX IF NOT EXISTS platform_rule_source_catalog_key
   ON platform_rule_source(catalog_key, commit_sha);
 `;
 
-export function bootstrapPlatformDatabase(db) {
-  db.exec('PRAGMA foreign_keys = ON; DROP TABLE IF EXISTS platform_schema_migrations; BEGIN IMMEDIATE');
-  try {
-    for (const schema of [
-      PLATFORM_CORE_SCHEMA,
-      PLATFORM_CONTACT_PROVIDER_SCHEMA,
-      PLATFORM_AUTHORITY_SCHEMA,
-      ADAPTIVE_INTERVIEW_DRAFT_SCHEMA,
-      WORKSPACE_PREFERENCES_SCHEMA,
-      PROGRAM_REFERENCE_STORE_SCHEMA,
-      PROGRAM_REFERENCE_RELEASE_SCHEMA,
-      PROGRAM_REFERENCE_PUBLISHER_SCHEMA,
-      PROGRAM_REFERENCE_SUGGESTION_SCHEMA,
-      registrySchema,
-      registrySeed,
-    ]) {
-      db.exec(schema);
-    }
-    db.exec('COMMIT');
-  } catch (error) {
-    db.exec('ROLLBACK');
-    throw error;
-  }
-}
+export const PLATFORM_DATABASE_DEFINITION = Object.freeze({
+  schema: Object.freeze([
+    PLATFORM_CORE_SCHEMA,
+    PLATFORM_CONTACT_PROVIDER_SCHEMA,
+    PLATFORM_AUTHORITY_SCHEMA,
+    ADAPTIVE_INTERVIEW_DRAFT_SCHEMA,
+    WORKSPACE_PREFERENCES_SCHEMA,
+    PROGRAM_REFERENCE_STORE_SCHEMA,
+    PROGRAM_REFERENCE_RELEASE_SCHEMA,
+    PROGRAM_REFERENCE_PUBLISHER_SCHEMA,
+    PROGRAM_REFERENCE_SUGGESTION_SCHEMA,
+    registrySchema,
+  ]),
+  seed: Object.freeze([registrySeed]),
+});

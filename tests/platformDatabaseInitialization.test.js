@@ -9,7 +9,7 @@ function tableNames(db) {
   return new Set(db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(({ name }) => name));
 }
 
-test('the platform database opens from one current schema and one idempotent registry seed', (t) => {
+test('the platform database uses one current schema and one idempotent registry seed', (t) => {
   const db = openPlatformDatabase(':memory:');
   t.after(() => db.close());
   const tables = tableNames(db);
@@ -28,7 +28,7 @@ test('the platform database opens from one current schema and one idempotent reg
 });
 
 test('reopening keeps platform-owned records and does not duplicate the agency baseline', (t) => {
-  const directory = mkdtempSync(join(tmpdir(), 'platform-bootstrap-'));
+  const directory = mkdtempSync(join(tmpdir(), 'platform-initialization-'));
   const path = join(directory, 'platform.db');
   t.after(() => rmSync(directory, { recursive: true, force: true }));
 

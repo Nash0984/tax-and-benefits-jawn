@@ -99,6 +99,7 @@ CREATE TABLE IF NOT EXISTS program_policy_versions (
   id TEXT PRIMARY KEY, agency_id TEXT NOT NULL, package_id TEXT NOT NULL, package_hash TEXT NOT NULL,
   label TEXT NOT NULL, effective_from TEXT NOT NULL, effective_to TEXT,
   parameters_json TEXT NOT NULL, citation TEXT NOT NULL, note TEXT NOT NULL, content_hash TEXT NOT NULL,
+  reference_json TEXT,
   status TEXT NOT NULL CHECK(status IN ('staged','tested','test_failed','active')),
   actor TEXT NOT NULL, created_at TEXT NOT NULL, activated_at TEXT
 );

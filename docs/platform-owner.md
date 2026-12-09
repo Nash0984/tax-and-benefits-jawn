@@ -91,6 +91,6 @@ Before production, verify real Clerk sign-in/recovery and the appropriate MFA po
 ## Checks
 
 - `node --test tests/platformOwner.test.js`
-- `node --test tests/platformOwnerMigration.test.js` (owner roster migration, shadow-account retirement, and retained-history safeguards)
+- `node --test tests/platformDatabaseInitialization.test.js` (current platform schema and idempotent registry seed)
 - `node --test tests/platformRecovery.test.js` (isolated synthetic stores, including SQLite WAL, cross-environment rejection, tamper rejection, damaged-store safeguards, owner/audit restart, and agency isolation)
 - `node scripts/check-platform-owner-browser.js` (isolated stores and a test-only Clerk identity/SDK boundary; does not test live Clerk sign-in)

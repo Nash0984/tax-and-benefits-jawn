@@ -9,7 +9,8 @@ import { createRuleSourceRegistry } from './ruleSourceRegistry.js';
 import { createContactCenterProviderSettings } from './contactCenterProviderSettings.js';
 import { createAgencyRegistry } from './agencyRegistry.js';
 import { createAdaptiveInterviewDraftService } from '../interviews/adaptiveInterviewDraftService.js';
-import { bootstrapPlatformDatabase } from './platformDatabaseBootstrap.js';
+import { PLATFORM_DATABASE_DEFINITION } from './platformDatabaseDefinition.js';
+import { initializeDatabase } from '../database/initializeDatabase.js';
 
 export const MAX_PLATFORM_OWNERS = 3;
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
@@ -31,7 +32,7 @@ export function openPlatformDatabase(path) {
       chmodSync(path, 0o600);
       db.exec('PRAGMA busy_timeout = 5000');
     }
-    bootstrapPlatformDatabase(db);
+    initializeDatabase(db, [...PLATFORM_DATABASE_DEFINITION.schema, ...PLATFORM_DATABASE_DEFINITION.seed]);
     if (path !== ':memory:') db.exec('PRAGMA journal_mode=WAL');
     return db;
   } catch (error) {

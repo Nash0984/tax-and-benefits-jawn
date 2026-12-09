@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
 import { createAiProviderRegistry } from '../src/ai/providerRegistry.js';
 import { createAiProviderSettings } from '../src/ai/providerSettings.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { openDatabase } from '../src/database/openDatabase.js';
+import { openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { createDocumentStore } from '../src/documents/documentStore.js';
 import { createProgramCaseService } from '../src/programs/programCaseService.js';
 import { evidenceHash } from '../src/rules/partnerEvaluationSnapshot.js';
@@ -57,7 +57,7 @@ function openCase(cases, date = policyDate) {
 const evaluate = (cases, view) => cases.evaluate(view.id, { version: view.version }, staff);
 
 async function withRelease(paths, references, verify) {
-  const platform = new DatabaseSync(paths.platform);
+  const platform = openPlatformDatabase(paths.platform);
   try {
     const referenceStore = createProgramReferenceStore(platform, { references, candidates: [] });
     const db = openDatabase(paths.agency);

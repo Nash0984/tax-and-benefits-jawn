@@ -19,6 +19,7 @@ import { AGENCY_INVITATION_SENDER_SCHEMA } from '../messaging/agencyInvitationSe
 import { VITA_PRACTICE_SCHEMA } from '../referrals/vitaPracticeService.js';
 import { VITA_REFERRAL_SENDER_SCHEMA } from '../referrals/jawnVitaReferralSender.js';
 import { IEE_VITA_REFERRAL_SCHEMA } from '../referrals/jawnIeeReferralReceiver.js';
+import { initializeDatabase } from './initializeDatabase.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS cases (
@@ -225,6 +226,7 @@ CREATE TABLE IF NOT EXISTS rules_engine_runs (
   llm_output_json TEXT,
   llm_output_hash TEXT,
   error_code TEXT,
+  assistance_error_code TEXT,
   started_at TEXT NOT NULL,
   completed_at TEXT
 );
@@ -527,31 +529,31 @@ CREATE TABLE IF NOT EXISTS audit_log (
 export function openDatabase(path) {
   const db = new DatabaseSync(path);
   try {
-    db.exec('PRAGMA foreign_keys = ON');
     if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
-    db.exec('DROP TABLE IF EXISTS schema_migrations');
-    db.exec(SCHEMA);
-    db.exec(STAFF_PROGRAM_ACCESS_SCHEMA);
-    db.exec(SHARED_POLICY_TEST_SCHEMA);
-    db.exec(SUPPORT_SCHEMA);
-    db.exec(PARTNER_EVALUATION_SCHEMA);
-    db.exec(PARTNER_MEMBERSHIP_SCHEMA);
-    db.exec(PROGRAM_CASE_SCHEMA);
-    db.exec(PARTNER_KEYS_SCHEMA);
-    db.exec(QC_CORRECTION_SCHEMA);
-    db.exec(RESIDENT_CASE_LINK_SCHEMA);
-    db.exec(RESIDENT_BENEFIT_INTERVIEW_SCHEMA);
-    db.exec(PUBLIC_BENEFIT_INTERVIEW_SCHEMA);
-    db.exec(PROGRAM_REFERENCE_STORE_SCHEMA);
-    db.exec(PROGRAM_REFERENCE_RELEASE_SCHEMA);
-    db.exec(PROGRAM_REFERENCE_PUBLISHER_SCHEMA);
-    db.exec(FEDERAL_SNAP_SCREENING_REFERENCE_SCHEMA);
-    db.exec(JURISDICTION_INCOME_SCHEMA);
-    db.exec(AGENCY_BRANDING_SCHEMA);
-    db.exec(AGENCY_INVITATION_SENDER_SCHEMA);
-    db.exec(VITA_PRACTICE_SCHEMA);
-    db.exec(VITA_REFERRAL_SENDER_SCHEMA);
-    db.exec(IEE_VITA_REFERRAL_SCHEMA);
+    initializeDatabase(db, [
+      SCHEMA,
+      STAFF_PROGRAM_ACCESS_SCHEMA,
+      SHARED_POLICY_TEST_SCHEMA,
+      SUPPORT_SCHEMA,
+      PARTNER_EVALUATION_SCHEMA,
+      PARTNER_MEMBERSHIP_SCHEMA,
+      PROGRAM_CASE_SCHEMA,
+      PARTNER_KEYS_SCHEMA,
+      QC_CORRECTION_SCHEMA,
+      RESIDENT_CASE_LINK_SCHEMA,
+      RESIDENT_BENEFIT_INTERVIEW_SCHEMA,
+      PUBLIC_BENEFIT_INTERVIEW_SCHEMA,
+      PROGRAM_REFERENCE_STORE_SCHEMA,
+      PROGRAM_REFERENCE_RELEASE_SCHEMA,
+      PROGRAM_REFERENCE_PUBLISHER_SCHEMA,
+      FEDERAL_SNAP_SCREENING_REFERENCE_SCHEMA,
+      JURISDICTION_INCOME_SCHEMA,
+      AGENCY_BRANDING_SCHEMA,
+      AGENCY_INVITATION_SENDER_SCHEMA,
+      VITA_PRACTICE_SCHEMA,
+      VITA_REFERRAL_SENDER_SCHEMA,
+      IEE_VITA_REFERRAL_SCHEMA,
+    ]);
     return db;
   } catch (error) {
     db.close();
