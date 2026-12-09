@@ -68,20 +68,21 @@ export function validateProgramReferences(references) {
   }
 }
 
+export const PROGRAM_REFERENCE_STORE_SCHEMA = `
+CREATE TABLE IF NOT EXISTS program_parameter_candidate_batches (
+  id TEXT PRIMARY KEY, content_hash TEXT NOT NULL, payload TEXT NOT NULL CHECK(json_valid(payload))
+) STRICT;
+CREATE TABLE IF NOT EXISTS verified_program_references (
+  id TEXT PRIMARY KEY, program TEXT NOT NULL, parameter TEXT NOT NULL, layer TEXT NOT NULL,
+  jurisdiction TEXT NOT NULL, basis TEXT NOT NULL, effective_from TEXT NOT NULL, effective_to TEXT NOT NULL,
+  content_hash TEXT NOT NULL, payload TEXT NOT NULL CHECK(json_valid(payload))
+) STRICT;
+CREATE INDEX IF NOT EXISTS verified_program_reference_scope ON verified_program_references
+  (program, parameter, layer, jurisdiction, basis, effective_from, effective_to);
+`;
+
 export function createProgramReferenceStore(db, { references = PROGRAM_REFERENCES, candidates = loadParameterCandidates() } = {}) {
   validateProgramReferences(references);
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS program_parameter_candidate_batches (
-      id TEXT PRIMARY KEY, content_hash TEXT NOT NULL, payload TEXT NOT NULL CHECK(json_valid(payload))
-    ) STRICT;
-    CREATE TABLE IF NOT EXISTS verified_program_references (
-      id TEXT PRIMARY KEY, program TEXT NOT NULL, parameter TEXT NOT NULL, layer TEXT NOT NULL,
-      jurisdiction TEXT NOT NULL, basis TEXT NOT NULL, effective_from TEXT NOT NULL, effective_to TEXT NOT NULL,
-      content_hash TEXT NOT NULL, payload TEXT NOT NULL CHECK(json_valid(payload))
-    ) STRICT;
-    CREATE INDEX IF NOT EXISTS verified_program_reference_scope ON verified_program_references
-      (program, parameter, layer, jurisdiction, basis, effective_from, effective_to);
-  `);
   const candidateById = db.prepare('SELECT content_hash, payload FROM program_parameter_candidate_batches WHERE id=?');
   const insertCandidates = db.prepare('INSERT INTO program_parameter_candidate_batches VALUES (?,?,?)');
   const byId = db.prepare('SELECT content_hash, payload FROM verified_program_references WHERE id=?');

@@ -3,10 +3,13 @@ import { AppError } from '../errors.js';
 
 // A preference is neither an identity nor a grant. Only the authenticated
 // identity boundary can address it; no user ID is accepted from an HTTP body.
+export const WORKSPACE_PREFERENCES_SCHEMA = `
+CREATE TABLE IF NOT EXISTS workspace_preferences (
+  subject_hash TEXT PRIMARY KEY, agency_id TEXT NOT NULL
+);
+`;
+
 export function createWorkspacePreferences({ db }) {
-  db.exec(`CREATE TABLE IF NOT EXISTS workspace_preferences (
-    subject_hash TEXT PRIMARY KEY, agency_id TEXT NOT NULL
-  )`);
   const subject = (clerkId) => {
     if (typeof clerkId !== 'string' || !/^user_[A-Za-z0-9]{1,100}$/.test(clerkId)) {
       throw new AppError(401, 'sign_in_required', 'Sign in to remember your agency.');

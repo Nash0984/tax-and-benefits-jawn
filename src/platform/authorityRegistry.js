@@ -33,6 +33,46 @@ const MAX_CELL_LENGTH = 20000;
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
 
+export const PLATFORM_AUTHORITY_SCHEMA = `
+CREATE TABLE IF NOT EXISTS platform_authority_snapshot (
+  source_file_id TEXT NOT NULL,
+  source_sha256 TEXT NOT NULL,
+  source_file_name TEXT NOT NULL,
+  source_modified_at TEXT NOT NULL,
+  imported_at TEXT NOT NULL,
+  record_count INTEGER NOT NULL,
+  PRIMARY KEY(source_file_id, source_sha256)
+);
+CREATE TABLE IF NOT EXISTS platform_authority_record (
+  id TEXT PRIMARY KEY,
+  source_record_key TEXT NOT NULL,
+  source_row INTEGER NOT NULL,
+  source_record_hash TEXT NOT NULL,
+  source_file_id TEXT NOT NULL,
+  source_file_name TEXT NOT NULL,
+  source_modified_at TEXT NOT NULL,
+  source_sha256 TEXT NOT NULL,
+  citation TEXT NOT NULL,
+  program TEXT NOT NULL,
+  jurisdiction TEXT NOT NULL,
+  topic TEXT NOT NULL,
+  status TEXT NOT NULL,
+  notes TEXT NOT NULL,
+  verification_tier TEXT NOT NULL,
+  primary_source_url TEXT NOT NULL,
+  url_verification_note TEXT NOT NULL,
+  baseline_relationship TEXT NOT NULL,
+  imported_at TEXT NOT NULL,
+  UNIQUE(source_file_id, source_sha256, source_row),
+  FOREIGN KEY(source_file_id, source_sha256)
+    REFERENCES platform_authority_snapshot(source_file_id, source_sha256)
+);
+CREATE INDEX IF NOT EXISTS platform_authority_record_order
+  ON platform_authority_record(source_file_id, source_row);
+CREATE INDEX IF NOT EXISTS platform_authority_record_program
+  ON platform_authority_record(program, jurisdiction);
+`;
+
 function parseCsv(text) {
   const rows = [];
   let row = [];
@@ -158,44 +198,6 @@ function mapRecord(row) {
 
 export function createAuthorityRegistry({ db, requireOwner, clock = () => new Date() }) {
   const now = () => clock().toISOString();
-  db.exec(`CREATE TABLE IF NOT EXISTS platform_authority_snapshot (
-      source_file_id TEXT NOT NULL,
-      source_sha256 TEXT NOT NULL,
-      source_file_name TEXT NOT NULL,
-      source_modified_at TEXT NOT NULL,
-      imported_at TEXT NOT NULL,
-      record_count INTEGER NOT NULL,
-      PRIMARY KEY(source_file_id, source_sha256)
-    );
-    CREATE TABLE IF NOT EXISTS platform_authority_record (
-      id TEXT PRIMARY KEY,
-      source_record_key TEXT NOT NULL,
-      source_row INTEGER NOT NULL,
-      source_record_hash TEXT NOT NULL,
-      source_file_id TEXT NOT NULL,
-      source_file_name TEXT NOT NULL,
-      source_modified_at TEXT NOT NULL,
-      source_sha256 TEXT NOT NULL,
-      citation TEXT NOT NULL,
-      program TEXT NOT NULL,
-      jurisdiction TEXT NOT NULL,
-      topic TEXT NOT NULL,
-      status TEXT NOT NULL,
-      notes TEXT NOT NULL,
-      verification_tier TEXT NOT NULL,
-      primary_source_url TEXT NOT NULL,
-      url_verification_note TEXT NOT NULL,
-      baseline_relationship TEXT NOT NULL,
-      imported_at TEXT NOT NULL,
-      UNIQUE(source_file_id, source_sha256, source_row),
-      FOREIGN KEY(source_file_id, source_sha256)
-        REFERENCES platform_authority_snapshot(source_file_id, source_sha256)
-    );
-    CREATE INDEX IF NOT EXISTS platform_authority_record_order
-      ON platform_authority_record(source_file_id, source_row);
-    CREATE INDEX IF NOT EXISTS platform_authority_record_program
-      ON platform_authority_record(program, jurisdiction);`);
-
   const importedAt = now();
   const insertedRows = withTransaction(db, () => {
     const prior = db.prepare(`SELECT record_count FROM platform_authority_snapshot

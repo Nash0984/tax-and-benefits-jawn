@@ -2,13 +2,10 @@ import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
 import { appendAudit } from '../audit/auditLog.js';
 import { CONTACT_CENTER_CHANNEL_IDS, CONTACT_CENTER_PROVIDERS } from '../messaging/contactCenterProviderCatalog.js';
-import { ensureContactCenterProviderSchema } from './contactCenterProviderSchema.js';
 
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
 
 export function createContactCenterProviderSettings({ db, requireOwner, clock = () => new Date() }) {
-  ensureContactCenterProviderSchema(db);
-
   function list(clerkId) {
     requireOwner(clerkId);
     const rows = db.prepare('SELECT channel_id AS channelId, provider_id AS providerId FROM platform_contact_provider_selection').all();

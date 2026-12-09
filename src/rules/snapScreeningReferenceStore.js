@@ -19,16 +19,20 @@ const digest = (value) => createHash('sha256').update(value).digest('hex');
 const VERSIONS = 'federal_snap_screening_reference_versions';
 const LEGACY = 'federal_snap_screening_references';
 
+export const FEDERAL_SNAP_SCREENING_REFERENCE_SCHEMA = `
+CREATE TABLE IF NOT EXISTS federal_snap_screening_reference_versions (
+  sequence INTEGER PRIMARY KEY,
+  id TEXT NOT NULL,
+  effective_from TEXT NOT NULL,
+  effective_to TEXT NOT NULL,
+  reference_json TEXT NOT NULL CHECK (json_valid(reference_json)),
+  reference_hash TEXT NOT NULL
+) STRICT;
+CREATE INDEX IF NOT EXISTS federal_snap_screening_reference_versions_id
+  ON federal_snap_screening_reference_versions(id, sequence DESC);
+`;
+
 export function createFederalSnapScreeningReferenceStore(db, packages = []) {
-  db.exec(`CREATE TABLE IF NOT EXISTS ${VERSIONS} (
-    sequence INTEGER PRIMARY KEY,
-    id TEXT NOT NULL,
-    effective_from TEXT NOT NULL,
-    effective_to TEXT NOT NULL,
-    reference_json TEXT NOT NULL CHECK (json_valid(reference_json)),
-    reference_hash TEXT NOT NULL
-  ) STRICT;
-  CREATE INDEX IF NOT EXISTS ${VERSIONS}_id ON ${VERSIONS}(id, sequence DESC);`);
   const legacy = db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(LEGACY);
   const latest = db.prepare(`SELECT * FROM ${VERSIONS} WHERE id = ? ORDER BY sequence DESC LIMIT 1`);
   const insert = db.prepare(`INSERT INTO ${VERSIONS}(id, effective_from, effective_to, reference_json, reference_hash)

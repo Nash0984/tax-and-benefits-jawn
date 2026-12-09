@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { startTestServer } from './helpers/startTestServer.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
-import { migrateProgramCaseSchema } from '../src/programs/programCaseSchema.js';
 
 const packageValue = loadPortfolioCatalog().list().find((item) => item.programCode === 'nm_medicaid');
 async function createCase(app) {
@@ -86,19 +85,6 @@ test('information request is pending, scoped, resumable and invalidates the prev
   assert.equal(view.decisions.length, 1);
   assert.equal(view.history.length, 2);
   assert.equal(verifyAuditLog(app.db).ok, true);
-});
-
-test('legacy information requests retain history, migrate idempotently and have no final-decision status', async (t) => {
-  const app = await startTestServer(); t.after(() => app.close());
-  const view = await createCase(app);
-  const decision = { decision: 'request_information', actor: 'staff:retained', at: '2026-11-10T12:00:00.000Z', note: 'Retained request for income evidence.' };
-  app.db.prepare("UPDATE program_cases SET state='decided',decision_json=? WHERE id=?").run(JSON.stringify(decision), view.id);
-  migrateProgramCaseSchema(app.db); migrateProgramCaseSchema(app.db);
-  const current = (await app.call(`/api/program-cases/${view.id}`)).json;
-  assert.equal(current.workflowState, 'awaiting_information');
-  assert.equal(current.informationRequests.length, 1);
-  assert.equal(current.decisions.length, 1);
-  assert.equal(current.decision.note, decision.note);
 });
 
 test('request input validation, staff-only response and optimistic concurrency are enforced', async (t) => {

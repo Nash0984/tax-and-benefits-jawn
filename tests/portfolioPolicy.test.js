@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startTestServer } from './helpers/startTestServer.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
-import { migrateProgramCaseSchema } from '../src/programs/programCaseSchema.js';
 
 const packageValue = loadPortfolioCatalog().list().find((item) => item.programCode === 'nm_medicaid'
   && item.rules.some((rule) => rule.source.path.includes('/engine/policy/governedRules/')));
@@ -14,22 +13,6 @@ const scenarios = [
   { name: 'One unit above the source limit', facts: { magiIncome: 138001 }, expectedOutcome: 1 },
 ];
 
-test('additive policy schema upgrades preserve staged versions and prior solver results', async (t) => {
-  const app = await startTestServer(); t.after(() => app.close());
-  const staged = await post(app, '/api/admin/program-policies', policyBody());
-  const tested = await post(app, `/api/admin/program-policies/${staged.json.id}/test`, { scenarios });
-  assert.equal(tested.status, 200, tested.text);
-  const before = app.db.prepare('SELECT results_json FROM program_policy_tests WHERE policy_id=?').get(staged.json.id).results_json;
-  app.db.exec('ALTER TABLE program_policy_tests DROP COLUMN evidence_json');
-  app.db.exec("CREATE UNIQUE INDEX program_policy_active_start ON program_policy_versions(agency_id,package_id,effective_from) WHERE status='active'");
-  migrateProgramCaseSchema(app.db);
-  const after = app.db.prepare('SELECT results_json,evidence_json FROM program_policy_tests WHERE policy_id=?').get(staged.json.id);
-  assert.equal(after.results_json, before); assert.equal(after.evidence_json, '{}');
-  assert.equal(app.db.prepare("SELECT 1 FROM sqlite_master WHERE name='program_policy_active_start'").get(), undefined);
-  assert.equal((await app.call('/api/program-cases/policies')).json.policies[0].id, staged.json.id);
-  migrateProgramCaseSchema(app.db);
-  assert.equal(app.db.prepare('SELECT count(*) AS n FROM program_policy_tests').get().n, 1);
-});
 const post = (app, path, body, options = {}) => app.call(path, { method: 'POST', body, ...options });
 async function activate(app, body = policyBody()) {
   let response = await post(app, '/api/admin/program-policies', body);

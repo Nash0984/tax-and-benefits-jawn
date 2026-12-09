@@ -10,34 +10,32 @@ import {
 // authorized source; tests load their fixture into an isolated store.
 const inactive = () => new AppError(409, 'vita_consent_not_active', 'This permission is no longer active. Review and give new permission to screen again.');
 
-export function initializeVitaStore(db) {
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS vita_test_returns (
-      tenant_id TEXT PRIMARY KEY,
-      tax_year INTEGER NOT NULL,
-      annual_income INTEGER NOT NULL,
-      household_size INTEGER NOT NULL,
-      children INTEGER NOT NULL
-    ) STRICT;
-    CREATE TABLE IF NOT EXISTS vita_test_screening_consents (
-      consent_id TEXT PRIMARY KEY,
-      tenant_id TEXT NOT NULL,
-      subject_key TEXT NOT NULL,
-      intake_session_id TEXT NOT NULL UNIQUE,
-      notice_version TEXT NOT NULL,
-      granted_at TEXT NOT NULL,
-      expires_at TEXT NOT NULL,
-      revoked_at TEXT,
-      issued_at TEXT,
-      tax_year INTEGER NOT NULL,
-      annual_income INTEGER NOT NULL,
-      household_size INTEGER NOT NULL,
-      children INTEGER NOT NULL
-    ) STRICT;
-    CREATE INDEX IF NOT EXISTS vita_test_screening_subject
-      ON vita_test_screening_consents (tenant_id, subject_key, granted_at);
-  `);
-}
+export const VITA_REFERRAL_SENDER_SCHEMA = `
+CREATE TABLE IF NOT EXISTS vita_test_returns (
+  tenant_id TEXT PRIMARY KEY,
+  tax_year INTEGER NOT NULL,
+  annual_income INTEGER NOT NULL,
+  household_size INTEGER NOT NULL,
+  children INTEGER NOT NULL
+) STRICT;
+CREATE TABLE IF NOT EXISTS vita_test_screening_consents (
+  consent_id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  subject_key TEXT NOT NULL,
+  intake_session_id TEXT NOT NULL UNIQUE,
+  notice_version TEXT NOT NULL,
+  granted_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  revoked_at TEXT,
+  issued_at TEXT,
+  tax_year INTEGER NOT NULL,
+  annual_income INTEGER NOT NULL,
+  household_size INTEGER NOT NULL,
+  children INTEGER NOT NULL
+) STRICT;
+CREATE INDEX IF NOT EXISTS vita_test_screening_subject
+  ON vita_test_screening_consents (tenant_id, subject_key, granted_at);
+`;
 
 export function createJawnVitaReferralSender({ db, tenantId, jurisdictionCode, secret, clock }) {
   const getSample = db.prepare('SELECT * FROM vita_test_returns WHERE tenant_id = ?');

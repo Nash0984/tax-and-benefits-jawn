@@ -4,7 +4,6 @@ import { withTransaction } from '../database/openDatabase.js';
 import { installedSharedRules } from '../rules/shared/release.js';
 import { hasAgencyPack } from '../interviews/agencyPackLoader.js';
 import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
-import { applyPlatformMigrations } from './platformMigrations.js';
 
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
 const ID = /^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i;
@@ -272,7 +271,6 @@ function rowToAgency(row, related) {
 }
 
 export function createAgencyRegistry({ db, requireOwner, clock = () => new Date() }) {
-  applyPlatformMigrations(db, clock);
   const now = () => clock().toISOString();
   const today = () => now().slice(0, 10);
 

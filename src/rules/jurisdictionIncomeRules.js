@@ -60,15 +60,18 @@ export function grossMonthlyIncomeLimitForSize(snapshot, householdSize) {
 }
 
 /** Public policy data, isolated with its agency; no applicant or contact data is stored here. */
+export const JURISDICTION_INCOME_SCHEMA = `
+CREATE TABLE IF NOT EXISTS jurisdiction_income_sources (
+  agency_id TEXT NOT NULL, snapshot_id TEXT NOT NULL, snapshot_hash TEXT NOT NULL,
+  snapshot_json TEXT NOT NULL, loaded_at TEXT NOT NULL,
+  PRIMARY KEY (agency_id, snapshot_id)
+);
+`;
+
 export function createJurisdictionIncomeRules({ db, agencyId, stateCode, sourcePack, clock = () => new Date() }) {
   validateJurisdictionIncomeSources(sourcePack);
   const snapshots = sourcePack.snapshots.filter((rule) => sameCode(rule.stateCode, stateCode));
   if (!snapshots.length) throw new TypeError(`No jurisdiction income sources are configured for ${stateCode}.`);
-  db.exec(`CREATE TABLE IF NOT EXISTS jurisdiction_income_sources (
-    agency_id TEXT NOT NULL, snapshot_id TEXT NOT NULL, snapshot_hash TEXT NOT NULL,
-    snapshot_json TEXT NOT NULL, loaded_at TEXT NOT NULL,
-    PRIMARY KEY (agency_id, snapshot_id)
-  )`);
   withTransaction(db, () => { for (const snapshot of snapshots) {
     const record = { ...snapshot, reviewedOn: sourcePack.reviewedOn, scope: sourcePack.scope, federalSources: sourcePack.federalSources };
     const json = canonicalJson(record);

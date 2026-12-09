@@ -1,5 +1,5 @@
 import { AppError } from '../errors.js';
-import { createJawnVitaReferralSender, initializeVitaStore } from './jawnVitaReferralSender.js';
+import { createJawnVitaReferralSender } from './jawnVitaReferralSender.js';
 import { createJawnIeeReferralReceiver } from './jawnIeeReferralReceiver.js';
 import { NOTICE_VERSION } from './vitaReferralContract.js';
 
@@ -7,7 +7,6 @@ export function createResidentVitaScreening({
   db, sourceDb, tenantId, jurisdictionCode, secret, clock, residentAccounts, screen,
 }) {
   if (db === sourceDb) throw new TypeError('VITA and IEE must use separate stores.');
-  initializeVitaStore(sourceDb);
   const sender = createJawnVitaReferralSender({ db: sourceDb, tenantId, jurisdictionCode, secret, clock });
   const receiver = createJawnIeeReferralReceiver({
     db, tenantId, jurisdictionCode, secret, clock, verifyConsent: sender.consentIsActive, screen,

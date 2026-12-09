@@ -5,17 +5,18 @@ import { CONTRACT_ID, SOURCE, VALIDITY_MS, authenticReferral, digest, parseRefer
 
 // Adapted from jawn_iee's vitaBenefitReferralBoundary.routes.ts: the exact
 // signed bytes and scoped referral ID govern reuse, not the transport nonce.
+export const IEE_VITA_REFERRAL_SCHEMA = `
+CREATE TABLE IF NOT EXISTS iee_vita_test_referrals (
+  tenant_id TEXT NOT NULL,
+  referral_id TEXT NOT NULL,
+  payload_digest TEXT NOT NULL,
+  screening_json TEXT NOT NULL CHECK (json_valid(screening_json)),
+  accepted_at TEXT NOT NULL,
+  PRIMARY KEY (tenant_id, referral_id)
+) STRICT;
+`;
+
 export function createJawnIeeReferralReceiver({ db, tenantId, jurisdictionCode, secret, clock, verifyConsent, screen }) {
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS iee_vita_test_referrals (
-      tenant_id TEXT NOT NULL,
-      referral_id TEXT NOT NULL,
-      payload_digest TEXT NOT NULL,
-      screening_json TEXT NOT NULL CHECK (json_valid(screening_json)),
-      accepted_at TEXT NOT NULL,
-      PRIMARY KEY (tenant_id, referral_id)
-    ) STRICT;
-  `);
   const find = db.prepare(`SELECT payload_digest, screening_json FROM iee_vita_test_referrals
     WHERE tenant_id = ? AND referral_id = ?`);
   return Object.freeze({

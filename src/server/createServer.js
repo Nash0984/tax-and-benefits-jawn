@@ -22,7 +22,6 @@ import { registerProgramReferencePublicationRoutes } from './routes/programRefer
 import { createProgramReferenceReleaseJournal, withProgramReferenceReleases } from '../rules/programReferenceReleaseJournal.js';
 import { createProgramReferencePublisherGrants } from '../rules/programReferencePublisherGrants.js';
 import { programReferenceSuggestions } from '../rules/programReferenceSuggestions.js';
-import { PROGRAM_REFERENCE_SUGGESTION_SCHEMA } from '../programs/programCaseSchema.js';
 import { registerQcCorrectionRoutes } from './routes/qcCorrectionRoutes.js';
 import { registerQcReleaseRoutes } from './routes/qcReleaseRoutes.js';
 import { createQcCorrectionService } from '../eligibility/qcCorrectionService.js';
@@ -240,7 +239,6 @@ export function createServer({
     ? createProgramReferenceReleaseJournal(platformReferenceDb, 'shared') : null;
   const platformReferenceGrants = platformReferenceDb
     ? createProgramReferencePublisherGrants(platformReferenceDb, 'shared', clock) : null;
-  if (platformReferenceDb) platformReferenceDb.exec(PROGRAM_REFERENCE_SUGGESTION_SCHEMA);
   const platformSuggestionQueue = platformReferenceDb
     ? programReferenceSuggestions({ db: platformReferenceDb, agencyId: 'shared', clock, shared: true }) : null;
   const sharedReferences = withProgramReferenceReleases(programReferenceStore, platformReferenceJournal);

@@ -13,35 +13,36 @@ const taxRecord = (row) => ({
   taxYear: row.tax_year, annualIncome: row.annual_income, householdSize: row.household_size, children: row.children,
 });
 
+export const VITA_PRACTICE_SCHEMA = `
+CREATE TABLE IF NOT EXISTS vita_practice_cases (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  owner_key TEXT NOT NULL,
+  mode TEXT NOT NULL CHECK (mode IN ('assisted', 'self')),
+  phase TEXT NOT NULL,
+  revision INTEGER NOT NULL,
+  tax_year INTEGER NOT NULL,
+  annual_income INTEGER NOT NULL,
+  household_size INTEGER NOT NULL,
+  children INTEGER NOT NULL,
+  prepared_by TEXT,
+  updated_at TEXT NOT NULL,
+  UNIQUE (tenant_id, owner_key, mode)
+) STRICT;
+CREATE TABLE IF NOT EXISTS vita_practice_notices (
+  case_id TEXT NOT NULL REFERENCES vita_practice_cases(id),
+  revision INTEGER NOT NULL,
+  action TEXT NOT NULL,
+  actor_key TEXT NOT NULL,
+  notice_version TEXT NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (case_id, revision)
+) STRICT;
+`;
+
 export function createVitaPracticeService({ sourceDb, tenantId, jurisdictionCode, clock, agencyName, resolveRole }) {
-  sourceDb.exec(`
-    CREATE TABLE IF NOT EXISTS vita_practice_cases (
-      id TEXT PRIMARY KEY,
-      tenant_id TEXT NOT NULL,
-      owner_key TEXT NOT NULL,
-      mode TEXT NOT NULL CHECK (mode IN ('assisted', 'self')),
-      phase TEXT NOT NULL,
-      revision INTEGER NOT NULL,
-      tax_year INTEGER NOT NULL,
-      annual_income INTEGER NOT NULL,
-      household_size INTEGER NOT NULL,
-      children INTEGER NOT NULL,
-      prepared_by TEXT,
-      updated_at TEXT NOT NULL,
-      UNIQUE (tenant_id, owner_key, mode)
-    ) STRICT;
-    CREATE TABLE IF NOT EXISTS vita_practice_notices (
-      case_id TEXT NOT NULL REFERENCES vita_practice_cases(id),
-      revision INTEGER NOT NULL,
-      action TEXT NOT NULL,
-      actor_key TEXT NOT NULL,
-      notice_version TEXT NOT NULL,
-      title TEXT NOT NULL,
-      body TEXT NOT NULL,
-      created_at TEXT NOT NULL,
-      PRIMARY KEY (case_id, revision)
-    ) STRICT;
-  `);
   const byId = sourceDb.prepare('SELECT * FROM vita_practice_cases WHERE tenant_id = ? AND id = ?');
   const byMode = sourceDb.prepare('SELECT * FROM vita_practice_cases WHERE tenant_id = ? AND owner_key = ? AND mode = ?');
   const allOwned = sourceDb.prepare('SELECT * FROM vita_practice_cases WHERE tenant_id = ? AND owner_key = ? ORDER BY updated_at DESC, id');

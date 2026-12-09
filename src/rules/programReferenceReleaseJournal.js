@@ -4,15 +4,16 @@ import { programReferenceSelector, validateProgramReferences, validPolicyDate } 
 export const referenceScopeKey = (program, selector) => JSON.stringify(programReferenceSelector(program, selector));
 export const scopeForReference = (row) => referenceScopeKey(row.program, row);
 
+export const PROGRAM_REFERENCE_RELEASE_SCHEMA = `
+CREATE TABLE IF NOT EXISTS program_reference_releases (
+  sequence INTEGER PRIMARY KEY, namespace TEXT NOT NULL, scope TEXT NOT NULL,
+  release_id TEXT NOT NULL UNIQUE, payload TEXT NOT NULL CHECK(json_valid(payload)), content_hash TEXT NOT NULL
+) STRICT;
+CREATE INDEX IF NOT EXISTS program_reference_release_scope
+  ON program_reference_releases(namespace, scope, sequence DESC);
+`;
+
 export function createProgramReferenceReleaseJournal(db, namespace) {
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS program_reference_releases (
-      sequence INTEGER PRIMARY KEY, namespace TEXT NOT NULL, scope TEXT NOT NULL,
-      release_id TEXT NOT NULL UNIQUE, payload TEXT NOT NULL CHECK(json_valid(payload)), content_hash TEXT NOT NULL
-    ) STRICT;
-    CREATE INDEX IF NOT EXISTS program_reference_release_scope
-      ON program_reference_releases(namespace, scope, sequence DESC);
-  `);
   const latest = db.prepare(`SELECT scope, release_id, payload, content_hash FROM program_reference_releases
     WHERE namespace=? AND scope=? ORDER BY sequence DESC LIMIT 1`);
   const inventory = db.prepare(`SELECT scope, release_id, payload, content_hash FROM program_reference_releases

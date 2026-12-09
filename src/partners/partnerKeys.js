@@ -10,33 +10,21 @@ export function keyFingerprint(publicKeyPem) {
   return createHash('sha256').update(der).digest('hex');
 }
 
-// Gives every partner registered before keys had their own table one active key, taken from the partner row.
-export function migratePartnerKeySchema(db) {
-  db.exec(`CREATE TABLE IF NOT EXISTS partner_keys (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    partner_id TEXT NOT NULL REFERENCES partners (id),
-    public_key_pem TEXT NOT NULL,
-    fingerprint TEXT NOT NULL,
-    status TEXT NOT NULL CHECK (status IN ('active', 'revoked')),
-    added_at TEXT NOT NULL,
-    added_by TEXT NOT NULL,
-    revoked_at TEXT,
-    revoked_by TEXT,
-    revoked_reason TEXT,
-    UNIQUE (partner_id, fingerprint)
-  )`);
-  const insert = db.prepare(`INSERT OR IGNORE INTO partner_keys (partner_id, public_key_pem, fingerprint, status, added_at, added_by)
-    VALUES (?, ?, ?, 'active', ?, 'migration')`);
-  for (const partner of db.prepare('SELECT id, public_key_pem, registered_at FROM partners').all()) {
-    let fingerprint;
-    try {
-      fingerprint = keyFingerprint(partner.public_key_pem);
-    } catch {
-      continue; // A partner row that holds no readable key gets no key row, and its signatures never verify.
-    }
-    insert.run(partner.id, partner.public_key_pem, fingerprint, partner.registered_at);
-  }
-}
+export const PARTNER_KEYS_SCHEMA = `
+CREATE TABLE IF NOT EXISTS partner_keys (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  partner_id TEXT NOT NULL REFERENCES partners (id),
+  public_key_pem TEXT NOT NULL,
+  fingerprint TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('active', 'revoked')),
+  added_at TEXT NOT NULL,
+  added_by TEXT NOT NULL,
+  revoked_at TEXT,
+  revoked_by TEXT,
+  revoked_reason TEXT,
+  UNIQUE (partner_id, fingerprint)
+);
+`;
 
 // True when the signature matches the record under any active key of the partner. A partner that has
 // key rows only ever verifies against them, so revoking every key stops the partner. A partner row

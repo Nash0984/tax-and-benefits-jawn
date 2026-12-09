@@ -40,19 +40,20 @@ export function senderMatchesBrand(identity, branding) {
   return Boolean(branding) && (branding.mode !== 'white' || !SENDER_FIELDS.some((field) => PLATFORM_BRAND.test(identity[field])));
 }
 
+export const AGENCY_INVITATION_SENDER_SCHEMA = `
+CREATE TABLE IF NOT EXISTS agency_invitation_sender (
+  agency_id TEXT PRIMARY KEY,
+  version INTEGER NOT NULL CHECK (version >= 1),
+  display_name TEXT NOT NULL,
+  from_email TEXT NOT NULL,
+  reply_to TEXT NOT NULL,
+  approved_by INTEGER REFERENCES staff_users(id),
+  approved_at TEXT,
+  CHECK ((approved_by IS NULL) = (approved_at IS NULL))
+);
+`;
+
 export function createAgencyInvitationSender({ db, agencyId, clock }) {
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS agency_invitation_sender (
-      agency_id TEXT PRIMARY KEY,
-      version INTEGER NOT NULL CHECK (version >= 1),
-      display_name TEXT NOT NULL,
-      from_email TEXT NOT NULL,
-      reply_to TEXT NOT NULL,
-      approved_by INTEGER REFERENCES staff_users(id),
-      approved_at TEXT,
-      CHECK ((approved_by IS NULL) = (approved_at IS NULL))
-    )
-  `);
   const select = db.prepare('SELECT * FROM agency_invitation_sender WHERE agency_id = ?');
   const read = () => {
     const row = select.get(agencyId);

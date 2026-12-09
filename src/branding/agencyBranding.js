@@ -106,21 +106,21 @@ function revisionSummary(row) {
   };
 }
 
+export const AGENCY_BRANDING_SCHEMA = `
+CREATE TABLE IF NOT EXISTS agency_branding_versions (
+  agency_id TEXT NOT NULL,
+  version INTEGER NOT NULL CHECK (version >= 1),
+  identity_json TEXT NOT NULL CHECK (length(identity_json) <= 65536),
+  created_at TEXT NOT NULL,
+  created_by TEXT NOT NULL,
+  PRIMARY KEY (agency_id, version)
+);
+`;
+
 export function createAgencyBranding({ db, agencyId, agencyDisplayName, branding, clock = () => new Date() }) {
   if (!db || typeof agencyId !== 'string' || !agencyDisplayName || !branding) {
     throw new TypeError('Agency branding needs its own database, agency ID, name, and theme.');
   }
-
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS agency_branding_versions (
-      agency_id TEXT NOT NULL,
-      version INTEGER NOT NULL CHECK (version >= 1),
-      identity_json TEXT NOT NULL CHECK (length(identity_json) <= 65536),
-      created_at TEXT NOT NULL,
-      created_by TEXT NOT NULL,
-      PRIMARY KEY (agency_id, version)
-    );
-  `);
 
   const now = () => clock().toISOString();
   const currentRow = () => db.prepare(`

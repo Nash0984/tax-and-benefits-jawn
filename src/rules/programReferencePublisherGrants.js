@@ -4,13 +4,14 @@ import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
 import { evidenceHash } from './partnerEvaluationSnapshot.js';
 
+export const PROGRAM_REFERENCE_PUBLISHER_SCHEMA = `
+CREATE TABLE IF NOT EXISTS program_reference_publishers (
+  id TEXT PRIMARY KEY, namespace TEXT NOT NULL, principal_hash TEXT NOT NULL, label TEXT NOT NULL,
+  revoked_at TEXT, UNIQUE(namespace, principal_hash)
+) STRICT;
+`;
+
 export function createProgramReferencePublisherGrants(db, namespace, clock) {
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS program_reference_publishers (
-      id TEXT PRIMARY KEY, namespace TEXT NOT NULL, principal_hash TEXT NOT NULL, label TEXT NOT NULL,
-      revoked_at TEXT, UNIQUE(namespace, principal_hash)
-    ) STRICT;
-  `);
   const active = db.prepare(`SELECT id FROM program_reference_publishers
     WHERE namespace=? AND principal_hash=? AND revoked_at IS NULL`);
   const enable = db.prepare(`INSERT INTO program_reference_publishers (id,namespace,principal_hash,label)

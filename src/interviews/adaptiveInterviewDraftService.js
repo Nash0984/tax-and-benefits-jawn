@@ -12,28 +12,28 @@ const ALLOWED_SAVE_KEYS = new Set(['selectedPrograms', 'answers', 'step', 'versi
 const hashToken = (token) => createHash('sha256').update(token).digest('hex');
 const isValidToken = (token) => typeof token === 'string' && TOKEN_PATTERN.test(token);
 
-export function ensureAdaptiveInterviewDraftSchema(db) {
-  db.exec(`CREATE TABLE IF NOT EXISTS adaptive_interview_drafts (
-    id TEXT PRIMARY KEY,
-    token_hash TEXT NOT NULL,
-    scope_key TEXT NOT NULL,
-    mode TEXT NOT NULL CHECK(mode IN ('unified', 'standalone')),
-    jurisdiction_code TEXT NOT NULL,
-    program_code TEXT,
-    service_key TEXT,
-    selected_programs_json TEXT NOT NULL DEFAULT '[]',
-    answers_json TEXT NOT NULL DEFAULT '{}',
-    step INTEGER NOT NULL DEFAULT 0 CHECK(step >= 0),
-    version INTEGER NOT NULL DEFAULT 1 CHECK(version >= 1),
-    created_at TEXT NOT NULL,
-    updated_at TEXT NOT NULL,
-    expires_at TEXT NOT NULL
-  );
-  CREATE UNIQUE INDEX IF NOT EXISTS adaptive_interview_drafts_token_scope
-    ON adaptive_interview_drafts (token_hash, scope_key);
-  CREATE INDEX IF NOT EXISTS adaptive_interview_drafts_expiry
-    ON adaptive_interview_drafts (expires_at);`);
-}
+export const ADAPTIVE_INTERVIEW_DRAFT_SCHEMA = `
+CREATE TABLE IF NOT EXISTS adaptive_interview_drafts (
+  id TEXT PRIMARY KEY,
+  token_hash TEXT NOT NULL,
+  scope_key TEXT NOT NULL,
+  mode TEXT NOT NULL CHECK(mode IN ('unified', 'standalone')),
+  jurisdiction_code TEXT NOT NULL,
+  program_code TEXT,
+  service_key TEXT,
+  selected_programs_json TEXT NOT NULL DEFAULT '[]',
+  answers_json TEXT NOT NULL DEFAULT '{}',
+  step INTEGER NOT NULL DEFAULT 0 CHECK(step >= 0),
+  version INTEGER NOT NULL DEFAULT 1 CHECK(version >= 1),
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS adaptive_interview_drafts_token_scope
+  ON adaptive_interview_drafts (token_hash, scope_key);
+CREATE INDEX IF NOT EXISTS adaptive_interview_drafts_expiry
+  ON adaptive_interview_drafts (expires_at);
+`;
 
 const invalidDraft = (message) => new AppError(400, 'invalid_interview_draft', message);
 const draftConflict = () => new AppError(
@@ -166,7 +166,6 @@ export function createAdaptiveInterviewDraftService({
   clock = () => new Date(),
   ttlMs = ADAPTIVE_INTERVIEW_DRAFT_TTL_MS,
 }) {
-  ensureAdaptiveInterviewDraftSchema(db);
   const nowIso = () => clock().toISOString();
   const expiresIso = () => new Date(clock().getTime() + ttlMs).toISOString();
 

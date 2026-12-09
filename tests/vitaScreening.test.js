@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { loadRuleSets } from '../src/calculation/snapRules.js';
-import { createJawnVitaReferralSender, initializeVitaStore } from '../src/referrals/jawnVitaReferralSender.js';
+import { createJawnVitaReferralSender } from '../src/referrals/jawnVitaReferralSender.js';
 import { createJawnIeeReferralReceiver } from '../src/referrals/jawnIeeReferralReceiver.js';
 import { NOTICE_VERSION, VALIDITY_MS, signedReferral } from '../src/referrals/vitaReferralContract.js';
 import { createFederalSnapScreeningReferenceStore } from '../src/rules/snapScreeningReferenceStore.js';
@@ -32,7 +31,7 @@ function expect(response, status) {
 
 async function setup(t, { seedPracticeRecords = true } = {}) {
   let time = start;
-  const federalDb = new DatabaseSync(':memory:');
+  const federalDb = openDatabase(':memory:');
   const sourceDbs = new Map();
   const configuration = {
     multiAgency: true, staffAuthMode: 'clerk', signedIn: false, clock: () => new Date(time),
@@ -42,7 +41,7 @@ async function setup(t, { seedPracticeRecords = true } = {}) {
       readFederal: createFederalSnapScreeningReferenceStore(federalDb, loadRuleSets(fileURLToPath(new URL('../rules/', import.meta.url)))),
     },
     vitaStoreForAgency(agency) {
-      const vitaSourceDb = new DatabaseSync(':memory:');
+      const vitaSourceDb = openDatabase(':memory:');
       sourceDbs.set(agency, vitaSourceDb);
       return { vitaSourceDb, vitaBoundaryKey: randomBytes(32) };
     },
@@ -263,14 +262,13 @@ test('VITA practice keeps intake, independent review, signing, local acceptance,
 });
 
 test('the receiver authenticates exact donor envelopes and rechecks consent before replaying an accepted result', () => {
-  const source = new DatabaseSync(':memory:');
+  const source = openDatabase(':memory:');
   const db = openDatabase(':memory:');
   try {
     let time = start;
     const clock = () => new Date(time);
     const tenantId = 'california-demo';
     const secret = randomBytes(32);
-    initializeVitaStore(source);
     seedPracticeReturn(source, tenantId);
     const sender = createJawnVitaReferralSender({ db: source, tenantId, jurisdictionCode: 'CA', clock, secret });
     const receiver = createJawnIeeReferralReceiver({

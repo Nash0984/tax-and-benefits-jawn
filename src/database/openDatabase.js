@@ -1,16 +1,24 @@
 import { DatabaseSync } from 'node:sqlite';
-import { randomUUID } from 'node:crypto';
-import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
 import { SUPPORT_SCHEMA } from '../support/supportSchema.js';
 import { PARTNER_EVALUATION_SCHEMA } from '../rules/partnerEvaluationSchema.js';
 import { PARTNER_MEMBERSHIP_SCHEMA } from '../partners/partnerMembershipSchema.js';
-import { migrateProgramCaseSchema } from '../programs/programCaseSchema.js';
-import { migratePartnerKeySchema } from '../partners/partnerKeys.js';
+import { PROGRAM_CASE_SCHEMA } from '../programs/programCaseSchema.js';
+import { PARTNER_KEYS_SCHEMA } from '../partners/partnerKeys.js';
 import { QC_CORRECTION_SCHEMA } from '../eligibility/qcCorrectionSchema.js';
-import { migrateBenefitInterviewSchema, migratePublicBenefitInterviewSchema } from '../resident/benefitInterviewSchema.js';
-import { migrateResidentCaseLinkSchema } from '../resident/residentCaseLinkSchema.js';
+import { PUBLIC_BENEFIT_INTERVIEW_SCHEMA, RESIDENT_BENEFIT_INTERVIEW_SCHEMA } from '../resident/benefitInterviewSchema.js';
+import { RESIDENT_CASE_LINK_SCHEMA } from '../resident/residentCaseLinkSchema.js';
 import { STAFF_PROGRAM_ACCESS_SCHEMA } from '../auth/staffProgramAccess.js';
 import { SHARED_POLICY_TEST_SCHEMA } from '../rules/shared/service.js';
+import { PROGRAM_REFERENCE_STORE_SCHEMA } from '../rules/programReferenceStore.js';
+import { PROGRAM_REFERENCE_RELEASE_SCHEMA } from '../rules/programReferenceReleaseJournal.js';
+import { PROGRAM_REFERENCE_PUBLISHER_SCHEMA } from '../rules/programReferencePublisherGrants.js';
+import { FEDERAL_SNAP_SCREENING_REFERENCE_SCHEMA } from '../rules/snapScreeningReferenceStore.js';
+import { JURISDICTION_INCOME_SCHEMA } from '../rules/jurisdictionIncomeRules.js';
+import { AGENCY_BRANDING_SCHEMA } from '../branding/agencyBranding.js';
+import { AGENCY_INVITATION_SENDER_SCHEMA } from '../messaging/agencyInvitationSender.js';
+import { VITA_PRACTICE_SCHEMA } from '../referrals/vitaPracticeService.js';
+import { VITA_REFERRAL_SENDER_SCHEMA } from '../referrals/jawnVitaReferralSender.js';
+import { IEE_VITA_REFERRAL_SCHEMA } from '../referrals/jawnIeeReferralReceiver.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS cases (
@@ -306,6 +314,7 @@ CREATE TABLE IF NOT EXISTS partner_consents (
   expires_at TEXT,
   revoked_at TEXT
 );
+CREATE UNIQUE INDEX IF NOT EXISTS partner_consents_reference ON partner_consents (consent_reference);
 
 CREATE TABLE IF NOT EXISTS partner_records (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -340,6 +349,8 @@ CREATE TABLE IF NOT EXISTS staff_users (
   username TEXT NOT NULL UNIQUE,
   display_name TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('caseworker', 'admin')),
+  is_owner INTEGER NOT NULL DEFAULT 0 CHECK (is_owner IN (0, 1) AND (is_owner = 0 OR role = 'admin')),
+  clerk_user_id TEXT,
   password_hash TEXT NOT NULL,
   must_change_password INTEGER NOT NULL DEFAULT 0,
   failed_attempts INTEGER NOT NULL DEFAULT 0,
@@ -347,6 +358,8 @@ CREATE TABLE IF NOT EXISTS staff_users (
   disabled_at TEXT,
   created_at TEXT NOT NULL
 );
+CREATE UNIQUE INDEX IF NOT EXISTS staff_single_owner ON staff_users(is_owner) WHERE is_owner = 1;
+CREATE UNIQUE INDEX IF NOT EXISTS staff_clerk_identity ON staff_users(clerk_user_id) WHERE clerk_user_id IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS staff_sessions (
   token_hash TEXT PRIMARY KEY,
@@ -511,251 +524,39 @@ CREATE TABLE IF NOT EXISTS audit_log (
 );
 `;
 
-// A database made before staff review existed has no review columns. Its records were already counted, so they
-// are marked approved by "migration" and keep counting; every record received from now on starts as pending.
-function addReviewColumns(db) {
-  const columns = db.prepare('PRAGMA table_info(partner_records)').all().map((column) => column.name);
-  if (columns.includes('review_status')) return;
-  db.exec(`ALTER TABLE partner_records ADD COLUMN review_status TEXT NOT NULL DEFAULT 'pending' CHECK (review_status IN ('pending', 'approved', 'declined'));
-    ALTER TABLE partner_records ADD COLUMN reviewed_by TEXT;
-    ALTER TABLE partner_records ADD COLUMN reviewed_at TEXT;
-    ALTER TABLE partner_records ADD COLUMN review_note TEXT;
-    UPDATE partner_records SET review_status = 'approved', reviewed_by = 'migration', reviewed_at = received_at;`);
-}
-
-// Every partner record made before Medicaid records existed is a SNAP record, so the column defaults to snap.
-function addPartnerRecordProgram(db) {
-  const columns = db.prepare('PRAGMA table_info(partner_records)').all().map((column) => column.name);
-  if (columns.includes('program')) return;
-  db.exec("ALTER TABLE partner_records ADD COLUMN program TEXT NOT NULL DEFAULT 'snap' CHECK (program IN ('snap', 'medicaid'))");
-}
-
-// A consent made before expiry existed has no end date. It is given one year from the day it was granted, so
-// each old consent keeps working for a while and then ends like every new one. A row with no end date counts as ended.
-function addConsentExpiry(db) {
-  const columns = db.prepare('PRAGMA table_info(partner_consents)').all().map((column) => column.name);
-  if (columns.includes('expires_at')) return;
-  db.exec('ALTER TABLE partner_consents ADD COLUMN expires_at TEXT');
-  const update = db.prepare('UPDATE partner_consents SET expires_at = ? WHERE id = ?');
-  for (const row of db.prepare('SELECT id, granted_at FROM partner_consents').all()) {
-    const end = new Date(row.granted_at);
-    end.setUTCFullYear(end.getUTCFullYear() + 1);
-    update.run(end.toISOString(), row.id);
-  }
-}
-
-function addPartnerConsentReferences(db) {
-  const columns = new Set(db.prepare('PRAGMA table_info(partner_consents)').all().map((column) => column.name));
-  if (!columns.has('consent_reference')) db.exec('ALTER TABLE partner_consents ADD COLUMN consent_reference TEXT');
-  const update = db.prepare('UPDATE partner_consents SET consent_reference = ? WHERE id = ? AND consent_reference IS NULL');
-  for (const row of db.prepare('SELECT id FROM partner_consents WHERE consent_reference IS NULL').all()) {
-    update.run(randomUUID(), row.id);
-  }
-  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS partner_consents_reference ON partner_consents(consent_reference)');
-}
-
-function addIncomeConsentProviderColumns(db) {
-  const columns = db.prepare('PRAGMA table_info(income_consents)').all().map((column) => column.name);
-  if (!columns.includes('provider_id')) db.exec('ALTER TABLE income_consents ADD COLUMN provider_id TEXT');
-  if (!columns.includes('provider_name')) db.exec('ALTER TABLE income_consents ADD COLUMN provider_name TEXT');
-  if (!columns.includes('provider_model_id')) db.exec('ALTER TABLE income_consents ADD COLUMN provider_model_id TEXT');
-  if (!columns.includes('rules_provider_id')) db.exec('ALTER TABLE income_consents ADD COLUMN rules_provider_id TEXT');
-  if (!columns.includes('rules_model_id')) db.exec('ALTER TABLE income_consents ADD COLUMN rules_model_id TEXT');
-  const caseColumns = db.prepare('PRAGMA table_info(cases)').all().map((column) => column.name);
-  if (!caseColumns.includes('is_synthetic')) db.exec('ALTER TABLE cases ADD COLUMN is_synthetic INTEGER NOT NULL DEFAULT 0 CHECK (is_synthetic IN (0, 1))');
-  const decisionColumns = db.prepare('PRAGMA table_info(decisions)').all().map((column) => column.name);
-  if (!decisionColumns.includes('rules_run_id')) db.exec('ALTER TABLE decisions ADD COLUMN rules_run_id TEXT REFERENCES rules_engine_runs (id)');
-  const rulesColumns = db.prepare('PRAGMA table_info(rules_engine_runs)').all().map((column) => column.name);
-  if (!rulesColumns.includes('reference_json')) db.exec("ALTER TABLE rules_engine_runs ADD COLUMN reference_json TEXT NOT NULL DEFAULT '{}'");
-  if (!rulesColumns.includes('instructions_text')) db.exec('ALTER TABLE rules_engine_runs ADD COLUMN instructions_text TEXT');
-  if (!rulesColumns.includes('llm_authority_json')) db.exec('ALTER TABLE rules_engine_runs ADD COLUMN llm_authority_json TEXT');
-  // Why the optional model assistance failed. It never changes the run status.
-  if (!rulesColumns.includes('assistance_error_code')) db.exec('ALTER TABLE rules_engine_runs ADD COLUMN assistance_error_code TEXT');
-  const partnerEvaluationColumns = db.prepare('PRAGMA table_info(partner_rules_evaluations)').all().map((column) => column.name);
-  if (!partnerEvaluationColumns.includes('assistance_error_code')) {
-    db.exec('ALTER TABLE partner_rules_evaluations ADD COLUMN assistance_error_code TEXT');
-  }
-}
-
-function addSupportInboundColumns(db) {
-  const columns = new Set(db.prepare('PRAGMA table_info(support_interactions)').all().map((column) => column.name));
-  if (!columns.has('source')) {
-    db.exec("ALTER TABLE support_interactions ADD COLUMN source TEXT NOT NULL DEFAULT 'staff_synthetic' CHECK (source IN ('staff_synthetic', 'provider_inbound'))");
-  }
-  if (!columns.has('provider')) db.exec('ALTER TABLE support_interactions ADD COLUMN provider TEXT');
-  db.exec(`CREATE TABLE IF NOT EXISTS support_provider_event_receipts (
-    provider_event_hash TEXT PRIMARY KEY,
-    provider_message_hash TEXT NOT NULL UNIQUE,
-    interaction_id TEXT NOT NULL UNIQUE REFERENCES support_interactions(id) ON DELETE CASCADE,
-    received_at TEXT NOT NULL
-  )`);
-}
-
-// Ordered, named schema changes. Each runs once per database and is recorded here, so a
-// database shows which changes it has had and a change never runs twice. The base schema
-// statements are all CREATE IF NOT EXISTS and still run on every open, in the order below.
-const SCHEMA_MIGRATIONS_TABLE = `CREATE TABLE IF NOT EXISTS schema_migrations (
-  id TEXT PRIMARY KEY,
-  applied_at TEXT NOT NULL
-)`;
-
-function runOnce(db, id, change) {
-  if (db.prepare('SELECT 1 FROM schema_migrations WHERE id = ?').get(id)) return;
-  change(db);
-  db.prepare('INSERT INTO schema_migrations (id, applied_at) VALUES (?, ?)').run(id, new Date().toISOString());
-}
-
-export function listAppliedMigrations(db) {
-  return db.prepare('SELECT id, applied_at AS appliedAt FROM schema_migrations ORDER BY applied_at, id').all();
-}
-
-function addStaffIdentityColumns(db) {
-  const staffColumns = db.prepare('PRAGMA table_info(staff_users)').all().map((column) => column.name);
-  if (!staffColumns.includes('is_owner')) {
-    db.exec("ALTER TABLE staff_users ADD COLUMN is_owner INTEGER NOT NULL DEFAULT 0 CHECK (is_owner IN (0, 1) AND (is_owner = 0 OR role = 'admin'))");
-  }
-  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_single_owner ON staff_users(is_owner) WHERE is_owner = 1');
-  if (!staffColumns.includes('clerk_user_id')) db.exec('ALTER TABLE staff_users ADD COLUMN clerk_user_id TEXT');
-  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS staff_clerk_identity ON staff_users(clerk_user_id) WHERE clerk_user_id IS NOT NULL');
-}
-
-function removePlatformOwnerShadowAccounts(db) {
-  const columns = new Set(db.prepare('PRAGMA table_info(staff_users)').all().map((column) => column.name));
-  if (!columns.has('platform_owner_id')) return;
-
-  const shadows = db.prepare('SELECT id, platform_owner_id FROM staff_users WHERE platform_owner_id IS NOT NULL ORDER BY id').all();
-  const ownerIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  if (shadows.some(({ platform_owner_id: ownerId }) => !ownerIdPattern.test(ownerId))) {
-    throw new Error('An obsolete platform-owner staff record has no valid owner identity; resolve it before removing the shadow-account schema.');
-  }
-  if (shadows.length && !verifyAuditLog(db).ok) {
-    throw new Error('The agency audit history must verify before obsolete platform-owner staff records can be retired.');
-  }
-
-  const removableReferences = new Set(['staff_sessions', 'staff_clerk_links', 'staff_program_assignments']);
-  const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all();
-  for (const { id } of shadows) {
-    for (const { name } of tables) {
-      const table = `"${name.replaceAll('"', '""')}"`;
-      for (const foreignKey of db.prepare(`PRAGMA foreign_key_list(${table})`).all()) {
-        if (foreignKey.table !== 'staff_users') continue;
-        const column = `"${foreignKey.from.replaceAll('"', '""')}"`;
-        const referenceCount = db.prepare(`SELECT COUNT(*) AS count FROM ${table} WHERE ${column}=?`).get(id).count;
-        if (referenceCount && !removableReferences.has(name)) {
-          throw new Error(`An obsolete platform-owner staff record is still referenced by ${name}; preserve its case history before upgrading.`);
-        }
-      }
-    }
-  }
-
-  withTransaction(db, () => {
-    for (const { id, platform_owner_id: ownerId } of shadows) {
-      db.prepare('DELETE FROM staff_users WHERE id=? AND platform_owner_id=?').run(id, ownerId);
-      appendAudit(db, {
-        actor: `platform-owner:${ownerId}`,
-        event: 'platform.agency_shadow_account.retired',
-        details: { legacyStaffUserId: id },
-      });
-    }
-    db.exec('DROP INDEX IF EXISTS staff_platform_identity; ALTER TABLE staff_users DROP COLUMN platform_owner_id;');
-  });
-}
-
-function addCodeRevocationAndEmailHashColumns(db) {
-  if (!db.prepare('PRAGMA table_info(applicant_codes)').all().some((column) => column.name === 'revoked_at')) {
-    db.exec('ALTER TABLE applicant_codes ADD COLUMN revoked_at TEXT');
-  }
-  if (!db.prepare('PRAGMA table_info(staff_clerk_links)').all().some((column) => column.name === 'email_hash')) {
-    db.exec('ALTER TABLE staff_clerk_links ADD COLUMN email_hash TEXT');
-  }
-}
-
 export function openDatabase(path) {
   const db = new DatabaseSync(path);
   try {
     db.exec('PRAGMA foreign_keys = ON');
     if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
-    db.exec(SCHEMA_MIGRATIONS_TABLE);
+    db.exec('DROP TABLE IF EXISTS schema_migrations');
     db.exec(SCHEMA);
-    runOnce(db, '0001_case_household_size_range', migrateCaseHouseholdSizeRange);
     db.exec(STAFF_PROGRAM_ACCESS_SCHEMA);
     db.exec(SHARED_POLICY_TEST_SCHEMA);
     db.exec(SUPPORT_SCHEMA);
     db.exec(PARTNER_EVALUATION_SCHEMA);
     db.exec(PARTNER_MEMBERSHIP_SCHEMA);
-    runOnce(db, '0002_program_case_schema', migrateProgramCaseSchema);
+    db.exec(PROGRAM_CASE_SCHEMA);
+    db.exec(PARTNER_KEYS_SCHEMA);
     db.exec(QC_CORRECTION_SCHEMA);
-    runOnce(db, '0003_resident_case_link_schema', migrateResidentCaseLinkSchema);
-    runOnce(db, '0004_benefit_interview_schema', migrateBenefitInterviewSchema);
-    runOnce(db, '0005_partner_record_review_columns', addReviewColumns);
-    runOnce(db, '0006_partner_consent_expiry', addConsentExpiry);
-    runOnce(db, '0007_partner_consent_references', addPartnerConsentReferences);
-    runOnce(db, '0008_income_consent_provider_columns', addIncomeConsentProviderColumns);
-    runOnce(db, '0009_support_inbound_columns', addSupportInboundColumns);
-    runOnce(db, '0010_document_retention_columns', addDocumentRetentionColumns);
-    runOnce(db, '0011_staff_identity_columns', addStaffIdentityColumns);
-    runOnce(db, '0012_code_revocation_and_email_hash_columns', addCodeRevocationAndEmailHashColumns);
-    runOnce(db, '0013_partner_keys', migratePartnerKeySchema);
-    runOnce(db, '0014_partner_record_program', addPartnerRecordProgram);
-    runOnce(db, '0015_public_benefit_interview_schema', migratePublicBenefitInterviewSchema);
-    runOnce(db, '0016_remove_platform_owner_shadow_accounts', removePlatformOwnerShadowAccounts);
+    db.exec(RESIDENT_CASE_LINK_SCHEMA);
+    db.exec(RESIDENT_BENEFIT_INTERVIEW_SCHEMA);
+    db.exec(PUBLIC_BENEFIT_INTERVIEW_SCHEMA);
+    db.exec(PROGRAM_REFERENCE_STORE_SCHEMA);
+    db.exec(PROGRAM_REFERENCE_RELEASE_SCHEMA);
+    db.exec(PROGRAM_REFERENCE_PUBLISHER_SCHEMA);
+    db.exec(FEDERAL_SNAP_SCREENING_REFERENCE_SCHEMA);
+    db.exec(JURISDICTION_INCOME_SCHEMA);
+    db.exec(AGENCY_BRANDING_SCHEMA);
+    db.exec(AGENCY_INVITATION_SENDER_SCHEMA);
+    db.exec(VITA_PRACTICE_SCHEMA);
+    db.exec(VITA_REFERRAL_SENDER_SCHEMA);
+    db.exec(IEE_VITA_REFERRAL_SCHEMA);
     return db;
   } catch (error) {
     db.close();
     throw error;
   }
-}
-
-function migrateCaseHouseholdSizeRange(db) {
-  const definition = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='cases'").get()?.sql;
-  if (!definition || !/household_size\s+between\s+1\s+and\s+17/i.test(definition)) return;
-
-  const rebuiltDefinition = definition
-    .replace(/^CREATE TABLE\s+(?:IF NOT EXISTS\s+)?["`]?cases["`]?\s*\(/i, 'CREATE TABLE cases_unbounded_household_size (')
-    .replace(/household_size\s+between\s+1\s+and\s+17/i, 'household_size >= 1');
-  if (rebuiltDefinition === definition) throw new Error('The case household-size constraint could not be updated.');
-  const columns = db.prepare('PRAGMA table_info(cases)').all()
-    .map(({ name }) => `"${name.replaceAll('"', '""')}"`).join(', ');
-  if (!columns) throw new Error('The case table has no columns to preserve.');
-
-  let transactionStarted = false;
-  db.exec('PRAGMA foreign_keys = OFF');
-  try {
-    db.exec('BEGIN IMMEDIATE');
-    transactionStarted = true;
-    db.exec(rebuiltDefinition);
-    db.exec(`INSERT INTO cases_unbounded_household_size (${columns}) SELECT ${columns} FROM cases`);
-    db.exec('DROP TABLE cases');
-    db.exec('ALTER TABLE cases_unbounded_household_size RENAME TO cases');
-    db.exec('COMMIT');
-    transactionStarted = false;
-  } catch (error) {
-    if (transactionStarted) db.exec('ROLLBACK');
-    throw error;
-  } finally {
-    db.exec('PRAGMA foreign_keys = ON');
-  }
-  const violations = db.prepare('PRAGMA foreign_key_check').all();
-  if (violations.length > 0) throw new Error('The household-size schema update found broken case references.');
-}
-
-function addDocumentRetentionColumns(db) {
-  const columns = new Set(db.prepare('PRAGMA table_info(documents)').all().map((column) => column.name));
-  if (!columns.has('program')) db.exec("ALTER TABLE documents ADD COLUMN program TEXT NOT NULL DEFAULT 'SNAP'");
-  if (!columns.has('jurisdiction_code')) db.exec("ALTER TABLE documents ADD COLUMN jurisdiction_code TEXT NOT NULL DEFAULT 'US'");
-  if (!columns.has('consent_id')) db.exec('ALTER TABLE documents ADD COLUMN consent_id TEXT REFERENCES income_consents (id)');
-  if (!columns.has('retention_policy_id')) db.exec('ALTER TABLE documents ADD COLUMN retention_policy_id TEXT');
-  if (!columns.has('retention_expires_at')) db.exec('ALTER TABLE documents ADD COLUMN retention_expires_at TEXT');
-  if (!columns.has('access_blocked_at')) db.exec('ALTER TABLE documents ADD COLUMN access_blocked_at TEXT');
-  db.exec(`UPDATE documents SET consent_id=(
-      SELECT id FROM income_consents
-      WHERE income_consents.case_id=documents.case_id
-        AND income_consents.source_mode='uploaded_document'
-        AND income_consents.accepted_at <= documents.uploaded_at
-      ORDER BY income_consents.accepted_at DESC LIMIT 1
-    ) WHERE consent_id IS NULL;`);
-  db.exec(`CREATE INDEX IF NOT EXISTS documents_retention_expiry ON documents (retention_expires_at);
-    CREATE INDEX IF NOT EXISTS documents_consent ON documents (case_id, consent_id);`);
 }
 
 // Runs the work and saves every change together, or none of them if it throws.
