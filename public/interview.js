@@ -9,13 +9,27 @@ const subtitleNode = document.querySelector('#interview-subtitle');
 const statusNode = document.querySelector('#interview-status');
 const root = document.querySelector('#interview-content');
 
+const AUTOSAVE_DELAY_MS = 600;
+
+let activeRoute = null;
 let definition = null;
 let selectedPrograms = [];
 let answers = {};
 let step = 0;
 let evaluation = null;
 let errorMessage = '';
+let statusMessage = '';
 let busy = false;
+
+let draftMeta = null;
+let resumedNotice = false;
+let draftConflict = false;
+let draftState = 'idle'; // 'idle' | 'saving' | 'saved' | 'error'
+let autosaveTimer = null;
+let savePromise = null;
+let saveQueued = false;
+let draftEpoch = 0;
+let draftBarNode = null;
 
 function parseRoute() {
   const path = window.location.pathname.replace(/\/+$/, '');
@@ -53,6 +67,7 @@ function parseRoute() {
 
 async function fetchJson(url, options = {}) {
   const response = await fetch(url, {
+    credentials: 'same-origin',
     headers: { 'content-type': 'application/json', ...(options.headers ?? {}) },
     ...options,
   });
@@ -60,9 +75,204 @@ async function fetchJson(url, options = {}) {
   if (!response.ok) {
     const err = new Error(body.message || 'The interview could not be loaded.');
     err.code = body.error || body.code;
+    err.status = response.status;
     throw err;
   }
   return body;
+}
+
+function formatDate(iso) {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.valueOf())) return '';
+  return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date);
+}
+
+function formatDateTime(iso) {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.valueOf())) return '';
+  return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+}
+
+function hasProgressToClear() {
+  if (draftMeta) return true;
+  if (step > 0) return true;
+  if (Object.keys(answers).length > 0) return true;
+  if (definition?.mode === 'unified' && selectedPrograms.length > 0) return true;
+  return false;
+}
+
+function cancelAutosave() {
+  if (autosaveTimer !== null) {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = null;
+  }
+}
+
+function scheduleAutosave() {
+  if (!activeRoute || !definition || draftConflict) return;
+  cancelAutosave();
+  autosaveTimer = setTimeout(() => {
+    autosaveTimer = null;
+    void persistDraft();
+  }, AUTOSAVE_DELAY_MS);
+}
+
+async function persistDraft({ forceNewVersion = false, announce = false } = {}) {
+  if (!activeRoute || !definition) return false;
+  cancelAutosave();
+
+  if (savePromise) {
+    saveQueued = true;
+    await savePromise;
+    if (forceNewVersion || announce) {
+      return persistDraft({ forceNewVersion, announce });
+    }
+    return true;
+  }
+
+  const epoch = draftEpoch;
+  draftState = 'saving';
+  updateDraftBar();
+
+  const run = async () => {
+    try {
+      const payload = {
+        selectedPrograms: definition.mode === 'standalone' ? [definition.programCode] : selectedPrograms,
+        answers,
+        step,
+        ...(draftMeta?.version && !forceNewVersion ? { version: draftMeta.version } : {}),
+      };
+      const result = await fetchJson(`${activeRoute.endpoint}/draft`, {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      });
+      if (epoch !== draftEpoch) return false;
+      draftMeta = {
+        id: result.draft.id,
+        version: result.draft.version,
+        updatedAt: result.draft.updatedAt,
+        expiresAt: result.draft.expiresAt,
+      };
+      draftConflict = false;
+      draftState = 'saved';
+      if (announce) {
+        statusMessage = `Progress saved. Saved answers expire automatically on ${formatDate(draftMeta.expiresAt)}.`;
+        statusNode.textContent = statusMessage;
+      }
+      updateDraftBar();
+      return true;
+    } catch (err) {
+      if (epoch !== draftEpoch) return false;
+      draftState = 'error';
+      if (err.status === 409 || err.code === 'interview_draft_changed') {
+        draftConflict = true;
+      }
+      errorMessage = err.message;
+      render();
+      return false;
+    } finally {
+      savePromise = null;
+      if (saveQueued && epoch === draftEpoch && !draftConflict) {
+        saveQueued = false;
+        void persistDraft();
+      } else {
+        saveQueued = false;
+      }
+    }
+  };
+
+  savePromise = run();
+  return savePromise;
+}
+
+async function clearSavedDraft() {
+  if (!activeRoute || !definition) return;
+  cancelAutosave();
+  draftEpoch += 1;
+  saveQueued = false;
+  busy = true;
+  errorMessage = '';
+  draftConflict = false;
+  render();
+  try {
+    if (draftMeta) {
+      await fetchJson(`${activeRoute.endpoint}/draft`, { method: 'DELETE' });
+    }
+    draftMeta = null;
+    resumedNotice = false;
+    draftState = 'idle';
+    answers = {};
+    selectedPrograms = [...(definition.defaultSelectedPrograms ?? [])];
+    step = 0;
+    evaluation = null;
+    statusMessage = 'Saved answers cleared.';
+  } catch (err) {
+    errorMessage = err.message;
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
+function buildDraftBar() {
+  const bar = element('section', undefined, 'interview-draft-bar');
+  bar.setAttribute('aria-label', 'Saved progress');
+
+  const copy = element('div', undefined, 'interview-draft-copy');
+  if (draftState === 'saving') {
+    copy.append(element('strong', 'Saving progress…'));
+  } else if (draftMeta) {
+    const label = resumedNotice ? 'Resumed saved draft' : 'Saved in this browser';
+    copy.append(element('strong', label));
+    const detailParts = [];
+    if (draftMeta.updatedAt) detailParts.push(`Last saved ${formatDateTime(draftMeta.updatedAt)}`);
+    if (draftMeta.expiresAt) detailParts.push(`Expires automatically on ${formatDate(draftMeta.expiresAt)}`);
+    if (detailParts.length) {
+      copy.append(element('span', detailParts.join(' · '), 'interview-draft-meta'));
+    }
+  } else {
+    copy.append(element('strong', 'No account required'));
+    copy.append(
+      element(
+        'span',
+        'Answers are saved temporarily in this browser and expire automatically after 14 days.',
+        'interview-draft-meta',
+      ),
+    );
+  }
+
+  const controls = element('div', undefined, 'interview-draft-actions');
+  const saveBtn = element('button', draftState === 'saving' ? 'Saving…' : 'Save progress', 'secondary interview-draft-btn');
+  saveBtn.type = 'button';
+  saveBtn.disabled = busy || draftState === 'saving';
+  saveBtn.addEventListener('click', () => {
+    resumedNotice = false;
+    errorMessage = '';
+    void persistDraft({ announce: true });
+  });
+  controls.append(saveBtn);
+
+  if (hasProgressToClear()) {
+    const clearBtn = element('button', 'Clear saved answers', 'secondary interview-draft-btn interview-clear-btn');
+    clearBtn.type = 'button';
+    clearBtn.disabled = busy;
+    clearBtn.addEventListener('click', () => {
+      void clearSavedDraft();
+    });
+    controls.append(clearBtn);
+  }
+
+  bar.append(copy, controls);
+  return bar;
+}
+
+function updateDraftBar() {
+  if (!draftBarNode || !draftBarNode.parentNode) return;
+  const nextBar = buildDraftBar();
+  draftBarNode.replaceWith(nextBar);
+  draftBarNode = nextBar;
 }
 
 function renderProgramSelector() {
@@ -91,6 +301,9 @@ function renderProgramSelector() {
         } else {
           selectedPrograms = selectedPrograms.filter((code) => code !== program.code);
         }
+        resumedNotice = false;
+        scheduleAutosave();
+        updateDraftBar();
       });
 
       const copy = element('span', undefined, 'application-program-copy');
@@ -119,8 +332,12 @@ function renderProgramSelector() {
   }
 
   if ((definition.unresolvedPrograms ?? []).length) {
-    const unresolved = element('section', undefined, 'application-unresolved');
-    unresolved.append(element('h3', 'Programs not yet connected to an agency workflow'));
+    const unresolved = element('details', undefined, 'interview-notice-collapse interview-unresolved-collapse');
+    const summary = element(
+      'summary',
+      `Programs not yet connected to an agency workflow (${definition.unresolvedPrograms.length})`,
+    );
+    unresolved.append(summary);
     unresolved.append(element('p', 'These programs have open authority reviews in the agency registry and are excluded from agency workflows until confirmed.'));
     const list = element('ul');
     for (const item of definition.unresolvedPrograms) {
@@ -157,8 +374,10 @@ function renderReviewStep() {
           selectedPrograms = [...selectedPrograms, program.code];
         }
         evaluation = null;
+        resumedNotice = false;
         step = nextInterviewStep(definition, definition.programSelectionStep, selectedPrograms, 1, answers);
         render();
+        void persistDraft();
       });
       li.append(addBtn);
       list.append(li);
@@ -182,7 +401,7 @@ function renderReviewStep() {
         for (const note of summary.notes) notesList.append(element('li', note));
         card.append(notesList);
       }
-      card.append(element('p', summary.determinationNotice, 'application-help'));
+      card.append(element('p', summary.determinationNotice, 'interview-fine-print'));
       const actions = element('p');
       const agencyLink = element('a', `View ${summary.agencyName} service`);
       agencyLink.href = summary.agencyServiceRoute;
@@ -244,12 +463,39 @@ async function runEvaluation() {
 
 function render() {
   root.replaceChildren();
-  statusNode.textContent = '';
+  statusNode.textContent = statusMessage;
 
   if (errorMessage) {
     const alert = element('div', undefined, 'application-error');
     alert.setAttribute('role', 'alert');
     alert.append(element('p', errorMessage));
+    if (draftConflict) {
+      const conflictActions = element('div', undefined, 'interview-error-actions');
+      const reloadBtn = element('button', 'Reload saved draft', 'secondary');
+      reloadBtn.type = 'button';
+      reloadBtn.addEventListener('click', () => {
+        draftConflict = false;
+        errorMessage = '';
+        void load();
+      });
+      const keepMineBtn = element('button', 'Keep my current answers');
+      keepMineBtn.type = 'button';
+      keepMineBtn.addEventListener('click', () => {
+        draftConflict = false;
+        errorMessage = '';
+        void persistDraft({ forceNewVersion: true, announce: true });
+      });
+      conflictActions.append(reloadBtn, keepMineBtn);
+      alert.append(conflictActions);
+    } else if (draftState === 'error' && definition) {
+      const retryBtn = element('button', 'Retry save', 'secondary');
+      retryBtn.type = 'button';
+      retryBtn.addEventListener('click', () => {
+        errorMessage = '';
+        void persistDraft({ announce: true });
+      });
+      alert.append(retryBtn);
+    }
     root.append(alert);
   }
 
@@ -267,6 +513,9 @@ function render() {
     bar.append(unifiedLink);
     root.append(bar);
   }
+
+  draftBarNode = buildDraftBar();
+  root.append(draftBarNode);
 
   const steps = definition.steps;
   const finalStep = steps.length - 1;
@@ -306,6 +555,8 @@ function render() {
           delete next[field.key];
           answers = next;
         }
+        resumedNotice = false;
+        scheduleAutosave();
         const afterVisible = interviewFieldsAtStep(definition, step, selectedPrograms, answers);
         const beforeKeys = visible.map((item) => item.key).join(',');
         const afterKeys = afterVisible.map((item) => item.key).join(',');
@@ -313,6 +564,8 @@ function render() {
           const activeId = document.activeElement?.id;
           render();
           if (activeId) document.getElementById(activeId)?.focus();
+        } else {
+          updateDraftBar();
         }
       };
       control.input.addEventListener('change', syncValue);
@@ -324,6 +577,8 @@ function render() {
           delete next[field.key];
           answers = next;
         }
+        resumedNotice = false;
+        scheduleAutosave();
       });
       grid.append(control.wrapper);
     }
@@ -336,13 +591,15 @@ function render() {
   back.disabled = step === 0 || busy;
   back.addEventListener('click', () => {
     errorMessage = '';
+    resumedNotice = false;
     step = nextInterviewStep(definition, step, selectedPrograms, -1, answers);
     render();
+    void persistDraft();
   });
   actions.append(back);
 
   if (step < finalStep) {
-    const next = element('button', 'Continue');
+    const next = element('button', 'Save and continue');
     next.type = 'submit';
     next.disabled = busy;
     actions.append(next);
@@ -367,8 +624,10 @@ function render() {
       return;
     }
     errorMessage = '';
+    resumedNotice = false;
     const nextStep = nextInterviewStep(definition, step, selectedPrograms, 1, answers);
     step = nextStep;
+    void persistDraft();
     if (step === finalStep) {
       void runEvaluation();
     } else {
@@ -381,8 +640,8 @@ function render() {
 }
 
 async function load() {
-  const route = parseRoute();
-  if (!route) {
+  activeRoute = parseRoute();
+  if (!activeRoute) {
     titleNode.textContent = 'Interview unavailable';
     errorMessage = 'No jurisdiction or agency program was specified.';
     render();
@@ -390,8 +649,32 @@ async function load() {
   }
   statusNode.textContent = 'Loading interview rules…';
   try {
-    definition = await fetchJson(route.endpoint);
-    selectedPrograms = [...(definition.defaultSelectedPrograms ?? [])];
+    definition = await fetchJson(activeRoute.endpoint);
+    const saved = definition.draft ?? null;
+    if (saved) {
+      selectedPrograms = definition.mode === 'standalone'
+        ? [definition.programCode]
+        : [...(saved.selectedPrograms ?? [])];
+      answers = { ...(saved.answers ?? {}) };
+      step = Math.min(Math.max(0, saved.step ?? 0), Math.max(0, definition.steps.length - 1));
+      draftMeta = {
+        id: saved.id,
+        version: saved.version,
+        updatedAt: saved.updatedAt,
+        expiresAt: saved.expiresAt,
+      };
+      resumedNotice = true;
+      draftState = 'saved';
+      statusMessage = `Resumed your saved interview draft. Saved answers expire automatically on ${formatDate(saved.expiresAt)}.`;
+    } else {
+      selectedPrograms = [...(definition.defaultSelectedPrograms ?? [])];
+      answers = {};
+      step = 0;
+      draftMeta = null;
+      resumedNotice = false;
+      draftState = 'idle';
+      statusMessage = '';
+    }
     const label = definition.jurisdictionName || definition.jurisdictionCode;
     document.title = definition.title;
     bannerTitleNode.textContent = `${label} Benefits & Tax Interviews`;
@@ -403,6 +686,9 @@ async function load() {
       ? `${label} standalone interview · ${definition.program.agency.agencyName}`
       : `${label} unified benefits & tax interview`;
     render();
+    if (saved && step === definition.steps.length - 1) {
+      void runEvaluation();
+    }
   } catch (err) {
     titleNode.textContent = 'Interview unavailable';
     subtitleNode.textContent = '';

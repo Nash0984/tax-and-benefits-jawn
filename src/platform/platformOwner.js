@@ -9,6 +9,7 @@ import { createRuleSourceRegistry } from './ruleSourceRegistry.js';
 import { createContactCenterProviderSettings } from './contactCenterProviderSettings.js';
 import { createAgencyRegistry } from './agencyRegistry.js';
 import { ensureContactCenterProviderSchema } from './contactCenterProviderSchema.js';
+import { createAdaptiveInterviewDraftService } from '../interviews/adaptiveInterviewDraftService.js';
 
 export const MAX_PLATFORM_OWNERS = 3;
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
@@ -127,6 +128,7 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
   const authorityRegistry = createAuthorityRegistry({ db, requireOwner, clock });
   const contactCenterProviderSettings = createContactCenterProviderSettings({ db, requireOwner, clock });
   const agencyRegistry = createAgencyRegistry({ db, requireOwner, clock });
+  const interviewDrafts = createAdaptiveInterviewDraftService({ db, clock });
   function issueSetup() {
     return withTransaction(db, () => {
       if (hasOwner()) fail(409, 'platform_owner_already_set', 'Platform ownership is already established. Use the existing Clerk identity.');
@@ -258,6 +260,7 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
     listAuthorityRecords: authorityRegistry.list,
     authorityImport: authorityRegistry.imported,
     agencyRegistry,
+    interviewDrafts,
     listAgencyRegistry: agencyRegistry.list,
     agencyRegistryServiceSummary: agencyRegistry.agencyServiceSummary,
     agencyRegistryOptions: agencyRegistry.options,

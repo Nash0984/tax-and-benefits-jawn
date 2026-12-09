@@ -112,6 +112,7 @@ const PERSON_COOKIE = 'ivs_person';
 const APPLICANT_COOKIE = 'ivs_applicant';
 const PLATFORM_AGENCY_COOKIE = '__Host-ivs_platform_agency';
 const PUBLIC_APPLICATION_COOKIE = '__Host-ivs_public_application';
+const INTERVIEW_DRAFT_COOKIE = '__Host-ivs_interview_draft';
 
 function readCookie(request, name) {
   for (const part of (request.headers.cookie ?? '').split(';')) {
@@ -926,6 +927,10 @@ export function createServer({
     publicRoute,
     getPlatformOwner: requirePlatformService,
     readJson,
+    readCookie,
+    sessionCookie,
+    draftCookieName: INTERVIEW_DRAFT_COOKIE,
+    limitWrite: (request) => limitRequest(publicPosts, request),
   });
   publicRoute('GET', '/api/platform/history', async (_match, request) => ({
     status: 200, body: requirePlatformService().history(request.staffClerkId),

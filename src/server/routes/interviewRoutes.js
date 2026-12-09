@@ -5,6 +5,7 @@ import {
   evaluateAdaptiveInterview,
   serializeInterviewDefinition,
 } from '../../interviews/adaptiveInterviewEngine.js';
+import { ADAPTIVE_INTERVIEW_DRAFT_TTL_SECONDS } from '../../interviews/adaptiveInterviewDraftService.js';
 
 const JURISDICTION = /^[a-z0-9][a-z0-9_-]{0,31}$/i;
 const PROGRAM_CODE = /^[a-z0-9][a-z0-9._-]{0,79}$/i;
@@ -14,19 +15,32 @@ export function registerInterviewRoutes({
   publicRoute,
   getPlatformOwner,
   readJson,
+  readCookie = () => null,
+  sessionCookie = null,
+  draftCookieName = '__Host-ivs_interview_draft',
+  limitWrite = () => {},
 }) {
-  function requireRegistry() {
+  function requirePlatformServices() {
     const owner = getPlatformOwner();
     if (!owner?.agencyRegistry) {
       throw new AppError(503, 'agency_registry_unavailable', 'The agency authority registry is unavailable.');
     }
-    return owner.agencyRegistry;
+    return owner;
   }
 
-  publicRoute('GET', '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})', async (match) => {
-    const jurisdictionCode = match[1].toLowerCase();
+  function requireDraftService() {
+    const owner = requirePlatformServices();
+    if (!owner.interviewDrafts) {
+      throw new AppError(503, 'interview_drafts_unavailable', 'Interview draft storage is unavailable.');
+    }
+    return owner.interviewDrafts;
+  }
+
+  const draftToken = (request) => readCookie(request, draftCookieName);
+
+  function loadUnified(jurisdictionCode) {
     const interview = buildUnifiedInterview({
-      agencyRegistry: requireRegistry(),
+      agencyRegistry: requirePlatformServices().agencyRegistry,
       jurisdictionCode,
     });
     if (!interview) {
@@ -36,50 +50,151 @@ export function registerInterviewRoutes({
         'No agency pack is configured for the requested jurisdiction.',
       );
     }
-    return { status: 200, body: serializeInterviewDefinition(interview) };
+    return interview;
+  }
+
+  function loadStandaloneJurisdiction(jurisdictionCode, programCode) {
+    const interview = buildStandaloneInterview({
+      agencyRegistry: requirePlatformServices().agencyRegistry,
+      jurisdictionCode,
+      programCode,
+    });
+    if (!interview) {
+      throw new AppError(
+        404,
+        'program_interview_unavailable',
+        'That program interview is not available under an active confirmed agency authority.',
+      );
+    }
+    return interview;
+  }
+
+  function loadStandaloneAgencyService(serviceKey, programCode) {
+    const interview = buildStandaloneInterview({
+      agencyRegistry: requirePlatformServices().agencyRegistry,
+      serviceKey,
+      programCode,
+    });
+    if (!interview) {
+      throw new AppError(
+        404,
+        'agency_program_authority_required',
+        'This agency service does not have active confirmed authority for the requested program workflow.',
+      );
+    }
+    return interview;
+  }
+
+  function definitionWithDraft(interview, request) {
+    const owner = requirePlatformServices();
+    const draft = owner.interviewDrafts
+      ? owner.interviewDrafts.read({ token: draftToken(request), definition: interview })
+      : null;
+    return {
+      ...serializeInterviewDefinition(interview),
+      draft,
+    };
+  }
+
+  async function handleSaveDraft(interview, request) {
+    limitWrite(request);
+    const drafts = requireDraftService();
+    const body = await readJson(request);
+    const { token, draft } = drafts.save({
+      token: draftToken(request),
+      definition: interview,
+      body,
+    });
+    const maxAge = drafts.ttlSeconds ?? ADAPTIVE_INTERVIEW_DRAFT_TTL_SECONDS;
+    const headers = sessionCookie
+      ? { 'set-cookie': sessionCookie(token, maxAge, draftCookieName) }
+      : {};
+    return { status: 200, body: { draft }, headers };
+  }
+
+  function handleClearDraft(interview, request) {
+    limitWrite(request);
+    const drafts = requireDraftService();
+    const result = drafts.clear({
+      token: draftToken(request),
+      definition: interview,
+    });
+    const headers = sessionCookie && result.clearCookie
+      ? { 'set-cookie': sessionCookie('', 0, draftCookieName) }
+      : {};
+    return {
+      status: 200,
+      body: { cleared: true, hadDraft: result.hadDraft },
+      headers,
+    };
+  }
+
+  publicRoute('GET', '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})', async (match, request) => {
+    const interview = loadUnified(match[1].toLowerCase());
+    return { status: 200, body: definitionWithDraft(interview, request) };
+  });
+
+  publicRoute('PUT', '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})/draft', async (match, request) => {
+    const interview = loadUnified(match[1].toLowerCase());
+    return handleSaveDraft(interview, request);
+  });
+
+  publicRoute('DELETE', '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})/draft', async (match, request) => {
+    const interview = loadUnified(match[1].toLowerCase());
+    return handleClearDraft(interview, request);
   });
 
   publicRoute(
     'GET',
     '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})/([A-Za-z0-9][A-Za-z0-9._-]{0,79})',
-    async (match) => {
-      const jurisdictionCode = match[1].toLowerCase();
-      const programCode = match[2].toLowerCase();
-      const interview = buildStandaloneInterview({
-        agencyRegistry: requireRegistry(),
-        jurisdictionCode,
-        programCode,
-      });
-      if (!interview) {
-        throw new AppError(
-          404,
-          'program_interview_unavailable',
-          'That program interview is not available under an active confirmed agency authority.',
-        );
-      }
-      return { status: 200, body: serializeInterviewDefinition(interview) };
+    async (match, request) => {
+      const interview = loadStandaloneJurisdiction(match[1].toLowerCase(), match[2].toLowerCase());
+      return { status: 200, body: definitionWithDraft(interview, request) };
+    },
+  );
+
+  publicRoute(
+    'PUT',
+    '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})/([A-Za-z0-9][A-Za-z0-9._-]{0,79})/draft',
+    async (match, request) => {
+      const interview = loadStandaloneJurisdiction(match[1].toLowerCase(), match[2].toLowerCase());
+      return handleSaveDraft(interview, request);
+    },
+  );
+
+  publicRoute(
+    'DELETE',
+    '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})/([A-Za-z0-9][A-Za-z0-9._-]{0,79})/draft',
+    async (match, request) => {
+      const interview = loadStandaloneJurisdiction(match[1].toLowerCase(), match[2].toLowerCase());
+      return handleClearDraft(interview, request);
     },
   );
 
   publicRoute(
     'GET',
     '/api/agency-services/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)/interviews/([A-Za-z0-9][A-Za-z0-9._-]{0,79})',
-    async (match) => {
-      const serviceKey = match[1].toLowerCase();
-      const programCode = match[2].toLowerCase();
-      const interview = buildStandaloneInterview({
-        agencyRegistry: requireRegistry(),
-        serviceKey,
-        programCode,
-      });
-      if (!interview) {
-        throw new AppError(
-          404,
-          'agency_program_authority_required',
-          'This agency service does not have active confirmed authority for the requested program workflow.',
-        );
-      }
-      return { status: 200, body: serializeInterviewDefinition(interview) };
+    async (match, request) => {
+      const interview = loadStandaloneAgencyService(match[1].toLowerCase(), match[2].toLowerCase());
+      return { status: 200, body: definitionWithDraft(interview, request) };
+    },
+  );
+
+  publicRoute(
+    'PUT',
+    '/api/agency-services/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)/interviews/([A-Za-z0-9][A-Za-z0-9._-]{0,79})/draft',
+    async (match, request) => {
+      const interview = loadStandaloneAgencyService(match[1].toLowerCase(), match[2].toLowerCase());
+      return handleSaveDraft(interview, request);
+    },
+  );
+
+  publicRoute(
+    'DELETE',
+    '/api/agency-services/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)/interviews/([A-Za-z0-9][A-Za-z0-9._-]{0,79})/draft',
+    async (match, request) => {
+      const interview = loadStandaloneAgencyService(match[1].toLowerCase(), match[2].toLowerCase());
+      return handleClearDraft(interview, request);
     },
   );
 
@@ -99,7 +214,7 @@ export function registerInterviewRoutes({
     const mode = body.mode === 'standalone' ? 'standalone' : 'unified';
     const answers = body.answers && !Array.isArray(body.answers) && typeof body.answers === 'object'
       ? body.answers : {};
-    const agencyRegistry = requireRegistry();
+    const agencyRegistry = requirePlatformServices().agencyRegistry;
     let definition;
     if (mode === 'standalone') {
       if (typeof body.programCode !== 'string' || !PROGRAM_CODE.test(body.programCode)) {
