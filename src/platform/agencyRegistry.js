@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { installedSharedRules } from '../rules/shared/release.js';
@@ -20,7 +20,6 @@ const PROGRAM_ROLES = new Set([
 ]);
 const RULE_ROLES = new Set(['rule_issuer', 'state_agency', 'program_administrator']);
 const AUTHORITY_SCOPES = new Set(['statewide', 'regional', 'local']);
-const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const nonempty = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
 const validDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
@@ -57,7 +56,6 @@ function evidence(input) {
     sourceUrl: httpsUrl(input.sourceUrl, 'Source URL'),
     citation: input.citation.trim(),
     quote: input.quote,
-    quoteSha256: sha256(input.quote),
     sourceCheckedOn: input.sourceCheckedOn,
   };
 }
@@ -202,7 +200,6 @@ function rowToAgency(row, related) {
       sourceUrl: row.identity_source_url,
       citation: row.identity_citation,
       quote: row.identity_quote,
-      quoteSha256: row.identity_quote_sha256,
       checkedOn: row.identity_checked_on,
     },
     status: row.status,
@@ -219,7 +216,6 @@ function rowToAgency(row, related) {
       sourceUrl: entry.source_url,
       citation: entry.citation,
       sourceQuote: entry.source_quote,
-      sourceQuoteSha256: entry.source_quote_sha256,
       status: entry.status,
     })),
     jurisdictionAuthorities: related.jurisdictionAuthorities.map((entry) => ({
@@ -233,7 +229,6 @@ function rowToAgency(row, related) {
       sourceUrl: entry.source_url,
       citation: entry.citation,
       sourceQuote: entry.source_quote,
-      sourceQuoteSha256: entry.source_quote_sha256,
       status: entry.status,
     })),
     ruleAttributions: related.ruleAttributions.map((entry) => ({
@@ -248,7 +243,6 @@ function rowToAgency(row, related) {
       sourceUrl: entry.source_url,
       citation: entry.citation,
       sourceQuote: entry.source_quote,
-      sourceQuoteSha256: entry.source_quote_sha256,
       status: entry.status,
     })),
     unresolvedScopes: related.unresolvedScopes.map((entry) => ({
@@ -403,10 +397,10 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
       if (existing) fail(409, 'agency_registry_record_exists', 'That agency identity is already recorded. Add scope to its existing record.');
       db.prepare(`INSERT INTO platform_agency_registry
         (agency_id,legal_name,display_name,identity_source_url,identity_citation,identity_quote,
-         identity_quote_sha256,identity_checked_on,status,created_by,created_at,updated_by,updated_at)
-        VALUES (?,?,?,?,?,?,?,?,'recorded',?,?,?,?)`)
+         identity_checked_on,status,created_by,created_at,updated_by,updated_at)
+        VALUES (?,?,?,?,?,?,?,'recorded',?,?,?,?)`)
         .run(agencyId, input.legalName.trim(), input.displayName.trim(), identity.sourceUrl,
-          identity.citation, identity.quote, identity.quoteSha256, identity.sourceCheckedOn,
+          identity.citation, identity.quote, identity.sourceCheckedOn,
           owner.id, at, owner.id, at);
       appendAudit(db, { actor: `platform-owner:${owner.id}`, event: 'platform.agency_registry.recorded',
         details: { agencyId }, at });
@@ -430,11 +424,11 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
       if (duplicate) fail(409, 'agency_program_relationship_exists', 'That source-backed relationship is already recorded.');
       db.prepare(`INSERT INTO platform_agency_program_relationships
         (relationship_id,agency_id,agency_role,program_code,jurisdiction_code,source_checked_on,effective_from,effective_to,
-         source_url,citation,source_quote,source_quote_sha256,status,created_by,created_at)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'recorded',?,?)`)
+         source_url,citation,source_quote,status,created_by,created_at)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,'recorded',?,?)`)
         .run(relationship.relationshipId, agencyId, relationship.agencyRole, relationship.programCode,
           relationship.jurisdictionCode, relationship.sourceCheckedOn, relationship.effectiveFrom, relationship.effectiveTo,
-          relationship.sourceUrl, relationship.citation, relationship.quote, relationship.quoteSha256, owner.id, at);
+          relationship.sourceUrl, relationship.citation, relationship.quote, owner.id, at);
       db.prepare('UPDATE platform_agency_registry SET updated_by=?,updated_at=? WHERE agency_id=?').run(owner.id, at, agencyId);
       appendAudit(db, { actor: `platform-owner:${owner.id}`, event: 'platform.agency_registry.relationship_recorded',
         details: { agencyId, relationshipId: relationship.relationshipId, programCode: relationship.programCode,
@@ -460,11 +454,11 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
       if (duplicate) fail(409, 'agency_jurisdiction_authority_exists', 'That jurisdiction scope is already recorded.');
       db.prepare(`INSERT INTO platform_agency_jurisdiction_authorities
         (authority_id,agency_id,program_code,jurisdiction_code,scope,source_checked_on,effective_from,effective_to,
-         source_url,citation,source_quote,source_quote_sha256,status,created_by,created_at)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'recorded',?,?)`)
+         source_url,citation,source_quote,status,created_by,created_at)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,'recorded',?,?)`)
         .run(authority.authorityId, agencyId, authority.programCode, authority.jurisdictionCode, authority.scope,
           authority.sourceCheckedOn, authority.effectiveFrom, authority.effectiveTo, authority.sourceUrl,
-          authority.citation, authority.quote, authority.quoteSha256, owner.id, at);
+          authority.citation, authority.quote, owner.id, at);
       db.prepare('UPDATE platform_agency_registry SET updated_by=?,updated_at=? WHERE agency_id=?').run(owner.id, at, agencyId);
       appendAudit(db, { actor: `platform-owner:${owner.id}`, event: 'platform.agency_registry.jurisdiction_recorded',
         details: { agencyId, authorityId: authority.authorityId, jurisdictionCode: authority.jurisdictionCode,
@@ -489,12 +483,12 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
       if (duplicate) fail(409, 'agency_rule_attribution_exists', 'That source-backed rule attribution is already recorded.');
       db.prepare(`INSERT INTO platform_agency_rule_attributions
         (attribution_id,agency_id,rule_id,program_code,jurisdiction_code,agency_role,source_checked_on,effective_from,effective_to,
-         source_url,citation,source_quote,source_quote_sha256,status,created_by,created_at)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'recorded',?,?)`)
+         source_url,citation,source_quote,status,created_by,created_at)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'recorded',?,?)`)
         .run(attribution.attributionId, agencyId, attribution.ruleId, attribution.programCode,
           attribution.jurisdictionCode, attribution.agencyRole, attribution.sourceCheckedOn,
           attribution.effectiveFrom, attribution.effectiveTo, attribution.sourceUrl, attribution.citation,
-          attribution.quote, attribution.quoteSha256, owner.id, at);
+          attribution.quote, owner.id, at);
       db.prepare('UPDATE platform_agency_registry SET updated_by=?,updated_at=? WHERE agency_id=?').run(owner.id, at, agencyId);
       appendAudit(db, { actor: `platform-owner:${owner.id}`, event: 'platform.agency_registry.rule_attribution_recorded',
         details: { agencyId, attributionId: attribution.attributionId, ruleId: attribution.ruleId,

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -7,12 +7,22 @@ import { SharedRuleError, ruleCode } from './errors.js';
 import { inspectRuleSources } from './sourceEvidence.js';
 
 export const sharedRuleHash = (value) => createHash('sha256')
-  .update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
+  .update(Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
 export { SharedRuleError, ruleCode };
 export const validRuleDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
   && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 const fail = (code, message, details) => { throw new SharedRuleError(code, message, details); };
+function listRuleFiles(directory, prefix = 'rules') {
+  const found = [];
+  for (const entry of readdirSync(join(directory, prefix), { withFileTypes: true })) {
+    const relative = `${prefix}/${entry.name}`;
+    if (entry.isDirectory()) found.push(...listRuleFiles(directory, relative));
+    else if (entry.isFile()) found.push(relative);
+    else fail('release_integrity', 'The installed rules directory contains an unsupported file entry.');
+  }
+  return found;
+}
 function freeze(value) {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
     for (const child of Object.values(value)) freeze(child);
@@ -29,11 +39,18 @@ export function installedSharedRules() {
 
 export function loadSharedRuleRelease(directory) {
   const lock = JSON.parse(readFileSync(join(directory, 'release-lock.json'), 'utf8'));
-  const manifestText = readFileSync(join(directory, 'manifest.json'), 'utf8');
-  if (!/^[a-f0-9]{40}$/.test(lock.revision ?? '') || sharedRuleHash(manifestText) !== lock.manifestSha256) {
+  if (!lock || typeof lock !== 'object' || Array.isArray(lock)
+    || Object.keys(lock).some((key) => !['repository', 'revision', 'manifestSha256', 'jurisdictionSource'].includes(key))
+    || typeof lock.repository !== 'string' || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(lock.repository)
+    || !/^[a-f0-9]{40}$/.test(lock.revision ?? '')
+    || !/^[a-f0-9]{64}$/.test(lock.manifestSha256 ?? '')) {
+    fail('release_integrity', 'The installed rules release lock has an invalid identity.');
+  }
+  const manifestBytes = readFileSync(join(directory, 'manifest.json'));
+  if (sharedRuleHash(manifestBytes) !== lock.manifestSha256) {
     fail('release_integrity', 'The installed rules manifest does not match its release lock.');
   }
-  const manifest = JSON.parse(manifestText);
+  const manifest = JSON.parse(manifestBytes.toString('utf8'));
   if (manifest.format !== 'jawn-shared-rule-release/1' || manifest.revision !== lock.revision
     || manifest.repository !== lock.repository || !Array.isArray(manifest.records) || !manifest.records.length) {
     fail('release_integrity', 'The installed rules release has an invalid identity.');
@@ -47,24 +64,29 @@ export function loadSharedRuleRelease(directory) {
     || !/^[a-f0-9]{64}$/.test(source.sha256 ?? '')) {
     fail('release_integrity', 'The jurisdiction hierarchy has no valid pinned source.');
   }
-  const jurisdictionText = readFileSync(join(directory, 'jurisdictions.json'), 'utf8');
-  if (sharedRuleHash(jurisdictionText) !== source.sha256) {
+  const jurisdictionBytes = readFileSync(join(directory, 'jurisdictions.json'));
+  if (sharedRuleHash(jurisdictionBytes) !== source.sha256) {
     fail('release_integrity', 'The installed jurisdiction hierarchy does not match its source hash.');
   }
   let jurisdictionTree;
   try {
-    jurisdictionTree = parseJurisdictionTree(jurisdictionText);
+    jurisdictionTree = parseJurisdictionTree(jurisdictionBytes.toString('utf8'));
   } catch {
     fail('release_integrity', 'The installed jurisdiction hierarchy is invalid.');
   }
+  const manifestPaths = new Set();
   const records = manifest.records.map((entry) => {
     if (!/^rules\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\.json$/.test(entry.path)
       || entry.path.split('/').some((part) => ['.', '..'].includes(part))) {
       fail('release_integrity', 'The rules manifest contains an invalid source path.');
     }
-    const text = readFileSync(join(directory, entry.path), 'utf8');
-    if (sharedRuleHash(text) !== entry.sha256) fail('release_integrity', 'An installed rule does not match its source hash.');
-    const record = JSON.parse(text);
+    if (manifestPaths.has(entry.path)) {
+      fail('release_integrity', 'The rules manifest lists the same rule path more than once.');
+    }
+    manifestPaths.add(entry.path);
+    const bytes = readFileSync(join(directory, entry.path));
+    if (sharedRuleHash(bytes) !== entry.sha256) fail('release_integrity', 'An installed rule does not match its source hash.');
+    const record = JSON.parse(bytes.toString('utf8'));
     if (record.format !== 'rule-record/1' || record.id !== entry.id || record.program !== entry.program
       || record.jurisdiction !== entry.jurisdiction || record.versions?.length !== entry.versions) {
       fail('release_integrity', 'An installed record differs from its manifest.');
@@ -75,6 +97,11 @@ export function loadSharedRuleRelease(directory) {
     return { record, source: { repository: lock.repository, revision: lock.revision,
       path: entry.path, sha256: entry.sha256 } };
   });
+  for (const diskPath of listRuleFiles(directory)) {
+    if (!manifestPaths.has(diskPath)) {
+      fail('release_integrity', 'The installed rules directory contains an unlisted rule file.');
+    }
+  }
   return createSharedRuleRelease(records, { ...lock, recordCount: records.length,
     versionCount: records.reduce((n, { record }) => n + record.versions.length, 0) }, jurisdictionTree);
 }

@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { createSharedRuleRelease, installedSharedRules, compileSharedRules, evaluateSharedRules,
+import { createSharedRuleRelease, installedSharedRules, loadSharedRuleRelease, compileSharedRules, evaluateSharedRules,
   JurisdictionTree, parseJurisdictionTree, SharedRuleError } from '../src/rules/shared/index.js';
 import { startTestServer } from './helpers/startTestServer.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
@@ -47,7 +49,7 @@ test('the pinned first-party release is local and resolves rules from its own so
   assert.equal(grossLimit.record.jurisdiction, 'US');
   assert.equal(grossLimit.version.value['1'], 172900);
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
-  assert.ok(grossLimit.version.legal_basis.some((source) => source.role === 'sets' && source.quote_sha256));
+  assert.ok(grossLimit.version.legal_basis.some((source) => source.role === 'sets' && source.quote));
 });
 
 test('every dated first-party rule version resolves or returns an explicit, classified rule error', () => {
@@ -113,7 +115,7 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   const grossLimit = result.evidence.rules.find(({ record }) => record.id === 'snap.param.gross-limit');
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];
-  assert.ok(version.legal_basis.some((source) => source.role === 'sets' && source.quote_sha256));
+  assert.ok(version.legal_basis.some((source) => source.role === 'sets' && source.quote));
 });
 
 test('wrong units, different periods, missing facts and unknown operators stay unresolved, never a policy outcome', async () => {
@@ -265,6 +267,19 @@ test('the shared format preserves agency labels without inventing issuer or admi
   assert.throws(() => fixtureRelease([missingQuote]).resolve('primary-source-quote', scope),
     { code: 'rule_source_incomplete' });
 
+  const quotedWithoutHash = { ...record('primary-source-quoted', 1), agency: 'Fictional agency' };
+  quotedWithoutHash.versions[0].evidence.tier = 0;
+  quotedWithoutHash.versions[0].legal_basis[0].quote = 'Primary statutory text quoted directly.';
+  const quotedInspected = fixtureRelease([quotedWithoutHash]).inspect('primary-source-quoted', scope).candidates[0];
+  assert.equal(quotedInspected.sourceEvidence.status, 'valid');
+  assert.equal(quotedInspected.sourceEvidence.hasPrimaryQuote, true);
+
+  const blankQuote = { ...record('primary-source-blank-quote', 1), agency: 'Fictional agency' };
+  blankQuote.versions[0].evidence.tier = 0;
+  blankQuote.versions[0].legal_basis[0].quote = '   ';
+  assert.throws(() => fixtureRelease([blankQuote]).resolve('primary-source-blank-quote', scope),
+    { code: 'rule_source_invalid' });
+
   const invalidSource = { ...record('invalid-source', 1) };
   invalidSource.versions[0].legal_basis[0].role = 'issuer';
   assert.throws(() => fixtureRelease([invalidSource]).resolve('invalid-source', scope),
@@ -307,4 +322,85 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
     body: { programCode: 'SNAP', granted: false } })).status, 200);
   assert.equal((await call(`/api/shared-rules/policy-tests/${id}`)).status, 403);
   assert.equal(verifyAuditLog(app.db).ok, true);
+});
+
+test('loadSharedRuleRelease verifies lockfile, manifest, jurisdictions, rule digests, duplicates, and unlisted files', () => {
+  const hashBytes = (text) => createHash('sha256').update(Buffer.from(text, 'utf8')).digest('hex');
+  const revision = 'a'.repeat(40);
+  const jurisdictionRevision = 'b'.repeat(40);
+  const ruleRelPath = 'rules/US/snap/fixture-rule.json';
+  const ruleText = JSON.stringify(record('fixture-rule', 1), null, 2);
+  const jurisdictionsText = JSON.stringify({
+    jurisdictions: [{ id: 'US', name: 'United States', type: 'federal', parents: [] }],
+  }, null, 2);
+
+  function createTempRelease({ extraLockKey = false, duplicateEntry = false, strayFile = false } = {}) {
+    const dir = mkdtempSync(join(tmpdir(), 'shared-release-'));
+    mkdirSync(join(dir, 'rules/US/snap'), { recursive: true });
+    writeFileSync(join(dir, ruleRelPath), ruleText);
+    writeFileSync(join(dir, 'jurisdictions.json'), jurisdictionsText);
+    const entry = {
+      path: ruleRelPath,
+      sha256: hashBytes(ruleText),
+      id: 'fixture-rule',
+      program: 'snap',
+      jurisdiction: 'US',
+      versions: 1,
+    };
+    const manifestText = JSON.stringify({
+      format: 'jawn-shared-rule-release/1',
+      repository: 'example/rules',
+      revision,
+      records: duplicateEntry ? [entry, { ...entry }] : [entry],
+    }, null, 2);
+    writeFileSync(join(dir, 'manifest.json'), manifestText);
+    const lock = {
+      repository: 'example/rules',
+      revision,
+      manifestSha256: hashBytes(manifestText),
+      jurisdictionSource: {
+        repository: 'example/jurisdictions',
+        revision: jurisdictionRevision,
+        path: 'reference_data/jurisdictions.json',
+        sha256: hashBytes(jurisdictionsText),
+      },
+      ...(extraLockKey ? { unexpected: true } : {}),
+    };
+    writeFileSync(join(dir, 'release-lock.json'), JSON.stringify(lock, null, 2));
+    if (strayFile) {
+      writeFileSync(join(dir, 'rules/US/snap/unlisted.json'), ruleText);
+    }
+    return dir;
+  }
+
+  const validDir = createTempRelease();
+  try {
+    const loaded = loadSharedRuleRelease(validDir);
+    assert.equal(loaded.identity.recordCount, 1);
+
+    // Tampering with a rule file fails closed
+    writeFileSync(join(validDir, ruleRelPath), `${ruleText}\n`);
+    assert.throws(() => loadSharedRuleRelease(validDir), { code: 'release_integrity' });
+    writeFileSync(join(validDir, ruleRelPath), ruleText);
+
+    // Tampering with jurisdictions.json fails closed
+    writeFileSync(join(validDir, 'jurisdictions.json'), `${jurisdictionsText}\n`);
+    assert.throws(() => loadSharedRuleRelease(validDir), { code: 'release_integrity' });
+    writeFileSync(join(validDir, 'jurisdictions.json'), jurisdictionsText);
+
+    // Tampering with manifest.json fails closed
+    writeFileSync(join(validDir, 'manifest.json'), `${readFileSync(join(validDir, 'manifest.json'), 'utf8')}\n`);
+    assert.throws(() => loadSharedRuleRelease(validDir), { code: 'release_integrity' });
+  } finally {
+    rmSync(validDir, { recursive: true, force: true });
+  }
+
+  for (const opts of [{ extraLockKey: true }, { duplicateEntry: true }, { strayFile: true }]) {
+    const dir = createTempRelease(opts);
+    try {
+      assert.throws(() => loadSharedRuleRelease(dir), { code: 'release_integrity' });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
 });

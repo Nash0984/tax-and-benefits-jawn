@@ -129,6 +129,18 @@ test('unified PA multi-benefit and tax interview dynamically adapts follow-up qu
     platformOwner: platform,
   });
   try {
+    const dhsAgency = platform.listAgencyRegistry(OWNER, { status: 'all', limit: 100 }).records
+      .find((agency) => agency.localService?.serviceKey === 'pa-dhs');
+    platform.addAgencyUnresolvedScope(dhsAgency.agencyId, {
+      programCode: 'pending-demo-program',
+      jurisdictionCode: 'pa',
+      sourceUrl: 'https://example.invalid/pa-dhs-pending',
+      citation: 'Test pending authority note',
+      quote: 'Authority pending verification.',
+      sourceCheckedOn: '2026-12-09',
+      reason: 'Primary source does not yet establish the administrative role.',
+    }, OWNER);
+
     const page = await app.call('/interviews/pa');
     assert.equal(page.status, 200);
     const unified = await app.call('/api/interviews/pa');
@@ -143,10 +155,11 @@ test('unified PA multi-benefit and tax interview dynamically adapts follow-up qu
     assert.ok(availableCodes.includes('ptrr'));
 
     const unresolvedCodes = unified.json.unresolvedPrograms.map((program) => program.programCode);
-    for (const unresolved of ['chip', 'child-care-assistance-ccdf', 'options', 'caregiver-support', 'pacenet']) {
-      assert.ok(unresolvedCodes.includes(unresolved), `Expected ${unresolved} in unresolvedPrograms`);
-      assert.ok(!availableCodes.includes(unresolved), `Unresolved ${unresolved} must not be selectable`);
+    for (const resolved of ['chip', 'child-care-assistance-ccdf', 'options', 'caregiver-support', 'pacenet']) {
+      assert.ok(!unresolvedCodes.includes(resolved), `Resolved ${resolved} must not appear in unresolvedPrograms`);
     }
+    assert.ok(unresolvedCodes.includes('pending-demo-program'), 'Expected pending-demo-program in unresolvedPrograms');
+    assert.ok(!availableCodes.includes('pending-demo-program'), 'Unresolved pending-demo-program must not be selectable');
 
     const renterFamilyWithTax = await app.call('/api/interviews/pa/evaluate', {
       method: 'POST',
@@ -219,12 +232,26 @@ test('agency service routes connect workflows only where the registry confirms a
     platformOwner: platform,
   });
   try {
+    const dhsAgency = platform.listAgencyRegistry(OWNER, { status: 'all', limit: 100 }).records
+      .find((agency) => agency.localService?.serviceKey === 'pa-dhs');
+    platform.addAgencyUnresolvedScope(dhsAgency.agencyId, {
+      programCode: 'pending-demo-program',
+      jurisdictionCode: 'pa',
+      sourceUrl: 'https://example.invalid/pa-dhs-pending',
+      citation: 'Test pending authority note',
+      quote: 'Authority pending verification.',
+      sourceCheckedOn: '2026-12-09',
+      reason: 'Primary source does not yet establish the administrative role.',
+    }, OWNER);
+
     const dhs = await app.call('/api/agency-services/pa-dhs');
     assert.equal(dhs.status, 200);
     const snapProgram = dhs.json.programs.find((item) => item.programCode === 'snap');
     assert.equal(snapProgram.workflowEligible, true);
     assert.equal(snapProgram.interviewRoute, '/agency-services/pa-dhs/interviews/snap');
-    assert.ok(dhs.json.unresolvedPrograms.some((item) => item.programCode === 'chip' && item.workflowEligible === false && item.interviewRoute === null));
+    assert.ok(dhs.json.programs.some((item) => item.programCode === 'chip'));
+    assert.ok(dhs.json.unresolvedPrograms.some((item) => item.programCode === 'pending-demo-program'
+      && item.workflowEligible === false && item.interviewRoute === null));
 
     // Active authority confirmed: succeeds
     assert.equal((await app.call('/agency-services/pa-health/interviews/wic')).status, 200);
@@ -234,14 +261,10 @@ test('agency service routes connect workflows only where the registry confirms a
     assert.equal((await app.call('/api/agency-services/pa-revenue/interviews/wptc')).status, 200);
 
     // Unresolved authority gaps: fail closed with 404
-    const chipOnDhs = await app.call('/api/agency-services/pa-dhs/interviews/chip');
-    assert.equal(chipOnDhs.status, 404);
-    assert.equal(chipOnDhs.json.error, 'agency_program_authority_required');
-    assert.equal((await app.call('/agency-services/pa-dhs/interviews/chip')).status, 404);
-
-    const pacenetOnAging = await app.call('/api/agency-services/pa-aging/interviews/pacenet');
-    assert.equal(pacenetOnAging.status, 404);
-    assert.equal(pacenetOnAging.json.error, 'agency_program_authority_required');
+    const pendingOnDhs = await app.call('/api/agency-services/pa-dhs/interviews/pending-demo-program');
+    assert.equal(pendingOnDhs.status, 404);
+    assert.equal(pendingOnDhs.json.error, 'agency_program_authority_required');
+    assert.equal((await app.call('/agency-services/pa-dhs/interviews/pending-demo-program')).status, 404);
 
     // Cross-agency mismatch: WIC is pa-health, not pa-dhs -> 404
     const wicOnDhs = await app.call('/api/agency-services/pa-dhs/interviews/wic');

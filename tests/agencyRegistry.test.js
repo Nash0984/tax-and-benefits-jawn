@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { test } from 'node:test';
+import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { installedSharedRules } from '../src/rules/shared/release.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
 const OWNER = 'user_AgencyRegistryOwner';
 const CHECKED_ON = '2026-12-08';
-const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 
 function platformWithOwner() {
   const db = openPlatformDatabase(':memory:');
@@ -63,17 +62,29 @@ test('database migration records one identity per supported agency with source-b
     assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_registry').get().count, 5);
     assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_rule_attributions').get().count, 0);
 
+    for (const table of [
+      'platform_agency_registry',
+      'platform_agency_program_relationships',
+      'platform_agency_jurisdiction_authorities',
+      'platform_agency_rule_attributions',
+      'platform_agency_identity_history',
+    ]) {
+      const columns = db.prepare(`PRAGMA table_info(${table})`).all().map((column) => column.name);
+      assert.ok(!columns.includes('identity_quote_sha256') && !columns.includes('source_quote_sha256'),
+        `${table} should not store bespoke quote checksum columns`);
+    }
+
     for (const agency of records) {
       assert.equal(agency.localService.agencyId, agency.agencyId);
       assert.match(agency.localService.serviceKey, /^pa-/);
       assert.equal(agency.status, 'recorded');
-      assert.equal(agency.identityEvidence.quoteSha256, sha256(agency.identityEvidence.quote));
+      assert.equal(Object.hasOwn(agency.identityEvidence, 'quoteSha256'), false);
       for (const relationship of [...agency.programRelationships, ...agency.jurisdictionAuthorities]) {
         assert.ok(relationship.sourceUrl.startsWith('https://'));
         assert.ok(relationship.citation.length > 0);
         assert.ok(relationship.sourceQuote.length > 0);
-        assert.equal(relationship.sourceQuoteSha256, sha256(relationship.sourceQuote));
-        assert.equal(relationship.sourceCheckedOn, CHECKED_ON);
+        assert.equal(Object.hasOwn(relationship, 'sourceQuoteSha256'), false);
+        assert.match(relationship.sourceCheckedOn, /^\d{4}-\d{2}-\d{2}$/);
         if (relationship.effectiveFrom) assert.match(relationship.effectiveFrom, /^\d{4}-\d{2}-\d{2}$/);
         if (relationship.effectiveTo) assert.match(relationship.effectiveTo, /^\d{4}-\d{2}-\d{2}$/);
       }
@@ -90,12 +101,19 @@ test('database migration records one identity per supported agency with source-b
 
     const humanServices = seededAgency(platform, 'Pennsylvania Department of Human Services');
     assert.deepEqual(humanServices.programRelationships.map((item) => item.programCode).sort(), [
-      'child-welfare', 'liheap', 'medicaid', 'snap', 'summer-ebt', 'tanf',
+      'child-care-assistance-ccdf', 'child-welfare', 'chip', 'liheap', 'medicaid', 'snap', 'summer-ebt', 'tanf',
     ]);
     assert.ok(humanServices.programRelationships.some((item) => item.agencyRole === 'oversight_authority'));
-    assert.ok(humanServices.unresolvedScopes.some((item) => item.programCode === 'chip' && item.status === 'unresolved'));
-    assert.ok(humanServices.unresolvedScopes.some((item) => item.programCode === 'child-care-assistance-ccdf'));
-    assert.ok(!humanServices.programRelationships.some((item) => item.programCode === 'chip'));
+    assert.ok(humanServices.programRelationships.some((item) => item.programCode === 'chip'
+      && item.agencyRole === 'program_administrator' && item.effectiveFrom === '2015-12-20'));
+    assert.ok(humanServices.programRelationships.some((item) => item.programCode === 'child-care-assistance-ccdf'
+      && item.agencyRole === 'program_administrator' && item.effectiveFrom === '2023-12-16'));
+    assert.equal(humanServices.unresolvedScopes.length, 0);
+    const dhsPublicPrograms = platform.agencyRegistry.publicService('PA-DHS').programs
+      .map((item) => item.programCode).sort();
+    assert.deepEqual(dhsPublicPrograms, [
+      'child-care-assistance-ccdf', 'child-welfare', 'chip', 'liheap', 'medicaid', 'snap', 'summer-ebt', 'tanf',
+    ]);
 
     const health = seededAgency(platform, 'Pennsylvania Department of Health');
     assert.ok(health.programRelationships.some((item) => item.programCode === 'wic' && item.effectiveFrom === '2025-06-23'));
@@ -105,9 +123,20 @@ test('database migration records one identity per supported agency with source-b
     const pace = aging.programRelationships.find((item) => item.programCode === 'pace');
     assert.equal(pace.agencyRole, 'oversight_authority');
     assert.match(pace.sourceQuote, /daily operations are administered by Prime Therapeutics/);
-    assert.ok(aging.unresolvedScopes.some((item) => item.programCode === 'pacenet'));
-    assert.ok(aging.unresolvedScopes.some((item) => item.programCode === 'options'));
-    assert.ok(aging.unresolvedScopes.some((item) => item.programCode === 'caregiver-support'));
+    assert.deepEqual(aging.programRelationships.map((item) => item.programCode).sort(), [
+      'caregiver-support', 'options', 'pa-medi', 'pace', 'pace-clearinghouse', 'pacenet',
+    ]);
+    assert.ok(aging.programRelationships.some((item) => item.programCode === 'options'
+      && item.agencyRole === 'oversight_authority' && item.effectiveFrom === '2015-01-01'));
+    assert.ok(aging.programRelationships.some((item) => item.programCode === 'caregiver-support'
+      && item.agencyRole === 'program_administrator' && item.effectiveFrom === '1992-07-11'));
+    assert.ok(aging.programRelationships.some((item) => item.programCode === 'pacenet'
+      && item.agencyRole === 'program_administrator' && item.effectiveFrom === '2006-07-07'));
+    assert.equal(aging.unresolvedScopes.length, 0);
+    assert.deepEqual(platform.agencyRegistry.publicService('PA-AGING').programs
+      .map((item) => item.programCode).sort(), [
+      'caregiver-support', 'options', 'pa-medi', 'pace', 'pace-clearinghouse', 'pacenet',
+    ]);
 
     const revenue = seededAgency(platform, 'Pennsylvania Department of Revenue');
     assert.ok(revenue.programRelationships.some((item) => item.programCode === 'wptc'));
@@ -277,6 +306,7 @@ test('unresolved scope can close only after matching source-backed role and auth
     }, OWNER);
     record = platform.resolveAgencyUnresolvedScope(agency.agencyId, review.reviewId, OWNER);
     assert.equal(record.unresolvedScopes[0].status, 'resolved');
+    assert.equal(verifyAuditLog(db).ok, true);
   } finally {
     db.close();
   }
