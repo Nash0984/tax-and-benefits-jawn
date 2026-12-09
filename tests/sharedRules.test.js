@@ -38,8 +38,8 @@ const record = (id, expr, unit = 'cents', period = 'month') => ({
 
 test('the pinned first-party release is local and resolves rules from its own source format', () => {
   const release = installedSharedRules();
-  assert.equal(release.identity.recordCount, 6564);
-  assert.equal(release.identity.versionCount, 7188);
+  assert.equal(release.identity.recordCount, 6565);
+  assert.equal(release.identity.versionCount, 7190);
   assert.equal(release.identity.revision, '6a3c5216879a3ef01fe4bd63d64441a5882d20c7');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
@@ -116,6 +116,52 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];
   assert.ok(version.legal_basis.some((source) => source.role === 'sets' && source.quote));
+});
+
+test('Medicaid ex parte sufficiency rule reflects 42 CFR 435.916 and keeps human decisions separate', async () => {
+  const medicaidScope = { program: 'medicaid', jurisdiction: 'US', on: '2026-12-08' };
+  const sufficient = await evaluateSharedRules({
+    scope: medicaidScope,
+    targets: ['medicaid.renewal.ex-parte-sufficiency', 'fr-fed-medicaid-ex-parte-dual-condition'],
+    facts: {
+      reliable_agency_information_available: { value: true, unit: 'bool', period: 'none' },
+      required_factors_verified_sufficient: { value: true, unit: 'bool', period: 'none' },
+      conflicting_or_stale_facts_present: { value: false, unit: 'bool', period: 'none' },
+      unsupported_pathway_criteria_present: { value: false, unit: 'bool', period: 'none' },
+    },
+  });
+  assert.equal(sufficient.status, 'completed', sufficient.message);
+  assert.equal(sufficient.values['medicaid.renewal.ex-parte-sufficiency'], true);
+  assert.equal(sufficient.values['fr-fed-medicaid-ex-parte-dual-condition'], true);
+  assert.equal(sufficient.humanDecision, null);
+
+  const conflicting = await evaluateSharedRules({
+    scope: medicaidScope,
+    targets: ['medicaid.renewal.ex-parte-sufficiency'],
+    facts: {
+      reliable_agency_information_available: { value: true, unit: 'bool', period: 'none' },
+      required_factors_verified_sufficient: { value: true, unit: 'bool', period: 'none' },
+      conflicting_or_stale_facts_present: { value: true, unit: 'bool', period: 'none' },
+      unsupported_pathway_criteria_present: { value: false, unit: 'bool', period: 'none' },
+    },
+  });
+  assert.equal(conflicting.status, 'completed');
+  assert.equal(conflicting.values['medicaid.renewal.ex-parte-sufficiency'], false);
+  assert.equal(conflicting.humanDecision, null);
+
+  const unsupported = await evaluateSharedRules({
+    scope: medicaidScope,
+    targets: ['medicaid.renewal.ex-parte-sufficiency'],
+    facts: {
+      reliable_agency_information_available: { value: true, unit: 'bool', period: 'none' },
+      required_factors_verified_sufficient: { value: true, unit: 'bool', period: 'none' },
+      conflicting_or_stale_facts_present: { value: false, unit: 'bool', period: 'none' },
+      unsupported_pathway_criteria_present: { value: true, unit: 'bool', period: 'none' },
+    },
+  });
+  assert.equal(unsupported.status, 'completed');
+  assert.equal(unsupported.values['medicaid.renewal.ex-parte-sufficiency'], false);
+  assert.equal(unsupported.humanDecision, null);
 });
 
 test('wrong units, different periods, missing facts and unknown operators stay unresolved, never a policy outcome', async () => {
@@ -293,7 +339,7 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal((await call('/api/shared-rules?program=SNAP', { anonymous: true })).status, 401);
   const listed = await call('/api/shared-rules?program=SNAP&limit=2');
   assert.equal(listed.status, 200, listed.text); assert.equal(listed.json.records.length, 2);
-  assert.equal(listed.json.release.recordCount, 6564);
+  assert.equal(listed.json.release.recordCount, 6565);
   assert.equal(listed.json.records[0].sourceStatus, 'valid');
   const read = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.gross-fail', scope } });

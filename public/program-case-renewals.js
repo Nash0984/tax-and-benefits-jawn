@@ -1,5 +1,6 @@
 import { api, h } from './shared.js';
 import { portfolioProofHelp, ruleCheckStatus } from './portfolio-proof-help.js';
+import { renderExParteStarter, renderExParteSummary, renderRenewalOperationsReport } from './program-case-ex-parte.js';
 
 const dateLabel = (value) => value
   ? new Date(`${value.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })
@@ -220,7 +221,8 @@ function staffActions(report, context) {
     const hintId = `${instructionsId}-hint`;
     const instructions = status === 'needs_information'
       ? h('textarea', { id: instructionsId, class: 'input input-wide', minlength: '10', maxlength: '1000',
-        required: true, 'aria-describedby': hintId })
+        required: true, 'aria-describedby': hintId },
+      report.exParte?.focusedRequestSuggestion || '')
       : null;
     const submit = h('button', { type: 'submit', class: 'button button-secondary' }, label);
     const form = h('form', { class: 'pc-form' },
@@ -280,9 +282,11 @@ function correctionPanel(report, applicant) {
 function reportCard(view, report, applicant, context) {
   const card = h('article', { class: 'pc-panel pc-renewal-card', 'data-lifecycle-event': report.id },
     h('div', { class: 'pc-panel-head' },
-      h('div', {}, h('p', { class: 'pc-kicker' }, report.eventType === 'renewal' ? 'PROGRAM RENEWAL' : 'PROGRAM CHANGE REPORT'),
+      h('div', {}, h('p', { class: 'pc-kicker' }, report.initiationMode === 'agency_ex_parte'
+        ? 'MEDICAID EX PARTE RENEWAL' : report.eventType === 'renewal' ? 'PROGRAM RENEWAL' : 'PROGRAM CHANGE REPORT'),
       h('h3', { id: `renewal-report-${report.id}`, tabindex: '-1' }, `${pretty(report.eventType)} · ${dateTime(report.createdAt)}`)),
       statusPill(report.status)),
+    renderExParteSummary(report, applicant),
     report.status === 'needs_information' ? correctionPanel(report, applicant) : null,
     h('p', { class: 'pc-muted' }, `Report version ${report.version} · Updated ${dateTime(report.updatedAt)}`),
     applicant && report.status === 'needs_information' ? null : deadlinePanel(report.deadline),
@@ -348,7 +352,7 @@ export function renderProgramCaseRenewals(view, { applicant, refresh, setStatus 
       h('button', { type: 'button', class: 'button button-secondary', onclick: (event) => context.perform(event.target, async () => {
         await api(requestPath(caseId, true), { method: 'POST', body: { eventType: 'change_report' } });
       }) }, 'Report a change'))
-      : null,
+      : renderExParteStarter(view, context),
     events.length ? events.map((report) => reportCard(view, report, applicant, context))
       : h('div', { class: 'pc-panel pc-empty' }, h('strong', {}, applicant ? 'No renewal or change reports yet' : 'No renewal or change reports in this case'),
         h('p', {}, applicant ? 'Start a renewal or report a change for this program. Drafts can be resumed later.' : 'Applicant-submitted program reports will appear here for staff review.')));
@@ -476,8 +480,10 @@ export function renderProgramLifecycleQueue({ openCase, setStatus, selection = {
         const button = h('button', { type: 'button', class: 'pc-lifecycle-queue-row',
           'data-case-id': item.case.id, 'data-event-id': item.id,
           'aria-label': `Open ${pretty(item.eventType)} for case ${item.case.reference}, ${pretty(item.status)}` },
-        h('strong', {}, `${pretty(item.eventType)} · ${pretty(item.status)}`),
+        h('strong', {}, `${pretty(item.eventType)} · ${pretty(item.status)}${item.initiationMode === 'agency_ex_parte' ? ' · Ex parte' : ''}`),
         h('span', {}, `${item.case.reference} · ${item.case.programCode} · ${item.case.jurisdictionCode}`),
+        item.exParteSummary ? h('span', { class: 'pc-lifecycle-queue-meta' },
+          `${item.exParteSummary.pathway === 'non_magi' ? 'Non-MAGI' : 'MAGI'} · ${pretty(item.exParteSummary.reviewOutcome)} · ${pretty(item.exParteSummary.routingReason)} · Next: ${pretty(item.exParteSummary.nextResponsibleRole)}`) : null,
         h('span', { class: 'pc-lifecycle-queue-meta' }, `Person ${item.case.personId} · Program package ${item.case.packageId}`),
         h('span', { class: 'pc-lifecycle-queue-meta' }, `Case ${item.case.id} · Agency ${item.agencyId}`),
         h('span', { class: 'pc-lifecycle-queue-meta' }, dueText),
@@ -508,5 +514,5 @@ export function renderProgramLifecycleQueue({ openCase, setStatus, selection = {
   dueTo.addEventListener('change', load);
   panel.append(h('button', { type: 'button', class: 'button button-secondary', onclick: load }, 'Refresh reports'));
   load();
-  return panel;
+  return h('div', { class: 'pc-renewals' }, panel, renderRenewalOperationsReport());
 }

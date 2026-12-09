@@ -40,8 +40,19 @@ function noticeBodyForm(view, actions, { revise = null } = {}) {
   deadline.addEventListener('change', updateSourceRequirements);
   const button = h('button', { type: 'submit', class: 'button button-secondary' },
     revise ? 'Save revised notice draft' : 'Save notice draft');
+  const suggestion = !revise && kind === 'approval'
+    ? (view.lifecycleEvents || []).find((event) => event.noticeDraftSuggestion)?.noticeDraftSuggestion : null;
+  const fillSuggestion = suggestion ? h('button', {
+    type: 'button',
+    class: 'button button-secondary',
+    onclick: () => {
+      title.value = suggestion.title;
+      body.value = suggestion.body;
+    },
+  }, 'Fill accessible renewal notice basis') : null;
   const form = h('form', { class: 'pc-form pc-notice-form' },
     h('p', { class: 'pc-muted' }, `Draft type: ${kind}. This must match the current human decision.`),
+    fillSuggestion,
     field(title.id, 'Notice title', title),
     field(body.id, 'Draft notice text', body,
       'This is a draft for independent staff review. If approved, it appears automatically in the linked resident account. It is not emailed, texted, mailed, or sent to an outside agency.'),

@@ -1,0 +1,95 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.ex-parte-sufficiency",
+  "title": "Medicaid ex parte renewal sufficiency check (42 CFR § 435.916)",
+  "statement": "Before requesting information from a Medicaid beneficiary at renewal, the agency must redetermine eligibility based on reliable information contained in the individual's account or other more current information available to the agency when sufficient for the applicable MAGI or non-MAGI pathway; missing, conflicting, stale, or unsupported facts require staff review rather than an adverse decision.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "reliable_agency_information_available",
+      "unit": "bool"
+    },
+    {
+      "fact": "required_factors_verified_sufficient",
+      "unit": "bool"
+    },
+    {
+      "fact": "conflicting_or_stale_facts_present",
+      "unit": "bool"
+    },
+    {
+      "fact": "unsupported_pathway_criteria_present",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-06-03"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "reliable_agency_information_available"
+            },
+            {
+              "fact": "required_factors_verified_sufficient"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "conflicting_or_stale_facts_present"
+                }
+              ]
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "unsupported_pathway_criteria_present"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 435.916(a)-(f); 42 U.S.C. § 1396a(e)(13)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "quote": "The agency must make a redetermination of eligibility without requiring information from the individual if able to do so based on reliable information contained in the individual's account or other more current information available to the agency",
+          "quote_sha256": "55c48254029b759d6fc540cc2c9c2cc281744e266c4a98a5e77791be5852b9b0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Verified against eCFR 42 CFR § 435.916 on 2026-12-08",
+        "verified_at": "2026-12-08"
+      },
+      "change": {
+        "by": "Task 246 Medicaid ex parte renewal reconciliation",
+        "at": "2026-12-08",
+        "reason": "Encodes the 42 CFR § 435.916(b) sufficient reliable agency information standard for MAGI and non-MAGI renewals while preserving missing, conflicting, stale, or unsupported criteria for authorized staff review."
+      },
+      "title": "Medicaid ex parte renewal sufficiency check (42 CFR § 435.916)",
+      "notes": "Evaluates whether reliable information available to the agency is sufficient to prepare a review-ready Medicaid ex parte renewal record without first requesting information from the beneficiary. Applies across MAGI and non-MAGI pathways. A true result prepares a review-ready record for authorized staff; it is not an automatic eligibility approval. A false result routes to staff review with a focused request for only needed information; it is never an adverse decision, and agencies must consider all other bases of eligibility under 42 CFR § 435.916(d)(1) before determining ineligibility."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "ecfr.gov",
+      "path": "title-42/section-435.916",
+      "locator": "42 CFR § 435.916(a)-(f)"
+    }
+  ]
+}

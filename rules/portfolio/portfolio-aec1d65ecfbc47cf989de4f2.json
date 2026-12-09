@@ -29,12 +29,13 @@
       "id": "fr_fed_medicaid_ex_parte_dual_condition",
       "jurisdictionCode": "us",
       "programCode": "MEDICAID",
-      "ruleName": "Medicaid Ex Parte Renewal — Income Verification + Stable Household → Auto-Renewal (42 CFR 435.916(a))",
-      "description": "Medicaid ex parte renewal must be attempted before soliciting information from the beneficiary (42 CFR 435.916(a)). The automatic renewal path (exParteRenewalApproved) requires BOTH conditions to hold: (1) income verification via electronic data sources passes without discrepancy (incomeVerificationPassed — MAGI income within the applicable FPL threshold confirmed by IRS/SSA/state wage data); and (2) household composition is unchanged from the prior renewal period (householdCompositionUnchanged). If either condition fails the case must enter the standard renewal workflow with beneficiary contact. Exercises compound-antecedent implication: (=> (and condA condB) consequent).",
+      "ruleName": "Medicaid Ex Parte Renewal — Sufficient Reliable Agency Information (42 CFR § 435.916(b))",
+      "description": "Before requesting information from a beneficiary at renewal, the agency must redetermine eligibility without requiring information from the individual when reliable information contained in the individual's account or other more current information available to the agency is sufficient for the applicable MAGI or non-MAGI pathway (42 CFR § 435.916(b)). Missing, conflicting, stale, or unsupported criteria route to staff review with a focused request for only needed information; uncertainty is never an adverse decision, and authorized agency staff make final eligibility decisions.",
       "eligibilityDomain": "renewals",
       "ruleType": "renewal_condition",
-      "z3Logic": "(assert (=> (and incomeVerificationPassed householdCompositionUnchanged) exParteRenewalApproved))",
-      "statutoryCitation": "42 CFR 435.916(a); 42 CFR 435.916(b); 42 U.S.C. § 1396a(e)(13)",
+      "z3Logic": "(assert (and reliableAgencyInformationAvailable requiredFactorsVerifiedSufficient (not conflictingOrStaleFactsPresent) (not unsupportedPathwayCriteriaPresent)))",
+      "statutoryCitation": "42 CFR § 435.916(a)-(f); 42 U.S.C. § 1396a(e)(13)",
+      "effectiveDate": "2024-06-03",
       "sourceExports": [
         "FEDERAL_AXIOMS"
       ],

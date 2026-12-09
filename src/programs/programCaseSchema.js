@@ -160,12 +160,15 @@ CREATE TABLE IF NOT EXISTS program_case_lifecycle_events (
   case_id TEXT NOT NULL REFERENCES program_cases(id),
   agency_id TEXT NOT NULL,
   event_type TEXT NOT NULL CHECK(event_type IN ('renewal','change_report')),
+  initiation_mode TEXT NOT NULL DEFAULT 'resident_submitted'
+    CHECK(initiation_mode IN ('resident_submitted','agency_ex_parte')),
   status TEXT NOT NULL CHECK(status IN ('draft','submitted','in_review','needs_information','processed','closed')),
   version INTEGER NOT NULL DEFAULT 1,
   effective_on TEXT,
   change_category TEXT,
   summary TEXT NOT NULL DEFAULT '',
   facts_json TEXT NOT NULL DEFAULT '{}',
+  ex_parte_json TEXT CHECK (ex_parte_json IS NULL OR json_valid(ex_parte_json)),
   due_on TEXT,
   deadline_snapshot_json TEXT,
   prior_snapshot_json TEXT NOT NULL,
@@ -394,8 +397,16 @@ export function migrateProgramCaseSchema(db) {
     if (!db.prepare('PRAGMA table_info(program_policy_versions)').all().some((column) => column.name === 'reference_json')) {
       db.exec('ALTER TABLE program_policy_versions ADD COLUMN reference_json TEXT CHECK (reference_json IS NULL OR json_valid(reference_json))');
     }
-    if (!db.prepare('PRAGMA table_info(program_case_lifecycle_events)').all().some((column) => column.name === 'change_category')) {
+    const lifecycleEventColumns = new Set(db.prepare('PRAGMA table_info(program_case_lifecycle_events)').all()
+      .map((column) => column.name));
+    if (!lifecycleEventColumns.has('change_category')) {
       db.exec('ALTER TABLE program_case_lifecycle_events ADD COLUMN change_category TEXT');
+    }
+    if (!lifecycleEventColumns.has('initiation_mode')) {
+      db.exec("ALTER TABLE program_case_lifecycle_events ADD COLUMN initiation_mode TEXT NOT NULL DEFAULT 'resident_submitted'");
+    }
+    if (!lifecycleEventColumns.has('ex_parte_json')) {
+      db.exec('ALTER TABLE program_case_lifecycle_events ADD COLUMN ex_parte_json TEXT');
     }
     if (!db.prepare('PRAGMA table_info(program_case_notice_revisions)').all().some((column) => column.name === 'schema_version')) {
       db.exec("ALTER TABLE program_case_notice_revisions ADD COLUMN schema_version TEXT NOT NULL DEFAULT 'program-notice-v1'");

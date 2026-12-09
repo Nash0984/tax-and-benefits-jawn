@@ -11,6 +11,14 @@ import { requireReferenceInputs } from '../rules/portfolioReferencePolicy.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { runZ3 } from '../rules/z3Engine.js';
 import { exactProgramInput } from './programCaseStore.js';
+import {
+  assertMedicaidExParteCase,
+  buildMedicaidRenewalNoticeDraft,
+  evaluateMedicaidExParteRenewal,
+  validateExParteReviewInput,
+} from './medicaidExParteRenewal.js';
+import { createProgramLifecycleDeadlines } from './programLifecycleDeadlines.js';
+import { buildRenewalReport } from './programRenewalReporting.js';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const EVENT_TYPES = new Set(['renewal', 'change_report']);
@@ -40,26 +48,21 @@ function cleanFileName(value) {
   return fileName.slice(0, 120) || 'evidence';
 }
 
-function deadlineView(row) {
+function applicantExParte(exParte) {
+  if (!exParte) return null;
   return {
-    id: row.id,
-    packageId: row.package_id,
-    eventType: row.event_type,
-    revision: row.revision,
-    effectiveFrom: row.effective_from,
-    effectiveTo: row.effective_to,
-    dueOn: row.due_on,
-    citation: row.citation,
-    sourceUrl: row.source_url,
-    sourceExcerpt: row.source_excerpt,
-    createdAt: row.created_at,
+    pathway: exParte.pathway,
+    effectiveOn: exParte.effectiveOn,
+    reviewOutcome: exParte.reviewOutcome,
+    noticeBasis: exParte.noticeBasis,
   };
 }
 
 function applicantSnapshot(snapshot) {
-  const { staffNote, submittedSnapshot, evidence, ...visible } = snapshot;
+  const { staffNote, submittedSnapshot, evidence, exParte, ...visible } = snapshot;
   return {
     ...visible,
+    ...(exParte === undefined ? {} : { exParte: applicantExParte(exParte) }),
     ...(submittedSnapshot === undefined ? {} : {
       submittedSnapshot: submittedSnapshot ? applicantSnapshot(submittedSnapshot) : null,
     }),
@@ -87,59 +90,9 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     return row;
   };
   const audit = (actor, event, caseRow, extra = {}) => store.audit(actor, event, caseRow, extra);
-  const applicableDeadline = (caseRow, eventType) => {
-    const row = db.prepare(`SELECT * FROM program_lifecycle_deadlines
-      WHERE agency_id=? AND package_id=? AND event_type=? AND effective_from<=?
-        AND (effective_to IS NULL OR effective_to>=?)
-      ORDER BY revision DESC,rowid DESC LIMIT 1`)
-      .get(agencyId, caseRow.package_id, eventType, caseRow.policy_date, caseRow.policy_date);
-    return row ? deadlineView(row) : null;
-  };
-
-  function listDeadlines() {
-    return { deadlines: db.prepare(`SELECT * FROM program_lifecycle_deadlines WHERE agency_id=?
-      ORDER BY package_id,event_type,revision DESC`).all(agencyId).map(deadlineView) };
-  }
-
-  function configureDeadline(body, user) {
-    exactProgramInput(body, ['packageId', 'eventType', 'expectedRevision', 'effectiveFrom', 'effectiveTo',
-      'dueOn', 'citation', 'sourceUrl', 'sourceExcerpt']);
-    const pkg = catalog.get(body.packageId);
-    if (!pkg || !EVENT_TYPES.has(body.eventType)) fail(400, 'invalid_program_deadline', 'Choose a program source package and a supported event type.');
-    if (!Number.isSafeInteger(body.expectedRevision) || body.expectedRevision < 0
-      || !validDate(body.effectiveFrom) || (body.effectiveTo !== null && body.effectiveTo !== undefined
-        && (!validDate(body.effectiveTo) || body.effectiveTo < body.effectiveFrom))
-      || !validDate(body.dueOn)
-      || !validText(body.citation, 5, 500)
-      || typeof body.sourceUrl !== 'string' || body.sourceUrl.length > 1000
-      || !validText(body.sourceExcerpt, 10, 1200)) {
-      fail(400, 'invalid_program_deadline', 'Provide a real due date, effective period, citation, HTTPS source and short source excerpt.');
-    }
-    let source;
-    try { source = new URL(body.sourceUrl); } catch { fail(400, 'invalid_program_deadline', 'The source link must be a valid HTTPS address.'); }
-    if (source.protocol !== 'https:' || source.username || source.password) {
-      fail(400, 'invalid_program_deadline', 'The source link must be a valid HTTPS address.');
-    }
-    const id = randomUUID();
-    const actor = actorFor(user);
-    const createdAt = now();
-    let revision;
-    withTransaction(db, () => {
-      const current = db.prepare(`SELECT MAX(revision) AS revision FROM program_lifecycle_deadlines
-        WHERE agency_id=? AND package_id=? AND event_type=?`).get(agencyId, pkg.id, body.eventType).revision ?? 0;
-      if (body.expectedRevision !== current) fail(409, 'program_deadline_changed', 'The due-date settings changed. Reload them before adding another version.');
-      revision = current + 1;
-      db.prepare(`INSERT INTO program_lifecycle_deadlines(id,agency_id,package_id,event_type,revision,effective_from,
-        effective_to,due_on,citation,source_url,source_excerpt,actor,created_at)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`)
-        .run(id, agencyId, pkg.id, body.eventType, revision, body.effectiveFrom, body.effectiveTo ?? null,
-          body.dueOn, body.citation.trim(), source.toString(), body.sourceExcerpt.trim(), actor, createdAt);
-      appendAudit(db, { actor, event: 'program.lifecycle_deadline_configured', at: createdAt,
-        details: { deadlineId: id, packageId: pkg.id, eventType: body.eventType,
-          revision, dueOn: body.dueOn, sourceUrl: source.toString(), sourceCitationHash: evidenceHash(body.citation.trim()) } });
-    });
-    return { deadline: deadlineView(db.prepare('SELECT * FROM program_lifecycle_deadlines WHERE id=? AND agency_id=?').get(id, agencyId)) };
-  }
+  const { applicableDeadline, listDeadlines, configureDeadline } = createProgramLifecycleDeadlines({
+    db, agencyId, catalog, clock,
+  });
 
   function priorSnapshot(caseRow) {
     const decisions = db.prepare(`SELECT id,decision_json,created_at FROM program_case_decisions
@@ -174,8 +127,10 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
   }
 
   function eventSnapshot(row) {
-    return { id: row.id, eventType: row.event_type, status: row.status, version: row.version,
+    return { id: row.id, eventType: row.event_type, initiationMode: row.initiation_mode ?? 'resident_submitted',
+      status: row.status, version: row.version,
       effectiveOn: row.effective_on, changeCategory: row.change_category, summary: row.summary, facts: JSON.parse(row.facts_json),
+      exParte: row.ex_parte_json ? JSON.parse(row.ex_parte_json) : null,
       dueOn: row.due_on, deadline: row.deadline_snapshot_json ? JSON.parse(row.deadline_snapshot_json) : null,
       prior: JSON.parse(row.prior_snapshot_json), submittedSnapshot: row.submitted_snapshot_json ? JSON.parse(row.submitted_snapshot_json) : null,
       staffNote: row.staff_note, createdAt: row.created_at, updatedAt: row.updated_at };
@@ -224,23 +179,34 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
       ? 'e.status ASC, (e.due_on IS NULL) ASC, e.due_on ASC, e.updated_at DESC, e.id ASC'
       : `(e.due_on IS NULL) ASC,
         e.due_on ${sort === 'due_asc' ? 'ASC' : 'DESC'}, e.updated_at DESC, e.id ASC`;
-    const rows = db.prepare(`SELECT e.id AS event_id,e.case_id,e.agency_id,e.event_type,e.status,e.version,e.effective_on,
-        e.change_category,e.due_on,e.deadline_snapshot_json,e.created_at,e.updated_at,
+    const rows = db.prepare(`SELECT e.id AS event_id,e.case_id,e.agency_id,e.event_type,e.initiation_mode,e.status,e.version,e.effective_on,
+        e.change_category,e.ex_parte_json,e.due_on,e.deadline_snapshot_json,e.created_at,e.updated_at,
         c.reference,c.person_id,c.package_id,c.package_hash,c.program_code,c.jurisdiction_code,c.policy_date
       FROM program_case_lifecycle_events e
       JOIN program_cases c ON c.id=e.case_id AND c.agency_id=e.agency_id
       WHERE ${conditions.join(' AND ')}
       ORDER BY ${orderBy}`).all(...params);
-    return { asOf: now().slice(0, 10), events: rows.map((row) => ({
-      id: row.event_id, caseId: row.case_id, agencyId: row.agency_id,
-      eventType: row.event_type, status: row.status, version: row.version,
-      effectiveOn: row.effective_on, changeCategory: row.change_category, dueOn: row.due_on,
-      deadline: row.deadline_snapshot_json ? JSON.parse(row.deadline_snapshot_json) : null,
-      createdAt: row.created_at, updatedAt: row.updated_at,
-      case: { id: row.case_id, reference: row.reference, personId: row.person_id, packageId: row.package_id,
-        packageHash: row.package_hash, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
-        policyDate: row.policy_date },
-    })) };
+    return { asOf: now().slice(0, 10), events: rows.map((row) => {
+      const exParte = row.ex_parte_json ? JSON.parse(row.ex_parte_json) : null;
+      return {
+        id: row.event_id, caseId: row.case_id, agencyId: row.agency_id,
+        eventType: row.event_type, initiationMode: row.initiation_mode ?? 'resident_submitted',
+        status: row.status, version: row.version,
+        effectiveOn: row.effective_on, changeCategory: row.change_category, dueOn: row.due_on,
+        deadline: row.deadline_snapshot_json ? JSON.parse(row.deadline_snapshot_json) : null,
+        ...(exParte ? { exParteSummary: {
+          pathway: exParte.pathway,
+          reviewOutcome: exParte.reviewOutcome,
+          routingReason: exParte.routingReason,
+          nextResponsibleRole: exParte.nextResponsibleRole,
+          missingCount: exParte.missingInformation?.length ?? 0,
+        } } : {}),
+        createdAt: row.created_at, updatedAt: row.updated_at,
+        case: { id: row.case_id, reference: row.reference, personId: row.person_id, packageId: row.package_id,
+          packageHash: row.package_hash, programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
+          policyDate: row.policy_date },
+      };
+    }) };
   }
 
   function evaluationFor(row, applicant = false) {
@@ -283,12 +249,17 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const returned = row.status === 'needs_information'
       ? revisions.findLast((revision) => revision.action === RETURN_ACTION) : null;
     const snapshot = eventSnapshot(row);
+    const caseRow = !applicant && snapshot.exParte ? store.find(row.case_id) : null;
+    const currentDecision = caseRow?.decision_json ? JSON.parse(caseRow.decision_json) : null;
+    const noticeDraftSuggestion = !applicant && snapshot.exParte
+      ? buildMedicaidRenewalNoticeDraft(caseRow, snapshot.exParte, currentDecision) : null;
     return { ...(applicant ? applicantSnapshot(snapshot) : snapshot),
       correctionRequest: returned?.snapshot.correctionRequest ?? null,
       evidence: evidenceRows(row.id, applicant),
       revisions: applicant ? revisions.map(({ snapshot: saved, ...revision }) =>
         ({ ...revision, snapshot: applicantSnapshot(saved) })) : revisions,
       evaluation: evaluationFor(row, applicant),
+      ...(noticeDraftSuggestion ? { noticeDraftSuggestion } : {}),
       ...(applicant ? {} : { createdBy: row.created_by }) };
   }
 
@@ -637,8 +608,90 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     return expired.length;
   }
 
+  async function startExParteRenewal(caseId, body, user) {
+    exactProgramInput(body, ['effectiveOn', 'pathway', 'factProvenance', 'unsupportedCriteria', 'otherBasesConsidered', 'summary']);
+    if (environment !== 'synthetic') fail(409, 'program_processing_authority_required', 'This development workflow accepts synthetic records only.');
+    const caseRow = store.find(caseId);
+    const pkg = store.currentPackage(caseRow);
+    assertMedicaidExParteCase(caseRow, pkg);
+    const reviewInput = validateExParteReviewInput(body);
+    const actor = actorFor(user);
+    const at = now();
+    const exParte = await evaluateMedicaidExParteRenewal({
+      caseRow, pkg, reviewInput, actor, reviewedAt: at, solver,
+    });
+    store.find(caseId);
+    const id = randomUUID();
+    const deadline = applicableDeadline(caseRow, 'renewal');
+    withTransaction(db, () => {
+      db.prepare(`INSERT INTO program_case_lifecycle_events(id,case_id,agency_id,event_type,initiation_mode,status,version,effective_on,
+        change_category,summary,facts_json,ex_parte_json,due_on,deadline_snapshot_json,prior_snapshot_json,created_by,created_at,updated_at)
+        VALUES(?,?,?,'renewal','agency_ex_parte','in_review',1,?,NULL,?,'{}',?,?,?,?,?,?,?)`)
+        .run(id, caseRow.id, agencyId, reviewInput.effectiveOn, reviewInput.summary, JSON.stringify(exParte),
+          deadline?.dueOn ?? null, deadline ? JSON.stringify(deadline) : null, JSON.stringify(priorSnapshot(caseRow)),
+          actor, at, at);
+      const row = findEvent(caseRow.id, id);
+      appendRevision(row, 'ex_parte_review_recorded', actor);
+      audit(actor, 'program.medicaid_ex_parte_review_recorded', caseRow, {
+        eventId: id,
+        pathway: exParte.pathway,
+        effectiveOn: exParte.effectiveOn,
+        reviewOutcome: exParte.reviewOutcome,
+        routingReason: exParte.routingReason,
+        ruleId: exParte.ruleCheck.ruleId,
+        ruleReleaseRevision: exParte.ruleCheck.release.revision,
+        automaticEligibilityDecision: false,
+      });
+    });
+    return eventView(findEvent(caseId, id));
+  }
+
+  async function rerunExParteReview(caseId, eventId, body, user) {
+    exactProgramInput(body, ['version', 'effectiveOn', 'pathway', 'factProvenance', 'unsupportedCriteria', 'otherBasesConsidered', 'summary']);
+    if (environment !== 'synthetic') fail(409, 'program_processing_authority_required', 'This development workflow accepts synthetic records only.');
+    const caseRow = store.find(caseId);
+    const pkg = store.currentPackage(caseRow);
+    assertMedicaidExParteCase(caseRow, pkg);
+    const row = findEvent(caseRow.id, eventId);
+    assertEventVersion(row, body.version);
+    if (row.event_type !== 'renewal' || !['submitted', 'in_review'].includes(row.status)) {
+      fail(409, 'program_lifecycle_event_not_evaluable', 'An ex parte review can be rerun only on a submitted or in-review Medicaid renewal.');
+    }
+    const reviewInput = validateExParteReviewInput(body);
+    const actor = actorFor(user);
+    const at = now();
+    const exParte = await evaluateMedicaidExParteRenewal({
+      caseRow, pkg, reviewInput, actor, reviewedAt: at, solver,
+    });
+    withTransaction(db, () => {
+      assertEventVersion(findEvent(caseId, eventId), body.version);
+      db.prepare(`UPDATE program_case_lifecycle_events SET version=version+1,effective_on=?,summary=?,ex_parte_json=?,status='in_review',updated_at=?
+        WHERE id=? AND case_id=? AND agency_id=?`)
+        .run(reviewInput.effectiveOn, reviewInput.summary, JSON.stringify(exParte), at, eventId, caseRow.id, agencyId);
+      const updated = findEvent(caseRow.id, eventId);
+      appendRevision(updated, 'ex_parte_review_updated', actor);
+      audit(actor, 'program.medicaid_ex_parte_review_updated', caseRow, {
+        eventId,
+        version: updated.version,
+        pathway: exParte.pathway,
+        effectiveOn: exParte.effectiveOn,
+        reviewOutcome: exParte.reviewOutcome,
+        routingReason: exParte.routingReason,
+        ruleId: exParte.ruleCheck.ruleId,
+        ruleReleaseRevision: exParte.ruleCheck.release.revision,
+        automaticEligibilityDecision: false,
+      });
+    });
+    return eventView(findEvent(caseId, eventId));
+  }
+
+  function renewalReport(filters = {}) {
+    return buildRenewalReport({ db, agencyId, access, ...filters });
+  }
+
   return {
     listDeadlines, listQueue, configureDeadline, caseEvents, createEvent, saveEvent, saveEvidence, submitEvent,
     reviewEvidence, evaluateEvent, updateStatus, fileFor, expire,
+    startExParteRenewal, rerunExParteReview, renewalReport,
   };
 }

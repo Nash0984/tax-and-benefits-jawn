@@ -98,6 +98,21 @@ existing entry requirements, not broader account access.
   program case and person identity. They do not copy facts or evidence between
   programs, overwrite prior determinations, create eligibility decisions, or
   transmit anything to an authority.
+- Medicaid cases also support an agency-initiated, evidence-first ex parte
+  renewal review aligned with [42 CFR § 435.916](https://www.ecfr.gov/current/title-42/section-435.916)
+  via `medicaid.renewal.ex-parte-sufficiency`. Authorized staff record
+  case-scoped fact provenance (source, scope, date, verification status, and
+  reliability) for MAGI or non-MAGI pathways before requesting resident
+  information. Sufficient verified information produces a review-ready record
+  for authorized staff to make a separate eligibility decision; missing,
+  conflicting, stale, or unsupported criteria route to staff review with a
+  focused request for only needed information and never become an adverse
+  decision. Approved renewals can use the existing resident-account notice flow
+  with accessible language, the decision basis, and inaccuracy-correction
+  instructions (in-app access only, not postal or external legal service).
+  Agency renewal operations reporting computes measured counts, explicit
+  denominators, and elapsed processing times from recorded events without
+  projected savings or inferred staffing hours.
 - Applicants may resume drafts, report effective dates and editable facts, and
   attach PDF/JPEG/PNG evidence. Development evidence files are synthetic-only
   and operationally deleted after seven days; this is not a legal retention

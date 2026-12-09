@@ -32,6 +32,14 @@ export function registerProgramCaseRoutes({ route: register, adminRoute, publicR
       due: query.get('due') ?? 'all', dueFrom: query.get('dueFrom') ?? '', dueTo: query.get('dueTo') ?? '',
     }) };
   });
+  route('GET', `${base}/renewal-report`, async (_match, request) => {
+    const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+    return { status: 200, body: cases.renewalReport({
+      programCode: query.get('programCode') ?? '',
+      from: query.get('from') ?? '',
+      to: query.get('to') ?? '',
+    }) };
+  });
   const policies = '/api/admin/program-policies';
   adminRoute('POST', policies, async (_match, request, user) => ({ status: 201, body: cases.policyStage(await readJson(request), user) }));
   adminRoute('POST', '/api/admin/program-lifecycle-deadlines', async (_match, request, user) => ({
@@ -54,6 +62,12 @@ export function registerProgramCaseRoutes({ route: register, adminRoute, publicR
     status: 200, body: cases.reviewAppeal(match[1], await readJson(request), user),
   }));
   route('POST', base, async (_match, request, user) => ({ status: 201, body: cases.create(await readJson(request), user) }));
+  route('POST', `${item}/ex-parte-renewals`, async (match, request, user) => ({
+    status: 201, body: await cases.startExParteRenewal(match[1], await readJson(request), user),
+  }));
+  route('POST', `${event}/ex-parte-review`, async (match, request, user) => ({
+    status: 200, body: await cases.rerunExParteReview(match[1], match[2], await readJson(request), user),
+  }));
   route('POST', `${event}/status`, async (match, request, user) => ({
     status: 200, body: cases.updateLifecycleStatus(match[1], match[2], await readJson(request), user),
   }));

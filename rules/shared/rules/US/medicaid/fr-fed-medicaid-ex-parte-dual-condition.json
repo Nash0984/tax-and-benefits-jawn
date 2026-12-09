@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_fed_medicaid_ex_parte_dual_condition"
   ],
-  "title": "Medicaid Ex Parte Renewal - Income Verification + Stable Household -> Auto-Renewal (42 CFR 435.916(a))",
-  "statement": "Medicaid Ex Parte Renewal - Income Verification + Stable Household -> Auto-Renewal (42 CFR 435.916(a))",
+  "title": "Medicaid Ex Parte Renewal — Sufficient Reliable Information Standard (42 CFR § 435.916)",
+  "statement": "Medicaid Ex Parte Renewal — Sufficient Reliable Information Standard (42 CFR § 435.916)",
   "program": "medicaid",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
@@ -14,24 +14,29 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "exParteRenewalApproved",
-      "unit": "see facts.json"
+      "fact": "reliable_agency_information_available",
+      "unit": "bool"
     },
     {
-      "fact": "householdCompositionUnchanged",
-      "unit": "see facts.json"
+      "fact": "required_factors_verified_sufficient",
+      "unit": "bool"
     },
     {
-      "fact": "incomeVerificationPassed",
-      "unit": "see facts.json"
+      "fact": "conflicting_or_stale_facts_present",
+      "unit": "bool"
+    },
+    {
+      "fact": "unsupported_pathway_criteria_present",
+      "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-07"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -73,12 +78,44 @@
         "verified_at": "2026-12-06"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Task 246 Medicaid ex parte renewal reconciliation",
+        "at": "2026-12-08",
+        "reason": "Retired the imported two-condition income-and-unchanged-household implication because 42 CFR § 435.916(b) requires redetermination from sufficient reliable agency information rather than that two-condition gate or automatic approval."
       },
-      "title": "Medicaid Ex Parte Renewal - Income Verification + Stable Household -> Auto-Renewal (42 CFR 435.916(a))",
-      "notes": "Medicaid ex parte renewal must be attempted before soliciting information from the beneficiary (42 CFR 435.916(a)). The automatic renewal path (exParteRenewalApproved) requires BOTH conditions to hold: (1) income verification via electronic data sources passes without discrepancy (incomeVerificationPassed - MAGI income within the applicable FPL threshold confirmed by IRS/SSA/state wage data); and (2) household composition is unchanged from the prior renewal period (householdCompositionUnchanged). If either condition fails the case must enter the standard renewal workflow with beneficiary contact. Exercises compound-antecedent implication: (=> (and condA condB) consequent). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Retired: Medicaid Ex Parte Renewal — Imported Two-Condition Implication",
+      "notes": "Retired on 2026-12-08. Retained only for historical provenance; superseded by the active version referencing medicaid.renewal.ex-parte-sufficiency."
+    },
+    {
+      "effective": {
+        "from": "2026-12-08"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "ref": "medicaid.renewal.ex-parte-sufficiency"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR § 435.916(a)-(f); 42 U.S.C. § 1396a(e)(13)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+          "quote": "The agency must make a redetermination of eligibility without requiring information from the individual if able to do so based on reliable information contained in the individual's account or other more current information available to the agency",
+          "quote_sha256": "55c48254029b759d6fc540cc2c9c2cc281744e266c4a98a5e77791be5852b9b0"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Verified against eCFR 42 CFR § 435.916 on 2026-12-08",
+        "verified_at": "2026-12-08"
+      },
+      "change": {
+        "by": "Task 246 Medicaid ex parte renewal reconciliation",
+        "at": "2026-12-08",
+        "reason": "Replaced the imported two-condition predicate with medicaid.renewal.ex-parte-sufficiency aligned to current 42 CFR § 435.916."
+      },
+      "title": "Medicaid Ex Parte Renewal — Sufficient Reliable Information Standard (42 CFR § 435.916)",
+      "notes": "Delegates to medicaid.renewal.ex-parte-sufficiency. Produces a review-ready indicator for authorized staff, never an automatic approval or denial."
     }
   ],
   "origin": [
