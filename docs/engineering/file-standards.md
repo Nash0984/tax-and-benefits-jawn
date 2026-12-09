@@ -18,9 +18,12 @@ The inventory contains paths and declared responsibilities, never file contents.
 
 ## Standards and maintenance
 
-- Text types validate UTF-8 and reject NUL bytes or unresolved merge markers. The PNG type checks
-  the signature and IHDR fields only; it is not a full image decoder or accessibility review.
+- Text types validate UTF-8 and reject NUL bytes or unresolved merge markers. PNG checks the
+  signature and IHDR fields; JPEG checks its start marker and frame dimensions. Neither image type
+  fully decodes pixels or performs an accessibility review.
   New binary formats, symlinks or submodules require an explicit standard, not silent skipping.
+- SQL migrations receive UTF-8 and conflict-marker checks here; the platform migration tests
+  execute the ordered files against SQLite to validate their syntax and resulting data.
 - JavaScript uses Acorn's ECMAScript module parser. JSX, HTML, CSS, Markdown and YAML use
   Prettier's parsers. JSON uses strict `JSON.parse`; TOML uses `smol-toml`;
   CSV uses `csv-parse` with consistent row widths and unique headers. Shell uses `bash -n`.

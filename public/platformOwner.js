@@ -144,6 +144,17 @@ function renderHistoryEvents(events) {
     'platform.contact_provider.selected': 'Communication default updated',
     'platform.authority_register.imported': 'Legal authorities imported',
     'platform.recovery.restored': 'Platform backup restored',
+    'platform.agency_registry.recorded': 'Agency identity recorded',
+    'platform.agency_registry.retired': 'Agency identity retired',
+    'platform.agency_registry.relationship_recorded': 'Agency program role recorded',
+    'platform.agency_registry.relationship_retired': 'Agency program role retired',
+    'platform.agency_registry.jurisdiction_recorded': 'Agency jurisdiction scope recorded',
+    'platform.agency_registry.jurisdiction_retired': 'Agency jurisdiction scope retired',
+    'platform.agency_registry.rule_attribution_recorded': 'Rule-source attribution recorded',
+    'platform.agency_registry.rule_attribution_retired': 'Rule-source attribution retired',
+    'platform.agency_registry.scope_unresolved': 'Unresolved agency scope recorded',
+    'platform.agency_registry.scope_resolved': 'Unresolved agency scope resolved',
+    'platform.agency_registry.service_updated': 'Local agency service updated',
   };
   events.slice(0, 50).forEach((event) => {
     const target = Number.isSafeInteger(event.caseId) ? ` · Case ${event.caseId}`
@@ -199,20 +210,6 @@ async function loadHistory(container, button) {
 function renderOwner(session) {
   setHeader({ signOut: true, signedInLabel: 'Platform owner' });
   const agencyActionStatus = h('div', { class: 'owner-form-status', id: 'owner-agency-status', role: 'status', 'aria-live': 'polite' });
-  async function openAgency(agency, button) {
-    agencyActionStatus.replaceChildren();
-    if (button) button.disabled = true;
-    try {
-      await api('/api/platform/agency-context', {
-        method: 'POST',
-        body: { agencyId: agency.agencyId },
-      });
-      window.location.assign('/caseworker.html');
-    } catch (error) {
-      agencyActionStatus.append(notice(error.message || 'Agency casework could not be opened.'));
-      if (button) button.disabled = false;
-    }
-  }
   const currentAgency = session.selectedAgency;
   const contextAction = currentAgency ? h('button', {
     type: 'button',
@@ -263,7 +260,7 @@ function renderOwner(session) {
   },
     h('h2', { class: 'visually-hidden', id: 'owner-agencies-view-title' }, 'Agencies'),
     currentAgencyPanel,
-    agencyRegistrySection(openAgency));
+    agencyRegistrySection());
   const communicationsView = h('section', {
     class: 'owner-task-view',
     id: 'owner-view-communications',

@@ -102,11 +102,11 @@ The product is bought and operated by separate agencies, so white-label capabili
 
 **How to apply:** Maintain one accessible design system while configuring each agency's permitted branding and workflows through tenant settings. Verify agency-specific authority, role, consent, and interface requirements before enabling cross-agency data use or submissions.
 
-The desired resident experience is one shared application and intake flow across programs and localities. This does not establish blanket permission to share applicant data among programs or reuse facts and documents across tracks. Verify each program's legal authority, disclosures, consent, and data-handling requirements before reusing or disclosing information. Keep the `qc_platform` sidecar separate from this applicant platform and inspect its actual integration boundaries before proposing a connection.
+The desired resident experience is one shared application and intake flow across programs and localities. Each program needs its own exact, rules-as-code workflow and interview; the integrated application composes applicable interviews dynamically. This does not establish blanket permission to share applicant data among programs or reuse facts and documents across tracks. Verify each program's legal authority, disclosures, consent, and data-handling requirements before reusing or disclosing information. Keep the `qc_platform` sidecar separate from this applicant platform and inspect its actual integration boundaries before proposing a connection.
 
-**Why:** The owner clarified that each program has its own application as a baseline, but the desired end state is one shared application and intake flow designed to satisfy all applicable program regulations.
+**Why:** The owner clarified that each program needs its own specific workflow while all programs also belong in one dynamic integrated application.
 
-**How to apply:** Design one coherent intake experience while retaining program-scoped records, rules, authorities, and decisions. Reuse an answer across programs only after verifying the applicable legal basis, disclosure, consent, and handling rules; otherwise collect it separately. Do not treat a shared form as proof that one program may access another program's records.
+**How to apply:** Design one coherent dynamic intake experience while retaining program-scoped records, rules-as-code, authorities, and decisions. Reuse an answer across programs only after verifying the applicable legal basis, disclosure, consent, and handling rules; otherwise collect it separately. Do not treat a shared form as proof that one program may access another program's records.
 
 The user wants multiple LLM provider options rather than a single-provider commitment. Follow [the provider-routing constraints](ai-provider-routing.md); determine adapter availability and tenant selections from current code and configuration rather than old setup notes.
 
@@ -162,7 +162,11 @@ Policy parameters must not be hard-coded in application logic. Maintain regularl
 
 **How to apply:** Keep policy values separate from engine code; validate new versions and boundary cases before activation, preserve source provenance and old versions, and do not confuse a solver proving consequences of an encoding with proof that the encoding accurately covers the law.
 
-All programs in all jurisdictions need workflows. Federal and jurisdiction rules-as-code must both be used where they apply; do not make policy lookups from static code files.
+All programs in all jurisdictions need workflows. Federal and jurisdiction rules-as-code must both be used where they apply; do not make policy lookups from static code files. Search relevant rule-candidate folders and files before treating a rule or program as absent, but do not activate candidate material without checking its controlling authority, scope, and effective period.
+
+**Why:** The owner reminded us that additional rule-candidate folders and files contain material to extract into rules-as-code.
+
+**How to apply:** Inspect relevant candidate material across available file formats, compare it with current official sources and records, and keep unsupported or conflicting content unresolved rather than treating a candidate as approved policy.
 
 Code casing has no semantic effect for program and jurisdiction identifiers. Searches, lookups, joins, and comparisons must match codes without regard to case; do not discard valid rule shapes because their identifiers use different casing. Preserve source identifiers in stored or displayed records where needed.
 

@@ -100,7 +100,15 @@ test('only platform owners can list agencies, inspect history, or select an agen
   assert.equal(Object.hasOwn((await app.call('/api/platform/session')).json, 'agencies'), false);
   const registry = await app.call('/api/platform/agencies');
   assert.equal(registry.status, 200);
-  assert.equal(registry.json.total, 0, 'the owner console must not treat unregistered test services as agency records');
+  assert.equal(registry.json.total, 5);
+  assert.deepEqual(registry.json.records.map((agency) => agency.legalName).sort(), [
+    'Pennsylvania Department of Aging',
+    'Pennsylvania Department of Health',
+    'Pennsylvania Department of Human Services',
+    'Pennsylvania Department of Labor & Industry',
+    'Pennsylvania Department of Revenue',
+  ].sort());
+  assert.ok(registry.json.records.every((agency) => /^[0-9a-f-]{32,36}$/i.test(agency.agencyId)));
   assert.equal((await app.call('/api/cases')).status, 200, 'the configured host already supplies agency context');
   for (const body of [{}, { agencyId: '../outside' }, { agencyId: 'synthetic-alt', note: 'not accepted' }]) {
     assert.equal((await app.call('/api/platform/agency-context', { method: 'POST', body })).status, body.agencyId === '../outside' ? 404 : 400);
@@ -277,13 +285,12 @@ test('owner overview compares active agency services with the single registry', 
   assert.equal(asOf, '2026-11-06');
   assert.deepEqual(checks.map((check) => check.id), ['agencies', 'database', 'rules', 'sign-in']);
   assert.equal(checks.every((check) => typeof check.detail === 'string'), true, JSON.stringify(checks));
-  assert.equal(checks.find((check) => check.id === 'agencies').ok, false);
-  assert.match(checks.find((check) => check.id === 'agencies').detail, /10 services without registry records/);
-  assert.equal(checks.find((check) => check.id === 'database').ok, false);
+  assert.equal(checks.find((check) => check.id === 'agencies').ok, true);
+  assert.match(checks.find((check) => check.id === 'agencies').detail, /5 authority records; 5 registered agency services/);
+  assert.equal(checks.find((check) => check.id === 'database').ok, true);
   assert.equal(checks.find((check) => check.id === 'rules').ok, true);
   assert.equal(checks.find((check) => check.id === 'sign-in').ok, true);
   assert.match(checks.find((check) => check.id === 'rules').detail, /snap-fy2027/);
-  assert.equal(nextSteps[0]?.id, 'agency-registry');
-  assert.match(nextSteps[0]?.detail ?? '', /does not create accounts/);
+  assert.deepEqual(nextSteps, []);
   assert.equal(JSON.stringify(response.json).includes(OWNER), false, 'The overview never echoes the owner identity');
 });

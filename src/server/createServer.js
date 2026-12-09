@@ -919,7 +919,6 @@ export function createServer({
     getPlatformOwner: requirePlatformService,
     readJson,
     limitSignIn: (request) => limitRequest(signIns, request),
-    agencies,
   });
   publicRoute('GET', '/api/platform/history', async (_match, request) => ({
     status: 200, body: requirePlatformService().history(request.staffClerkId),
@@ -1469,7 +1468,12 @@ export function createServer({
       ? staticRuntime.staffAuth.userForClerkId(request.staffClerkId)
       : staticRuntime.staffAuth.userForToken(readCookie(request, SESSION_COOKIE)));
     const authenticatedStaff = Boolean(request.staffClerkId || staffMembership || platformIdentity(request));
-    const requested = pathname === '/' && !authenticatedStaff ? '/home.html'
+    const agencyServicePath = /^\/agency-services\/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\/?$/.exec(pathname);
+    if (agencyServicePath && !platformOwner?.agencyRegistry?.publicService(agencyServicePath[1])) {
+      throw new AppError(404, 'agency_service_unavailable', 'That agency service is not available.');
+    }
+    const requested = agencyServicePath ? '/agency-service.html'
+      : pathname === '/' && !authenticatedStaff ? '/home.html'
       : pathname === '/' && owner ? (staticRuntime ? '/caseworker.html' : '/platform-owner.html')
         : pathname === '/' ? (staffAuthMode === 'clerk' ? '/staff-auth.html' : '/caseworker.html')
       : pathname === '/staff-auth.html' || pathname.startsWith('/staff-auth.html/') ? '/staff-auth.html'
@@ -1507,7 +1511,8 @@ export function createServer({
         const neutralAllowed = pathname === '/api/session' || pathname === '/api/entry'
           || pathname === '/api/entry/signout' || pathname.startsWith('/api/platform/')
           // Global catalog metadata is public. Never widen this to other APIs.
-          || (request.method === 'GET' && pathname === '/api/programs');
+          || (request.method === 'GET' && pathname === '/api/programs')
+          || (request.method === 'GET' && /^\/api\/agency-services\/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(pathname));
         const selectedRoute = routes.find((item) => item.method === request.method && item.pattern.test(pathname));
         const scopedStaffRoute = selectedRoute && ['staff', 'casework', 'admin', 'passwordChange'].includes(selectedRoute.access);
         if (owner && platformOwner) {

@@ -4,11 +4,16 @@ import { parse as parseCsv } from 'csv-parse/sync';
 import { parse as parseToml } from 'smol-toml';
 import * as prettier from 'prettier';
 import { validatePngHeader } from './validatePngHeader.js';
+import { validateJpegHeader } from './validateJpegHeader.js';
 
 export async function validateContent(bytes, path, classification, options) {
   const validator = classification.type.validator;
   if (validator === 'png-header') {
     validatePngHeader(bytes);
+    return;
+  }
+  if (validator === 'jpeg-header') {
+    validateJpegHeader(bytes);
     return;
   }
 

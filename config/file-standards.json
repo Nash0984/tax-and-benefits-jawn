@@ -40,6 +40,12 @@
       "format": "CSS parser validation; preserve cascade and existing local style."
     },
     {
+      "id": "sql-migration",
+      "extensions": [".sql"],
+      "validator": "text",
+      "format": "UTF-8 SQL migrations; execute through the SQLite migration tests and preserve ordered history."
+    },
+    {
       "id": "toml",
       "extensions": [".toml"],
       "paths": [".replit"],
@@ -69,6 +75,12 @@
       "extensions": [".png"],
       "validator": "png-header",
       "format": "Validate PNG signature and IHDR fields; this does not fully decode image pixels or assess visual accessibility."
+    },
+    {
+      "id": "jpeg-image",
+      "extensions": [".jpg", ".jpeg"],
+      "validator": "jpeg-header",
+      "format": "Validate JPEG start marker and frame dimensions; this does not decode image pixels or assess visual accessibility."
     },
     {
       "id": "editorconfig",
@@ -127,6 +139,12 @@
       "validation": "Markdown parsing; preserve provenance and do not execute archived instructions."
     },
     {
+      "id": "database-migrations",
+      "prefixes": ["src/platform/migrations/"],
+      "responsibility": "Contributors maintain ordered database changes; the repository owner reviews data and authority scope.",
+      "validation": "Execute every migration against a fresh SQLite database and verify stored records through migration tests."
+    },
+    {
       "id": "application",
       "prefixes": ["src/", "frontend/", "public/"],
       "responsibility": "Contributors maintain domain behavior; repository owner approves changes.",
@@ -178,6 +196,7 @@
     {
       "id": "design-assets",
       "prefixes": ["project/"],
+      "paths": ["design-auth-unavailable.jpg"],
       "responsibility": "Repository owner and contributors maintain design sources.",
       "validation": "Type parser; inspect rendered output when design assets change."
     },

@@ -2,179 +2,288 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
-import { verifyAuditLog } from '../src/audit/auditLog.js';
+import { installedSharedRules } from '../src/rules/shared/release.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
 const OWNER = 'user_AgencyRegistryOwner';
+const CHECKED_ON = '2026-12-08';
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 
-function catalogScope(catalog) {
-  const programCode = catalog.programs.find((value) => value.toLocaleLowerCase('en-US') === 'snap');
-  const jurisdictionCode = catalog.jurisdictions.find((value) => value.toLocaleLowerCase('en-US') === 'us');
-  assert.ok(programCode, 'the installed rules release must contain SNAP');
-  assert.ok(jurisdictionCode, 'the installed rules release must contain U.S. jurisdiction rules');
-  return { programCode, jurisdictionCode };
-}
-
-function programAdministration(catalog, overrides = {}) {
-  const { programCode, jurisdictionCode } = catalogScope(catalog);
-  return {
-    programCode,
-    jurisdictionCode,
-    sourceUrl: 'https://example.invalid/program-authority',
-    citation: 'Fixture source citation',
-    quote: 'The fixture agency administers the program in this jurisdiction.',
-    sourceCheckedOn: '2026-12-08',
-    ...overrides,
-  };
-}
-
-function agencyInput(catalog, overrides = {}) {
-  return {
-    legalName: 'Fixture Benefits Department',
-    displayName: 'Fixture Benefits',
-    identitySourceUrl: 'https://example.invalid/agency-identity',
-    identityCitation: 'Fixture agency identity citation',
-    identityQuote: 'Fixture Benefits Department.',
-    identityCheckedOn: '2026-12-08',
-    programAdministrations: [programAdministration(catalog)],
-    ...overrides,
-  };
-}
-
-test('agency registry stores program-administrator scopes with source lineage', () => {
-  const db = openPlatformDatabase(':memory:');
-  try {
-    const platform = createPlatformOwner({ db });
-    const setup = platform.issueSetup();
-    platform.claim({ code: setup.code }, OWNER);
-    const catalog = platform.agencyRegistryOptions(OWNER);
-    const first = programAdministration(catalog);
-    const secondProgram = catalog.programs.find((value) => value.toLocaleLowerCase('en-US') !== first.programCode.toLocaleLowerCase('en-US'));
-    const secondJurisdiction = catalog.jurisdictions.find((value) => value.toLocaleLowerCase('en-US') !== first.jurisdictionCode.toLocaleLowerCase('en-US'));
-    assert.ok(secondProgram);
-    assert.ok(secondJurisdiction);
-    const input = agencyInput(catalog, {
-      programAdministrations: [
-        first,
-        programAdministration(catalog, {
-          programCode: secondProgram,
-          jurisdictionCode: secondJurisdiction,
-          sourceUrl: 'https://example.invalid/second-administration',
-          citation: 'Second program-administration fixture citation',
-          quote: 'The fixture agency administers another program in this jurisdiction.',
-        }),
-      ],
-    });
-
-    const agency = platform.createAgencyRegistryRecord(input, OWNER);
-    assert.equal(agency.status, 'recorded');
-    assert.equal(agency.programAdministrations.length, 2);
-    assert.ok(agency.programAdministrations.every((item) => item.agencyRole === 'program_administrator'));
-    for (const submitted of input.programAdministrations) {
-      const stored = agency.programAdministrations.find((item) => item.sourceQuote === submitted.quote);
-      assert.equal(stored.sourceQuoteSha256, sha256(submitted.quote));
-    }
-    assert.equal(agency.identityEvidence.quoteSha256, sha256(input.identityQuote));
-    assert.equal(platform.listAgencyRegistry(OWNER).total, 1);
-    assert.equal(verifyAuditLog(db).ok, true);
-    assert.equal(db.prepare("SELECT COUNT(*) AS count FROM sqlite_master WHERE type='table' AND name LIKE '%case%'").get().count, 0);
-  } finally {
-    db.close();
-  }
-});
-
-test('agency registry validates program-administrator evidence without treating rule issuers as roles', () => {
-  const db = openPlatformDatabase(':memory:');
-  try {
-    const platform = createPlatformOwner({ db });
-    const setup = platform.issueSetup();
-    platform.claim({ code: setup.code }, OWNER);
-    const catalog = platform.agencyRegistryOptions(OWNER);
-    const scope = programAdministration(catalog);
-
-    assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      programAdministrations: [scope, { ...scope, sourceUrl: 'https://example.invalid/duplicate-scope' }],
-    }), OWNER), { code: 'duplicate_agency_scope' });
-    assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      programAdministrations: [{ ...scope, agencyRole: 'rule_issuer' }],
-    }), OWNER), { code: 'invalid_agency_registry_input' });
-    assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      programAdministrations: [programAdministration(catalog, { sourceUrl: 'http://example.invalid/source' })],
-    }), OWNER), { code: 'invalid_agency_source' });
-    assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      programAdministrations: [programAdministration(catalog, { effectiveTo: '2026-01-01' })],
-    }), OWNER), { code: 'invalid_agency_effective_dates' });
-
-    const administrator = platform.createAgencyRegistryRecord(agencyInput(catalog), OWNER);
-    assert.throws(() => platform.createAgencyRegistryRecord(agencyInput(catalog), OWNER), {
-      code: 'agency_registry_record_exists',
-    });
-    const otherAdministrator = platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      legalName: 'Fixture Local Benefits Office',
-      displayName: 'Fixture Local Office',
-      identitySourceUrl: 'https://example.invalid/local-identity',
-      identityCitation: 'Local office fixture citation',
-      identityQuote: 'Fixture Local Benefits Office.',
-    }), OWNER);
-    const historical = platform.createAgencyRegistryRecord(agencyInput(catalog, {
-      legalName: 'Fixture Historical Benefits Office',
-      displayName: 'Fixture Historical Office',
-      identitySourceUrl: 'https://example.invalid/historical-identity',
-      identityCitation: 'Historical office fixture citation',
-      identityQuote: 'Fixture Historical Benefits Office.',
-      programAdministrations: [programAdministration(catalog, {
-        effectiveFrom: '2020-01-01',
-        effectiveTo: '2025-12-31',
-        sourceCheckedOn: '2026-12-08',
-      })],
-    }), OWNER);
-    assert.equal(administrator.programAdministrations[0].agencyRole, 'program_administrator');
-    assert.equal(otherAdministrator.programAdministrations[0].jurisdictionCode, administrator.programAdministrations[0].jurisdictionCode);
-    assert.equal(historical.programAdministrations[0].effectiveTo, '2025-12-31');
-    assert.equal(platform.listAgencyRegistry(OWNER).total, 3);
-  } finally {
-    db.close();
-  }
-});
-
-test('agency registry appends program-administration scopes and retires without deleting history', () => {
-  const db = openPlatformDatabase(':memory:');
-  try {
-    const platform = createPlatformOwner({ db });
-    const setup = platform.issueSetup();
-    platform.claim({ code: setup.code }, OWNER);
-    const catalog = platform.agencyRegistryOptions(OWNER);
-    const agency = platform.createAgencyRegistryRecord(agencyInput(catalog), OWNER);
-    const firstScope = catalogScope(catalog);
-    const secondProgram = catalog.programs.find((value) => value.toLocaleLowerCase('en-US') !== firstScope.programCode.toLocaleLowerCase('en-US'));
-    assert.ok(secondProgram);
-    const nextScope = programAdministration(catalog, {
-      programCode: secondProgram,
-      sourceUrl: 'https://example.invalid/second-program',
-      citation: 'Second program fixture citation',
-      quote: 'The fixture agency administers the second program.',
-    });
-
-    const updated = platform.addAgencyProgramAdministration(agency.agencyId, nextScope, OWNER);
-    assert.equal(updated.programAdministrations.length, 2);
-    assert.throws(() => platform.addAgencyProgramAdministration(agency.agencyId, nextScope, OWNER), {
-      code: 'agency_program_administration_exists',
-    });
-    const retired = platform.retireAgencyRegistryRecord(agency.agencyId, OWNER);
-    assert.equal(retired.status, 'retired');
-    assert.ok(retired.programAdministrations.every((item) => item.status === 'retired'));
-    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_registry').get().count, 1);
-    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_program_administrations').get().count, 2);
-    assert.equal(verifyAuditLog(db).ok, true);
-  } finally {
-    db.close();
-  }
-});
-
-test('agency registry routes enforce owner access and do not invent agency services', async (t) => {
+function platformWithOwner() {
   const db = openPlatformDatabase(':memory:');
   const platform = createPlatformOwner({ db });
+  const setup = platform.issueSetup();
+  platform.claim({ code: setup.code }, OWNER);
+  return { db, platform };
+}
+
+function sourceEvidence(overrides = {}) {
+  return {
+    sourceUrl: 'https://example.invalid/official-program',
+    citation: 'Fixture authority publication',
+    quote: 'The fixture authority supports this program scope.',
+    sourceCheckedOn: CHECKED_ON,
+    ...overrides,
+  };
+}
+
+function agencyIdentity(overrides = {}) {
+  return {
+    legalName: 'Example Pennsylvania Agency',
+    displayName: 'Example Agency',
+    identitySourceUrl: 'https://example.invalid/agency',
+    identityCitation: 'Fixture agency directory',
+    identityQuote: 'Example Pennsylvania Agency',
+    identityCheckedOn: CHECKED_ON,
+    ...overrides,
+  };
+}
+
+function seededAgency(platform, legalName) {
+  const records = platform.listAgencyRegistry(OWNER, { status: 'all', limit: 100 }).records;
+  const record = records.find((agency) => agency.legalName.toLocaleLowerCase('en-US')
+    === legalName.toLocaleLowerCase('en-US'));
+  assert.ok(record, `expected seeded agency ${legalName}`);
+  return record;
+}
+
+test('database migration records one identity per supported agency with source-backed scopes', () => {
+  const { db, platform } = platformWithOwner();
+  try {
+    const { records, total } = platform.listAgencyRegistry(OWNER, { status: 'all', limit: 100 });
+    assert.equal(total, 5);
+    assert.deepEqual(records.map((record) => record.legalName).sort(), [
+      'Pennsylvania Department of Aging',
+      'Pennsylvania Department of Health',
+      'Pennsylvania Department of Human Services',
+      'Pennsylvania Department of Labor & Industry',
+      'Pennsylvania Department of Revenue',
+    ].sort());
+    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_services').get().count, 5);
+    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_registry').get().count, 5);
+    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_rule_attributions').get().count, 0);
+
+    for (const agency of records) {
+      assert.equal(agency.localService.agencyId, agency.agencyId);
+      assert.match(agency.localService.serviceKey, /^pa-/);
+      assert.equal(agency.status, 'recorded');
+      assert.equal(agency.identityEvidence.quoteSha256, sha256(agency.identityEvidence.quote));
+      for (const relationship of [...agency.programRelationships, ...agency.jurisdictionAuthorities]) {
+        assert.ok(relationship.sourceUrl.startsWith('https://'));
+        assert.ok(relationship.citation.length > 0);
+        assert.ok(relationship.sourceQuote.length > 0);
+        assert.equal(relationship.sourceQuoteSha256, sha256(relationship.sourceQuote));
+        assert.equal(relationship.sourceCheckedOn, CHECKED_ON);
+        if (relationship.effectiveFrom) assert.match(relationship.effectiveFrom, /^\d{4}-\d{2}-\d{2}$/);
+        if (relationship.effectiveTo) assert.match(relationship.effectiveTo, /^\d{4}-\d{2}-\d{2}$/);
+      }
+      const service = platform.agencyRegistry.publicService(agency.localService.serviceKey.toUpperCase());
+      assert.equal(service.legalName, agency.legalName);
+      assert.ok(service.authorityScopes.length > 0);
+      assert.ok(service.programs.length > 0);
+      for (const program of service.programs) {
+        assert.ok(service.authorityScopes.some((authority) => authority.jurisdictionCode.toLowerCase()
+          === program.jurisdictionCode.toLowerCase()
+          && (authority.programCode == null || authority.programCode.toLowerCase() === program.programCode.toLowerCase())));
+      }
+    }
+
+    const humanServices = seededAgency(platform, 'Pennsylvania Department of Human Services');
+    assert.deepEqual(humanServices.programRelationships.map((item) => item.programCode).sort(), [
+      'child-welfare', 'liheap', 'medicaid', 'snap', 'summer-ebt', 'tanf',
+    ]);
+    assert.ok(humanServices.programRelationships.some((item) => item.agencyRole === 'oversight_authority'));
+    assert.ok(humanServices.unresolvedScopes.some((item) => item.programCode === 'chip' && item.status === 'unresolved'));
+    assert.ok(humanServices.unresolvedScopes.some((item) => item.programCode === 'child-care-assistance-ccdf'));
+    assert.ok(!humanServices.programRelationships.some((item) => item.programCode === 'chip'));
+
+    const health = seededAgency(platform, 'Pennsylvania Department of Health');
+    assert.ok(health.programRelationships.some((item) => item.programCode === 'wic' && item.effectiveFrom === '2025-06-23'));
+    assert.ok(!health.ruleAttributions.some((item) => item.ruleId.toLowerCase().includes('wic-chip')));
+
+    const aging = seededAgency(platform, 'Pennsylvania Department of Aging');
+    const pace = aging.programRelationships.find((item) => item.programCode === 'pace');
+    assert.equal(pace.agencyRole, 'oversight_authority');
+    assert.match(pace.sourceQuote, /daily operations are administered by Prime Therapeutics/);
+    assert.ok(aging.unresolvedScopes.some((item) => item.programCode === 'pacenet'));
+    assert.ok(aging.unresolvedScopes.some((item) => item.programCode === 'options'));
+    assert.ok(aging.unresolvedScopes.some((item) => item.programCode === 'caregiver-support'));
+
+    const revenue = seededAgency(platform, 'Pennsylvania Department of Revenue');
+    assert.ok(revenue.programRelationships.some((item) => item.programCode === 'wptc'));
+    assert.ok(revenue.programRelationships.some((item) => item.programCode === 'ptrr'));
+    assert.ok(revenue.jurisdictionAuthorities.every((item) => item.programCode));
+    assert.deepEqual(revenue.programRelationships.map((item) => item.programCode).sort(), [
+      'child-dependent-care-credit', 'ptrr', 'tax-forgiveness', 'tax-pa40', 'wptc',
+    ]);
+    assert.deepEqual(platform.agencyRegistry.publicService('PA-REVENUE').programs
+      .map((item) => item.programCode).sort(), [
+      'child-dependent-care-credit', 'ptrr', 'tax-forgiveness', 'tax-pa40', 'wptc',
+    ]);
+
+    const labor = seededAgency(platform, 'Pennsylvania Department of Labor & Industry');
+    assert.ok(labor.programRelationships.some((item) => item.programCode === 'unemployment-insurance'));
+  } finally {
+    db.close();
+  }
+});
+
+test('agency and relationship identifiers match case-insensitively and reject duplicates', () => {
+  const { db, platform } = platformWithOwner();
+  try {
+    const health = seededAgency(platform, 'Pennsylvania Department of Health');
+    assert.throws(() => platform.createAgencyRegistryRecord(agencyIdentity({
+      legalName: 'pENNSYLVANIA dEPARTMENT OF hEALTH',
+    }), OWNER), { code: 'agency_registry_record_exists' });
+
+    const snap = seededAgency(platform, 'Pennsylvania Department of Human Services')
+      .programRelationships.find((item) => item.programCode === 'snap');
+    assert.throws(() => platform.addAgencyProgramRelationship(
+      seededAgency(platform, 'Pennsylvania Department of Human Services').agencyId,
+      {
+        agencyRole: snap.agencyRole,
+        programCode: 'SNAP',
+        jurisdictionCode: 'PA',
+        ...sourceEvidence({ quote: 'A duplicate source statement.' }),
+      },
+      OWNER,
+    ), { code: 'agency_program_relationship_exists' });
+
+    assert.throws(() => platform.updateAgencyService(health.agencyId, {
+      serviceKey: 'PA-DHS',
+      serviceName: 'A conflicting key',
+      status: 'configured',
+    }, OWNER), { code: 'agency_service_key_exists' });
+  } finally {
+    db.close();
+  }
+});
+
+test('local service routes require a matching active program role and jurisdiction scope', () => {
+  const { db, platform } = platformWithOwner();
+  try {
+    const created = platform.createAgencyRegistryRecord(agencyIdentity(), OWNER);
+    const serviceInput = {
+      serviceKey: 'example-service',
+      serviceName: 'Example local service',
+      status: 'configured',
+    };
+    let record = platform.updateAgencyService(created.agencyId, serviceInput, OWNER);
+    assert.equal(record.localService.route, null);
+    assert.equal(platform.agencyRegistry.publicService('example-service'), null);
+
+    const programRelationship = {
+      agencyRole: 'program_administrator',
+      programCode: 'snap',
+      jurisdictionCode: 'pa',
+      ...sourceEvidence(),
+    };
+    record = platform.addAgencyProgramRelationship(created.agencyId, programRelationship, OWNER);
+    assert.equal(record.localService.route, null);
+
+    platform.addAgencyJurisdictionAuthority(created.agencyId, {
+      programCode: 'medicaid',
+      jurisdictionCode: 'pa',
+      scope: 'statewide',
+      ...sourceEvidence({ quote: 'The fixture agency has statewide authority for a different program.' }),
+    }, OWNER);
+    assert.equal(platform.agencyRegistry.publicService('example-service'), null);
+
+    record = platform.addAgencyJurisdictionAuthority(created.agencyId, {
+      programCode: 'SNAP',
+      jurisdictionCode: 'PA',
+      scope: 'statewide',
+      ...sourceEvidence({ quote: 'The fixture agency has statewide authority for SNAP.' }),
+    }, OWNER);
+    assert.equal(record.localService.route, '/agency-services/example-service');
+    const publicService = platform.agencyRegistry.publicService('EXAMPLE-SERVICE');
+    assert.equal(publicService.legalName, created.legalName);
+    assert.deepEqual(publicService.programs.map((item) => item.programCode), ['snap']);
+    assert.equal(publicService.authorityScopes.length, 1);
+
+    const jurisdiction = record.jurisdictionAuthorities.find((item) => item.programCode === 'snap');
+    record = platform.retireAgencyJurisdictionAuthority(created.agencyId, jurisdiction.authorityId, OWNER);
+    assert.equal(record.localService.route, null);
+    assert.equal(platform.agencyRegistry.publicService('example-service'), null);
+
+    platform.updateAgencyService(created.agencyId, { ...serviceInput, status: 'unavailable' }, OWNER);
+    assert.equal(platform.agencyRegistry.publicService('example-service'), null);
+    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_service_history').get().count, 1);
+  } finally {
+    db.close();
+  }
+});
+
+test('rule attribution accepts only a matching installed rule and stays separate from program roles', () => {
+  const { db, platform } = platformWithOwner();
+  try {
+    const agency = seededAgency(platform, 'Pennsylvania Department of Human Services');
+    const installed = platform.agencyRegistry.publicService('pa-dhs');
+    assert.ok(installed);
+    const release = installedSharedRules();
+    const rules = release.list({ limit: release.identity.recordCount }).records
+      .filter((record) => record.program.toLowerCase() === 'snap'
+      && record.jurisdiction.toLowerCase() === 'pa');
+    assert.ok(rules.length > 0);
+    const rule = rules[0];
+    const attributionInput = {
+      ruleId: rule.id.toUpperCase(),
+      programCode: 'SNAP',
+      jurisdictionCode: 'PA',
+      agencyRole: 'state_agency',
+      ...sourceEvidence({ quote: 'The fixture publication names this agency role for the installed rule.' }),
+    };
+    const updated = platform.addAgencyRuleAttribution(agency.agencyId, attributionInput, OWNER);
+    assert.equal(updated.ruleAttributions.length, 1);
+    assert.equal(updated.programRelationships.length, agency.programRelationships.length);
+    assert.equal(updated.ruleAttributions[0].ruleId, rule.id);
+
+    assert.throws(() => platform.addAgencyRuleAttribution(agency.agencyId, {
+      ...attributionInput,
+      ruleId: rule.id,
+      programCode: 'medicaid',
+    }, OWNER), { code: 'agency_rule_scope_mismatch' });
+  } finally {
+    db.close();
+  }
+});
+
+test('unresolved scope can close only after matching source-backed role and authority records exist', () => {
+  const { db, platform } = platformWithOwner();
+  try {
+    const agency = platform.createAgencyRegistryRecord(agencyIdentity(), OWNER);
+    const evidence = sourceEvidence();
+    let record = platform.addAgencyUnresolvedScope(agency.agencyId, {
+      programCode: 'snap',
+      jurisdictionCode: 'pa',
+      ...evidence,
+      reason: 'The cited source does not establish the agency role.',
+    }, OWNER);
+    const review = record.unresolvedScopes[0];
+    assert.throws(() => platform.resolveAgencyUnresolvedScope(agency.agencyId, review.reviewId, OWNER),
+      { code: 'agency_scope_still_unresolved' });
+
+    platform.addAgencyProgramRelationship(agency.agencyId, {
+      agencyRole: 'program_administrator',
+      programCode: 'snap',
+      jurisdictionCode: 'pa',
+      ...sourceEvidence({ quote: 'The fixture publication identifies the program role.' }),
+    }, OWNER);
+    record = platform.addAgencyJurisdictionAuthority(agency.agencyId, {
+      programCode: 'snap',
+      jurisdictionCode: 'pa',
+      scope: 'statewide',
+      ...sourceEvidence({ quote: 'The fixture publication identifies statewide scope.' }),
+    }, OWNER);
+    record = platform.resolveAgencyUnresolvedScope(agency.agencyId, review.reviewId, OWNER);
+    assert.equal(record.unresolvedScopes[0].status, 'resolved');
+  } finally {
+    db.close();
+  }
+});
+
+test('public entry stays open, agency routes are scoped, and owner APIs require an owner', async (t) => {
+  const { db, platform } = platformWithOwner();
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
@@ -185,26 +294,37 @@ test('agency registry routes enforce owner access and do not invent agency servi
   app.server.prependListener('request', (request) => { request.staffClerkId = identity; });
   t.after(async () => { await app.close(); db.close(); });
 
+  assert.equal((await app.call('/')).status, 200);
+  assert.equal((await app.call('/agency-services/pa-dhs')).status, 200);
+  assert.equal((await app.call('/agency-services/PA-DHS')).status, 200);
+  assert.equal((await app.call('/agency-services/not-configured')).status, 404);
+  assert.equal((await app.call('/api/agency-services/pa-dhs')).status, 200);
+  assert.equal((await app.call('/api/agency-services/PA-DHS')).status, 200);
+  assert.equal((await app.call('/api/agency-services/not-configured')).status, 404);
   assert.equal((await app.call('/api/platform/agencies')).status, 401);
+
   identity = 'user_AgencyStaff';
   assert.equal((await app.call('/api/platform/agencies')).status, 403);
+
   identity = OWNER;
-  const setup = platform.issueSetup();
-  platform.claim({ code: setup.code }, OWNER);
-
-  const catalogResponse = await app.call('/api/platform/agency-registry/catalog');
-  assert.equal(catalogResponse.status, 200, catalogResponse.text);
-  const catalog = catalogResponse.json;
-  const created = await app.call('/api/platform/agencies', {
-    method: 'POST',
-    body: agencyInput(catalog),
-  });
-  assert.equal(created.status, 201, created.text);
-  assert.equal(created.json.status, 'recorded');
-
   const listed = await app.call('/api/platform/agencies?status=all');
   assert.equal(listed.status, 200, listed.text);
-  assert.equal(listed.json.total, 1);
-  assert.equal(listed.json.records[0].agencyServiceConfigured, false);
+  assert.equal(listed.json.total, 5);
   assert.equal((await app.call('/api/platform/agencies?unknown=true')).status, 400);
+
+  const humanServices = listed.json.records.find((record) => record.legalName === 'Pennsylvania Department of Human Services');
+  const servicePath = `/api/platform/agencies/${humanServices.agencyId}/service`;
+  const unavailable = await app.call(servicePath, {
+    method: 'PUT',
+    body: { serviceKey: 'pa-dhs', serviceName: 'DHS information service', status: 'unavailable' },
+  });
+  assert.equal(unavailable.status, 200, unavailable.text);
+  assert.equal((await app.call('/agency-services/pa-dhs')).status, 404);
+  assert.equal((await app.call('/')).status, 200);
+  const configured = await app.call(servicePath, {
+    method: 'PUT',
+    body: { serviceKey: 'pa-dhs', serviceName: 'DHS information service', status: 'configured' },
+  });
+  assert.equal(configured.status, 200, configured.text);
+  assert.equal((await app.call('/agency-services/pa-dhs')).status, 200);
 });

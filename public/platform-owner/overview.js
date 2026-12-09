@@ -39,7 +39,7 @@ export function overviewSection() {
         h('h3', { class: 'owner-next-title' }, 'What to set up next'),
         overview.nextSteps.length
           ? h('ol', { class: 'owner-next-steps' }, ...overview.nextSteps.map(stepCard))
-          : h('p', { class: 'owner-section-copy' }, 'Nothing is waiting. Every agency has a manager.'),
+          : h('p', { class: 'owner-section-copy' }, 'Nothing is waiting. All platform checks passed.'),
         h('p', { class: 'owner-overview-asof' }, `Checked for ${overview.asOf}.`));
     } catch (error) {
       body.replaceChildren(notice(error.message || 'The app check could not run. Try again.'));

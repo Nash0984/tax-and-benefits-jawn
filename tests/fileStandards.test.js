@@ -24,6 +24,10 @@ test('hidden, historical and generated files retain explicit accountability', ()
   assert.equal(classify('.jules/bolt.md', policy).purpose.id, 'historical-agent-evidence');
   assert.equal(classify('package-lock.json', policy).purpose.id, 'dependency-lock');
   assert.equal(classify('.replit', policy).type.id, 'toml');
+  assert.equal(
+    classify('src/platform/migrations/0004_example.sql', policy).purpose.id,
+    'database-migrations',
+  );
 });
 
 test('PNG source assets have a binary header standard', async () => {
@@ -33,6 +37,15 @@ test('PNG source assets have a binary header standard', async () => {
   assert.equal(entry.type.validator, 'png-header');
   await assert.doesNotReject(validateContent(bytes, path, entry, options));
   await assert.rejects(validateContent(Buffer.from('not a png'), path, entry, options), /PNG/);
+});
+
+test('JPEG evidence has a binary header standard', async () => {
+  const path = 'design-auth-unavailable.jpg';
+  const entry = classify(path, policy);
+  const bytes = readFileSync(new URL(`../${path}`, import.meta.url));
+  assert.equal(entry.type.validator, 'jpeg-header');
+  await assert.doesNotReject(validateContent(bytes, path, entry, options));
+  await assert.rejects(validateContent(Buffer.from('not a jpeg'), path, entry, options), /JPEG/);
 });
 
 test('unknown types, unknown root files and overlapping types fail closed', () => {
