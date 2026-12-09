@@ -132,7 +132,7 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
       return;
     }
     if (step < steps.length - 1) {
-      await save(nextInterviewStep(settings, step, programs));
+      await save(nextInterviewStep(settings, step, programs, 1, answers));
       return;
     }
     setError('');
@@ -161,7 +161,7 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
   const steps = settings?.steps ?? [];
   const step = draft?.step ?? 0;
   const finalStep = step === steps.length - 1;
-  const fields = settings ? interviewFieldsAtStep(settings, step, programs) : [];
+  const fields = settings ? interviewFieldsAtStep(settings, step, programs, answers) : [];
   const stateCode = settings?.stateCode;
   const setAnswer = (key, value) => setAnswers((prior) => ({ ...prior, [key]: value }));
   const identities = settings?.verifiedIdentities ?? [];
@@ -255,7 +255,7 @@ export function BenefitInterview({ request, onFiled, revision = 0 }) {
           </fieldset>
           <div className="benefit-interview-actions">
             <button type="submit" className="usa-button button" disabled={saving || identityChoiceUnavailable}>{saving ? 'Working…' : finalStep ? 'Submit test application' : 'Save and continue'}</button>
-            {step > 0 && <button type="button" className="usa-button usa-button--outline button button-secondary" disabled={saving} onClick={() => save(nextInterviewStep(settings, step, programs, -1))}>Back</button>}
+            {step > 0 && <button type="button" className="usa-button usa-button--outline button button-secondary" disabled={saving} onClick={() => save(nextInterviewStep(settings, step, programs, -1, answers))}>Back</button>}
             <button type="button" className="usa-button usa-button--outline button button-secondary" disabled={saving} onClick={() => save(step, true)}>Save and exit</button>
           </div>
         </form>

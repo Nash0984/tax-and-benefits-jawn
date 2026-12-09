@@ -834,6 +834,7 @@ function ResidentTaskNavigation() {
     { href: '/resident/account', title: 'Account settings', pathname: '/resident/account' },
     { href: '/program-cases.html?applicant=1', title: 'Access a program case' },
     { href: '/apply.html', title: 'Provide requested pay information' },
+    { href: '/interviews/pa', title: 'Pennsylvania benefits and tax interview' },
   ];
 
   return (

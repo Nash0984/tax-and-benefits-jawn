@@ -31,6 +31,8 @@ import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerPlatformOwnerAccountRoutes } from './routes/platformOwnerAccountRoutes.js';
 import { registerPlatformAgencyRegistryRoutes } from './routes/platformAgencyRegistryRoutes.js';
+import { registerInterviewRoutes } from './routes/interviewRoutes.js';
+import { hasAgencyPack } from '../interviews/agencyPackLoader.js';
 import { registerSharedRuleRoutes } from './routes/sharedRuleRoutes.js';
 import { registerPersonSessionRoutes } from './routes/personSessionRoutes.js';
 import { registerResidentRoutes } from './routes/residentRoutes.js';
@@ -920,6 +922,11 @@ export function createServer({
     readJson,
     limitSignIn: (request) => limitRequest(signIns, request),
   });
+  registerInterviewRoutes({
+    publicRoute,
+    getPlatformOwner: requirePlatformService,
+    readJson,
+  });
   publicRoute('GET', '/api/platform/history', async (_match, request) => ({
     status: 200, body: requirePlatformService().history(request.staffClerkId),
   }));
@@ -1469,10 +1476,32 @@ export function createServer({
       : staticRuntime.staffAuth.userForToken(readCookie(request, SESSION_COOKIE)));
     const authenticatedStaff = Boolean(request.staffClerkId || staffMembership || platformIdentity(request));
     const agencyServicePath = /^\/agency-services\/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\/?$/.exec(pathname);
+    const agencyInterviewPath = /^\/agency-services\/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\/interviews\/([A-Za-z0-9][A-Za-z0-9._-]{0,79})\/?$/.exec(pathname);
+    const unifiedInterviewPath = /^\/interviews\/([A-Za-z0-9][A-Za-z0-9_-]{0,31})\/?$/.exec(pathname);
+    const programInterviewPath = /^\/interviews\/([A-Za-z0-9][A-Za-z0-9_-]{0,31})\/([A-Za-z0-9][A-Za-z0-9._-]{0,79})\/?$/.exec(pathname);
     if (agencyServicePath && !platformOwner?.agencyRegistry?.publicService(agencyServicePath[1])) {
       throw new AppError(404, 'agency_service_unavailable', 'That agency service is not available.');
     }
-    const requested = agencyServicePath ? '/agency-service.html'
+    if (agencyInterviewPath) {
+      const confirmed = platformOwner?.agencyRegistry?.confirmProgramAuthority(agencyInterviewPath[1], agencyInterviewPath[2]);
+      if (!confirmed || !hasAgencyPack(confirmed.program.jurisdictionCode)) {
+        throw new AppError(404, 'agency_program_authority_required', 'That agency service does not have active confirmed authority for this program workflow.');
+      }
+    }
+    if (unifiedInterviewPath && !hasAgencyPack(unifiedInterviewPath[1])) {
+      throw new AppError(404, 'jurisdiction_interview_unavailable', 'No agency pack is configured for the requested jurisdiction.');
+    }
+    if (programInterviewPath) {
+      const slug = programInterviewPath[1].toLowerCase();
+      const activePrograms = hasAgencyPack(slug)
+        ? (platformOwner?.agencyRegistry?.activeProgramsForJurisdiction(slug)?.active ?? [])
+        : [];
+      if (!activePrograms.some((program) => program.programCode === programInterviewPath[2].toLowerCase())) {
+        throw new AppError(404, 'program_interview_unavailable', 'That program interview is not available under active confirmed agency authority.');
+      }
+    }
+    const requested = agencyInterviewPath || unifiedInterviewPath || programInterviewPath ? '/interview.html'
+      : agencyServicePath ? '/agency-service.html'
       : pathname === '/' && !authenticatedStaff ? '/home.html'
       : pathname === '/' && owner ? (staticRuntime ? '/caseworker.html' : '/platform-owner.html')
         : pathname === '/' ? (staffAuthMode === 'clerk' ? '/staff-auth.html' : '/caseworker.html')
@@ -1512,7 +1541,10 @@ export function createServer({
           || pathname === '/api/entry/signout' || pathname.startsWith('/api/platform/')
           // Global catalog metadata is public. Never widen this to other APIs.
           || (request.method === 'GET' && pathname === '/api/programs')
-          || (request.method === 'GET' && /^\/api\/agency-services\/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(pathname));
+          || (request.method === 'GET' && /^\/api\/agency-services\/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(pathname))
+          || (request.method === 'GET' && /^\/api\/agency-services\/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\/interviews\/[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(pathname))
+          || (request.method === 'GET' && /^\/api\/interviews\/[A-Za-z0-9][A-Za-z0-9_-]{0,31}(?:\/[A-Za-z0-9][A-Za-z0-9._-]{0,79})?$/.test(pathname))
+          || (request.method === 'POST' && /^\/api\/interviews\/[A-Za-z0-9][A-Za-z0-9_-]{0,31}\/evaluate$/.test(pathname));
         const selectedRoute = routes.find((item) => item.method === request.method && item.pattern.test(pathname));
         const scopedStaffRoute = selectedRoute && ['staff', 'casework', 'admin', 'passwordChange'].includes(selectedRoute.access);
         if (owner && platformOwner) {

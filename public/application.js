@@ -24,7 +24,7 @@ let saveConflict = null;
 
 function currentFields() {
   const fields = new Map();
-  for (const field of interviewFieldsAtStep(settings, draft.step, draft.programs ?? [])) {
+  for (const field of interviewFieldsAtStep(settings, draft.step, draft.programs ?? [], draft.answers ?? {})) {
     const input = document.getElementById(`application-${field.key}`);
     if (input) fields.set(field.key, input);
   }
@@ -145,7 +145,7 @@ function render() {
     confirmed = review.confirmed;
   } else {
     const grid = element('div', undefined, 'application-fields-grid');
-    const visible = interviewFieldsAtStep(settings, step, draft.programs ?? []);
+    const visible = interviewFieldsAtStep(settings, step, draft.programs ?? [], draft.answers ?? {});
     if (!visible.length) grid.append(element('p', 'No additional questions are configured for the selected programs.'));
     for (const field of visible) {
       const control = fieldControl(field, draft.answers?.[field.key]);
@@ -159,7 +159,7 @@ function render() {
   const back = element('button', 'Back', 'secondary');
   back.type = 'button';
   back.disabled = step === 0 || saving;
-  back.addEventListener('click', () => saveDraft(nextInterviewStep(settings, step, draft.programs ?? [], -1), fields));
+  back.addEventListener('click', () => saveDraft(nextInterviewStep(settings, step, draft.programs ?? [], -1, draft.answers ?? {}), fields));
   const next = element('button', step === steps.length - 1 ? 'Submit for staff review' : 'Save and continue');
   next.type = 'submit';
   next.disabled = saving;
@@ -182,11 +182,11 @@ function render() {
         showError('Choose at least one program to continue.');
         return;
       }
-      saveDraft(nextInterviewStep(settings, step, chosen), fields, chosen);
+      saveDraft(nextInterviewStep(settings, step, chosen, 1, draft.answers ?? {}), fields, chosen);
       return;
     }
     if (step === steps.length - 1) submitApplication(signature.value, confirmed.checked);
-    else saveDraft(nextInterviewStep(settings, step, draft.programs ?? []), fields);
+    else saveDraft(nextInterviewStep(settings, step, draft.programs ?? [], 1, collectAnswers(fields)), fields);
   });
   form.append(card);
   for (const input of form.querySelectorAll('input,select')) input.disabled = saving;

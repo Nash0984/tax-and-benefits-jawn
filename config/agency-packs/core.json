@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "steps": [
+    { "id": "programs", "title": "Choose programs" },
+    { "id": "about", "title": "About you" },
+    { "id": "household", "title": "Your household" },
+    { "id": "income", "title": "Income and employment" },
+    { "id": "housing", "title": "Housing and utilities" },
+    { "id": "health", "title": "Health and coverage" },
+    { "id": "program", "title": "Benefit program questions" },
+    { "id": "tax", "title": "Tax preparation and credits" },
+    { "id": "review", "title": "Review and summary" }
+  ],
+  "coreFields": [
+    { "key": "firstName", "step": "about", "label": "First name", "type": "text", "required": true },
+    { "key": "lastName", "step": "about", "label": "Last name", "type": "text", "required": true },
+    { "key": "county", "step": "about", "label": "County or locality", "type": "text", "required": true },
+    { "key": "applicantAge", "step": "about", "label": "Your age (years)", "type": "count", "required": true, "min": 0, "max": 120 },
+    { "key": "householdSize", "step": "household", "label": "Number of people in your household, including you", "type": "count", "required": true, "min": 1 },
+    { "key": "children", "step": "household", "label": "Number of children under 18 in your household", "type": "count", "required": true, "min": 0 },
+    {
+      "key": "hasChildUnderFive",
+      "step": "household",
+      "label": "Is any child in your household under age 5 (or is someone pregnant)?",
+      "type": "choice",
+      "options": ["Yes", "No", "Not sure"],
+      "when": {
+        "any": [
+          { "fact": "children", "gt": 0 },
+          { "fact": "householdSize", "gte": 1 }
+        ]
+      },
+      "helpText": "Used to check whether WIC nutrition services questions apply."
+    },
+    {
+      "key": "hasOlderAdultOrDisability",
+      "step": "household",
+      "label": "Is anyone in your household age 60 or older or living with a disability?",
+      "type": "choice",
+      "options": ["Yes", "No", "Not sure"],
+      "helpText": "Used to determine whether older-adult, disability, or medical deduction follow-ups apply."
+    },
+    {
+      "key": "employmentStatus",
+      "step": "income",
+      "label": "Current employment status",
+      "type": "choice",
+      "options": ["Employed", "Self-employed", "Not employed", "Retired", "Other"],
+      "required": true
+    },
+    {
+      "key": "grossMonthlyIncome",
+      "step": "income",
+      "label": "Total monthly household income before deductions (whole dollars)",
+      "type": "amount",
+      "required": true
+    },
+    {
+      "key": "housingType",
+      "step": "housing",
+      "label": "Housing arrangement",
+      "type": "choice",
+      "options": ["Rent", "Own", "Live with others", "No fixed address", "Other"]
+    },
+    {
+      "key": "monthlyRent",
+      "step": "housing",
+      "label": "Monthly rent or mortgage payment (whole dollars)",
+      "type": "amount",
+      "when": { "fact": "housingType", "in": ["Rent", "Own"] }
+    },
+    {
+      "key": "monthlyUtilityCosts",
+      "step": "housing",
+      "label": "Monthly utility costs (whole dollars)",
+      "type": "amount",
+      "when": { "fact": "housingType", "in": ["Rent", "Own", "Live with others"] }
+    },
+    {
+      "key": "heatingSource",
+      "step": "housing",
+      "label": "Main home heating source",
+      "type": "choice",
+      "options": ["Electricity", "Natural gas", "Fuel oil", "Propane", "Other", "Not sure"],
+      "when": { "fact": "housingType", "in": ["Rent", "Own", "Live with others"] }
+    },
+    {
+      "key": "wantsVitaTaxHelp",
+      "step": "tax",
+      "label": "Would you also like free Volunteer Income Tax Assistance (VITA) preparation screening?",
+      "type": "choice",
+      "options": ["Yes", "No", "Not sure"],
+      "helpText": "Connects with VITA free tax preparation eligibility guidance."
+    }
+  ]
+}

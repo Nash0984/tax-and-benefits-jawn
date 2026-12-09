@@ -104,7 +104,7 @@ export function reviewPanel(settings, draft, signing = {}) {
     return `${program.name} — ${jurisdiction}`;
   }).join('; ');
   list.append(element('dd', boundaries || 'No programs selected'));
-  for (const field of (settings.fields ?? []).filter((item) => fieldApplies(item, draft.programs ?? [])
+  for (const field of (settings.fields ?? []).filter((item) => fieldApplies(item, draft.programs ?? [], draft.answers ?? {})
     && Object.hasOwn(draft.answers ?? {}, item.key)
     && draft.answers[item.key] !== ''
     && draft.answers[item.key] !== null

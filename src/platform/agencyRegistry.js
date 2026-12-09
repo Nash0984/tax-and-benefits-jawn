@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { AppError } from '../errors.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { installedSharedRules } from '../rules/shared/release.js';
+import { hasAgencyPack } from '../interviews/agencyPackLoader.js';
 import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
 import { applyPlatformMigrations } from './platformMigrations.js';
 
@@ -654,13 +655,118 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
         AND (j.effective_from IS NULL OR j.effective_from<=?) AND (j.effective_to IS NULL OR j.effective_to>=?)
       ORDER BY p.program_code COLLATE NOCASE,p.agency_role`).all(service.agency_id, date, date, date, date);
     if (!authorities.length || !programs.length) return null;
+    const unresolvedPrograms = db.prepare(`SELECT DISTINCT program_code AS programCode,
+      jurisdiction_code AS jurisdictionCode, source_checked_on AS sourceCheckedOn,
+      effective_from AS effectiveFrom, effective_to AS effectiveTo,
+      source_url AS sourceUrl, citation, source_quote AS sourceQuote, reason
+      FROM platform_agency_scope_reviews
+      WHERE agency_id=? AND status='unresolved'
+      ORDER BY program_code COLLATE NOCASE`).all(service.agency_id).map((entry) => ({
+      ...entry,
+      workflowEligible: false,
+      interviewRoute: null,
+    }));
+    const enrichedPrograms = programs.map((program) => {
+      const jurisdictionSlug = program.jurisdictionCode.toLowerCase();
+      return {
+        ...program,
+        workflowEligible: true,
+        interviewRoute: hasAgencyPack(jurisdictionSlug)
+          ? `/agency-services/${service.service_key}/interviews/${program.programCode.toLowerCase()}`
+          : null,
+      };
+    });
+    const firstPackJurisdiction = enrichedPrograms
+      .map((program) => program.jurisdictionCode.toLowerCase())
+      .find((slug) => hasAgencyPack(slug)) ?? null;
     return {
       serviceKey: service.service_key,
       serviceName: service.service_name,
       agencyName: service.display_name,
       legalName: service.legal_name,
       authorityScopes: authorities,
-      programs,
+      programs: enrichedPrograms,
+      unresolvedPrograms,
+      unifiedInterviewRoute: firstPackJurisdiction ? `/interviews/${firstPackJurisdiction}` : null,
+    };
+  }
+
+  function listPublicServices() {
+    const keys = db.prepare(`SELECT s.service_key AS serviceKey
+      FROM platform_agency_services s
+      JOIN platform_agency_registry a ON a.agency_id=s.agency_id
+      WHERE s.status='configured' AND a.status='recorded'
+      ORDER BY a.legal_name COLLATE NOCASE`).all();
+    return keys.map(({ serviceKey }) => publicService(serviceKey)).filter(Boolean);
+  }
+
+  function confirmProgramAuthority(serviceKey, programCode) {
+    if (typeof serviceKey !== 'string' || typeof programCode !== 'string'
+      || !SERVICE_KEY.test(serviceKey) || !CODE.test(programCode.trim())) return null;
+    const service = publicService(serviceKey);
+    if (!service) return null;
+    const normalized = programCode.trim().toLowerCase();
+    const matches = service.programs.filter((program) => program.programCode.toLowerCase() === normalized);
+    if (!matches.length) return null;
+    return {
+      service,
+      program: matches[0],
+      programRelationships: matches,
+      authorityScopes: service.authorityScopes.filter((scope) =>
+        !scope.programCode || scope.programCode.toLowerCase() === normalized),
+    };
+  }
+
+  function activeProgramsForJurisdiction(jurisdictionCode) {
+    if (typeof jurisdictionCode !== 'string' || !CODE.test(jurisdictionCode.trim())) {
+      return { active: [], unresolved: [] };
+    }
+    const normalized = jurisdictionCode.trim().toLowerCase();
+    const services = listPublicServices();
+    const activeByProgram = new Map();
+    const unresolved = [];
+    for (const service of services) {
+      for (const program of service.programs) {
+        if (program.jurisdictionCode.toLowerCase() !== normalized) continue;
+        const key = program.programCode.toLowerCase();
+        if (!activeByProgram.has(key)) {
+          activeByProgram.set(key, {
+            programCode: key,
+            jurisdictionCode: normalized,
+            serviceKey: service.serviceKey,
+            agencyName: service.agencyName,
+            legalName: service.legalName,
+            agencyRole: program.agencyRole,
+            citation: program.citation,
+            sourceUrl: program.sourceUrl,
+            sourceQuote: program.sourceQuote,
+            sourceCheckedOn: program.sourceCheckedOn,
+            effectiveFrom: program.effectiveFrom,
+            effectiveTo: program.effectiveTo,
+            interviewRoute: program.interviewRoute,
+            workflowEligible: true,
+          });
+        }
+      }
+      for (const scope of service.unresolvedPrograms ?? []) {
+        if (scope.jurisdictionCode.toLowerCase() !== normalized) continue;
+        unresolved.push({
+          programCode: scope.programCode.toLowerCase(),
+          jurisdictionCode: normalized,
+          serviceKey: service.serviceKey,
+          agencyName: service.agencyName,
+          legalName: service.legalName,
+          reason: scope.reason,
+          citation: scope.citation,
+          sourceUrl: scope.sourceUrl,
+          workflowEligible: false,
+          interviewRoute: null,
+        });
+      }
+    }
+    return {
+      active: [...activeByProgram.values()].sort((a, b) => a.programCode.localeCompare(b.programCode)),
+      unresolved: unresolved.sort((a, b) => a.programCode.localeCompare(b.programCode)),
     };
   }
 
@@ -704,6 +810,9 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
     retireRuleAttribution: (agencyId, recordId, clerkId) => changeRelatedStatus(agencyId, recordId, 'rule', clerkId),
     resolveUnresolvedScope,
     publicService,
+    listPublicServices,
+    confirmProgramAuthority,
+    activeProgramsForJurisdiction,
     retire,
   };
 }

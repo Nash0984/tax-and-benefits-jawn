@@ -38,35 +38,60 @@ function scopeCard(scope) {
 }
 
 function programCard(program) {
+  const workflowLink = program.workflowEligible && program.interviewRoute
+    ? h('p', { class: 'agency-service-workflow' },
+      h('a', { href: program.interviewRoute }, `Start ${program.programCode.toUpperCase()} adaptive interview`))
+    : null;
   return h('li', { class: 'agency-service-scope' },
     h('h3', {}, program.programCode),
     h('p', {}, `${program.agencyRole.replaceAll('_', ' ')} · ${program.jurisdictionCode}`),
     evidenceDates(program),
     h('p', {}, program.citation),
     h('blockquote', {}, program.sourceQuote),
-    sourceLink(program.sourceUrl));
+    sourceLink(program.sourceUrl),
+    ...(workflowLink ? [workflowLink] : []));
+}
+
+function unresolvedCard(scope) {
+  return h('li', { class: 'agency-service-scope' },
+    h('h3', {}, scope.programCode),
+    h('p', {}, `Authority review open · ${scope.jurisdictionCode} (no workflow connected)`),
+    h('p', {}, scope.reason),
+    h('p', {}, scope.citation),
+    sourceLink(scope.sourceUrl));
 }
 
 function render(service) {
   document.title = `${service.agencyName} · Agency service information`;
+  const unresolvedSection = Array.isArray(service.unresolvedPrograms) && service.unresolvedPrograms.length
+    ? [h('section', { class: 'owner-card agency-service-card', 'aria-labelledby': 'agency-service-unresolved-title' },
+      h('div', { class: 'owner-card-content' },
+        h('h2', { id: 'agency-service-unresolved-title' }, 'Programs awaiting authority confirmation'),
+        h('p', {}, 'These programs do not have an active workflow connected here until agency authority is confirmed.'),
+        h('ul', { class: 'agency-service-scope-list' }, ...service.unresolvedPrograms.map(unresolvedCard))))]
+    : [];
   app.replaceChildren(
     h('section', { class: 'owner-intro' },
       h('div', { class: 'owner-intro-copy' },
-        h('span', { class: 'owner-kicker' }, 'PENNSYLVANIA AGENCY SERVICE'),
+        h('span', { class: 'owner-kicker' }, 'AGENCY SERVICE'),
         h('h1', {}, service.agencyName),
         h('p', {}, service.serviceName),
-        h('p', { class: 'agency-service-legal-name' }, service.legalName))),
+        h('p', { class: 'agency-service-legal-name' }, service.legalName),
+        ...(service.unifiedInterviewRoute
+          ? [h('p', {}, h('a', { href: service.unifiedInterviewRoute }, 'Open unified benefits & tax interview'))]
+          : []))),
     h('section', { class: 'owner-card agency-service-card', 'aria-labelledby': 'agency-service-scopes-title' },
       h('div', { class: 'owner-card-content' },
         h('h2', { id: 'agency-service-scopes-title' }, 'Verified geographic scope'),
         h('ul', { class: 'agency-service-scope-list' }, ...service.authorityScopes.map(scopeCard)))),
     h('section', { class: 'owner-card agency-service-card', 'aria-labelledby': 'agency-service-programs-title' },
       h('div', { class: 'owner-card-content' },
-        h('h2', { id: 'agency-service-programs-title' }, 'Recorded program roles'),
+        h('h2', { id: 'agency-service-programs-title' }, 'Recorded program roles & eligible workflows'),
         h('ul', { class: 'agency-service-scope-list' }, ...service.programs.map(programCard)))),
+    ...unresolvedSection,
     h('aside', { class: 'agency-service-notice', role: 'note' },
-      h('strong', {}, 'Information only'),
-      h('p', {}, 'This local service displays agency roles and source evidence. It does not accept applications, create cases, or transmit personal information. Use the official source links for agency services.')),
+      h('strong', {}, 'Authority-scoped preparation'),
+      h('p', {}, 'Adaptive interview workflows connect only to programs with confirmed active agency authority in the registry. Interviews prepare information for review and do not submit an application to a public agency or decide eligibility.')),
     h('p', { class: 'agency-service-home' }, h('a', { href: '/' }, 'Return to public entry')),
   );
 }
