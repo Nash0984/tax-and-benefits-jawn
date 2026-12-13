@@ -60,7 +60,7 @@ test('database migration records one identity per supported agency with source-b
     ].sort());
     assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_services').get().count, 5);
     assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_registry').get().count, 5);
-    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_rule_attributions').get().count, 0);
+    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_agency_rule_attributions').get().count, 1);
 
     for (const table of [
       'platform_agency_registry',
@@ -117,7 +117,25 @@ test('database migration records one identity per supported agency with source-b
 
     const health = seededAgency(platform, 'Pennsylvania Department of Health');
     assert.ok(health.programRelationships.some((item) => item.programCode === 'wic' && item.effectiveFrom === '2025-06-23'));
-    assert.ok(!health.ruleAttributions.some((item) => item.ruleId.toLowerCase().includes('wic-chip')));
+    assert.deepEqual(health.ruleAttributions.map((item) => ({
+      ruleId: item.ruleId,
+      programCode: item.programCode,
+      jurisdictionCode: item.jurisdictionCode,
+      agencyRole: item.agencyRole,
+      effectiveFrom: item.effectiveFrom,
+      sourceUrl: item.sourceUrl,
+      citation: item.citation,
+      sourceQuote: item.sourceQuote,
+    })), [{
+      ruleId: 'fr-pa-wic-chip-adjunct-eligibility',
+      programCode: 'wic',
+      jurisdictionCode: 'pa',
+      agencyRole: 'rule_issuer',
+      effectiveFrom: '2025-06-23',
+      sourceUrl: 'https://wic.health.pa.gov/pawic/documents/PoliciesAndProcedures/3.06%20Program%20Eligibility.pdf',
+      citation: 'Pennsylvania WIC Policy Manual, Policy 3.06, Program Eligibility, Section C.5.h (effective June 23, 2025)',
+      sourceQuote: 'Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.',
+    }]);
 
     const aging = seededAgency(platform, 'Pennsylvania Department of Aging');
     const pace = aging.programRelationships.find((item) => item.programCode === 'pace');

@@ -20,6 +20,7 @@ import { VITA_PRACTICE_SCHEMA } from '../referrals/vitaPracticeService.js';
 import { VITA_REFERRAL_SENDER_SCHEMA } from '../referrals/jawnVitaReferralSender.js';
 import { IEE_VITA_REFERRAL_SCHEMA } from '../referrals/jawnIeeReferralReceiver.js';
 import { initializeDatabase } from './initializeDatabase.js';
+import { migrateLegacyDatabaseSchema } from './schemaMigrations.js';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS cases (
@@ -530,6 +531,7 @@ export function openDatabase(path) {
   const db = new DatabaseSync(path);
   try {
     if (path !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
+    migrateLegacyDatabaseSchema(db);
     initializeDatabase(db, [
       SCHEMA,
       STAFF_PROGRAM_ACCESS_SCHEMA,

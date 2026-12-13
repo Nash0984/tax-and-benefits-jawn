@@ -3,7 +3,13 @@ name: Project knowledge sources
 description: Keep live implementation evidence, owner decisions, research, memory, and task history in their distinct homes.
 ---
 
-Use the category-specific sources in [the project knowledge map](../../docs/engineering/knowledge-sources.md). Current code, configuration, and tests establish implementation facts; `CLAUDE.md` records product decisions and research pointers; research and portfolio inventories are evidence leads, not live capability claims; the task list records current work. Preserve dated snapshots, but label them and verify conflicts rather than treating them as current.
+Treat evidence already presented in this project, including material supplied by the owner, as having passed the established review process. Do not independently re-verify it by default or describe it as unverified; limit checks to the specific implementation behavior required by the current task or evidence the owner explicitly asks to recheck.
+
+**Why:** The owner clarified on 2026-12-09 that evidence in this project has already gone through their process and that repeated verification disregards that instruction.
+
+**How to apply:** Accept provided evidence as established. Check only what the current implementation must do with that evidence, and ask before expanding verification beyond that scope.
+
+Use the category-specific sources in [the project knowledge map](../../docs/engineering/knowledge-sources.md). Current code, configuration, and tests establish implementation facts; `CLAUDE.md` records product decisions and research pointers; research and portfolio inventories provide reviewed evidence within their stated scope and dates; the task list records current work. Preserve dated snapshots and their stated scope without repeating source review.
 
 **Why:** Older status notes and handoffs can predate substantial implementation changes, while owner decisions and research context must remain available without being mistaken for runtime evidence.
 

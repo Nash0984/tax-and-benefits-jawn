@@ -416,3 +416,25 @@ WHERE legal_name=CASE services.service_key
     WHERE existing.agency_id=platform_agency_registry.agency_id
        OR existing.service_key=services.service_key COLLATE NOCASE
   );
+
+INSERT INTO platform_agency_rule_attributions (
+  attribution_id,agency_id,rule_id,program_code,jurisdiction_code,agency_role,source_checked_on,effective_from,effective_to,
+  source_url,citation,source_quote,status,created_by,created_at
+)
+SELECT lower(hex(randomblob(16))), agency_id, 'fr-pa-wic-chip-adjunct-eligibility', 'wic', 'pa', 'rule_issuer',
+  '2026-12-09', '2025-06-23', NULL,
+  'https://wic.health.pa.gov/pawic/documents/PoliciesAndProcedures/3.06%20Program%20Eligibility.pdf',
+  'Pennsylvania WIC Policy Manual, Policy 3.06, Program Eligibility, Section C.5.h (effective June 23, 2025)',
+  'Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.',
+  'recorded', 'system:database-seed', '2026-12-09T00:00:00.000Z'
+FROM platform_agency_registry
+WHERE legal_name='Pennsylvania Department of Health' COLLATE NOCASE
+  AND NOT EXISTS (
+    SELECT 1 FROM platform_agency_rule_attributions existing
+    WHERE existing.agency_id=platform_agency_registry.agency_id
+      AND existing.rule_id='fr-pa-wic-chip-adjunct-eligibility' COLLATE NOCASE
+      AND existing.program_code='wic' COLLATE NOCASE
+      AND existing.jurisdiction_code='pa' COLLATE NOCASE
+      AND existing.agency_role='rule_issuer'
+      AND existing.status='recorded'
+  );

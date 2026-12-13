@@ -40,7 +40,7 @@ test('the pinned first-party release is local and resolves rules from its own so
   const release = installedSharedRules();
   assert.equal(release.identity.recordCount, 6565);
   assert.equal(release.identity.versionCount, 7190);
-  assert.equal(release.identity.revision, '6a3c5216879a3ef01fe4bd63d64441a5882d20c7');
+  assert.equal(release.identity.revision, '937c67c60abddf1d1266ee86e8d5674f1fc457a1');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
   assert.equal(listed.records.length, 1);
@@ -50,6 +50,33 @@ test('the pinned first-party release is local and resolves rules from its own so
   assert.equal(grossLimit.version.value['1'], 172900);
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   assert.ok(grossLimit.version.legal_basis.some((source) => source.role === 'sets' && source.quote));
+});
+
+test('Pennsylvania WIC does not treat CHIP enrollment as adjunctive income eligibility', async () => {
+  const ruleId = 'fr-pa-wic-chip-adjunct-eligibility';
+  const evaluate = (chipEnrolled, wicIncomeEligible) => evaluateSharedRules({
+    scope: { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' },
+    targets: [ruleId],
+    facts: {
+      chipEnrolled: { value: chipEnrolled, unit: 'bool', period: 'none' },
+      wicIncomeEligible: { value: wicIncomeEligible, unit: 'bool', period: 'none' },
+    },
+  });
+
+  const chipOnly = await evaluate(true, false);
+  assert.equal(chipOnly.status, 'completed', chipOnly.message);
+  assert.equal(chipOnly.values[ruleId], false);
+
+  const independentlyIncomeEligible = await evaluate(true, true);
+  assert.equal(independentlyIncomeEligible.status, 'completed', independentlyIncomeEligible.message);
+  assert.equal(independentlyIncomeEligible.values[ruleId], true);
+
+  const release = installedSharedRules();
+  const resolved = release.resolve(ruleId, { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' });
+  assert.equal(resolved.record.agency, 'Pennsylvania Department of Health');
+  assert.equal(resolved.version.evidence.tier, 0);
+  assert.ok(resolved.version.legal_basis.some((source) => source.locator === 'Section C.5.h'
+    && source.quote === 'Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.'));
 });
 
 test('every dated first-party rule version resolves or returns an explicit, classified rule error', () => {
@@ -111,7 +138,7 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   assert.equal(result.status, 'completed', result.message);
   assert.deepEqual(result.values, { 'snap.gross-fail': false });
   assert.equal(result.humanDecision, null);
-  assert.equal(result.evidence.release.revision, '6a3c5216879a3ef01fe4bd63d64441a5882d20c7');
+  assert.equal(result.evidence.release.revision, '937c67c60abddf1d1266ee86e8d5674f1fc457a1');
   const grossLimit = result.evidence.rules.find(({ record }) => record.id === 'snap.param.gross-limit');
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];

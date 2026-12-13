@@ -4,10 +4,11 @@
   "former_ids": [
     "fr_pa_wic_chip_adjunct_eligibility"
   ],
-  "title": "Pennsylvania WIC CHIP Adjunct Eligibility - CHIP Enrollment Bypasses Income Test",
-  "statement": "Pennsylvania WIC CHIP Adjunct Eligibility - CHIP Enrollment Bypasses Income Test",
+  "title": "Pennsylvania WIC CHIP Non-Adjunct Eligibility - CHIP Does Not Establish Income Eligibility",
+  "statement": "CHIP enrollment alone does not make a participant or family adjunctively income eligible for Pennsylvania WIC.",
   "program": "wic",
   "jurisdiction": "PA",
+  "agency": "Pennsylvania Department of Health",
   "kind": "test",
   "unit": "bool",
   "period": "none",
@@ -24,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-06-23"
       },
       "status": "active",
       "logic": {
@@ -47,21 +48,23 @@
       },
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 1101; PA WIC State Plan; 7 CFR 246.7(d)(2)(vi)",
+          "citation": "Pennsylvania WIC Policy Manual, Policy 3.06, Program Eligibility, Section C.5.h (effective June 23, 2025)",
+          "url": "https://wic.health.pa.gov/pawic/documents/PoliciesAndProcedures/3.06%20Program%20Eligibility.pdf",
+          "locator": "Section C.5.h",
+          "quote": "Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.",
           "role": "sets"
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Replit Agent",
+        "at": "2026-12-09",
+        "reason": "Correct the false CHIP adjunct claim and align this check with Pennsylvania WIC Policy 3.06, Sections C.5.h–i."
       },
-      "title": "Pennsylvania WIC CHIP Adjunct Eligibility - CHIP Enrollment Bypasses Income Test",
-      "notes": "Pennsylvania WIC State Plan and 55 Pa. Code Sec. 1101 extend adjunct WIC income eligibility to households with an active Pennsylvania CHIP enrollment. PA administers CHIP separately from Medical Assistance (Medicaid); CHIP covers children up to 300% FPL who are not Medicaid-eligible. The PA WIC Local Agency Manual (DHS-CHIP-WIC policy memo, effective 2017) authorises acceptance of current CHIP enrollment documentation as income certification at WIC sites. When any household member is currently enrolled in PA CHIP, the household is automatically deemed income-eligible for WIC without a separate income determination. Categorical eligibility (pregnant, breastfeeding, child under 5) must still be established independently under 7 CFR 246.7(b). The Boolean predicate chipEnrolled is injected by the PA state eligibility adapter; when true, wicIncomeEligible is forced true regardless of gross income. Also applies to Philadelphia (PhiladelphiaRulesEngine extends PA engine). Z3 implication pattern: (assert (=> chipEnrolled wicIncomeEligible)). Genuinely new: not present in db.zip axiomData/ (seed-owned modules imported by federal-baseline.rules.ts but never themselves uploaded until now). Resolves the project findings-register note that Section 8/NSLP were screening-only with no Z3 axioms. Workbook source file: wicRules.seed.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: PA WIC Policy 3.06 (eff. June 23, 2025): CHIP does not give adjunct eligibility; only SNAP, MA, TANF, LIHEAP. Quote: \"Children's Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.\" (http://wic.health.pa.gov/pawic/documents/PoliciesAndProcedures/3.06%20Program%20Eligibility.pdf). Value left as loaded until Graham decides."
+      "title": "Pennsylvania WIC CHIP Non-Adjunct Eligibility - CHIP Does Not Establish Income Eligibility",
+      "notes": "Pennsylvania WIC Policy 3.06, Section C.5.h, lists SNAP, MA, LIHEAP, and TANF as adjunctive income-eligibility pathways and expressly excludes CHIP. Section C.5.i requires traditional income screening when the applicant is not adjunctively income eligible or adjunct eligibility cannot be substantiated. This record checks the implication CHIP enrollment -> independently established traditional WIC income eligibility; it does not grant eligibility based on CHIP. The wicIncomeEligible input must be based on traditional income-screening evidence and must not be set true because chipEnrolled is true. Passing this check does not determine overall WIC eligibility, categorical eligibility, or nutritional risk."
     }
   ],
   "origin": [
