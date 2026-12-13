@@ -1,9 +1,10 @@
 // Run only in the private Shell of the target environment. Codes are credentials.
-import { mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
-import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
+import { createPostgresPool } from '../src/database/postgresPool.js';
+import { setupPlatformDatabase } from '../src/database/postgresSetup.js';
+import { createPostgresPlatformOwner } from '../src/platform/postgresPlatformOwner.js';
 import {
   createPlatformBackup,
   createPlatformRecoveryProfile,
@@ -52,14 +53,14 @@ async function promptPassphrase() {
 
 try {
   if (command === 'setup-owner' && args.length === 0) {
-    mkdirSync(directory, { recursive: true });
-    const db = openPlatformDatabase(join(directory, 'platform.db'));
+    const pool = createPostgresPool();
     try {
-      const result = createPlatformOwner({ db }).issueSetup();
+      await setupPlatformDatabase(pool);
+      const result = await createPostgresPlatformOwner({ pool }).issueSetup();
       console.log('Sign in with your own Clerk identity, then open /platform-owner.html.');
       console.log(`Private, one-time setup code: ${result.code}`);
       console.log(`Expires: ${result.expiresAt}. Never paste this code into chat or a URL.`);
-    } finally { db.close(); }
+    } finally { await pool.end(); }
   } else if (command === 'recovery-keygen') {
     assertArguments(['--directory']);
     requiredFlags(['--directory']);

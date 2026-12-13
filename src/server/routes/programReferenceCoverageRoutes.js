@@ -51,7 +51,7 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
     const scopes = applicableScopes(runtime);
     const references = agencyReviewedReferences(runtime, scopes);
     const reviewedScopes = new Set(references.map((row) => selectorKey(row.program, row)));
-    const shared = new Set(platformSuggestionQueue ? sharedReferences.reviewedReferences().map(evidenceHash) : []);
+    const shared = new Set(platformSuggestionQueue ? (await sharedReferences.reviewedReferences()).map(evidenceHash) : []);
     return {
       status: 200,
       body: {
@@ -113,7 +113,7 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
     const selected = selectReference(agencyReferences(), body);
     if (destination === 'platform') {
       if (!platformSuggestionQueue) throw new AppError(503, 'shared_policy_review_unavailable', 'Shared policy review is unavailable.');
-      selectReference(sharedReferences.reviewedReferences(), body);
+      selectReference(await sharedReferences.reviewedReferences(), body);
     }
     const { agencyId } = agencyRuntime();
     const queue = destination === 'platform' ? platformSuggestionQueue : reviewQueue();

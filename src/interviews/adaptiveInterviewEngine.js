@@ -62,8 +62,8 @@ function publicProgramView({ questions, guidanceRules, ...program }) {
   return { ...program, questionCount: questions.length };
 }
 
-export function buildUnifiedInterview({ agencyRegistry, jurisdictionCode, packsDir }) {
-  const catalog = loadInterviewCatalog({ agencyRegistry, jurisdictionCode, packsDir });
+export async function buildUnifiedInterview({ agencyRegistry, jurisdictionCode, packsDir }) {
+  const catalog = await loadInterviewCatalog({ agencyRegistry, jurisdictionCode, packsDir });
   if (!catalog) return null;
   const structure = buildStepsAndFields({
     mode: 'unified',
@@ -89,16 +89,16 @@ export function buildUnifiedInterview({ agencyRegistry, jurisdictionCode, packsD
   };
 }
 
-export function buildStandaloneInterview({ agencyRegistry, jurisdictionCode = null, programCode, serviceKey = null, packsDir }) {
+export async function buildStandaloneInterview({ agencyRegistry, jurisdictionCode = null, programCode, serviceKey = null, packsDir }) {
   const normalizedCode = String(programCode ?? '').trim().toLowerCase();
   let resolvedJurisdiction = jurisdictionCode;
   if (serviceKey) {
-    const confirmed = agencyRegistry.confirmProgramAuthority(serviceKey, normalizedCode);
+    const confirmed = await agencyRegistry.confirmProgramAuthority(serviceKey, normalizedCode);
     if (!confirmed) return null;
     resolvedJurisdiction = confirmed.program.jurisdictionCode;
   }
   if (!resolvedJurisdiction) return null;
-  const catalog = loadInterviewCatalog({ agencyRegistry, jurisdictionCode: resolvedJurisdiction, packsDir });
+  const catalog = await loadInterviewCatalog({ agencyRegistry, jurisdictionCode: resolvedJurisdiction, packsDir });
   if (!catalog) return null;
   const program = catalog.programs.find((item) => item.code === normalizedCode);
   if (!program) return null;

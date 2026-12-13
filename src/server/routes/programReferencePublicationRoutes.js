@@ -15,18 +15,20 @@ function registerPublishing({ router, path, context, authorize, readJson }) {
   const service = (ctx) => programReferencePublication(ctx);
   router('GET', path, async (_match, request, user) => {
     const ctx = context(request);
-    authorize(ctx, user);
-    return { status: 200, body: { references: ctx.references().map(view), scope: ctx.scope } };
+    await authorize(ctx, user);
+    return { status: 200, body: { references: (await ctx.references()).map(view), scope: ctx.scope } };
   });
   router('POST', `${path}/preview`, async (_match, request, user) => {
     const ctx = context(request);
-    authorize(ctx, user);
+    await authorize(ctx, user);
     return { status: 200, body: service(ctx).preview(await readJson(request)) };
   });
   router('POST', `${path}/publish`, async (_match, request, user) => {
     const ctx = context(request);
-    authorize(ctx, user);
-    return { status: 201, body: service(ctx).publish(await readJson(request), () => authorize(ctx, user)) };
+    const actor = await authorize(ctx, user);
+    const body = await readJson(request);
+    const confirmedActor = await authorize(ctx, user);
+    return { status: 201, body: service(ctx).publish(body, () => confirmedActor || actor) };
   });
 }
 
@@ -53,16 +55,16 @@ export function registerProgramReferencePublicationRoutes({
     }
     return { request, journal: platformJournal, references: () => sharedReferences.reviewedReferences(), scope: 'platform', clock };
   }
-  function platformPublisher({ request }, user) {
-    const owner = platformIdentity(request);
+  async function platformPublisher({ request }, user) {
+    const owner = await platformIdentity(request);
     if (owner) return `platform-owner:${owner.id}`;
-    const grant = platformGrants.find(user.clerkUserId);
+    const grant = await platformGrants.find(user.clerkUserId);
     if (!grant) throw new AppError(403, 'platform_policy_publisher_required', 'An authorized platform policy publisher must sign in to use shared publishing.');
     return `platform-policy-publisher:${grant}`;
   }
-  function requirePlatformGrantManager(request) {
+  async function requirePlatformGrantManager(request) {
     platformContext(request);
-    const owner = platformIdentity(request);
+    const owner = await platformIdentity(request);
     if (!owner) throw new AppError(403, 'platform_owner_required', 'Only the platform owner can assign shared publishing access.');
     return `platform-owner:${owner.id}`;
   }
@@ -88,11 +90,11 @@ export function registerProgramReferencePublicationRoutes({
     return { status: 200, body: agencyContext().runtime.referencePublisherGrants.revoke(match[1], `staff:${user.id}`) };
   });
   clerkRoute('GET', `${platformPath}/publishers`, async (_match, request) => {
-    requirePlatformGrantManager(request);
-    return { status: 200, body: { publishers: platformGrants.list() } };
+    await requirePlatformGrantManager(request);
+    return { status: 200, body: { publishers: await platformGrants.list() } };
   });
   clerkRoute('POST', `${platformPath}/publishers`, async (_match, request) => {
-    const actor = requirePlatformGrantManager(request);
+    const actor = await requirePlatformGrantManager(request);
     const body = await readJson(request);
     if (Object.keys(body).sort().join() !== 'email,label'
       || typeof body.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) || body.email.length > 254
@@ -102,26 +104,26 @@ export function registerProgramReferencePublicationRoutes({
     if (!findVerifiedClerkAccount) throw new AppError(503, 'policy_identity_lookup_unavailable', 'Verified account lookup is unavailable.');
     const identity = await findVerifiedClerkAccount(body.email.trim().toLowerCase());
     if (!identity) throw new AppError(404, 'verified_publisher_not_found', 'No account has that verified primary sign-in email.');
-    return { status: 201, body: platformGrants.grant(identity, body.label.trim(), actor) };
+    return { status: 201, body: await platformGrants.grant(identity, body.label.trim(), actor) };
   });
   clerkRoute('POST', `${platformPath}/publishers/${grantId}/revoke`, async (match, request) => {
-    const actor = requirePlatformGrantManager(request);
+    const actor = await requirePlatformGrantManager(request);
     if (Object.keys(await readJson(request)).length) throw new AppError(400, 'invalid_policy_publisher', 'Do not include any extra fields.');
-    return { status: 200, body: platformGrants.revoke(match[1], actor) };
+    return { status: 200, body: await platformGrants.revoke(match[1], actor) };
   });
   clerkRoute('GET', `${platformPath}/access`, async (_match, request, user) => {
     const ctx = platformContext(request);
-    platformPublisher(ctx, user);
-    return { status: 200, body: { canManagePublishers: Boolean(platformIdentity(request)) } };
+    await platformPublisher(ctx, user);
+    return { status: 200, body: { canManagePublishers: Boolean(await platformIdentity(request)) } };
   });
   clerkRoute('GET', `${platformPath}/suggestions`, async (_match, request, user) => {
-    platformPublisher(platformContext(request), user);
-    return { status: 200, body: { suggestions: platformSuggestionQueue.list() } };
+    await platformPublisher(platformContext(request), user);
+    return { status: 200, body: { suggestions: await platformSuggestionQueue.list() } };
   });
   clerkRoute('POST', `${platformPath}/suggestions/${grantId}/review`, async (match, request, user) => {
     if (Object.keys(await readJson(request)).length) {
       throw new AppError(400, 'invalid_reference_suggestion_review', 'Do not send additional fields when marking a suggestion reviewed.');
     }
-    return { status: 200, body: platformSuggestionQueue.review(match[1], platformPublisher(platformContext(request), user)) };
+    return { status: 200, body: await platformSuggestionQueue.review(match[1], await platformPublisher(platformContext(request), user)) };
   });
 }

@@ -19,7 +19,7 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
   sharedPolicyPublisher = () => false }) {
   publicRoute('GET', '/api/entry', async (_match, request) => {
     const identity = staffAuthMode === 'clerk' ? request.staffClerkId : null;
-    const owner = Boolean(platformIdentity(request));
+    const owner = Boolean(await platformIdentity(request));
     const runtime = runtimeForRequest();
     const membership = !owner && runtime ? (identity ? runtime.staffAuth.userForClerkId(identity)
       : staffAuthMode === 'local' ? runtime.staffAuth.userForToken(readCookie(request, staffCookie)) : null) : null;
@@ -27,15 +27,15 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
       ? runtime?.partnerMemberships?.membershipsForClerkUser(identity) ?? [] : [];
     const residentAccount = Boolean(!owner && identity && runtime?.residentAccounts.account(identity));
     const personSignedIn = Boolean(!owner && runtime?.personAuth.personForToken(readCookie(request, personCookie)));
-    const saved = identity && workspacePreferences ? workspacePreferences.get(identity) : null;
+    const saved = identity && workspacePreferences ? await workspacePreferences.get(identity) : null;
     const agency = saved ? agencies.get(saved) : null;
     // Current membership and reachability are rechecked on every read.
     const valid = agency && !owner && agency.staffAuth.userForClerkId(identity);
     const url = valid ? agencyEntryUrl(agency, request) : null;
-    if (saved && !valid && !owner) workspacePreferences.forget(identity);
+    if (saved && !valid && !owner) await workspacePreferences.forget(identity);
     return { status: 200, body: {
       staffAuthProvider: staffAuthMode, clerkSignedIn: Boolean(identity), isPlatformOwner: owner,
-      canPublishSharedPolicy: owner || Boolean(identity && sharedPolicyPublisher(identity)),
+      canPublishSharedPolicy: owner || Boolean(identity && await sharedPolicyPublisher(identity)),
       currentAgencyId: runtimeForRequest()?.agencyId ?? null,
       membership: membership ? { role: membership.role, isOwner: Boolean(membership.isOwner) } : null,
       partnerMemberships,
@@ -67,13 +67,13 @@ export function registerEntryRoutes({ publicRoute, agencies, runtimeForRequest, 
     if (!runtime || Object.keys(input).join(',') !== 'agencyId' || input.agencyId !== runtime.agencyId) {
       throw new AppError(400, 'agency_navigation_required', 'Open the configured agency site before saving your agency selection.');
     }
-    if (platformIdentity(request)) throw new AppError(403, 'platform_owner_agency_context_required', 'Choose an agency from the platform-owner console.');
+    if (await platformIdentity(request)) throw new AppError(403, 'platform_owner_agency_context_required', 'Choose an agency from the platform-owner console.');
     if (staffAuthMode !== 'clerk' || !request.staffClerkId) throw new AppError(401, 'sign_in_required', 'Sign in before saving your agency selection.');
     if (!runtime.staffAuth.userForClerkId(request.staffClerkId)) {
       throw new AppError(403, 'staff_access_required', 'This account has no active access here. Ask an agency administrator for an invitation.');
     }
     if (!workspacePreferences) throw new AppError(503, 'preferences_unavailable', 'Your agency selection cannot be saved right now. You can still use your agency site.');
-    workspacePreferences.set(request.staffClerkId, runtime.agencyId);
+    await workspacePreferences.set(request.staffClerkId, runtime.agencyId);
     return { status: 200, body: { saved: true } };
   });
   publicRoute('POST', '/api/entry/signout', async (_match, request) => {

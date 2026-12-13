@@ -22,6 +22,11 @@ import { registerProgramReferencePublicationRoutes } from './routes/programRefer
 import { createProgramReferenceReleaseJournal, withProgramReferenceReleases } from '../rules/programReferenceReleaseJournal.js';
 import { createProgramReferencePublisherGrants } from '../rules/programReferencePublisherGrants.js';
 import { programReferenceSuggestions } from '../rules/programReferenceSuggestions.js';
+import { isPostgresPool } from '../database/postgresPool.js';
+import {
+  createPostgresProgramReferencePublisherGrants,
+  createPostgresProgramReferenceSuggestions,
+} from '../rules/postgresProgramReferenceStore.js';
 import { registerQcCorrectionRoutes } from './routes/qcCorrectionRoutes.js';
 import { registerQcReleaseRoutes } from './routes/qcReleaseRoutes.js';
 import { createQcCorrectionService } from '../eligibility/qcCorrectionService.js';
@@ -235,13 +240,22 @@ export function createServer({
   const agencyByHostname = new Map();
   const inboundNumberOwners = new Map();
   const aiProviderRegistry = createAiProviderRegistry(aiProviderAdapters);
-  const platformReferenceJournal = platformReferenceDb
+  const platformIsPostgres = isPostgresPool(platformReferenceDb);
+  const platformReferenceJournal = platformReferenceDb && !platformIsPostgres
     ? createProgramReferenceReleaseJournal(platformReferenceDb, 'shared') : null;
   const platformReferenceGrants = platformReferenceDb
-    ? createProgramReferencePublisherGrants(platformReferenceDb, 'shared', clock) : null;
+    ? (platformIsPostgres
+      ? createPostgresProgramReferencePublisherGrants(platformReferenceDb, 'shared', clock)
+      : createProgramReferencePublisherGrants(platformReferenceDb, 'shared', clock))
+    : null;
   const platformSuggestionQueue = platformReferenceDb
-    ? programReferenceSuggestions({ db: platformReferenceDb, agencyId: 'shared', clock, shared: true }) : null;
-  const sharedReferences = withProgramReferenceReleases(programReferenceStore, platformReferenceJournal);
+    ? (platformIsPostgres
+      ? createPostgresProgramReferenceSuggestions({ pool: platformReferenceDb, agencyId: 'shared', clock })
+      : programReferenceSuggestions({ db: platformReferenceDb, agencyId: 'shared', clock, shared: true }))
+    : null;
+  const sharedReferences = platformReferenceJournal
+    ? withProgramReferenceReleases(programReferenceStore, platformReferenceJournal)
+    : programReferenceStore;
   for (const input of tenantInputs) {
     if (!input || typeof input !== 'object' || !input.db || !Array.isArray(input.hostnames)) {
       throw new TypeError('Each agency needs a database and an explicit hostname list.');
@@ -637,13 +651,13 @@ export function createServer({
   const codeDelivery = proxyService('codeDelivery');
   const support = proxyService('support');
   const rulesContext = proxyObject('rulesContext');
-  const platformIdentity = (request) => staffAuthMode === 'clerk' && platformOwner
-    ? platformOwner.ownerForClerk(request.staffClerkId) : null;
+  const platformIdentity = async (request) => staffAuthMode === 'clerk' && platformOwner
+    ? await platformOwner.ownerForClerk(request.staffClerkId) : null;
   function sessionUser(request) {
     return staffAuthMode === 'clerk' ? staffAuth.userForClerkId(request.staffClerkId) : staffAuth.userForToken(readCookie(request, SESSION_COOKIE));
   }
-  const platformPrincipal = (request) => {
-    const owner = platformIdentity(request);
+  const platformPrincipal = async (request) => {
+    const owner = await platformIdentity(request);
     return owner ? {
       id: owner.id,
       platformOwnerId: owner.id,
@@ -828,14 +842,17 @@ export function createServer({
       throw new AppError(503, 'service_unavailable', 'The service is temporarily unavailable.');
     }
   });
-  publicRoute('GET', '/api/session', async (_match, request) => !requestScope.getStore() ? ({
-    status: 200, body: {
-      agencyId: null, agencyName: 'Benefits and Services', user: null, ownerSetupRequired: false,
-      isPlatformOwner: Boolean(platformIdentity(request)), platformAgencyContext: null,
-      staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
-    },
-  }) : (() => {
-    const owner = platformPrincipal(request);
+  publicRoute('GET', '/api/session', async (_match, request) => {
+    if (!requestScope.getStore()) {
+      return {
+        status: 200, body: {
+          agencyId: null, agencyName: 'Benefits and Services', user: null, ownerSetupRequired: false,
+          isPlatformOwner: Boolean(await platformIdentity(request)), platformAgencyContext: null,
+          staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
+        },
+      };
+    }
+    const owner = await platformPrincipal(request);
     const user = owner ?? sessionUser(request);
     return { status: 200, body: {
       agencyId: currentRuntime().agencyId,
@@ -850,7 +867,7 @@ export function createServer({
       assignedProgramCodes: currentRuntime().programAccess.codesFor(user),
       qcFollowUp: qcCorrections.canOpen(user),
       qcReleaseOperator: currentRuntime().qcReleases.canLink(user),
-      isPlatformOwner: Boolean(platformIdentity(request)),
+      isPlatformOwner: Boolean(await platformIdentity(request)),
       platformAgencyContext: request.platformAgencyContext ? {
         agencyId: request.platformAgencyContext.agencyId,
         agencyName: currentRuntime().agencyBranding.get().agencyDisplayName,
@@ -859,7 +876,7 @@ export function createServer({
       staffAuthProvider: staffAuthMode,
       clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
     } };
-  })());
+  });
   publicRoute('GET', '/api/demo/network', async () => ({
     status: 200, body: { syntheticOnly: true, agencies: [...agencies.values()]
       .filter((agency) => agency.profile.environment === 'synthetic')
@@ -881,11 +898,11 @@ export function createServer({
     return { status: 200, body: service.screen(await readJson(request)) };
   });
   publicRoute('GET', '/api/platform/session', async (_match, request) => {
-    const owner = platformIdentity(request);
+    const owner = await platformIdentity(request);
     const selected = owner ? agencies.get(readPlatformAgencyId(request)) : null;
     return { status: 200, body: {
       staffAuthProvider: staffAuthMode, clerkSignedIn: staffAuthMode === 'clerk' && Boolean(request.staffClerkId),
-      ownerSetupRequired: Boolean(platformOwner && !platformOwner.hasOwner()),
+      ownerSetupRequired: Boolean(platformOwner && !(await platformOwner.hasOwner())),
       isPlatformOwner: Boolean(owner),
       isInitialPlatformOwner: Boolean(owner?.isInitialOwner),
       selectedAgency: selected ? {
@@ -895,7 +912,7 @@ export function createServer({
   });
   publicRoute('POST', '/api/platform/claim-owner', async (_match, request) => {
     limitRequest(signIns, request);
-    return { status: 201, body: requirePlatformService().claim(await readJson(request), request.staffClerkId) };
+    return { status: 201, body: await requirePlatformService().claim(await readJson(request), request.staffClerkId) };
   });
   publicRoute('POST', '/api/platform/agency-context', async (_match, request) => {
     limitRequest(signIns, request);
@@ -904,7 +921,7 @@ export function createServer({
       || Object.keys(input).join(',') !== 'agencyId' || typeof input.agencyId !== 'string') {
       throw new AppError(400, 'invalid_platform_input', 'Choose one configured agency.');
     }
-    const selected = requirePlatformService().selectAgency(input.agencyId, request.staffClerkId, agencies);
+    const selected = await requirePlatformService().selectAgency(input.agencyId, request.staffClerkId, agencies);
     return {
       status: 200,
       body: { ...selected, caseworkUrl: '/caseworker.html' },
@@ -912,7 +929,7 @@ export function createServer({
     };
   });
   publicRoute('DELETE', '/api/platform/agency-context', async (_match, request) => {
-    requirePlatformService().requireOwner(request.staffClerkId);
+    await requirePlatformService().requireOwner(request.staffClerkId);
     return { status: 200, body: { cleared: true }, headers: { 'set-cookie': clearPlatformAgencyCookie } };
   });
   registerPlatformAgencyRegistryRoutes({
@@ -931,14 +948,14 @@ export function createServer({
     limitWrite: (request) => limitRequest(publicPosts, request),
   });
   publicRoute('GET', '/api/platform/history', async (_match, request) => ({
-    status: 200, body: requirePlatformService().history(request.staffClerkId),
+    status: 200, body: await requirePlatformService().history(request.staffClerkId),
   }));
   // One owner page answer to "is the app working, and what is left to set up?"
   // Each check reads state the app already holds; nothing here changes data.
   publicRoute('GET', '/api/platform/overview', async (_match, request) => {
     const platform = requirePlatformService();
-    platform.requireOwner(request.staffClerkId);
-    const registry = platform.agencyRegistryServiceSummary(request.staffClerkId, agencies);
+    await platform.requireOwner(request.staffClerkId);
+    const registry = await platform.agencyRegistryServiceSummary(request.staffClerkId, agencies);
     const today = clock().toISOString().slice(0, 10);
     const runtimes = [...agencies.values()];
     const registeredAgencyIds = new Set(registry.configuredAgencyIds);
@@ -989,7 +1006,7 @@ export function createServer({
   });
   publicRoute('GET', '/api/platform/contact-center-providers', async (_match, request) => {
     const owner = requirePlatformService();
-    const selections = owner.listContactCenterProviders(request.staffClerkId).selections;
+    const selections = (await owner.listContactCenterProviders(request.staffClerkId)).selections;
     return {
       status: 200,
       body: contactCenterProviderReport(await communicationProviderStatus.overview(), selections),
@@ -997,7 +1014,7 @@ export function createServer({
   });
   publicRoute('PUT', '/api/platform/contact-center-providers', async (_match, request) => ({
     status: 200,
-    body: requirePlatformService().updateContactCenterProvider(await readJson(request), request.staffClerkId),
+    body: await requirePlatformService().updateContactCenterProvider(await readJson(request), request.staffClerkId),
   }));
   publicRoute('GET', '/api/platform/rule-sources', async (_match, request) => {
     const url = new URL(request.url, 'https://platform.internal');
@@ -1031,18 +1048,18 @@ export function createServer({
     }
     filters.limit = numberFilter('limit', 40, 100);
     filters.offset = numberFilter('offset', 0, 10000);
-    return { status: 200, body: requirePlatformService().listRuleSources(request.staffClerkId, filters) };
+    return { status: 200, body: await requirePlatformService().listRuleSources(request.staffClerkId, filters) };
   });
   publicRoute('GET', '/api/platform/rule-sources/([a-f0-9]{64})/history', async (match, request) => ({
-    status: 200, body: requirePlatformService().ruleSourceHistory(request.staffClerkId, match[1]),
+    status: 200, body: await requirePlatformService().ruleSourceHistory(request.staffClerkId, match[1]),
   }));
   publicRoute('GET', '/api/platform/program-parameter-candidates', async (_match, request) => {
-    requirePlatformService().requireOwner(request.staffClerkId);
+    await requirePlatformService().requireOwner(request.staffClerkId);
     if (!programReferenceStore) throw new AppError(503, 'program_reference_store_unavailable', 'The staged reference records are unavailable.');
-    return { status: 200, body: programReferenceStore.staged() };
+    return { status: 200, body: await programReferenceStore.staged() };
   });
   publicRoute('POST', '/api/platform/rule-sources/([a-f0-9]{64})', async (match, request) => ({
-    status: 200, body: requirePlatformService().updateRuleSource(request.staffClerkId, match[1], await readJson(request)),
+    status: 200, body: await requirePlatformService().updateRuleSource(request.staffClerkId, match[1], await readJson(request)),
   }));
   publicRoute('GET', '/api/platform/authority-records', async (_match, request) => {
     const url = new URL(request.url, 'https://platform.internal');
@@ -1070,7 +1087,7 @@ export function createServer({
     }
     filters.limit = numberFilter('limit', 20, 100);
     filters.offset = numberFilter('offset', 0, 10000);
-    return { status: 200, body: requirePlatformService().listAuthorityRecords(request.staffClerkId, filters) };
+    return { status: 200, body: await requirePlatformService().listAuthorityRecords(request.staffClerkId, filters) };
   });
   publicRoute('POST', '/api/auth/signin', async (_match, request) => {
     if (staffAuthMode === 'clerk') throw new AppError(410, 'use_clerk', 'Use Clerk sign-in. Local staff passwords are no longer accepted.');
@@ -1413,7 +1430,7 @@ export function createServer({
   }
 
   // Every route outside 'public' needs a signed-in staff member. A person who must still choose a new password can do nothing else.
-  function authorize(access, request, match, pathname) {
+  async function authorize(access, request, match, pathname) {
     if (access === 'applicant') {
       if (request.method === 'POST') limitRequest(publicPosts, request);
       if (request.staffClerkId && residentAccounts.incomeLink(request.staffClerkId, match[1])) {
@@ -1450,7 +1467,7 @@ export function createServer({
     if (staffAuthMode === 'clerk' && access === 'passwordChange') {
       throw new AppError(410, 'use_clerk', 'Manage your session and password through Clerk.');
     }
-    const owner = platformPrincipal(request);
+    const owner = await platformPrincipal(request);
     if (owner) {
       if (access === 'casework') return owner;
       if (access === 'admin') {
@@ -1460,7 +1477,7 @@ export function createServer({
     }
     const user = sessionUser(request);
     if (!user) {
-      if (platformIdentity(request)) throw new AppError(409, 'agency_context_required', 'Choose an agency from the platform-owner console before opening casework.');
+      if (await platformIdentity(request)) throw new AppError(409, 'agency_context_required', 'Choose an agency from the platform-owner console before opening casework.');
       if (staffAuthMode === 'clerk' && request.staffClerkId) throw new AppError(403, 'staff_access_required', 'This Clerk account has no active staff access for this agency.');
       throw new AppError(401, 'sign_in_required', 'Sign in to continue.');
     }
@@ -1471,22 +1488,22 @@ export function createServer({
 
   async function serveStatic(request, response, pathname) {
     const hostname = normalizeHostHeader(request.headers.host);
-    const owner = platformIdentity(request);
+    const owner = await platformIdentity(request);
     const ownerSelectedAgency = owner ? agencies.get(readPlatformAgencyId(request)) : null;
     const staticRuntime = ownerSelectedAgency ?? (hostname ? agencyByHostname.get(hostname) : null);
     const staffMembership = staticRuntime && (staffAuthMode === 'clerk'
       ? staticRuntime.staffAuth.userForClerkId(request.staffClerkId)
       : staticRuntime.staffAuth.userForToken(readCookie(request, SESSION_COOKIE)));
-    const authenticatedStaff = Boolean(request.staffClerkId || staffMembership || platformIdentity(request));
+    const authenticatedStaff = Boolean(request.staffClerkId || staffMembership || owner);
     const agencyServicePath = /^\/agency-services\/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\/?$/.exec(pathname);
     const agencyInterviewPath = /^\/agency-services\/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\/interviews\/([A-Za-z0-9][A-Za-z0-9._-]{0,79})\/?$/.exec(pathname);
     const unifiedInterviewPath = /^\/interviews\/([A-Za-z0-9][A-Za-z0-9_-]{0,31})\/?$/.exec(pathname);
     const programInterviewPath = /^\/interviews\/([A-Za-z0-9][A-Za-z0-9_-]{0,31})\/([A-Za-z0-9][A-Za-z0-9._-]{0,79})\/?$/.exec(pathname);
-    if (agencyServicePath && !platformOwner?.agencyRegistry?.publicService(agencyServicePath[1])) {
+    if (agencyServicePath && !(await platformOwner?.agencyRegistry?.publicService(agencyServicePath[1]))) {
       throw new AppError(404, 'agency_service_unavailable', 'That agency service is not available.');
     }
     if (agencyInterviewPath) {
-      const confirmed = platformOwner?.agencyRegistry?.confirmProgramAuthority(agencyInterviewPath[1], agencyInterviewPath[2]);
+      const confirmed = await platformOwner?.agencyRegistry?.confirmProgramAuthority(agencyInterviewPath[1], agencyInterviewPath[2]);
       if (!confirmed || !hasAgencyPack(confirmed.program.jurisdictionCode)) {
         throw new AppError(404, 'agency_program_authority_required', 'That agency service does not have active confirmed authority for this program workflow.');
       }
@@ -1497,7 +1514,7 @@ export function createServer({
     if (programInterviewPath) {
       const slug = programInterviewPath[1].toLowerCase();
       const activePrograms = hasAgencyPack(slug)
-        ? (platformOwner?.agencyRegistry?.activeProgramsForJurisdiction(slug)?.active ?? [])
+        ? ((await platformOwner?.agencyRegistry?.activeProgramsForJurisdiction(slug))?.active ?? [])
         : [];
       if (!activePrograms.some((program) => program.programCode === programInterviewPath[2].toLowerCase())) {
         throw new AppError(404, 'program_interview_unavailable', 'That program interview is not available under active confirmed agency authority.');
@@ -1537,7 +1554,7 @@ export function createServer({
       if (pathname.startsWith('/api/')) {
         const hostname = normalizeHostHeader(request.headers.host);
         const hostnameRuntime = hostname ? agencyByHostname.get(hostname) : null;
-        const owner = platformIdentity(request);
+        const owner = await platformIdentity(request);
         let runtime = hostnameRuntime;
         request.platformAgencyContext = null;
         const neutralAllowed = pathname === '/api/session' || pathname === '/api/entry'
@@ -1568,7 +1585,7 @@ export function createServer({
             if (candidate.method !== request.method) continue;
             const match = candidate.pattern.exec(pathname);
             if (!match) continue;
-            const user = authorize(candidate.access, request, match, pathname);
+            const user = await authorize(candidate.access, request, match, pathname);
             const platformCasework = request.platformAgencyContext && candidate.access === 'casework';
             const auditDetails = { requestId, method: request.method, route: candidate.pattern.source };
             // Keep record reads traceable without storing raw paths, queries,
@@ -1577,16 +1594,16 @@ export function createServer({
             const documentTarget = /^\/api\/documents\/([0-9]+)(?:\/|$)/.exec(pathname);
             if (caseTarget && Number.isSafeInteger(Number(caseTarget[1]))) auditDetails.caseId = Number(caseTarget[1]);
             if (documentTarget && Number.isSafeInteger(Number(documentTarget[1]))) auditDetails.documentId = Number(documentTarget[1]);
-            if (platformCasework) platformOwner.recordCaseworkRequest(request.platformAgencyContext, runtime.db, { ...auditDetails, status: 'started' });
+            if (platformCasework) await platformOwner.recordCaseworkRequest(request.platformAgencyContext, runtime.db, { ...auditDetails, status: 'started' });
             let result;
             try {
               const execute = () => candidate.handler(match, request, user);
               result = await (scopedStaffRoute ? runtime.programAccess.runStaff(user, execute) : execute());
             } catch (error) {
-              if (platformCasework) platformOwner.recordCaseworkRequest(request.platformAgencyContext, runtime.db, { ...auditDetails, status: error.status ?? 500 });
+              if (platformCasework) await platformOwner.recordCaseworkRequest(request.platformAgencyContext, runtime.db, { ...auditDetails, status: error.status ?? 500 });
               throw error;
             }
-            if (platformCasework) platformOwner.recordCaseworkRequest(request.platformAgencyContext, runtime.db, { ...auditDetails, status: result.status });
+            if (platformCasework) await platformOwner.recordCaseworkRequest(request.platformAgencyContext, runtime.db, { ...auditDetails, status: result.status });
             if (result.raw) {
               response.writeHead(result.status, { ...SECURITY_HEADERS, ...result.headers, 'content-length': result.raw.length });
               response.end(result.raw);
@@ -1600,7 +1617,7 @@ export function createServer({
         return;
       }
       if (request.method !== 'GET' && request.method !== 'HEAD') throw new AppError(405, 'method_not_allowed', 'That method is not allowed.');
-      const owner = platformIdentity(request);
+      const owner = await platformIdentity(request);
       const hostname = normalizeHostHeader(request.headers.host);
       const ownerSelectedAgency = owner ? agencies.get(readPlatformAgencyId(request)) : null;
       const ownerPageAccess = Boolean(owner && (ownerSelectedAgency || (hostname && agencyByHostname.has(hostname))));

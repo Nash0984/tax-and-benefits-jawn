@@ -38,8 +38,8 @@ export function registerInterviewRoutes({
 
   const draftToken = (request) => readCookie(request, draftCookieName);
 
-  function loadUnified(jurisdictionCode) {
-    const interview = buildUnifiedInterview({
+  async function loadUnified(jurisdictionCode) {
+    const interview = await buildUnifiedInterview({
       agencyRegistry: requirePlatformServices().agencyRegistry,
       jurisdictionCode,
     });
@@ -53,8 +53,8 @@ export function registerInterviewRoutes({
     return interview;
   }
 
-  function loadStandaloneJurisdiction(jurisdictionCode, programCode) {
-    const interview = buildStandaloneInterview({
+  async function loadStandaloneJurisdiction(jurisdictionCode, programCode) {
+    const interview = await buildStandaloneInterview({
       agencyRegistry: requirePlatformServices().agencyRegistry,
       jurisdictionCode,
       programCode,
@@ -69,8 +69,8 @@ export function registerInterviewRoutes({
     return interview;
   }
 
-  function loadStandaloneAgencyService(serviceKey, programCode) {
-    const interview = buildStandaloneInterview({
+  async function loadStandaloneAgencyService(serviceKey, programCode) {
+    const interview = await buildStandaloneInterview({
       agencyRegistry: requirePlatformServices().agencyRegistry,
       serviceKey,
       programCode,
@@ -85,10 +85,10 @@ export function registerInterviewRoutes({
     return interview;
   }
 
-  function definitionWithDraft(interview, request) {
+  async function definitionWithDraft(interview, request) {
     const owner = requirePlatformServices();
     const draft = owner.interviewDrafts
-      ? owner.interviewDrafts.read({ token: draftToken(request), definition: interview })
+      ? await owner.interviewDrafts.read({ token: draftToken(request), definition: interview })
       : null;
     return {
       ...serializeInterviewDefinition(interview),
@@ -100,7 +100,7 @@ export function registerInterviewRoutes({
     limitWrite(request);
     const drafts = requireDraftService();
     const body = await readJson(request);
-    const { token, draft } = drafts.save({
+    const { token, draft } = await drafts.save({
       token: draftToken(request),
       definition: interview,
       body,
@@ -112,10 +112,10 @@ export function registerInterviewRoutes({
     return { status: 200, body: { draft }, headers };
   }
 
-  function handleClearDraft(interview, request) {
+  async function handleClearDraft(interview, request) {
     limitWrite(request);
     const drafts = requireDraftService();
-    const result = drafts.clear({
+    const result = await drafts.clear({
       token: draftToken(request),
       definition: interview,
     });
@@ -130,17 +130,17 @@ export function registerInterviewRoutes({
   }
 
   publicRoute('GET', '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})', async (match, request) => {
-    const interview = loadUnified(match[1].toLowerCase());
-    return { status: 200, body: definitionWithDraft(interview, request) };
+    const interview = await loadUnified(match[1].toLowerCase());
+    return { status: 200, body: await definitionWithDraft(interview, request) };
   });
 
   publicRoute('PUT', '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})/draft', async (match, request) => {
-    const interview = loadUnified(match[1].toLowerCase());
+    const interview = await loadUnified(match[1].toLowerCase());
     return handleSaveDraft(interview, request);
   });
 
   publicRoute('DELETE', '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})/draft', async (match, request) => {
-    const interview = loadUnified(match[1].toLowerCase());
+    const interview = await loadUnified(match[1].toLowerCase());
     return handleClearDraft(interview, request);
   });
 
@@ -148,8 +148,8 @@ export function registerInterviewRoutes({
     'GET',
     '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})/([A-Za-z0-9][A-Za-z0-9._-]{0,79})',
     async (match, request) => {
-      const interview = loadStandaloneJurisdiction(match[1].toLowerCase(), match[2].toLowerCase());
-      return { status: 200, body: definitionWithDraft(interview, request) };
+      const interview = await loadStandaloneJurisdiction(match[1].toLowerCase(), match[2].toLowerCase());
+      return { status: 200, body: await definitionWithDraft(interview, request) };
     },
   );
 
@@ -157,7 +157,7 @@ export function registerInterviewRoutes({
     'PUT',
     '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})/([A-Za-z0-9][A-Za-z0-9._-]{0,79})/draft',
     async (match, request) => {
-      const interview = loadStandaloneJurisdiction(match[1].toLowerCase(), match[2].toLowerCase());
+      const interview = await loadStandaloneJurisdiction(match[1].toLowerCase(), match[2].toLowerCase());
       return handleSaveDraft(interview, request);
     },
   );
@@ -166,7 +166,7 @@ export function registerInterviewRoutes({
     'DELETE',
     '/api/interviews/([A-Za-z0-9][A-Za-z0-9_-]{0,31})/([A-Za-z0-9][A-Za-z0-9._-]{0,79})/draft',
     async (match, request) => {
-      const interview = loadStandaloneJurisdiction(match[1].toLowerCase(), match[2].toLowerCase());
+      const interview = await loadStandaloneJurisdiction(match[1].toLowerCase(), match[2].toLowerCase());
       return handleClearDraft(interview, request);
     },
   );
@@ -175,8 +175,8 @@ export function registerInterviewRoutes({
     'GET',
     '/api/agency-services/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)/interviews/([A-Za-z0-9][A-Za-z0-9._-]{0,79})',
     async (match, request) => {
-      const interview = loadStandaloneAgencyService(match[1].toLowerCase(), match[2].toLowerCase());
-      return { status: 200, body: definitionWithDraft(interview, request) };
+      const interview = await loadStandaloneAgencyService(match[1].toLowerCase(), match[2].toLowerCase());
+      return { status: 200, body: await definitionWithDraft(interview, request) };
     },
   );
 
@@ -184,7 +184,7 @@ export function registerInterviewRoutes({
     'PUT',
     '/api/agency-services/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)/interviews/([A-Za-z0-9][A-Za-z0-9._-]{0,79})/draft',
     async (match, request) => {
-      const interview = loadStandaloneAgencyService(match[1].toLowerCase(), match[2].toLowerCase());
+      const interview = await loadStandaloneAgencyService(match[1].toLowerCase(), match[2].toLowerCase());
       return handleSaveDraft(interview, request);
     },
   );
@@ -193,7 +193,7 @@ export function registerInterviewRoutes({
     'DELETE',
     '/api/agency-services/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)/interviews/([A-Za-z0-9][A-Za-z0-9._-]{0,79})/draft',
     async (match, request) => {
-      const interview = loadStandaloneAgencyService(match[1].toLowerCase(), match[2].toLowerCase());
+      const interview = await loadStandaloneAgencyService(match[1].toLowerCase(), match[2].toLowerCase());
       return handleClearDraft(interview, request);
     },
   );
@@ -224,7 +224,7 @@ export function registerInterviewRoutes({
         && (typeof body.serviceKey !== 'string' || !SERVICE_KEY.test(body.serviceKey))) {
         throw new AppError(400, 'invalid_interview_evaluation', 'Specify a valid agency service key.');
       }
-      definition = buildStandaloneInterview({
+      definition = await buildStandaloneInterview({
         agencyRegistry,
         jurisdictionCode,
         programCode: body.programCode,
@@ -238,7 +238,7 @@ export function registerInterviewRoutes({
         );
       }
     } else {
-      definition = buildUnifiedInterview({ agencyRegistry, jurisdictionCode });
+      definition = await buildUnifiedInterview({ agencyRegistry, jurisdictionCode });
       if (!definition) {
         throw new AppError(
           404,

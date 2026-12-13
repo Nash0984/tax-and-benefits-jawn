@@ -89,13 +89,15 @@ export function createAgencyRouter({ tenants, aliases = {}, healthCheck, neutral
     }
 
     if ((request.method === 'GET' || request.method === 'HEAD') && request.url === '/healthz') {
-      try {
-        if (tenant) tenant.db.prepare('SELECT 1 AS healthy').get();
-        healthCheck?.();
-        sendJson(response, 200, { status: 'ok', requestId }, requestId);
-      } catch {
-        sendJson(response, 503, { status: 'unavailable', requestId }, requestId);
-      }
+      (async () => {
+        try {
+          if (tenant) tenant.db.prepare('SELECT 1 AS healthy').get();
+          await healthCheck?.();
+          sendJson(response, 200, { status: 'ok', requestId }, requestId);
+        } catch {
+          sendJson(response, 503, { status: 'unavailable', requestId }, requestId);
+        }
+      })();
       return;
     }
 

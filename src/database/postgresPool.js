@@ -9,6 +9,23 @@ const DATABASE_POOL_OPTIONS = Object.freeze({
   allowExitOnIdle: false,
 });
 
+function normalizeConnectionString(raw) {
+  try {
+    const parsed = new URL(raw);
+    const sslmode = parsed.searchParams.get('sslmode');
+    if (sslmode === 'require' || sslmode === 'prefer' || sslmode === 'verify-ca') {
+      parsed.searchParams.set('sslmode', 'verify-full');
+    }
+    return parsed.toString();
+  } catch {
+    return raw;
+  }
+}
+
+export function isPostgresPool(candidate) {
+  return Boolean(candidate && typeof candidate.query === 'function' && typeof candidate.connect === 'function');
+}
+
 export function createPostgresPool({
   connectionString = process.env.NEON_DATABASE_URL,
   onPoolError = (error) => {
@@ -24,7 +41,7 @@ export function createPostgresPool({
   }
 
   const pool = new Pool({
-    connectionString,
+    connectionString: normalizeConnectionString(connectionString),
     ...DATABASE_POOL_OPTIONS,
   });
   pool.on('error', onPoolError);

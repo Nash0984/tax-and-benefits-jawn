@@ -291,7 +291,7 @@ test('agency service routes connect workflows only where the registry confirms a
   }
 });
 
-test('white-label agency packs onboard another jurisdiction with zero code changes', () => {
+test('white-label agency packs onboard another jurisdiction with zero code changes', async () => {
   const { db, platform } = platformWithOwner();
   const tempPacks = mkdtempSync(join(tmpdir(), 'agency-packs-'));
   try {
@@ -368,7 +368,7 @@ test('white-label agency packs onboard another jurisdiction with zero code chang
       status: 'configured',
     }, OWNER);
 
-    const unified = buildUnifiedInterview({
+    const unified = await buildUnifiedInterview({
       agencyRegistry: platform.agencyRegistry,
       jurisdictionCode: 'md',
       packsDir: tempPacks,

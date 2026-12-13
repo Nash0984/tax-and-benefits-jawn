@@ -90,13 +90,13 @@ function catalogQuestionsForProgram(programCode, jurisdictionCode, definition) {
   return questions;
 }
 
-export function loadInterviewCatalog({ agencyRegistry, jurisdictionCode, packsDir }) {
+export async function loadInterviewCatalog({ agencyRegistry, jurisdictionCode, packsDir }) {
   const pack = loadAgencyPack(jurisdictionCode, packsDir);
   if (!pack) return null;
   const slug = pack.jurisdictionCode.toLowerCase();
   const jurisdictionUpper = pack.jurisdictionCode.toUpperCase();
   const release = installedSharedRules();
-  const { active, unresolved } = agencyRegistry.activeProgramsForJurisdiction(slug);
+  const { active, unresolved } = await agencyRegistry.activeProgramsForJurisdiction(slug);
 
   const programs = active.map((registryProgram) => {
     const code = registryProgram.programCode;

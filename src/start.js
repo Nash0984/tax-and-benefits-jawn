@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRuleSets } from './calculation/snapRules.js';
@@ -7,13 +6,15 @@ import { loadJurisdictionDeductions } from './calculation/snapJurisdictionDeduct
 import { createServer } from './server/createServer.js';
 import { createAgencyRouter } from './server/agencyRouter.js';
 import { createClerkGateway } from './server/clerkGateway.js';
-import { createPlatformOwner, openPlatformDatabase } from './platform/platformOwner.js';
+import { createPostgresPool } from './database/postgresPool.js';
+import { setupPlatformDatabase } from './database/postgresSetup.js';
+import { createPostgresPlatformOwner } from './platform/postgresPlatformOwner.js';
 import { createResendStaffInviteSender } from './messaging/resendStaffInvite.js';
 import { createCommunicationProviderStatus } from './messaging/communicationProviderStatus.js';
 import { clerkClient } from '@clerk/express';
-import { createWorkspacePreferences } from './auth/workspacePreferences.js';
+import { createPostgresWorkspacePreferences } from './auth/postgresWorkspacePreferences.js';
 import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
-import { createProgramReferenceStore } from './rules/programReferenceStore.js';
+import { createPostgresProgramReferenceStore } from './rules/postgresProgramReferenceStore.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -25,12 +26,12 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   console.error('PORT must be a number from 1 to 65535.');
   process.exit(1);
 }
-const dataDirectory = resolve(process.env.DATA_DIRECTORY ?? join(root, 'data'));
-mkdirSync(dataDirectory, { recursive: true });
-const platformDb = openPlatformDatabase(join(dataDirectory, 'platform.db'));
-const programReferenceStore = createProgramReferenceStore(platformDb);
-const platformOwner = createPlatformOwner({ db: platformDb });
-const workspacePreferences = createWorkspacePreferences({ db: platformDb });
+
+const platformPool = createPostgresPool();
+await setupPlatformDatabase(platformPool);
+const programReferenceStore = createPostgresProgramReferenceStore(platformPool);
+const platformOwner = createPostgresPlatformOwner({ pool: platformPool });
+const workspacePreferences = createPostgresWorkspacePreferences({ pool: platformPool });
 
 const ruleSets = loadRuleSets(join(root, 'rules'));
 const snapJurisdictionDeductions = loadJurisdictionDeductions(join(root, 'rules', 'snap-jurisdiction-deductions'), ruleSets);
@@ -43,12 +44,17 @@ const sendStaffInvite = createResendStaffInviteSender();
 const application = createServer({
   jurisdictionIncomeSources,
   programReferenceStore,
-  platformReferenceDb: platformDb,
-  tenants, neutralHostnames, workspacePreferences,
-  ruleSets, snapJurisdictionDeductions,
+  platformReferenceDb: platformPool,
+  tenants,
+  neutralHostnames,
+  workspacePreferences,
+  ruleSets,
+  snapJurisdictionDeductions,
   partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'),
   publicDirectory: join(root, 'public'),
-  preview: Boolean(previewHostname), staffAuthMode: 'clerk', platformOwner,
+  preview: Boolean(previewHostname),
+  staffAuthMode: 'clerk',
+  platformOwner,
   sendStaffInvite,
   communicationProviderStatus: createCommunicationProviderStatus({
     staffInvitationDomainsConfigured: sendStaffInvite.hasConfiguredDomains,
@@ -68,17 +74,31 @@ const application = createServer({
     return matches.length === 1 ? matches[0].id : null;
   },
 });
-const router = createAgencyRouter({ tenants, neutralHostnames, entryServer: application, healthCheck: () => platformDb.prepare('SELECT 1 AS healthy').get() });
-const server = createClerkGateway({ router, tenants, neutralHostnames, publicDirectory: join(root, 'public'), preview: Boolean(previewHostname) });
 
+const router = createAgencyRouter({
+  tenants,
+  neutralHostnames,
+  entryServer: application,
+  healthCheck: async () => {
+    await platformPool.query('SELECT 1 AS healthy');
+  },
+});
+const server = createClerkGateway({
+  router,
+  tenants,
+  neutralHostnames,
+  publicDirectory: join(root, 'public'),
+  preview: Boolean(previewHostname),
+});
+
+const ownerClaimed = await platformOwner.hasOwner();
 server.listen(port, host, () => {
-  console.log('Income verification tool is running.');
-  console.log(`  Caseworker page: http://localhost:${port}/caseworker.html`);
-  console.log(`  Applicant page:  http://localhost:${port}/apply.html`);
+  console.log('Benefits and services platform is running on Neon PostgreSQL.');
+  console.log(`  Entry page:      http://localhost:${port}/`);
+  console.log(`  Platform owner:  http://localhost:${port}/platform-owner.html`);
   console.log(`  Staff sign in:   http://localhost:${port}/signin.html`);
-  console.log(`  Agency stores:   ${tenants.length} owner-configured agency stores under ${dataDirectory}`);
-  if (tenants.length === 0) console.log('  No agency stores are configured; no agency data files were opened.');
-  if (!platformOwner.hasOwner()) {
+  console.log(`  Agency stores:   ${tenants.length} configured agency stores`);
+  if (!ownerClaimed) {
     console.log('  Platform owner not claimed. In your private Shell: node scripts/platform-owner.js setup-owner');
     console.log('  Then sign in with Clerk and open /platform-owner.html. Setup codes are never printed in workflow logs.');
   }
@@ -87,11 +107,11 @@ server.listen(port, host, () => {
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {
-    server.close(() => {
+    server.close(async () => {
       for (const tenant of tenants) {
         tenant.db.close();
       }
-      platformDb.close();
+      await platformPool.end();
       process.exit(0);
     });
   });
