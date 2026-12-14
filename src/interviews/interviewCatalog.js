@@ -9,7 +9,13 @@ function collectSharedRuleMetadata(release, jurisdictionCode, sharedRulePrograms
   const seen = new Set();
   for (const ruleProgram of sharedRulePrograms) {
     for (const scope of [jurisdictionUpper, 'US']) {
-      const { records } = release.list({ program: ruleProgram, jurisdiction: scope, limit: 200 });
+      const { records } = release.list({
+        program: ruleProgram,
+        jurisdiction: scope,
+        limit: 200,
+        includeCitations: true,
+        includeOrigins: false,
+      });
       for (const record of records) {
         if (seen.has(record.id)) continue;
         seen.add(record.id);
@@ -20,6 +26,7 @@ function collectSharedRuleMetadata(release, jurisdictionCode, sharedRulePrograms
           jurisdiction: record.jurisdiction,
           kind: record.kind,
           sourceStatus: record.sourceStatus,
+          citations: record.citations,
         };
         if (scope === jurisdictionUpper) jurisdictionRules.push(summary);
         else federalRules.push(summary);
@@ -32,6 +39,12 @@ function collectSharedRuleMetadata(release, jurisdictionCode, sharedRulePrograms
     jurisdictionRuleCount: jurisdictionRules.length,
     federalRuleCount: federalRules.length,
     totalRuleCount: jurisdictionRules.length + federalRules.length,
+    citationCount: new Set([...jurisdictionRules, ...federalRules]
+      .flatMap(({ citations }) => citations ?? [])
+      .map(({ citation, url, locator }) => `${citation}\n${url ?? ''}\n${locator ?? ''}`)).size,
+    citations: [...new Map([...jurisdictionRules, ...federalRules]
+      .flatMap(({ citations }) => citations ?? [])
+      .map((citation) => [`${citation.citation}\n${citation.url ?? ''}\n${citation.locator ?? ''}`, citation])).values()],
     sampleRules: [...jurisdictionRules.slice(0, 6), ...federalRules.slice(0, 4)],
   };
 }
@@ -95,7 +108,7 @@ export async function loadInterviewCatalog({ agencyRegistry, jurisdictionCode, p
   if (!pack) return null;
   const slug = pack.jurisdictionCode.toLowerCase();
   const jurisdictionUpper = pack.jurisdictionCode.toUpperCase();
-  const release = installedSharedRules();
+  const release = agencyRegistry.sharedRuleRelease ?? installedSharedRules();
   const { active, unresolved } = await agencyRegistry.activeProgramsForJurisdiction(slug);
 
   const programs = active.map((registryProgram) => {

@@ -17,9 +17,9 @@ import { createSharedPolicyService } from '../rules/shared/service.js';
 import { applicationReportedFacts } from '../applications/applicationReportedFacts.js';
 
 export function createProgramCaseService({ db, agencyId, agencyStateCode, referenceStore, environment, providerRegistry, providerSettings,
-  personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy, partnerRules, access }) {
+  personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy, partnerRules, access, sharedRuleRelease }) {
   const portfolio = loadPortfolioCatalog();
-  const sharedRules = createSharedPolicyService({ db, agencyId, clock,
+  const sharedRules = createSharedPolicyService({ db, agencyId, clock, sharedRules: sharedRuleRelease,
     requireProgram: (program, user) => access.requireProgram(program, user) });
   const catalog = {
     ...portfolio,

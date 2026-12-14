@@ -24,6 +24,8 @@
     "ui:reachability": "node scripts/check-ui-reachability.js",
     "report:competitive-analysis": "node scripts/reports/generate-commercial-report.mjs",
     "test": "node scripts/run-tests-with-postgres.mjs",
+    "db:migrate:pa-shared-rules": "node scripts/migrate-pa-shared-rules.js",
+    "db:migrate:platform-rule-source-catalog": "node scripts/migrate-platform-rule-source-catalog.js",
     "test:coverage": "node scripts/run-tests-with-postgres.mjs --experimental-test-coverage --test-coverage-exclude=tests/** --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info"
   },
   "dependencies": {

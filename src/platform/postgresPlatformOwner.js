@@ -10,6 +10,7 @@ import { createPostgresRuleSourceRegistry } from './postgresRuleSourceRegistry.j
 import { createPostgresContactCenterProviderSettings } from './postgresContactCenterProviderSettings.js';
 import { createPostgresAgencyRegistry } from './postgresAgencyRegistry.js';
 import { createPostgresAdaptiveInterviewDraftService } from '../interviews/postgresAdaptiveInterviewDrafts.js';
+import { installedSharedRules } from '../rules/shared/release.js';
 
 const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
@@ -24,7 +25,11 @@ function exact(input, keys) {
   }
 }
 
-export function createPostgresPlatformOwner({ pool, clock = () => new Date() }) {
+export function createPostgresPlatformOwner({
+  pool,
+  clock = () => new Date(),
+  sharedRuleRelease = installedSharedRules(),
+}) {
   const now = () => clock().toISOString();
 
   async function hasOwner(client = pool) {
@@ -62,7 +67,9 @@ export function createPostgresPlatformOwner({ pool, clock = () => new Date() }) 
   const ruleSourceRegistry = createPostgresRuleSourceRegistry({ pool, requireOwner, clock });
   const authorityRegistry = createPostgresAuthorityRegistry({ pool, requireOwner });
   const contactCenterProviderSettings = createPostgresContactCenterProviderSettings({ pool, requireOwner, clock });
-  const agencyRegistry = createPostgresAgencyRegistry({ pool, requireOwner, clock });
+  const agencyRegistry = createPostgresAgencyRegistry({
+    pool, requireOwner, clock, sharedRuleRelease,
+  });
   const interviewDrafts = createPostgresAdaptiveInterviewDraftService({ pool, clock });
 
   async function issueSetup() {
@@ -262,6 +269,7 @@ export function createPostgresPlatformOwner({ pool, clock = () => new Date() }) 
     listAuthorityRecords: authorityRegistry.list,
     authorityImport: authorityRegistry.imported,
     agencyRegistry,
+    sharedRuleRelease,
     interviewDrafts,
     listAgencyRegistry: agencyRegistry.list,
     agencyRegistryServiceSummary: agencyRegistry.agencyServiceSummary,

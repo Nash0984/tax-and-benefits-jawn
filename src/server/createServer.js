@@ -395,6 +395,7 @@ export function createServer({
       agencyStateCode: profile.stateCode, referenceStore,
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth,
       documentStore: input.documentStore, clock, snapInterviewPolicy, partnerRules, access: programAccess,
+      sharedRuleRelease: platformOwner?.sharedRuleRelease,
     });
     const qcCorrections = createQcCorrectionService({ db: input.db, agencyId: profile.agencyId,
       stateCode: profile.stateCode, enabled: profile.programs.SNAP.enabled, clock, programAccess, readRelease: readQcRelease });

@@ -84,7 +84,10 @@ test('standalone PA interviews cover active benefit and tax programs including W
     assert.equal(pace.status, 200);
     assert.equal(pace.json.program.code, 'pace');
     assert.equal(pace.json.program.agency.serviceKey, 'pa-aging');
-    assert.equal(pace.json.program.ruleCoverage.status, 'agency-authority-intake-only');
+    assert.equal(pace.json.program.ruleCoverage.status, 'shared-rules-backed');
+    assert.equal(pace.json.program.ruleCoverage.jurisdictionRuleCount, 1);
+    assert.ok(pace.json.program.ruleCoverage.citationCount > 0);
+    assert.ok(pace.json.program.ruleCoverage.citations.some(({ url }) => url.includes('pa.gov')));
 
     const paceSenior = await app.call('/api/interviews/pa/evaluate', {
       method: 'POST',
@@ -109,10 +112,18 @@ test('standalone PA interviews cover active benefit and tax programs including W
     assert.ok(!paceUnder65.json.visibleFieldKeys.includes('paceMedicarePartDStatus'));
     assert.ok(paceUnder65.json.programSummaries[0].notes.some((note) => note.includes('under 65')));
 
-    for (const code of ['snap', 'medicaid', 'tanf', 'liheap', 'unemployment-insurance', 'tax-pa40', 'wptc', 'tax-forgiveness', 'child-dependent-care-credit', 'ptrr']) {
+    for (const code of ['snap', 'medicaid', 'tanf', 'liheap', 'unemployment-insurance', 'tax-pa40', 'wptc', 'tax-forgiveness', 'child-dependent-care-credit', 'ptrr', 'spbp', 'crdp']) {
       const response = await app.call(`/api/interviews/pa/${code}`);
       assert.equal(response.status, 200, `Expected 200 for standalone PA interview ${code}`);
       assert.equal(response.json.program.code, code);
+    }
+    for (const code of ['pace', 'ptrr', 'spbp', 'crdp']) {
+      const response = await app.call(`/api/interviews/pa/${code}`);
+      const coverage = response.json.program.ruleCoverage;
+      assert.equal(coverage.status, 'shared-rules-backed', `${code} should use the database-loaded shared rule`);
+      assert.equal(coverage.jurisdictionRuleCount, 1);
+      assert.ok(coverage.citationCount > 0, `${code} should surface source citations`);
+      assert.ok(coverage.citations.every(({ citation, url }) => citation && url?.startsWith('https://')));
     }
   } finally {
     await app.close();

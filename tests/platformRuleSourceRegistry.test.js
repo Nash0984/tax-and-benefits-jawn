@@ -8,7 +8,7 @@ const OWNER = 'user_RegistryOwner';
 const AGENCY_ADMIN = 'user_RegistryAgencyAdmin';
 
 async function fixture(t) {
-  const database = await createPostgresPlatformFixture();
+  const database = await createPostgresPlatformFixture({ seedRuleSourceCatalog: true });
   const { pool, platform } = database;
   const setup = await platform.issueSetup();
   await platform.claim({ code: setup.code }, OWNER);
@@ -30,60 +30,58 @@ async function fixture(t) {
 }
 
 test('source registry retains separate repository variants and cannot activate candidate rules', async (t) => {
-    const database = await createPostgresPlatformFixture();
-    t.after(database.close);
-    const { pool: db, platform } = database;
-    const setup = await platform.issueSetup();
-    await platform.claim({ code: setup.code }, OWNER);
-    const result = await platform.listRuleSources(OWNER, { limit: 100 });
-    assert.equal(result.repositories.length, 9);
-    assert.equal(result.sources.length, 86);
-    assert.ok(result.sources.every((source) => source.executable === false
-      && source.sourceReviewStatus === 'unreviewed'
-      && source.transferStatus === 'not_started'));
-    const driveSources = result.sources.filter((source) => source.sourceKind === 'google_drive');
-    assert.equal(driveSources.length, 55);
-    assert.ok(driveSources.every((source) => source.paths.length === 1
-      && source.paths[0].location === 'google_drive'
-      && source.paths[0].url.startsWith('https://')
-      && source.paths[0].fileId
-      && source.paths[0].modifiedAt));
-    assert.ok(driveSources.some((source) => source.title === 'JAWN project intake archive and file registry'
-      && source.notes.includes('134 files in 8 batches')
-      && source.notes.includes('not code already in this app')));
-    assert.ok(driveSources.some((source) => source.title === 'Portfolio software design and verification — 2026-11-12'
-      && source.notes.includes('capability atlas')));
-    assert.ok(driveSources.some((source) => source.title === 'JAWN Private Inventories — 2026-11-12'
-      && source.notes.includes('capped or incomplete listings')));
-    assert.equal(result.sources.some((source) => source.repository === 'jawnarch'
-      && source.title.includes('neuro-symbolic')), true);
-    assert.equal(result.sources.some((source) => source.repository === 'jawnarch'
-      && source.title.includes('explicit rules-as-code source registry')), true);
-    assert.equal(result.sources.some((source) => source.repository === 'JAWNmono1'
-      && source.title.includes('neuro-symbolic')), true);
-    assert.equal(result.sources.some((source) => source.repository === 'qc_platform'
-      && source.category === 'staged_policy_data'), true);
-    const currentPortfolioAtlas = result.sources.find((source) => source.repository === 'apsllccode'
-      && source.category === 'portfolio_capability_map');
-    assert.ok(currentPortfolioAtlas);
-    assert.ok(currentPortfolioAtlas.paths.some((path) => path.path.endsWith('/atlas.md')));
-    assert.ok(currentPortfolioAtlas.notes.includes('31 unassessed'));
-    const limitedRepository = result.sources.find((source) => source.repository === 'qc_platform_ag');
-    assert.ok(limitedRepository);
-    assert.equal(limitedRepository.paths.length, 1);
-    assert.ok(limitedRepository.notes.includes('one README'));
-    assert.equal(result.repositories.find((repository) => repository.name === 'apsllccode').commit,
-      'dd3945552803a75fe40cf892d6b7420f00cb04c2');
-    const currentWorkspaceSource = result.sources.find((source) => source.repository === 'income-verification-screens');
-    assert.ok(currentWorkspaceSource.paths.every((path) => path.location === 'workspace' && path.url === null));
-    const emptyScan = result.sources.find((source) => source.repository === 'og2');
-    assert.equal(emptyScan.paths.length, 0);
-    assert.equal((await verifyPostgresAuditLog(db)).ok, true);
+  const database = await createPostgresPlatformFixture({ seedRuleSourceCatalog: true });
+  t.after(database.close);
+  const { pool: db, platform } = database;
+  const setup = await platform.issueSetup();
+  await platform.claim({ code: setup.code }, OWNER);
+  const result = await platform.listRuleSources(OWNER, { limit: 100 });
+  assert.equal(result.repositories.length, 9);
+  assert.equal(result.sources.length, 86);
+  assert.ok(result.sources.every((source) => source.executable === false
+    && source.sourceReviewStatus === 'unreviewed'
+    && source.transferStatus === 'not_started'));
+  const driveSources = result.sources.filter((source) => source.sourceKind === 'google_drive');
+  assert.equal(driveSources.length, 55);
+  assert.ok(driveSources.every((source) => source.paths.length === 1
+    && source.paths[0].location === 'google_drive'
+    && source.paths[0].url.startsWith('https://')
+    && source.paths[0].fileId
+    && source.paths[0].modifiedAt));
+  assert.ok(driveSources.some((source) => source.title === 'JAWN project intake archive and file registry'
+    && source.notes.includes('134 files in 8 batches')
+    && source.notes.includes('not code already in this app')));
+  assert.ok(driveSources.some((source) => source.title === 'Portfolio software design and verification — 2026-11-12'
+    && source.notes.includes('capability atlas')));
+  assert.ok(driveSources.some((source) => source.title === 'JAWN Private Inventories — 2026-11-12'
+    && source.notes.includes('capped or incomplete listings')));
+  assert.equal(result.sources.some((source) => source.repository === 'jawnarch'
+    && source.title.includes('neuro-symbolic')), true);
+  assert.equal(result.sources.some((source) => source.repository === 'jawnarch'
+    && source.title.includes('explicit rules-as-code source registry')), true);
+  assert.equal(result.sources.some((source) => source.repository === 'JAWNmono1'
+    && source.title.includes('neuro-symbolic')), true);
+  assert.equal(result.sources.some((source) => source.repository === 'qc_platform'
+    && source.category === 'staged_policy_data'), true);
+  const currentPortfolioAtlas = result.sources.find((source) => source.repository === 'apsllccode'
+    && source.category === 'portfolio_capability_map');
+  assert.ok(currentPortfolioAtlas);
+  assert.ok(currentPortfolioAtlas.paths.some((path) => path.path.endsWith('/atlas.md')));
+  assert.ok(currentPortfolioAtlas.notes.includes('31 unassessed'));
+  const limitedRepository = result.sources.find((source) => source.repository === 'qc_platform_ag');
+  assert.ok(limitedRepository);
+  assert.equal(limitedRepository.paths.length, 1);
+  assert.ok(limitedRepository.notes.includes('one README'));
+  assert.equal(result.repositories.find((repository) => repository.name === 'apsllccode').commit,
+    'dd3945552803a75fe40cf892d6b7420f00cb04c2');
+  const currentWorkspaceSource = result.sources.find((source) => source.repository === 'income-verification-screens');
+  assert.ok(currentWorkspaceSource.paths.every((path) => path.location === 'workspace' && path.url === null));
+  const emptyScan = result.sources.find((source) => source.repository === 'og2');
+  assert.equal(emptyScan.paths.length, 0);
+  assert.equal((await verifyPostgresAuditLog(db)).ok, true);
 
-    const reloaded = await createPostgresPlatformFixture;
-    void reloaded;
-    const repeated = await platform.listRuleSources(OWNER, { limit: 100 });
-    assert.equal(repeated.sources.length, result.sources.length);
+  const repeated = await platform.listRuleSources(OWNER, { limit: 100 });
+  assert.equal(repeated.sources.length, result.sources.length);
 });
 
 test('only the platform owner can browse, update, or inspect source history', async (t) => {
@@ -183,7 +181,7 @@ test('source filters are allow-listed, bounded, and return stable pagination', a
 
   const first = await app.call('/api/platform/rule-sources?limit=2&offset=0');
   const second = await app.call('/api/platform/rule-sources?limit=2&offset=2');
-    assert.equal(first.json.total, 86);
+  assert.equal(first.json.total, 86);
   assert.ok(first.json.categories.includes('authority_register'));
   assert.ok(first.json.categories.includes('source_evidence_catalog'));
   assert.ok(first.json.programs.includes('MEDICAID'));

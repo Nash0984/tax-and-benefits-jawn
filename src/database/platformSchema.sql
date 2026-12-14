@@ -1,5 +1,5 @@
--- Consolidated PostgreSQL schema for the platform control store.
--- Single source of DDL; no sequential migration runner or self-mutating routines.
+-- Consolidated startup schema for the platform control store.
+-- Scoped PostgreSQL migrations are separate and never run during startup.
 
 CREATE TABLE IF NOT EXISTS platform_owner_accounts (
   id TEXT PRIMARY KEY,

@@ -95,6 +95,37 @@ function formatDateTime(iso) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
+function ruleCitationDisclosure(ruleCoverage) {
+  const citations = ruleCoverage?.citations ?? [];
+  if (!citations.length) return null;
+  const disclosure = element('details', undefined, 'disclosure');
+  disclosure.append(element('summary', `View ${citations.length} shared-rule citations`));
+  const list = element('ul', undefined, 'history');
+  for (const citation of citations) {
+    const item = element('li');
+    const title = citation.citation || 'Official program source';
+    let sourceUrl;
+    try {
+      sourceUrl = new URL(citation.url);
+    } catch {
+      sourceUrl = null;
+    }
+    if (sourceUrl?.protocol === 'https:' && sourceUrl.hostname && !sourceUrl.username && !sourceUrl.password) {
+      const link = element('a', title);
+      link.href = sourceUrl.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      item.append(link);
+    } else {
+      item.append(element('span', title));
+    }
+    if (citation.locator) item.append(element('span', citation.locator));
+    list.append(item);
+  }
+  disclosure.append(list);
+  return disclosure;
+}
+
 function hasProgressToClear() {
   if (draftMeta) return true;
   if (step > 0) return true;
@@ -396,6 +427,8 @@ function renderReviewStep() {
         ? `Shared rules linked: ${summary.ruleCoverage.jurisdictionRuleCount} ${definition.jurisdictionCode} and ${summary.ruleCoverage.federalRuleCount} US rules.`
         : 'Uses agency-authority intake questions (no compiled shared rule records installed yet).';
       card.append(element('p', ruleInfo));
+      const citations = ruleCitationDisclosure(summary.ruleCoverage);
+      if (citations) card.append(citations);
       if (summary.notes.length) {
         const notesList = element('ul');
         for (const note of summary.notes) notesList.append(element('li', note));

@@ -1,0 +1,87 @@
+{
+  "format": "rule-record/1",
+  "id": "pa.pace.eligibility-criteria",
+  "title": "PACE eligibility criteria",
+  "statement": "Pennsylvania PACE age, residence, prescription coverage, and income-source criteria",
+  "program": "pace",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "structured",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-13"
+      },
+      "status": "active",
+      "value": {
+        "minimumAgeYears": 65,
+        "minimumPennsylvaniaResidenceDays": 90,
+        "medicalAssistancePharmacyCoverageDisqualifies": true,
+        "medicarePartDCompatible": true,
+        "incomeLimit": "Program-set; consult PACE Cares for the current limit."
+      },
+      "legal_basis": [
+        {
+          "citation": "PACE Pharmacy Provider Guide 2025, Eligibility section",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/aging/documents/aging-programs-and-services/pace/pace%20provider%20guide%202025.pdf",
+          "locator": "General Claimant Eligibility Policy",
+          "quote": "A cardholder must have lived in the Commonwealth of Pennsylvania for at least 90 consecutive days preceding the date of application to the Department of Aging."
+        },
+        {
+          "citation": "PACE Pharmacy Provider Guide 2025, Eligibility section",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/aging/documents/aging-programs-and-services/pace/pace%20provider%20guide%202025.pdf",
+          "locator": "General Claimant Eligibility Policy",
+          "quote": "if the person is currently qualified for prescription benefits under Medical Assistance, they are not eligible."
+        },
+        {
+          "citation": "Pennsylvania Department of Aging, PACE Program",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/aging/aging-programs-and-services/pace-program",
+          "locator": "Program overview",
+          "quote": "Pennsylvania’s PACE and PACENET programs help qualified residents, age 65 and up, get prescription medicine at a lower cost."
+        },
+        {
+          "citation": "Pennsylvania Department of Aging, PACE Program",
+          "role": "explains",
+          "url": "https://www.pa.gov/agencies/aging/aging-programs-and-services/pace-program",
+          "locator": "Program overview",
+          "quote": "These programs work with Medicare Part D and other drug plans"
+        },
+        {
+          "citation": "PACE Pharmacy Provider Guide 2025, Eligibility section",
+          "role": "explains",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/aging/documents/aging-programs-and-services/pace/pace%20provider%20guide%202025.pdf",
+          "locator": "Income limits",
+          "quote": "Income limits are subject to change. Refer to PACECARES for current income limits."
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Replit Agent, direct review of Pennsylvania primary sources",
+        "verified_at": "2026-12-13"
+      },
+      "change": {
+        "by": "Replit Agent, source-verified local compilation",
+        "at": "2026-12-13",
+        "reason": "Compiled from Pennsylvania Department of Aging sources; this record is not present in the pinned upstream rules release."
+      },
+      "title": "PACE eligibility criteria",
+      "notes": "The effective start is the date these criteria were checked for this release; the cited sources do not state a single effective date for the full criteria. No fixed income amount is encoded because the Provider Guide directs applicants to PACE Cares for current limits."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Pennsylvania Department of Aging",
+      "path": "https://www.pa.gov/agencies/aging/aging-programs-and-services/pace-program",
+      "locator": "PACE Program overview"
+    },
+    {
+      "repository": "Pennsylvania Department of Aging",
+      "path": "https://www.pa.gov/content/dam/copapwp-pagov/en/aging/documents/aging-programs-and-services/pace/pace%20provider%20guide%202025.pdf",
+      "locator": "General Claimant Eligibility Policy and Income limits"
+    }
+  ]
+}

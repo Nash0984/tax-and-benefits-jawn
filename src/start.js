@@ -15,6 +15,8 @@ import { clerkClient } from '@clerk/express';
 import { createPostgresWorkspacePreferences } from './auth/postgresWorkspacePreferences.js';
 import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
 import { createPostgresProgramReferenceStore } from './rules/postgresProgramReferenceStore.js';
+import { installedSharedRules } from './rules/shared/release.js';
+import { createPostgresPaProgramSharedRuleStore } from './rules/shared/postgresPaProgramStore.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -27,10 +29,18 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   process.exit(1);
 }
 
+const paSharedRuleStorage = process.env.PA_SHARED_RULES_STORAGE ?? 'files';
+if (!['files', 'postgres'].includes(paSharedRuleStorage)) {
+  throw new Error('PA_SHARED_RULES_STORAGE must be either "files" or "postgres".');
+}
+
 const platformPool = createPostgresPool();
 await setupPlatformDatabase(platformPool);
 const programReferenceStore = createPostgresProgramReferenceStore(platformPool);
-const platformOwner = createPostgresPlatformOwner({ pool: platformPool });
+const sharedRuleRelease = paSharedRuleStorage === 'postgres'
+  ? (await createPostgresPaProgramSharedRuleStore({ pool: platformPool }).load()).release
+  : installedSharedRules();
+const platformOwner = createPostgresPlatformOwner({ pool: platformPool, sharedRuleRelease });
 const workspacePreferences = createPostgresWorkspacePreferences({ pool: platformPool });
 
 const ruleSets = loadRuleSets(join(root, 'rules'));
@@ -98,6 +108,7 @@ server.listen(port, host, () => {
   console.log(`  Platform owner:  http://localhost:${port}/platform-owner.html`);
   console.log(`  Staff sign in:   http://localhost:${port}/signin.html`);
   console.log(`  Agency stores:   ${tenants.length} configured agency stores`);
+  console.log(`  Shared rules:    ${paSharedRuleStorage}`);
   if (!ownerClaimed) {
     console.log('  Platform owner not claimed. In your private Shell: node scripts/platform-owner.js setup-owner');
     console.log('  Then sign in with Clerk and open /platform-owner.html. Setup codes are never printed in workflow logs.');

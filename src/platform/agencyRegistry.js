@@ -128,7 +128,7 @@ function validateJurisdictionAuthority(input) {
   };
 }
 
-function validateRuleAttribution(input) {
+function validateRuleAttribution(input, release = installedSharedRules()) {
   const fields = ['ruleId', 'programCode', 'jurisdictionCode', 'agencyRole', 'sourceUrl', 'citation', 'quote', 'sourceCheckedOn'];
   const allowed = [...fields, 'effectiveFrom', 'effectiveTo'];
   if (!input || Array.isArray(input) || typeof input !== 'object'
@@ -139,8 +139,11 @@ function validateRuleAttribution(input) {
   if (!nonempty(input.ruleId, 200) || !RULE_ROLES.has(input.agencyRole)) {
     fail(400, 'invalid_agency_rule_attribution', 'Choose a rule identifier and a role supported by the source.');
   }
-  const release = installedSharedRules();
-  const matches = release.list({ limit: release.identity.recordCount }).records
+  const matches = release.list({
+    limit: release.identity.recordCount,
+    includeCitations: false,
+    includeOrigins: false,
+  }).records
     .filter((record) => record.id.toLocaleLowerCase('en-US') === input.ruleId.trim().toLocaleLowerCase('en-US'));
   if (matches.length !== 1) fail(400, 'unknown_agency_rule', 'The rule identifier is not present in the installed rule release.');
   const rule = matches[0];
@@ -270,7 +273,9 @@ function rowToAgency(row, related) {
   };
 }
 
-export function createAgencyRegistry({ db, requireOwner, clock = () => new Date() }) {
+export function createAgencyRegistry({
+  db, requireOwner, clock = () => new Date(), sharedRules = installedSharedRules(),
+}) {
   const now = () => clock().toISOString();
   const today = () => now().slice(0, 10);
 
@@ -303,8 +308,12 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
 
   function options(clerkId) {
     requireOwner(clerkId);
-    const release = installedSharedRules();
-    const catalog = release.list({ limit: release.identity.recordCount });
+    const release = sharedRules;
+    const catalog = release.list({
+      limit: release.identity.recordCount,
+      includeCitations: false,
+      includeOrigins: false,
+    });
     const storedPrograms = db.prepare(`SELECT DISTINCT program_code FROM platform_agency_program_relationships
       UNION SELECT DISTINCT program_code FROM platform_agency_scope_reviews`).all().map((row) => row.program_code);
     const storedJurisdictions = db.prepare(`SELECT DISTINCT jurisdiction_code FROM platform_agency_program_relationships
@@ -468,7 +477,7 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
   function addRuleAttribution(agencyId, input, clerkId) {
     const owner = requireOwner(clerkId);
     if (!ID.test(agencyId)) fail(400, 'invalid_agency_id', 'Choose a valid agency record.');
-    const attribution = validateRuleAttribution(input);
+    const attribution = validateRuleAttribution(input, sharedRules);
     const at = now();
     return withTransaction(db, () => {
       requireHealthyAudit();
@@ -788,6 +797,7 @@ export function createAgencyRegistry({ db, requireOwner, clock = () => new Date(
   }
 
   return {
+    sharedRuleRelease: sharedRules,
     options,
     list,
     agencyServiceSummary,

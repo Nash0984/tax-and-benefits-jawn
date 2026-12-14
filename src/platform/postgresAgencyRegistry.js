@@ -251,7 +251,12 @@ function rowToAgency(row, related) {
   };
 }
 
-export function createPostgresAgencyRegistry({ pool, requireOwner, clock = () => new Date() }) {
+export function createPostgresAgencyRegistry({
+  pool,
+  requireOwner,
+  clock = () => new Date(),
+  sharedRuleRelease = installedSharedRules(),
+}) {
   const now = () => clock().toISOString();
   const today = () => now().slice(0, 10);
 
@@ -471,7 +476,7 @@ export function createPostgresAgencyRegistry({ pool, requireOwner, clock = () =>
 
   async function options(clerkId) {
     await requireOwner(clerkId);
-    const release = installedSharedRules();
+    const release = sharedRuleRelease;
     const catalog = release.list({ limit: release.identity.recordCount });
     const [{ rows: progRows }, { rows: jurRows }] = await Promise.all([
       pool.query(`SELECT DISTINCT program_code FROM platform_agency_program_relationships
@@ -863,6 +868,7 @@ export function createPostgresAgencyRegistry({ pool, requireOwner, clock = () =>
   }
 
   return Object.freeze({
+    sharedRuleRelease,
     options,
     list,
     agencyServiceSummary,

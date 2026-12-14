@@ -1,0 +1,72 @@
+{
+  "format": "rule-record/1",
+  "id": "pa.spbp.eligibility-criteria",
+  "title": "Special Pharmaceutical Benefits Program eligibility criteria",
+  "statement": "Pennsylvania SPBP residence, HIV diagnosis, Medical Assistance, and income criteria",
+  "program": "spbp",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "structured",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-13"
+      },
+      "status": "active",
+      "value": {
+        "pennsylvaniaResidenceRequired": true,
+        "hivDiagnosisRequired": true,
+        "medicalAssistancePharmacyEligibilityDisqualifies": true,
+        "maximumGrossAnnualIncomePercentFederalPovertyLevel": 350,
+        "annualIncomeLimitsUsdByHouseholdSize": {
+          "1": 55860,
+          "2": 75740,
+          "3": 95620,
+          "4": 115500,
+          "5": 135380
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Pennsylvania Department of Health, Special Pharmaceutical Benefits Program",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/health/diseases-conditions/infectious-disease/hiv/special-pharmaceutical-benefits",
+          "locator": "Eligibility",
+          "quote": "Live in Pennsylvania, Have a gross annual (household or individual) income of less than or equal to 350% of the federal poverty level, Have a diagnosis of HIV, and Not be eligible for pharmacy services under the Medical Assistance (Medicaid) Program."
+        },
+        {
+          "citation": "Pennsylvania Department of Health, SPBP Income Limits Quick Reference Guide",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/hiv/SPBP%20Income%20Limit%20Reference%20Guide%20(Effective%2001-13-26).pdf",
+          "locator": "Income limits for all SPBP applicants",
+          "quote": "EFFECTIVE: On and after 1/13/2026; INDIVIDUAL $55,860; +1 $75,740; +2 $95,620; +3 $115,500; +4 $135,380."
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Replit Agent, direct review of Pennsylvania primary sources",
+        "verified_at": "2026-12-13"
+      },
+      "change": {
+        "by": "Replit Agent, source-verified local compilation",
+        "at": "2026-12-13",
+        "reason": "Compiled from Pennsylvania Department of Health eligibility guidance and its income guide; this record is not present in the pinned upstream rules release."
+      },
+      "title": "Special Pharmaceutical Benefits Program eligibility criteria",
+      "notes": "The household-size amounts reproduce the official quick reference guide for one applicant plus up to four additional household members; no amount for larger households is inferred."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Pennsylvania Department of Health",
+      "path": "https://www.pa.gov/agencies/health/diseases-conditions/infectious-disease/hiv/special-pharmaceutical-benefits",
+      "locator": "Eligibility"
+    },
+    {
+      "repository": "Pennsylvania Department of Health",
+      "path": "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/hiv/SPBP%20Income%20Limit%20Reference%20Guide%20(Effective%2001-13-26).pdf",
+      "locator": "Income limits for all SPBP applicants"
+    }
+  ]
+}

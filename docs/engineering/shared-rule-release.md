@@ -1,21 +1,55 @@
 # Installed shared rule material and evaluator
 
-The complete first-party `Nash0984/benefit-and-tax-rules` source release is
-installed under `rules/shared/`. `release-lock.json` identifies the source
-revision and expected manifest hash; the manifest identifies every original
-record and its byte hash. Startup consumers verify these hashes before using
-the records. There is no runtime GitHub access.
+The pinned `Nash0984/benefit-and-tax-rules` source release is installed under
+`rules/shared/`, together with four Pennsylvania records compiled locally from
+official state sources. `release-lock.json` identifies the pinned upstream
+revision and the hash of the complete local manifest; the manifest identifies
+every checked-in record and its byte hash. Startup consumers verify these hashes
+before using the records. There is no runtime GitHub access.
+
+## Pennsylvania records in Neon PostgreSQL
+
+The versioned migration at
+`src/database/postgresMigrations/20261214_pa_shared_rules.sql` creates dedicated
+release and record tables. `npm run db:migrate:pa-shared-rules` imports the four
+verified PA source records using parameterized inserts. It requires an exact
+database-name confirmation and does not run during application startup. Before
+running it, verify the Neon project and branch independently; the database-name
+check cannot distinguish two branches with the same database name.
+This task prepares the migration and runtime loader but does not apply the
+migration to Neon.
+
+Set `PA_SHARED_RULES_STORAGE=postgres` only after the migration succeeds on the
+same Neon branch used by the application. The runtime then reads and verifies
+the stored release without writing or repairing rows. Missing, changed, or
+incomplete rows stop startup instead of silently falling back to files. Until
+that target is approved and migrated, the default `files` mode continues to use
+the integrity-checked local release.
+
+The database release key is the verified manifest hash. Existing rows are
+checked against the source record and hash; earlier release rows remain
+available when a later manifest is installed.
+
+These four records replace only the matching Pennsylvania program records in
+the runtime view. Other shared rules continue to come from the checked-in
+release. Each Pennsylvania record carries its own official-source citations and
+`origin` links; the pinned upstream repository identifies the base release, not
+the authority for these local additions. The source files remain the reviewed,
+integrity-checked import material. Editing a source file or a database row is
+not an owner-facing policy publication workflow.
 
 ## One implementation, two entry points
 
 `src/rules/shared/index.js` exports the local engine contract:
 
-- `installedSharedRules()` loads the immutable local release.
+- `installedSharedRules()` loads the integrity-checked local release.
 - `compileSharedRules({ release, scope, targets, facts })` compiles source
   expressions, their referenced rules and typed inputs to SMT constraints.
 - `evaluateSharedRules(request)` uses the existing bounded Z3 worker pool.
 
-The HTTP and existing platform MCP service call the same implementation.
+The HTTP and existing platform MCP service call the same implementation. The
+platform-owner runtime uses the configured Pennsylvania release for rule
+listing, resolution, and interview citation coverage.
 No separate solver, MCP server, hosted dependency or distribution registry is
 introduced. A separately distributed package or evaluator deployment remains
 an owner decision.

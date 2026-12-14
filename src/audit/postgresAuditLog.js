@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
+import pg from 'pg';
 import { withPostgresTransaction } from '../database/postgresPool.js';
 
+const { Pool } = pg;
 const GENESIS_HASH = '0'.repeat(64);
 const AUDIT_CHAIN_LOCK_KEY = 71042001;
 
@@ -25,7 +27,7 @@ async function appendOnClient(client, { actor, event, caseId = null, details = {
 }
 
 export async function appendPostgresAudit(poolOrClient, entry) {
-  if (typeof poolOrClient.connect === 'function') {
+  if (poolOrClient instanceof Pool) {
     return withPostgresTransaction(poolOrClient, (client) => appendOnClient(client, entry));
   }
   return appendOnClient(poolOrClient, entry);

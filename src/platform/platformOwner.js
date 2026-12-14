@@ -8,6 +8,7 @@ import { createAuthorityRegistry } from './authorityRegistry.js';
 import { createRuleSourceRegistry } from './ruleSourceRegistry.js';
 import { createContactCenterProviderSettings } from './contactCenterProviderSettings.js';
 import { createAgencyRegistry } from './agencyRegistry.js';
+import { createPaProgramSharedRuleStore } from '../rules/shared/paProgramStore.js';
 import { createAdaptiveInterviewDraftService } from '../interviews/adaptiveInterviewDraftService.js';
 import { PLATFORM_DATABASE_DEFINITION } from './platformDatabaseDefinition.js';
 import { initializeDatabase } from '../database/initializeDatabase.js';
@@ -64,7 +65,8 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
   const ruleSourceRegistry = createRuleSourceRegistry({ db, requireOwner, clock });
   const authorityRegistry = createAuthorityRegistry({ db, requireOwner, clock });
   const contactCenterProviderSettings = createContactCenterProviderSettings({ db, requireOwner, clock });
-  const agencyRegistry = createAgencyRegistry({ db, requireOwner, clock });
+  const paSharedRules = createPaProgramSharedRuleStore({ db, clock });
+  const agencyRegistry = createAgencyRegistry({ db, requireOwner, clock, sharedRules: paSharedRules.release });
   const interviewDrafts = createAdaptiveInterviewDraftService({ db, clock });
   function issueSetup() {
     return withTransaction(db, () => {
@@ -197,6 +199,8 @@ export function createPlatformOwner({ db, clock = () => new Date() }) {
     listAuthorityRecords: authorityRegistry.list,
     authorityImport: authorityRegistry.imported,
     agencyRegistry,
+    paSharedRules,
+    sharedRuleRelease: paSharedRules.release,
     interviewDrafts,
     listAgencyRegistry: agencyRegistry.list,
     agencyRegistryServiceSummary: agencyRegistry.agencyServiceSummary,

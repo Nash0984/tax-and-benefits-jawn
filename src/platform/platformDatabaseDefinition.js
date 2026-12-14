@@ -6,6 +6,7 @@ import { PROGRAM_REFERENCE_STORE_SCHEMA } from '../rules/programReferenceStore.j
 import { PROGRAM_REFERENCE_RELEASE_SCHEMA } from '../rules/programReferenceReleaseJournal.js';
 import { PROGRAM_REFERENCE_PUBLISHER_SCHEMA } from '../rules/programReferencePublisherGrants.js';
 import { PROGRAM_REFERENCE_SUGGESTION_SCHEMA } from '../programs/programCaseSchema.js';
+import { PA_SHARED_RULE_DATABASE_SCHEMA } from '../rules/shared/paProgramStore.js';
 import { PLATFORM_AUTHORITY_SCHEMA } from './authorityRegistry.js';
 import { PLATFORM_CONTACT_PROVIDER_SCHEMA } from './contactCenterProviderSchema.js';
 
@@ -76,6 +77,7 @@ export const PLATFORM_DATABASE_DEFINITION = Object.freeze({
     PROGRAM_REFERENCE_RELEASE_SCHEMA,
     PROGRAM_REFERENCE_PUBLISHER_SCHEMA,
     PROGRAM_REFERENCE_SUGGESTION_SCHEMA,
+    PA_SHARED_RULE_DATABASE_SCHEMA,
     registrySchema,
   ]),
   seed: Object.freeze([registrySeed]),

@@ -38,8 +38,8 @@ const record = (id, expr, unit = 'cents', period = 'month') => ({
 
 test('the pinned first-party release is local and resolves rules from its own source format', () => {
   const release = installedSharedRules();
-  assert.equal(release.identity.recordCount, 6567);
-  assert.equal(release.identity.versionCount, 7192);
+  assert.equal(release.identity.recordCount, 6571);
+  assert.equal(release.identity.versionCount, 7196);
   assert.equal(release.identity.revision, '937c67c60abddf1d1266ee86e8d5674f1fc457a1');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
@@ -50,6 +50,31 @@ test('the pinned first-party release is local and resolves rules from its own so
   assert.equal(grossLimit.version.value['1'], 172900);
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   assert.ok(grossLimit.version.legal_basis.some((source) => source.role === 'sets' && source.quote));
+});
+
+test('Pennsylvania PTRR and CRDP income values retain their documented source years', () => {
+  const release = installedSharedRules();
+  const currentRecordDate = '2026-12-14';
+  const ptrr = release.resolve('pa.ptrr.eligibility-criteria', {
+    program: 'ptrr',
+    jurisdiction: 'PA',
+    on: currentRecordDate,
+  });
+  assert.equal(ptrr.version.value.claimYear, 2025);
+  assert.ok(ptrr.version.legal_basis.some((source) => source.url.endsWith('/2025_pa-1000_inst.pdf')
+    && source.quote.includes('$48,110 or less in 2025')));
+
+  const crdp = release.resolve('pa.crdp.eligibility-criteria', {
+    program: 'crdp',
+    jurisdiction: 'PA',
+    on: currentRecordDate,
+  });
+  assert.deepEqual(Object.keys(crdp.version.value.annualIncomeGuidelinesByYear), ['2025']);
+  assert.equal(crdp.version.value.annualIncomeGuidelinesByYear['2025']
+    .maximumGrossIncomePercentFederalPovertyLevel, 325);
+  assert.ok(crdp.version.legal_basis.some((source) => source.citation.includes('revised 5/2025')
+    && source.quote === 'Your income is at or below 325% of the federal poverty income guidelines.'));
+  assert.match(crdp.version.value.incomeRequirement, /2026 ceiling/);
 });
 
 test('Pennsylvania WIC does not treat CHIP enrollment as adjunctive income eligibility', async () => {
@@ -366,7 +391,7 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal((await call('/api/shared-rules?program=SNAP', { anonymous: true })).status, 401);
   const listed = await call('/api/shared-rules?program=SNAP&limit=2');
   assert.equal(listed.status, 200, listed.text); assert.equal(listed.json.records.length, 2);
-  assert.equal(listed.json.release.recordCount, 6567);
+  assert.equal(listed.json.release.recordCount, 6571);
   assert.equal(listed.json.records[0].sourceStatus, 'valid');
   const read = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.gross-fail', scope } });

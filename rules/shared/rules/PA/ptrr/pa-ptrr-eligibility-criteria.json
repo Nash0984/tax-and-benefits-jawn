@@ -1,0 +1,101 @@
+{
+  "format": "rule-record/1",
+  "id": "pa.ptrr.eligibility-criteria",
+  "title": "Property Tax/Rent Rebate eligibility criteria",
+  "statement": "Pennsylvania Property Tax/Rent Rebate age, household income, housing, and rebate criteria",
+  "program": "ptrr",
+  "jurisdiction": "PA",
+  "kind": "parameter",
+  "unit": "structured",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-13"
+      },
+      "status": "active",
+      "value": {
+        "ageCategories": [
+          {
+            "category": "older_adult",
+            "minimumAgeYears": 65
+          },
+          {
+            "category": "widow_or_widower",
+            "minimumAgeYears": 50
+          },
+          {
+            "category": "disability",
+            "minimumAgeYears": 18
+          }
+        ],
+        "annualHouseholdIncomeLimitUsd": 48110,
+        "eligibleHousingTypes": [
+          "homeowner",
+          "renter"
+        ],
+        "standardRebateRangeUsd": {
+          "minimum": 380,
+          "maximum": 1000
+        },
+        "claimYear": 2025
+      },
+      "legal_basis": [
+        {
+          "citation": "Pennsylvania Department of Revenue, Property Tax/Rent Rebate Program",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/revenue/ptrr",
+          "locator": "Age Criteria",
+          "quote": "65 and older; Widows and widowers 50 and older; People with disabilities 18 and older"
+        },
+        {
+          "citation": "Pennsylvania Department of Revenue, Property Tax/Rent Rebate Program",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/revenue/ptrr",
+          "locator": "Income Criteria",
+          "quote": "your household income must be $48,110 or less annually."
+        },
+        {
+          "citation": "Pennsylvania Department of Revenue, Property Tax/Rent Rebate Program",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/revenue/ptrr",
+          "locator": "Overview",
+          "quote": "The Property Tax/Rent Rebate Program supports homeowners and renters across Pennsylvania."
+        },
+        {
+          "citation": "Pennsylvania Department of Revenue, Property Tax/Rent Rebate Program",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/revenue/ptrr",
+          "locator": "Overview",
+          "quote": "This program provides a rebate ranging from $380 to $1,000"
+        },
+        {
+          "citation": "Pennsylvania Department of Revenue, 2025 PA-1000 Instruction Booklet",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/2025_pa-1000_inst.pdf",
+          "locator": "Eligibility requirements, Category 2 - Eligibility Income",
+          "quote": "Your total eligible annual household income, including the income that your spouse earned and received while residing with you, was $48,110 or less in 2025."
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Replit Agent, direct review of Pennsylvania primary sources",
+        "verified_at": "2026-12-14"
+      },
+      "change": {
+        "by": "Replit Agent, source-verified local compilation",
+        "at": "2026-12-14",
+        "reason": "Compiled from Pennsylvania Department of Revenue sources and scoped to claim year 2025; this record is not present in the pinned upstream rules release."
+      },
+      "title": "Property Tax/Rent Rebate eligibility criteria",
+      "notes": "The $48,110 income limit and rebate schedule apply to claim year 2025. Do not carry this threshold into a later claim year without a new official source."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Pennsylvania Department of Revenue",
+      "path": "https://www.pa.gov/agencies/revenue/ptrr",
+      "locator": "Overview, Age Criteria, and Income Criteria"
+    }
+  ]
+}

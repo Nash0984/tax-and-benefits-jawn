@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { createPostgresPool } from '../../src/database/postgresPool.js';
 import { setupPlatformDatabase } from '../../src/database/postgresSetup.js';
 import { createPostgresPlatformOwner } from '../../src/platform/postgresPlatformOwner.js';
+import { createPostgresRuleSourceCatalogMigration } from '../../src/platform/postgresRuleSourceCatalogMigration.js';
 
 function quoteIdentifier(value) {
   if (!/^[a-z][a-z0-9_]*$/.test(value)) throw new Error('Invalid test schema name.');
@@ -20,7 +21,7 @@ function localTestConnectionString() {
   return url;
 }
 
-export async function createPostgresPlatformFixture({ clock } = {}) {
+export async function createPostgresPlatformFixture({ clock, seedRuleSourceCatalog = false } = {}) {
   const baseUrl = localTestConnectionString();
   const schemaName = `test_platform_${randomUUID().replaceAll('-', '')}`;
   const quotedSchema = quoteIdentifier(schemaName);
@@ -34,6 +35,9 @@ export async function createPostgresPlatformFixture({ clock } = {}) {
     scopedUrl.searchParams.set('options', `-c search_path=${schemaName}`);
     pool = createPostgresPool({ connectionString: scopedUrl.toString() });
     await setupPlatformDatabase(pool);
+    if (seedRuleSourceCatalog) {
+      await createPostgresRuleSourceCatalogMigration({ pool, clock }).migrate();
+    }
     const platform = createPostgresPlatformOwner({ pool, clock });
     return {
       pool,

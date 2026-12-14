@@ -23,10 +23,12 @@ CREATE TABLE IF NOT EXISTS shared_policy_test_runs (
 CREATE INDEX IF NOT EXISTS shared_policy_test_history ON shared_policy_test_runs(agency_id,program_code,created_at);
 `;
 
-export function createSharedPolicyService({ db, agencyId, clock, requireProgram }) {
+export function createSharedPolicyService({
+  db, agencyId, clock, requireProgram, sharedRules = installedSharedRules(),
+}) {
   const rate = createRateLimiter({ limit: 12, windowMs: 60000, clock });
   let active = 0;
-  const release = () => installedSharedRules();
+  const release = () => sharedRules;
   const now = () => clock().toISOString();
   const exact = (input, keys) => {
     if (!input || typeof input !== 'object' || Array.isArray(input)
