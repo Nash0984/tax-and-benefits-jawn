@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { AppError } from '../src/errors.js';
-import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { startTestServer } from './helpers/startTestServer.js';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 const INITIAL_OWNER = 'user_PlatformOwner';
 const ADDITIONAL_OWNER = 'user_AdditionalOwner';
@@ -47,8 +47,8 @@ function testIdentityDirectory() {
 }
 
 test('only the initial owner can find existing Clerk identities, grant access, and revoke it', async (t) => {
-  const control = openPlatformDatabase(':memory:');
-  const platform = createPlatformOwner({ db: control });
+  const fixture = await createPostgresPlatformFixture();
+  const { platform } = fixture;
   const identityDirectory = testIdentityDirectory();
   const app = await startTestServer({
     signedIn: false,
@@ -58,15 +58,15 @@ test('only the initial owner can find existing Clerk identities, grant access, a
   });
   let identity = null;
   app.server.prependListener('request', (request) => { request.staffClerkId = identity; });
-  t.after(async () => { await app.close(); control.close(); });
+  t.after(async () => { await app.close(); await fixture.close(); });
 
   assert.equal((await app.call('/api/platform/owners')).status, 401);
   identity = 'user_Unrelated';
   assert.equal((await app.call('/api/platform/owners')).status, 403);
   assert.equal((await app.call('/api/platform/owners/candidates?q=Additional')).status, 403);
 
-  const setup = platform.issueSetup();
-  platform.claim({ code: setup.code }, INITIAL_OWNER);
+  const setup = await platform.issueSetup();
+  await platform.claim({ code: setup.code }, INITIAL_OWNER);
   identity = INITIAL_OWNER;
   const before = await app.call('/api/platform/owners');
   assert.equal(before.status, 200, before.text);
@@ -108,5 +108,5 @@ test('only the initial owner can find existing Clerk identities, grant access, a
   const revoke = await app.call(`/api/platform/owners/${additional.id}`, { method: 'DELETE' });
   assert.equal(revoke.status, 200, revoke.text);
   assert.equal(revoke.json.owners.length, 1);
-  assert.equal(platform.ownerForClerk(ADDITIONAL_OWNER), null);
+  assert.equal(await platform.ownerForClerk(ADDITIONAL_OWNER), null);
 });

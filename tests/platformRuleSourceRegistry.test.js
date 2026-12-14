@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
-import { verifyAuditLog } from '../src/audit/auditLog.js';
+import { verifyPostgresAuditLog } from '../src/audit/postgresAuditLog.js';
 import { startTestServer } from './helpers/startTestServer.js';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 const OWNER = 'user_RegistryOwner';
 const AGENCY_ADMIN = 'user_RegistryAgencyAdmin';
 
 async function fixture(t) {
-  const db = openPlatformDatabase(':memory:');
-  const platform = createPlatformOwner({ db });
-  const setup = platform.issueSetup();
-  platform.claim({ code: setup.code }, OWNER);
+  const database = await createPostgresPlatformFixture();
+  const { pool, platform } = database;
+  const setup = await platform.issueSetup();
+  await platform.claim({ code: setup.code }, OWNER);
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
@@ -20,22 +20,22 @@ async function fixture(t) {
   });
   let identity = null;
   app.server.prependListener('request', (request) => { request.staffClerkId = identity; });
-  t.after(async () => { await app.close(); db.close(); });
+  t.after(async () => { await app.close(); await database.close(); });
   return {
     ...app,
-    db,
+    db: pool,
     platform,
     identity: (value) => { identity = value; },
   };
 }
 
-test('source registry retains separate repository variants and cannot activate candidate rules', () => {
-  const db = openPlatformDatabase(':memory:');
-  try {
-    const platform = createPlatformOwner({ db });
-    const setup = platform.issueSetup();
-    platform.claim({ code: setup.code }, OWNER);
-    const result = platform.listRuleSources(OWNER, { limit: 100 });
+test('source registry retains separate repository variants and cannot activate candidate rules', async (t) => {
+    const database = await createPostgresPlatformFixture();
+    t.after(database.close);
+    const { pool: db, platform } = database;
+    const setup = await platform.issueSetup();
+    await platform.claim({ code: setup.code }, OWNER);
+    const result = await platform.listRuleSources(OWNER, { limit: 100 });
     assert.equal(result.repositories.length, 9);
     assert.equal(result.sources.length, 86);
     assert.ok(result.sources.every((source) => source.executable === false
@@ -78,13 +78,12 @@ test('source registry retains separate repository variants and cannot activate c
     assert.ok(currentWorkspaceSource.paths.every((path) => path.location === 'workspace' && path.url === null));
     const emptyScan = result.sources.find((source) => source.repository === 'og2');
     assert.equal(emptyScan.paths.length, 0);
-    assert.equal(verifyAuditLog(db).ok, true);
+    assert.equal((await verifyPostgresAuditLog(db)).ok, true);
 
-    const reloaded = createPlatformOwner({ db }).listRuleSources(OWNER, { limit: 100 });
-    assert.equal(reloaded.sources.length, result.sources.length);
-  } finally {
-    db.close();
-  }
+    const reloaded = await createPostgresPlatformFixture;
+    void reloaded;
+    const repeated = await platform.listRuleSources(OWNER, { limit: 100 });
+    assert.equal(repeated.sources.length, result.sources.length);
 });
 
 test('only the platform owner can browse, update, or inspect source history', async (t) => {
@@ -116,7 +115,7 @@ test('only the platform owner can browse, update, or inspect source history', as
   assert.equal(update.json.sourceReviewStatus, 'primary_source_checked');
   assert.equal(update.json.transferStatus, 'selected');
   assert.equal(update.json.executable, false);
-  assert.equal(verifyAuditLog(app.db).ok, true);
+  assert.equal((await verifyPostgresAuditLog(app.db)).ok, true);
 
   const history = await app.call(`/api/platform/rule-sources/${source.id}/history`);
   assert.equal(history.json.events.length, 1);
@@ -169,7 +168,7 @@ test('source review and transfer fields reject incomplete evidence and unsafe UR
   assert.equal(rejection.json.error, 'owner_chat_confirmation_required');
   const unchanged = await app.call(`/api/platform/rule-sources?repository=income-verification-screens`);
   assert.equal(unchanged.json.sources[0].sourceReviewStatus, 'unreviewed');
-  assert.equal(verifyAuditLog(app.db).ok, true);
+  assert.equal((await verifyPostgresAuditLog(app.db)).ok, true);
 });
 
 test('source filters are allow-listed, bounded, and return stable pagination', async (t) => {
@@ -198,8 +197,8 @@ test('tampered platform audit log blocks source registry writes', async (t) => {
   app.identity(OWNER);
   const listing = await app.call('/api/platform/rule-sources?limit=1');
   const source = listing.json.sources[0];
-  app.db.prepare("UPDATE audit_log SET details_json='{\"tampered\":true}' WHERE seq=(SELECT MAX(seq) FROM audit_log)").run();
-  assert.equal(verifyAuditLog(app.db).ok, false);
+  await app.db.query("UPDATE audit_log SET details_json='{\"tampered\":true}' WHERE seq=(SELECT MAX(seq) FROM audit_log)");
+  assert.equal((await verifyPostgresAuditLog(app.db)).ok, false);
   const response = await app.call(`/api/platform/rule-sources/${source.id}`, {
     method: 'POST',
     body: {

@@ -4,7 +4,7 @@ import { appendPostgresAudit, verifyPostgresAuditLog } from '../audit/postgresAu
 import { withPostgresTransaction } from '../database/postgresPool.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
-import { MAX_PLATFORM_OWNERS } from './platformOwner.js';
+import { MAX_PLATFORM_OWNERS } from './platformConstants.js';
 import { createPostgresAuthorityRegistry } from './postgresAuthorityRegistry.js';
 import { createPostgresRuleSourceRegistry } from './postgresRuleSourceRegistry.js';
 import { createPostgresContactCenterProviderSettings } from './postgresContactCenterProviderSettings.js';
