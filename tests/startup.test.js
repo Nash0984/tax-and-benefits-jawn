@@ -36,7 +36,7 @@ test('the actual startup accepts the Replit preview hostname exactly once', { ti
     const timer = setTimeout(() => reject(new Error('Application did not start in time.')), 15000);
     child.stdout.on('data', (chunk) => {
       output += chunk;
-      if (output.includes('Income verification tool is running.')) {
+      if (output.includes('Benefits and services platform is running on Neon PostgreSQL.')) {
         clearTimeout(timer);
         resolve();
       }

@@ -254,6 +254,7 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
     readLifecycleEvidence: (id, eventId, evidenceId, person, user) => renewals.fileFor(id, eventId, evidenceId, person, user),
     expireLifecycleEvidence: renewals.expire,
     startExParteRenewal: (id, body, user) => { syntheticOnly(); return renewals.startExParteRenewal(id, body, user); },
+    listExParteRenewalGroups: (id, on) => renewals.listExParteRenewalGroups(id, on),
     rerunExParteReview: (id, eventId, body, user) => { syntheticOnly(); return renewals.rerunExParteReview(id, eventId, body, user); },
     renewalReport: (filters) => renewals.renewalReport(filters),
     appealQueue: noticeAppeals.queue,

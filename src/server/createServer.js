@@ -1149,7 +1149,7 @@ export function createServer({
   }));
   adminRoute('PATCH', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/program-access', async (match, request) => {
     const input = await readJson(request);
-    const actor = authorize('admin', request);
+    const actor = await authorize('admin', request);
     return { status: 200, body: currentRuntime().programAccess.change(match[1], input, actor, assignablePrograms()) };
   });
   registerStaffInvitationSenderRoutes({
@@ -1185,12 +1185,12 @@ export function createServer({
   }));
   adminRoute('PUT', '/api/admin/agency-branding', async (_match, request) => {
     const input = await readJson(request);
-    const user = authorize('admin', request, null, '/api/admin/agency-branding');
+    const user = await authorize('admin', request, null, '/api/admin/agency-branding');
     return { status: 200, body: currentRuntime().agencyBranding.update(input, `staff:${user.id}`) };
   });
   adminRoute('POST', '/api/admin/agency-branding/restore', async (_match, request) => {
     const input = await readJson(request);
-    const user = authorize('admin', request, null, '/api/admin/agency-branding/restore');
+    const user = await authorize('admin', request, null, '/api/admin/agency-branding/restore');
     return { status: 200, body: currentRuntime().agencyBranding.restore(input, `staff:${user.id}`) };
   });
   adminRoute('GET', '/api/admin/staff/history', async (_match, request) => {
@@ -1200,7 +1200,7 @@ export function createServer({
   });
   adminRoute('POST', '/api/admin/staff', async (_match, request) => {
     const input = await readJson(request);
-    const user = authorize('admin', request);
+    const user = await authorize('admin', request);
     if (staffAuthMode === 'clerk') {
       if (Object.keys(input).sort().join(',') !== 'displayName,identityVerified,inviteEmail,role,username' || input.identityVerified !== true) {
         throw new AppError(400, 'invalid_value', 'Provide username, display name, role, staff email, and confirmation that you verified the intended recipient.');
@@ -1233,7 +1233,7 @@ export function createServer({
   adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/invite', async (match, request) => {
     if (staffAuthMode !== 'clerk') throw new AppError(409, 'clerk_required', 'Clerk account linking is not enabled.');
     const input = await readJson(request);
-    const user = authorize('admin', request);
+    const user = await authorize('admin', request);
     if (Object.keys(input).sort().join(',') !== 'email,identityVerified' || input.identityVerified !== true) {
       throw new AppError(400, 'invalid_value', 'Provide the staff email and confirm that you verified the intended recipient.');
     }
@@ -1268,7 +1268,7 @@ export function createServer({
   adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/details', async (match, request) => {
     const input = await readJson(request);
     // Recheck after reading the body so a revoked administrator cannot submit a delayed write.
-    const user = authorize('admin', request);
+    const user = await authorize('admin', request);
     return { status: 200, body: staffAuth.updateUser(match[1], input, `staff:${user.id}`) };
   });
   adminRoute('POST', '/api/admin/staff/([a-z0-9][a-z0-9._-]{2,31})/status', async (match, request, user) => {

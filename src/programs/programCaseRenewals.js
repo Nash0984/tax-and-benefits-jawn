@@ -15,6 +15,7 @@ import {
   assertMedicaidExParteCase,
   buildMedicaidRenewalNoticeDraft,
   evaluateMedicaidExParteRenewal,
+  listMedicaidNonMagiRenewalGroups,
   validateExParteReviewInput,
 } from './medicaidExParteRenewal.js';
 import { createProgramLifecycleDeadlines } from './programLifecycleDeadlines.js';
@@ -609,7 +610,10 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
   }
 
   async function startExParteRenewal(caseId, body, user) {
-    exactProgramInput(body, ['effectiveOn', 'pathway', 'factProvenance', 'unsupportedCriteria', 'otherBasesConsidered', 'summary']);
+    exactProgramInput(body, [
+      'effectiveOn', 'pathway', 'coverageGroup', 'factProvenance',
+      'unsupportedCriteria', 'otherBasesConsidered', 'summary',
+    ]);
     if (environment !== 'synthetic') fail(409, 'program_processing_authority_required', 'This development workflow accepts synthetic records only.');
     const caseRow = store.find(caseId);
     const pkg = store.currentPackage(caseRow);
@@ -646,8 +650,20 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     return eventView(findEvent(caseId, id));
   }
 
+  function listExParteRenewalGroups(caseId, on) {
+    const caseRow = store.find(caseId);
+    assertMedicaidExParteCase(caseRow, store.currentPackage(caseRow));
+    return listMedicaidNonMagiRenewalGroups({
+      jurisdiction: caseRow.jurisdiction_code,
+      on,
+    });
+  }
+
   async function rerunExParteReview(caseId, eventId, body, user) {
-    exactProgramInput(body, ['version', 'effectiveOn', 'pathway', 'factProvenance', 'unsupportedCriteria', 'otherBasesConsidered', 'summary']);
+    exactProgramInput(body, [
+      'version', 'effectiveOn', 'pathway', 'coverageGroup', 'factProvenance',
+      'unsupportedCriteria', 'otherBasesConsidered', 'summary',
+    ]);
     if (environment !== 'synthetic') fail(409, 'program_processing_authority_required', 'This development workflow accepts synthetic records only.');
     const caseRow = store.find(caseId);
     const pkg = store.currentPackage(caseRow);
@@ -692,6 +708,6 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
   return {
     listDeadlines, listQueue, configureDeadline, caseEvents, createEvent, saveEvent, saveEvidence, submitEvent,
     reviewEvidence, evaluateEvent, updateStatus, fileFor, expire,
-    startExParteRenewal, rerunExParteReview, renewalReport,
+    startExParteRenewal, listExParteRenewalGroups, rerunExParteReview, renewalReport,
   };
 }

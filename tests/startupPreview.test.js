@@ -33,7 +33,7 @@ test('startup assigns the Replit development alias once and serves its exact-hos
     const timer = setTimeout(() => reject(new Error('Startup did not become ready.')), 30_000);
     child.once('exit', () => { clearTimeout(timer); reject(new Error('Startup exited before serving requests.')); });
     child.stdout.on('data', (chunk) => {
-      if (chunk.toString().includes('Income verification tool is running.')) { clearTimeout(timer); resolve(); }
+      if (chunk.toString().includes('Benefits and services platform is running on Neon PostgreSQL.')) { clearTimeout(timer); resolve(); }
     });
   });
   const status = await new Promise((resolve, reject) => {

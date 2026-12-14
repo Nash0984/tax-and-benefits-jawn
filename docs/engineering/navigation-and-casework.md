@@ -103,8 +103,19 @@ existing entry requirements, not broader account access.
   via `medicaid.renewal.ex-parte-sufficiency`. Authorized staff record
   case-scoped fact provenance (source, scope, date, verification status, and
   reliability) for MAGI or non-MAGI pathways before requesting resident
-  information. Sufficient verified information produces a review-ready record
-  for authorized staff to make a separate eligibility decision; missing,
+  information. Non-MAGI group choices and fact fields come from effective-dated
+  shared-rule records resolved in the case jurisdiction, including separate
+  state and city scopes. The current verified rules cover SSI-based status
+  under [42 CFR § 435.120](https://www.ecfr.gov/current/title-42/section-435.120)
+  and medically needy status under
+  [42 CFR § 435.301](https://www.ecfr.gov/current/title-42/section-435.301).
+  They require current reliable case evidence and do not assume every state
+  uses the same eligibility option. An inherited broader-scope rule alone does
+  not establish state or city sufficiency; those cases route to staff until an
+  exact-jurisdiction rule exists. Resource limits, disability redeterminations,
+  level-of-care criteria, and any other unencoded state or local requirements
+  remain with staff. Sufficient verified information produces a review-ready
+  record for authorized staff to make a separate eligibility decision; missing,
   conflicting, stale, or unsupported criteria route to staff review with a
   focused request for only needed information and never become an adverse
   decision. Approved renewals can use the existing resident-account notice flow

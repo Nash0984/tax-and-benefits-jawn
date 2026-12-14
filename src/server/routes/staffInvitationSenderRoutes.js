@@ -22,8 +22,8 @@ export async function verifyInvitationSenderDomain(sendStaffInvite, agencyId, id
 export function registerStaffInvitationSenderRoutes({
   adminRoute, authorize, readJson, currentRuntime, sendStaffInvite, canApproveInvitationSender, staffAuthMode,
 }) {
-  function authorizeChange(request) {
-    const user = authorize('admin', request);
+  async function authorizeChange(request) {
+    const user = await authorize('admin', request);
     if (staffAuthMode !== 'clerk') throw new AppError(409, 'clerk_required', 'Email invitations are not enabled in this environment.');
     if (user.isPlatformOwner) {
       throw new AppError(403, 'agency_staff_required', 'Sign in as an administrator of this agency to change its invitation sender.');
@@ -45,7 +45,7 @@ export function registerStaffInvitationSenderRoutes({
   adminRoute('GET', PATH, async (_match, _request, user) => response(user));
   adminRoute('PUT', PATH, async (_match, request) => {
     const { version, ...fields } = await readJson(request);
-    const user = authorizeChange(request);
+    const user = await authorizeChange(request);
     const runtime = currentRuntime();
     const identity = normalizeInvitationSender(fields);
     if (!senderMatchesBrand(identity, runtime.agencyBranding.get())) {
@@ -56,7 +56,7 @@ export function registerStaffInvitationSenderRoutes({
   });
   adminRoute('POST', `${PATH}/approval`, async (_match, request) => {
     const input = await readJson(request);
-    let user = authorizeChange(request);
+    let user = await authorizeChange(request);
     const runtime = currentRuntime();
     if (!canApproveInvitationSender(user, runtime.agencyId)) {
       throw new AppError(403, 'invitation_sender_approval_forbidden', 'You are not authorized to approve or revoke this agency’s sender.');
@@ -75,7 +75,7 @@ export function registerStaffInvitationSenderRoutes({
         throw new AppError(409, 'invitation_sender_changed', 'The invitation sender changed. Reload before making changes.');
       }
       await verifyInvitationSenderDomain(sendStaffInvite, runtime.agencyId, status.identity);
-      user = authorizeChange(request);
+      user = await authorizeChange(request);
       if (!canApproveInvitationSender(user, runtime.agencyId)) {
         throw new AppError(403, 'invitation_sender_approval_forbidden', 'You are not authorized to approve this agency’s sender.');
       }

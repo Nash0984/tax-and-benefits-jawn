@@ -216,9 +216,10 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
     resolve: resolveRule,
     jurisdictionChain: (id) => jurisdictionTree.chain(id),
     isJurisdictionWithin: (descendant, ancestor) => jurisdictionTree.isWithin(descendant, ancestor),
-    list({ program, jurisdiction, offset = 0, limit = 50 } = {}) {
+    list({ program, jurisdiction, renewalPathway, offset = 0, limit = 50 } = {}) {
       const filtered = records.filter(({ record }) => (!program || ruleCode(record.program) === ruleCode(program))
-        && (!jurisdiction || ruleCode(record.jurisdiction) === ruleCode(jurisdiction)));
+        && (!jurisdiction || ruleCode(record.jurisdiction) === ruleCode(jurisdiction))
+        && (!renewalPathway || record.renewalApplicability?.pathway === renewalPathway));
       return { release: structuredClone(identity), total: filtered.length, offset,
         records: filtered.slice(offset, offset + limit).map(({ record, source }) => {
           const sourceChecks = record.versions.map((version) => inspectRuleSources(record, version));
@@ -229,6 +230,10 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
             sourceStatus: sourceChecks.every((check) => check.status === 'valid') ? 'valid' : 'incomplete',
             sourceRoles: [...new Set(sourceChecks.flatMap((check) => check.sourceRoles))].sort(),
             incompleteSourceVersions: sourceChecks.filter((check) => check.status !== 'valid').length,
+            ...(record.renewalApplicability ? {
+              renewalApplicability: structuredClone(record.renewalApplicability),
+              inputs: structuredClone(record.inputs ?? []),
+            } : {}),
           };
         }) };
     },

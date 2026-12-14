@@ -62,6 +62,13 @@ export function registerProgramCaseRoutes({ route: register, adminRoute, publicR
     status: 200, body: cases.reviewAppeal(match[1], await readJson(request), user),
   }));
   route('POST', base, async (_match, request, user) => ({ status: 201, body: cases.create(await readJson(request), user) }));
+  route('GET', `${item}/ex-parte-renewal-groups`, async (match, request) => {
+    const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+    return {
+      status: 200,
+      body: cases.listExParteRenewalGroups(match[1], query.get('on') ?? ''),
+    };
+  });
   route('POST', `${item}/ex-parte-renewals`, async (match, request, user) => ({
     status: 201, body: await cases.startExParteRenewal(match[1], await readJson(request), user),
   }));

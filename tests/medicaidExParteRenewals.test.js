@@ -1,7 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { startTestServer, TEST_PASSWORD } from './helpers/startTestServer.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
+import {
+  evaluateMedicaidExParteRenewal,
+  listMedicaidNonMagiRenewalGroups,
+  MEDICAID_EX_PARTE_RULE_ID,
+  validateExParteReviewInput,
+} from '../src/programs/medicaidExParteRenewal.js';
+import { createSharedRuleRelease, installedSharedRules } from '../src/rules/shared/release.js';
+import { parseJurisdictionTree } from '../src/rules/shared/jurisdictionTree.js';
+import { readFileSync } from 'node:fs';
 
 function createClock(startIso = '2026-12-08T10:00:00.000Z') {
   let current = Date.parse(startIso);
@@ -12,6 +22,28 @@ function createClock(startIso = '2026-12-08T10:00:00.000Z') {
     },
   };
 }
+
+test('non-MAGI renewal rule records retain their primary quote hashes and typed facts', () => {
+  const paths = [
+    '../rules/shared/rules/US/medicaid/medicaid-renewal-non-magi-ssi-status.json',
+    '../rules/shared/rules/US/medicaid/medicaid-renewal-non-magi-medically-needy-status.json',
+  ];
+  for (const path of paths) {
+    const record = JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+    assert.equal(record.jurisdiction, 'US');
+    assert.equal(record.renewalApplicability.pathway, 'non_magi');
+    assert.equal(record.versions[0].status, 'active');
+    assert.ok(record.versions[0].effective.from);
+    assert.deepEqual(
+      Object.keys(record.renewalApplicability.factLabels).sort(),
+      record.inputs.map((input) => input.fact).sort(),
+    );
+    for (const basis of record.versions[0].legal_basis) {
+      assert.match(basis.url, /^https:\/\/www\.ecfr\.gov\//);
+      assert.equal(createHash('sha256').update(basis.quote).digest('hex'), basis.quote_sha256);
+    }
+  }
+});
 
 async function setupMedicaidCase(call, pkg, facts, policyDate = '2026-12-08', as = undefined) {
   const created = await call('/api/program-cases', {
@@ -69,6 +101,24 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
 
   // 1. MAGI case with sufficient verified case-scoped provenance -> review_ready, NO automatic decision
   const magiCase = await setupMedicaidCase(call, medicaidPkg, baseMedicaidFacts);
+  const installedRelease = installedSharedRules();
+  const renewalGroups = await call(
+    `/api/program-cases/${magiCase.id}/ex-parte-renewal-groups?on=2026-12-08`,
+  );
+  assert.equal(renewalGroups.status, 200, JSON.stringify(renewalGroups.json));
+  assert.equal(renewalGroups.json.scope.jurisdiction, 'us');
+  assert.deepEqual(renewalGroups.json.groups.map((group) => group.id).sort(), ['medically_needy', 'ssi']);
+  assert.ok(renewalGroups.json.groups.every((group) => group.scopeCoverage === 'exact_jurisdiction'));
+  for (const jurisdiction of ['PA', 'NYC']) {
+    const localGroups = listMedicaidNonMagiRenewalGroups({
+      release: installedRelease,
+      jurisdiction,
+      on: '2026-12-08',
+    });
+    assert.equal(localGroups.scope.jurisdiction, jurisdiction);
+    assert.deepEqual(localGroups.groups.map((group) => group.id).sort(), ['medically_needy', 'ssi']);
+    assert.ok(localGroups.groups.every((group) => group.scopeCoverage === 'inherited'));
+  }
   const fullProvenance = medicaidPkg.requiredFacts
     .filter((fact) => fact.role !== 'policy_parameter')
     .map((fact) => ({
@@ -80,6 +130,84 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
       verificationStatus: 'verified',
       reliable: true,
     }));
+  const nonMagiSsiInput = validateExParteReviewInput({
+    effectiveOn: '2026-12-08',
+    pathway: 'non_magi',
+    coverageGroup: 'ssi',
+    factProvenance: ['ssi_recipient', 'medicaid_ssi_eligible'].map((factName) => ({
+      factName,
+      value: true,
+      sourceName: 'Authorized state eligibility record',
+      sourceScope: 'agency_authorized_source',
+      observedOn: '2026-12-01',
+      verificationStatus: 'verified',
+      reliable: true,
+    })),
+    unsupportedCriteria: [],
+    otherBasesConsidered: true,
+  });
+  for (const jurisdiction of ['PA', 'NYC']) {
+    const scopedNonMagiResult = await evaluateMedicaidExParteRenewal({
+      caseRow: { program_code: 'MEDICAID', jurisdiction_code: jurisdiction },
+      pkg: medicaidPkg,
+      reviewInput: nonMagiSsiInput,
+      actor: 'jurisdiction-scope-test',
+      reviewedAt: '2026-12-08T10:00:00.000Z',
+      release: installedRelease,
+    });
+    assert.equal(scopedNonMagiResult.ruleCheck.scope.jurisdiction, jurisdiction);
+    assert.equal(scopedNonMagiResult.scopeCoverage, 'inherited');
+    assert.equal(scopedNonMagiResult.ruleCheck.sufficient, false);
+    assert.equal(scopedNonMagiResult.routingReason, 'unsupported_pathway_criteria');
+    assert.match(scopedNonMagiResult.missingInformation
+      .map((item) => item.item).join(' '), new RegExp(jurisdiction));
+  }
+
+  // State and NYC renewals must resolve rules from their own jurisdiction scope.
+  const baseRule = installedRelease.inspect(MEDICAID_EX_PARTE_RULE_ID, {
+    program: 'medicaid',
+    jurisdiction: 'US',
+    on: '2026-12-08',
+  }).candidates[0];
+  assert.ok(baseRule, 'Expected the shared Medicaid ex parte rule');
+  const localRuleEntries = ['PA', 'NYC'].map((jurisdiction) => {
+    const record = structuredClone(baseRule.record);
+    record.jurisdiction = jurisdiction;
+    record.authority = { type: 'jurisdiction_only', replaces: baseRule.record.id };
+    return {
+      record,
+      source: {
+        ...baseRule.source,
+        path: `rules/${jurisdiction}/medicaid/${record.id}.json`,
+      },
+    };
+  });
+  const scopedRelease = createSharedRuleRelease([
+    { record: baseRule.record, source: baseRule.source },
+    ...localRuleEntries,
+  ], installedRelease.identity, parseJurisdictionTree(
+    readFileSync(new URL('../rules/shared/jurisdictions.json', import.meta.url), 'utf8'),
+  ));
+  const scopedReviewInput = validateExParteReviewInput({
+    effectiveOn: '2026-12-08',
+    pathway: 'magi',
+    factProvenance: fullProvenance,
+    unsupportedCriteria: [],
+    otherBasesConsidered: true,
+  });
+  for (const jurisdiction of ['PA', 'NYC']) {
+    const scopedResult = await evaluateMedicaidExParteRenewal({
+      caseRow: { program_code: 'MEDICAID', jurisdiction_code: jurisdiction },
+      pkg: medicaidPkg,
+      reviewInput: scopedReviewInput,
+      actor: 'jurisdiction-scope-test',
+      reviewedAt: '2026-12-08T10:00:00.000Z',
+      release: scopedRelease,
+    });
+    assert.equal(scopedResult.ruleCheck.scope.jurisdiction, jurisdiction);
+    assert.equal(scopedResult.ruleCheck.ruleResolution[0].jurisdiction, jurisdiction);
+    assert.equal(scopedResult.ruleCheck.sufficient, true);
+  }
 
   const magiExParte = await call(`/api/program-cases/${magiCase.id}/ex-parte-renewals`, {
     method: 'POST',
@@ -194,6 +322,7 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
     body: {
       effectiveOn: '2026-12-08',
       pathway: 'non_magi',
+      coverageGroup: 'other',
       factProvenance: fullProvenance,
       unsupportedCriteria: ['Non-MAGI countable resource limit verification'],
       otherBasesConsidered: false,
@@ -210,7 +339,100 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
   const nonMagiDetail = await call(`/api/program-cases/${nonMagiCase.id}`, { as: refreshedAdminCookie });
   assert.equal(nonMagiDetail.json.decision, null);
 
-  // 3. Conflicting/stale facts -> focused request -> resident response -> staff reruns ex parte check
+  // 3. Supported non-MAGI groups use the effective-dated federal rule records
+  // while retaining each case's state or NYC jurisdiction as the resolution scope.
+  const ssiCase = await setupMedicaidCase(call, medicaidPkg, baseMedicaidFacts, '2026-12-08', refreshedAdminCookie);
+  const ssiRenewal = await call(`/api/program-cases/${ssiCase.id}/ex-parte-renewals`, {
+    method: 'POST',
+    as: refreshedAdminCookie,
+    body: {
+      effectiveOn: '2026-12-08',
+      pathway: 'non_magi',
+      coverageGroup: 'ssi',
+      factProvenance: ['ssi_recipient', 'medicaid_ssi_eligible'].map((factName) => ({
+        factName,
+        value: true,
+        sourceName: 'Current Medicaid case record',
+        sourceScope: 'case_record',
+        observedOn: '2026-12-01',
+        verificationStatus: 'verified',
+        reliable: true,
+      })),
+      unsupportedCriteria: [],
+      otherBasesConsidered: true,
+      summary: 'Current SSI receipt and state Medicaid linkage are verified.',
+    },
+  });
+  assert.equal(ssiRenewal.status, 201, JSON.stringify(ssiRenewal.json));
+  assert.equal(ssiRenewal.json.exParte.reviewOutcome, 'review_ready');
+  assert.equal(ssiRenewal.json.exParte.coverageGroup, 'ssi');
+  assert.equal(ssiRenewal.json.exParte.ruleCheck.applicableRules[1].ruleId, 'medicaid.renewal.non-magi-ssi-status');
+  assert.equal(ssiRenewal.json.exParte.ruleCheck.applicableRules[1].sufficient, true);
+  assert.ok(ssiRenewal.json.exParte.ruleCheck.legalBasis.some((entry) => entry.citation === '42 CFR 435.120'));
+  assert.equal(ssiRenewal.json.exParte.automaticEligibilityDecision, false);
+
+  const medicallyNeedyCase = await setupMedicaidCase(
+    call, medicaidPkg, baseMedicaidFacts, '2026-12-08', refreshedAdminCookie,
+  );
+  const medicallyNeedyRenewal = await call(
+    `/api/program-cases/${medicallyNeedyCase.id}/ex-parte-renewals`,
+    {
+      method: 'POST',
+      as: refreshedAdminCookie,
+      body: {
+        effectiveOn: '2026-12-08',
+        pathway: 'non_magi',
+        coverageGroup: 'medically_needy',
+        factProvenance: [{
+          factName: 'medicaid_medically_needy_eligible',
+          value: true,
+          sourceName: 'Current state Medicaid eligibility record',
+          sourceScope: 'agency_authorized_source',
+          observedOn: '2026-12-01',
+          verificationStatus: 'verified',
+          reliable: true,
+        }],
+        unsupportedCriteria: [],
+        otherBasesConsidered: true,
+        summary: 'Current medically needy status is verified from the authorized state record.',
+      },
+    },
+  );
+  assert.equal(medicallyNeedyRenewal.status, 201, JSON.stringify(medicallyNeedyRenewal.json));
+  assert.equal(medicallyNeedyRenewal.json.exParte.reviewOutcome, 'review_ready');
+  assert.equal(medicallyNeedyRenewal.json.exParte.ruleCheck.applicableRules[1].ruleId,
+    'medicaid.renewal.non-magi-medically-needy-status');
+  assert.equal(medicallyNeedyRenewal.json.exParte.ruleCheck.applicableRules[1].sufficient, true);
+  assert.ok(medicallyNeedyRenewal.json.exParte.ruleCheck.legalBasis.some((entry) => entry.citation === '42 CFR 435.301'));
+  assert.equal(medicallyNeedyRenewal.json.exParte.automaticEligibilityDecision, false);
+
+  const failedSsiRule = await evaluateMedicaidExParteRenewal({
+    caseRow: { program_code: 'MEDICAID', jurisdiction_code: 'US' },
+    pkg: medicaidPkg,
+    reviewInput: validateExParteReviewInput({
+      effectiveOn: '2026-12-08',
+      pathway: 'non_magi',
+      coverageGroup: 'ssi',
+      factProvenance: ['ssi_recipient', 'medicaid_ssi_eligible'].map((factName) => ({
+        factName,
+        value: factName === 'ssi_recipient',
+        sourceName: 'Current Medicaid case record',
+        sourceScope: 'case_record',
+        observedOn: '2026-12-01',
+        verificationStatus: 'verified',
+        reliable: true,
+      })),
+      unsupportedCriteria: [],
+      otherBasesConsidered: true,
+    }),
+    actor: 'rule-test',
+    reviewedAt: '2026-12-08T10:00:00.000Z',
+  });
+  assert.equal(failedSsiRule.reviewOutcome, 'staff_review_required');
+  assert.equal(failedSsiRule.routingReason, 'non_magi_rule_not_satisfied');
+  assert.equal(failedSsiRule.automaticEligibilityDecision, false);
+
+  // 4. Conflicting/stale facts -> focused request -> resident response -> staff reruns ex parte check
   const conflictCase = await setupMedicaidCase(call, medicaidPkg, baseMedicaidFacts, '2026-12-08', refreshedAdminCookie);
   const conflictProvenance = fullProvenance.map((entry, idx) =>
     idx === 0
@@ -333,7 +555,7 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
   assert.equal(rerun.json.exParte.reviewOutcome, 'review_ready');
   assert.equal(rerun.json.exParte.routingReason, 'sufficient_reliable_information');
 
-  // 4. Strict boundaries: SNAP case rejected, unauthorized source scope rejected, cross-agency isolated
+  // 5. Strict boundaries: SNAP case rejected, unauthorized source scope rejected, cross-agency isolated
   const snapCase = await call('/api/program-cases', {
     method: 'POST',
     as: laterAdminCookie,
@@ -378,17 +600,17 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
   // 5. Operational reporting with defined counts, denominators, elapsed times, and no projected savings
   const report = await call('/api/program-cases/renewal-report', { as: laterAdminCookie });
   assert.equal(report.status, 200, JSON.stringify(report.json));
-  assert.equal(report.json.counts.totalRenewals, 3);
-  assert.equal(report.json.counts.exParteInitiated, 3);
+  assert.equal(report.json.counts.totalRenewals, 5);
+  assert.equal(report.json.counts.exParteInitiated, 5);
   assert.equal(report.json.counts.residentInitiated, 0);
-  assert.equal(report.json.counts.exParteReviewReady, 2);
+  assert.equal(report.json.counts.exParteReviewReady, 4);
   assert.equal(report.json.counts.exParteRoutedToStaff, 1);
   assert.equal(report.json.counts.informationRequested, 1);
   assert.equal(report.json.counts.processed, 1);
-  assert.equal(report.json.counts.unresolved, 2);
+  assert.equal(report.json.counts.unresolved, 4);
   assert.equal(report.json.counts.staffDecisionsRecorded, 1);
-  assert.equal(report.json.denominators.renewalPathRate, 3);
-  assert.equal(report.json.denominators.exParteOutcomeRate, 3);
+  assert.equal(report.json.denominators.renewalPathRate, 5);
+  assert.equal(report.json.denominators.exParteOutcomeRate, 5);
   assert.equal(report.json.elapsedProcessingHours.renewalStartToProcessed.count, 1);
   assert.equal(report.json.elapsedProcessingHours.renewalStartToProcessed.medianHours, 2);
   assert.equal(report.json.elapsedProcessingHours.informationRequestToResubmission.count, 1);
