@@ -1,0 +1,506 @@
+{
+  "records": [
+    {
+      "format": "rule-record/1",
+      "id": "medicaid.renewal.ex-parte-sufficiency",
+      "title": "Medicaid ex parte renewal sufficiency check",
+      "statement": "Before requesting information from a Medicaid beneficiary at renewal, the agency must redetermine eligibility based on reliable information contained in the individual's account or other more current information available to the agency when sufficient for the applicable pathway; missing, conflicting, stale, or unsupported facts require staff review rather than an adverse decision.",
+      "program": "medicaid",
+      "agency": "HHS Centers for Medicare and Medicaid Services",
+      "jurisdiction": "US",
+      "kind": "test",
+      "unit": "bool",
+      "period": "none",
+      "inputs": [
+        { "fact": "reliable_agency_information_available", "unit": "bool" },
+        { "fact": "required_factors_verified_sufficient", "unit": "bool" },
+        { "fact": "conflicting_or_stale_facts_present", "unit": "bool" },
+        { "fact": "unsupported_pathway_criteria_present", "unit": "bool" }
+      ],
+      "versions": [
+        {
+          "effective": { "from": "2024-06-03" },
+          "status": "active",
+          "logic": {
+            "expr": {
+              "op": "and",
+              "args": [
+                { "fact": "reliable_agency_information_available" },
+                { "fact": "required_factors_verified_sufficient" },
+                { "op": "not", "args": [{ "fact": "conflicting_or_stale_facts_present" }] },
+                { "op": "not", "args": [{ "fact": "unsupported_pathway_criteria_present" }] }
+              ]
+            }
+          },
+          "legal_basis": [
+            {
+              "citation": "42 CFR § 435.916(a)-(f); 42 U.S.C. § 1396a(e)(13)",
+              "role": "sets",
+              "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+              "quote": "The agency must make a redetermination of eligibility without requiring information from the individual if able to do so based on reliable information contained in the individual's account or other more current information available to the agency",
+              "quote_sha256": "55c48254029b759d6fc540cc2c9c2cc281744e266c4a98a5e77791be5852b9b0"
+            }
+          ],
+          "evidence": { "tier": 0, "verified_by": "Verified federal regulation", "verified_at": "2026-12-08" },
+          "title": "Medicaid ex parte renewal sufficiency check",
+          "notes": "A true result prepares a review-ready record for authorized staff; it is not an automatic eligibility approval."
+        }
+      ]
+    },
+    {
+      "format": "rule-record/1",
+      "id": "medicaid.renewal.non-magi-ssi-status",
+      "title": "Verify current SSI receipt and Medicaid linkage",
+      "statement": "The SSI-based non-MAGI group criterion is covered for ex parte review only when current facts verify SSI receipt and the applicable Medicaid SSI linkage.",
+      "program": "medicaid",
+      "agency": "HHS Centers for Medicare and Medicaid Services",
+      "jurisdiction": "US",
+      "kind": "test",
+      "unit": "bool",
+      "period": "none",
+      "inputs": [
+        { "fact": "ssi_recipient", "unit": "bool" },
+        { "fact": "medicaid_ssi_eligible", "unit": "bool" }
+      ],
+      "renewalApplicability": {
+        "pathway": "non_magi",
+        "coverageGroup": "ssi",
+        "coverageGroupLabel": "SSI-based",
+        "factLabels": {
+          "ssi_recipient": "Current SSI receipt or deemed receipt",
+          "medicaid_ssi_eligible": "Eligible under the applicable Medicaid SSI linkage"
+        }
+      },
+      "versions": [
+        {
+          "effective": { "from": "2025-10-01" },
+          "status": "active",
+          "logic": {
+            "expr": {
+              "op": "and",
+              "args": [{ "fact": "ssi_recipient" }, { "fact": "medicaid_ssi_eligible" }]
+            }
+          },
+          "legal_basis": [
+            {
+              "citation": "42 CFR § 435.120",
+              "role": "sets",
+              "url": "https://www.ecfr.gov/current/title-42/section-435.120",
+              "quote": "Except as allowed under Sec. 435.121, the agency must provide Medicaid to aged, blind, and disabled individuals or couples who are receiving or are deemed to be receiving SSI.",
+              "quote_sha256": "d9d3cf8ff5b76015caa83cd29a8a52737da6cf882f613913c30f599f71429195"
+            }
+          ],
+          "evidence": { "tier": 0, "verified_by": "Reviewed federal regulation", "verified_at": "2026-12-06" },
+          "title": "Verify current SSI receipt and Medicaid linkage",
+          "notes": "This prepares evidence for staff review and does not establish eligibility or denial."
+        }
+      ]
+    },
+    {
+      "format": "rule-record/1",
+      "id": "medicaid.renewal.non-magi-medically-needy-status",
+      "title": "Verify current medically needy status",
+      "statement": "The medically needy group criterion is covered for ex parte review only when current information verifies eligibility under the applicable state medically needy standards.",
+      "program": "medicaid",
+      "agency": "HHS Centers for Medicare and Medicaid Services",
+      "jurisdiction": "US",
+      "kind": "test",
+      "unit": "bool",
+      "period": "none",
+      "inputs": [{ "fact": "medicaid_medically_needy_eligible", "unit": "bool" }],
+      "renewalApplicability": {
+        "pathway": "non_magi",
+        "coverageGroup": "medically_needy",
+        "coverageGroupLabel": "Medically needy",
+        "factLabels": {
+          "medicaid_medically_needy_eligible": "Verified medically needy eligibility status"
+        }
+      },
+      "versions": [
+        {
+          "effective": { "from": "2025-10-01" },
+          "status": "active",
+          "logic": { "expr": { "fact": "medicaid_medically_needy_eligible" } },
+          "legal_basis": [
+            {
+              "citation": "42 CFR § 435.301",
+              "role": "sets",
+              "url": "https://www.ecfr.gov/current/title-42/section-435.301",
+              "quote": "(a) An agency may provide Medicaid to individuals specified in this subpart who: (1) Either: (i) Have income that meets the applicable standards ...; or (ii) If their income is more than allowed under the standard, have incurred medical expenses at least equal to the difference between their income and the applicable income standard ...",
+              "quote_sha256": "112dd71f107aa00c7039375b8500dc01b3045dd8ad150af1edd625b9eca42190"
+            }
+          ],
+          "evidence": { "tier": 0, "verified_by": "Reviewed federal regulation", "verified_at": "2026-12-06" },
+          "title": "Verify current medically needy status",
+          "notes": "The federal record does not encode state disability or level-of-care criteria; those remain state-scoped."
+        }
+      ]
+    },
+    {
+      "format": "rule-record/1",
+      "id": "medicaid.renewal.pa-mno-tj-disability",
+      "title": "Pennsylvania MNO permanent and total disability",
+      "statement": "The Pennsylvania Medically Needy Only TJ group requires a current disability basis supported under Pennsylvania's permanent and total disability criteria.",
+      "program": "medicaid",
+      "agency": "Pennsylvania Department of Human Services",
+      "jurisdiction": "PA",
+      "kind": "test",
+      "unit": "bool",
+      "period": "none",
+      "inputs": [
+        { "fact": "medicaid_medically_needy_eligible", "unit": "bool" },
+        { "fact": "pa_mno_tj_disability_basis_current", "unit": "bool" }
+      ],
+      "renewalApplicability": {
+        "pathway": "non_magi",
+        "coverageGroup": "pa_mno_tj",
+        "coverageGroupLabel": "PA Medically Needy Only — permanent and total disability (TJ)",
+        "factLabels": {
+          "medicaid_medically_needy_eligible": "Current Pennsylvania medically needy status",
+          "pa_mno_tj_disability_basis_current": "Current SSA substantiation, Review Team finding, or still-valid disability certification with no relevant change"
+        }
+      },
+      "versions": [
+        {
+          "effective": { "from": "2026-12-15" },
+          "status": "active",
+          "logic": {
+            "expr": {
+              "op": "and",
+              "args": [
+                { "fact": "medicaid_medically_needy_eligible" },
+                { "fact": "pa_mno_tj_disability_basis_current" }
+              ]
+            }
+          },
+          "legal_basis": [
+            {
+              "citation": "55 Pa. Code § 141.81(c)(3)(iv)(A)",
+              "role": "sets",
+              "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter141%2Fs141.81.html",
+              "quote": "A person currently eligible for Social Security disability benefits as a disabled person. No further evaluation will be needed nor must the Review Team rule on the matter. However, substantiation that the person is currently eligible for Social Security benefits as a disabled person will be required.",
+              "quote_sha256": "1b06c16305d46b16d1d8fae61eb2cad60e2187817d69943ba3e0f06dfa5c1ff0"
+            },
+            {
+              "citation": "55 Pa. Code § 141.81(d)(2)(i)(A)",
+              "role": "sets",
+              "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter141%2Fs141.81.html",
+              "quote": "“Permanent disability” means a physical or mental impairment that is substantiated by a medical diagnosis and which is not likely to improve or which will continue the lifetime of the individual.",
+              "quote_sha256": "78589bf9b32ad7b4e03fbc5581ffef4c5d9ca6fb215cb809b3dabf14de24ad06"
+            },
+            {
+              "citation": "55 Pa. Code § 141.81(d)(2)(ii)(A)",
+              "role": "sets",
+              "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter141%2Fs141.81.html",
+              "quote": "“Total disability” means inability to engage in substantial gainful activity that exists in the community.",
+              "quote_sha256": "414985bbb9fe20cdec7a9df9667bab3d186da68bdfa0889f3480b3c9f5bc7232"
+            },
+            {
+              "citation": "55 Pa. Code § 133.84(b)",
+              "role": "sets",
+              "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter133%2Fs133.84.html",
+              "quote": "If this study indicates there has been no change in these conditions, the original disability certification will still be valid. However, if there is reason to believe there may have been a change in the permanence or totality of the disability, a review and finding of permanent and total disability will be required.",
+              "quote_sha256": "7ccea63ef18ca104cf78cfa8b08d01efc5f8643d47d89bdb0189e56234b21734"
+            }
+          ],
+          "evidence": { "tier": 0, "verified_by": "Reviewed Pennsylvania Code provisions", "verified_at": "2026-12-15" },
+          "title": "Pennsylvania MNO permanent and total disability",
+          "notes": "The case record must establish the applicable route: current SSA disability substantiation, a Pennsylvania Review Team finding based on the required medical and social findings, or a still-valid prior certification with no relevant change. This group applies only to the TJ category."
+        }
+      ]
+    },
+    {
+      "format": "rule-record/1",
+      "id": "medicaid.renewal.nursing-facility-level-of-care",
+      "title": "Pennsylvania nursing facility continued-care evidence",
+      "statement": "Pennsylvania nursing-facility continuation requires current provider recertification and continued-stay review evidence at the applicable care level.",
+      "program": "medicaid",
+      "agency": "Pennsylvania Department of Human Services",
+      "jurisdiction": "PA",
+      "kind": "test",
+      "unit": "bool",
+      "period": "none",
+      "inputs": [
+        { "fact": "pa_nf_provider_recertification_current", "unit": "bool" },
+        { "fact": "pa_nf_continued_stay_review_current", "unit": "bool" }
+      ],
+      "renewalApplicability": {
+        "pathway": "non_magi",
+        "coverageGroup": "nursing_facility",
+        "coverageGroupLabel": "PA nursing facility",
+        "factLabels": {
+          "pa_nf_provider_recertification_current": "Signed, dated provider recertification for the authorized level of care is current",
+          "pa_nf_continued_stay_review_current": "Facility utilization-review committee documented the current continued-stay date and need"
+        }
+      },
+      "versions": [
+        {
+          "effective": { "from": "2026-12-15" },
+          "status": "active",
+          "logic": {
+            "expr": {
+              "op": "and",
+              "args": [
+                { "fact": "pa_nf_provider_recertification_current" },
+                { "fact": "pa_nf_continued_stay_review_current" }
+              ]
+            }
+          },
+          "legal_basis": [
+            {
+              "citation": "55 Pa. Code § 1181.54(a)(1), (a)(3)-(4)",
+              "role": "sets",
+              "url": "https://www.pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter1181/s1181.54.html",
+              "quote": "A physician, a physician assistant under the supervision of a physician or a nurse practitioner or clinical nurse specialist who is not an employe of the facility but is working in collaboration with a physician shall enter into the recipient’s medical record a signed and dated statement that the recipient continues to need skilled, heavy care/intermediate or intermediate level of care, as applicable.",
+              "quote_sha256": "e58f82041d09bf1a45eeda4557ea02c4530d309aee863ac854760e3e570584ca"
+            },
+            {
+              "citation": "55 Pa. Code § 1181.54(b)(1)-(2)",
+              "role": "sets",
+              "url": "https://www.pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter1181/s1181.54.html",
+              "quote": "The Utilization Review Committee of a facility shall document in the medical record of the recipient the continued stay review date and need determination of the Committee.",
+              "quote_sha256": "b8471d3bebba56527a7e36075a4d001c8826828d4155cf71f5d9e94e86a9fe93"
+            }
+          ],
+          "evidence": { "tier": 0, "verified_by": "Reviewed Pennsylvania Code provision", "verified_at": "2026-12-15" },
+          "title": "Pennsylvania nursing facility continued-care evidence",
+          "notes": "The recertification interval depends on the authorized level of care; skilled, intermediate, and heavy-care schedules differ. Staff must verify the applicable interval and underlying assessment."
+        }
+      ]
+    },
+    {
+      "format": "rule-record/1",
+      "id": "medicaid.renewal.pa-ltss-hcbs-nfce",
+      "title": "Pennsylvania LTSS community-care clinical eligibility",
+      "statement": "Pennsylvania Medical Assistance long-term services and supports require current nursing-facility clinical eligibility; home and community-based services use the same NFCE standard with current functional reassessment.",
+      "program": "medicaid",
+      "agency": "Pennsylvania Department of Human Services",
+      "jurisdiction": "PA",
+      "kind": "test",
+      "unit": "bool",
+      "period": "none",
+      "inputs": [
+        { "fact": "pa_ltss_nfce_assessment_current", "unit": "bool" },
+        { "fact": "pa_ltss_physician_nfce_certification_current", "unit": "bool" }
+      ],
+      "renewalApplicability": {
+        "pathway": "non_magi",
+        "coverageGroup": "hcbs_community",
+        "coverageGroupLabel": "PA home and community-based LTSS",
+        "factLabels": {
+          "pa_ltss_nfce_assessment_current": "Current functional eligibility assessment supports NFCE; reassessment is no older than 12 months or was completed after a functional change",
+          "pa_ltss_physician_nfce_certification_current": "Physician certification of the current NFCE determination is on file"
+        }
+      },
+      "versions": [
+        {
+          "effective": { "from": "2026-06-08" },
+          "status": "active",
+          "logic": {
+            "expr": {
+              "op": "and",
+              "args": [
+                { "fact": "pa_ltss_nfce_assessment_current" },
+                { "fact": "pa_ltss_physician_nfce_certification_current" }
+              ]
+            }
+          },
+          "legal_basis": [
+            {
+              "citation": "PA DHS OLTL Bulletin IEB-26-04, IAE-26-04, 07-26-04 (effective June 8, 2026); 42 CFR 441.302(c); 55 Pa. Code § 1187.22(2)",
+              "role": "implements",
+              "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-oltl/oltl-bulletin-07-26-04-functional-eligibility-determination-process-updates.pdf",
+              "quote": "Individuals who are assessed to be NFCE at the time of their MA application must be reassessed at least every 12 months thereafter. Individuals may be reassessed earlier than 12 months if their functional status changes.",
+              "quote_sha256": "b976de0e5716079c1d92dd683fb1f6e7fbbf9b5bb7918723fad990855d24a789"
+            },
+            {
+              "citation": "PA DHS OLTL Bulletin IEB-26-04, IAE-26-04, 07-26-04 (effective June 8, 2026)",
+              "role": "implements",
+              "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-oltl/oltl-bulletin-07-26-04-functional-eligibility-determination-process-updates.pdf",
+              "quote": "A physician must certify all NFCE determinations.",
+              "quote_sha256": "c4a9df3201e2cdd5af90ebda668cc931dd0f352dbe73713c8712b2a7e8d462b0"
+            }
+          ],
+          "evidence": { "tier": 0, "verified_by": "Reviewed Pennsylvania DHS bulletin", "verified_at": "2026-12-15" },
+          "title": "Pennsylvania LTSS community-care clinical eligibility",
+          "notes": "This encodes only Pennsylvania OLTL LTSS that use NFCE. Other Medicaid community-care authorities remain unsupported for automated sufficiency."
+        }
+      ]
+    },
+    {
+      "format": "rule-record/1",
+      "id": "medicaid.renewal.ny-disability-non-ssi",
+      "title": "New York non-SSI disability basis",
+      "statement": "New York disability-based non-SSI Medicaid review requires current evidence meeting the state disability definition or a current derivative determination.",
+      "program": "medicaid",
+      "agency": "New York State Department of Health",
+      "jurisdiction": "NY",
+      "kind": "test",
+      "unit": "bool",
+      "period": "none",
+      "inputs": [{ "fact": "ny_disability_basis_current", "unit": "bool" }],
+      "renewalApplicability": {
+        "pathway": "non_magi",
+        "coverageGroup": "ny_disabled_non_ssi",
+        "coverageGroupLabel": "NY disability-based non-SSI Medicaid",
+        "factLabels": {
+          "ny_disability_basis_current": "Current SSA evidence through the medical diary date, or a state Review Team finding supported by medical and non-medical evidence"
+        }
+      },
+      "versions": [
+        {
+          "effective": { "from": "2026-12-15" },
+          "status": "active",
+          "logic": { "expr": { "fact": "ny_disability_basis_current" } },
+          "legal_basis": [
+            {
+              "citation": "10 NYCRR § 360-5.2(b)-(c)",
+              "role": "sets",
+              "url": "https://regs.health.ny.gov/content/section-360-52-definitions",
+              "quote": "Disability is the inability to engage in any substantial gainful activity by reason of any medically determinable physical or mental impairment which can be expected to result in death or has lasted or can be expected to last for a continuous period of not less than 12 months.",
+              "quote_sha256": "64264c3da1f4edcb821d21907907f1fc60b16b1e68a8b81f6222e5bf713195ef"
+            },
+            {
+              "citation": "10 NYCRR § 360-5.2(c)",
+              "role": "sets",
+              "url": "https://regs.health.ny.gov/content/section-360-52-definitions",
+              "quote": "The review team must review the medical report, which must include a diagnosis, and medical and non-medical evidence sufficient to determine whether the individual's condition meets the definition of disability.",
+              "quote_sha256": "8214fb8428aa66abfa3f3275011e83ff3a5379214c3f86826f200ff67c369b05"
+            },
+            {
+              "citation": "New York Medicaid Disability Manual, II.B.2.a(2)-(3), Official Policy",
+              "role": "explains",
+              "url": "https://www.health.ny.gov/health_care/medicaid/reference/mdm/docs/2025/official_policy.pdf",
+              "quote": "Individuals verified as eligible for Supplemental Security Income (SSI) as disabled or blind under Title XVI of the Social Security Act shall be considered disabled or blind for Medicaid. These groups of individuals are considered disabled until the date the Social Security Administration will or would have re-evaluated the individual's medical condition (the medical diary date).",
+              "quote_sha256": "7c7fb5b0b1b1e0bd0e5aae572e170edcca66b7e2c3e4d632225740ebba7dbfc5"
+            }
+          ],
+          "evidence": { "tier": 0, "verified_by": "Reviewed New York regulation and Medicaid Disability Manual", "verified_at": "2026-12-15" },
+          "title": "New York non-SSI disability basis",
+          "notes": "This exact state rule is not sufficient for NYC cases; the local scope needs its own reviewed rule. Evidence must be current for the renewal date and be resolved by the appropriate SSA or state review process."
+        }
+      ]
+    },
+    {
+      "format": "rule-record/1",
+      "id": "medicaid.renewal.nursing-facility-level-of-care",
+      "title": "New York nursing facility level-of-care evidence",
+      "statement": "New York residential health care facility renewal evidence must document current facility-level qualification and applicable skilled nursing criteria on the state SCREEN.",
+      "program": "medicaid",
+      "agency": "New York State Department of Health",
+      "jurisdiction": "NY",
+      "kind": "test",
+      "unit": "bool",
+      "period": "none",
+      "inputs": [
+        { "fact": "ny_nf_screen_current", "unit": "bool" },
+        { "fact": "ny_nf_level_of_care_current", "unit": "bool" }
+      ],
+      "renewalApplicability": {
+        "pathway": "non_magi",
+        "coverageGroup": "nursing_facility",
+        "coverageGroupLabel": "NY residential health care facility",
+        "factLabels": {
+          "ny_nf_screen_current": "Current patient screening instrument (SCREEN) is on file",
+          "ny_nf_level_of_care_current": "Current level-of-care record supports the facility category and, for skilled nursing, an applicable qualifying RUG"
+        }
+      },
+      "versions": [
+        {
+          "effective": { "from": "2009-11-04" },
+          "status": "active",
+          "logic": {
+            "expr": {
+              "op": "and",
+              "args": [
+                { "fact": "ny_nf_screen_current" },
+                { "fact": "ny_nf_level_of_care_current" }
+              ]
+            }
+          },
+          "legal_basis": [
+            {
+              "citation": "10 NYCRR § 400.12(a)(1)-(2)",
+              "role": "sets",
+              "url": "https://regs.health.ny.gov/content/section-40012-level-care-criteria",
+              "quote": "Minimum qualification for residential health care facility care: The patient is qualified for residential health care facility care and such care is consistent with all applicable federal requirements as documented on the patient screening instrument (SCREEN).",
+              "quote_sha256": "d89ffa683c182b9ca9fb23c44f9fc9c4c3e8d3bb8881d841fc85a8b130114951"
+            }
+          ],
+          "evidence": { "tier": 0, "verified_by": "Reviewed New York regulation", "verified_at": "2026-12-15" },
+          "title": "New York nursing facility level-of-care evidence",
+          "notes": "NYC inherits this state rule but cannot use it as local sufficiency without an exact NYC rule."
+        }
+      ]
+    },
+    {
+      "format": "rule-record/1",
+      "id": "medicaid.renewal.ny-personal-care-level-of-care",
+      "title": "New York personal care continuation evidence",
+      "statement": "New York personal care continuation requires a current independent assessment and practitioner order, satisfied minimum-needs criteria, and an active plan of care.",
+      "program": "medicaid",
+      "agency": "New York State Department of Health",
+      "jurisdiction": "NY",
+      "kind": "test",
+      "unit": "bool",
+      "period": "none",
+      "inputs": [
+        { "fact": "ny_pcs_independent_assessment_current", "unit": "bool" },
+        { "fact": "ny_pcs_minimum_needs_current", "unit": "bool" },
+        { "fact": "ny_pcs_practitioner_order_and_plan_current", "unit": "bool" }
+      ],
+      "renewalApplicability": {
+        "pathway": "non_magi",
+        "coverageGroup": "personal_care",
+        "coverageGroupLabel": "NY Medicaid personal care services",
+        "factLabels": {
+          "ny_pcs_independent_assessment_current": "Independent assessment and practitioner order completed within the annual timeframe",
+          "ny_pcs_minimum_needs_current": "Current assessment meets the applicable minimum-needs threshold",
+          "ny_pcs_practitioner_order_and_plan_current": "Current practitioner order and authorized plan of care are on file"
+        }
+      },
+      "versions": [
+        {
+          "effective": { "from": "2021-11-08" },
+          "status": "active",
+          "logic": {
+            "expr": {
+              "op": "and",
+              "args": [
+                { "fact": "ny_pcs_independent_assessment_current" },
+                { "fact": "ny_pcs_minimum_needs_current" },
+                { "fact": "ny_pcs_practitioner_order_and_plan_current" }
+              ]
+            }
+          },
+          "legal_basis": [
+            {
+              "citation": "18 NYCRR § 505.14(a)(1), (a)(3)(iv), (b)(3)(i)",
+              "role": "sets",
+              "url": "https://regs.health.ny.gov/content/section-50514-personal-care-services",
+              "quote": "Personal care services means assistance with nutritional and environmental support functions and personal care functions, as specified in clauses (5)(i)(a) and (5)(ii)(a) of this subdivision. Such services must be medically necessary for maintaining an individual’s health and safety in his or her own home, as determined by the social services district or Medicaid managed care organization in accordance with this section; ordered by a qualified independent practitioner; based on an assessment of the individual’s needs and of the appropriateness and cost-effectiveness of services specified in subparagraph (b)(2)(iii) of this section; provided by a qualified person in accordance with a plan of care; and supervised by a registered professional nurse.",
+              "quote_sha256": "96f9f7d35c064ecb77d26fe585c4787de551db95d585f5057e4ee7e350e1c65b"
+            },
+            {
+              "citation": "18 NYCRR § 505.14(b)(3)(i)",
+              "role": "sets",
+              "url": "https://regs.health.ny.gov/content/section-50514-personal-care-services",
+              "quote": "The independent assessment and practitioner order processes shall be completed at least annually and in sufficient time such that social services districts and MMCOs may have an opportunity when needed to comply with all applicable federal and state timeframes for notice and determination of services, including but not limited to immediate needs.",
+              "quote_sha256": "2cd5ac9632a7af6cbd1a04103e99667132715f452da3d022d3941c0795f57144"
+            },
+            {
+              "citation": "18 NYCRR § 505.14(a)(3)(iv)(b)",
+              "role": "sets",
+              "url": "https://regs.health.ny.gov/content/section-50514-personal-care-services",
+              "quote": "for all other individuals, being assessed in accordance with subdivision (b) of this section as needing at least limited assistance with physical maneuvering with more than two activities of daily living.",
+              "quote_sha256": "34279949db574347e6b85f824484f7990ae4986e613b5292f3b46bde2cd49660"
+            }
+          ],
+          "evidence": { "tier": 0, "verified_by": "Reviewed New York regulation", "verified_at": "2026-12-15" },
+          "title": "New York personal care continuation evidence",
+          "notes": "NYC inherits this state rule but cannot use it as local sufficiency without an exact NYC rule. Other New York HCBS programs are not covered by this personal-care rule."
+        }
+      ]
+    }
+  ]
+}

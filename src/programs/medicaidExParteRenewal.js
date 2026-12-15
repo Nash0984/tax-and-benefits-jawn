@@ -1,5 +1,5 @@
 import { AppError } from '../errors.js';
-import { evaluateSharedRules, installedSharedRules } from '../rules/shared/index.js';
+import { evaluateSharedRules } from '../rules/shared/index.js';
 import { runZ3 } from '../rules/z3Engine.js';
 import { periods, units } from '../rules/shared/types.js';
 
@@ -38,10 +38,13 @@ export function assertMedicaidExParteCase(caseRow, pkg) {
 export function listMedicaidNonMagiRenewalGroups({
   jurisdiction,
   on,
-  release = installedSharedRules(),
+  release,
 }) {
   if (!validDate(on) || typeof jurisdiction !== 'string' || !jurisdiction.trim()) {
     fail(400, 'invalid_ex_parte_scope', 'Provide a case jurisdiction and valid renewal effective date.');
+  }
+  if (!release || typeof release.list !== 'function' || typeof release.inspect !== 'function') {
+    fail(503, 'medicaid_renewal_rule_source_unavailable', 'The current Medicaid renewal rules are unavailable from the platform database.');
   }
   const scope = { program: 'medicaid', jurisdiction, on };
   const groups = new Map();
@@ -216,9 +219,12 @@ export async function evaluateMedicaidExParteRenewal({
   actor,
   reviewedAt,
   solver = runZ3,
-  release = installedSharedRules(),
+  release,
 }) {
   assertMedicaidExParteCase(caseRow, pkg);
+  if (!release || typeof release.list !== 'function' || typeof release.inspect !== 'function') {
+    fail(503, 'medicaid_renewal_rule_source_unavailable', 'The current Medicaid renewal rules are unavailable from the platform database.');
+  }
   const availableNonMagiGroups = reviewInput.pathway === 'non_magi'
     ? listMedicaidNonMagiRenewalGroups({
       release,

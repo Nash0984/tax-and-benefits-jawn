@@ -27,7 +27,10 @@ async function appendOnClient(client, { actor, event, caseId = null, details = {
 }
 
 export async function appendPostgresAudit(poolOrClient, entry) {
-  if (poolOrClient instanceof Pool) {
+  if (typeof poolOrClient.release === 'function') {
+    return appendOnClient(poolOrClient, entry);
+  }
+  if (poolOrClient instanceof Pool || typeof poolOrClient.connect === 'function') {
     return withPostgresTransaction(poolOrClient, (client) => appendOnClient(client, entry));
   }
   return appendOnClient(poolOrClient, entry);

@@ -66,7 +66,7 @@ export function registerProgramCaseRoutes({ route: register, adminRoute, publicR
     const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
     return {
       status: 200,
-      body: cases.listExParteRenewalGroups(match[1], query.get('on') ?? ''),
+      body: await cases.listExParteRenewalGroups(match[1], query.get('on') ?? ''),
     };
   });
   route('POST', `${item}/ex-parte-renewals`, async (match, request, user) => ({

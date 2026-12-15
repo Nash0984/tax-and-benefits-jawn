@@ -55,6 +55,17 @@ CREATE INDEX IF NOT EXISTS platform_rule_source_current
 CREATE INDEX IF NOT EXISTS platform_rule_source_catalog_key
   ON platform_rule_source(catalog_key, commit_sha);
 
+CREATE TABLE IF NOT EXISTS platform_medicaid_renewal_rule_records (
+  rule_id TEXT NOT NULL,
+  jurisdiction_code TEXT NOT NULL,
+  record_json TEXT NOT NULL CHECK (pg_input_is_valid(record_json, 'json')),
+  content_sha256 TEXT NOT NULL CHECK (content_sha256 ~ '^[a-f0-9]{64}$'),
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (rule_id, jurisdiction_code)
+);
+CREATE INDEX IF NOT EXISTS platform_medicaid_renewal_rule_records_scope
+  ON platform_medicaid_renewal_rule_records(jurisdiction_code, rule_id);
+
 CREATE TABLE IF NOT EXISTS platform_contact_provider_selection (
   channel_id TEXT PRIMARY KEY,
   provider_id TEXT NOT NULL,

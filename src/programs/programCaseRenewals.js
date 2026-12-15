@@ -71,7 +71,8 @@ function applicantSnapshot(snapshot) {
   };
 }
 
-export function createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, access, solver = runZ3 }) {
+export function createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, access,
+  medicaidRenewalRuleStore, solver = runZ3 }) {
   const now = () => clock().toISOString();
   const actorFor = actorIdentifier;
   const findEvent = (caseId, eventId) => {
@@ -94,6 +95,13 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
   const { applicableDeadline, listDeadlines, configureDeadline } = createProgramLifecycleDeadlines({
     db, agencyId, catalog, clock,
   });
+  const loadMedicaidRenewalRules = async () => {
+    if (!medicaidRenewalRuleStore || typeof medicaidRenewalRuleStore.loadRelease !== 'function') {
+      fail(503, 'medicaid_renewal_rule_source_unavailable',
+        'The current Medicaid renewal rules are unavailable from the platform database.');
+    }
+    return medicaidRenewalRuleStore.loadRelease();
+  };
 
   function priorSnapshot(caseRow) {
     const decisions = db.prepare(`SELECT id,decision_json,created_at FROM program_case_decisions
@@ -621,8 +629,9 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const reviewInput = validateExParteReviewInput(body);
     const actor = actorFor(user);
     const at = now();
+    const release = await loadMedicaidRenewalRules();
     const exParte = await evaluateMedicaidExParteRenewal({
-      caseRow, pkg, reviewInput, actor, reviewedAt: at, solver,
+      caseRow, pkg, reviewInput, actor, reviewedAt: at, release, solver,
     });
     store.find(caseId);
     const id = randomUUID();
@@ -650,12 +659,13 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     return eventView(findEvent(caseId, id));
   }
 
-  function listExParteRenewalGroups(caseId, on) {
+  async function listExParteRenewalGroups(caseId, on) {
     const caseRow = store.find(caseId);
     assertMedicaidExParteCase(caseRow, store.currentPackage(caseRow));
     return listMedicaidNonMagiRenewalGroups({
       jurisdiction: caseRow.jurisdiction_code,
       on,
+      release: await loadMedicaidRenewalRules(),
     });
   }
 
@@ -676,8 +686,9 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const reviewInput = validateExParteReviewInput(body);
     const actor = actorFor(user);
     const at = now();
+    const release = await loadMedicaidRenewalRules();
     const exParte = await evaluateMedicaidExParteRenewal({
-      caseRow, pkg, reviewInput, actor, reviewedAt: at, solver,
+      caseRow, pkg, reviewInput, actor, reviewedAt: at, release, solver,
     });
     withTransaction(db, () => {
       assertEventVersion(findEvent(caseId, eventId), body.version);

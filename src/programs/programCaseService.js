@@ -17,7 +17,8 @@ import { createSharedPolicyService } from '../rules/shared/service.js';
 import { applicationReportedFacts } from '../applications/applicationReportedFacts.js';
 
 export function createProgramCaseService({ db, agencyId, agencyStateCode, referenceStore, environment, providerRegistry, providerSettings,
-  personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy, partnerRules, access, sharedRuleRelease }) {
+  personAuth, documentStore, clock = () => new Date(), solver, snapInterviewPolicy, partnerRules, access,
+  sharedRuleRelease, medicaidRenewalRuleStore }) {
   const portfolio = loadPortfolioCatalog();
   const sharedRules = createSharedPolicyService({ db, agencyId, clock, sharedRules: sharedRuleRelease,
     requireProgram: (program, user) => access.requireProgram(program, user) });
@@ -32,7 +33,9 @@ export function createProgramCaseService({ db, agencyId, agencyStateCode, refere
   const caseEvidence = createProgramCaseEvidence({ db, agencyId, store, environment, clock, partnerRules });
   const lifecycle = createProgramCaseLifecycle({ db, agencyId, store });
   const noticeAppeals = createProgramNoticeAppealService({ db, agencyId, store, access });
-  const renewals = createProgramCaseRenewals({ db, agencyId, environment, store, catalog, documentStore, clock, solver, access });
+  const renewals = createProgramCaseRenewals({
+    db, agencyId, environment, store, catalog, documentStore, clock, solver, access, medicaidRenewalRuleStore,
+  });
   const staffActor = actorIdentifier;
   const syntheticOnly = () => {
     if (environment !== 'synthetic') throw new AppError(409, 'program_processing_authority_required',

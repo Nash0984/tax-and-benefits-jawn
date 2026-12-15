@@ -27,6 +27,7 @@ import {
   createPostgresProgramReferencePublisherGrants,
   createPostgresProgramReferenceSuggestions,
 } from '../rules/postgresProgramReferenceStore.js';
+import { createPostgresMedicaidRenewalRuleStore } from '../database/postgresMedicaidRenewalRuleStore.js';
 import { registerQcCorrectionRoutes } from './routes/qcCorrectionRoutes.js';
 import { registerQcReleaseRoutes } from './routes/qcReleaseRoutes.js';
 import { createQcCorrectionService } from '../eligibility/qcCorrectionService.js';
@@ -225,7 +226,8 @@ export function createServer({
   telnyxWebhookPublicKey = process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
   supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET,
   inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null,
-  vitaScreening = null, programReferenceStore = null, platformReferenceDb = null, findVerifiedClerkAccount = null,
+  vitaScreening = null, programReferenceStore = null, platformReferenceDb = null, medicaidRenewalRuleStore = null,
+  findVerifiedClerkAccount = null,
   readQcRelease,
 }) {
   if (staffAuthMode !== 'clerk' && staffAuthMode !== 'local') {
@@ -241,6 +243,8 @@ export function createServer({
   const inboundNumberOwners = new Map();
   const aiProviderRegistry = createAiProviderRegistry(aiProviderAdapters);
   const platformIsPostgres = isPostgresPool(platformReferenceDb);
+  const sharedMedicaidRenewalRuleStore = medicaidRenewalRuleStore
+    ?? (platformIsPostgres ? createPostgresMedicaidRenewalRuleStore(platformReferenceDb) : null);
   const platformReferenceJournal = platformReferenceDb && !platformIsPostgres
     ? createProgramReferenceReleaseJournal(platformReferenceDb, 'shared') : null;
   const platformReferenceGrants = platformReferenceDb
@@ -395,6 +399,7 @@ export function createServer({
       agencyStateCode: profile.stateCode, referenceStore,
       providerRegistry: aiProviderRegistry, providerSettings: aiProviderSettings, personAuth: agencyPersonAuth,
       documentStore: input.documentStore, clock, snapInterviewPolicy, partnerRules, access: programAccess,
+      medicaidRenewalRuleStore: sharedMedicaidRenewalRuleStore,
       sharedRuleRelease: platformOwner?.sharedRuleRelease,
     });
     const qcCorrections = createQcCorrectionService({ db: input.db, agencyId: profile.agencyId,
