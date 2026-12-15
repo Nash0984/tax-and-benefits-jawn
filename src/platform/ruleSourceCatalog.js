@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 const repositorySnapshots = [
   {
     name: 'income-verification-screens',
@@ -386,4 +388,18 @@ export function sourceUrl(repository, commit, path) {
   if (repository === 'income-verification-screens') return null;
   const kind = path.includes('.') ? 'blob' : 'tree';
   return `https://github.com/Nash0984/${repository}/${kind}/${commit}/${path}`;
+}
+
+export function sourceId(item) {
+  return createHash('sha256').update(`${item.repository}\u0000${item.id}\u0000${item.commit}`).digest('hex');
+}
+
+export function sourcePaths(item) {
+  return item.paths.map((entry) => typeof entry === 'string'
+    ? {
+      path: entry,
+      url: sourceUrl(item.repository, item.commit, entry),
+      location: item.repository === 'income-verification-screens' ? 'workspace' : 'repository',
+    }
+    : entry);
 }

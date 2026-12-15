@@ -94,16 +94,33 @@ export function loadSharedRuleRelease(directory) {
     if (!jurisdictionTree.has(record.jurisdiction)) {
       fail('release_integrity', 'An installed rule uses a jurisdiction missing from the pinned hierarchy.');
     }
-    return { record, source: { repository: lock.repository, revision: lock.revision,
-      path: entry.path, sha256: entry.sha256 } };
+    let source = { repository: lock.repository, revision: lock.revision,
+      path: entry.path, sha256: entry.sha256 };
+    if (entry.source !== undefined) {
+      const local = entry.source;
+      if (!local || typeof local !== 'object' || Array.isArray(local)
+        || Object.keys(local).some((key) => !['repository', 'revision', 'path', 'sha256'].includes(key))
+        || typeof local.repository !== 'string' || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(local.repository)
+        || typeof local.revision !== 'string' || !local.revision.trim() || local.revision.length > 120
+        || typeof local.path !== 'string' || !local.path.startsWith('rules/shared/rules/')
+        || !/^[a-f0-9]{64}$/.test(local.sha256 ?? '') || local.sha256 !== entry.sha256) {
+        fail('release_integrity', 'A rule has invalid per-record source metadata.');
+      }
+      source = structuredClone(local);
+    }
+    return { record, source };
   });
   for (const diskPath of listRuleFiles(directory)) {
     if (!manifestPaths.has(diskPath)) {
       fail('release_integrity', 'The installed rules directory contains an unlisted rule file.');
     }
   }
+  const localSourceRecords = manifest.records
+    .filter((entry) => entry.source !== undefined)
+    .map((entry) => ({ path: entry.source.path, sha256: entry.source.sha256 }));
   return createSharedRuleRelease(records, { ...lock, recordCount: records.length,
-    versionCount: records.reduce((n, { record }) => n + record.versions.length, 0) }, jurisdictionTree);
+    versionCount: records.reduce((n, { record }) => n + record.versions.length, 0),
+    ...(localSourceRecords.length ? { localSourceRecords } : {}) }, jurisdictionTree);
 }
 
 export function createSharedRuleRelease(records, identity, jurisdictionTree) {

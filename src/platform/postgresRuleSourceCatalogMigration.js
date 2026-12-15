@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { withPostgresTransaction } from '../database/postgresPool.js';
-import { RULE_SOURCE_CATALOG, sourceUrl } from './ruleSourceCatalog.js';
+import { RULE_SOURCE_CATALOG, sourceId, sourcePaths } from './ruleSourceCatalog.js';
 
 const EXPECTED_CATALOG_SHA256 = 'f9a41f39e2c1e0073d26715f66fc2e4a68b1dc175b51898919979f0b01e04ade';
 
@@ -8,7 +8,7 @@ const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 
 function catalogRecords() {
   const records = RULE_SOURCE_CATALOG.map((item) => ({
-    id: sha256(`${item.repository}\u0000${item.id}\u0000${item.commit}`),
+    id: sourceId(item),
     catalogKey: item.id,
     repository: item.repository,
     branch: item.branch,
@@ -17,13 +17,7 @@ function catalogRecords() {
     category: item.category,
     programs: item.programs,
     jurisdictionScope: item.jurisdictionScope,
-    paths: item.paths.map((entry) => (typeof entry === 'string'
-      ? {
-        path: entry,
-        url: sourceUrl(item.repository, item.commit, entry),
-        location: item.repository === 'income-verification-screens' ? 'workspace' : 'repository',
-      }
-      : entry)),
+    paths: sourcePaths(item),
     notes: item.notes,
   }));
   const digest = sha256(JSON.stringify(records));

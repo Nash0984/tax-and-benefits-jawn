@@ -1,0 +1,232 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-medically-needy-under-21-adc-related.ny",
+  "title": "Check New York under-21 ADC-related medically needy criteria",
+  "statement": "The New York under-21 ADC-related medically needy group uses the applicable monthly income standard and verified one- or six-month spenddown; the state table specifies no resource test.",
+  "program": "medicaid",
+  "agency": "New York State Department of Health",
+  "jurisdiction": "NY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "medicaid_medically_needy_under_21_adc_related_eligible", "unit": "bool" },
+    { "fact": "medicaid_medically_needy_household_size", "unit": "count" },
+    { "fact": "medicaid_spenddown_coverage_period", "unit": "code" },
+    { "fact": "medicaid_spenddown_budget_month_count", "unit": "count" },
+    { "fact": "medicaid_income_spenddown_period_uses_one_effective_standard", "unit": "bool" },
+    { "fact": "medicaid_net_available_income_period_cents", "unit": "cents" },
+    { "fact": "medicaid_income_spenddown_bills_applied_cents", "unit": "cents" }
+  ],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "medically_needy_under_21_adc_related",
+    "coverageGroupLabel": "Medically needy: under 21, ADC-related",
+    "factLabels": {
+      "medicaid_medically_needy_under_21_adc_related_eligible": "Verified current eligibility in the under-21 ADC-related medically needy group",
+      "medicaid_medically_needy_household_size": "Medically needy household size (one or two)",
+      "medicaid_spenddown_coverage_period": "State-recorded spenddown coverage period",
+      "medicaid_spenddown_budget_month_count": "Number of months in the income budget period",
+      "medicaid_income_spenddown_period_uses_one_effective_standard": "Budget period uses one effective income standard throughout",
+      "medicaid_net_available_income_period_cents": "Verified net available income for the complete budget period, in cents",
+      "medicaid_income_spenddown_bills_applied_cents": "Eligible medical bills applied to income spenddown after any required allocation, in cents"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2025-01-01", "to": "2025-12-31" },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            { "fact": "medicaid_medically_needy_under_21_adc_related_eligible" },
+            { "op": "ge", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 1] },
+            { "op": "ge", "args": [{ "fact": "medicaid_net_available_income_period_cents" }, 0] },
+            { "op": "ge", "args": [{ "fact": "medicaid_income_spenddown_bills_applied_cents" }, 0] },
+            { "fact": "medicaid_income_spenddown_period_uses_one_effective_standard" },
+            {
+              "op": "or",
+              "args": [
+                { "op": "and", "args": [
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_coverage_period" }, "outpatient_month"] },
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_budget_month_count" }, 1] }
+                ] },
+                { "op": "and", "args": [
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_coverage_period" }, "acute_inpatient_six_month"] },
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_budget_month_count" }, 6] }
+                ] }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    { "fact": "medicaid_net_available_income_period_cents" },
+                    { "op": "lookup", "table": "medicaid.renewal.medically-needy-income-period-standard", "key": {
+                      "op": "add", "args": [
+                        { "op": "mul", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 10] },
+                        { "fact": "medicaid_spenddown_budget_month_count" }
+                      ]
+                    } }
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    { "fact": "medicaid_income_spenddown_bills_applied_cents" },
+                    { "op": "sub", "args": [
+                      { "fact": "medicaid_net_available_income_period_cents" },
+                      { "op": "lookup", "table": "medicaid.renewal.medically-needy-income-period-standard", "key": {
+                        "op": "add", "args": [
+                          { "op": "mul", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 10] },
+                          { "fact": "medicaid_spenddown_budget_month_count" }
+                        ]
+                      } }
+                    ] }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New York State Department of Health GIS 25 MA/03, Attachment 1, Non-MAGI Population",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/25ma03_att1.pdf",
+          "quote": "| Under Age 21, ADC-RELATED | Medicaid Income Level | 1,800 | 2,433 | No Resource Test |  |  |\n| SSI-Related | Medicaid Income Level | 1,800 | 2,433 | 32,396 | 43,781 | Household size is always one or two. |",
+          "quote_sha256": "6bb041d17b2bacc1d10d8d52bf5b53372540cedc3e0a2b5a4c07bde785302798"
+        },
+        {
+          "citation": "18 NYCRR § 360-4.8(c)(1)-(2)",
+          "role": "sets",
+          "url": "https://regs.health.ny.gov/content/section-360-48-determination-financial-eligibility-effect-excess",
+          "quote": "If an otherwise eligible MA applicant's or recipient's net available income exceeds the appropriate income standard, he or she will be eligible for MA only after incurring medical expenses equal to or greater than the amount of excess income, provided such medical expenses are not subject to payment by a third party other than another public program of the State or any of its political subdivisions.",
+          "quote_sha256": "953cd887bf1b2a68f6c459c324619f8bb818af70af6479c8b4e0fd2944e2c7df"
+        },
+        {
+          "citation": "18 NYCRR § 360-4.8(c)(2)(i)-(ii)",
+          "role": "sets",
+          "url": "https://regs.health.ny.gov/content/section-360-48-determination-financial-eligibility-effect-excess",
+          "quote": "To be eligible for MA coverage for acute care in a medical facility, an applicant/recipient must incur medical expenses equal to or greater than the amount of his/her excess income for a period of six months. Once that amount of medical expenses has been incurred, the applicant/recipient may receive full MA coverage for a period of six months.\nTo be eligible for MA coverage of all medical care, services and supplies outside the medical facility, as well as prosthetic appliances (including dentures), the applicant/recipient must incur medical expenses in the month equal to or greater than the amount of his/her excess monthly income.",
+          "quote_sha256": "fd128cb68b5358da490c0188229469d63a36173aa43405c3276c79c832420cdc"
+        },
+        {
+          "citation": "Medicaid State Plan Amendment NY-25-0026, effective January 1, 2025",
+          "role": "implements",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/NY-25-0026.pdf",
+          "quote": "| Medically Needy Reasonable Classifications of Individuals under Age 21 |  | ☑ | ☐ | ○ | APPROVED |",
+          "quote_sha256": "877d5d1dda203b1ad64793df8a2fee3ba3e5397871371007aa37610032a0ef47"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "Verified against New York State Department of Health, CMS, and New York regulation", "verified_at": "2026-12-15" },
+      "change": { "by": "New York medically needy rule integration", "at": "2026-12-15", "reason": "Encodes only the published under-21 ADC-related income standard and explicitly sourced spenddown windows; no resource test is applied." },
+      "title": "2025 New York under-21 ADC-related medically needy renewal",
+      "notes": "The current case record must verify membership in this group, eligible bills, and the single effective standard used throughout the budget period. A budget period crossing an income-standard change and any unsupported service type remain for staff review. This check prepares a review and never decides, approves, or denies benefits."
+    },
+    {
+      "effective": { "from": "2026-01-01" },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            { "fact": "medicaid_medically_needy_under_21_adc_related_eligible" },
+            { "op": "ge", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 1] },
+            { "op": "ge", "args": [{ "fact": "medicaid_net_available_income_period_cents" }, 0] },
+            { "op": "ge", "args": [{ "fact": "medicaid_income_spenddown_bills_applied_cents" }, 0] },
+            { "fact": "medicaid_income_spenddown_period_uses_one_effective_standard" },
+            {
+              "op": "or",
+              "args": [
+                { "op": "and", "args": [
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_coverage_period" }, "outpatient_month"] },
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_budget_month_count" }, 1] }
+                ] },
+                { "op": "and", "args": [
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_coverage_period" }, "acute_inpatient_six_month"] },
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_budget_month_count" }, 6] }
+                ] }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "le",
+                  "args": [
+                    { "fact": "medicaid_net_available_income_period_cents" },
+                    { "op": "lookup", "table": "medicaid.renewal.medically-needy-income-period-standard", "key": {
+                      "op": "add", "args": [
+                        { "op": "mul", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 10] },
+                        { "fact": "medicaid_spenddown_budget_month_count" }
+                      ]
+                    } }
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    { "fact": "medicaid_income_spenddown_bills_applied_cents" },
+                    { "op": "sub", "args": [
+                      { "fact": "medicaid_net_available_income_period_cents" },
+                      { "op": "lookup", "table": "medicaid.renewal.medically-needy-income-period-standard", "key": {
+                        "op": "add", "args": [
+                          { "op": "mul", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 10] },
+                          { "fact": "medicaid_spenddown_budget_month_count" }
+                        ]
+                      } }
+                    ] }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New York State Department of Health GIS 26 MA/05, Attachment 1, Non-MAGI Population",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma05_att1.pdf",
+          "quote": "| Under Age 21, ADC-RELATED | Medicaid Income Level | 1,836 | 2,489 | No Resource Test |  |  |\n| SSI-Related | Medicaid Income Level | 1,836 | 2,489 | 33,038 | 44,796 | Household size is always one or two. |",
+          "quote_sha256": "2595027893d728046bc5e87d47b8458ee1b991613713a43ba6913efcf8100c48"
+        },
+        {
+          "citation": "18 NYCRR § 360-4.8(c)(1)-(2)",
+          "role": "sets",
+          "url": "https://regs.health.ny.gov/content/section-360-48-determination-financial-eligibility-effect-excess",
+          "quote": "If an otherwise eligible MA applicant's or recipient's net available income exceeds the appropriate income standard, he or she will be eligible for MA only after incurring medical expenses equal to or greater than the amount of excess income, provided such medical expenses are not subject to payment by a third party other than another public program of the State or any of its political subdivisions.",
+          "quote_sha256": "953cd887bf1b2a68f6c459c324619f8bb818af70af6479c8b4e0fd2944e2c7df"
+        },
+        {
+          "citation": "18 NYCRR § 360-4.8(c)(2)(i)-(ii)",
+          "role": "sets",
+          "url": "https://regs.health.ny.gov/content/section-360-48-determination-financial-eligibility-effect-excess",
+          "quote": "To be eligible for MA coverage for acute care in a medical facility, an applicant/recipient must incur medical expenses equal to or greater than the amount of his/her excess income for a period of six months. Once that amount of medical expenses has been incurred, the applicant/recipient may receive full MA coverage for a period of six months.\nTo be eligible for MA coverage of all medical care, services and supplies outside the medical facility, as well as prosthetic appliances (including dentures), the applicant/recipient must incur medical expenses in the month equal to or greater than the amount of his/her excess monthly income.",
+          "quote_sha256": "fd128cb68b5358da490c0188229469d63a36173aa43405c3276c79c832420cdc"
+        },
+        {
+          "citation": "Medicaid State Plan Amendment NY-25-0026, effective January 1, 2025",
+          "role": "implements",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/NY-25-0026.pdf",
+          "quote": "| Medically Needy Reasonable Classifications of Individuals under Age 21 |  | ☑ | ☐ | ○ | APPROVED |",
+          "quote_sha256": "877d5d1dda203b1ad64793df8a2fee3ba3e5397871371007aa37610032a0ef47"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "Verified against New York State Department of Health, CMS, and New York regulation", "verified_at": "2026-12-15" },
+      "change": { "by": "New York medically needy rule integration", "at": "2026-12-15", "reason": "Encodes only the published under-21 ADC-related income standard and explicitly sourced spenddown windows; no resource test is applied." },
+      "title": "2026 New York under-21 ADC-related medically needy renewal",
+      "notes": "The current case record must verify membership in this group, eligible bills, and the single effective standard used throughout the budget period. A budget period crossing an income-standard change and any unsupported service type remain for staff review. This check prepares a review and never decides, approves, or denies benefits."
+    }
+  ],
+  "origin": [
+    { "repository": "New York State Department of Health", "path": "GIS 25 MA/03 and GIS 26 MA/05", "locator": "Non-MAGI standards for under-age-21 ADC-related medically needy cases" },
+    { "repository": "New York State Department of Health", "path": "18 NYCRR § 360-4.8", "locator": "Income excess and spenddown periods" },
+    { "repository": "Centers for Medicare & Medicaid Services", "path": "State Plan Amendment NY-25-0026", "locator": "Under-21 reasonable classification" }
+  ]
+}

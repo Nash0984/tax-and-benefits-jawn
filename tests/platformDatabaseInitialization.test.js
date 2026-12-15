@@ -23,12 +23,12 @@ test('PostgreSQL platform initialization creates the current schema and agency b
   assert.ok(!tables.has('platform_schema_migrations'));
   assert.ok(!tables.has('platform_pa_shared_rule_releases'));
   assert.ok(!tables.has('platform_pa_shared_rule_records'));
+  const { rows: agencyRows } = await fixture.pool.query('SELECT COUNT(*)::int AS count FROM platform_agency_registry');
+  assert.equal(agencyRows[0].count, 5);
   const { rows: sourceRows } = await fixture.pool.query(
     'SELECT COUNT(*)::int AS count FROM platform_rule_source WHERE is_current = 1',
   );
   assert.equal(sourceRows[0].count, 0);
-  const { rows: agencyRows } = await fixture.pool.query('SELECT COUNT(*)::int AS count FROM platform_agency_registry');
-  assert.equal(agencyRows[0].count, 5);
 });
 
 test('reapplying PostgreSQL setup preserves owner records and does not duplicate seeds', async (t) => {

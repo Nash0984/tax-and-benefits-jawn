@@ -10,6 +10,7 @@ import {
   validateExParteReviewInput,
 } from '../src/programs/medicaidExParteRenewal.js';
 import { createSharedRuleRelease, installedSharedRules } from '../src/rules/shared/release.js';
+import { evaluateSharedRules } from '../src/rules/shared/index.js';
 import { parseJurisdictionTree } from '../src/rules/shared/jurisdictionTree.js';
 import { readFileSync } from 'node:fs';
 
@@ -43,6 +44,192 @@ test('non-MAGI renewal rule records retain their primary quote hashes and typed 
       assert.equal(createHash('sha256').update(basis.quote).digest('hex'), basis.quote_sha256);
     }
   }
+});
+
+test('New York and NYC medically needy records carry local scope, effective dates, and verified quote hashes', () => {
+  const paths = [
+    '../rules/shared/rules/NY/medicaid/medicaid-renewal-medically-needy-income-period-standard-ny.json',
+    '../rules/shared/rules/NY/medicaid/medicaid-renewal-medically-needy-resource-limit-ny.json',
+    '../rules/shared/rules/NY/medicaid/medicaid-renewal-medically-needy-ssi-related-ny.json',
+    '../rules/shared/rules/NY/medicaid/medicaid-renewal-medically-needy-under-21-adc-related-ny.json',
+    '../rules/shared/rules/NYC/medicaid/medicaid-renewal-medically-needy-income-period-standard-nyc.json',
+    '../rules/shared/rules/NYC/medicaid/medicaid-renewal-medically-needy-resource-limit-nyc.json',
+    '../rules/shared/rules/NYC/medicaid/medicaid-renewal-medically-needy-ssi-related-nyc.json',
+    '../rules/shared/rules/NYC/medicaid/medicaid-renewal-medically-needy-under-21-adc-related-nyc.json',
+  ];
+  for (const path of paths) {
+    const record = JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+    assert.equal(record.jurisdiction, path.includes('/NYC/') ? 'NYC' : 'NY');
+    assert.equal(record.program, 'medicaid');
+    assert.equal(record.versions.length, 2);
+    assert.equal(record.versions[0].effective.from, '2025-01-01');
+    assert.equal(record.versions[0].effective.to, '2025-12-31');
+    assert.equal(record.versions[1].effective.from, '2026-01-01');
+    for (const version of record.versions) {
+      assert.equal(version.status, 'active');
+      assert.equal(version.evidence.tier, 0);
+      assert.ok(version.legal_basis.some((basis) => basis.quote));
+      for (const basis of version.legal_basis) {
+        assert.equal(createHash('sha256').update(basis.quote).digest('hex'), basis.quote_sha256);
+      }
+    }
+    if (record.renewalApplicability) {
+      assert.deepEqual(
+        Object.keys(record.renewalApplicability.factLabels).sort(),
+        record.inputs.map((input) => input.fact).sort(),
+      );
+    }
+  }
+});
+
+function factsForRule(record, values) {
+  return Object.fromEntries(record.inputs.map((input) => {
+    assert.ok(Object.hasOwn(values, input.fact), `Missing test value for ${input.fact}`);
+    return [input.fact, {
+      value: values[input.fact],
+      unit: input.unit,
+      period: input.period ?? 'none',
+    }];
+  }));
+}
+
+async function evaluateRuleAt(release, jurisdiction, on, ruleId, values) {
+  const scope = { program: 'medicaid', jurisdiction, on };
+  const selected = release.resolve(ruleId, scope);
+  return evaluateSharedRules({
+    scope,
+    targets: [ruleId],
+    facts: factsForRule(selected.record, values),
+  }, { release });
+}
+
+test('New York and NYC medically needy rules resolve exact groups and effective income and resource limits', async () => {
+  const release = installedSharedRules();
+  const localGroupIds = [
+    'medically_needy_ssi_related',
+    'medically_needy_under_21_adc_related',
+  ];
+
+  for (const jurisdiction of ['NY', 'NYC']) {
+    const beforeLocalRules = listMedicaidNonMagiRenewalGroups({
+      release, jurisdiction, on: '2024-12-31',
+    });
+    assert.ok(localGroupIds.every((id) =>
+      !beforeLocalRules.groups.some((group) => group.id === id && group.scopeCoverage === 'exact_jurisdiction')));
+
+    for (const on of ['2025-12-31', '2026-01-01']) {
+      const groups = listMedicaidNonMagiRenewalGroups({ release, jurisdiction, on });
+      for (const id of localGroupIds) {
+        const group = groups.groups.find((item) => item.id === id);
+        assert.ok(group, `${jurisdiction} must expose ${id} on ${on}`);
+        assert.equal(group.jurisdiction, jurisdiction);
+        assert.equal(group.scopeCoverage, 'exact_jurisdiction');
+      }
+    }
+
+    const income2025 = release.resolve('medicaid.renewal.medically-needy-income-period-standard', {
+      program: 'medicaid', jurisdiction, on: '2025-12-31',
+    });
+    const income2026 = release.resolve('medicaid.renewal.medically-needy-income-period-standard', {
+      program: 'medicaid', jurisdiction, on: '2026-01-01',
+    });
+    const resources2025 = release.resolve('medicaid.renewal.medically-needy-resource-limit', {
+      program: 'medicaid', jurisdiction, on: '2025-12-31',
+    });
+    const resources2026 = release.resolve('medicaid.renewal.medically-needy-resource-limit', {
+      program: 'medicaid', jurisdiction, on: '2026-01-01',
+    });
+    assert.equal(income2025.record.jurisdiction, jurisdiction);
+    assert.equal(income2026.record.jurisdiction, jurisdiction);
+    assert.equal(resources2025.record.jurisdiction, jurisdiction);
+    assert.equal(resources2026.record.jurisdiction, jurisdiction);
+    assert.equal(income2025.version.value['11'], 180000);
+    assert.equal(income2025.version.value['16'], 1080000);
+    assert.equal(income2025.version.value['21'], 243300);
+    assert.equal(income2025.version.value['26'], 1459800);
+    assert.equal(income2026.version.value['11'], 183600);
+    assert.equal(income2026.version.value['16'], 1101600);
+    assert.equal(income2026.version.value['21'], 248900);
+    assert.equal(income2026.version.value['26'], 1493400);
+    assert.equal(resources2025.version.value['1'], 3239600);
+    assert.equal(resources2025.version.value['2'], 4378100);
+    assert.equal(resources2026.version.value['1'], 3303800);
+    assert.equal(resources2026.version.value['2'], 4479600);
+  }
+
+  const under21Id = 'medicaid.renewal.non-magi-medically-needy-under-21-adc-related.ny';
+  const under21 = {
+    medicaid_medically_needy_under_21_adc_related_eligible: true,
+    medicaid_medically_needy_household_size: 1,
+    medicaid_spenddown_coverage_period: 'outpatient_month',
+    medicaid_spenddown_budget_month_count: 1,
+    medicaid_income_spenddown_period_uses_one_effective_standard: true,
+    medicaid_net_available_income_period_cents: 180000,
+    medicaid_income_spenddown_bills_applied_cents: 0,
+  };
+  const atIncomeLimit = await evaluateRuleAt(release, 'NY', '2025-12-31', under21Id, under21);
+  assert.equal(atIncomeLimit.status, 'completed');
+  assert.equal(atIncomeLimit.values[under21Id], true);
+  const oneCentOver = await evaluateRuleAt(release, 'NY', '2025-12-31', under21Id, {
+    ...under21, medicaid_net_available_income_period_cents: 180001,
+  });
+  assert.equal(oneCentOver.status, 'completed');
+  assert.equal(oneCentOver.values[under21Id], false);
+  const exactIncomeSpenddown = await evaluateRuleAt(release, 'NY', '2025-12-31', under21Id, {
+    ...under21,
+    medicaid_net_available_income_period_cents: 180001,
+    medicaid_income_spenddown_bills_applied_cents: 1,
+  });
+  assert.equal(exactIncomeSpenddown.values[under21Id], true);
+  const sixMonthLimit = await evaluateRuleAt(release, 'NY', '2025-12-31', under21Id, {
+    ...under21,
+    medicaid_spenddown_coverage_period: 'acute_inpatient_six_month',
+    medicaid_spenddown_budget_month_count: 6,
+    medicaid_net_available_income_period_cents: 1080000,
+  });
+  assert.equal(sixMonthLimit.values[under21Id], true);
+  const unsupportedWindow = await evaluateRuleAt(release, 'NY', '2025-12-31', under21Id, {
+    ...under21, medicaid_spenddown_coverage_period: 'respite_care',
+  });
+  assert.equal(unsupportedWindow.values[under21Id], false);
+  assert.ok(!release.resolve(under21Id, {
+    program: 'medicaid', jurisdiction: 'NY', on: '2025-12-31',
+  }).record.inputs.some((input) => /resource/i.test(input.fact)));
+
+  const ssiId = 'medicaid.renewal.non-magi-medically-needy-ssi-related.ny';
+  const ssi = {
+    medicaid_medically_needy_ssi_related_eligible: true,
+    medicaid_medically_needy_household_size: 1,
+    medicaid_spenddown_coverage_period: 'outpatient_month',
+    medicaid_spenddown_budget_month_count: 1,
+    medicaid_income_spenddown_period_uses_one_effective_standard: true,
+    medicaid_net_available_income_period_cents: 180000,
+    medicaid_income_spenddown_bills_applied_cents: 0,
+    medicaid_resource_snapshot_uses_current_standard: true,
+    medicaid_net_available_resources_cents: 3239600,
+    medicaid_resource_spenddown_bills_applied_cents: 0,
+  };
+  const atResourceLimit = await evaluateRuleAt(release, 'NY', '2025-12-31', ssiId, ssi);
+  assert.equal(atResourceLimit.values[ssiId], true);
+  const oneCentOverResourceLimit = await evaluateRuleAt(release, 'NY', '2025-12-31', ssiId, {
+    ...ssi, medicaid_net_available_resources_cents: 3239601,
+  });
+  assert.equal(oneCentOverResourceLimit.values[ssiId], false);
+  const exactResourceSpenddown = await evaluateRuleAt(release, 'NY', '2025-12-31', ssiId, {
+    ...ssi,
+    medicaid_net_available_resources_cents: 3239601,
+    medicaid_resource_spenddown_bills_applied_cents: 1,
+  });
+  assert.equal(exactResourceSpenddown.values[ssiId], true);
+
+  const nycSsiId = 'medicaid.renewal.non-magi-medically-needy-ssi-related.nyc';
+  const nyc2026 = await evaluateRuleAt(release, 'NYC', '2026-01-01', nycSsiId, {
+    ...ssi,
+    medicaid_net_available_income_period_cents: 183600,
+    medicaid_net_available_resources_cents: 3303800,
+  });
+  assert.equal(nyc2026.status, 'completed');
+  assert.equal(nyc2026.values[nycSsiId], true);
 });
 
 async function setupMedicaidCase(call, pkg, facts, policyDate = '2026-12-08', as = undefined) {
@@ -116,8 +303,21 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
       on: '2026-12-08',
     });
     assert.equal(localGroups.scope.jurisdiction, jurisdiction);
-    assert.deepEqual(localGroups.groups.map((group) => group.id).sort(), ['medically_needy', 'ssi']);
-    assert.ok(localGroups.groups.every((group) => group.scopeCoverage === 'inherited'));
+    if (jurisdiction === 'PA') {
+      assert.deepEqual(localGroups.groups.map((group) => group.id).sort(), ['medically_needy', 'ssi']);
+      assert.ok(localGroups.groups.every((group) => group.scopeCoverage === 'inherited'));
+    } else {
+      assert.deepEqual(localGroups.groups.map((group) => group.id).sort(), [
+        'medically_needy',
+        'medically_needy_ssi_related',
+        'medically_needy_under_21_adc_related',
+        'ssi',
+      ]);
+      assert.ok(localGroups.groups.filter((group) => group.id.startsWith('medically_needy_'))
+        .every((group) => group.scopeCoverage === 'exact_jurisdiction'));
+      assert.ok(localGroups.groups.filter((group) => ['medically_needy', 'ssi'].includes(group.id))
+        .every((group) => group.scopeCoverage === 'inherited'));
+    }
   }
   const fullProvenance = medicaidPkg.requiredFacts
     .filter((fact) => fact.role !== 'policy_parameter')
@@ -162,6 +362,27 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
     assert.match(scopedNonMagiResult.missingInformation
       .map((item) => item.item).join(' '), new RegExp(jurisdiction));
   }
+
+  const unencodedNewYorkGroupInput = validateExParteReviewInput({
+    effectiveOn: '2026-12-08',
+    pathway: 'non_magi',
+    coverageGroup: 'medically_needy_pregnant',
+    factProvenance: [],
+    unsupportedCriteria: [],
+    otherBasesConsidered: true,
+  });
+  const unencodedNewYorkGroup = await evaluateMedicaidExParteRenewal({
+    caseRow: { program_code: 'MEDICAID', jurisdiction_code: 'NYC' },
+    pkg: medicaidPkg,
+    reviewInput: unencodedNewYorkGroupInput,
+    actor: 'jurisdiction-scope-test',
+    reviewedAt: '2026-12-08T10:00:00.000Z',
+    release: installedRelease,
+  });
+  assert.equal(unencodedNewYorkGroup.reviewOutcome, 'staff_review_required');
+  assert.equal(unencodedNewYorkGroup.routingReason, 'unsupported_pathway_criteria');
+  assert.equal(unencodedNewYorkGroup.automaticEligibilityDecision, false);
+  assert.match(unencodedNewYorkGroup.missingInformation.map((item) => item.item).join(' '), /no encoded renewal rule/i);
 
   // State and NYC renewals must resolve rules from their own jurisdiction scope.
   const baseRule = installedRelease.inspect(MEDICAID_EX_PARTE_RULE_ID, {

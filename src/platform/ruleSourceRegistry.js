@@ -1,10 +1,8 @@
-import { createHash } from 'node:crypto';
 import { appendAudit, verifyAuditLog } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
-import { RULE_SOURCE_CATALOG, RULE_SOURCE_REPOSITORIES, sourceUrl } from './ruleSourceCatalog.js';
+import { RULE_SOURCE_CATALOG, RULE_SOURCE_REPOSITORIES, sourceId, sourcePaths } from './ruleSourceCatalog.js';
 
-const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
 const REVIEW_STATUSES = new Set(['unreviewed', 'primary_source_checked', 'candidate_only', 'do_not_use']);
 const TRANSFER_STATUSES = new Set(['not_started', 'selected', 'ported', 'deferred']);
@@ -29,10 +27,6 @@ function safeSourceUrl(value) {
     fail(400, 'invalid_rule_source_update', 'Primary source citations must use HTTPS and cannot contain credentials.');
   }
   return url.href;
-}
-
-function sourceId(item) {
-  return sha256(`${item.repository}\u0000${item.id}\u0000${item.commit}`);
 }
 
 function rowToSource(row) {
@@ -79,13 +73,6 @@ export function createRuleSourceRegistry({ db, requireOwner, clock = () => new D
         programs_json=excluded.programs_json, jurisdiction_scope=excluded.jurisdiction_scope,
         paths_json=excluded.paths_json, notes=excluded.notes, updated_at=excluded.updated_at, is_current=1`);
       for (const item of RULE_SOURCE_CATALOG) {
-        const paths = item.paths.map((entry) => typeof entry === 'string'
-          ? {
-            path: entry,
-            url: sourceUrl(item.repository, item.commit, entry),
-            location: item.repository === 'income-verification-screens' ? 'workspace' : 'repository',
-          }
-          : entry);
         insert.run(
           sourceId(item),
           item.id,
@@ -96,7 +83,7 @@ export function createRuleSourceRegistry({ db, requireOwner, clock = () => new D
           item.category,
           JSON.stringify(item.programs),
           item.jurisdictionScope,
-          JSON.stringify(paths),
+          JSON.stringify(sourcePaths(item)),
           item.notes,
           timestamp,
         );
