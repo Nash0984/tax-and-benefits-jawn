@@ -33,7 +33,7 @@ test('PostgreSQL platform initialization creates the current schema and agency b
   const { rows: ruleRows } = await fixture.pool.query(
     'SELECT COUNT(*)::int AS count FROM platform_medicaid_renewal_rule_records',
   );
-  assert.equal(ruleRows[0].count, 17);
+  assert.equal(ruleRows[0].count, 21);
 });
 
 test('reapplying PostgreSQL setup preserves owner records and does not duplicate seeds', async (t) => {

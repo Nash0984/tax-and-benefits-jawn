@@ -1,4 +1,5 @@
 import { AppError } from '../errors.js';
+import { sameCode } from '../identifiers/codeIdentity.js';
 import { evaluateSharedRules } from '../rules/shared/index.js';
 import { runZ3 } from '../rules/z3Engine.js';
 import { periods, units } from '../rules/shared/types.js';
@@ -152,6 +153,74 @@ function validRuleFactValue(value, unit) {
   return false;
 }
 
+function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn) {
+  const gaps = [];
+  if (!pkg || !sameCode(pkg.jurisdictionCode, jurisdiction)) {
+    return [{
+      criterion: `No exact-jurisdiction Medicaid package is available for ${jurisdiction}.`,
+      detail: 'Federal renewal rules alone do not establish the local MAGI eligibility criteria. Staff must review the applicable jurisdiction rules.',
+    }];
+  }
+  if (pkg.current !== true) {
+    gaps.push({
+      criterion: `The Medicaid package for ${jurisdiction} is not current.`,
+      detail: 'Staff must review the current jurisdiction rules before relying on this package for renewal.',
+    });
+  }
+  if (pkg.scopeIssue) {
+    gaps.push({
+      criterion: `The Medicaid package for ${jurisdiction} has unresolved jurisdiction scope.`,
+      detail: pkg.scopeIssue,
+    });
+  }
+  if (pkg.executionIssue) {
+    gaps.push({
+      criterion: `The Medicaid package for ${jurisdiction} is not fully executable.`,
+      detail: pkg.executionIssue,
+    });
+  }
+  if (pkg.manualRules?.length) {
+    gaps.push({
+      criterion: `The Medicaid package for ${jurisdiction} has criteria that require staff review.`,
+      detail: `${pkg.manualRules.length} package rule(s) do not have executable checks.`,
+    });
+  }
+  if (pkg.traceability?.status !== 'traceable') {
+    gaps.push({
+      criterion: `The Medicaid package for ${jurisdiction} has unresolved source traceability.`,
+      detail: pkg.traceability?.issues?.length
+        ? pkg.traceability.issues.join(' ')
+        : 'The package has not passed its source traceability checks.',
+    });
+  }
+
+  const incomeRules = (pkg.rules ?? []).filter((rule) =>
+    rule.eligibilityDomain === 'income' && rule.ruleType === 'eligibility_test');
+  if (!incomeRules.length) {
+    gaps.push({
+      criterion: `The Medicaid package for ${jurisdiction} has no MAGI income eligibility check.`,
+      detail: 'Staff must review the applicable income criteria because this package does not contain an income eligibility test.',
+    });
+  } else {
+    const undatedRules = incomeRules.filter((rule) => !validDate(rule.effectiveDate));
+    const futureRules = incomeRules.filter((rule) => validDate(rule.effectiveDate)
+      && rule.effectiveDate > effectiveOn);
+    if (undatedRules.length) {
+      gaps.push({
+        criterion: `A MAGI income rule for ${jurisdiction} has no effective date.`,
+        detail: `Staff must review ${undatedRules.map((rule) => rule.ruleName || rule.id).join(', ')} because its effective period is not established.`,
+      });
+    }
+    if (futureRules.length) {
+      gaps.push({
+        criterion: `A MAGI income rule for ${jurisdiction} is not effective on ${effectiveOn}.`,
+        detail: `Staff must review ${futureRules.map((rule) => rule.ruleName || rule.id).join(', ')} because it begins after the renewal date.`,
+      });
+    }
+  }
+  return gaps;
+}
+
 export function validateExParteReviewInput(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     fail(400, 'invalid_ex_parte_review', 'Provide structured Medicaid ex parte review details.');
@@ -235,6 +304,9 @@ export async function evaluateMedicaidExParteRenewal({
   const nonMagiRule = reviewInput.pathway === 'non_magi'
     ? availableNonMagiGroups.find((group) => group.id === reviewInput.coverageGroup) ?? null
     : null;
+  const magiPackageGaps = reviewInput.pathway === 'magi'
+    ? medicaidMagiPackageGaps(pkg, caseRow.jurisdiction_code, reviewInput.effectiveOn)
+    : [];
   const requiredNames = reviewInput.pathway === 'magi'
     ? (pkg?.requiredFacts ?? [])
       .filter((field) => field.role !== 'policy_parameter')
@@ -266,6 +338,14 @@ export async function evaluateMedicaidExParteRenewal({
       item: criterion,
       reason: 'unsupported_pathway_criteria',
       detail: 'Staff must review the applicable state or local non-MAGI requirements because this group has no exact-jurisdiction rule.',
+    });
+  }
+  for (const gap of magiPackageGaps) {
+    unsupportedCriteria.push(gap.criterion);
+    missingInformation.push({
+      item: gap.criterion,
+      reason: 'unsupported_pathway_criteria',
+      detail: gap.detail,
     });
   }
 

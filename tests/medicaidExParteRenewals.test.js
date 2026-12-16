@@ -14,6 +14,7 @@ import { evaluateSharedRules } from '../src/rules/shared/index.js';
 
 import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 import { createPostgresMedicaidRenewalRuleStore } from '../src/database/postgresMedicaidRenewalRuleStore.js';
+import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
 
 function createClock(startIso = '2026-12-08T10:00:00.000Z') {
   let current = Date.parse(startIso);
@@ -30,7 +31,7 @@ test('Medicaid renewal records load from PostgreSQL with verified primary quote 
   t.after(() => fixture.close());
   const release = await createPostgresMedicaidRenewalRuleStore(fixture.pool).loadRelease();
   const records = release.list({ program: 'medicaid', limit: 100 }).records;
-  assert.equal(records.length, 17);
+  assert.equal(records.length, 21);
   assert.ok(records.every((record) => record.source.repository === 'platform-postgresql'));
   for (const id of [
     'medicaid.renewal.pa-mno-tj-disability',
@@ -60,10 +61,14 @@ test('New York and NYC medically needy records carry local scope, effective date
     '../rules/shared/rules/NY/medicaid/medicaid-renewal-medically-needy-resource-limit-ny.json',
     '../rules/shared/rules/NY/medicaid/medicaid-renewal-medically-needy-ssi-related-ny.json',
     '../rules/shared/rules/NY/medicaid/medicaid-renewal-medically-needy-under-21-adc-related-ny.json',
+    '../rules/shared/rules/NY/medicaid/medicaid-renewal-medically-needy-pregnant-income-period-standard-ny.json',
+    '../rules/shared/rules/NY/medicaid/medicaid-renewal-medically-needy-pregnant-ny.json',
     '../rules/shared/rules/NYC/medicaid/medicaid-renewal-medically-needy-income-period-standard-nyc.json',
     '../rules/shared/rules/NYC/medicaid/medicaid-renewal-medically-needy-resource-limit-nyc.json',
     '../rules/shared/rules/NYC/medicaid/medicaid-renewal-medically-needy-ssi-related-nyc.json',
     '../rules/shared/rules/NYC/medicaid/medicaid-renewal-medically-needy-under-21-adc-related-nyc.json',
+    '../rules/shared/rules/NYC/medicaid/medicaid-renewal-medically-needy-pregnant-income-period-standard-nyc.json',
+    '../rules/shared/rules/NYC/medicaid/medicaid-renewal-medically-needy-pregnant-nyc.json',
   ];
   for (const path of paths) {
     const record = JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -133,6 +138,10 @@ test('New York and NYC medically needy rules resolve exact groups and effective 
         assert.equal(group.jurisdiction, jurisdiction);
         assert.equal(group.scopeCoverage, 'exact_jurisdiction');
       }
+      const pregnantGroup = groups.groups.find((item) => item.id === 'medically_needy_pregnant');
+      assert.ok(pregnantGroup, `${jurisdiction} must expose the verified pregnancy group on ${on}`);
+      assert.equal(pregnantGroup.jurisdiction, jurisdiction);
+      assert.equal(pregnantGroup.scopeCoverage, 'exact_jurisdiction');
     }
 
     const income2025 = release.resolve('medicaid.renewal.medically-needy-income-period-standard', {
@@ -163,6 +172,18 @@ test('New York and NYC medically needy rules resolve exact groups and effective 
     assert.equal(resources2025.version.value['2'], 4378100);
     assert.equal(resources2026.version.value['1'], 3303800);
     assert.equal(resources2026.version.value['2'], 4479600);
+    const pregnant2025 = release.resolve('medicaid.renewal.medically-needy-pregnant-income-period-standard', {
+      program: 'medicaid', jurisdiction, on: '2025-12-31',
+    });
+    const pregnant2026 = release.resolve('medicaid.renewal.medically-needy-pregnant-income-period-standard', {
+      program: 'medicaid', jurisdiction, on: '2026-01-01',
+    });
+    assert.equal(pregnant2025.record.jurisdiction, jurisdiction);
+    assert.equal(pregnant2026.record.jurisdiction, jurisdiction);
+    assert.equal(pregnant2025.version.value['21'], 243300);
+    assert.equal(pregnant2025.version.value['26'], 1459800);
+    assert.equal(pregnant2026.version.value['21'], 248900);
+    assert.equal(pregnant2026.version.value['26'], 1493400);
   }
 
   const under21Id = 'medicaid.renewal.non-magi-medically-needy-under-21-adc-related.ny';
@@ -238,6 +259,217 @@ test('New York and NYC medically needy rules resolve exact groups and effective 
   });
   assert.equal(nyc2026.status, 'completed');
   assert.equal(nyc2026.values[nycSsiId], true);
+
+  const pregnantId = 'medicaid.renewal.non-magi-medically-needy-pregnant.ny';
+  const pregnant2025 = {
+    medicaid_medically_needy_pregnant_eligible: true,
+    medicaid_medically_needy_household_size: 2,
+    medicaid_spenddown_coverage_period: 'outpatient_month',
+    medicaid_spenddown_budget_month_count: 1,
+    medicaid_income_spenddown_period_uses_one_effective_standard: true,
+    medicaid_net_available_income_period_cents: 243300,
+    medicaid_income_spenddown_bills_applied_cents: 0,
+  };
+  const pregnantAt2025Limit = await evaluateRuleAt(release, 'NY', '2025-12-31', pregnantId, pregnant2025);
+  assert.equal(pregnantAt2025Limit.values[pregnantId], true);
+  const pregnantOneCentOver = await evaluateRuleAt(release, 'NY', '2025-12-31', pregnantId, {
+    ...pregnant2025, medicaid_net_available_income_period_cents: 243301,
+  });
+  assert.equal(pregnantOneCentOver.values[pregnantId], false);
+  const pregnantExactSpenddown = await evaluateRuleAt(release, 'NY', '2025-12-31', pregnantId, {
+    ...pregnant2025,
+    medicaid_net_available_income_period_cents: 243301,
+    medicaid_income_spenddown_bills_applied_cents: 1,
+  });
+  assert.equal(pregnantExactSpenddown.values[pregnantId], true);
+  const pregnantSixMonthSpenddown = await evaluateRuleAt(release, 'NYC', '2025-12-31',
+    'medicaid.renewal.non-magi-medically-needy-pregnant.nyc', {
+      ...pregnant2025,
+      medicaid_spenddown_coverage_period: 'acute_inpatient_six_month',
+      medicaid_spenddown_budget_month_count: 6,
+      medicaid_net_available_income_period_cents: 1459801,
+      medicaid_income_spenddown_bills_applied_cents: 1,
+    });
+  assert.equal(pregnantSixMonthSpenddown.status, 'completed');
+  assert.equal(pregnantSixMonthSpenddown.values['medicaid.renewal.non-magi-medically-needy-pregnant.nyc'], true);
+  const pregnantAt2026Limit = await evaluateRuleAt(release, 'NYC', '2026-01-01',
+    'medicaid.renewal.non-magi-medically-needy-pregnant.nyc', {
+      ...pregnant2025,
+      medicaid_net_available_income_period_cents: 248900,
+    });
+  assert.equal(pregnantAt2026Limit.values['medicaid.renewal.non-magi-medically-needy-pregnant.nyc'], true);
+  const unsupportedPregnancyHousehold = await evaluateRuleAt(release, 'NYC', '2026-01-01',
+    'medicaid.renewal.non-magi-medically-needy-pregnant.nyc', {
+      ...pregnant2025, medicaid_medically_needy_household_size: 3,
+    });
+  assert.equal(unsupportedPregnancyHousehold.status, 'needs_attention');
+  assert.equal(unsupportedPregnancyHousehold.values, null);
+  assert.ok(!release.resolve(pregnantId, {
+    program: 'medicaid', jurisdiction: 'NY', on: '2025-12-31',
+  }).record.inputs.some((input) => /resource/i.test(input.fact)));
+});
+
+test('Medicaid MAGI renewal checks use only current exact-jurisdiction income packages', async () => {
+  const release = installedSharedRules();
+  const catalog = loadPortfolioCatalog();
+  const jurisdictionCodes = [...new Set(
+    release.list({ program: 'medicaid', limit: 10000 }).records.map((record) => record.jurisdiction),
+  )].sort();
+  assert.equal(jurisdictionCodes.length, 58);
+  const currentPackages = catalog.list().filter((pkg) =>
+    pkg.current && /medicaid$/i.test(pkg.programCode));
+  const federalFallback = currentPackages
+    .map((pkg) => catalog.get(pkg.id))
+    .find((pkg) => pkg && pkg.jurisdictionCode.toUpperCase() === 'US');
+  assert.ok(federalFallback, 'Expected a current federal Medicaid package for safe fallback checks');
+
+  const effectiveOn = '2026-12-16';
+  const readyJurisdictions = new Set();
+  let evaluatedPackages = 0;
+  for (const jurisdiction of jurisdictionCodes) {
+    const localPackages = currentPackages
+      .filter((pkg) => pkg.jurisdictionCode.toUpperCase() === jurisdiction)
+      .map((pkg) => catalog.get(pkg.id));
+    const candidates = localPackages.length ? localPackages : [federalFallback];
+    for (const pkg of candidates) {
+      const caseJurisdiction = localPackages.length ? pkg.jurisdictionCode : jurisdiction;
+      const provenance = pkg.requiredFacts
+        .filter((fact) => fact.role !== 'policy_parameter')
+        .map((fact) => ({
+          factName: fact.name,
+          value: fact.type === 'Bool' ? true
+            : fact.type === 'Int' ? Math.max(fact.minimum ?? 1, 1000)
+              : fact.defaultValue ?? 'verified',
+          sourceName: 'Current jurisdiction Medicaid case record',
+          sourceScope: 'case_record',
+          observedOn: effectiveOn,
+          verificationStatus: 'verified',
+          reliable: true,
+        }));
+      const result = await evaluateMedicaidExParteRenewal({
+        caseRow: {
+          program_code: pkg.programCode,
+          jurisdiction_code: caseJurisdiction,
+        },
+        pkg,
+        reviewInput: validateExParteReviewInput({
+          effectiveOn,
+          pathway: 'magi',
+          factProvenance: provenance,
+          unsupportedCriteria: [],
+          otherBasesConsidered: true,
+        }),
+        actor: 'all-jurisdiction-coverage-test',
+        reviewedAt: `${effectiveOn}T10:00:00.000Z`,
+        release,
+      });
+      evaluatedPackages += 1;
+      const incomeRules = pkg.rules.filter((rule) =>
+        rule.eligibilityDomain === 'income' && rule.ruleType === 'eligibility_test');
+      const currentExactPackage = pkg.current === true
+        && pkg.jurisdictionCode.toUpperCase() === caseJurisdiction.toUpperCase()
+        && pkg.traceability?.status === 'traceable'
+        && !pkg.scopeIssue
+        && !pkg.executionIssue
+        && !(pkg.manualRules?.length)
+        && incomeRules.length > 0
+        && incomeRules.every((rule) => rule.effectiveDate && rule.effectiveDate <= effectiveOn)
+        && provenance.length > 0;
+      assert.equal(
+        result.reviewOutcome,
+        currentExactPackage ? 'review_ready' : 'staff_review_required',
+        `${jurisdiction} package ${pkg.id} must not borrow another jurisdiction's criteria`,
+      );
+      assert.equal(result.automaticEligibilityDecision, false);
+      if (currentExactPackage) readyJurisdictions.add(jurisdiction);
+      else assert.equal(result.routingReason, 'unsupported_pathway_criteria');
+    }
+  }
+  assert.equal(evaluatedPackages, currentPackages.length + jurisdictionCodes.filter((code) =>
+    !currentPackages.some((pkg) => pkg.jurisdictionCode.toUpperCase() === code)).length);
+  assert.equal(readyJurisdictions.size, 33);
+
+  for (const jurisdiction of jurisdictionCodes) {
+    const medicallyNeedy = listMedicaidNonMagiRenewalGroups({
+      release,
+      jurisdiction,
+      on: effectiveOn,
+    }).groups.find((group) => group.id === 'medically_needy');
+    assert.ok(medicallyNeedy, `${jurisdiction} must retain the federal medically needy group`);
+    assert.equal(
+      medicallyNeedy.scopeCoverage,
+      jurisdiction.toUpperCase() === 'US' ? 'exact_jurisdiction' : 'inherited',
+      `${jurisdiction} must not treat an inherited medically needy rule as local`,
+    );
+  }
+
+  const alabamaPackage = currentPackages
+    .filter((pkg) => pkg.jurisdictionCode.toUpperCase() === 'AL')
+    .map((pkg) => catalog.get(pkg.id))
+    .find((pkg) => pkg.traceability?.status === 'traceable');
+  assert.ok(alabamaPackage, 'Expected an exact, traceable Alabama Medicaid package');
+  const alabamaIncomeRules = alabamaPackage.rules.filter((rule) =>
+    rule.eligibilityDomain === 'income' && rule.ruleType === 'eligibility_test');
+  const startsOn = alabamaIncomeRules.map((rule) => rule.effectiveDate).sort()[0];
+  assert.ok(startsOn);
+  const dayBefore = new Date(`${startsOn}T00:00:00.000Z`);
+  dayBefore.setUTCDate(dayBefore.getUTCDate() - 1);
+  const beforeEffectiveDate = dayBefore.toISOString().slice(0, 10);
+  const beforeBoundary = await evaluateMedicaidExParteRenewal({
+    caseRow: { program_code: alabamaPackage.programCode, jurisdiction_code: alabamaPackage.jurisdictionCode },
+    pkg: alabamaPackage,
+    reviewInput: validateExParteReviewInput({
+      effectiveOn: beforeEffectiveDate,
+      pathway: 'magi',
+      factProvenance: alabamaPackage.requiredFacts
+        .filter((fact) => fact.role !== 'policy_parameter')
+        .map((fact) => ({
+          factName: fact.name,
+          value: fact.type === 'Bool' ? true
+            : fact.type === 'Int' ? Math.max(fact.minimum ?? 1, 1000)
+              : fact.defaultValue ?? 'verified',
+          sourceName: 'Current Alabama Medicaid case record',
+          sourceScope: 'case_record',
+          observedOn: beforeEffectiveDate,
+          verificationStatus: 'verified',
+          reliable: true,
+        })),
+      unsupportedCriteria: [],
+      otherBasesConsidered: true,
+    }),
+    actor: 'effective-date-boundary-test',
+    reviewedAt: `${beforeEffectiveDate}T10:00:00.000Z`,
+    release,
+  });
+  assert.equal(beforeBoundary.reviewOutcome, 'staff_review_required');
+  assert.equal(beforeBoundary.routingReason, 'unsupported_pathway_criteria');
+
+  const unresolvedNonMagi = validateExParteReviewInput({
+    effectiveOn,
+    pathway: 'non_magi',
+    coverageGroup: 'medically_needy',
+    factProvenance: [{
+      factName: 'medicaid_medically_needy_eligible',
+      value: true,
+      sourceName: 'Current agency Medicaid record',
+      sourceScope: 'agency_authorized_source',
+      observedOn: effectiveOn,
+      verificationStatus: 'verified',
+      reliable: true,
+    }],
+    unsupportedCriteria: [],
+    otherBasesConsidered: true,
+  });
+  const unresolvedResult = await evaluateMedicaidExParteRenewal({
+    caseRow: { program_code: 'AK_MEDICAID', jurisdiction_code: 'AK' },
+    pkg: federalFallback,
+    reviewInput: unresolvedNonMagi,
+    actor: 'all-jurisdiction-coverage-test',
+    reviewedAt: `${effectiveOn}T10:00:00.000Z`,
+    release,
+  });
+  assert.equal(unresolvedResult.reviewOutcome, 'staff_review_required');
+  assert.equal(unresolvedResult.routingReason, 'unsupported_pathway_criteria');
 });
 
 async function setupMedicaidCase(call, pkg, facts, policyDate = '2026-12-08', as = undefined) {
@@ -277,6 +509,9 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
     pkg.current && pkg.programCode === 'MEDICAID' && pkg.jurisdictionCode === 'us'
     && pkg.rules.some((rule) => rule.id === 'fr_fed_medicaid_ex_parte_dual_condition'));
   assert.ok(medicaidPkg, 'Expected current US MEDICAID package in catalog');
+  const magiPkg = catalog.json.packages.find((pkg) =>
+    pkg.current && pkg.programCode === 'al_medicaid' && pkg.jurisdictionCode === 'al');
+  assert.ok(magiPkg, 'Expected current Alabama Medicaid income package in catalog');
   const snapPkg = catalog.json.packages.find((pkg) =>
     pkg.current && pkg.programCode === 'SNAP');
   assert.ok(snapPkg, 'Expected current SNAP package in catalog');
@@ -298,17 +533,38 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
       baseMedicaidFacts[fact.name] = fact.defaultValue ?? 'verified';
     }
   }
+  const baseMagiFacts = {};
+  for (const fact of magiPkg.requiredFacts) {
+    if (fact.type === 'Bool') {
+      baseMagiFacts[fact.name] = true;
+    } else if (fact.type === 'Int') {
+      baseMagiFacts[fact.name] = Math.max(fact.minimum ?? 1, 1000);
+    } else {
+      baseMagiFacts[fact.name] = fact.defaultValue ?? 'verified';
+    }
+  }
 
   // 1. MAGI case with sufficient verified case-scoped provenance -> review_ready, NO automatic decision
-  const magiCase = await setupMedicaidCase(call, medicaidPkg, baseMedicaidFacts);
+  const magiCase = await setupMedicaidCase(call, magiPkg, baseMagiFacts);
+  const magiProvenance = magiPkg.requiredFacts
+    .filter((fact) => fact.role !== 'policy_parameter')
+    .map((fact) => ({
+      factName: fact.name,
+      value: baseMagiFacts[fact.name],
+      sourceName: 'Current Medicaid case record',
+      sourceScope: 'case_record',
+      observedOn: '2026-12-08',
+      verificationStatus: 'verified',
+      reliable: true,
+    }));
   const installedRelease = await medicaidRenewalRuleStore.loadRelease();
   const renewalGroups = await call(
     `/api/program-cases/${magiCase.id}/ex-parte-renewal-groups?on=2026-12-08`,
   );
   assert.equal(renewalGroups.status, 200, JSON.stringify(renewalGroups.json));
-  assert.equal(renewalGroups.json.scope.jurisdiction, 'us');
+  assert.equal(renewalGroups.json.scope.jurisdiction, 'al');
   assert.deepEqual(renewalGroups.json.groups.map((group) => group.id).sort(), ['medically_needy', 'ssi']);
-  assert.ok(renewalGroups.json.groups.every((group) => group.scopeCoverage === 'exact_jurisdiction'));
+  assert.ok(renewalGroups.json.groups.every((group) => group.scopeCoverage === 'inherited'));
   for (const jurisdiction of ['PA', 'NY', 'NYC']) {
     const localGroups = listMedicaidNonMagiRenewalGroups({
       release: installedRelease,
@@ -332,6 +588,7 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
     } else if (jurisdiction === 'NY') {
       assert.deepEqual(localGroups.groups.map((group) => group.id).sort(), [
         'medically_needy',
+        'medically_needy_pregnant',
         'medically_needy_ssi_related',
         'medically_needy_under_21_adc_related',
         'nursing_facility',
@@ -347,6 +604,7 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
     } else {
       assert.deepEqual(localGroups.groups.map((group) => group.id).sort(), [
         'medically_needy',
+        'medically_needy_pregnant',
         'medically_needy_ssi_related',
         'medically_needy_under_21_adc_related',
         'nursing_facility',
@@ -355,7 +613,8 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
         'ssi',
       ]);
       assert.ok(localGroups.groups.filter((group) =>
-        ['medically_needy_ssi_related', 'medically_needy_under_21_adc_related'].includes(group.id))
+        ['medically_needy_ssi_related', 'medically_needy_under_21_adc_related',
+          'medically_needy_pregnant'].includes(group.id))
         .every((group) => group.scopeCoverage === 'exact_jurisdiction'));
       assert.ok(!localGroups.groups.some((group) => group.id === 'pa_mno_tj'));
       assert.ok(localGroups.groups.filter((group) =>
@@ -412,30 +671,105 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
   const unencodedNewYorkGroupInput = validateExParteReviewInput({
     effectiveOn: '2026-12-08',
     pathway: 'non_magi',
-    coverageGroup: 'medically_needy_pregnant',
+    coverageGroup: 'medically_needy_essential_spouse',
     factProvenance: [],
     unsupportedCriteria: [],
     otherBasesConsidered: true,
   });
-  const unencodedNewYorkGroup = await evaluateMedicaidExParteRenewal({
-    caseRow: { program_code: 'MEDICAID', jurisdiction_code: 'NYC' },
-    pkg: medicaidPkg,
-    reviewInput: unencodedNewYorkGroupInput,
-    actor: 'jurisdiction-scope-test',
-    reviewedAt: '2026-12-08T10:00:00.000Z',
-    release: installedRelease,
-  });
-  assert.equal(unencodedNewYorkGroup.reviewOutcome, 'staff_review_required');
-  assert.equal(unencodedNewYorkGroup.routingReason, 'unsupported_pathway_criteria');
-  assert.equal(unencodedNewYorkGroup.automaticEligibilityDecision, false);
-  assert.match(unencodedNewYorkGroup.missingInformation.map((item) => item.item).join(' '), /no encoded renewal rule/i);
+  for (const jurisdiction of ['NY', 'NYC']) {
+    const unencodedNewYorkGroup = await evaluateMedicaidExParteRenewal({
+      caseRow: { program_code: 'MEDICAID', jurisdiction_code: jurisdiction },
+      pkg: medicaidPkg,
+      reviewInput: unencodedNewYorkGroupInput,
+      actor: 'jurisdiction-scope-test',
+      reviewedAt: '2026-12-08T10:00:00.000Z',
+      release: installedRelease,
+    });
+    assert.equal(unencodedNewYorkGroup.reviewOutcome, 'staff_review_required');
+    assert.equal(unencodedNewYorkGroup.routingReason, 'unsupported_pathway_criteria');
+    assert.equal(unencodedNewYorkGroup.automaticEligibilityDecision, false);
+    assert.match(unencodedNewYorkGroup.missingInformation.map((item) => item.item).join(' '), /no encoded renewal rule/i);
+
+    const preEffectivePregnancyInput = validateExParteReviewInput({
+      effectiveOn: '2024-12-31',
+      pathway: 'non_magi',
+      coverageGroup: 'medically_needy_pregnant',
+      factProvenance: [],
+      unsupportedCriteria: [],
+      otherBasesConsidered: true,
+    });
+    const preEffectivePregnancy = await evaluateMedicaidExParteRenewal({
+      caseRow: { program_code: 'MEDICAID', jurisdiction_code: jurisdiction },
+      pkg: medicaidPkg,
+      reviewInput: preEffectivePregnancyInput,
+      actor: 'jurisdiction-scope-test',
+      reviewedAt: '2026-12-08T10:00:00.000Z',
+      release: installedRelease,
+    });
+    assert.equal(preEffectivePregnancy.reviewOutcome, 'staff_review_required');
+    assert.equal(preEffectivePregnancy.routingReason, 'unsupported_pathway_criteria');
+  }
+
+  for (const { jurisdiction, effectiveOn, monthlyLimit, expectedRuleId } of [
+    {
+      jurisdiction: 'NY',
+      effectiveOn: '2025-12-31',
+      monthlyLimit: 243300,
+      expectedRuleId: 'medicaid.renewal.non-magi-medically-needy-pregnant.ny',
+    },
+    {
+      jurisdiction: 'NYC',
+      effectiveOn: '2026-01-01',
+      monthlyLimit: 248900,
+      expectedRuleId: 'medicaid.renewal.non-magi-medically-needy-pregnant.nyc',
+    },
+  ]) {
+    const pregnantProvenance = [
+      ['medicaid_medically_needy_pregnant_eligible', true],
+      ['medicaid_medically_needy_household_size', 2],
+      ['medicaid_spenddown_coverage_period', 'outpatient_month'],
+      ['medicaid_spenddown_budget_month_count', 1],
+      ['medicaid_income_spenddown_period_uses_one_effective_standard', true],
+      ['medicaid_net_available_income_period_cents', monthlyLimit],
+      ['medicaid_income_spenddown_bills_applied_cents', 0],
+    ].map(([factName, value]) => ({
+      factName,
+      value,
+      sourceName: 'Current state Medicaid eligibility record',
+      sourceScope: 'agency_authorized_source',
+      observedOn: effectiveOn,
+      verificationStatus: 'verified',
+      reliable: true,
+    }));
+    const pregnantRenewal = await evaluateMedicaidExParteRenewal({
+      caseRow: { program_code: 'MEDICAID', jurisdiction_code: jurisdiction },
+      pkg: medicaidPkg,
+      reviewInput: validateExParteReviewInput({
+        effectiveOn,
+        pathway: 'non_magi',
+        coverageGroup: 'medically_needy_pregnant',
+        factProvenance: pregnantProvenance,
+        unsupportedCriteria: [],
+        otherBasesConsidered: true,
+      }),
+      actor: 'jurisdiction-scope-test',
+      reviewedAt: '2026-12-08T10:00:00.000Z',
+      release: installedRelease,
+    });
+    assert.equal(pregnantRenewal.reviewOutcome, 'review_ready');
+    assert.equal(pregnantRenewal.ruleCheck.scope.jurisdiction, jurisdiction);
+    assert.equal(pregnantRenewal.scopeCoverage, 'exact_jurisdiction');
+    assert.equal(pregnantRenewal.ruleCheck.applicableRules[1].ruleId, expectedRuleId);
+    assert.equal(pregnantRenewal.ruleCheck.applicableRules[1].sufficient, true);
+    assert.equal(pregnantRenewal.automaticEligibilityDecision, false);
+  }
 
   const magiExParte = await call(`/api/program-cases/${magiCase.id}/ex-parte-renewals`, {
     method: 'POST',
     body: {
       effectiveOn: '2026-12-08',
       pathway: 'magi',
-      factProvenance: fullProvenance,
+      factProvenance: magiProvenance,
       unsupportedCriteria: [],
       otherBasesConsidered: true,
       summary: 'All required MAGI facts verified from current case record.',
@@ -655,8 +989,8 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
   assert.equal(failedSsiRule.automaticEligibilityDecision, false);
 
   // 4. Conflicting/stale facts -> focused request -> resident response -> staff reruns ex parte check
-  const conflictCase = await setupMedicaidCase(call, medicaidPkg, baseMedicaidFacts, '2026-12-08', refreshedAdminCookie);
-  const conflictProvenance = fullProvenance.map((entry, idx) =>
+  const conflictCase = await setupMedicaidCase(call, magiPkg, baseMagiFacts, '2026-12-08', refreshedAdminCookie);
+  const conflictProvenance = magiProvenance.map((entry, idx) =>
     idx === 0
       ? { ...entry, verificationStatus: 'conflicting', reliable: false, sourceName: 'Agency-authorized wage match', sourceScope: 'agency_authorized_source' }
       : entry);
@@ -715,7 +1049,7 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
   const residentExParteAttempt = await call(`/api/program-cases/${conflictCase.id}/ex-parte-renewals`, {
     method: 'POST',
     as: personCookie,
-    body: { effectiveOn: '2026-12-08', pathway: 'magi', factProvenance: fullProvenance },
+    body: { effectiveOn: '2026-12-08', pathway: 'magi', factProvenance: magiProvenance },
   });
   assert.equal(residentExParteAttempt.status, 401);
 
@@ -766,7 +1100,7 @@ test('Medicaid ex parte renewals handle MAGI, non-MAGI, exceptions, notices, rep
         version: resubmitted.json.version,
         effectiveOn: '2026-12-08',
         pathway: 'magi',
-        factProvenance: fullProvenance,
+        factProvenance: magiProvenance,
         unsupportedCriteria: [],
         otherBasesConsidered: true,
         summary: 'Conflict resolved after focused resident response.',

@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-medically-needy-pregnant.nyc",
+  "title": "Check New York City pregnant medically needy criteria",
+  "statement": "The NYC pregnant medically needy group uses the effective statewide household-size-two Medicaid income level, has no resource test, and requires applicable income spenddown.",
+  "program": "medicaid",
+  "agency": "New York City Human Resources Administration",
+  "jurisdiction": "NYC",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "medicaid_medically_needy_pregnant_eligible", "unit": "bool" },
+    { "fact": "medicaid_medically_needy_household_size", "unit": "count" },
+    { "fact": "medicaid_spenddown_coverage_period", "unit": "code" },
+    { "fact": "medicaid_spenddown_budget_month_count", "unit": "count" },
+    { "fact": "medicaid_income_spenddown_period_uses_one_effective_standard", "unit": "bool" },
+    { "fact": "medicaid_net_available_income_period_cents", "unit": "cents" },
+    { "fact": "medicaid_income_spenddown_bills_applied_cents", "unit": "cents" }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "medicaid.renewal.non-magi-medically-needy-pregnant.ny",
+    "reason": "NYC HRA applies the statewide Medicaid pregnancy standards and publishes the local 2026 pregnancy income and resource categories."
+  },
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "medically_needy_pregnant",
+    "coverageGroupLabel": "Medically needy: pregnant",
+    "factLabels": {
+      "medicaid_medically_needy_pregnant_eligible": "Verified current eligibility in the pregnant medically needy group",
+      "medicaid_medically_needy_household_size": "Pregnant medically needy household size (exactly two for this encoded scope)",
+      "medicaid_spenddown_coverage_period": "State-recorded spenddown coverage period",
+      "medicaid_spenddown_budget_month_count": "Number of months in the income budget period",
+      "medicaid_income_spenddown_period_uses_one_effective_standard": "Budget period uses one effective income standard throughout",
+      "medicaid_net_available_income_period_cents": "Verified net available income for the complete budget period, in cents",
+      "medicaid_income_spenddown_bills_applied_cents": "Eligible medical bills applied to income spenddown, in cents"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2025-01-01", "to": "2025-12-31" },
+      "status": "active",
+      "logic": { "expr": { "ref": "medicaid.renewal.non-magi-medically-needy-pregnant.ny" } },
+      "legal_basis": [
+        {
+          "citation": "New York State Department of Health GIS 25 MA/03, Attachment 1, Pregnant Consumers",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/25ma03_att1.pdf",
+          "quote": "| Pregnant Consumers | 223% FPL | N/A | 3,931 | No Resource Test | A woman determined eligible for Medicaid for any time during her pregnancy remains eligible for Medicaid coverage until the last day of the month in which the 60th day from the date the pregnancy ends occurs, regardless of any change in income or household size composition. If the income is above 223% FPL the A/R must spenddown to the Medicaid Income level. The baby will have guaranteed eligibility for one year.",
+          "quote_sha256": "295279c34f0b487fbc1217fd79abab3c8512271d944455baddd6aa2659f292b1"
+        },
+        {
+          "citation": "18 NYCRR § 360-3.3(b)(4)",
+          "role": "sets",
+          "url": "https://regs.health.ny.gov/content/section-360-33-who-eligible-ma",
+          "quote": "An applicant/recipient is medically needy if his/her net available income and resources do not meet the cost of necessary medical care and services available under the MA program, as determined in accordance with Subpart 360-4 of this Part, and he/she is: (4) a pregnant woman.",
+          "quote_sha256": "84bda5f1605e789428650edaa2f6d4ee83ff8b63bf70f564b525a67b2b286627"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "Verified against New York State Department of Health statewide standards and New York regulation", "verified_at": "2026-12-16" },
+      "change": { "by": "New York medically needy rule integration", "at": "2026-12-16", "reason": "Adds the 2025 statewide pregnancy rule as an exact NYC local Medicaid group." },
+      "title": "2025 New York City pregnant medically needy renewal",
+      "notes": "The statewide Medicaid criteria apply in NYC. This check covers only a verified non-MAGI medically needy pregnancy case and a two-person household; it does not replace the pregnancy MAGI pathway."
+    },
+    {
+      "effective": { "from": "2026-01-01" },
+      "status": "active",
+      "logic": { "expr": { "ref": "medicaid.renewal.non-magi-medically-needy-pregnant.ny" } },
+      "legal_basis": [
+        {
+          "citation": "New York State Department of Health GIS 26 MA/05, Attachment 1, Pregnant Consumers",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma05_att1.pdf",
+          "quote": "| Pregnant Consumers | 223% FPL | N/A | 4,022 | No Resource Test | A woman determined eligible for Medicaid for any time during her pregnancy remains eligible for Medicaid coverage until the last day of the month in which the 60th day from the date the pregnancy ends occurs, regardless of any change in income or household size composition. If the income is above 223% FPL the A/R must spenddown to the Medicaid Income level. The baby will have guaranteed eligibility for one year.",
+          "quote_sha256": "898c4de7938c92d27da3fb2ef3c8de46a998b747131e10ded5ab912d3dcba00c"
+        },
+        {
+          "citation": "New York City Medicaid income eligibility levels, effective January 2026",
+          "role": "explains",
+          "url": "https://www.nyc.gov/assets/ochia/downloads/pdf/all_populations_medicaid.pdf",
+          "quote": "|  | Adults under 65; parents/caretakers; and 19 &amp; 20 year olds living alone ≤138% FPL | Children age 1-18 ≤154% FPL | 19 &amp; 20 year olds living with parents ≤155% FPL | Infants under 1 year old; Pregnant women; &amp; Family Planning Benefit Program <223%FPL | Individuals who are Age 65 or older, Blind or Disabled | Resource Level (Individuals who are Blind, Disabled or Age 65+ ONLY) |",
+          "quote_sha256": "00103fa53af2e791b9fe047e81bb0529a0c9fdfffa0e39c839cfb7346a101833"
+        },
+        {
+          "citation": "18 NYCRR § 360-3.3(b)(4)",
+          "role": "sets",
+          "url": "https://regs.health.ny.gov/content/section-360-33-who-eligible-ma",
+          "quote": "An applicant/recipient is medically needy if his/her net available income and resources do not meet the cost of necessary medical care and services available under the MA program, as determined in accordance with Subpart 360-4 of this Part, and he/she is: (4) a pregnant woman.",
+          "quote_sha256": "84bda5f1605e789428650edaa2f6d4ee83ff8b63bf70f564b525a67b2b286627"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "Verified against New York State Department of Health, New York City HRA, and New York regulation", "verified_at": "2026-12-16" },
+      "change": { "by": "New York medically needy rule integration", "at": "2026-12-16", "reason": "Adds exact NYC pregnancy category evidence from HRA while retaining statewide spenddown rules." },
+      "title": "2026 New York City pregnant medically needy renewal",
+      "notes": "The statewide Medicaid income and spenddown criteria apply in NYC; HRA independently confirms the 2026 pregnancy category and resource boundary. This check covers only a verified non-MAGI medically needy pregnancy case and a two-person household."
+    }
+  ],
+  "origin": [
+    { "repository": "New York State Department of Health", "path": "GIS 25 MA/03 and GIS 26 MA/05; 18 NYCRR §§ 360-3.3 and 360-4.8", "locator": "Statewide pregnant medically needy standards" },
+    { "repository": "New York City Human Resources Administration", "path": "Medicaid income eligibility levels", "locator": "2026 pregnancy and resource categories" }
+  ]
+}

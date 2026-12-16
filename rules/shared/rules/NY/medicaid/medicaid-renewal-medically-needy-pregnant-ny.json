@@ -1,0 +1,187 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-medically-needy-pregnant.ny",
+  "title": "Check New York pregnant medically needy criteria",
+  "statement": "The New York pregnant medically needy group uses the effective household-size-two Medicaid income level, has no resource test, and requires applicable income spenddown.",
+  "program": "medicaid",
+  "agency": "New York State Department of Health",
+  "jurisdiction": "NY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "medicaid_medically_needy_pregnant_eligible", "unit": "bool" },
+    { "fact": "medicaid_medically_needy_household_size", "unit": "count" },
+    { "fact": "medicaid_spenddown_coverage_period", "unit": "code" },
+    { "fact": "medicaid_spenddown_budget_month_count", "unit": "count" },
+    { "fact": "medicaid_income_spenddown_period_uses_one_effective_standard", "unit": "bool" },
+    { "fact": "medicaid_net_available_income_period_cents", "unit": "cents" },
+    { "fact": "medicaid_income_spenddown_bills_applied_cents", "unit": "cents" }
+  ],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "medically_needy_pregnant",
+    "coverageGroupLabel": "Medically needy: pregnant",
+    "factLabels": {
+      "medicaid_medically_needy_pregnant_eligible": "Verified current eligibility in the pregnant medically needy group",
+      "medicaid_medically_needy_household_size": "Pregnant medically needy household size (exactly two for this encoded scope)",
+      "medicaid_spenddown_coverage_period": "State-recorded spenddown coverage period",
+      "medicaid_spenddown_budget_month_count": "Number of months in the income budget period",
+      "medicaid_income_spenddown_period_uses_one_effective_standard": "Budget period uses one effective income standard throughout",
+      "medicaid_net_available_income_period_cents": "Verified net available income for the complete budget period, in cents",
+      "medicaid_income_spenddown_bills_applied_cents": "Eligible medical bills applied to income spenddown, in cents"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2025-01-01", "to": "2025-12-31" },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            { "fact": "medicaid_medically_needy_pregnant_eligible" },
+            { "op": "eq", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 2] },
+            { "op": "ge", "args": [{ "fact": "medicaid_net_available_income_period_cents" }, 0] },
+            { "op": "ge", "args": [{ "fact": "medicaid_income_spenddown_bills_applied_cents" }, 0] },
+            { "fact": "medicaid_income_spenddown_period_uses_one_effective_standard" },
+            {
+              "op": "or",
+              "args": [
+                { "op": "and", "args": [
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_coverage_period" }, "outpatient_month"] },
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_budget_month_count" }, 1] }
+                ] },
+                { "op": "and", "args": [
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_coverage_period" }, "acute_inpatient_six_month"] },
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_budget_month_count" }, 6] }
+                ] }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                { "op": "le", "args": [
+                  { "fact": "medicaid_net_available_income_period_cents" },
+                  { "op": "lookup", "table": "medicaid.renewal.medically-needy-pregnant-income-period-standard",
+                    "key": { "op": "add", "args": [
+                      { "op": "mul", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 10] },
+                      { "fact": "medicaid_spenddown_budget_month_count" }
+                    ] } }
+                ] },
+                { "op": "ge", "args": [
+                  { "fact": "medicaid_income_spenddown_bills_applied_cents" },
+                  { "op": "sub", "args": [
+                    { "fact": "medicaid_net_available_income_period_cents" },
+                    { "op": "lookup", "table": "medicaid.renewal.medically-needy-income-period-standard",
+                      "key": { "op": "add", "args": [
+                        { "op": "mul", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 10] },
+                        { "fact": "medicaid_spenddown_budget_month_count" }
+                      ] } }
+                  ] }
+                ] }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New York State Department of Health GIS 25 MA/03, Attachment 1, Pregnant Consumers",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/25ma03_att1.pdf",
+          "quote": "| Pregnant Consumers | 223% FPL | N/A | 3,931 | No Resource Test | A woman determined eligible for Medicaid for any time during her pregnancy remains eligible for Medicaid coverage until the last day of the month in which the 60th day from the date the pregnancy ends occurs, regardless of any change in income or household size composition. If the income is above 223% FPL the A/R must spenddown to the Medicaid Income level. The baby will have guaranteed eligibility for one year.",
+          "quote_sha256": "295279c34f0b487fbc1217fd79abab3c8512271d944455baddd6aa2659f292b1"
+        },
+        {
+          "citation": "18 NYCRR § 360-3.3(b)(4)",
+          "role": "sets",
+          "url": "https://regs.health.ny.gov/content/section-360-33-who-eligible-ma",
+          "quote": "An applicant/recipient is medically needy if his/her net available income and resources do not meet the cost of necessary medical care and services available under the MA program, as determined in accordance with Subpart 360-4 of this Part, and he/she is: (4) a pregnant woman.",
+          "quote_sha256": "84bda5f1605e789428650edaa2f6d4ee83ff8b63bf70f564b525a67b2b286627"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "Verified against New York State Department of Health and New York regulation", "verified_at": "2026-12-16" },
+      "change": { "by": "New York medically needy rule integration", "at": "2026-12-16", "reason": "Adds an effective-dated New York pregnant medically needy group with a verified no-resource rule and spenddown pathway." },
+      "title": "2025 New York pregnant medically needy renewal",
+      "notes": "This applies only to the verified non-MAGI medically needy pregnancy group and two-person household scope. It does not replace the pregnancy MAGI pathway. Other household sizes and unresolved pregnancy eligibility remain for staff review."
+    },
+    {
+      "effective": { "from": "2026-01-01" },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            { "fact": "medicaid_medically_needy_pregnant_eligible" },
+            { "op": "eq", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 2] },
+            { "op": "ge", "args": [{ "fact": "medicaid_net_available_income_period_cents" }, 0] },
+            { "op": "ge", "args": [{ "fact": "medicaid_income_spenddown_bills_applied_cents" }, 0] },
+            { "fact": "medicaid_income_spenddown_period_uses_one_effective_standard" },
+            {
+              "op": "or",
+              "args": [
+                { "op": "and", "args": [
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_coverage_period" }, "outpatient_month"] },
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_budget_month_count" }, 1] }
+                ] },
+                { "op": "and", "args": [
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_coverage_period" }, "acute_inpatient_six_month"] },
+                  { "op": "eq", "args": [{ "fact": "medicaid_spenddown_budget_month_count" }, 6] }
+                ] }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                { "op": "le", "args": [
+                  { "fact": "medicaid_net_available_income_period_cents" },
+                  { "op": "lookup", "table": "medicaid.renewal.medically-needy-pregnant-income-period-standard",
+                    "key": { "op": "add", "args": [
+                      { "op": "mul", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 10] },
+                      { "fact": "medicaid_spenddown_budget_month_count" }
+                    ] } }
+                ] },
+                { "op": "ge", "args": [
+                  { "fact": "medicaid_income_spenddown_bills_applied_cents" },
+                  { "op": "sub", "args": [
+                    { "fact": "medicaid_net_available_income_period_cents" },
+                    { "op": "lookup", "table": "medicaid.renewal.medically-needy-income-period-standard",
+                      "key": { "op": "add", "args": [
+                        { "op": "mul", "args": [{ "fact": "medicaid_medically_needy_household_size" }, 10] },
+                        { "fact": "medicaid_spenddown_budget_month_count" }
+                      ] } }
+                  ] }
+                ] }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "New York State Department of Health GIS 26 MA/05, Attachment 1, Pregnant Consumers",
+          "role": "sets",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma05_att1.pdf",
+          "quote": "| Pregnant Consumers | 223% FPL | N/A | 4,022 | No Resource Test | A woman determined eligible for Medicaid for any time during her pregnancy remains eligible for Medicaid coverage until the last day of the month in which the 60th day from the date the pregnancy ends occurs, regardless of any change in income or household size composition. If the income is above 223% FPL the A/R must spenddown to the Medicaid Income level. The baby will have guaranteed eligibility for one year.",
+          "quote_sha256": "898c4de7938c92d27da3fb2ef3c8de46a998b747131e10ded5ab912d3dcba00c"
+        },
+        {
+          "citation": "18 NYCRR § 360-3.3(b)(4)",
+          "role": "sets",
+          "url": "https://regs.health.ny.gov/content/section-360-33-who-eligible-ma",
+          "quote": "An applicant/recipient is medically needy if his/her net available income and resources do not meet the cost of necessary medical care and services available under the MA program, as determined in accordance with Subpart 360-4 of this Part, and he/she is: (4) a pregnant woman.",
+          "quote_sha256": "84bda5f1605e789428650edaa2f6d4ee83ff8b63bf70f564b525a67b2b286627"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "Verified against New York State Department of Health and New York regulation", "verified_at": "2026-12-16" },
+      "change": { "by": "New York medically needy rule integration", "at": "2026-12-16", "reason": "Updates the pregnancy category evidence to the 2026 standards effective January 1, 2026." },
+      "title": "2026 New York pregnant medically needy renewal",
+      "notes": "This applies only to the verified non-MAGI medically needy pregnancy group and two-person household scope. It does not replace the pregnancy MAGI pathway. Other household sizes and unresolved pregnancy eligibility remain for staff review."
+    }
+  ],
+  "origin": [
+    { "repository": "New York State Department of Health", "path": "GIS 25 MA/03 and GIS 26 MA/05", "locator": "Pregnant consumers income, resources, and effective-date rules" },
+    { "repository": "New York State Department of Health", "path": "18 NYCRR § 360-3.3", "locator": "Medically needy eligibility group" }
+  ]
+}
