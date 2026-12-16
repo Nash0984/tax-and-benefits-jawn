@@ -9,6 +9,45 @@ const DATABASE_POOL_OPTIONS = Object.freeze({
   allowExitOnIdle: false,
 });
 
+export function buildPostgresPoolConfig({
+  connectionString = process.env.NEON_DATABASE_URL ?? process.env.DATABASE_URL,
+  cloudSqlInstance = process.env.CLOUD_SQL_INSTANCE,
+  database = process.env.PGDATABASE,
+  user = process.env.PGUSER,
+  password = process.env.PGPASSWORD,
+  max = Number(process.env.PGPOOL_MAX ?? DATABASE_POOL_OPTIONS.max),
+  sslMode = process.env.DATABASE_SSL_MODE,
+} = {}) {
+  const poolMax = Number.isInteger(max) && max >= 1 && max <= 50 ? max : DATABASE_POOL_OPTIONS.max;
+  if (typeof connectionString === 'string' && connectionString.trim().length > 0) {
+    const config = {
+      ...DATABASE_POOL_OPTIONS,
+      max: poolMax,
+      connectionString: normalizeConnectionString(connectionString.trim()),
+    };
+    if (sslMode === 'require') {
+      config.ssl = { rejectUnauthorized: true };
+    }
+    return config;
+  }
+
+  if (typeof cloudSqlInstance === 'string' && cloudSqlInstance.trim().length > 0) {
+    if (!database || !user) {
+      throw new Error('PGDATABASE and PGUSER must be configured when using CLOUD_SQL_INSTANCE.');
+    }
+    return {
+      ...DATABASE_POOL_OPTIONS,
+      max: poolMax,
+      host: `/cloudsql/${cloudSqlInstance.trim()}`,
+      database,
+      user,
+      password,
+    };
+  }
+
+  throw new Error('DATABASE_URL, NEON_DATABASE_URL, or CLOUD_SQL_INSTANCE must be configured.');
+}
+
 function normalizeConnectionString(raw) {
   try {
     const parsed = new URL(raw);
@@ -27,23 +66,32 @@ export function isPostgresPool(candidate) {
 }
 
 export function createPostgresPool({
-  connectionString = process.env.NEON_DATABASE_URL,
+  connectionString = process.env.NEON_DATABASE_URL ?? process.env.DATABASE_URL,
+  cloudSqlInstance = process.env.CLOUD_SQL_INSTANCE,
+  database = process.env.PGDATABASE,
+  user = process.env.PGUSER,
+  password = process.env.PGPASSWORD,
+  max = Number(process.env.PGPOOL_MAX ?? DATABASE_POOL_OPTIONS.max),
+  sslMode = process.env.DATABASE_SSL_MODE,
   onPoolError = (error) => {
     console.error(JSON.stringify({
+      severity: 'ERROR',
       level: 'error',
       event: 'database.pool_error',
       code: typeof error?.code === 'string' ? error.code : 'unexpected',
     }));
   },
 } = {}) {
-  if (typeof connectionString !== 'string' || connectionString.length === 0) {
-    throw new Error('NEON_DATABASE_URL must be configured.');
-  }
-
-  const pool = new Pool({
-    connectionString: normalizeConnectionString(connectionString),
-    ...DATABASE_POOL_OPTIONS,
+  const config = buildPostgresPoolConfig({
+    connectionString,
+    cloudSqlInstance,
+    database,
+    user,
+    password,
+    max,
+    sslMode,
   });
+  const pool = new Pool(config);
   pool.on('error', onPoolError);
   return pool;
 }

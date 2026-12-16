@@ -111,6 +111,18 @@
       "extensions": [".yml", ".yaml"],
       "validator": "yaml",
       "format": "YAML parser validation; GitHub Actions semantics remain subject to CI execution."
+    },
+    {
+      "id": "terraform",
+      "extensions": [".tf", ".tfvars", ".example"],
+      "validator": "text",
+      "format": "Terraform HCL and example variable templates; UTF-8 text without committed secrets."
+    },
+    {
+      "id": "container",
+      "paths": ["Dockerfile", ".dockerignore"],
+      "validator": "text",
+      "format": "Container build definition and ignore rules; UTF-8 text."
     }
   ],
   "purposes": [
@@ -170,8 +182,8 @@
     },
     {
       "id": "configuration",
-      "prefixes": ["config/", ".github/"],
-      "paths": [".claude/settings.json"],
+      "prefixes": ["config/", ".github/", "infra/"],
+      "paths": [".claude/settings.json", "Dockerfile", ".dockerignore"],
       "responsibility": "Repository owner reviews configuration and CI; contributors maintain schemas.",
       "validation": "Type parser, standards tests and repository metadata tests."
     },

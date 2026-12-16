@@ -42,7 +42,14 @@ function sendJson(response, status, body, requestId) {
  * Ordinary tenant selection never trusts a path, query, body, or forwarding header.
  * Platform-owner casework is checked separately inside the selected dispatcher.
  */
-export function createAgencyRouter({ tenants, aliases = {}, healthCheck, neutralHostnames = [], entryServer = null }) {
+export function createAgencyRouter({
+  tenants,
+  aliases = {},
+  healthCheck,
+  neutralHostnames = [],
+  entryServer = null,
+  allowUnconfiguredHealthProbes = Boolean(process.env.K_SERVICE),
+}) {
   if (!Array.isArray(tenants)) throw new TypeError('Agency servers must be provided as a list.');
   const byAgencyId = new Map();
   const byHostname = new Map();
@@ -78,6 +85,21 @@ export function createAgencyRouter({ tenants, aliases = {}, healthCheck, neutral
     const tenant = hostname ? byHostname.get(hostname) : null;
     const neutral = neutralHostnames.includes(hostname) || isLoopbackHostname(hostname) && !tenant;
     const requestId = randomUUID();
+    const isHealthProbe = (request.method === 'GET' || request.method === 'HEAD')
+      && (request.url === '/healthz' || request.url === '/readyz');
+    if (isHealthProbe && (tenant || neutral || allowUnconfiguredHealthProbes)) {
+      (async () => {
+        try {
+          if (tenant) tenant.db.prepare('SELECT 1 AS healthy').get();
+          await healthCheck?.();
+          sendJson(response, 200, { status: request.url === '/readyz' ? 'ready' : 'ok', requestId }, requestId);
+        } catch {
+          sendJson(response, 503, { status: request.url === '/readyz' ? 'not_ready' : 'unavailable', requestId }, requestId);
+        }
+      })();
+      return;
+    }
+
     if (!tenant && !neutral) {
       sendJson(response, 421, {
         error: 'agency_host_not_configured',
@@ -85,19 +107,6 @@ export function createAgencyRouter({ tenants, aliases = {}, healthCheck, neutral
         nextStep: 'Return to the home page to choose an agency, or ask the platform owner to verify the agency hostname and configure ingress.',
         requestId,
       }, requestId);
-      return;
-    }
-
-    if ((request.method === 'GET' || request.method === 'HEAD') && request.url === '/healthz') {
-      (async () => {
-        try {
-          if (tenant) tenant.db.prepare('SELECT 1 AS healthy').get();
-          await healthCheck?.();
-          sendJson(response, 200, { status: 'ok', requestId }, requestId);
-        } catch {
-          sendJson(response, 503, { status: 'unavailable', requestId }, requestId);
-        }
-      })();
       return;
     }
 

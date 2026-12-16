@@ -1,0 +1,91 @@
+name: Google Cloud portfolio release
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target Google Cloud environment (development or staging)
+        required: true
+        default: staging
+        type: choice
+        options:
+          - development
+          - staging
+      region:
+        description: Google Cloud region
+        required: true
+        default: us-east1
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run standards:check
+      - run: node scripts/gcp/verify-portfolio.mjs
+      - run: npm test -- --test-reporter=spec
+        env:
+          CHROMIUM_PATH: google-chrome
+      - run: npm run build
+        env:
+          VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Build and push immutable container image
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ inputs.region }}
+          ARTIFACT_REPO: ${{ vars.GCP_ARTIFACT_REPOSITORY || 'civic-portfolio' }}
+        run: |
+          IMAGE="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${ARTIFACT_REPO}/jawn-the-younger:${GITHUB_SHA}"
+          gcloud builds submit --project "${GCP_PROJECT_ID}" --region "${GCP_REGION}" --tag "${IMAGE}" .
+          echo "IMAGE_URI=${IMAGE}" >> "$GITHUB_ENV"
+      - name: Run database schema release job
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ inputs.region }}
+          TARGET_ENV: ${{ inputs.environment }}
+        run: |
+          gcloud run jobs update "civic-${TARGET_ENV}-jawn-schema-release" \
+            --project "${GCP_PROJECT_ID}" \
+            --region "${GCP_REGION}" \
+            --image "${IMAGE_URI}"
+          gcloud run jobs execute "civic-${TARGET_ENV}-jawn-schema-release" \
+            --project "${GCP_PROJECT_ID}" \
+            --region "${GCP_REGION}" \
+            --wait
+      - name: Deploy Cloud Run service and verify health
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_REGION: ${{ inputs.region }}
+          TARGET_ENV: ${{ inputs.environment }}
+        run: |
+          SERVICE="civic-${TARGET_ENV}-jawn-the-younger"
+          gcloud run deploy "${SERVICE}" \
+            --project "${GCP_PROJECT_ID}" \
+            --region "${GCP_REGION}" \
+            --image "${IMAGE_URI}" \
+            --quiet
+          SERVICE_URL="$(gcloud run services describe "${SERVICE}" --project "${GCP_PROJECT_ID}" --region "${GCP_REGION}" --format='value(status.url)')"
+          curl --fail --silent --show-error "${SERVICE_URL}/healthz"
+          curl --fail --silent --show-error "${SERVICE_URL}/readyz"

@@ -1,0 +1,11 @@
+# Copy to staging.tfvars (gitignored) and supply your approved Google Cloud project ID.
+# Never commit secret values; populate Secret Manager versions via gcloud secrets versions add.
+
+project_id                   = "REPLACE_WITH_APPROVED_GCP_PROJECT_ID"
+region                       = "us-east1"
+environment                  = "staging"
+artifact_registry_repository = "civic-portfolio"
+image_tag                    = "REPLACE_WITH_IMMUTABLE_GIT_SHA"
+cloud_sql_tier               = "db-custom-1-3840"
+neutral_hostnames            = ""
+alert_notification_channels  = []

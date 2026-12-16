@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "platform": "google-cloud",
+  "defaultRegion": "us-east1",
+  "excludedRepositories": [
+    "qc_platform_ag",
+    "og2",
+    "ogqc1",
+    "JAWNmono1"
+  ],
+  "repositoryAliases": {
+    "income-verification-screens": "jawn_the_younger"
+  },
+  "applicationIntegrationPolicy": {
+    "defaultMode": "application-code",
+    "allowedUseCases": [
+      "Future asynchronous state-agency SFTP or webhook handoffs after agency contract and security approval"
+    ]
+  },
+  "repositories": [
+    {
+      "name": "jawn_the_younger",
+      "historicalNames": ["income-verification-screens"],
+      "runtimeRole": "cloud-run-service",
+      "serviceName": "jawn-the-younger",
+      "serviceAccount": "jawn-platform-sa",
+      "runtime": "nodejs-22",
+      "containerImage": "jawn-the-younger",
+      "healthPath": "/healthz",
+      "readinessPath": "/readyz",
+      "dataBoundary": {
+        "database": "jawn_platform",
+        "storageBucketRole": "agency-documents",
+        "isolation": "Per-agency tenant routing, agency-prefixed Cloud Storage objects, separate staff/person/applicant sessions, and hash-chained audit log"
+      },
+      "secretReferences": [
+        "jawn-database-url",
+        "jawn-clerk-secret-key",
+        "jawn-clerk-publishable-key",
+        "jawn-session-secret",
+        "jawn-resend-api-key"
+      ],
+      "releaseJobs": ["jawn-schema-release"],
+      "externalConnections": ["Clerk", "Resend", "Telnyx (optional)", "Configured AI providers (tenant-controlled)"]
+    },
+    {
+      "name": "partner-change-reporting",
+      "historicalNames": [],
+      "runtimeRole": "cloud-run-service",
+      "serviceName": "partner-change-reporting",
+      "serviceAccount": "partner-reporting-sa",
+      "runtime": "nodejs-22",
+      "containerImage": "partner-change-reporting",
+      "healthPath": "/healthz",
+      "readinessPath": "/healthz",
+      "dataBoundary": {
+        "database": "partner_reporting",
+        "storageBucketRole": "agency-documents",
+        "isolation": "Separate partner-reporting database and agency-scoped signed submission boundaries"
+      },
+      "secretReferences": [
+        "partner-reporting-database-url",
+        "partner-reporting-session-secret"
+      ],
+      "releaseJobs": [],
+      "externalConnections": ["Community partner Ed25519 signing clients"]
+    },
+    {
+      "name": "qc_platform",
+      "historicalNames": [],
+      "runtimeRole": "cloud-run-service",
+      "serviceName": "qc-platform",
+      "serviceAccount": "qc-platform-sa",
+      "runtime": "nodejs-22",
+      "containerImage": "qc-platform",
+      "healthPath": "/healthz",
+      "readinessPath": "/healthz",
+      "dataBoundary": {
+        "database": "qc_platform",
+        "storageBucketRole": "qc-artifacts",
+        "isolation": "Dedicated SNAP QC sidecar database and storage boundary; never shares operational eligibility tables"
+      },
+      "secretReferences": [
+        "qc-platform-database-url",
+        "qc-platform-session-secret"
+      ],
+      "releaseJobs": [],
+      "externalConnections": ["White-label QC release handoff adapter"]
+    },
+    {
+      "name": "tax-benefits-policy-system",
+      "historicalNames": [],
+      "runtimeRole": "cloud-run-service",
+      "serviceName": "tax-benefits-policy-system",
+      "serviceAccount": "policy-system-sa",
+      "runtime": "python-3.13",
+      "containerImage": "tax-benefits-policy-system",
+      "healthPath": "/health",
+      "readinessPath": "/health",
+      "dataBoundary": {
+        "database": "policy_system",
+        "storageBucketRole": "policy-exports",
+        "isolation": "Bi-temporal policy rule database separated from applicant/case PII stores"
+      },
+      "secretReferences": [
+        "policy-system-database-url"
+      ],
+      "releaseJobs": [],
+      "externalConnections": ["Proof-Carrying MCP Oracle", "Auth0 (optional)"]
+    },
+    {
+      "name": "benefit-and-tax-rules",
+      "historicalNames": [],
+      "runtimeRole": "cloud-run-service",
+      "serviceName": "benefit-and-tax-rules-api",
+      "serviceAccount": "rules-api-sa",
+      "runtime": "nodejs-22",
+      "containerImage": "benefit-and-tax-rules-api",
+      "healthPath": "/health",
+      "readinessPath": "/health",
+      "dataBoundary": {
+        "database": "none-read-only-published-rules",
+        "storageBucketRole": "none",
+        "isolation": "Stateless read-only HTTP API over dated rule data; shared rule files remain versioned data artifacts rather than extra hosted services"
+      },
+      "secretReferences": [
+        "rules-publishing-database-url"
+      ],
+      "releaseJobs": [],
+      "externalConnections": ["Read-only HTTP API", "MCP server (stdio/HTTP)"]
+    },
+    {
+      "name": "jawnarch",
+      "historicalNames": [],
+      "runtimeRole": "cloud-run-service",
+      "serviceName": "jawnarch-runtime",
+      "serviceAccount": "jawn-platform-sa",
+      "runtime": "nodejs-22",
+      "containerImage": "jawnarch-runtime",
+      "healthPath": "/healthz",
+      "readinessPath": "/healthz",
+      "dataBoundary": {
+        "database": "jawn_platform",
+        "storageBucketRole": "agency-documents",
+        "isolation": "Deploys runtime API/portal artifacts only; shared rule libraries and schemas stay build-time packages"
+      },
+      "secretReferences": [
+        "jawn-database-url",
+        "jawn-session-secret"
+      ],
+      "releaseJobs": [],
+      "externalConnections": ["VITA and IEE runtime APIs"]
+    },
+    {
+      "name": "apsllccode",
+      "historicalNames": [],
+      "runtimeRole": "static-site-and-service",
+      "serviceName": "aps-mailer-api",
+      "serviceAccount": "aps-services-sa",
+      "runtime": "static-and-nodejs-22",
+      "containerImage": "aps-mailer-api",
+      "healthPath": "/healthz",
+      "readinessPath": "/healthz",
+      "dataBoundary": {
+        "database": "none",
+        "storageBucketRole": "aps-static-site",
+        "isolation": "Static site hosted on Cloud Storage + CDN; lightweight mailer/rate-limit API on Cloud Run; documentation remains build-time"
+      },
+      "secretReferences": [
+        "aps-mailer-api-key"
+      ],
+      "releaseJobs": [],
+      "externalConnections": ["Resend", "Cloudflare DNS/CDN (optional)"]
+    },
+    {
+      "name": "graham-oneill-website",
+      "historicalNames": [],
+      "runtimeRole": "static-site",
+      "serviceName": null,
+      "serviceAccount": null,
+      "runtime": "static-assets",
+      "containerImage": null,
+      "healthPath": null,
+      "readinessPath": null,
+      "dataBoundary": {
+        "database": "none",
+        "storageBucketRole": "personal-static-site",
+        "isolation": "Pure static assets served from Cloud Storage + CDN; no backend service or database required"
+      },
+      "secretReferences": [],
+      "releaseJobs": [],
+      "externalConnections": ["benefit-and-tax-rules read-only API at build time"]
+    }
+  ]
+}
