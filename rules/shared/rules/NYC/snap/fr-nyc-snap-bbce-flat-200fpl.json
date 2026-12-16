@@ -4,10 +4,11 @@
   "former_ids": [
     "fr_nyc_snap_bbce_flat_200fpl"
   ],
-  "title": "NYC SNAP - BBCE Flat 200% FPL Gross Income Test (NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06)",
-  "statement": "NYC SNAP - BBCE Flat 200% FPL Gross Income Test (NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06)",
+  "title": "NYC SNAP - Tiered BBCE Gross Income Test (200%/150%/130% FPL; NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA GIS 26DC045)",
+  "statement": "NYC SNAP applies New York's three-tier gross income test: 200% FPL for non-sanctioned households with an aged/disabled member or out-of-pocket dependent care costs, 150% FPL for other non-sanctioned earned-income households, and 130% FPL otherwise.",
   "program": "snap",
   "jurisdiction": "NYC",
+  "agency": "New York State Office of Temporary and Disability Assistance (OTDA); NYC Human Resources Administration (HRA)",
   "kind": "test",
   "unit": "bool",
   "period": "none",
@@ -19,6 +20,22 @@
     {
       "fact": "monthlyGrossIncome",
       "unit": "see facts.json"
+    },
+    {
+      "fact": "hasAgedOrDisabledMember",
+      "unit": "bool"
+    },
+    {
+      "fact": "paysDependentCareCosts",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasEarnedIncome",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasSanctionedOrDisqualifiedMember",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -43,7 +60,59 @@
             {
               "op": "mul",
               "args": [
-                200,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "fact": "hasSanctionedOrDisqualifiedMember"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "or",
+                          "args": [
+                            {
+                              "fact": "hasAgedOrDisabledMember"
+                            },
+                            {
+                              "fact": "paysDependentCareCosts"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    200,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "not",
+                              "args": [
+                                {
+                                  "fact": "hasSanctionedOrDisqualifiedMember"
+                                }
+                              ]
+                            },
+                            {
+                              "fact": "hasEarnedIncome"
+                            }
+                          ]
+                        },
+                        150,
+                        130
+                      ]
+                    }
+                  ]
+                },
                 {
                   "fact": "federalPovertyLevel"
                 }
@@ -54,22 +123,30 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.2(j); 7 CFR 273.9; NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06",
+          "citation": "NY OTDA GIS 26DC045 (Upstate and NYC); 7 CFR 273.2(j); 7 CFR 273.9; NY SSL Sec. 95; 18 NYCRR Sec. 387.14",
           "role": "sets",
-          "url": "https://otda.ny.gov/policy/gis/2026/26DC045.pdf"
+          "url": "https://otda.ny.gov/policy/gis/2026/26DC045.pdf",
+          "quote": "SNAP households containing any aged or disabled members, and households that pay out-of-pocket dependent care costs, that pass the 200% FPL gross income test and do not contain a SNAP-sanctioned or an Intentional Program Violation (IPV) member are categorically eligible for SNAP; SNAP households with earned income that do not contain a household member that is sanctioned or disqualified for an IPV, failure to comply with work rules or voluntary job quit, that do not contain an aged or disabled member, and that do not pay out-of-pocket dependent care costs, must pass the 150% FPL gross income test."
+        },
+        {
+          "citation": "NY OTDA Publication 5104; 7 CFR 273.10(e)(1)(i)",
+          "role": "sets",
+          "url": "https://otda.ny.gov/programs/publications/5104.pdf",
+          "quote": "Households without earned income, without any members who are age 60 or older or who are disabled, and without any out-of-pocket dependent care expenses must have gross income that is not above 130 percent of the federal poverty level."
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verified_by": "Verified against NY OTDA GIS 26DC045 and OTDA Publication 5104",
+        "verified_at": "2026-12-15"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Replit Agent",
+        "at": "2026-12-15",
+        "reason": "Replace flat 200% FPL assumption with New York's verified 200%/150%/130% conditional gross income tiers for Upstate and NYC per OTDA GIS 26DC045."
       },
-      "title": "NYC SNAP - BBCE Flat 200% FPL Gross Income Test (NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06)",
-      "notes": "NYC SNAP BBCE: all NYC households must not exceed 200% of the Federal Poverty Level in gross monthly income. NYC HRA applies the NY statewide BBCE waiver (OTDA 16-ADM-06; 7 CFR 273.2(j)) at a flat 200% FPL for ALL households - regardless of household composition (elderly, disabled, dependent children, or earned income markers). This differs from upstate NY state districts, which use a three-tier test (200%/150%/130% FPL based on household profile). NYC applies 200% universally per NYC HRA SNAP program policy, treating all NYC households as Tier-A equivalent. The federal net income test (100% FPL after standard and earned-income deductions; 7 CFR 273.9(a)(2)) still applies. The resource test is waived for all NYC BBCE-eligible households (see fr_nyc_snap_resource_waived_bbce). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: nyc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: NYC uses the same tiered standards as upstate (GIS 26DC045 covers 'Upstate and NYC'): 200% only for aged/disabled or dependent-care households, 150% for other earned-income households, 130% otherwise. Quote: \"SNAP households with earned income that do not contain a household member that is sanctioned or disqualified for an IPV, failure to comply with work rules or voluntary job quit, that do not contain an aged or disabled member, and that do not pay out-of-pocket dependent care costs, must pass the 150%\" (https://otda.ny.gov/policy/gis/2026/26DC045.pdf). Value left as loaded until Graham decides."
+      "title": "NYC SNAP - Tiered BBCE Gross Income Test (200%/150%/130% FPL; NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA GIS 26DC045)",
+      "notes": "NY OTDA GIS 26DC045 applies to both Upstate and NYC. Record ID fr-nyc-snap-bbce-flat-200fpl is retained for stability while the logic enforces the verified three-tier gross income test (200% FPL for non-sanctioned aged/disabled or dependent-care households; 150% FPL for other non-sanctioned earned-income households; 130% FPL baseline). Integer cross-multiply: 100 * monthlyGrossIncome <= tierPct * federalPovertyLevel."
     }
   ],
   "origin": [

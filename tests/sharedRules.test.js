@@ -104,6 +104,58 @@ test('Pennsylvania WIC does not treat CHIP enrollment as adjunctive income eligi
     && source.quote === 'Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.'));
 });
 
+test('NYC child care assistance (CCAP/CCDF) uses 85% SMI effective October 1, 2023', () => {
+  const release = installedSharedRules();
+  const ccdfScope = { program: 'child-care-assistance-ccdf', jurisdiction: 'NYC', on: '2026-06-01' };
+  const basis = release.resolve('workbook.ccdf-config.income-limit-basis.nyc', ccdfScope);
+  const pct = release.resolve('workbook.ccdf-config.income-limit-pct.nyc', ccdfScope);
+
+  assert.equal(basis.version.value, 'SMI');
+  assert.equal(basis.version.effective.from, '2023-10-01');
+  assert.equal(basis.version.evidence.tier, 0);
+  assert.ok(basis.version.legal_basis.some((source) => source.url.endsWith('/26-OCFS-INF-06.pdf')
+    && source.quote.includes('85% of the SMI')));
+
+  assert.equal(pct.version.value, 85);
+  assert.equal(pct.version.effective.from, '2023-10-01');
+  assert.equal(pct.version.evidence.tier, 0);
+  assert.ok(pct.version.legal_basis.some((source) => source.url.endsWith('/26-OCFS-INF-06.pdf')
+    && source.quote.includes('85% of the SMI')));
+});
+
+test('NYC SNAP gross income test enforces NY OTDA 200%/150%/130% FPL household tiers', async () => {
+  const ruleId = 'fr-nyc-snap-bbce-flat-200fpl';
+  const snapScope = { program: 'snap', jurisdiction: 'NYC', on: '2026-06-01' };
+  const check = (monthlyGrossIncome, flags) => evaluateSharedRules({
+    scope: snapScope,
+    targets: [ruleId],
+    facts: {
+      federalPovertyLevel: { value: 100000, unit: 'cents', period: 'month' },
+      monthlyGrossIncome: { value: monthlyGrossIncome, unit: 'cents', period: 'month' },
+      hasAgedOrDisabledMember: { value: Boolean(flags.agedOrDisabled), unit: 'bool', period: 'none' },
+      paysDependentCareCosts: { value: Boolean(flags.dependentCare), unit: 'bool', period: 'none' },
+      hasEarnedIncome: { value: Boolean(flags.earnedIncome), unit: 'bool', period: 'none' },
+      hasSanctionedOrDisqualifiedMember: { value: Boolean(flags.sanctioned), unit: 'bool', period: 'none' },
+    },
+  });
+
+  // 200% FPL for aged/disabled or dependent-care households without sanction
+  assert.equal((await check(200000, { agedOrDisabled: true })).values[ruleId], true);
+  assert.equal((await check(200001, { dependentCare: true })).values[ruleId], false);
+
+  // 150% FPL for earned-income households without aged/disabled, dependent care, or sanction
+  assert.equal((await check(150000, { earnedIncome: true })).values[ruleId], true);
+  assert.equal((await check(175000, { earnedIncome: true })).values[ruleId], false);
+
+  // 130% FPL baseline for general households without earned income
+  assert.equal((await check(130000, {})).values[ruleId], true);
+  assert.equal((await check(140000, {})).values[ruleId], false);
+
+  // Sanctioned/IPV households fall back to 130% FPL even with earned income or aged/disabled member
+  assert.equal((await check(140000, { earnedIncome: true, sanctioned: true })).values[ruleId], false);
+  assert.equal((await check(130000, { agedOrDisabled: true, sanctioned: true })).values[ruleId], true);
+});
+
 test('every dated first-party rule version resolves or returns an explicit, classified rule error', () => {
   const release = installedSharedRules();
   const manifest = JSON.parse(readFileSync(new URL('../rules/shared/manifest.json', import.meta.url), 'utf8'));

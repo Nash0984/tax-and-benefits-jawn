@@ -4,38 +4,41 @@
   "former_ids": [
     "workbook.ccdf_config.income_limit_pct.nyc"
   ],
-  "title": "NYC Child care assistance (CCDF) income limit (% of FPL)",
-  "statement": "NYC Child care assistance (CCDF) income limit (% of FPL)",
+  "title": "NYC Child care assistance (CCDF) income limit (% of SMI)",
+  "statement": "NYC Child care assistance (CCDF) income limit (% of SMI)",
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "NYC",
+  "agency": "New York State Office of Children and Family Services (OCFS); NYC Administration for Children's Services (ACS)",
   "kind": "parameter",
   "unit": "percent",
   "period": "none",
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2023-10-01"
       },
       "status": "active",
-      "value": 200,
+      "value": 85,
       "legal_basis": [
         {
-          "citation": "Inherits NY: NY OCFS CCDF State Plan; 18 NYCRR Part 415; 45 CFR 98.20",
+          "citation": "NY OCFS 26-OCFS-INF-06; NY OCFS CCDF State Plan; 18 NYCRR Part 415; 45 CFR 98.20",
           "role": "sets",
-          "url": "https://ocfs.ny.gov/main/policies/external/2026/inf/26-OCFS-INF-06.pdf"
+          "url": "https://ocfs.ny.gov/main/policies/external/2026/inf/26-OCFS-INF-06.pdf",
+          "quote": "Effective October 1, 2023, the income eligibility threshold for CCAP was set at 85% of the SMI, consistent with the maximum allowed under the federal Child Care and Development Block Grant Act of 2014."
         }
       ],
       "evidence": {
-        "tier": 3,
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "tier": 0,
+        "verified_by": "Verified against NY OCFS 26-OCFS-INF-06",
+        "verified_at": "2026-12-15"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Replit Agent",
+        "at": "2026-12-15",
+        "reason": "Correct NYC CCAP income limit from 200% FPL to 85% SMI per NY OCFS 26-OCFS-INF-06 (effective October 1, 2023)."
       },
-      "title": "NYC Child care assistance (CCDF) income limit (% of FPL)",
-      "notes": "notes: NYC inherits NY OCFS CCDF at 200% FPL. ACS administers subsidized child care locally. NYC also offers Universal Pre-K separate from CCDF.. annotation: @source-cited. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 85 percent. Quote: \"Effective October 1, 2023, the income eligibility threshold for CCAP was set at 85% of the SMI, consistent with the maximum allowed under the federal Child Care and Development Block Grant Act of 2014.\" (https://ocfs.ny.gov/main/policies/external/2026/inf/26-OCFS-INF-06.pdf). Value left as loaded until Graham decides."
+      "title": "NYC Child care assistance (CCDF) income limit (% of SMI)",
+      "notes": "NYC ACS administers the New York State Child Care Assistance Program (CCAP) locally under NY OCFS rules. Effective October 1, 2023, New York set the CCAP income eligibility ceiling to 85% of State Median Income (SMI) per 26-OCFS-INF-06."
     }
   ],
   "origin": [
