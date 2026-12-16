@@ -24,7 +24,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2020-02-01"
       },
       "status": "active",
       "logic": {
@@ -54,25 +54,39 @@
       },
       "legal_basis": [
         {
-          "citation": "NMAC 8.200.400.11; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
+          "citation": "NMAC 8.296.400.9; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
-          "quote": "The MAGI-based rules generally include adjusting an individual's income by an amount equivalent to a 5% FPL disregard. ... |New Mexico |300% |300% |240% |N/A |250% |N/A |37%($) |133% |",
-          "quote_sha256": "7c23ae5bf48ca01a7d7a1369e92b097d013ee9ec406ab80ab6971cd4886432dd"
+          "url": "https://www.hca.nm.gov/new-mexico-medicaid",
+          "quote": "Ages 19-64 with household income up to 138% of the FPL.",
+          "quote_sha256": "904dd572bdf23dba4b96afe2b87e3b48ca6411ee11623e088d083b6b01b0eef0"
+        },
+        {
+          "citation": "NMAC 8.296.400.9",
+          "role": "sets",
+          "url": "https://www.srca.nm.gov/parts/title08/08.296.0400.html",
+          "quote": "has household income that is at or below one hundred thirty-three percent of the federal poverty level (FPL) for the applicable family size.",
+          "quote_sha256": "df46c6adf4f3df870f7443fe98daeba63b5fb27804aa40c6c9c824c12792e101"
+        },
+        {
+          "citation": "NMAC 8.296.400.9 amendment history",
+          "role": "sets",
+          "url": "https://www.srca.nm.gov/parts/title08/08.296.0400.html",
+          "quote": "[8.296.400.9 NMAC - Rp, 8.296.400.9 NMAC, 1/1/2019; A, 2/1/2020]",
+          "quote_sha256": "9574b3435b9d6ec8e1ce95f24a75d9bf81815039640e1ed1ea1a9686fe4494d8"
         }
       ],
       "evidence": {
         "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Verified against New Mexico HCA Medicaid guidance and the current NMAC amendment history",
+        "verified_at": "2026-12-16"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Verified against New Mexico HCA Medicaid guidance and the current NMAC amendment history",
+        "at": "2026-12-16",
+        "reason": "Corrected the unsupported fiscal-year placeholder to the current other-adult rule amendment date and verified the active 133% FPL standard."
       },
-      "title": "New Mexico Medicaid - MAGI Income Test (138% FPL; NMAC 8.200.400.11)",
-      "notes": "New Mexico Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome <= 138 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "New Mexico Medicaid - MAGI Income Test (138% FPL; NMAC 8.296.400.9)",
+      "notes": "New Mexico's current Other Adults rule covers adults ages 19-64 at or below 133% FPL, with the federal 5-point disregard. The current NMAC amendment history lists the applicable rule text as amended February 1, 2020."
     }
   ],
   "origin": [

@@ -24,7 +24,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2026-01-01"
       },
       "status": "active",
       "logic": {
@@ -56,23 +56,23 @@
         {
           "citation": "DCMR 29 Sec. 4013; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
           "role": "sets",
-          "url": "https://dhcf.dc.gov/page/medicaid-income-limits",
-          "quote": "Medicaid income limits for Parent/Caretaker Relatives and Childless Adults decreases to 138% of the federal poverty limit (FPL). ... | Threshold in Federal Poverty Level (FPL) | 210% + 5% disregard | 216% + 5% disregard | 133% + 5% disregard |",
-          "quote_sha256": "b0d1e41eb3ba83442717f3fe1133a1d47ad48b612de8237e1acdefb9dda273b2"
+          "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/publication/attachments/MDL_25-02-Medicaid_PCR_and_CA_Income_Change_Eff_01_01_26_1.pdf",
+          "quote": "Effective January 1, 2026, the income limits to be eligible for D.C. Medicaid will be lowered to 138% for current beneficiaries that are “Parent/Caretaker Relatives,” or “Childless Adults.”",
+          "quote_sha256": "39c533fb7ff26e6e152e5b2c3255185a31bd2299500531613b7c355c3b8e35ad"
         }
       ],
       "evidence": {
         "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Verified against DC DHCF Medicaid Director Letter 25-02",
+        "verified_at": "2026-12-16"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Verified against DC DHCF Medicaid Director Letter 25-02",
+        "at": "2026-12-16",
+        "reason": "Corrected the prior unsupported date to the official January 1, 2026 effective date for the current 138% adult income limit."
       },
       "title": "District of Columbia Medicaid - MAGI Income Test (138% FPL; DCMR 29 Sec. 4013)",
-      "notes": "District of Columbia Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome <= 138 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "For current parent/caretaker relatives and childless adults, MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome <= 138 * federalPovertyLevel. The District's Medicaid Director Letter 25-02 makes this limit effective January 1, 2026."
     }
   ],
   "origin": [

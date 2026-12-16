@@ -24,7 +24,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2019-01-01"
       },
       "status": "active",
       "logic": {
@@ -56,23 +56,30 @@
         {
           "citation": "12VAC30-10-150; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
-          "quote": "|Virginia |143% |143% |143% |200% |143% |200% |49%($) |133% |",
-          "quote_sha256": "2786cb834a65310ced339ace5bcbdf1c27a64eb9b417cc73c96ccdc26b8fa8eb"
+          "url": "https://coverva.dmas.virginia.gov/learn/coverage-for-adults/adults-19-64-years-old",
+          "quote": "Medicaid Expansion covers adults who are between 19 and 64, have income under 138% of the federal poverty limit (FPL), and do not have Medicare.",
+          "quote_sha256": "9c7051ae781d6756dc64820a7551ee926c1ec38fa52023b7d60c191c37ecc2ea"
+        },
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M04",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/0aynyhxk/m04-1-1-26a.pdf",
+          "quote": "Effective January 1, 2019, determination of eligibility for adults age 19-64 without Medicare were evaluated using MAGI income methodology.",
+          "quote_sha256": "fe7e1ebcd17651154680c20745008cb1a6a8930dbf8f23ad5aa6db50ebf55364"
         }
       ],
       "evidence": {
         "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Verified against Virginia DMAS eligibility manual and CoverVA adult guidance",
+        "verified_at": "2026-12-16"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Verified against Virginia DMAS eligibility manual and CoverVA adult guidance",
+        "at": "2026-12-16",
+        "reason": "Corrected the unsupported fiscal-year placeholder to the effective date of Virginia adult MAGI eligibility and confirmed the current 138% limit."
       },
       "title": "Virginia Medicaid - MAGI Income Test (138% FPL; 12VAC30-10-150)",
-      "notes": "Virginia Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome <= 138 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Virginia adult expansion covers adults ages 19-64 with MAGI income under 138% FPL, including the applicable federal 5-point disregard. Virginia DMAS identifies January 1, 2019 as the start of adult MAGI eligibility determinations."
     }
   ],
   "origin": [

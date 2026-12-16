@@ -320,8 +320,13 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
     pkg.current && /medicaid$/i.test(pkg.programCode));
   const federalFallback = currentPackages
     .map((pkg) => catalog.get(pkg.id))
-    .find((pkg) => pkg && pkg.jurisdictionCode.toUpperCase() === 'US');
+    .find((pkg) => pkg && pkg.jurisdictionCode.toUpperCase() === 'US'
+      && pkg.rules.some((rule) => rule.eligibilityDomain === 'income' && rule.ruleType === 'eligibility_test'));
   assert.ok(federalFallback, 'Expected a current federal Medicaid package for safe fallback checks');
+  const federalIncomeRule = federalFallback.rules.find((rule) =>
+    rule.eligibilityDomain === 'income' && rule.ruleType === 'eligibility_test');
+  assert.equal(federalIncomeRule.effectiveDate, '2014-01-01');
+  assert.ok(federalIncomeRule.effectiveDateEvidence?.authoritySources.length > 0);
 
   const effectiveOn = '2026-12-16';
   const readyJurisdictions = new Set();
@@ -387,7 +392,15 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
   }
   assert.equal(evaluatedPackages, currentPackages.length + jurisdictionCodes.filter((code) =>
     !currentPackages.some((pkg) => pkg.jurisdictionCode.toUpperCase() === code)).length);
-  assert.equal(readyJurisdictions.size, 33);
+  assert.equal(readyJurisdictions.size, 39);
+  for (const jurisdiction of ['DC', 'IN', 'MI', 'NM', 'UT', 'VA']) {
+    assert.ok(readyJurisdictions.has(jurisdiction), `${jurisdiction} should use its verified local MAGI package`);
+    const pkg = currentPackages.find((item) => item.jurisdictionCode.toUpperCase() === jurisdiction);
+    const incomeRule = catalog.get(pkg.id).rules.find((rule) =>
+      rule.eligibilityDomain === 'income' && rule.ruleType === 'eligibility_test');
+    assert.ok(incomeRule.effectiveDateEvidence?.authoritySources.length > 0,
+      `${jurisdiction} needs a verifiable primary source for its effective date`);
+  }
 
   for (const jurisdiction of jurisdictionCodes) {
     const medicallyNeedy = listMedicaidNonMagiRenewalGroups({

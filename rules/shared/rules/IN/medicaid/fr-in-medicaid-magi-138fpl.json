@@ -24,7 +24,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2015-02-01"
       },
       "status": "active",
       "logic": {
@@ -56,23 +56,30 @@
         {
           "citation": "405 IAC 5-38-2; 42 CFR 435.603(d)(3); 45 CFR 155.305(b)(1)",
           "role": "sets",
-          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
-          "quote": "The MAGI-based rules generally include adjusting an individual's income by an amount equivalent to a 5% FPL disregard. ... |Indiana |208% |158% |158% |250% |208% |N/A |15%($) |133% |",
-          "quote_sha256": "f731cd54348024a6f867e73e7ce1ba867eb0c0933d599076d86e9f014627176d"
+          "url": "https://www.in.gov/fssa/hip/helpful-tools/federal-poverty-level-income-chart",
+          "quote": "133 percent + 5 percent income disregard, income limit for HIP program. Eligibility threshold is not rounded.",
+          "quote_sha256": "e8e0ffad75ae20ea4ec8f432c98e8882e78929b73fecdb57fb6889aa1265162e"
+        },
+        {
+          "citation": "Indiana State Plan Amendment IN-15-0001-MM1",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/IN/IN-15-0001-MM1.pdf",
+          "quote": "Effective date: February 1, 2015.",
+          "quote_sha256": "5c37f900bcef407e4b17bbbd7155e36380004fec21f86e7f2151a232fcc6b6f8"
         }
       ],
       "evidence": {
         "tier": 0,
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Verified against Indiana FSSA's 2026 HIP income chart and CMS SPA IN-15-0001-MM1",
+        "verified_at": "2026-12-16"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Verified against Indiana FSSA's 2026 HIP income chart and CMS SPA IN-15-0001-MM1",
+        "at": "2026-12-16",
+        "reason": "Corrected the unsupported fiscal-year placeholder to the adult group's CMS-approved effective date and confirmed the current HIP limit."
       },
       "title": "Indiana Medicaid - MAGI Income Test (138% FPL; 405 IAC 5-38-2)",
-      "notes": "Indiana Medicaid ACA expansion MAGI must not exceed 138% of the Federal Poverty Level. The cross-multiply form avoids floating-point arithmetic: 100 * magiIncome <= 138 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Indiana HIP adult expansion uses the 133% FPL standard plus the federal 5-point disregard, for an effective 138% limit. The current FSSA chart confirms the 2026 income standard; CMS approved the adult group effective February 1, 2015."
     }
   ],
   "origin": [
