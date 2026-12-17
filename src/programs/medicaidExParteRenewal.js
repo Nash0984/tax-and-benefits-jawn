@@ -203,18 +203,35 @@ function medicaidMagiPackageGaps(pkg, jurisdiction, effectiveOn) {
     });
   } else {
     const undatedRules = incomeRules.filter((rule) => !validDate(rule.effectiveDate));
+    const invalidPeriods = incomeRules.filter((rule) => rule.effectiveThrough !== undefined
+      && (!validDate(rule.effectiveThrough)
+        || (validDate(rule.effectiveDate) && rule.effectiveThrough < rule.effectiveDate)));
     const futureRules = incomeRules.filter((rule) => validDate(rule.effectiveDate)
       && rule.effectiveDate > effectiveOn);
+    const expiredRules = incomeRules.filter((rule) => validDate(rule.effectiveThrough)
+      && rule.effectiveThrough < effectiveOn);
     if (undatedRules.length) {
       gaps.push({
         criterion: `A MAGI income rule for ${jurisdiction} has no effective date.`,
         detail: `Staff must review ${undatedRules.map((rule) => rule.ruleName || rule.id).join(', ')} because its effective period is not established.`,
       });
     }
+    if (invalidPeriods.length) {
+      gaps.push({
+        criterion: `A MAGI income rule for ${jurisdiction} has an invalid effective period.`,
+        detail: `Staff must review ${invalidPeriods.map((rule) => rule.ruleName || rule.id).join(', ')} because its source period is malformed.`,
+      });
+    }
     if (futureRules.length) {
       gaps.push({
         criterion: `A MAGI income rule for ${jurisdiction} is not effective on ${effectiveOn}.`,
         detail: `Staff must review ${futureRules.map((rule) => rule.ruleName || rule.id).join(', ')} because it begins after the renewal date.`,
+      });
+    }
+    if (expiredRules.length) {
+      gaps.push({
+        criterion: `A MAGI income rule for ${jurisdiction} is no longer within its reviewed source period on ${effectiveOn}.`,
+        detail: `Staff must review ${expiredRules.map((rule) => rule.ruleName || rule.id).join(', ')} because its verified source period ended.`,
       });
     }
   }
@@ -419,7 +436,9 @@ export async function evaluateMedicaidExParteRenewal({
   const requiredFactsVerified = requiredNames.length > 0
     && requiredNames.every(isVerifiedCurrent)
     && !hasInvalidPathwayFact;
-  const shouldEvaluateNonMagiRule = Boolean(nonMagiRule && requiredFactsVerified);
+  const shouldEvaluateNonMagiRule = Boolean(nonMagiRule
+    && nonMagiRule.scopeCoverage === 'exact_jurisdiction'
+    && requiredFactsVerified);
 
   const ruleFacts = {
     reliable_agency_information_available: {

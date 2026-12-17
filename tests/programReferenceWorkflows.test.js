@@ -122,6 +122,43 @@ test('federal tax and Lifeline references select independent tax-year and geogra
   await assert.rejects(evaluate(pa, open(pa, 'PHL_WAGE_TAX_REFUND', 'phl', '2026-01-01', wage)), { code: 'program_reference_outside_period' });
 });
 
+test('Medicaid expansion income checks bind the current local group and correct 2026 poverty guideline', async (t) => {
+  const { agency } = setup(t);
+  const cases = agency('AK').cases;
+  const packageId = packageFor('MEDICAID', 'ak').id;
+  const openMedicaid = (policyDate, facts) => {
+    const created = cases.create({ packageId, policyDate }, staff);
+    return cases.saveFacts(created.id, { version: created.version, facts }, staff);
+  };
+  const facts = {
+    age: 40,
+    isPregnant: false,
+    medicareEnrolled: false,
+    otherwiseMandatoryMedicaid: false,
+    programHouseholdSize: 1,
+    annualMagiIncomeCents: 2753100,
+  };
+  const atAlaskaLimit = proved(await evaluate(cases, openMedicaid('2026-12-16', facts)), [true]);
+  assert.deepEqual(atAlaskaLimit.basis.references.map(({ jurisdiction, basis }) => [jurisdiction, basis]), [
+    ['AK', 'expansion-adult-group-status'], ['AK', 'annual-household-cents'],
+  ]);
+  assert.equal(atAlaskaLimit.facts.referencePovertyLevelCents, 1995000);
+  const overAlaskaLimit = openMedicaid('2026-12-16', { ...facts, annualMagiIncomeCents: facts.annualMagiIncomeCents + 1 });
+  proved(await evaluate(cases, overAlaskaLimit), [false]);
+  proved(await evaluate(cases, openMedicaid('2026-12-16', { ...facts, age: 65 })), [false]);
+  proved(await evaluate(cases, openMedicaid('2026-12-16', { ...facts, isPregnant: true })), [false]);
+
+  const catalog = loadPortfolioCatalog();
+  const hawaii = catalog.list().find((item) => item.programCode === 'MEDICAID' && item.jurisdictionCode === 'hi');
+  const conus = catalog.list().find((item) => item.programCode === 'MEDICAID' && item.jurisdictionCode === 'il');
+  assert.ok(hawaii);
+  assert.ok(conus);
+  assert.deepEqual(catalog.get(hawaii.id).referenceWorkflow.sources.map(({ jurisdiction }) => jurisdiction), ['HI', 'HI']);
+  assert.deepEqual(catalog.get(conus.id).referenceWorkflow.sources.map(({ jurisdiction }) => jurisdiction), ['IL', 'US-CONUS-DC']);
+  const unsupportedTerritory = catalog.list().find((item) => item.programCode === 'MEDICAID' && item.jurisdictionCode === 'vi');
+  assert.equal(unsupportedTerritory, undefined);
+});
+
 test('Arkansas TEA uses the 12-month limit from Act 266 of 2023 and the flat $513 income standard', async (t) => {
   const { agency } = setup(t);
   const ar = agency('AR').cases;

@@ -29,6 +29,12 @@ const arkansasAct266 = source('Arkansas General Assembly',
 const arkansasTeaIncome = source('Arkansas Department of Human Services',
   'TEA Policy Manual §§ 2351, 2353.1 (Income Eligibility Standard)',
   'https://humanservices.arkansas.gov/wp-content/uploads/Public-Notice-TEA-Income-Limit-Increase-FINAL.pdf');
+const hhsPovertyGuidelines2026 = source('U.S. Department of Health and Human Services',
+  '2026 HHS Poverty Guidelines, effective January 13, 2026; 91 FR 1797',
+  'https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines');
+const cmsAdultGroupStatus2026 = source('Centers for Medicare & Medicaid Services',
+  'Medicaid Enrollment - New Adult Group, January 2025 reporting period',
+  'https://data.medicaid.gov/api/1/datastore/query/6c114b2c-cb83-559b-832f-4d8b06d6c1b9/0/download?conditions%5B0%5D%5Bproperty%5D=enrollment_year&conditions%5B0%5D%5Bvalue%5D=2025&conditions%5B0%5D%5Boperator%5D=%3D&conditions%5B1%5D%5Bproperty%5D=enrollment_month&conditions%5B1%5D%5Bvalue%5D=1&conditions%5B1%5D%5Boperator%5D=%3D&format=csv');
 
 const cents = (dollars) => dollars.map((value) => value * 100);
 
@@ -61,6 +67,17 @@ export const PROGRAM_REFERENCES = [
   ].map(([jurisdiction, limits]) => record(`lifeline-${jurisdiction.toLowerCase()}-2026-v1`,
     'LIFELINE', 'household-limits', 'federal-area', jurisdiction, 'annual-household-cents',
     '2026-11-21', '2026-12-31', cents(limits), usac)),
+  ...[
+    ['US-CONUS-DC', [1596000, 2164000, 2732000, 3300000, 3868000, 4436000, 5004000, 5572000, 568000]],
+    ['AK', [1995000, 2705000, 3415000, 4125000, 4835000, 5545000, 6255000, 6965000, 710000]],
+    ['HI', [1836000, 2489000, 3142000, 3795000, 4448000, 5101000, 5754000, 6407000, 653000]],
+  ].map(([jurisdiction, limits]) => record(`medicaid-hhs-poverty-guidelines-2026-${jurisdiction.toLowerCase()}`,
+    'MEDICAID', 'poverty-guidelines', 'federal-area', jurisdiction, 'annual-household-cents',
+    '2026-01-13', '2026-12-31', limits, hhsPovertyGuidelines2026)),
+  ...['AK', 'HI', 'ID', 'IL', 'MD', 'ME', 'MT', 'ND', 'NH', 'RI', 'SD', 'VT'].map((state) =>
+    record(`medicaid-cms-adult-group-${state.toLowerCase()}-2026`, 'MEDICAID',
+      'adult-group-status', 'state', state, 'expansion-adult-group-status',
+      '2026-10-01', '2026-12-31', [1], cmsAdultGroupStatus2026)),
   ...[[2025, irs2025], [2026, irs2026]].map(([year, authority]) =>
     record(`ctc-irs-${year}-v1`, 'TAX_CTC', 'phaseout-start', 'federal', 'US', 'tax-year-magi-cents',
       `${year}-01-01`, `${year}-12-31`, cents([200000, 400000]), authority)),

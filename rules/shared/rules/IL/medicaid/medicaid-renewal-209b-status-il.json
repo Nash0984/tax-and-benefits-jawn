@@ -1,0 +1,47 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-209b-status",
+  "title": "Verify Illinois section 209(b) Medicaid status",
+  "statement": "An Illinois aged, blind, or disabled renewal check is supported only when the current agency record confirms eligibility under Illinois's section 209(b) standards.",
+  "program": "medicaid",
+  "agency": "Illinois Department of Healthcare and Family Services",
+  "jurisdiction": "IL",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [{ "fact": "medicaid_209b_eligibility_current", "unit": "bool" }],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "aged_blind_disabled_209b",
+    "coverageGroupLabel": "Aged, blind, or disabled under section 209(b)",
+    "factLabels": {
+      "medicaid_209b_eligibility_current": "Current Illinois agency determination under section 209(b) standards"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "fact": "medicaid_209b_eligibility_current" } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| Illinois | 209(b) | X |",
+          "quote_sha256": "89684ef7a67af9d7860e390de1fd1202b46f9c1ce8394d3797ce549f8fea388c"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "Illinois | § 209(b)",
+          "quote_sha256": "26bbe892f93ebf2b00b9cf28ee16e6ec04089f42128454ecff88f27ca546161c"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds a local status check while leaving Illinois's 209(b) criteria with the agency." },
+      "notes": "The local 209(b) financial and non-financial criteria are not encoded here. Staff must use the current agency determination and review any missing or conflicting criteria."
+    }
+  ]
+}

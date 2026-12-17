@@ -1,0 +1,51 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-ssi-status",
+  "title": "Verify Maryland section 1634 Medicaid status",
+  "statement": "A Maryland SSI-based renewal check is supported only when current records verify SSI status and the applicable Medicaid linkage.",
+  "program": "medicaid",
+  "agency": "Maryland Department of Health",
+  "jurisdiction": "MD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "ssi_recipient", "unit": "bool" },
+    { "fact": "medicaid_ssi_eligible", "unit": "bool" }
+  ],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "ssi",
+    "coverageGroupLabel": "SSI-based under section 1634",
+    "factLabels": {
+      "ssi_recipient": "Current SSI receipt or deemed SSI status",
+      "medicaid_ssi_eligible": "Current Maryland Medicaid linkage and applicable additional eligibility factors"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "op": "and", "args": [{ "fact": "ssi_recipient" }, { "fact": "medicaid_ssi_eligible" }] } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| Maryland | 1634 | X |",
+          "quote_sha256": "6dff442abea61536bdf7c331109169568355f8650a4608f249089e8c4c4aba06"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "Maryland | § 1634",
+          "quote_sha256": "79350f09e335e7268dc726b66d591480bc0578ec9394c565c9be6c023bd599f7"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds the current local SSI-linked status check without treating the check as an eligibility decision." },
+      "notes": "The 2026 MACPAC table reports Maryland uses a section 1634 agreement. Current SSI linkage and any additional Medicaid factors must still be verified in the agency record."
+    }
+  ]
+}

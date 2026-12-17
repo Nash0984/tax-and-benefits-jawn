@@ -1,0 +1,51 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-ssi-status",
+  "title": "Verify Maine section 1634 Medicaid status",
+  "statement": "A Maine SSI-based renewal check is supported only when current records verify SSI status and the applicable Medicaid linkage.",
+  "program": "medicaid",
+  "agency": "Maine Department of Health and Human Services",
+  "jurisdiction": "ME",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "ssi_recipient", "unit": "bool" },
+    { "fact": "medicaid_ssi_eligible", "unit": "bool" }
+  ],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "ssi",
+    "coverageGroupLabel": "SSI-based under section 1634",
+    "factLabels": {
+      "ssi_recipient": "Current SSI receipt or deemed SSI status",
+      "medicaid_ssi_eligible": "Current Maine Medicaid linkage and applicable additional eligibility factors"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "op": "and", "args": [{ "fact": "ssi_recipient" }, { "fact": "medicaid_ssi_eligible" }] } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| Maine | 1634 | X |",
+          "quote_sha256": "47a5fb37987856d33c31d5684a679e422315cce1d801d0ddb420945c35a4a81f"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "Maine | § 1634",
+          "quote_sha256": "b87d359215c8064a962385562ef4aa7443a0e1afb88d9709272e5ec5f96c0fea"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds the current local SSI-linked status check without treating the check as an eligibility decision." },
+      "notes": "The 2026 MACPAC table reports Maine uses a section 1634 agreement. Current SSI linkage and any additional Medicaid factors must still be verified in the agency record."
+    }
+  ]
+}

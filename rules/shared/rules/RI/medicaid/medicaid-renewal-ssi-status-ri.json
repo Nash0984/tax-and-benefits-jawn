@@ -1,0 +1,51 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-ssi-status",
+  "title": "Verify Rhode Island section 1634 Medicaid status",
+  "statement": "A Rhode Island SSI-based renewal check is supported only when current records verify SSI status and the applicable Medicaid linkage.",
+  "program": "medicaid",
+  "agency": "Rhode Island Executive Office of Health and Human Services",
+  "jurisdiction": "RI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "ssi_recipient", "unit": "bool" },
+    { "fact": "medicaid_ssi_eligible", "unit": "bool" }
+  ],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "ssi",
+    "coverageGroupLabel": "SSI-based under section 1634",
+    "factLabels": {
+      "ssi_recipient": "Current SSI receipt or deemed SSI status",
+      "medicaid_ssi_eligible": "Current Rhode Island Medicaid linkage and applicable additional eligibility factors"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "op": "and", "args": [{ "fact": "ssi_recipient" }, { "fact": "medicaid_ssi_eligible" }] } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| Rhode Island | 1634 | X |",
+          "quote_sha256": "bc1ae4333255f50bcfb79d5793df26c587440104588e292d8ed9d80f72a2b630"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "Rhode Island | § 1634",
+          "quote_sha256": "f943ef1a91dbf04b765dc4ca6279e6f6c9b4e497f3c1a017b4022ba6eb99a4c9"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds the current local SSI-linked status check without treating the check as an eligibility decision." },
+      "notes": "The 2026 MACPAC table reports Rhode Island uses a section 1634 agreement. Current SSI linkage and any additional Medicaid factors must still be verified in the agency record."
+    }
+  ]
+}

@@ -158,7 +158,8 @@ export function loadPortfolioCatalog() {
     manifest,
     list: () => packages.map(({ rules, encodings, referenceWorkflow, solverFactNames, ...item }) => ({ ...item,
       ...(referenceWorkflow ? { usesVerifiedReferences: true } : {}), ruleCount: rules.length,
-      rules: rules.map(({ key, id, ruleName, description, statutoryCitation, effectiveDate, effectiveDateEvidence, source }) => ({ key, id, ruleName, description, statutoryCitation, effectiveDate, effectiveDateEvidence, source })) })),
+      rules: rules.map(({ key, id, ruleName, description, statutoryCitation, effectiveDate, effectiveThrough, effectiveDateEvidence, source }) =>
+        ({ key, id, ruleName, description, statutoryCitation, effectiveDate, effectiveThrough, effectiveDateEvidence, source })) })),
     get: (id) => byId.get(id) ?? null,
   });
   return cached;

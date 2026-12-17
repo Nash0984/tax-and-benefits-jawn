@@ -31,7 +31,7 @@ test('Medicaid renewal records load from PostgreSQL with verified primary quote 
   t.after(() => fixture.close());
   const release = await createPostgresMedicaidRenewalRuleStore(fixture.pool).loadRelease();
   const records = release.list({ program: 'medicaid', limit: 100 }).records;
-  assert.equal(records.length, 21);
+  assert.equal(records.length, 34);
   assert.ok(records.every((record) => record.source.repository === 'platform-postgresql'));
   for (const id of [
     'medicaid.renewal.pa-mno-tj-disability',
@@ -378,7 +378,8 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
         && !pkg.executionIssue
         && !(pkg.manualRules?.length)
         && incomeRules.length > 0
-        && incomeRules.every((rule) => rule.effectiveDate && rule.effectiveDate <= effectiveOn)
+        && incomeRules.every((rule) => rule.effectiveDate && rule.effectiveDate <= effectiveOn
+          && (!rule.effectiveThrough || rule.effectiveThrough >= effectiveOn))
         && provenance.length > 0;
       assert.equal(
         result.reviewOutcome,
@@ -392,7 +393,7 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
   }
   assert.equal(evaluatedPackages, currentPackages.length + jurisdictionCodes.filter((code) =>
     !currentPackages.some((pkg) => pkg.jurisdictionCode.toUpperCase() === code)).length);
-  assert.equal(readyJurisdictions.size, 39);
+  assert.equal(readyJurisdictions.size, 51);
   for (const jurisdiction of ['DC', 'IN', 'MI', 'NM', 'UT', 'VA']) {
     assert.ok(readyJurisdictions.has(jurisdiction), `${jurisdiction} should use its verified local MAGI package`);
     const pkg = currentPackages.find((item) => item.jurisdictionCode.toUpperCase() === jurisdiction);
@@ -400,6 +401,63 @@ test('Medicaid MAGI renewal checks use only current exact-jurisdiction income pa
       rule.eligibilityDomain === 'income' && rule.ruleType === 'eligibility_test');
     assert.ok(incomeRule.effectiveDateEvidence?.authoritySources.length > 0,
       `${jurisdiction} needs a verifiable primary source for its effective date`);
+  }
+
+  const alaskaPackage = currentPackages
+    .map((pkg) => catalog.get(pkg.id))
+    .find((pkg) => pkg?.jurisdictionCode.toUpperCase() === 'AK'
+      && pkg.rules.some((rule) => rule.eligibilityDomain === 'income'));
+  assert.ok(alaskaPackage, 'Expected Alaska adult expansion income check');
+  const afterSourcePeriod = await evaluateMedicaidExParteRenewal({
+    caseRow: { program_code: alaskaPackage.programCode, jurisdiction_code: 'AK' },
+    pkg: alaskaPackage,
+    reviewInput: validateExParteReviewInput({
+      effectiveOn: '2027-01-01',
+      pathway: 'magi',
+      factProvenance: alaskaPackage.requiredFacts
+        .filter((fact) => fact.role !== 'policy_parameter')
+        .map((fact) => ({
+          factName: fact.name,
+          value: fact.type === 'Bool' ? false
+            : fact.type === 'Int' ? Math.max(fact.minimum ?? 1, 1000)
+              : fact.defaultValue ?? 'verified',
+          sourceName: 'Current Alaska Medicaid case record',
+          sourceScope: 'case_record',
+          observedOn: '2027-01-01',
+          verificationStatus: 'verified',
+          reliable: true,
+        })),
+      unsupportedCriteria: [],
+      otherBasesConsidered: true,
+    }),
+    actor: 'effective-period-boundary-test',
+    reviewedAt: '2027-01-01T10:00:00.000Z',
+    release,
+  });
+  assert.equal(afterSourcePeriod.reviewOutcome, 'staff_review_required');
+  assert.equal(afterSourcePeriod.routingReason, 'unsupported_pathway_criteria');
+
+  const exactNonMagiJurisdictions = ['AK', 'HI', 'ID', 'IL', 'MD', 'ME', 'MT', 'ND', 'NH', 'RI', 'SD', 'VT', 'WY'];
+  for (const jurisdiction of exactNonMagiJurisdictions) {
+    const groups = listMedicaidNonMagiRenewalGroups({ release, jurisdiction, on: effectiveOn });
+    const expectedGroup = ['HI', 'IL', 'ND', 'NH'].includes(jurisdiction)
+      ? 'aged_blind_disabled_209b' : 'ssi';
+    const localGroup = groups.groups.find((group) => group.id === expectedGroup);
+    assert.ok(localGroup, `${jurisdiction} must expose its sourced local non-MAGI status check`);
+    assert.equal(localGroup.jurisdiction, jurisdiction);
+    assert.equal(localGroup.scopeCoverage, 'exact_jurisdiction');
+    for (const boundaryDate of ['2025-12-31', '2027-01-01']) {
+      const boundaryGroups = listMedicaidNonMagiRenewalGroups({
+        release, jurisdiction, on: boundaryDate,
+      });
+      assert.notEqual(boundaryGroups.groups.find((group) => group.id === expectedGroup)?.scopeCoverage,
+        'exact_jurisdiction', `${jurisdiction} must route outside the 2026 source period to inherited review`);
+    }
+  }
+  for (const jurisdiction of ['AS', 'GU', 'MP', 'PR', 'VI']) {
+    const groups = listMedicaidNonMagiRenewalGroups({ release, jurisdiction, on: effectiveOn });
+    assert.ok(!groups.groups.some((group) => group.scopeCoverage === 'exact_jurisdiction'),
+      `${jurisdiction} must not receive an unsupported local non-MAGI criterion`);
   }
 
   for (const jurisdiction of jurisdictionCodes) {

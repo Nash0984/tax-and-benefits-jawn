@@ -13,6 +13,51 @@ const arkansasTeaIncome = selector('income-standard', 'state', 'AR', 'monthly-co
 const supportedConus = new Set('AL AZ AR CA CO CT DE DC FL GA ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
 const lifelineArea = (state) => state === 'AK' || state === 'HI' ? state : supportedConus.has(state) ? 'US-CONUS-DC' : null;
 
+const medicaidPovertyGuidelines = (area) => selector('poverty-guidelines', 'federal-area', area, 'annual-household-cents');
+const medicaidExpansionStatus = (state) => selector('adult-group-status', 'state', state, 'expansion-adult-group-status');
+
+const medicaidExpansionWorkflows = [
+  ['AK', 'Alaska'],
+  ['HI', 'Hawaii'],
+  ['ID', 'Idaho'],
+  ['IL', 'Illinois'],
+  ['MD', 'Maryland'],
+  ['ME', 'Maine'],
+  ['MT', 'Montana'],
+  ['ND', 'North Dakota'],
+  ['NH', 'New Hampshire'],
+  ['RI', 'Rhode Island'],
+  ['SD', 'South Dakota'],
+  ['VT', 'Vermont'],
+].map(([state, name]) => ({
+  program: 'MEDICAID',
+  jurisdiction: state.toLowerCase(),
+  state,
+  title: `${name} Medicaid adult expansion income check`,
+  note: 'Checks only the income ceiling and federal population conditions for this jurisdiction’s adult expansion group, using the 2026 HHS poverty guideline for the correct area. It does not make an eligibility decision or check citizenship, residency, other eligibility pathways, or criteria that require staff review.',
+  sources: [
+    medicaidExpansionStatus(state),
+    medicaidPovertyGuidelines(state === 'AK' || state === 'HI' ? state : 'US-CONUS-DC'),
+  ],
+  checks: [[
+    `medicaid-${state.toLowerCase()}-adult-expansion-income`,
+    `${name} adult expansion population and income check`,
+    '42 CFR §§ 435.119 and 435.603(d)(4); HHS 2026 Poverty Guidelines; CMS Medicaid Enrollment - New Adult Group',
+    '(assert (and (>= age 19) (< age 65) (not isPregnant) (not medicareEnrolled) (not otherwiseMandatoryMedicaid) (<= (* 100 annualMagiIncomeCents) (* 138 referencePovertyLevelCents))))',
+  ]],
+  facts: [
+    ['age', 'Int', 'Age in years on the Medicaid renewal date'],
+    ['isPregnant', 'Bool', 'Pregnant on the Medicaid renewal date'],
+    ['medicareEnrolled', 'Bool', 'Entitled to or enrolled in Medicare Part A or B'],
+    ['otherwiseMandatoryMedicaid', 'Bool', 'Eligible for another mandatory Medicaid group'],
+    ['programHouseholdSize', 'Int', 'MAGI household size under federal Medicaid rules'],
+    ['annualMagiIncomeCents', 'Int', 'Annual MAGI household income in cents'],
+  ],
+  calculation: 'medicaid-expansion-income',
+  ruleEffectiveFrom: '2026-10-01',
+  ruleEffectiveThrough: '2026-12-31',
+}));
+
 const energyWorkflow = (state, input, basis, authorityName) => ({
   program: 'LIHEAP', jurisdiction: state.toLowerCase(), title: `${authorityName} LIHEAP income check`,
   note: state === 'MD'
@@ -28,6 +73,7 @@ const energyWorkflow = (state, input, basis, authorityName) => ({
 });
 
 const workflows = [
+  ...medicaidExpansionWorkflows,
   energyWorkflow('MD', 'grossMonthlyIncomeCents', 'monthly-gross-cents', 'Maryland'),
   energyWorkflow('IL', 'grossIncomeLast30DaysCents', 'last-30-days-gross-cents', 'Illinois'),
   {
@@ -111,7 +157,12 @@ export const REVIEWED_PORTFOLIO_WORKFLOWS = workflows.map((workflow) => {
   const hash = evidenceHash(workflow);
   const rules = workflow.checks.map(([id, ruleName, statutoryCitation, z3Logic]) => ({
     id, key: id, ruleName, description: `${ruleName}. ${workflow.note}`,
-    statutoryCitation, z3Logic, source: { repository: 'jawn_the_younger', revision: hash },
+    ...(workflow.calculation === 'medicaid-expansion-income'
+      ? { eligibilityDomain: 'income', ruleType: 'eligibility_test' } : {}),
+    statutoryCitation, z3Logic,
+    ...(workflow.ruleEffectiveFrom ? { effectiveDate: workflow.ruleEffectiveFrom } : {}),
+    ...(workflow.ruleEffectiveThrough ? { effectiveThrough: workflow.ruleEffectiveThrough } : {}),
+    source: { repository: 'jawn_the_younger', revision: hash },
   }));
   return {
     id: `portfolio-${hash.slice(0, 24)}`, hash, programCode: workflow.program, jurisdictionCode: workflow.jurisdiction,
@@ -143,6 +194,12 @@ const replacedRules = {
 };
 
 export function referenceApplicability(workflow, stateCode) {
+  if (workflow.calculation === 'medicaid-expansion-income') {
+    const state = stateCode?.toUpperCase();
+    if (state !== workflow.state) return null;
+    const area = state === 'AK' || state === 'HI' ? state : 'US-CONUS-DC';
+    return [medicaidExpansionStatus(state), medicaidPovertyGuidelines(area)];
+  }
   if ((['energy', 'month-limit', 'flat-income-limit'].includes(workflow.calculation) && workflow.jurisdiction.toUpperCase() !== stateCode)
     || (workflow.calculation === 'phl' && stateCode !== 'PA')) return null;
   if (workflow.calculation !== 'lifeline') return workflow.sources;
@@ -152,6 +209,16 @@ export function referenceApplicability(workflow, stateCode) {
 
 export function deriveReferenceInputs(workflow, references, facts) {
   const size = facts.programHouseholdSize;
+  if (workflow.calculation === 'medicaid-expansion-income') {
+    if (!Number.isSafeInteger(size) || size < 1 || size > 100) return { status: 'missing_facts' };
+    if (references[0]?.values?.[0] !== 1) return { status: 'invalid_reference' };
+    const values = references[1]?.values;
+    const limit = size <= 8 ? values?.[size - 1]
+      : Number.isSafeInteger(values?.[7]) && Number.isSafeInteger(values?.[8])
+        ? values[7] + (size - 8) * values[8] : null;
+    return Number.isSafeInteger(limit) ? { status: 'available', facts: { referencePovertyLevelCents: limit } }
+      : { status: 'unsupported_household_size' };
+  }
   if (workflow.calculation === 'energy' || workflow.calculation === 'lifeline') {
     if (!Number.isSafeInteger(size) || size < 1 || size > 100) return { status: 'missing_facts' };
     const values = references[1].values;

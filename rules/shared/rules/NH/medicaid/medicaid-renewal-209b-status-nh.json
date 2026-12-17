@@ -1,0 +1,47 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-209b-status",
+  "title": "Verify New Hampshire section 209(b) Medicaid status",
+  "statement": "A New Hampshire aged, blind, or disabled renewal check is supported only when the current agency record confirms eligibility under New Hampshire's section 209(b) standards.",
+  "program": "medicaid",
+  "agency": "New Hampshire Department of Health and Human Services",
+  "jurisdiction": "NH",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [{ "fact": "medicaid_209b_eligibility_current", "unit": "bool" }],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "aged_blind_disabled_209b",
+    "coverageGroupLabel": "Aged, blind, or disabled under section 209(b)",
+    "factLabels": {
+      "medicaid_209b_eligibility_current": "Current New Hampshire agency determination under section 209(b) standards"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "fact": "medicaid_209b_eligibility_current" } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| New Hampshire | 209(b) | X |",
+          "quote_sha256": "dc9d9a78dee51275ffbf21acb1294afd769daaf2eb6b1fa373171200ae6dc9d9"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "New Hampshire | § 209(b)",
+          "quote_sha256": "1ef212d0178e5d15604a3555dca7c572d82d2dcf1f99d8d547a2ae0fd23e3983"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds a local status check while leaving New Hampshire's 209(b) criteria with the agency." },
+      "notes": "The local 209(b) financial and non-financial criteria are not encoded here. Staff must use the current agency determination and review any missing or conflicting criteria."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-209b-status",
+  "title": "Verify North Dakota section 209(b) Medicaid status",
+  "statement": "A North Dakota aged, blind, or disabled renewal check is supported only when the current agency record confirms eligibility under North Dakota's section 209(b) standards.",
+  "program": "medicaid",
+  "agency": "North Dakota Department of Health and Human Services",
+  "jurisdiction": "ND",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [{ "fact": "medicaid_209b_eligibility_current", "unit": "bool" }],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "aged_blind_disabled_209b",
+    "coverageGroupLabel": "Aged, blind, or disabled under section 209(b)",
+    "factLabels": {
+      "medicaid_209b_eligibility_current": "Current North Dakota agency determination under section 209(b) standards"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "fact": "medicaid_209b_eligibility_current" } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| North Dakota | 209(b) | X |",
+          "quote_sha256": "5476631d9e85b76bea365a373520c6dd335aa62d4f20605b89bfa9315a92aa78"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "North Dakota | § 209(b)",
+          "quote_sha256": "6cecf84dd43c0b80834077f807eb7063bafc0a87ba61ea69b2ce960a7a155518"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds a local status check while leaving North Dakota's 209(b) criteria with the agency." },
+      "notes": "The local 209(b) financial and non-financial criteria are not encoded here. Staff must use the current agency determination and review any missing or conflicting criteria."
+    }
+  ]
+}

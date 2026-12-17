@@ -1,0 +1,51 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-ssi-status",
+  "title": "Verify Wyoming section 1634 Medicaid status",
+  "statement": "A Wyoming SSI-based renewal check is supported only when current records verify SSI status and the applicable Medicaid linkage.",
+  "program": "medicaid",
+  "agency": "Wyoming Department of Health",
+  "jurisdiction": "WY",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "ssi_recipient", "unit": "bool" },
+    { "fact": "medicaid_ssi_eligible", "unit": "bool" }
+  ],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "ssi",
+    "coverageGroupLabel": "SSI-based under section 1634",
+    "factLabels": {
+      "ssi_recipient": "Current SSI receipt or deemed SSI status",
+      "medicaid_ssi_eligible": "Current Wyoming Medicaid linkage and applicable additional eligibility factors"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "op": "and", "args": [{ "fact": "ssi_recipient" }, { "fact": "medicaid_ssi_eligible" }] } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| Wyoming | 1634 |  |",
+          "quote_sha256": "efb9eb6e93ae254350ea2c618b3c3f00df41fb5c68e6e7aaf89a1f8b9aa69fba"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "Wyoming | § 1634",
+          "quote_sha256": "9368df083f4285447521e4cff8588c401798d5763caeb14d6f5467c3c891d625"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds the current local SSI-linked status check without treating the check as an eligibility decision." },
+      "notes": "The 2026 MACPAC table reports Wyoming uses a section 1634 agreement. Current SSI linkage and any additional Medicaid factors must still be verified in the agency record."
+    }
+  ]
+}

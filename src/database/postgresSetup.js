@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { withPostgresTransaction } from './postgresPool.js';
@@ -24,14 +24,20 @@ function medicaidRenewalRuleSeedRecords() {
     `${record.jurisdiction}:${record.id}`,
     record,
   ]));
-  for (const jurisdiction of ['NY', 'NYC']) {
-    const directory = new URL(`../../rules/shared/rules/${jurisdiction}/medicaid/`, import.meta.url);
-    for (const filename of readdirSync(fileURLToPath(directory))) {
-      if (!filename.startsWith('medicaid-renewal-') || !filename.endsWith('.json')) continue;
-      const record = JSON.parse(readFileSync(fileURLToPath(new URL(filename, directory)), 'utf8'));
-      if (record.program === 'medicaid' && record.id.startsWith('medicaid.renewal.')) {
-        records.set(`${record.jurisdiction}:${record.id}`, record);
-      }
+  const manifestPath = fileURLToPath(new URL('../../rules/shared/manifest.json', import.meta.url));
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const sharedDirectory = fileURLToPath(new URL('../../rules/shared/', import.meta.url));
+  for (const entry of manifest.records) {
+    if (entry.program?.toLowerCase() !== 'medicaid' || !entry.path.includes('/medicaid/medicaid-renewal-')
+      || !entry.source) continue;
+    const path = fileURLToPath(new URL(entry.path, `file://${sharedDirectory}/`));
+    const text = readFileSync(path, 'utf8');
+    if (createHash('sha256').update(text).digest('hex') !== entry.sha256) {
+      throw new Error(`Medicaid renewal seed does not match the shared rules manifest: ${entry.path}`);
+    }
+    const record = JSON.parse(text);
+    if (record.program === 'medicaid' && record.id.startsWith('medicaid.renewal.')) {
+      records.set(`${record.jurisdiction}:${record.id}`, record);
     }
   }
   return [...records.values()];
@@ -53,8 +59,6 @@ export async function setupPlatformDatabase(pool) {
   await applyPlatformSchema(pool);
   await applyPlatformSeed(pool);
   await withPostgresTransaction(pool, async (client) => {
-    const existing = await client.query('SELECT 1 FROM platform_medicaid_renewal_rule_records LIMIT 1');
-    if (existing.rowCount) return;
     for (const record of medicaidRenewalRuleSeedRecords()) {
       const recordJson = JSON.stringify(record);
       const contentSha256 = createHash('sha256').update(recordJson).digest('hex');

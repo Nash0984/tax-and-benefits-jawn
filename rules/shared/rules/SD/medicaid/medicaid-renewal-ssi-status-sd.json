@@ -1,0 +1,51 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-ssi-status",
+  "title": "Verify South Dakota section 1634 Medicaid status",
+  "statement": "A South Dakota SSI-based renewal check is supported only when current records verify SSI status and the applicable Medicaid linkage.",
+  "program": "medicaid",
+  "agency": "South Dakota Department of Social Services",
+  "jurisdiction": "SD",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "ssi_recipient", "unit": "bool" },
+    { "fact": "medicaid_ssi_eligible", "unit": "bool" }
+  ],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "ssi",
+    "coverageGroupLabel": "SSI-based under section 1634",
+    "factLabels": {
+      "ssi_recipient": "Current SSI receipt or deemed SSI status",
+      "medicaid_ssi_eligible": "Current South Dakota Medicaid linkage and applicable additional eligibility factors"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "op": "and", "args": [{ "fact": "ssi_recipient" }, { "fact": "medicaid_ssi_eligible" }] } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| South Dakota | 1634 |  |",
+          "quote_sha256": "27ea0976266bbb28d3a573eab9e9e96ead8c2166ad89945e776f24c04ca2e257"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "South Dakota | § 1634",
+          "quote_sha256": "c6de6829b2453581d5fc38a66586b4734263fe272cd4905b6c610f3472161ffd"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds the current local SSI-linked status check without treating the check as an eligibility decision." },
+      "notes": "The 2026 MACPAC table reports South Dakota uses a section 1634 agreement. Current SSI linkage and any additional Medicaid factors must still be verified in the agency record."
+    }
+  ]
+}

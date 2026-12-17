@@ -1,0 +1,51 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-ssi-status",
+  "title": "Verify Idaho SSI-criteria Medicaid status",
+  "statement": "An Idaho SSI-criteria renewal check is supported only when current records verify SSI status and Idaho Medicaid eligibility under the applicable SSI criteria.",
+  "program": "medicaid",
+  "agency": "Idaho Department of Health and Welfare",
+  "jurisdiction": "ID",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "ssi_recipient", "unit": "bool" },
+    { "fact": "medicaid_ssi_eligible", "unit": "bool" }
+  ],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "ssi",
+    "coverageGroupLabel": "SSI criteria",
+    "factLabels": {
+      "ssi_recipient": "Current SSI receipt or deemed SSI status",
+      "medicaid_ssi_eligible": "Current Idaho Medicaid eligibility under SSI criteria"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "op": "and", "args": [{ "fact": "ssi_recipient" }, { "fact": "medicaid_ssi_eligible" }] } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| Idaho | SSI |  |",
+          "quote_sha256": "7437cdd5441a195942243548a38b2f25612c8c456e8859fc549d7cee67addbac"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "Idaho | SSI criteria",
+          "quote_sha256": "78c23ed24a2f0fe3adfeadcaf808ec8504fb6051f44e84598dec52d58cdec30f"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds the current local SSI-criteria status check without assuming automatic enrollment." },
+      "notes": "The 2026 MACPAC table reports Idaho uses SSI criteria. This is an evidence-sufficiency check, not an eligibility decision; staff must resolve missing or conflicting state criteria."
+    }
+  ]
+}

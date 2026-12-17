@@ -1,0 +1,47 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-209b-status",
+  "title": "Verify Hawaii section 209(b) Medicaid status",
+  "statement": "A Hawaii aged, blind, or disabled renewal check is supported only when the current agency record confirms eligibility under Hawaii's section 209(b) standards.",
+  "program": "medicaid",
+  "agency": "Hawaii Department of Human Services",
+  "jurisdiction": "HI",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [{ "fact": "medicaid_209b_eligibility_current", "unit": "bool" }],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "aged_blind_disabled_209b",
+    "coverageGroupLabel": "Aged, blind, or disabled under section 209(b)",
+    "factLabels": {
+      "medicaid_209b_eligibility_current": "Current Hawaii agency determination under section 209(b) standards"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "fact": "medicaid_209b_eligibility_current" } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| Hawaii | 209(b) | X |",
+          "quote_sha256": "1d2f8ee02351d8168ddd67bf3fbacb8f9e7a688df41167c8c241f3b5bb0c7b07"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "Hawaii | § 209(b)",
+          "quote_sha256": "2534dfa3971eab6d35dea66a41e49678a8411a2bcd54cae3831debd507c291ec"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds a local status check while leaving Hawaii's 209(b) criteria with the agency." },
+      "notes": "The local 209(b) financial and non-financial criteria are not encoded here. Staff must use the current agency determination and review any missing or conflicting criteria."
+    }
+  ]
+}

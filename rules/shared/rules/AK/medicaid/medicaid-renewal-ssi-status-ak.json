@@ -1,0 +1,51 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-ssi-status",
+  "title": "Verify Alaska SSI-criteria Medicaid status",
+  "statement": "An Alaska SSI-criteria renewal check is supported only when current records verify SSI status and Alaska Medicaid eligibility under the applicable SSI criteria.",
+  "program": "medicaid",
+  "agency": "Alaska Department of Health",
+  "jurisdiction": "AK",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "ssi_recipient", "unit": "bool" },
+    { "fact": "medicaid_ssi_eligible", "unit": "bool" }
+  ],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "ssi",
+    "coverageGroupLabel": "SSI criteria",
+    "factLabels": {
+      "ssi_recipient": "Current SSI receipt or deemed SSI status",
+      "medicaid_ssi_eligible": "Current Alaska Medicaid eligibility under SSI criteria"
+    }
+  },
+  "versions": [
+    {
+      "effective": { "from": "2026-01-01", "to": "2026-12-31" },
+      "status": "active",
+      "logic": { "expr": { "op": "and", "args": [{ "fact": "ssi_recipient" }, { "fact": "medicaid_ssi_eligible" }] } },
+      "legal_basis": [
+        {
+          "citation": "SSA POMS SI 01715.020; MACPAC Exhibit 37 (2026)",
+          "role": "implements",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0501715020",
+          "quote": "| Alaska | SSI |  |",
+          "quote_sha256": "c2d9b4a157106bbd6a82d6cf48258c96f1c213f3811b4d0f189f44a520511ebb"
+        },
+        {
+          "citation": "MACPAC Exhibit 37, Medicaid Income Eligibility Levels for Individuals Age 65 and Older and Persons with Disabilities (2026), data as of August 2026",
+          "role": "explains",
+          "url": "https://www.macpac.gov/wp-content/uploads/2026/12/EXHIBIT-37.-Medicaid-Income-Eligibility-Levels-as-a-Percentage-of-the-FPL-for-Individuals-65-and-Older.xlsx",
+          "quote": "Alaska | SSI criteria",
+          "quote_sha256": "cb28c36c46519efe68650507362ff39b83cfeac2e39709c04d9169d841f405e9"
+        }
+      ],
+      "evidence": { "tier": 0, "verified_by": "SSA POMS and MACPAC 2026 state classification", "verified_at": "2026-12-16" },
+      "change": { "by": "Medicaid renewal source review", "at": "2026-12-16", "reason": "Adds the current local SSI-criteria status check without assuming automatic enrollment." },
+      "notes": "The 2026 MACPAC table reports Alaska uses SSI criteria. This is an evidence-sufficiency check, not an eligibility decision; staff must resolve missing or conflicting state criteria."
+    }
+  ]
+}
