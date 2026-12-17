@@ -15,7 +15,7 @@ import { createPostgresProgramReferenceReleaseJournal } from '../src/rules/postg
 import { createPostgresProgramReferenceStore } from '../src/rules/postgresProgramReferenceStore.js';
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 
-const control = await createPostgresPlatformFixture();
+const control = await createPostgresPlatformFixture({ seedRuleSourceCatalog: true });
 const postgresReferences = createPostgresProgramReferenceStore(control.pool);
 const [reviewedReferences, stagedReferences] = await Promise.all([
   postgresReferences.reviewedReferences(),
@@ -137,38 +137,29 @@ try {
   assert.match(await evaluate("document.querySelector('.owner-agency-record-list').textContent"), /Pennsylvania Department of Human Services/);
   assert.equal(await evaluate("document.querySelector('.owner-agency-record-list').textContent.includes('Open casework')"), false);
   await evaluate("document.querySelector('.owner-agency-registration > summary').click()");
-  await wait("document.querySelector('#owner-agency-legal-name')!==null");
-  await evaluate(`(async () => {
-    const catalog = await (await fetch('/api/platform/agency-registry/catalog')).json();
-    const set = (selector, value) => {
-      const control = document.querySelector(selector);
+  await wait("document.querySelector('#new-agency-legal-name')!==null");
+  await evaluate(`(() => {
+    const form = document.querySelector('.owner-agency-registration form');
+    const set = (control, value) => {
       control.value = value;
       control.dispatchEvent(new Event('input', { bubbles: true }));
       control.dispatchEvent(new Event('change', { bubbles: true }));
     };
-    set('#owner-agency-legal-name', 'Fixture Agency Department');
-    set('#owner-agency-display-name', 'Fixture Agency');
-    set('#owner-agency-identity-url', 'https://example.invalid/agency');
-    set('#owner-agency-identity-citation', 'Agency identity test citation');
-    set('#owner-agency-identity-quote', 'Fixture Agency Department.');
-    set('#owner-agency-identity-checked', new Date().toISOString().slice(0, 10));
-    const administration = document.querySelector('.owner-agency-relationship-form');
-    const selects = administration.querySelectorAll('select');
-    selects[0].value = catalog.programs.find(value => value.toLowerCase() === 'snap');
-    selects[1].value = catalog.jurisdictions.find(value => value.toLowerCase() === 'us');
-    administration.querySelectorAll('input')[0].value = 'https://example.invalid/authority';
-    administration.querySelectorAll('input')[1].value = 'Program administration test citation';
-    administration.querySelector('textarea').value = 'Fixture Agency Department administers the program.';
-    administration.querySelectorAll('input')[2].value = new Date().toISOString().slice(0, 10);
-    document.querySelector('.owner-agency-registration form').requestSubmit();
+    set(form.querySelector('#new-agency-legal-name'), 'Fixture Agency Department');
+    set(form.querySelector('#new-agency-display-name'), 'Fixture Agency');
+    set(form.querySelector('input[type="url"]'), 'https://example.invalid/agency');
+    set(form.querySelector('input[id$="-citation"]'), 'Agency identity test citation');
+    set(form.querySelector('textarea'), 'Fixture Agency Department.');
+    set(form.querySelector('input[type="date"]'), new Date().toISOString().slice(0, 10));
+    form.requestSubmit();
   })()`);
   await wait("document.querySelector('.owner-agency-registration .owner-form-status')?.textContent.length>0");
-  assert.match(await evaluate("document.querySelector('.owner-agency-registration .owner-form-status').textContent"), /Agency and its program-administrator scope were recorded/);
+  assert.match(await evaluate("document.querySelector('.owner-agency-registration .owner-form-status').textContent"), /Agency identity recorded/);
   await wait("document.querySelector('.owner-agency-results')?.getAttribute('aria-busy')==='false'");
   await wait("document.querySelector('.owner-agency-record-list')!==null||document.querySelector('.owner-history-error')!==null||document.querySelector('.owner-empty-agencies')!==null");
   assert.match(await evaluate("document.querySelector('.owner-agency-results').textContent"), /Fixture Agency/);
   assert.equal(await evaluate("document.querySelectorAll('.owner-agency-record-list > details').length"), 6);
-  assert.match(await evaluate("document.querySelector('.owner-agency-record-list').textContent"), /No agency account or client record; casework is not configured/);
+  assert.match(await evaluate("document.querySelector('.owner-agency-record-list').textContent"), /No local agency service is attached/);
   assert.equal(await evaluate("document.querySelector('.owner-agency-record-list').textContent.includes('Open casework')"), false);
   await evaluate("document.querySelector('#owner-agency-search').value='no-matching-agency';document.querySelector('#owner-agency-search').closest('form').requestSubmit()");
   await wait("document.querySelector('.owner-empty-agencies')?.textContent.includes('No matching agency records')");

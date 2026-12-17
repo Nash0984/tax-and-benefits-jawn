@@ -6,8 +6,11 @@ import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 test('startup assigns the Replit development alias once and serves its exact-host health check', async (t) => {
+  const fixture = await createPostgresPlatformFixture();
+  t.after(() => fixture.close());
   const probe = createServer();
   await new Promise((resolve) => probe.listen(0, '127.0.0.1', resolve));
   const port = probe.address().port;
@@ -17,6 +20,7 @@ test('startup assigns the Replit development alias once and serves its exact-hos
     // Synthetic Clerk fixture, the same kind tests/startup.test.js uses, so the test does not depend on the host's provisioned keys.
     env: {
       ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, REPLIT_DEV_DOMAIN: 'preview.example.replit.dev',
+      NEON_DATABASE_URL: fixture.connectionString, DATABASE_URL: fixture.connectionString,
       CLERK_PUBLISHABLE_KEY: `pk_test_${Buffer.from('synthetic.clerk.accounts.dev$').toString('base64')}`,
       CLERK_SECRET_KEY: 'sk_test_synthetic_fixture_not_a_real_key',
     },

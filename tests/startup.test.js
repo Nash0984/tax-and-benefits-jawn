@@ -6,8 +6,11 @@ import { createServer, request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 test('the actual startup accepts the Replit preview hostname exactly once', { timeout: 20000 }, async (t) => {
+  const fixture = await createPostgresPlatformFixture();
+  t.after(() => fixture.close());
   const directory = mkdtempSync(join(tmpdir(), 'startup-preview-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const reservation = createServer();
@@ -19,6 +22,7 @@ test('the actual startup accepts the Replit preview hostname exactly once', { ti
   const child = spawn(process.execPath, ['src/start.js'], {
     cwd: new URL('../', import.meta.url),
     env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, REPLIT_DEV_DOMAIN: previewHostname,
+      NEON_DATABASE_URL: fixture.connectionString, DATABASE_URL: fixture.connectionString,
       CLERK_PUBLISHABLE_KEY: `pk_test_${Buffer.from('synthetic.clerk.accounts.dev$').toString('base64')}`,
       CLERK_SECRET_KEY: 'sk_test_synthetic_fixture_not_a_real_key' },
     stdio: ['ignore', 'pipe', 'pipe'],

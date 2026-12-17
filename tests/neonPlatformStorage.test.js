@@ -31,7 +31,7 @@ test('Neon PostgreSQL platform store serves migrated records and passes audit-ch
     const reviewed = await references.reviewedReferences();
     assert.ok(reviewed.length >= 15);
     const staged = await references.staged();
-    assert.ok(staged.length >= 2);
+    assert.ok(staged.batches.length >= 2);
   } finally {
     await pool.end();
   }
