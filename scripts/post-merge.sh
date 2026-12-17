@@ -19,9 +19,8 @@ trap cleanup EXIT
 git worktree add --quiet --detach "$test_worktree" "$setup_commit"
 
 # Install the locked dependencies and build the app in the main workspace.
-# Never reset, reseed, or relocate agency data here. The application applies its
-# additive schema initialization through openDatabase when it starts.
-node --input-type=module -e "import { DatabaseSync } from 'node:sqlite'; const db = new DatabaseSync(':memory:'); db.close();"
+# Never reset, reseed, or relocate agency data here. The application initializes
+# the platform's PostgreSQL schema at startup; npm test provisions isolated PostgreSQL.
 npm ci --no-audit --no-fund
 npm run build
 

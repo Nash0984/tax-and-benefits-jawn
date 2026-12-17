@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
 import { createProgramReferenceReleaseJournal, scopeForReference } from '../src/rules/programReferenceReleaseJournal.js';
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
 const referencesPath = '/api/program-references';
@@ -13,9 +13,7 @@ const suggestionsPath = '/api/program-reference-suggestions';
 const myGapsPath = `${suggestionsPath}/coverage-gap/mine`;
 
 test('program policy staff see exact agency references and administrators can preview date loss without publishing', async (t) => {
-  const platform = openPlatformDatabase(':memory:');
-  t.after(() => platform.close());
-  const referenceStore = createProgramReferenceStore(platform, { candidates: [] });
+  const referenceStore = createProgramReferenceStore({ candidates: [] });
   const app = await startTestServer({ multiAgency: true, programReferenceStore: referenceStore });
   t.after(() => app.close());
   const current = await app.call(referencesPath);
@@ -40,9 +38,7 @@ test('program policy staff see exact agency references and administrators can pr
 });
 
 test('caseworkers can report a rule concern, and only their agency administrator can mark it reviewed', async (t) => {
-  const platform = openPlatformDatabase(':memory:');
-  t.after(() => platform.close());
-  const app = await startTestServer({ multiAgency: true, programReferenceStore: createProgramReferenceStore(platform, { candidates: [] }) });
+  const app = await startTestServer({ multiAgency: true, programReferenceStore: createProgramReferenceStore({ candidates: [] }) });
   t.after(() => app.close());
   const worker = (await app.signIn('worker')).cookie;
   assert.ok(worker);
@@ -81,10 +77,10 @@ test('caseworkers can report a rule concern, and only their agency administrator
 });
 
 test('staff report a fully withdrawn scope without case data or a publication, under the existing agency review permissions', async (t) => {
-  const platform = openPlatformDatabase(':memory:');
-  const store = createProgramReferenceStore(platform, { candidates: [] });
-  const app = await startTestServer({ multiAgency: true, programReferenceStore: store, platformReferenceDb: platform });
-  t.after(async () => { await app.close(); platform.close(); });
+  const platform = await createPostgresPlatformFixture();
+  const store = createProgramReferenceStore({ candidates: [] });
+  const app = await startTestServer({ multiAgency: true, programReferenceStore: store, platformReferenceDb: platform.pool });
+  t.after(async () => { await app.close(); await platform.close(); });
   const workerLogin = await app.signIn('worker');
   const worker = { as: workerLogin.cookie };
   const paHost = 'pennsylvania-demo.localhost';
@@ -180,7 +176,7 @@ test('staff report a fully withdrawn scope without case data or a publication, u
   }
   assert.equal((await post(`${suggestionsPath}/${group.id}/review`, { reportCount: 2, caseId: created.json.id })).status, 400);
   assert.deepEqual((await app.call(suggestionsPath)).json.suggestions, grouped);
-  assert.equal(platform.prepare('SELECT count(*) AS count FROM program_reference_coverage_gap_reports').get().count, 0);
+  assert.equal(Number((await platform.pool.query('SELECT count(*) AS count FROM program_reference_coverage_gap_reports')).rows[0].count), 0);
   assert.equal(app.db.prepare('SELECT count(*) AS count FROM program_reference_suggestions').get().count, 0,
     'a gap does not insert a surrogate correction');
 
@@ -218,7 +214,7 @@ test('staff report a fully withdrawn scope without case data or a publication, u
   assert.deepEqual(await mine(), { reports: workerReports }, 'each report survives review without implying any coverage change');
   assert.deepEqual((await app.call(casePath, worker)).json, detail.json);
   assert.equal(app.db.prepare('SELECT count(*) AS count FROM program_reference_releases').get().count, 1);
-  assert.equal(platform.prepare('SELECT count(*) AS count FROM program_reference_releases').get().count, 0);
+  assert.equal(Number((await platform.pool.query('SELECT count(*) AS count FROM program_reference_releases')).rows[0].count), 0);
   const events = app.db.prepare("SELECT event, actor, case_id, details_json FROM audit_log WHERE event LIKE 'program.reference_coverage_gap_%' ORDER BY seq").all();
   assert.ok(events.every(({ case_id }) => case_id === null));
   assert.notEqual(events[0].actor, events[1].actor, 'each staff member remains separately attributable');

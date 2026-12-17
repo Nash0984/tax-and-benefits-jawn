@@ -9,7 +9,6 @@ import { PUBLIC_BENEFIT_INTERVIEW_SCHEMA, RESIDENT_BENEFIT_INTERVIEW_SCHEMA } fr
 import { RESIDENT_CASE_LINK_SCHEMA } from '../resident/residentCaseLinkSchema.js';
 import { STAFF_PROGRAM_ACCESS_SCHEMA } from '../auth/staffProgramAccess.js';
 import { SHARED_POLICY_TEST_SCHEMA } from '../rules/shared/service.js';
-import { PROGRAM_REFERENCE_STORE_SCHEMA } from '../rules/programReferenceStore.js';
 import { PROGRAM_REFERENCE_RELEASE_SCHEMA } from '../rules/programReferenceReleaseJournal.js';
 import { PROGRAM_REFERENCE_PUBLISHER_SCHEMA } from '../rules/programReferencePublisherGrants.js';
 import { FEDERAL_SNAP_SCREENING_REFERENCE_SCHEMA } from '../rules/snapScreeningReferenceStore.js';
@@ -545,7 +544,6 @@ export function openDatabase(path) {
       RESIDENT_CASE_LINK_SCHEMA,
       RESIDENT_BENEFIT_INTERVIEW_SCHEMA,
       PUBLIC_BENEFIT_INTERVIEW_SCHEMA,
-      PROGRAM_REFERENCE_STORE_SCHEMA,
       PROGRAM_REFERENCE_RELEASE_SCHEMA,
       PROGRAM_REFERENCE_PUBLISHER_SCHEMA,
       FEDERAL_SNAP_SCREENING_REFERENCE_SCHEMA,

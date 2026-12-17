@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { AppError } from '../../errors.js';
 import { withPostgresTransaction } from '../../database/postgresPool.js';
 import { installedSharedRules, sharedRuleHash } from './release.js';
-import { PA_SHARED_RULE_PROGRAMS, verifiedPaSharedRuleRecords } from './paProgramStore.js';
+import { PA_SHARED_RULE_PROGRAMS, verifiedPaSharedRuleRecords } from './paProgramData.js';
 
 const MIGRATION_SQL = readFileSync(
   fileURLToPath(new URL('../../database/postgresMigrations/20261214_pa_shared_rules.sql', import.meta.url)),

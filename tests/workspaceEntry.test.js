@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createStaffAuth } from '../src/auth/staffAuth.js';
-import { createWorkspacePreferences } from '../src/auth/workspacePreferences.js';
-import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
+import { createPostgresWorkspacePreferences } from '../src/auth/postgresWorkspacePreferences.js';
 import { agencyEntryUrl } from '../src/server/routes/entryRoutes.js';
 import { startTestServer } from './helpers/startTestServer.js';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 async function fixture(t) {
   let time = Date.parse('2026-11-06T15:00:00Z');
   const clock = () => new Date(time);
-  const control = openPlatformDatabase(':memory:');
-  const preferences = createWorkspacePreferences({ db: control });
-  const platform = createPlatformOwner({ db: control, clock });
+  const fixture = await createPostgresPlatformFixture({ clock });
+  const { pool, platform } = fixture;
+  const preferences = createPostgresWorkspacePreferences({ pool });
   const app = await startTestServer({ signedIn: false, multiAgency: true, neutralEntry: true,
     staffAuthMode: 'clerk', platformOwner: platform, workspacePreferences: preferences, clock });
   let identity = null;
@@ -22,8 +22,8 @@ async function fixture(t) {
   staff.createUser({ username: 'backup', displayName: 'Synthetic backup administrator', role: 'admin', password: 'correct-horse-battery' }, 'fixture');
   staff.linkClerkAccount({ code: staff.issueClerkLink('tester', 'fixture').code }, 'user_First');
   staff.linkClerkAccount({ code: staff.issueClerkLink('worker', 'fixture').code }, 'user_Second');
-  t.after(async () => { await app.close(); control.close(); });
-  return { ...app, control, platform, preferences, staff, host, altHost,
+  t.after(async () => { await app.close(); await fixture.close(); });
+  return { ...app, pool, platform, preferences, staff, host, altHost,
     identify(id) { identity = id; }, advance(ms) { time += ms; },
     select(agencyId = 'synthetic-demo', selectedHost = host) {
       return app.call('/api/workspace/selection', { method: 'POST', headers: { host: selectedHost }, body: { agencyId } });
@@ -197,14 +197,14 @@ test('personal explicit preference is host-bound, server-revalidated, and does n
   assert.equal((await f.select()).status, 403);
   f.staff.setDisabled('tester', false, 'fixture');
   assert.equal((await f.call('/api/entry')).json.resume, null, 'enabling does not resurrect a removed preference');
-  const rows = f.control.prepare('SELECT * FROM workspace_preferences').all();
+  const { rows } = await f.pool.query('SELECT * FROM workspace_preferences');
   assert.equal(JSON.stringify(rows).includes('user_'), false);
 });
 
 test('missing preferences, cross-origin writes, unavailable hosts, and forged subjects fail safely', async (t) => {
   const f = await fixture(t);
   f.identify('user_First');
-  f.preferences.set('user_First', 'deleted-agency');
+  await f.preferences.set('user_First', 'deleted-agency');
   assert.equal((await f.call('/api/entry')).json.preferenceStatus, 'unavailable');
   const wrongOrigin = await f.call('/api/workspace/selection', { method: 'POST', headers: { host: f.host, origin: 'https://evil.invalid' }, body: { agencyId: 'synthetic-demo' } });
   assert.equal(wrongOrigin.status, 403);
@@ -224,11 +224,11 @@ test('missing preferences, cross-origin writes, unavailable hosts, and forged su
 
 test('neutral owner entry requires an explicit agency context without becoming an agency administrator', async (t) => {
   const f = await fixture(t);
-  const setup = f.platform.issueSetup();
-  f.platform.claim({ code: setup.code }, 'user_Owner');
+  const setup = await f.platform.issueSetup();
+  await f.platform.claim({ code: setup.code }, 'user_Owner');
   f.identify('user_Owner');
   assert.equal((await f.call('/')).status, 200);
-  f.preferences.set('user_Owner', 'synthetic-alt');
+  await f.preferences.set('user_Owner', 'synthetic-alt');
   assert.equal((await f.call('/api/entry')).json.resume, null);
   assert.equal((await f.call('/api/platform/session')).json.isPlatformOwner, true);
   const access = await f.call('/api/platform/agency-context', { method: 'POST', body: { agencyId: 'synthetic-alt' } });

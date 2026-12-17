@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { DatabaseSync } from 'node:sqlite';
 import { browserDriver } from './browser/driver.js';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
 import { seedPartnerEvaluation } from '../tests/helpers/partnerEvaluationFixture.js';
@@ -9,9 +8,8 @@ import { readQcPlatformRelease } from '../src/eligibility/qcPlatformReleaseAdapt
 import { createProgramReferenceReleaseJournal, scopeForReference } from '../src/rules/programReferenceReleaseJournal.js';
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 
-const referenceDb = new DatabaseSync(':memory:');
 const app = await startTestServer({ multiAgency: true, readQcRelease: async () => ({ regionalReturnAt: null }),
-  programReferenceStore: createProgramReferenceStore(referenceDb, { candidates: [] }) });
+  programReferenceStore: createProgramReferenceStore({ candidates: [] }) });
 let browser;
 const suggestions = '/api/program-reference-suggestions';
 const gap = { program: 'LIFELINE', key: 'income-authority', layer: 'federal', jurisdiction: 'US',
@@ -184,5 +182,4 @@ try {
 } finally {
   if (browser) await browser.close();
   await app.close();
-  referenceDb.close();
 }

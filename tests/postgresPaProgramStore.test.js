@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { createPostgresPlatformOwner } from '../src/platform/postgresPlatformOwner.js';
 import { createPostgresPaProgramSharedRuleStore } from '../src/rules/shared/postgresPaProgramStore.js';
 import { installedSharedRules } from '../src/rules/shared/release.js';
-import { PA_SHARED_RULE_PROGRAMS, verifiedPaSharedRuleRecords } from '../src/rules/shared/paProgramStore.js';
+import { PA_SHARED_RULE_PROGRAMS, verifiedPaSharedRuleRecords } from '../src/rules/shared/paProgramData.js';
 
 class MemoryPostgresPool {
   constructor() {

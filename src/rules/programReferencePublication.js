@@ -4,7 +4,7 @@ import { AppError } from '../errors.js';
 import { evidenceHash } from './partnerEvaluationSnapshot.js';
 import { compareProgramReferenceCoverage } from './programReferenceCoverage.js';
 import { scopeForReference } from './programReferenceReleaseJournal.js';
-import { validateProgramReferences } from './programReferenceStore.js';
+import { validateProgramReferences } from './programReferencePolicy.js';
 
 const text = (value, min, max) => typeof value === 'string' && value.trim().length >= min
   && value.length <= max && !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(value);
@@ -45,7 +45,31 @@ export function programReferencePublication({ journal, references, clock }) {
       const { report, previewHash } = prepare(body, false);
       return { ...report, previewHash };
     },
-    publish(body, authorize) {
+    async publish(body, authorize) {
+      if (journal.isPostgres) {
+        const actor = await authorize();
+        const { attempt, previewHash, records, report, reference } = prepare(body, true);
+        if (body.previewHash !== previewHash || typeof body.confirmGaps !== 'boolean' || body.confirmSource !== true) {
+          throw new AppError(409, 'reference_preview_required', 'Review the current date preview before publishing this exact version.');
+        }
+        if (report.findings.some(({ kind }) => kind === 'overlap')) {
+          throw new AppError(409, 'reference_release_overlap', 'The proposed dates overlap another reviewed table. Resolve each overlap before publishing.');
+        }
+        if (report.findings.length && !body.confirmGaps) {
+          throw new AppError(409, 'reference_release_gap', 'Confirm the exact dates intentionally left uncovered, or correct the proposed date range.');
+        }
+        const { updated, ...review } = attempt;
+        const boundedDates = report.findings.map((entry) => ({ ...entry, disposition: 'deliberately_bounded' }));
+        const at = clock().toISOString();
+        const id = `release-${previewHash}`;
+        await journal.publish({ ...review, id, referenceId: reference.id, records, boundedDates, actor, at }, {
+          actor,
+          event: 'program.reference_published',
+          at,
+          details: { releaseId: id, referenceId: reference.id, scope: attempt.scope, boundedDateCount: boundedDates.length },
+        }, attempt.priorHash);
+        return { releaseId: id, referenceId: reference.id, boundedDates };
+      }
       return withTransaction(journal.db, () => {
         const actor = authorize();
         const { attempt, previewHash, records, report, reference } = prepare(body, true);

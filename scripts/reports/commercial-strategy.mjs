@@ -41,7 +41,7 @@ export const strategySections = [
       ['qc_platform', 'Separate quality-control sidecar', 'Prior findings include outcome monitoring/backtesting. Keep its state-enterprise sidecar role and data authority separate from this product; transfer pure methods selectively where useful.'],
       ['External civic rules-as-code projects', 'Reference and selective reuse', 'PolicyEngine, NYC Opportunity, Benefit Decision Toolkit and USWDS remain relevant leads from earlier research. Recheck policy/legal scope and licenses before code transfer; none supplies universal legal correctness.'],
     ],
-    evidence: ['scripts/competitive-analysis-data.mjs', 'src/platform/ruleSourceRegistry.js', 'src/platform/authorityRegistry.js', 'src/platform/authorityPackageMap.js', 'src/rules/portfolioCatalog.js', 'tests/portfolioCatalog.test.js'],
+    evidence: ['scripts/competitive-analysis-data.mjs', 'src/platform/postgresRuleSourceRegistry.js', 'src/platform/postgresAuthorityRegistry.js', 'src/platform/authorityPackageMap.js', 'src/rules/portfolioCatalog.js', 'tests/portfolioCatalog.test.js'],
   },
   {
     id: 'commercial', title: 'Commercial viability and realistic entry paths',

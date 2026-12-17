@@ -122,7 +122,7 @@ function validateJurisdictionAuthority(input) {
   };
 }
 
-function validateRuleAttribution(input) {
+function validateRuleAttribution(input, release = installedSharedRules()) {
   const fields = ['ruleId', 'programCode', 'jurisdictionCode', 'agencyRole', 'sourceUrl', 'citation', 'quote', 'sourceCheckedOn'];
   const allowed = [...fields, 'effectiveFrom', 'effectiveTo'];
   if (!input || Array.isArray(input) || typeof input !== 'object'
@@ -131,11 +131,21 @@ function validateRuleAttribution(input) {
     fail(400, 'invalid_agency_registry_input', 'A rule attribution needs a rule ID, role, program, jurisdiction, and source evidence.');
   }
   if (!RULE_ROLES.has(input.agencyRole)) fail(400, 'invalid_agency_role', 'Choose a supported rule-attribution role.');
+  const ruleId = code(input.ruleId, 'Rule ID');
+  const programCode = code(input.programCode, 'Program');
+  const jurisdictionCode = code(input.jurisdictionCode, 'Jurisdiction');
+  const rules = release.list({ limit: release.identity.recordCount }).records;
+  const matches = rules.filter((record) => record.id.toLocaleLowerCase('en-US') === ruleId.toLocaleLowerCase('en-US'));
+  if (matches.length !== 1) fail(400, 'unknown_agency_rule', 'The rule identifier is not present in the installed rule release.');
+  if (matches[0].program.toLocaleLowerCase('en-US') !== programCode
+    || matches[0].jurisdiction.toLocaleLowerCase('en-US') !== jurisdictionCode) {
+    fail(400, 'agency_rule_scope_mismatch', 'The rule identifier, program, and jurisdiction must match the installed rule record.');
+  }
   return {
     attributionId: randomUUID(),
-    ruleId: code(input.ruleId, 'Rule ID'),
-    programCode: code(input.programCode, 'Program'),
-    jurisdictionCode: code(input.jurisdictionCode, 'Jurisdiction'),
+    ruleId: matches[0].id,
+    programCode,
+    jurisdictionCode,
     agencyRole: input.agencyRole,
     ...effectiveDates(input),
     ...evidence({
@@ -579,23 +589,35 @@ export function createPostgresAgencyRegistry({
     const sourceUrl = httpsUrl(input.identitySourceUrl, 'Identity source URL');
     const agencyId = randomUUID();
     const at = now();
-    return withPostgresTransaction(pool, async (client) => {
-      await requireHealthyAudit(client);
-      await client.query(
-        `INSERT INTO platform_agency_registry (
-          agency_id, legal_name, display_name, identity_source_url, identity_citation, identity_quote,
-          identity_checked_on, status, created_by, created_at, updated_by, updated_at
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, 'recorded', $8, $9, $8, $9)`,
-        [agencyId, input.legalName.trim(), input.displayName.trim(), sourceUrl, input.identityCitation.trim(), input.identityQuote, input.identityCheckedOn, owner.id, at],
-      );
-      await appendPostgresAudit(client, {
-        actor: `platform-owner:${owner.id}`,
-        event: 'platform.agency_registry.created',
-        details: { agencyId },
-        at,
+    try {
+      return await withPostgresTransaction(pool, async (client) => {
+        await requireHealthyAudit(client);
+        const { rows } = await client.query(
+          `INSERT INTO platform_agency_registry (
+            agency_id, legal_name, display_name, identity_source_url, identity_citation, identity_quote,
+            identity_checked_on, status, created_by, created_at, updated_by, updated_at
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, 'recorded', $8, $9, $8, $9)
+          ON CONFLICT DO NOTHING
+          RETURNING agency_id`,
+          [agencyId, input.legalName.trim(), input.displayName.trim(), sourceUrl, input.identityCitation.trim(), input.identityQuote, input.identityCheckedOn, owner.id, at],
+        );
+        if (rows.length === 0) {
+          fail(409, 'agency_registry_record_exists', 'That agency identity is already recorded. Add scope to its existing record.');
+        }
+        await appendPostgresAudit(client, {
+          actor: `platform-owner:${owner.id}`,
+          event: 'platform.agency_registry.created',
+          details: { agencyId },
+          at,
+        });
+        return getRecord(agencyId, client);
       });
-      return getRecord(agencyId, client);
-    });
+    } catch (error) {
+      if (error?.code === '23505' && error?.constraint === 'platform_agency_registry_unique_active_name') {
+        fail(409, 'agency_registry_record_exists', 'That agency identity is already recorded. Add scope to its existing record.');
+      }
+      throw error;
+    }
   }
 
   async function addProgramRelationship(agencyId, input, clerkId) {
@@ -608,6 +630,15 @@ export function createPostgresAgencyRegistry({
       const { rows } = await client.query('SELECT status FROM platform_agency_registry WHERE agency_id = $1', [agencyId]);
       if (!rows[0]) fail(404, 'agency_registry_record_not_found', 'That agency record was not found.');
       if (rows[0].status === 'retired') fail(409, 'agency_registry_record_retired', 'Retired agency records cannot be edited.');
+      const { rows: duplicates } = await client.query(
+        `SELECT 1 FROM platform_agency_program_relationships
+         WHERE agency_id = $1 AND agency_role = $2 AND lower(program_code) = lower($3)
+           AND lower(jurisdiction_code) = lower($4) AND status = 'recorded'`,
+        [agencyId, rel.agencyRole, rel.programCode, rel.jurisdictionCode],
+      );
+      if (duplicates.length > 0) {
+        fail(409, 'agency_program_relationship_exists', 'That source-backed relationship is already recorded.');
+      }
       await client.query(
         `INSERT INTO platform_agency_program_relationships (
           relationship_id, agency_id, agency_role, program_code, jurisdiction_code, source_checked_on,
@@ -636,6 +667,16 @@ export function createPostgresAgencyRegistry({
       const { rows } = await client.query('SELECT status FROM platform_agency_registry WHERE agency_id = $1', [agencyId]);
       if (!rows[0]) fail(404, 'agency_registry_record_not_found', 'That agency record was not found.');
       if (rows[0].status === 'retired') fail(409, 'agency_registry_record_retired', 'Retired agency records cannot be edited.');
+      const { rows: duplicates } = await client.query(
+        `SELECT 1 FROM platform_agency_jurisdiction_authorities
+         WHERE agency_id = $1 AND lower(jurisdiction_code) = lower($2)
+           AND lower(COALESCE(program_code, '')) = lower(COALESCE($3, ''))
+           AND scope = $4 AND status = 'recorded'`,
+        [agencyId, auth.jurisdictionCode, auth.programCode, auth.scope],
+      );
+      if (duplicates.length > 0) {
+        fail(409, 'agency_jurisdiction_authority_exists', 'That jurisdiction scope is already recorded.');
+      }
       await client.query(
         `INSERT INTO platform_agency_jurisdiction_authorities (
           authority_id, agency_id, program_code, jurisdiction_code, scope, source_checked_on,
@@ -657,13 +698,22 @@ export function createPostgresAgencyRegistry({
   async function addRuleAttribution(agencyId, input, clerkId) {
     const owner = await requireOwner(clerkId);
     if (!ID.test(agencyId)) fail(400, 'invalid_agency_id', 'Choose a valid agency record.');
-    const attr = validateRuleAttribution(input);
+    const attr = validateRuleAttribution(input, sharedRuleRelease);
     const at = now();
     return withPostgresTransaction(pool, async (client) => {
       await requireHealthyAudit(client);
       const { rows } = await client.query('SELECT status FROM platform_agency_registry WHERE agency_id = $1', [agencyId]);
       if (!rows[0]) fail(404, 'agency_registry_record_not_found', 'That agency record was not found.');
       if (rows[0].status === 'retired') fail(409, 'agency_registry_record_retired', 'Retired agency records cannot be edited.');
+      const { rows: duplicates } = await client.query(
+        `SELECT 1 FROM platform_agency_rule_attributions
+         WHERE agency_id = $1 AND lower(rule_id) = lower($2) AND lower(program_code) = lower($3)
+           AND lower(jurisdiction_code) = lower($4) AND agency_role = $5 AND status = 'recorded'`,
+        [agencyId, attr.ruleId, attr.programCode, attr.jurisdictionCode, attr.agencyRole],
+      );
+      if (duplicates.length > 0) {
+        fail(409, 'agency_rule_attribution_exists', 'That source-backed rule attribution is already recorded.');
+      }
       await client.query(
         `INSERT INTO platform_agency_rule_attributions (
           attribution_id, agency_id, rule_id, program_code, jurisdiction_code, agency_role, source_checked_on,
@@ -727,6 +777,13 @@ export function createPostgresAgencyRegistry({
       if (agencyRows[0].status === 'retired') fail(409, 'agency_registry_record_retired', 'Retired agency records cannot be edited.');
       const { rows: existingRows } = await client.query('SELECT * FROM platform_agency_services WHERE agency_id = $1', [agencyId]);
       const existing = existingRows[0];
+      const { rows: keyRows } = await client.query(
+        'SELECT agency_id FROM platform_agency_services WHERE lower(service_key) = lower($1) AND agency_id <> $2',
+        [input.serviceKey, agencyId],
+      );
+      if (keyRows.length > 0) {
+        fail(409, 'agency_service_key_exists', 'That service key already belongs to another agency.');
+      }
       if (existing) {
         await client.query(
           `INSERT INTO platform_agency_service_history (history_id, service_id, service_key, service_name, status, replaced_by, replaced_at)

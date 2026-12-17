@@ -1,23 +1,23 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
-import { ADAPTIVE_INTERVIEW_DRAFT_TTL_MS } from '../src/interviews/adaptiveInterviewDraftService.js';
+import { ADAPTIVE_INTERVIEW_DRAFT_TTL_MS } from '../src/interviews/adaptiveInterviewDraftPolicy.js';
 import { startTestServer } from './helpers/startTestServer.js';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 const OWNER = 'user_DraftInterviewOwner';
 
-function platformWithOwner(clock) {
-  const db = openPlatformDatabase(':memory:');
-  const platform = createPlatformOwner({ db, clock });
-  const setup = platform.issueSetup();
-  platform.claim({ code: setup.code }, OWNER);
-  return { db, platform };
+async function platformWithOwner(clock) {
+  const fixture = await createPostgresPlatformFixture({ clock });
+  const { platform } = fixture;
+  const setup = await platform.issueSetup();
+  await platform.claim({ code: setup.code }, OWNER);
+  return { fixture, pool: fixture.pool, platform };
 }
 
 test('unified adaptive interview saves, resumes, enforces version checks, and clears drafts without an account', async () => {
   let nowMs = Date.parse('2026-12-08T12:00:00.000Z');
   const clock = () => new Date(nowMs);
-  const { db, platform } = platformWithOwner(clock);
+  const { fixture, pool, platform } = await platformWithOwner(clock);
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
@@ -68,10 +68,10 @@ test('unified adaptive interview saves, resumes, enforces version checks, and cl
       new Date(nowMs + ADAPTIVE_INTERVIEW_DRAFT_TTL_MS).toISOString(),
     );
 
-    // Only a SHA-256 token hash is persisted in SQLite, never the raw token.
-    const row = db.prepare('SELECT token_hash FROM adaptive_interview_drafts').get();
-    assert.match(row.token_hash, /^[a-f0-9]{64}$/);
-    assert.notEqual(row.token_hash, rawToken);
+    // Only a SHA-256 token hash is persisted, never the raw token.
+    const { rows: savedRows } = await pool.query('SELECT token_hash FROM adaptive_interview_drafts');
+    assert.match(savedRows[0].token_hash, /^[a-f0-9]{64}$/);
+    assert.notEqual(savedRows[0].token_hash, rawToken);
 
     // Reloading with the cookie resumes the saved draft.
     const resumed = await app.call('/api/interviews/pa', {
@@ -140,7 +140,8 @@ test('unified adaptive interview saves, resumes, enforces version checks, and cl
     assert.equal(cleared.status, 200);
     assert.deepEqual(cleared.json, { cleared: true, hadDraft: true });
     assert.match(cleared.headers.get('set-cookie') ?? '', /__Host-ivs_interview_draft=.*Max-Age=0/);
-    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM adaptive_interview_drafts').get().count, 0);
+    const { rows: clearedRows } = await pool.query('SELECT COUNT(*)::int AS count FROM adaptive_interview_drafts');
+    assert.equal(clearedRows[0].count, 0);
 
     const afterClear = await app.call('/api/interviews/pa', {
       anonymous: true,
@@ -150,12 +151,12 @@ test('unified adaptive interview saves, resumes, enforces version checks, and cl
     assert.equal(afterClear.json.draft, null);
   } finally {
     await app.close();
-    db.close();
+    await fixture.close();
   }
 });
 
 test('standalone jurisdiction and agency-service interviews isolate drafts by scope and respect authority gates', async () => {
-  const { db, platform } = platformWithOwner();
+  const { fixture, platform } = await platformWithOwner();
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
@@ -248,14 +249,14 @@ test('standalone jurisdiction and agency-service interviews isolate drafts by sc
     assert.equal(crossAgencyBlocked.json.error, 'agency_program_authority_required');
   } finally {
     await app.close();
-    db.close();
+    await fixture.close();
   }
 });
 
-test('saved adaptive interview drafts expire automatically and are purged from SQLite', async () => {
+test('saved adaptive interview drafts expire automatically and are purged from PostgreSQL', async () => {
   let nowMs = Date.parse('2026-12-08T12:00:00.000Z');
   const clock = () => new Date(nowMs);
-  const { db, platform } = platformWithOwner(clock);
+  const { fixture, pool, platform } = await platformWithOwner(clock);
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
@@ -292,7 +293,8 @@ test('saved adaptive interview drafts expire automatically and are purged from S
     });
     assert.equal(afterExpiry.status, 200);
     assert.equal(afterExpiry.json.draft, null);
-    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM adaptive_interview_drafts').get().count, 0);
+    const { rows: expiredRows } = await pool.query('SELECT COUNT(*)::int AS count FROM adaptive_interview_drafts');
+    assert.equal(expiredRows[0].count, 0);
 
     // A fresh draft can be saved cleanly after expiry.
     const fresh = await app.call('/api/interviews/pa/wic/draft', {
@@ -309,12 +311,12 @@ test('saved adaptive interview drafts expire automatically and are purged from S
     assert.equal(fresh.json.draft.answers.applicantAge, '30');
   } finally {
     await app.close();
-    db.close();
+    await fixture.close();
   }
 });
 
 test('adaptive interview draft endpoint rejects invalid fields, options, steps, and unknown programs', async () => {
-  const { db, platform } = platformWithOwner();
+  const { fixture, platform } = await platformWithOwner();
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
@@ -363,6 +365,6 @@ test('adaptive interview draft endpoint rejects invalid fields, options, steps, 
     assert.equal(unknownProgram.json.error, 'invalid_interview_draft');
   } finally {
     await app.close();
-    db.close();
+    await fixture.close();
   }
 });

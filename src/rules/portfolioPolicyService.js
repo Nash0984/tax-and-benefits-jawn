@@ -9,7 +9,7 @@ import { runZ3 } from './z3Engine.js';
 import { exactProgramInput } from '../programs/programCaseStore.js';
 import { assistProgramCase, programCaseProviderSnapshot } from '../programs/programCaseAssistance.js';
 import { createPortfolioReferencePolicy } from './portfolioReferencePolicy.js';
-import { validPolicyDate as date } from './programReferenceStore.js';
+import { validPolicyDate as date } from './programReferencePolicy.js';
 import { sameCode } from '../identifiers/codeIdentity.js';
 
 const fail = (status, code, message) => { throw new AppError(status, code, message); };

@@ -1,7 +1,7 @@
 import { AppError } from '../../errors.js';
 import { compareProgramReferenceCoverage } from '../../rules/programReferenceCoverage.js';
 import { REVIEWED_PORTFOLIO_WORKFLOWS, referenceApplicability } from '../../rules/portfolioReferenceWorkflows.js';
-import { programReferenceSelector, validPolicyDate } from '../../rules/programReferenceStore.js';
+import { programReferenceSelector, validPolicyDate } from '../../rules/programReferencePolicy.js';
 import { evidenceHash } from '../../rules/partnerEvaluationSnapshot.js';
 import { programReferenceSuggestions } from '../../rules/programReferenceSuggestions.js';
 import { canPublishAgencyReferences } from './programReferencePublicationRoutes.js';
@@ -118,8 +118,8 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
     const { agencyId } = agencyRuntime();
     const queue = destination === 'platform' ? platformSuggestionQueue : reviewQueue();
     const actor = destination === 'platform' ? `agency:${agencyId}:staff:${user.id}` : `staff:${user.id}`;
-    return { status: 201, body: queue.submit({ reference: { id: selected.id, contentHash: body.contentHash },
-      sourceCitation: body.sourceCitation, suggestion: body.suggestion, actor }) };
+     return { status: 201, body: await queue.submit({ reference: { id: selected.id, contentHash: body.contentHash },
+       sourceCitation: body.sourceCitation, suggestion: body.suggestion, actor }) };
   });
   const requireReviewer = (user) => {
     if (user.role !== 'admin' && !canPublishAgencyReferences(agencyRuntime(), user)) {

@@ -8,13 +8,30 @@ import { mkdtemp, readFile, rm, mkdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { startTestServer } from '../tests/helpers/startTestServer.js';
 import { chromiumPath } from './browser/chromiumPath.js';
+import { createPostgresPlatformFixture } from '../tests/helpers/postgresPlatformFixture.js';
+import { createPostgresProgramReferenceReleaseJournal } from '../src/rules/postgresProgramReferenceReleaseJournal.js';
+import { createPostgresProgramReferenceStore } from '../src/rules/postgresProgramReferenceStore.js';
+import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 
-const control = openPlatformDatabase(':memory:');
-const platform = createPlatformOwner({ db: control });
-const app = await startTestServer({ signedIn: false, multiAgency: true, staffAuthMode: 'clerk', platformOwner: platform, clock: () => new Date() });
+const control = await createPostgresPlatformFixture();
+const postgresReferences = createPostgresProgramReferenceStore(control.pool);
+const [reviewedReferences, stagedReferences] = await Promise.all([
+  postgresReferences.reviewedReferences(),
+  postgresReferences.staged(),
+]);
+const programReferenceStore = createProgramReferenceStore({
+  references: reviewedReferences,
+  candidates: stagedReferences.batches,
+});
+const platformReferenceJournal = await createPostgresProgramReferenceReleaseJournal(control.pool, {
+  baseReferences: programReferenceStore.reviewedReferences(),
+});
+const platform = control.platform;
+const app = await startTestServer({ signedIn: false, multiAgency: true, staffAuthMode: 'clerk',
+  platformOwner: platform, platformReferenceDb: control.pool, platformReferenceJournal, programReferenceStore,
+  clock: () => new Date() });
 let identity = null;
 let historyMode = 'normal';
 const fixture = createServer((request, response) => {
@@ -85,7 +102,7 @@ try {
   await wait("document.querySelector('h1')?.textContent==='Platform owner access'");
   assert.equal(await evaluate("document.querySelector('#owner-setup-code')===null"), true);
   identity = 'user_BrowserPlatform';
-  const setup = platform.issueSetup();
+  const setup = await platform.issueSetup();
   await navigate('/platform-owner.html');
   await wait("document.querySelector('#owner-setup-code')!==null");
   await evaluate(`document.querySelector('#owner-setup-code').value=${JSON.stringify(setup.code)};document.querySelector('#owner-setup-code').closest('form').requestSubmit()`);
@@ -95,7 +112,7 @@ try {
   assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('Not connected to this application')"), true);
   assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('Live delivery')"), true);
   assert.equal(await evaluate("document.querySelector('.owner-provider-settings').textContent.includes('platform_default_selection_only')"), false);
-  assert.equal(platform.hasOwner(), true);
+  assert.equal(await platform.hasOwner(), true);
   assert.equal(await evaluate("document.querySelector('#owner-setup-code')===null"), true);
   await wait("document.querySelector('#owner-history')?.getAttribute('aria-busy')==='false'");
   const selectView = async (id) => {
@@ -109,14 +126,16 @@ try {
   assert.equal(await evaluate("document.querySelectorAll('.owner-check').length"), 4, 'The overview compares registry, stores, rules, and sign-in');
   assert.equal(await evaluate("document.querySelectorAll('.owner-check-ok').length"), 2, 'Only rules and sign-in pass when test services are not registered');
   assert.match(await evaluate("document.querySelector('.owner-check[data-check=\"agencies\"]')?.textContent ?? ''"), /services without registry records/);
-  assert.match(await evaluate("document.querySelector('.owner-next-step')?.textContent ?? ''"), /record the real administering agencies/i);
+  assert.match(await evaluate("document.querySelector('.owner-next-step')?.textContent ?? ''"), /Resolve services outside the agency registry/i);
   await evaluate("document.querySelector('.owner-next-step-link').click()");
   await wait("document.querySelector('[data-owner-view=\"agencies\"]').hidden===false");
   assert.equal(await evaluate("document.querySelector('#owner-current-agency-title').textContent"), 'No agency selected');
   assert.equal(await evaluate("document.querySelector('.owner-current-context').getBoundingClientRect().top < document.querySelector('.owner-agencies-card').getBoundingClientRect().top"), true, 'Current agency context appears before the directory');
   await wait("document.querySelector('.owner-agency-results')?.getAttribute('aria-busy')==='false'");
-  assert.equal(await evaluate("document.querySelectorAll('.owner-agency-record-list > details').length"), 0, 'Runtime test services are not presented as enrolled agencies');
-  assert.match(await evaluate("document.querySelector('.owner-empty-agencies').textContent"), /No agency records yet/);
+  assert.equal(await evaluate("document.querySelectorAll('.owner-agency-record-list > details').length"), 5,
+    'The source-backed Pennsylvania agency records are listed separately from runtime services');
+  assert.match(await evaluate("document.querySelector('.owner-agency-record-list').textContent"), /Pennsylvania Department of Human Services/);
+  assert.equal(await evaluate("document.querySelector('.owner-agency-record-list').textContent.includes('Open casework')"), false);
   await evaluate("document.querySelector('.owner-agency-registration > summary').click()");
   await wait("document.querySelector('#owner-agency-legal-name')!==null");
   await evaluate(`(async () => {
@@ -148,7 +167,7 @@ try {
   await wait("document.querySelector('.owner-agency-results')?.getAttribute('aria-busy')==='false'");
   await wait("document.querySelector('.owner-agency-record-list')!==null||document.querySelector('.owner-history-error')!==null||document.querySelector('.owner-empty-agencies')!==null");
   assert.match(await evaluate("document.querySelector('.owner-agency-results').textContent"), /Fixture Agency/);
-  assert.equal(await evaluate("document.querySelectorAll('.owner-agency-record-list > details').length"), 1);
+  assert.equal(await evaluate("document.querySelectorAll('.owner-agency-record-list > details').length"), 6);
   assert.match(await evaluate("document.querySelector('.owner-agency-record-list').textContent"), /No agency account or client record; casework is not configured/);
   assert.equal(await evaluate("document.querySelector('.owner-agency-record-list').textContent.includes('Open casework')"), false);
   await evaluate("document.querySelector('#owner-agency-search').value='no-matching-agency';document.querySelector('#owner-agency-search').closest('form').requestSubmit()");
@@ -270,6 +289,6 @@ try {
   if (browser.exitCode === null) { browser.kill('SIGKILL'); await exited; }
   await new Promise((resolve) => fixture.close(resolve));
   await app.close();
-  control.close();
+  await control.close();
   await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 }

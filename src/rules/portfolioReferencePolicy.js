@@ -1,7 +1,7 @@
 import { AppError } from '../errors.js';
 import { evidenceHash } from './partnerEvaluationSnapshot.js';
 import { deriveReferenceInputs, referenceApplicability } from './portfolioReferenceWorkflows.js';
-import { programReferenceSelector, validPolicyDate } from './programReferenceStore.js';
+import { programReferenceSelector, validPolicyDate } from './programReferencePolicy.js';
 
 const errors = {
   outside_period: 'No verified reference covers the exact program, jurisdiction, and date. Save the case for review; do not substitute another threshold.',

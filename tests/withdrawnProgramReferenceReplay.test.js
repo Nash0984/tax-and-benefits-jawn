@@ -8,13 +8,13 @@ import { createAiProviderRegistry } from '../src/ai/providerRegistry.js';
 import { createAiProviderSettings } from '../src/ai/providerSettings.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
 import { openDatabase } from '../src/database/openDatabase.js';
-import { openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { createDocumentStore } from '../src/documents/documentStore.js';
 import { createProgramCaseService } from '../src/programs/programCaseService.js';
 import { evidenceHash } from '../src/rules/partnerEvaluationSnapshot.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
-import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 import { replayArchivedPortfolioResult, runZ3 } from '../src/rules/z3Engine.js';
+import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 const agencyId = 'test-md';
 const staff = { id: 1 };
@@ -44,8 +44,7 @@ const priorState = {
 function releasePaths(t) {
   const directory = mkdtempSync(join(tmpdir(), 'withdrawn-program-reference-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
-  return { agency: join(directory, 'agency.sqlite'), platform: join(directory, 'platform.sqlite'),
-    uploads: join(directory, 'uploads') };
+  return { agency: join(directory, 'agency.sqlite'), uploads: join(directory, 'uploads') };
 }
 
 function openCase(cases, date = policyDate) {
@@ -58,24 +57,24 @@ function openCase(cases, date = policyDate) {
 const evaluate = (cases, view) => cases.evaluate(view.id, { version: view.version }, staff);
 
 async function withRelease(paths, references, verify) {
-  const platform = openPlatformDatabase(paths.platform);
+  const platform = await createPostgresPlatformFixture();
   try {
-    const referenceStore = createProgramReferenceStore(platform, { references, candidates: [] });
+    const referenceStore = createProgramReferenceStore({ references, candidates: [] });
     const db = openDatabase(paths.agency);
     try {
       const providerRegistry = createAiProviderRegistry();
       const cases = createProgramCaseService({ db, agencyId, agencyStateCode: 'MD', environment: 'synthetic',
         documentStore: createDocumentStore(paths.uploads), clock: () => new Date(`${policyDate}T12:00:00.000Z`),
         referenceStore, providerRegistry, providerSettings: createAiProviderSettings({ db, agencyId, providerRegistry }) });
-      return await verify({ db, cases, referenceStore });
+      return await verify({ db, cases, referenceStore, pool: platform.pool });
     } finally { db.close(); }
-  } finally { platform.close(); }
+  } finally { await platform.close(); }
 }
 
 const savedRun = (db, caseId, runId) => db.prepare(`SELECT * FROM program_case_evaluations
   WHERE agency_id=? AND case_id=? AND id=?`).get(agencyId, caseId, runId);
 
-function readReplayEvidence(paths, caseId, runId) {
+async function readReplayEvidence(paths, caseId, runId, pool) {
   const agency = new DatabaseSync(paths.agency, { readOnly: true });
   try {
     const run = savedRun(agency, caseId, runId);
@@ -96,26 +95,28 @@ function readReplayEvidence(paths, caseId, runId) {
     const { basis, facts: pinnedFacts } = input.datedReferenceInput;
     assert.deepEqual(basis, input.policyBinding.snapshot);
     assert.deepEqual(basis.references.map(({ id }) => id), [federal.id, state.id]);
-    const archive = new DatabaseSync(paths.platform, { readOnly: true });
-    try {
-      const retained = archive.prepare('SELECT payload,content_hash FROM verified_program_references WHERE id=?');
-      const [, table] = basis.references.map(({ contentHash, ...pin }) => {
-        const row = retained.get(pin.id);
-        assert.ok(row, `Missing archived reference ${pin.id}`);
-        const source = JSON.parse(row.payload);
-        assert.equal(row.content_hash, contentHash);
-        assert.equal(evidenceHash(source), contentHash);
-        assert.deepEqual(source, pin);
-        assert.ok(source.from <= input.policyDate && input.policyDate <= source.through);
-        return source;
-      });
-      // Read the household-size row from the archived table rather than trusting the recorded derived fact.
-      const values = { grossMonthlyIncomeCents: input.facts.grossMonthlyIncomeCents,
-        referenceIncomeLimitCents: table.values[input.facts.programHouseholdSize - 1] };
-      assert.equal(values.referenceIncomeLimitCents, 266000);
-      assert.deepEqual(values, pinnedFacts);
-      return { values, encodings: rules.encodings, result };
-    } finally { archive.close(); }
+    const ids = basis.references.map(({ id }) => id);
+    const { rows } = await pool.query(
+      'SELECT id, payload, content_hash FROM verified_program_references WHERE id = ANY($1::text[])',
+      [ids],
+    );
+    const retained = new Map(rows.map((row) => [row.id, row]));
+    const [, table] = basis.references.map(({ contentHash, ...pin }) => {
+      const row = retained.get(pin.id);
+      assert.ok(row, `Missing archived reference ${pin.id}`);
+      const source = JSON.parse(row.payload);
+      assert.equal(row.content_hash, contentHash);
+      assert.equal(evidenceHash(source), contentHash);
+      assert.deepEqual(source, pin);
+      assert.ok(source.from <= input.policyDate && input.policyDate <= source.through);
+      return source;
+    });
+    // Read the household-size row from the archived table rather than trusting the recorded derived fact.
+    const values = { grossMonthlyIncomeCents: input.facts.grossMonthlyIncomeCents,
+      referenceIncomeLimitCents: table.values[input.facts.programHouseholdSize - 1] };
+    assert.equal(values.referenceIncomeLimitCents, 266000);
+    assert.deepEqual(values, pinnedFacts);
+    return { values, encodings: rules.encodings, result };
   } finally { agency.close(); }
 }
 
@@ -132,9 +133,9 @@ test('a later rule-store release withdraws a source without changing its histori
   });
 
   // Close and reopen both databases with an independently loaded release that omits the state table.
-  await withRelease(paths, [federal], async ({ db, cases, referenceStore }) => {
+  await withRelease(paths, [federal], async ({ db, cases, referenceStore, pool }) => {
     await t.test('read-only replay verifies the recorded result from the pinned archived values', async () => {
-      const { values, encodings, result } = readReplayEvidence(paths, caseId, runId);
+      const { values, encodings, result } = await readReplayEvidence(paths, caseId, runId, pool);
       const before = cases.read(caseId, staff);
       const auditCount = db.prepare('SELECT count(*) AS count FROM audit_log').get().count;
       const archived = await replayArchivedPortfolioResult(result, encodings.length);

@@ -5,7 +5,7 @@ import {
   ADAPTIVE_INTERVIEW_DRAFT_TTL_MS,
   ADAPTIVE_INTERVIEW_DRAFT_TTL_SECONDS,
   interviewScopeKey,
-} from './adaptiveInterviewDraftService.js';
+} from './adaptiveInterviewDraftPolicy.js';
 
 const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 const MAX_ANSWER_LENGTH = 500;
@@ -72,9 +72,11 @@ function normalizeDraftInput(body, definition) {
     const value = rawValue.trim();
     if (!value) continue;
     if (value.length > MAX_ANSWER_LENGTH) throw invalidDraft(`Answer for ${key} is too long.`);
-    if (field.type === 'select' && Array.isArray(field.options)
-      && !field.options.some((option) => option.value === value)) {
-      throw invalidDraft(`Answer for ${key} must match a listed option.`);
+    if (['choice', 'select'].includes(field.type) && Array.isArray(field.options)) {
+      const options = field.options.map((option) => (
+        option && typeof option === 'object' ? option.value : option
+      ));
+      if (!options.includes(value)) throw invalidDraft(`Answer for ${key} must match a listed option.`);
     }
     answers[key] = value;
   }

@@ -227,6 +227,7 @@ export function createServer({
   supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET,
   inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null,
   vitaScreening = null, programReferenceStore = null, platformReferenceDb = null, medicaidRenewalRuleStore = null,
+  platformReferenceJournal: suppliedPlatformReferenceJournal = null,
   findVerifiedClerkAccount = null,
   readQcRelease,
 }) {
@@ -245,8 +246,9 @@ export function createServer({
   const platformIsPostgres = isPostgresPool(platformReferenceDb);
   const sharedMedicaidRenewalRuleStore = medicaidRenewalRuleStore
     ?? (platformIsPostgres ? createPostgresMedicaidRenewalRuleStore(platformReferenceDb) : null);
-  const platformReferenceJournal = platformReferenceDb && !platformIsPostgres
-    ? createProgramReferenceReleaseJournal(platformReferenceDb, 'shared') : null;
+  const platformReferenceJournal = suppliedPlatformReferenceJournal
+    ?? (platformReferenceDb && !platformIsPostgres
+      ? createProgramReferenceReleaseJournal(platformReferenceDb, 'shared') : null);
   const platformReferenceGrants = platformReferenceDb
     ? (platformIsPostgres
       ? createPostgresProgramReferencePublisherGrants(platformReferenceDb, 'shared', clock)

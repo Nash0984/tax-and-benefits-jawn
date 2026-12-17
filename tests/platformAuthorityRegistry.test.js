@@ -1,31 +1,34 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
-import { verifyAuditLog } from '../src/audit/auditLog.js';
+import { verifyPostgresAuditLog } from '../src/audit/postgresAuditLog.js';
+import { setupPlatformDatabase } from '../src/database/postgresSetup.js';
+import { createPostgresProgramReferenceStore } from '../src/rules/postgresProgramReferenceStore.js';
 import { startTestServer } from './helpers/startTestServer.js';
-import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 const OWNER = 'user_AuthorityRegistryOwner';
 const AGENCY_ADMIN = 'user_AuthorityRegistryAdmin';
 
 async function fixture(t) {
-  const db = openPlatformDatabase(':memory:');
-  const platform = createPlatformOwner({ db });
-  const setup = platform.issueSetup();
-  platform.claim({ code: setup.code }, OWNER);
+  const fixture = await createPostgresPlatformFixture();
+  t.after(fixture.close);
+  const { pool, platform } = fixture;
+  const setup = await platform.issueSetup();
+  await platform.claim({ code: setup.code }, OWNER);
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
     staffAuthMode: 'clerk',
     platformOwner: platform,
-    programReferenceStore: createProgramReferenceStore(db),
+    programReferenceStore: createPostgresProgramReferenceStore(pool),
+    platformReferenceDb: pool,
   });
   let identity = null;
   app.server.prependListener('request', (request) => { request.staffClerkId = identity; });
-  t.after(async () => { await app.close(); db.close(); });
+  t.after(async () => { await app.close(); });
   return {
     ...app,
-    db,
+    pool,
     platform,
     identity: (value) => { identity = value; },
   };
@@ -45,19 +48,18 @@ test('only the platform owner may inspect staged program parameters, which do no
   const disputed = result.json.batches.flatMap((batch) => batch.records).find(({ record }) =>
     record.parameterKey === 'md_income_limit_fpl_pct');
   assert.equal(disputed.record.valuePercent, 175);
-  assert.equal(app.db.prepare(`SELECT count(*) AS total FROM verified_program_references
-    WHERE program='LIHEAP' AND jurisdiction='MD' AND basis='monthly-gross-cents'`).get().total, 2);
+  const { rows } = await app.pool.query(`SELECT COUNT(*)::int AS total FROM verified_program_references
+    WHERE program='LIHEAP' AND jurisdiction='MD' AND basis='monthly-gross-cents'`);
+  assert.equal(rows[0].total, 2);
 });
 
-test('authority seed preserves every source row, claim, tier, and historical source hash', () => {
-  const db = openPlatformDatabase(':memory:');
-  try {
-    const platform = createPlatformOwner({ db });
-    const setup = platform.issueSetup();
-    platform.claim({ code: setup.code }, OWNER);
-    const result = platform.listAuthorityRecords(OWNER, { limit: 100 });
-    assert.equal(platform.authorityImport.rowCount, 191);
-    assert.equal(platform.authorityImport.insertedRows, 191);
+test('authority seed preserves every source row, claim, tier, and historical source hash', async (t) => {
+    const fixture = await createPostgresPlatformFixture();
+    t.after(fixture.close);
+    const platform = fixture.platform;
+    const setup = await platform.issueSetup();
+    await platform.claim({ code: setup.code }, OWNER);
+    const result = await platform.listAuthorityRecords(OWNER, { limit: 100 });
     assert.equal(result.total, 191);
     assert.equal(result.totalRecords, 191);
     assert.equal(result.source.fileId, '1lH0aXOwHta1eTJvcgYuZIHIE1Z5fAe7m');
@@ -74,7 +76,7 @@ test('authority seed preserves every source row, claim, tier, and historical sou
       'federal/medicaid',
       'federal/chip',
     ]);
-    const secondPage = platform.listAuthorityRecords(OWNER, { limit: 100, offset: 100 });
+    const secondPage = await platform.listAuthorityRecords(OWNER, { limit: 100, offset: 100 });
     const unresolvedFederalRecord = secondPage.records.find((record) => record.sourceRow === 164);
     assert.equal(unresolvedFederalRecord.packagePlacement.level, 'unmapped');
     assert.equal(unresolvedFederalRecord.packagePlacement.executable, false);
@@ -85,19 +87,17 @@ test('authority seed preserves every source row, claim, tier, and historical sou
     assert.ok(result.records.some((record) => record.program === 'SNAP'));
     assert.ok(result.records.some((record) => record.program === 'Medicaid'));
     assert.ok(result.records.every((record) => record.sourceSha256 === result.source.sha256));
-    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_authority_record').get().count, 191);
-    assert.equal(db.prepare(`SELECT COUNT(*) AS count FROM audit_log
-      WHERE event='platform.authority_register.imported'`).get().count, 1);
-    assert.equal(verifyAuditLog(db).ok, true);
+    const { rows: seeded } = await fixture.pool.query('SELECT COUNT(*)::int AS count FROM platform_authority_record');
+    assert.equal(seeded[0].count, 191);
+    assert.equal((await verifyPostgresAuditLog(fixture.pool)).ok, true);
 
-    const repeated = createPlatformOwner({ db });
-    assert.equal(repeated.authorityImport.insertedRows, 0);
-    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_authority_record').get().count, 191);
-    assert.equal(db.prepare(`SELECT COUNT(*) AS count FROM audit_log
-      WHERE event='platform.authority_register.imported'`).get().count, 1);
-  } finally {
-    db.close();
-  }
+    await setupPlatformDatabase(fixture.pool);
+    const { rows: repeated } = await fixture.pool.query('SELECT COUNT(*)::int AS count FROM platform_authority_record');
+    assert.equal(repeated[0].count, 191);
+    const { rows: events } = await fixture.pool.query(
+      "SELECT COUNT(*)::int AS count FROM audit_log WHERE event = 'platform.authority_register.imported'",
+    );
+    assert.equal(events[0].count, 1);
 });
 
 test('authority register is owner-only and filters imported rows without dropping provenance', async (t) => {
@@ -127,21 +127,24 @@ test('authority register is owner-only and filters imported rows without droppin
     '/api/platform/authority-records?packageLevel=not-a-layer',
     `/api/platform/authority-records?search=${'x'.repeat(201)}`,
   ]) assert.equal((await app.call(path)).status, 400, path);
-  assert.equal(verifyAuditLog(app.db).ok, true);
+  assert.equal((await verifyPostgresAuditLog(app.pool)).ok, true);
 });
 
-test('a tampered audit chain blocks a new authority-register import', () => {
-  const db = openPlatformDatabase(':memory:');
-  try {
-    const setupPlatform = createPlatformOwner({ db });
-    setupPlatform.issueSetup();
-    db.prepare('DELETE FROM platform_authority_record').run();
-    db.prepare('DELETE FROM platform_authority_snapshot').run();
-    db.prepare("UPDATE audit_log SET details_json='{\"tampered\":true}' WHERE seq=(SELECT MAX(seq) FROM audit_log)").run();
-    assert.equal(verifyAuditLog(db).ok, false);
-    assert.throws(() => createPlatformOwner({ db }), { code: 'platform_audit_unavailable' });
-    assert.equal(db.prepare('SELECT COUNT(*) AS count FROM platform_authority_record').get().count, 0);
-  } finally {
-    db.close();
-  }
+test('a tampered platform audit chain blocks owner agency selection', async (t) => {
+  const fixture = await createPostgresPlatformFixture();
+  t.after(fixture.close);
+  const { platform, pool } = fixture;
+  const setup = await platform.issueSetup();
+  await platform.claim({ code: setup.code }, OWNER);
+  await pool.query("UPDATE audit_log SET details_json='{\"tampered\":true}' WHERE seq=(SELECT MAX(seq) FROM audit_log)");
+  assert.equal((await verifyPostgresAuditLog(pool)).ok, false);
+  const agencies = new Map([['synthetic-demo', {
+    agencyId: 'synthetic-demo',
+    agencyBranding: { get: () => ({ agencyDisplayName: 'Demo' }) },
+  }]]);
+  await assert.rejects(platform.selectAgency('synthetic-demo', OWNER, agencies), {
+    code: 'platform_audit_unavailable',
+  });
+  const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM platform_authority_record');
+  assert.equal(rows[0].count, 191);
 });

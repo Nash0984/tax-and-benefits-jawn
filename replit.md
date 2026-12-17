@@ -1,6 +1,6 @@
 # Running on Replit
 
-The income, caseworker, consent, and partner pages retain the imported Node.js/SQLite implementation. Staff identity is managed by Replit-provisioned Clerk, using an Express gateway and a small React authentication bundle built with esbuild. Node.js 22.13 or newer is required. Install the locked packages with `npm ci`; `npm start` builds the staff authentication bundle before starting the server.
+Agency case, staff, consent, and partner stores use the imported Node.js/SQLite implementation. The platform-control store, including platform ownership, registry, rule references, and audit events, uses PostgreSQL through Neon. Staff identity is managed by Replit-provisioned Clerk, using an Express gateway and a small React authentication bundle built with esbuild. Node.js 22.13 or newer is required. Install the locked packages with `npm ci`; `npm start` builds the staff authentication bundle before starting the server.
 
 Keep app runtime dependencies portable; do not add Replit-only packages to application code. When an integration has no portable application SDK, prefer its standard server-side API and keep credentials in Replit Secrets.
 
@@ -81,7 +81,7 @@ Neutral hosts do not choose an agency. Agency-owner access never spans stores; a
 
 ## Agency routing, storage and safety
 
-Startup opens the platform-control store only. It no longer loads fixed example profiles or creates agency data files. This new project has no clients or configured agency services, so agency-specific sign-in, applications, partner submissions, and casework are unavailable. The platform-owner console uses the single agency registry for its directory and app-health summary; runtime agency-service configuration is still separate and must be connected to that same record before any agency workflow can open. Do not treat the test-only runtime profiles as enrolled agencies. Replace remaining configuration, scripts, and tests that reference old examples as the unified enrollment and provisioning path is completed.
+Startup opens the Neon PostgreSQL platform-control store only. It no longer loads fixed example profiles or creates agency data files. This new project has no clients or configured agency services, so agency-specific sign-in, applications, partner submissions, and casework are unavailable. The platform-owner console uses the single agency registry for its directory and app-health summary; runtime agency-service configuration is still separate and must be connected to that same record before any agency workflow can open. Do not treat the test-only runtime profiles as enrolled agencies.
 
 See the [tentative PostgreSQL decision for client resident records](docs/engineering/2026-11-20-tentative-resident-storage-decision.md).
 
@@ -101,7 +101,7 @@ Clerk's managed environment supplies its secret and publishable keys; never copy
 
 ## Post-merge setup
 
-`.replit` points to `scripts/post-merge.sh`. The hook checks Node's SQLite runtime, runs `npm ci`, builds the staff UI, and runs the isolated tests before workflow reconciliation. Generated `public/auth-build/` files are excluded from source; `npm start` regenerates them. The hook never resets, reseeds, moves, or relocates agency stores. One central schema initializer applies the current platform or agency schema; domain services only use tables that initializer creates.
+`.replit` points to `scripts/post-merge.sh`. The hook installs locked packages, builds the staff UI, and runs the test suite against a temporary loopback PostgreSQL cluster before workflow reconciliation. Generated `public/auth-build/` files are excluded from source; `npm start` regenerates them. The hook never resets, reseeds, moves, or relocates agency stores. One central initializer applies the current platform schema; agency services initialize their own stores.
 
 See `docs/agency-isolation.md` for the storage and identity boundary and checks required before any production data or live integration is used. `docs/agency-tenancy.md` describes the current routing and staff account commands. Local stores and automated checks use fictional records only. The application does not submit public applications or partner evidence to an authority unless an explicitly approved integration is configured. Do not enter real personal information.
 
@@ -130,6 +130,6 @@ Run `node scripts/check-program-directory-browser.js` when Chromium is available
 
 Run `node scripts/check-ai-provider-settings-browser.js` when Chromium is available to verify owner access, repair after invalid saved settings, no-provider state, keyboard focus, and phone/tablet/desktop widths.
 
-Platform ownership has its own encrypted recovery workflow, separate from `scripts/agency-recovery.js`; see `docs/platform-owner.md`. Run `node --test tests/platformRecovery.test.js` for its isolated WAL, tamper, environment, owner-restart, access-revocation, and agency-boundary checks.
+Platform database recovery uses Neon's branch recovery tools; see `docs/platform-owner.md`. Run `node --test tests/platformRecovery.test.js` to confirm the app no longer exposes a custom SQLite recovery workflow.
 
-Run `node --test tests/platformDatabaseInitialization.test.js` for the current platform schema and idempotent registry seed. Run `node scripts/check-platform-owner-browser.js` for isolated platform-owner setup, agency context selection/clear, casework-only permissions, activity-history error/retry/empty states, labels, keyboard focus, and phone/tablet/desktop widths. Its test-only gateway supplies a verified Clerk identity boundary; live Clerk sign-in is not tested.
+Run `node --test tests/platformDatabaseInitialization.test.js` for the current platform schema and idempotent registry seed. Run `node scripts/run-tests-with-postgres.mjs scripts/check-platform-owner-browser.js` for isolated platform-owner setup, agency context selection/clear, casework-only permissions, activity-history error/retry/empty states, labels, keyboard focus, and phone/tablet/desktop widths. Its test-only gateway supplies a verified Clerk identity boundary; live Clerk sign-in is not tested.

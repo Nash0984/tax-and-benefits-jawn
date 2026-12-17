@@ -5,11 +5,13 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { openDatabase } from '../src/database/openDatabase.js';
 import { verifyAuditLog } from '../src/audit/auditLog.js';
-import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
 import { createProgramReferenceReleaseJournal, scopeForReference, withProgramReferenceReleases } from '../src/rules/programReferenceReleaseJournal.js';
+import { createPostgresProgramReferenceReleaseJournal } from '../src/rules/postgresProgramReferenceReleaseJournal.js';
+import { verifyPostgresAuditLog } from '../src/audit/postgresAuditLog.js';
 import { startTestServer } from './helpers/startTestServer.js';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 const agency = '/api/program-reference-publication';
 const platform = '/api/platform/reviewed-references';
@@ -25,10 +27,9 @@ const bodyFor = (draft, report, changes) => ({ ...draft, previewHash: report.pre
   confirmGaps: false, ...changes });
 
 test('agency publication requires an exact preview and approval for deliberate gaps, and changes only its own case selection', async (t) => {
-  const db = openPlatformDatabase(':memory:');
-  const store = createProgramReferenceStore(db, { candidates: [] });
-  const app = await startTestServer({ multiAgency: true, programReferenceStore: store, platformReferenceDb: db });
-  t.after(async () => { await app.close(); db.close(); });
+  const store = createProgramReferenceStore({ candidates: [] });
+  const app = await startTestServer({ multiAgency: true, programReferenceStore: store });
+  t.after(() => app.close());
   const post = (path, body, options) => app.call(path, { method: 'POST', body, ...options });
   const worker = (await app.signIn('worker')).cookie;
   assert.equal((await app.call(agency, { as: worker })).status, 403);
@@ -103,10 +104,9 @@ test('a selector release survives reopening the store, leaves another agency unc
   const dir = mkdtempSync(join(tmpdir(), 'program-reference-release-'));
   t.after(() => rmSync(dir, { force: true, recursive: true }));
   const path = join(dir, 'agency.sqlite');
-  const sharedDb = openPlatformDatabase(':memory:');
   const otherDb = openDatabase(':memory:');
-  t.after(() => { sharedDb.close(); otherDb.close(); });
-  const shared = createProgramReferenceStore(sharedDb, { candidates: [] });
+  t.after(() => otherDb.close());
+  const shared = createProgramReferenceStore({ candidates: [] });
   const previous = shared.reviewedReferences().find(({ id }) => id === 'liheap-md-fy27-v1');
   const scope = scopeForReference(previous);
   const records = shared.reviewedReferences().filter((row) => scopeForReference(row) === scope)
@@ -127,16 +127,22 @@ test('a selector release survives reopening the store, leaves another agency unc
 });
 
 test('shared publication requires a verified platform grant; local admins and platform reviewers do not gain other powers', async (t) => {
-  const db = openPlatformDatabase(':memory:');
-  const owner = createPlatformOwner({ db });
+  const control = await createPostgresPlatformFixture();
+  t.after(control.close);
+  const owner = control.platform;
   const ownerIdentity = 'user_ReferenceTestOwner';
   const reviewerIdentity = 'user_ReferenceTestReviewer';
-  owner.claim({ code: owner.issueSetup().code }, ownerIdentity);
+  const ownerSetup = await owner.issueSetup();
+  await owner.claim({ code: ownerSetup.code }, ownerIdentity);
+  const store = createProgramReferenceStore({ candidates: [] });
+  const platformReferenceJournal = await createPostgresProgramReferenceReleaseJournal(control.pool, {
+    baseReferences: store.reviewedReferences(),
+  });
   const email = 'reference-reviewer@example.invalid';
   const app = await startTestServer({ signedIn: false, multiAgency: true, staffAuthMode: 'clerk', platformOwner: owner,
-    programReferenceStore: createProgramReferenceStore(db, { candidates: [] }), platformReferenceDb: db,
+    programReferenceStore: store, platformReferenceDb: control.pool, platformReferenceJournal,
     findVerifiedClerkAccount: async (address) => address === email ? reviewerIdentity : null });
-  t.after(async () => { await app.close(); db.close(); });
+  t.after(() => app.close());
   let identity = null;
   app.server.prependListener('request', (request) => { request.staffClerkId = identity; });
   app.db.prepare('UPDATE staff_users SET clerk_user_id=?, must_change_password=0 WHERE username=?').run('user_ReferenceAgencyAdmin', 'tester');
@@ -190,6 +196,7 @@ test('shared publication requires a verified platform grant; local admins and pl
   identity = reviewerIdentity;
   assert.equal((await app.call(platform)).status, 403);
   assert.equal((await app.call('/api/entry')).json.canPublishSharedPolicy, false);
-  assert.equal(verifyAuditLog(db).ok, true);
-  assert.ok(!db.prepare('SELECT label FROM program_reference_publishers').get().label.includes(email));
+  assert.equal((await verifyPostgresAuditLog(control.pool)).ok, true);
+  const publishers = await control.pool.query('SELECT label FROM program_reference_publishers');
+  assert.ok(!publishers.rows[0].label.includes(email));
 });

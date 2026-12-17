@@ -4,7 +4,6 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { compareProgramReferenceCoverage as compare } from '../src/rules/programReferenceCoverage.js';
 import { PROGRAM_REFERENCES } from '../src/rules/programReferenceData.js';
 import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
@@ -46,10 +45,8 @@ test('the report agrees with runtime selection at a leap-day gap and inclusive o
   ]);
   assert.deepEqual(result.findings[0].priorReferenceIds, ['old']);
   assert.deepEqual(result.findings[1].proposedReferenceIds, ['second', 'third']);
-  const db = openPlatformDatabase(':memory:');
-  t.after(() => db.close());
-  const oldStore = createProgramReferenceStore(db, { candidates: [], references: prior });
-  const newStore = createProgramReferenceStore(db, { candidates: [], references: proposed });
+  const oldStore = createProgramReferenceStore({ candidates: [], references: prior });
+  const newStore = createProgramReferenceStore({ candidates: [], references: proposed });
   const { program, ...selector } = mdScope;
   for (const [day, status] of [
     ['2028-02-28', 'available'], ['2028-02-29', 'outside_period'], ['2028-03-01', 'available'],

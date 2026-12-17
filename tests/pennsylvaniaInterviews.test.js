@@ -3,20 +3,20 @@ import { mkdtempSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { createPlatformOwner, openPlatformDatabase } from '../src/platform/platformOwner.js';
 import { startTestServer } from './helpers/startTestServer.js';
 import { evaluateCondition } from '../public/interview-conditions.js';
 import { interviewFieldsAtStep, nextInterviewStep } from '../public/application-navigation.js';
 import { buildUnifiedInterview, evaluateAdaptiveInterview } from '../src/interviews/adaptiveInterviewEngine.js';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 const OWNER = 'user_PaInterviewOwner';
 
-function platformWithOwner() {
-  const db = openPlatformDatabase(':memory:');
-  const platform = createPlatformOwner({ db });
-  const setup = platform.issueSetup();
-  platform.claim({ code: setup.code }, OWNER);
-  return { db, platform };
+async function platformWithOwner() {
+  const control = await createPostgresPlatformFixture();
+  const platform = control.platform;
+  const setup = await platform.issueSetup();
+  await platform.claim({ code: setup.code }, OWNER);
+  return { control, platform };
 }
 
 test('condition evaluator handles adaptive numeric, choice, and compound predicates', () => {
@@ -34,7 +34,7 @@ test('condition evaluator handles adaptive numeric, choice, and compound predica
 });
 
 test('standalone PA interviews cover active benefit and tax programs including WIC and PACE with adaptive branching', async () => {
-  const { db, platform } = platformWithOwner();
+  const { control, platform } = await platformWithOwner();
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
@@ -127,12 +127,12 @@ test('standalone PA interviews cover active benefit and tax programs including W
     }
   } finally {
     await app.close();
-    db.close();
+    await control.close();
   }
 });
 
 test('unified PA multi-benefit and tax interview dynamically adapts follow-up questions and excludes unresolved scopes', async () => {
-  const { db, platform } = platformWithOwner();
+  const { control, platform } = await platformWithOwner();
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
@@ -140,9 +140,9 @@ test('unified PA multi-benefit and tax interview dynamically adapts follow-up qu
     platformOwner: platform,
   });
   try {
-    const dhsAgency = platform.listAgencyRegistry(OWNER, { status: 'all', limit: 100 }).records
+    const dhsAgency = (await platform.listAgencyRegistry(OWNER, { status: 'all', limit: 100 })).records
       .find((agency) => agency.localService?.serviceKey === 'pa-dhs');
-    platform.addAgencyUnresolvedScope(dhsAgency.agencyId, {
+    await platform.addAgencyUnresolvedScope(dhsAgency.agencyId, {
       programCode: 'pending-demo-program',
       jurisdictionCode: 'pa',
       sourceUrl: 'https://example.invalid/pa-dhs-pending',
@@ -230,12 +230,12 @@ test('unified PA multi-benefit and tax interview dynamically adapts follow-up qu
     assert.ok(nextStep > 4);
   } finally {
     await app.close();
-    db.close();
+    await control.close();
   }
 });
 
 test('agency service routes connect workflows only where the registry confirms active authority', async () => {
-  const { db, platform } = platformWithOwner();
+  const { control, platform } = await platformWithOwner();
   const app = await startTestServer({
     signedIn: false,
     multiAgency: true,
@@ -243,9 +243,9 @@ test('agency service routes connect workflows only where the registry confirms a
     platformOwner: platform,
   });
   try {
-    const dhsAgency = platform.listAgencyRegistry(OWNER, { status: 'all', limit: 100 }).records
+    const dhsAgency = (await platform.listAgencyRegistry(OWNER, { status: 'all', limit: 100 })).records
       .find((agency) => agency.localService?.serviceKey === 'pa-dhs');
-    platform.addAgencyUnresolvedScope(dhsAgency.agencyId, {
+    await platform.addAgencyUnresolvedScope(dhsAgency.agencyId, {
       programCode: 'pending-demo-program',
       jurisdictionCode: 'pa',
       sourceUrl: 'https://example.invalid/pa-dhs-pending',
@@ -283,9 +283,9 @@ test('agency service routes connect workflows only where the registry confirms a
     assert.equal(wicOnDhs.json.error, 'agency_program_authority_required');
 
     // Retiring an agency service immediately disconnects its interview routes
-    const healthAgency = platform.listAgencyRegistry(OWNER, { status: 'all', limit: 100 }).records
+    const healthAgency = (await platform.listAgencyRegistry(OWNER, { status: 'all', limit: 100 })).records
       .find((agency) => agency.localService?.serviceKey === 'pa-health');
-    platform.agencyRegistry.updateService(healthAgency.agencyId, {
+    await platform.agencyRegistry.updateService(healthAgency.agencyId, {
       serviceKey: 'pa-health',
       serviceName: healthAgency.localService.serviceName,
       status: 'unavailable',
@@ -298,12 +298,12 @@ test('agency service routes connect workflows only where the registry confirms a
     assert.equal((await app.call('/interviews/zz')).status, 404);
   } finally {
     await app.close();
-    db.close();
+    await control.close();
   }
 });
 
 test('white-label agency packs onboard another jurisdiction with zero code changes', async () => {
-  const { db, platform } = platformWithOwner();
+  const { control, platform } = await platformWithOwner();
   const tempPacks = mkdtempSync(join(tmpdir(), 'agency-packs-'));
   try {
     copyFileSync('config/agency-packs/core.json', join(tempPacks, 'core.json'));
@@ -353,7 +353,7 @@ test('white-label agency packs onboard another jurisdiction with zero code chang
       quote: 'Maryland Department of Human Services administers SNAP statewide.',
       sourceCheckedOn: '2026-12-08',
     };
-    const created = platform.agencyRegistry.create({
+    const created = await platform.agencyRegistry.create({
       legalName: 'Maryland Department of Human Services',
       displayName: 'Maryland DHS',
       identitySourceUrl: evidence.sourceUrl,
@@ -361,19 +361,19 @@ test('white-label agency packs onboard another jurisdiction with zero code chang
       identityQuote: evidence.quote,
       identityCheckedOn: evidence.sourceCheckedOn,
     }, OWNER);
-    platform.agencyRegistry.addProgramRelationship(created.agencyId, {
+    await platform.agencyRegistry.addProgramRelationship(created.agencyId, {
       agencyRole: 'program_administrator',
       programCode: 'snap',
       jurisdictionCode: 'md',
       ...evidence,
     }, OWNER);
-    platform.agencyRegistry.addJurisdictionAuthority(created.agencyId, {
+    await platform.agencyRegistry.addJurisdictionAuthority(created.agencyId, {
       programCode: 'snap',
       jurisdictionCode: 'md',
       scope: 'statewide',
       ...evidence,
     }, OWNER);
-    platform.agencyRegistry.updateService(created.agencyId, {
+    await platform.agencyRegistry.updateService(created.agencyId, {
       serviceKey: 'md-dhs',
       serviceName: 'Maryland DHS service',
       status: 'configured',
@@ -398,6 +398,6 @@ test('white-label agency packs onboard another jurisdiction with zero code chang
     assert.ok(evaluated.programSummaries[0].notes.includes('Maryland SNAP intake ready for staff review.'));
   } finally {
     rmSync(tempPacks, { recursive: true, force: true });
-    db.close();
+    await control.close();
   }
 });

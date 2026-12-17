@@ -1,11 +1,74 @@
 import { AppError } from '../errors.js';
-import { AUTHORITY_REGISTER_SOURCE } from './authorityRegistry.js';
+import { withPostgresTransaction } from '../database/postgresPool.js';
+import { appendPostgresAudit, verifyPostgresAuditLog } from '../audit/postgresAuditLog.js';
+import { AUTHORITY_REGISTER_SOURCE, authorityRegisterSeedRecords } from './authorityRegisterData.js';
 import {
   AUTHORITY_PACKAGE_LEVELS,
   buildAuthorityPackagePlacement,
 } from './authorityPackageMap.js';
 
 const fail = (status, code, message) => { throw new AppError(status, code, message); };
+const AUTHORITY_IMPORT_LOCK = 71042002;
+
+export async function migratePostgresAuthorityRegistry(pool, { clock = () => new Date() } = {}) {
+  const importedAt = clock().toISOString();
+  return withPostgresTransaction(pool, async (client) => {
+    await client.query('SELECT pg_advisory_xact_lock($1)', [AUTHORITY_IMPORT_LOCK]);
+    const { rows: snapshots } = await client.query(
+      'SELECT record_count FROM platform_authority_snapshot WHERE source_file_id = $1 AND source_sha256 = $2',
+      [AUTHORITY_REGISTER_SOURCE.fileId, AUTHORITY_REGISTER_SOURCE.sha256],
+    );
+    if (snapshots.length) {
+      const { rows } = await client.query(
+        'SELECT COUNT(*)::int AS count FROM platform_authority_record WHERE source_file_id = $1 AND source_sha256 = $2',
+        [AUTHORITY_REGISTER_SOURCE.fileId, AUTHORITY_REGISTER_SOURCE.sha256],
+      );
+      if (Number(snapshots[0].record_count) !== authorityRegisterSeedRecords.length
+        || rows[0].count !== authorityRegisterSeedRecords.length) {
+        fail(503, 'authority_seed_invalid', 'The installed source-register snapshot is incomplete.');
+      }
+      return 0;
+    }
+    if (!(await verifyPostgresAuditLog(client)).ok) {
+      fail(503, 'platform_audit_unavailable', 'The platform audit trail needs attention before source records can be imported.');
+    }
+    await client.query(
+      `INSERT INTO platform_authority_snapshot
+       (source_file_id, source_sha256, source_file_name, source_modified_at, imported_at, record_count)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [AUTHORITY_REGISTER_SOURCE.fileId, AUTHORITY_REGISTER_SOURCE.sha256, AUTHORITY_REGISTER_SOURCE.fileName,
+        AUTHORITY_REGISTER_SOURCE.modifiedAt, importedAt, authorityRegisterSeedRecords.length],
+    );
+    for (const record of authorityRegisterSeedRecords) {
+      await client.query(
+        `INSERT INTO platform_authority_record (
+          id, source_record_key, source_row, source_record_hash, source_file_id, source_file_name,
+          source_modified_at, source_sha256, citation, program, jurisdiction, topic, status, notes,
+          verification_tier, primary_source_url, url_verification_note, baseline_relationship, imported_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)`,
+        [record.id, record.sourceRecordKey, record.sourceRow, record.sourceRecordHash,
+          AUTHORITY_REGISTER_SOURCE.fileId, AUTHORITY_REGISTER_SOURCE.fileName, AUTHORITY_REGISTER_SOURCE.modifiedAt,
+          AUTHORITY_REGISTER_SOURCE.sha256, record.citation, record.program, record.jurisdiction, record.topic,
+          record.status, record.notes, record.verification_tier, record.primary_source_url,
+          record.url_verification_note, record.baseline_relationship, importedAt],
+      );
+    }
+    await appendPostgresAudit(client, {
+      actor: 'system:authority-register-import',
+      event: 'platform.authority_register.imported',
+      at: importedAt,
+      details: {
+        sourceFileId: AUTHORITY_REGISTER_SOURCE.fileId,
+        sourceFileName: AUTHORITY_REGISTER_SOURCE.fileName,
+        sourceSha256: AUTHORITY_REGISTER_SOURCE.sha256,
+        importedRecordCount: authorityRegisterSeedRecords.length,
+        rejectionCount: 0,
+        recordsExecutable: false,
+      },
+    });
+    return authorityRegisterSeedRecords.length;
+  });
+}
 
 function safePrimarySourceUrl(value) {
   try {

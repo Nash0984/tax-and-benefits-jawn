@@ -1,5 +1,5 @@
 import { evidenceHash } from './partnerEvaluationSnapshot.js';
-import { programReferenceSelector, validateProgramReferences, validPolicyDate } from './programReferenceStore.js';
+import { programReferenceSelector, validateProgramReferences, validPolicyDate } from './programReferencePolicy.js';
 
 export const referenceScopeKey = (program, selector) => JSON.stringify(programReferenceSelector(program, selector));
 export const scopeForReference = (row) => referenceScopeKey(row.program, row);

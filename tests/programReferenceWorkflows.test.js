@@ -1,11 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openDatabase } from '../src/database/openDatabase.js';
-import { openPlatformDatabase } from '../src/platform/platformOwner.js';
-import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 import { PROGRAM_REFERENCES } from '../src/rules/programReferenceData.js';
 import { createProgramCaseService } from '../src/programs/programCaseService.js';
 import { loadPortfolioCatalog } from '../src/rules/portfolioCatalog.js';
+import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 import { startTestServer } from './helpers/startTestServer.js';
 import { createAiProviderSettings } from '../src/ai/providerSettings.js';
 import { createAiProviderRegistry } from '../src/ai/providerRegistry.js';
@@ -17,9 +16,7 @@ const energy = (jurisdiction, cents, size = 1) => ({
   [jurisdiction === 'md' ? 'grossMonthlyIncomeCents' : 'grossIncomeLast30DaysCents']: cents, programHouseholdSize: size,
 });
 function setup(t, { references } = {}) {
-  const platformDb = openPlatformDatabase(':memory:');
-  const referenceStore = createProgramReferenceStore(platformDb, { references });
-  t.after(() => platformDb.close());
+  const referenceStore = createProgramReferenceStore({ references });
   function agency(state) {
     const db = openDatabase(':memory:');
     t.after(() => db.close());
@@ -29,7 +26,7 @@ function setup(t, { references } = {}) {
       referenceStore, providerSettings: createAiProviderSettings({ db, agencyId, providerRegistry }), providerRegistry });
     return { db, cases };
   }
-  return { referenceStore, platformDb, agency };
+  return { referenceStore, agency };
 }
 function open(cases, program, jurisdiction, date, facts) {
   const packageId = packageFor(program, jurisdiction).id;
@@ -186,9 +183,9 @@ test('Arkansas TEA uses the 12-month limit from Act 266 of 2023 and the flat $51
   }
 });
 
-test('overlaps, tampering, and candidate rows never become a federal or cross-program fallback', async (t) => {
+test('overlaps and candidate rows never become a federal or cross-program fallback', async (t) => {
   const md = PROGRAM_REFERENCES.find(({ id }) => id === 'liheap-md-fy27-v1');
-  const { agency, referenceStore, platformDb } = setup(t, {
+  const { agency, referenceStore } = setup(t, {
     references: [...PROGRAM_REFERENCES, { ...md, id: 'liheap-md-overlap-test', values: md.values.map((cents) => cents + 1) }],
   });
   assert.equal(referenceStore.staged().batches.reduce((count, source) => count + source.records.length, 0), 103);
@@ -201,8 +198,6 @@ test('overlaps, tampering, and candidate rows never become a federal or cross-pr
   assert.equal(view.policyBinding.snapshot, null);
   assert.equal(view.policyBinding.referenceStatus, 'ambiguous');
   await assert.rejects(evaluate(cases, view), { code: 'program_reference_ambiguous' });
-  platformDb.prepare('UPDATE verified_program_references SET payload=? WHERE id=?').run(JSON.stringify({ ...md, values: [1] }), md.id);
-  await assert.rejects(evaluate(cases, view), { code: 'program_reference_invalid_reference' });
 });
 
 test('the staff API runs and exposes the pinned reference', async (t) => {
@@ -222,15 +217,13 @@ test('the staff API runs and exposes the pinned reference', async (t) => {
 });
 
 test('staff can compare a newly applicable release, bind it explicitly, and recheck without rewriting the old decision', async (t) => {
-  const platformDb = openPlatformDatabase(':memory:');
-  t.after(() => platformDb.close());
   const original = PROGRAM_REFERENCES.find(({ id }) => id === 'liheap-md-fy27-v1');
   const otherReferences = PROGRAM_REFERENCES.filter(({ id }) => id !== original.id);
   const replacement = { ...original, id: 'liheap-md-fy27-synthetic-correction', from: '2026-11-01',
     values: [260000, ...original.values.slice(1)], authority: {
       authority: 'Synthetic test authority', citation: 'Synthetic revised monthly table', url: 'https://example.invalid/revised-table',
     } };
-  let release = createProgramReferenceStore(platformDb, { candidates: [], references: PROGRAM_REFERENCES });
+  let release = createProgramReferenceStore({ candidates: [], references: PROGRAM_REFERENCES });
   const app = await startTestServer({ multiAgency: true,
     programReferenceStore: { resolve: (...args) => release.resolve(...args), staged: () => release.staged() } });
   t.after(() => app.close());
@@ -249,7 +242,7 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
   assert.equal(decided.status, 200, decided.text);
   const { version, decisions, decision } = decided.json;
 
-  release = createProgramReferenceStore(platformDb, { candidates: [], references: otherReferences });
+  release = createProgramReferenceStore({ candidates: [], references: otherReferences });
   const unsupported = await app.call(path);
   assert.equal(unsupported.status, 200, unsupported.text);
   assert.equal(unsupported.json.policyBinding.referenceStatus, 'outside_period');
@@ -264,7 +257,7 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
   assert.equal((await post(`${path}/policy`, { version, policyId: originalBasis.id })).status, 409);
   assert.deepEqual(unsupported.json.decision, decision);
 
-  release = createProgramReferenceStore(platformDb, { candidates: [], references: [...otherReferences, replacement] });
+  release = createProgramReferenceStore({ candidates: [], references: [...otherReferences, replacement] });
   const savedCaseRecords = () => [
     app.db.prepare('SELECT * FROM program_cases WHERE id=?').get(created.json.id),
     app.db.prepare('SELECT * FROM program_case_policy_bindings WHERE case_id=?').get(created.json.id),
@@ -316,9 +309,7 @@ test('staff can compare a newly applicable release, bind it explicitly, and rech
 });
 
 test('staff queue filters on the saved case date, before the display limit, without exposing flags to other agencies or applicants', async (t) => {
-  const platformDb = openPlatformDatabase(':memory:');
-  t.after(() => platformDb.close());
-  const published = (references) => createProgramReferenceStore(platformDb, { candidates: [], references });
+  const published = (references) => createProgramReferenceStore({ candidates: [], references });
   let release = published(PROGRAM_REFERENCES);
   const app = await startTestServer({ multiAgency: true,
     programReferenceStore: { resolve: (...args) => release.resolve(...args) } });
@@ -391,9 +382,7 @@ test('staff queue filters on the saved case date, before the display limit, with
 });
 
 test('bound case detail diagnoses each missing or overlapping reference at the saved date without a fallback or a write', async (t) => {
-  const platformDb = openPlatformDatabase(':memory:');
-  t.after(() => platformDb.close());
-  const published = (references) => createProgramReferenceStore(platformDb, { candidates: [], references });
+  const published = (references) => createProgramReferenceStore({ candidates: [], references });
   let release = published(PROGRAM_REFERENCES);
   const app = await startTestServer({ multiAgency: true, programReferenceStore: { resolve: (...args) => release.resolve(...args) } });
   t.after(() => app.close());

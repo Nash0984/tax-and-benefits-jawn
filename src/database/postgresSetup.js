@@ -2,6 +2,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { withPostgresTransaction } from './postgresPool.js';
+import { migratePostgresAuthorityRegistry } from '../platform/postgresAuthorityRegistry.js';
+import { migratePostgresProgramReferenceData } from '../rules/postgresProgramReferenceStore.js';
 
 const PLATFORM_SCHEMA_SQL = readFileSync(
   fileURLToPath(new URL('./platformSchema.sql', import.meta.url)),
@@ -63,4 +65,6 @@ export async function setupPlatformDatabase(pool) {
       [record.id, record.jurisdiction, recordJson, contentSha256, new Date().toISOString()]);
     }
   });
+  await migratePostgresAuthorityRegistry(pool);
+  await migratePostgresProgramReferenceData(pool);
 }

@@ -6,7 +6,7 @@ import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { programLifecycle, programRequests } from './programCaseLifecycle.js';
-import { validPolicyDate } from '../rules/programReferenceStore.js';
+import { validPolicyDate } from '../rules/programReferencePolicy.js';
 import { includesCode, sameCode } from '../identifiers/codeIdentity.js';
 import { deriveSnapIntakeParameters } from './snapInterviewPolicy.js';
 

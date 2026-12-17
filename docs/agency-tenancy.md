@@ -4,13 +4,13 @@
 
 The project has no clients or configured agency workspaces yet. This describes the current product stage, not the existence of agencies that administer public programs. Trace real agency names and administrative relationships from program and jurisdiction authority material; do not treat those names as client records or look for a separate signup marker.
 
-Startup opens the platform-control SQLite store only; it does not load the former fixed agency profiles or open their local agency files. Neutral entry and the public program directory remain available. Agency-specific sign-in, application, partner, and casework routes have no configured agency workspace to serve.
+Startup opens the Neon PostgreSQL platform-control store only; it does not load the former fixed agency profiles or open local agency files. Neutral entry and the public program directory remain available. Agency-specific sign-in, application, partner, and casework routes have no configured agency workspace to serve.
 
-The old local agency stores and empty upload directories were removed after their practice records had been cleared. `data/platform.db` remains the platform-control store. Do not recreate per-jurisdiction local profiles or default agency stores.
+The old local agency stores and empty upload directories were removed after their practice records had been cleared. The platform-control store is in Neon, not `data/platform.db`. Do not recreate per-jurisdiction local profiles or default agency stores.
 
 ## Approved storage boundary
 
-The platform needs one agency registry for actual agency identities and their program/jurisdiction administrative relationships. If an agency later needs an application workspace, configure and provision it on that same agency record rather than maintaining a second registry of signed-up agencies. Each configured agency receives its own isolated data store, separate from the platform-control store and from every other agency. This is a product boundary, not a claim that the current local SQLite setup is an independent production security boundary. No production database provider or production-data authorization is established here.
+The platform needs one agency registry for actual agency identities and their program/jurisdiction administrative relationships. If an agency later needs an application workspace, configure and provision it on that same agency record rather than maintaining a second registry of signed-up agencies. Each configured agency receives its own isolated data store, separate from the platform-control store and from every other agency. The platform-control store uses Neon PostgreSQL; agency data stores remain separate and use the current SQLite implementation. That implementation does not establish an approved production data workflow. Tenant provisioning, protected-data authorization, and agency backup operations must be addressed before protected records are accepted.
 
 Agency identity, staff membership, program access, and jurisdiction policy are distinct. A jurisdiction or program identifier does not grant agency access. Platform-owner agency context is separately authenticated and audited; it does not create agency membership or administrator permissions. See [platform-owner access](platform-owner.md).
 

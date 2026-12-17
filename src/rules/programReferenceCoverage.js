@@ -1,6 +1,6 @@
 import { STATE_CODES } from '../eligibility/agencyProfile.js';
 import { REVIEWED_PORTFOLIO_WORKFLOWS, referenceApplicability } from './portfolioReferenceWorkflows.js';
-import { programReferenceSelector, validateProgramReferences, validPolicyDate } from './programReferenceStore.js';
+import { programReferenceSelector, validateProgramReferences, validPolicyDate } from './programReferencePolicy.js';
 
 const dayMs = 86_400_000;
 const day = (date) => Date.parse(date) / dayMs;

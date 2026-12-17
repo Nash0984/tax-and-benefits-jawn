@@ -28,7 +28,7 @@ function registerPublishing({ router, path, context, authorize, readJson }) {
     const actor = await authorize(ctx, user);
     const body = await readJson(request);
     const confirmedActor = await authorize(ctx, user);
-    return { status: 201, body: service(ctx).publish(body, () => confirmedActor || actor) };
+    return { status: 201, body: await service(ctx).publish(body, () => confirmedActor || actor) };
   });
 }
 

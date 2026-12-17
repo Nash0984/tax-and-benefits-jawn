@@ -17,6 +17,8 @@ import { createCommunicationProviderStatus } from './messaging/communicationProv
 import { createPostgresWorkspacePreferences } from './auth/postgresWorkspacePreferences.js';
 import { createConfiguredAiProviderAdapters } from './ai/providerAdapters.js';
 import { createPostgresProgramReferenceStore } from './rules/postgresProgramReferenceStore.js';
+import { createProgramReferenceStore } from './rules/programReferenceStore.js';
+import { createPostgresProgramReferenceReleaseJournal } from './rules/postgresProgramReferenceReleaseJournal.js';
 import { installedSharedRules } from './rules/shared/release.js';
 import { createPostgresPaProgramSharedRuleStore } from './rules/shared/postgresPaProgramStore.js';
 
@@ -47,7 +49,18 @@ const logger = createLogger({
 const { port, host, dataDirectory, previewHostname, neutralHostnames } = runtimeConfig;
 await setupPlatformDatabase(platformPool);
 mkdirSync(dataDirectory, { recursive: true });
-const programReferenceStore = createPostgresProgramReferenceStore(platformPool);
+const postgresProgramReferenceStore = createPostgresProgramReferenceStore(platformPool);
+const [reviewedReferences, stagedReferences] = await Promise.all([
+  postgresProgramReferenceStore.reviewedReferences(),
+  postgresProgramReferenceStore.staged(),
+]);
+const programReferenceStore = createProgramReferenceStore({
+  references: reviewedReferences,
+  candidates: stagedReferences.batches,
+});
+const platformReferenceJournal = await createPostgresProgramReferenceReleaseJournal(platformPool, {
+  baseReferences: programReferenceStore.reviewedReferences(),
+});
 const sharedRuleRelease = paSharedRuleStorage === 'postgres'
   ? (await createPostgresPaProgramSharedRuleStore({ pool: platformPool }).load()).release
   : installedSharedRules();
@@ -65,6 +78,7 @@ const application = createServer({
   jurisdictionIncomeSources,
   programReferenceStore,
   platformReferenceDb: platformPool,
+  platformReferenceJournal,
   tenants,
   neutralHostnames,
   workspacePreferences,

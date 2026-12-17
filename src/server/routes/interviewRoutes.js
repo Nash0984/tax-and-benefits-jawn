@@ -5,7 +5,7 @@ import {
   evaluateAdaptiveInterview,
   serializeInterviewDefinition,
 } from '../../interviews/adaptiveInterviewEngine.js';
-import { ADAPTIVE_INTERVIEW_DRAFT_TTL_SECONDS } from '../../interviews/adaptiveInterviewDraftService.js';
+import { ADAPTIVE_INTERVIEW_DRAFT_TTL_SECONDS } from '../../interviews/adaptiveInterviewDraftPolicy.js';
 
 const JURISDICTION = /^[a-z0-9][a-z0-9_-]{0,31}$/i;
 const PROGRAM_CODE = /^[a-z0-9][a-z0-9._-]{0,79}$/i;
