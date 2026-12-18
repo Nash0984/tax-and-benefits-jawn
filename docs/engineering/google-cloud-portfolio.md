@@ -12,7 +12,7 @@ The machine-readable deployment manifest lives in `infra/gcp/portfolio-manifest.
 | `partner-change-reporting` | Cloud Run service | Dedicated `partner_reporting` PostgreSQL database, agency-prefixed Cloud Storage documents |
 | `qc_platform` | Cloud Run service | Dedicated `qc_platform` PostgreSQL database and isolated `qc-artifacts` Cloud Storage bucket |
 | `tax-benefits-policy-system` | Cloud Run service | Dedicated `policy_system` PostgreSQL database separated from applicant/case records |
-| `benefit-and-tax-rules` | Stateless Cloud Run read-only API | Read-only published rule data; shared rule packages remain versioned data artifacts |
+| `rules-jawn` (formerly `benefit-and-tax-rules`) | Stateless Cloud Run read-only API | Read-only published rule data; shared rule packages remain versioned data artifacts |
 | `jawnarch` | Cloud Run runtime service | Runtime API/portal artifacts only; shared libraries stay build-time packages |
 | `apsllccode` | Cloud Storage static site + lightweight Cloud Run mailer API | Static assets on Cloud Storage; docs remain build-time |
 | `graham-oneill-website` | Cloud Storage static site | Pure static site with no database or backend service |

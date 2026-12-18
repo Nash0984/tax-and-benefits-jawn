@@ -17,7 +17,7 @@ Treat the current Replit project and its corresponding GitHub repository as the 
 
 The owner authorizes inspection and reuse of their repository code. An account listing or earlier accessible-repository count is a dated access snapshot, never a ceiling on the portfolio. Verify the source relevant to a transfer and preserve third-party dependency/provider terms.
 
-The owner says all code in the current JAWN project and `Nash0984/benefit-and-tax-rules` is their own first-party work, created and owned by them, with project history available to guide incorporation. They authorize using and consolidating that work as the shared JAWN rules-engine foundation.
+The owner says all code in the current JAWN project and `Nash0984/rules-jawn` (formerly `Nash0984/benefit-and-tax-rules`) is their own first-party work, created and owned by them, with project history available to guide incorporation. They authorize using and consolidating that work as the shared JAWN rules-engine foundation.
 
 **Why:** The owner explicitly confirmed ownership and authorship across both projects and asked that their existing history and code be incorporated rather than treated as external work.
 

@@ -11,7 +11,7 @@ const EXPECTED_IN_SCOPE_REPOS = [
   'jawn_the_younger',
   'jawnarch',
   'qc_platform',
-  'benefit-and-tax-rules',
+  'rules-jawn',
   'tax-benefits-policy-system',
 ];
 
