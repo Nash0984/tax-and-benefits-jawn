@@ -109,8 +109,8 @@
       "externalConnections": ["Proof-Carrying MCP Oracle", "Auth0 (optional)"]
     },
     {
-      "name": "benefit-and-tax-rules",
-      "historicalNames": [],
+      "name": "rules-jawn",
+      "historicalNames": ["benefit-and-tax-rules"],
       "runtimeRole": "cloud-run-service",
       "serviceName": "benefit-and-tax-rules-api",
       "serviceAccount": "rules-api-sa",
@@ -189,7 +189,7 @@
       },
       "secretReferences": [],
       "releaseJobs": [],
-      "externalConnections": ["benefit-and-tax-rules read-only API at build time"]
+      "externalConnections": ["rules-jawn read-only API at build time"]
     }
   ]
 }

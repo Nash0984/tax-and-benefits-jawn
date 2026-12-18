@@ -11,17 +11,19 @@ if (!source || !/^[a-f0-9]{40}$/.test(revision ?? '') || !jurisdictionSource
   || !/^[a-f0-9]{40}$/.test(jurisdictionRevision ?? '')) {
   throw new Error('Usage: node scripts/import-shared-rules.js RULES_SOURCE FULL_COMMIT JURISDICTION_SOURCE FULL_COMMIT');
 }
-function assertCheckout(root, expectedRepository, expectedRevision) {
+function assertCheckout(root, expectedRepositories, expectedRevision) {
+  const accepted = [].concat(expectedRepositories);
   const origin = execFileSync('git', ['-C', root, 'config', '--get', 'remote.origin.url'], { encoding: 'utf8' }).trim();
   const repository = /(?:github\.com[:/])([^/]+\/[^/]+?)(?:\.git)?$/.exec(origin)?.[1];
-  if (repository?.toLowerCase() !== expectedRepository.toLowerCase()
+  if (!accepted.some((name) => name.toLowerCase() === repository?.toLowerCase())
     || execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim() !== expectedRevision
     || execFileSync('git', ['-C', root, 'status', '--porcelain'], { encoding: 'utf8' }).trim()) {
-    throw new Error(`Import requires an unchanged ${expectedRepository} checkout of the exact pinned revision.`);
+    throw new Error(`Import requires an unchanged ${accepted[0]} checkout of the exact pinned revision.`);
   }
 }
 const root = resolve(source);
-assertCheckout(root, 'Nash0984/benefit-and-tax-rules', revision);
+// The rules repository was renamed from benefit-and-tax-rules; a clone made before the rename keeps the old address.
+assertCheckout(root, ['Nash0984/rules-jawn', 'Nash0984/benefit-and-tax-rules'], revision);
 const jurisdictionRoot = resolve(jurisdictionSource);
 assertCheckout(jurisdictionRoot, 'Nash0984/qc_platform', jurisdictionRevision);
 const jurisdictionText = readFileSync(join(jurisdictionRoot, 'reference_data/jurisdictions.json'), 'utf8');
@@ -49,7 +51,7 @@ const entries = files(join(root, 'rules')).sort().map((path) => {
 });
 const manifest = {
   format: 'jawn-shared-rule-release/1',
-  repository: 'Nash0984/benefit-and-tax-rules',
+  repository: 'Nash0984/rules-jawn',
   revision,
   records: entries.map(({ path, text, record }) => ({
     path, sha256: hash(text), id: record.id, program: record.program,
