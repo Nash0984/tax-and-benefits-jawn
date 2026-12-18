@@ -22,6 +22,7 @@ const clearButton = document.getElementById('clear-filters');
 let programs = [];
 let families = [];
 let sourceCoverage = [];
+let approvedSourceDomains = [];
 let directoryLoaded = false;
 let staffDirectory = false;
 let agencyJurisdiction = '';
@@ -53,9 +54,9 @@ function rememberPackageSelection(id) {
 function approvedSourceUrl(value) {
   try {
     const parsed = new URL(value);
-    const allowedDomains = ['pa.gov', 'phila.gov', 'uesfacts.org'];
-    const allowed = allowedDomains.some((domain) => parsed.hostname === domain || parsed.hostname.endsWith(`.${domain}`));
-    return parsed.protocol === 'https:' && allowed ? parsed.href : null;
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return null;
+    const allowed = approvedSourceDomains.some((domain) => parsed.hostname === domain || parsed.hostname.endsWith(`.${domain}`));
+    return allowed ? parsed.href : null;
   } catch {
     return null;
   }
@@ -108,10 +109,10 @@ function createCard(program) {
     h('strong', {}, `Next step for ${program.shortName || program.name}`),
     h('p', {}, 'Continue on the linked site. This directory listing does not submit an application or decide eligibility.'),
     nextStepLink));
-    if (program.id === 'snap-pa') {
+    if (program.workflowStatus === 'synthetic-review') {
       side.append(h('p', { class: 'snap-note' },
         'If the agency asked for pay information, use ', h('a', { href: '/apply.html' }, 'your application number and code'),
-        ' to share it for staff review. To apply for SNAP, use Pennsylvania’s official application link above.'));
+        ` to share it for staff review. To apply for ${program.shortName || program.name}, use the official application link above.`));
     }
   } else {
     side.append(h('section', { class: 'resident-next-step is-unavailable', 'aria-label': 'Next step unavailable' },
@@ -401,6 +402,11 @@ async function loadDirectory() {
     }
     programs = directory.programs;
     families = directory.families;
+    approvedSourceDomains = Array.isArray(directory.approvedSourceDomains)
+      ? directory.approvedSourceDomains
+        .filter((domain) => typeof domain === 'string' && domain.trim())
+        .map((domain) => domain.trim().toLowerCase())
+      : [];
     sourceCoverage = listSourceCoverage(families);
     staffDirectory = Boolean(session?.user);
     applyAgencyBranding(session, { pageLabel: 'Benefits directory' });

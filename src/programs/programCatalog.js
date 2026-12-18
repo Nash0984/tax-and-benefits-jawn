@@ -1,4 +1,4 @@
-import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from './programDirectory.js';
+import { listApprovedSourceDomains, listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from './programDirectory.js';
 import { listProgramFamilies, familyForSourceProgram } from './programFamilies.js';
 import { loadPortfolioCatalog } from '../rules/portfolioCatalog.js';
 
@@ -30,6 +30,7 @@ export function getProgramCatalog() {
   return {
     ...PROGRAM_DIRECTORY_METADATA,
     catalogSchemaVersion: 1,
+    approvedSourceDomains: listApprovedSourceDomains(),
     coverage: {
       familyCount: families.length,
       authorityListingCount: programs.length,

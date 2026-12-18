@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,4 +39,13 @@ export function loadAgencyPack(jurisdictionCode, packsDir = AGENCY_PACKS_DIR) {
   }
   packCache.set(cacheKey, pack);
   return pack;
+}
+
+export function listAgencyPacks(packsDir = AGENCY_PACKS_DIR) {
+  if (!existsSync(packsDir)) return [];
+  return readdirSync(packsDir)
+    .filter((entry) => entry.endsWith('.json') && entry !== 'core.json')
+    .sort()
+    .map((entry) => loadAgencyPack(entry.slice(0, -'.json'.length), packsDir))
+    .filter(Boolean);
 }

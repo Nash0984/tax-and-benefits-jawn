@@ -29,10 +29,10 @@ export function matchesProgramJurisdiction(program, selected) {
   const code = selected.toUpperCase();
   if (['US', 'FEDERAL'].includes(String(program.jurisdictionCode ?? '').toUpperCase())
     || program.level === 'federal') return true;
-  if (String(program.jurisdictionCode ?? program.stateCode ?? '').toUpperCase() === code) return true;
-  // These are the existing directory's explicit source labels, not inferred policy coverage.
-  // Unresolved referral records remain available in the unfiltered directory, not asserted local.
-  return code === 'PA' && /^(Federal program, Pennsylvania administered|Pennsylvania program|Philadelphia City|Philadelphia water-program|Philadelphia-area community partner)/.test(program.jurisdiction ?? '');
+  const codes = [program.jurisdictionCode, program.stateCode]
+    .filter((value) => typeof value === 'string' && value.trim())
+    .map((value) => value.trim().toUpperCase());
+  return codes.includes(code);
 }
 
 export function matchesSourceJurisdiction(workflow, selected) {

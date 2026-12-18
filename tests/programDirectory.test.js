@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../src/programs/programDirectory.js';
+import { listApprovedSourceDomains, listProgramDirectory, PROGRAM_DIRECTORY_METADATA } from '../src/programs/programDirectory.js';
 import { listProgramFamilies } from '../src/programs/programFamilies.js';
-import { getResidentNextStep } from '../public/programs/jurisdiction.js';
+import { getResidentNextStep, matchesProgramJurisdiction } from '../public/programs/jurisdiction.js';
 
 test('program directory has unique records, safe links, and a reviewed source date', () => {
   const programs = listProgramDirectory();
@@ -83,4 +86,48 @@ test('the 13 Philadelphia codes found in JAWN remain explicitly inventoried', ()
     'PHL_WAGE_TAX_REFUND',
     'PHL_WRAP',
   ]);
+});
+
+test('directory loads listings and approved source domains from any agency pack without code changes', () => {
+  const tempPacks = mkdtempSync(join(tmpdir(), 'directory-packs-'));
+  try {
+    writeFileSync(join(tempPacks, 'md.json'), JSON.stringify({
+      schemaVersion: 1,
+      jurisdictionCode: 'MD',
+      jurisdictionName: 'Maryland',
+      programs: {},
+      directory: {
+        reviewedOn: '2026-12-18',
+        allowedSourceDomains: ['maryland.gov'],
+        listings: [{
+          id: 'snap-md',
+          familyId: 'SNAP',
+          name: 'Supplemental Nutrition Assistance Program',
+          shortName: 'SNAP',
+          jurisdiction: 'Federal program, Maryland administered',
+          jurisdictionCode: 'MD',
+          stateCode: 'MD',
+          level: 'federal-state',
+          authority: 'Maryland Department of Human Services',
+          category: 'Food',
+          summary: 'Maryland SNAP program listing.',
+          workflowStatus: 'official-handoff',
+          statusLabel: 'Official state application',
+          actionLabel: 'Open Maryland SNAP application',
+          actionUrl: 'https://dhs.maryland.gov/supplemental-nutrition-assistance-program/',
+          sourceLabel: 'Maryland DHS SNAP',
+          sourceUrl: 'https://dhs.maryland.gov/supplemental-nutrition-assistance-program/',
+          sourceCodes: ['MD_SNAP'],
+        }],
+      },
+    }));
+    const listings = listProgramDirectory(tempPacks);
+    assert.equal(listings.length, 1);
+    assert.equal(listings[0].familyName, 'Food assistance (SNAP)');
+    assert.deepEqual(listApprovedSourceDomains(tempPacks), ['maryland.gov']);
+    assert.equal(matchesProgramJurisdiction(listings[0], 'MD'), true);
+    assert.equal(matchesProgramJurisdiction(listings[0], 'PA'), false);
+  } finally {
+    rmSync(tempPacks, { recursive: true, force: true });
+  }
 });

@@ -9,8 +9,14 @@
       "programCode": "wic",
       "when": {
         "any": [
-          { "fact": "hasChildUnderFive", "equals": "Yes" },
-          { "fact": "children", "gt": 0 }
+          {
+            "fact": "hasChildUnderFive",
+            "equals": "Yes"
+          },
+          {
+            "fact": "children",
+            "gt": 0
+          }
         ]
       },
       "reason": "Reported young child or pregnancy in household."
@@ -19,31 +25,58 @@
       "programCode": "pace",
       "when": {
         "any": [
-          { "fact": "applicantAge", "gte": 65 },
-          { "fact": "hasOlderAdultOrDisability", "equals": "Yes" }
+          {
+            "fact": "applicantAge",
+            "gte": 65
+          },
+          {
+            "fact": "hasOlderAdultOrDisability",
+            "equals": "Yes"
+          }
         ]
       },
       "reason": "Reported age 65+ or older adult in household."
     },
     {
       "programCode": "unemployment-insurance",
-      "when": { "fact": "employmentStatus", "equals": "Not employed" },
+      "when": {
+        "fact": "employmentStatus",
+        "equals": "Not employed"
+      },
       "reason": "Reported not currently employed."
     },
     {
       "programCode": "wptc",
-      "when": { "fact": "employmentStatus", "in": ["Employed", "Self-employed"] },
+      "when": {
+        "fact": "employmentStatus",
+        "in": [
+          "Employed",
+          "Self-employed"
+        ]
+      },
       "reason": "Reported earned income; Working Pennsylvanians Tax Credit may apply."
     },
     {
       "programCode": "ptrr",
       "when": {
         "all": [
-          { "fact": "housingType", "in": ["Rent", "Own"] },
+          {
+            "fact": "housingType",
+            "in": [
+              "Rent",
+              "Own"
+            ]
+          },
           {
             "any": [
-              { "fact": "applicantAge", "gte": 65 },
-              { "fact": "hasOlderAdultOrDisability", "equals": "Yes" }
+              {
+                "fact": "applicantAge",
+                "gte": 65
+              },
+              {
+                "fact": "hasOlderAdultOrDisability",
+                "equals": "Yes"
+              }
             ]
           }
         ]
@@ -56,8 +89,13 @@
       "name": "SNAP food assistance",
       "domain": "benefits",
       "category": "Food assistance",
-      "sharedRulePrograms": ["snap"],
-      "questionCatalogCodes": ["PA_SNAP", "SNAP"],
+      "sharedRulePrograms": [
+        "snap"
+      ],
+      "questionCatalogCodes": [
+        "PA_SNAP",
+        "SNAP"
+      ],
       "summary": "Monthly food assistance overseen by the Pennsylvania Department of Human Services and administered through county assistance offices.",
       "questions": [
         {
@@ -65,9 +103,17 @@
           "step": "program",
           "label": "Has your household income dropped or stopped in the last 30 days?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "helpText": "Helps identify whether expedited SNAP review questions apply.",
-          "ruleBasis": { "program": "snap", "jurisdiction": "PA", "fact": "monthlyGrossIncome" }
+          "ruleBasis": {
+            "program": "snap",
+            "jurisdiction": "PA",
+            "fact": "monthlyGrossIncome"
+          }
         },
         {
           "key": "snapExpeditedLiquidResources",
@@ -77,20 +123,37 @@
           "helpText": "Used with monthly income and shelter costs to check expedited SNAP screening.",
           "when": {
             "any": [
-              { "fact": "snapGrossIncomeChanged", "equals": "Yes" },
-              { "fact": "grossMonthlyIncome", "lte": 1500 }
+              {
+                "fact": "snapGrossIncomeChanged",
+                "equals": "Yes"
+              },
+              {
+                "fact": "grossMonthlyIncome",
+                "lte": 1500
+              }
             ]
           },
-          "ruleBasis": { "program": "snap", "jurisdiction": "PA", "fact": "resourceCents" }
+          "ruleBasis": {
+            "program": "snap",
+            "jurisdiction": "PA",
+            "fact": "resourceCents"
+          }
         },
         {
           "key": "snapDependentCareExpenses",
           "step": "program",
           "label": "Monthly child or dependent care costs paid so someone can work or attend training (whole dollars)",
           "type": "amount",
-          "when": { "fact": "children", "gt": 0 },
+          "when": {
+            "fact": "children",
+            "gt": 0
+          },
           "helpText": "Reported deduction information for staff verification.",
-          "ruleBasis": { "program": "snap", "jurisdiction": "US", "fact": "dependentCareDeduction" }
+          "ruleBasis": {
+            "program": "snap",
+            "jurisdiction": "US",
+            "fact": "dependentCareDeduction"
+          }
         },
         {
           "key": "snapMedicalExpenses",
@@ -99,12 +162,22 @@
           "type": "amount",
           "when": {
             "any": [
-              { "fact": "applicantAge", "gte": 60 },
-              { "fact": "hasOlderAdultOrDisability", "equals": "Yes" }
+              {
+                "fact": "applicantAge",
+                "gte": 60
+              },
+              {
+                "fact": "hasOlderAdultOrDisability",
+                "equals": "Yes"
+              }
             ]
           },
           "helpText": "Applies when a household member is 60 or older or has a verified disability.",
-          "ruleBasis": { "program": "snap", "jurisdiction": "US", "fact": "medicalDeduction" }
+          "ruleBasis": {
+            "program": "snap",
+            "jurisdiction": "US",
+            "fact": "medicalDeduction"
+          }
         }
       ],
       "guidanceRules": []
@@ -113,8 +186,13 @@
       "name": "Medicaid (Medical Assistance)",
       "domain": "benefits",
       "category": "Health coverage",
-      "sharedRulePrograms": ["medicaid"],
-      "questionCatalogCodes": ["PA_MEDICAID", "MEDICAID"],
+      "sharedRulePrograms": [
+        "medicaid"
+      ],
+      "questionCatalogCodes": [
+        "PA_MEDICAID",
+        "MEDICAID"
+      ],
       "summary": "Pennsylvania Medical Assistance health coverage administered by the Office of Medical Assistance Programs.",
       "questions": [
         {
@@ -122,26 +200,56 @@
           "step": "health",
           "label": "Does anyone in your household currently have health coverage?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "ruleBasis": { "program": "medicaid", "jurisdiction": "PA", "fact": "magiIncome" }
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "ruleBasis": {
+            "program": "medicaid",
+            "jurisdiction": "PA",
+            "fact": "magiIncome"
+          }
         },
         {
           "key": "medicaidPregnantMember",
           "step": "health",
           "label": "Is anyone in the household currently pregnant or postpartum (within 12 months)?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "helpText": "Pennsylvania Medical Assistance has distinct pregnancy and postpartum coverage pathways.",
-          "ruleBasis": { "program": "medicaid", "jurisdiction": "PA", "fact": "medicaid_pa_continuous_eligible" }
+          "ruleBasis": {
+            "program": "medicaid",
+            "jurisdiction": "PA",
+            "fact": "medicaid_pa_continuous_eligible"
+          }
         },
         {
           "key": "medicaidEmployerCoverageOffered",
           "step": "health",
           "label": "Was job-based health insurance offered to anyone in the household?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "when": { "fact": "employmentStatus", "in": ["Employed", "Self-employed"] },
-          "ruleBasis": { "program": "medicaid", "jurisdiction": "US", "fact": "employerCoverage" }
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "when": {
+            "fact": "employmentStatus",
+            "in": [
+              "Employed",
+              "Self-employed"
+            ]
+          },
+          "ruleBasis": {
+            "program": "medicaid",
+            "jurisdiction": "US",
+            "fact": "employerCoverage"
+          }
         }
       ],
       "guidanceRules": []
@@ -150,8 +258,13 @@
       "name": "TANF cash assistance",
       "domain": "benefits",
       "category": "Cash assistance",
-      "sharedRulePrograms": ["tanf"],
-      "questionCatalogCodes": ["PA_TANF", "TANF"],
+      "sharedRulePrograms": [
+        "tanf"
+      ],
+      "questionCatalogCodes": [
+        "PA_TANF",
+        "TANF"
+      ],
       "summary": "Temporary Assistance for Needy Families cash assistance overseen by the Pennsylvania Department of Human Services.",
       "questions": [
         {
@@ -160,24 +273,47 @@
           "label": "Total countable household savings and cash assets (whole dollars)",
           "type": "amount",
           "helpText": "Pennsylvania TANF rules include an asset review ($1,000 limit under PA TANF rules).",
-          "ruleBasis": { "program": "tanf", "jurisdiction": "PA", "fact": "paCaCountableResources" }
+          "ruleBasis": {
+            "program": "tanf",
+            "jurisdiction": "PA",
+            "fact": "paCaCountableResources"
+          }
         },
         {
           "key": "tanfWorkActivity",
           "step": "program",
           "label": "Current work, job search, or training activity",
           "type": "choice",
-          "options": ["Working", "Seeking work", "In education or training", "Unable to work due to disability or caregiving", "None", "Other"],
-          "ruleBasis": { "program": "tanf", "jurisdiction": "PA", "fact": "workParticipationExempt" }
+          "options": [
+            "Working",
+            "Seeking work",
+            "In education or training",
+            "Unable to work due to disability or caregiving",
+            "None",
+            "Other"
+          ],
+          "ruleBasis": {
+            "program": "tanf",
+            "jurisdiction": "PA",
+            "fact": "workParticipationExempt"
+          }
         },
         {
           "key": "tanfPriorMonthsReceived",
           "step": "program",
           "label": "Have you received TANF cash assistance in the past?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "helpText": "Staff check countable months toward the lifetime limit.",
-          "ruleBasis": { "program": "tanf", "jurisdiction": "PA", "fact": "tanfCountableMonths" }
+          "ruleBasis": {
+            "program": "tanf",
+            "jurisdiction": "PA",
+            "fact": "tanfCountableMonths"
+          }
         }
       ],
       "guidanceRules": []
@@ -186,8 +322,13 @@
       "name": "LIHEAP home heating assistance",
       "domain": "benefits",
       "category": "Utility assistance",
-      "sharedRulePrograms": ["liheap"],
-      "questionCatalogCodes": ["PA_LIHEAP", "LIHEAP"],
+      "sharedRulePrograms": [
+        "liheap"
+      ],
+      "questionCatalogCodes": [
+        "PA_LIHEAP",
+        "LIHEAP"
+      ],
       "summary": "Low-Income Home Energy Assistance Program for seasonal heating bills and heating emergencies.",
       "questions": [
         {
@@ -195,35 +336,67 @@
           "step": "program",
           "label": "What type of home heating help do you need?",
           "type": "choice",
-          "options": ["Regular heating grant", "Heating emergency / crisis grant", "Both regular and crisis help", "Not sure"],
-          "ruleBasis": { "program": "liheap", "jurisdiction": "PA", "fact": "liheap_pa_crisis_eligible" }
+          "options": [
+            "Regular heating grant",
+            "Heating emergency / crisis grant",
+            "Both regular and crisis help",
+            "Not sure"
+          ],
+          "ruleBasis": {
+            "program": "liheap",
+            "jurisdiction": "PA",
+            "fact": "liheap_pa_crisis_eligible"
+          }
         },
         {
           "key": "liheapShutoffNotice",
           "step": "program",
           "label": "Have you received a utility shutoff notice or are you nearly out of heating fuel?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "when": {
             "fact": "liheapProgramComponent",
-            "in": ["Heating emergency / crisis grant", "Both regular and crisis help", "Not sure"]
+            "in": [
+              "Heating emergency / crisis grant",
+              "Both regular and crisis help",
+              "Not sure"
+            ]
           },
           "helpText": "Crisis grants apply when there is a heating termination or fuel emergency.",
-          "ruleBasis": { "program": "liheap", "jurisdiction": "PA", "fact": "heat_termination_risk" }
+          "ruleBasis": {
+            "program": "liheap",
+            "jurisdiction": "PA",
+            "fact": "heat_termination_risk"
+          }
         },
         {
           "key": "liheapUtilityBillRecent",
           "step": "program",
           "label": "Do you have a heating utility bill from the last 60 days?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "helpText": "Pennsylvania LIHEAP documentation rules reference a heating bill within 60 days.",
-          "ruleBasis": { "program": "liheap", "jurisdiction": "PA", "fact": "documentAgeDays" }
+          "ruleBasis": {
+            "program": "liheap",
+            "jurisdiction": "PA",
+            "fact": "documentAgeDays"
+          }
         }
       ],
       "guidanceRules": [
         {
-          "when": { "fact": "liheapShutoffNotice", "equals": "Yes" },
+          "when": {
+            "fact": "liheapShutoffNotice",
+            "equals": "Yes"
+          },
           "note": "Reported heating termination or fuel emergency triggers PA LIHEAP crisis grant review."
         }
       ]
@@ -232,7 +405,9 @@
       "name": "WIC nutrition services",
       "domain": "benefits",
       "category": "Food and nutrition",
-      "sharedRulePrograms": ["wic"],
+      "sharedRulePrograms": [
+        "wic"
+      ],
       "questionCatalogCodes": [],
       "summary": "Women, Infants, and Children nutrition services administered by the Pennsylvania Department of Health.",
       "questions": [
@@ -250,54 +425,106 @@
           ],
           "required": true,
           "helpText": "WIC serves pregnant, postpartum, and breastfeeding participants, infants, and children under age 5.",
-          "ruleBasis": { "program": "wic", "jurisdiction": "US", "fact": "wicCategory" }
+          "ruleBasis": {
+            "program": "wic",
+            "jurisdiction": "US",
+            "fact": "wicCategory"
+          }
         },
         {
           "key": "wicAdjunctProgramEnrolled",
           "step": "program",
           "label": "Is anyone in the household currently enrolled in SNAP, Medicaid, or TANF?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "helpText": "Under 7 CFR 246.7(d)(2)(vi), active SNAP, TANF, or Medicaid enrollment establishes federal adjunct WIC income eligibility (verified by clinic staff).",
-          "ruleBasis": { "program": "wic", "jurisdiction": "US", "fact": "medicaidEnrolled" }
+          "ruleBasis": {
+            "program": "wic",
+            "jurisdiction": "US",
+            "fact": "medicaidEnrolled"
+          }
         },
         {
           "key": "wicAdjunctProgramsList",
           "step": "program",
           "label": "Which program is the household currently enrolled in?",
           "type": "choice",
-          "options": ["Medicaid (Medical Assistance)", "SNAP", "TANF", "More than one of these"],
-          "when": { "fact": "wicAdjunctProgramEnrolled", "equals": "Yes" },
+          "options": [
+            "Medicaid (Medical Assistance)",
+            "SNAP",
+            "TANF",
+            "More than one of these"
+          ],
+          "when": {
+            "fact": "wicAdjunctProgramEnrolled",
+            "equals": "Yes"
+          },
           "helpText": "WIC clinic staff verify active enrollment in SNAP, TANF, or Medicaid instead of running a separate 185% FPL income calculation.",
-          "ruleBasis": { "program": "wic", "jurisdiction": "US", "fact": "snapEnrolled" }
+          "ruleBasis": {
+            "program": "wic",
+            "jurisdiction": "US",
+            "fact": "snapEnrolled"
+          }
         },
         {
           "key": "wicNeedsIncomeCheck",
           "step": "program",
           "label": "Are you able to bring proof of household income to a WIC clinic appointment?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "when": { "fact": "wicAdjunctProgramEnrolled", "in": ["No", "Not sure"] },
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "when": {
+            "fact": "wicAdjunctProgramEnrolled",
+            "in": [
+              "No",
+              "Not sure"
+            ]
+          },
           "helpText": "When not adjunct-eligible, WIC checks household income against the 185% federal poverty guideline.",
-          "ruleBasis": { "program": "wic", "jurisdiction": "US", "fact": "wicIncomeEligible" }
+          "ruleBasis": {
+            "program": "wic",
+            "jurisdiction": "US",
+            "fact": "wicIncomeEligible"
+          }
         },
         {
           "key": "wicNutritionAppointmentNeeded",
           "step": "program",
           "label": "Would you like information on scheduling a WIC nutrition risk assessment appointment?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "helpText": "WIC certification requires an in-person or clinic-scheduled nutritional risk assessment.",
-          "ruleBasis": { "program": "wic", "jurisdiction": "US", "fact": "nutritionalRiskAssessment" }
+          "ruleBasis": {
+            "program": "wic",
+            "jurisdiction": "US",
+            "fact": "nutritionalRiskAssessment"
+          }
         }
       ],
       "guidanceRules": [
         {
-          "when": { "fact": "wicAdjunctProgramEnrolled", "equals": "Yes" },
+          "when": {
+            "fact": "wicAdjunctProgramEnrolled",
+            "equals": "Yes"
+          },
           "note": "Reported active SNAP, TANF, or Medicaid enrollment may qualify for adjunct WIC income eligibility under 7 CFR 246.7(d)(2)(vi) (clinic verification required)."
         },
         {
-          "when": { "fact": "wicAdjunctProgramEnrolled", "notEquals": "Yes" },
+          "when": {
+            "fact": "wicAdjunctProgramEnrolled",
+            "notEquals": "Yes"
+          },
           "note": "WIC clinic staff review household income against 185% FPL and complete a nutritional risk assessment."
         }
       ]
@@ -306,7 +533,9 @@
       "name": "PACE prescription assistance",
       "domain": "benefits",
       "category": "Prescription assistance",
-      "sharedRulePrograms": ["pace"],
+      "sharedRulePrograms": [
+        "pace"
+      ],
       "questionCatalogCodes": [],
       "summary": "Pharmaceutical Assistance Contract for the Elderly overseen by the Pennsylvania Department of Aging for qualified Pennsylvania residents age 65 and older.",
       "questions": [
@@ -315,20 +544,35 @@
           "step": "program",
           "label": "Have you lived in Pennsylvania for at least the past 90 consecutive days?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "required": true,
           "helpText": "PACE requires Pennsylvania residency of at least 90 consecutive days prior to applying.",
-          "ruleBasis": { "program": "pace", "jurisdiction": "PA", "fact": "paResidency90Days" }
+          "ruleBasis": {
+            "program": "pace",
+            "jurisdiction": "PA",
+            "fact": "paResidency90Days"
+          }
         },
         {
           "key": "paceMaritalStatus",
           "step": "program",
           "label": "Marital status for prior-year PACE income review",
           "type": "choice",
-          "options": ["Single", "Married"],
+          "options": [
+            "Single",
+            "Married"
+          ],
           "required": true,
           "helpText": "PACE prior-year annual income limits differ for single and married applicants.",
-          "ruleBasis": { "program": "pace", "jurisdiction": "PA", "fact": "maritalStatus" }
+          "ruleBasis": {
+            "program": "pace",
+            "jurisdiction": "PA",
+            "fact": "maritalStatus"
+          }
         },
         {
           "key": "pacePriorYearAnnualIncome",
@@ -337,38 +581,70 @@
           "type": "amount",
           "required": true,
           "helpText": "Include reportable income from the prior calendar year; exclude Medicare Part B premiums if applicable (verified by PACE).",
-          "ruleBasis": { "program": "pace", "jurisdiction": "PA", "fact": "priorYearAnnualIncome" }
+          "ruleBasis": {
+            "program": "pace",
+            "jurisdiction": "PA",
+            "fact": "priorYearAnnualIncome"
+          }
         },
         {
           "key": "paceHasMedicaidRxCoverage",
           "step": "program",
           "label": "Are you currently enrolled in Pennsylvania Medical Assistance (Medicaid) with prescription coverage?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "helpText": "Applicants enrolled in full Medicaid prescription coverage generally cannot also enroll in PACE.",
-          "ruleBasis": { "program": "pace", "jurisdiction": "PA", "fact": "medicaidRxEnrolled" }
+          "ruleBasis": {
+            "program": "pace",
+            "jurisdiction": "PA",
+            "fact": "medicaidRxEnrolled"
+          }
         },
         {
           "key": "paceMedicarePartDStatus",
           "step": "program",
           "label": "Are you enrolled in a Medicare Part D prescription drug plan?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "when": { "fact": "applicantAge", "gte": 65 },
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "when": {
+            "fact": "applicantAge",
+            "gte": 65
+          },
           "helpText": "PACE coordinates with Medicare Part D plans for eligible older adults.",
-          "ruleBasis": { "program": "pace", "jurisdiction": "PA", "fact": "medicarePartD" }
+          "ruleBasis": {
+            "program": "pace",
+            "jurisdiction": "PA",
+            "fact": "medicarePartD"
+          }
         }
       ],
       "guidanceRules": [
         {
-          "when": { "fact": "applicantAge", "lt": 65 },
+          "when": {
+            "fact": "applicantAge",
+            "lt": 65
+          },
           "note": "Reported age is under 65. PACE requires Pennsylvania residency and age 65 or older; consider the PACE Clearinghouse for alternative prescription savings."
         },
         {
           "when": {
             "all": [
-              { "fact": "applicantAge", "gte": 65 },
-              { "fact": "pacePaResidency90Days", "equals": "Yes" }
+              {
+                "fact": "applicantAge",
+                "gte": 65
+              },
+              {
+                "fact": "pacePaResidency90Days",
+                "equals": "Yes"
+              }
             ]
           },
           "note": "Reported Pennsylvania residency and age profile align with PACE intake; the Pennsylvania Department of Aging verifies prior-year income limits."
@@ -388,8 +664,16 @@
           "step": "program",
           "label": "Were you told you are ineligible for PACE or PACENET, or do you need help finding prescription savings programs?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "ruleBasis": { "program": "pace-clearinghouse", "jurisdiction": "PA", "fact": "prescriptionHelpNeeded" }
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "ruleBasis": {
+            "program": "pace-clearinghouse",
+            "jurisdiction": "PA",
+            "fact": "prescriptionHelpNeeded"
+          }
         }
       ],
       "guidanceRules": []
@@ -398,7 +682,10 @@
       "name": "PA MEDI Medicare counseling",
       "domain": "benefits",
       "category": "Health coverage",
-      "sharedRulePrograms": ["medicare-eligibility-and-enrollment", "ship"],
+      "sharedRulePrograms": [
+        "medicare-eligibility-and-enrollment",
+        "ship"
+      ],
       "questionCatalogCodes": [],
       "summary": "Statewide Medicare counseling and enrollment assistance operated by the Pennsylvania Department of Aging.",
       "questions": [
@@ -407,8 +694,18 @@
           "step": "program",
           "label": "What Medicare topic do you need help with?",
           "type": "choice",
-          "options": ["Enrolling in Medicare", "Comparing Part D or Advantage plans", "Medicare Savings Program / Extra Help", "Filing an appeal", "Not sure"],
-          "ruleBasis": { "program": "medicare-eligibility-and-enrollment", "jurisdiction": "US", "fact": "medicareTopic" }
+          "options": [
+            "Enrolling in Medicare",
+            "Comparing Part D or Advantage plans",
+            "Medicare Savings Program / Extra Help",
+            "Filing an appeal",
+            "Not sure"
+          ],
+          "ruleBasis": {
+            "program": "medicare-eligibility-and-enrollment",
+            "jurisdiction": "US",
+            "fact": "medicareTopic"
+          }
         }
       ],
       "guidanceRules": []
@@ -417,7 +714,9 @@
       "name": "SUN Bucks (Summer EBT)",
       "domain": "benefits",
       "category": "Food assistance",
-      "sharedRulePrograms": ["summer-ebt"],
+      "sharedRulePrograms": [
+        "summer-ebt"
+      ],
       "questionCatalogCodes": [],
       "summary": "Summer grocery benefit for eligible school-age children administered through the Pennsylvania Department of Human Services.",
       "questions": [
@@ -426,9 +725,20 @@
           "step": "program",
           "label": "Do you have school-age children who attend a school participating in the National School Lunch Program?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "when": { "fact": "children", "gt": 0 },
-          "ruleBasis": { "program": "summer-ebt", "jurisdiction": "US", "fact": "nslpSchoolEnrolled" }
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "when": {
+            "fact": "children",
+            "gt": 0
+          },
+          "ruleBasis": {
+            "program": "summer-ebt",
+            "jurisdiction": "US",
+            "fact": "nslpSchoolEnrolled"
+          }
         }
       ],
       "guidanceRules": []
@@ -437,7 +747,9 @@
       "name": "Child welfare and IV-E support",
       "domain": "benefits",
       "category": "Family services",
-      "sharedRulePrograms": ["foster-care-and-adoption-assistance-iv-e"],
+      "sharedRulePrograms": [
+        "foster-care-and-adoption-assistance-iv-e"
+      ],
       "questionCatalogCodes": [],
       "summary": "County-administered, state-supervised child welfare and adoption/foster care assistance overseen by Pennsylvania DHS.",
       "questions": [
@@ -446,8 +758,17 @@
           "step": "program",
           "label": "What type of family or child welfare support are you asking about?",
           "type": "choice",
-          "options": ["Foster care or kinship support", "Adoption assistance", "Family preservation / county services", "Not sure"],
-          "ruleBasis": { "program": "foster-care-and-adoption-assistance-iv-e", "jurisdiction": "PA", "fact": "supportType" }
+          "options": [
+            "Foster care or kinship support",
+            "Adoption assistance",
+            "Family preservation / county services",
+            "Not sure"
+          ],
+          "ruleBasis": {
+            "program": "foster-care-and-adoption-assistance-iv-e",
+            "jurisdiction": "PA",
+            "fact": "supportType"
+          }
         }
       ],
       "guidanceRules": []
@@ -456,7 +777,9 @@
       "name": "Special Pharmaceutical Benefits Program (SPBP)",
       "domain": "benefits",
       "category": "Prescription assistance",
-      "sharedRulePrograms": ["spbp"],
+      "sharedRulePrograms": [
+        "spbp"
+      ],
       "questionCatalogCodes": [],
       "summary": "Medication assistance for eligible Pennsylvania residents living with HIV, processed by the Pennsylvania Department of Health.",
       "questions": [
@@ -465,8 +788,16 @@
           "step": "program",
           "label": "Do you need help covering HIV-related medications or insurance premiums in Pennsylvania?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "ruleBasis": { "program": "spbp", "jurisdiction": "PA", "fact": "spbpSupportNeeded" }
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "ruleBasis": {
+            "program": "spbp",
+            "jurisdiction": "PA",
+            "fact": "spbpSupportNeeded"
+          }
         }
       ],
       "guidanceRules": []
@@ -475,7 +806,9 @@
       "name": "Chronic Renal Disease Program (CRDP)",
       "domain": "benefits",
       "category": "Health coverage",
-      "sharedRulePrograms": ["crdp"],
+      "sharedRulePrograms": [
+        "crdp"
+      ],
       "questionCatalogCodes": [],
       "summary": "Dialysis, transplant, and medication assistance for eligible Pennsylvania residents processed by the Department of Health Eligibility Unit.",
       "questions": [
@@ -484,8 +817,16 @@
           "step": "program",
           "label": "Has a physician diagnosed end-stage renal disease requiring dialysis or transplant care?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "ruleBasis": { "program": "crdp", "jurisdiction": "PA", "fact": "esrdDiagnosis" }
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "ruleBasis": {
+            "program": "crdp",
+            "jurisdiction": "PA",
+            "fact": "esrdDiagnosis"
+          }
         }
       ],
       "guidanceRules": []
@@ -494,7 +835,9 @@
       "name": "Unemployment Compensation (UC)",
       "domain": "benefits",
       "category": "Employment assistance",
-      "sharedRulePrograms": ["unemployment-insurance"],
+      "sharedRulePrograms": [
+        "unemployment-insurance"
+      ],
       "questionCatalogCodes": [],
       "summary": "Weekly unemployment benefits processed by the Pennsylvania Department of Labor & Industry.",
       "questions": [
@@ -503,32 +846,71 @@
           "step": "program",
           "label": "Did you recently lose your job or have your work hours reduced through no fault of your own?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "required": true,
-          "ruleBasis": { "program": "unemployment-insurance", "jurisdiction": "PA", "fact": "separationReason" }
+          "ruleBasis": {
+            "program": "unemployment-insurance",
+            "jurisdiction": "PA",
+            "fact": "separationReason"
+          }
         },
         {
           "key": "uiWorkedInPaLast18Months",
           "step": "program",
           "label": "Did you earn wages in Pennsylvania during the past 18 months?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "when": { "fact": "uiRecentJobSeparation", "in": ["Yes", "Not sure"] },
-          "ruleBasis": { "program": "unemployment-insurance", "jurisdiction": "PA", "fact": "baseYearWages" }
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "when": {
+            "fact": "uiRecentJobSeparation",
+            "in": [
+              "Yes",
+              "Not sure"
+            ]
+          },
+          "ruleBasis": {
+            "program": "unemployment-insurance",
+            "jurisdiction": "PA",
+            "fact": "baseYearWages"
+          }
         },
         {
           "key": "uiAbleAndAvailable",
           "step": "program",
           "label": "Are you currently able and available to accept suitable work?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "when": { "fact": "uiRecentJobSeparation", "in": ["Yes", "Not sure"] },
-          "ruleBasis": { "program": "unemployment-insurance", "jurisdiction": "US", "fact": "ableAndAvailable" }
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "when": {
+            "fact": "uiRecentJobSeparation",
+            "in": [
+              "Yes",
+              "Not sure"
+            ]
+          },
+          "ruleBasis": {
+            "program": "unemployment-insurance",
+            "jurisdiction": "US",
+            "fact": "ableAndAvailable"
+          }
         }
       ],
       "guidanceRules": [
         {
-          "when": { "fact": "uiRecentJobSeparation", "equals": "Yes" },
+          "when": {
+            "fact": "uiRecentJobSeparation",
+            "equals": "Yes"
+          },
           "note": "Pennsylvania Department of Labor & Industry reviews base-year wages, separation reason, and work availability."
         }
       ]
@@ -537,7 +919,9 @@
       "name": "PA-40 Personal Income Tax preparation",
       "domain": "tax",
       "category": "Pennsylvania tax filing",
-      "sharedRulePrograms": ["tax-pa40"],
+      "sharedRulePrograms": [
+        "tax-pa40"
+      ],
       "questionCatalogCodes": [],
       "summary": "Pennsylvania personal income tax return preparation (3.07% flat rate under 72 P.S. Sec. 7302) administered by the Department of Revenue.",
       "questions": [
@@ -546,36 +930,80 @@
           "step": "tax",
           "label": "Expected tax filing status",
           "type": "choice",
-          "options": ["Single", "Married filing jointly", "Married filing separately", "Head of household", "Qualifying surviving spouse", "Not sure"],
+          "options": [
+            "Single",
+            "Married filing jointly",
+            "Married filing separately",
+            "Head of household",
+            "Qualifying surviving spouse",
+            "Not sure"
+          ],
           "required": true,
-          "ruleBasis": { "program": "tax-pa40", "jurisdiction": "PA", "fact": "filingStatus" }
+          "ruleBasis": {
+            "program": "tax-pa40",
+            "jurisdiction": "PA",
+            "fact": "filingStatus"
+          }
         },
         {
           "key": "taxPaResidencyStatus",
           "step": "tax",
           "label": "Pennsylvania residency status for the tax year",
           "type": "choice",
-          "options": ["Full-year Pennsylvania resident", "Part-year Pennsylvania resident", "Nonresident with Pennsylvania income", "Not sure"],
+          "options": [
+            "Full-year Pennsylvania resident",
+            "Part-year Pennsylvania resident",
+            "Nonresident with Pennsylvania income",
+            "Not sure"
+          ],
           "required": true,
-          "ruleBasis": { "program": "tax-pa40", "jurisdiction": "PA", "fact": "paResidency" }
+          "ruleBasis": {
+            "program": "tax-pa40",
+            "jurisdiction": "PA",
+            "fact": "paResidency"
+          }
         },
         {
           "key": "taxAnnualEarnedIncome",
           "step": "tax",
           "label": "Estimated annual earned income from wages or self-employment (whole dollars)",
           "type": "amount",
-          "when": { "fact": "employmentStatus", "in": ["Employed", "Self-employed"] },
+          "when": {
+            "fact": "employmentStatus",
+            "in": [
+              "Employed",
+              "Self-employed"
+            ]
+          },
           "helpText": "Used to prepare PA-40 income class summaries and check Working Pennsylvanians Tax Credit relevance.",
-          "ruleBasis": { "program": "tax-pa40", "jurisdiction": "PA", "fact": "earnedIncome" }
+          "ruleBasis": {
+            "program": "tax-pa40",
+            "jurisdiction": "PA",
+            "fact": "earnedIncome"
+          }
         },
         {
           "key": "taxHasSelfEmploymentOr1099",
           "step": "tax",
           "label": "Did you receive 1099 or self-employment income this tax year?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "when": { "fact": "employmentStatus", "in": ["Employed", "Self-employed"] },
-          "ruleBasis": { "program": "tax-pa40", "jurisdiction": "PA", "fact": "selfEmploymentIncome" }
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "when": {
+            "fact": "employmentStatus",
+            "in": [
+              "Employed",
+              "Self-employed"
+            ]
+          },
+          "ruleBasis": {
+            "program": "tax-pa40",
+            "jurisdiction": "PA",
+            "fact": "selfEmploymentIncome"
+          }
         }
       ],
       "guidanceRules": [
@@ -588,8 +1016,14 @@
       "name": "Working Pennsylvanians Tax Credit (WPTC / EITC)",
       "domain": "tax",
       "category": "Pennsylvania tax credits",
-      "sharedRulePrograms": ["tax-credits", "state-and-local-refundable-tax-credits", "earned-income-tax-credit"],
-      "questionCatalogCodes": ["PA_EITC"],
+      "sharedRulePrograms": [
+        "tax-credits",
+        "state-and-local-refundable-tax-credits",
+        "earned-income-tax-credit"
+      ],
+      "questionCatalogCodes": [
+        "PA_EITC"
+      ],
       "summary": "Refundable Pennsylvania credit equal to 10% of the federal Earned Income Tax Credit (Act 45 of 2025, Fiscal Code sec. 1603-W.2(c)).",
       "questions": [
         {
@@ -597,40 +1031,79 @@
           "step": "tax",
           "label": "Are you claiming or checking eligibility for the federal Earned Income Tax Credit (EITC)?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "helpText": "The Working Pennsylvanians Tax Credit equals 10% of the federal EITC received for the same tax year.",
-          "ruleBasis": { "program": "tax-credits", "jurisdiction": "PA", "fact": "federalEitc" }
+          "ruleBasis": {
+            "program": "tax-credits",
+            "jurisdiction": "PA",
+            "fact": "federalEitc"
+          }
         },
         {
           "key": "taxHasInvestmentIncome",
           "step": "tax",
           "label": "Did your household have investment income (interest, dividends, capital gains) this tax year?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
-          "when": { "fact": "wptcClaimingFederalEitc", "in": ["Yes", "Not sure"] },
-          "ruleBasis": { "program": "earned-income-tax-credit", "jurisdiction": "PA", "fact": "investmentIncome" }
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "when": {
+            "fact": "wptcClaimingFederalEitc",
+            "in": [
+              "Yes",
+              "Not sure"
+            ]
+          },
+          "ruleBasis": {
+            "program": "earned-income-tax-credit",
+            "jurisdiction": "PA",
+            "fact": "investmentIncome"
+          }
         },
         {
           "key": "taxInvestmentIncomeAnnual",
           "step": "tax",
           "label": "Estimated annual investment income (whole dollars)",
           "type": "amount",
-          "when": { "fact": "taxHasInvestmentIncome", "equals": "Yes" },
+          "when": {
+            "fact": "taxHasInvestmentIncome",
+            "equals": "Yes"
+          },
           "helpText": "Federal and Pennsylvania EITC rules limit total investment income.",
-          "ruleBasis": { "program": "earned-income-tax-credit", "jurisdiction": "PA", "fact": "investmentIncome" }
+          "ruleBasis": {
+            "program": "earned-income-tax-credit",
+            "jurisdiction": "PA",
+            "fact": "investmentIncome"
+          }
         },
         {
           "key": "taxQualifyingChildren",
           "step": "tax",
           "label": "Number of qualifying children for federal EITC / WPTC",
           "type": "count",
-          "when": { "fact": "children", "gt": 0 },
-          "ruleBasis": { "program": "earned-income-tax-credit", "jurisdiction": "US", "fact": "number_qualifying_children" }
+          "when": {
+            "fact": "children",
+            "gt": 0
+          },
+          "ruleBasis": {
+            "program": "earned-income-tax-credit",
+            "jurisdiction": "US",
+            "fact": "number_qualifying_children"
+          }
         }
       ],
       "guidanceRules": [
         {
-          "when": { "fact": "wptcClaimingFederalEitc", "equals": "Yes" },
+          "when": {
+            "fact": "wptcClaimingFederalEitc",
+            "equals": "Yes"
+          },
           "note": "Under Act 45 of 2025 (Fiscal Code sec. 1603-W.2(c)), the Working Pennsylvanians Tax Credit equals 10% of the federal EITC received for the same tax year."
         }
       ]
@@ -639,7 +1112,9 @@
       "name": "PA Schedule SP Tax Forgiveness",
       "domain": "tax",
       "category": "Pennsylvania tax credits",
-      "sharedRulePrograms": ["tax-pa40"],
+      "sharedRulePrograms": [
+        "tax-pa40"
+      ],
       "questionCatalogCodes": [],
       "summary": "Reduces or eliminates Pennsylvania personal income tax liability for eligible lower-income filers via PA Schedule SP.",
       "questions": [
@@ -650,21 +1125,39 @@
           "type": "count",
           "when": {
             "any": [
-              { "fact": "children", "gt": 0 },
-              { "fact": "householdSize", "gt": 1 }
+              {
+                "fact": "children",
+                "gt": 0
+              },
+              {
+                "fact": "householdSize",
+                "gt": 1
+              }
             ]
           },
           "helpText": "PA Schedule SP eligibility income tables depend on filing status and number of dependents.",
-          "ruleBasis": { "program": "tax-pa40", "jurisdiction": "PA", "fact": "dependents" }
+          "ruleBasis": {
+            "program": "tax-pa40",
+            "jurisdiction": "PA",
+            "fact": "dependents"
+          }
         },
         {
           "key": "taxForgivenessNonTaxableIncome",
           "step": "tax",
           "label": "Did you receive nontaxable income that counts toward Schedule SP eligibility income (such as nontaxable interest or alimony)?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "helpText": "Schedule SP eligibility income includes certain items not taxed on PA-40.",
-          "ruleBasis": { "program": "tax-pa40", "jurisdiction": "PA", "fact": "eligibilityIncome" }
+          "ruleBasis": {
+            "program": "tax-pa40",
+            "jurisdiction": "PA",
+            "fact": "eligibilityIncome"
+          }
         }
       ],
       "guidanceRules": []
@@ -673,7 +1166,9 @@
       "name": "PA Child and Dependent Care Credit (Schedule DC)",
       "domain": "tax",
       "category": "Pennsylvania tax credits",
-      "sharedRulePrograms": ["child-and-dependent-care-credit"],
+      "sharedRulePrograms": [
+        "child-and-dependent-care-credit"
+      ],
       "questionCatalogCodes": [],
       "summary": "Pennsylvania tax credit for work-related child and dependent care expenses claimed with PA-40 Schedule DC.",
       "questions": [
@@ -682,28 +1177,52 @@
           "step": "tax",
           "label": "Did you pay for child or dependent care so you (and your spouse, if filing jointly) could work or look for work?",
           "type": "choice",
-          "options": ["Yes", "No", "Not sure"],
+          "options": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
           "when": {
             "any": [
-              { "fact": "children", "gt": 0 },
-              { "fact": "hasOlderAdultOrDisability", "equals": "Yes" }
+              {
+                "fact": "children",
+                "gt": 0
+              },
+              {
+                "fact": "hasOlderAdultOrDisability",
+                "equals": "Yes"
+              }
             ]
           },
-          "ruleBasis": { "program": "child-and-dependent-care-credit", "jurisdiction": "US", "fact": "dependentCareExpenses" }
+          "ruleBasis": {
+            "program": "child-and-dependent-care-credit",
+            "jurisdiction": "US",
+            "fact": "dependentCareExpenses"
+          }
         },
         {
           "key": "taxAnnualChildCareExpenses",
           "step": "tax",
           "label": "Total annual child or dependent care expenses paid (whole dollars)",
           "type": "amount",
-          "when": { "fact": "taxPaidChildCareExpenses", "equals": "Yes" },
+          "when": {
+            "fact": "taxPaidChildCareExpenses",
+            "equals": "Yes"
+          },
           "helpText": "Used with PA Schedule DC and federal Form 2441 preparation.",
-          "ruleBasis": { "program": "child-and-dependent-care-credit", "jurisdiction": "US", "fact": "dependentCareExpenses" }
+          "ruleBasis": {
+            "program": "child-and-dependent-care-credit",
+            "jurisdiction": "US",
+            "fact": "dependentCareExpenses"
+          }
         }
       ],
       "guidanceRules": [
         {
-          "when": { "fact": "children", "gt": 0 },
+          "when": {
+            "fact": "children",
+            "gt": 0
+          },
           "note": "PA Schedule DC pairs with federal Form 2441 for work-related child or dependent care expenses."
         }
       ]
@@ -712,7 +1231,9 @@
       "name": "Property Tax/Rent Rebate Program (PTRR)",
       "domain": "tax",
       "category": "Pennsylvania tax rebates",
-      "sharedRulePrograms": ["ptrr"],
+      "sharedRulePrograms": [
+        "ptrr"
+      ],
       "questionCatalogCodes": [],
       "summary": "Annual rebate for eligible older adults (65+), widows and widowers (50+), and people with disabilities (18+) administered by the Pennsylvania Department of Revenue.",
       "questions": [
@@ -728,31 +1249,632 @@
             "None of these / Not sure"
           ],
           "required": true,
-          "ruleBasis": { "program": "ptrr", "jurisdiction": "PA", "fact": "ptrrCategory" }
+          "ruleBasis": {
+            "program": "ptrr",
+            "jurisdiction": "PA",
+            "fact": "ptrrCategory"
+          }
         },
         {
           "key": "ptrrAnnualRentPaid",
           "step": "tax",
           "label": "Total rent paid in Pennsylvania during the claim year (whole dollars)",
           "type": "amount",
-          "when": { "fact": "housingType", "equals": "Rent" },
-          "ruleBasis": { "program": "ptrr", "jurisdiction": "PA", "fact": "annualRentPaid" }
+          "when": {
+            "fact": "housingType",
+            "equals": "Rent"
+          },
+          "ruleBasis": {
+            "program": "ptrr",
+            "jurisdiction": "PA",
+            "fact": "annualRentPaid"
+          }
         },
         {
           "key": "ptrrAnnualPropertyTaxPaid",
           "step": "tax",
           "label": "Total Pennsylvania property taxes paid during the claim year (whole dollars)",
           "type": "amount",
-          "when": { "fact": "housingType", "equals": "Own" },
-          "ruleBasis": { "program": "ptrr", "jurisdiction": "PA", "fact": "annualPropertyTaxPaid" }
+          "when": {
+            "fact": "housingType",
+            "equals": "Own"
+          },
+          "ruleBasis": {
+            "program": "ptrr",
+            "jurisdiction": "PA",
+            "fact": "annualPropertyTaxPaid"
+          }
         }
       ],
       "guidanceRules": [
         {
-          "when": { "fact": "housingType", "equals": "Rent" },
+          "when": {
+            "fact": "housingType",
+            "equals": "Rent"
+          },
           "note": "Renter Property Tax/Rent Rebate review uses total Pennsylvania rent paid during the claim year."
         }
       ]
     }
+  },
+  "directory": {
+    "reviewedOn": "2026-11-11",
+    "allowedSourceDomains": [
+      "pa.gov",
+      "phila.gov",
+      "uesfacts.org"
+    ],
+    "listings": [
+      {
+        "id": "snap-pa",
+        "name": "Supplemental Nutrition Assistance Program",
+        "shortName": "SNAP",
+        "jurisdiction": "Federal program, Pennsylvania administered",
+        "level": "federal-state",
+        "authority": "Pennsylvania Department of Human Services",
+        "category": "Food",
+        "summary": "Helps eligible households buy food. The SNAP workflow supports source-linked income evidence review and staff review; only test records are accepted here.",
+        "workflowStatus": "synthetic-review",
+        "statusLabel": "Income review · test records",
+        "actionLabel": "Open Pennsylvania SNAP application",
+        "actionUrl": "https://www.pa.gov/services/dhs/apply-for-the-supplemental-nutrition-assistance-program-snap",
+        "sourceLabel": "Pennsylvania DHS SNAP",
+        "sourceUrl": "https://www.pa.gov/agencies/dhs/resources/snap",
+        "sourceCodes": [],
+        "familyId": "SNAP",
+        "jurisdictionCode": "PA",
+        "stateCode": "PA"
+      },
+      {
+        "id": "medicaid-pa",
+        "name": "Medical Assistance",
+        "shortName": "Medicaid",
+        "jurisdiction": "Federal program, Pennsylvania administered",
+        "level": "federal-state",
+        "authority": "Pennsylvania Department of Human Services",
+        "category": "Health coverage",
+        "summary": "Pennsylvania Medical Assistance is the state Medicaid program. Use the linked official route for current requirements and application steps.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official state application",
+        "actionLabel": "Open Pennsylvania benefits application",
+        "actionUrl": "https://www.pa.gov/agencies/dhs/programs-services/apply-for-benefits",
+        "sourceLabel": "Pennsylvania DHS: Apply for Benefits",
+        "sourceUrl": "https://www.pa.gov/agencies/dhs/programs-services/apply-for-benefits",
+        "sourceCodes": [],
+        "familyId": "MEDICAID",
+        "jurisdictionCode": "PA",
+        "stateCode": "PA"
+      },
+      {
+        "id": "tanf-pa",
+        "name": "Temporary Assistance for Needy Families",
+        "shortName": "TANF",
+        "jurisdiction": "Federal program, Pennsylvania administered",
+        "level": "federal-state",
+        "authority": "Pennsylvania Department of Human Services",
+        "category": "Cash assistance",
+        "summary": "Pennsylvania cash assistance for eligible families. The state controls program requirements and application decisions.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official state application",
+        "actionLabel": "Open Pennsylvania TANF application",
+        "actionUrl": "https://www.pa.gov/services/dhs/apply-for-temporary-assistance-for-needy-families-tanf",
+        "sourceLabel": "Pennsylvania DHS TANF",
+        "sourceUrl": "https://www.pa.gov/agencies/dhs/resources/cash-assistance/tanf",
+        "sourceCodes": [],
+        "familyId": "TANF",
+        "jurisdictionCode": "PA",
+        "stateCode": "PA"
+      },
+      {
+        "id": "liheap-pa",
+        "name": "Low-Income Home Energy Assistance Program",
+        "shortName": "LIHEAP",
+        "jurisdiction": "Federal program, Pennsylvania administered",
+        "level": "federal-state",
+        "authority": "Pennsylvania Department of Human Services",
+        "category": "Utility assistance",
+        "summary": "Pennsylvania administers federal home-energy assistance. Use the state page for current season dates and application instructions.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official state information",
+        "actionLabel": "Open Pennsylvania benefits information",
+        "actionUrl": "https://www.pa.gov/agencies/dhs/programs-services/apply-for-benefits",
+        "sourceLabel": "Pennsylvania DHS: Apply for Benefits",
+        "sourceUrl": "https://www.pa.gov/agencies/dhs/programs-services/apply-for-benefits",
+        "sourceCodes": [],
+        "familyId": "LIHEAP",
+        "jurisdictionCode": "PA",
+        "stateCode": "PA"
+      },
+      {
+        "id": "wic-pa",
+        "name": "Women, Infants, and Children",
+        "shortName": "WIC",
+        "jurisdiction": "Federal program, Pennsylvania administered",
+        "level": "federal-state",
+        "authority": "Pennsylvania Department of Health",
+        "category": "Food and nutrition",
+        "summary": "Nutrition support for eligible pregnant or postpartum participants, infants, and young children. The state pre-application is not an enrollment guarantee.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official state pre-application",
+        "actionLabel": "Open Pennsylvania WIC information",
+        "actionUrl": "https://www.pa.gov/agencies/health/programs/maternal-health-and-infant-care/wic",
+        "sourceLabel": "Pennsylvania Department of Health WIC",
+        "sourceUrl": "https://www.pa.gov/agencies/health/programs/maternal-health-and-infant-care/wic",
+        "sourceCodes": [],
+        "familyId": "WIC",
+        "jurisdictionCode": "PA",
+        "stateCode": "PA"
+      },
+      {
+        "id": "chip-pa",
+        "name": "Children’s Health Insurance Program",
+        "shortName": "CHIP",
+        "jurisdiction": "Pennsylvania program",
+        "level": "state",
+        "authority": "Pennsylvania Department of Human Services",
+        "category": "Health coverage",
+        "summary": "Health coverage for eligible uninsured children and teens. Pennsylvania makes the eligibility decision.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official state application",
+        "actionLabel": "Open Pennsylvania CHIP application",
+        "actionUrl": "https://www.pa.gov/services/dhs/apply-for-childrens-health-insurance-program-chip",
+        "sourceLabel": "Pennsylvania DHS CHIP",
+        "sourceUrl": "https://www.pa.gov/agencies/dhs/resources/chip",
+        "sourceCodes": [],
+        "familyId": "CHIP",
+        "jurisdictionCode": "PA",
+        "stateCode": "PA"
+      },
+      {
+        "id": "sun-bucks-pa",
+        "name": "SUN Bucks Summer EBT",
+        "shortName": "Summer EBT",
+        "jurisdiction": "Federal program, Pennsylvania administered",
+        "level": "federal-state",
+        "authority": "Pennsylvania Department of Human Services",
+        "category": "Food",
+        "summary": "Pennsylvania’s 2026 application deadline was August 31, 2026. Check the state source for the next program cycle; many eligible children are enrolled automatically.",
+        "workflowStatus": "cycle-information",
+        "statusLabel": "Check current program cycle",
+        "actionLabel": "Check Pennsylvania SUN Bucks updates",
+        "actionUrl": "https://www.pa.gov/agencies/dhs/resources/summer-ebt",
+        "sourceLabel": "Pennsylvania DHS Summer EBT",
+        "sourceUrl": "https://www.pa.gov/agencies/dhs/resources/summer-ebt",
+        "sourceCodes": [
+          "SEBT"
+        ],
+        "familyId": "SUMMER_EBT",
+        "jurisdictionCode": "PA",
+        "stateCode": "PA"
+      },
+      {
+        "id": "pace-pa",
+        "name": "Pharmaceutical Assistance Contract for the Elderly",
+        "shortName": "PACE / PACENET",
+        "jurisdiction": "Pennsylvania program",
+        "level": "state",
+        "authority": "Pennsylvania Department of Aging",
+        "category": "Prescription assistance",
+        "summary": "Pennsylvania prescription assistance for older adults. The state program determines eligibility.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official state application",
+        "actionLabel": "Open Pennsylvania PACE application",
+        "actionUrl": "https://www.pa.gov/services/aging/apply-for-the-pharmaceutical-assistance-contract-for-the-elderly",
+        "sourceLabel": "Pennsylvania Department of Aging PACE",
+        "sourceUrl": "https://www.pa.gov/services/aging/apply-for-the-pharmaceutical-assistance-contract-for-the-elderly",
+        "sourceCodes": [
+          "PA_PACE"
+        ],
+        "familyId": "PRESCRIPTION_ASSISTANCE",
+        "jurisdictionCode": "PA",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-homestead",
+        "name": "Homestead Exemption",
+        "shortName": "Homestead",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Property-tax relief",
+        "summary": "One of five property-tax programs on the City’s combined application. The City evaluates the application under current rules.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "City combined application",
+        "actionLabel": "Open Philadelphia five-in-one application",
+        "actionUrl": "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        "sourceLabel": "Philadelphia combined property-tax application",
+        "sourceUrl": "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        "sourceCodes": [
+          "PHL_HOMESTEAD"
+        ],
+        "familyId": "PROPERTY_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-loop",
+        "name": "Longtime Owner Occupants Program",
+        "shortName": "LOOP",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Property-tax relief",
+        "summary": "One of five property-tax programs on the City’s combined application for qualifying homeowners.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "City combined application",
+        "actionLabel": "Open Philadelphia five-in-one application",
+        "actionUrl": "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        "sourceLabel": "Philadelphia combined property-tax application",
+        "sourceUrl": "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        "sourceCodes": [
+          "PHL_LOOP"
+        ],
+        "familyId": "PROPERTY_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-low-income-freeze",
+        "name": "Low-Income Tax Freeze",
+        "shortName": "Low-Income Freeze",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Property-tax relief",
+        "summary": "One of five property-tax programs on the City’s combined application. A legacy local freeze-code mapping needs reconciliation before reuse.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "City combined application",
+        "actionLabel": "Open Philadelphia five-in-one application",
+        "actionUrl": "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        "sourceLabel": "Philadelphia combined property-tax application",
+        "sourceUrl": "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        "sourceCodes": [
+          "PHL_TAX_FREEZE"
+        ],
+        "familyId": "PROPERTY_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-senior-freeze",
+        "name": "Senior Tax Freeze",
+        "shortName": "Senior Freeze",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Property-tax relief",
+        "summary": "One of five property-tax programs on the City’s combined application. A legacy local freeze-code mapping needs reconciliation before reuse.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "City combined application",
+        "actionLabel": "Open Philadelphia five-in-one application",
+        "actionUrl": "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        "sourceLabel": "Philadelphia combined property-tax application",
+        "sourceUrl": "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        "sourceCodes": [
+          "PHL_SENIOR_FREEZE"
+        ],
+        "familyId": "PROPERTY_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-installment-plan",
+        "name": "Real Estate Tax Installment Plan",
+        "shortName": "Tax Installment Plan",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Property-tax relief",
+        "summary": "One of five property-tax programs on the City’s combined application. This program has no verified local catalog mapping.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "City combined application",
+        "actionLabel": "Open Philadelphia five-in-one application",
+        "actionUrl": "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        "sourceLabel": "Philadelphia combined property-tax application",
+        "sourceUrl": "https://www.phila.gov/2026-10-23-use-a-simplified-application-to-reduce-your-property-taxes/",
+        "sourceCodes": [],
+        "familyId": "PROPERTY_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-oopa",
+        "name": "Owner-Occupied Real Estate Tax Payment Agreement",
+        "shortName": "OOPA",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Property-tax relief",
+        "summary": "A City payment-plan option for eligible owner-occupants with overdue real estate taxes. Use current City information for terms and application steps.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "City information and application",
+        "actionLabel": "View Philadelphia homeowner programs",
+        "actionUrl": "https://www.phila.gov/departments/department-of-revenue/programs/for-homeowners",
+        "sourceLabel": "Philadelphia Revenue homeowner programs",
+        "sourceUrl": "https://www.phila.gov/departments/department-of-revenue/programs/for-homeowners",
+        "sourceCodes": [],
+        "familyId": "PROPERTY_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-tax-deferral",
+        "name": "Real Estate Tax Deferral",
+        "shortName": "Tax Deferral",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Property-tax relief",
+        "summary": "A City tax-relief option for eligible property owners. Current criteria and application steps are controlled by the City.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "City information and application",
+        "actionLabel": "View Philadelphia homeowner programs",
+        "actionUrl": "https://www.phila.gov/departments/department-of-revenue/programs/for-homeowners",
+        "sourceLabel": "Philadelphia Revenue homeowner programs",
+        "sourceUrl": "https://www.phila.gov/departments/department-of-revenue/programs/for-homeowners",
+        "sourceCodes": [],
+        "familyId": "PROPERTY_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-active-duty-credit",
+        "name": "Active Duty Tax Credit",
+        "shortName": "Active Duty Credit",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Property-tax relief",
+        "summary": "A City property-tax credit for qualifying military reserve members. The City page describes current application channels.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "City information and application",
+        "actionLabel": "View Active Duty Tax Credit",
+        "actionUrl": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/active-duty-tax-credit",
+        "sourceLabel": "Philadelphia Active Duty Tax Credit",
+        "sourceUrl": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/active-duty-tax-credit",
+        "sourceCodes": [],
+        "familyId": "PROPERTY_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-catastrophic-loss",
+        "name": "Catastrophic-Loss Real Estate Tax Adjustment",
+        "shortName": "Catastrophic-Loss Adjustment",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Property-tax relief",
+        "summary": "A City assessment-adjustment process for eligible property affected by catastrophic loss. Check the City source for required evidence and deadlines.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "City information and application",
+        "actionLabel": "View Philadelphia homeowner programs",
+        "actionUrl": "https://www.phila.gov/departments/department-of-revenue/programs/for-homeowners",
+        "sourceLabel": "Philadelphia Revenue homeowner programs",
+        "sourceUrl": "https://www.phila.gov/departments/department-of-revenue/programs/for-homeowners",
+        "sourceCodes": [],
+        "familyId": "PROPERTY_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-nonprofit-exemption",
+        "name": "Nonprofit Real Estate Tax Exemption",
+        "shortName": "Nonprofit Exemption",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Property-tax relief",
+        "summary": "A City exemption process for qualifying nonprofit-owned property. The property owner and City must confirm current requirements.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "City information and application",
+        "actionLabel": "View Philadelphia homeowner programs",
+        "actionUrl": "https://www.phila.gov/departments/department-of-revenue/programs/for-homeowners",
+        "sourceLabel": "Philadelphia Revenue homeowner programs",
+        "sourceUrl": "https://www.phila.gov/departments/department-of-revenue/programs/for-homeowners",
+        "sourceCodes": [],
+        "familyId": "PROPERTY_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-wage-tax-refund",
+        "name": "Wage Tax Refund",
+        "shortName": "Wage Tax Refund",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Tax refunds",
+        "summary": "Philadelphia residents may request a City wage-tax refund under the current City rules. The City makes the determination.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official City application",
+        "actionLabel": "Open Philadelphia Wage Tax refund",
+        "actionUrl": "https://www.phila.gov/services/payments-assistance-taxes/taxes/refunds/request-a-wage-tax-refund",
+        "sourceLabel": "Philadelphia Wage Tax refund",
+        "sourceUrl": "https://www.phila.gov/services/payments-assistance-taxes/taxes/refunds/request-a-wage-tax-refund",
+        "sourceCodes": [
+          "PHL_WAGE_TAX_REFUND"
+        ],
+        "familyId": "LOCAL_TAX_REFUND",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-birt-exemption",
+        "name": "Business Income and Receipts Tax Small-Business Exemption",
+        "shortName": "BIRT Small-Business Exemption",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Department of Revenue",
+        "category": "Business tax relief",
+        "summary": "A City business-tax provision that may reduce tax liability for qualifying businesses.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official City information",
+        "actionLabel": "Open Philadelphia BIRT information",
+        "actionUrl": "https://www.phila.gov/services/payments-assistance-taxes/business-taxes/business-income-receipts-tax-birt",
+        "sourceLabel": "Philadelphia BIRT",
+        "sourceUrl": "https://www.phila.gov/services/payments-assistance-taxes/business-taxes/business-income-receipts-tax-birt",
+        "sourceCodes": [
+          "PHL_BIRT_EXEMPT"
+        ],
+        "familyId": "BUSINESS_TAX_RELIEF",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-water-assistance",
+        "name": "Water Customer Assistance",
+        "shortName": "Water Assistance",
+        "jurisdiction": "Philadelphia City program",
+        "level": "city",
+        "authority": "Philadelphia Water Department",
+        "category": "Utility assistance",
+        "summary": "The City uses a shared water-assistance application that includes programs such as TAP and the Senior Citizen Discount. The City determines eligibility.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official City application",
+        "actionLabel": "Open Philadelphia water-assistance application",
+        "actionUrl": "https://www.phila.gov/services/payments-assistance-taxes/water-bills/water-bill-affordability-assistance-programs-payment-plans/apply-for-water-bill-customer-assistance",
+        "sourceLabel": "Philadelphia Water customer assistance",
+        "sourceUrl": "https://www.phila.gov/services/payments-assistance-taxes/water-bills/water-bill-affordability-assistance-programs-payment-plans/apply-for-water-bill-customer-assistance",
+        "sourceCodes": [
+          "PHL_TAP"
+        ],
+        "familyId": "UTILITY_ASSISTANCE",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-wrap-candidate",
+        "name": "Water Relief Program (unverified catalog candidate)",
+        "shortName": "WRAP",
+        "jurisdiction": "Philadelphia water-program mapping requires review",
+        "level": "source-review",
+        "authority": "Not verified",
+        "category": "Utility assistance",
+        "summary": "A WRAP code appears in a separate research catalog. Its current name, relationship to City Water Assistance, and active status have not been verified; no eligibility decision or application is offered here.",
+        "workflowStatus": "source-review",
+        "statusLabel": "Source verification needed",
+        "actionLabel": null,
+        "actionUrl": null,
+        "sourceLabel": "Philadelphia Water customer-assistance overview",
+        "sourceUrl": "https://www.phila.gov/services/payments-assistance-taxes/water-bills/water-bill-affordability-assistance-programs-payment-plans/apply-for-water-bill-customer-assistance",
+        "sourceCodes": [
+          "PHL_WRAP"
+        ],
+        "familyId": "UTILITY_ASSISTANCE",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-splash-candidate",
+        "name": "SPLASH (unverified catalog candidate)",
+        "shortName": "SPLASH",
+        "jurisdiction": "Philadelphia water-program mapping requires review",
+        "level": "source-review",
+        "authority": "Not verified",
+        "category": "Utility assistance",
+        "summary": "A SPLASH code appears in a separate research catalog. Its current name, relationship to City Water Assistance, and active status have not been verified; no eligibility decision or application is offered here.",
+        "workflowStatus": "source-review",
+        "statusLabel": "Source verification needed",
+        "actionLabel": null,
+        "actionUrl": null,
+        "sourceLabel": "Philadelphia Water customer-assistance overview",
+        "sourceUrl": "https://www.phila.gov/services/payments-assistance-taxes/water-bills/water-bill-affordability-assistance-programs-payment-plans/apply-for-water-bill-customer-assistance",
+        "sourceCodes": [
+          "PHL_SPLASH"
+        ],
+        "familyId": "UTILITY_ASSISTANCE",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "uesf-utility-grants",
+        "name": "Utility Emergency Services Fund Assistance",
+        "shortName": "UESF",
+        "jurisdiction": "Philadelphia-area community partner",
+        "level": "local-partner",
+        "authority": "Utility Emergency Services Fund",
+        "category": "Utility assistance",
+        "summary": "A community-partner resource linked from Philadelphia utility-assistance information. It is not a City-administered benefit; the partner handles its own requirements.",
+        "workflowStatus": "partner-handoff",
+        "statusLabel": "Partner application",
+        "actionLabel": "View Philadelphia utility assistance options",
+        "actionUrl": "https://www.phila.gov/services/property-lots-housing/get-help-paying-your-utility-bills",
+        "sourceLabel": "Philadelphia utility assistance and UESF",
+        "sourceUrl": "https://www.phila.gov/services/property-lots-housing/get-help-paying-your-utility-bills",
+        "sourceCodes": [
+          "PHL_UESF"
+        ],
+        "familyId": "UTILITY_ASSISTANCE",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-bsrp",
+        "name": "Basic Systems Repair Program",
+        "shortName": "BSRP",
+        "jurisdiction": "Philadelphia City-funded program",
+        "level": "city",
+        "authority": "Philadelphia Housing Development Corporation",
+        "category": "Home repair",
+        "summary": "Emergency home repairs for qualifying Philadelphia homeowners. Program information is provided by the City and the administering housing partner.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official City information",
+        "actionLabel": "Open Philadelphia emergency repair information",
+        "actionUrl": "https://www.phila.gov/services/property-lots-housing/get-home-improvement-help/get-emergency-home-repairs",
+        "sourceLabel": "Philadelphia emergency home repairs",
+        "sourceUrl": "https://www.phila.gov/services/property-lots-housing/get-home-improvement-help/get-emergency-home-repairs",
+        "sourceCodes": [
+          "PHL_BSRP"
+        ],
+        "familyId": "HOME_REPAIR",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "phl-city-id",
+        "name": "PHL City ID",
+        "shortName": "City ID",
+        "jurisdiction": "Philadelphia City service",
+        "level": "city",
+        "authority": "City of Philadelphia",
+        "category": "Local services",
+        "summary": "A municipal identification service, not an income-benefit determination. The City provides its own program details and application process.",
+        "workflowStatus": "official-handoff",
+        "statusLabel": "Official City information",
+        "actionLabel": "Open PHL City ID information",
+        "actionUrl": "https://www.phila.gov/programs/phl-city-id/",
+        "sourceLabel": "PHL City ID",
+        "sourceUrl": "https://www.phila.gov/programs/phl-city-id/",
+        "sourceCodes": [
+          "PHL_CITY_ID"
+        ],
+        "familyId": "LOCAL_IDENTITY",
+        "jurisdictionCode": "PHL",
+        "stateCode": "PA"
+      },
+      {
+        "id": "tribal-tanf-referral",
+        "name": "Tribal TANF navigation (catalog candidate)",
+        "shortName": "Tribal TANF referral",
+        "jurisdiction": "Referral source and responsible authority not verified",
+        "level": "source-review",
+        "authority": "Not verified",
+        "category": "Cash-assistance referral",
+        "summary": "A referral/navigation code appears in a separate research catalog. It is not a Philadelphia City benefit; the specific Tribal TANF program and referral partner require verification.",
+        "workflowStatus": "source-review",
+        "statusLabel": "Source verification needed",
+        "actionLabel": null,
+        "actionUrl": null,
+        "sourceLabel": "Pennsylvania TANF information (general only)",
+        "sourceUrl": "https://www.pa.gov/agencies/dhs/resources/cash-assistance/tanf",
+        "sourceCodes": [
+          "PHL_TRIBAL_TANF"
+        ],
+        "familyId": "TANF",
+        "jurisdictionCode": null,
+        "stateCode": null
+      }
+    ]
   }
 }
