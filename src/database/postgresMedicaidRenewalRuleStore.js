@@ -64,8 +64,8 @@ export function createPostgresMedicaidRenewalRuleStore(pool) {
       }));
       const releaseSource = rows.map((row) =>
         `${row.jurisdiction_code}:${row.rule_id}:${row.content_sha256}`).join('\n');
-      const revision = createHash('sha1').update(releaseSource).digest('hex');
       const manifestSha256 = createHash('sha256').update(releaseSource).digest('hex');
+      const revision = manifestSha256.slice(0, 40);
       const records = rows.map((row) => ({
         record: row.record,
         source: {

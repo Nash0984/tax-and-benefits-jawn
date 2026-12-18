@@ -82,4 +82,8 @@ timeoutMs = 600000
 [userenv]
 
 [userenv.shared]
-STAFF_INVITE_FROM = "appliedpolicysystems.com"
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["node", "src/start.js"]
+build = ["npm", "run", "build"]
