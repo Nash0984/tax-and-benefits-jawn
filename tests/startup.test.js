@@ -22,9 +22,7 @@ test('the actual startup accepts the Replit preview hostname exactly once', { ti
   const child = spawn(process.execPath, ['src/start.js'], {
     cwd: new URL('../', import.meta.url),
     env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATA_DIRECTORY: directory, REPLIT_DEV_DOMAIN: previewHostname,
-      NEON_DATABASE_URL: fixture.connectionString, DATABASE_URL: fixture.connectionString,
-      CLERK_PUBLISHABLE_KEY: `pk_test_${Buffer.from('synthetic.clerk.accounts.dev$').toString('base64')}`,
-      CLERK_SECRET_KEY: 'sk_test_synthetic_fixture_not_a_real_key' },
+      NEON_DATABASE_URL: fixture.connectionString, DATABASE_URL: fixture.connectionString },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   t.after(async () => {

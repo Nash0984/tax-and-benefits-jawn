@@ -1,14 +1,13 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { clerkClient } from '@clerk/express';
 import { parseRuntimeConfig } from './config/runtimeConfig.js';
 import { createLogger } from './observability/logger.js';
 import { loadRuleSets } from './calculation/snapRules.js';
 import { loadJurisdictionDeductions } from './calculation/snapJurisdictionDeductions.js';
 import { createServer } from './server/createServer.js';
 import { createAgencyRouter } from './server/agencyRouter.js';
-import { createClerkGateway } from './server/clerkGateway.js';
+import { createOidcGateway } from './server/oidcGateway.js';
 import { createPostgresPool } from './database/postgresPool.js';
 import { setupPlatformDatabase } from './database/postgresSetup.js';
 import { createPostgresPlatformOwner } from './platform/postgresPlatformOwner.js';
@@ -95,18 +94,10 @@ const application = createServer({
   }),
   aiProviderAdapters: createConfiguredAiProviderAdapters(),
   telnyxWebhookPublicKey: process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
-  getVerifiedClerkEmail: async (clerkId) => {
-    const identity = await clerkClient.users.getUser(clerkId);
-    const primary = identity.emailAddresses.find((address) => address.id === identity.primaryEmailAddressId);
-    return primary?.verification?.status === 'verified' ? primary.emailAddress : null;
-  },
-  findVerifiedClerkAccount: async (email) => {
-    const { data } = await clerkClient.users.getUserList({ emailAddress: [email], limit: 2 });
-    const matches = data.filter((identity) => identity.emailAddresses.some((address) =>
-      address.id === identity.primaryEmailAddressId && address.verification?.status === 'verified'
-      && address.emailAddress.toLowerCase() === email));
-    return matches.length === 1 ? matches[0].id : null;
-  },
+  getVerifiedClerkEmail: async (_subjectId, request) => (
+    request?.oidcIdentity?.emailVerified ? request.oidcIdentity.email : null
+  ),
+  findVerifiedClerkAccount: async () => null,
 });
 
 const router = createAgencyRouter({
@@ -117,7 +108,7 @@ const router = createAgencyRouter({
     await platformPool.query('SELECT 1 AS healthy');
   },
 });
-const server = createClerkGateway({
+const server = createOidcGateway({
   router,
   tenants,
   neutralHostnames,

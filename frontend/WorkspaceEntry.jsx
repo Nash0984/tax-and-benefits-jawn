@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useAuth, useClerk, useUser } from '@clerk/react';
+import { useAuth, useClerk, useUser } from './authContext.jsx';
 import OwnerAgencyContext from './OwnerAgencyContext.jsx';
 import EntryAgencySelection from './EntryAgencySelection.jsx';
 import EntryIdentity from './EntryIdentity.jsx';

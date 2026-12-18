@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
 import { test } from 'node:test';
-import { clerkContentSecurityPolicy } from '../src/server/clerkSecurity.js';
+import { authContentSecurityPolicy } from '../src/server/authSecurity.js';
 import { startTestServer } from './helpers/startTestServer.js';
 
 function callHost(port, host, origin, method = 'GET') {
@@ -51,10 +51,10 @@ test('local mode keeps remote hosts and iframe embedding blocked', async () => {
   }
 });
 
-test('Clerk protect probes on selected ports are allowed without widening other directives', () => {
-  const previewPolicy = clerkContentSecurityPolicy(true);
-  assert.match(previewPolicy, /connect-src[^;]*https:\/\/\*\.client\.protect\.clerk\.com:\*/);
+test('OIDC auth CSP keeps scripts and connections strictly same-origin without third-party auth hosts', () => {
+  const previewPolicy = authContentSecurityPolicy(true);
   assert.match(previewPolicy, /script-src 'self'/);
+  assert.match(previewPolicy, /connect-src 'self'/);
   assert.match(previewPolicy, /frame-ancestors 'self' https:\/\/replit\.com/);
-  assert.doesNotMatch(previewPolicy, /script-src[^;]*client\.protect\.clerk\.com/);
+  assert.doesNotMatch(previewPolicy, /clerk\./);
 });

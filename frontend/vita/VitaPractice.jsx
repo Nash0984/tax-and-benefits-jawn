@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useAuth } from '@clerk/react';
+import { useAuth } from '../authContext.jsx';
 import { ResidentVitaScreening } from '../ResidentVitaScreening.jsx';
 import './VitaPractice.css';
 

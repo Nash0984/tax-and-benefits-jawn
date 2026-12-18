@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '@clerk/react';
+import { useAuth } from './authContext.jsx';
 
 const AGENCY_ID_PATTERN = /^[a-z0-9][a-z0-9-]{1,63}$/;
 

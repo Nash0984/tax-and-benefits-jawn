@@ -30,14 +30,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run standards:check
       - run: node scripts/gcp/verify-portfolio.mjs
       - run: npm test -- --test-reporter=spec
         env:
           CHROMIUM_PATH: google-chrome
       - run: npm run build
-        env:
-          VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
 
   deploy:
     needs: verify

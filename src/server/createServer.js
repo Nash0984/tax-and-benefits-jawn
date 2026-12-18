@@ -61,7 +61,7 @@ import { checkAbawdRulePeriods } from '../partners/abawdRules.js';
 import { createAgencyProfile } from '../eligibility/agencyProfile.js';
 import { createAgencyBranding } from '../branding/agencyBranding.js';
 import { isLoopbackHostname, normalizeHostHeader } from './agencyRouter.js';
-import { clerkContentSecurityPolicy } from './clerkSecurity.js';
+import { authContentSecurityPolicy } from './authSecurity.js';
 import { createCodeDelivery } from '../messaging/codeDelivery.js';
 import { verifyTelnyxInboundWebhook } from '../messaging/telnyxInboundWebhook.js';
 import { createCommunicationProviderStatus } from '../messaging/communicationProviderStatus.js';
@@ -1555,7 +1555,7 @@ export function createServer({
     const type = relative === 'rule-evidence-demo.json' ? 'application/json; charset=utf-8' : CONTENT_TYPES[extname(filePath)];
     if (!type) throw new AppError(404, 'not_found', 'Not found.');
     const content = await readFile(filePath);
-    response.writeHead(200, { ...pageSecurityHeaders, ...(staffAuthMode === 'clerk' ? { 'content-security-policy': clerkContentSecurityPolicy(preview) } : {}), 'content-type': type, 'cache-control': 'no-store', 'content-length': content.length });
+    response.writeHead(200, { ...pageSecurityHeaders, ...(staffAuthMode === 'clerk' ? { 'content-security-policy': authContentSecurityPolicy(preview) } : {}), 'content-type': type, 'cache-control': 'no-store', 'content-length': content.length });
     response.end(request.method === 'HEAD' ? undefined : content);
   }
 

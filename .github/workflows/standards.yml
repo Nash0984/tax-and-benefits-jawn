@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  standards:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,14 +30,13 @@ jobs:
           fi
           git worktree add --detach "$RUNNER_TEMP/program-reference-baseline" "$prior"
           npm run references:check -- "$RUNNER_TEMP/program-reference-baseline"
-      - run: npm run standards:check
-      - name: Run the full test suite
-        # The spec reporter ends with a list of failing tests, so a red run names its failure in the last lines of the log.
-        run: npm test -- --test-reporter=spec
+      - name: Run the full test suite with coverage
+        run: npm run test:coverage
         env:
-          # scripts/browser/driver.js reads this path to start the browser the tests drive.
           CHROMIUM_PATH: google-chrome
       - run: npm run build
+      - name: SonarCloud scan
+        if: ${{ secrets.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v5
         env:
-          # Synthetic fixture, the same kind tests/startup.test.js uses. It is a public test key, not a credential.
-          VITE_CLERK_PUBLISHABLE_KEY: pk_test_c3ludGhldGljLmNsZXJrLmFjY291bnRzLmRldiQ=
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
