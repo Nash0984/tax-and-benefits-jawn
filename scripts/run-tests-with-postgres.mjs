@@ -127,7 +127,13 @@ try {
   // with --ignore-scripts, so build them here or those workflows fail on a clean checkout.
   checked(process.execPath, ['scripts/build-staff-auth.js'], { timeout: 180_000 });
 
-  testProcess = spawn(process.execPath, ['--test', ...nodeTestArguments], {
+  // Two causes made the browser workflows fail. Missing generated assets failed 4
+  // deterministically (fixed above). CPU contention then failed 1 to 2 more with page
+  // timing errors at the default concurrency on a 4 CPU host. Run files one at a time
+  // unless the caller picks a value.
+  const concurrencyChosen = nodeTestArguments.some((argument) => argument.startsWith('--test-concurrency'));
+  const concurrencyArguments = concurrencyChosen ? [] : ['--test-concurrency=1'];
+  testProcess = spawn(process.execPath, ['--test', ...concurrencyArguments, ...nodeTestArguments], {
     env: {
       ...process.env,
       TEST_DATABASE_URL: testUrl.toString(),
