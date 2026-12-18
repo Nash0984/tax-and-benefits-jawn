@@ -5,7 +5,7 @@ Read this before changing the platform. The partner portal, the rules tools and 
 **Historical strategy context:** The purpose, research dates and implementation
 snapshots below describe the earlier partner-portal track, not the full current
 platform. They are not instructions to narrow scope, redo completed work or
-disable existing rules. For current setup use `replit.md`; for implementation
+disable existing rules. For current setup use `docs/development-setup.md`; for implementation
 inspect live source and tests through the knowledge map.
 
 **This file records decisions and their reasons. It does not limit scope or capabilities.** Anything the user asks for is in scope: new features, routes, pages, tools, connectors, other repositories, the other tracks in `docs/research/`, or changing a decision below. When a request conflicts with a default here, say what the default protects and what the change would cost, then follow the user's call and update this file.
@@ -71,7 +71,7 @@ These come from the research and the legal basis. They are the starting position
 
 ## Status against "still to build before a pilot"
 
-Historical implementation snapshot, not a current status report. Keep these entries as historical context; several capabilities have since changed. For current feature descriptions see `README.md` and `replit.md`, then verify the relevant source and tests before making a status claim.
+Historical implementation snapshot, not a current status report. Keep these entries as historical context; several capabilities have since changed. For current feature descriptions see `README.md` and `docs/development-setup.md`, then verify the relevant source and tests before making a status claim.
 
 | Need | State |
 | --- | --- |
