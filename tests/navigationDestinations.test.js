@@ -5,6 +5,7 @@ import {
   entryDestinations,
   groupDestinations,
   navigationDestinations,
+  primaryNavigationDestinations,
   isCurrentDestination,
 } from '../public/navigationDestinations.js';
 import { readDirectoryFilters, directoryFilterUrl } from '../public/programs/filterState.js';
@@ -140,6 +141,12 @@ test('destinations render in non-empty task groups and identify the current rout
   assert.equal(isCurrentDestination({ id: 'resident-settings', href: '/resident/account' }, '/resident/account'), true);
   assert.equal(isCurrentDestination({ href: '/program-cases.html?applicant=1', id: 'person-cases' },
     '/program-cases.html', ''), false);
+  const publicQuick = primaryNavigationDestinations(navigationDestinations({}, '/programs/'));
+  assert.deepEqual(publicQuick.map((item) => item.id), ['home', 'directory', 'partner', 'rules']);
+  const ownerQuick = primaryNavigationDestinations(navigationDestinations({ isPlatformOwner: true }, '/platform-owner.html'));
+  assert.deepEqual(ownerQuick.map((item) => item.id), ['home', 'directory', 'owner', 'rules']);
+  const staffQuick = primaryNavigationDestinations(navigationDestinations({ user: { role: 'caseworker' }, assignedProgramCodes: ['SNAP'] }, '/caseworker.html'));
+  assert.deepEqual(staffQuick.map((item) => item.id), ['home', 'directory', 'cases', 'income-review']);
 });
 
 test('every staff and administrator destination has one matching current link', () => {

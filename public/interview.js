@@ -1,5 +1,6 @@
 import { fieldApplies, interviewFieldsAtStep, nextInterviewStep } from './application-navigation.js';
 import { element, fieldControl } from './application-view.js';
+import { installWorkspaceDestinations } from './workspaceNavigation.js';
 
 const bannerTitleNode = document.querySelector('#interview-banner-title');
 const unifiedNavNode = document.querySelector('#interview-unified-nav');
@@ -673,6 +674,12 @@ function render() {
 }
 
 async function load() {
+  fetch('/api/session', { credentials: 'same-origin' })
+    .then((response) => (response.ok ? response.json() : {}))
+    .catch(() => ({}))
+    .then((session) => {
+      installWorkspaceDestinations(document.querySelector('.banner-tools'), session || {});
+    });
   activeRoute = parseRoute();
   if (!activeRoute) {
     titleNode.textContent = 'Interview unavailable';

@@ -1,11 +1,29 @@
-import { navigationDestinations, groupDestinations, isCurrentDestination } from './navigationDestinations.js';
+import {
+  navigationDestinations,
+  primaryNavigationDestinations,
+  groupDestinations,
+  isCurrentDestination,
+} from './navigationDestinations.js';
 // Shared navigation changes presentation only; server permissions remain authoritative.
 const queues = new WeakSet();
+let closeOnOutsideClickWired = false;
+
+function wireOutsideClickDismissal() {
+  if (closeOnOutsideClickWired) return;
+  closeOnOutsideClickWired = true;
+  document.addEventListener('click', (event) => {
+    for (const disclosure of document.querySelectorAll('details.workspace-navigation[open]')) {
+      if (!disclosure.contains(event.target)) disclosure.open = false;
+    }
+  });
+}
 
 export function installWorkspaceDestinations(tools, session) {
   if (!tools) return;
+  wireOutsideClickDismissal();
   // Keep identity/sign-out controls and their handlers; replace independently
   // assembled header links with the same role-aware destinations on every page.
+  tools.querySelector('.workspace-quick-links')?.remove();
   tools.querySelector('.workspace-navigation')?.remove();
   let retained = tools.querySelector('[data-original-header-links]');
   if (!retained) {
@@ -14,9 +32,20 @@ export function installWorkspaceDestinations(tools, session) {
     retained.hidden = true;
      [...tools.children].filter((node) => node.tagName === 'A').forEach((link) => {
        if (link.id === 'vita-practice-link') link.remove();
-       else retained.append(link);
+       else if (link.id !== 'interview-unified-nav') retained.append(link);
      });
     tools.append(retained);
+  }
+  const destinations = navigationDestinations(session, location.pathname);
+  const quickLinks = document.createElement('div');
+  quickLinks.className = 'workspace-quick-links';
+  for (const item of primaryNavigationDestinations(destinations)) {
+    const link = document.createElement('a');
+    link.className = 'banner-link workspace-quick-link';
+    link.href = item.href;
+    link.textContent = item.shortTitle;
+    if (isCurrentDestination(item, location.pathname, location.search)) link.setAttribute('aria-current', 'page');
+    quickLinks.append(link);
   }
   const disclosure = document.createElement('details');
   const summary = document.createElement('summary');
@@ -25,9 +54,9 @@ export function installWorkspaceDestinations(tools, session) {
   const nav = document.createElement(tools.tagName === 'NAV' ? 'div' : 'nav');
   nav.className = 'workspace-destinations';
   nav.setAttribute('aria-label', 'Page navigation');
-  for (const group of groupDestinations(navigationDestinations(session, location.pathname))) {
+  for (const group of groupDestinations(destinations)) {
     const section = document.createElement('section');
-    const heading = document.createElement('h2');
+    const heading = document.createElement('p');
     const list = document.createElement('ul');
     heading.className = 'workspace-nav-heading';
     heading.id = `workspace-nav-${group.id}`;
@@ -38,9 +67,18 @@ export function installWorkspaceDestinations(tools, session) {
     for (const item of group.items) {
       const link = document.createElement('a');
       const row = document.createElement('li');
+      const label = document.createElement('span');
       link.className = 'banner-link workspace-nav-link';
       link.href = item.href;
-      link.textContent = item.title;
+      label.className = 'workspace-nav-title';
+      label.textContent = item.title;
+      link.append(label);
+      if (item.description) {
+        const desc = document.createElement('span');
+        desc.className = 'workspace-nav-desc';
+        desc.textContent = item.description;
+        link.append(desc);
+      }
       if (item.id === 'home' && !document.getElementById('choose-workspace-link')) link.id = 'choose-workspace-link';
       if (item.id === 'vita-test') link.id = 'vita-practice-link';
       if (isCurrentDestination(item, location.pathname, location.search)) link.setAttribute('aria-current', 'page');
@@ -51,7 +89,7 @@ export function installWorkspaceDestinations(tools, session) {
     nav.append(section);
   }
   disclosure.append(summary, nav);
-  tools.prepend(disclosure);
+  tools.prepend(quickLinks, disclosure);
   disclosure.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && disclosure.open) {
       disclosure.open = false;

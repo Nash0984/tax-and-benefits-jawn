@@ -1,4 +1,5 @@
 import { api, h } from '/shared.js';
+import { installWorkspaceDestinations } from '/workspaceNavigation.js';
 
 const app = document.querySelector('#agency-service-app');
 const SERVICE_KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -97,6 +98,9 @@ function render(service) {
 }
 
 async function load() {
+  api('/api/session').catch(() => ({})).then((session) => {
+    installWorkspaceDestinations(document.querySelector('.banner-tools'), session || {});
+  });
   const serviceKey = window.location.pathname.split('/').filter(Boolean).at(-1)?.toLowerCase() || '';
   if (!SERVICE_KEY.test(serviceKey)) {
     app.replaceChildren(h('section', { class: 'owner-card agency-service-error' },

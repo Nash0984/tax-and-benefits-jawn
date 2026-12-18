@@ -9,6 +9,7 @@ import {
 } from './application-view.js';
 import { interviewFieldsAtStep, nextInterviewStep } from './application-navigation.js';
 import { applicationConflict } from './application-conflict.js';
+import { installWorkspaceDestinations } from './workspaceNavigation.js';
 
 const root = document.querySelector('#application-content');
 const status = document.querySelector('#application-status');
@@ -305,6 +306,9 @@ async function submitApplication(typedSignature, confirmed) {
 }
 
 async function load() {
+  request('/api/session').catch(() => ({})).then((session) => {
+    installWorkspaceDestinations(document.querySelector('.banner-tools'), session || {});
+  });
   try {
     settings = await request('/api/public-applications');
     draft = settings.interview;

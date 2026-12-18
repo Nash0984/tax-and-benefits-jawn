@@ -54,9 +54,12 @@ export const DESTINATIONS = [
     description: 'Maintain tested, versioned program policy parameters.' },
   { id: 'models', href: '/ai-provider-settings.html', title: 'AI model settings', audience: 'admin', section: 'agency',
     description: 'Configure agency-approved model providers and assistance routes.' },
-  { id: 'owner', href: '/platform-owner.html', title: 'Owner console', audience: 'owner', section: 'platform' },
-  { id: 'rules', href: '/rules.html', title: 'Income rule sources', audience: 'sources', section: 'sources' },
-  { id: 'jurisdiction-rules', href: '/jurisdiction-rules.html', title: 'Jurisdiction rule sources', audience: 'sources', section: 'sources' },
+  { id: 'owner', href: '/platform-owner.html', title: 'Owner console', audience: 'owner', section: 'platform',
+    description: 'Manage platform ownership, agency registry, and rule-source history.' },
+  { id: 'rules', href: '/rules.html', title: 'Income rule sources', audience: 'sources', section: 'sources',
+    description: 'Inspect cited SNAP income limits, deductions, and rule calculations.' },
+  { id: 'jurisdiction-rules', href: '/jurisdiction-rules.html', title: 'Jurisdiction rule sources', audience: 'sources', section: 'sources',
+    description: 'Compare dated rule parameters across states and service areas.' },
   { id: 'vita-test', href: '/vita-practice', title: 'VITA test workflow', audience: 'vita-test', section: 'test', showInEntry: false },
 ];
 
@@ -102,6 +105,30 @@ export function navigationDestinations(session = {}, pathname = '/') {
   return DESTINATIONS.filter((item) => audiences.includes(item.audience)
     && (!item.requiredProgram || assignedPrograms.has(item.requiredProgram))
     && (!item.requiresProgramAssignment || assignedPrograms.size > 0));
+}
+
+export function primaryNavigationDestinations(destinations = []) {
+  const shortLabels = {
+    home: 'Home',
+    directory: 'Program directory',
+    rules: 'Rule sources',
+    'jurisdiction-rules': 'Jurisdictions',
+    cases: 'Program cases',
+    'income-review': 'SNAP income',
+    staff: 'Staff',
+    owner: 'Owner console',
+    partner: 'Partner portal',
+  };
+  const priorityIds = ['home', 'directory', 'cases', 'income-review', 'owner', 'partner', 'rules', 'jurisdiction-rules'];
+  const byId = new Map(destinations.map((item) => [item.id, item]));
+  const picked = [];
+  for (const id of priorityIds) {
+    const item = byId.get(id);
+    if (!item) continue;
+    picked.push({ ...item, shortTitle: shortLabels[id] || item.title });
+    if (picked.length === 4) break;
+  }
+  return picked;
 }
 
 export function groupDestinations(destinations) {
