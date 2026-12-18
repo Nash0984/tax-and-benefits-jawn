@@ -35,8 +35,3 @@ jobs:
         env:
           CHROMIUM_PATH: google-chrome
       - run: npm run build
-      - name: SonarCloud scan
-        if: ${{ secrets.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@v5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
