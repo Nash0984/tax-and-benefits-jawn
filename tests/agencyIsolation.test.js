@@ -8,7 +8,6 @@ import { test } from 'node:test';
 import { loadRuleSets } from '../src/calculation/snapRules.js';
 import { createApplicantAuth } from '../src/auth/applicantAuth.js';
 import { createStaffAuth } from '../src/auth/staffAuth.js';
-import { agencyDataDirectory } from '../src/tenancy/agencyStorage.js';
 import { createAgencyProfile } from '../src/eligibility/agencyProfile.js';
 import { checkAbawdRules } from '../src/partners/abawdRules.js';
 import { canonicalJson } from '../src/partners/canonicalJson.js';
@@ -365,13 +364,6 @@ test('agency routing isolates staff, applicant, case, file, partner, consent, au
   assert.equal(unknownHost.json.error, 'agency_host_not_configured');
   assert.match(unknownHost.json.nextStep, /home page.*verify the agency hostname and configure ingress/);
   assert.equal((await call(alpha.hostname, '/healthz')).json.status, 'ok');
-});
-
-test('agency storage roots keep legacy data in place and reject path-like IDs', () => {
-  const dataRoot = '/tmp/agency-data';
-  assert.equal(agencyDataDirectory(dataRoot, 'synthetic-demo', 'synthetic-demo'), dataRoot);
-  assert.equal(agencyDataDirectory(dataRoot, 'synthetic-alt', 'synthetic-demo'), join(dataRoot, 'agencies', 'synthetic-alt'));
-  assert.throws(() => agencyDataDirectory(dataRoot, '../outside', 'synthetic-demo'), /validated agency ID/);
 });
 
 test('host parsing accepts exact hostnames and rejects malformed or URL-like values', () => {

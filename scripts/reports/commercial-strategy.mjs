@@ -83,6 +83,6 @@ export const strategySections = [
       ['Release dependency', 'Production identity, deployment and operations', 'Managed Clerk development keys are expected in preview. Production identity, monitoring and deployment behavior were not exercised; the deployment service reported this app unpublished. Nothing was published.'],
       ['Release dependency', 'External completion and legal acceptance', 'State-system connections, authority acknowledgements, complete policy coverage, formal accessibility assessment and jurisdiction-specific audit/notice requirements remain scope-specific acceptance work.'],
     ],
-    evidence: ['src/start.js', 'src/documents/documentStore.js', 'src/ai/incomeExtraction.js', 'tests/agencyIsolation.test.js', 'tests/roleWorkflows.test.js', 'tests/agencyRecovery.test.js', 'tests/platformRecovery.test.js'],
+    evidence: ['src/start.js', 'src/documents/documentStore.js', 'src/ai/incomeExtraction.js', 'tests/agencyIsolation.test.js', 'tests/roleWorkflows.test.js', 'tests/platformRecovery.test.js'],
   },
 ];

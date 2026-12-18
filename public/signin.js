@@ -66,7 +66,6 @@ applyAgencyBranding(session, { pageLabel: 'Staff sign in' });
 if (session.user && !session.user.mustChangePassword) navigateToReturnPage();
 else if (session.user) showChange(undefined);
 else app.replaceChildren(h('h1', {}, 'Staff sign in'), signInForm(), ...(session.ownerSetupRequired ? [
-  h('section', { class: 'section' }, h('h2', {}, 'First-time owner setup'),
-    h('p', {}, 'The agency owner has not been set up. A private Shell setup code is required.'),
-    h('a', { href: '/setup.html' }, 'Set up the owner account')),
+  h('section', { class: 'section' }, h('h2', {}, 'Agency owner setup is unavailable'),
+    h('p', {}, 'This deployment has no configured agency service or supported owner-provisioning workflow. Staff access cannot be enabled here.')),
 ] : []));

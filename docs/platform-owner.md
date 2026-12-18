@@ -19,7 +19,7 @@ Once claimed, setup closes. Only the initial owner can add or remove additional 
 
 ## Use the console
 
-The console opens on **Overview**. It checks that every agency data store answers, that a SNAP rule file covers today's date, and that Clerk staff sign-in is configured. It also lists agencies that have no agency owner yet, with the `node scripts/staff-admin.js setup-owner --agency <agency ID>` command to run in the private Shell. The Overview only reads; it changes no data and grants no access.
+The console opens on **Overview**. It checks the agency registry, the status of any registered agency data stores, current SNAP rule coverage, and Clerk sign-in. It also summarizes configured agency services. The platform console does not create agency staff accounts or provision agency services. The Overview only reads; it changes no data and grants no access.
 
 The console lists configured agencies and their agency-owner setup status. Select an agency to open its casework. The selection:
 
@@ -67,4 +67,4 @@ Before production, verify real Clerk sign-in/recovery and the appropriate MFA po
 - `node --test tests/platformOwner.test.js`
 - `node --test tests/platformDatabaseInitialization.test.js` (current platform schema and idempotent registry seed)
 - `node --test tests/platformRecovery.test.js` (confirms recovery is delegated to Neon rather than an app-managed SQLite backup)
-- `node scripts/check-platform-owner-browser.js` (isolated stores and a test-only Clerk identity/SDK boundary; does not test live Clerk sign-in)
+- `npm run test:browser` (runs the isolated browser suite, including platform-owner flows; does not test live Clerk sign-in)

@@ -31,7 +31,7 @@ when displayed. Historical records must not be rewritten just to change wording.
 | Audience | Entry and work | Prerequisite and completion path |
 | --- | --- | --- |
 | Neutral visitor | `/`, `/programs/` | No agency chosen by default. Discovery filters change only the displayed catalog, never record access. Public sources: `/rules.html`, `/jurisdiction-rules.html`. |
-| Agency customer | `/sign-in`, `/sign-up`, `/staff-access` | Clerk establishes identity; an active agency grant establishes staff access. `/setup.html` is the guarded first-agency-owner route, not a general role. |
+| Agency customer | `/sign-in`, `/sign-up`, `/staff-access` | Clerk establishes identity; an active agency grant establishes staff access. `/setup.html` reports that owner setup is unavailable until agency provisioning is supported. |
 | Applicant | `/apply.html` | Application number and access code; income-source consent, evidence, review and status remain program-specific. |
 | Program applicant | `/program-cases.html?applicant=1` | Existing person sign-in; save and resume program-specific renewal/change drafts, attach evidence, file for staff review, respond to requests, inspect reviewed notices and retained history, and request agency review. |
 | Consenting person | `/consent.html` | Person-specific access; grant/revoke partner consent. No automatic cross-program reuse. |

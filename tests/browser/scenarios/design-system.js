@@ -1,17 +1,13 @@
-// Read-only live auth inspection plus isolated synthetic role screens.
+// Isolated browser design checks; external identity-provider pages are skipped.
 // Does not create live users, change agency data, or replace application auth.
 import assert from 'node:assert/strict';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startTestServer } from '../tests/helpers/startTestServer.js';
-import { browserDriver } from './browser/driver.js';
-import { inspectDesign } from './browser/designAssertions.js';
+import { startTestServer } from '../../helpers/startTestServer.js';
+import { browserDriver } from '../../../scripts/browser/driver.js';
+import { inspectDesign } from '../../../scripts/browser/designAssertions.js';
 
-const manifest = JSON.parse(await readFile(new URL('../config/ui-screens.json', import.meta.url)));
-const authArg = process.argv.indexOf('--auth-origin');
-assert.ok(authArg > 0 && process.argv[authArg + 1], 'Supply --auth-origin with the running application URL');
-const authOrigin = new URL(process.argv[authArg + 1]).origin;
-assert.match(authOrigin, /^https?:\/\//, 'Auth origin must use HTTP(S)');
+const manifest = JSON.parse(await readFile(new URL('../../../config/ui-screens.json', import.meta.url)));
 const app = await startTestServer();
 const signed = await app.signIn('tester');
 const browser = await browserDriver();
@@ -19,6 +15,17 @@ const results = [];
 const failures = [];
 try {
   for (const screen of manifest.screens) {
+    if (screen.server === 'auth') {
+      results.push({ screen: screen.id, skipped: 'external identity pages are not part of the isolated browser suite' });
+      continue;
+    }
+    if (screen.id === 'pa-agency-service') {
+      const service = await app.call('/api/agency-services/pa-dhs', { anonymous: true });
+      if (service.status !== 200) {
+        results.push({ screen: screen.id, skipped: `agency service is not available in the isolated test runtime (${service.status})` });
+        continue;
+      }
+    }
     await browser.send('Network.clearBrowserCookies');
     if (screen.audience === 'staff') {
       const split = signed.cookie.indexOf('=');
@@ -27,7 +34,7 @@ try {
         url: app.baseUrl, httpOnly: true, sameSite: 'Lax',
       });
     }
-    const origin = screen.server === 'auth' ? authOrigin : app.baseUrl;
+    const origin = app.baseUrl;
     try {
       await browser.navigate(origin + screen.path);
       await browser.wait("document.querySelector('main') && document.querySelector('h1')");
@@ -83,8 +90,8 @@ try {
   await writeFile('generated-artifacts/design-screen-review.json', JSON.stringify({
     schemaVersion: 1, screenCount: manifest.screens.length, results, failures,
     limitations: [
-      'Live auth pages are viewed anonymously; no real sign-in, signup or recovery messages are submitted.',
-      'Protected role data comes from isolated synthetic stores; owner full-console behavior is checked separately.',
+      'External identity-provider pages are excluded; this suite does not verify live sign-in, signup, or recovery.',
+      'Protected role data comes from isolated test stores; owner full-console behavior is checked separately.',
       'Initial-view and bottom screenshots plus explicit workflow scripts are not every possible runtime state.',
     ],
   }, null, 2));

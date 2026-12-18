@@ -108,7 +108,12 @@ function Access({ setup = false }) {
     if (isLoaded && isSignedIn) api('/api/session').then(setSession).catch((error) => setError(error.message));
   }, [isLoaded, isSignedIn]);
   if (!isLoaded) return <p className="message message-info auth-state" role="status">Loading secure staff access…</p>;
-  if (!isSignedIn) return <><h1>{setup ? 'Set up the agency owner' : 'Staff access'}</h1>
+  if (setup) return <>
+    <h1>Agency owner setup is unavailable</h1>
+    <p>This deployment has no configured agency service or supported owner-provisioning workflow. Staff access cannot be enabled here.</p>
+    <a className="usa-button button" href="/platform-owner.html">Open the platform-owner console</a>
+  </>;
+  if (!isSignedIn) return <><h1>Staff access</h1>
     <p>Sign in to use your agency invitation. Creating an account does not grant staff or owner access.</p>
      <a className="usa-button button" href="/sign-in">Sign in</a><p><a href="/sign-up">Create an account</a></p></>;
   if (session?.isPlatformOwner) return <section className="workspace-entry box">
@@ -122,15 +127,13 @@ function Access({ setup = false }) {
     <p>Agency owners and staff belong to a specific agency. No agency has been selected on this site.</p>
      <a className="usa-button button" href="/">Choose an agency</a>
     <p><a href="/platform-owner.html">Open the independent platform-owner console</a></p></>;
-  async function submit(event, owner) {
+  async function submit(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const fields = new FormData(form);
     setBusy(true); setError('');
     try {
-      await api(owner ? '/api/staff/claim-owner' : '/api/staff/link', owner
-        ? { code: fields.get('code'), username: fields.get('username'), displayName: fields.get('displayName') }
-        : { code: fields.get('code') });
+      await api('/api/staff/link', { code: fields.get('code') });
       form.reset();
       await api('/api/workspace/selection', { agencyId: session.agencyId });
       window.location.replace('/');
@@ -157,21 +160,14 @@ function Access({ setup = false }) {
       <section className="section">
         <h2>Already have an agency staff account?</h2>
          <p>Enter the one-time invitation code sent to your work email. Sign in using that same verified email address to connect your existing agency role and case history.</p>
-        <form onSubmit={(event) => submit(event, false)}>
+        <form onSubmit={submit}>
           <div className="field"><label className="usa-label" htmlFor="staff-link-code">Staff account link code</label><input className="usa-input input input-wide" id="staff-link-code" name="code" type="password" autoComplete="off" required maxLength={43} /></div>
           <button className="usa-button" disabled={busy}>Connect staff account</button>
         </form>
       </section>
        {session.ownerSetupRequired ? <section className="section">
-        <h2>Create the first owner for this agency</h2>
-        <p>Use a private Shell code to authorize this account. The owner is an administrator of this agency only.</p>
-        <details><summary>Get the private setup code</summary><p>In your private project Shell, run:</p><p><code>node scripts/staff-admin.js setup-owner --agency {session.agencyId}</code></p><p>Codes work once, expire after 30 minutes, and are never placed in a URL.</p></details>
-        <form onSubmit={(event) => submit(event, true)}>
-          <div className="field"><label className="usa-label" htmlFor="owner-code">Owner setup code</label><input className="usa-input input input-wide" id="owner-code" name="code" type="password" autoComplete="off" required maxLength={43} /></div>
-          <div className="field"><label className="usa-label" htmlFor="owner-username">Agency username</label><input className="usa-input input input-wide" id="owner-username" name="username" required pattern="[a-z0-9][a-z0-9._-]{2,31}" maxLength={32} autoCapitalize="none" aria-describedby="username-hint" /><span className="usa-hint hint" id="username-hint">3–32 lowercase letters, numbers, dots, dashes, or underscores.</span></div>
-          <div className="field"><label className="usa-label" htmlFor="owner-display-name">Agency display name</label><input className="usa-input input input-wide" id="owner-display-name" name="displayName" required maxLength={100} /></div>
-          <button className="usa-button" disabled={busy}>Establish owner access</button>
-        </form>
+         <h2>Agency owner setup is unavailable</h2>
+         <p>This deployment has no configured agency service or supported owner-provisioning workflow. Staff access cannot be enabled here.</p>
        </section> : <p>Owner setup is closed. Ask an agency administrator to send a new invitation to your verified work email.</p>}
     </>}
     <p><button className="usa-button usa-button--outline button button-secondary" onClick={() => signOutStaff().catch((e) => setError(e.message))}>Sign out</button></p>

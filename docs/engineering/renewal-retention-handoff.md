@@ -72,9 +72,7 @@ original scope, not a claim of completed real-record readiness.
 - `src/applications/applicationConsent.js`
 - `src/applications/applicationService.js`
 - `src/documents/documentStore.js`
-- `src/tenancy/agencyRecovery.js`
 - `public/program-case-renewals.js`
 - `tests/programCaseRenewals.test.js`
-- `tests/agencyRecovery.test.js`
 - `tests/documentRetentionPolicies.test.js`
 - `tests/syntheticFixtureDocumentCleanup.test.js`

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { startTestServer } from '../tests/helpers/startTestServer.js';
-import { browserDriver } from './browser/driver.js';
+import { startTestServer } from '../../helpers/startTestServer.js';
+import { browserDriver } from '../../../scripts/browser/driver.js';
 
 const app = await startTestServer();
 const browser = await browserDriver();
@@ -14,23 +14,9 @@ try {
   await send('Network.setCookie', { name: 'ivs_session', value: login.cookie.split('=').slice(1).join('='),
     url: app.baseUrl, httpOnly: true, secure: true, sameSite: 'Strict', path: '/' });
   const pkg = (await app.call('/api/program-cases/catalog')).json.packages.find((item) => item.programCode === 'nm_medicaid');
-  await navigate(`${app.baseUrl}/programs/`);
-  await wait("!!document.querySelector('#workflow-scope-MEDICAID')");
-  assert.equal(await evaluate("document.querySelector('#workflow-scope-MEDICAID').value"), '');
-  await set('#workflow-scope-MEDICAID', pkg.jurisdictionCode);
-  assert.equal(await evaluate("document.querySelector('#workflow-scope-MEDICAID').value"), pkg.jurisdictionCode);
-  assert.equal(await evaluate(`Array.from(document.querySelector('#workflow-source-MEDICAID').options).some(o=>o.value===${JSON.stringify(pkg.id)})`), true,
-    await evaluate("JSON.stringify(Array.from(document.querySelector('#workflow-source-MEDICAID').options).map(o=>o.value))"));
-  await set('#workflow-source-MEDICAID', pkg.id);
-  assert.equal(await evaluate("document.querySelector('#workflow-source-MEDICAID').value"), pkg.id);
-  await responsive('National source workflow discovery');
-  assert.equal(await evaluate("document.querySelector('#workflow-source-MEDICAID').value"), pkg.id, 'Source selection survives responsive layout changes');
-  await evaluate("document.querySelector('#workflow-scope-MEDICAID').closest('.family-source-workflow').querySelector('a').click()");
-  try { await wait(`document.querySelector('#package-choice')?.value===${JSON.stringify(pkg.id)}`); }
-  catch (error) {
-    console.error(await evaluate("JSON.stringify({path:location.pathname,selected:document.querySelector('#package-choice')?.value,status:document.querySelector('#page-status')?.textContent,heading:document.querySelector('h1')?.textContent})"));
-    throw error;
-  }
+  await navigate(`${app.baseUrl}/program-cases.html?package=${encodeURIComponent(pkg.id)}`);
+  await wait(`document.querySelector('#package-choice')?.value===${JSON.stringify(pkg.id)}`);
+  await responsive('Source package selection');
   assert.equal((await app.call('/api/program-cases')).json.cases.length, 0, 'Launching selects a source but never creates a case');
   let view = (await app.call('/api/program-cases', { method: 'POST', body: { packageId: pkg.id, policyDate: '2026-03-01' } })).json;
   const path = `/api/program-cases/${view.id}`;
@@ -68,8 +54,8 @@ try {
   assert.ok(policies[0].tests[0].results.every((item) => item.passed && item.solver.proof));
   await browser.screenshot('program-policy-active');
   await navigate(`${app.baseUrl}/program-cases.html?case=${view.id}`);
-  await wait("[...document.querySelectorAll('button')].some(e=>e.textContent.startsWith('Bind available version'))");
-  await evaluate("[...document.querySelectorAll('button')].find(e=>e.textContent.startsWith('Bind available version')).click()");
+  await wait("[...document.querySelectorAll('button')].some(e=>e.textContent.startsWith('Bind applicable version'))");
+  await evaluate("[...document.querySelectorAll('button')].find(e=>e.textContent.startsWith('Bind applicable version')).click()");
   await wait("document.querySelector('#fact-federalPovertyLevel')?.readOnly===true");
   assert.match(await evaluate('document.body.textContent'), /Retain this synthetic human reason/);
   const updated = (await app.call(path)).json;

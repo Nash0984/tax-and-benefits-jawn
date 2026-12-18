@@ -6,8 +6,8 @@ import { mkdtemp, readFile, rm, mkdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startTestServer, TEST_PASSWORD } from '../tests/helpers/startTestServer.js';
-import { chromiumPath } from './browser/chromiumPath.js';
+import { startTestServer, TEST_PASSWORD } from '../../helpers/startTestServer.js';
+import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
 
 const app = await startTestServer({ signedIn: false, clock: () => new Date() });
 const profile = await mkdtemp(join(tmpdir(), 'delivery-chromium-'));
@@ -68,11 +68,12 @@ try {
   await evaluate(`document.querySelector('#username').value='tester';document.querySelector('#password').value=${JSON.stringify(TEST_PASSWORD)};document.querySelector('form').requestSubmit();`);
   await wait("!!document.querySelector('.queue-row')");
   const caseId = app.caseIdFor('4826');
-  await send('Page.navigate', { url: `${app.baseUrl}/caseworker.html#case-${caseId}` });
-  await wait("!!document.querySelector('.cd-policy-form')");
+  await evaluate("Array.from(document.querySelectorAll('.queue-row')).find((row) => row.textContent.includes('Application 4826'))?.click()");
+  const destinationId = `cd-destination-${caseId}`;
+  await wait(`!!document.getElementById(${JSON.stringify(destinationId)}) && !!document.querySelector('.cd-policy-form')`);
   assert.equal(await evaluate("document.querySelector('.cd-banner').textContent.includes('no messages leave this app')"), true);
 
-  await evaluate(`document.querySelector('#cd-destination-${caseId}').value='synthetic-browser@example.invalid';document.querySelector('.cd-card.cd-form').requestSubmit();`);
+  await evaluate(`document.getElementById(${JSON.stringify(destinationId)}).value='synthetic-browser@example.invalid';document.querySelector('.cd-card.cd-form').requestSubmit();`);
   await wait("!!document.querySelector('.cd-verify')");
   assert.equal(await evaluate("document.querySelector('.cd-record').textContent.includes('synthetic-browser')"), false);
   await evaluate("document.querySelectorAll('.cd-verify input[type=checkbox]').forEach(input=>{input.checked=true});document.querySelector('.cd-verify').requestSubmit();");

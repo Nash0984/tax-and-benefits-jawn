@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { startTestServer } from '../tests/helpers/startTestServer.js';
-import { seedPartnerEvaluation } from '../tests/helpers/partnerEvaluationFixture.js';
-import { browserDriver } from './browser/driver.js';
+import { startTestServer } from '../../helpers/startTestServer.js';
+import { seedPartnerEvaluation } from '../../helpers/partnerEvaluationFixture.js';
+import { browserDriver } from '../../../scripts/browser/driver.js';
 
 // Maintained version of the prior workspace-only check. Uses isolated fictional
 // stores, real Z3 execution and the existing test authentication boundary.

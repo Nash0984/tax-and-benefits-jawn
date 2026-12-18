@@ -17,37 +17,27 @@ Then open:
 
 - Neutral entry and agency selection: http://localhost:3000/
 - Program directory: http://localhost:3000/programs/
-- On the explicitly selected agency host: `/application.html` starts a public application without an account; `/apply.html` handles requested SNAP income evidence; `/program-cases.html` and `/program-policy.html` support their separate staff and resident workflows.
+- Agency workflows require an explicitly provisioned agency service. This checkout currently starts with no agency services configured.
 
-The first start initializes separate SQLite databases and upload folders for the configured synthetic agencies. `localhost` and preview hosts are neutral entry points, not implicit agency selections. Existing `data/app.db` and `data/uploads/` remain assigned to `synthetic-demo`; other stores are under `data/agencies/<agencyId>/`. Preserve these stores and their audit history; do not delete runtime data as routine setup or cleanup. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `replit.md` for setup and first staff sign-in instructions.
+`localhost` and preview hosts are neutral entry points, not implicit agency selections. Startup opens the PostgreSQL platform-control store and does not create agency SQLite databases or upload folders. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `replit.md` for current setup boundaries.
 
-Staff routes require staff sign-in. A new application can be filed without an account and is recorded locally for agency staff review; it is not sent to a public authority. Existing SNAP income evidence and resident case access still require a one-time code issued by staff. This application is not approved for real household or income data. Use fictional sample data only.
-
-## Synthetic agency profiles
-
-The development server routes exact configured agency hostnames to separate SQLite databases and upload folders. No agency is the default. Local agency hosts and reachable public agency hosts must match `config/agency-runtime.json`; local-only hostnames are not public preview destinations. See [`docs/agency-tenancy.md`](docs/agency-tenancy.md) before changing tenant configuration or storage.
+Agency staff routes, resident case access, and applications require an agency service. None is configured in this checkout, so do not enter real household or income information.
 
 ## Try it
 
-First create or sign in to your Clerk identity. For a new agency owner, run `node scripts/staff-admin.js setup-owner --agency synthetic-demo` in the private Shell, then enter the code and choose your agency username at `/setup.html`. Staff invitations use each agency’s verified sending domain and approved sender name, From address, and Reply-to mailbox. See `replit.md` for setup and transition instructions.
-
-1. Sign in as staff, select sample application 4826, and use **Applicant access** to issue a code after checking the identity-confirmation box. On the applicant page, enter 4826 and that code, choose "Check my income for me", and send.
-2. On the caseworker page, open the Ford household. The calculation appears, and each step opens to show its rule and citation.
-3. Type a wrong amount and press "Approve and save". The server refuses it and says what the rules give.
-4. Approve the right amount. Check the case history, then use "Check audit log" at the top.
-5. Open the Brooks or Diaz household. These came with pay statements. Enter the amount on the statement to confirm the income.
+The public program directory is available without an agency account. Agency casework, resident applications, partner submissions, and staff setup require an agency service that is not configured in this checkout. The platform-owner console can record administering-agency information, but it does not provision agency services or create agency staff accounts.
 
 ## How it works
 
 - `rules/` holds each fiscal year's SNAP limits, deductions and allotments as dated data, with sources and regulation citations. The tool picks the rule file whose dates contain the application date. To add a year, copy a file, change the numbers and dates, and run `npm test`.
 - `src/calculation/` holds the calculation. It takes household facts and a rule set and returns the benefit and every step. It has no database or web code, so it is tested alone.
 - Rounding follows one of the choices 7 CFR 273.10(e)(1)(ii) leaves to each State: every deduction and each half-of-income step rounds to the nearest dollar. A State that keeps cents and rounds once, as Georgia does, can differ by $1. In a 3,000-household test the net income differed in about 5% of cases and the benefit in about 1.6%. Matching such a State would need a per-State rounding setting, which this tool does not have yet.
-- `src/cases/` and `src/applications/` hold the actions a caseworker and an applicant can take. The server recomputes every calculation. It never trusts an amount from the browser.
+- `src/cases/` and `src/applications/` hold agency workflows that become available when an agency service is configured. The server recomputes every calculation. It never trusts an amount from the browser.
 - `src/audit/` keeps an append-only log where each row includes the hash of the row before it. Changing or deleting a row in the middle breaks the chain, and "Check audit log" finds it.
 - `src/income/employerRecordSource.js` is where a real income data source plugs in. It reads `sample/employer-records.json` today.
-- `public/` holds the two pages. They are plain JavaScript with no outside files.
-- `config/agency-runtime.json` assigns exact request hostnames, help phone numbers, and partner rule sets to synthetic agencies; the validated white-label name and theme come from `config/iee-agency-profiles.json`. `agency-options.json` remains a help-phone fallback for the default synthetic agency.
-- Agency records, staff and applicant sessions, partner data, consents, audit logs and uploads are isolated by separate SQLite files and upload folders. See `docs/agency-isolation.md` before changing the storage or identity boundary.
+- `public/` holds the static pages and browser entry points.
+- Agency host routing and branding configuration are separate from service provisioning; configured hostnames alone do not enable an agency workflow.
+- The platform-control store uses PostgreSQL. Agency data services are not configured in the current startup; see `replit.md` for the current boundary.
 
 ## What the calculation covers
 
@@ -169,8 +159,8 @@ Still not built: partner sign-in beyond the signature, key rotation, the earned-
 
 Every staff route needs a signed-in account. The applicant page, the partner portal and the rules page stay open, because those people are not staff. The person's consent routes have their own sign-in (see Consent screen). A new route is closed by default.
 
-- **Identity and first run.** Clerk handles staff signup/sign-in, verified email, passwords, recovery, and session management. Public signup grants no agency privileges. A private Shell code unlocks the first owner grant at `/setup.html` after Clerk sign-in. Staff invitations are sent to a verified work email and expire after 30 minutes; the code is stored as a hash, while a code-keyed HMAC binds it to the intended primary Clerk email without retaining the address. The app never returns the invitation code to the browser.
-- **Accounts.** Two staff permission roles: `caseworker` (cases, partner review, ledger) and `admin` (also registers and suspends partners and adds staff). One administrator per agency is additionally designated owner, shown in the caseworker header and staff listing. Ownership cannot be granted through normal staff creation, replaced through public setup, or disabled. Manage Clerk-backed staff using the agency staff-management screen. The guarded local-password CLI remains for local-auth development; it does not provision Clerk accounts.
+- **Identity and first run.** Clerk handles staff signup/sign-in, verified email, passwords, recovery, and session management. Public signup grants no agency privileges. Agency owner setup is unavailable until a supported agency-provisioning workflow exists. Staff invitations are available only for configured agency services and expire after 30 minutes; the code is stored as a hash, while a code-keyed HMAC binds it to the intended primary Clerk email without retaining the address. The app never returns the invitation code to the browser.
+- **Accounts.** Two staff permission roles: `caseworker` (cases, partner review, ledger) and `admin` (also registers and suspends partners and adds staff). One administrator per agency is additionally designated owner, shown in the caseworker header and staff listing. Ownership cannot be granted through normal staff creation, replaced through public setup, or disabled. Manage Clerk-backed staff using the agency staff-management screen when an agency service is configured.
   For populated Clerk development accounts and the owner’s self-service sign-in codes, see [development account access](docs/development-accounts.md).
 - **Credentials and sessions.** Runtime staff APIs accept only server-verified Clerk identities with an active grant in the selected agency database. Legacy passwords and staff cookies are no longer accepted. Historical password hashes remain untouched for data preservation, not as a login fallback. Clerk's browser SDK keeps staff session cookies current and handles sign-out directly. Disabling a local staff grant immediately removes that agency's access.
 - **Approval.** Staff invitations and owner-grant attempts are rate-limited; issuing another code invalidates the earlier code. No request header, public metadata, or browser field can select its own staff role or grant ownership.

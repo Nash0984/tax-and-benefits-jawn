@@ -72,7 +72,7 @@ Focused checks:
 
 ```sh
 node --test tests/applicationProgramCatalog.test.js tests/applicationQuestionCatalog.test.js tests/publicApplication.test.js tests/benefitInterview.test.js
-node scripts/check-public-application-browser.js
+npm run test:browser
 npm run build
 ```
 

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
-import { canonicalJson } from '../src/partners/canonicalJson.js';
-import { startTestServer } from '../tests/helpers/startTestServer.js';
-import { browserDriver } from './browser/driver.js';
+import { canonicalJson } from '../../../src/partners/canonicalJson.js';
+import { startTestServer } from '../../helpers/startTestServer.js';
+import { browserDriver } from '../../../scripts/browser/driver.js';
 
 const app = await startTestServer({ clock: () => new Date() });
 const browser = await browserDriver();

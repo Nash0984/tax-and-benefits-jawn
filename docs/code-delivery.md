@@ -143,15 +143,7 @@ Provider callbacks, actual delivery, agency identity proofing, production ingres
 recording/consent law, and operational/legal retention remain outside offline acceptance.
 No publishing is part of this work.
 
-Run `node scripts/check-code-delivery-browser.js` for the optional Chromium-based
-staff journey check. It signs into an isolated in-memory app using synthetic accounts,
-exercises contact verification, consent, all three delivery outcomes, policy changes,
-withdrawal, keyboard confirmation, staff-role restrictions, and layouts at 390/768/1280px.
-Screenshots are written to ignored `generated-artifacts/`; it does not touch existing
-staff credentials or use a real messaging provider. Chromium must be installed
-(`CHROMIUM_PATH` may specify its executable).
-
-Run `node scripts/check-support-contact-center-browser.js` for the optional Chromium
-check of the JAWN-derived synthetic phone queue and call controls. It exercises the
-staff UI, keyboard start, hold/resume, warm transfer, end, no-destination/no-recording
-boundaries, and layouts at 390/768/1280px using isolated test data only.
+`npm run test:browser` runs the standard isolated browser suite, including code
+delivery and contact-center journeys. It uses test accounts and data and does not
+send messages or touch existing staff credentials. Chromium must be installed;
+`CHROMIUM_PATH` may specify its executable.

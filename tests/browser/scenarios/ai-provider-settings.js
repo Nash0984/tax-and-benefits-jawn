@@ -5,8 +5,8 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startTestServer, TEST_PASSWORD } from '../tests/helpers/startTestServer.js';
-import { chromiumPath } from './browser/chromiumPath.js';
+import { startTestServer, TEST_PASSWORD } from '../../helpers/startTestServer.js';
+import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
 
 const app = await startTestServer({
   signedIn: false,
@@ -109,6 +109,7 @@ try {
   assert.match(await evaluate("document.querySelector('#settings-actor').textContent"), /Agency owner/);
   assert.equal(await evaluate("document.querySelector('#profile-fieldset').disabled"), false);
   assert.match(await evaluate("document.querySelector('#provider-catalog').textContent"), /server-side provider(?: adapter)? available/);
+  await evaluate("document.querySelector('#client-reference').focus()");
   await pressTab();
   assert.equal(await evaluate("document.activeElement.matches('a[href],button,input,select,textarea')"), true);
   assert.equal(await evaluate("getComputedStyle(document.activeElement).outlineStyle"), 'solid');

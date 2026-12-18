@@ -8,12 +8,12 @@ import { mkdtemp, readFile, rm, mkdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startTestServer } from '../tests/helpers/startTestServer.js';
-import { chromiumPath } from './browser/chromiumPath.js';
-import { createPostgresPlatformFixture } from '../tests/helpers/postgresPlatformFixture.js';
-import { createPostgresProgramReferenceReleaseJournal } from '../src/rules/postgresProgramReferenceReleaseJournal.js';
-import { createPostgresProgramReferenceStore } from '../src/rules/postgresProgramReferenceStore.js';
-import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
+import { startTestServer } from '../../helpers/startTestServer.js';
+import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
+import { createPostgresPlatformFixture } from '../../helpers/postgresPlatformFixture.js';
+import { createPostgresProgramReferenceReleaseJournal } from '../../../src/rules/postgresProgramReferenceReleaseJournal.js';
+import { createPostgresProgramReferenceStore } from '../../../src/rules/postgresProgramReferenceStore.js';
+import { createProgramReferenceStore } from '../../../src/rules/programReferenceStore.js';
 
 const control = await createPostgresPlatformFixture({ seedRuleSourceCatalog: true });
 const postgresReferences = createPostgresProgramReferenceStore(control.pool);

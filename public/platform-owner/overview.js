@@ -21,9 +21,6 @@ export function overviewSection() {
       h('p', {}, step.detail),
       step.agencies?.length ? h('p', { class: 'owner-next-step-list' },
         `Agencies: ${step.agencies.map((agency) => agency.displayName).join(', ')}.`) : null,
-      step.command ? h('div', { class: 'owner-next-step-command' },
-        h('span', {}, 'Run this in the Replit Shell, using one agency ID from the Agencies tab:'),
-        h('code', {}, step.command)) : null,
       h('a', { class: 'owner-next-step-link', href: '#agencies' }, 'Open the Agencies tab'));
   }
 

@@ -7,8 +7,8 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startTestServer } from '../tests/helpers/startTestServer.js';
-import { chromiumPath } from './browser/chromiumPath.js';
+import { startTestServer } from '../../helpers/startTestServer.js';
+import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
 
 const app = await startTestServer({ signedIn: false });
 const staff = await app.signIn('tester');
@@ -93,7 +93,9 @@ try {
   };
   const selectThroughFilePicker = async (filePath) => {
     const target = await evaluate(`(() => {
-      const rect = document.querySelector('label[for="pay-stub-files"]').getBoundingClientRect();
+      const trigger = document.querySelector('label[for="pay-stub-files"]')
+        || Array.from(document.querySelectorAll('#app button')).find((button) => /choose.*pay/i.test(button.textContent));
+      const rect = trigger.getBoundingClientRect();
       return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
     })()`);
     await send('Input.dispatchTouchEvent', {
@@ -177,6 +179,10 @@ try {
         viewport: root.clientWidth,
         devicePixelRatio: window.devicePixelRatio,
         document: root.scrollWidth,
+        overflowing: Array.from(document.querySelectorAll('*'))
+          .filter((el) => el.getBoundingClientRect().right > root.clientWidth + 0.5)
+          .slice(0, 6)
+          .map((el) => ({ tag: el.tagName, cls: el.className, right: Math.round(el.getBoundingClientRect().right), text: (el.textContent || '').trim().slice(0, 40) })),
         panel: panel && {
           left: panel.getBoundingClientRect().left,
           right: panel.getBoundingClientRect().right,
@@ -202,7 +208,7 @@ try {
     })()`);
     assert.equal(layout.viewport, width, `${context}: 200% zoom uses half-width CSS layout`);
     assert.equal(layout.devicePixelRatio, 2, `${context}: 200% zoom doubles the rendered pixel scale`);
-    assert.ok(layout.document <= width, `${context}: no horizontal page scrolling at 200% text zoom`);
+    assert.ok(layout.document <= width, `${context}: no horizontal page scrolling at 200% text zoom (scrollWidth=${layout.document}, viewport=${width}, overflowing=${JSON.stringify(layout.overflowing)})`);
     assert.ok(layout.panel && layout.panel.left >= 0 && layout.panel.right <= width, `${context}: consent panel fits the zoomed viewport`);
     assert.ok(layout.notice?.text, `${context}: complete consent notice remains present`);
     assert.ok(layout.notice.fontSize >= 14, `${context}: consent notice remains readable before browser zoom`);
@@ -247,9 +253,9 @@ try {
 
   await evaluate("document.querySelector('input[name=how][value=docs]').click()");
   const consentNotice = await evaluate("document.querySelector('.consent-panel .section-note').textContent");
-  assert.match(consentNotice, /synthetic test information only/i);
+  assert.match(consentNotice, /fabricated test information only/i);
   assert.match(consentNotice, /staff (?:to review|will review)/i);
-  assert.equal(await evaluate("document.querySelector('#app').textContent.includes('staff must review the evidence')"), true);
+  assert.equal(await evaluate("document.querySelector('#app').textContent.includes('staff must check the results')"), true);
   await assertFitsPhone(390, 'source selection');
   await assertFitsPhone(360, 'source selection');
   await assertConsentAtZoom(195, 'source selection');
@@ -257,7 +263,7 @@ try {
 
   await evaluate("document.querySelector('#income-consent').click();document.querySelector('#app form').requestSubmit()");
   await wait("!!document.querySelector('#pay-stub-files')");
-  assert.equal(await evaluate("document.querySelector('#app').textContent.includes('caseworker must review the evidence')"), true);
+  assert.equal(await evaluate("document.querySelector('#app').textContent.includes('caseworker must check the document')"), true);
   await assertFitsPhone(390, 'document step');
   await assertFitsPhone(360, 'document step');
 
@@ -275,8 +281,8 @@ try {
   await assertFitsPhone(360, 'uploaded document list');
   await setWidth(390);
   await evaluate("Array.from(document.querySelectorAll('#app button')).find(button=>button.textContent==='Review my pay stubs').click()");
-  await wait("document.querySelector('#app h1')?.textContent === 'Review income information'");
-  assert.equal(await evaluate("document.querySelector('#app').textContent.includes('1 synthetic test file for caseworker review')"), true);
+  await wait("document.querySelector('#app h1')?.textContent === 'Review the information before sending'");
+  assert.equal(await evaluate("document.querySelector('#app').textContent.includes('1 example document for staff review')"), true);
   await evaluate("Array.from(document.querySelectorAll('#app button')).find(button=>button.textContent==='Back').click()");
   await wait("document.querySelector('#app h1')?.textContent === 'Add your pay stubs'");
 

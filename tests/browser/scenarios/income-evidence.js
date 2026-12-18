@@ -5,8 +5,8 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startTestServer } from '../tests/helpers/startTestServer.js';
-import { chromiumPath } from './browser/chromiumPath.js';
+import { startTestServer } from '../../helpers/startTestServer.js';
+import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
 
 const app = await startTestServer({ aiProviderAdapters: [{
   id: 'synthetic-evidence', displayName: 'Synthetic Evidence Reviewer',

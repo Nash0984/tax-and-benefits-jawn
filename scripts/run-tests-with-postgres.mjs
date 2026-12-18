@@ -71,6 +71,9 @@ if (process.getuid?.() === 0) {
 const root = mkdtempSync(join(tmpdir(), 'jawn-tests-postgres-'));
 const pgdata = join(root, 'cluster');
 const logPath = join(root, 'postgres.log');
+const testArguments = process.argv.slice(2);
+const requireBrowserTests = testArguments.includes('--require-browser-tests');
+const nodeTestArguments = testArguments.filter((argument) => argument !== '--require-browser-tests');
 let clusterStartAttempted = false;
 let testProcess;
 let exitCode = 1;
@@ -107,8 +110,12 @@ try {
 
   const testUrl = new URL(`postgresql://${encodeURIComponent(databaseUser)}@127.0.0.1:${port}/postgres`);
   testUrl.searchParams.set('sslmode', 'disable');
-  testProcess = spawn(process.execPath, ['--test', ...process.argv.slice(2)], {
-    env: { ...process.env, TEST_DATABASE_URL: testUrl.toString() },
+  testProcess = spawn(process.execPath, ['--test', ...nodeTestArguments], {
+    env: {
+      ...process.env,
+      TEST_DATABASE_URL: testUrl.toString(),
+      ...(requireBrowserTests ? { REQUIRE_BROWSER_TESTS: '1' } : {}),
+    },
     stdio: 'inherit',
   });
 

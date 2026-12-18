@@ -11,8 +11,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startTestServer } from '../tests/helpers/startTestServer.js';
-import { chromiumPath } from './browser/chromiumPath.js';
+import { startTestServer } from '../../helpers/startTestServer.js';
+import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
 
 const AGENCY_ID = 'delaware-demo';
 const AGENCY_HOST = 'delaware-demo.localhost';
@@ -28,13 +28,13 @@ const STEP = {
   program: 'Program questions',
   review: 'Review and sign',
 };
-const artifactDir = join(fileURLToPath(new URL('..', import.meta.url)), 'generated-artifacts', 'public-application');
+const artifactDir = join(fileURLToPath(new URL('../../../generated-artifacts/', import.meta.url)), 'public-application');
 const q = (value) => JSON.stringify(value);
 const buttonByText = (text) => `[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === ${q(text)})`;
 const checkboxFor = (code) => `document.querySelector(${q(`input[name="programs"][value="${code}"]`)})`;
 
-const sourcePack = JSON.parse(await readFile(new URL('../config/jurisdiction-snap-sources.json', import.meta.url), 'utf8'));
-const release = JSON.parse(await readFile(new URL('../rules/application-questions/release.json', import.meta.url), 'utf8'));
+const sourcePack = JSON.parse(await readFile(new URL('../../../config/jurisdiction-snap-sources.json', import.meta.url), 'utf8'));
+const release = JSON.parse(await readFile(new URL('../../../rules/application-questions/release.json', import.meta.url), 'utf8'));
 const releaseQuestion = (variableKey) => release.questions.find((item) => item.variableKey === variableKey);
 const app = await startTestServer({ signedIn: false, multiAgency: true, neutralEntry: true, jurisdictionIncomeSources: sourcePack });
 const agencyOrigin = new URL(app.baseUrl);

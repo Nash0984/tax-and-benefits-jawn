@@ -55,8 +55,9 @@ corruption; preserve recoverable history.
 * Follow local formatting; `.editorconfig` supplies defaults for new files.
   Do not mass-reformat unrelated files.
 * Run focused tests for a small change; run `npm test` and `npm run build` for
-  broad application changes. Exercise changed user journeys with the relevant
-  `scripts/check-*-browser.js` checks. Hygiene checks do not replace those tests.
+  broad application changes. `npm test` includes the isolated browser workflows
+  when Chromium is available; `npm run test:browser` requires Chromium and runs
+  those workflows directly. Hygiene checks do not replace those tests.
 * `npm run test:coverage` runs the suite with Node's built-in coverage and writes
   the ignored `lcov.info`. No CI job uploads coverage at present; GitHub Actions
   (`.github/workflows/standards.yml`) is the only CI service for this repository.

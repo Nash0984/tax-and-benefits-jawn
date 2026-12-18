@@ -275,7 +275,7 @@ details.disclosure form { padding: 0 16px 16px; display: flex; flex-direction: c
 .footnote { font-size: 14px; color: var(--ink-soft); }
 
 /* Applicant page */
-.applicant { width: 100%; max-width: 680px; margin: 0 auto; padding: 38px 24px 54px; display: flex; flex-direction: column; gap: 20px; }
+.applicant { width: 100%; max-width: 680px; margin: 0 auto; padding: 38px 24px 54px; display: flex; flex-direction: column; gap: 20px; overflow-wrap: break-word; }
 .applicant h1[tabindex="-1"]:focus-visible { outline-width: 2px; outline-offset: 4px; border-radius: 3px; }
 .applicant form { display: flex; flex-direction: column; gap: 18px; }
 .progress { display: flex; gap: 4px; }
@@ -285,6 +285,7 @@ details.disclosure form { padding: 0 16px 16px; display: flex; flex-direction: c
 .choice {
   display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 8px; cursor: pointer; border: 2px solid var(--line-strong); background: var(--paper);
 }
+.choice > span { min-width: 0; }
 .choice:hover { border-color: var(--primary); }
 .choice:has(input:checked) { border-color: var(--primary); background: var(--primary-tint); }
 .choice input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--primary); flex: none; }

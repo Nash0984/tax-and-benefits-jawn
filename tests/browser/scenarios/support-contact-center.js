@@ -5,8 +5,8 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startTestServer, TEST_PASSWORD } from '../tests/helpers/startTestServer.js';
-import { chromiumPath } from './browser/chromiumPath.js';
+import { startTestServer, TEST_PASSWORD } from '../../helpers/startTestServer.js';
+import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
 
 const app = await startTestServer({ signedIn: false, clock: () => new Date('2026-11-10T12:00:00.000Z') });
 const profile = await mkdtemp(join(tmpdir(), 'support-contact-center-'));

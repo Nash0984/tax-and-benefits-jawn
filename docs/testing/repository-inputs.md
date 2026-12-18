@@ -12,11 +12,10 @@ lockfile, build/import scripts, licenses, contributor guidance and durable
 project-memory topics belong in Git. Imported rule data must retain its source
 revision and hashes; sibling source remains in its own authorized repository.
 
-The maintained partner-evaluation browser check is
-`node scripts/check-partner-evaluations-browser.js`. It uses temporary synthetic
-stores, the test authentication boundary and installed Chromium, not live Clerk
-or real household data. It checks real Z3 proof display, exclusion of pending
-evidence, human approval, stale-result handling and responsive layouts.
+The partner-evaluation browser workflow is part of `npm run test:browser`. It uses
+temporary test stores, the test authentication boundary and installed Chromium,
+not live Clerk or real household data. It checks Z3 proof display, exclusion of
+pending evidence, human approval, stale-result handling and responsive layouts.
 
 ## Keep out of Git
 

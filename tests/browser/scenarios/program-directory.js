@@ -5,10 +5,10 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startTestServer } from '../tests/helpers/startTestServer.js';
-import { chromiumPath } from './browser/chromiumPath.js';
+import { startTestServer } from '../../helpers/startTestServer.js';
+import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
 
-const sourcePack = JSON.parse(await readFile(new URL('../config/jurisdiction-snap-sources.json', import.meta.url), 'utf8'));
+const sourcePack = JSON.parse(await readFile(new URL('../../../config/jurisdiction-snap-sources.json', import.meta.url), 'utf8'));
 const app = await startTestServer({ signedIn: false, multiAgency: true, neutralEntry: true, jurisdictionIncomeSources: sourcePack });
 const profile = await mkdtemp(join(tmpdir(), 'program-directory-browser-'));
 const browser = spawn(chromiumPath(), [

@@ -1,4 +1,4 @@
-// Optional browser regression: node scripts/check-staff-management-browser.js
+// Browser workflow scenario; run through npm run test:browser.
 // Uses isolated in-memory synthetic stores only. Local password authentication in this
 // test-only gateway supplies the verified-identity boundary to the Clerk-mode router.
 // This exercises the real UI, roles, persistence and one-time email invitations, NOT Clerk sign-in.
@@ -10,9 +10,9 @@ import { mkdtemp, readFile, rm, mkdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { startTestServer, TEST_PASSWORD } from '../tests/helpers/startTestServer.js';
-import { appendAudit } from '../src/audit/auditLog.js';
-import { chromiumPath } from './browser/chromiumPath.js';
+import { startTestServer, TEST_PASSWORD } from '../../helpers/startTestServer.js';
+import { appendAudit } from '../../../src/audit/auditLog.js';
+import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
 
 const app = await startTestServer({ signedIn: false, staffAuthMode: 'clerk', clock: () => new Date() });
 app.staff.assignOwner('tester', 'synthetic browser fixture');

@@ -1006,8 +1006,7 @@ export function createServer({
     }] : registry.configuredWithoutManager.length ? [{
       id: 'agency-owners',
       title: `${registry.configuredWithoutManager.length} of ${registry.configuredAgencyServiceCount} registered agency services have no manager yet`,
-      detail: 'An agency manager signs staff in and runs that agency. Until one is set up, nobody can use that agency.',
-      command: 'node scripts/staff-admin.js setup-owner --agency <agency ID>',
+      detail: 'The platform console cannot provision agency managers. Connect the supported agency provisioning workflow before enabling staff access.',
       agencies: registry.configuredWithoutManager,
     }] : [];
     return { status: 200, body: { asOf: today, checks, nextSteps } };
@@ -1105,7 +1104,7 @@ export function createServer({
     return { status: 200, body: { user: result.user }, headers: { 'set-cookie': sessionCookie(result.token, Math.floor(ABSOLUTE_TIMEOUT_MS / 1000)) } };
   });
   publicRoute('POST', '/api/auth/setup-owner', async (_match, request) => {
-    if (staffAuthMode === 'clerk') throw new AppError(410, 'use_clerk', 'Sign in with Clerk, then use agency owner setup.');
+    if (staffAuthMode === 'clerk') throw new AppError(410, 'use_clerk', 'Agency owner setup is not available through this endpoint.');
     limitRequest(signIns, request);
     const input = await readJson(request);
     const { user } = staffAuth.completeOwnerSetup(input);
