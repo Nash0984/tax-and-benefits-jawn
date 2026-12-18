@@ -1,6 +1,7 @@
 import { getHomeBrandTitle } from './homeBranding.js';
 import { safeAgencyDestination } from './navigationDestinations.js';
 import { initializeEntryContinuation } from './entryContinuation.js';
+import { initializeHomeFinder } from './homeFinder.js';
 
 const form = document.getElementById('agency-route-form');
 const agencyChoice = document.getElementById('agency-choice');
@@ -171,24 +172,12 @@ function renderAgencies(entry) {
     element.hidden = !hasAvailableAgency;
   });
   if (!available.length) {
-    const agencyUnavailableCopy = agencies.length
-      ? 'Agency-specific services are not available from this address.'
-      : 'Agency-specific services are not available because no agency is configured.';
-    heroEyebrow.textContent = 'Public program directory';
-    heroTitle.querySelector('em').textContent = 'Explore programs.';
-    heroLede.textContent = `Browse public program listings and local service information. ${agencyUnavailableCopy}`;
-    residentSectionHeading.querySelector('h2').textContent = 'Browse programs and local services.';
-    residentSectionHeading.querySelector('p:last-child').textContent = `The public directory is available. ${agencyUnavailableCopy}`;
     agencyRouteTitle.textContent = entry.agencies?.length
       ? 'No agency website is available here.'
       : 'No agency is set up yet.';
     routeStatus.textContent = entry.agencies?.length
-      ? 'Configured agencies do not have an available website from this address. You can still browse public program listings.'
-      : 'No agency is set up yet. You can still browse public program listings.';
-    document.querySelector('meta[name="description"]')?.setAttribute(
-      'content',
-      'Browse public benefits and local service information. Agency-specific services are not available from this address.',
-    );
+      ? 'Configured agencies do not have an available website from this address. You can still use the guided finder and program directory.'
+      : 'No agency is set up yet. You can still use the guided finder and program directory.';
   } else {
     routeStatus.textContent = 'Choose the agency that provided your access details. Its website opens in this tab.';
   }
@@ -235,9 +224,11 @@ async function initialize() {
     });
     const current = Array.isArray(entry.agencies)
       ? entry.agencies.find((agency) => agency.agencyId === entry.currentAgencyId) : null;
-    if (current?.stateCode && /^[A-Z]{2}$/.test(current.stateCode)) {
-      jurisdictionContext.textContent = `Agency context: ${current.stateCode}. Browse all jurisdictions or select a location in the public directory.`;
+    const defaultState = current?.stateCode && /^[A-Z]{2}$/.test(current.stateCode) ? current.stateCode : '';
+    if (defaultState) {
+      jurisdictionContext.textContent = `Agency context: ${defaultState}. Check published rules below or switch states at any time.`;
     }
+    void initializeHomeFinder({ defaultStateCode: defaultState });
     renderAgencies(entry);
     void initializeEntryContinuation(entry).catch(() => {
       const status = document.getElementById('entry-continuation-status');

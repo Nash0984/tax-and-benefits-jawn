@@ -68,6 +68,7 @@ import { createCommunicationProviderStatus } from '../messaging/communicationPro
 import { contactCenterProviderReport } from '../messaging/contactCenterProviderCatalog.js';
 import { createSupportWorkspace } from '../support/supportWorkspace.js';
 import { getProgramCatalog } from '../programs/programCatalog.js';
+import { getFinderOptions, screenEligibility } from '../programs/eligibilityFinder.js';
 import { createAiProviderRegistry } from '../ai/providerRegistry.js';
 import { createAiProviderSettings } from '../ai/providerSettings.js';
 import { createIncomeExtractionService } from '../ai/incomeExtraction.js';
@@ -817,6 +818,14 @@ export function createServer({
   publicRoute('GET', '/api/programs', async () => ({
     status: 200,
     body: getProgramCatalog(),
+  }));
+  publicRoute('GET', '/api/finder/options', async () => ({
+    status: 200,
+    body: getFinderOptions({ jurisdictionIncomeSources }),
+  }));
+  publicRoute('POST', '/api/finder/screen', async (_match, request) => ({
+    status: 200,
+    body: screenEligibility(await readJson(request), { jurisdictionIncomeSources }),
   }));
 
   registerApplicantRoutes({
@@ -1568,6 +1577,8 @@ export function createServer({
           || pathname === '/api/entry/signout' || pathname.startsWith('/api/platform/')
           // Global catalog metadata is public. Never widen this to other APIs.
           || (request.method === 'GET' && pathname === '/api/programs')
+          || (request.method === 'GET' && pathname === '/api/finder/options')
+          || (request.method === 'POST' && pathname === '/api/finder/screen')
           || (request.method === 'GET' && /^\/api\/agency-services\/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(pathname))
           || (request.method === 'GET' && /^\/api\/agency-services\/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\/interviews\/[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(pathname))
           || (request.method === 'GET' && /^\/api\/interviews\/[A-Za-z0-9][A-Za-z0-9_-]{0,31}(?:\/[A-Za-z0-9][A-Za-z0-9._-]{0,79})?$/.test(pathname))

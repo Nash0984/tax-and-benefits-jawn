@@ -46,21 +46,57 @@
     </section>
 
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-inner">
+      <div class="hero-inner hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" id="hero-eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> Public benefits and local support</p>
-          <h1 id="hero-title">Find help<br><em>in your community.</em></h1>
-          <p class="hero-lede" id="hero-lede">Explore benefits and services available where you live. Compare public program information and follow the official next step for the service you need.</p>
+          <p class="eyebrow" id="hero-eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> Guided benefits &amp; tax finder</p>
+          <h1 id="hero-title">See what help<br><em>fits your household.</em></h1>
+          <p class="hero-lede" id="hero-lede">Answer a few quick questions to check published state income limits, see matching benefit and tax programs, and get direct official next steps — no account required.</p>
           <div class="hero-actions">
-            <a class="action-primary" href="/programs/">Explore the program directory <span aria-hidden="true">→</span></a>
+            <a class="action-secondary" href="/programs/">Browse full program directory <span aria-hidden="true">→</span></a>
             <a class="action-secondary" href="/resident" data-requires-agency hidden>Return to your resident account <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero-note"><span class="note-symbol" aria-hidden="true">i</span> Start with public listings. You do not need an account to browse.</p>
+          <p class="hero-note"><span class="note-symbol" aria-hidden="true">i</span> Nothing you enter here is saved or sent to an agency.</p>
           <p class="jurisdiction-context" id="jurisdiction-context" role="status" aria-live="polite">
-            No service area is selected. Browse the directory across locations, or filter by where you live.
+            Checks real published state income tables and program rules.
           </p>
         </div>
+
+        <section class="finder-card" aria-labelledby="finder-heading">
+          <h2 id="finder-heading">Start a quick check</h2>
+          <p class="finder-card-sub">Takes under a minute. Uses published rules for your state.</p>
+          <form id="eligibility-finder-form" class="finder-form" novalidate>
+            <div class="filter-field">
+              <label for="finder-state">State or jurisdiction</label>
+              <select class="usa-select" id="finder-state" name="stateCode" required>
+                <option value="">Loading states…</option>
+              </select>
+            </div>
+            <div class="finder-row">
+              <div class="filter-field">
+                <label for="finder-household-size">People in household</label>
+                <input class="usa-input" id="finder-household-size" name="householdSize" type="number" min="1" max="20" step="1" value="2" required>
+              </div>
+              <div class="filter-field">
+                <label for="finder-monthly-income">Gross monthly income ($)</label>
+                <input class="usa-input" id="finder-monthly-income" name="grossMonthlyIncome" type="number" min="0" max="1000000" step="1" value="2800" required>
+              </div>
+            </div>
+            <fieldset class="finder-checks">
+              <legend>Household situation (optional)</legend>
+              <label class="finder-check"><input type="checkbox" id="finder-child-under-5"> <span>Child under 5 or pregnant</span></label>
+              <label class="finder-check"><input type="checkbox" id="finder-older-disability"> <span>Age 60+ or living with a disability</span></label>
+              <label class="finder-check"><input type="checkbox" id="finder-not-employed"> <span>Currently not employed</span></label>
+              <label class="finder-check"><input type="checkbox" id="finder-housing" checked> <span>Rent or own your home</span></label>
+            </fieldset>
+            <p class="finder-error" id="finder-error" role="alert" hidden></p>
+            <button class="action-primary finder-submit" id="finder-submit" type="submit">Check matching programs →</button>
+          </form>
+        </section>
       </div>
+    </section>
+
+    <section class="finder-results" id="finder-results" aria-live="polite" hidden>
+      <div class="finder-results-inner" id="finder-results-body"></div>
     </section>
 
     <section class="start-section" id="service-map" aria-labelledby="start-title">
