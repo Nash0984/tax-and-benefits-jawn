@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { isLoopbackHostname, normalizeHostHeader } from './agencyRouter.js';
 import { authContentSecurityPolicy } from './authSecurity.js';
 import { createOidcClient, parseCookies, sealCookieValue, unsealCookieValue } from './oidcTokenVerifier.js';
+import { trimTrailingSlashes } from './trimTrailingSlashes.js';
 
 const SESSION_COOKIE = 'jawn_oidc_session';
 const TX_COOKIE = 'jawn_oidc_tx';
@@ -42,7 +43,7 @@ function safeReturnTo(value) {
 }
 
 function requestOrigin(req, configuredBaseUrl) {
-  if (configuredBaseUrl) return String(configuredBaseUrl).replace(/\/+$/, '');
+  if (configuredBaseUrl) return trimTrailingSlashes(configuredBaseUrl);
   const host = req.headers.host || 'localhost';
   const hostname = normalizeHostHeader(host);
   const proto = isLoopbackHostname(hostname) ? 'http' : 'https';
