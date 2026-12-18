@@ -48,7 +48,7 @@
     {
       "id": "toml",
       "extensions": [".toml"],
-      "paths": [".replit"],
+      "paths": [],
       "validator": "toml",
       "format": "TOML syntax; generated platform metadata is changed by its generator."
     },
@@ -83,6 +83,12 @@
       "format": "Validate JPEG start marker and frame dimensions; this does not decode image pixels or assess visual accessibility."
     },
     {
+      "id": "sonar-properties",
+      "paths": ["sonar-project.properties"],
+      "validator": "text",
+      "format": "SonarCloud analysis properties; review keys against the SonarCloud documentation."
+    },
+    {
       "id": "editorconfig",
       "paths": [".editorconfig"],
       "validator": "text",
@@ -96,7 +102,7 @@
     },
     {
       "id": "ignore",
-      "paths": [".gitignore", ".replitignore"],
+      "paths": [".gitignore"],
       "validator": "text",
       "format": "Line-oriented ignore patterns; review path effects with repo:check. No automatic whitespace rewriting."
     },
@@ -217,15 +223,13 @@
       "paths": [
         ".editorconfig",
         ".gitignore",
-        ".replit",
-        ".replitignore",
         ".prettierrc.json",
         ".npmrc",
+        "sonar-project.properties",
         "AGENTS.md",
         "CLAUDE.md",
         "CONTRIBUTING.md",
         "README.md",
-        "replit.md",
         "package.json",
         "agency-options.json",
         "LICENSE",

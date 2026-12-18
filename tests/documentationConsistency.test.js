@@ -20,7 +20,7 @@ test('repository map entry points exist and match package commands', () => {
 });
 
 test('current entry points do not repeat known obsolete platform assertions', () => {
-  for (const path of ['README.md', 'replit.md', 'CLAUDE.md', 'docs/ai-provider-routing.md', 'docs/engineering/knowledge-sources.md']) {
+  for (const path of ['README.md', 'docs/development-setup.md', 'CLAUDE.md', 'docs/ai-provider-routing.md', 'docs/engineering/knowledge-sources.md']) {
     const content = read(path);
     assert.doesNotMatch(content, /no third-party packages|13 direct packages|currently has no model execution|configuration infrastructure only|registers no AI provider adapters/i, path);
     assert.doesNotMatch(content, /localhost.{0,50}(?:is the .synthetic-demo. agency|use the default synthetic agency)/i, path);

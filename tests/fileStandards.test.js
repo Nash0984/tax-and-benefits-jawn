@@ -23,7 +23,7 @@ test('policy requires responsibility, validation and explicit formatting rationa
 test('hidden, historical and generated files retain explicit accountability', () => {
   assert.equal(classify('.jules/bolt.md', policy).purpose.id, 'historical-agent-evidence');
   assert.equal(classify('package-lock.json', policy).purpose.id, 'dependency-lock');
-  assert.equal(classify('.replit', policy).type.id, 'toml');
+  assert.equal(classify('config/example.toml', policy).type.id, 'toml');
   assert.equal(
     classify('src/platform/migrations/0004_example.sql', policy).purpose.id,
     'database-migrations',
@@ -60,7 +60,7 @@ test('validators reject malformed structured content and merge conflicts', async
   for (const [path, content] of [
     ['src/example.js', 'export const x = ;'],
     ['rules/example.json', '{"x":}'],
-    ['.replit', '[broken'],
+    ['config/example.toml', '[broken'],
     ['src/example.csv', 'a,b\none,two,three\n'],
     ['src/example.csv', 'a,a\none,two\n'],
     ['scripts/example.sh', 'if then'],
@@ -86,7 +86,7 @@ test('Git inventory includes hidden tracked files, rejects unknowns and never re
   mkdirSync(join(root, 'config'));
   writeFileSync(join(root, 'config/file-standards.json'), JSON.stringify(policy));
   writeFileSync(join(root, '.prettierrc.json'), `${JSON.stringify(options, null, 2)}\n`);
-  writeFileSync(join(root, '.replit'), 'modules = []\n');
+  writeFileSync(join(root, 'config/example.toml'), 'modules = []\n');
   writeFileSync(join(root, 'unexplained.json'), '{}\n');
   mkdirSync(join(root, 'src'));
   writeFileSync(join(root, 'src/deleted.js'), 'export const deleted = true;\n');
@@ -95,7 +95,7 @@ test('Git inventory includes hidden tracked files, rejects unknowns and never re
   writeFileSync(join(root, 'untracked-secret.txt'), 'synthetic-not-for-inventory');
   const report = await inspectFiles(root);
   assert.equal(report.total, 4);
-  assert.ok(report.files.some((file) => file.path === '.replit'));
+  assert.ok(report.files.some((file) => file.path === 'config/example.toml'));
   assert.ok(report.files.find((file) => file.path === 'unexplained.json').errors.length);
   assert.ok(!report.files.some((file) => file.path === 'src/deleted.js'));
   assert.ok(report.files.every((file) => !file.path.includes('untracked')));

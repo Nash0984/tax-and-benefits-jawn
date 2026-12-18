@@ -1,11 +1,23 @@
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir, userInfo } from 'node:os';
 import { join } from 'node:path';
 
+// Debian and Ubuntu packages install initdb under /usr/lib/postgresql/<version>/bin
+// without adding it to PATH. Append the newest installed version so a plain
+// `npm test` works there.
+function packagedPostgresBin() {
+  const base = '/usr/lib/postgresql';
+  if (!existsSync(base)) return null;
+  const versions = readdirSync(base).filter((name) => /^\d+$/.test(name)).sort((a, b) => Number(b) - Number(a));
+  const found = versions.map((name) => join(base, name, 'bin')).find((dir) => existsSync(join(dir, 'initdb')));
+  return found ?? null;
+}
+const packagedBin = packagedPostgresBin();
+
 const baseEnvironment = {
-  PATH: process.env.PATH,
+  PATH: packagedBin ? `${process.env.PATH}:${packagedBin}` : process.env.PATH,
   HOME: process.env.HOME,
   LANG: 'C',
   LC_ALL: 'C',

@@ -6,7 +6,7 @@ It runs with Node.js and the dependencies declared in `package.json` and locked 
 
 ## Run it
 
-You need Node 22.13 or newer. On Replit, click **Run** to start the existing app preview. For local use, check `node --version` and run:
+You need Node 22.13 or newer. Check `node --version` and run:
 
 ```
 npm ci
@@ -37,7 +37,7 @@ The public program directory is available without an agency account. Agency case
 - `src/income/employerRecordSource.js` is where a real income data source plugs in. It reads `sample/employer-records.json` today.
 - `public/` holds the static pages and browser entry points.
 - Agency host routing and branding configuration are separate from service provisioning; configured hostnames alone do not enable an agency workflow.
-- The platform-control store uses PostgreSQL. Agency data services are not configured in the current startup; see `replit.md` for the current boundary.
+- The platform-control store uses PostgreSQL. Agency data services are not configured in the current startup; see `docs/development-setup.md` for the current boundary.
 
 ## What the calculation covers
 

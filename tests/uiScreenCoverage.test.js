@@ -32,7 +32,7 @@ test('public, applicant, partner, staff, platform administrator, owner and auth 
   }
 });
 test('every explicitly mounted React auth route is represented', () => {
-  const source = readFileSync(join(root, 'frontend/staffAuth.jsx'), 'utf8');
+  const source = readFileSync(join(root, 'frontend/oidcAuth.jsx'), 'utf8');
   for (const match of source.matchAll(/<Route path="([^"]+)"/g)) {
     const path = match[1].replace(/\/\*\?$/, '') || '/';
     const covered = path === '/'

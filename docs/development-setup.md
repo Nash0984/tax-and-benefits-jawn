@@ -1,8 +1,8 @@
-# Running on Replit
+# Development setup
 
-Agency case, staff, consent, and partner stores use the imported Node.js/SQLite implementation. The platform-control store, including platform ownership, registry, rule references, and audit events, uses PostgreSQL through Neon. Staff identity is managed by Replit-provisioned Clerk, using an Express gateway and a small React authentication bundle built with esbuild. Node.js 22.13 or newer is required. Install the locked packages with `npm ci`; `npm start` builds the staff authentication bundle before starting the server.
+Agency case, staff, consent, and partner stores use the imported Node.js/SQLite implementation. The platform-control store, including platform ownership, registry, rule references, and audit events, uses PostgreSQL through Neon. Staff identity is managed by Clerk, using an Express gateway and a small React authentication bundle built with esbuild. Node.js 22.13 or newer is required. Install the locked packages with `npm ci`; `npm start` builds the staff authentication bundle before starting the server.
 
-Keep app runtime dependencies portable; do not add Replit-only packages to application code. When an integration has no portable application SDK, prefer its standard server-side API and keep credentials in Replit Secrets.
+Keep app runtime dependencies portable; do not add host-specific packages to application code. When an integration has no portable application SDK, prefer its standard server-side API and keep credentials in the deployment environment's secret store, never in source.
 
 ## Required engineering practice for agents
 
@@ -20,7 +20,7 @@ Keep app runtime dependencies portable; do not add Replit-only packages to appli
 - Keep synthetic handoffs and adapter tests clearly distinct from live authority integrations. Do not describe a directory link or local simulation as an official application submission.
 - Run `npm test` and `npm run build` after code changes. `npm test` includes browser workflows when Chromium is available; run `npm run test:browser` to require Chromium for UI or auth work. For release work, follow `review-before-shipping`, `security-scan`, and `check-dependency-licenses`; if a review subagent is unavailable, perform the review directly.
 
-Click Run to start the `Start application` workflow, which runs `HOST=0.0.0.0 PORT=5000 npm start`.
+Start the app with `HOST=127.0.0.1 PORT=3000 npm start`. The test script finds PostgreSQL's `initdb` on PATH or under `/usr/lib/postgresql/<version>/bin`, and refuses to run as root, so use a non-root user.
 
 ## Pages
 
@@ -95,13 +95,13 @@ Run `node --test tests/workspaceEntry.test.js` for host-based agency entry and i
 
 Use fictional data only. The account-free application flow records local cases for agency staff review; it does not submit to a public authority. Existing applicant case access and requested SNAP income-evidence routes require an application number or person ID and a one-time code issued by staff after identity verification. Codes and sessions are agency-scoped and separate from staff and consent sessions. Do not enter real household, income, health, or identity information.
 
-Only explicitly configured agency hostnames, loopback aliases, and the runtime-provided `REPLIT_DEV_DOMAIN` are accepted as request hosts. Cross-origin writes remain blocked. Clerk verifies staff sessions; the selected agency database supplies agency staff roles, active status, and ownership. A platform owner is a separate identity checked against the platform owner roster. Selecting an agency adds only the requested casework scope; it does not create or alter an agency staff account. Platform-owner casework requires a selected agency and records each request in both audit logs. Public, applicant, person, and partner requests remain agency-scoped. Caller-supplied identity headers or Clerk profile metadata cannot grant access. The static staff pages keep the Clerk browser SDK loaded to refresh its session cookie. Replit preview framing is allowed only in development. If cookies are blocked in the embedded preview, open the preview in a separate browser tab.
+Only explicitly configured agency hostnames, loopback aliases, and an optional `REPLIT_DEV_DOMAIN` preview host are accepted as request hosts. Cross-origin writes remain blocked. Clerk verifies staff sessions; the selected agency database supplies agency staff roles, active status, and ownership. A platform owner is a separate identity checked against the platform owner roster. Selecting an agency adds only the requested casework scope; it does not create or alter an agency staff account. Platform-owner casework requires a selected agency and records each request in both audit logs. Public, applicant, person, and partner requests remain agency-scoped. Caller-supplied identity headers or Clerk profile metadata cannot grant access. The static staff pages keep the Clerk browser SDK loaded to refresh its session cookie. Replit preview framing is allowed only in development. If cookies are blocked in the embedded preview, open the preview in a separate browser tab.
 
 Clerk's managed environment supplies its secret and publishable keys; never copy or print them. The frontend receives only the publishable key. Clerk handles staff account identity data; household, income, medical, and document records are never sent to Clerk. The existing `SESSION_SECRET` is not used. The canonical Clerk proxy is mounted before routes and streams raw request bodies. Development and production Clerk users are separate; do not copy development identity IDs or grants into production. Production owner provisioning must be configured and verified in that target environment before any live rollout. Nothing is automatically published.
 
 ## Post-merge setup
 
-`.replit` points to `scripts/post-merge.sh`. The hook installs locked packages, builds the staff UI, and runs the test suite against a temporary loopback PostgreSQL cluster before workflow reconciliation. Generated `public/auth-build/` files are excluded from source; `npm start` regenerates them. The hook never resets, reseeds, moves, or relocates agency stores. One central initializer applies the current platform schema; agency services initialize their own stores.
+The Replit post-merge hook was removed when development moved off Replit. After a merge, run `npm ci`, `npm run build` and `npm test`; GitHub Actions `.github/workflows/standards.yml` runs the same checks. Generated `public/auth-build/` files are excluded from source; `npm start` regenerates them. Setup never resets, reseeds, moves, or relocates agency stores. One central initializer applies the current platform schema; agency services initialize their own stores.
 
 See `docs/agency-isolation.md` for the storage and identity boundary and checks required before any production data or live integration is used. `docs/agency-tenancy.md` describes routing and current agency-service boundaries. Local stores and automated checks use fictional records only. The application does not submit public applications or partner evidence to an authority unless an explicitly approved integration is configured. Do not enter real personal information.
 
@@ -122,7 +122,7 @@ does not establish a live connection or a verified provider call; see `docs/ai-p
 
 ## Checks
 
-Run `npm test` for the complete Node test suite. Local use outside Replit remains `npm start` on loopback port 3000.
+Run `npm test` for the complete Node test suite. Local use is `npm start` on loopback port 3000.
 
 The standard Node test suite includes isolated browser workflows when Chromium is available. Run `npm run test:browser` to require Chromium and run the browser workflows, including staff management, the program directory, applications, policy, partner, platform-owner, and support journeys. These checks use isolated test data; they do not verify live Clerk sign-in. Screenshots, when produced, are written under ignored `generated-artifacts/`.
 
