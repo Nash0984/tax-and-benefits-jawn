@@ -1,4 +1,5 @@
 import { createHmac, createPublicKey, timingSafeEqual, verify as cryptoVerify } from 'node:crypto';
+import { trimTrailingSlashes } from './trimTrailingSlashes.js';
 
 const ALG_MAP = Object.freeze({
   RS256: { digest: 'RSA-SHA256' },
@@ -81,7 +82,7 @@ export function createOidcClient({
   fetchImpl = globalThis.fetch,
   cacheTtlMs = 5 * 60 * 1000,
 }) {
-  const normalizedIssuer = String(issuerUrl || '').replace(/\/+$/, '');
+  const normalizedIssuer = trimTrailingSlashes(issuerUrl);
   if (!normalizedIssuer) throw new Error('OIDC_ISSUER_URL is required for OIDC authentication.');
   if (!clientId) throw new Error('OIDC_CLIENT_ID is required for OIDC authentication.');
 
@@ -154,8 +155,8 @@ export function createOidcClient({
     if (!verified) throw new Error('ID token signature verification failed.');
 
     const claims = JSON.parse(fromBase64Url(rawPayload).toString('utf8'));
-    const expectedIssuer = String(doc.issuer || normalizedIssuer).replace(/\/+$/, '');
-    const actualIssuer = String(claims.iss || '').replace(/\/+$/, '');
+    const expectedIssuer = trimTrailingSlashes(doc.issuer || normalizedIssuer);
+    const actualIssuer = trimTrailingSlashes(claims.iss);
     if (actualIssuer !== expectedIssuer) throw new Error('ID token issuer mismatch.');
 
     const audList = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
