@@ -122,7 +122,7 @@ does not establish a live connection or a verified provider call; see `docs/ai-p
 
 ## Checks
 
-Run `npm test` for the complete Node test suite. Local use is `npm start` on loopback port 3000.
+Run `npm test` for the complete Node test suite. The script builds the generated USWDS and staff sign-in bundles first, because the browser workflows need them on a clean checkout. It runs test files one at a time (`--test-concurrency=1`) because the browser workflows fail on page timing under CPU contention; pass `-- --test-concurrency=N` to change it. Local use is `npm start` on loopback port 3000.
 
 The standard Node test suite includes isolated browser workflows when Chromium is available. Run `npm run test:browser` to require Chromium and run the browser workflows, including staff management, the program directory, applications, policy, partner, platform-owner, and support journeys. These checks use isolated test data; they do not verify live Clerk sign-in. Screenshots, when produced, are written under ignored `generated-artifacts/`.
 
