@@ -122,7 +122,13 @@ try {
 
   const testUrl = new URL(`postgresql://${encodeURIComponent(databaseUser)}@127.0.0.1:${port}/postgres`);
   testUrl.searchParams.set('sslmode', 'disable');
-  testProcess = spawn(process.execPath, ['--test', ...nodeTestArguments], {
+  // The browser workflows time out and fail stylesheet checks when several test
+  // files compete for CPU: the full suite gave 6 failures at the default
+  // concurrency, 1 at 2 and none at 1 on a 4 CPU host, and GitHub Actions showed
+  // the same 6. Run files one at a time unless the caller picks a value.
+  const concurrencyChosen = nodeTestArguments.some((argument) => argument.startsWith('--test-concurrency'));
+  const concurrencyArguments = concurrencyChosen ? [] : ['--test-concurrency=1'];
+  testProcess = spawn(process.execPath, ['--test', ...concurrencyArguments, ...nodeTestArguments], {
     env: {
       ...process.env,
       TEST_DATABASE_URL: testUrl.toString(),
