@@ -19,7 +19,7 @@ Then open:
 - Program directory: http://localhost:3000/programs/
 - Agency workflows require an explicitly provisioned agency service. This checkout currently starts with no agency services configured.
 
-`localhost` and preview hosts are neutral entry points, not implicit agency selections. Startup opens the PostgreSQL platform-control store and does not create agency SQLite databases or upload folders. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `replit.md` for current setup boundaries.
+`localhost` and preview hosts are neutral entry points, not implicit agency selections. Startup opens the PostgreSQL platform-control store and does not create agency SQLite databases or upload folders. To use another port, set `PORT` (for example `PORT=3100 npm start`). See `docs/development-setup.md` for current setup boundaries.
 
 Agency staff routes, resident case access, and applications require an agency service. None is configured in this checkout, so do not enter real household or income information.
 
