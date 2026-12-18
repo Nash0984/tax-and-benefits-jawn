@@ -1,6 +1,8 @@
 # Installed shared rule material and evaluator
 
-The pinned `Nash0984/benefit-and-tax-rules` source release is installed under
+The pinned `Nash0984/rules-jawn` source release (the repository was named
+`Nash0984/benefit-and-tax-rules` when this release was imported, and the lock keeps that
+name) is installed under
 `rules/shared/`, together with four Pennsylvania records compiled locally from
 official state sources. `release-lock.json` identifies the pinned upstream
 revision and the hash of the complete local manifest; the manifest identifies
