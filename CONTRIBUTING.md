@@ -60,7 +60,7 @@ corruption; preserve recoverable history.
   those workflows directly. Hygiene checks do not replace those tests.
 * `npm run test:coverage` runs the suite with Node's built-in coverage and writes
   the ignored `lcov.info`. No CI job uploads coverage at present; GitHub Actions
-  (`.github/workflows/standards.yml`) is the only CI service for this repository.
+  (`.github/workflows/standards.yml`) is the only CI service for this repository. It runs only when started by hand from the Actions tab (owner direction, 2026-12-18), so nothing runs on pull requests or pushes.
 * Before a commit, inspect `git diff --check`, the staged diff and new paths for
   secrets or real personal data. Stage only the intended changes. Use a concise,
   imperative commit subject describing the outcome; never commit runtime data,

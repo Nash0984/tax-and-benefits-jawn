@@ -1,8 +1,7 @@
 name: Repository standards
+# Manual only (owner direction, 2026-12-18): start it from the Actions tab.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -20,14 +19,8 @@ jobs:
       - name: Fail on a high or critical vulnerability in a production dependency
         run: npm audit --omit=dev --audit-level=high
       - name: Check reviewed program reference dates before release
-        env:
-          PUSH_BEFORE: ${{ github.event.before }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            prior=$(git rev-parse HEAD^1)
-          else
-            prior=${PUSH_BEFORE:?Missing prior release revision}
-          fi
+          prior=$(git rev-parse HEAD^1)
           git worktree add --detach "$RUNNER_TEMP/program-reference-baseline" "$prior"
           npm run references:check -- "$RUNNER_TEMP/program-reference-baseline"
       - name: Run the full test suite with coverage
