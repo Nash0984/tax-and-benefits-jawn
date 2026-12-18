@@ -4,11 +4,9 @@ FROM node:22-bookworm-slim AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 COPY . .
-ARG VITE_CLERK_PUBLISHABLE_KEY=""
-ENV VITE_CLERK_PUBLISHABLE_KEY=${VITE_CLERK_PUBLISHABLE_KEY}
 RUN npm run build && npm prune --omit=dev
 
 FROM node:22-bookworm-slim AS runtime

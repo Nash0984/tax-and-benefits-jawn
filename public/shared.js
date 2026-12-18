@@ -56,7 +56,19 @@ export class ApiError extends Error {
   }
 }
 
+function safeSameOriginApiPath(path) {
+  if (typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//')) {
+    throw new ApiError(400, 'invalid_request_path', 'Only same-origin application paths are allowed.');
+  }
+  const target = new URL(path, window.location.origin);
+  if (target.origin !== window.location.origin) {
+    throw new ApiError(400, 'invalid_request_path', 'Cross-origin API requests are not allowed.');
+  }
+  return `${target.pathname}${target.search}`;
+}
+
 export async function api(path, { method = 'GET', body, headers = {}, rawBody } = {}) {
+  const safePath = safeSameOriginApiPath(path);
   const init = { method, headers: { ...headers } };
   if (rawBody !== undefined) {
     init.body = rawBody;
@@ -66,7 +78,7 @@ export async function api(path, { method = 'GET', body, headers = {}, rawBody } 
   }
   let response;
   try {
-    response = await fetch(path, init);
+    response = await fetch(safePath, init);
   } catch {
     throw new ApiError(0, 'network', 'Could not reach the tool. Check that it is still running, then try again.');
   }

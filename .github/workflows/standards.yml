@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Fail on a high or critical vulnerability in a production dependency
         run: npm audit --omit=dev --audit-level=high
       - name: Check reviewed program reference dates before release
