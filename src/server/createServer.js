@@ -35,6 +35,7 @@ import { createQcReleaseWorkflow } from '../eligibility/qcReleaseWorkflow.js';
 import { MAXIMUM_DOCUMENT_BYTES } from '../documents/documentStore.js';
 import { registerPlatformMcpRoutes } from './routes/platformMcpRoutes.js';
 import { registerPlatformOwnerAccountRoutes } from './routes/platformOwnerAccountRoutes.js';
+import { registerPasswordPolicyRoutes } from './routes/passwordPolicyRoutes.js';
 import { registerPlatformAgencyRegistryRoutes } from './routes/platformAgencyRegistryRoutes.js';
 import { registerInterviewRoutes } from './routes/interviewRoutes.js';
 import { hasAgencyPack } from '../interviews/agencyPackLoader.js';
@@ -1146,6 +1147,7 @@ export function createServer({
     return { status: 200, body: { signedOut: true }, headers: { 'set-cookie': sessionCookie('', 0) } };
   }, 'passwordChange');
   route('POST', '/api/auth/password', async (_match, request, user) => ({ status: 200, body: staffAuth.changePassword(user, await readJson(request)) }), 'passwordChange');
+  registerPasswordPolicyRoutes({ publicRoute, route, readJson, staffAuth, requirePlatformService, staffAuthMode });
   function assignablePrograms() {
     const runtime = currentRuntime();
     const choices = new Set(runtime.programCases.programCodes());

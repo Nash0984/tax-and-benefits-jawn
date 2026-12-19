@@ -3,6 +3,7 @@ import { createStaffAccessHistory } from './staffAccessHistory.js';
 import { bindStaffCreationForm } from './staffManagementCreateForm.js';
 import { createStaffManagementDirectory } from './staffManagementDirectory.js';
 import { mountStaffInvitationSender } from './staffInvitationSender.js';
+import { mountPasswordPolicySetting } from './passwordPolicySetting.js';
 
 const listRoot = document.getElementById('staff-list');
 const listSummary = document.getElementById('staff-list-summary');
@@ -247,6 +248,7 @@ async function start() {
     showRestrictedAccess('Your agency role is caseworker. Caseworkers can review benefits-verification work, but cannot create staff grants or change staff access. If you need this access, contact your agency admin or owner.');
     return;
   }
+  if (isOwner && session.staffAuthProvider === 'local') void mountPasswordPolicySetting(document.getElementById('staff-password-policy'));
   accessHistory = createStaffAccessHistory(document.getElementById('staff-history'));
   void mountStaffInvitationSender(document.getElementById('staff-invitation-sender'), (ready) => {
     state.invitationSendingEnabled = ready;

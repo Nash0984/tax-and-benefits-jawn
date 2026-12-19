@@ -175,7 +175,7 @@ describe('accounts, temporary passwords and disabling', () => {
     assert.equal((await make({ username: 'Bad Name', displayName: 'X', role: 'caseworker' })).json.error, 'invalid_value');
     assert.equal((await make({ username: 'okname', displayName: 'X', role: 'king' })).json.error, 'invalid_value');
     assert.equal((await make({ username: 'tester', displayName: 'X', role: 'admin' })).json.error, 'user_exists');
-    assert.equal((await make({ username: 'okname2', displayName: 'X', role: 'admin', password: 'tooshort' })).json.error, 'weak_password');
+    assert.equal((await make({ username: 'okname2', displayName: 'X', role: 'admin', password: 'sevenxx' })).json.error, 'weak_password');
   });
 
   test('disabling an account ends its sessions, and the last admin cannot be disabled', async () => {

@@ -5,9 +5,9 @@ import { appendAudit } from '../audit/auditLog.js';
 import { withTransaction } from '../database/openDatabase.js';
 import { AppError } from '../errors.js';
 import { normalizeStaffInviteEmail } from '../messaging/resendStaffInvite.js';
+import { MAXIMUM_PASSWORD_LENGTH, createPasswordPolicy } from './passwordPolicy.js';
 
 export const ROLES = ['caseworker', 'admin'];
-export const MINIMUM_PASSWORD_LENGTH = 12;
 export const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
 export const ABSOLUTE_TIMEOUT_MS = 8 * 60 * 60 * 1000;
 export const MAXIMUM_FAILED_ATTEMPTS = 5;
@@ -42,9 +42,9 @@ export function generatePassword() {
   return Array.from(randomBytes(16), (byte) => alphabet.charAt(byte % alphabet.length)).join('');
 }
 
-function checkNewPassword(password, username) {
-  if (typeof password !== 'string' || password.length < MINIMUM_PASSWORD_LENGTH) throw reject(400, 'weak_password', `The password must be at least ${MINIMUM_PASSWORD_LENGTH} characters.`);
-  if (password.length > 200) throw reject(400, 'weak_password', 'The password is too long.');
+function checkNewPassword(password, username, minimumLength) {
+  if (typeof password !== 'string' || password.length < minimumLength) throw reject(400, 'weak_password', `The password must be at least ${minimumLength} characters.`);
+  if (password.length > MAXIMUM_PASSWORD_LENGTH) throw reject(400, 'weak_password', 'The password is too long.');
   if (password.toLowerCase().includes(username.toLowerCase())) throw reject(400, 'weak_password', 'The password must not contain the username.');
 }
 
@@ -52,6 +52,9 @@ const publicUser = (row) => ({ id: row.id, username: row.username, displayName: 
 
 export function createStaffAuth({ db, clock = () => new Date() }) {
   const now = () => clock().toISOString();
+  const passwordPolicy = createPasswordPolicy({ db, clock });
+  // Read at every check, so a change by the owner applies to the next new or changed password.
+  const checkPasswordRules = (password, username) => checkNewPassword(password, username, passwordPolicy.minimumLength());
   db.prepare('DELETE FROM staff_clerk_links WHERE expires_at <= ?').run(now());
 
   const countUsers = () => db.prepare('SELECT COUNT(*) AS n FROM staff_users').get().n;
@@ -66,7 +69,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     const temporary = password === undefined;
     const chosen = temporary ? generatePassword() : password;
     const mustChangePassword = temporary || requirePasswordChange;
-    if (!temporary) checkNewPassword(chosen, name);
+    if (!temporary) checkPasswordRules(chosen, name);
     const at = now();
     const result = db
       .prepare('INSERT INTO staff_users (username, display_name, role, password_hash, must_change_password, created_at) VALUES (?, ?, ?, ?, ?, ?)')
@@ -125,7 +128,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
         || !setup || setup.expires_at <= now() || sha256(input.code) !== setup.code_hash) {
         throw reject(401, 'invalid_owner_setup', 'The setup code is invalid or expired. Generate a new code in the private Shell.');
       }
-      if (typeof input.password !== 'string') throw reject(400, 'weak_password', 'Choose a password of at least 12 characters.');
+      if (typeof input.password !== 'string') throw reject(400, 'weak_password', `Choose a password of at least ${passwordPolicy.minimumLength()} characters.`);
       const result = insertUser({ username: input.username, displayName: input.displayName, password: input.password, role: 'admin' }, 'owner setup');
       return recordOwner(result.user.id, 'owner setup');
     });
@@ -312,7 +315,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     const row = db.prepare('SELECT * FROM staff_users WHERE username = ?').get(String(username).toLowerCase());
     if (!row) throw reject(404, 'user_not_found', 'No such staff account.');
     const temporary = suppliedPassword === undefined ? generatePassword() : suppliedPassword;
-    if (suppliedPassword !== undefined) checkNewPassword(temporary, row.username);
+    if (suppliedPassword !== undefined) checkPasswordRules(temporary, row.username);
     return withTransaction(db, () => {
       const at = now();
       db.prepare('UPDATE staff_users SET password_hash = ?, must_change_password = 1, failed_attempts = 0, locked_until = NULL WHERE id = ?').run(hashPassword(temporary), row.id);
@@ -378,7 +381,7 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     const row = db.prepare('SELECT * FROM staff_users WHERE id = ?').get(user.id);
     if (!row || row.disabled_at !== null) throw reject(401, 'sign_in_required', 'Sign in to continue.');
     if (typeof currentPassword !== 'string' || !checkPassword(currentPassword.slice(0, 200), row.password_hash)) throw reject(403, 'wrong_password', 'The current password is wrong.');
-    checkNewPassword(newPassword, row.username);
+    checkPasswordRules(newPassword, row.username);
     if (newPassword === currentPassword) throw reject(400, 'weak_password', 'Choose a password you have not used just now.');
     return withTransaction(db, () => {
       const at = now();
@@ -388,5 +391,8 @@ export function createStaffAuth({ db, clock = () => new Date() }) {
     });
   }
 
-  return { countUsers, createUser, createClerkGrant, listUsers, updateUser, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup, userForClerkId, completeClerkOwnerSetup, issueClerkLink, assertClerkLinkTarget, cancelClerkLink, linkClerkAccount };
+  const passwordSettings = () => passwordPolicy.settings();
+  const setPasswordMinimumLength = (value, actor) => passwordPolicy.setMinimumLength(value, actor);
+
+  return { passwordSettings, setPasswordMinimumLength, countUsers, createUser, createClerkGrant, listUsers, updateUser, setDisabled, resetPassword, signIn, userForToken, signOut, changePassword, hasOwner, issueOwnerSetup, assignOwner, completeOwnerSetup, userForClerkId, completeClerkOwnerSetup, issueClerkLink, assertClerkLinkTarget, cancelClerkLink, linkClerkAccount };
 }
