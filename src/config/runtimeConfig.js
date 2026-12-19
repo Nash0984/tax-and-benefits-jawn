@@ -1,5 +1,6 @@
 import { join, resolve } from 'node:path';
 import { normalizeHostHeader } from '../server/agencyRouter.js';
+import { trimSlashes } from '../server/trimTrailingSlashes.js';
 
 const VALID_ENVIRONMENTS = new Set(['development', 'staging', 'production']);
 const VALID_STORAGE_BACKENDS = new Set(['filesystem', 'gcs']);
@@ -107,7 +108,7 @@ export function parseRuntimeConfig(env = process.env, { root = process.cwd() } =
     documentStorage: Object.freeze({
       backend: storageBackend,
       gcsBucket,
-      gcsPrefix: (env.GCS_DOCUMENT_PREFIX?.trim() || 'agencies').replace(/^\/+|\/+$/g, ''),
+      gcsPrefix: trimSlashes(env.GCS_DOCUMENT_PREFIX?.trim() || 'agencies'),
     }),
     secretsConfigured: Object.freeze({
       clerkSecretKey: Boolean(env.CLERK_SECRET_KEY?.trim()),

@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { detectDocumentType, MAXIMUM_DOCUMENT_BYTES } from './documentStore.js';
+import { trimSlashes, trimTrailingSlashes } from '../server/trimTrailingSlashes.js';
 
 const AGENCY_ID_PATTERN = /^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$/;
 const STORED_NAME_PATTERN = /^[0-9a-f]{16}-[0-9a-f]{12}\.(jpg|png|pdf)$/;
@@ -26,7 +27,7 @@ export function buildAgencyDocumentObjectName({ agencyId, storedName, prefix = '
   if (!STORED_NAME_PATTERN.test(storedName)) {
     throw new Error('Invalid stored document name.');
   }
-  const cleanPrefix = String(prefix || 'agencies').replace(/^\/+|\/+$/g, '');
+  const cleanPrefix = trimSlashes(prefix || 'agencies');
   return `${cleanPrefix}/${agencyId}/documents/${storedName}`;
 }
 
@@ -45,7 +46,7 @@ export function createGcsDocumentStore({
     throw new Error('A valid agencyId is required to isolate Cloud Storage objects.');
   }
 
-  const normalizedBaseUrl = apiBaseUrl.replace(/\/+$/, '');
+  const normalizedBaseUrl = trimTrailingSlashes(apiBaseUrl);
 
   async function authorizedFetch(url, options = {}) {
     const token = await getAccessToken();

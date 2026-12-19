@@ -7,3 +7,11 @@ export function trimTrailingSlashes(value) {
   while (end > 0 && text.charCodeAt(end - 1) === 47) end -= 1;
   return end === text.length ? text : text.slice(0, end);
 }
+
+// Remove leading and trailing "/" characters, each in one linear pass.
+export function trimSlashes(value) {
+  const text = trimTrailingSlashes(value);
+  let start = 0;
+  while (start < text.length && text.charCodeAt(start) === 47) start += 1;
+  return start === 0 ? text : text.slice(start);
+}

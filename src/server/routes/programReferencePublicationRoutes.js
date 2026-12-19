@@ -1,6 +1,7 @@
 import { AppError } from '../../errors.js';
 import { programReferencePublication } from '../../rules/programReferencePublication.js';
 import { evidenceHash } from '../../rules/partnerEvaluationSnapshot.js';
+import { isPlainEmail } from '../plainEmail.js';
 
 const platformPath = '/api/platform/reviewed-references';
 const agencyPath = '/api/program-reference-publication';
@@ -97,7 +98,7 @@ export function registerProgramReferencePublicationRoutes({
     const actor = await requirePlatformGrantManager(request);
     const body = await readJson(request);
     if (Object.keys(body).sort().join() !== 'email,label'
-      || typeof body.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) || body.email.length > 254
+      || typeof body.email !== 'string' || !isPlainEmail(body.email) || body.email.length > 254
       || typeof body.label !== 'string' || !/^[^\p{C}@]{3,100}$/u.test(body.label.trim())) {
       throw new AppError(400, 'invalid_policy_publisher', 'Enter the reviewer’s verified sign-in email and a short display label without an email address.');
     }
