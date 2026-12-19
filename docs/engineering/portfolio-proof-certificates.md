@@ -1,6 +1,6 @@
 # Independently checking new portfolio proofs
 
-`jawn_the_younger` evaluated the **Cooperating Proof Calculus (CPC)** for fresh portfolio
+`agency-benefits-and-tax-platform-jawn` evaluated the **Cooperating Proof Calculus (CPC)** for fresh portfolio
 results. [cvc5 1.4.2 produces CPC](https://cvc5.github.io/docs/cvc5-1.4.2/proofs/output_cpc.html).
 [Ethos 0.2.5](https://github.com/cvc5/ethos/blob/ethos-0.2.5/user_manual.md)
 checks the individual proof steps using the release's

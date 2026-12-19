@@ -387,7 +387,7 @@ export const report = {
     codebases: [
       {
         name: "Imported verification app",
-        repository: "Nash0984/jawn_the_younger",
+        repository: "Nash0984/agency-benefits-and-tax-platform-jawn",
         location: "This Replit workspace; app source at the repository root",
         status: "Current Replit workspace source reviewed",
         detail:

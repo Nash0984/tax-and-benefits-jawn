@@ -1,4 +1,6 @@
-# Public-benefits and tax platform
+# agency-benefits-and-tax-platform-jawn
+
+A web platform that a benefits or tax agency runs for one jurisdiction: cited rules for 61 jurisdictions checked by a solver, a public program directory, applications, program cases through renewal and appeal, caseworker and partner workflows, QC corrections and tax assistance referrals. Earlier names: JAWN the Younger (`jawn_the_younger`) and `income-verification-screens`.
 
 A white-label, rules-as-code platform with applicant, caseworker, community-partner and owner workflows. It combines income verification, source-bound program cases, Z3 evaluation, optional audited LLM assistance, human decisions and policy version control. Federal, state and local programs can be presented together while their rules, evidence, consents and decisions remain isolated by agency and program. Tax-related rule checks are not complete tax-return preparation or live filing.
 
@@ -94,13 +96,13 @@ Run it by hand with `npm run mcp`. To use it from Claude Desktop or Claude Code,
   "mcpServers": {
     "cited-rules": {
       "command": "node",
-      "args": ["/path/to/jawn_the_younger/src/mcp/start.js"]
+      "args": ["/path/to/agency-benefits-and-tax-platform-jawn/src/mcp/start.js"]
     }
   }
 }
 ```
 
-In Claude Code the same server can be added with `claude mcp add cited-rules -- node /path/to/jawn_the_younger/src/mcp/start.js`.
+In Claude Code the same server can be added with `claude mcp add cited-rules -- node /path/to/agency-benefits-and-tax-platform-jawn/src/mcp/start.js`.
 
 ## State IEE adapter foundation
 

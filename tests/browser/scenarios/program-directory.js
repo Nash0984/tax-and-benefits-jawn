@@ -67,11 +67,18 @@ try {
     return value.result?.value;
   };
   const wait = async (expression) => {
+    let lastError;
     for (let attempt = 0; attempt < 100; attempt++) {
-      if (await evaluate(expression)) return;
+      // The page can be mid-navigation, with no document body yet, so an
+      // evaluation error is retried until the condition holds or time runs out.
+      try {
+        if (await evaluate(expression)) return;
+      } catch (error) {
+        lastError = error;
+      }
       await delay(50);
     }
-    throw new Error(`UI condition timed out: ${expression}`);
+    throw new Error(`UI condition timed out: ${expression}${lastError ? ` (last error: ${lastError.message})` : ''}`);
   };
   await send('Page.enable');
   await send('Runtime.enable');
@@ -128,6 +135,7 @@ try {
   await wait("document.querySelector('#result-count')?.textContent==='Directory unavailable'");
   assert.equal(await evaluate("document.querySelector('#routing-diagnostics')===null"), true);
   await send('Network.setBlockedURLs', { urls: [] });
+  await wait("document.querySelector('#directory-state button')");
   await evaluate("document.querySelector('#directory-state button').click()");
   await wait("document.querySelectorAll('.program-card').length===27");
   assert.equal(await evaluate("document.querySelectorAll('.family-card').length"), 28);
