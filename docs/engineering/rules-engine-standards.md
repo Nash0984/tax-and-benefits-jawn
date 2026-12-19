@@ -1,12 +1,12 @@
 # Rules engine: architecture, standards, and live-use boundaries
 
-Reviewed December 8, 2026. This describes what `jawn_the_younger` implements, what it can accurately claim, and what the current tests do not establish. See [dated program references](dated-program-references.md) for the individual authorities, available coverage periods, and source links. This page does not authorize real-data processing.
+Reviewed December 8, 2026. This describes what `agency-benefits-and-tax-platform-jawn` implements, what it can accurately claim, and what the current tests do not establish. See [dated program references](dated-program-references.md) for the individual authorities, available coverage periods, and source links. This page does not authorize real-data processing.
 
 For the architectures of related JAWN products and historical versions, see the [portfolio policy and reasoning findings](../research/portfolio-policy-and-reasoning.md). This page is confined to the running application; those sibling implementations are not assumed to run here.
 
 ## What to call the engine
 
-> `jawn_the_younger` uses a deterministic, versioned rules-as-code engine for scoped policy and eligibility checks. Program rules are expressed as a restricted subset of SMT-LIB and evaluated by Microsoft Z3. The application manages policy selection, case history, and the evidence behind each result.
+> `agency-benefits-and-tax-platform-jawn` uses a deterministic, versioned rules-as-code engine for scoped policy and eligibility checks. Program rules are expressed as a restricted subset of SMT-LIB and evaluated by Microsoft Z3. The application manages policy selection, case history, and the evidence behind each result.
 
 SMT means *satisfiability modulo theories*: the solver checks whether logical conditions can hold together, including conditions expressed as arithmetic. The application uses Z3; it did not build a new solver. An optional language model can summarize evidence in supported test workflows; it does not author, activate, or decide the rule result. A rule check is neither a complete eligibility determination nor a filing and acceptance by the administering authority.
 
