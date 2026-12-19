@@ -129,3 +129,17 @@ describe('minimum password length', () => {
     assert.equal(policyEvents(app).length, before);
   });
 });
+
+test('under Clerk the setting is refused because local passwords are not accepted', async (t) => {
+  const app = await startTestServer({ signedIn: false, staffAuthMode: 'clerk' });
+  t.after(() => app.close());
+  app.staff.assignOwner('tester', 'test setup');
+  app.server.prependListener('request', (request) => { request.staffClerkId = 'user_VerifiedTest'; });
+  const link = app.staff.issueClerkLink('tester', 'test operator', 'verifiedtest@example.invalid');
+  assert.equal((await app.call('/api/staff/link', { method: 'POST', body: { code: link.code }, anonymous: true })).status, 200);
+  const refused = await app.call(PATH, { method: 'PUT', body: { minimumLength: 12 }, anonymous: true });
+  assert.equal(refused.status, 409);
+  assert.equal(refused.json.error, 'not_applicable');
+  assert.equal((await app.call(PATH, { anonymous: true })).status, 409);
+  assert.equal(app.db.prepare("SELECT COUNT(*) AS n FROM audit_log WHERE event = 'settings.password_minimum_length_changed'").get().n, 0);
+});

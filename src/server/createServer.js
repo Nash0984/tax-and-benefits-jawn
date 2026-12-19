@@ -1147,7 +1147,7 @@ export function createServer({
     return { status: 200, body: { signedOut: true }, headers: { 'set-cookie': sessionCookie('', 0) } };
   }, 'passwordChange');
   route('POST', '/api/auth/password', async (_match, request, user) => ({ status: 200, body: staffAuth.changePassword(user, await readJson(request)) }), 'passwordChange');
-  registerPasswordPolicyRoutes({ publicRoute, route, readJson, staffAuth, requirePlatformService });
+  registerPasswordPolicyRoutes({ publicRoute, route, readJson, staffAuth, requirePlatformService, staffAuthMode });
   function assignablePrograms() {
     const runtime = currentRuntime();
     const choices = new Set(runtime.programCases.programCodes());

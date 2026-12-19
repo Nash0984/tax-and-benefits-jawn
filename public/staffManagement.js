@@ -248,7 +248,7 @@ async function start() {
     showRestrictedAccess('Your agency role is caseworker. Caseworkers can review benefits-verification work, but cannot create staff grants or change staff access. If you need this access, contact your agency admin or owner.');
     return;
   }
-  if (isOwner) void mountPasswordPolicySetting(document.getElementById('staff-password-policy'));
+  if (isOwner && session.staffAuthProvider === 'local') void mountPasswordPolicySetting(document.getElementById('staff-password-policy'));
   accessHistory = createStaffAccessHistory(document.getElementById('staff-history'));
   void mountStaffInvitationSender(document.getElementById('staff-invitation-sender'), (ready) => {
     state.invitationSendingEnabled = ready;

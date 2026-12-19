@@ -2,13 +2,19 @@ import { AppError } from '../../errors.js';
 
 // GET is public because the sign-in and password-change pages show the current minimum in their hints.
 // PUT is for the owner only: the agency owner account, or the initial platform owner working inside the agency.
-export function registerPasswordPolicyRoutes({ publicRoute, route, readJson, staffAuth, requirePlatformService }) {
+export function registerPasswordPolicyRoutes({ publicRoute, route, readJson, staffAuth, requirePlatformService, staffAuthMode }) {
   publicRoute('GET', '/api/auth/password-policy', async () => {
     const { minimumLength, maximumLength } = staffAuth.passwordSettings();
     return { status: 200, body: { minimumLength, maximumLength } };
   });
 
+  // Clerk mode refuses local passwords, so a saved value there would change nothing. Refuse it instead.
+  function requireLocalPasswords() {
+    if (staffAuthMode !== 'local') throw new AppError(409, 'not_applicable', 'Clerk sets the password rule in this deployment.');
+  }
+
   async function ownerActor(request, user) {
+    requireLocalPasswords();
     if (user.isPlatformOwner) {
       await requirePlatformService().requireInitialOwner(request.staffClerkId);
       return { label: 'Platform owner', reference: `platform-owner:${user.platformOwnerId}` };
