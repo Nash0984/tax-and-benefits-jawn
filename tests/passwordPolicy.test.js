@@ -47,8 +47,11 @@ describe('minimum password length', () => {
   });
 
   test('the other password rules still apply at the lower minimum', () => {
-    assert.throws(() => app.staff.resetPassword('worker', 'test', 'worker-pass-8'), { code: 'weak_password' });
-    assert.throws(() => app.staff.resetPassword('worker', 'test', 'x'.repeat(201)), { code: 'weak_password' });
+    app.staff.createUser({ username: 'rule-check', displayName: 'Rule Check', role: 'caseworker' }, 'test setup');
+    assert.doesNotThrow(() => app.staff.resetPassword('rule-check', 'test', 'zebra-kite-9'), 'a valid 12 character password is accepted');
+    assert.doesNotThrow(() => app.staff.resetPassword('rule-check', 'test', 'zebra-k9'), 'a valid 8 character password is accepted');
+    assert.throws(() => app.staff.resetPassword('rule-check', 'test', 'my-rule-check-pass'), { code: 'weak_password' }, 'a password with the username is refused');
+    assert.throws(() => app.staff.resetPassword('rule-check', 'test', 'x'.repeat(201)), { code: 'weak_password' });
   });
 
   test('the owner can set the floor of 6 and the ceiling of 64, and nothing outside them', async () => {
