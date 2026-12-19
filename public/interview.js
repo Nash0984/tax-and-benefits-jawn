@@ -32,8 +32,14 @@ let saveQueued = false;
 let draftEpoch = 0;
 let draftBarNode = null;
 
+function trimTrailingSlashes(value) {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) end -= 1;
+  return value.slice(0, end);
+}
+
 function parseRoute() {
-  const path = window.location.pathname.replace(/\/+$/, '');
+  const path = trimTrailingSlashes(window.location.pathname);
   const agencyMatch = /^\/agency-services\/([a-z0-9]+(?:-[a-z0-9]+)*)\/interviews\/([a-z0-9][a-z0-9._-]{0,79})$/i.exec(path);
   if (agencyMatch) {
     return {

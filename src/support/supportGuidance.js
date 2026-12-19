@@ -10,7 +10,7 @@ const GUIDANCE_PRIVACY_PATTERNS = [
   /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i,
   /(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}/,
   /\b\d{3}-\d{2}-\d{4}\b/,
-  /\b(?:case|application|client|account)\s*(?:number|no\.?|#|id)\s*[:#-]?\s*[A-Z0-9-]{3,}\b/i,
+  /\b(?:case|application|client|account)\s*(?:number|no\.?|#|id)\s*(?:[:#-]\s*)?[A-Z0-9-]{3,}\b/i,
   /\b(?:date of birth|social security number|ssn|dob)\b/i,
   /\b(?:caller|client|applicant|customer)\s*:\s/i,
   /\b(?:caller|client|applicant|customer)\b.{0,60}\b(?:said|reported|stated|told|shared|disclosed)\b/i,

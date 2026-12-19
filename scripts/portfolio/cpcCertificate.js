@@ -80,7 +80,7 @@ export function producePortfolioCertificate(evidence, ruleCount, cvc5) {
     // In the evaluated cvc5 release, safe mode defaults to CPC with DSL
     // rewrites. It excludes expert-only proof rules.
     const result = runTool(cvc5, ['--safe-mode=safe', '--dump-proofs', 'target.smt2'], dir);
-    const body = /^unsat\s*\(\s*([\s\S]*?)\s*\)\s*$/.exec(result.stdout)?.[1];
+    const body = unsatProofBody(result.stdout);
     if (result.status !== 0 || result.stderr.trim() || !body) {
       throw new Error('cvc5 did not produce a CPC refutation for this target.');
     }
@@ -108,4 +108,13 @@ export function checkPortfolioCertificate(evidence, ruleCount, certificate, { et
     }
     return { status: 'certificate_verified', targetSha256: certificate.targetSha256 };
   });
+}
+
+// Parse "unsat (<proof>)" without a backtracking regular expression.
+export function unsatProofBody(stdout) {
+  const text = String(stdout).trimEnd();
+  if (!text.startsWith('unsat')) return undefined;
+  const rest = text.slice('unsat'.length).trimStart();
+  if (!rest.startsWith('(') || !rest.endsWith(')')) return undefined;
+  return rest.slice(1, -1).trim();
 }

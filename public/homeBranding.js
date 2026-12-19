@@ -3,7 +3,7 @@ const MAX_BRAND_TITLE_LENGTH = 100;
 
 function normalizedLabel(value) {
   return value.toLowerCase()
-    .replace(/\s*&\s*/g, ' and ')
+    .replace(/&/g, ' and ')
     .replace(/\s+/g, ' ')
     .trim();
 }
