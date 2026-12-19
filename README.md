@@ -1,5 +1,35 @@
 # Public-benefits and tax platform
 
+## What this repository is
+
+JAWN the Younger is the application that agency staff and residents use in the JAWN platform. It runs as one service with its own database. Each agency is routed by host name, with its own branding, rule set and documents.
+
+### What it does
+
+- **Residents:** sign in with a person account, answer an adaptive interview, apply, upload documents, track a case, answer information requests, renew, and ask for a review of a decision.
+- **Eligibility rules:** SNAP benefit and income checks, work-requirement (ABAWD) status, Medicaid community engagement, and Medicaid renewals that use agency data first. A solver checks each rule, and every answer carries a citation or says it cannot confirm.
+- **Programs:** a catalog of 28 program families, dated program references, an eligibility finder, and a jurisdiction rules page.
+- **Caseworkers:** program cases, evidence, information requests with due dates, decisions, notices with delivery, appeals and renewals reporting. Staff roles are caseworker and admin, with a platform owner above them.
+- **Quality control:** released SNAP findings arrive from qc_platform and become correction work with a supervisor, an assignee and a recorded reason.
+- **Partners:** employers, food banks and clinics send signed work-hour or exemption records under a person's consent. Staff review them before they count. The format is an open API spec.
+- **Tax:** VITA screening and referral to benefits, with the person's consent.
+- **Support center:** email, text, chat, phone and mail, with scripted guidance and consent and retention checks.
+- **Messaging:** one-time codes and invitations by email through Resend. Telnyx is optional, and the code only checks account access.
+- **AI providers:** an agency chooses a provider (Anthropic, Gemini or any OpenAI-compatible service) for explanations, document help, income extraction and translation. A model outage never blocks a decision.
+- **Audit log:** every change is recorded by its real actor in a hash-chained log, with no passwords or codes in it.
+- **Rules server:** an MCP server answers rule questions with citations.
+- **Administration:** agency branding, policy controls, rule publication, document retention and an owner console.
+
+### Where it sits in JAWN
+
+JAWN is a set of products for public benefits and tax agencies. This repository is the one agency staff and residents sign in to. The others:
+
+- **rules-jawn** (formerly benefit-and-tax-rules): the rules source. This repository holds a pinned copy in `rules/shared` at revision 937c67c, 6,596 records. The app never downloads policy. A script imports each new revision.
+- **qc_platform:** a separate SNAP quality control product with its own database. This repository accepts its released findings and turns them into correction work for staff.
+- **partner-change-reporting:** a separate product with its own database for signed partner submissions. This repository has its own partner portal, and the two run side by side.
+- **tax-benefits-policy-system (Navigator):** a separate product holding a dated policy rule database, kept apart from case records.
+- **jawnarch and JAWNmono1:** two versions of the largest JAWN monorepo. The `rules/portfolio` files and the VITA referral contract in this repository were ported from jawnarch. jawnarch also runs as its own service.
+
 A white-label, rules-as-code platform with applicant, caseworker, community-partner and owner workflows. It combines income verification, source-bound program cases, Z3 evaluation, optional audited LLM assistance, human decisions and policy version control. Federal, state and local programs can be presented together while their rules, evidence, consents and decisions remain isolated by agency and program. Tax-related rule checks are not complete tax-return preparation or live filing.
 
 It runs with Node.js and the dependencies declared in `package.json` and locked in `package-lock.json`. All people, employers and cases in the sample data are fictional. This overview includes older feature-specific sections: verify their scope against current source and tests before treating a limitation as platform-wide. See `CONTRIBUTING.md` for repository checks and `docs/engineering/knowledge-sources.md` for evidence precedence.
