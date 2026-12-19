@@ -1,6 +1,6 @@
 # Dated program references
 
-The existing `agency-benefits-and-tax-platform-jawn` program-case evaluator uses verified references for the named checks below. These are checks on test cases, **not eligibility determinations, completed tax returns, or submissions to a government authority**. SNAP's separate screening, benefit-calculation, and jurisdiction tables are unchanged.
+The existing `jawn_the_younger` program-case evaluator uses verified references for the named checks below. These are checks on test cases, **not eligibility determinations, completed tax returns, or submissions to a government authority**. SNAP's separate screening, benefit-calculation, and jurisdiction tables are unchanged.
 
 See [rules engine standards](rules-engine-standards.md) for the technical architecture, external standards, and live-use boundaries.
 
