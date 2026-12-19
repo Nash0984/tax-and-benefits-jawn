@@ -8,7 +8,7 @@ const EXPECTED_IN_SCOPE_REPOS = [
   'graham-oneill-website',
   'apsllccode',
   'partner-change-reporting',
-  'agency-benefits-and-tax-platform-jawn',
+  'jawn_the_younger',
   'jawnarch',
   'qc_platform',
   'rules-jawn',
@@ -43,8 +43,8 @@ export function verifyGcpPortfolio(workspaceRoot = root) {
     }
   }
 
-  if (manifest.repositoryAliases?.['income-verification-screens'] !== 'agency-benefits-and-tax-platform-jawn') {
-    errors.push('Historical alias income-verification-screens must map to agency-benefits-and-tax-platform-jawn.');
+  if (manifest.repositoryAliases?.['income-verification-screens'] !== 'jawn_the_younger') {
+    errors.push('Historical alias income-verification-screens must map to jawn_the_younger.');
   }
 
   const requiredFiles = [

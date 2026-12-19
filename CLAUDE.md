@@ -1,4 +1,4 @@
-# agency-benefits-and-tax-platform-jawn: what to remember (earlier name: JAWN the Younger)
+# JAWN the Younger: what to remember
 
 Read this before changing the platform. The partner portal, the rules tools and the partner API are parts of it. It holds the purpose, the standards, the research findings and the working agreements, so a new session does not have to rediscover them.
 
@@ -18,7 +18,7 @@ A decision, plan or feature is in force only if it is the best available technic
 
 ## Purpose
 
-- **The product.** agency-benefits-and-tax-platform-jawn (earlier names: JAWN the Younger, jawn_the_younger, income-verification-screens) is a white-label public benefits and tax platform for state agencies: rules as data checked by a solver, applicant, resident, caseworker, partner and owner workflows, program cases through renewal and appeal, QC corrections, VITA referrals, a support center and a cited rules server. The goal is to sell a system that does the state's job and competes with the researched products. The partner portal is one part. Never narrow the product to the partner portal, SNAP or a workbench. See `.agents/memory/public-benefits-platform-direction.md` and `.agents/memory/build-scope-direction.md`.
+- **The product.** JAWN the Younger is a white-label public benefits and tax platform for state agencies: rules as data checked by a solver, applicant, resident, caseworker, partner and owner workflows, program cases through renewal and appeal, QC corrections, VITA referrals, a support center and a cited rules server. The goal is to sell a system that does the state's job and competes with the researched products. The partner portal is one part. Never narrow the product to the partner portal, SNAP or a workbench. See `.agents/memory/public-benefits-platform-direction.md` and `.agents/memory/build-scope-direction.md`.
 - **The problem.** Pub. L. 119-21 sec. 10102 put more adults under the SNAP time limit (ABAWD), and Medicaid community engagement starts for coverage from 2027-01-01. States verify hours and exemptions by phone and paper. Arkansas 2018: 18,000 adults lost coverage while over 95% met the rule or were exempt, so paperwork caused the losses.
 - **The partner portal.** Employers, food banks, training programs, clinics and case managers send a signed record of hours or an exemption straight to the state. The person chooses who may send and can stop at any time. The state uses its own data first, so partner records fill the gaps its data leaves.
 - **The rules server.** A cited-rules tool (MCP server plus `/rules.html`) answers SNAP and ABAWD rule questions with a citation. No citation means no answer.
