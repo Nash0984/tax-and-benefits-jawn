@@ -514,6 +514,14 @@ CREATE TABLE IF NOT EXISTS ai_provider_policy (
   updated_by TEXT NOT NULL
 );
 
+-- Agency-wide settings that only the owner can change. Each key is checked by the code that reads it.
+CREATE TABLE IF NOT EXISTS agency_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  updated_by TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS audit_log (
   seq INTEGER PRIMARY KEY AUTOINCREMENT,
   at TEXT NOT NULL,

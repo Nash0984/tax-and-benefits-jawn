@@ -67,6 +67,8 @@ active administrator cannot be demoted. Ownership cannot be granted or transferr
 Edits are audited with before/after names and roles, never credentials; unchanged saves
 do not add audit events.
 
+**Minimum password length.** Local staff passwords (used only where `staffAuthMode` is `local`) must be at least 8 characters by default. The agency owner changes the minimum on the staff-management page under **Minimum password length**, or with `PUT /api/admin/settings/password-minimum-length` and `{"minimumLength": 6 to 64}`. The server refuses anything below 6 or above 64. The value lives in the `agency_settings` table, is read at every password check, and applies only to new or changed passwords, so existing users can still sign in. Each change is audited with the old value, the new value and who changed it. Other rules stay: the password must not contain the username, and it has a 200 character maximum. `GET /api/auth/password-policy` returns the current minimum for the sign-in page hint. NIST SP 800-63B-4 sets 15 characters for password-only sign-in and 8 with a second factor, so 8 is the owner's choice below the password-only figure.
+
 **Staff access history** on that page is read-only and restricted to active administrators,
 including the owner. It shows agency account usernames, action and exact UTC timestamp for
 grant creation, name/role edits, access-link issuance/consumption and enable/disable events. Refresh shows

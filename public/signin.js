@@ -26,7 +26,7 @@ function signInForm() {
     event.preventDefault();
     try {
       const { user } = await api('/api/auth/signin', { method: 'POST', body: { username: username.value, password: password.value } });
-      if (user.mustChangePassword) showChange(password.value);
+      if (user.mustChangePassword) await showChange(password.value);
       else navigateToReturnPage();
     } catch (error) {
       password.value = '';
@@ -36,15 +36,25 @@ function signInForm() {
   return form;
 }
 
-function showChange(knownPassword) {
+async function currentMinimumLength() {
+  try {
+    const { minimumLength } = await api('/api/auth/password-policy');
+    return Number.isInteger(minimumLength) ? minimumLength : 8;
+  } catch {
+    return 8;
+  }
+}
+
+async function showChange(knownPassword) {
+  const minimumLength = await currentMinimumLength();
   const out = h('div', { 'aria-live': 'polite' });
   const current = knownPassword === undefined ? h('input', { class: 'input input-wide', id: 'current-password', type: 'password', autocomplete: 'current-password', required: true }) : null;
-  const fresh = h('input', { class: 'input input-wide', id: 'new-password', type: 'password', autocomplete: 'new-password', required: true, minlength: 12 });
-  const again = h('input', { class: 'input input-wide', id: 'again', type: 'password', autocomplete: 'new-password', required: true, minlength: 12 });
+  const fresh = h('input', { class: 'input input-wide', id: 'new-password', type: 'password', autocomplete: 'new-password', required: true, minlength: minimumLength });
+  const again = h('input', { class: 'input input-wide', id: 'again', type: 'password', autocomplete: 'new-password', required: true, minlength: minimumLength });
   const form = h('form', {}, h('h1', {}, 'Choose a new password'),
     h('p', { class: 'section-note' }, 'Your password was set by an admin. Pick one only you know.'),
     current ? field('current-password', 'Temporary password', current) : null,
-    field('new-password', 'New password', fresh, 'At least 12 characters. It must not contain your username.'),
+    field('new-password', 'New password', fresh, `At least ${minimumLength} characters. It must not contain your username.`),
     field('again', 'Type it again', again),
     h('div', { class: 'button-row' }, h('button', { class: 'button', type: 'submit' }, 'Save and continue')), out);
   form.addEventListener('submit', async (event) => {
@@ -64,7 +74,7 @@ function showChange(knownPassword) {
 const session = await api('/api/session');
 applyAgencyBranding(session, { pageLabel: 'Staff sign in' });
 if (session.user && !session.user.mustChangePassword) navigateToReturnPage();
-else if (session.user) showChange(undefined);
+else if (session.user) await showChange(undefined);
 else app.replaceChildren(h('h1', {}, 'Staff sign in'), signInForm(), ...(session.ownerSetupRequired ? [
   h('section', { class: 'section' }, h('h2', {}, 'Agency owner setup is unavailable'),
     h('p', {}, 'This deployment has no configured agency service or supported owner-provisioning workflow. Staff access cannot be enabled here.')),
