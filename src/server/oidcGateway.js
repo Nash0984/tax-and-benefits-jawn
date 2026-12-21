@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
 import { createServer } from 'node:http';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { join } from 'node:path';
@@ -96,6 +97,7 @@ export function createOidcGateway({
   const hosts = new Set([...tenants.flatMap((tenant) => tenant.hostnames), ...neutralHostnames]);
   const app = express();
   app.disable('x-powered-by');
+  app.use(helmet());
 
   app.use((req, res, next) => {
     const hostname = normalizeHostHeader(req.headers.host);
