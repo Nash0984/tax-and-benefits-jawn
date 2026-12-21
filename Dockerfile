@@ -22,7 +22,7 @@ RUN groupadd --system --gid 1001 app && \
     useradd --system --uid 1001 --gid app --home-dir /app --shell /usr/sbin/nologin app && \
     mkdir -p /tmp/jawn-data && chown -R app:app /tmp/jawn-data
 
-COPY --from=build --chown=app:app /app/package.json /app/package-lock.json ./
+COPY --from=build --chown=app:app /app/package.json ./
 COPY --from=build --chown=app:app /app/node_modules ./node_modules
 COPY --from=build --chown=app:app /app/src ./src
 COPY --from=build --chown=app:app /app/public ./public
@@ -31,7 +31,6 @@ COPY --from=build --chown=app:app /app/rules ./rules
 COPY --from=build --chown=app:app /app/spec ./spec
 COPY --from=build --chown=app:app /app/sample ./sample
 COPY --from=build --chown=app:app /app/scripts ./scripts
-COPY --from=build --chown=app:app /app/agency-options.json ./agency-options.json
 
 USER app
 EXPOSE 8080

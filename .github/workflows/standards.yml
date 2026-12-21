@@ -9,9 +9,13 @@ on:
         default: ''
 permissions:
   contents: read
+concurrency:
+  group: standards-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,6 +25,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Check tracked-file standards
+        run: npm run standards:check
       - name: Fail on a high or critical vulnerability in a production dependency
         run: npm audit --omit=dev --audit-level=high
       - name: Check reviewed program reference dates before release
@@ -32,6 +38,7 @@ jobs:
             exit 1
           }
           git worktree add --detach "$RUNNER_TEMP/program-reference-baseline" "$prior"
+          trap 'git worktree remove --force "$RUNNER_TEMP/program-reference-baseline"' EXIT
           npm run references:check -- "$RUNNER_TEMP/program-reference-baseline"
       - name: Run the full test suite with coverage
         run: npm run test:coverage

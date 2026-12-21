@@ -39,10 +39,9 @@ tracking reference: **clean does not mean pushed or synchronized**. Detached HEA
 or no upstream is reported explicitly, not silently treated as synchronized.
 
 Fetch an approved remote when current remote state matters; inspect divergence
-before pushing. Never force-push, reset branches, prune unreachable history or
-delete another contributor's work to achieve a clean status. Do not push merely
-to hide an ahead count. Dangling objects reported by `git fsck` alone are not
-corruption; preserve recoverable history.
+before pushing. Do not push merely to hide an ahead count, and ask before
+force-pushing, resetting branches, or deleting another contributor's work.
+Dangling objects reported by `git fsck` alone are not corruption.
 
 ## Keep changes reviewable
 
