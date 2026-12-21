@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { createServer } from 'node:http';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { join } from 'node:path';
+import { join, resolve, relative } from 'node:path';
 import { isLoopbackHostname, normalizeHostHeader } from './agencyRouter.js';
 import { authContentSecurityPolicy } from './authSecurity.js';
 import { createOidcClient, parseCookies, sealCookieValue, unsealCookieValue } from './oidcTokenVerifier.js';
@@ -236,6 +236,13 @@ export function createOidcGateway({
   app.post('/auth/oidc/logout', handleLogout);
   app.get('/sign-out', handleLogout);
 
+  const resolvedPublicDirectory = resolve(publicDirectory);
+  const resolvedAuthFile = resolve(resolvedPublicDirectory, 'staff-auth.html');
+  const relativePath = relative(resolvedPublicDirectory, resolvedAuthFile);
+  if (relativePath.startsWith('..') || resolve(relativePath) === relativePath) {
+    throw new Error('Invalid file path configuration');
+  }
+
   app.use((req, res, next) => {
     const path = req.path;
     if (path === '/signin.html') {
@@ -253,7 +260,7 @@ export function createOidcGateway({
         'x-content-type-options': 'nosniff',
         'referrer-policy': 'no-referrer',
       });
-      res.sendFile(join(publicDirectory, 'staff-auth.html'));
+      res.sendFile(resolvedAuthFile);
       return;
     }
     next();
