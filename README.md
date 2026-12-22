@@ -1,8 +1,8 @@
-# Public-benefits and tax platform
+# Tax & Benefits JAWN
 
 ## What this repository is
 
-JAWN the Younger is the application that agency staff and residents use in the JAWN platform. It runs as one service with its own database. Each agency is routed by host name, with its own branding, rule set and documents.
+Tax & Benefits JAWN is the application that agency staff and residents use in the JAWN platform. It runs as one service with its own database. Each agency is routed by host name, with its own branding, rule set and documents.
 
 ### What it does
 
@@ -124,13 +124,13 @@ Run it by hand with `npm run mcp`. To use it from Claude Desktop or Claude Code,
   "mcpServers": {
     "cited-rules": {
       "command": "node",
-      "args": ["/path/to/jawn_the_younger/src/mcp/start.js"]
+      "args": ["/path/to/tax-and-benefits-jawn/src/mcp/start.js"]
     }
   }
 }
 ```
 
-In Claude Code the same server can be added with `claude mcp add cited-rules -- node /path/to/jawn_the_younger/src/mcp/start.js`.
+In Claude Code the same server can be added with `claude mcp add cited-rules -- node /path/to/tax-and-benefits-jawn/src/mcp/start.js`.
 
 ## State IEE adapter foundation
 

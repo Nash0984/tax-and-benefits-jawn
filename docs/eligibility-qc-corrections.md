@@ -1,15 +1,15 @@
 # SNAP QC follow-up in eligibility
 
-`jawn_the_younger` receives a released active SNAP underissuance from a separate
+`tax-and-benefits-jawn` receives a released active SNAP underissuance from a separate
 QC system. In this connection the source is `qc_platform`. The agency's SNAP
-program case remains in `jawn_the_younger`. SNAP-QCS is not a source adapter or
+program case remains in `tax-and-benefits-jawn`. SNAP-QCS is not a source adapter or
 payment system, and neither application issues benefits through this workflow.
 
 ## What staff do
 
 1. In `qc_platform`, after recording the upload as sent, open **Eligibility
    follow-up** on that file. Use the reference and QC case number shown beside
-   the sampled review. In `jawn_the_younger`, a designated release operator opens
+   the sampled review. In `tax-and-benefits-jawn`, a designated release operator opens
    **Link SNAP QC findings**, links the existing eligibility case and names its
    authorized supervisor. The adapter reads the released frozen round, sampled
    month, cited dollar findings, and source hashes. A recorded QC send does not
@@ -68,7 +68,7 @@ Use test records only in the development environment.
    Do not grant access to Regional Office letter notes.
 2. Bind the receiving agency to the producing agency and service. Optionally
    set `QCP_ELIGIBILITY_FOLLOW_UP_ORIGIN` on the matched `qc_platform` instance
-   to the agency-approved HTTPS origin for `jawn_the_younger`. The source screen
+   to the agency-approved HTTPS origin for `tax-and-benefits-jawn`. The source screen
    links to the receiving screen without putting any case data in the address.
 
    ```sh
@@ -128,7 +128,7 @@ archived prose statement or a current recalculation.
   and resident boundaries; evidence requirements; retained history; and frozen
   record protections.
 - With the separate `qc_platform` checkout installed on its pinned toolchain,
-  run the following from `jawn_the_younger`. Do not use production connection
+  run the following from `tax-and-benefits-jawn`. Do not use production connection
   settings. This tests the two authenticated applications: the permitted
   source reference, designated recipient, case match and correction, saved
   status, eligibility assignment and evidence verification, and handling a

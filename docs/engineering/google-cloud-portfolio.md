@@ -8,7 +8,7 @@ The machine-readable deployment manifest lives in `infra/gcp/portfolio-manifest.
 
 | Repository | Google Cloud role | Data and storage boundary |
 | --- | --- | --- |
-| `jawn_the_younger` (formerly `income-verification-screens`) | Cloud Run service + Cloud Run schema release job | Dedicated `jawn_platform` PostgreSQL database, agency-prefixed Cloud Storage documents, hash-chained audit logs |
+| `tax-and-benefits-jawn` (formerly `jawn_the_younger`, `income-verification-screens`) | Cloud Run service + Cloud Run schema release job | Dedicated `jawn_platform` PostgreSQL database, agency-prefixed Cloud Storage documents, hash-chained audit logs |
 | `partner-change-reporting` | Cloud Run service | Dedicated `partner_reporting` PostgreSQL database, agency-prefixed Cloud Storage documents |
 | `qc_platform` | Cloud Run service | Dedicated `qc_platform` PostgreSQL database and isolated `qc-artifacts` Cloud Storage bucket |
 | `tax-benefits-policy-system` | Cloud Run service | Dedicated `policy_system` PostgreSQL database separated from applicant/case records |

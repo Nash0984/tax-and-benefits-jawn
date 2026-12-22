@@ -37,7 +37,7 @@ export function redactLogValue(value, depth = 0) {
 
 export function createLogger({
   format = 'json',
-  service = 'jawn-the-younger',
+  service = 'tax-and-benefits-jawn',
   revision = 'local',
   stdout = process.stdout,
   stderr = process.stderr,

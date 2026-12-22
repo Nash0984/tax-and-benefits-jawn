@@ -24,8 +24,8 @@ test('parseRuntimeConfig adapts cleanly for local and Cloud Run environments wit
 
   const cloudRun = parseRuntimeConfig(
     {
-      K_SERVICE: 'civic-staging-jawn-the-younger',
-      K_REVISION: 'civic-staging-jawn-the-younger-00001',
+      K_SERVICE: 'civic-staging-tax-and-benefits-jawn',
+      K_REVISION: 'civic-staging-tax-and-benefits-jawn-00001',
       APP_ENV: 'staging',
       DOCUMENT_STORAGE_BACKEND: 'gcs',
       GCS_DOCUMENT_BUCKET: 'my-project-civic-staging-agency-documents',
@@ -63,7 +63,7 @@ test('structured logger formats Cloud Logging JSON and redacts sensitive fields'
   const lines = [];
   const logger = createLogger({
     format: 'json',
-    service: 'jawn-the-younger',
+    service: 'tax-and-benefits-jawn',
     revision: 'rev-1',
     stdout: { write: (line) => lines.push(line) },
     stderr: { write: (line) => lines.push(line) },
@@ -78,7 +78,7 @@ test('structured logger formats Cloud Logging JSON and redacts sensitive fields'
   assert.equal(lines.length, 1);
   const parsed = JSON.parse(lines[0]);
   assert.equal(parsed.severity, 'INFO');
-  assert.equal(parsed.service, 'jawn-the-younger');
+  assert.equal(parsed.service, 'tax-and-benefits-jawn');
   assert.equal(parsed.authorization, '[REDACTED]');
   assert.equal(parsed.nested.sessionToken, '[REDACTED]');
   assert.equal(parsed.nested.safeField, 'visible');

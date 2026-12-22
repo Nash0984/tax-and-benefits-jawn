@@ -63,7 +63,7 @@ jobs:
           GCP_REGION: ${{ inputs.region }}
           ARTIFACT_REPO: ${{ vars.GCP_ARTIFACT_REPOSITORY || 'civic-portfolio' }}
         run: |
-          IMAGE="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${ARTIFACT_REPO}/jawn-the-younger:${GITHUB_SHA}"
+          IMAGE="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${ARTIFACT_REPO}/tax-and-benefits-jawn:${GITHUB_SHA}"
           gcloud builds submit --project "${GCP_PROJECT_ID}" --region "${GCP_REGION}" --tag "${IMAGE}" .
           echo "IMAGE_URI=${IMAGE}" >> "$GITHUB_ENV"
       - name: Run database schema release job
@@ -86,7 +86,7 @@ jobs:
           GCP_REGION: ${{ inputs.region }}
           TARGET_ENV: ${{ inputs.environment }}
         run: |
-          SERVICE="civic-${TARGET_ENV}-jawn-the-younger"
+          SERVICE="civic-${TARGET_ENV}-tax-and-benefits-jawn"
           gcloud run deploy "${SERVICE}" \
             --project "${GCP_PROJECT_ID}" \
             --region "${GCP_REGION}" \

@@ -18,9 +18,9 @@ output "qc_artifacts_bucket" {
   value       = google_storage_bucket.qc_artifacts.name
 }
 
-output "jawn_the_younger_url" {
-  description = "Cloud Run HTTPS endpoint for jawn-the-younger."
-  value       = google_cloud_run_v2_service.jawn_the_younger.uri
+output "tax_and_benefits_jawn_url" {
+  description = "Cloud Run HTTPS endpoint for tax-and-benefits-jawn."
+  value       = google_cloud_run_v2_service.tax_and_benefits_jawn.uri
 }
 
 output "portfolio_service_urls" {

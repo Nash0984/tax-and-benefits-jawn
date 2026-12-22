@@ -209,8 +209,8 @@ resource "google_storage_bucket" "static_sites" {
   depends_on = [google_project_service.required]
 }
 
-resource "google_cloud_run_v2_service" "jawn_the_younger" {
-  name     = "${local.name_prefix}-jawn-the-younger"
+resource "google_cloud_run_v2_service" "tax_and_benefits_jawn" {
+  name     = "${local.name_prefix}-tax-and-benefits-jawn"
   location = var.region
   ingress  = "INGRESS_TRAFFIC_ALL"
   labels   = local.common_labels
@@ -226,7 +226,7 @@ resource "google_cloud_run_v2_service" "jawn_the_younger" {
     }
 
     containers {
-      image = "${local.image_base}/jawn-the-younger:${var.image_tag}"
+      image = "${local.image_base}/tax-and-benefits-jawn:${var.image_tag}"
 
       ports {
         container_port = 8080
@@ -355,7 +355,7 @@ resource "google_cloud_run_v2_job" "jawn_schema_release" {
       }
 
       containers {
-        image   = "${local.image_base}/jawn-the-younger:${var.image_tag}"
+        image   = "${local.image_base}/tax-and-benefits-jawn:${var.image_tag}"
         command = ["node", "scripts/gcp/run-schema-release.mjs"]
 
         env {
@@ -513,7 +513,7 @@ resource "google_cloud_run_v2_service" "portfolio_services" {
 }
 
 resource "google_monitoring_uptime_check_config" "jawn_health" {
-  display_name = "${local.name_prefix} jawn-the-younger /healthz"
+  display_name = "${local.name_prefix} tax-and-benefits-jawn /healthz"
   timeout      = "10s"
   period       = "60s"
 
@@ -528,9 +528,9 @@ resource "google_monitoring_uptime_check_config" "jawn_health" {
     type = "uptime_url"
     labels = {
       project_id = var.project_id
-      host       = replace(google_cloud_run_v2_service.jawn_the_younger.uri, "https://", "")
+      host       = replace(google_cloud_run_v2_service.tax_and_benefits_jawn.uri, "https://", "")
     }
   }
 
-  depends_on = [google_cloud_run_v2_service.jawn_the_younger]
+  depends_on = [google_cloud_run_v2_service.tax_and_benefits_jawn]
 }

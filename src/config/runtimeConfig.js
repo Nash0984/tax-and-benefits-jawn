@@ -90,7 +90,7 @@ export function parseRuntimeConfig(env = process.env, { root = process.cwd() } =
 
   return Object.freeze({
     isCloudRun,
-    serviceName: env.K_SERVICE?.trim() || 'jawn-the-younger',
+    serviceName: env.K_SERVICE?.trim() || 'tax-and-benefits-jawn',
     serviceRevision: env.K_REVISION?.trim() || 'local',
     environment,
     port,

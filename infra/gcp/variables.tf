@@ -39,7 +39,7 @@ variable "cloud_sql_tier" {
 }
 
 variable "neutral_hostnames" {
-  description = "Comma-separated neutral hostnames allowed by jawn-the-younger on Cloud Run."
+  description = "Comma-separated neutral hostnames allowed by tax-and-benefits-jawn on Cloud Run."
   type        = string
   default     = ""
 }

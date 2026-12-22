@@ -162,7 +162,7 @@ export const REVIEWED_PORTFOLIO_WORKFLOWS = workflows.map((workflow) => {
     statutoryCitation, z3Logic,
     ...(workflow.ruleEffectiveFrom ? { effectiveDate: workflow.ruleEffectiveFrom } : {}),
     ...(workflow.ruleEffectiveThrough ? { effectiveThrough: workflow.ruleEffectiveThrough } : {}),
-    source: { repository: 'jawn_the_younger', revision: hash },
+    source: { repository: 'tax-and-benefits-jawn', revision: hash },
   }));
   return {
     id: `portfolio-${hash.slice(0, 24)}`, hash, programCode: workflow.program, jurisdictionCode: workflow.jurisdiction,

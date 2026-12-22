@@ -23,8 +23,8 @@ export function buildDeploymentPlan({
   const manifest = JSON.parse(
     readFileSync(join(workspaceRoot, 'infra', 'gcp', 'portfolio-manifest.json'), 'utf8'),
   );
-  const imageUri = `${region}-docker.pkg.dev/${projectId}/${repository}/jawn-the-younger:${imageTag}`;
-  const serviceName = `civic-${environment}-jawn-the-younger`;
+  const imageUri = `${region}-docker.pkg.dev/${projectId}/${repository}/tax-and-benefits-jawn:${imageTag}`;
+  const serviceName = `civic-${environment}-tax-and-benefits-jawn`;
   const jobName = `civic-${environment}-jawn-schema-release`;
 
   return Object.freeze({
