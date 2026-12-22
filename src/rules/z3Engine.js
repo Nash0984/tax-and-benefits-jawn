@@ -7,10 +7,17 @@ const MAX_QUEUE = 32;
 function pump() {
   while (active < 2 && queue.length) {
     const { job, resolve, reject } = queue.shift();
+    let worker;
+    try {
+      worker = new Worker(new URL('./z3Worker.js', import.meta.url), {
+        workerData: job,
+        execArgv: [],
+      });
+    } catch {
+      reject(Object.assign(new Error('The rules solver is unavailable.'), { code: 'solver_unavailable' }));
+      continue;
+    }
     active++;
-    const worker = new Worker(new URL('./z3Worker.js', import.meta.url), {
-      workerData: job, execArgv: process.execArgv.filter((arg) => !arg.startsWith('--input-type')),
-    });
     let finished = false;
     let result;
     const finish = (error, value) => {
