@@ -23,7 +23,7 @@ Google Cloud Application Integration is not used as a blanket replacement for ap
 
 ## Runtime and security design
 
-- **Containerization:** `Dockerfile` builds a minimal Node.js 22 image running as a non-root `app` user on port 8080 with an HTTP `HEALTHCHECK` against `/healthz`.
+- **Containerization:** `Dockerfile` builds a minimal Node.js 26 image running as a non-root `app` user on port 8080 with an HTTP `HEALTHCHECK` against `/healthz`.
 - **Configuration and secrets:** `src/config/runtimeConfig.js` validates `PORT`, `HOST`, `APP_ENV`, `NEUTRAL_HOSTNAMES`, `CLOUD_SQL_INSTANCE`, and `DOCUMENT_STORAGE_BACKEND` at startup without logging secret values. Terraform creates Secret Manager secret shells only; secret values are never committed to Git.
 - **Agency-isolated document storage:** `src/documents/gcsDocumentStore.js` stores uploaded evidence under `agencies/<agencyId>/documents/<storedName>` with magic-byte validation, SHA-256 metadata, and Cloud Storage `public_access_prevention = "enforced"`.
 - **Database and schema releases:** `src/database/postgresPool.js` supports `DATABASE_URL`, `NEON_DATABASE_URL`, and Cloud SQL Unix sockets (`/cloudsql/<instance>`). `src/database/schemaRelease.js` and `scripts/gcp/run-schema-release.mjs` apply ordered SQL migrations with SHA-256 checksum verification.

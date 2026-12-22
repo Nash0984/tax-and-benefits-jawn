@@ -1,6 +1,6 @@
 # Development setup
 
-Agency case, staff, consent, and partner stores use the imported Node.js/SQLite implementation. The platform-control store, including platform ownership, registry, rule references, and audit events, uses PostgreSQL through Neon. Staff identity is managed by Clerk, using an Express gateway and a small React authentication bundle built with esbuild. Node.js 22.13 or newer is required. Install the locked packages with `npm ci`; `npm start` builds the staff authentication bundle before starting the server.
+Agency case, staff, consent, and partner stores use the imported Node.js/SQLite implementation. The platform-control store, including platform ownership, registry, rule references, and audit events, uses PostgreSQL through Neon. Staff identity is managed by Clerk, using an Express gateway and a small React authentication bundle built with esbuild. Node.js 26 LTS (26.13.0 or newer in the 26.x line) is required. Install the locked packages with `npm ci`; `npm start` builds the staff authentication bundle before starting the server.
 
 Keep app runtime dependencies portable; do not add host-specific packages to application code. When an integration has no portable application SDK, prefer its standard server-side API and keep credentials in the deployment environment's secret store, never in source.
 

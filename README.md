@@ -36,7 +36,7 @@ It runs with Node.js and the dependencies declared in `package.json` and locked 
 
 ## Run it
 
-You need Node 22.13 or newer. Check `node --version` and run:
+You need Node.js 26 LTS (26.13.0 or newer in the 26.x line). Check `node --version` and run:
 
 ```
 npm ci

@@ -8,7 +8,7 @@ It represents target-platform workflows across the ten synthetic jurisdictions a
 
 ## Generate, validate, and scale
 
-Requires Node.js 22.13+ with built-in SQLite; no new dependencies.
+Requires Node.js 26.13+ with built-in SQLite; no new dependencies.
 
 From the repository root:
 
