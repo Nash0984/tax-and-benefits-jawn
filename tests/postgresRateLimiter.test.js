@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createServer } from '../src/server/createServer.js';
+import { createPostgresRateLimiter } from '../src/server/rateLimiter.js';
+import { clientIpForRequest } from '../src/server/httpHelpers.js';
+import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
+
+test('clientIpForRequest ignores forwarded headers unless trustProxy is enabled and prevents spoofing', () => {
+  const spoofedRequest = {
+    headers: { 'x-forwarded-for': '198.51.100.1, 203.0.113.42' },
+    socket: { remoteAddress: '127.0.0.1' },
+  };
+  assert.equal(clientIpForRequest(spoofedRequest, false), '127.0.0.1');
+  assert.equal(clientIpForRequest(spoofedRequest, true), '203.0.113.42');
+
+  const malformedHeader = {
+    headers: { 'x-forwarded-for': 'not-an-ip, also-bad' },
+    socket: { remoteAddress: '10.0.0.5' },
+  };
+  assert.equal(clientIpForRequest(malformedHeader, true), '10.0.0.5');
+
+  const ipv6Header = {
+    headers: { 'x-forwarded-for': '2001:db8::1, [2001:db8::2]' },
+    socket: { remoteAddress: '::1' },
+  };
+  assert.equal(clientIpForRequest(ipv6Header, true), '2001:db8::2');
+});
+
+test('createPostgresRateLimiter shares counts across instances, hashes keys, resets on expiry, and prunes expired rows', async (t) => {
+  const pg = await createPostgresPlatformFixture();
+  t.after(() => pg.close());
+
+  let now = Date.parse('2026-12-22T12:00:00.000Z');
+  const clock = () => new Date(now);
+  const instanceA = createPostgresRateLimiter({ pool: pg.pool, scope: 'test:sign_ins', limit: 2, windowMs: 60_000, clock, pruneEvery: 0 });
+  const instanceB = createPostgresRateLimiter({ pool: pg.pool, scope: 'test:sign_ins', limit: 2, windowMs: 60_000, clock, pruneEvery: 0 });
+
+  const first = await instanceA.hit('203.0.113.99');
+  assert.equal(first.allowed, true);
+  assert.equal(first.count, 1);
+
+  const second = await instanceB.hit('203.0.113.99');
+  assert.equal(second.allowed, true);
+  assert.equal(second.count, 2);
+
+  const third = await instanceA.hit('203.0.113.99');
+  assert.equal(third.allowed, false);
+  assert.equal(third.count, 3);
+  assert.equal(third.retryAfterSeconds, 60);
+
+  // Confirm raw IP addresses are never stored in PostgreSQL.
+  const stored = await pg.pool.query('SELECT bucket_key FROM platform_rate_limit_windows WHERE scope = $1', ['test:sign_ins']);
+  assert.equal(stored.rows.length, 1);
+  assert.equal(stored.rows[0].bucket_key.includes('203.0.113.99'), false);
+  assert.equal(stored.rows[0].bucket_key.length, 64);
+
+  // Advance past the window: counter resets atomically.
+  now += 60_001;
+  const afterWindow = await instanceB.hit('203.0.113.99');
+  assert.equal(afterWindow.allowed, true);
+  assert.equal(afterWindow.count, 1);
+
+  // Prune removes expired rows.
+  now += 60_001;
+  const deleted = await instanceA.prune();
+  assert.equal(deleted, 1);
+});
+
+test('two createServer instances backed by one PostgreSQL pool share rate limits and honor trustProxy', async (t) => {
+  const pg = await createPostgresPlatformFixture();
+  t.after(() => pg.close());
+
+  const now = Date.parse('2026-12-22T15:00:00.000Z');
+  const common = {
+    tenants: [],
+    neutralHostnames: ['127.0.0.1'],
+    ruleSets: [],
+    publicDirectory: new URL('../public', import.meta.url).pathname,
+    staffAuthMode: 'clerk',
+    platformReferenceDb: pg.pool,
+    trustProxy: true,
+    clock: () => new Date(now),
+    rateLimits: { publicPostsPerMinute: 2, signInsPerMinute: 2 },
+  };
+  const serverA = createServer(common);
+  const serverB = createServer(common);
+  await new Promise((resolve) => serverA.listen(0, '127.0.0.1', resolve));
+  await new Promise((resolve) => serverB.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise((resolve) => serverA.close(resolve)));
+  t.after(() => new Promise((resolve) => serverB.close(resolve)));
+
+  const postTo = (server, xForwardedFor) => fetch(`http://127.0.0.1:${server.address().port}/api/finder/screen`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': xForwardedFor },
+    body: JSON.stringify({}),
+  });
+
+  // Same rightmost real client IP with different spoofed left-side prefixes shares one limit across serverA and serverB.
+  const r1 = await postTo(serverA, '198.51.100.1, 203.0.113.10');
+  assert.notEqual(r1.status, 429);
+  const r2 = await postTo(serverB, '198.51.100.2, 203.0.113.10');
+  assert.notEqual(r2.status, 429);
+  const r3 = await postTo(serverA, '198.51.100.3, 203.0.113.10');
+  assert.equal(r3.status, 429);
+  assert.ok(Number(r3.headers.get('retry-after')) >= 1);
+
+  // A different real client IP still has its own budget.
+  const otherClient = await postTo(serverB, '198.51.100.4, 203.0.113.11');
+  assert.notEqual(otherClient.status, 429);
+});

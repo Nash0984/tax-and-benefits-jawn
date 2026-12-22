@@ -22,7 +22,7 @@ export function registerApplicantRoutes({
     body: { application: applicantAuth.applicationForToken(readCookie(request, applicantCookie)) },
   }));
   publicRoute('POST', '/api/applicant/signin', async (_match, request) => {
-    limitRequest(signIns, request);
+    await limitRequest(signIns, request);
     const { applicationNumber, code } = await readJson(request);
     const result = applicantAuth.signIn(applicationNumber, code);
     return {

@@ -15,7 +15,7 @@ export function registerPlatformOwnerAccountRoutes({
   }
 
   publicRoute('GET', '/api/platform/owners', async (_match, request) => {
-    limitSignIn(request);
+    await limitSignIn(request);
     await requireInitialOwner(request);
     const { owners, maximumOwners } = await getPlatformOwner().listOwners(request.staffClerkId);
     const identities = await identityDirectory.findByIds(owners.map((owner) => owner.clerkUserId));
@@ -41,7 +41,7 @@ export function registerPlatformOwnerAccountRoutes({
   });
 
   publicRoute('GET', '/api/platform/owners/candidates', async (_match, request) => {
-    limitSignIn(request);
+    await limitSignIn(request);
     await requireInitialOwner(request);
     const url = new URL(request.url, 'https://platform.internal');
     if ([...url.searchParams.keys()].some((key) => key !== 'q')
@@ -54,7 +54,7 @@ export function registerPlatformOwnerAccountRoutes({
   });
 
   publicRoute('POST', '/api/platform/owners', async (_match, request) => {
-    limitSignIn(request);
+    await limitSignIn(request);
     await requireInitialOwner(request);
     const input = await readJson(request);
     if (!input || Array.isArray(input) || typeof input !== 'object'
@@ -67,7 +67,7 @@ export function registerPlatformOwnerAccountRoutes({
   });
 
   publicRoute('DELETE', '/api/platform/owners/([0-9a-f-]{36})', async (match, request) => {
-    limitSignIn(request);
+    await limitSignIn(request);
     await requireInitialOwner(request);
     return {
       status: 200,

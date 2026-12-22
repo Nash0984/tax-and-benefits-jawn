@@ -23,11 +23,11 @@ export function registerVitaPracticeRoutes({ clerkRoute, currentRuntime, readJso
     status: 200, body: await service().read(request.staffClerkId),
   }));
   clerkRoute('POST', path, async (_match, request) => {
-    limitLink(request);
+    await limitLink(request);
     return { status: 200, body: { case: await service().start(request.staffClerkId, await readJson(request)) } };
   });
   clerkRoute('POST', `${item}/actions`, async (match, request) => {
-    limitLink(request);
+    await limitLink(request);
     return { status: 200, body: { case: await service().act(request.staffClerkId, match[1], await readJson(request)) } };
   });
   clerkRoute('GET', benefits, async (match, request) => {
@@ -35,18 +35,18 @@ export function registerVitaPracticeRoutes({ clerkRoute, currentRuntime, readJso
     return { status: 200, body: await screening.read(request.staffClerkId, scope) };
   });
   clerkRoute('POST', `${benefits}/consent`, async (match, request) => {
-    limitLink(request);
+    await limitLink(request);
     const { scope, screening } = await exchange(request, match[1]);
     return { status: 200, body: { consent: await screening.grant(request.staffClerkId, await readJson(request), scope) } };
   });
   clerkRoute('POST', `${benefits}/consent/${uuid}/screen`, async (match, request) => {
-    limitLink(request);
+    await limitLink(request);
     const { scope, screening } = await exchange(request, match[1]);
     const { result, created } = await screening.run(request.staffClerkId, match[2], await readJson(request), scope);
     return { status: created ? 201 : 200, body: { result } };
   });
   clerkRoute('POST', `${benefits}/consent/${uuid}/revoke`, async (match, request) => {
-    limitLink(request);
+    await limitLink(request);
     const { scope, screening } = await exchange(request, match[1]);
     return { status: 200, body: { consent: await screening.revoke(request.staffClerkId, match[2], await readJson(request), scope) } };
   });

@@ -13,7 +13,11 @@ const spec = JSON.parse(read('spec', 'abawd-partner-api.openapi.json'));
 const rules = JSON.parse(read('rules', 'abawd', 'abawd-pl119-21.json'));
 const medicaidRules = JSON.parse(read('rules', 'medicaid', 'medicaid-community-engagement-pl119-21.json'));
 const serviceSource = read('src', 'partners', 'partnerService.js');
-const serverSource = read('src', 'server', 'createServer.js');
+const serverSource = [
+  read('src', 'server', 'createServer.js'),
+  read('src', 'server', 'httpHelpers.js'),
+  read('src', 'server', 'routes', 'partnerAndRulesRoutes.js'),
+].join('\n');
 const schemas = spec.components.schemas;
 const documentedCodes = schemas.Problem.properties.error.enum;
 

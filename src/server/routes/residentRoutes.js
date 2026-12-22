@@ -13,7 +13,7 @@ export function registerResidentRoutes({
     body: { account: residentAccounts.account(identityForRequest(request)) },
   }));
   clerkRoute('POST', '/api/resident/account', async (_match, request) => {
-    limitLink(request);
+    await limitLink(request);
     const body = await readJson(request);
     if (Object.keys(body).length)
       throw new AppError(
@@ -37,7 +37,7 @@ export function registerResidentRoutes({
     body: benefitInterview.read(identityForRequest(request)),
   }));
   clerkRoute('POST', interview, async (_match, request) => {
-    limitLink(request);
+    await limitLink(request);
     return { status: 200, body: benefitInterview.begin(identityForRequest(request), await readJson(request)) };
   });
   clerkRoute('PUT', draft, async (match, request) => ({
@@ -45,11 +45,11 @@ export function registerResidentRoutes({
     body: benefitInterview.save(identityForRequest(request), match[1], await readJson(request)),
   }));
   clerkRoute('POST', `${draft}/submit`, async (match, request) => {
-    limitLink(request);
+    await limitLink(request);
     return { status: 200, body: benefitInterview.submit(identityForRequest(request), match[1], await readJson(request)) };
   });
   clerkRoute('POST', '/api/resident/links', async (_match, request) => {
-    limitLink(request);
+    await limitLink(request);
     return {
       status: 201,
       body: residentAccounts.link(identityForRequest(request), await readJson(request)),
@@ -59,7 +59,7 @@ export function registerResidentRoutes({
     'DELETE',
     '/api/resident/links/(income|program-case)/([^/]+)',
     async (match, request) => {
-      limitLink(request);
+      await limitLink(request);
       let key;
       try {
         key = decodeURIComponent(match[2]);

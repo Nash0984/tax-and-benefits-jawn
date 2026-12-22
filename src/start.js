@@ -87,6 +87,7 @@ const application = createServer({
   publicDirectory: join(root, 'public'),
   preview: Boolean(previewHostname),
   staffAuthMode: 'clerk',
+  trustProxy: runtimeConfig.trustProxy,
   platformOwner,
   sendStaffInvite,
   communicationProviderStatus: createCommunicationProviderStatus({

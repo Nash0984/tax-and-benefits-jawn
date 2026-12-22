@@ -97,7 +97,7 @@ export function registerInterviewRoutes({
   }
 
   async function handleSaveDraft(interview, request) {
-    limitWrite(request);
+    await limitWrite(request);
     const drafts = requireDraftService();
     const body = await readJson(request);
     const { token, draft } = await drafts.save({
@@ -113,7 +113,7 @@ export function registerInterviewRoutes({
   }
 
   async function handleClearDraft(interview, request) {
-    limitWrite(request);
+    await limitWrite(request);
     const drafts = requireDraftService();
     const result = await drafts.clear({
       token: draftToken(request),

@@ -14,7 +14,7 @@ export function registerPersonSessionRoutes({ publicRoute, personRoute, personAu
     };
   });
   publicRoute('POST', '/api/person/signin', async (_match, request) => {
-    limitSignIn(request);
+    await limitSignIn(request);
     const { personId, code } = await readJson(request);
     const result = personAuth.signIn(personId, code);
     return { status: 200, body: { personId: result.personId },

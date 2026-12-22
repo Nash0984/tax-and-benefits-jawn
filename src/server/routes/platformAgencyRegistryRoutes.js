@@ -3,8 +3,8 @@ import { AppError } from '../../errors.js';
 export function registerPlatformAgencyRegistryRoutes({
   publicRoute, getPlatformOwner, readJson, limitSignIn,
 }) {
-  function registry(request) {
-    limitSignIn(request);
+  async function registry(request) {
+    await limitSignIn(request);
     return getPlatformOwner().agencyRegistry;
   }
 
@@ -35,14 +35,14 @@ export function registerPlatformAgencyRegistryRoutes({
 
   publicRoute('GET', '/api/platform/agency-registry/catalog', async (_match, request) => ({
     status: 200,
-    body: await registry(request).options(request.staffClerkId),
+    body: await (await registry(request)).options(request.staffClerkId),
   }));
 
   publicRoute('GET', '/api/platform/agencies', async (_match, request) => {
     const params = query(request, new Set(['search', 'status', 'limit', 'offset']));
     return {
       status: 200,
-      body: await registry(request).list(request.staffClerkId, {
+      body: await (await registry(request)).list(request.staffClerkId, {
         search: params.get('search') ?? '',
         status: params.get('status') ?? 'recorded',
         limit: integer(params, 'limit', 50, 100),
@@ -53,32 +53,32 @@ export function registerPlatformAgencyRegistryRoutes({
 
   publicRoute('POST', '/api/platform/agencies', async (_match, request) => ({
     status: 201,
-    body: await registry(request).create(await readJson(request), request.staffClerkId),
+    body: await (await registry(request)).create(await readJson(request), request.staffClerkId),
   }));
 
   publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{32,36})/program-relationships', async (match, request) => ({
     status: 201,
-    body: await registry(request).addProgramRelationship(match[1], await readJson(request), request.staffClerkId),
+    body: await (await registry(request)).addProgramRelationship(match[1], await readJson(request), request.staffClerkId),
   }));
 
   publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{32,36})/jurisdiction-authorities', async (match, request) => ({
     status: 201,
-    body: await registry(request).addJurisdictionAuthority(match[1], await readJson(request), request.staffClerkId),
+    body: await (await registry(request)).addJurisdictionAuthority(match[1], await readJson(request), request.staffClerkId),
   }));
 
   publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{32,36})/rule-attributions', async (match, request) => ({
     status: 201,
-    body: await registry(request).addRuleAttribution(match[1], await readJson(request), request.staffClerkId),
+    body: await (await registry(request)).addRuleAttribution(match[1], await readJson(request), request.staffClerkId),
   }));
 
   publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{32,36})/unresolved-scopes', async (match, request) => ({
     status: 201,
-    body: await registry(request).addUnresolvedScope(match[1], await readJson(request), request.staffClerkId),
+    body: await (await registry(request)).addUnresolvedScope(match[1], await readJson(request), request.staffClerkId),
   }));
 
   publicRoute('PUT', '/api/platform/agencies/([0-9a-f-]{32,36})/service', async (match, request) => ({
     status: 200,
-    body: await registry(request).updateService(match[1], await readJson(request), request.staffClerkId),
+    body: await (await registry(request)).updateService(match[1], await readJson(request), request.staffClerkId),
   }));
 
   publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{32,36})/program-relationships/([0-9a-f-]{32,36})/retire',
@@ -87,7 +87,7 @@ export function registerPlatformAgencyRegistryRoutes({
       if (!input || Array.isArray(input) || typeof input !== 'object' || Object.keys(input).length) {
         throw new AppError(400, 'invalid_agency_registry_input', 'No fields are needed to retire a relationship.');
       }
-      return { status: 200, body: await registry(request).retireProgramRelationship(match[1], match[2], request.staffClerkId) };
+      return { status: 200, body: await (await registry(request)).retireProgramRelationship(match[1], match[2], request.staffClerkId) };
     });
 
   publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{32,36})/jurisdiction-authorities/([0-9a-f-]{32,36})/retire',
@@ -96,7 +96,7 @@ export function registerPlatformAgencyRegistryRoutes({
       if (!input || Array.isArray(input) || typeof input !== 'object' || Object.keys(input).length) {
         throw new AppError(400, 'invalid_agency_registry_input', 'No fields are needed to retire a jurisdiction relationship.');
       }
-      return { status: 200, body: await registry(request).retireJurisdictionAuthority(match[1], match[2], request.staffClerkId) };
+      return { status: 200, body: await (await registry(request)).retireJurisdictionAuthority(match[1], match[2], request.staffClerkId) };
     });
 
   publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{32,36})/rule-attributions/([0-9a-f-]{32,36})/retire',
@@ -105,7 +105,7 @@ export function registerPlatformAgencyRegistryRoutes({
       if (!input || Array.isArray(input) || typeof input !== 'object' || Object.keys(input).length) {
         throw new AppError(400, 'invalid_agency_registry_input', 'No fields are needed to retire a rule attribution.');
       }
-      return { status: 200, body: await registry(request).retireRuleAttribution(match[1], match[2], request.staffClerkId) };
+      return { status: 200, body: await (await registry(request)).retireRuleAttribution(match[1], match[2], request.staffClerkId) };
     });
 
   publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{32,36})/unresolved-scopes/([0-9a-f-]{32,36})/resolve',
@@ -114,7 +114,7 @@ export function registerPlatformAgencyRegistryRoutes({
       if (!input || Array.isArray(input) || typeof input !== 'object' || Object.keys(input).length) {
         throw new AppError(400, 'invalid_agency_registry_input', 'No fields are needed to resolve a scope note.');
       }
-      return { status: 200, body: await registry(request).resolveUnresolvedScope(match[1], match[2], request.staffClerkId) };
+      return { status: 200, body: await (await registry(request)).resolveUnresolvedScope(match[1], match[2], request.staffClerkId) };
     });
 
   publicRoute('POST', '/api/platform/agencies/([0-9a-f-]{32,36})/retire', async (match, request) => {
@@ -122,6 +122,6 @@ export function registerPlatformAgencyRegistryRoutes({
     if (!input || Array.isArray(input) || typeof input !== 'object' || Object.keys(input).length) {
       throw new AppError(400, 'invalid_agency_registry_input', 'No fields are needed to retire an agency record.');
     }
-    return { status: 200, body: await registry(request).retire(match[1], request.staffClerkId) };
+    return { status: 200, body: await (await registry(request)).retire(match[1], request.staffClerkId) };
   });
 }

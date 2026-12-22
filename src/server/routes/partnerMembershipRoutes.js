@@ -55,7 +55,7 @@ export function registerPartnerMembershipRoutes({
       throw new AppError(400, 'invalid_partner_invitation', 'Provide a partner staff email and confirm that you verified the intended recipient.');
     }
     const email = normalizePartnerInvitationEmail(input.inviteEmail);
-    limitInvitation(request, `partner:${user.id}`, email);
+    await limitInvitation(request, `partner:${user.id}`, email);
     const invitation = runtime.partnerMemberships.issueInvitation({
       partnerId: match[1],
       email,
@@ -106,7 +106,7 @@ export function registerPartnerMembershipRoutes({
       throw new AppError(503, 'identity_verification_unavailable', 'Verified account email is temporarily unavailable.');
     }
     if (!email) throw new AppError(403, 'verified_email_required', 'Sign in with the verified email address that received this partner invitation.');
-    limitClaim(request);
+    await limitClaim(request);
 
     const result = agency.partnerMemberships.claimInvitation({
       code: input.code,
@@ -118,7 +118,7 @@ export function registerPartnerMembershipRoutes({
   });
 
   accountRoute('POST', '/api/partner/portal/records', async (_match, request) => {
-    limitSubmission(request);
+    await limitSubmission(request);
     const runtime = currentRuntime();
     if (!runtime?.partners || !runtime.partnerMemberships) {
       throw new AppError(403, 'partner_services_unavailable', 'Partner services are not enabled for this agency.');
@@ -133,7 +133,7 @@ export function registerPartnerMembershipRoutes({
   });
 
   accountRoute('POST', '/api/partner/portal/program-evidence', async (_match, request) => {
-    limitSubmission(request);
+    await limitSubmission(request);
     const runtime = currentRuntime();
     if (!runtime?.programCases || !runtime.partnerMemberships) {
       throw new AppError(403, 'partner_services_unavailable', 'Partner services are not enabled for this agency.');

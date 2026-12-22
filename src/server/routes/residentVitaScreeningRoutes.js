@@ -13,17 +13,17 @@ export function registerResidentVitaScreeningRoutes({ clerkRoute, currentRuntime
     return { status: 200, body: flow ? await flow.read(request.staffClerkId) : { available: false } };
   });
   clerkRoute('POST', `${path}/consent`, async (_match, request) => {
-    limitLink(request);
+    await limitLink(request);
     const consent = await service().grant(request.staffClerkId, await readJson(request));
     return { status: 200, body: { consent } };
   });
   clerkRoute('POST', `${consentPath}/screen`, async (match, request) => {
-    limitLink(request);
+    await limitLink(request);
     const { result, created } = await service().run(request.staffClerkId, match[1], await readJson(request));
     return { status: created ? 201 : 200, body: { result } };
   });
   clerkRoute('POST', `${consentPath}/revoke`, async (match, request) => {
-    limitLink(request);
+    await limitLink(request);
     const consent = await service().revoke(request.staffClerkId, match[1], await readJson(request));
     return { status: 200, body: { consent } };
   });

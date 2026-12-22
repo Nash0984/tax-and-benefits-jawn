@@ -397,3 +397,14 @@ CREATE TABLE IF NOT EXISTS platform_agency_service_history (
 );
 CREATE INDEX IF NOT EXISTS platform_agency_service_history_service
   ON platform_agency_service_history(service_id, replaced_at, history_id);
+
+CREATE TABLE IF NOT EXISTS platform_rate_limit_windows (
+  scope TEXT NOT NULL,
+  bucket_key TEXT NOT NULL,
+  window_start_ms BIGINT NOT NULL,
+  hit_count INTEGER NOT NULL CHECK (hit_count >= 1),
+  expires_at_ms BIGINT NOT NULL,
+  PRIMARY KEY (scope, bucket_key)
+);
+CREATE INDEX IF NOT EXISTS platform_rate_limit_windows_expires
+  ON platform_rate_limit_windows(expires_at_ms);
