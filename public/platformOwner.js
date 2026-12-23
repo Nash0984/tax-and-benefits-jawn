@@ -3,6 +3,7 @@ import { authorityRegistrySection } from './platform-owner/authorityRegistry.js'
 import { dateTime, notice, text } from './platform-owner/ui.js';
 import { contactCenterProviderSection } from './platform-owner/providerSettings.js';
 import { ruleSourceRegistrySection } from './platform-owner/ruleSourceRegistry.js';
+import { ruleCurrentnessSection } from './platform-owner/ruleCurrentness.js';
 import { overviewSection } from './platform-owner/overview.js';
 import { createOwnerTaskNavigation } from './platform-owner/viewNavigation.js';
 import { ownerAccountsSection } from './platform-owner/ownerAccounts.js';
@@ -274,7 +275,7 @@ function renderOwner(session) {
     'aria-label': 'Rules and source evidence',
     'data-owner-view': 'rules-sources',
     hidden: true,
-  }, ruleSourceRegistrySection(), authorityRegistrySection());
+  }, ruleCurrentnessSection(), ruleSourceRegistrySection(), authorityRegistrySection());
   const historyView = h('section', {
     class: 'owner-task-view',
     id: 'owner-view-access-history',

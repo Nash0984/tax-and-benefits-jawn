@@ -169,6 +169,39 @@ test('source review and transfer fields reject incomplete evidence and unsafe UR
   assert.equal((await verifyPostgresAuditLog(app.db)).ok, true);
 });
 
+test('shared rule currentness is owner-only, filtered safely, and reports release evidence', async (t) => {
+  const app = await fixture(t);
+  for (const [identity, status] of [[null, 401], [AGENCY_ADMIN, 403], ['user_RegistryStranger', 403]]) {
+    app.identity(identity);
+    assert.equal((await app.call('/api/platform/rule-currentness')).status, status);
+  }
+
+  app.identity(OWNER);
+  const unresolved = await app.call('/api/platform/rule-currentness?status=unresolved&limit=5');
+  assert.equal(unresolved.status, 200, unresolved.text);
+  assert.equal(unresolved.json.records.length, 5);
+  assert.equal(unresolved.json.records.every((row) => row.status === 'unresolved'), true);
+  assert.equal(unresolved.json.asOf, '2026-11-06');
+  assert.equal(Object.values(unresolved.json.counts).reduce((sum, value) => sum + value, 0), 7233);
+  assert.ok(unresolved.json.records.every((row) => row.program && row.jurisdiction
+    && row.effective && row.evidence && Array.isArray(row.controllingSources)));
+
+  const reviewed = await app.call('/api/platform/rule-currentness?status=current&program=SNAP&jurisdiction=US&limit=1');
+  assert.equal(reviewed.status, 200, reviewed.text);
+  assert.equal(reviewed.json.records.length, 1);
+  assert.equal(reviewed.json.records[0].status, 'current');
+  assert.ok(reviewed.json.records[0].evidence.verifiedAt);
+  assert.ok(reviewed.json.records[0].evidence.verifiedBy);
+
+  for (const path of [
+    '/api/platform/rule-currentness?unknown=1',
+    '/api/platform/rule-currentness?status=unexpected',
+    '/api/platform/rule-currentness?limit=101',
+    '/api/platform/rule-currentness?limit=1&limit=2',
+    '/api/platform/rule-currentness?asOf=2026-02-30',
+  ]) assert.equal((await app.call(path)).status, 400);
+});
+
 test('source filters are allow-listed, bounded, and return stable pagination', async (t) => {
   const app = await fixture(t);
   app.identity(OWNER);

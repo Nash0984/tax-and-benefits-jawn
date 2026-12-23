@@ -55,6 +55,53 @@ test('Medicaid renewal records load from PostgreSQL with verified primary quote 
   }
 });
 
+test('Medicaid renewal input groups require in-scope, reviewed, non-conflicting rules', () => {
+  const record = {
+    id: 'medicaid.renewal.test-reviewed-input',
+    program: 'medicaid',
+    jurisdiction: 'US',
+    inputs: [{ fact: 'household_size', unit: 'count', period: 'none' }],
+    renewalApplicability: {
+      pathway: 'non_magi',
+      coverageGroup: 'test_group',
+      coverageGroupLabel: 'Test group',
+      factLabels: { household_size: 'Household size' },
+    },
+  };
+  const candidates = (currentness) => [{
+    record,
+    version: { evidence: { tier: 0 } },
+    distance: 1,
+    sourceEvidence: { status: 'valid', hasPrimaryQuote: true },
+    currentness,
+  }];
+  const makeRelease = (currentness) => ({
+    identity: { revision: 'review-gate-test' },
+    jurisdictionChain: () => [{ id: 'NY', distance: 0 }, { id: 'US', distance: 1 }],
+    list: ({ jurisdiction }) => ({ records: jurisdiction === 'US' ? [{ id: record.id }] : [] }),
+    inspect: () => ({ candidates: candidates(currentness) }),
+  });
+  const scope = { jurisdiction: 'NY', on: '2026-12-23' };
+
+  for (const currentness of [
+    { effectiveStatus: 'effective', reviewStatus: 'review_due', conflicting: false },
+    { effectiveStatus: 'effective', reviewStatus: 'unresolved', conflicting: false },
+    { effectiveStatus: 'withdrawn', reviewStatus: 'reviewed', conflicting: false },
+    { effectiveStatus: 'effective', reviewStatus: 'reviewed', conflicting: true },
+  ]) {
+    assert.deepEqual(listMedicaidNonMagiRenewalGroups({
+      release: makeRelease(currentness), ...scope,
+    }).groups, []);
+  }
+
+  const ready = listMedicaidNonMagiRenewalGroups({
+    release: makeRelease({ effectiveStatus: 'effective', reviewStatus: 'reviewed', conflicting: false }),
+    ...scope,
+  });
+  assert.equal(ready.groups.length, 1);
+  assert.equal(ready.groups[0].ruleId, record.id);
+});
+
 test('New York and NYC medically needy records carry local scope, effective dates, and verified quote hashes', () => {
   const paths = [
     '../rules/shared/rules/NY/medicaid/medicaid-renewal-medically-needy-income-period-standard-ny.json',

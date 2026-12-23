@@ -22,7 +22,8 @@ const request = (earned) => ({ scope, targets: ['snap.gross-fail'], facts: facts
 const jurisdictionTree = parseJurisdictionTree(readFileSync(new URL('../rules/shared/jurisdictions.json', import.meta.url), 'utf8'));
 const sharedRulesDirectory = fileURLToPath(new URL('../rules/shared/', import.meta.url));
 const testSourceEvidence = () => ({
-  evidence: { tier: 3 }, legal_basis: [{ citation: 'Fictional compiler contract', role: 'explains' }],
+  evidence: { tier: 3, verified_by: 'Test policy reviewer', verified_at: '2026-01-01' },
+  legal_basis: [{ citation: 'Fictional compiler contract', role: 'explains' }],
 });
 function fixtureRelease(records) {
   return createSharedRuleRelease(records.map((record, i) => ({
@@ -77,30 +78,26 @@ test('Pennsylvania PTRR and CRDP income values retain their documented source ye
   assert.match(crdp.version.value.incomeRequirement, /2026 ceiling/);
 });
 
-test('Pennsylvania WIC does not treat CHIP enrollment as adjunctive income eligibility', async () => {
+test('Pennsylvania WIC stays unresolved until source-review evidence is recorded', async () => {
   const ruleId = 'fr-pa-wic-chip-adjunct-eligibility';
-  const evaluate = (chipEnrolled, wicIncomeEligible) => evaluateSharedRules({
+  const result = await evaluateSharedRules({
     scope: { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' },
     targets: [ruleId],
     facts: {
-      chipEnrolled: { value: chipEnrolled, unit: 'bool', period: 'none' },
-      wicIncomeEligible: { value: wicIncomeEligible, unit: 'bool', period: 'none' },
+      chipEnrolled: { value: true, unit: 'bool', period: 'none' },
+      wicIncomeEligible: { value: false, unit: 'bool', period: 'none' },
     },
   });
-
-  const chipOnly = await evaluate(true, false);
-  assert.equal(chipOnly.status, 'completed', chipOnly.message);
-  assert.equal(chipOnly.values[ruleId], false);
-
-  const independentlyIncomeEligible = await evaluate(true, true);
-  assert.equal(independentlyIncomeEligible.status, 'completed', independentlyIncomeEligible.message);
-  assert.equal(independentlyIncomeEligible.values[ruleId], true);
-
+  assert.equal(result.status, 'needs_attention');
+  assert.equal(result.code, 'rule_source_incomplete');
+  assert.equal(result.values, null);
   const release = installedSharedRules();
-  const resolved = release.resolve(ruleId, { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' });
-  assert.equal(resolved.record.agency, 'Pennsylvania Department of Health');
-  assert.equal(resolved.version.evidence.tier, 0);
-  assert.ok(resolved.version.legal_basis.some((source) => source.locator === 'Section C.5.h'
+  const inspected = release.inspect(ruleId, { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' }).candidates[0];
+  assert.equal(inspected.record.agency, 'Pennsylvania Department of Health');
+  assert.equal(inspected.version.evidence.tier, 0);
+  assert.equal(inspected.currentness.status, 'unresolved');
+  assert.equal(inspected.sourceEvidence.missingReviewEvidence, true);
+  assert.ok(inspected.version.legal_basis.some((source) => source.locator === 'Section C.5.h'
     && source.quote === 'Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.'));
 });
 
@@ -384,6 +381,72 @@ test('unused former identifiers are not an active compatibility layer', () => {
   const historical = fixtureRelease([retired]);
   assert.equal(historical.resolve('historic', { ...scope, on: '2025-01-01' }).record.id, 'historic');
   assert.throws(() => historical.resolve('historic', scope), { code: 'rule_not_available' });
+});
+
+test('rule currentness blocks missing reviews and due dates, distinguishes withdrawal, and keeps prior releases', () => {
+  const dated = record('dated-review', 10);
+  dated.versions[0].effective = { from: '2026-01-01', to: '2026-12-31' };
+  dated.versions[0].evidence.verified_at = '2025-01-01';
+  dated.versions[0].evidence.review_due_on = '2026-12-23';
+  const reviewedRelease = fixtureRelease([dated]);
+  const policyScope = { program: 'snap', jurisdiction: 'US', on: '2026-12-31' };
+  assert.equal(reviewedRelease.currentness({ asOf: '2026-01-01', status: 'current' }).records[0].status, 'current');
+  assert.equal(reviewedRelease.currentness({ asOf: '2025-12-31', status: 'future' }).records[0].effectiveStatus, 'future');
+  assert.equal(reviewedRelease.currentness({ asOf: '2026-12-22', status: 'current' }).records[0].effectiveStatus, 'effective');
+  assert.equal(reviewedRelease.currentness({ asOf: '2026-12-23', status: 'review_due' }).records[0].reviewStatus, 'review_due');
+  assert.equal(reviewedRelease.currentness({ asOf: '2027-01-01', status: 'expired' }).records[0].effectiveStatus, 'expired');
+  assert.equal(reviewedRelease.resolve('dated-review', policyScope, '2026-12-22').version.logic.expr, 10);
+  assert.throws(() => reviewedRelease.resolve('dated-review', policyScope, '2026-12-23'), { code: 'rule_review_due' });
+  assert.throws(() => reviewedRelease.resolve('dated-review', { ...policyScope, on: '2027-01-01' }, '2026-12-22'),
+    { code: 'rule_expired' });
+
+  const unverified = record('unverified', 20);
+  delete unverified.versions[0].evidence.verified_at;
+  delete unverified.versions[0].evidence.verified_by;
+  const unverifiedRelease = fixtureRelease([unverified]);
+  assert.equal(unverifiedRelease.inspect('unverified', scope).candidates[0].currentness.status, 'unresolved');
+  assert.throws(() => unverifiedRelease.resolve('unverified', scope), { code: 'rule_source_incomplete' });
+
+  const withdrawn = record('withdrawn', 30);
+  withdrawn.versions[0].status = 'withdrawn';
+  withdrawn.versions[0].effective = { from: '2020-01-01', to: '2026-12-31' };
+  withdrawn.versions[0].withdrawn_on = '2026-05-01';
+  const withdrawnRelease = fixtureRelease([withdrawn]);
+  assert.equal(withdrawnRelease.resolve('withdrawn', { ...scope, on: '2026-04-30' }, '2026-12-23').version.logic.expr, 30);
+  assert.throws(() => withdrawnRelease.resolve('withdrawn', { ...scope, on: '2026-05-01' }, '2026-05-01'),
+    { code: 'rule_withdrawn' });
+  assert.equal(withdrawnRelease.currentness({ asOf: '2026-05-01', status: 'withdrawn' }).records[0].withdrawnOn, '2026-05-01');
+  const withdrawalWithoutDate = record('withdrawal-without-date', 31);
+  withdrawalWithoutDate.versions[0].status = 'withdrawn';
+  const unresolvedWithdrawal = fixtureRelease([withdrawalWithoutDate]);
+  assert.equal(unresolvedWithdrawal.currentness({ status: 'unresolved' }).records[0].status, 'unresolved');
+  assert.throws(() => unresolvedWithdrawal.resolve('withdrawal-without-date', scope), { code: 'rule_withdrawal_unresolved' });
+
+  const conflict = record('overlap', 40);
+  conflict.versions.push(structuredClone(conflict.versions[0]));
+  const conflictRelease = fixtureRelease([conflict]);
+  assert.equal(conflictRelease.currentness({ asOf: '2026-11-06', status: 'conflicting' }).records.length, 2);
+  assert.equal(conflictRelease.inspect('overlap', scope).candidates
+    .every(({ currentness }) => currentness.status === 'conflicting'), true);
+  assert.throws(() => conflictRelease.resolve('overlap', scope), { code: 'ambiguous_rule' });
+
+  const futureReview = record('future-review', 41);
+  futureReview.versions[0].evidence.verified_at = '2027-01-01';
+  const futureReviewRelease = fixtureRelease([futureReview]);
+  assert.equal(futureReviewRelease.currentness({ asOf: '2026-12-23' }).records[0].status, 'unresolved');
+  assert.throws(() => futureReviewRelease.resolve('future-review', scope, '2026-12-23'),
+    { code: 'rule_source_incomplete' });
+
+  const previous = fixtureRelease([record('released-value', 1)]);
+  const next = previous.withReplacements({
+    programs: ['snap'],
+    jurisdictions: ['US'],
+    entries: [{ record: record('released-value', 2),
+      source: { repository: 'test', revision: 'next-reviewed-release', path: 'rules/US/snap/next.json', sha256: 'next' } }],
+    provenance: { release: 'next-reviewed-release' },
+  });
+  assert.equal(previous.resolve('released-value', scope).version.logic.expr, 1);
+  assert.equal(next.resolve('released-value', scope).version.logic.expr, 2);
 });
 
 test('typed solver results retain negative integers, exact percentages and literal Unicode text without solver injection', async () => {

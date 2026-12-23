@@ -115,6 +115,11 @@ try {
   assert.equal(await platform.hasOwner(), true);
   assert.equal(await evaluate("document.querySelector('#owner-setup-code')===null"), true);
   await wait("document.querySelector('#owner-history')?.getAttribute('aria-busy')==='false'");
+  await wait("document.querySelector('.owner-currentness-results')?.getAttribute('aria-busy')==='false'");
+  assert.equal(await evaluate("document.querySelectorAll('.owner-currentness-record').length>0"), true,
+    'The owner can inspect unresolved installed rule versions');
+  assert.match(await evaluate("document.querySelector('.owner-currentness-totals')?.textContent ?? ''"),
+    /Unresolved evidence or dates/);
   const selectView = async (id) => {
     await evaluate(`document.querySelector('[data-owner-view-link="${id}"]').click()`);
     await wait(`document.querySelector('[data-owner-view="${id}"]').hidden===false`);

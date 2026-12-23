@@ -5,13 +5,13 @@ import { join } from 'node:path';
 import { JurisdictionTree, parseJurisdictionTree } from './jurisdictionTree.js';
 import { SharedRuleError, ruleCode } from './errors.js';
 import { inspectRuleSources } from './sourceEvidence.js';
+import { assessRuleCurrentness, effectivePeriodsOverlap, RULE_CURRENTNESS_STATES } from './currentness.js';
+import { validRuleDate } from './dates.js';
 
 export const sharedRuleHash = (value) => createHash('sha256')
   .update(Buffer.isBuffer(value) || typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
 export { SharedRuleError, ruleCode };
-export const validRuleDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
-  && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
-  && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+export { validRuleDate } from './dates.js';
 const fail = (code, message, details) => { throw new SharedRuleError(code, message, details); };
 function listRuleFiles(directory, prefix = 'rules') {
   const found = [];
@@ -158,30 +158,60 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
     const layers = jurisdictionTree.chain(scope.jurisdiction);
     const entries = byProgram.get(ruleCode(scope.program))?.get(ruleCode(id)) ?? [];
     return layers.map(({ id: jurisdiction, distance }) => {
-      const candidates = entries.filter(({ record }) => ruleCode(record.jurisdiction) === ruleCode(jurisdiction))
-        .flatMap((entry) => entry.record.versions.map((version, versionIndex) => ({ ...entry, version, versionIndex })))
-        .filter(({ version }) => (version.status === 'active' || version.status === 'retired' && validRuleDate(version.effective?.to))
-          && validRuleDate(version.effective?.from)
+      const versions = entries.filter(({ record }) => ruleCode(record.jurisdiction) === ruleCode(jurisdiction))
+        .flatMap((entry) => entry.record.versions.map((version, versionIndex) => ({ ...entry, version, versionIndex })));
+      const candidates = versions.filter(({ version }) => {
+        const activeForDate = version.status === 'active'
+          || version.status === 'retired' && validRuleDate(version.effective?.to)
+          || version.status === 'withdrawn' && validRuleDate(version.withdrawn_on) && scope.on < version.withdrawn_on;
+        return activeForDate && validRuleDate(version.effective?.from)
           && version.effective.from <= scope.on && (!version.effective.to
-            || validRuleDate(version.effective.to) && version.effective.to >= scope.on));
-      return { distance, candidates };
-    }).filter(({ candidates }) => candidates.length);
+            || validRuleDate(version.effective.to) && version.effective.to >= scope.on);
+      });
+      const expiredCandidates = versions.filter(({ version }) => version.status === 'active'
+        && validRuleDate(version.effective?.from) && validRuleDate(version.effective?.to)
+        && version.effective.to < scope.on);
+      const withdrawnCandidates = versions.filter(({ version }) => version.status === 'withdrawn'
+        && validRuleDate(version.withdrawn_on) && version.withdrawn_on <= scope.on);
+      const unresolvedWithdrawals = versions.filter(({ version }) => version.status === 'withdrawn'
+        && !validRuleDate(version.withdrawn_on));
+      return { distance, candidates, expiredCandidates, withdrawnCandidates, unresolvedWithdrawals };
+    }).filter(({ candidates, expiredCandidates, withdrawnCandidates, unresolvedWithdrawals }) =>
+      candidates.length || expiredCandidates.length || withdrawnCandidates.length || unresolvedWithdrawals.length);
   }
-  function inspectRule(id, scope) {
-    const candidates = applicableVersions(id, scope).flatMap(({ distance, candidates }) => candidates.map((candidate) => ({
-      ...candidate,
-      distance,
-      sourceEvidence: inspectRuleSources(candidate.record, candidate.version),
-    })));
+  function inspectRule(id, scope, { asOf = new Date().toISOString().slice(0, 10) } = {}) {
+    if (!validRuleDate(asOf)) fail('invalid_scope', 'Choose a valid source-review date.');
+    const groups = applicableVersions(id, scope);
+    const byDistance = new Map();
+    for (const { distance, candidates } of groups) {
+      if (!byDistance.has(distance)) byDistance.set(distance, []);
+      byDistance.get(distance).push(...candidates);
+    }
+    const conflicts = new Set([...byDistance.values()]
+      .filter((candidates) => candidates.length > 1)
+      .flat());
+    const candidates = groups.flatMap((group) =>
+      [...group.candidates, ...group.expiredCandidates, ...group.withdrawnCandidates, ...group.unresolvedWithdrawals]
+        .map((candidate) => ({
+          ...candidate,
+          distance: group.distance,
+          sourceEvidence: inspectRuleSources(candidate.record, candidate.version),
+          currentness: assessRuleCurrentness(candidate.record, candidate.version, {
+            asOf,
+            effectiveOn: scope.on,
+            conflicting: conflicts.has(candidate),
+          }),
+        })));
     return { release: structuredClone(identity), scope: structuredClone(scope), candidates: structuredClone(candidates) };
   }
-  function resolveRule(id, scope) {
+  function resolveRule(id, scope, asOf = new Date().toISOString().slice(0, 10)) {
+    if (!validRuleDate(asOf)) fail('invalid_scope', 'Choose a valid currentness date.');
     const candidateGroups = applicableVersions(id, scope);
     let selected = null;
     let prior = null;
     const history = [];
     const applicable = [];
-    for (const { distance, candidates } of candidateGroups) {
+    for (const { distance, candidates, expiredCandidates, withdrawnCandidates, unresolvedWithdrawals } of candidateGroups) {
       if (candidates.length > 1) fail('ambiguous_rule', 'Multiple active rule versions cover this scope and date.', { ruleId: id });
       if (candidates.length) {
         const candidate = candidates[0];
@@ -194,7 +224,27 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
           fail('rule_source_incomplete', 'The rule needs its required legal source evidence before it can be evaluated.',
             { ruleId: id, jurisdiction: candidate.record.jurisdiction, sourceEvidence });
         }
+        const currentness = assessRuleCurrentness(candidate.record, candidate.version, { asOf, effectiveOn: scope.on });
+        if (validRuleDate(currentness.reviewDueOn) && currentness.reviewDueOn <= asOf) {
+          fail('rule_review_due', 'The rule’s recorded review deadline has passed. Review its source before using it for a new result.',
+            { ruleId: id, jurisdiction: candidate.record.jurisdiction, reviewDueOn: currentness.reviewDueOn });
+        }
+        if (currentness.status === 'unresolved') {
+          fail('rule_source_incomplete', 'The rule’s source review or effective period is unresolved. Review the source before using it.',
+            { ruleId: id, jurisdiction: candidate.record.jurisdiction, currentness });
+        }
         applicable.push({ candidate, distance });
+      } else if (unresolvedWithdrawals.length) {
+        fail('rule_withdrawal_unresolved', 'This rule is marked withdrawn but has no valid withdrawal date. Review its release before proceeding.',
+          { ruleId: id, jurisdiction: unresolvedWithdrawals[0].record.jurisdiction });
+      } else if (withdrawnCandidates.length) {
+        fail('rule_withdrawn', 'This rule was withdrawn for the requested date. Review a replacement source before proceeding.',
+          { ruleId: id, jurisdiction: withdrawnCandidates[0].record.jurisdiction,
+            withdrawnOn: withdrawnCandidates[0].version.withdrawn_on });
+      } else if (expiredCandidates.length) {
+        fail('rule_expired', 'The rule’s effective period has ended. Review a current source before proceeding.',
+          { ruleId: id, jurisdiction: expiredCandidates[0].record.jurisdiction,
+            through: expiredCandidates[0].version.effective.to });
       }
     }
     for (let index = 0; index < applicable.length;) {
@@ -292,6 +342,98 @@ export function createSharedRuleRelease(records, identity, jurisdictionTree) {
             } : {}),
           };
         }) };
+    },
+    currentness({
+      asOf = new Date().toISOString().slice(0, 10),
+      program,
+      jurisdiction,
+      status,
+      search = '',
+      offset = 0,
+      limit = 40,
+    } = {}) {
+      if (!validRuleDate(asOf) || !Number.isSafeInteger(offset) || offset < 0
+        || !Number.isSafeInteger(limit) || limit < 1 || limit > 100
+        || typeof search !== 'string' || search.length > 200
+        || status && !RULE_CURRENTNESS_STATES.includes(status) && status !== 'all') {
+        fail('invalid_currentness_filter', 'Use a valid date, status, search and bounded pagination.');
+      }
+      const versionRows = records.flatMap(({ record, source }) => record.versions.map((version, versionIndex) => ({
+        record, source, version, versionIndex,
+      }))).filter(({ record }) => (!program || ruleCode(record.program) === ruleCode(program))
+        && (!jurisdiction || ruleCode(record.jurisdiction) === ruleCode(jurisdiction)));
+      const relevantByRule = new Map();
+      for (const row of versionRows) {
+        const key = `${ruleCode(row.record.program)}\n${ruleCode(row.record.jurisdiction)}\n${ruleCode(row.record.id)}`;
+        if (!relevantByRule.has(key)) relevantByRule.set(key, []);
+        relevantByRule.get(key).push(row);
+      }
+      const conflicts = new Set();
+      for (const rows of relevantByRule.values()) {
+        const applicable = rows.filter(({ version }) => (version.status === 'active'
+          || version.status === 'retired' && validRuleDate(version.effective?.to)
+          || version.status === 'withdrawn' && validRuleDate(version.withdrawn_on) && asOf < version.withdrawn_on)
+          && validRuleDate(version.effective?.from) && version.effective.from <= asOf
+          && (!version.effective.to || validRuleDate(version.effective.to) && version.effective.to >= asOf));
+        if (applicable.length > 1) applicable.forEach((row) => conflicts.add(row));
+        for (let left = 0; left < applicable.length; left++) {
+          for (let right = left + 1; right < applicable.length; right++) {
+            if (effectivePeriodsOverlap(applicable[left].version, applicable[right].version)) {
+              conflicts.add(applicable[left]);
+              conflicts.add(applicable[right]);
+            }
+          }
+        }
+      }
+      const assessed = versionRows.map((row) => ({
+        ...row,
+        currentness: assessRuleCurrentness(row.record, row.version, { asOf, conflicting: conflicts.has(row) }),
+      }));
+      const counts = Object.fromEntries(RULE_CURRENTNESS_STATES.map((key) => [key, 0]));
+      for (const row of assessed) counts[row.currentness.status]++;
+      const needle = search.trim().toLowerCase();
+      const filtered = assessed.filter(({ record, version, currentness }) =>
+        (!status || status === 'all' || currentness.status === status)
+        && (!needle || [record.id, record.title, record.program, record.jurisdiction, record.agency,
+          ...(version.legal_basis ?? []).map((source) => source.citation)].some((value) =>
+          typeof value === 'string' && value.toLowerCase().includes(needle))));
+      return {
+        release: structuredClone(identity),
+        asOf,
+        total: filtered.length,
+        counts,
+        offset,
+        limit,
+        records: filtered.slice(offset, offset + limit).map(({ record, source, version, currentness }) => ({
+          id: record.id,
+          title: record.title,
+          program: record.program,
+          jurisdiction: record.jurisdiction,
+          kind: record.kind,
+          unit: record.unit,
+          period: record.period,
+          status: currentness.status,
+          effectiveStatus: currentness.effectiveStatus,
+          reviewStatus: currentness.reviewStatus,
+          conflicting: currentness.conflicting,
+          effective: structuredClone(version.effective ?? null),
+          value: structuredClone(version.value ?? null),
+          logic: structuredClone(version.logic ?? null),
+          evidence: {
+            tier: version.evidence?.tier ?? null,
+            verifiedAt: currentness.verifiedAt,
+            verifiedBy: currentness.verifiedBy,
+            reviewDueOn: currentness.reviewDueOn,
+            sourceEvidenceStatus: currentness.sourceEvidenceStatus,
+            missingReviewEvidence: currentness.sourceEvidence.missingReviewEvidence,
+          },
+          controllingSources: structuredClone(version.legal_basis ?? []),
+          agency: record.agency ?? null,
+          authority: structuredClone(record.authority ?? null),
+          source: structuredClone(source),
+          ...(version.status === 'withdrawn' ? { withdrawnOn: version.withdrawn_on ?? null } : {}),
+        })),
+      };
     },
   };
 }

@@ -1,3 +1,5 @@
+import { validRuleDate } from './dates.js';
+
 const legalBasisRoles = new Set(['sets', 'implements', 'changes', 'explains', 'excepts']);
 const legalBasisFields = new Set([
   'citation', 'url', 'locator', 'quote', 'quote_sha256', 'role', 'role_detail',
@@ -12,6 +14,7 @@ const text = (value, limit) => typeof value === 'string' && value.trim().length 
  */
 export function inspectRuleSources(record, version) {
   const legalBasis = Array.isArray(version?.legal_basis) ? version.legal_basis : [];
+  const versionEvidence = version?.evidence;
   const sourceRoles = new Set();
   let invalidEntries = 0;
   let hasPrimaryQuote = false;
@@ -19,6 +22,9 @@ export function inspectRuleSources(record, version) {
   if (version?.evidence?.tier !== 0 && version?.evidence?.tier !== 1
     && version?.evidence?.tier !== 2 && version?.evidence?.tier !== 3) invalidEntries++;
   if (record?.agency !== undefined && !text(record.agency, 200)) invalidEntries++;
+  if (versionEvidence?.verified_at !== undefined && !validRuleDate(versionEvidence.verified_at)) invalidEntries++;
+  if (versionEvidence?.verified_by !== undefined && !text(versionEvidence.verified_by, 200)) invalidEntries++;
+  if (versionEvidence?.review_due_on !== undefined && !validRuleDate(versionEvidence.review_due_on)) invalidEntries++;
 
   for (const entry of legalBasis) {
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)
@@ -38,8 +44,11 @@ export function inspectRuleSources(record, version) {
 
   const missingLegalBasis = legalBasis.length === 0;
   const missingPrimaryQuote = version?.evidence?.tier === 0 && !hasPrimaryQuote;
+  const missingReviewEvidence = !validRuleDate(versionEvidence?.verified_at)
+    || !text(versionEvidence?.verified_by, 200);
   return {
-    status: invalidEntries ? 'invalid' : missingLegalBasis || missingPrimaryQuote ? 'incomplete' : 'valid',
+    status: invalidEntries ? 'invalid'
+      : missingLegalBasis || missingPrimaryQuote || missingReviewEvidence ? 'incomplete' : 'valid',
     agency: record?.agency ?? null,
     legalBasisCount: legalBasis.length,
     sourceRoles: [...sourceRoles].sort(),
@@ -47,5 +56,9 @@ export function inspectRuleSources(record, version) {
     invalidEntries,
     missingLegalBasis,
     missingPrimaryQuote,
+    missingReviewEvidence,
+    verifiedAt: validRuleDate(versionEvidence?.verified_at) ? versionEvidence.verified_at : null,
+    verifiedBy: text(versionEvidence?.verified_by, 200) ? versionEvidence.verified_by.trim() : null,
+    reviewDueOn: versionEvidence?.review_due_on ?? null,
   };
 }

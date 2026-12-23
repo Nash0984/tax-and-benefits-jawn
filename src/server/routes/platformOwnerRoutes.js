@@ -1,5 +1,7 @@
 import { AppError } from '../../errors.js';
 import { sameCode } from '../../identifiers/codeIdentity.js';
+import { validRuleDate } from '../../rules/shared/dates.js';
+import { RULE_CURRENTNESS_STATES } from '../../rules/shared/currentness.js';
 import { contactCenterProviderReport } from '../../messaging/contactCenterProviderCatalog.js';
 import { clearPlatformAgencyCookie, platformAgencyCookie, readPlatformAgencyId } from '../httpHelpers.js';
 
@@ -179,6 +181,45 @@ export function registerPlatformOwnerRoutes({
     filters.limit = numberFilter('limit', 40, 100);
     filters.offset = numberFilter('offset', 0, 10000);
     return { status: 200, body: await requirePlatformService().listRuleSources(request.staffClerkId, filters) };
+  });
+
+  publicRoute('GET', '/api/platform/rule-currentness', async (_match, request) => {
+    const url = new URL(request.url, 'https://platform.internal');
+    const allowed = new Set(['asOf', 'program', 'jurisdiction', 'status', 'search', 'limit', 'offset']);
+    for (const key of url.searchParams.keys()) {
+      if (!allowed.has(key) || url.searchParams.getAll(key).length !== 1) {
+        throw new AppError(400, 'invalid_rule_currentness_filter', 'Use one value for each supported rule-currentness filter.');
+      }
+    }
+    const numberFilter = (key, fallback, maximum) => {
+      const value = url.searchParams.get(key);
+      if (value === null) return fallback;
+      if (!/^\d{1,6}$/.test(value) || Number(value) > maximum) {
+        throw new AppError(400, 'invalid_rule_currentness_filter', `The ${key} filter is out of range.`);
+      }
+      return Number(value);
+    };
+    const filters = Object.fromEntries(['asOf', 'program', 'jurisdiction', 'status', 'search']
+      .filter((key) => url.searchParams.has(key))
+      .map((key) => [key, url.searchParams.get(key)]));
+    if (filters.asOf && !validRuleDate(filters.asOf)) {
+      throw new AppError(400, 'invalid_rule_currentness_filter', 'Choose a valid date for the review.');
+    }
+    for (const key of ['program', 'jurisdiction']) {
+      if (filters[key] && !/^[A-Za-z0-9_. -]{1,80}$/.test(filters[key])) {
+        throw new AppError(400, 'invalid_rule_currentness_filter', `Use a valid ${key} code.`);
+      }
+    }
+    if (filters.status && ![...RULE_CURRENTNESS_STATES, 'all'].includes(filters.status)) {
+      throw new AppError(400, 'invalid_rule_currentness_filter', 'Choose a listed currentness status.');
+    }
+    if ((filters.search ?? '').length > 200) {
+      throw new AppError(400, 'invalid_rule_currentness_filter', 'Search terms must be 200 characters or fewer.');
+    }
+    filters.asOf ??= clock().toISOString().slice(0, 10);
+    filters.limit = numberFilter('limit', 40, 100);
+    filters.offset = numberFilter('offset', 0, 10000);
+    return { status: 200, body: await requirePlatformService().listRuleCurrentness(request.staffClerkId, filters) };
   });
 
   publicRoute('GET', '/api/platform/rule-sources/([a-f0-9]{64})/history', async (match, request) => ({

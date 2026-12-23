@@ -249,6 +249,11 @@ export function createPostgresPlatformOwner({
     };
   }
 
+  async function listRuleCurrentness(clerkId, filters) {
+    await requireOwner(clerkId);
+    return sharedRuleRelease.currentness(filters);
+  }
+
   return Object.freeze({
     hasOwner,
     ownerForClerk,
@@ -263,6 +268,7 @@ export function createPostgresPlatformOwner({
     recordCaseworkRequest,
     history,
     listRuleSources: ruleSourceRegistry.list,
+    listRuleCurrentness,
     updateRuleSource: ruleSourceRegistry.update,
     ruleSourceHistory: ruleSourceRegistry.history,
     ruleSourceRepositories: ruleSourceRegistry.repositories,

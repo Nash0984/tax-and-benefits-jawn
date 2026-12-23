@@ -62,6 +62,9 @@ export function listMedicaidNonMagiRenewalGroups({
         .sort((a, b) => a.distance - b.distance);
       const selected = candidates[0];
       if (!selected || selected.sourceEvidence.status !== 'valid'
+        || selected.currentness?.reviewStatus !== 'reviewed'
+        || !['effective', 'retired'].includes(selected.currentness?.effectiveStatus)
+        || selected.currentness?.conflicting
         || selected.version.evidence?.tier !== 0 || selected.sourceEvidence.hasPrimaryQuote !== true) continue;
       const applicability = selected.record.renewalApplicability ?? entry.renewalApplicability;
       const group = applicability?.coverageGroup;
