@@ -129,10 +129,12 @@ export function createApplicationDocumentService({
     const expired = db.prepare(`SELECT id, case_id, stored_name, retention_policy_id, retention_expires_at
       FROM documents WHERE retention_expires_at IS NOT NULL AND retention_expires_at <= ? ORDER BY id`).all(at);
     let deleted = 0;
+    let failed = 0;
     for (const row of expired) {
       try {
         documentStore.delete(row.stored_name);
       } catch {
+        failed += 1;
         withTransaction(db, () => {
           appendAudit(db, {
             actor: 'document-retention-service',
@@ -159,7 +161,7 @@ export function createApplicationDocumentService({
         }
       });
     }
-    return { examined: expired.length, deleted };
+    return { examined: expired.length, deleted, failed };
   }
 
   function restrictDocumentsOnWithdrawal(caseId, consentId, revokedAt) {

@@ -37,40 +37,69 @@ import { createDocumentRetentionPolicyService } from '../rules/documentRetention
 import { createAiCallScope } from '../ai/callScope.js';
 import { createAgencyInvitationSender } from '../messaging/agencyInvitationSender.js';
 import { createJurisdictionIncomeRules } from '../rules/jurisdictionIncomeRules.js';
+import { randomUUID } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
+import { createLogger } from '../observability/logger.js';
 
-export function runRetentionSweep(agencies) {
+export function runRetentionSweep(
+  agencies,
+  logger = createLogger({ format: process.env.K_SERVICE ? 'json' : 'text' }),
+) {
+  const operationId = randomUUID();
+  const startedAt = performance.now();
+  let attemptedJobs = 0;
+  let completedJobs = 0;
+  let failedJobs = 0;
+  let partialFailures = 0;
+
   for (const runtime of agencies.values()) {
-    try {
-      runtime.applications.expireDocuments();
-    } catch (error) {
-      console.error(JSON.stringify({
-        level: 'error',
-        event: 'document.retention_sweep_failed',
-        agencyId: runtime.agencyId,
-        errorName: error instanceof Error ? error.name : 'UnknownError',
-      }));
-    }
-    try {
-      runtime.programCases.expireLifecycleEvidence();
-    } catch (error) {
-      console.error(JSON.stringify({
-        level: 'error',
-        event: 'program.lifecycle_evidence_sweep_failed',
-        agencyId: runtime.agencyId,
-        errorName: error instanceof Error ? error.name : 'UnknownError',
-      }));
-    }
-    try {
-      runtime.support.expire();
-    } catch (error) {
-      console.error(JSON.stringify({
-        level: 'error',
-        event: 'support.retention_sweep_failed',
-        agencyId: runtime.agencyId,
-        errorName: error instanceof Error ? error.name : 'UnknownError',
-      }));
+    const jobs = [
+      ['documents', () => runtime.applications.expireDocuments()],
+      ['lifecycle_evidence', () => runtime.programCases.expireLifecycleEvidence()],
+      ['support', () => runtime.support.expire()],
+    ];
+    for (const [job, run] of jobs) {
+      attemptedJobs += 1;
+      const jobStartedAt = performance.now();
+      try {
+        const result = run() ?? {};
+        completedJobs += 1;
+        const failedCount = Number.isSafeInteger(result.failed) && result.failed > 0 ? result.failed : 0;
+        partialFailures += failedCount;
+        if (failedCount > 0) {
+          logger.error('retention.cleanup_partial_failure', {
+            operationId,
+            agencyId: runtime.agencyId,
+            job,
+            failedCount,
+            examinedCount: Number.isSafeInteger(result.examined) ? result.examined : undefined,
+            durationMs: Math.max(0, Math.round(performance.now() - jobStartedAt)),
+          });
+        }
+      } catch (error) {
+        failedJobs += 1;
+        logger.error('retention.cleanup_failed', {
+          operationId,
+          agencyId: runtime.agencyId,
+          job,
+          durationMs: Math.max(0, Math.round(performance.now() - jobStartedAt)),
+          error,
+        });
+      }
     }
   }
+
+  const summary = {
+    operationId,
+    agencyCount: agencies.size,
+    attemptedJobs,
+    completedJobs,
+    failedJobs,
+    partialFailures,
+    durationMs: Math.max(0, Math.round(performance.now() - startedAt)),
+  };
+  if (attemptedJobs > 0) logger.info('retention.sweep_completed', summary);
+  return summary;
 }
 
 export function buildAgencyRuntimes({

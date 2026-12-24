@@ -1,4 +1,6 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
+import { createLogger } from '../observability/logger.js';
 
 // Counts hits per key in fixed windows. hit() says whether this one is within the limit and, if not, how long until the window ends.
 // Windows end on their own, so memory holds only the keys seen in the last window.
@@ -31,7 +33,15 @@ function hashBucketKey(key) {
 
 // Shared PostgreSQL-backed fixed-window rate limiter for multi-instance and restart-safe deployments.
 // Keys are SHA-256 hashed before persistence so raw client IP addresses or emails are never stored.
-export function createPostgresRateLimiter({ pool, scope, limit, windowMs, clock = () => new Date(), pruneEvery = 200 }) {
+export function createPostgresRateLimiter({
+  pool,
+  scope,
+  limit,
+  windowMs,
+  clock = () => new Date(),
+  pruneEvery = 200,
+  logger = createLogger({ format: process.env.K_SERVICE ? 'json' : 'text' }),
+}) {
   if (!pool || typeof pool.query !== 'function') {
     throw new TypeError('A PostgreSQL pool with query() is required for createPostgresRateLimiter.');
   }
@@ -41,11 +51,30 @@ export function createPostgresRateLimiter({ pool, scope, limit, windowMs, clock 
   let callsSincePrune = 0;
 
   async function prune(nowMs = clock().getTime()) {
-    const result = await pool.query(
-      'DELETE FROM platform_rate_limit_windows WHERE expires_at_ms <= $1',
-      [nowMs],
-    );
-    return result.rowCount ?? 0;
+    const operationId = randomUUID();
+    const startedAt = performance.now();
+    try {
+      const result = await pool.query(
+        'DELETE FROM platform_rate_limit_windows WHERE expires_at_ms <= $1',
+        [nowMs],
+      );
+      const deletedCount = result.rowCount ?? 0;
+      logger.info('rate_limit.prune_completed', {
+        operationId,
+        scope,
+        deletedCount,
+        durationMs: Math.max(0, Math.round(performance.now() - startedAt)),
+      });
+      return deletedCount;
+    } catch (error) {
+      logger.error('rate_limit.prune_failed', {
+        operationId,
+        scope,
+        durationMs: Math.max(0, Math.round(performance.now() - startedAt)),
+        error,
+      });
+      throw error;
+    }
   }
 
   async function hit(key) {

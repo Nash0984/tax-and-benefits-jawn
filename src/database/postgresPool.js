@@ -1,4 +1,5 @@
 import pg from 'pg';
+import { createLogger } from '../observability/logger.js';
 
 const { Pool } = pg;
 
@@ -73,14 +74,8 @@ export function createPostgresPool({
   password = process.env.PGPASSWORD,
   max = Number(process.env.PGPOOL_MAX ?? DATABASE_POOL_OPTIONS.max),
   sslMode = process.env.DATABASE_SSL_MODE,
-  onPoolError = (error) => {
-    console.error(JSON.stringify({
-      severity: 'ERROR',
-      level: 'error',
-      event: 'database.pool_error',
-      code: typeof error?.code === 'string' ? error.code : 'unexpected',
-    }));
-  },
+  logger = createLogger({ format: process.env.K_SERVICE ? 'json' : 'text' }),
+  onPoolError,
 } = {}) {
   const config = buildPostgresPoolConfig({
     connectionString,
@@ -92,7 +87,15 @@ export function createPostgresPool({
     sslMode,
   });
   const pool = new Pool(config);
-  pool.on('error', onPoolError);
+  pool.on('error', onPoolError ?? ((error) => {
+    const code = typeof error?.code === 'string' && /^[A-Za-z0-9_.-]{1,64}$/.test(error.code)
+      ? error.code : 'unexpected';
+    logger.error('database.pool_error', {
+      message: `PostgreSQL pool reported ${code}.`,
+      code,
+      error,
+    });
+  }));
   return pool;
 }
 

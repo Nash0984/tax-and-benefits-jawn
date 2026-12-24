@@ -583,6 +583,8 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const expired = db.prepare(`SELECT id,case_id,event_id,stored_name,cleanup_type,retention_policy_id,expires_at
       FROM program_case_lifecycle_evidence
       WHERE agency_id=? AND status!='expired' AND expires_at<=?`).all(agencyId, at);
+    let deleted = 0;
+    let failed = 0;
     for (const row of expired) {
       try {
         if (row.cleanup_type !== 'synthetic_fixture_operational' || row.retention_policy_id !== null) {
@@ -604,8 +606,10 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
             legalRetentionPolicy: false, storageTarget: 'primary', primaryStorageVerified: true,
             primaryStorageDeleted: storageDeleted,
           });
+            deleted += 1;
         });
       } catch {
+          failed += 1;
         withTransaction(db, () => audit('document-retention-service', 'program.lifecycle_evidence_cleanup_failed',
           store.find(row.case_id), {
             eventId: row.event_id, evidenceId: row.id, cleanupType: row.cleanup_type,
@@ -614,7 +618,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
           }));
       }
     }
-    return expired.length;
+      return { examined: expired.length, deleted, failed };
   }
 
   async function startExParteRenewal(caseId, body, user) {

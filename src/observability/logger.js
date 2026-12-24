@@ -1,4 +1,4 @@
-const REDACTED_KEYS = /(secret|token|password|cookie|authorization|apikey|api_key|connectionstring|connection_string|privatekey|private_key|ssn|dob|date_of_birth|credential)/i;
+const REDACTED_KEYS = /(secret|token|password|cookie|authorization|api[_-]?key|connection[_-]?string|private[_-]?key|ssn|tax[_-]?id|dob|date[_-]?of[_-]?birth|credential|(^|[_.-])(email|phone|ip|address)([_.-]|$)|(?:email|phone)(address|number)?$|(?:ip|remoteaddress|clientip|address)$/i;
 
 const SEVERITY_MAP = Object.freeze({
   debug: 'DEBUG',
@@ -16,9 +16,10 @@ export function redactLogValue(value, depth = 0) {
   if (typeof value !== 'object') return value;
   if (value instanceof Error) {
     return {
-      name: value.name,
-      code: typeof value.code === 'string' ? value.code : undefined,
-      message: redactLogValue(value.message, depth + 1),
+      name: typeof value.name === 'string' && /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(value.name)
+        ? value.name : 'Error',
+      code: typeof value.code === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(value.code)
+        ? value.code : undefined,
     };
   }
   if (Array.isArray(value)) {

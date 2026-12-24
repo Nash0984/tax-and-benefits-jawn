@@ -123,10 +123,12 @@ export function createSupportWorkspace({
   function expire() {
     // Development-only fixed lifetime; live retention needs separate agency approval.
     const cutoff = new Date(clock().getTime() - 7 * 86400000).toISOString();
+    const summary = { expiredReplies: 0, deletedInteractions: 0, deletedVerifications: 0 };
     withTransaction(db, () => {
       const at = now();
       const expired = db.prepare(`SELECT interaction_id AS interactionId, policy_id AS policyId
         FROM support_reply_content WHERE expires_at <= ?`).all(at);
+      summary.expiredReplies = expired.length;
       for (const record of expired) {
         appendAudit(db, {
           actor: 'support-retention-service',
@@ -136,12 +138,13 @@ export function createSupportWorkspace({
         });
       }
       db.prepare('DELETE FROM support_reply_content WHERE expires_at <= ?').run(at);
-      db.prepare(`DELETE FROM support_interactions
+      summary.deletedInteractions = db.prepare(`DELETE FROM support_interactions
         WHERE updated_at <= ?
           AND id NOT IN (SELECT interaction_id FROM support_reply_content WHERE expires_at > ?)`)
-        .run(cutoff, at);
-      db.prepare('DELETE FROM support_verifications WHERE expires_at <= ?').run(at);
+        .run(cutoff, at).changes;
+      summary.deletedVerifications = db.prepare('DELETE FROM support_verifications WHERE expires_at <= ?').run(at).changes;
     });
+    return summary;
   }
   function row(id) {
     const result = typeof id === 'string' && db.prepare('SELECT * FROM support_interactions WHERE id = ?').get(id);
