@@ -95,9 +95,9 @@ function renderCatalog() {
       h('h3', {}, `${item.programCode || 'Source'} · ${item.jurisdictionCode || 'Jurisdiction unavailable'}`),
       h('p', {}, `${current ? 'Current source' : 'Historical source'} · ${item.id} · ${item.ruleCount ?? item.rules?.length ?? 0} named rules`),
       item.current === false ? h('p', { class: 'pp-muted' }, 'Retained for case history; not offered for new cases or new policy stages.') : null,
-      item.usesVerifiedReferences && isAdmin() ? h('a', { href: '#reference-coverage' }, 'Check reviewed reference dates') : null,
+      item.usesVerifiedReferences && isAdmin() ? h('a', { href: '#reference-coverage' }, 'Check reference date coverage') : null,
       item.usesVerifiedReferences && !$('reference-publication').hidden
-        ? h('p', {}, h('a', { href: '#reference-publication' }, 'Publish this agency’s reviewed tables')) : null,
+        ? h('p', {}, h('a', { href: '#reference-publication' }, 'Review and publish this agency’s tables')) : null,
       item.usesVerifiedReferences ? h('p', {}, h('a', { href: '#reference-suggestions' }, 'Suggest a rule correction')) : null,
       item.scopeIssue ? h('p', { class: 'message message-warning' }, `Review needed: ${item.scopeIssue}`) : null,
       packageDisclosure);

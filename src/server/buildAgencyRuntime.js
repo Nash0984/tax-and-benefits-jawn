@@ -241,7 +241,7 @@ export function buildAgencyRuntimes({
       ? createProgramReferenceReleaseJournal(input.db, profile.agencyId) : null;
     const referencePublisherGrants = referenceJournal
       ? createProgramReferencePublisherGrants(input.db, profile.agencyId, clock) : null;
-    const referenceStore = withProgramReferenceReleases(sharedReferences, referenceJournal);
+    const referenceStore = withProgramReferenceReleases(sharedReferences, referenceJournal, { clock });
     programCases = createProgramCaseService({
       db: input.db, agencyId: profile.agencyId, environment: profile.environment,
       agencyStateCode: profile.stateCode, referenceStore,

@@ -7,6 +7,9 @@ const errors = {
   outside_period: 'No verified reference covers the exact program, jurisdiction, and date. Save the case for review; do not substitute another threshold.',
   missing_reference: 'A required reference for this exact program and jurisdiction has not been released.',
   ambiguous: 'More than one verified reference covers this program, jurisdiction, and date. Staff cannot use them until the conflict is resolved.',
+  unresolved: 'This reference does not have valid source-review evidence. A policy reviewer must review and publish it before a new rule check.',
+  review_due: 'The reference’s recorded review deadline has passed. A policy reviewer must review and publish it before a new rule check.',
+  withdrawn: 'This reference was withdrawn for the requested date. Do not substitute another threshold.',
   invalid_reference: 'The dated reference could not be verified. No rule check was made.',
   invalid_date: 'Enter the effective date for this check, or a date within the applicable tax year.',
   jurisdiction_not_supported: 'This workflow has no verified reference for the selected agency jurisdiction.',
@@ -15,7 +18,9 @@ const errors = {
   missing_facts: 'Complete the household size or filing status needed to select the published value.',
   binding_required: 'Bind the applicable verified reference version before running this rule check.',
 };
-const coverageStatuses = new Set(['missing_reference', 'outside_period', 'ambiguous']);
+const coverageStatuses = new Set([
+  'missing_reference', 'outside_period', 'ambiguous', 'unresolved', 'review_due', 'withdrawn',
+]);
 export function requireReferenceInputs(result) {
   if (result && result.status !== 'available') {
     throw new AppError(409, `program_reference_${result.status}`, errors[result.status]);

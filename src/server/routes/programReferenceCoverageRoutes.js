@@ -21,7 +21,7 @@ function applicableScopes({ profile }) {
 export function agencyReviewedReferences(runtime, scopes = applicableScopes(runtime)) {
   const { referenceStore } = runtime;
   if (!referenceStore?.reviewedReferences) {
-    throw new AppError(503, 'program_reference_store_unavailable', 'Reviewed reference dates are unavailable.');
+    throw new AppError(503, 'program_reference_store_unavailable', 'Published program reference dates are unavailable.');
   }
   return referenceStore.reviewedReferences().filter((row) => scopes.has(selectorKey(row.program, row)));
 }
@@ -50,6 +50,12 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
     const runtime = agencyRuntime();
     const scopes = applicableScopes(runtime);
     const references = agencyReviewedReferences(runtime, scopes);
+    if (!runtime.referenceStore?.currentnessRecords) {
+      throw new AppError(503, 'program_reference_currentness_unavailable', 'Reference review evidence is unavailable.');
+    }
+    const currentnessById = new Map((await runtime.referenceStore.currentnessRecords({
+      asOf: clock().toISOString().slice(0, 10),
+    })).map(({ reference, currentness }) => [reference.id, currentness]));
     const reviewedScopes = new Set(references.map((row) => selectorKey(row.program, row)));
     const shared = new Set(platformSuggestionQueue ? (await sharedReferences.reviewedReferences()).map(evidenceHash) : []);
     return {
@@ -58,9 +64,29 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
         canPublish: canPublishAgencyReferences(runtime, user),
         missingScopes: [...scopes].filter(([key]) => !reviewedScopes.has(key)).map(([, scope]) => scope),
         references: references.map((reference) => {
-          const { values, ...row } = reference;
+          const { values, reviewEvidence, ...row } = reference;
           const contentHash = evidenceHash(reference);
-          return { ...row, contentHash, shared: shared.has(contentHash) };
+          const currentness = currentnessById.get(reference.id);
+          return {
+            ...row,
+            contentHash,
+            shared: shared.has(contentHash),
+            currentness: currentness ? {
+              status: currentness.status,
+              effectiveStatus: currentness.effectiveStatus,
+              reviewStatus: currentness.reviewStatus,
+              verifiedAt: currentness.verifiedAt,
+              reviewDueOn: currentness.reviewDueOn,
+              sourceEvidenceStatus: currentness.sourceEvidenceStatus,
+            } : {
+              status: 'unresolved',
+              effectiveStatus: 'unknown',
+              reviewStatus: 'unresolved',
+              verifiedAt: null,
+              reviewDueOn: null,
+              sourceEvidenceStatus: 'incomplete',
+            },
+          };
         }),
       },
     };
@@ -78,7 +104,7 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
       throw new AppError(409, 'reference_coverage_scope_unavailable', 'That reference scope does not apply to this agency.');
     }
     if (!runtime.referenceStore?.resolve) {
-      throw new AppError(503, 'program_reference_store_unavailable', 'Reviewed reference dates are unavailable.');
+      throw new AppError(503, 'program_reference_store_unavailable', 'Published program reference dates are unavailable.');
     }
     const { program, ...selector } = scope;
     const { status } = runtime.referenceStore.resolve(program, selector, body.policyDate);
@@ -146,7 +172,7 @@ export function registerProgramReferenceCoverageRoutes({ route, adminRoute, agen
     if (Object.keys(body).some((key) => !allowed.includes(key)) || typeof body.referenceId !== 'string'
       || typeof body.contentHash !== 'string' || !/^[a-f0-9]{64}$/.test(body.contentHash)
       || !validPolicyDate(body.from) || !validPolicyDate(body.through) || body.from > body.through) {
-      throw new AppError(400, 'invalid_reference_coverage_preview', 'Choose a reviewed reference and enter a valid inclusive date range.');
+      throw new AppError(400, 'invalid_reference_coverage_preview', 'Choose a published reference and enter a valid inclusive date range.');
     }
     const { referenceId, from, through } = body;
     const active = agencyReferences();

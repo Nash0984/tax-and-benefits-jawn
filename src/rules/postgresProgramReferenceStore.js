@@ -5,7 +5,9 @@ import { withPostgresTransaction } from '../database/postgresPool.js';
 import { evidenceHash } from './partnerEvaluationSnapshot.js';
 import { loadParameterCandidates } from './programReferenceCandidates.js';
 import { PROGRAM_REFERENCES } from './programReferenceData.js';
-import { programReferenceSelector, validPolicyDate, validateProgramReferences } from './programReferencePolicy.js';
+import {
+  assessProgramReferenceCurrentness, programReferenceSelector, validPolicyDate, validateProgramReferences,
+} from './programReferencePolicy.js';
 
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 
@@ -58,7 +60,41 @@ export async function migratePostgresProgramReferenceData(pool, {
   });
 }
 
-export function createPostgresProgramReferenceStore(pool) {
+export function createPostgresProgramReferenceStore(pool, { clock = () => new Date() } = {}) {
+  async function reviewedReferences() {
+    const { rows } = await pool.query(
+      'SELECT id, content_hash, payload FROM verified_program_references ORDER BY id',
+    );
+    return rows.map((row) => {
+      const parsed = JSON.parse(row.payload);
+      if (evidenceHash(parsed) !== row.content_hash) {
+        throw new TypeError(`Reviewed program reference ${row.id} failed integrity check.`);
+      }
+      return parsed;
+    });
+  }
+
+  async function currentnessRecords({ asOf = clock().toISOString().slice(0, 10) } = {}) {
+    if (!validPolicyDate(asOf)) throw new TypeError('Choose a valid program reference currentness date.');
+    const references = await reviewedReferences();
+    const rows = references.map((reference) => ({ reference, conflicting: false }));
+    for (const row of rows) {
+      const selector = JSON.stringify(programReferenceSelector(row.reference.program, row.reference));
+      const overlapsAsOf = rows.filter((candidate) =>
+        JSON.stringify(programReferenceSelector(candidate.reference.program, candidate.reference)) === selector
+        && candidate.reference.from <= asOf && asOf <= candidate.reference.through
+        && (candidate.reference.status === undefined || candidate.reference.status === 'active'
+          || candidate.reference.status === 'withdrawn' && candidate.reference.withdrawnOn > asOf));
+      if (overlapsAsOf.length > 1) {
+        for (const conflict of overlapsAsOf) conflict.conflicting = true;
+      }
+    }
+    return rows.map(({ reference, conflicting }) => ({
+      reference,
+      currentness: assessProgramReferenceCurrentness(reference, { asOf, conflicting }),
+    }));
+  }
+
   return Object.freeze({
     async staged() {
       const { rows } = await pool.query(
@@ -74,18 +110,8 @@ export function createPostgresProgramReferenceStore(pool) {
       return { status: 'candidate_only', batches };
     },
 
-    async reviewedReferences() {
-      const { rows } = await pool.query(
-        'SELECT id, content_hash, payload FROM verified_program_references ORDER BY id',
-      );
-      return rows.map((row) => {
-        const parsed = JSON.parse(row.payload);
-        if (evidenceHash(parsed) !== row.content_hash) {
-          throw new TypeError(`Reviewed program reference ${row.id} failed integrity check.`);
-        }
-        return parsed;
-      });
-    },
+    reviewedReferences,
+    currentnessRecords,
 
     async resolve(program, selector, policyDate) {
       if (!validPolicyDate(policyDate)) return { status: 'invalid_date' };
@@ -110,7 +136,15 @@ export function createPostgresProgramReferenceStore(pool) {
         }
       }
       if (records.length > 1) return { status: 'ambiguous', matchingIds: records.map(({ id }) => id) };
-      return records.length === 1 ? { status: 'available', reference: records[0] } : { status: 'outside_period' };
+      if (!records.length) return { status: 'outside_period' };
+      const reference = records[0];
+      const currentness = assessProgramReferenceCurrentness(reference, {
+        asOf: clock().toISOString().slice(0, 10),
+        effectiveOn: policyDate,
+      });
+      return currentness.status === 'current'
+        ? { status: 'available', reference, currentness }
+        : { status: currentness.status, reference, currentness };
     },
   });
 }

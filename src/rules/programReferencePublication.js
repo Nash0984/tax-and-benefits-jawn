@@ -10,6 +10,14 @@ const text = (value, min, max) => typeof value === 'string' && value.trim().leng
   && value.length <= max && !/[\u0000-\u0008\u000b-\u001f\u007f]/.test(value);
 const inputFields = ['referenceId', 'contentHash', 'mode', 'from', 'through', 'values', 'authority', 'citation', 'url', 'reason'];
 
+function reviewedRecords(records, reference, actor, at) {
+  const reviewEvidence = { verifiedAt: at.slice(0, 10), verifiedBy: actor };
+  const content = { ...reference, id: undefined, reviewEvidence };
+  const reviewed = { ...reference, id: `reference-${evidenceHash(content)}`, reviewEvidence };
+  validateProgramReferences([reviewed]);
+  return { records: records.map((row) => row.id === reference.id ? reviewed : row), reference: reviewed };
+}
+
 export function programReferencePublication({ journal, references, clock }) {
   function prepare(body, publishing) {
     const allowed = publishing ? [...inputFields, 'previewHash', 'confirmGaps', 'confirmSource'] : inputFields;
@@ -59,16 +67,28 @@ export function programReferencePublication({ journal, references, clock }) {
           throw new AppError(409, 'reference_release_gap', 'Confirm the exact dates intentionally left uncovered, or correct the proposed date range.');
         }
         const { updated, ...review } = attempt;
-        const boundedDates = report.findings.map((entry) => ({ ...entry, disposition: 'deliberately_bounded' }));
         const at = clock().toISOString();
-        const id = `release-${previewHash}`;
-        await journal.publish({ ...review, id, referenceId: reference.id, records, boundedDates, actor, at }, {
+        const publication = reviewedRecords(records, reference, actor, at);
+        const boundedDates = report.findings.map((entry) => ({
+          ...entry,
+          proposedReferenceIds: entry.proposedReferenceIds?.map((referenceId) =>
+            referenceId === reference.id ? publication.reference.id : referenceId),
+          disposition: 'deliberately_bounded',
+        }));
+        const id = `release-${evidenceHash({
+          previewHash, referenceId: publication.reference.id, records: publication.records, boundedDates, actor, at,
+        })}`;
+        await journal.publish({
+          ...review, id, referenceId: publication.reference.id, records: publication.records, boundedDates, actor, at,
+        }, {
           actor,
           event: 'program.reference_published',
           at,
-          details: { releaseId: id, referenceId: reference.id, scope: attempt.scope, boundedDateCount: boundedDates.length },
+          details: {
+            releaseId: id, referenceId: publication.reference.id, scope: attempt.scope, boundedDateCount: boundedDates.length,
+          },
         }, attempt.priorHash);
-        return { releaseId: id, referenceId: reference.id, boundedDates };
+        return { releaseId: id, referenceId: publication.reference.id, boundedDates };
       }
       return withTransaction(journal.db, () => {
         const actor = authorize();
@@ -83,13 +103,25 @@ export function programReferencePublication({ journal, references, clock }) {
           throw new AppError(409, 'reference_release_gap', 'Confirm the exact dates intentionally left uncovered, or correct the proposed date range.');
         }
         const { updated, ...review } = attempt;
-        const boundedDates = report.findings.map((entry) => ({ ...entry, disposition: 'deliberately_bounded' }));
         const at = clock().toISOString();
-        const id = `release-${previewHash}`;
-        journal.record({ ...review, id, referenceId: reference.id, records, boundedDates, actor, at });
+        const publication = reviewedRecords(records, reference, actor, at);
+        const boundedDates = report.findings.map((entry) => ({
+          ...entry,
+          proposedReferenceIds: entry.proposedReferenceIds?.map((referenceId) =>
+            referenceId === reference.id ? publication.reference.id : referenceId),
+          disposition: 'deliberately_bounded',
+        }));
+        const id = `release-${evidenceHash({
+          previewHash, referenceId: publication.reference.id, records: publication.records, boundedDates, actor, at,
+        })}`;
+        journal.record({
+          ...review, id, referenceId: publication.reference.id, records: publication.records, boundedDates, actor, at,
+        });
         appendAudit(journal.db, { actor, event: 'program.reference_published', at,
-          details: { releaseId: id, referenceId: reference.id, scope: attempt.scope, boundedDateCount: boundedDates.length } });
-        return { releaseId: id, referenceId: reference.id, boundedDates };
+          details: {
+            releaseId: id, referenceId: publication.reference.id, scope: attempt.scope, boundedDateCount: boundedDates.length,
+          } });
+        return { releaseId: id, referenceId: publication.reference.id, boundedDates };
       });
     },
   };

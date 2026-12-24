@@ -12,6 +12,7 @@ import { createPostgresProgramReferenceReleaseJournal } from '../src/rules/postg
 import { verifyPostgresAuditLog } from '../src/audit/postgresAuditLog.js';
 import { startTestServer } from './helpers/startTestServer.js';
 import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
+import { reviewedProgramReferences } from './helpers/reviewedProgramReferences.js';
 
 const agency = '/api/program-reference-publication';
 const platform = '/api/platform/reviewed-references';
@@ -27,7 +28,7 @@ const bodyFor = (draft, report, changes) => ({ ...draft, previewHash: report.pre
   confirmGaps: false, ...changes });
 
 test('agency publication requires an exact preview and approval for deliberate gaps, and changes only its own case selection', async (t) => {
-  const store = createProgramReferenceStore({ candidates: [] });
+  const store = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences() });
   const app = await startTestServer({ multiAgency: true, programReferenceStore: store });
   t.after(() => app.close());
   const post = (path, body, options) => app.call(path, { method: 'POST', body, ...options });
@@ -89,7 +90,17 @@ test('agency publication requires an exact preview and approval for deliberate g
   assert.equal((await app.call(active, { as: paAdmin.cookie, headers: { host: pa } })).json.references
     .some(({ id }) => id === published.json.referenceId), false);
   const saved = app.db.prepare('SELECT payload FROM program_reference_releases').get();
-  assert.equal(JSON.parse(saved.payload).reason, gap.reason);
+  const savedRelease = JSON.parse(saved.payload);
+  assert.equal(savedRelease.reason, gap.reason);
+  const savedReference = savedRelease.records.find(({ id }) => id === published.json.referenceId);
+  assert.ok(savedReference.reviewEvidence.verifiedAt);
+  assert.match(savedReference.reviewEvidence.verifiedBy, /^staff:/);
+  assert.equal(savedReference.reviewEvidence.verifiedAt, savedRelease.at.slice(0, 10));
+  const publishedReference = (await app.call(active)).json.references
+    .find(({ id }) => id === published.json.referenceId);
+  assert.equal(publishedReference.currentness.status, 'current');
+  assert.equal(publishedReference.currentness.verifiedBy, undefined);
+  assert.equal(publishedReference.reviewEvidence, undefined, 'ordinary staff do not receive the reviewer identity');
   assert.equal(verifyAuditLog(app.db).ok, true);
   assert.equal((await post(`${agency}/publishers/${grant.json.id}/revoke`, {})).status, 200);
   assert.equal((await publish(bodyFor(gap, gapPreview.json, { confirmGaps: true }))).status, 403);
@@ -106,7 +117,7 @@ test('a selector release survives reopening the store, leaves another agency unc
   const path = join(dir, 'agency.sqlite');
   const otherDb = openDatabase(':memory:');
   t.after(() => otherDb.close());
-  const shared = createProgramReferenceStore({ candidates: [] });
+  const shared = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences() });
   const previous = shared.reviewedReferences().find(({ id }) => id === 'liheap-md-fy27-v1');
   const scope = scopeForReference(previous);
   const records = shared.reviewedReferences().filter((row) => scopeForReference(row) === scope)
@@ -134,7 +145,7 @@ test('shared publication requires a verified platform grant; local admins and pl
   const reviewerIdentity = 'user_ReferenceTestReviewer';
   const ownerSetup = await owner.issueSetup();
   await owner.claim({ code: ownerSetup.code }, ownerIdentity);
-  const store = createProgramReferenceStore({ candidates: [] });
+  const store = createProgramReferenceStore({ candidates: [], references: reviewedProgramReferences() });
   const platformReferenceJournal = await createPostgresProgramReferenceReleaseJournal(control.pool, {
     baseReferences: store.reviewedReferences(),
   });
@@ -183,6 +194,15 @@ test('shared publication requires a verified platform grant; local admins and pl
   assert.deepEqual(preview.json.findings, []);
   const released = await post(`${platform}/publish`, bodyFor(next, preview.json));
   assert.equal(released.status, 201, released.text);
+  const { rows: releaseRows } = await control.pool.query(
+    'SELECT payload FROM program_reference_releases WHERE release_id = $1',
+    [released.json.releaseId],
+  );
+  assert.equal(releaseRows.length, 1);
+  const savedSharedRelease = JSON.parse(releaseRows[0].payload);
+  const savedSharedReference = savedSharedRelease.records.find(({ id }) => id === released.json.referenceId);
+  assert.equal(savedSharedReference.reviewEvidence.verifiedBy, `platform-policy-publisher:${grant.json.id}`);
+  assert.equal(savedSharedReference.reviewEvidence.verifiedAt, savedSharedRelease.at.slice(0, 10));
   assert.equal((await post(`${platform}/publish`, bodyFor(next, preview.json))).json.error, 'reference_preview_required');
   identity = 'user_ReferenceAgencyAdmin';
   for (const host of ['127.0.0.1', paHost]) {

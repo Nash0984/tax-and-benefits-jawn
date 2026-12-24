@@ -1,3 +1,5 @@
+import { assessPolicyCurrentness } from './shared/currentness.js';
+
 const referenceValueCount = {
   'state-plan-income-authority': 3,
   'monthly-gross-cents': 8,
@@ -27,6 +29,15 @@ function validAuthority(authority) {
   } catch { return false; }
 }
 
+function validReviewEvidence(evidence) {
+  if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)
+    || Object.keys(evidence).some((key) => !['verifiedAt', 'verifiedBy', 'reviewDueOn'].includes(key))) return false;
+  return validPolicyDate(evidence.verifiedAt)
+    && typeof evidence.verifiedBy === 'string' && evidence.verifiedBy.trim().length > 0
+    && evidence.verifiedBy.length <= 200 && !/[\u0000-\u001f\u007f]/.test(evidence.verifiedBy)
+    && (evidence.reviewDueOn === undefined || validPolicyDate(evidence.reviewDueOn));
+}
+
 function validReference(reference) {
   return reference && ['id', 'program', 'key', 'layer', 'jurisdiction', 'basis'].every((field) => typeof reference[field] === 'string')
     && /^[a-z0-9-]+$/.test(reference.id)
@@ -37,7 +48,12 @@ function validReference(reference) {
     && validPolicyDate(reference.from) && validPolicyDate(reference.through) && reference.from <= reference.through
     && Array.isArray(reference.values) && reference.values.length === referenceValueCount[reference.basis]
     && reference.values.every((value) => Number.isSafeInteger(value) && value >= 0 && value <= 1_000_000_000)
-    && validAuthority(reference.authority);
+    && validAuthority(reference.authority)
+    && (reference.status === undefined || ['active', 'withdrawn', 'retired', 'draft'].includes(reference.status))
+    && (reference.status === 'withdrawn'
+      ? validPolicyDate(reference.withdrawnOn)
+      : reference.withdrawnOn === undefined)
+    && (reference.reviewEvidence === undefined || validReviewEvidence(reference.reviewEvidence));
 }
 
 export function validateProgramReferences(references) {
@@ -48,4 +64,28 @@ export function validateProgramReferences(references) {
     if (ids.has(reference.id)) throw new TypeError(`Duplicate verified program reference ID: ${reference.id}.`);
     ids.add(reference.id);
   }
+}
+
+export function assessProgramReferenceCurrentness(reference, {
+  asOf,
+  effectiveOn = asOf,
+  conflicting = false,
+  status = reference?.status ?? 'active',
+  withdrawnOn = reference?.withdrawnOn,
+  reviewEvidence = reference?.reviewEvidence,
+} = {}) {
+  const sourceEvidenceStatus = reviewEvidence === undefined ? 'incomplete'
+    : validReviewEvidence(reviewEvidence) ? 'valid' : 'invalid';
+  return assessPolicyCurrentness({
+    status,
+    effective: { from: reference?.from, to: reference?.through },
+    asOf,
+    effectiveOn,
+    conflicting,
+    sourceEvidenceStatus,
+    verifiedAt: sourceEvidenceStatus === 'valid' ? reviewEvidence.verifiedAt : null,
+    verifiedBy: sourceEvidenceStatus === 'valid' ? reviewEvidence.verifiedBy.trim() : null,
+    reviewDueOn: sourceEvidenceStatus === 'valid' ? reviewEvidence.reviewDueOn ?? null : null,
+    withdrawnOn,
+  });
 }

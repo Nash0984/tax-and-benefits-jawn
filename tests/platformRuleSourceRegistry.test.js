@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { verifyPostgresAuditLog } from '../src/audit/postgresAuditLog.js';
+import { createProgramReferenceStore } from '../src/rules/programReferenceStore.js';
 import { startTestServer } from './helpers/startTestServer.js';
 import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
@@ -17,6 +18,7 @@ async function fixture(t) {
     multiAgency: true,
     staffAuthMode: 'clerk',
     platformOwner: platform,
+    programReferenceStore: createProgramReferenceStore(),
   });
   let identity = null;
   app.server.prependListener('request', (request) => { request.staffClerkId = identity; });
@@ -174,6 +176,7 @@ test('shared rule currentness is owner-only, filtered safely, and reports releas
   for (const [identity, status] of [[null, 401], [AGENCY_ADMIN, 403], ['user_RegistryStranger', 403]]) {
     app.identity(identity);
     assert.equal((await app.call('/api/platform/rule-currentness')).status, status);
+    assert.equal((await app.call('/api/platform/program-reference-currentness')).status, status);
   }
 
   app.identity(OWNER);
@@ -193,12 +196,26 @@ test('shared rule currentness is owner-only, filtered safely, and reports releas
   assert.ok(reviewed.json.records[0].evidence.verifiedAt);
   assert.ok(reviewed.json.records[0].evidence.verifiedBy);
 
+  const references = await app.call('/api/platform/program-reference-currentness?status=unresolved&limit=5');
+  assert.equal(references.status, 200, references.text);
+  assert.equal(references.json.records.length, 5);
+  assert.equal(references.json.records.every((row) => row.recordType === 'program-reference'
+    && row.status === 'unresolved' && row.evidence.sourceEvidenceStatus === 'incomplete'), true);
+  assert.ok(Array.isArray(references.json.records[0].value));
+  assert.ok(references.json.records[0].controllingSources[0].citation);
+  assert.ok(Object.values(references.json.counts).reduce((sum, value) => sum + value, 0) >= references.json.total);
+
   for (const path of [
     '/api/platform/rule-currentness?unknown=1',
     '/api/platform/rule-currentness?status=unexpected',
     '/api/platform/rule-currentness?limit=101',
     '/api/platform/rule-currentness?limit=1&limit=2',
     '/api/platform/rule-currentness?asOf=2026-02-30',
+    '/api/platform/program-reference-currentness?unknown=1',
+    '/api/platform/program-reference-currentness?status=unexpected',
+    '/api/platform/program-reference-currentness?limit=101',
+    '/api/platform/program-reference-currentness?limit=1&limit=2',
+    '/api/platform/program-reference-currentness?asOf=2026-02-30',
   ]) assert.equal((await app.call(path)).status, 400);
 });
 

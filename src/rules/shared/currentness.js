@@ -5,9 +5,11 @@ export const RULE_CURRENTNESS_STATES = [
   'current', 'review_due', 'withdrawn', 'conflicting', 'unresolved', 'expired', 'future', 'retired', 'draft',
 ];
 
-export function assessRuleCurrentness(record, version, { asOf, effectiveOn = asOf, conflicting = false } = {}) {
-  const evidence = inspectRuleSources(record, version);
-  const effective = version?.effective;
+export function assessPolicyCurrentness({
+  status: versionStatus, effective, asOf, effectiveOn = asOf, conflicting = false,
+  sourceEvidenceStatus = 'incomplete', verifiedAt = null, verifiedBy = null,
+  reviewDueOn = null, withdrawnOn = null,
+} = {}) {
   let effectiveStatus = 'unknown';
   const periodStatus = () => {
     if (!validRuleDate(effective?.from)
@@ -17,18 +19,18 @@ export function assessRuleCurrentness(record, version, { asOf, effectiveOn = asO
         : 'effective';
   };
 
-  if (version?.status === 'draft') effectiveStatus = 'draft';
-  else if (version?.status === 'withdrawn') {
-    effectiveStatus = !validRuleDate(version.withdrawn_on) ? 'unknown'
-      : version.withdrawn_on <= effectiveOn ? 'withdrawn' : periodStatus();
-  } else if (version?.status === 'retired') {
+  if (versionStatus === 'draft') effectiveStatus = 'draft';
+  else if (versionStatus === 'withdrawn') {
+    effectiveStatus = !validRuleDate(withdrawnOn) ? 'unknown'
+      : withdrawnOn <= effectiveOn ? 'withdrawn' : periodStatus();
+  } else if (versionStatus === 'retired') {
     effectiveStatus = validRuleDate(effective?.to) && validRuleDate(effective?.from) ? 'retired' : 'unknown';
-  } else if (version?.status === 'active') effectiveStatus = periodStatus();
+  } else if (versionStatus === 'active') effectiveStatus = periodStatus();
 
-  const reviewStatus = evidence.status !== 'valid' || !validRuleDate(evidence.verifiedAt)
-    || evidence.verifiedAt > asOf || !evidence.verifiedBy
+  const reviewStatus = sourceEvidenceStatus !== 'valid' || !validRuleDate(verifiedAt)
+    || verifiedAt > asOf || !verifiedBy
     ? 'unresolved'
-    : validRuleDate(evidence.reviewDueOn) && evidence.reviewDueOn <= asOf
+    : validRuleDate(reviewDueOn) && reviewDueOn <= asOf
       ? 'review_due'
       : 'reviewed';
 
@@ -48,12 +50,28 @@ export function assessRuleCurrentness(record, version, { asOf, effectiveOn = asO
     effectiveStatus,
     reviewStatus,
     conflicting,
+    verifiedAt,
+    verifiedBy,
+    reviewDueOn,
+    sourceEvidenceStatus,
+  };
+}
+
+export function assessRuleCurrentness(record, version, { asOf, effectiveOn = asOf, conflicting = false } = {}) {
+  const evidence = inspectRuleSources(record, version);
+  const currentness = assessPolicyCurrentness({
+    status: version?.status,
+    effective: version?.effective,
+    asOf,
+    effectiveOn,
+    conflicting,
+    sourceEvidenceStatus: evidence.status,
     verifiedAt: evidence.verifiedAt,
     verifiedBy: evidence.verifiedBy,
     reviewDueOn: evidence.reviewDueOn,
-    sourceEvidenceStatus: evidence.status,
-    sourceEvidence: evidence,
-  };
+    withdrawnOn: version?.withdrawn_on,
+  });
+  return { ...currentness, sourceEvidence: evidence };
 }
 
 export function effectivePeriodsOverlap(left, right) {

@@ -16,6 +16,7 @@ export function registerPlatformOwnerRoutes({
   clock,
   communicationProviderStatus,
   programReferenceStore,
+  sharedProgramReferences,
   readJson,
   limitSignIn,
 }) {
@@ -220,6 +221,102 @@ export function registerPlatformOwnerRoutes({
     filters.limit = numberFilter('limit', 40, 100);
     filters.offset = numberFilter('offset', 0, 10000);
     return { status: 200, body: await requirePlatformService().listRuleCurrentness(request.staffClerkId, filters) };
+  });
+
+  publicRoute('GET', '/api/platform/program-reference-currentness', async (_match, request) => {
+    const url = new URL(request.url, 'https://platform.internal');
+    const allowed = new Set(['asOf', 'program', 'jurisdiction', 'status', 'search', 'limit', 'offset']);
+    for (const key of url.searchParams.keys()) {
+      if (!allowed.has(key) || url.searchParams.getAll(key).length !== 1) {
+        throw new AppError(400, 'invalid_program_reference_currentness_filter',
+          'Use one value for each supported program-reference currentness filter.');
+      }
+    }
+    const numberFilter = (key, fallback, maximum) => {
+      const value = url.searchParams.get(key);
+      if (value === null) return fallback;
+      if (!/^\d{1,6}$/.test(value) || Number(value) > maximum) {
+        throw new AppError(400, 'invalid_program_reference_currentness_filter', `The ${key} filter is out of range.`);
+      }
+      return Number(value);
+    };
+    const filters = Object.fromEntries(['asOf', 'program', 'jurisdiction', 'status', 'search']
+      .filter((key) => url.searchParams.has(key))
+      .map((key) => [key, url.searchParams.get(key)]));
+    if (filters.asOf && !validRuleDate(filters.asOf)) {
+      throw new AppError(400, 'invalid_program_reference_currentness_filter', 'Choose a valid date for the review.');
+    }
+    for (const key of ['program', 'jurisdiction']) {
+      if (filters[key] && !/^[A-Za-z0-9_. -]{1,80}$/.test(filters[key])) {
+        throw new AppError(400, 'invalid_program_reference_currentness_filter', `Use a valid ${key} code.`);
+      }
+    }
+    if (filters.status && ![...RULE_CURRENTNESS_STATES, 'all'].includes(filters.status)) {
+      throw new AppError(400, 'invalid_program_reference_currentness_filter', 'Choose a listed currentness status.');
+    }
+    if ((filters.search ?? '').length > 200) {
+      throw new AppError(400, 'invalid_program_reference_currentness_filter', 'Search terms must be 200 characters or fewer.');
+    }
+    const platform = requirePlatformService();
+    await platform.requireOwner(request.staffClerkId);
+    if (!sharedProgramReferences?.currentnessRecords) {
+      throw new AppError(503, 'program_reference_currentness_unavailable',
+        'Published program-reference currentness is unavailable.');
+    }
+    filters.asOf ??= clock().toISOString().slice(0, 10);
+    filters.limit = numberFilter('limit', 40, 100);
+    filters.offset = numberFilter('offset', 0, 10000);
+    const assessed = await sharedProgramReferences.currentnessRecords({ asOf: filters.asOf });
+    const counts = Object.fromEntries(RULE_CURRENTNESS_STATES.map((status) => [status, 0]));
+    assessed.forEach(({ currentness }) => { counts[currentness.status] = (counts[currentness.status] ?? 0) + 1; });
+    const search = (filters.search ?? '').trim().toLowerCase();
+    const filtered = assessed.filter(({ reference, currentness }) => {
+      const title = `${reference.program} · ${reference.key}`;
+      return (!filters.program || reference.program.toLowerCase() === filters.program.toLowerCase())
+        && (!filters.jurisdiction || reference.jurisdiction.toLowerCase() === filters.jurisdiction.toLowerCase())
+        && (!filters.status || filters.status === 'all' || currentness.status === filters.status)
+        && (!search || [reference.id, title, reference.program, reference.jurisdiction, reference.key,
+          reference.authority.authority, reference.authority.citation].some((value) =>
+          typeof value === 'string' && value.toLowerCase().includes(search)));
+    });
+    return {
+      status: 200,
+      body: {
+        asOf: filters.asOf,
+        total: filtered.length,
+        counts,
+        offset: filters.offset,
+        limit: filters.limit,
+        records: filtered.slice(filters.offset, filters.offset + filters.limit).map(({ reference, currentness }) => ({
+          id: reference.id,
+          title: `${reference.program} · ${reference.key}`,
+          recordType: 'program-reference',
+          program: reference.program,
+          jurisdiction: reference.jurisdiction,
+          status: currentness.status,
+          effectiveStatus: currentness.effectiveStatus,
+          reviewStatus: currentness.reviewStatus,
+          conflicting: currentness.conflicting,
+          effective: { from: reference.from, to: reference.through },
+          value: reference.values,
+          logic: null,
+          evidence: {
+            tier: null,
+            verifiedAt: currentness.verifiedAt,
+            verifiedBy: currentness.verifiedBy,
+            reviewDueOn: currentness.reviewDueOn,
+            sourceEvidenceStatus: currentness.sourceEvidenceStatus,
+            missingReviewEvidence: currentness.sourceEvidenceStatus !== 'valid',
+          },
+          controllingSources: [{
+            citation: reference.authority.citation,
+            role: 'Controlling source',
+            url: reference.authority.url,
+          }],
+          authority: reference.authority,
+        })),
+      },
+    };
   });
 
   publicRoute('GET', '/api/platform/rule-sources/([a-f0-9]{64})/history', async (match, request) => ({

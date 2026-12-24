@@ -1,13 +1,16 @@
 import { evidenceHash } from './partnerEvaluationSnapshot.js';
 import { PROGRAM_REFERENCES } from './programReferenceData.js';
 import { loadParameterCandidates } from './programReferenceCandidates.js';
-import { programReferenceSelector, validPolicyDate, validateProgramReferences } from './programReferencePolicy.js';
+import {
+  assessProgramReferenceCurrentness, programReferenceSelector, validPolicyDate, validateProgramReferences,
+} from './programReferencePolicy.js';
 
 export { loadParameterCandidates, programReferenceSelector, validPolicyDate, validateProgramReferences };
 
 export function createProgramReferenceStore({
   references = PROGRAM_REFERENCES,
   candidates = loadParameterCandidates(),
+  clock = () => new Date(),
 } = {}) {
   validateProgramReferences(references);
   const published = new Map(references.map((reference) => [reference.id, {
@@ -28,6 +31,26 @@ export function createProgramReferenceStore({
     });
   }
 
+  function currentnessRecords({ asOf = clock().toISOString().slice(0, 10) } = {}) {
+    if (!validPolicyDate(asOf)) throw new TypeError('Choose a valid program reference currentness date.');
+    const rows = reviewedReferences().map((reference) => ({ reference, conflicting: false }));
+    for (const row of rows) {
+      const selector = JSON.stringify(programReferenceSelector(row.reference.program, row.reference));
+      const overlapsAsOf = rows.filter((candidate) =>
+        JSON.stringify(programReferenceSelector(candidate.reference.program, candidate.reference)) === selector
+        && candidate.reference.from <= asOf && asOf <= candidate.reference.through
+        && (candidate.reference.status === undefined || candidate.reference.status === 'active'
+          || candidate.reference.status === 'withdrawn' && candidate.reference.withdrawnOn > asOf));
+      if (overlapsAsOf.length > 1) {
+        for (const conflict of overlapsAsOf) conflict.conflicting = true;
+      }
+    }
+    return rows.map(({ reference, conflicting }) => ({
+      reference,
+      currentness: assessProgramReferenceCurrentness(reference, { asOf, conflicting }),
+    }));
+  }
+
   function resolve(program, selector, date) {
     if (!validPolicyDate(date)) return { status: 'invalid_date' };
     const selected = programReferenceSelector(program, selector);
@@ -46,7 +69,15 @@ export function createProgramReferenceStore({
       }
     }
     if (available.length > 1) return { status: 'ambiguous' };
-    return available.length === 1 ? { status: 'available', reference: available[0] } : { status: 'outside_period' };
+    if (!available.length) return { status: 'outside_period' };
+    const reference = available[0];
+    const currentness = assessProgramReferenceCurrentness(reference, {
+      asOf: clock().toISOString().slice(0, 10),
+      effectiveOn: date,
+    });
+    return currentness.status === 'current'
+      ? { status: 'available', reference, currentness }
+      : { status: currentness.status, reference, currentness };
   }
 
   function staged() {
@@ -59,5 +90,5 @@ export function createProgramReferenceStore({
     return { status: 'candidate_only', batches };
   }
 
-  return Object.freeze({ resolve, staged, reviewedReferences });
+  return Object.freeze({ resolve, staged, reviewedReferences, currentnessRecords });
 }

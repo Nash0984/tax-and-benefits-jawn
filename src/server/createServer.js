@@ -119,7 +119,7 @@ export function createServer({
       : programReferenceSuggestions({ db: platformReferenceDb, agencyId: 'shared', clock, shared: true }))
     : null;
   const sharedReferences = platformReferenceJournal
-    ? withProgramReferenceReleases(programReferenceStore, platformReferenceJournal)
+    ? withProgramReferenceReleases(programReferenceStore, platformReferenceJournal, { clock })
     : programReferenceStore;
 
   const { agencies, agencyByHostname } = buildAgencyRuntimes({
@@ -507,7 +507,8 @@ export function createServer({
 
   registerPlatformOwnerRoutes({
     publicRoute, agencies, platformOwner, platformIdentity, requirePlatformService, staffAuthMode,
-    ruleSets, clock, communicationProviderStatus, programReferenceStore, readJson,
+    ruleSets, clock, communicationProviderStatus, programReferenceStore,
+    sharedProgramReferences: sharedReferences, readJson,
     limitSignIn: (request) => limitRequest(signIns, request),
   });
   registerPlatformAgencyRegistryRoutes({

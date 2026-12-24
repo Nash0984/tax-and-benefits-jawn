@@ -17,7 +17,13 @@ function registerPublishing({ router, path, context, authorize, readJson }) {
   router('GET', path, async (_match, request, user) => {
     const ctx = context(request);
     await authorize(ctx, user);
-    return { status: 200, body: { references: (await ctx.references()).map(view), scope: ctx.scope } };
+    const references = await ctx.references();
+    const currentness = new Map((await ctx.currentness?.() ?? []).map(({ reference, currentness: status }) =>
+      [reference.id, status]));
+    return { status: 200, body: { references: references.map((row) => ({
+      ...view(row),
+      currentness: currentness.get(row.id) ?? null,
+    })), scope: ctx.scope } };
   });
   router('POST', `${path}/preview`, async (_match, request, user) => {
     const ctx = context(request);
@@ -42,7 +48,8 @@ export function registerProgramReferencePublicationRoutes({
     const runtime = agencyRuntime();
     if (!runtime.referenceJournal) throw new AppError(503, 'reference_publication_unavailable', 'Reviewed reference publishing is unavailable.');
     return { journal: runtime.referenceJournal, runtime, scope: 'agency', clock,
-      references: () => agencyReferences().filter(({ layer }) => agencyLayers.has(layer)) };
+      references: () => agencyReferences().filter(({ layer }) => agencyLayers.has(layer)),
+      currentness: () => runtime.referenceStore.currentnessRecords({ asOf: clock().toISOString().slice(0, 10) }) };
   }
   function agencyPublisher({ runtime }, user) {
     if (!canPublishAgencyReferences(runtime, user)) {
@@ -54,7 +61,9 @@ export function registerProgramReferencePublicationRoutes({
     if (!platformJournal || !platformGrants) {
       throw new AppError(503, 'reference_publication_unavailable', 'Reviewed reference publishing is unavailable.');
     }
-    return { request, journal: platformJournal, references: () => sharedReferences.reviewedReferences(), scope: 'platform', clock };
+    return { request, journal: platformJournal, references: () => sharedReferences.reviewedReferences(),
+      currentness: () => sharedReferences.currentnessRecords({ asOf: clock().toISOString().slice(0, 10) }),
+      scope: 'platform', clock };
   }
   async function platformPublisher({ request }, user) {
     const owner = await platformIdentity(request);

@@ -50,7 +50,7 @@ export function mountReferenceSuggestionQueue(queue, { path = endpoint, title = 
             }
           } }, grouped ? `Mark ${item.reportCount} reports reviewed` : 'Mark reviewed');
           return h('li', { class: 'pp-inspect-item' },
-            gap ? [h('strong', {}, 'Missing reviewed reference'), h('p', {}, referenceLabel(gap)),
+            gap ? [h('strong', {}, 'Missing published reference'), h('p', {}, referenceLabel(gap)),
               h('p', {}, `Policy date: ${gap.policyDate}`),
               h('p', {}, `${item.reportCount} ${grouped ? 'reports' : 'report'}`)]
               : [showReference ? h('strong', {}, item.referenceId) : null, h('p', {}, item.suggestion), h('p', {}, `Source: ${item.sourceCitation}`)],
@@ -78,7 +78,7 @@ export function mountReferenceSuggestionQueue(queue, { path = endpoint, title = 
 
 const coverageLabels = {
   covered: 'Coverage restored for the reported date',
-  uncovered: 'No reviewed reference covers the reported date',
+  uncovered: 'No published reference covers the reported date',
   unverified: 'Coverage could not be verified for the reported date',
 };
 const timestamp = (value) => h('time', { datetime: value }, new Date(value).toLocaleString());
@@ -171,21 +171,21 @@ export function mountProgramReferenceSuggestions(section, target, queue, history
   const fragment = window.location.hash;
   const prefill = fragment.startsWith(`${gapAnchor}?`) ? new URLSearchParams(fragment.slice(gapAnchor.length + 1)) : null;
   const load = async () => {
-    target.replaceChildren(h('p', { role: 'status' }, 'Loading reviewed references…'));
+    target.replaceChildren(h('p', { role: 'status' }, 'Loading published references…'));
     try {
       const { references, missingScopes } = await api('/api/program-references');
-      const gapHeading = h('h3', { id: gapAnchor.slice(1), tabindex: '-1' }, 'Report a missing reviewed reference');
+      const gapHeading = h('h3', { id: gapAnchor.slice(1), tabindex: '-1' }, 'Report a missing published reference');
       const gapPanel = h('section', { 'aria-labelledby': gapHeading.id }, gapHeading,
         coverageGapForm(missingScopes, onReported, prefill));
       const correctionPanel = h('section', { 'aria-labelledby': 'reference-correction-heading' },
         h('h3', { id: 'reference-correction-heading' }, 'Suggest a correction to a reviewed table'),
         references.length ? correctionForm(references, loadQueue)
-          : h('p', { role: 'status' }, 'There are no reviewed reference tables to attach to a correction.'));
+          : h('p', { role: 'status' }, 'There are no published reference tables to attach to a correction.'));
       target.replaceChildren(gapPanel, correctionPanel);
       if (prefill || fragment === gapAnchor) gapHeading.focus();
     } catch (error) {
       target.replaceChildren(h('p', { role: 'alert' }, error.message),
-        h('button', { type: 'button', class: 'button button-secondary', onclick: load }, 'Retry loading reviewed references'));
+        h('button', { type: 'button', class: 'button button-secondary', onclick: load }, 'Retry loading published references'));
     }
   };
   load();
@@ -193,7 +193,7 @@ export function mountProgramReferenceSuggestions(section, target, queue, history
 
 function correctionForm(references, loadQueue) {
   const reference = h('select', { id: 'suggest-reference', required: true, class: 'input input-wide' },
-    h('option', { value: '' }, 'Choose a reviewed reference'),
+    h('option', { value: '' }, 'Choose a published reference'),
     references.map((row) => h('option', { value: row.id }, `${referenceLabel(row)} · ${row.from} through ${row.through}`)));
   const source = h('input', { id: 'suggest-source', required: true, minlength: '5', maxlength: '500', class: 'input input-wide' });
   const correction = h('textarea', { id: 'suggest-correction', required: true, minlength: '10', maxlength: '1500', class: 'input input-wide' });
@@ -227,7 +227,7 @@ function correctionForm(references, loadQueue) {
     } finally {
       submit.disabled = false;
     }
-  } }, field('Reviewed reference', reference), field('Policy source or citation', source),
+  } }, field('Published reference', reference), field('Policy source or citation', source),
   field('What should be corrected?', correction), sharedOption, submit, status);
   return form;
 }

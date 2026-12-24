@@ -1,5 +1,7 @@
 import { evidenceHash } from './partnerEvaluationSnapshot.js';
-import { programReferenceSelector, validateProgramReferences, validPolicyDate } from './programReferencePolicy.js';
+import {
+  assessProgramReferenceCurrentness, programReferenceSelector, validateProgramReferences, validPolicyDate,
+} from './programReferencePolicy.js';
 
 export const referenceScopeKey = (program, selector) => JSON.stringify(programReferenceSelector(program, selector));
 export const scopeForReference = (row) => referenceScopeKey(row.program, row);
@@ -46,12 +48,38 @@ export function createProgramReferenceReleaseJournal(db, namespace) {
 
 // A local publication replaces only its own selector. It never falls back to a
 // shared row on a date it intentionally left uncovered.
-export function withProgramReferenceReleases(base, journal) {
+export function withProgramReferenceReleases(base, journal, { clock = () => new Date() } = {}) {
   if (!base?.reviewedReferences || !journal) return base;
+  function latestReleases() {
+    return journal.list();
+  }
   function reviewedReferences() {
-    const replacements = new Map(journal.list().map(({ scope, records }) => [scope, records]));
+    const replacements = new Map(latestReleases().map(({ scope, records }) => [scope, records]));
     return [...base.reviewedReferences().filter((row) => !replacements.has(scopeForReference(row))),
       ...[...replacements.values()].flat()];
+  }
+  async function currentnessRecords({ asOf = clock().toISOString().slice(0, 10) } = {}) {
+    if (!validPolicyDate(asOf)) throw new TypeError('Choose a valid program reference currentness date.');
+    const releases = latestReleases();
+    const replacedScopes = new Set(releases.map(({ scope }) => scope));
+    const baseRows = (await base.currentnessRecords({ asOf }))
+      .filter(({ reference }) => !replacedScopes.has(scopeForReference(reference)));
+    const releaseRows = releases.flatMap(({ records }) => records.map((reference) => ({ reference, currentness: null })));
+    const rows = [...baseRows, ...releaseRows];
+    const matchesAtDate = rows.filter(({ reference }) => reference.from <= asOf && asOf <= reference.through);
+    const countsByScope = new Map();
+    for (const { reference } of matchesAtDate) {
+      const key = scopeForReference(reference);
+      countsByScope.set(key, (countsByScope.get(key) ?? 0) + 1);
+    }
+    return rows.map(({ reference, currentness }) => {
+      const conflicting = (countsByScope.get(scopeForReference(reference)) ?? 0) > 1
+        && reference.from <= asOf && asOf <= reference.through;
+      return {
+        reference,
+        currentness: currentness ?? assessProgramReferenceCurrentness(reference, { asOf, conflicting }),
+      };
+    });
   }
   function resolve(program, selector, date) {
     if (!validPolicyDate(date)) return { status: 'invalid_date' };
@@ -66,7 +94,14 @@ export function withProgramReferenceReleases(base, journal) {
     const matches = release.records.filter((row) => row.from <= date && date <= row.through);
     if (matches.length > 1) return { status: 'ambiguous' };
     if (!matches.length) return { status: 'outside_period' };
-    return { status: 'available', reference: { ...matches[0], contentHash: evidenceHash(matches[0]) } };
+    const reference = { ...matches[0], contentHash: evidenceHash(matches[0]) };
+    const currentness = assessProgramReferenceCurrentness(reference, {
+      asOf: clock().toISOString().slice(0, 10),
+      effectiveOn: date,
+    });
+    return currentness.status === 'current'
+      ? { status: 'available', reference, currentness }
+      : { status: currentness.status, reference, currentness };
   }
-  return { ...base, reviewedReferences, resolve };
+  return { ...base, reviewedReferences, currentnessRecords, resolve };
 }

@@ -17,6 +17,15 @@ const valueLabel = (basis, index, length) => valuesFor[basis]?.[index]
     ? 'Each additional person (dollars)'
     : `Household of ${index + 1} (dollars)`);
 const button = (label, options = {}) => h('button', { type: 'button', class: 'button button-secondary', ...options }, label);
+const currentnessLabel = (status) => ({
+  current: 'effective and reviewed',
+  review_due: 'review deadline reached',
+  unresolved: 'source review unresolved',
+  conflicting: 'conflicting versions',
+  withdrawn: 'withdrawn',
+  expired: 'expired',
+  future: 'not effective yet',
+}[status] ?? 'unresolved');
 
 export function mountReferencePublication(target, endpoint) {
   async function load() {
@@ -24,12 +33,13 @@ export function mountReferencePublication(target, endpoint) {
     try {
       const { references } = await api(endpoint);
       if (!references.length) {
-        target.replaceChildren(h('p', {}, 'No reviewed reference tables are publishable in this scope.'));
+        target.replaceChildren(h('p', {}, 'No published reference tables are available in this scope.'));
         return;
       }
       const select = h('select', { id: 'publish-reference', class: 'input input-wide', required: true },
-        h('option', { value: '' }, 'Choose a reviewed reference'),
-        references.map((row) => h('option', { value: row.id }, `${referenceLabel(row)} · ${row.from} through ${row.through}`)));
+        h('option', { value: '' }, 'Choose a reference table'),
+        references.map((row) => h('option', { value: row.id },
+          `${referenceLabel(row)} · ${row.from} through ${row.through} · ${currentnessLabel(row.currentness?.status)}`)));
       const editors = h('div');
       const results = h('div', { 'aria-live': 'polite' });
       const status = h('p', { role: 'status' });
@@ -79,6 +89,8 @@ export function mountReferencePublication(target, endpoint) {
                   : h('p', {}, 'No new gaps or overlaps.'),
                 hasOverlap ? h('p', {}, 'Publication is blocked until you fix the overlapping dates.') : null);
               if (hasOverlap) return;
+              results.append(h('p', { class: 'pp-muted' },
+                'Publishing records the authorized publisher and publication date as source-review evidence.'));
               const confirmGap = h('input', { type: 'checkbox', required: hasGap, id: 'publish-confirm-gaps' });
               const confirmSource = h('input', { type: 'checkbox', required: true, id: 'publish-confirm-source' });
               const publish = button('Publish reviewed version', { type: 'submit' });
@@ -119,7 +131,7 @@ export function mountReferencePublication(target, endpoint) {
         field('Reason for this change, including any intended date limits', reason), preview);
         editors.append(form);
       });
-      target.replaceChildren(field('Reviewed reference table', select), editors, results, status);
+      target.replaceChildren(field('Reference table', select), editors, results, status);
     } catch (error) {
       target.replaceChildren(h('p', { role: 'alert' }, error.message), button('Retry loading tables', { onclick: load }));
     }

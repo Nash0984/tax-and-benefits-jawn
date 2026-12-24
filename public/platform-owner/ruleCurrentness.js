@@ -59,9 +59,11 @@ function ruleVersion(row) {
   const ruleContent = content === null || content === undefined
     ? 'No separate value or expression is recorded.'
     : JSON.stringify(content, null, 2);
+  const isProgramReference = row.recordType === 'program-reference';
   return h('details', { class: 'owner-currentness-record' },
     h('summary', { class: 'owner-currentness-summary' },
-      h('span', { class: 'owner-currentness-title' }, `${text(row.title, row.id)} · ${row.id}`),
+      h('span', { class: 'owner-currentness-title' },
+        `${isProgramReference ? 'Program reference' : 'Shared rule'} · ${text(row.title, row.id)} · ${row.id}`),
       h('span', { class: `owner-currentness-badge is-${row.status}` }, state)),
     h('div', { class: 'owner-currentness-body' },
       h('dl', { class: 'owner-currentness-meta' },
@@ -72,10 +74,11 @@ function ruleVersion(row) {
         metadata('Source review', review),
         metadata('Review deadline', row.evidence.reviewDueOn || 'No review deadline recorded'),
         metadata('Overlapping version conflict', row.conflicting ? 'Yes — review required' : 'No conflict found'),
-        metadata('Evidence tier', row.evidence.tier === null ? 'Not recorded' : String(row.evidence.tier)),
-        metadata('Rule agency label', text(row.agency, 'Not recorded')),
-        metadata('Rule source file', h('code', {}, text(row.source?.path, 'Not recorded'))),
-        metadata('Rule release revision', h('code', {}, text(row.source?.revision, 'Not recorded')))),
+        metadata('Evidence tier', isProgramReference ? 'Not applicable to this table' : row.evidence.tier === null ? 'Not recorded' : String(row.evidence.tier)),
+        isProgramReference ? metadata('Publishing authority', text(row.authority?.authority, 'Not recorded')) : null,
+        isProgramReference ? null : metadata('Rule agency label', text(row.agency, 'Not recorded')),
+        isProgramReference ? null : metadata('Rule source file', h('code', {}, text(row.source?.path, 'Not recorded'))),
+        isProgramReference ? null : metadata('Rule release revision', h('code', {}, text(row.source?.revision, 'Not recorded')))),
       h('p', { class: 'owner-currentness-policy-content' },
         h('strong', {}, 'Recorded value or logic'),
         h('pre', {}, ruleContent)),
@@ -175,6 +178,105 @@ export function ruleCurrentnessSection() {
     h('p', { class: 'owner-section-copy owner-currentness-publish-link' },
       h('a', { href: '/platform-reference-publication.html' }, 'Publish shared reviewed reference tables'),
       ' · This separate publication workflow does not change the installed rule release shown here.'),
+    form,
+    totals,
+    count,
+    content,
+    h('div', { class: 'owner-currentness-pagination' }, previous, next));
+  load();
+  return section;
+}
+
+export function programReferenceCurrentnessSection() {
+  const filters = { search: '', program: '', jurisdiction: '', status: 'unresolved', asOf: '' };
+  let offset = 0;
+  const limit = 40;
+  const search = h('input', { class: 'input input-wide', id: 'program-reference-currentness-search', type: 'search', maxlength: '200' });
+  const program = h('input', { class: 'input input-wide', id: 'program-reference-currentness-program', type: 'text', maxlength: '80' });
+  const jurisdiction = h('input', { class: 'input input-wide', id: 'program-reference-currentness-jurisdiction', type: 'text', maxlength: '80' });
+  const asOf = h('input', { class: 'input input-wide', id: 'program-reference-currentness-date', type: 'date' });
+  const statusSelect = h('select', { class: 'input input-wide', id: 'program-reference-currentness-status' },
+    ...Object.entries(STATUS_LABELS).map(([value, label]) => h('option', {
+      value,
+      selected: value === filters.status,
+    }, label)));
+  const count = h('p', { class: 'owner-currentness-count', role: 'status', 'aria-live': 'polite' });
+  const totals = h('ul', { class: 'owner-currentness-totals', 'aria-label': 'Program reference status totals' });
+  const content = h('div', {
+    class: 'owner-currentness-results', id: 'program-reference-currentness-results',
+    'aria-live': 'polite', 'aria-busy': 'true',
+  });
+  const previous = h('button', { type: 'button', class: 'button button-secondary' }, 'Previous');
+  const next = h('button', { type: 'button', class: 'button button-secondary' }, 'Next');
+
+  async function load() {
+    content.setAttribute('aria-busy', 'true');
+    content.replaceChildren(h('p', { role: 'status' }, 'Loading program reference currentness…'));
+    try {
+      const params = new URLSearchParams();
+      Object.entries({ ...filters, offset, limit }).forEach(([key, value]) => {
+        if (value !== '' && value !== undefined) params.set(key, String(value));
+      });
+      const result = await api(`/api/platform/program-reference-currentness?${params}`);
+      const records = Array.isArray(result.records) ? result.records : [];
+      const start = result.total ? result.offset + 1 : 0;
+      const end = Math.min(result.total, result.offset + result.limit);
+      count.textContent = `${start}–${end} of ${result.total} program references · reviewed against ${result.asOf}`;
+      totals.replaceChildren(...Object.entries(result.counts ?? {})
+        .filter(([, value]) => value > 0)
+        .map(([key, value]) => h('li', {}, `${STATUS_LABELS[key] || key}: ${value}`)));
+      previous.disabled = result.offset <= 0;
+      next.disabled = result.offset + result.limit >= result.total;
+      content.replaceChildren(records.length
+        ? h('div', { class: 'owner-currentness-list' }, ...records.map(ruleVersion))
+        : h('div', { class: 'owner-currentness-empty' },
+          h('strong', {}, 'No program references match these filters'),
+          h('span', {}, 'Try another program, jurisdiction, date, or status.')));
+    } catch (error) {
+      content.replaceChildren(
+        h('div', { class: 'owner-history-error' },
+          h('strong', {}, 'Program reference currentness could not be loaded'),
+          h('p', {}, error.message || 'Retry to load the published reference evidence.'),
+          h('button', { type: 'button', class: 'button button-secondary', onclick: load }, 'Retry reference currentness')));
+      count.textContent = 'Program reference currentness unavailable';
+      totals.replaceChildren();
+    } finally {
+      content.setAttribute('aria-busy', 'false');
+    }
+  }
+
+  const form = h('form', { class: 'owner-currentness-filter-form', onsubmit: (event) => {
+    event.preventDefault();
+    filters.search = search.value.trim();
+    filters.program = program.value.trim();
+    filters.jurisdiction = jurisdiction.value.trim();
+    filters.status = statusSelect.value;
+    filters.asOf = asOf.value;
+    offset = 0;
+    load();
+  } },
+    labelledField('Search reference or citation', search, null, search.id),
+    labelledField('Program code', program, 'Optional; use the code present in the reference.', program.id),
+    labelledField('Jurisdiction code', jurisdiction, 'Optional; use the jurisdiction present in the reference.', jurisdiction.id),
+    labelledField('Date to assess', asOf, 'Leave blank to use the platform date.', asOf.id),
+    labelledField('Currentness status', statusSelect, null, statusSelect.id),
+    h('div', { class: 'owner-form-actions' }, h('button', { type: 'submit', class: 'button' }, 'Apply filters')));
+  previous.addEventListener('click', () => { offset = Math.max(0, offset - limit); load(); });
+  next.addEventListener('click', () => { offset += limit; load(); });
+
+  const section = h('section', { class: 'owner-card owner-currentness', 'aria-labelledby': 'owner-program-reference-currentness-title' },
+    h('div', { class: 'owner-section-heading owner-currentness-heading' },
+      h('div', {},
+        h('span', { class: 'owner-kicker' }, 'PUBLISHED PROGRAM REFERENCES'),
+        h('h2', { id: 'owner-program-reference-currentness-title' }, 'Program reference currentness'),
+        h('p', { class: 'owner-section-copy' },
+          'Review source citations, dated values, reviewer evidence, and conflicts for shared program reference tables.')),
+      h('span', { class: 'owner-count' }, 'READ ONLY')),
+    h('div', { class: 'owner-rule-note owner-currentness-note' },
+      h('strong', {}, 'Missing review evidence remains unresolved'),
+      h('span', {}, 'Publishing a reviewed version records the authorized reviewer and publication date. No shared review interval is assumed. A review does not change the source record until the reviewer publishes a new version.')),
+    h('p', { class: 'owner-section-copy owner-currentness-publish-link' },
+      h('a', { href: '/platform-reference-publication.html' }, 'Review and publish shared reference tables')),
     form,
     totals,
     count,
