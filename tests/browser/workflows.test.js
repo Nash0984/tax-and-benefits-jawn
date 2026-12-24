@@ -18,6 +18,7 @@ const scenarios = [
   ['public application', 'public-application.js'],
   ['staff management', 'staff-management.js'],
   ['support contact center', 'support-contact-center.js'],
+  ['VITA practice', 'vita-practice.js'],
 ];
 const browser = spawnSync(chromiumPath(), ['--version'], {
   encoding: 'utf8',

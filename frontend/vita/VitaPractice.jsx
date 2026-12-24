@@ -278,12 +278,14 @@ export default function VitaPractice() {
   const benefitEndpoint = selectedCase ? `/api/vita/practice/${encodeURIComponent(String(selectedCase.id))}/benefits` : '';
 
   return <div className="vita-practice">
+    <a className="vita-skip-link" href="#vita-practice-content">Skip to practice records</a>
     <header className="vita-intro">
       <div><p className="vita-kicker">Tax preparation practice</p><h1>VITA test workflow</h1>
         <p className="vita-lead">Move a fictional record through the steps and roles provided by your site. No real return data is used.</p></div>
       <aside className="vita-agency-context" aria-label="Current practice context"><strong>{workspace?.agencyName || 'Practice site'}</strong><span>Jurisdiction {workspace?.jurisdictionCode || 'not listed'}</span></aside>
     </header>
 
+    <div id="vita-practice-content" tabIndex="-1">
     <div className="vita-disclosure" role="note"><strong>Practice records only</strong><span>Do not enter real tax information. This exercise never uploads documents, collects a legal signature, or sends anything to the IRS.</span></div>
     {feedback && <p className="vita-feedback" role="status">{feedback}</p>}
     {loadError && <section className="vita-alert" role="alert"><div><h2>{revisionConflict ? 'This record changed' : loadError.code === 'vita_source_unavailable' ? 'Tax-record source not connected' : 'The action could not be confirmed'}</h2><p>{revisionConflict ? 'Reload and check the current step before continuing.' : loadError.code === 'vita_source_unavailable' ? 'This agency needs an authorized tax-record source before a practice return can start.' : 'Reload to see what was saved before you try again.'}</p></div><button type="button" className="usa-button usa-button--outline button" onClick={() => reload()} disabled={loading}>{loading ? 'Reloading…' : 'Reload practice records'}</button></section>}
@@ -339,5 +341,6 @@ export default function VitaPractice() {
       <Guide guide={workspace.guide} />
       <footer className="vita-footer-note"><strong>Role and authority</strong><span>Only the role, stage, next action, notices, and actions supplied by the practice service are shown. A practice action is not a legal determination or a filed return.</span></footer>
     </>}
+    </div>
   </div>;
 }

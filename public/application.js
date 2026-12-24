@@ -34,7 +34,9 @@ function currentFields() {
 
 function showError(message) {
   errorMessage = message;
+  root.querySelector('#application-error')?.remove();
   const error = element('div', undefined, 'application-error');
+  error.id = 'application-error';
   error.append(element('p', message));
   error.setAttribute('role', 'alert');
   error.tabIndex = -1;
@@ -101,7 +103,9 @@ function render() {
   }
   if (!draft || draft.exited) {
     const card = element('section', undefined, 'application-card');
-    card.append(element('h2', draft ? 'Return to your saved application' : 'Begin without signing in'));
+    const heading = element('h2', draft ? 'Return to your saved application' : 'Begin without signing in');
+    heading.tabIndex = -1;
+    card.append(heading);
     card.append(element('p', 'Your progress is saved in this browser for up to 30 days. Continue later from this browser; no account is created.'));
     const button = element('button', draft ? 'Return to application' : 'Start application', 'application-start');
     button.type = 'button';
@@ -115,6 +119,10 @@ function render() {
     });
     card.append(button);
     root.append(card);
+    if (focusApplicationHeading) {
+      focusApplicationHeading = false;
+      heading.focus();
+    }
     return;
   }
 
@@ -137,8 +145,15 @@ function render() {
   let signature;
   let confirmed;
   if (step === settings.programSelectionStep) {
-    card.append(element('p', 'Choose the programs you want this agency to review. Each selection is a separate program and jurisdiction boundary.'));
-    card.append(programOptions(settings, draft));
+    const programGroup = programOptions(settings, draft);
+    card.append(element('p', 'Each selection is a separate program and jurisdiction boundary.'), programGroup);
+    programGroup.addEventListener('change', () => {
+      if (!checkedPrograms(programGroup).length) return;
+      programGroup.removeAttribute('aria-invalid');
+      programGroup.removeAttribute('aria-describedby');
+      root.querySelector('#application-error')?.remove();
+      errorMessage = '';
+    });
   } else if (step === steps.length - 1) {
     const review = reviewPanel(settings, draft, signing);
     card.append(review.panel);
@@ -181,6 +196,9 @@ function render() {
       const chosen = checkedPrograms(form);
       if (!chosen.length) {
         showError('Choose at least one program to continue.');
+        const group = form.querySelector('.application-program-list');
+        group.setAttribute('aria-invalid', 'true');
+        group.setAttribute('aria-describedby', 'application-error');
         return;
       }
       saveDraft(nextInterviewStep(settings, step, chosen, 1, draft.answers ?? {}), fields, chosen);
@@ -261,7 +279,7 @@ async function saveDraft(step, fields = new Map(), selectedPrograms, exit = fals
     pendingSave = null;
     if (exit) {
       draft.exited = true;
-      focusApplicationHeading = false;
+      focusApplicationHeading = true;
     } else {
       focusApplicationHeading = true;
     }

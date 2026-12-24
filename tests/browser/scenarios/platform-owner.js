@@ -96,11 +96,19 @@ try {
     throw new Error(`UI state timed out: ${expression}`);
   };
   const navigate = async (path) => { await send('Page.navigate', { url: baseUrl + path }); };
+  const key = async (key, code, windowsVirtualKeyCode) => {
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode });
+  };
   await send('Page.enable');
   await send('Runtime.enable');
   await navigate('/platform-owner.html');
   await wait("document.querySelector('h1')?.textContent==='Platform owner access'");
   assert.equal(await evaluate("document.querySelector('#owner-setup-code')===null"), true);
+  await key('Tab', 'Tab', 9);
+  assert.equal(await evaluate("document.activeElement.matches('.skip-link')"), true, 'Platform administration exposes a skip link');
+  await key('Enter', 'Enter', 13);
+  assert.equal(await evaluate("document.activeElement.id"), 'platform-owner-app', 'The owner skip link focuses its main area');
   identity = 'user_BrowserPlatform';
   const setup = await platform.issueSetup();
   await navigate('/platform-owner.html');

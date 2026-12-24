@@ -88,6 +88,10 @@ try {
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
   };
+  const pressEnter = async () => {
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  };
 
   await send('Page.enable');
   await send('Runtime.enable');
@@ -106,6 +110,10 @@ try {
   assert.equal(await evaluate("document.querySelector('#ai-provider-settings-link').getAttribute('href')"), '/ai-provider-settings.html');
   await evaluate("document.querySelector('#ai-provider-settings-link').click()");
   await wait("document.querySelector('#settings-page')?.hidden===false");
+  await pressTab();
+  assert.equal(await evaluate("document.activeElement.matches('.skip-link')"), true, 'Provider settings expose a skip link');
+  await pressEnter();
+  assert.equal(await evaluate("document.activeElement.id"), 'settings-page', 'The provider-settings skip link focuses the main form');
   assert.match(await evaluate("document.querySelector('#settings-actor').textContent"), /Agency owner/);
   assert.equal(await evaluate("document.querySelector('#profile-fieldset').disabled"), false);
   assert.match(await evaluate("document.querySelector('#provider-catalog').textContent"), /server-side provider(?: adapter)? available/);

@@ -158,13 +158,14 @@ function OidcApp() {
 
   return (
     <div className="auth-shell">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="banner">
         <div className="banner-inner">
           <a className="banner-title" href="/">{session?.agencyName || 'Benefits and Services'}</a>
         </div>
       </header>
       {demo && <div className="demo-banner" role="note">{demo.text}</div>}
-      <main id="main-content" className="applicant">
+      <main id="main-content" className="applicant" tabIndex={-1}>
         <WouterRouter>
           <Switch>
             <Route path="/sign-in">{() => <SignInCard mode="signin" />}</Route>

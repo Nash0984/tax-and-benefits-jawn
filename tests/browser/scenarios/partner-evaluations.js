@@ -15,12 +15,20 @@ try {
   const auth = await app.signIn('worker');
   browser = await browserDriver();
   const { send, evaluate, wait, navigate, responsive } = browser;
+  const key = async (key, code, windowsVirtualKeyCode) => {
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode });
+  };
   const [name, value] = auth.cookie.split('=');
   assert.equal((await send('Network.setCookie', {
     name, value, url: app.baseUrl, httpOnly: true, sameSite: 'Lax',
   })).success, true);
   await navigate(`${app.baseUrl}/review.html`);
   await wait("document.querySelector('.queue-row')");
+  await key('Tab', 'Tab', 9);
+  assert.equal(await evaluate("document.activeElement.matches('.skip-link')"), true, 'Partner review exposes a skip link');
+  await key('Enter', 'Enter', 13);
+  assert.equal(await evaluate("document.activeElement.id"), 'detail', 'The partner-review skip link focuses its main record area');
   await evaluate("document.querySelector('.queue-row').click()");
   await wait("document.querySelector('#pe-month') && document.querySelector('.pe-empty')");
   assert.equal(await evaluate("document.querySelector('#pe-month').value"), '2026-11');

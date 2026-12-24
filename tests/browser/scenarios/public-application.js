@@ -143,6 +143,22 @@ try {
     await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: point.x, y: point.y, button: 'left', clickCount: 1 });
     await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: point.x, y: point.y, button: 'left', clickCount: 1 });
   };
+  const press = async (key) => {
+    const code = key === ' ' ? 'Space' : key;
+    const text = key === 'Enter' ? '\r' : undefined;
+    const windowsVirtualKeyCode = key === 'Tab' ? 9 : key === 'Enter' ? 13 : key === ' ' ? 32 : undefined;
+    await send('Input.dispatchKeyEvent', {
+      type: 'keyDown', key, code, ...(text ? { text } : {}), windowsVirtualKeyCode,
+    });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode });
+  };
+  const tabUntil = async (expression, label) => {
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      if (await evaluate(expression)) return;
+      await press('Tab');
+    }
+    assert.fail(`Keyboard focus did not reach ${label}`);
+  };
   const fill = async (css, text, label) => {
     const ready = await evaluate(`(() => {
       const el = document.querySelector(${q(css)});
@@ -217,8 +233,14 @@ try {
   await navigate(appUrl);
   await wait(`Boolean(${buttonByText('Start application')})`, 'Start application button');
   await shot('01-start');
-  await click(buttonByText('Start application'), 'Start application');
+  await press('Tab');
+  assert.equal(await evaluate("document.activeElement.matches('.skip-link')"), true, 'Skip link is first in the keyboard order');
+  await press('Enter');
+  assert.equal(await evaluate("document.activeElement.id"), 'application-app', 'Skip link moves focus to the application');
+  await tabUntil("document.activeElement.matches('.application-start')", 'Start application');
+  await press('Enter');
   await expectStep(STEP.programs);
+  assert.equal(await evaluate("document.activeElement.id"), 'application-step-heading', 'Starting the application moves focus to the first step');
   const { cookies } = await send('Network.getCookies', { urls: [appUrl] });
   const session = cookies.find((cookie) => cookie.name === SESSION_COOKIE);
   assert.ok(session, 'The guest session cookie was not set');
@@ -233,8 +255,55 @@ try {
   assert.deepEqual(offered, ['CHIP', 'LIHEAP', 'MEDICAID', 'SNAP']);
   await layout('Choose programs');
   await shot('02-choose-programs');
-  await click(checkboxFor('SNAP'), 'SNAP checkbox');
-  await click(buttonByText('Save and continue'), 'Save and continue from programs');
+  await tabUntil("document.activeElement.matches('button')&&document.activeElement.textContent.trim()==='Save and continue'",
+    'Save and continue without selecting a program');
+  await press('Enter');
+  await wait("Boolean(document.querySelector('#application-error'))", 'program-selection error');
+  assert.equal(await evaluate("document.activeElement.id"), 'application-error', 'Empty selection moves focus to its announced error');
+  assert.equal(await evaluate("document.querySelector('.application-program-list').getAttribute('aria-invalid')"), 'true');
+  assert.equal(await evaluate("document.getElementById(document.querySelector('.application-program-list').getAttribute('aria-describedby'))?.id"),
+    'application-error', 'The program group is connected to its error');
+  const contrast = await evaluate(`(() => {
+    const luminance = (value) => {
+      const channels = value.match(/[\\d.]+/g).slice(0, 3).map(Number).map((channel) => {
+        const normalized = channel / 255;
+        return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+      });
+      return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    };
+    const ratio = (first, second) => {
+      const values = [luminance(first), luminance(second)].sort((a, b) => b - a);
+      return Number(((values[0] + 0.05) / (values[1] + 0.05)).toFixed(2));
+    };
+    const style = (selector) => getComputedStyle(document.querySelector(selector));
+    const error = style('.application-error');
+    const button = style('.application-actions button:not(:disabled)');
+    const skip = style('.skip-link');
+    const focused = getComputedStyle(document.activeElement);
+    return {
+      errorText: ratio(error.color, error.backgroundColor),
+      buttonText: ratio(button.color, button.backgroundColor),
+      skipText: ratio(skip.color, skip.backgroundColor),
+      focusIndicator: ratio(focused.outlineColor, error.backgroundColor),
+      focusColor: focused.outlineColor,
+      focusStyle: focused.outlineStyle,
+      errorBackground: error.backgroundColor,
+    };
+  })()`);
+  assert.ok(contrast.errorText >= 4.5, `Error text contrast is ${contrast.errorText}:1`);
+  assert.ok(contrast.buttonText >= 4.5, `Action text contrast is ${contrast.buttonText}:1`);
+  assert.ok(contrast.skipText >= 4.5, `Skip-link text contrast is ${contrast.skipText}:1`);
+  assert.ok(contrast.focusIndicator >= 3 && contrast.focusStyle !== 'none',
+    `Focus indicator is ${contrast.focusIndicator}:1 (${contrast.focusColor} on ${contrast.errorBackground}; ${contrast.focusStyle})`);
+  await press('Tab');
+  assert.equal(await evaluate("document.activeElement.matches('input[name=\"programs\"]')"), true,
+    'Keyboard focus returns from the error to the program options');
+  await press(' ');
+  assert.equal(await checkedOf('input[name="programs"]:checked'), true, 'Space selects a program');
+  assert.equal(await evaluate("document.querySelector('#application-error')===null"), true, 'Correcting the selection clears the error');
+  await tabUntil("document.activeElement.matches('button')&&document.activeElement.textContent.trim()==='Save and continue'",
+    'Save and continue after choosing a program');
+  await press('Enter');
   await expectStep(STEP.about);
   await expectProgress('Step 2 of 8: About you');
   log('Choose programs with SNAP only advances to About you');
@@ -243,6 +312,18 @@ try {
   await fill('#application-firstName', 'Example', 'First name');
   await fill('#application-lastName', 'Browser', 'Last name');
   await fill('#application-county', 'New Castle', 'County');
+  await tabUntil("document.activeElement.matches('button')&&document.activeElement.textContent.trim()==='Save and exit'",
+    'Save and exit');
+  await press('Enter');
+  await wait("document.querySelector('h2')?.textContent==='Return to your saved application'");
+  assert.equal(await evaluate("document.activeElement.textContent"), 'Return to your saved application',
+    'Save and exit moves focus to the saved-application state');
+  await press('Tab');
+  assert.equal(await evaluate("document.activeElement.textContent"), 'Return to application',
+    'Keyboard focus reaches the return action');
+  await press('Enter');
+  await expectStep(STEP.about);
+  assert.equal(await valueOf('#application-firstName'), 'Example', 'Keyboard return retained the first name');
   await click(buttonByText('Back'), 'Back from About you');
   await expectStep(STEP.programs);
   assert.equal(await checkedOf('input[name="programs"][value="SNAP"]'), true, 'Back lost the SNAP selection');

@@ -148,11 +148,19 @@ try {
   // the real agency screen with its authenticated local session cookie.
   await send('Page.navigate', { url: `${baseUrl}/caseworker.html` });
   await wait("!!document.querySelector('.queue-row')");
+  await key('Tab', 'Tab', 9);
+  assert.equal(await evaluate("document.activeElement.matches('.skip-link')"), true, 'Case management exposes a skip link');
+  await key('Enter', 'Enter', 13);
+  assert.equal(await evaluate("document.activeElement.id"), 'detail', 'The case-management skip link focuses the main record area');
   assert.equal(await evaluate(`window.location.origin === ${JSON.stringify(new URL(baseUrl).origin)}`), true);
   assert.equal(await evaluate("window.location.pathname === '/caseworker.html'"), true);
   assert.equal(await evaluate("!document.querySelector('#staff-management-link').hidden"), true);
   await evaluate("document.querySelector('#staff-management-link').click()");
   await wait("document.querySelectorAll('.staff-row').length === 2");
+  await key('Tab', 'Tab', 9);
+  assert.equal(await evaluate("document.activeElement.matches('.skip-link')"), true, 'Staff management exposes a skip link');
+  await key('Enter', 'Enter', 13);
+  assert.equal(await evaluate("document.activeElement.id"), 'staff-page', 'The staff-management skip link focuses its main content');
   await wait("document.querySelectorAll('.staff-history-entry').length === 50");
   await evaluate("Array.from(document.querySelectorAll('#staff-history button')).find(b=>b.textContent==='Load older entries').focus()");
   await key('Enter', 'Enter', 13);

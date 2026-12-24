@@ -146,6 +146,12 @@ try {
       await wait("document.querySelector('#application-number')");
       assert.match(await evaluate("document.querySelector('#development-notice').textContent"), /not connected to an employer or an official filing system/i);
       assert.doesNotMatch(await evaluate("document.querySelector('#help-line').textContent"), /\[PHONE NUMBER\]/);
+      await evaluate("document.querySelector('.skip-link').focus()");
+      assert.equal(await evaluate("document.activeElement.matches('.skip-link')"), true,
+        'The applicant portal exposes a focusable skip link');
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+      assert.equal(await evaluate("document.activeElement.id"), 'app', 'The applicant skip link focuses its form');
       await evaluate("document.querySelector('#application-number').focus()");
       await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
       await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
@@ -156,6 +162,12 @@ try {
         'Visitors cannot choose an organization before partner sign-in');
       assert.match(await evaluate('document.body.textContent'), /organization’s signing key separately verifies evidence submissions/i);
       assert.match(await evaluate('document.body.textContent'), /agency records consented evidence for authorized staff review/i);
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+      assert.equal(await evaluate("document.activeElement.matches('.skip-link')"), true, 'The partner portal exposes a skip link');
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+      assert.equal(await evaluate("document.activeElement.id"), 'app', 'The partner skip link focuses its services area');
     }
     for (const width of [390, 768, 1280]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });

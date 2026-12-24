@@ -65,6 +65,22 @@ h1, h2, h3, p { margin: 0; }
 h1 { font-family: var(--font-display); font-size: var(--page-title); font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
 button, input, textarea, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  inset-block-start: -100px;
+  inset-inline-start: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid currentColor;
+  background: #fff;
+  color: #163e34;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  inset-block-start: 0.75rem;
+}
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 a { color: var(--primary-dark); text-underline-offset: 3px; }

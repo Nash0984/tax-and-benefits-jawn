@@ -51,7 +51,8 @@ export function fieldControl(field, value, prefix = 'application') {
 }
 
 export function programOptions(settings, draft) {
-  const section = element('div', undefined, 'application-program-list');
+  const section = element('fieldset', undefined, 'application-program-list');
+  section.append(element('legend', 'Choose the programs you want the agency to review.'));
   for (const program of settings.availablePrograms ?? []) {
     const label = element('label', undefined, 'application-program-option');
     const checkbox = element('input');
@@ -133,7 +134,7 @@ export function reviewPanel(settings, draft, signing = {}) {
   checkbox.name = 'confirmed';
   checkbox.required = true;
   checkbox.checked = signing.confirmed === true;
-  check.append(checkbox, element('span', 'I used fictional information and want to file this application for local agency staff review.'));
+  check.append(checkbox, element('span', 'I used fictional information and want to record it for local agency staff review.'));
   panel.append(check);
   return { panel, signature: signature.input, confirmed: checkbox };
 }
