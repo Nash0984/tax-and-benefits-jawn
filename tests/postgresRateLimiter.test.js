@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { createServer } from '../src/server/createServer.js';
 import { createPostgresRateLimiter } from '../src/server/rateLimiter.js';
 import { clientIpForRequest } from '../src/server/httpHelpers.js';
+import { createLogger } from '../src/observability/logger.js';
 import { createPostgresPlatformFixture } from './helpers/postgresPlatformFixture.js';
 
 test('clientIpForRequest ignores forwarded headers unless trustProxy is enabled and prevents spoofing', () => {
@@ -24,6 +25,56 @@ test('clientIpForRequest ignores forwarded headers unless trustProxy is enabled 
     socket: { remoteAddress: '::1' },
   };
   assert.equal(clientIpForRequest(ipv6Header, true), '2001:db8::2');
+});
+
+test('rate-limit cleanup logs outcomes without changing decisions or exposing client keys', async () => {
+  const lines = [];
+  const logger = createLogger({
+    format: 'json',
+    stdout: { write: (line) => lines.push(line) },
+    stderr: { write: (line) => lines.push(line) },
+  });
+  const nowMs = Date.parse('2026-12-22T12:00:00.000Z');
+  let failPrune = true;
+  const pool = {
+    async query(sql) {
+      if (sql.startsWith('INSERT')) {
+        return { rows: [{ hit_count: '1', expires_at_ms: String(nowMs + 60_000) }] };
+      }
+      if (failPrune) {
+        throw Object.assign(new Error('private database endpoint and password'), { code: '08006' });
+      }
+      return { rowCount: 3, rows: [] };
+    },
+  };
+  const limiter = createPostgresRateLimiter({
+    pool,
+    scope: 'agency:agency-a:public_posts',
+    limit: 2,
+    windowMs: 60_000,
+    clock: () => new Date(nowMs),
+    pruneEvery: 1,
+    logger,
+  });
+
+  const allowed = await limiter.hit('203.0.113.99');
+  assert.equal(allowed.allowed, true);
+  assert.equal(allowed.count, 1);
+  await new Promise((resolve) => setImmediate(resolve));
+  const failed = JSON.parse(lines[0]);
+  assert.equal(failed.event, 'rate_limit.prune_failed');
+  assert.equal(failed.scope, 'agency:agency-a:public_posts');
+  assert.equal(failed.error.code, '08006');
+  assert.equal(Number.isFinite(failed.durationMs), true);
+
+  failPrune = false;
+  assert.equal(await limiter.prune(), 3);
+  const completed = JSON.parse(lines[1]);
+  assert.equal(completed.event, 'rate_limit.prune_completed');
+  assert.equal(completed.deletedCount, 3);
+  assert.equal(Number.isFinite(completed.durationMs), true);
+  assert.equal(lines.join('').includes('203.0.113.99'), false);
+  assert.equal(lines.join('').includes('private database endpoint'), false);
 });
 
 test('createPostgresRateLimiter shares counts across instances, hashes keys, resets on expiry, and prunes expired rows', async (t) => {
@@ -69,6 +120,12 @@ test('createPostgresRateLimiter shares counts across instances, hashes keys, res
 test('two createServer instances backed by one PostgreSQL pool share rate limits and honor trustProxy', async (t) => {
   const pg = await createPostgresPlatformFixture();
   t.after(() => pg.close());
+  const lines = [];
+  const logger = createLogger({
+    format: 'json',
+    stdout: { write: (line) => lines.push(line) },
+    stderr: { write: (line) => lines.push(line) },
+  });
 
   const now = Date.parse('2026-12-22T15:00:00.000Z');
   const common = {
@@ -81,6 +138,7 @@ test('two createServer instances backed by one PostgreSQL pool share rate limits
     trustProxy: true,
     clock: () => new Date(now),
     rateLimits: { publicPostsPerMinute: 2, signInsPerMinute: 2 },
+    logger,
   };
   const serverA = createServer(common);
   const serverB = createServer(common);
@@ -107,4 +165,11 @@ test('two createServer instances backed by one PostgreSQL pool share rate limits
   // A different real client IP still has its own budget.
   const otherClient = await postTo(serverB, '198.51.100.4, 203.0.113.11');
   assert.notEqual(otherClient.status, 429);
+  const deniedEvent = lines.map((line) => JSON.parse(line))
+    .findLast((event) => event.event === 'http.request.rejected' && event.status === 429);
+  assert.ok(deniedEvent);
+  assert.equal(deniedEvent.outcome, 'rejected');
+  assert.equal(typeof deniedEvent.requestId, 'string');
+  assert.equal(lines.join('').includes('203.0.113.10'), false);
+  assert.equal(lines.join('').includes('203.0.113.11'), false);
 });

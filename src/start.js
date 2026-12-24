@@ -24,101 +24,129 @@ import { createPostgresPaProgramSharedRuleStore } from './rules/shared/postgresP
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJsonFile = (...parts) => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
 
-const paSharedRuleStorage = process.env.PA_SHARED_RULES_STORAGE ?? 'files';
-if (!['files', 'postgres'].includes(paSharedRuleStorage)) {
-  throw new Error('PA_SHARED_RULES_STORAGE must be either "files" or "postgres".');
-}
+const bootstrapLogger = createLogger({
+  format: process.env.LOG_FORMAT === 'json' || process.env.K_SERVICE ? 'json' : 'text',
+  service: process.env.K_SERVICE?.trim() || 'tax-and-benefits-jawn',
+  revision: process.env.K_REVISION?.trim() || 'local',
+});
+let logger = bootstrapLogger;
+let platformPool = null;
+let server = null;
+let tenants = [];
+let stage = 'runtime_configuration';
 
-const platformPool = createPostgresPool();
-
-let runtimeConfig;
 try {
-  runtimeConfig = parseRuntimeConfig(process.env, { root });
-} catch (error) {
-  console.error(error.message);
-  process.exit(1);
-}
+  const runtimeConfig = parseRuntimeConfig(process.env, { root });
+  logger = createLogger({
+    format: runtimeConfig.logFormat,
+    service: runtimeConfig.serviceName,
+    revision: runtimeConfig.serviceRevision,
+  });
 
-const logger = createLogger({
-  format: runtimeConfig.logFormat,
-  service: runtimeConfig.serviceName,
-  revision: runtimeConfig.serviceRevision,
-});
+  stage = 'application_configuration';
+  const paSharedRuleStorage = process.env.PA_SHARED_RULES_STORAGE ?? 'files';
+  if (!['files', 'postgres'].includes(paSharedRuleStorage)) {
+    throw new Error('PA_SHARED_RULES_STORAGE must be either "files" or "postgres".');
+  }
 
-const { port, host, dataDirectory, previewHostname, neutralHostnames } = runtimeConfig;
-await setupPlatformDatabase(platformPool);
-mkdirSync(dataDirectory, { recursive: true });
-const postgresProgramReferenceStore = createPostgresProgramReferenceStore(platformPool);
-const [reviewedReferences, stagedReferences] = await Promise.all([
-  postgresProgramReferenceStore.reviewedReferences(),
-  postgresProgramReferenceStore.staged(),
-]);
-const programReferenceStore = createProgramReferenceStore({
-  references: reviewedReferences,
-  candidates: stagedReferences.batches,
-});
-const platformReferenceJournal = await createPostgresProgramReferenceReleaseJournal(platformPool, {
-  baseReferences: programReferenceStore.reviewedReferences(),
-});
-const sharedRuleRelease = paSharedRuleStorage === 'postgres'
-  ? (await createPostgresPaProgramSharedRuleStore({ pool: platformPool }).load()).release
-  : installedSharedRules();
-const platformOwner = createPostgresPlatformOwner({ pool: platformPool, sharedRuleRelease });
-const workspacePreferences = createPostgresWorkspacePreferences({ pool: platformPool });
+  stage = 'database_pool_creation';
+  platformPool = createPostgresPool({ logger });
+  const { port, host, dataDirectory, previewHostname, neutralHostnames } = runtimeConfig;
+  stage = 'platform_database_setup';
+  await setupPlatformDatabase(platformPool);
+  mkdirSync(dataDirectory, { recursive: true });
+  const postgresProgramReferenceStore = createPostgresProgramReferenceStore(platformPool);
+  stage = 'platform_reference_loading';
+  const [reviewedReferences, stagedReferences] = await Promise.all([
+    postgresProgramReferenceStore.reviewedReferences(),
+    postgresProgramReferenceStore.staged(),
+  ]);
+  const programReferenceStore = createProgramReferenceStore({
+    references: reviewedReferences,
+    candidates: stagedReferences.batches,
+  });
+  const platformReferenceJournal = await createPostgresProgramReferenceReleaseJournal(platformPool, {
+    baseReferences: programReferenceStore.reviewedReferences(),
+  });
+  const sharedRuleRelease = paSharedRuleStorage === 'postgres'
+    ? (await createPostgresPaProgramSharedRuleStore({ pool: platformPool }).load()).release
+    : installedSharedRules();
+  const platformOwner = createPostgresPlatformOwner({ pool: platformPool, sharedRuleRelease });
+  const workspacePreferences = createPostgresWorkspacePreferences({ pool: platformPool });
 
-const ruleSets = loadRuleSets(join(root, 'rules'));
-const snapJurisdictionDeductions = loadJurisdictionDeductions(join(root, 'rules', 'snap-jurisdiction-deductions'), ruleSets);
-const jurisdictionIncomeSources = readJsonFile('config', 'jurisdiction-snap-sources.json');
-const tenants = [];
-// Request routing uses exact configured agency hosts. Platform owners must select
-// an agency context before opening casework; that does not create staff membership.
-const sendStaffInvite = createResendStaffInviteSender();
-const application = createServer({
-  jurisdictionIncomeSources,
-  programReferenceStore,
-  platformReferenceDb: platformPool,
-  platformReferenceJournal,
-  tenants,
-  neutralHostnames,
-  workspacePreferences,
-  ruleSets,
-  snapJurisdictionDeductions,
-  partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'),
-  publicDirectory: join(root, 'public'),
-  preview: Boolean(previewHostname),
-  staffAuthMode: 'clerk',
-  trustProxy: runtimeConfig.trustProxy,
-  platformOwner,
-  sendStaffInvite,
-  communicationProviderStatus: createCommunicationProviderStatus({
-    staffInvitationDomainsConfigured: sendStaffInvite.hasConfiguredDomains,
-  }),
-  aiProviderAdapters: createConfiguredAiProviderAdapters(),
-  telnyxWebhookPublicKey: process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
-  getVerifiedClerkEmail: async (_subjectId, request) => (
-    request?.oidcIdentity?.emailVerified ? request.oidcIdentity.email : null
-  ),
-  findVerifiedClerkAccount: async () => null,
-});
+  stage = 'application_configuration';
+  const ruleSets = loadRuleSets(join(root, 'rules'));
+  const snapJurisdictionDeductions = loadJurisdictionDeductions(join(root, 'rules', 'snap-jurisdiction-deductions'), ruleSets);
+  const jurisdictionIncomeSources = readJsonFile('config', 'jurisdiction-snap-sources.json');
+  tenants = [];
+  // Request routing uses exact configured agency hosts. Platform owners must select
+  // an agency context before opening casework; that does not create staff membership.
+  const sendStaffInvite = createResendStaffInviteSender();
+  const application = createServer({
+    jurisdictionIncomeSources,
+    programReferenceStore,
+    platformReferenceDb: platformPool,
+    platformReferenceJournal,
+    tenants,
+    neutralHostnames,
+    workspacePreferences,
+    ruleSets,
+    snapJurisdictionDeductions,
+    partnerApiSpec: readJsonFile('spec', 'abawd-partner-api.openapi.json'),
+    publicDirectory: join(root, 'public'),
+    preview: Boolean(previewHostname),
+    staffAuthMode: 'clerk',
+    trustProxy: runtimeConfig.trustProxy,
+    platformOwner,
+    sendStaffInvite,
+    logger,
+    communicationProviderStatus: createCommunicationProviderStatus({
+      staffInvitationDomainsConfigured: sendStaffInvite.hasConfiguredDomains,
+    }),
+    aiProviderAdapters: createConfiguredAiProviderAdapters(),
+    telnyxWebhookPublicKey: process.env.TELNYX_WEBHOOK_PUBLIC_KEY,
+    getVerifiedClerkEmail: async (_subjectId, request) => (
+      request?.oidcIdentity?.emailVerified ? request.oidcIdentity.email : null
+    ),
+    findVerifiedClerkAccount: async () => null,
+  });
 
-const router = createAgencyRouter({
-  tenants,
-  neutralHostnames,
-  entryServer: application,
-  healthCheck: async () => {
-    await platformPool.query('SELECT 1 AS healthy');
-  },
-});
-const server = createOidcGateway({
-  router,
-  tenants,
-  neutralHostnames,
-  publicDirectory: join(root, 'public'),
-  preview: Boolean(previewHostname),
-});
+  const router = createAgencyRouter({
+    tenants,
+    neutralHostnames,
+    entryServer: application,
+    logger,
+    healthCheck: async () => {
+      await platformPool.query('SELECT 1 AS healthy');
+    },
+  });
+  server = createOidcGateway({
+    router,
+    tenants,
+    neutralHostnames,
+    publicDirectory: join(root, 'public'),
+    preview: Boolean(previewHostname),
+    logger,
+  });
 
-const ownerClaimed = await platformOwner.hasOwner();
-server.listen(port, host, () => {
+  stage = 'platform_owner_check';
+  const ownerClaimed = await platformOwner.hasOwner();
+  stage = 'server_listen';
+  await new Promise((resolve, reject) => {
+    const onError = (error) => {
+      server.off('listening', onListening);
+      reject(error);
+    };
+    const onListening = () => {
+      server.off('error', onError);
+      resolve();
+    };
+    server.once('error', onError);
+    server.once('listening', onListening);
+    server.listen(port, host);
+  });
+  server.on('error', (error) => logger.error('server.error', { error }));
+
   logger.info('server.started', {
     message: 'Benefits and services platform is running.',
     host,
@@ -142,17 +170,46 @@ server.listen(port, host, () => {
       console.log('  Then sign in with Clerk and open /platform-owner.html. Setup codes are never printed in workflow logs.');
     }
   }
-});
 
-for (const signal of ['SIGINT', 'SIGTERM']) {
-  process.on(signal, () => {
-    logger.info('server.stopping', { message: `Received ${signal}; closing server cleanly.`, signal });
-    server.close(async () => {
-      for (const tenant of tenants) {
-        tenant.db.close();
-      }
-      await platformPool.end();
-      process.exit(0);
+  for (const signal of ['SIGINT', 'SIGTERM']) {
+    process.once(signal, () => {
+      logger.info('server.stopping', { message: `Received ${signal}; closing server cleanly.`, signal });
+      server.close(async (error) => {
+        if (error) logger.error('server.shutdown_failed', { error });
+        for (const tenant of tenants) {
+          tenant.db.close();
+        }
+        try {
+          await platformPool.end();
+        } catch (poolError) {
+          logger.error('database.shutdown_failed', { error: poolError });
+          process.exitCode = 1;
+        }
+      });
     });
+  }
+} catch (error) {
+  logger.error('startup.failed', {
+    stage,
+    message: `Startup failed during ${stage}.`,
+    error,
   });
+  if (server?.listening) {
+    await new Promise((resolve) => server.close(resolve));
+  }
+  for (const tenant of tenants) {
+    try {
+      tenant.db.close();
+    } catch (closeError) {
+      logger.error('startup.tenant_cleanup_failed', { stage, error: closeError });
+    }
+  }
+  if (platformPool) {
+    try {
+      await platformPool.end();
+    } catch (closeError) {
+      logger.error('startup.database_cleanup_failed', { stage, error: closeError });
+    }
+  }
+  process.exitCode = 1;
 }

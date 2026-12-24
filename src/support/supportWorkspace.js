@@ -120,7 +120,7 @@ export function createSupportWorkspace({
       .run(...(policyId ? [policyId] : []));
     return records.length;
   }
-  function expire() {
+  function expire({ onOutcome } = {}) {
     // Development-only fixed lifetime; live retention needs separate agency approval.
     const cutoff = new Date(clock().getTime() - 7 * 86400000).toISOString();
     const summary = { expiredReplies: 0, deletedInteractions: 0, deletedVerifications: 0 };
@@ -144,7 +144,7 @@ export function createSupportWorkspace({
         .run(cutoff, at).changes;
       summary.deletedVerifications = db.prepare('DELETE FROM support_verifications WHERE expires_at <= ?').run(at).changes;
     });
-    return summary;
+    onOutcome?.(summary);
   }
   function row(id) {
     const result = typeof id === 'string' && db.prepare('SELECT * FROM support_interactions WHERE id = ?').get(id);

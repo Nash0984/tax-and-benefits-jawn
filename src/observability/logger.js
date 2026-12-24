@@ -1,4 +1,4 @@
-const REDACTED_KEYS = /(secret|token|password|cookie|authorization|api[_-]?key|connection[_-]?string|private[_-]?key|ssn|tax[_-]?id|dob|date[_-]?of[_-]?birth|credential|(^|[_.-])(email|phone|ip|address)([_.-]|$)|(?:email|phone)(address|number)?$|(?:ip|remoteaddress|clientip|address)$/i;
+const REDACTED_KEYS = /(secret|token|password|cookie|authorization|api[_-]?key|connection[_-]?string|private[_-]?key|ssn|tax[_-]?id|dob|date[_-]?of[_-]?birth|credential|(^|[_.-])(email|phone|ip|address)([_.-]|$)|(?:email|phone)(address|number)?$|(?:ip|remoteaddress|clientip|address)$)/i;
 
 const SEVERITY_MAP = Object.freeze({
   debug: 'DEBUG',
@@ -61,7 +61,9 @@ export function createLogger({
       return payload;
     }
     const summary = typeof safeDetails?.message === 'string' ? safeDetails.message : event;
-    stream.write(`[${severity}] ${event}: ${summary}\n`);
+    const context = Object.fromEntries(Object.entries(safeDetails ?? {}).filter(([key]) => key !== 'message'));
+    const fields = Object.keys(context).length ? ` ${JSON.stringify(context)}` : '';
+    stream.write(`[${severity}] ${event}: ${summary}${fields}\n`);
     return { severity, event, ...safeDetails };
   }
 

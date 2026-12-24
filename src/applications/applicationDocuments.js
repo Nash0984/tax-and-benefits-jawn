@@ -122,7 +122,7 @@ export function createApplicationDocumentService({
     }
   }
 
-  function expireDocuments() {
+  function expireDocuments({ onOutcome } = {}) {
     restrictPreviouslyRevokedDocuments();
     backfillUnscheduledDocuments();
     const at = now();
@@ -161,7 +161,8 @@ export function createApplicationDocumentService({
         }
       });
     }
-    return { examined: expired.length, deleted, failed };
+    onOutcome?.({ examined: expired.length, deleted, failed });
+    return { examined: expired.length, deleted };
   }
 
   function restrictDocumentsOnWithdrawal(caseId, consentId, revokedAt) {

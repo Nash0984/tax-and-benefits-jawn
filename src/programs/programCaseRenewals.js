@@ -578,7 +578,7 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     return { raw: bytes, contentType: row.content_type, name: row.original_name };
   }
 
-  function expire() {
+  function expire({ onOutcome } = {}) {
     const at = now();
     const expired = db.prepare(`SELECT id,case_id,event_id,stored_name,cleanup_type,retention_policy_id,expires_at
       FROM program_case_lifecycle_evidence
@@ -618,7 +618,8 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
           }));
       }
     }
-      return { examined: expired.length, deleted, failed };
+    onOutcome?.({ examined: expired.length, deleted, failed });
+    return expired.length;
   }
 
   async function startExParteRenewal(caseId, body, user) {

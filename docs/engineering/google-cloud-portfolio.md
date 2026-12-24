@@ -27,7 +27,7 @@ Google Cloud Application Integration is not used as a blanket replacement for ap
 - **Configuration and secrets:** `src/config/runtimeConfig.js` validates `PORT`, `HOST`, `APP_ENV`, `NEUTRAL_HOSTNAMES`, `CLOUD_SQL_INSTANCE`, and `DOCUMENT_STORAGE_BACKEND` at startup without logging secret values. Terraform creates Secret Manager secret shells only; secret values are never committed to Git.
 - **Agency-isolated document storage:** `src/documents/gcsDocumentStore.js` stores uploaded evidence under `agencies/<agencyId>/documents/<storedName>` with magic-byte validation, SHA-256 metadata, and Cloud Storage `public_access_prevention = "enforced"`.
 - **Database and schema releases:** `src/database/postgresPool.js` supports `DATABASE_URL`, `NEON_DATABASE_URL`, and Cloud SQL Unix sockets (`/cloudsql/<instance>`). `src/database/schemaRelease.js` and `scripts/gcp/run-schema-release.mjs` apply ordered SQL migrations with SHA-256 checksum verification.
-- **Observability:** `src/observability/logger.js` emits Google Cloud Logging-compatible JSON logs with automatic secret and sensitive-field redaction. `/healthz`, `/readyz`, and `/api/health` verify database availability without exposing internals.
+- **Observability:** `src/observability/logger.js` emits Google Cloud Logging-compatible JSON logs with secret and sensitive-field redaction. `/healthz` reports process liveness only; `/readyz` checks the configured platform and agency databases and is the Cloud Monitoring uptime target; `/api/health` checks the selected agency database. Health responses stay generic and never expose internal errors.
 
 ## Deploying when a Google Cloud project is authorized
 

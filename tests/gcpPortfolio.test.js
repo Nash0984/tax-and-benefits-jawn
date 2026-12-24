@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DatabaseSync } from 'node:sqlite';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { request as httpRequest } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parseRuntimeConfig } from '../src/config/runtimeConfig.js';
 import { createLogger, redactLogValue } from '../src/observability/logger.js';
 import { buildAgencyDocumentObjectName, createGcsDocumentStore } from '../src/documents/gcsDocumentStore.js';
-import { buildPostgresPoolConfig } from '../src/database/postgresPool.js';
+import { buildPostgresPoolConfig, createPostgresPool } from '../src/database/postgresPool.js';
 import { applyPostgresSchemaReleases, applySqliteSchemaReleases, loadOrderedMigrations } from '../src/database/schemaRelease.js';
 import { createAgencyRouter } from '../src/server/agencyRouter.js';
+import { runRetentionSweep } from '../src/server/buildAgencyRuntime.js';
 import { verifyGcpPortfolio } from '../scripts/gcp/verify-portfolio.mjs';
 import { buildDeploymentPlan } from '../scripts/gcp/deploy-portfolio.mjs';
 
@@ -73,16 +74,39 @@ test('structured logger formats Cloud Logging JSON and redacts sensitive fields'
     requestId: 'req-123',
     authorization: 'Bearer top-secret-token',
     nested: { sessionToken: 'abc', safeField: 'visible' },
+    email: 'staff@example.invalid',
+    phoneNumber: '555-0100',
+    remoteAddress: '203.0.113.17',
+  });
+  logger.error('database.failed', {
+    error: Object.assign(new Error('postgres://staff:private-password@db.example.invalid'), { code: '08006' }),
   });
 
-  assert.equal(lines.length, 1);
+  assert.equal(lines.length, 2);
   const parsed = JSON.parse(lines[0]);
   assert.equal(parsed.severity, 'INFO');
   assert.equal(parsed.service, 'tax-and-benefits-jawn');
   assert.equal(parsed.authorization, '[REDACTED]');
   assert.equal(parsed.nested.sessionToken, '[REDACTED]');
   assert.equal(parsed.nested.safeField, 'visible');
+  assert.equal(parsed.email, '[REDACTED]');
+  assert.equal(parsed.phoneNumber, '[REDACTED]');
+  assert.equal(parsed.remoteAddress, '[REDACTED]');
   assert.equal(redactLogValue({ ssn: '000-00-0000' }).ssn, '[REDACTED]');
+  const errorRecord = JSON.parse(lines[1]);
+  assert.deepEqual(errorRecord.error, { name: 'Error', code: '08006' });
+  assert.equal(JSON.stringify(lines).includes('private-password'), false);
+  assert.equal(JSON.stringify(lines).includes('postgres://'), false);
+
+  const textLines = [];
+  const textLogger = createLogger({ format: 'text', stderr: { write: (line) => textLines.push(line) } });
+  textLogger.error('startup.failed', {
+    stage: 'platform_database_setup',
+    message: 'Startup failed during platform_database_setup.',
+    error: new Error('private connection details'),
+  });
+  assert.equal(textLines[0].includes('platform_database_setup'), true);
+  assert.equal(textLines[0].includes('private connection details'), false);
 });
 
 test('GCS document store enforces agency isolation, magic bytes, and round-trip operations', async () => {
@@ -162,6 +186,28 @@ test('buildPostgresPoolConfig supports DATABASE_URL, NEON_DATABASE_URL, and Clou
   );
 });
 
+test('PostgreSQL pool errors use the shared redacting logger', async () => {
+  const lines = [];
+  const logger = createLogger({
+    format: 'json',
+    stdout: { write: (line) => lines.push(line) },
+    stderr: { write: (line) => lines.push(line) },
+  });
+  const pool = createPostgresPool({
+    connectionString: 'postgres://test:private-password@127.0.0.1:1/test',
+    sslMode: 'disable',
+    logger,
+  });
+  pool.emit('error', Object.assign(new Error('private connection details'), { code: '08006' }));
+  await pool.end();
+  const event = JSON.parse(lines[0]);
+  assert.equal(event.event, 'database.pool_error');
+  assert.equal(event.code, '08006');
+  assert.deepEqual(event.error, { name: 'Error', code: '08006' });
+  assert.equal(lines.join('').includes('private-password'), false);
+  assert.equal(lines.join('').includes('private connection details'), false);
+});
+
 test('schema release runner applies ordered migrations idempotently and rejects checksum drift', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'schema-release-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -232,6 +278,12 @@ test('Google Cloud portfolio manifest, Terraform, Dockerfile, and deployment pla
   assert.equal(verification.ok, true, verification.errors.join('; '));
   assert.equal(verification.repositoryCount, 8);
   assert.equal(verification.excludedCount, 4);
+  const terraform = readFileSync(resolve('infra/gcp/main.tf'), 'utf8');
+  const uptimeCheck = terraform.match(/resource "google_monitoring_uptime_check_config" "jawn_health" \{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(uptimeCheck);
+  assert.match(uptimeCheck, /path\s*=\s*"\/readyz"/);
+  assert.match(terraform, /startup_probe\s*\{[\s\S]*?path\s*=\s*"\/readyz"/);
+  assert.match(terraform, /liveness_probe\s*\{[\s\S]*?path\s*=\s*"\/healthz"/);
 
   const plan = buildDeploymentPlan({
     projectId: 'civic-portfolio-staging',
@@ -251,13 +303,20 @@ test('Google Cloud portfolio manifest, Terraform, Dockerfile, and deployment pla
 
 test('agencyRouter serves /healthz and /readyz and rejects unconfigured hostnames with 421', async (t) => {
   let healthy = true;
+  const lines = [];
+  const logger = createLogger({
+    format: 'json',
+    stdout: { write: (line) => lines.push(line) },
+    stderr: { write: (line) => lines.push(line) },
+  });
   const router = createAgencyRouter({
     tenants: [],
     neutralHostnames: ['localhost', '127.0.0.1'],
     entryServer: { emit() {} },
     healthCheck: () => {
-      if (!healthy) throw new Error('db unavailable');
+      if (!healthy) throw Object.assign(new Error('private database connection detail'), { code: '08006' });
     },
+    logger,
   });
 
   await new Promise((resolve) => router.listen(0, '127.0.0.1', resolve));
@@ -273,9 +332,117 @@ test('agencyRouter serves /healthz and /readyz and rejects unconfigured hostname
   assert.equal((await readyRes.json()).status, 'ready');
 
   healthy = false;
+  const livenessDuringOutage = await fetch(`http://127.0.0.1:${port}/healthz`);
+  assert.equal(livenessDuringOutage.status, 200);
+  assert.equal((await livenessDuringOutage.json()).status, 'ok');
   const failedReady = await fetch(`http://127.0.0.1:${port}/readyz`);
   assert.equal(failedReady.status, 503);
   assert.equal((await failedReady.json()).status, 'not_ready');
+  const failureEvent = JSON.parse(lines.at(-1));
+  assert.equal(failureEvent.event, 'health.probe_failed');
+  assert.equal(failureEvent.probe, 'readiness');
+  assert.equal(failureEvent.dependency, 'platform_database');
+  assert.deepEqual(failureEvent.error, { name: 'Error', code: '08006' });
+  assert.equal(JSON.stringify(lines).includes('private database connection detail'), false);
+});
+
+test('agency readiness checks its database and logs a safe agency-scoped failure', async (t) => {
+  const lines = [];
+  const logger = createLogger({
+    format: 'json',
+    stdout: { write: (line) => lines.push(line) },
+    stderr: { write: (line) => lines.push(line) },
+  });
+  const tenant = {
+    agencyId: 'agency-a',
+    hostnames: ['agency.example.test'],
+    db: {
+      prepare() {
+        return { get() { throw Object.assign(new Error('private tenant database detail'), { code: 'SQLITE_BUSY' }); } };
+      },
+    },
+    server: { emit() {} },
+  };
+  const router = createAgencyRouter({
+    tenants: [tenant],
+    neutralHostnames: ['localhost'],
+    entryServer: { emit() {} },
+    healthCheck: async () => {},
+    logger,
+  });
+  await new Promise((resolve) => router.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise((resolve) => router.close(resolve)));
+  const { port } = router.address();
+  const probe = (path) => new Promise((resolve, reject) => {
+    const req = httpRequest({
+      host: '127.0.0.1',
+      port,
+      path,
+      headers: { host: 'agency.example.test' },
+    }, (response) => {
+      const chunks = [];
+      response.on('data', (chunk) => chunks.push(chunk));
+      response.once('end', () => resolve({
+        status: response.statusCode,
+        body: Buffer.concat(chunks).toString('utf8'),
+        requestId: response.headers['x-request-id'],
+      }));
+    });
+    req.on('error', reject);
+    req.end();
+  });
+  assert.equal((await probe('/healthz')).status, 200);
+  const readiness = await probe('/readyz');
+  assert.equal(readiness.status, 503);
+  assert.equal(readiness.body.includes('private tenant database detail'), false);
+  const event = JSON.parse(lines.at(-1));
+  assert.equal(event.event, 'health.probe_failed');
+  assert.equal(event.dependency, 'agency_database');
+  assert.equal(event.agencyId, 'agency-a');
+  assert.equal(event.requestId, readiness.requestId);
+  assert.deepEqual(event.error, { name: 'Error', code: 'SQLITE_BUSY' });
+});
+
+test('retention sweep records successes, partial failures, and failed jobs without stopping other cleanup', () => {
+  const lines = [];
+  const logger = createLogger({
+    format: 'json',
+    stdout: { write: (line) => lines.push(line) },
+    stderr: { write: (line) => lines.push(line) },
+  });
+  const agencies = new Map([
+    ['agency-a', {
+      agencyId: 'agency-a',
+      applications: { expireDocuments: () => ({ examined: 4, deleted: 2, failed: 2 }) },
+      programCases: { expireLifecycleEvidence: () => ({ examined: 0, deleted: 0, failed: 0 }) },
+      support: { expire: () => ({ expiredReplies: 1, deletedInteractions: 0, deletedVerifications: 0 }) },
+    }],
+    ['agency-b', {
+      agencyId: 'agency-b',
+      applications: { expireDocuments: () => { throw Object.assign(new Error('private storage detail'), { code: 'EIO' }); } },
+      programCases: { expireLifecycleEvidence: () => ({ examined: 0, deleted: 0, failed: 0 }) },
+      support: { expire: () => ({ expiredReplies: 0, deletedInteractions: 0, deletedVerifications: 0 }) },
+    }],
+  ]);
+
+  const summary = runRetentionSweep(agencies, logger);
+  assert.equal(summary.agencyCount, 2);
+  assert.equal(summary.attemptedJobs, 6);
+  assert.equal(summary.completedJobs, 5);
+  assert.equal(summary.failedJobs, 1);
+  assert.equal(summary.partialFailures, 2);
+  assert.equal(Number.isFinite(summary.durationMs), true);
+  const events = lines.map((line) => JSON.parse(line));
+  assert.equal(events.filter((event) => event.event === 'retention.cleanup_partial_failure').length, 1);
+  assert.equal(events.filter((event) => event.event === 'retention.cleanup_failed').length, 1);
+  const failedJob = events.find((event) => event.event === 'retention.cleanup_failed');
+  assert.equal(failedJob.agencyId, 'agency-b');
+  assert.equal(failedJob.job, 'documents');
+  assert.deepEqual(failedJob.error, { name: 'Error', code: 'EIO' });
+  const completed = events.find((event) => event.event === 'retention.sweep_completed');
+  assert.equal(completed.operationId, summary.operationId);
+  assert.equal(completed.failedJobs, 1);
+  assert.equal(JSON.stringify(lines).includes('private storage detail'), false);
 });
 
 test('agencyRouter allows Cloud Run /healthz and /readyz probes on unconfigured run.app and IP hosts', async (t) => {

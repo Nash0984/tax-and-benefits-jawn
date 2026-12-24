@@ -1,5 +1,6 @@
 import { createServer as createHttpServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
+import { createLogger } from '../observability/logger.js';
 
 const SECURITY_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -49,6 +50,7 @@ export function createAgencyRouter({
   neutralHostnames = [],
   entryServer = null,
   allowUnconfiguredHealthProbes = Boolean(process.env.K_SERVICE),
+  logger = createLogger({ format: process.env.K_SERVICE ? 'json' : 'text' }),
 }) {
   if (!Array.isArray(tenants)) throw new TypeError('Agency servers must be provided as a list.');
   const byAgencyId = new Map();
@@ -84,17 +86,35 @@ export function createAgencyRouter({
     const hostname = normalizeHostHeader(request.headers.host);
     const tenant = hostname ? byHostname.get(hostname) : null;
     const neutral = neutralHostnames.includes(hostname) || isLoopbackHostname(hostname) && !tenant;
-    const requestId = randomUUID();
+    const requestId = request.requestId ?? randomUUID();
     const isHealthProbe = (request.method === 'GET' || request.method === 'HEAD')
       && (request.url === '/healthz' || request.url === '/readyz');
     if (isHealthProbe && (tenant || neutral || allowUnconfiguredHealthProbes)) {
+      request.requestId = requestId;
+      const probe = request.url === '/readyz' ? 'readiness' : 'liveness';
+      if (probe === 'liveness') {
+        sendJson(response, 200, { status: 'ok', requestId }, requestId);
+        return;
+      }
       (async () => {
+        let dependency = 'platform_database';
         try {
-          if (tenant) tenant.db.prepare('SELECT 1 AS healthy').get();
+          if (tenant) {
+            dependency = 'agency_database';
+            tenant.db.prepare('SELECT 1 AS healthy').get();
+          }
+          dependency = 'platform_database';
           await healthCheck?.();
-          sendJson(response, 200, { status: request.url === '/readyz' ? 'ready' : 'ok', requestId }, requestId);
-        } catch {
-          sendJson(response, 503, { status: request.url === '/readyz' ? 'not_ready' : 'unavailable', requestId }, requestId);
+          sendJson(response, 200, { status: 'ready', requestId }, requestId);
+        } catch (error) {
+          logger.error('health.probe_failed', {
+            requestId,
+            probe,
+            dependency,
+            agencyId: tenant?.agencyId ?? 'platform',
+            error,
+          });
+          sendJson(response, 503, { status: 'not_ready', requestId }, requestId);
         }
       })();
       return;

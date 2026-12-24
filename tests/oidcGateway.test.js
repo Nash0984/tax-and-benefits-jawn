@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { createOidcGateway } from '../src/server/oidcGateway.js';
+import { createLogger } from '../src/observability/logger.js';
 
 function signJwt(payload, privateKey, kid) {
   const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT', kid })).toString('base64url');
@@ -106,6 +107,12 @@ function cookieHeaderFromJar(jar) {
 test('standard OIDC gateway completes PKCE login, enforces MFA, blocks open redirects, and signs out', async (t) => {
   const idp = await startMockOidcProvider();
   t.after(() => idp.close());
+  const lines = [];
+  const logger = createLogger({
+    format: 'json',
+    stdout: { write: (line) => lines.push(line) },
+    stderr: { write: (line) => lines.push(line) },
+  });
 
   const downstream = createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'application/json' });
@@ -125,6 +132,7 @@ test('standard OIDC gateway completes PKCE login, enforces MFA, blocks open redi
       enforcedMfaAal: 'aal2',
       sessionSecret: 'test-session-signing-secret-32-bytes!',
     },
+    logger,
   });
   await new Promise((resolve) => gateway.listen(0, '127.0.0.1', resolve));
   t.after(() => new Promise((resolve) => gateway.close(resolve)));
@@ -160,6 +168,11 @@ test('standard OIDC gateway completes PKCE login, enforces MFA, blocks open redi
     { headers: { cookie: cookieHeaderFromJar(jar) }, redirect: 'manual' },
   );
   assert.equal(noMfaRes.status, 401);
+  const callbackFailure = lines.map((line) => JSON.parse(line))
+    .find((event) => event.event === 'oidc.callback_failed');
+  assert.ok(callbackFailure);
+  assert.equal(callbackFailure.requestId, noMfaRes.headers.get('x-request-id'));
+  assert.equal(lines.join('').includes('director@agency.gov'), false);
 
   // 4. Token with valid RS256 signature + AAL2 MFA completes login and hydrates req.staffClerkId
   const login3 = await fetch(`${base}/auth/oidc/login?returnTo=/platform-owner.html`, { redirect: 'manual' });

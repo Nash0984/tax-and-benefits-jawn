@@ -1,6 +1,7 @@
 import { createServer as createHttpServer } from 'node:http';
 import { createHash, randomUUID } from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { performance } from 'node:perf_hooks';
 import { AppError } from '../errors.js';
 import { registerProgramCaseRoutes } from './routes/programCaseRoutes.js';
 import { agencyReviewedReferences, registerProgramReferenceCoverageRoutes } from './routes/programReferenceCoverageRoutes.js';
@@ -45,6 +46,7 @@ import { createAiProviderRegistry } from '../ai/providerRegistry.js';
 import { createClerkIdentityDirectory } from '../platform/clerkIdentityDirectory.js';
 import { buildAgencyRuntimes, runRetentionSweep } from './buildAgencyRuntime.js';
 import { createStaticHandler } from './staticHandler.js';
+import { createLogger } from '../observability/logger.js';
 import {
   APPLICANT_COOKIE,
   checkRequestOrigin,
@@ -80,6 +82,7 @@ export function createServer({
   supportContentEncryptionKey = process.env.SUPPORT_CONTENT_ENCRYPTION_KEY ?? process.env.SESSION_SECRET,
   inboundPhoneNumbersByAgency = {}, inboundSmsEnabledByAgency = {}, jurisdictionIncomeSources = null,
   vitaScreening = null, programReferenceStore = null, platformReferenceDb = null, medicaidRenewalRuleStore = null,
+  logger = createLogger({ format: process.env.K_SERVICE ? 'json' : 'text' }),
   platformReferenceJournal: suppliedPlatformReferenceJournal = null,
   findVerifiedClerkAccount = null,
   readQcRelease,
@@ -99,7 +102,7 @@ export function createServer({
     : (platformIsPostgres ? platformReferenceDb : null);
   const createLimiter = (scope, limit, windowMs) => (
     sharedRateLimitPool
-      ? createPostgresRateLimiter({ pool: sharedRateLimitPool, scope, limit, windowMs, clock })
+      ? createPostgresRateLimiter({ pool: sharedRateLimitPool, scope, limit, windowMs, clock, logger })
       : createRateLimiter({ limit, windowMs, clock })
   );
 
@@ -147,8 +150,8 @@ export function createServer({
     readQcRelease,
   });
 
-  runRetentionSweep(agencies);
-  const retentionTimer = setInterval(() => runRetentionSweep(agencies), 60_000);
+  runRetentionSweep(agencies, logger);
+  const retentionTimer = setInterval(() => runRetentionSweep(agencies, logger), 60_000);
   retentionTimer.unref();
 
   if (defaultAgencyId != null && !agencies.has(defaultAgencyId)) throw new TypeError('The default agency must have a configured data store.');
@@ -428,13 +431,12 @@ export function createServer({
     try {
       dbForRequest.prepare('SELECT 1 AS healthy').get();
       return { status: 200, body: { ok: true } };
-    } catch {
-      console.error(JSON.stringify({
-        level: 'error',
-        event: 'health.database_check_failed',
+    } catch (error) {
+      logger.error('health.agency_database_check_failed', {
         requestId: request.requestId,
         agencyId: currentRuntime().agencyId,
-      }));
+        error,
+      });
       throw new AppError(503, 'service_unavailable', 'The service is temporarily unavailable.');
     }
   });
@@ -540,13 +542,38 @@ export function createServer({
 
   const server = createHttpServer(async (request, response) => {
     const requestId = request.requestId ?? randomUUID();
+    const startedAt = performance.now();
+    let apiRequest = false;
+    let route = 'static';
+    let agencyId = 'neutral';
+    let failure = null;
     request.requestId = requestId;
     response.setHeader('x-request-id', requestId);
+    response.once('finish', () => {
+      if (!apiRequest && response.statusCode < 500) return;
+      const details = {
+        requestId,
+        method: request.method,
+        route,
+        agencyId,
+        status: response.statusCode,
+        outcome: response.statusCode >= 500 ? 'failed' : response.statusCode >= 400 ? 'rejected' : 'completed',
+        durationMs: Math.max(0, Math.round(performance.now() - startedAt)),
+      };
+      if (failure || response.statusCode >= 500) {
+        logger.error('http.request.failed', { ...details, ...(failure ? { error: failure } : {}) });
+      } else if (response.statusCode >= 400) {
+        logger.info('http.request.rejected', details);
+      } else {
+        logger.info('http.request.completed', details);
+      }
+    });
     try {
       checkRequestOrigin(request, trustedHostnames);
       const incomingUrl = new URL(request.url ?? '/', 'http://localhost');
       const { pathname, search } = incomingUrl;
       if (pathname.startsWith('/api/')) {
+        apiRequest = true;
         const hostname = normalizeHostHeader(request.headers.host);
         const hostnameRuntime = hostname ? agencyByHostname.get(hostname) : null;
         const owner = await platformIdentity(request);
@@ -563,6 +590,7 @@ export function createServer({
           || (request.method === 'GET' && /^\/api\/interviews\/[A-Za-z0-9][A-Za-z0-9_-]{0,31}(?:\/[A-Za-z0-9][A-Za-z0-9._-]{0,79})?$/.test(pathname))
           || (request.method === 'POST' && /^\/api\/interviews\/[A-Za-z0-9][A-Za-z0-9_-]{0,31}\/evaluate$/.test(pathname));
         const selectedRoute = routes.find((item) => item.method === request.method && item.pattern.test(pathname));
+        route = selectedRoute?.pattern.source ?? 'unmatched_api';
         const scopedStaffRoute = selectedRoute && ['staff', 'casework', 'admin', 'passwordChange'].includes(selectedRoute.access);
         if (owner && platformOwner) {
           const selectedAgencyId = readPlatformAgencyId(request);
@@ -577,6 +605,7 @@ export function createServer({
         if (!runtime && !(isNeutralHost(hostname) && neutralAllowed)) {
           throw new AppError(403, 'agency_scope_required', 'Choose an agency from the home page, then open its configured site.');
         }
+        agencyId = runtime?.agencyId ?? 'platform';
         await requestScope.run(runtime, async () => {
           for (const candidate of routes) {
             if (candidate.method !== request.method) continue;
@@ -616,16 +645,11 @@ export function createServer({
       await handleStaticRequest(request, response, pathname, search);
     } catch (error) {
       if (error instanceof AppError) {
+        if (error.status >= 500) failure = error;
         const wait = error.status === 429 && error.details?.retryAfterSeconds ? { 'retry-after': String(error.details.retryAfterSeconds) } : {};
         sendJson(response, error.status, { error: error.code, message: error.message, details: error.details }, wait);
       } else {
-        console.error(JSON.stringify({
-          level: 'error',
-          event: 'http.request.failed',
-          requestId,
-          agencyId: options?.agencyId ?? 'single-agency',
-          errorName: error instanceof Error ? error.name : 'UnknownError',
-        }));
+        failure = error;
         sendJson(response, 500, { error: 'server_error', message: 'Something went wrong. Try again.', requestId });
       }
     }

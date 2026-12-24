@@ -62,10 +62,59 @@ test('the actual startup accepts the Replit preview hostname exactly once', { ti
     });
   }
   assert.equal(await get(previewHostname, '/healthz'), 200);
+  assert.equal(await get(previewHostname, '/readyz'), 200);
   assert.equal(await get(previewHostname, '/signin.html'), 302);
   assert.equal(await get(previewHostname, '/sign-in'), 200);
   assert.equal(await get(previewHostname, '/sign-up/sso-callback'), 200);
   assert.equal(await get('localhost', '/healthz'), 200);
   assert.equal(await get('synthetic-alt.localhost', '/healthz'), 200);
   assert.equal(await get('unconfigured.example.test', '/healthz'), 421);
+});
+
+test('startup reports a database setup failure without exposing connection details', { timeout: 20000 }, async (t) => {
+  const reservation = createServer();
+  reservation.listen(0, '127.0.0.1');
+  await once(reservation, 'listening');
+  const unavailablePort = reservation.address().port;
+  await new Promise((resolve) => reservation.close(resolve));
+
+  const directory = mkdtempSync(join(tmpdir(), 'startup-failure-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const connectionString = `postgres://startup:private-password@127.0.0.1:${unavailablePort}/startup?sslmode=disable`;
+  const child = spawn(process.execPath, ['src/start.js'], {
+    cwd: new URL('../', import.meta.url),
+    env: {
+      ...process.env,
+      APP_ENV: 'development',
+      K_SERVICE: '',
+      HOST: '127.0.0.1',
+      PORT: '3000',
+      LOG_FORMAT: 'json',
+      DATA_DIRECTORY: directory,
+      DATABASE_SSL_MODE: 'disable',
+      DATABASE_URL: connectionString,
+      NEON_DATABASE_URL: connectionString,
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let output = '';
+  child.stdout.on('data', (chunk) => { output += chunk; });
+  child.stderr.on('data', (chunk) => { output += chunk; });
+  t.after(async () => {
+    if (child.exitCode !== null || child.signalCode !== null) return;
+    const exited = once(child, 'exit');
+    child.kill('SIGTERM');
+    const timer = setTimeout(() => child.kill('SIGKILL'), 3000);
+    try { await exited; } finally { clearTimeout(timer); }
+  });
+
+  const [code] = await once(child, 'exit');
+  assert.equal(code, 1);
+  const events = output.split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line));
+  const failure = events.find((event) => event.event === 'startup.failed');
+  assert.ok(failure);
+  assert.equal(failure.stage, 'platform_database_setup');
+  assert.equal(typeof failure.error.name, 'string');
+  assert.equal(output.includes('private-password'), false);
+  assert.equal(output.includes(connectionString), false);
 });

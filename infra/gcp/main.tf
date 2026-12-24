@@ -513,12 +513,12 @@ resource "google_cloud_run_v2_service" "portfolio_services" {
 }
 
 resource "google_monitoring_uptime_check_config" "jawn_health" {
-  display_name = "${local.name_prefix} tax-and-benefits-jawn /healthz"
+  display_name = "${local.name_prefix} tax-and-benefits-jawn /readyz"
   timeout      = "10s"
   period       = "60s"
 
   http_check {
-    path         = "/healthz"
+    path         = "/readyz"
     port         = 443
     use_ssl      = true
     validate_ssl = true

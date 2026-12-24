@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { join, resolve, relative } from 'node:path';
 import { isLoopbackHostname, normalizeHostHeader } from './agencyRouter.js';
+import { createLogger } from '../observability/logger.js';
 import { authContentSecurityPolicy } from './authSecurity.js';
 import { createOidcClient, parseCookies, sealCookieValue, unsealCookieValue } from './oidcTokenVerifier.js';
 import { trimTrailingSlashes } from './trimTrailingSlashes.js';
@@ -70,6 +71,7 @@ export function createOidcGateway({
   publicDirectory,
   preview = false,
   oidcConfig = {},
+  logger = createLogger({ format: process.env.K_SERVICE ? 'json' : 'text' }),
 }) {
   const issuerUrl = oidcConfig.issuerUrl ?? process.env.OIDC_ISSUER_URL;
   const clientId = oidcConfig.clientId ?? process.env.OIDC_CLIENT_ID;
@@ -98,6 +100,11 @@ export function createOidcGateway({
   const app = express();
   app.disable('x-powered-by');
   app.use(helmet());
+  app.use((req, res, next) => {
+    req.requestId = req.requestId ?? randomUUID();
+    res.setHeader('x-request-id', req.requestId);
+    next();
+  });
 
   app.use((req, res, next) => {
     const hostname = normalizeHostHeader(req.headers.host);
@@ -213,8 +220,8 @@ export function createOidcGateway({
       res.append('set-cookie', cookieHeader(SESSION_COOKIE, sessionCookie, { maxAge: SESSION_TTL_SECONDS, secure }));
       res.redirect(302, safeReturnTo(tx.returnTo));
     } catch (error) {
-      const requestId = randomUUID();
-      console.error(JSON.stringify({ level: 'error', event: 'oidc.callback.failed', requestId, errorName: error?.name ?? 'Error' }));
+      const requestId = req.requestId;
+      logger.error('oidc.callback_failed', { requestId, error });
       res.status(401).json({
         error: 'oidc_verification_failed',
         message: 'Could not verify your identity token. Please sign in again.',
@@ -269,9 +276,9 @@ export function createOidcGateway({
   });
 
   app.use((req, res) => router.emit('request', req, res));
-  app.use((error, _req, res, _next) => {
-    const requestId = randomUUID();
-    console.error(JSON.stringify({ level: 'error', event: 'oidc.request.failed', requestId, errorName: error?.name ?? 'Error' }));
+  app.use((error, req, res, _next) => {
+    const requestId = req.requestId ?? randomUUID();
+    logger.error('oidc.request_failed', { requestId, error });
     if (!res.headersSent) {
       res.status(503).json({
         error: 'authentication_unavailable',

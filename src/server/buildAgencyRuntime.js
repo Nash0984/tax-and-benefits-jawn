@@ -54,15 +54,18 @@ export function runRetentionSweep(
 
   for (const runtime of agencies.values()) {
     const jobs = [
-      ['documents', () => runtime.applications.expireDocuments()],
-      ['lifecycle_evidence', () => runtime.programCases.expireLifecycleEvidence()],
-      ['support', () => runtime.support.expire()],
+      ['documents', (onOutcome) => runtime.applications.expireDocuments({ onOutcome })],
+      ['lifecycle_evidence', (onOutcome) => runtime.programCases.expireLifecycleEvidence({ onOutcome })],
+      ['support', (onOutcome) => runtime.support.expire({ onOutcome })],
     ];
     for (const [job, run] of jobs) {
       attemptedJobs += 1;
       const jobStartedAt = performance.now();
       try {
-        const result = run() ?? {};
+        let result = null;
+        const operationResult = run((outcome) => { result = outcome; });
+        if (!result && operationResult && typeof operationResult === 'object') result = operationResult;
+        result ??= {};
         completedJobs += 1;
         const failedCount = Number.isSafeInteger(result.failed) && result.failed > 0 ? result.failed : 0;
         partialFailures += failedCount;
