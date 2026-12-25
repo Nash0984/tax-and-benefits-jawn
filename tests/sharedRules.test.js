@@ -388,6 +388,24 @@ test('unused former identifiers are not an active compatibility layer', () => {
   assert.throws(() => historical.resolve('historic', scope), { code: 'rule_not_available' });
 });
 
+test('an expired rule at one jurisdiction level does not block a current rule at another', () => {
+  const at = (jurisdiction, value, effective, authority) => ({
+    ...record('limit', value), jurisdiction, kind: 'parameter', ...(authority ? { authority } : {}),
+    versions: [{ ...testSourceEvidence(), status: 'active', effective, value }],
+  });
+  const ended = { from: '2020-01-01', to: '2025-09-30' };
+  const open = { from: '2020-01-01' };
+  const option = { type: 'option', replaces: 'limit' };
+  const release = (...records) => createSharedRuleRelease(records.map((row, i) => ({
+    record: row, source: { repository: 'test', revision: 'test', path: `level-${i}.json`, sha256: String(i) },
+  })), { revision: 'fictional-levels' }, jurisdictionTree);
+  const maryland = { program: 'snap', jurisdiction: 'MD', on: '2026-11-01' };
+  assert.equal(release(at('US', 1, ended), at('MD', 2, open, option)).resolve('limit', maryland).version.value, 2);
+  assert.equal(release(at('US', 1, open), at('MD', 2, ended, option)).resolve('limit', maryland).version.value, 1);
+  assert.throws(() => release(at('US', 1, ended), at('MD', 2, ended, option)).resolve('limit', maryland),
+    (error) => error.code === 'rule_expired' && error.details.jurisdiction === 'MD');
+});
+
 test('rule currentness blocks missing reviews and due dates, distinguishes withdrawal, and keeps prior releases', () => {
   const dated = record('dated-review', 10);
   dated.versions[0].effective = { from: '2026-01-01', to: '2026-12-31' };
