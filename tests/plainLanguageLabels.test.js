@@ -27,7 +27,9 @@ test('interface labels and server messages name tasks rather than workspaces', (
     } else {
       // Examine authored copy, not identifiers, API paths, CSS classes, or
       // compatibility status codes. Bare technical values are not labels.
-      for (const match of source.matchAll(/(['"`])((?:\\.|(?!\1)[\s\S])*?)\1/g)) {
+      // A backslash can match only the escape branch. When both branches took it, a file
+      // with an unpaired quote and several backslashes made this backtrack without end.
+      for (const match of source.matchAll(/(['"`])((?:\\[\s\S]|(?!\1)[^\\])*?)\1/g)) {
         const value = match[2];
         if (!technicalValues.has(value) && vagueLabel.test(value)) {
           violations.push(`${path}: ${value.slice(0, 160)}`);
