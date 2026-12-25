@@ -81,7 +81,7 @@ let seed = 7; const random = () => { seed = (seed * 1103515245 + 12345) % 214748
 function plan(covered, popularity) {
   const groups = new Map();
   for (const [path, runs] of covered) {
-    if (!/^(src|scripts)\/.*\.m?js$/.test(path)) continue;
+    if (!/^(src|scripts|public)\/.*\.m?js$/.test(path)) continue;
     for (const s of sites(path).found) {
       if (!executed(runs, s.start)) continue;
       const key = `${path}#${s.fn}`; (groups.get(key) ?? groups.set(key, []).get(key)).push(s);
