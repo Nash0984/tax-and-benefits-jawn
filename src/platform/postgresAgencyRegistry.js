@@ -289,8 +289,8 @@ export function createPostgresAgencyRegistry({
     const service = serviceRows[0];
     if (!service) return null;
     const date = today();
-    const [{ rows: authorities }, { rows: programs }, { rows: unresolvedRows }] = await Promise.all([
-      client.query(
+    // One connection runs one query at a time, so these are awaited in turn.
+    const { rows: authorities } = await client.query(
         `SELECT program_code AS "programCode", jurisdiction_code AS "jurisdictionCode",
                 scope, source_checked_on AS "sourceCheckedOn", effective_from AS "effectiveFrom",
                 effective_to AS "effectiveTo", source_url AS "sourceUrl", citation,
@@ -310,8 +310,8 @@ export function createPostgresAgencyRegistry({
            ))
          ORDER BY lower(j.jurisdiction_code)`,
         [service.agency_id, date],
-      ),
-      client.query(
+      );
+    const { rows: programs } = await client.query(
         `SELECT DISTINCT p.program_code AS "programCode", p.jurisdiction_code AS "jurisdictionCode",
                 p.agency_role AS "agencyRole", p.source_checked_on AS "sourceCheckedOn",
                 p.effective_from AS "effectiveFrom", p.effective_to AS "effectiveTo",
@@ -328,8 +328,8 @@ export function createPostgresAgencyRegistry({
            AND (j.effective_to IS NULL OR j.effective_to >= $2)
          ORDER BY p.program_code, p.agency_role`,
         [service.agency_id, date],
-      ),
-      client.query(
+      );
+    const { rows: unresolvedRows } = await client.query(
         `SELECT DISTINCT program_code AS "programCode", jurisdiction_code AS "jurisdictionCode",
                 source_checked_on AS "sourceCheckedOn", effective_from AS "effectiveFrom",
                 effective_to AS "effectiveTo", source_url AS "sourceUrl", citation,
@@ -338,8 +338,7 @@ export function createPostgresAgencyRegistry({
          WHERE agency_id = $1 AND status = 'unresolved'
          ORDER BY program_code`,
         [service.agency_id],
-      ),
-    ]);
+      );
 
     if (!authorities.length || !programs.length) return null;
     const unresolvedPrograms = unresolvedRows.map((entry) => ({
@@ -458,19 +457,12 @@ export function createPostgresAgencyRegistry({
     const { rows } = await client.query('SELECT * FROM platform_agency_registry WHERE agency_id = $1', [agencyId]);
     const row = rows[0];
     if (!row) return null;
-    const [
-      { rows: programRelationships },
-      { rows: jurisdictionAuthorities },
-      { rows: ruleAttributions },
-      { rows: unresolvedScopes },
-      { rows: serviceRows },
-    ] = await Promise.all([
-      client.query('SELECT * FROM platform_agency_program_relationships WHERE agency_id = $1 ORDER BY created_at, relationship_id', [agencyId]),
-      client.query('SELECT * FROM platform_agency_jurisdiction_authorities WHERE agency_id = $1 ORDER BY created_at, authority_id', [agencyId]),
-      client.query('SELECT * FROM platform_agency_rule_attributions WHERE agency_id = $1 ORDER BY created_at, attribution_id', [agencyId]),
-      client.query('SELECT * FROM platform_agency_scope_reviews WHERE agency_id = $1 ORDER BY created_at, review_id', [agencyId]),
-      client.query('SELECT * FROM platform_agency_services WHERE agency_id = $1', [agencyId]),
-    ]);
+    // One connection runs one query at a time, so these are awaited in turn.
+    const { rows: programRelationships } = await client.query('SELECT * FROM platform_agency_program_relationships WHERE agency_id = $1 ORDER BY created_at, relationship_id', [agencyId]);
+    const { rows: jurisdictionAuthorities } = await client.query('SELECT * FROM platform_agency_jurisdiction_authorities WHERE agency_id = $1 ORDER BY created_at, authority_id', [agencyId]);
+    const { rows: ruleAttributions } = await client.query('SELECT * FROM platform_agency_rule_attributions WHERE agency_id = $1 ORDER BY created_at, attribution_id', [agencyId]);
+    const { rows: unresolvedScopes } = await client.query('SELECT * FROM platform_agency_scope_reviews WHERE agency_id = $1 ORDER BY created_at, review_id', [agencyId]);
+    const { rows: serviceRows } = await client.query('SELECT * FROM platform_agency_services WHERE agency_id = $1', [agencyId]);
     const agency = rowToAgency(row, {
       programRelationships,
       jurisdictionAuthorities,
