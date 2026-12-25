@@ -22,8 +22,8 @@ defaults:
 env:
   CHROMIUM_PATH: google-chrome
 jobs:
-  standards-and-rule-proofs:
-    name: Standards and rule proofs
+  standards-and-browser-tests:
+    name: Standards and browser tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -51,9 +51,9 @@ jobs:
           trap 'git worktree remove --force "$RUNNER_TEMP/program-reference-baseline"' EXIT
           npm run references:check -- "$RUNNER_TEMP/program-reference-baseline"
       - run: npm run build
-      # This file proves every imported rule package in Z3 and takes about as long as all other files together.
-      - name: Prove every rule package
-        run: npm test -- tests/programCases.test.js --test-reporter=spec | tee "$RUNNER_TEMP/tests.log"
+      # Page timing fails when other tests share the processor, so these run apart from them.
+      - name: Run the browser tests
+        run: npm run test:browser -- --test-reporter=spec | tee "$RUNNER_TEMP/tests.log"
       - name: Fail if a test was skipped
         run: |
           ! grep -E '^ℹ (skipped|todo|cancelled) [1-9]' "$RUNNER_TEMP/tests.log"
@@ -70,11 +70,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Run every other test file, two at a time
         run: |
-          git ls-files '*.test.js' ':!tests/browser' ':!tests/programCases.test.js' |
+          git ls-files '*.test.js' ':!tests/browser' |
             xargs npm test -- --test-concurrency=2 --test-reporter=spec | tee "$RUNNER_TEMP/tests.log"
-      # Page timing fails when these share the processor, so they run alone.
-      - name: Run the browser tests
-        run: npm run test:browser -- --test-reporter=spec | tee -a "$RUNNER_TEMP/tests.log"
       - name: Fail if a test was skipped
         run: |
           ! grep -E '^ℹ (skipped|todo|cancelled) [1-9]' "$RUNNER_TEMP/tests.log"

@@ -18,7 +18,7 @@ async function openPlatformStore() {
   const fixture = await createPostgresPlatformFixture();
   try {
     const { code } = await fixture.platform.issueSetup();
-    await fixture.platform.claim({ code }, 'user_platform_store_test');
+    await fixture.platform.claim({ code }, 'user_PlatformStoreTest');
   } catch (error) {
     await fixture.close();
     throw error;
