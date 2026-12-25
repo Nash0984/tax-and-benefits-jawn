@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../../helpers/startTestServer.js';
 import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
+import { waitForCondition } from '../../../scripts/browser/waitForCondition.js';
 
 const sourcePack = JSON.parse(await readFile(new URL('../../../config/jurisdiction-snap-sources.json', import.meta.url), 'utf8'));
 const app = await startTestServer({ signedIn: false, multiAgency: true, neutralEntry: true, jurisdictionIncomeSources: sourcePack });
@@ -66,20 +67,7 @@ try {
     if (value.exceptionDetails) throw new Error('Browser evaluation failed.');
     return value.result?.value;
   };
-  const wait = async (expression) => {
-    let lastError;
-    for (let attempt = 0; attempt < 100; attempt++) {
-      // The page can be mid-navigation, with no document body yet, so an
-      // evaluation error is retried until the condition holds or time runs out.
-      try {
-        if (await evaluate(expression)) return;
-      } catch (error) {
-        lastError = error;
-      }
-      await delay(50);
-    }
-    throw new Error(`UI condition timed out: ${expression}${lastError ? ` (last error: ${lastError.message})` : ''}`);
-  };
+  const wait = (expression) => waitForCondition(evaluate, expression);
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Page.navigate', { url: `${app.baseUrl}/programs/` });

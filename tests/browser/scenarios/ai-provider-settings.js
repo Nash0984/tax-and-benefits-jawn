@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer, TEST_PASSWORD } from '../../helpers/startTestServer.js';
 import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
+import { waitForCondition } from '../../../scripts/browser/waitForCondition.js';
 
 const app = await startTestServer({
   signedIn: false,
@@ -77,13 +78,7 @@ try {
     if (value.exceptionDetails) throw new Error('Browser evaluation failed.');
     return value.result?.value;
   };
-  const wait = async (expression) => {
-    for (let attempt = 0; attempt < 100; attempt++) {
-      if (await evaluate(expression)) return;
-      await delay(50);
-    }
-    throw new Error(`UI condition timed out: ${expression}`);
-  };
+  const wait = (expression) => waitForCondition(evaluate, expression);
   const pressTab = async () => {
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });

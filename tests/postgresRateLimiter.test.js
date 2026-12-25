@@ -235,5 +235,6 @@ test('a secret too short to protect addresses is not used', async () => {
     return { rows: [{ hit_count: '1', expires_at_ms: String(Date.now() + 60_000) }] };
   } };
   await createPostgresRateLimiter({ pool, scope: 'sign_ins', limit: 2, windowMs: 60_000, secret: 'short' }).hit('203.0.113.99');
+  assert.match(stored[0], /^[a-f0-9]{64}$/);
   assert.notEqual(stored[0], createHmac('sha256', 'short').update('203.0.113.99').digest('hex'));
 });

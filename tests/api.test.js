@@ -444,6 +444,7 @@ describe('request safety', () => {
   test('requests that name another host are refused', async () => {
     const result = await rawRequest(app.port, { path: '/api/cases', headers: { host: 'evil.example' } });
     assert.equal(result.status, 403);
+    assert.equal(JSON.parse(result.text).error, 'host_not_allowed');
   });
 
   test('changes that come from another website are refused', async () => {

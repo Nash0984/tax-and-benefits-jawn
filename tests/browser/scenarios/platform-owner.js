@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startTestServer } from '../../helpers/startTestServer.js';
 import { chromiumPath } from '../../../scripts/browser/chromiumPath.js';
+import { waitForCondition } from '../../../scripts/browser/waitForCondition.js';
 import { createPostgresPlatformFixture } from '../../helpers/postgresPlatformFixture.js';
 import { createPostgresProgramReferenceReleaseJournal } from '../../../src/rules/postgresProgramReferenceReleaseJournal.js';
 import { createPostgresProgramReferenceStore } from '../../../src/rules/postgresProgramReferenceStore.js';
@@ -91,10 +92,7 @@ try {
     if (result.exceptionDetails) throw new Error('Browser evaluation failed.');
     return result.result?.value;
   };
-  const wait = async (expression) => {
-    for (let i = 0; i < 100; i++) { if (await evaluate(expression)) return; await delay(50); }
-    throw new Error(`UI state timed out: ${expression}`);
-  };
+  const wait = (expression) => waitForCondition(evaluate, expression);
   const navigate = async (path) => { await send('Page.navigate', { url: baseUrl + path }); };
   const key = async (key, code, windowsVirtualKeyCode) => {
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode });
