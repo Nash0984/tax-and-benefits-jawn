@@ -6,10 +6,9 @@ import { evidenceHash } from '../rules/partnerEvaluationSnapshot.js';
 import { portfolioFactDeclarations } from '../rules/portfolioExpressions.js';
 import { validPortfolioFact } from '../rules/portfolioFactSchema.js';
 import { programLifecycle, programRequests } from './programCaseLifecycle.js';
-import { validPolicyDate } from '../rules/programReferencePolicy.js';
+import { caseInputReviewMark, referenceReviewMark, validPolicyDate } from '../rules/programReferencePolicy.js';
 import { includesCode, sameCode } from '../identifiers/codeIdentity.js';
 import { deriveSnapIntakeParameters } from './snapInterviewPolicy.js';
-import { caseInputReviewMark, referenceReviewMark } from '../rules/programReferencePolicy.js';
 
 export const inputForProgramCase = (row) => ({ programCode: row.program_code, jurisdictionCode: row.jurisdiction_code,
   policyDate: row.policy_date, facts: JSON.parse(row.facts_json), packageHash: row.package_hash });

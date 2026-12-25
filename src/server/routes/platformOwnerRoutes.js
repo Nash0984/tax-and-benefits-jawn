@@ -1,10 +1,9 @@
 import { AppError } from '../../errors.js';
 import { sameCode } from '../../identifiers/codeIdentity.js';
 import { validRuleDate } from '../../rules/shared/dates.js';
-import { RULE_CURRENTNESS_STATES } from '../../rules/shared/currentness.js';
+import { reviewMark, RULE_CURRENTNESS_STATES } from '../../rules/shared/currentness.js';
 import { contactCenterProviderReport } from '../../messaging/contactCenterProviderCatalog.js';
 import { clearPlatformAgencyCookie, platformAgencyCookie, readPlatformAgencyId } from '../httpHelpers.js';
-import { reviewMark } from '../../rules/shared/currentness.js';
 
 export function registerPlatformOwnerRoutes({
   publicRoute,

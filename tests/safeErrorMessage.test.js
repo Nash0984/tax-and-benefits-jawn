@@ -15,6 +15,9 @@ test('a cleaned failure message keeps the reason and drops secrets, people and a
     ['mail to person@example.test bounced', ['person@']],
     ['key sk_live_51Hq9abcdefghijklmnop is invalid', ['sk_live']],
     [`session ${env.SESSION_SECRET} is short`, ['abc123-session']],
+    ['bad config password: "open sesame now"', ['sesame']],
+    ['could not parse {"client_secret":"zebra-crossing"}', ['zebra']],
+    ['getaddrinfo ENOTFOUND db.internal', ['db.internal']],
   ];
   for (const [message, secrets] of cases) {
     const cleaned = safeErrorMessage(new Error(message), env);

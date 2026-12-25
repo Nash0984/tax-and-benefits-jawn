@@ -111,8 +111,8 @@ export function createProgramCaseRenewals({ db, agencyId, environment, store, ca
     const evaluations = db.prepare(`SELECT id,input_hash,rule_hash,input_json,result_json,status,created_at,completed_at
       FROM program_case_evaluations WHERE case_id=? AND agency_id=? ORDER BY created_at,rowid`).all(caseRow.id, agencyId)
       .map((row) => ({ id: row.id, inputHash: row.input_hash, ruleHash: row.rule_hash,
-        input: JSON.parse(row.input_json),
-        ...caseInputReviewMark(JSON.parse(row.input_json)), result: row.result_json ? JSON.parse(row.result_json) : null,
+        input: JSON.parse(row.input_json), ...caseInputReviewMark(JSON.parse(row.input_json)),
+        result: row.result_json ? JSON.parse(row.result_json) : null,
         status: row.status, createdAt: row.created_at, completedAt: row.completed_at }));
     const filings = db.prepare(`SELECT id,input_hash,snapshot_json,filed_at FROM program_case_filings
       WHERE case_id=? AND agency_id=? ORDER BY rowid`).all(caseRow.id, agencyId)

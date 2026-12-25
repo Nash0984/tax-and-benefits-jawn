@@ -13,7 +13,9 @@ const SECRET_SETTING = /(SECRET|TOKEN|KEY|PASSWORD|PASSWD|CREDENTIAL|URL|DSN|PGU
 const MESSAGE_CLEANERS = [
   [/\b[a-z][a-z0-9+.-]*:\/\/\S+/gi, '[address]'],
   [/\b(bearer|basic)\s+\S+/gi, '$1 [redacted]'],
-  [/\b([a-z_-]*(?:password|passwd|secret|token|api[_-]?key|authorization))(\s*[=:]\s*)(?!bearer\b|basic\b)\S+/gi, '$1$2[redacted]'],
+  [/\b([a-z_-]*(?:password|passwd|secret|token|api[_-]?key|authorization))(["']?\s*[=:]\s*)(?!bearer\b|basic\b)(?:"[^"]*"|'[^']*'|\S+)/gi,
+    '$1$2[redacted]'],
+  [/\b(ENOTFOUND|EAI_AGAIN)\s+\S+/g, '$1 [address]'],
   [/\b(user|role|database|host|for|account)(\s+)(["'])[^"']*\3/gi, '$1$2[redacted]'],
   [/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '[email]'],
   [/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '[address]'],
