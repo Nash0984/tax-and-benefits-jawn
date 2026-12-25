@@ -115,7 +115,7 @@ try {
   await pressEnter();
   assert.equal(await evaluate("document.activeElement.id"), 'settings-page', 'The provider-settings skip link focuses the main form');
   assert.match(await evaluate("document.querySelector('#settings-actor').textContent"), /Agency owner/);
-  assert.equal(await evaluate("document.querySelector('#profile-fieldset').disabled"), false);
+  await wait("document.querySelector('#profile-fieldset').disabled === false");
   assert.match(await evaluate("document.querySelector('#provider-catalog').textContent"), /server-side provider(?: adapter)? available/);
   await evaluate("document.querySelector('#client-reference').focus()");
   await pressTab();

@@ -37,7 +37,8 @@ try {
     const origin = app.baseUrl;
     try {
       await browser.navigate(origin + screen.path);
-      await browser.wait("document.querySelector('main') && document.querySelector('h1')");
+      // Staff pages stay hidden until their first request returns, so wait until both are visible.
+      await browser.wait("['main', 'h1'].every((name) => [...document.querySelectorAll(name)].some((element) => element.getClientRects().length))");
       if (screen.id === 'agency-entry') {
         await browser.wait("document.querySelector('#workspace-agency') || document.querySelector('[role=alert]')");
       }
