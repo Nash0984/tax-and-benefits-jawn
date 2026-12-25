@@ -61,11 +61,14 @@ const entries = files(join(root, 'rules')).sort().map((path) => {
   }
   return { path: relative(root, path).replaceAll('\\', '/'), text, record };
 });
-// Records that exist only here: those with their own source entry, and the four
-// Pennsylvania programs compiled locally from official state sources.
+// Records that exist only here: those with their own source entry, the four
+// Pennsylvania programs compiled locally from official state sources, and the two
+// federal Medicaid renewal group rules written for this application.
+const appOnlyPaths = new Set(['rules/US/medicaid/medicaid-renewal-non-magi-medically-needy-status.json',
+  'rules/US/medicaid/medicaid-renewal-non-magi-ssi-status.json']);
 const upstream = new Set(entries.map(({ path }) => path));
 const kept = replace ? JSON.parse(installed('manifest.json')).records
-  .filter((entry) => !upstream.has(entry.path) && (entry.source !== undefined
+  .filter((entry) => !upstream.has(entry.path) && (entry.source !== undefined || appOnlyPaths.has(entry.path)
     || entry.jurisdiction === 'PA' && ['pace', 'ptrr', 'spbp', 'crdp'].includes(entry.program)))
   .map((entry) => ({ entry, text: installed(entry.path) })) : [];
 for (const { entry, text } of kept) {

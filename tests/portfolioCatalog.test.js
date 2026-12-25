@@ -18,15 +18,8 @@ test('catalog preserves active and historical package status and exposes traceab
 });
 
 test('current Medicaid MAGI packages expose only dates backed by verified shared-rule evidence', () => {
-  const expectedDates = new Map([
-    ['DC', '2026-01-01'],
-    ['IN', '2015-02-01'],
-    ['MI', '2014-04-01'],
-    ['NM', '2020-02-01'],
-    ['UT', '2020-01-01'],
-    ['VA', '2019-01-01'],
-    ['US', '2014-01-01'],
-  ]);
+  // The corrected rules release starts each of these versions on October 1, 2025.
+  const expectedDates = new Map(['DC', 'IN', 'MI', 'NM', 'UT', 'VA', 'US'].map((code) => [code, '2025-10-01']));
   const catalog = loadPortfolioCatalog();
   const packages = catalog.list().filter((item) =>
     item.current && /medicaid$/i.test(item.programCode));

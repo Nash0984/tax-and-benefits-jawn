@@ -1,0 +1,85 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.renewal.non-magi-ssi-status",
+  "title": "Verify current SSI receipt and Medicaid linkage for non-MAGI renewal",
+  "statement": "The SSI-based non-MAGI group criterion is covered for ex parte review only when current case-scoped facts verify SSI receipt and the applicable Medicaid SSI linkage rule.",
+  "program": "medicaid",
+  "agency": "HHS Centers for Medicare and Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "test",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "ssi_recipient",
+      "unit": "bool"
+    },
+    {
+      "fact": "medicaid_ssi_eligible",
+      "unit": "bool"
+    }
+  ],
+  "renewalApplicability": {
+    "pathway": "non_magi",
+    "coverageGroup": "ssi",
+    "coverageGroupLabel": "SSI-based",
+    "factLabels": {
+      "ssi_recipient": "Receiving or deemed to receive SSI",
+      "medicaid_ssi_eligible": "Eligible under the applicable Medicaid SSI linkage"
+    }
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "fact": "ssi_recipient"
+            },
+            {
+              "ref": "ontology.medicaid-ssi-automatic"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 CFR 435.120",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.120",
+          "quote": "Except as allowed under Sec. 435.121, the agency must provide Medicaid to aged, blind, and disabled individuals or couples who are receiving or are deemed to be receiving SSI.",
+          "quote_sha256": "d9d3cf8ff5b76015caa83cd29a8a52737da6cf882f613913c30f599f71429195"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Existing reviewed eCFR citation record",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Medicaid ex parte renewal integration",
+        "at": "2026-12-13",
+        "reason": "Connects the reviewed SSI linkage rule to non-MAGI renewal evidence without assuming SSI linkage for every state."
+      },
+      "title": "Verify current SSI receipt and Medicaid linkage for non-MAGI renewal",
+      "notes": "This is a renewal evidence sufficiency rule, not an eligibility decision. The SSI linkage rule is resolved through the case jurisdiction; a missing or false state-linkage fact does not establish ineligibility and must remain with authorized staff."
+    }
+  ],
+  "origin": [
+    {
+      "repository": "ecfr.gov",
+      "path": "title-42/section-435.120",
+      "locator": "42 CFR 435.120"
+    },
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/medicaid/ontology-medicaid-ssi-automatic.json",
+      "locator": "verified SSI linkage rule and primary quote"
+    }
+  ]
+}

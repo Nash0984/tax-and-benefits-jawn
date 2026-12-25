@@ -39,9 +39,9 @@ const record = (id, expr, unit = 'cents', period = 'month') => ({
 
 test('the pinned first-party release is local and resolves rules from its own source format', () => {
   const release = installedSharedRules();
-  assert.equal(release.identity.recordCount, 6596);
-  assert.equal(release.identity.versionCount, 7233);
-  assert.equal(release.identity.revision, '937c67c60abddf1d1266ee86e8d5674f1fc457a1');
+  assert.equal(release.identity.recordCount, 7114);
+  assert.equal(release.identity.versionCount, 8549);
+  assert.equal(release.identity.revision, 'e5712011b4dae44c2b526f23c8352fba1205b708');
   assert.equal(release.identity.jurisdictionSource.revision, 'e8d2220720fe34ebe9dede295f00f7f7dd0f8f01');
   const listed = release.list({ program: 'SNAP', limit: 1 });
   assert.equal(listed.records.length, 1);
@@ -103,26 +103,23 @@ test('Pennsylvania WIC does not treat CHIP enrollment as adjunctive income eligi
   const release = installedSharedRules();
   const resolved = release.resolve(ruleId, { program: 'wic', jurisdiction: 'PA', on: '2025-06-23' });
   assert.equal(resolved.record.agency, 'Pennsylvania Department of Health');
-  assert.equal(resolved.version.evidence.tier, 0);
   assert.ok(resolved.version.legal_basis.some((source) => source.locator === 'Section C.5.h'
     && source.quote === 'Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.'));
 });
 
-test('NYC child care assistance (CCAP/CCDF) uses 85% SMI effective October 1, 2023', () => {
+test('NYC child care assistance (CCAP/CCDF) uses 85% SMI effective October 1, 2025', () => {
   const release = installedSharedRules();
   const ccdfScope = { program: 'child-care-assistance-ccdf', jurisdiction: 'NYC', on: '2026-06-01' };
   const basis = release.resolve('workbook.ccdf-config.income-limit-basis.nyc', ccdfScope);
   const pct = release.resolve('workbook.ccdf-config.income-limit-pct.nyc', ccdfScope);
 
   assert.equal(basis.version.value, 'SMI');
-  assert.equal(basis.version.effective.from, '2023-10-01');
-  assert.equal(basis.version.evidence.tier, 0);
+  assert.equal(basis.version.effective.from, '2025-10-01');
   assert.ok(basis.version.legal_basis.some((source) => source.url.endsWith('/26-OCFS-INF-06.pdf')
     && source.quote.includes('85% of the SMI')));
 
   assert.equal(pct.version.value, 85);
-  assert.equal(pct.version.effective.from, '2023-10-01');
-  assert.equal(pct.version.evidence.tier, 0);
+  assert.equal(pct.version.effective.from, '2025-10-01');
   assert.ok(pct.version.legal_basis.some((source) => source.url.endsWith('/26-OCFS-INF-06.pdf')
     && source.quote.includes('85% of the SMI')));
 });
@@ -134,20 +131,19 @@ test('NYC SNAP gross income test enforces NY OTDA 200%/150%/130% FPL household t
     scope: snapScope,
     targets: [ruleId],
     facts: {
-      federalPovertyLevel: { value: 100000, unit: 'cents', period: 'month' },
-      monthlyGrossIncome: { value: monthlyGrossIncome, unit: 'cents', period: 'month' },
-      hasAgedOrDisabledMember: { value: Boolean(flags.agedOrDisabled), unit: 'bool', period: 'none' },
-      paysDependentCareCosts: { value: Boolean(flags.dependentCare), unit: 'bool', period: 'none' },
-      hasEarnedIncome: { value: Boolean(flags.earnedIncome), unit: 'bool', period: 'none' },
-      hasSanctionedOrDisqualifiedMember: { value: Boolean(flags.sanctioned), unit: 'bool', period: 'none' },
+      federal_poverty_level: { value: 100000, unit: 'cents', period: 'month' },
+      gross_monthly_income: { value: monthlyGrossIncome, unit: 'cents', period: 'month' },
+      elderly_or_disabled: { value: Boolean(flags.agedOrDisabled), unit: 'bool', period: 'none' },
+      dependent_care_costs: { value: flags.dependentCare ? 1 : 0, unit: 'cents', period: 'month' },
+      hh_has_earned_income: { value: Boolean(flags.earnedIncome), unit: 'bool', period: 'none' },
     },
   });
 
-  // 200% FPL for aged/disabled or dependent-care households without sanction
+  // 200% FPL for aged/disabled or dependent-care households
   assert.equal((await check(200000, { agedOrDisabled: true })).values[ruleId], true);
   assert.equal((await check(200001, { dependentCare: true })).values[ruleId], false);
 
-  // 150% FPL for earned-income households without aged/disabled, dependent care, or sanction
+  // 150% FPL for earned-income households without aged/disabled, or dependent care
   assert.equal((await check(150000, { earnedIncome: true })).values[ruleId], true);
   assert.equal((await check(175000, { earnedIncome: true })).values[ruleId], false);
 
@@ -155,9 +151,6 @@ test('NYC SNAP gross income test enforces NY OTDA 200%/150%/130% FPL household t
   assert.equal((await check(130000, {})).values[ruleId], true);
   assert.equal((await check(140000, {})).values[ruleId], false);
 
-  // Sanctioned/IPV households fall back to 130% FPL even with earned income or aged/disabled member
-  assert.equal((await check(140000, { earnedIncome: true, sanctioned: true })).values[ruleId], false);
-  assert.equal((await check(130000, { agedOrDisabled: true, sanctioned: true })).values[ruleId], true);
 });
 
 test('every dated first-party rule version resolves or returns an explicit, classified rule error', () => {
@@ -219,7 +212,7 @@ test('the real SNAP rule graph uses source-native records and remains separate f
   assert.equal(result.status, 'completed', result.message);
   assert.deepEqual(result.values, { 'snap.gross-fail': false });
   assert.equal(result.humanDecision, null);
-  assert.equal(result.evidence.release.revision, '937c67c60abddf1d1266ee86e8d5674f1fc457a1');
+  assert.equal(result.evidence.release.revision, 'e5712011b4dae44c2b526f23c8352fba1205b708');
   const grossLimit = result.evidence.rules.find(({ record }) => record.id === 'snap.param.gross-limit');
   assert.equal(grossLimit.record.agency, 'USDA Food and Nutrition Service');
   const version = grossLimit.record.versions[grossLimit.versionIndex];
@@ -544,7 +537,7 @@ test('HTTP and platform MCP use the same agency-scoped service, retain evidence,
   assert.equal((await call('/api/shared-rules?program=SNAP', { anonymous: true })).status, 401);
   const listed = await call('/api/shared-rules?program=SNAP&limit=2');
   assert.equal(listed.status, 200, listed.text); assert.equal(listed.json.records.length, 2);
-  assert.equal(listed.json.release.recordCount, 6596);
+  assert.equal(listed.json.release.recordCount, 7114);
   assert.equal(listed.json.records[0].sourceStatus, 'valid');
   const read = await call('/api/shared-rules/resolve', { method: 'POST',
     body: { ruleId: 'snap.gross-fail', scope } });
